@@ -1,60 +1,63 @@
+2026-12-14 16:33:01.331070+0000 HandyTools[20854:65609] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-14 16:33:30.674614+0000 HandyTools[20854:65628] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+2026-12-14 16:33:40.869255+0000 HandyTools[20854:70350] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
 Test Case '-[HandyToolsTests.CleanerMemoryTests testDuplicateCheckOverBigPhotosStaysSmall]' started.
-2026-12-14 15:42:22.010510+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-1-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.109241+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-3-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.121657+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-5-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.131755+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-7-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.182586+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-9-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.189269+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-11-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.196407+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-13-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.207998+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-15-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.646165+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-17-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.653555+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-19-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:22.661038+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-21-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.551081+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-23-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.560127+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-25-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.566559+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-27-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.574077+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-29-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.584608+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-31-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.593115+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-33-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.599400+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-35-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.747960+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-37-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.754272+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-39-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.769063+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-41-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.777835+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-43-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.807594+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-45-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.817781+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-47-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.823993+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-49-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.829833+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-51-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.875579+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-53-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.884493+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-55-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.894515+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-57-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.909570+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-59-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.915605+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-61-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.924576+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-63-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.932312+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-65-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.941983+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-67-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.951507+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-69-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 15:42:24.966850+0000 HandyTools[40052:109005] [ImageManager] [RM]: 1-71-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-DIAG| CLEANERMEM duplicates: before=57MB peak=60MB grew=3MB photos=36 videos=0 skipped=0 groups=0 3s
-Test Case '-[HandyToolsTests.CleanerMemoryTests testDuplicateCheckOverBigPhotosStaysSmall]' passed (7.444 seconds).
+2026-12-14 16:33:47.101834+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-1-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.174781+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-3-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.181277+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-5-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.186239+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-7-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.198831+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-9-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.207005+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-11-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.211840+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-13-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.220614+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-15-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.562127+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-17-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.577586+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-19-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.596161+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-21-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.616478+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-23-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.626632+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-25-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.632701+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-27-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.642021+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-29-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.727428+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-31-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.733884+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-33-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.742865+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-35-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.749136+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-37-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.763198+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-39-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.771672+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-41-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.778113+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-43-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.960413+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-45-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:47.979283+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-47-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.001607+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-49-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.019469+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-51-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.043104+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-53-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.049665+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-55-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.060799+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-57-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.074874+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-59-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.081816+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-61-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+unrecognised property key2026-12-14 16:33:48.630211+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-63-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.670437+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-65-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.688982+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-67-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.726992+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-69-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 16:33:48.765664+0000 HandyTools[20854:70397] [ImageManager] [RM]: 1-71-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+DIAG| CLEANERMEM duplicates: before=58MB peak=62MB grew=4MB photos=36 videos=0 skipped=0 groups=0 1s
+Test Case '-[HandyToolsTests.CleanerMemoryTests testDuplicateCheckOverBigPhotosStaysSmall]' passed (5.682 seconds).
 Test Case '-[HandyToolsTests.CleanerMemoryTests testPeopleCheckOverBigPhotosStaysSmall]' started.
 Test Case '-[HandyToolsTests.CleanerMemoryTests testPeopleCheckOverBigPhotosStaysSmall]' exceeded execution time allowance of 10 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
 	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
-	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.009) seconds
 Test Case '-[HandyToolsUITests.ResultPageTests testCleanerThenScan]' started.
 DIAG| qrwifi step 3 start: Share sheet in tree=false
 DIAG| qrwifi after swipe 1: Share sheet in tree=false
 DIAG| qrwifi after swipe 2: Share sheet in tree=false
 DIAG| qrwifi after swipe 3: Share sheet in tree=false
 DIAG| qrwifi after the scroll rests: Share sheet in tree=false
-RESULTPAGE qrwifi: ok — 0 share button(s), 57s
+RESULTPAGE qrwifi: ok — 0 share button(s), 63s
 DIAG| cleaner step 3 start: Share sheet in tree=false
 DIAG| cleaner after swipe 1: Share sheet in tree=false
 DIAG| cleaner after swipe 2: Share sheet in tree=false
 DIAG| cleaner after swipe 3: Share sheet in tree=false
 DIAG| cleaner after the scroll rests: Share sheet in tree=false
-RESULTPAGE cleaner: ok — 0 share button(s), 56s
+RESULTPAGE cleaner: ok — 0 share button(s), 60s
 RESULTPAGE scan: 'Export' opened no Share sheet
 DIAG| scan 'Export': Share sheet opened late (10–30 s after the tap)=false
 DIAG| scan step 3 start: Share sheet in tree=false
@@ -68,7 +71,7 @@ DIAG| cleaner after swipe 1: Share sheet in tree=false
 DIAG| cleaner after swipe 2: Share sheet in tree=false
 DIAG| cleaner after swipe 3: Share sheet in tree=false
 DIAG| cleaner after the scroll rests: Share sheet in tree=false
-RESULTPAGE cleaner: ok — 0 share button(s), 54s
+RESULTPAGE cleaner: ok — 0 share button(s), 55s
 RESULTPAGE scan: 'Export' opened no Share sheet
 DIAG| scan 'Export': Share sheet opened late (10–30 s after the tap)=false
 DIAG| scan step 3 start: Share sheet in tree=false
@@ -76,82 +79,108 @@ DIAG| scan after swipe 1: Share sheet in tree=false
 DIAG| scan after swipe 2: Share sheet in tree=false
 DIAG| scan after swipe 3: Share sheet in tree=false
 DIAG| scan after the scroll rests: Share sheet in tree=false
-RESULTPAGE scan: ok — 1 share button(s), 87s
-Test Case '-[HandyToolsUITests.ResultPageTests testCleanerThenScan]' passed (355.607 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 355.607 (355.633) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 355.607 (355.634) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 355.607 (355.636) seconds
+RESULTPAGE scan: ok — 1 share button(s), 90s
+Test Case '-[HandyToolsUITests.ResultPageTests testCleanerThenScan]' passed (367.868 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 367.868 (367.874) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 367.868 (367.881) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 367.868 (367.883) seconds
 == main thread when stuck
-HANG| 15:57:35 main thread busy in 494/494 samples
-HANG|     494 start  (in dyld)
-HANG|     494 start_sim  (in dyld_sim)
-HANG|     494 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     494 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     494 static App.main()  (in SwiftUI)
-HANG|     494 runApp<A>(_:)  (in SwiftUI)
-HANG|     494 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     494 UIApplicationMain  (in UIKitCore)
-HANG|     494 GSEventRunModal  (in GraphicsServices)
-HANG|     494 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG| 16:51:09 main thread busy in 80/80 samples
+HANG|      80 start  (in dyld)
+HANG|      80 start_sim  (in dyld_sim)
+HANG|      80 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|      80 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|      80 static App.main()  (in SwiftUI)
+HANG|      80 runApp<A>(_:)  (in SwiftUI)
+HANG|      80 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|      80 UIApplicationMain  (in UIKitCore)
+HANG|      80 GSEventRunModal  (in GraphicsServices)
+HANG|      80 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
 == crash reports
-== crash and memory reports since 15:40:52 (UTC), oldest first: 3
-  15:41:51 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-154151.ips]
-  15:43:07 SettingsSearchReindexService bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [SettingsSearchReindexService-2026-12-14-154307.ips]
-  15:52:21 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-155221.ips]
+== crash and memory reports since 16:28:10 (UTC), oldest first: 24
+  16:32:29 AppIntentsLiveEntityService bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [AppIntentsLiveEntityService-2026-12-14-163229.ips]
+  16:32:32 AppIntentsLiveEntityService bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [AppIntentsLiveEntityService-2026-12-14-163231.ips]
+  16:37:50 SettingsSearchReindexService bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [SettingsSearchReindexService-2026-12-14-163750.ips]
+  16:39:24 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-163924.ips]
+  16:39:33 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-163933.ips]
+  16:39:42 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-163942.ips]
+  16:39:52 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-163952.ips]
+  16:40:03 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164003.ips]
+  16:40:13 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164013.ips]
+  16:40:24 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164024.ips]
+  16:40:35 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164035.ips]
+  16:40:45 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164045.ips]
+  16:40:56 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164056.ips]
+  16:41:06 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164106.ips]
+  16:41:17 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164117.ips]
+  16:41:37 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164137.ips]
+  16:42:20 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164220.ips]
+  16:43:40 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164340.ips]
+  16:46:20 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-164620.ips]
+  16:51:42 intelligencetasksd bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [intelligencetasksd-2026-12-14-165142.ips]
+  16:52:25 dtdeviceinfod bug_type=309 EXC_CRASH SIGKILL | termination LIBXPC XPC_EXIT_REASON_SIGTERM_TIMEOUT  [dtdeviceinfod-2026-12-14-165225.ips]
+  16:52:26 logd bug_type=309 EXC_CRASH SIGKILL | termination LIBXPC XPC_EXIT_REASON_SIGTERM_TIMEOUT  [logd-2026-12-14-165226.ips]
+  16:52:26 linkd bug_type=309 EXC_CRASH SIGKILL | termination LIBXPC XPC_EXIT_REASON_SIGTERM_TIMEOUT  [linkd-2026-12-14-165226.000.ips]
+  16:52:27 rapportd bug_type=309 EXC_CRASH SIGKILL | termination LIBXPC XPC_EXIT_REASON_SIGTERM_TIMEOUT  [rapportd-2026-12-14-165227.ips]
 == memory, swap, disk, simulator volumes (every 20 s, last 150)
-MEM| 15:40:52 app=- mac_free=54% swap_used=185.88M disk_free=39GB sim_volumes=0 top: iOS:165MB iOS:133MB iOS:112MB 
-MEM| 15:41:13 app=- mac_free=55% swap_used=177.88M disk_free=39GB sim_volumes=1 top: xcodebuild:332MB iOS:166MB iOS:134MB 
-MEM| 15:41:52 app=- mac_free=52% swap_used=177.88M disk_free=39GB sim_volumes=1 top: iOS:342MB iOS:169MB iOS:163MB 
-MEM| 15:42:27 app=414MB mac_free=52% swap_used=169.88M disk_free=39GB sim_volumes=1 top: HandyTools:422MB iOS:316MB sample:195MB 
-MEM| 15:42:47 app=406MB mac_free=51% swap_used=169.88M disk_free=39GB sim_volumes=1 top: HandyTools:406MB iOS:307MB sample:271MB 
-MEM| 15:43:08 app=375MB mac_free=50% swap_used=169.88M disk_free=38GB sim_volumes=1 top: HandyTools:375MB iOS:263MB sample:241MB 
-MEM| 15:43:28 app=337MB mac_free=49% swap_used=169.88M disk_free=38GB sim_volumes=1 top: HandyTools:337MB iOS:248MB iOS:171MB 
-MEM| 15:43:49 app=308MB mac_free=48% swap_used=169.88M disk_free=38GB sim_volumes=1 top: HandyTools:308MB iOS:224MB sample:198MB 
-MEM| 15:44:10 app=289MB mac_free=48% swap_used=169.88M disk_free=38GB sim_volumes=1 top: HandyTools:289MB iOS:235MB iOS:150MB 
-MEM| 15:44:30 app=288MB mac_free=48% swap_used=161.88M disk_free=38GB sim_volumes=1 top: HandyTools:288MB iOS:237MB iOS:149MB 
-MEM| 15:44:50 app=272MB mac_free=47% swap_used=161.88M disk_free=38GB sim_volumes=1 top: HandyTools:272MB iOS:211MB iOS:145MB 
-MEM| 15:45:11 app=255MB mac_free=47% swap_used=161.88M disk_free=38GB sim_volumes=1 top: HandyTools:255MB iOS:203MB iOS:138MB 
-MEM| 15:45:31 app=251MB mac_free=47% swap_used=161.88M disk_free=38GB sim_volumes=1 top: HandyTools:251MB iOS:189MB iOS:138MB 
-MEM| 15:45:52 app=250MB mac_free=47% swap_used=161.88M disk_free=38GB sim_volumes=1 top: HandyTools:250MB iOS:187MB mds_stores:159MB 
-MEM| 15:46:12 app=206MB mac_free=47% swap_used=129.88M disk_free=38GB sim_volumes=1 top: HandyTools:206MB iOS:198MB mds_stores:164MB 
-MEM| 15:46:33 app=204MB mac_free=47% swap_used=129.88M disk_free=38GB sim_volumes=1 top: HandyTools:204MB iOS:198MB mds_stores:155MB 
-MEM| 15:46:54 app=184MB mac_free=47% swap_used=121.88M disk_free=38GB sim_volumes=1 top: mds_stores:214MB HandyTools:184MB iOS:175MB 
-MEM| 15:47:14 app=184MB mac_free=48% swap_used=121.88M disk_free=38GB sim_volumes=1 top: mds_stores:220MB HandyTools:184MB iOS:180MB 
-MEM| 15:47:34 app=179MB mac_free=47% swap_used=121.88M disk_free=38GB sim_volumes=1 top: mds_stores:319MB HandyTools:179MB iOS:178MB 
-MEM| 15:47:55 app=179MB mac_free=47% swap_used=121.88M disk_free=38GB sim_volumes=1 top: mds_stores:338MB HandyTools:179MB iOS:175MB 
-MEM| 15:48:15 app=179MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:387MB HandyTools:179MB iOS:177MB 
-MEM| 15:48:36 app=179MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:397MB HandyTools:179MB iOS:177MB 
-MEM| 15:48:56 app=178MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:397MB HandyTools:178MB iOS:176MB 
-MEM| 15:49:17 app=175MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:457MB HandyTools:175MB iOS:173MB 
-MEM| 15:49:38 app=170MB mac_free=47% swap_used=121.88M disk_free=36GB sim_volumes=1 top: mds_stores:609MB HandyTools:170MB iOS:167MB 
-MEM| 15:49:59 app=169MB mac_free=46% swap_used=121.88M disk_free=36GB sim_volumes=1 top: mds_stores:654MB HandyTools:169MB iOS:168MB 
-MEM| 15:50:20 app=165MB mac_free=46% swap_used=121.88M disk_free=36GB sim_volumes=1 top: mds_stores:708MB iOS:177MB HandyTools:165MB 
-MEM| 15:50:40 app=164MB mac_free=46% swap_used=121.88M disk_free=36GB sim_volumes=1 top: mds_stores:672MB iOS:184MB HandyTools:164MB 
-MEM| 15:51:01 app=163MB mac_free=46% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:395MB iOS:184MB iOS:172MB 
-MEM| 15:51:21 app=162MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:268MB iOS:187MB iOS:183MB 
-MEM| 15:51:41 app=162MB mac_free=47% swap_used=121.88M disk_free=37GB sim_volumes=1 top: mds_stores:314MB iOS:191MB iOS:190MB 
-MEM| 15:52:02 app=161MB mac_free=48% swap_used=121.88M disk_free=38GB sim_volumes=1 top: iOS:254MB iOS:191MB iOS:185MB 
-MEM| 15:52:22 app=162MB mac_free=48% swap_used=113.88M disk_free=38GB sim_volumes=1 top: iOS:233MB iOS:191MB iOS:179MB 
-MEM| 15:52:42 app=163MB mac_free=45% swap_used=113.88M disk_free=38GB sim_volumes=1 top: iOS:191MB iOS:170MB HandyTools:163MB 
-MEM| 15:53:03 app=160MB mac_free=45% swap_used=113.88M disk_free=38GB sim_volumes=1 top: iOS:193MB spindump:176MB iOS:176MB 
-MEM| 15:53:24 app=125MB mac_free=47% swap_used=275.56M disk_free=36GB sim_volumes=1 top: iOS:132MB iOS:126MB HandyTools:125MB 
-MEM| 15:53:45 app=268MB mac_free=50% swap_used=345.69M disk_free=38GB sim_volumes=1 top: HandyTools:272MB iOS:253MB xcodebuild:220MB 
-MEM| 15:54:05 app=- mac_free=52% swap_used=337.69M disk_free=38GB sim_volumes=1 top: iOS:406MB HandyToolsUITests-Runner:312MB xcodebuild:253MB 
-MEM| 15:54:26 app=456MB mac_free=52% swap_used=337.69M disk_free=38GB sim_volumes=1 top: HandyTools:456MB iOS:420MB HandyToolsUITests-Runner:312MB 
-MEM| 15:54:47 app=463MB mac_free=50% swap_used=337.69M disk_free=38GB sim_volumes=1 top: HandyTools:463MB iOS:414MB HandyToolsUITests-Runner:310MB 
-MEM| 15:55:07 app=22MB mac_free=51% swap_used=337.69M disk_free=38GB sim_volumes=1 top: iOS:449MB HandyToolsUITests-Runner:311MB xcodebuild:264MB 
-MEM| 15:55:27 app=471MB mac_free=52% swap_used=337.69M disk_free=38GB sim_volumes=1 top: HandyTools:471MB iOS:421MB HandyToolsUITests-Runner:311MB 
-MEM| 15:55:48 app=474MB mac_free=51% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:474MB iOS:421MB HandyToolsUITests-Runner:314MB 
-MEM| 15:56:09 app=351MB mac_free=51% swap_used=337.69M disk_free=37GB sim_volumes=1 top: iOS:448MB HandyTools:360MB HandyToolsUITests-Runner:314MB 
-MEM| 15:56:29 app=495MB mac_free=51% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:495MB iOS:414MB HandyToolsUITests-Runner:311MB 
-MEM| 15:56:49 app=502MB mac_free=51% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:502MB iOS:414MB HandyToolsUITests-Runner:317MB 
-MEM| 15:57:10 app=503MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:503MB iOS:413MB HandyToolsUITests-Runner:318MB 
-MEM| 15:57:30 app=498MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:498MB iOS:413MB HandyToolsUITests-Runner:318MB 
-MEM| 15:57:50 app=473MB mac_free=51% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:473MB iOS:418MB HandyToolsUITests-Runner:318MB 
-MEM| 15:58:11 app=474MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:474MB iOS:418MB HandyToolsUITests-Runner:321MB 
-MEM| 15:58:31 app=19MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: iOS:446MB HandyToolsUITests-Runner:322MB iOS:269MB 
-MEM| 15:58:52 app=494MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:494MB iOS:417MB HandyToolsUITests-Runner:322MB 
-MEM| 15:59:12 app=499MB mac_free=50% swap_used=337.69M disk_free=37GB sim_volumes=1 top: HandyTools:499MB iOS:417MB HandyToolsUITests-Runner:327MB 
-MEM| 15:59:32 app=502MB mac_free=51% swap_used=329.56M disk_free=37GB sim_volumes=1 top: HandyTools:502MB iOS:417MB HandyToolsUITests-Runner:328MB 
-MEM| 15:59:53 app=474MB mac_free=48% swap_used=313.56M disk_free=37GB sim_volumes=1 top: HandyTools:467MB iOS:409MB HandyToolsUITests-Runner:320MB 
-MEM| 16:00:13 app=- mac_free=50% swap_used=305.56M disk_free=38GB sim_volumes=1 top: iOS:411MB iOS:248MB iOS:244MB 
+MEM| 16:28:11 app=- mac_free=67% swap_used=0.00M disk_free=40GB sim_volumes=0 top: spindump:127MB mds_stores:76MB corespotlightd:61MB 
+MEM| 16:29:24 app=- mac_free=64% swap_used=0.00M disk_free=40GB sim_volumes=2 top: iOS:546MB iOS:314MB iOS:254MB 
+MEM| 16:30:11 app=- mac_free=57% swap_used=0.00M disk_free=40GB sim_volumes=2 top: iOS:567MB iOS:325MB iOS:262MB 
+MEM| 16:31:08 app=0MB mac_free=53% swap_used=0.00M disk_free=40GB sim_volumes=2 top: iOS:569MB iOS:338MB iOS:307MB 
+MEM| 16:31:58 app=0MB mac_free=21% swap_used=248.56M disk_free=39GB sim_volumes=2 top: iOS:320MB iOS:298MB iOS:266MB 
+MEM| 16:32:42 app=0MB mac_free=46% swap_used=248.56M disk_free=39GB sim_volumes=2 top: iOS:383MB iOS:287MB iOS:285MB 
+MEM| 16:33:09 app=398MB mac_free=45% swap_used=248.56M disk_free=39GB sim_volumes=2 top: iOS:401MB HandyTools:398MB iOS:321MB 
+MEM| 16:33:29 app=371MB mac_free=52% swap_used=240.56M disk_free=39GB sim_volumes=2 top: iOS:399MB HandyTools:371MB iOS:333MB 
+MEM| 16:33:51 app=411MB mac_free=56% swap_used=240.56M disk_free=39GB sim_volumes=2 top: iOS:423MB HandyTools:411MB iOS:312MB 
+MEM| 16:34:15 app=355MB mac_free=54% swap_used=240.56M disk_free=39GB sim_volumes=2 top: sample:481MB iOS:400MB HandyTools:355MB 
+MEM| 16:34:38 app=354MB mac_free=54% swap_used=240.56M disk_free=38GB sim_volumes=2 top: iOS:411MB iOS:401MB HandyTools:353MB 
+MEM| 16:34:59 app=318MB mac_free=53% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:394MB iOS:371MB iOS:329MB 
+MEM| 16:35:20 app=294MB mac_free=51% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:349MB iOS:325MB iOS:307MB 
+MEM| 16:35:41 app=279MB mac_free=50% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:389MB iOS:316MB iOS:292MB 
+MEM| 16:36:02 app=276MB mac_free=50% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:325MB iOS:296MB iOS:284MB 
+MEM| 16:36:22 app=267MB mac_free=50% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:311MB iOS:295MB iOS:277MB 
+MEM| 16:36:42 app=265MB mac_free=51% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:307MB iOS:295MB iOS:277MB 
+MEM| 16:37:03 app=266MB mac_free=50% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:311MB iOS:295MB iOS:275MB 
+MEM| 16:37:23 app=266MB mac_free=54% swap_used=240.56M disk_free=38GB sim_volumes=0 top: iOS:312MB iOS:295MB iOS:276MB 
+MEM| 16:37:43 app=267MB mac_free=54% swap_used=232.56M disk_free=37GB sim_volumes=0 top: mds_stores:398MB iOS:313MB iOS:295MB 
+MEM| 16:38:04 app=267MB mac_free=54% swap_used=232.56M disk_free=37GB sim_volumes=0 top: mds_stores:422MB iOS:315MB iOS:295MB 
+MEM| 16:38:24 app=267MB mac_free=54% swap_used=232.56M disk_free=37GB sim_volumes=0 top: mds_stores:445MB iOS:315MB iOS:295MB 
+MEM| 16:38:45 app=267MB mac_free=54% swap_used=232.56M disk_free=37GB sim_volumes=0 top: mds_stores:483MB iOS:314MB iOS:295MB 
+MEM| 16:39:05 app=270MB mac_free=55% swap_used=232.56M disk_free=37GB sim_volumes=0 top: mds_stores:519MB iOS:316MB iOS:295MB 
+MEM| 16:39:35 app=254MB mac_free=54% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:524MB iOS:316MB iOS:302MB 
+MEM| 16:39:56 app=255MB mac_free=54% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:561MB iOS:340MB iOS:339MB 
+MEM| 16:40:17 app=249MB mac_free=53% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:647MB iOS:382MB iOS:375MB 
+MEM| 16:40:37 app=241MB mac_free=53% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:736MB iOS:381MB iOS:380MB 
+MEM| 16:40:57 app=235MB mac_free=53% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:799MB iOS:379MB iOS:378MB 
+MEM| 16:41:18 app=234MB mac_free=52% swap_used=232.56M disk_free=36GB sim_volumes=0 top: mds_stores:705MB iOS:376MB iOS:363MB 
+MEM| 16:41:38 app=234MB mac_free=52% swap_used=232.56M disk_free=38GB sim_volumes=0 top: iOS:363MB iOS:357MB iOS:320MB 
+MEM| 16:41:59 app=234MB mac_free=52% swap_used=232.56M disk_free=37GB sim_volumes=0 top: iOS:363MB iOS:357MB iOS:320MB 
+MEM| 16:42:19 app=230MB mac_free=51% swap_used=232.56M disk_free=37GB sim_volumes=0 top: iOS:361MB iOS:356MB iOS:323MB 
+MEM| 16:42:40 app=229MB mac_free=51% swap_used=232.56M disk_free=38GB sim_volumes=0 top: iOS:360MB iOS:353MB iOS:329MB 
+MEM| 16:43:00 app=229MB mac_free=51% swap_used=232.56M disk_free=38GB sim_volumes=0 top: iOS:361MB iOS:353MB iOS:330MB 
+MEM| 16:43:21 app=229MB mac_free=51% swap_used=224.56M disk_free=38GB sim_volumes=0 top: iOS:361MB iOS:352MB iOS:323MB 
+MEM| 16:43:41 app=229MB mac_free=51% swap_used=216.56M disk_free=38GB sim_volumes=0 top: iOS:356MB iOS:351MB iOS:323MB 
+MEM| 16:44:04 app=227MB mac_free=49% swap_used=208.56M disk_free=38GB sim_volumes=0 top: iOS:311MB iOS:308MB iOS:301MB 
+MEM| 16:44:25 app=170MB mac_free=48% swap_used=208.56M disk_free=37GB sim_volumes=0 top: iOS:239MB iOS:236MB iOS:226MB 
+MEM| 16:44:46 app=148MB mac_free=51% swap_used=374.00M disk_free=36GB sim_volumes=0 top: iOS:179MB iOS:177MB iOS:176MB 
+MEM| 16:45:07 app=- mac_free=52% swap_used=374.00M disk_free=37GB sim_volumes=0 top: iOS:241MB iOS:185MB iOS:180MB 
+MEM| 16:45:29 app=- mac_free=52% swap_used=374.00M disk_free=37GB sim_volumes=0 top: iOS:276MB iOS:185MB iOS:180MB 
+MEM| 16:45:50 app=15MB mac_free=53% swap_used=366.00M disk_free=37GB sim_volumes=0 top: iOS:445MB HandyToolsUITests-Runner:305MB xcodebuild:245MB 
+MEM| 16:46:10 app=458MB mac_free=53% swap_used=366.00M disk_free=37GB sim_volumes=0 top: HandyTools:458MB iOS:424MB HandyToolsUITests-Runner:306MB 
+MEM| 16:46:32 app=435MB mac_free=52% swap_used=358.00M disk_free=37GB sim_volumes=0 top: HandyTools:435MB iOS:418MB HandyToolsUITests-Runner:308MB 
+MEM| 16:46:52 app=18MB mac_free=51% swap_used=358.00M disk_free=37GB sim_volumes=0 top: iOS:446MB HandyToolsUITests-Runner:298MB iOS:241MB 
+MEM| 16:47:13 app=472MB mac_free=53% swap_used=358.00M disk_free=37GB sim_volumes=0 top: HandyTools:472MB iOS:416MB HandyToolsUITests-Runner:297MB 
+MEM| 16:47:34 app=476MB mac_free=52% swap_used=350.00M disk_free=37GB sim_volumes=0 top: HandyTools:476MB iOS:416MB HandyToolsUITests-Runner:301MB 
+MEM| 16:47:55 app=23MB mac_free=53% swap_used=350.00M disk_free=37GB sim_volumes=0 top: iOS:440MB HandyToolsUITests-Runner:298MB iOS:244MB 
+MEM| 16:48:15 app=496MB mac_free=52% swap_used=350.00M disk_free=37GB sim_volumes=0 top: HandyTools:496MB iOS:407MB HandyToolsUITests-Runner:295MB 
+MEM| 16:48:36 app=502MB mac_free=51% swap_used=350.00M disk_free=37GB sim_volumes=0 top: HandyTools:502MB iOS:407MB HandyToolsUITests-Runner:301MB 
+MEM| 16:48:56 app=494MB mac_free=52% swap_used=342.00M disk_free=37GB sim_volumes=0 top: HandyTools:494MB iOS:407MB HandyToolsUITests-Runner:303MB 
+MEM| 16:49:17 app=463MB mac_free=50% swap_used=334.00M disk_free=37GB sim_volumes=0 top: HandyTools:466MB iOS:398MB HandyToolsUITests-Runner:296MB 
+MEM| 16:49:38 app=474MB mac_free=51% swap_used=326.00M disk_free=37GB sim_volumes=0 top: HandyTools:474MB iOS:410MB HandyToolsUITests-Runner:296MB 
+MEM| 16:49:59 app=474MB mac_free=50% swap_used=318.00M disk_free=37GB sim_volumes=0 top: HandyTools:474MB iOS:410MB HandyToolsUITests-Runner:298MB 
+MEM| 16:50:19 app=10MB mac_free=49% swap_used=318.00M disk_free=37GB sim_volumes=0 top: iOS:436MB HandyToolsUITests-Runner:297MB iOS:267MB 
+MEM| 16:50:39 app=468MB mac_free=49% swap_used=318.00M disk_free=37GB sim_volumes=0 top: HandyTools:468MB iOS:402MB HandyToolsUITests-Runner:291MB 
+MEM| 16:51:02 app=473MB mac_free=48% swap_used=318.00M disk_free=37GB sim_volumes=0 top: HandyTools:473MB iOS:398MB HandyToolsUITests-Runner:298MB 
+MEM| 16:51:23 app=475MB mac_free=48% swap_used=318.00M disk_free=37GB sim_volumes=0 top: HandyTools:475MB iOS:388MB HandyToolsUITests-Runner:289MB 
+MEM| 16:51:43 app=459MB mac_free=48% swap_used=318.00M disk_free=37GB sim_volumes=0 top: HandyTools:454MB iOS:377MB HandyToolsUITests-Runner:286MB 
+MEM| 16:52:03 app=- mac_free=49% swap_used=318.00M disk_free=37GB sim_volumes=0 top: iOS:389MB iOS:266MB iOS:251MB 
