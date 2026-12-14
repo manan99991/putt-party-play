@@ -129,8 +129,6 @@ struct CelebrateView: View {
                 else if source == nil { pickCard }
                 else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: recipe) { _, _ in clearFlip(); schedulePreview(); saveDraft() }
         .onChange(of: caption.text) { _, _ in saveDraft() }
@@ -231,6 +229,7 @@ struct CelebrateView: View {
             Button { make() } label: {
                 Label(L("Make my video"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working).accessibilityIdentifier("celebrate-make")
+            if !working { KeepsGoingNote() }
             if working {
                 ToolProgressBar(value: prog.fraction ?? 0, label: "Putting the effects on every frame…")
                 Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)

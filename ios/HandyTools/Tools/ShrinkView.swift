@@ -119,6 +119,13 @@ struct ShrinkView: View {
     }
 
     private var shrinkButton: some View {
+        VStack(spacing: HandySpacing.s8) {
+            shrinkButtonBody
+            KeepsGoingNote()
+        }
+    }
+
+    private var shrinkButtonBody: some View {
         Button { run() } label: { Label("\(L("Shrink")) \(picked.count) \(L(picked.count == 1 ? noun : nouns))", systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity) }
             .primaryButton().disabled(picked.isEmpty).accessibilityIdentifier("shrink-run")
     }

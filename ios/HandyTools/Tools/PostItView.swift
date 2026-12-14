@@ -27,7 +27,6 @@ struct PostItView: View {
                         .id(u.path + chosenIDs + (captions ? "c" : ""))
                 } else { pickCard }
             }
-            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in if let item { load(item) } }
         .handoff("post") { p in if case .video(let u) = p { use(u) } }

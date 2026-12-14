@@ -39,8 +39,6 @@ struct RingtoneView: View {
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -65,7 +63,6 @@ struct RingtoneView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "bell.badge.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a song or clip, then trim up to 30 seconds for your ringtone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
@@ -116,6 +113,7 @@ struct RingtoneView: View {
                 Button { run() } label: {
                     Label(L("Make ringtone"), systemImage: "bell").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || total <= 0)
+                if !working { KeepsGoingNote() }
             }
 
             if working { ToolProgressBar(label: "Making your ringtone…", showsTime: false) }

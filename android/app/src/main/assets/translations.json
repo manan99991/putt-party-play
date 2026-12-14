@@ -33478,5 +33478,25 @@
   "ja": "金曜の会議室を予約",
   "pt": "Reservar a sala para sexta",
   "zh": "预订周五的会议室"
+ },
+ "Keeps going if you leave — you'll get a note when it's done": {
+  "de": "Läuft weiter, wenn du gehst – du bekommst Bescheid, wenn es fertig ist",
+  "es": "Sigue aunque salgas: te avisamos cuando termine",
+  "fr": "Continue si vous partez — une notification vous prévient à la fin",
+  "hi": "ऐप छोड़ने पर भी चलता रहता है — पूरा होने पर सूचना मिलेगी",
+  "it": "Continua anche se esci: ti avvisiamo quando ha finito",
+  "ja": "アプリを離れても続行 — 完了したら通知します",
+  "pt": "Continua se sair — recebe um aviso quando terminar",
+  "zh": "离开也会继续 — 完成后会通知你"
+ },
+ "Holiday clip · 0:48": {
+  "de": "Urlaubsclip · 0:48",
+  "es": "Clip de vacaciones · 0:48",
+  "fr": "Clip de vacances · 0:48",
+  "hi": "छुट्टी की क्लिप · 0:48",
+  "it": "Clip delle vacanze · 0:48",
+  "ja": "休暇の動画 · 0:48",
+  "pt": "Clip das férias · 0:48",
+  "zh": "假期视频 · 0:48"
  }
 }

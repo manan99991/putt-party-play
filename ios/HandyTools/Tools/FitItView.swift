@@ -70,6 +70,7 @@ struct FitItView: View {
                 Button { run() } label: {
                     Text(working ? (progressValue > 0 ? "Fitting… \(Int(progressValue * 100))%" : "Fitting…") : "Fit under \(SizeTarget.format(targetBytes))").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota || targetBytes <= 0)
+                if !working { KeepsGoingNote() }
                 if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…") }
 
                 HStack {

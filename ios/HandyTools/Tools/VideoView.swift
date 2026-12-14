@@ -85,14 +85,32 @@ struct VideoView: View {
                         Label(L("Record"), systemImage: "video").frame(maxWidth: .infinity)
                     }.secondaryButton().accessibilityIdentifier("tool-record")
                     PhotosPicker(selection: $pickedItem, matching: .videos, photoLibrary: .shared()) {
-                        Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
-                    }.secondaryButton()
+                        Label(L("Choose a video"), systemImage: "film").lineLimit(1).frame(maxWidth: .infinity)
+                    }.mainButton(gifPhotos.isEmpty)
                 }
                 Text(L("Or make a GIF from photos:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 PhotosPicker(selection: $gifPhotoItems, maxSelectionCount: 30, matching: .images) {
                     Label(L("Choose photos for a GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton()
                 if !gifPhotos.isEmpty { photoGIFControls }
+                else {
+                    // Kind C: before a clip, a dimmed example of the player card and what comes out.
+                    ExampleCard(id: "video-example") {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 14, style: .continuous).fill(LinearGradient(colors: [Color(hex: 0x3B2CC8), Color(hex: 0x0B0A2E)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                            Image(systemName: "play.fill").font(.system(size: 26, weight: .bold)).foregroundStyle(.white.opacity(0.9))
+                        }
+                        .frame(height: 110)
+                        // The timeline: the kept part in lime.
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(HandyColor.textSecondary.opacity(0.3))
+                                Capsule().fill(HandyColor.accent).frame(width: g.size.width * 0.6).offset(x: g.size.width * 0.15)
+                            }
+                        }.frame(height: 6)
+                        ExampleRow(icon: "arrow.down.right.and.arrow.up.left", tint: HandyColor.accent, label: "Holiday clip · 0:48", value: "142 MB → 18 MB")
+                    }
+                }
             }
 
             if let source {
@@ -262,7 +280,7 @@ struct VideoView: View {
             }
             TrimStrip(frames: strip, duration: max(0.5, duration), start: $trimStart, end: $trimEnd)
             // 10 Dec deep pass: find the part where the most happens, at the length people post.
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 Label(L("Best part"), systemImage: "sparkles").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.accent)
                 ForEach([6.0, 15.0, 30.0].filter { $0 < duration - 0.5 }, id: \.self) { len in
                     HChip(text: "\(Int(len)) s", selected: bestLength == len) { findBest(len) }

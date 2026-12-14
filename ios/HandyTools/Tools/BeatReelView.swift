@@ -63,6 +63,7 @@ struct BeatReelView: View {
                     }
                     Button { make() } label: { Label(L("Make my reel"), systemImage: "music.note").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(working || pieces.isEmpty).accessibilityIdentifier("reel-make")
+                    if !working { KeepsGoingNote() }
                     if working {
                         ToolProgressBar(value: progress > 0 ? progress : nil, label: "Cutting to the beat…")
                         Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)

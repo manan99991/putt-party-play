@@ -95,6 +95,7 @@ struct FormatFixView: View {
                 Button { convert() } label: {
                     Text(working ? (progressValue > 0 ? "Converting… \(Int(progressValue * 100))%" : "Converting…") : "Convert \(loaded.count)").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota)
+                if !working { KeepsGoingNote() }
                 if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: progress) }
             }
 

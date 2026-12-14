@@ -86,7 +86,8 @@ struct ShareReadyView: View {
                 if overQuota { LimitReachedBanner(message: "You've prepared today's \(Limits.freeFitPerDay) free batches.") }
                 Button { run() } label: {
                     Text(working ? "Preparing… \(Int(progressValue * 100))%" : "Make share‑ready").frame(maxWidth: .infinity)
-                }.primaryButton().disabled(working || overQuota)
+                }.mainButton(outputs.isEmpty).disabled(working || overQuota)
+                if !working && outputs.isEmpty { KeepsGoingNote() }
                 if working {
                     ToolProgressBar(value: progressValue, label: progress)
                 }

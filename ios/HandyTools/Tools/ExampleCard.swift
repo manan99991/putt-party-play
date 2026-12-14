@@ -128,3 +128,14 @@ struct NextRunLine: View {
         return today > now ? today : (cal.date(byAdding: .day, value: 1, to: today) ?? today)
     }
 }
+
+/// Kind C (video): under the Make button, the promise every long job keeps — it carries on if you leave the app, and
+/// a notification says when it's done.
+struct KeepsGoingNote: View {
+    var body: some View {
+        Label(L("Keeps going if you leave — you'll get a note when it's done"), systemImage: "bell.badge")
+            .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity)
+    }
+}

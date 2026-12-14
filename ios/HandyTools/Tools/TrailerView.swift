@@ -48,6 +48,7 @@ struct TrailerView: View {
                     }
                     Button { make() } label: { Label(L("Make my trailer"), systemImage: "film.stack").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(working).accessibilityIdentifier("trailer-make")
+                    if !working { KeepsGoingNote() }
                     if working {
                         ToolProgressBar(value: progress > 0 ? progress : nil, label: "Making your trailer…")
                         // UI tests only: which part is running, so a slow run on the simulator says where it is (9 Dec).
