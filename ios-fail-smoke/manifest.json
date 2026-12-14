@@ -1,3 +1,104 @@
 [
-
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "322D784D-94D3-4DDE-80A0-6D3DE4E7E6BA.ips",
+        "isAssociatedWithFailure" : false,
+        "originalFileName" : "SpringBoard-2026-12-14-065007.ips",
+        "suggestedHumanReadableName" : "Crash Log 2026-12-14 at 06.50.34 AM.ips",
+        "timestamp" : 1797231034.61
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "154D0786-4F12-48FC-92F8-CD37CB1A55FB",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-14 at 06.48.12 AM",
+        "timestamp" : 1797230892.793
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "8A542D40-EB97-4240-A1C9-588DD362A0ED",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-14 at 06.48.13 AM",
+        "timestamp" : 1797230893.39
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "3A1BD86C-BA76-47C5-936F-2D311CDEE627.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-14 at 06.47.23 AM.mp4",
+        "timestamp" : 1797230843.583
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "9E76F22B-3DA5-4555-85B2-75BAAEBDC442.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "ToolSmokeTests/testEveryToolOpensWithoutCrashingPart1()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart1"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "09C048E1-78E2-46FE-B8A5-F91976A6A101",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-14 at 07.14.33 AM",
+        "timestamp" : 1797232473.683
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "3E113B6D-4FC6-4B8D-B820-9E51743BBA39",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-14 at 07.14.34 AM",
+        "timestamp" : 1797232474.129
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "F37B4176-C440-4108-BA64-F15C7FACFA44",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-14 at 07.14.10 AM",
+        "timestamp" : 1797232450.054
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "D1235A61-2BBC-4AAC-A361-25F74346E673",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-14 at 07.14.10 AM",
+        "timestamp" : 1797232450.489
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "560C40DE-5252-4EB5-9C49-0CBF881FC9BA.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-14 at 07.13.54 AM.mp4",
+        "timestamp" : 1797232434.268
+      }
+    ],
+    "testIdentifier" : "ToolSmokeTests/testEveryToolOpensWithoutCrashingPart9()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart9"
+  }
 ]
