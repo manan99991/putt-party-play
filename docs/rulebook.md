@@ -352,3 +352,9 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   CI; `map`/`forEach`/`runCatching` are inline and fine. Use a plain `for` loop when in doubt.
 - **Android: every `Icons.Outlined.X` on a new tile needs its own import line in HomeScreen.kt (12 Dec).** A `sed` with a `$` anchor
   silently matched nothing and CI failed on unresolved icons. Insert imports with an exact-string replace and grep that they landed.
+- **Never run a blocking Vision request (`VNImageRequestHandler.perform`) several at once inside Swift tasks (14 Dec).** On
+  a 3-core CI simulator, four face detections in a task group finished 0 of 4 in 60 s (Vision waits on the same shared
+  worker threads it is blocking), so Cleaner's "No people" scan never answered (CleanerMemoryTests, run 49361480032 proves
+  it: the old way 0/4, PeopleScan with Vision on its own DispatchQueue 30/30 in 15 s). Hop blocking Vision/Core ML work to
+  a DispatchQueue and await it. Two wrong theories came first (synchronous Photos requests; the main actor) — the
+  step-by-step DIAG test found it.

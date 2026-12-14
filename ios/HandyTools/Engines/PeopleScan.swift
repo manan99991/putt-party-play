@@ -43,6 +43,8 @@ actor PeopleScan {
     /// Face detection blocks its thread while Vision works. Four of those at once on Swift's shared worker threads is
     /// the one thing the people scan did that the single calls in CleanerMemoryTests didn't (those ran on plain threads
     /// and took 0.8–3.3 s). So Vision runs here on its own queue, one picture at a time, and the worker thread only waits.
+    /// Proven in CI run 49361480032 (3-core simulator): four detections inside Swift tasks finished 0 of 4 in 60 s; this
+    /// scan answered 30 of 30 in 15 s.
     private static let visionQueue = DispatchQueue(label: "tenzy.peoplescan.vision", qos: .utility)
     nonisolated static func facesOffThePool(_ cg: CGImage) async -> Bool {
         final class Pic: @unchecked Sendable { let cg: CGImage; init(_ cg: CGImage) { self.cg = cg } }
