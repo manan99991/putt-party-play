@@ -1,40 +1,40 @@
-    t =    61.74s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    62.75s     Requesting snapshot of accessibility hierarchy for app with pid 83760
-    t =    62.98s     Requesting snapshot of accessibility hierarchy for app with pid 83760
-    t =    63.02s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    63.03s         Wait for com.tenzy.toolkit to idle
-    t =    63.03s         Find the Target Application 'com.tenzy.toolkit'
-    t =    63.05s         Check for interrupting elements affecting "Tenzy" Application
-    t =    63.09s         Synthesize event
-    t =    63.51s         Wait for com.tenzy.toolkit to idle
-    t =    64.00s     Requesting snapshot of accessibility hierarchy for app with pid 83760
-    t =    64.16s     Requesting snapshot of accessibility hierarchy for app with pid 83760
-    t =    64.20s     Terminate com.tenzy.toolkit:83760
-    t =    65.27s SMOKE menu
-SMOKE| menu opening at 2026-12-14 04:59:52 +0000
-    t =    65.27s     Open com.tenzy.toolkit
-    t =    65.27s         Launch com.tenzy.toolkit
-2026-12-14 04:59:52.985 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 04:59:52.985 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    65.92s             Setting up automation session
-    t =    70.28s             Wait for com.tenzy.toolkit to idle
-    t =    72.92s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    73.93s     Requesting snapshot of accessibility hierarchy for app with pid 84608
-    t =    74.15s     Requesting snapshot of accessibility hierarchy for app with pid 84608
-    t =    74.19s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    74.19s         Wait for com.tenzy.toolkit to idle
-    t =    74.20s         Find the Target Application 'com.tenzy.toolkit'
-    t =    74.22s         Check for interrupting elements affecting "Tenzy" Application
-    t =    74.25s         Synthesize event
-    t =    74.67s         Wait for com.tenzy.toolkit to idle
-    t =    75.17s     Requesting snapshot of accessibility hierarchy for app with pid 84608
-    t =    75.33s     Requesting snapshot of accessibility hierarchy for app with pid 84608
-    t =    75.37s     Terminate com.tenzy.toolkit:84608
-    t =    76.41s SMOKE cards
-SMOKE| cards opening at 2026-12-14 05:00:04 +0000
-    t =    76.41s     Open com.tenzy.toolkit
-    t =    76.41s         Launch com.tenzy.toolkit
-2026-12-14 05:00:04.129 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 05:00:04.130 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    76.65s             Setting up automation session
-    t =    80.95s             Wait for com.tenzy.toolkit to idle
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileCards.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileCards.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileOptions.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileOptions.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileReaderView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileReaderView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FileReaders.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileReaders.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FileTypes.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileTypes.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileViewerView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FileViewerView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FindPhoneView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FindPhoneView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FitItView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FitItView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FixIt.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile FixIt.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling SmartCollage.swift, SmartContacts.swift, SmartInvoices.swift, SmartPapers.swift, SmartPhotoPicker.swift, SmartPosts.swift, SmartReceipts.swift, SmartRuns.swift, SmartRunsLive.swift, SmartRunsView.swift, SmartTidy.swift, SmartVideos.swift, SmartVoice.swift, SmartWeek.swift, SocialPost.swift, SortedEngine.swift, SortedLetters.swift, SortedView.swift, SoundboardView.swift, SpeechStream.swift, StickerMakerView.swift, StickerMotion.swift, StickerStudio.swift, StitchExtras.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
