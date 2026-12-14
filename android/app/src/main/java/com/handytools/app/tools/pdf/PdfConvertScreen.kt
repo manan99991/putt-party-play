@@ -77,6 +77,24 @@ object PdfConvert {
         }
         return out.toString().trim()
     }
+
+    /** The iPhone's "Tables as a spreadsheet": read each chosen page, keep rows with at least two filled cells. */
+    suspend fun tables(src: File, only: List<Int>, onPage: (Int, Int) -> Unit = { _, _ -> }): List<List<String>> {
+        val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        val all = ArrayList<List<String>>()
+        only.forEachIndexed { k, i ->
+            onPage(k + 1, only.size)
+            val b = PdfCore.render(src, i, 1654) ?: return@forEachIndexed
+            val vt = runCatching { rec.process(InputImage.fromBitmap(b, 0)).await() }.getOrNull() ?: return@forEachIndexed
+            all += keepRows(com.handytools.app.tools.scancsv.DataGrab.tableRows(com.handytools.app.tools.scancsv.rowsText(vt)).first)
+        }
+        return all
+    }
+
+    /** Pure: rows with at least two filled cells. */
+    fun keepRows(rows: List<List<String>>) = rows.filter { r -> r.count { it.isNotBlank() } >= 2 }
+
+    fun words(text: String) = text.split(Regex("\\s+")).count { it.isNotBlank() }
 }
 
 @Composable
@@ -93,6 +111,8 @@ fun PdfConvertScreen() {
     var to by remember { mutableStateOf(1) }
     var width by remember { mutableStateOf(1600) }
     var png by remember { mutableStateOf(false) }
+    var tableNote by remember { mutableStateOf<String?>(null) }
+    var tableRows by remember { mutableStateOf<List<List<String>>>(emptyList()) }
 
     PowerToolPage("pdfconvert") {
         val s = src
@@ -112,8 +132,30 @@ fun PdfConvertScreen() {
                     val f = PdfCore.out(ctx, "$name.txt").apply { writeText(text!!) }
                     Share.file(ctx, f, "text/plain")
                 }
+                Text("${PdfConvert.words(text!!)} " + I18n.t("words"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                 Spacer(Modifier.size(8.dp))
-                HSecondaryButton("Start again") { text = null; src = null }
+                HSecondaryButton("Tables as a spreadsheet (Excel)", modifier = Modifier.testTag("convert-tables")) {
+                    tableNote = I18n.t("Reading the tables…")
+                    scope.launch {
+                        val only = PdfConvert.pages(PdfCore.pageCount(s), all, from, to)
+                        val rows = withContext(Dispatchers.IO) { PdfConvert.tables(s, only) { i, n -> tableNote = I18n.t("Reading the tables…") + " $i / $n" } }
+                        tableRows = rows
+                        tableNote = if (rows.size < 2) I18n.t("No table found on these pages.")
+                            else I18n.fmt("%@ rows × %@ columns — numbers kept as numbers.", "${rows.size}", "${rows.maxOf { it.size }}")
+                    }
+                }
+                tableNote?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("convert-table-note")) }
+                if (tableRows.size >= 2) {
+                    Spacer(Modifier.size(8.dp))
+                    HSecondaryButton("Open in Excel or Sheets") {
+                        com.handytools.app.tools.scancsv.DataGrab.workbook(tableRows, "Tables")?.let { bytes ->
+                            val f = PdfCore.out(ctx, "$name.xlsx").apply { writeBytes(bytes) }
+                            Share.file(ctx, f, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                        }
+                    }
+                }
+                Spacer(Modifier.size(8.dp))
+                HSecondaryButton("Start again") { text = null; src = null; tableRows = emptyList(); tableNote = null }
             }
             images.isNotEmpty() -> {
                 ResultCard(images.first(), if (png) "image/png" else "image/jpeg", remember(images) { android.graphics.BitmapFactory.decodeFile(images.first().path) },

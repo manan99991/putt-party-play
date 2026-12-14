@@ -14,3 +14,9 @@ class PdfConvertPagesTest {
     }
     @Test fun sizesAreTheIphones() = assertEquals(listOf(1000, 1600, 2550), PdfConvert.sizes.map { it.second })
 }
+
+class PdfConvertTablesTest {
+    @Test fun keepsRowsWithTwoFilledCells() = assertEquals(listOf(listOf("Apples", "4")),
+        PdfConvert.keepRows(listOf(listOf("Apples", "4"), listOf("Heading", ""), listOf("", " "))))
+    @Test fun countsWords() = assertEquals(4, PdfConvert.words(" one two\nthree  four "))
+}

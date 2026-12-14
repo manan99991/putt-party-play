@@ -50988,5 +50988,75 @@
   "ja": "PNG（劣化なし・大きめ）",
   "pt": "PNG (sem perda, maior)",
   "zh": "PNG（无损，较大）"
+ },
+ "words": {
+  "de": "Wörter",
+  "es": "palabras",
+  "fr": "mots",
+  "hi": "शब्द",
+  "it": "parole",
+  "ja": "語",
+  "pt": "palavras",
+  "zh": "个词"
+ },
+ "Tables as a spreadsheet (Excel)": {
+  "de": "Tabellen als Tabellenblatt (Excel)",
+  "es": "Tablas como hoja de cálculo (Excel)",
+  "fr": "Tableaux en feuille de calcul (Excel)",
+  "hi": "टेबल स्प्रेडशीट के रूप में (Excel)",
+  "it": "Tabelle come foglio di calcolo (Excel)",
+  "ja": "表をスプレッドシートに（Excel）",
+  "pt": "Tabelas como planilha (Excel)",
+  "zh": "表格转为电子表格（Excel）"
+ },
+ "Reading the tables…": {
+  "de": "Tabellen werden gelesen …",
+  "es": "Leyendo las tablas…",
+  "fr": "Lecture des tableaux…",
+  "hi": "टेबल पढ़ी जा रही हैं…",
+  "it": "Lettura delle tabelle…",
+  "ja": "表を読み取り中…",
+  "pt": "Lendo as tabelas…",
+  "zh": "正在读取表格……"
+ },
+ "No table found on these pages.": {
+  "de": "Auf diesen Seiten wurde keine Tabelle gefunden.",
+  "es": "No se encontró ninguna tabla en estas páginas.",
+  "fr": "Aucun tableau trouvé sur ces pages.",
+  "hi": "इन पेजों पर कोई टेबल नहीं मिली।",
+  "it": "Nessuna tabella trovata in queste pagine.",
+  "ja": "これらのページに表は見つかりませんでした。",
+  "pt": "Nenhuma tabela encontrada nestas páginas.",
+  "zh": "这些页面中没有找到表格。"
+ },
+ "%@ rows × %@ columns — numbers kept as numbers.": {
+  "de": "%@ Zeilen × %@ Spalten — Zahlen bleiben Zahlen.",
+  "es": "%@ filas × %@ columnas — los números siguen siendo números.",
+  "fr": "%@ lignes × %@ colonnes — les nombres restent des nombres.",
+  "hi": "%@ पंक्तियाँ × %@ कॉलम — संख्याएँ संख्या ही रहेंगी।",
+  "it": "%@ righe × %@ colonne — i numeri restano numeri.",
+  "ja": "%@ 行 × %@ 列 — 数値は数値のまま。",
+  "pt": "%@ linhas × %@ colunas — números continuam números.",
+  "zh": "%@ 行 × %@ 列 — 数字保持为数字。"
+ },
+ "Open in Excel or Sheets": {
+  "de": "In Excel oder Sheets öffnen",
+  "es": "Abrir en Excel o Sheets",
+  "fr": "Ouvrir dans Excel ou Sheets",
+  "hi": "Excel या Sheets में खोलें",
+  "it": "Apri in Excel o Fogli",
+  "ja": "Excel または Sheets で開く",
+  "pt": "Abrir no Excel ou Planilhas",
+  "zh": "在 Excel 或表格中打开"
+ },
+ "Tables": {
+  "de": "Tabellen",
+  "es": "Tablas",
+  "fr": "Tableaux",
+  "hi": "तालिकाएँ",
+  "it": "Tabelle",
+  "ja": "表",
+  "pt": "Tabelas",
+  "zh": "表格"
  }
 }

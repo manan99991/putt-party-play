@@ -489,4 +489,26 @@ class PartialsOnDeviceTest {
         android.graphics.BitmapFactory.decodeFile(all[1].path, o)
         assertEquals(2550, o.outWidth); assertEquals("image/jpeg", o.outMimeType)
     }
+
+    @Test fun pdfConvertReadsATableIntoASpreadsheet() {
+        com.handytools.app.tools.pdf.PdfCore.init(ctx)
+        val f = File(ctx.cacheDir, "sample-table.pdf")
+        com.tom_roush.pdfbox.pdmodel.PDDocument().use { d ->
+            val page = com.tom_roush.pdfbox.pdmodel.PDPage(com.tom_roush.pdfbox.pdmodel.common.PDRectangle.LETTER); d.addPage(page)
+            com.tom_roush.pdfbox.pdmodel.PDPageContentStream(d, page).use { cs ->
+                val rows = listOf(listOf("Item", "Qty", "Price"), listOf("Apples", "4", "3.20"), listOf("Bread", "1", "2.50"), listOf("Milk", "2", "1.90"))
+                rows.forEachIndexed { r, row -> row.forEachIndexed { c, cell ->
+                    cs.beginText(); cs.setFont(com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA, 20f)
+                    cs.newLineAtOffset(72f + c * 170f, 680f - r * 40f); cs.showText(cell); cs.endText()
+                } }
+            }
+            d.save(f)
+        }
+        val rows = kotlinx.coroutines.runBlocking { com.handytools.app.tools.pdf.PdfConvert.tables(f, listOf(0)) }
+        Log.i("PartialsOnDevice", "table rows: $rows")
+        assertTrue("rows: $rows", rows.size >= 3)
+        assertTrue("rows: $rows", rows.any { r -> r.any { it.contains("Apples") } && r.any { it.contains("3.20") } })
+        val book = com.handytools.app.tools.scancsv.DataGrab.workbook(rows, "Tables")
+        assertTrue(book != null && book.size > 500)
+    }
 }
