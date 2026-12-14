@@ -306,6 +306,13 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   an ongoing "listening" notification and a Turn off button. **Play Console needs the foreground-service declaration for
   microphone (with a short video) before a release that includes it goes out.** The lock-screen picture uses `SET_WALLPAPER`
   (normal, install-time). Phone Guard stops only through the phone's own screen lock (`createConfirmDeviceCredentialIntent`).
+- Sleep Sounds on Android (14 Dec, parity port): the mix and the night recorder keep going with the screen locked through
+  one foreground service, `RestService`, of type `mediaPlayback|microphone` (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, new, normal and
+  install-time; `FOREGROUND_SERVICE_MICROPHONE` was already declared). Media playback while a sound plays, microphone only while
+  the night recorder listens, both started only from a tap in the app, with an ongoing notification and a Stop button; it ends
+  by itself when neither is on. **Play Console's foreground-service declaration must list media playback (sleep sounds) and
+  name the night recorder under microphone before a release with it goes out.** Clips stay in the app's files (WAV), deletes go
+  to Recently deleted; nothing is uploaded, so Data safety is unchanged. The bedtime nudge is an inexact daily alarm.
 - Swift type-check timeouts (11 Dec, HomeInventory.totals): a one-line `.map { (tuple) }.sorted { a == b ? x : y }`, nested ternaries
   inside string interpolation, or `dict[k, default: (0, 0)].0 += …` can make the compiler give up ("unable to type-check this expression
   in reasonable time"), and the whole check fails with 0 tests run. We can't compile off the Mac, so write these as plain loops,

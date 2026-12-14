@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   # The parity branch checks its own tools side by side with the main run, never cancelling it.
-  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || 'main' }}
+  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || github.ref_name == 'android-parity-partials' && 'partials' || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
           # The private test photos (people), for the backgrounds and funny faces: decrypted here only, pushed to the
           # emulator under plain numbered names, and the decrypted copies removed. Nothing about them is printed but counts.
           # The parity branch's tests use made-up pictures only: no private photos there.
-          if [ -n "$TEST_PHOTOS_KEY" ] && [ "${{ github.ref_name }}" != "android-parity" ]; then
+          if [ -n "$TEST_PHOTOS_KEY" ] && [ "${{ github.ref_name }}" != "android-parity" ] && [ "${{ github.ref_name }}" != "android-parity-partials" ]; then
             mkdir -p "$RUNNER_TEMP/real"
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in ios/RealPhotos/private.zip.enc -out "$RUNNER_TEMP/private.zip" -pass env:TEST_PHOTOS_KEY \
               && unzip -q -o "$RUNNER_TEMP/private.zip" -d "$RUNNER_TEMP/real" && rm -f "$RUNNER_TEMP/private.zip"
@@ -83,6 +83,8 @@ jobs:
           CLASSES=com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
+          # The partial-tools branch runs its own output checks (made-up data only).
+          if [ "${{ github.ref_name }}" = "android-parity-partials" ]; then CLASSES=com.handytools.app.PartialsOnDeviceTest; fi
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
