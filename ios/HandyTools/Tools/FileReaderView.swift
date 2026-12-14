@@ -584,6 +584,9 @@ struct ConvertVideoCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+        // A container: its own name, and the "Plays for" line inside keeps its own (an identifier on a plain stack is
+        // handed down to every element in it and hid "file-converted").
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("file-convert")
         .task(id: source) { await run() }
         .task(id: result) {
