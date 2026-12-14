@@ -96,7 +96,8 @@ fun MileageScreen() {
                 }
                 Text(I18n.f("At the IRS standard rate for %d: %@ a business mile. An estimate, not tax advice — your accountant decides what you can claim.", rateYear, String.format(Locale.US, "$%.3f", rate)),
                     fontSize = 11.sp, color = Handy.palette.textSecondary)
-                if (Mileage.changedMidYear(rateYear)) Text(I18n.t("The rate went up on 1 July; drives before then count at the earlier rate."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                // The mid-year note only matters once there are drives to count (keeps the first view on one screen).
+                if (trips.isNotEmpty() && Mileage.changedMidYear(rateYear)) Text(I18n.t("The rate went up on 1 July; drives before then count at the earlier rate."), fontSize = 11.sp, color = Handy.palette.textSecondary)
             }
         }
         if (exporting) {
