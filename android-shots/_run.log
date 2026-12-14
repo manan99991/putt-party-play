@@ -17,8 +17,8 @@ latest
 ++ tail -1
 ++ ls -d /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
 + SDKM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 + yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 yes: standard output: Broken pipe
 + for try in 1 2 3
 + /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-34;google_apis;x86_64'
@@ -38,15 +38,15 @@ Loading package information...                                                  
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 14 03:18 .
-drwxr-xr-x 3 runner runner 4096 Dec 14 03:18 ..
-drwxr-xr-x 2 runner runner 4096 Dec 14 03:18 shot.avd
--rw-r--r-- 1 runner runner   81 Dec 14 03:18 shot.ini
+drwxr-xr-x 3 runner runner 4096 Dec 14 03:55 .
+drwxr-xr-x 3 runner runner 4096 Dec 14 03:55 ..
+drwxr-xr-x 2 runner runner 4096 Dec 14 03:55 shot.avd
+-rw-r--r-- 1 runner runner   81 Dec 14 03:55 shot.ini
 + /usr/local/lib/android/sdk/emulator/emulator -list-avds
 shot
 + export PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ EMU=3339
++ EMU=2933
 + nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
 ++ seq 1 90
 + for i in $(seq 1 90)
@@ -54,7 +54,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 3339
++ kill -0 2933
 + '[' 1 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -62,7 +62,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 3339
++ kill -0 2933
 + '[' 2 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -70,15 +70,15 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 3339
++ kill -0 2933
 + '[' 3 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
 + b=
 + '[' '' = 1 ']'
-+ kill -0 3339
++ kill -0 2933
 + '[' 4 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -102,23 +102,23 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7b5bc6c01000 as it is in the protected range from 0x7b5b26c00000 to 0x7b5bc6e00000
+WARNING: cannnot unmap ptr 0x73945a201000 as it is in the protected range from 0x7393ba200000 to 0x73945a400000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3339/jwks/a64af1a1-e3be-4168-a698-5bcb5ba85a16/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3339/jwks/a64af1a1-e3be-4168-a698-5bcb5ba85a16 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2933/jwks/54f8f98c-b165-4a71-8b73-1a221109f326/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2933/jwks/54f8f98c-b165-4a71-8b73-1a221109f326 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3339.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2933.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38372 ms
+INFO         | Boot completed in 37201 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 + adb shell settings put global hide_error_dialogs 1
 + adb shell settings put global window_animation_scale 0
@@ -144,8 +144,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 6156
-WaitTime: 6193
+TotalTime: 6575
+WaitTime: 6651
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -156,8 +156,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 4609
-WaitTime: 4624
+TotalTime: 3308
+WaitTime: 3358
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -168,8 +168,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 4677
-WaitTime: 4750
+TotalTime: 4421
+WaitTime: 4425
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -180,8 +180,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3162
-WaitTime: 3168
+TotalTime: 3529
+WaitTime: 3532
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -192,8 +192,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 4907
-WaitTime: 5051
+TotalTime: 3331
+WaitTime: 3383
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -204,8 +204,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3728
-WaitTime: 3742
+TotalTime: 3702
+WaitTime: 3720
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -216,8 +216,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3465
-WaitTime: 3493
+TotalTime: 3634
+WaitTime: 3704
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -228,8 +228,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3571
-WaitTime: 3574
+TotalTime: 2814
+WaitTime: 2818
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -240,8 +240,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3452
-WaitTime: 3501
+TotalTime: 2983
+WaitTime: 3024
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -252,8 +252,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3315
-WaitTime: 3317
+TotalTime: 2808
+WaitTime: 2839
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -264,8 +264,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3259
-WaitTime: 3267
+TotalTime: 3532
+WaitTime: 3536
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -276,8 +276,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3247
-WaitTime: 3283
+TotalTime: 2970
+WaitTime: 2996
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -288,8 +288,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3260
-WaitTime: 3326
+TotalTime: 2512
+WaitTime: 2515
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -300,8 +300,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3027
-WaitTime: 3078
+TotalTime: 2730
+WaitTime: 2734
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -312,8 +312,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3339
-WaitTime: 3358
+TotalTime: 2774
+WaitTime: 2810
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -324,8 +324,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2699
-WaitTime: 2714
+TotalTime: 2958
+WaitTime: 3046
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -336,8 +336,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3301
-WaitTime: 3532
+TotalTime: 2548
+WaitTime: 2551
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -348,8 +348,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3462
-WaitTime: 3470
+TotalTime: 3012
+WaitTime: 3015
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -360,8 +360,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3001
-WaitTime: 3026
+TotalTime: 2446
+WaitTime: 2449
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -372,8 +372,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3097
-WaitTime: 3103
+TotalTime: 2533
+WaitTime: 2537
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -384,8 +384,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2689
-WaitTime: 2732
+TotalTime: 2767
+WaitTime: 2771
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -396,8 +396,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3073
-WaitTime: 3077
+TotalTime: 2684
+WaitTime: 2746
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -408,8 +408,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2699
-WaitTime: 2704
+TotalTime: 2759
+WaitTime: 2766
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -420,8 +420,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2645
-WaitTime: 2649
+TotalTime: 2414
+WaitTime: 2418
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -432,8 +432,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3222
-WaitTime: 3226
+TotalTime: 2875
+WaitTime: 2878
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -444,8 +444,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3216
-WaitTime: 3278
+TotalTime: 2713
+WaitTime: 2717
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -456,8 +456,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2959
-WaitTime: 2995
+TotalTime: 2561
+WaitTime: 2565
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -468,8 +468,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2572
-WaitTime: 2576
+TotalTime: 2536
+WaitTime: 2540
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -480,8 +480,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2679
-WaitTime: 2683
+TotalTime: 2504
+WaitTime: 2511
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -492,8 +492,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2650
-WaitTime: 2652
+TotalTime: 2502
+WaitTime: 2529
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -504,8 +504,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2875
-WaitTime: 2880
+TotalTime: 2462
+WaitTime: 2466
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -516,8 +516,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3068
-WaitTime: 3077
+TotalTime: 2841
+WaitTime: 2843
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -528,8 +528,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3332
-WaitTime: 3352
+TotalTime: 2906
+WaitTime: 2917
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -540,8 +540,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3183
-WaitTime: 3206
+TotalTime: 3497
+WaitTime: 3615
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -557,8 +557,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3310
-WaitTime: 3315
+TotalTime: 3155
+WaitTime: 3158
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -569,8 +569,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2850
-WaitTime: 2877
+TotalTime: 2626
+WaitTime: 2636
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -581,8 +581,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2639
-WaitTime: 2642
+TotalTime: 2420
+WaitTime: 2424
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -593,8 +593,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2473
-WaitTime: 2488
+TotalTime: 2496
+WaitTime: 2510
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -605,8 +605,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3361
-WaitTime: 3365
+TotalTime: 3109
+WaitTime: 3154
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -617,8 +617,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3248
-WaitTime: 3270
+TotalTime: 2793
+WaitTime: 2797
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -629,8 +629,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2787
-WaitTime: 2791
+TotalTime: 2619
+WaitTime: 2651
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -641,8 +641,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3399
-WaitTime: 3404
+TotalTime: 2838
+WaitTime: 2841
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -653,8 +653,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3293
-WaitTime: 3355
+TotalTime: 2492
+WaitTime: 2496
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -665,7 +665,7 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2812
+TotalTime: 2791
 WaitTime: 2817
 Complete
 + sleep 6
@@ -677,8 +677,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2975
-WaitTime: 2987
+TotalTime: 2592
+WaitTime: 2597
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -689,8 +689,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2820
-WaitTime: 2825
+TotalTime: 2692
+WaitTime: 2695
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -701,8 +701,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2793
-WaitTime: 2799
+TotalTime: 2878
+WaitTime: 2895
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -713,8 +713,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2817
-WaitTime: 2821
+TotalTime: 2487
+WaitTime: 2492
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -725,8 +725,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2727
-WaitTime: 2732
+TotalTime: 2821
+WaitTime: 2835
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -737,8 +737,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2764
-WaitTime: 2768
+TotalTime: 2757
+WaitTime: 2783
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -749,8 +749,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3106
-WaitTime: 3136
+TotalTime: 2780
+WaitTime: 2787
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -761,8 +761,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3254
-WaitTime: 3283
+TotalTime: 3014
+WaitTime: 3041
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -773,8 +773,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2770
-WaitTime: 2775
+TotalTime: 2417
+WaitTime: 2421
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -785,8 +785,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3321
-WaitTime: 3323
+TotalTime: 2548
+WaitTime: 2551
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -797,8 +797,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3068
-WaitTime: 3164
+TotalTime: 2832
+WaitTime: 2901
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -809,8 +809,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2837
-WaitTime: 2841
+TotalTime: 2628
+WaitTime: 2663
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -821,8 +821,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2867
-WaitTime: 2884
+TotalTime: 2673
+WaitTime: 2743
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -833,8 +833,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3171
-WaitTime: 3176
+TotalTime: 2773
+WaitTime: 2836
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -845,8 +845,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2686
-WaitTime: 2691
+TotalTime: 2881
+WaitTime: 2910
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -857,8 +857,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2758
-WaitTime: 2832
+TotalTime: 2584
+WaitTime: 2586
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -869,8 +869,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2772
-WaitTime: 2775
+TotalTime: 2878
+WaitTime: 2954
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -881,8 +881,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2695
-WaitTime: 2716
+TotalTime: 2434
+WaitTime: 2444
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -893,8 +893,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2803
-WaitTime: 2808
+TotalTime: 2640
+WaitTime: 2696
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -905,8 +905,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2653
-WaitTime: 2696
+TotalTime: 2826
+WaitTime: 2831
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -917,8 +917,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3144
-WaitTime: 3165
+TotalTime: 2784
+WaitTime: 2815
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -929,8 +929,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2701
-WaitTime: 2722
+TotalTime: 2473
+WaitTime: 2504
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -941,8 +941,8 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3280
-WaitTime: 3283
+TotalTime: 3052
+WaitTime: 3054
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -953,84 +953,84 @@ Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has ex
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2889
-WaitTime: 2926
+TotalTime: 2561
+WaitTime: 2564
 Complete
 + sleep 6
 + adb exec-out screencap -p
 + ls -la shots
-total 95960
-drwxr-xr-x 2 runner runner    4096 Dec 14 03:31 .
-drwxr-xr-x 6 runner runner    4096 Dec 14 03:19 ..
--rw-r--r-- 1 runner runner   62789 Dec 14 03:31 _run.log
--rw-r--r-- 1 runner runner 1261148 Dec 14 03:27 android-dark-cleanup.png
--rw-r--r-- 1 runner runner 1364705 Dec 14 03:28 android-dark-codes.png
--rw-r--r-- 1 runner runner 1408034 Dec 14 03:27 android-dark-converter.png
--rw-r--r-- 1 runner runner 1376884 Dec 14 03:31 android-dark-daydiary.png
--rw-r--r-- 1 runner runner 1380240 Dec 14 03:26 android-dark-docs.png
--rw-r--r-- 1 runner runner 1396870 Dec 14 03:26 android-dark-fileviewer.png
--rw-r--r-- 1 runner runner 1491324 Dec 14 03:30 android-dark-fitit.png
--rw-r--r-- 1 runner runner 1352088 Dec 14 03:29 android-dark-flashlight.png
--rw-r--r-- 1 runner runner 1638397 Dec 14 03:25 android-dark-home.png
--rw-r--r-- 1 runner runner 1476317 Dec 14 03:27 android-dark-instruments.png
--rw-r--r-- 1 runner runner 1543001 Dec 14 03:26 android-dark-invoice.png
--rw-r--r-- 1 runner runner 1327195 Dec 14 03:27 android-dark-media.png
--rw-r--r-- 1 runner runner 1544390 Dec 14 03:28 android-dark-memory.png
--rw-r--r-- 1 runner runner 1766289 Dec 14 03:31 android-dark-mileage.png
--rw-r--r-- 1 runner runner 1388899 Dec 14 03:28 android-dark-network.png
--rw-r--r-- 1 runner runner  143135 Dec 14 03:26 android-dark-onboarding.png
--rw-r--r-- 1 runner runner 1329723 Dec 14 03:30 android-dark-pdfannotate.png
--rw-r--r-- 1 runner runner 1558802 Dec 14 03:29 android-dark-pdfform.png
--rw-r--r-- 1 runner runner 1325282 Dec 14 03:30 android-dark-pdfredact.png
--rw-r--r-- 1 runner runner 1519641 Dec 14 03:30 android-dark-pdfsearchable.png
--rw-r--r-- 1 runner runner 1373033 Dec 14 03:29 android-dark-pdfsign.png
--rw-r--r-- 1 runner runner 1774487 Dec 14 03:31 android-dark-pricelist.png
--rw-r--r-- 1 runner runner 1540829 Dec 14 03:31 android-dark-pricewatch.png
--rw-r--r-- 1 runner runner 1696701 Dec 14 03:26 android-dark-privacy.png
--rw-r--r-- 1 runner runner 1398741 Dec 14 03:29 android-dark-receipts.png
--rw-r--r-- 1 runner runner 1495866 Dec 14 03:27 android-dark-safety.png
--rw-r--r-- 1 runner runner 1505020 Dec 14 03:30 android-dark-scenes.png
--rw-r--r-- 1 runner runner 1441697 Dec 14 03:28 android-dark-scrubber.png
--rw-r--r-- 1 runner runner 1709834 Dec 14 03:26 android-dark-settings.png
--rw-r--r-- 1 runner runner 1425032 Dec 14 03:27 android-dark-share.png
--rw-r--r-- 1 runner runner 1384769 Dec 14 03:29 android-dark-sorted.png
--rw-r--r-- 1 runner runner 1577381 Dec 14 03:28 android-dark-translate.png
--rw-r--r-- 1 runner runner 1623397 Dec 14 03:30 android-dark-vault.png
--rw-r--r-- 1 runner runner 1516704 Dec 14 03:28 android-dark-voice.png
--rw-r--r-- 1 runner runner 1259191 Dec 14 03:21 android-light-cleanup.png
--rw-r--r-- 1 runner runner 1362561 Dec 14 03:22 android-light-codes.png
--rw-r--r-- 1 runner runner 1405785 Dec 14 03:21 android-light-converter.png
--rw-r--r-- 1 runner runner 1375298 Dec 14 03:25 android-light-daydiary.png
--rw-r--r-- 1 runner runner 1377349 Dec 14 03:21 android-light-docs.png
--rw-r--r-- 1 runner runner 1394060 Dec 14 03:20 android-light-fileviewer.png
--rw-r--r-- 1 runner runner 1490803 Dec 14 03:24 android-light-fitit.png
--rw-r--r-- 1 runner runner 1348932 Dec 14 03:23 android-light-flashlight.png
--rw-r--r-- 1 runner runner 1637643 Dec 14 03:19 android-light-home.png
--rw-r--r-- 1 runner runner 1474466 Dec 14 03:21 android-light-instruments.png
--rw-r--r-- 1 runner runner 1539576 Dec 14 03:20 android-light-invoice.png
--rw-r--r-- 1 runner runner 1325705 Dec 14 03:21 android-light-media.png
--rw-r--r-- 1 runner runner 1541284 Dec 14 03:23 android-light-memory.png
--rw-r--r-- 1 runner runner 1765004 Dec 14 03:25 android-light-mileage.png
--rw-r--r-- 1 runner runner 1385857 Dec 14 03:22 android-light-network.png
--rw-r--r-- 1 runner runner  143305 Dec 14 03:20 android-light-onboarding.png
--rw-r--r-- 1 runner runner 1329236 Dec 14 03:24 android-light-pdfannotate.png
--rw-r--r-- 1 runner runner 1556186 Dec 14 03:23 android-light-pdfform.png
--rw-r--r-- 1 runner runner 1324428 Dec 14 03:24 android-light-pdfredact.png
--rw-r--r-- 1 runner runner 1519124 Dec 14 03:24 android-light-pdfsearchable.png
--rw-r--r-- 1 runner runner 1369410 Dec 14 03:23 android-light-pdfsign.png
--rw-r--r-- 1 runner runner 1772882 Dec 14 03:25 android-light-pricelist.png
--rw-r--r-- 1 runner runner 1539542 Dec 14 03:25 android-light-pricewatch.png
--rw-r--r-- 1 runner runner 1695040 Dec 14 03:20 android-light-privacy.png
--rw-r--r-- 1 runner runner 1395172 Dec 14 03:23 android-light-receipts.png
--rw-r--r-- 1 runner runner 1493556 Dec 14 03:21 android-light-safety.png
--rw-r--r-- 1 runner runner 1504142 Dec 14 03:25 android-light-scenes.png
--rw-r--r-- 1 runner runner 1438034 Dec 14 03:22 android-light-scrubber.png
--rw-r--r-- 1 runner runner 1707949 Dec 14 03:20 android-light-settings.png
--rw-r--r-- 1 runner runner 1423149 Dec 14 03:22 android-light-share.png
--rw-r--r-- 1 runner runner 1381478 Dec 14 03:23 android-light-sorted.png
--rw-r--r-- 1 runner runner 1574418 Dec 14 03:22 android-light-translate.png
--rw-r--r-- 1 runner runner 1622529 Dec 14 03:24 android-light-vault.png
--rw-r--r-- 1 runner runner 1513782 Dec 14 03:22 android-light-voice.png
+total 95964
+drwxr-xr-x 2 runner runner    4096 Dec 14 04:08 .
+drwxr-xr-x 6 runner runner    4096 Dec 14 03:56 ..
+-rw-r--r-- 1 runner runner   62789 Dec 14 04:08 _run.log
+-rw-r--r-- 1 runner runner 1261307 Dec 14 04:04 android-dark-cleanup.png
+-rw-r--r-- 1 runner runner 1364716 Dec 14 04:05 android-dark-codes.png
+-rw-r--r-- 1 runner runner 1408034 Dec 14 04:04 android-dark-converter.png
+-rw-r--r-- 1 runner runner 1377851 Dec 14 04:07 android-dark-daydiary.png
+-rw-r--r-- 1 runner runner 1379882 Dec 14 04:03 android-dark-docs.png
+-rw-r--r-- 1 runner runner 1396399 Dec 14 04:03 android-dark-fileviewer.png
+-rw-r--r-- 1 runner runner 1492540 Dec 14 04:07 android-dark-fitit.png
+-rw-r--r-- 1 runner runner 1352908 Dec 14 04:06 android-dark-flashlight.png
+-rw-r--r-- 1 runner runner 1638632 Dec 14 04:02 android-dark-home.png
+-rw-r--r-- 1 runner runner 1476174 Dec 14 04:04 android-dark-instruments.png
+-rw-r--r-- 1 runner runner 1542242 Dec 14 04:03 android-dark-invoice.png
+-rw-r--r-- 1 runner runner 1327282 Dec 14 04:03 android-dark-media.png
+-rw-r--r-- 1 runner runner 1544356 Dec 14 04:05 android-dark-memory.png
+-rw-r--r-- 1 runner runner 1767778 Dec 14 04:08 android-dark-mileage.png
+-rw-r--r-- 1 runner runner 1388134 Dec 14 04:04 android-dark-network.png
+-rw-r--r-- 1 runner runner  142835 Dec 14 04:03 android-dark-onboarding.png
+-rw-r--r-- 1 runner runner 1331660 Dec 14 04:06 android-dark-pdfannotate.png
+-rw-r--r-- 1 runner runner 1559099 Dec 14 04:06 android-dark-pdfform.png
+-rw-r--r-- 1 runner runner 1327750 Dec 14 04:06 android-dark-pdfredact.png
+-rw-r--r-- 1 runner runner 1520727 Dec 14 04:07 android-dark-pdfsearchable.png
+-rw-r--r-- 1 runner runner 1373407 Dec 14 04:06 android-dark-pdfsign.png
+-rw-r--r-- 1 runner runner 1776755 Dec 14 04:08 android-dark-pricelist.png
+-rw-r--r-- 1 runner runner 1541624 Dec 14 04:07 android-dark-pricewatch.png
+-rw-r--r-- 1 runner runner 1696442 Dec 14 04:03 android-dark-privacy.png
+-rw-r--r-- 1 runner runner 1399727 Dec 14 04:06 android-dark-receipts.png
+-rw-r--r-- 1 runner runner 1495832 Dec 14 04:04 android-dark-safety.png
+-rw-r--r-- 1 runner runner 1506023 Dec 14 04:07 android-dark-scenes.png
+-rw-r--r-- 1 runner runner 1441690 Dec 14 04:05 android-dark-scrubber.png
+-rw-r--r-- 1 runner runner 1709531 Dec 14 04:02 android-dark-settings.png
+-rw-r--r-- 1 runner runner 1425020 Dec 14 04:04 android-dark-share.png
+-rw-r--r-- 1 runner runner 1385040 Dec 14 04:05 android-dark-sorted.png
+-rw-r--r-- 1 runner runner 1577111 Dec 14 04:05 android-dark-translate.png
+-rw-r--r-- 1 runner runner 1624262 Dec 14 04:07 android-dark-vault.png
+-rw-r--r-- 1 runner runner 1516548 Dec 14 04:05 android-dark-voice.png
+-rw-r--r-- 1 runner runner 1259026 Dec 14 03:58 android-light-cleanup.png
+-rw-r--r-- 1 runner runner 1362765 Dec 14 03:59 android-light-codes.png
+-rw-r--r-- 1 runner runner 1405605 Dec 14 03:58 android-light-converter.png
+-rw-r--r-- 1 runner runner 1375412 Dec 14 04:02 android-light-daydiary.png
+-rw-r--r-- 1 runner runner 1377412 Dec 14 03:58 android-light-docs.png
+-rw-r--r-- 1 runner runner 1394067 Dec 14 03:57 android-light-fileviewer.png
+-rw-r--r-- 1 runner runner 1490583 Dec 14 04:01 android-light-fitit.png
+-rw-r--r-- 1 runner runner 1349374 Dec 14 04:00 android-light-flashlight.png
+-rw-r--r-- 1 runner runner 1637851 Dec 14 03:56 android-light-home.png
+-rw-r--r-- 1 runner runner 1474318 Dec 14 03:58 android-light-instruments.png
+-rw-r--r-- 1 runner runner 1539546 Dec 14 03:57 android-light-invoice.png
+-rw-r--r-- 1 runner runner 1325535 Dec 14 03:58 android-light-media.png
+-rw-r--r-- 1 runner runner 1541749 Dec 14 04:00 android-light-memory.png
+-rw-r--r-- 1 runner runner 1764914 Dec 14 04:02 android-light-mileage.png
+-rw-r--r-- 1 runner runner 1386293 Dec 14 03:59 android-light-network.png
+-rw-r--r-- 1 runner runner  143169 Dec 14 03:57 android-light-onboarding.png
+-rw-r--r-- 1 runner runner 1328779 Dec 14 04:01 android-light-pdfannotate.png
+-rw-r--r-- 1 runner runner 1556462 Dec 14 04:00 android-light-pdfform.png
+-rw-r--r-- 1 runner runner 1324283 Dec 14 04:01 android-light-pdfredact.png
+-rw-r--r-- 1 runner runner 1518858 Dec 14 04:01 android-light-pdfsearchable.png
+-rw-r--r-- 1 runner runner 1369771 Dec 14 04:00 android-light-pdfsign.png
+-rw-r--r-- 1 runner runner 1772733 Dec 14 04:02 android-light-pricelist.png
+-rw-r--r-- 1 runner runner 1539546 Dec 14 04:02 android-light-pricewatch.png
+-rw-r--r-- 1 runner runner 1694954 Dec 14 03:57 android-light-privacy.png
+-rw-r--r-- 1 runner runner 1395623 Dec 14 04:00 android-light-receipts.png
+-rw-r--r-- 1 runner runner 1493456 Dec 14 03:59 android-light-safety.png
+-rw-r--r-- 1 runner runner 1504178 Dec 14 04:01 android-light-scenes.png
+-rw-r--r-- 1 runner runner 1439280 Dec 14 03:59 android-light-scrubber.png
+-rw-r--r-- 1 runner runner 1707762 Dec 14 03:57 android-light-settings.png
+-rw-r--r-- 1 runner runner 1423254 Dec 14 03:59 android-light-share.png
+-rw-r--r-- 1 runner runner 1381958 Dec 14 04:00 android-light-sorted.png
+-rw-r--r-- 1 runner runner 1575019 Dec 14 03:59 android-light-translate.png
+-rw-r--r-- 1 runner runner 1622506 Dec 14 04:01 android-light-vault.png
+-rw-r--r-- 1 runner runner 1514411 Dec 14 03:59 android-light-voice.png
 + adb logcat -d -s AndroidRuntime:E
 + adb logcat -d
 + grep -iE handytools
@@ -1038,21 +1038,21 @@ drwxr-xr-x 6 runner runner    4096 Dec 14 03:19 ..
 + tail -20 emulator.log
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7b5bc6c01000 as it is in the protected range from 0x7b5b26c00000 to 0x7b5bc6e00000
+WARNING: cannnot unmap ptr 0x73945a201000 as it is in the protected range from 0x7393ba200000 to 0x73945a400000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3339/jwks/a64af1a1-e3be-4168-a698-5bcb5ba85a16/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3339/jwks/a64af1a1-e3be-4168-a698-5bcb5ba85a16 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2933/jwks/54f8f98c-b165-4a71-8b73-1a221109f326/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2933/jwks/54f8f98c-b165-4a71-8b73-1a221109f326 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3339.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2933.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 38372 ms
+INFO         | Boot completed in 37201 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
