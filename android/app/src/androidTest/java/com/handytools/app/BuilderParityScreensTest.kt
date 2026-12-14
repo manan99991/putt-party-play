@@ -13,6 +13,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -184,7 +186,9 @@ class BuilderParityScreensTest {
         // Plan a call with Ben: the alert is booked for the time shown, and a Test run sends it now.
         rule.onNodeWithTag("contacts-search").performTextInput("Ben $tag")
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Ben $tag", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodesWithText("Ben $tag", substring = true)[0].performClick()
+        // Ben's row (not the search box, which holds the same words).
+        rule.onAllNodes(hasText("Ben $tag", substring = true) and hasClickAction() and !hasSetTextAction())[0].performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("plan-contact").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("plan-contact").performClick()
         rule.onNodeWithTag("plan-calendar").performClick()      // no calendar screen in a test
         rule.onNodeWithTag("plan-setup").performScrollTo().performClick()
