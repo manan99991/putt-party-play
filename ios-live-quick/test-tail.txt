@@ -1,40 +1,40 @@
-2026-12-14 00:24:19.434018+0000 HandyTools[3883:211732] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.230 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.284 seconds).
-Test Suite 'VoiceFXTests' passed at 2026-12-14 00:24:23.668.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 5.217 (5.221) seconds
-Test Suite 'VorbisAudioTests' started at 2026-12-14 00:24:23.669.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-2026-12-14 00:24:23.729242+0000 HandyTools[3883:17982] Does not look like an opus file.
-2026-12-14 00:24:23.747179+0000 HandyTools[3883:17982] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.088 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-14 00:24:23.758.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.088 (0.089) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-14 00:24:23.758.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.003 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-14 00:24:23.762.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
-Test Suite 'WifiTests' started at 2026-12-14 00:24:23.762.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.101 seconds).
-Test Suite 'WifiTests' passed at 2026-12-14 00:24:23.873.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.107 (0.111) seconds
-Test Suite 'WorkClockTests' started at 2026-12-14 00:24:23.873.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.006 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-14 00:24:23.911.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.033 (0.037) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-14 00:24:23.912.
-	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2203.112 (2207.427) seconds
-Test Suite 'All tests' passed at 2026-12-14 00:24:23.932.
-	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2203.112 (2207.451) seconds
-2026-12-14 00:24:24.464191+0000 HandyTools[3883:211733] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 00:24:24.578553+0000 HandyTools[3883:211732] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+RENDER|crossfade|10.1 s of video in 18.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (31.426 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 00:53:30.572511+0000 HandyTools[3410:18713] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:53:30.576208+0000 HandyTools[3410:18713] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 37.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (42.897 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 00:54:10.496417+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:54:10.505556+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 16.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.314 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 00:54:31.638969+0000 HandyTools[3410:25218] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:54:31.643922+0000 HandyTools[3410:25218] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 64.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (69.263 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-14 00:55:39.645903+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:55:39.651425+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 49.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (53.254 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-14 00:56:38.914134+0000 HandyTools[3410:18740] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:56:38.916471+0000 HandyTools[3410:18740] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 21.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (31.400 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-14 00:57:17.201810+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:57:17.206202+0000 HandyTools[3410:26975] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 36.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.894 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 00:57:58.942578+0000 HandyTools[3410:25218] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:57:58.947774+0000 HandyTools[3410:25218] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 18.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (24.113 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-14 00:58:21.633597+0000 HandyTools[3410:18740] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:58:21.636868+0000 HandyTools[3410:18740] [] (Fig) signalled err=-12900 at <>:2705
