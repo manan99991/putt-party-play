@@ -1,40 +1,40 @@
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MemoryEngine.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MemoryView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MemoryView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MenuAI.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MenuAI.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MenuReader.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MenuReader.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MenuView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MenuView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MicCheck.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MicCheck.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MileageView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MileageView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MobiHuff.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MobiHuff.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Motion.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile Motion.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MusicPicker.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MusicPicker.swift
-
-SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
+2026-12-14 00:51:52.080747+0000 HandyTools[37150:102920] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:51:52.084340+0000 HandyTools[37150:102920] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 26.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (36.668 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 00:52:27.027771+0000 HandyTools[37150:102920] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:52:27.052927+0000 HandyTools[37150:102920] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 27.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (35.279 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 00:52:57.810019+0000 HandyTools[37150:102345] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:52:57.814354+0000 HandyTools[37150:102345] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 22.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (26.745 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 00:53:24.277216+0000 HandyTools[37150:109641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:53:24.281142+0000 HandyTools[37150:109641] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 18.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (22.750 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-14 00:53:46.601290+0000 HandyTools[37150:102918] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:53:46.611531+0000 HandyTools[37150:102918] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 16.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (20.297 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-14 00:54:12.174930+0000 HandyTools[37150:102345] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:54:12.178239+0000 HandyTools[37150:102345] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 19.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (28.639 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-14 00:54:46.153559+0000 HandyTools[37150:102333] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:54:46.166016+0000 HandyTools[37150:102333] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 21.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (35.747 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 00:55:11.369470+0000 HandyTools[37150:119667] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:55:11.371711+0000 HandyTools[37150:119667] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 18.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (22.397 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
