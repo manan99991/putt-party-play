@@ -483,9 +483,11 @@ class BuilderLogicTest {
         // An older phone, or one with no speech recogniser, can't write out a recording; a newer one can.
         assertNotNull(TextTidy.unavailable(Block.SPEECH_TEXT, 30, true)); assertNotNull(TextTidy.unavailable(Block.SPEECH_TEXT, 34, false))
         assertNull(TextTidy.unavailable(Block.SPEECH_TEXT, 33, true))
-        assertNotNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 35, true)); assertNotNull(TextTidy.unavailable(Block.REWRITE, 35, true))
+        assertNotNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 35, true))
+        // Rewrite works on every phone: the phone's AI where it has one, Tenzy's rules everywhere else.
+        assertNull(TextTidy.unavailable(Block.REWRITE, 26, false))
         // Everything else is always there, whatever the phone.
-        val gated = setOf(Block.SPEECH_TEXT, Block.VIDEO_CAPTIONS, Block.REWRITE)
+        val gated = setOf(Block.SPEECH_TEXT, Block.VIDEO_CAPTIONS)
         for (b in Block.values()) if (b !in gated) assertNull(b.id, TextTidy.unavailable(b, 26, false))
     }
     @Test fun newStartersAreSetUpAsDescribed() {

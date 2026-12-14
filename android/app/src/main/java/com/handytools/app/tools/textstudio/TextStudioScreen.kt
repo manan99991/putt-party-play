@@ -121,7 +121,12 @@ fun TextStudioScreen() {
                 note = t("Kept the most informative sentences.") }
             Action.BULLETS -> output = TextWork.bullets(input)
             Action.SUMMARIZE -> { output = TextWork.summarize(input, 3).joinToString("\n") { "• $it" }; note = t("Key sentences, picked by what the text talks about most.") }
-            else -> error = t(a.title) + ": " + t("needs the phone's own AI, which this phone doesn't have.")
+            // No on-device AI: the same jobs done by rules, so the button never dead-ends.
+            Action.REWRITE -> { output = TextRules.rewrite(input, tone); note = t("Rewritten by Tenzy's built-in rules (this phone has no on-device AI).") }
+            Action.EXPAND -> { output = TextRules.expand(input); note = t("Short forms spelt out and full sentences made, with nothing added.") }
+            Action.REPLY -> { output = TextRules.reply(input, tone, answer); note = t("A reply from your answer and their question. Check it before you send it.") }
+            Action.SUBJECT -> { output = TextRules.subjects(input).joinToString("\n"); note = t("Made from what the email talks about most.") }
+            Action.FIX -> {}
         }
     }
 
@@ -176,15 +181,15 @@ fun TextStudioScreen() {
                     TextWork.tones.forEach { tn -> HChip(tn, tone == tn) { tone = tn } }
                 }
             }
-            if (action.needsAI && !ai) {
-                LimitNote(t(action.title) + " " + t("needs the phone's own AI (Gemini Nano, on recent Pixel and Galaxy phones). Fix, Shorten, Bullets and Summarize work on every phone."))
-            } else if (working) WorkProgress("Working on your text…")
+            if (action.needsAI && !ai) Text(t("This phone has no on-device AI, so Tenzy does this with its built-in rules."), fontSize = 12.sp,
+                color = Handy.palette.textSecondary, modifier = Modifier.testTag("textstudio-rules-note"))
+            if (working) WorkProgress("Working on your text…")
             else HPrimaryButton(TextWork.label(action, tone).let { t(it) }, Modifier.fillMaxWidth().testTag("textstudio-run"), enabled = text.isNotBlank()) { run() }
             error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
 
             if (output.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("textstudio-output")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(output, color = MaterialTheme.colorScheme.onSurface)
+                    Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text"))
                     if (note.isNotEmpty()) Text(note, fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }

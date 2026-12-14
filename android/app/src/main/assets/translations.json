@@ -48518,5 +48518,55 @@
   "ja": "このスマホではパラパラ漫画を作れませんでした。写真を減らしてお試しください。",
   "pt": "Não foi possível criar o flipbook neste telemóvel. Experimente com menos fotos.",
   "zh": "这台手机无法制作翻页动画。请减少照片后再试。"
+ },
+ "Rewritten by Tenzy's built-in rules (this phone has no on-device AI).": {
+  "de": "Mit Tenzys eingebauten Regeln umgeschrieben (dieses Telefon hat keine KI auf dem Gerät).",
+  "es": "Reescrito con las reglas integradas de Tenzy (este teléfono no tiene IA en el dispositivo).",
+  "fr": "Réécrit avec les règles intégrées de Tenzy (ce téléphone n'a pas d'IA embarquée).",
+  "hi": "Tenzy के अपने नियमों से दोबारा लिखा गया (इस फ़ोन में ऑन-डिवाइस AI नहीं है)।",
+  "it": "Riscritto con le regole integrate di Tenzy (questo telefono non ha un'IA sul dispositivo).",
+  "ja": "Tenzy の内蔵ルールで書き直しました（このスマホには端末内 AI がありません）。",
+  "pt": "Reescrito com as regras integradas do Tenzy (este telemóvel não tem IA no dispositivo).",
+  "zh": "已用 Tenzy 的内置规则改写（这台手机没有设备端 AI）。"
+ },
+ "Short forms spelt out and full sentences made, with nothing added.": {
+  "de": "Abkürzungen ausgeschrieben und ganze Sätze gemacht, ohne etwas hinzuzufügen.",
+  "es": "Abreviaturas escritas completas y frases completas, sin añadir nada.",
+  "fr": "Abréviations écrites en entier et phrases complètes, sans rien ajouter.",
+  "hi": "संक्षिप्त शब्द पूरे लिखे और पूरे वाक्य बनाए, कुछ जोड़ा नहीं।",
+  "it": "Abbreviazioni scritte per intero e frasi complete, senza aggiungere nulla.",
+  "ja": "略語を書き出し、文を完全な形にしました。何も付け加えていません。",
+  "pt": "Abreviaturas escritas por extenso e frases completas, sem acrescentar nada.",
+  "zh": "已把缩写写全并补成完整句子，没有添加任何内容。"
+ },
+ "A reply from your answer and their question. Check it before you send it.": {
+  "de": "Eine Antwort aus deiner Antwort und ihrer Frage. Prüfe sie vor dem Senden.",
+  "es": "Una respuesta a partir de tu respuesta y su pregunta. Revísala antes de enviarla.",
+  "fr": "Une réponse tirée de votre réponse et de sa question. Relisez-la avant de l'envoyer.",
+  "hi": "आपके जवाब और उनके सवाल से बना उत्तर। भेजने से पहले जाँच लें।",
+  "it": "Una risposta dalla tua risposta e dalla loro domanda. Controllala prima di inviarla.",
+  "ja": "あなたの答えと相手の質問から作った返信です。送る前に確認してください。",
+  "pt": "Uma resposta a partir da sua resposta e da pergunta deles. Verifique antes de enviar.",
+  "zh": "根据你的回答和对方的问题拟的回复。发送前请检查。"
+ },
+ "Made from what the email talks about most.": {
+  "de": "Aus dem gemacht, worum es in der E-Mail am meisten geht.",
+  "es": "Hechas a partir de lo que más trata el correo.",
+  "fr": "Tirées de ce dont l'e-mail parle le plus.",
+  "hi": "ईमेल में जिस बात की सबसे ज़्यादा चर्चा है, उससे बनाया गया।",
+  "it": "Create da ciò di cui l'email parla di più.",
+  "ja": "メールで最も多く触れている内容から作りました。",
+  "pt": "Feitas a partir do que o e-mail mais fala.",
+  "zh": "根据邮件最主要谈到的内容生成。"
+ },
+ "This phone has no on-device AI, so Tenzy does this with its built-in rules.": {
+  "de": "Dieses Telefon hat keine KI auf dem Gerät, daher erledigt Tenzy das mit eingebauten Regeln.",
+  "es": "Este teléfono no tiene IA en el dispositivo, así que Tenzy lo hace con sus reglas integradas.",
+  "fr": "Ce téléphone n'a pas d'IA embarquée, donc Tenzy le fait avec ses règles intégrées.",
+  "hi": "इस फ़ोन में ऑन-डिवाइस AI नहीं है, इसलिए Tenzy यह अपने नियमों से करता है।",
+  "it": "Questo telefono non ha un'IA sul dispositivo, quindi Tenzy lo fa con le sue regole integrate.",
+  "ja": "このスマホには端末内 AI がないため、Tenzy が内蔵ルールで行います。",
+  "pt": "Este telemóvel não tem IA no dispositivo, por isso o Tenzy faz isto com as suas regras integradas.",
+  "zh": "这台手机没有设备端 AI，所以 Tenzy 用内置规则来完成。"
  }
 }

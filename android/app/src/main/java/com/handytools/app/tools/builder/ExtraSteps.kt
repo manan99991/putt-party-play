@@ -108,6 +108,17 @@ object ExtraSteps {
                     }
                 }
 
+                // Rewrite: the phone's own AI where it has one (Gemini Nano); Tenzy's built-in rules everywhere else, never a dead end.
+                b == Block.REWRITE && input is Payload.Words -> {
+                    if (input.text.isBlank()) stop("Rewrite it didn't find anything in that text.") else {
+                        val tone = when (TextTidy.rewriteStyle(step.settings["style"])) { "short" -> "short"; "friendly" -> "Friendlier"; "formal" -> "More formal"; else -> "Clearer" }
+                        val ai = if (dryRun) null else com.handytools.app.tools.ai.OnDeviceAI.ask(
+                            if (tone == "short") com.handytools.app.tools.textstudio.TextWork.instructions(com.handytools.app.tools.textstudio.TextWork.Action.SHORTEN, tone, "")
+                            else com.handytools.app.tools.textstudio.TextWork.instructions(com.handytools.app.tools.textstudio.TextWork.Action.REWRITE, tone, ""), input.text, 30_000)?.trim()
+                        Outcome.Done(Payload.Words(ai?.takeIf { it.isNotEmpty() } ?: com.handytools.app.tools.textstudio.TextRules.rewrite(input.text, tone)))
+                    }
+                }
+
                 b == Block.TEXT_PDF && input is Payload.Words ->
                     if (input.text.isBlank()) stop("Text to PDF didn't find anything in that text.") else Outcome.Done(Payload.Doc(textPdf(input.text.trim()), "pdf"))
 

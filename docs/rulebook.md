@@ -111,8 +111,9 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   and as a `BGProcessingTask` (`com.tenzy.toolkit.photoindex`, `requiresExternalPower = true`) to finish while charging.
   `UIBackgroundModes` includes `processing` for this alone; the reviewer note says so. Nothing is uploaded.
 - Shortcuts action titles, descriptions and phrases must never contain "iPhone", "iPad", "Apple" or "Siri": App Store Connect rejects the upload (ITMS-90626) after the build has already passed. Say "your device".
-- Build your own, steps that can be missing on a phone: `speechText` and `videoCaptions` need on-device speech recognition, `rewrite` needs an
-  on-device writing model (never on Android today), `videoCaptions` is iPhone only. The app greys these out and says why. **Never list one
+- Build your own, steps that can be missing on a phone: `speechText` and `videoCaptions` need on-device speech recognition, `videoCaptions` is
+  iPhone only. (14 Dec: Android's `rewrite` and Text Studio use Gemini Nano where the phone has it and Tenzy's built-in
+  rules everywhere else, so they work on every phone; the rules only reword, never add facts. Don't call the rules "AI".) The app greys these out and says why. **Never list one
   of them in a store's copy or screenshots for a platform where it is unavailable** (section 3). Speech is recognised on the phone only
   (`requiresOnDeviceRecognition` on iOS, the on-device recogniser on Android); do not add a server fallback.
 - Build your own, "Read the page at a link": fetches the one web page the person gave, over https, and keeps its words. Nothing about the

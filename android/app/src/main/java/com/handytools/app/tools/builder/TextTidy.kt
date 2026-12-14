@@ -638,7 +638,6 @@ object TextTidy {
     fun unavailable(block: Block, sdk: Int, speech: Boolean): String? = when (block) {
         Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else "It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it."
         Block.VIDEO_CAPTIONS -> "Burned-in captions are on iPhone for now. On Android, use Keep only the sound and then Write out what is said to get the words."
-        Block.REWRITE -> "Rewriting needs a writing model on the phone, and this one doesn't have one."
         else -> null
     }
 }
