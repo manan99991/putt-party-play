@@ -111,17 +111,26 @@ import UserNotifications
 /// whenever the plan re-times so it never nags about a step that's done or skipped.
 enum UntangleCheckIns {
     static let prefix = "untangle-"
+    /// The page a step's notification opens: Plan My Day itself, where the plan and its Done buttons are (14 Dec: it
+    /// opened "thinking", Think it through, which knows nothing of the plan).
+    static let page = "untangle"
+
+    /// The notification for one step, as it is scheduled: its words, and the page a tap opens.
+    static func content(for s: UntanglePlan.Step) -> UNMutableNotificationContent {
+        let c = UNMutableNotificationContent()
+        c.title = "\(L("Time for")): \(s.title)"
+        c.body = "\(s.totalMinutes) \(L("min")) · \(L("Open Untangle to tick it off or get more time."))"
+        c.sound = .default
+        c.userInfo = ["open": page]
+        return c
+    }
 
     static func schedule(_ plan: UntanglePlan.Plan, now: Date = Date()) {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { reqs in
             center.removePendingNotificationRequests(withIdentifiers: reqs.map(\.identifier).filter { $0.hasPrefix(prefix) })
             for s in plan.steps where s.status == .todo && !s.isRest && s.start > now.addingTimeInterval(30) {
-                let c = UNMutableNotificationContent()
-                c.title = "\(L("Time for")): \(s.title)"
-                c.body = "\(s.totalMinutes) \(L("min")) · \(L("Open Untangle to tick it off or get more time."))"
-                c.sound = .default
-                c.userInfo = ["open": "thinking"]
+                let c = content(for: s)
                 let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: s.start)
                 center.add(UNNotificationRequest(identifier: prefix + s.id.uuidString, content: c,
                                                  trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))

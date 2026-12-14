@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-repro
+  group: ios-repro-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
