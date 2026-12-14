@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' passed (0.006 seconds).
-Test Suite 'DetailsAskTests' passed at 2026-12-14 01:15:18.186.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.063 (1.347) seconds
-Test Suite 'DriveDayTests' started at 2026-12-14 01:15:18.187.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.018 seconds).
-Test Suite 'DriveDayTests' passed at 2026-12-14 01:15:18.468.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.027 (0.281) seconds
-Test Suite 'EmptyCutoutTests' started at 2026-12-14 01:15:18.468.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (3.824 seconds).
-Test Suite 'EmptyCutoutTests' passed at 2026-12-14 01:15:22.316.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 3.844 (3.848) seconds
-Test Suite 'EngineTests' started at 2026-12-14 01:15:22.317.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.815 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
-2026-12-14 01:15:25.016792+0000 HandyTools[3410:74283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' passed (41.116 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateRendersEveryStyleAtTheRealFormat]' started.
-2026-12-14 01:16:06.201297+0000 HandyTools[3410:78890] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:16:06.824268+0000 HandyTools[3410:78890] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:16:06.502471+0000 HandyTools[3410:74283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:16:08.415002+0000 HandyTools[3410:74283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:16:31.505548+0000 HandyTools[3410:78889] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:16:31.530747+0000 HandyTools[3410:78889] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:16:39.758559+0000 HandyTools[3410:81556] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:16:39.763125+0000 HandyTools[3410:81556] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:00.642543+0000 HandyTools[3410:80476] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:17:06.974672+0000 HandyTools[3410:71529] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:06.979645+0000 HandyTools[3410:71529] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:12.371384+0000 HandyTools[3410:81556] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:12.372705+0000 HandyTools[3410:81556] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:16.097509+0000 HandyTools[3410:71529] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 01:17:16.099255+0000 HandyTools[3410:71529] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:46.344194+0000 HandyTools[3410:130439] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 01:26:46.358274+0000 HandyTools[3410:130447] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 01:26:46.358508+0000 HandyTools[3410:130447] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 01:26:46.908086+0000 HandyTools[3410:129631] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:46.909846+0000 HandyTools[3410:129631] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:47.537681+0000 HandyTools[3410:129632] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:47.537991+0000 HandyTools[3410:129632] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:47.538930+0000 HandyTools[3410:129632] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:47.541429+0000 HandyTools[3410:129632] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 01:26:47.541690+0000 HandyTools[3410:129632] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 01:26:47.543161+0000 HandyTools[3410:129632] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 01:26:49.388273+0000 HandyTools[3410:125134] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:49.735869+0000 HandyTools[3410:129632] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:49.823281+0000 HandyTools[3410:120077] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:50.878808+0000 HandyTools[3410:129633] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:51.561167+0000 HandyTools[3410:129631] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:26:51.729568+0000 HandyTools[3410:129631] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:51.731158+0000 HandyTools[3410:129631] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 01:26:52.564718+0000 HandyTools[3410:129633] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-14 01:26:56.647198+0000 HandyTools[3410:129631] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:56.896752+0000 HandyTools[3410:125134] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:57.963530+0000 HandyTools[3410:120077] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:26:58.563180+0000 HandyTools[3410:124197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:03.524495+0000 HandyTools[3410:129631] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:03.743051+0000 HandyTools[3410:129631] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:05.844392+0000 HandyTools[3410:129632] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' passed (61.291 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateIsGracefulOnEmptyInput]' started.
+2026-12-14 01:27:11.953360+0000 HandyTools[3410:129632] [General] Nil tableMap buffer in extractTableBoxes.
+2026-12-14 01:27:12.431094+0000 HandyTools[3410:119589] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:12.601926+0000 HandyTools[3410:129632] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:15.658544+0000 HandyTools[3410:129633] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:27:15.658782+0000 HandyTools[3410:129633] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:27:16.899398+0000 HandyTools[3410:129633] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:27:16.899600+0000 HandyTools[3410:129633] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:27:17.057709+0000 HandyTools[3410:129631] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 01:27:20.358924+0000 HandyTools[3410:124197] [General] Nil tableMap buffer in extractTableBoxes.
+2026-12-14 01:27:20.840585+0000 HandyTools[3410:129633] [Context] [PREFLIGHTING] context 0x122025560: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-14 01:27:25.249204+0000 HandyTools[3410:124197] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 01:27:25.249491+0000 HandyTools[3410:124197] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
