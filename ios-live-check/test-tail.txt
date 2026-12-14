@@ -1,40 +1,40 @@
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FrameCamera.swift:76:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIImage', consider removing it
+ 74 |         if rotation != 0 { ci = ci.oriented(.right) }
+ 75 |         if mirrored { ci = ci.oriented(.upMirrored) }
+ 76 |         nonisolated(unsafe) let frame = ci
+    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIImage', consider removing it
+ 77 |         Task { @MainActor in self.latest = frame }
+ 78 |     }
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TuneGuide.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile TuneGuide.swift
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FunnyMoment.swift:169:35: warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+167 |         let orient = orientation((try? await vTrack.load(.preferredTransform)) ?? .identity)
+168 |         let cache = WordsCache()
+169 |         guard let vc = try? await AVMutableVideoComposition.videoComposition(with: comp, applyingCIFiltersWithHandler: { request in
+    |                                   `- warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+170 |             let render = request.renderSize
+171 |             var src = request.sourceImage
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Understand.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile Understand.swift
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:534:20: warning: 'init(placemark:)' was deprecated in iOS 26.0: Use init(location:address:) [#DeprecatedDeclaration]
+532 | 
+533 |     private func walkBack(_ c: CLLocationCoordinate2D) {
+534 |         let item = MKMapItem(placemark: MKPlacemark(coordinate: c)); item.name = "Your car"
+    |                    `- warning: 'init(placemark:)' was deprecated in iOS 26.0: Use init(location:address:) [#DeprecatedDeclaration]
+535 |         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
+536 |     }
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/UntanglePlan.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile UntanglePlan.swift
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:534:41: warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
+532 | 
+533 |     private func walkBack(_ c: CLLocationCoordinate2D) {
+534 |         let item = MKMapItem(placemark: MKPlacemark(coordinate: c)); item.name = "Your car"
+    |                                         `- warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
+535 |         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
+536 |     }
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntanglePlanCard.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile UntanglePlanCard.swift
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:569:79: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+567 |         }
+568 |         .statusBarHidden()
+569 |         .onAppear { UIApplication.shared.isIdleTimerDisabled = true; UIScreen.main.brightness = 1 }
+    |                                                                               `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+570 |         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+571 |     }
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntangleView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile UntangleView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UnzipView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile UnzipView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UpcomingAlertsView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile UpcomingAlertsView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VaultCrypto.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile VaultCrypto.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VaultExpiry.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile VaultExpiry.swift
-
-SwiftDriverJobDiscovery normal arm64 Compiling ComicStory.swift, ComicStrip.swift, ComicStripView.swift, ComingSoonView.swift, CompareSlider.swift, Completion.swift, ContactBook.swift, ContactDelete.swift, ContactPlans.swift, ContactsBackup.swift, ContactsBin.swift, ContactsBookView.swift, ContactsEngine.swift, ContactsTransfer.swift, ContactsTransferView.swift, ContactsView.swift, CutoutResult.swift, CutoutStudio.swift, DailyBrief.swift, DailyBriefView.swift, DataGrab.swift, DataGrabView.swift, DayDiary.swift, DayDiaryView.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
