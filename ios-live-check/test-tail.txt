@@ -1,40 +1,40 @@
-RENDER|heart|10.6 s of video in 14.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (17.469 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-14 03:03:17.291684+0000 HandyTools[40929:109901] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:03:17.293797+0000 HandyTools[40929:109901] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 20.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (23.682 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-14 03:03:47.286656+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:03:47.289780+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 18.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (27.773 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-14 03:04:17.327572+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:04:17.335069+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 26.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (37.568 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-14 03:04:46.542245+0000 HandyTools[40929:109905] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:04:46.543697+0000 HandyTools[40929:109905] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 15.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (18.401 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-14 03:05:04.684761+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:05:04.687276+0000 HandyTools[40929:121770] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 18.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (21.185 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-14 03:05:25.382248+0000 HandyTools[40929:109901] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:05:25.384063+0000 HandyTools[40929:109901] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 14.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (16.741 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-14 03:05:42.117586+0000 HandyTools[40929:109906] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:05:42.123625+0000 HandyTools[40929:109906] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 13.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (15.750 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-14 03:05:57.779392+0000 HandyTools[40929:126725] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:05:57.780875+0000 HandyTools[40929:126725] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:15:53.159475+0000 HandyTools[21454:149144] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.159925+0000 HandyTools[21454:149144] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.162660+0000 HandyTools[21454:156680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.162935+0000 HandyTools[21454:156680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.173419+0000 HandyTools[21454:154479] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
+2026-12-14 03:15:53.192249+0000 HandyTools[21454:156173] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.192410+0000 HandyTools[21454:156173] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.201800+0000 HandyTools[21454:156173] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-14 03:15:53.202079+0000 HandyTools[21454:156173] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-14 03:15:53.202273+0000 HandyTools[21454:156173] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-14 03:15:53.202342+0000 HandyTools[21454:156173] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-14 03:15:53.203518+0000 HandyTools[21454:156680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.203587+0000 HandyTools[21454:156680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 03:15:53.216756+0000 HandyTools[21454:156771] [] (Fig) signalled err=-12482 at <>:125
+2026-12-14 03:15:53.217038+0000 HandyTools[21454:156771] [] (Fig) signalled err=-12482 at <>:125
+Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (0.148 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.808 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.792 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
+2026-12-14 03:15:55.092705+0000 HandyTools[21454:66336] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.178 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
+2026-12-14 03:16:01.616316+0000 HandyTools[21454:66336] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 03:16:01.621106+0000 HandyTools[21454:66336] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (6.538 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
