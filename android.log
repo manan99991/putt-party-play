@@ -15,10 +15,10 @@ Daemon will be stopped at the end of the build
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -243,6 +243,9 @@ exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
+exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
+exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
 exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
@@ -322,9 +325,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797271952026.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797272360919.json
 
-BUILD SUCCESSFUL in 3m 47s
+BUILD SUCCESSFUL in 4m 37s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -364,21 +367,21 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugNativeLibs
 > Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeProjectDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:mergeProjectDexDebug
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 > Task :app:mergeExtDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797272179648.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797272637644.json
 
-BUILD SUCCESSFUL in 1m 22s
+BUILD SUCCESSFUL in 1m 41s
 38 actionable tasks: 19 executed, 19 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -409,18 +412,18 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseManifest
 > Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
 > Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
-> Task :app:mergeReleaseNativeLibs
 > Task :app:processReleaseResources
+> Task :app:mergeReleaseNativeLibs
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
@@ -649,6 +652,9 @@ exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
+exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
+exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
 exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
@@ -737,8 +743,6 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
-WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
-WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
@@ -749,7 +753,7 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797272263004.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797272739796.json
 
-BUILD SUCCESSFUL in 6m 5s
+BUILD SUCCESSFUL in 7m 30s
 50 actionable tasks: 50 executed
