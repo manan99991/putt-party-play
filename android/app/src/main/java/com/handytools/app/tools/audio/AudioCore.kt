@@ -109,7 +109,7 @@ object AudioCore {
                     if (ix >= 0) {
                         val ib = c.getInputBuffer(ix)!!
                         val n = ex.readSampleData(ib, 0)
-                        if (n < 0 || ex.sampleTime > endUs + 200_000) { c.queueInputBuffer(ix, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inEnd = true }
+                        if (n < 0 || (endUs != Long.MAX_VALUE && ex.sampleTime > endUs + 200_000)) {   // (Long.MAX_VALUE + x wraps negative) c.queueInputBuffer(ix, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inEnd = true }
                         else { c.queueInputBuffer(ix, 0, n, ex.sampleTime, 0); ex.advance() }
                     }
                 }

@@ -153,29 +153,32 @@ fun SoundboardScreen() {
     }
 }
 
-/** All nineteen voices on the page at once, three across — no sideways scrolling. */
+/** Short names for the voice tiles, so every name fits one line four across. */
+private val SHORT = mapOf("walkie" to "Walkie", "cave" to "Cave", "autotune" to "Auto-tune", "announcer" to "Announcer", "radio" to "Radio")
+
+/** All nineteen voices on the page at once, four across — no sideways scrolling, and it fits one screen. */
 @Composable
 private fun VoiceGrid(selected: String?, enabled: Boolean, onPick: (String) -> Unit) {
-    val rows = Voices.all.chunked(3)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val rows = Voices.all.chunked(4)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         rows.forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { v ->
                     val on = v.id == selected
                     val look = VOICE_LOOKS[v.id]
-                    Column(Modifier.weight(1f).height(84.dp)
+                    Column(Modifier.weight(1f).height(70.dp)
                         .background(if (on) HandyColors.Accent.copy(alpha = 0.18f) else if (isAurora()) Look.GlassFill.copy(alpha = 0.6f) else MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
                         .border(if (on) 2.dp else 1.dp, if (on) HandyColors.Accent else Handy.palette.border, RoundedCornerShape(16.dp))
                         .clickable(enabled = enabled) { onPick(v.id) }
                         .semantics { contentDescription = t(v.name) + ". " + t(look?.second ?: "") }
                         .padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                        Text(look?.first ?: "🎙️", fontSize = 26.sp)
-                        Spacer(Modifier.height(4.dp))
-                        Text(t(v.name), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
+                        Text(look?.first ?: "🎙️", fontSize = 22.sp)
+                        Spacer(Modifier.height(2.dp))
+                        Text(t(SHORT[v.id] ?: v.name), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     }
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
         selected?.let { s -> VOICE_LOOKS[s]?.let { Caption(it.first + "  " + t(it.second)) } }

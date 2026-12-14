@@ -35528,5 +35528,55 @@
   "ja": "ボイスメモ",
   "pt": "Nota de voz",
   "zh": "语音备忘录"
+ },
+ "Walkie": {
+  "de": "Funkgerät",
+  "es": "Walkie",
+  "fr": "Talkie",
+  "hi": "वॉकी",
+  "it": "Walkie",
+  "ja": "トランシーバー",
+  "pt": "Walkie",
+  "zh": "对讲机"
+ },
+ "Cave": {
+  "de": "Höhle",
+  "es": "Cueva",
+  "fr": "Grotte",
+  "hi": "गुफा",
+  "it": "Grotta",
+  "ja": "洞窟",
+  "pt": "Gruta",
+  "zh": "山洞"
+ },
+ "Auto-tune": {
+  "de": "Auto-Tune",
+  "es": "Auto-tune",
+  "fr": "Auto-tune",
+  "hi": "ऑटो-ट्यून",
+  "it": "Auto-tune",
+  "ja": "オートチューン",
+  "pt": "Auto-tune",
+  "zh": "自动修音"
+ },
+ "Announcer": {
+  "de": "Sprecher",
+  "es": "Locutor",
+  "fr": "Annonceur",
+  "hi": "उद्घोषक",
+  "it": "Annunciatore",
+  "ja": "アナウンサー",
+  "pt": "Locutor",
+  "zh": "播音员"
+ },
+ "Radio": {
+  "de": "Radio",
+  "es": "Radio",
+  "fr": "Radio",
+  "hi": "रेडियो",
+  "it": "Radio",
+  "ja": "ラジオ",
+  "pt": "Rádio",
+  "zh": "收音机"
  }
 }
