@@ -36,10 +36,10 @@ object HomeShelves {
             listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post")),
         Shelf("pdf", "Documents", "Organize, lock, convert, zip and open files",
             listOf("pdfpages", "pdfconvert", "pdfprotect", "zipmaker", "fileviewer", "converter", "share", "stitch")),
-        Shelf("audio", "Audio", "Record, listen and sleep",
-            listOf("voice", "rest", "hearing")),
+        Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
+            listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing")),
         Shelf("words", "Words", "Translate, read aloud, check and plan",
-            listOf("terms", "translate", "lens", "safety", "texttools", "thinking")),
+            listOf("terms", "translate", "lens", "safety", "texttools", "thinking", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
@@ -58,6 +58,10 @@ object HomeShelves {
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
         "pdfprotect" to "Lock a PDF", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
         "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better",
+        "audioedit" to "Trim a recording", "ringtone" to "Make a ringtone", "audiomix" to "Join or speed up",
+        "audioclean" to "Clean up a recording", "audiocompress" to "Shrink a recording", "audioconvert" to "Change audio format",
+        "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
+        "audiostudio" to "Edit a recording", "speechnotes" to "Notes from speech",
         "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
         "texttools" to "Fix up text", "thinking" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
@@ -68,6 +72,10 @@ object HomeShelves {
     )
 
     fun jobName(route: String): String? = jobNames[route]
+
+    /** Tools that are only a menu of jobs (Audio Editor, Notes from Speech): each job has its own tile, so the menu has
+     *  none (a tile would repeat them). Search still finds the menu. Same as the iPhone's HomeShelves.hubs. */
+    val hubs: Set<String> get() = com.handytools.app.tools.audio.AUDIO_HUBS
     fun shelf(of: String): Shelf? = all.firstOrNull { of in it.tools }
 
     // ---- Business (only for people who say they run one, in Settings or on the welcome screen) ----

@@ -13,7 +13,7 @@ class HomeShelvesTest {
 
     @Test fun everyToolHasATileInATab() {
         val tiled = HomeShelves.all.flatMap { it.tools }.toSet() + HomeShelves.businessTools
-        val missing = SEARCHABLE.map { it.route }.filter { it !in groupTiles && it !in tiled }
+        val missing = SEARCHABLE.map { it.route }.filter { it !in groupTiles && it !in HomeShelves.hubs && it !in tiled }
         assertEquals("No tile on Home: $missing", emptyList<String>(), missing)
     }
 
@@ -32,6 +32,16 @@ class HomeShelvesTest {
         val names = tiled.mapNotNull { HomeShelves.jobName(it) } + HomeShelves.businessJobs.map { it.title }
         assertEquals("Two tiles say the same: ${names.groupBy { it }.filter { it.value.size > 1 }.keys}", names.size, names.toSet().size)
         names.forEach { assertTrue("\"$it\" is too long for a tile", it.length <= 24) }
+    }
+
+    @Test fun hubsHaveNoTileAndEveryJobInThemDoes() {
+        val tiled = HomeShelves.all.flatMap { it.tools }.toSet()
+        HomeShelves.hubs.forEach { h ->
+            assertFalse("$h is a menu of jobs; its jobs have the tiles", h in tiled)
+            val jobs = com.handytools.app.tools.audio.hubJobs(h)
+            assertTrue("$h has no jobs", jobs.isNotEmpty())
+            jobs.forEach { assertTrue("${it.route} in $h has no tile", it.route in tiled) }
+        }
     }
 
     @Test fun businessOnlyWhenOn() {

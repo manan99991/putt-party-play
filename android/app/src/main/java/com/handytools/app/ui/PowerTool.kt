@@ -256,6 +256,8 @@ fun toolTint(route: String): Color = when (route) {
     "gifmaker" -> Color(0xFFA855F7)     // purple
     "animate" -> Color(0xFF6366F1)      // indigo
     "invoice" -> Color(0xFF4338CA)      // indigo
+    "audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "audiostudio" -> Color(0xFF8B5CF6)
+    "meetingnotes", "speechnotes" -> Color(0xFF06B6D4)
     else -> HandyColors.Accent
 }
 
