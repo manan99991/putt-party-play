@@ -1,301 +1,301 @@
 == quick (results)
-2026-12-14 00:50:24.832214+0000 HandyTools[3410:18725] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.069 seconds).
+2026-12-14 02:33:25.041716+0000 HandyTools[4535:23254] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.011 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.679 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.758 (0.870) seconds
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (11.364 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.191 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.042 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 13.597 (13.599) seconds
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (46.213 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (31.426 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (42.897 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.314 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (69.263 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (53.254 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (31.400 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.894 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (24.113 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (50.418 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (28.811 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (18.490 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (26.888 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (18.771 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (22.102 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (43.555 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (30.570 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (21.693 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (33.357 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (33.592 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (26.301 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (33.294 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (32.324 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' passed (20.268 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testWhooshFliesDownATunnel]' passed (15.823 seconds).
-	 Executed 25 tests, with 0 failures (0 unexpected) in 827.030 (827.071) seconds
-Test Case '-[HandyToolsTests.AppBinTests testADeletedVoiceNoteComesBack]' passed (1.527 seconds).
-Test Case '-[HandyToolsTests.AppBinTests testAFileMovesIntoTheBinAndBack]' passed (0.044 seconds).
-Test Case '-[HandyToolsTests.AppBinTests testAfterThirtyDaysItIsRemovedForGood]' passed (0.008 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1.579 (1.594) seconds
-Test Case '-[HandyToolsTests.AudioIntakeTests testAFailedDownloadSavedAsMp3IsCalledWhatItIs]' passed (0.047 seconds).
-Test Case '-[HandyToolsTests.AudioIntakeTests testAVoiceNoteIsSpottedByItsBytesNotItsName]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.AudioIntakeTests testDoubleEncodedNamesAreMadeReadable]' passed (0.006 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.062 (0.064) seconds
-Test Case '-[HandyToolsTests.AudioNamerTests testEveryRecordingGetsASquareCover]' passed (2.240 seconds).
-Test Case '-[HandyToolsTests.AudioNamerTests testFileNameReadsLikeAMusicLibrary]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.AudioNamerTests testMachineMadeNamesAreSpotted]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.AudioNamerTests testOpeningWordsMakeAShortTitle]' passed (0.008 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 2.264 (2.267) seconds
-Test Case '-[HandyToolsTests.AutoParkTests testACatchUpNeverSavesTheSameParkTwice]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.179 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.738 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.933 (0.955) seconds
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (12.582 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (3.140 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.035 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 15.758 (15.761) seconds
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (50.730 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (77.187 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (27.297 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (18.245 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (23.863 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (73.503 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (57.657 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (38.493 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (32.776 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (38.185 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (22.642 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (21.972 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (28.007 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (18.581 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (20.880 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (28.323 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (40.605 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (18.529 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (54.645 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (27.356 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (23.954 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (28.834 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (35.491 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' passed (22.852 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testWhooshFliesDownATunnel]' passed (16.908 seconds).
+	 Executed 25 tests, with 0 failures (0 unexpected) in 847.516 (847.567) seconds
+Test Case '-[HandyToolsTests.AppBinTests testADeletedVoiceNoteComesBack]' passed (3.415 seconds).
+Test Case '-[HandyToolsTests.AppBinTests testAFileMovesIntoTheBinAndBack]' passed (0.042 seconds).
+Test Case '-[HandyToolsTests.AppBinTests testAfterThirtyDaysItIsRemovedForGood]' passed (0.006 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 3.463 (3.476) seconds
+Test Case '-[HandyToolsTests.AudioIntakeTests testAFailedDownloadSavedAsMp3IsCalledWhatItIs]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.AudioIntakeTests testAVoiceNoteIsSpottedByItsBytesNotItsName]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.AudioIntakeTests testDoubleEncodedNamesAreMadeReadable]' passed (0.007 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.028 (0.034) seconds
+Test Case '-[HandyToolsTests.AudioNamerTests testEveryRecordingGetsASquareCover]' passed (1.762 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testFileNameReadsLikeAMusicLibrary]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testMachineMadeNamesAreSpotted]' passed (0.040 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testOpeningWordsMakeAShortTitle]' passed (0.016 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1.822 (1.826) seconds
+Test Case '-[HandyToolsTests.AutoParkTests testACatchUpNeverSavesTheSameParkTwice]' passed (0.008 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testADriveAfterThePinWasSavedMakesItOutOfDate]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testADrivesLengthFollowsItsFixes]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testADriveThatEndsWhereItStartedIsNotLogged]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testARoughFixNeverBeatsAGoodOne]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testAShortShuffleIsNotADrive]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testADrivesLengthFollowsItsFixes]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testADriveThatEndsWhereItStartedIsNotLogged]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testARoughFixNeverBeatsAGoodOne]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testAShortShuffleIsNotADrive]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testAWalkAfterARealDriveIsParking]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testCatchUpFindsTheDriveThatEndedWhileTenzyWasClosed]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testDrivesKeptAndWaiting]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testDrivesKeptAndWaiting]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testFastIsACarWhateverTheChipSays]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix]' passed (0.020 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testInAGarageARoughSpotNearHomeBeatsTheOldPin]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testNoDriveNoParking]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testNothingGoodEnoughMeansKeepListening]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testNothingGoodEnoughMeansKeepListening]' passed (0.102 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' passed (0.003 seconds).
-	 Executed 23 tests, with 0 failures (0 unexpected) in 0.050 (0.068) seconds
-Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' passed (0.002 seconds).
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.181 (0.289) seconds
+Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' passed (0.005 seconds).
 Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' passed (0.001 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.017) seconds
-Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' passed (19.953 seconds).
-Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' passed (0.007 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 19.963 (19.975) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.020 (0.027) seconds
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' passed (30.955 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' passed (0.005 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 30.962 (30.974) seconds
 Test Case '-[HandyToolsTests.BestPartTests testNormalised]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BestPartTests testPicksTheBusyStretch]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.BestPartTests testQuietClipStartsAtTheTop]' passed (0.002 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.016 (0.018) seconds
+Test Case '-[HandyToolsTests.BestPartTests testPicksTheBusyStretch]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.BestPartTests testQuietClipStartsAtTheTop]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
 Test Case '-[HandyToolsTests.BillSplitTests testAnItemNobodyTookIsShared]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.BillSplitTests testNoPeopleNoShares]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' passed (0.005 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.011 (0.015) seconds
-Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' passed (0.011 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
-Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' passed (0.001 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.022 (0.034) seconds
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' passed (0.417 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' passed (0.010 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.014 (0.039) seconds
+Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' passed (0.005 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.017) seconds
+Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' passed (0.009 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' passed (0.394 seconds).
 Test Case '-[HandyToolsTests.BoomerangTests testMotionCenterFindsTheMovement]' passed (0.006 seconds).
 Test Case '-[HandyToolsTests.BoomerangTests testStylesReallyDiffer]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.BoomerangTests testZoomNeverShowsAnEdge]' passed (0.001 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.430 (0.433) seconds
-Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.473 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.499 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.006 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.405 (0.407) seconds
+Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.053 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.229 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.007 seconds).
 Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.005 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.988 (0.991) seconds
-Test Case '-[HandyToolsTests.CHMTests testAlignedAndStoredBlocks]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.CHMTests testDamagedFileIsRefused]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.CHMTests testOpensAsBookInContentsOrder]' passed (0.103 seconds).
-Test Case '-[HandyToolsTests.CHMTests testUnpacksLikeTheReference]' passed (0.042 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.153 (0.154) seconds
-Test Case '-[HandyToolsTests.CallbackScamTests testAIVerdictLineIsRead]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' passed (0.314 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' passed (0.036 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' passed (0.013 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.365 (0.369) seconds
-Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.101 seconds).
-Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.085 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.186 (0.187) seconds
-Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' passed (0.008 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.027 (0.030) seconds
-Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' passed (0.052 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.295 (0.298) seconds
+Test Case '-[HandyToolsTests.CHMTests testAlignedAndStoredBlocks]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.CHMTests testDamagedFileIsRefused]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.CHMTests testOpensAsBookInContentsOrder]' passed (0.116 seconds).
+Test Case '-[HandyToolsTests.CHMTests testUnpacksLikeTheReference]' passed (0.046 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.174 (0.176) seconds
+Test Case '-[HandyToolsTests.CallbackScamTests testAIVerdictLineIsRead]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' passed (0.219 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' passed (0.006 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.239 (0.241) seconds
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.110 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.059 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.170 (0.171) seconds
+Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' passed (0.005 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.030 (0.031) seconds
+Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.ChainFinishTests testLabels]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' passed (0.066 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' passed (0.004 seconds).
 Test Case '-[HandyToolsTests.ChainFinishTests testToolsSavedBeforeFinishExistedStillLoad]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.ChainFinishTests testUnknownFinishKindFromAnotherPhoneFallsBackToShare]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.126 (0.129) seconds
-Test Case '-[HandyToolsTests.ChainPlannerTests testHideThenShrinkRuns]' passed (0.871 seconds).
-Test Case '-[HandyToolsTests.ChainPlannerTests testNonsenseGivesNothing]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.ChainPlannerTests testPhotoFileFeedsImageBlocks]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ChainPlannerTests testReceiptReadsThenPulls]' passed (0.004 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.028 (0.031) seconds
+Test Case '-[HandyToolsTests.ChainPlannerTests testHideThenShrinkRuns]' passed (0.582 seconds).
+Test Case '-[HandyToolsTests.ChainPlannerTests testNonsenseGivesNothing]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.ChainPlannerTests testPhotoFileFeedsImageBlocks]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ChainPlannerTests testReceiptReadsThenPulls]' passed (0.003 seconds).
 Test Case '-[HandyToolsTests.ChainPlannerTests testShrinkAndStrip]' passed (0.006 seconds).
 Test Case '-[HandyToolsTests.ChainPlannerTests testSummarizeText]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.896 (0.901) seconds
-Test Case '-[HandyToolsTests.ChainRowTests testSplitPiecesOnOneRowAreRejoined]' passed (0.021 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.021 (0.021) seconds
-Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (0.162 seconds).
-2026-12-14 01:06:25.178155+0000 HandyTools[3410:70934] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109e27d40> connection from pid 3410 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109e27d40> connection from pid 3410 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (3.528 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.025 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.005 seconds).
-	 Executed 8 tests, with 0 failures (0 unexpected) in 3.769 (3.774) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.601 (0.603) seconds
+Test Case '-[HandyToolsTests.ChainRowTests testSplitPiecesOnOneRowAreRejoined]' passed (0.031 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.031 (0.031) seconds
+Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (0.159 seconds).
+2026-12-14 02:49:12.572302+0000 HandyTools[4535:89039] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109db5ea0> connection from pid 4535 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109db5ea0> connection from pid 4535 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-14 02:49:12.599050+0000 HandyTools[4535:87420] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109e56760> connection from pid 4535 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109e56760> connection from pid 4535 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (3.288 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.007 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 3.540 (3.548) seconds
 Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' passed (0.001 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.015 (0.017) seconds
-Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.040 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.040 (0.042) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.013 (0.029) seconds
+Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.039 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.039 (0.039) seconds
 Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.034 seconds).
 Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.109 seconds).
-2026-12-14 01:13:01.324460+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-1-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.472183+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-3-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.485347+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-5-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.499680+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-7-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.512938+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-9-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.522936+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-11-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.540321+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-13-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.553791+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-15-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.570346+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-17-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.584793+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-19-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.600593+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-21-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.618009+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-23-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.632053+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-25-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.642256+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-27-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.652022+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-29-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.665650+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-31-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.674023+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-33-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.681306+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-35-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.688914+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-37-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.698193+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-39-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.705146+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-41-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.712927+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-43-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.720609+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-45-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.729792+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-47-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.737635+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-49-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.746377+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-51-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.756879+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-53-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.767061+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-55-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.775720+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-57-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.786692+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-59-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.797773+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-61-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.807401+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-63-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.817109+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-65-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.824890+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-67-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.837148+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-69-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.851429+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-71-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.862692+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-73-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.872226+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-75-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.880190+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-77-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.891447+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-79-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.904492+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-81-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.916459+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-83-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.926684+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-85-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.934116+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-87-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.941052+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-89-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.950711+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-91-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.960308+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-93-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.972007+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-95-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.982091+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-97-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.992516+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-99-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:01.998728+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-101-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.009140+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-103-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.020544+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-105-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.029541+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-107-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.037518+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-109-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.047698+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-111-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.056436+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-113-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.063834+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-115-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.071171+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-117-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.080187+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-119-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.089908+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-121-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.097772+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-123-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.103921+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-125-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.111032+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-127-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.121633+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-129-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.127945+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-131-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.137080+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-133-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.144474+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-135-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.151922+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-137-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.163886+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-139-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.170296+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-141-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.180157+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-143-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.187766+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-145-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.195218+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-147-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.203611+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-149-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.212039+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-151-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.219098+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-153-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.225843+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-155-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.235121+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-157-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.242117+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-159-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.249607+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-161-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.257669+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-163-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.266728+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-165-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.275629+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-167-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.283051+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-169-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.291841+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-171-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.301896+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-173-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.308207+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-175-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.314401+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-177-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.326039+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-179-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.335649+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-181-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.345935+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-183-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.354134+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-185-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.361015+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-187-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.368038+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-189-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.378941+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-191-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.387668+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-193-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.396264+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-195-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.403648+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-197-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.413474+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-199-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.420720+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-201-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.427882+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-203-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.435444+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-205-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.442351+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-207-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.449460+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-209-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.457814+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-211-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.466313+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-213-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.475015+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-215-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.482269+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-217-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.491773+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-219-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.499768+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-221-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.507550+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-223-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.513850+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-225-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.528430+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-227-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.535360+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-229-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.544347+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-231-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.552079+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-233-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.559063+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-235-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.568525+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-237-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.599268+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-239-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.608160+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-241-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.622396+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-243-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.634295+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-245-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.734732+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-247-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.744587+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-249-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.754313+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-251-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.763079+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-253-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.816749+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-255-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.828081+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-257-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.841742+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-259-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.852097+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-261-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.899836+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-263-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.908454+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-265-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.916924+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-267-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 01:13:02.923384+0000 HandyTools[3410:25438] [ImageManager] [RM]: 1-269-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.099 seconds).
+2026-12-14 02:49:32.623008+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-1-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.697073+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-3-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.703597+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-5-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.711820+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-7-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.717266+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-9-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.722888+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-11-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.729959+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-13-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.739729+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-15-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.753503+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-17-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.770201+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-19-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.780375+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-21-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.793672+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-23-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.799818+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-25-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.807408+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-27-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.813858+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-29-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.820093+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-31-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.828498+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-33-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.835126+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-35-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.843283+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-37-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.850169+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-39-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.857553+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-41-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.865209+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-43-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.872003+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-45-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.877848+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-47-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.882937+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-49-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.890623+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-51-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.900561+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-53-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.907956+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-55-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.916817+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-57-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.925508+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-59-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.934359+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-61-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.943139+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-63-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.954978+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-65-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.962084+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-67-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.971258+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-69-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.979676+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-71-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.988817+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-73-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:32.994885+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-75-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.003156+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-77-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.010869+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-79-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.016280+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-81-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.026399+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-83-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.037156+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-85-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.048886+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-87-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.056750+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-89-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.066069+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-91-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.074221+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-93-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.083478+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-95-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.090102+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-97-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.101635+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-99-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.118867+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-101-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.134044+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-103-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.166881+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-105-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.181705+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-107-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.196204+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-109-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.209663+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-111-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.223172+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-113-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.234288+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-115-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.241973+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-117-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.251647+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-119-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.259993+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-121-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.266687+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-123-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.273643+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-125-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.279445+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-127-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.285455+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-129-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.292931+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-131-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.299062+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-133-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.305365+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-135-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.315845+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-137-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.324594+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-139-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.332119+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-141-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.343419+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-143-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.350195+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-145-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.357516+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-147-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.363458+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-149-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.369353+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-151-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.381836+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-153-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.393618+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-155-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.404151+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-157-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.415867+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-159-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.431955+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-161-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.451014+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-163-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.474139+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-165-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.491504+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-167-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.509353+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-169-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.525715+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-171-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.541610+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-173-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.556199+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-175-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.566819+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-177-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.579253+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-179-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.591534+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-181-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.601583+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-183-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.610541+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-185-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.618424+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-187-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.625019+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-189-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.631165+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-191-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.642990+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-193-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.653159+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-195-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.659181+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-197-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.665639+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-199-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.676570+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-201-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.685413+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-203-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.693893+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-205-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.702885+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-207-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.712749+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-209-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.724162+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-211-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.735735+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-213-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.746947+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-215-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.756541+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-217-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.769096+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-219-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.779252+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-221-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.788898+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-223-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.803350+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-225-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.815496+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-227-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.826480+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-229-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.834747+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-231-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.844310+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-233-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.849349+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-235-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.862812+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-237-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.871512+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-239-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.878560+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-241-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.887976+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-243-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.895873+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-245-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.903302+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-247-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.912479+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-249-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.921715+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-251-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.927373+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-253-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.934420+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-255-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.943528+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-257-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.956120+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-259-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.964789+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-261-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.970239+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-263-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.977687+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-265-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-14 02:49:33.987103+0000 HandyTools[4535:86286] [ImageManager] [RM]: 1-267-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
