@@ -1,40 +1,40 @@
-    t =   505.44s     Wait for com.tenzy.toolkit to idle
-    t =   507.16s Find the Window (First Match)
-    t =   507.20s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   507.30s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   507.37s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   507.46s Checking existence of `Button (Element at index 0)`
-    t =   507.53s Find the Button (Element at index 0)
-    t =   507.62s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   507.62s     Wait for com.tenzy.toolkit to idle
-    t =   507.62s     Find the Target Application 'com.tenzy.toolkit'
-    t =   507.68s     Check for interrupting elements affecting "Tenzy" Application
-    t =   507.75s     Synthesize event
-    t =   508.20s     Wait for com.tenzy.toolkit to idle
-    t =   509.70s Find the Window (First Match)
-    t =   509.72s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   509.80s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   509.87s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   509.96s Checking existence of `Button (Element at index 0)`
-    t =   510.01s Find the Button (Element at index 0)
-    t =   510.14s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   510.14s     Wait for com.tenzy.toolkit to idle
-    t =   510.14s     Find the Target Application 'com.tenzy.toolkit'
-    t =   510.21s     Check for interrupting elements affecting "Tenzy" Application
-    t =   510.27s     Synthesize event
-    t =   510.72s     Wait for com.tenzy.toolkit to idle
-    t =   512.22s Find the Window (First Match)
-    t =   512.25s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   512.33s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   512.42s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   512.49s Checking existence of `Button (Element at index 0)`
-    t =   512.56s Find the Button (Element at index 0)
-    t =   512.68s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   512.68s     Wait for com.tenzy.toolkit to idle
-    t =   512.68s     Find the Target Application 'com.tenzy.toolkit'
-    t =   512.75s     Check for interrupting elements affecting "Tenzy" Application
-    t =   512.81s     Synthesize event
-    t =   513.25s     Wait for com.tenzy.toolkit to idle
-    t =   514.74s Find the Window (First Match)
-    t =   514.77s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   514.85s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1116.46s     Wait for com.tenzy.toolkit to idle
+    t =  1116.96s Swipe down Target Application 'com.tenzy.toolkit'
+    t =  1116.96s     Wait for com.tenzy.toolkit to idle
+    t =  1116.98s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1117.06s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1117.15s     Synthesize event
+    t =  1117.60s     Wait for com.tenzy.toolkit to idle
+    t =  1118.10s Swipe down Target Application 'com.tenzy.toolkit'
+    t =  1118.10s     Wait for com.tenzy.toolkit to idle
+    t =  1118.11s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1118.21s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1118.29s     Synthesize event
+    t =  1118.74s     Wait for com.tenzy.toolkit to idle
+    t =  1120.23s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
+    t =  1120.30s Checking existence of `"ActivityListView" Other`
+DIAG| memory step 3 start: Share sheet in tree=false
+    t =  1120.40s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1120.40s     Wait for com.tenzy.toolkit to idle
+    t =  1120.48s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1120.52s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1120.58s     Synthesize event
+    t =  1121.03s     Wait for com.tenzy.toolkit to idle
+    t =  1121.50s Checking existence of `"ActivityListView" Other`
+DIAG| memory after swipe 1: Share sheet in tree=false
+    t =  1121.65s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1121.65s     Wait for com.tenzy.toolkit to idle
+    t =  1121.66s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1121.69s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1121.72s     Synthesize event
+    t =  1122.17s     Wait for com.tenzy.toolkit to idle
+    t =  1122.66s Checking existence of `"ActivityListView" Other`
+DIAG| memory after swipe 2: Share sheet in tree=false
+    t =  1122.77s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1122.77s     Wait for com.tenzy.toolkit to idle
+    t =  1122.78s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1122.84s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1122.89s     Synthesize event
+    t =  1123.34s     Wait for com.tenzy.toolkit to idle
+    t =  1123.83s Checking existence of `"ActivityListView" Other`
+DIAG| memory after swipe 3: Share sheet in tree=false
