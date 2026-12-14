@@ -1,40 +1,40 @@
-    t =   543.17s Find the Button (Element at index 0)
-    t =   543.27s Find the Window (First Match)
-    t =   543.28s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   543.35s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   543.40s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   543.46s Checking existence of `Button (Element at index 0)`
-    t =   543.51s Find the Button (Element at index 0)
-    t =   543.58s Find the "page-back" Button
-    t =   543.64s Checking existence of `"ActivityListView" Other`
-    t =   543.72s Checking existence of `"ActivityListView" Other`
-    t =   543.78s Checking existence of `"ActivityListView" Other`
-    t =   543.86s Tap "page-back" Button[0.50, 0.50]
-    t =   543.86s     Wait for com.tenzy.toolkit to idle
-    t =   543.87s     Find the "page-back" Button
-    t =   543.94s     Check for interrupting elements affecting "page-back" Button
-    t =   544.01s     Synthesize event
-    t =   544.02s         Find the "page-back" Button
-    t =   544.08s         Find the "page-back" Button
-    t =   544.14s         Find the "page-back" Button
-    t =   544.49s     Wait for com.tenzy.toolkit to idle
-    t =   545.79s Checking existence of `"Leave" Button`
-    t =   545.87s Checking existence of `"Leave" Button`
-    t =   545.91s Checking existence of `"Discard" Button`
-    t =   545.94s Checking existence of `"Discard" Button`
-    t =   545.98s Checking existence of `"Close" Button`
-    t =   546.01s Checking existence of `"Close" Button`
-    t =   546.06s Checking existence of `"Don't Save" Button`
-    t =   546.10s Checking existence of `"Don't Save" Button`
-    t =   546.15s Waiting 10.0s for "page-back" Button to not exist
-    t =   547.18s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =   547.19s         Checking existence of `"page-back" Button`
-    t =   547.25s Waiting 10.0s for Any (First Match) to exist
-    t =   548.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   548.28s         Checking existence of `Any (First Match)`
-RESULTPAGE identify: ok — 1 share button(s), 84s
-    t =   548.31s Terminate com.tenzy.toolkit:13844
-    t =   549.33s Open com.tenzy.toolkit
-    t =   549.33s     Launch com.tenzy.toolkit
-2026-12-14 12:07:29.721 xcodebuild[2776:14830] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 12:07:29.723 xcodebuild[2776:14830] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   229.93s         Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   229.96s         Checking existence of `Button (Element at index 0)`
+    t =   229.99s         Find the Button (Element at index 0)
+    t =   230.05s         Swipe up Target Application 'com.tenzy.toolkit'
+    t =   230.05s             Wait for com.tenzy.toolkit to idle
+    t =   230.05s             Find the Target Application 'com.tenzy.toolkit'
+    t =   230.10s             Check for interrupting elements affecting "Tenzy" Application
+    t =   230.13s             Synthesize event
+    t =   230.57s             Wait for com.tenzy.toolkit to idle
+    t =   232.06s         Find the Window (First Match)
+    t =   232.07s         Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   232.10s         Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   232.12s         Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   232.14s         Checking existence of `Button (Element at index 0)`
+    t =   232.17s         Find the Button (Element at index 0)
+    t =   232.22s         Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
+    t =   232.24s         Swipe down Target Application 'com.tenzy.toolkit'
+    t =   232.24s             Wait for com.tenzy.toolkit to idle
+    t =   232.25s             Find the Target Application 'com.tenzy.toolkit'
+    t =   232.27s             Check for interrupting elements affecting "Tenzy" Application
+    t =   232.30s             Synthesize event
+    t =   232.73s             Wait for com.tenzy.toolkit to idle
+    t =   233.22s         Swipe down Target Application 'com.tenzy.toolkit'
+    t =   233.22s             Wait for com.tenzy.toolkit to idle
+    t =   233.22s             Find the Target Application 'com.tenzy.toolkit'
+    t =   233.25s             Check for interrupting elements affecting "Tenzy" Application
+    t =   233.30s             Synthesize event
+    t =   233.73s             Wait for com.tenzy.toolkit to idle
+    t =   234.21s         Swipe down Target Application 'com.tenzy.toolkit'
+    t =   234.21s             Wait for com.tenzy.toolkit to idle
+    t =   234.22s             Find the Target Application 'com.tenzy.toolkit'
+    t =   234.26s             Check for interrupting elements affecting "Tenzy" Application
+    t =   234.30s             Synthesize event
+    t =   234.73s             Wait for com.tenzy.toolkit to idle
+    t =   235.23s         Swipe down Target Application 'com.tenzy.toolkit'
+    t =   235.23s             Wait for com.tenzy.toolkit to idle
+    t =   235.23s             Find the Target Application 'com.tenzy.toolkit'
+    t =   235.26s             Check for interrupting elements affecting "Tenzy" Application
+    t =   235.31s             Synthesize event
+    t =   235.75s             Wait for com.tenzy.toolkit to idle
