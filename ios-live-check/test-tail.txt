@@ -1,40 +1,40 @@
-2026-12-14 03:15:57.560771+0000 HandyTools[40929:191070] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.561016+0000 HandyTools[40929:191070] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.574080+0000 HandyTools[40929:192668] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.574547+0000 HandyTools[40929:192668] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.586462+0000 HandyTools[40929:186442] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
-2026-12-14 03:15:57.600146+0000 HandyTools[40929:191070] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.600623+0000 HandyTools[40929:191070] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.615764+0000 HandyTools[40929:191070] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 03:15:57.616829+0000 HandyTools[40929:191070] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 03:15:57.639492+0000 HandyTools[40929:191070] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 03:15:57.639598+0000 HandyTools[40929:191070] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 03:15:57.643238+0000 HandyTools[40929:192673] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.643558+0000 HandyTools[40929:192673] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 03:15:57.659833+0000 HandyTools[40929:192751] [] (Fig) signalled err=-12482 at <>:125
-2026-12-14 03:15:57.659964+0000 HandyTools[40929:192751] [] (Fig) signalled err=-12482 at <>:125
-Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (0.144 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.023 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
-Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
-Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.748 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
-Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.047 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.667 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
-2026-12-14 03:15:59.413661+0000 HandyTools[40929:108021] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.181 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
-2026-12-14 03:16:06.226246+0000 HandyTools[40929:108021] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-14 03:16:06.232272+0000 HandyTools[40929:108021] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (6.694 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.001 seconds).
+Test Suite 'ThinkNumbersTests' passed at 2026-12-14 03:25:50.469.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.014 (0.017) seconds
+Test Suite 'TimeMachineTests' started at 2026-12-14 03:25:50.470.
+Test Case '-[HandyToolsTests.TimeMachineTests testASavedSilentFilmIsFasterAndASavedWesternEndsOnThePoster]' started.
+2026-12-14 03:25:50.482993+0000 HandyTools[21454:208250] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:25:50.485153+0000 HandyTools[21454:208250] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:25:51.279236+0000 HandyTools[21454:210062] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:51.391023+0000 HandyTools[21454:210059] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:51.468360+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:25:51.468643+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:25:51.471568+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:25:51.473783+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 03:25:51.473999+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 03:25:51.475018+0000 HandyTools[21454:210200] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 03:25:51.483953+0000 HandyTools[21454:210418] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-14 03:25:51.546878+0000 HandyTools[21454:210200] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:52.993356+0000 HandyTools[21454:208250] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:53.398227+0000 HandyTools[21454:208253] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:53.640864+0000 HandyTools[21454:210059] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:58.577857+0000 HandyTools[21454:210062] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:58.686692+0000 HandyTools[21454:208250] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:58.779277+0000 HandyTools[21454:210439] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:59.689081+0000 HandyTools[21454:208250] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:25:59.944605+0000 HandyTools[21454:210200] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:26:05.165439+0000 HandyTools[21454:210200] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:26:05.180370+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:26:05.180659+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:26:05.181878+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:26:05.183783+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 03:26:05.184106+0000 HandyTools[21454:210200] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 03:26:05.185065+0000 HandyTools[21454:210200] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-14 03:26:05.185275+0000 HandyTools[21454:210200] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 03:26:05.197679+0000 HandyTools[21454:212256] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-14 03:26:05.356205+0000 HandyTools[21454:210200] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:26:06.131149+0000 HandyTools[21454:208253] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:26:06.330445+0000 HandyTools[21454:210200] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:26:09.628637+0000 HandyTools[21454:203412] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
