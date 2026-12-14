@@ -32,7 +32,8 @@ extension UIImage {
 // sheet: it uses the plain sentence, so these two stand-ins only need to exist.
 enum AIEngine {
     static var isAvailable: Bool { false }
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60) async throws -> String { "" }
+    // Same parameters as the app's AIEngine.run, so shared engines that pass `cloud: false` compile here too.
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String { "" }
 }
 
 enum Reader {
