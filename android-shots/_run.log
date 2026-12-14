@@ -38,15 +38,15 @@ Loading package information...                                                  
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 13 08:16 .
-drwxr-xr-x 3 runner runner 4096 Dec 13 08:16 ..
-drwxr-xr-x 2 runner runner 4096 Dec 13 08:16 shot.avd
--rw-r--r-- 1 runner runner   81 Dec 13 08:16 shot.ini
+drwxr-xr-x 3 runner runner 4096 Dec 14 02:09 .
+drwxr-xr-x 3 runner runner 4096 Dec 14 02:09 ..
+drwxr-xr-x 2 runner runner 4096 Dec 14 02:09 shot.avd
+-rw-r--r-- 1 runner runner   81 Dec 14 02:09 shot.ini
 + /usr/local/lib/android/sdk/emulator/emulator -list-avds
 shot
 + export PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ EMU=2630
++ EMU=2983
 + nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
 ++ seq 1 90
 + for i in $(seq 1 90)
@@ -54,7 +54,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2630
++ kill -0 2983
 + '[' 1 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -62,7 +62,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2630
++ kill -0 2983
 + '[' 2 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -70,12 +70,20 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2630
++ kill -0 2983
 + '[' 3 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
++ b=
++ '[' '' = 1 ']'
++ kill -0 2983
++ '[' 4 -eq 0 ']'
++ sleep 10
++ for i in $(seq 1 90)
+++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
 + b=1
 + '[' 1 = 1 ']'
 + break
@@ -94,14 +102,14 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x78a763a01000 as it is in the protected range from 0x78a6c3a00000 to 0x78a763c00000
+WARNING: cannnot unmap ptr 0x7785ab401000 as it is in the protected range from 0x77850b400000 to 0x7785ab600000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2630/jwks/36020151-d5fe-41b9-8864-cf03002fb4e7/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2630/jwks/36020151-d5fe-41b9-8864-cf03002fb4e7 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2983/jwks/913869ad-a541-409c-8039-82066d92a3dc/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2983/jwks/913869ad-a541-409c-8039-82066d92a3dc for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2630.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2983.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -110,7 +118,7 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 25550 ms
+INFO         | Boot completed in 37908 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 + adb shell settings put global hide_error_dialogs 1
 + adb shell settings put global window_animation_scale 0
@@ -123,272 +131,333 @@ Performing Streamed Install
 Success
 + adb logcat -c
 + sleep 3
++ TOOLS_A='pdfsign pdfform pdfredact pdfannotate pdfsearchable'
 + for mode in light dark
 + '[' light = dark ']'
 + adb shell cmd uimode night no
 Night mode: no
 + sleep 2
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route home
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3358
-WaitTime: 3363
+TotalTime: 6615
+WaitTime: 6628
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route settings
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3799
-WaitTime: 3833
+TotalTime: 4781
+WaitTime: 4786
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route privacy
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2708
-WaitTime: 2711
+TotalTime: 3610
+WaitTime: 3617
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route onboarding
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1822
-WaitTime: 1825
+TotalTime: 3229
+WaitTime: 3232
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route invoice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2003
-WaitTime: 2013
+TotalTime: 5131
+WaitTime: 5185
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route fileviewer
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2062
-WaitTime: 2085
+TotalTime: 4094
+WaitTime: 4097
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route docs
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2250
-WaitTime: 2260
+TotalTime: 4858
+WaitTime: 4868
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route media
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2131
-WaitTime: 2169
+TotalTime: 2909
+WaitTime: 2965
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route cleanup
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1711
-WaitTime: 1713
+TotalTime: 2502
+WaitTime: 2509
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route converter
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2121
-WaitTime: 2138
+TotalTime: 2508
+WaitTime: 2511
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route instruments
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2117
-WaitTime: 2142
+TotalTime: 2628
+WaitTime: 2636
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route safety
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1812
-WaitTime: 1815
+TotalTime: 3000
+WaitTime: 3015
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route share
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2115
-WaitTime: 2119
+TotalTime: 2499
+WaitTime: 2503
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route network
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1857
-WaitTime: 1860
+TotalTime: 2890
+WaitTime: 2953
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route codes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2007
-WaitTime: 2009
+TotalTime: 2937
+WaitTime: 2993
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route scrubber
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1716
-WaitTime: 1718
+TotalTime: 2544
+WaitTime: 2548
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route voice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2239
-WaitTime: 2251
+TotalTime: 2726
+WaitTime: 2734
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route translate
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2077
-WaitTime: 2121
+TotalTime: 2796
+WaitTime: 2810
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route memory
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1582
-WaitTime: 1585
+TotalTime: 2862
+WaitTime: 2866
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route sorted
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1686
-WaitTime: 1713
+TotalTime: 2531
+WaitTime: 2534
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route receipts
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1721
-WaitTime: 1723
+TotalTime: 2498
+WaitTime: 2501
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route flashlight
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2240
-WaitTime: 2243
+TotalTime: 2687
+WaitTime: 2690
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfsign
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2825
+WaitTime: 2827
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfform
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 3061
+WaitTime: 3065
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfredact
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2824
+WaitTime: 2826
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfannotate
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 3040
+WaitTime: 3103
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfsearchable
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 3053
+WaitTime: 3057
 Complete
 + sleep 6
 + adb exec-out screencap -p
@@ -397,319 +466,389 @@ Complete
 + adb shell cmd uimode night yes
 Night mode: yes
 + sleep 2
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route home
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1987
-WaitTime: 1991
+TotalTime: 2901
+WaitTime: 2904
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route settings
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1617
-WaitTime: 1619
+TotalTime: 3023
+WaitTime: 3028
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route privacy
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1669
-WaitTime: 1679
+TotalTime: 2611
+WaitTime: 2615
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route onboarding
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1328
-WaitTime: 1362
+TotalTime: 2196
+WaitTime: 2212
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route invoice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2236
-WaitTime: 2281
+TotalTime: 3015
+WaitTime: 3018
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route fileviewer
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1770
-WaitTime: 1785
+TotalTime: 2557
+WaitTime: 2568
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route docs
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1995
-WaitTime: 2007
+TotalTime: 2928
+WaitTime: 2943
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route media
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2001
-WaitTime: 2120
+TotalTime: 3206
+WaitTime: 3220
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route cleanup
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1802
-WaitTime: 1804
+TotalTime: 2616
+WaitTime: 2621
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route converter
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1769
-WaitTime: 1771
+TotalTime: 2441
+WaitTime: 2444
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route instruments
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2089
-WaitTime: 2092
+TotalTime: 3138
+WaitTime: 3200
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route safety
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1825
-WaitTime: 1827
+TotalTime: 2888
+WaitTime: 2929
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route share
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2158
-WaitTime: 2213
+TotalTime: 2664
+WaitTime: 2670
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route network
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1959
-WaitTime: 1961
+TotalTime: 2561
+WaitTime: 2565
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route codes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1970
-WaitTime: 1978
+TotalTime: 2551
+WaitTime: 2564
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route scrubber
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1770
-WaitTime: 1772
+TotalTime: 2613
+WaitTime: 2616
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route voice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1736
-WaitTime: 1741
+TotalTime: 2513
+WaitTime: 2517
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route translate
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1785
-WaitTime: 1786
+TotalTime: 2932
+WaitTime: 2937
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route memory
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1864
-WaitTime: 1875
+TotalTime: 2888
+WaitTime: 2979
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route sorted
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1742
-WaitTime: 1748
+TotalTime: 2566
+WaitTime: 2575
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route receipts
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1696
-WaitTime: 1699
+TotalTime: 2922
+WaitTime: 2954
 Complete
 + sleep 6
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route flashlight
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1940
-WaitTime: 1956
+TotalTime: 3137
+WaitTime: 3173
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfsign
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2833
+WaitTime: 2850
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfform
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2850
+WaitTime: 2853
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfredact
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2500
+WaitTime: 2504
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfannotate
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2583
+WaitTime: 2587
+Complete
++ sleep 6
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route pdfsearchable
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 2668
+WaitTime: 2671
 Complete
 + sleep 6
 + adb exec-out screencap -p
 + ls -la shots
-total 60372
-drwxr-xr-x 2 runner runner    4096 Dec 13 08:24 .
-drwxr-xr-x 6 runner runner    4096 Dec 13 08:17 ..
--rw-r--r-- 1 runner runner   47847 Dec 13 08:24 _run.log
--rw-r--r-- 1 runner runner 1261000 Dec 13 08:22 android-dark-cleanup.png
--rw-r--r-- 1 runner runner 1364709 Dec 13 08:23 android-dark-codes.png
--rw-r--r-- 1 runner runner 1407902 Dec 13 08:22 android-dark-converter.png
--rw-r--r-- 1 runner runner 1373250 Dec 13 08:22 android-dark-docs.png
--rw-r--r-- 1 runner runner 1396396 Dec 13 08:21 android-dark-fileviewer.png
--rw-r--r-- 1 runner runner 1352011 Dec 13 08:24 android-dark-flashlight.png
--rw-r--r-- 1 runner runner 1635439 Dec 13 08:21 android-dark-home.png
--rw-r--r-- 1 runner runner 1476241 Dec 13 08:22 android-dark-instruments.png
--rw-r--r-- 1 runner runner 1542450 Dec 13 08:21 android-dark-invoice.png
--rw-r--r-- 1 runner runner 1327080 Dec 13 08:22 android-dark-media.png
--rw-r--r-- 1 runner runner 1544272 Dec 13 08:23 android-dark-memory.png
--rw-r--r-- 1 runner runner 1388901 Dec 13 08:23 android-dark-network.png
--rw-r--r-- 1 runner runner  142635 Dec 13 08:21 android-dark-onboarding.png
--rw-r--r-- 1 runner runner 1696639 Dec 13 08:21 android-dark-privacy.png
--rw-r--r-- 1 runner runner 1398612 Dec 13 08:24 android-dark-receipts.png
--rw-r--r-- 1 runner runner 1495982 Dec 13 08:22 android-dark-safety.png
--rw-r--r-- 1 runner runner 1441699 Dec 13 08:23 android-dark-scrubber.png
--rw-r--r-- 1 runner runner 1709633 Dec 13 08:21 android-dark-settings.png
--rw-r--r-- 1 runner runner 1425044 Dec 13 08:22 android-dark-share.png
--rw-r--r-- 1 runner runner 1384855 Dec 13 08:23 android-dark-sorted.png
--rw-r--r-- 1 runner runner 1577108 Dec 13 08:23 android-dark-translate.png
--rw-r--r-- 1 runner runner 1516577 Dec 13 08:23 android-dark-voice.png
--rw-r--r-- 1 runner runner 1258996 Dec 13 08:19 android-light-cleanup.png
--rw-r--r-- 1 runner runner 1362328 Dec 13 08:19 android-light-codes.png
--rw-r--r-- 1 runner runner 1405586 Dec 13 08:19 android-light-converter.png
--rw-r--r-- 1 runner runner 1371296 Dec 13 08:18 android-light-docs.png
--rw-r--r-- 1 runner runner 1394541 Dec 13 08:18 android-light-fileviewer.png
--rw-r--r-- 1 runner runner 1349187 Dec 13 08:21 android-light-flashlight.png
--rw-r--r-- 1 runner runner 1633736 Dec 13 08:17 android-light-home.png
--rw-r--r-- 1 runner runner 1474153 Dec 13 08:19 android-light-instruments.png
--rw-r--r-- 1 runner runner 1540234 Dec 13 08:18 android-light-invoice.png
--rw-r--r-- 1 runner runner 1325376 Dec 13 08:18 android-light-media.png
--rw-r--r-- 1 runner runner 1542246 Dec 13 08:20 android-light-memory.png
--rw-r--r-- 1 runner runner 1385532 Dec 13 08:19 android-light-network.png
--rw-r--r-- 1 runner runner  142425 Dec 13 08:18 android-light-onboarding.png
--rw-r--r-- 1 runner runner 1695104 Dec 13 08:18 android-light-privacy.png
--rw-r--r-- 1 runner runner 1395438 Dec 13 08:20 android-light-receipts.png
--rw-r--r-- 1 runner runner 1493360 Dec 13 08:19 android-light-safety.png
--rw-r--r-- 1 runner runner 1438443 Dec 13 08:20 android-light-scrubber.png
--rw-r--r-- 1 runner runner 1707385 Dec 13 08:18 android-light-settings.png
--rw-r--r-- 1 runner runner 1422873 Dec 13 08:19 android-light-share.png
--rw-r--r-- 1 runner runner 1382582 Dec 13 08:20 android-light-sorted.png
--rw-r--r-- 1 runner runner 1575206 Dec 13 08:20 android-light-translate.png
--rw-r--r-- 1 runner runner 1514150 Dec 13 08:20 android-light-voice.png
+total 74308
+drwxr-xr-x 2 runner runner    4096 Dec 14 02:20 .
+drwxr-xr-x 6 runner runner    4096 Dec 14 02:10 ..
+-rw-r--r-- 1 runner runner   54414 Dec 14 02:20 _run.log
+-rw-r--r-- 1 runner runner 1261544 Dec 14 02:17 android-dark-cleanup.png
+-rw-r--r-- 1 runner runner 1364859 Dec 14 02:18 android-dark-codes.png
+-rw-r--r-- 1 runner runner 1408426 Dec 14 02:17 android-dark-converter.png
+-rw-r--r-- 1 runner runner 1374834 Dec 14 02:16 android-dark-docs.png
+-rw-r--r-- 1 runner runner 1397154 Dec 14 02:16 android-dark-fileviewer.png
+-rw-r--r-- 1 runner runner 1352243 Dec 14 02:19 android-dark-flashlight.png
+-rw-r--r-- 1 runner runner 1639264 Dec 14 02:15 android-dark-home.png
+-rw-r--r-- 1 runner runner 1476693 Dec 14 02:17 android-dark-instruments.png
+-rw-r--r-- 1 runner runner 1543252 Dec 14 02:16 android-dark-invoice.png
+-rw-r--r-- 1 runner runner 1327512 Dec 14 02:17 android-dark-media.png
+-rw-r--r-- 1 runner runner 1544535 Dec 14 02:18 android-dark-memory.png
+-rw-r--r-- 1 runner runner 1389286 Dec 14 02:18 android-dark-network.png
+-rw-r--r-- 1 runner runner  142533 Dec 14 02:16 android-dark-onboarding.png
+-rw-r--r-- 1 runner runner 1330969 Dec 14 02:20 android-dark-pdfannotate.png
+-rw-r--r-- 1 runner runner 1558984 Dec 14 02:19 android-dark-pdfform.png
+-rw-r--r-- 1 runner runner 1327438 Dec 14 02:19 android-dark-pdfredact.png
+-rw-r--r-- 1 runner runner 1520615 Dec 14 02:20 android-dark-pdfsearchable.png
+-rw-r--r-- 1 runner runner 1373102 Dec 14 02:19 android-dark-pdfsign.png
+-rw-r--r-- 1 runner runner 1697188 Dec 14 02:16 android-dark-privacy.png
+-rw-r--r-- 1 runner runner 1398796 Dec 14 02:19 android-dark-receipts.png
+-rw-r--r-- 1 runner runner 1496534 Dec 14 02:17 android-dark-safety.png
+-rw-r--r-- 1 runner runner 1441835 Dec 14 02:18 android-dark-scrubber.png
+-rw-r--r-- 1 runner runner 1710263 Dec 14 02:16 android-dark-settings.png
+-rw-r--r-- 1 runner runner 1425510 Dec 14 02:17 android-dark-share.png
+-rw-r--r-- 1 runner runner 1384872 Dec 14 02:19 android-dark-sorted.png
+-rw-r--r-- 1 runner runner 1577291 Dec 14 02:18 android-dark-translate.png
+-rw-r--r-- 1 runner runner 1516754 Dec 14 02:18 android-dark-voice.png
+-rw-r--r-- 1 runner runner 1259129 Dec 14 02:12 android-light-cleanup.png
+-rw-r--r-- 1 runner runner 1363003 Dec 14 02:13 android-light-codes.png
+-rw-r--r-- 1 runner runner 1405665 Dec 14 02:12 android-light-converter.png
+-rw-r--r-- 1 runner runner 1372022 Dec 14 02:12 android-light-docs.png
+-rw-r--r-- 1 runner runner 1394272 Dec 14 02:12 android-light-fileviewer.png
+-rw-r--r-- 1 runner runner 1349559 Dec 14 02:14 android-light-flashlight.png
+-rw-r--r-- 1 runner runner 1637531 Dec 14 02:11 android-light-home.png
+-rw-r--r-- 1 runner runner 1474699 Dec 14 02:13 android-light-instruments.png
+-rw-r--r-- 1 runner runner 1539588 Dec 14 02:12 android-light-invoice.png
+-rw-r--r-- 1 runner runner 1325743 Dec 14 02:12 android-light-media.png
+-rw-r--r-- 1 runner runner 1541930 Dec 14 02:14 android-light-memory.png
+-rw-r--r-- 1 runner runner 1386342 Dec 14 02:13 android-light-network.png
+-rw-r--r-- 1 runner runner  142005 Dec 14 02:11 android-light-onboarding.png
+-rw-r--r-- 1 runner runner 1328817 Dec 14 02:15 android-light-pdfannotate.png
+-rw-r--r-- 1 runner runner 1556789 Dec 14 02:15 android-light-pdfform.png
+-rw-r--r-- 1 runner runner 1324325 Dec 14 02:15 android-light-pdfredact.png
+-rw-r--r-- 1 runner runner 1519219 Dec 14 02:15 android-light-pdfsearchable.png
+-rw-r--r-- 1 runner runner 1370042 Dec 14 02:15 android-light-pdfsign.png
+-rw-r--r-- 1 runner runner 1695503 Dec 14 02:11 android-light-privacy.png
+-rw-r--r-- 1 runner runner 1395778 Dec 14 02:14 android-light-receipts.png
+-rw-r--r-- 1 runner runner 1493770 Dec 14 02:13 android-light-safety.png
+-rw-r--r-- 1 runner runner 1438975 Dec 14 02:13 android-light-scrubber.png
+-rw-r--r-- 1 runner runner 1708272 Dec 14 02:11 android-light-settings.png
+-rw-r--r-- 1 runner runner 1423644 Dec 14 02:13 android-light-share.png
+-rw-r--r-- 1 runner runner 1382108 Dec 14 02:14 android-light-sorted.png
+-rw-r--r-- 1 runner runner 1575120 Dec 14 02:14 android-light-translate.png
+-rw-r--r-- 1 runner runner 1514537 Dec 14 02:14 android-light-voice.png
 + adb logcat -d -s AndroidRuntime:E
 + adb logcat -d
 + grep -iE handytools
@@ -717,14 +856,14 @@ drwxr-xr-x 6 runner runner    4096 Dec 13 08:17 ..
 + tail -20 emulator.log
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x78a763a01000 as it is in the protected range from 0x78a6c3a00000 to 0x78a763c00000
+WARNING: cannnot unmap ptr 0x7785ab401000 as it is in the protected range from 0x77850b400000 to 0x7785ab600000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2630/jwks/36020151-d5fe-41b9-8864-cf03002fb4e7/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2630/jwks/36020151-d5fe-41b9-8864-cf03002fb4e7 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2983/jwks/913869ad-a541-409c-8039-82066d92a3dc/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2983/jwks/913869ad-a541-409c-8039-82066d92a3dc for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2630.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2983.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -733,5 +872,5 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 25550 ms
+INFO         | Boot completed in 37908 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
