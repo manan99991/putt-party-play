@@ -1,3 +1,1 @@
 passed: 0
-<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : Application 'com.tenzy.toolkit' does not have a process ID
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (924.110 seconds).
