@@ -1,40 +1,40 @@
-    t =  1165.04s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1165.13s     Synthesize event
-    t =  1165.58s     Wait for com.tenzy.toolkit to idle
-    t =  1166.08s Swipe down Target Application 'com.tenzy.toolkit'
-    t =  1166.08s     Wait for com.tenzy.toolkit to idle
-    t =  1166.09s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1166.19s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1166.28s     Synthesize event
-    t =  1166.74s     Wait for com.tenzy.toolkit to idle
-    t =  1168.24s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =  1168.33s Checking existence of `"ActivityListView" Other`
-DIAG| pricelist step 3 start: Share sheet in tree=false
-    t =  1168.45s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1168.45s     Wait for com.tenzy.toolkit to idle
-    t =  1168.48s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1168.55s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1168.61s     Synthesize event
-    t =  1169.05s     Wait for com.tenzy.toolkit to idle
-    t =  1169.55s Checking existence of `"ActivityListView" Other`
-DIAG| pricelist after swipe 1: Share sheet in tree=false
-    t =  1169.75s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1169.75s     Wait for com.tenzy.toolkit to idle
-    t =  1169.75s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1169.79s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1169.86s     Synthesize event
-    t =  1170.31s     Wait for com.tenzy.toolkit to idle
-    t =  1170.79s Checking existence of `"ActivityListView" Other`
-DIAG| pricelist after swipe 2: Share sheet in tree=false
-    t =  1170.91s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1170.91s     Wait for com.tenzy.toolkit to idle
-    t =  1170.92s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1171.00s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1171.09s     Synthesize event
-    t =  1171.53s     Wait for com.tenzy.toolkit to idle
-    t =  1172.03s Checking existence of `"ActivityListView" Other`
-DIAG| pricelist after swipe 3: Share sheet in tree=false
-    t =  1175.20s Checking existence of `"ActivityListView" Other`
-DIAG| pricelist after the scroll rests: Share sheet in tree=false
-    t =  1175.37s Find the Window (First Match)
-    t =  1175.39s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   492.05s     Check for interrupting elements affecting "Tenzy" Application
+    t =   492.08s     Synthesize event
+    t =   492.53s     Wait for com.tenzy.toolkit to idle
+    t =   493.00s Checking existence of `"ActivityListView" Other`
+DIAG| audioconvert after swipe 3: Share sheet in tree=false
+    t =   496.15s Checking existence of `"ActivityListView" Other`
+DIAG| audioconvert after the scroll rests: Share sheet in tree=false
+    t =   496.22s Find the Window (First Match)
+    t =   496.24s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   496.28s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   496.34s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   496.40s Checking existence of `Button (Element at index 0)`
+    t =   496.47s Find the Button (Element at index 0)
+    t =   496.54s Find the Window (First Match)
+    t =   496.56s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   496.61s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   496.66s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   496.69s Checking existence of `Button (Element at index 0)`
+    t =   496.72s Find the Button (Element at index 0)
+    t =   496.81s Find the "page-back" Button
+    t =   496.84s Checking existence of `"ActivityListView" Other`
+    t =   496.92s Checking existence of `"ActivityListView" Other`
+    t =   497.00s Checking existence of `"ActivityListView" Other`
+    t =   497.10s Tap "page-back" Button[0.50, 0.50]
+    t =   497.10s     Wait for com.tenzy.toolkit to idle
+    t =   497.11s     Find the "page-back" Button
+    t =   497.15s     Check for interrupting elements affecting "page-back" Button
+    t =   497.24s     Synthesize event
+    t =   497.25s         Find the "page-back" Button
+    t =   497.34s         Find the "page-back" Button
+    t =   497.39s         Find the "page-back" Button
+    t =   497.75s     Wait for com.tenzy.toolkit to idle
+    t =   499.05s Checking existence of `"Leave" Button`
+    t =   499.20s Checking existence of `"Leave" Button`
+    t =   499.25s Checking existence of `"Discard" Button`
+    t =   499.29s Checking existence of `"Discard" Button`
+    t =   499.36s Checking existence of `"Close" Button`
+    t =   499.43s Checking existence of `"Close" Button`
+    t =   499.49s Checking existence of `"Don't Save" Button`
+    t =   499.55s Checking existence of `"Don't Save" Button`
