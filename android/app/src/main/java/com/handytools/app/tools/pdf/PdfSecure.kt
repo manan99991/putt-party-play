@@ -34,7 +34,7 @@ import kotlin.math.sqrt
  * each of those really took. On the phone, with PDFBox.
  */
 object PdfSecure {
-    private val font = PDType1Font.HELVETICA_BOLD
+    private val font by lazy { PDType1Font.HELVETICA_BOLD }   // after PdfCore.init: the font metrics are app resources
 
     /** Can the built-in font write these words? Otherwise the watermark is drawn as a picture (any language). */
     private fun encodable(s: String) = s.isEmpty() || runCatching { font.encode(s) }.isSuccess

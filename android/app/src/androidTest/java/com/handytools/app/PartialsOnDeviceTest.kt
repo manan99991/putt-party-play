@@ -99,7 +99,9 @@ class PartialsOnDeviceTest {
         val f = File(NightRecorder.dir(ctx), "rest-test.wav")
         val pcm = ShortArray(22050 * 2) { (kotlin.math.sin(it * 2 * Math.PI * 440 / 22050) * 12000).toInt().toShort() }
         f.writeBytes(Wav.header(22050, pcm.size * 2L) + Wav.le(pcm))
-        NightRecorder.add(ctx, NightRecorder.Event("t1", System.currentTimeMillis() - 60_000, 2.0, 68.0, f.name))
+        // 3 am today is always inside "last night" (6 pm → 2 pm), whenever the test runs — the same window as the iPhone.
+        val threeAm = java.time.LocalDate.now().atTime(3, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        NightRecorder.add(ctx, NightRecorder.Event("t1", threeAm, 2.0, 68.0, f.name))
         rule.waitForIdle()
         assertEquals("1 moment · 2 s total", text("rest-rec-count"))
         rule.onNodeWithTag("rest-night").performScrollTo().assertIsDisplayed()
@@ -312,7 +314,7 @@ class PartialsOnDeviceTest {
         assertEquals("750 m", com.handytools.app.tools.power.GpsMath.distanceText(750.0, true))
         assertTrue(text("gps-decimal").startsWith("41.70675, -88.20000"))
         // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the dashboard.
-        rule.onNodeWithText("30 min").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("30 min").performScrollTo().performClick()
         rule.waitForIdle()
         assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
         rule.onNodeWithTag("gps-meter-left").assertExists()
@@ -343,6 +345,11 @@ class PartialsOnDeviceTest {
         // A printed price list, read the way the camera hands it over (columns split by tabs), with a total that adds up.
         S.text = "Item\tQty\tPrice\nApples\t3\t1.20\nPears\t2\t0.90\nFigs\t4\t1.00\nTotal\t\t3.10"
         rule.setContent { HandyTheme { com.handytools.app.tools.scancsv.ScanCsvScreen() } }
+        rule.waitForIdle()
+        // A list with a total reads as a receipt first; the person picks Table, as on the iPhone.
+        log("datagrab detected ${com.handytools.app.tools.scancsv.DataGrab.detect(S.text)}")
+        if (rule.onAllNodesWithContentDescription("Table, selected").fetchSemanticsNodes().isEmpty())
+            rule.onNodeWithContentDescription("Table").performScrollTo().performClick()
         rule.waitForIdle()
         assertEquals("5 rows × 3 columns", text("datagrab-size"))
         assertTrue(text("datagrab-total-check").startsWith("✓ Adds up: the rows make 3.10"))
@@ -418,8 +425,8 @@ class PartialsOnDeviceTest {
 
     @Test fun flashlightEmergencyLightAndAutoOff() {
         rule.setContent { HandyTheme { com.handytools.app.tools.power.FlashlightToolScreen() } }
-        rule.onNodeWithText("Never").performScrollTo().assertExists()
-        rule.onNodeWithText("15 min").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Never, selected").performScrollTo().assertExists()
+        rule.onNodeWithContentDescription("15 min").performScrollTo().performClick()
         rule.onNodeWithContentDescription("Sound a siren with it").performScrollTo().performClick()   // siren off for the test
         rule.onNodeWithContentDescription("Emergency light").performScrollTo().performClick()
         rule.onNodeWithContentDescription("Emergency light is on").assertExists()
@@ -510,5 +517,58 @@ class PartialsOnDeviceTest {
         assertTrue("rows: $rows", rows.any { r -> r.any { it.contains("Apples") } && r.any { it.contains("3.20") } })
         val book = com.handytools.app.tools.scancsv.DataGrab.workbook(rows, "Tables")
         assertTrue(book != null && book.size > 500)
+    }
+
+    @Test fun proCameraLooksGuidedShotsAndReport() {
+        val P = com.handytools.app.tools.power.ProShots
+        val Look = com.handytools.app.tools.power.ProSense.Look
+        val Scene = com.handytools.app.tools.power.ProSense.Scene
+        // A made-up dull photo: a soft orange square on grey.
+        val src = android.graphics.Bitmap.createBitmap(400, 300, android.graphics.Bitmap.Config.ARGB_8888).apply {
+            eraseColor(android.graphics.Color.rgb(90, 90, 90))
+            android.graphics.Canvas(this).drawRect(150f, 100f, 250f, 200f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(170, 140, 110) })
+        }
+        val mono = P.apply(src, Look.MONO, Scene.EVERYDAY)
+        val m = mono.getPixel(200, 150)
+        assertTrue("black & white", android.graphics.Color.red(m) == android.graphics.Color.green(m) && android.graphics.Color.green(m) == android.graphics.Color.blue(m))
+        val pro = P.apply(src, Look.PRO, Scene.EVERYDAY, tiltAtShot = 3.0)
+        val bg = android.graphics.Color.red(pro.getPixel(20, 20)); val fg = android.graphics.Color.red(pro.getPixel(200, 150))
+        assertTrue("Pro stretches the tones ($bg / $fg)", fg - bg > 40 * 2)
+        assertEquals("the levelled photo has no empty corners", 255, android.graphics.Color.alpha(pro.getPixel(0, 0)))
+        val warm = P.apply(src, Look.WARM, Scene.EVERYDAY).getPixel(20, 20)
+        assertTrue("warm is warmer", android.graphics.Color.red(warm) > android.graphics.Color.blue(warm))
+
+        // The guided-shots report: a cover, then two stamped photos a page.
+        val job = com.handytools.app.tools.power.ShotGuide.jobs.first { it.id == "parcel" }
+        val files = (0 until 3).map { i -> File(ctx.cacheDir, "parcel$i.jpg").also { P.jpeg(src, it) } }
+        val taken = files.mapIndexed { i, f -> P.Taken(job.shots[i].name, f, System.currentTimeMillis()) }
+        val out = P.report(job, taken, "Test Street", System.currentTimeMillis(), File(ctx.cacheDir, "parcel.pdf"))
+        android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use { r ->
+            assertEquals(3, r.pageCount)
+        }
+        val stamped = P.stamp(src, "Box as delivered  ·  today")
+        assertTrue(stamped.height > src.height)
+        assertEquals(android.graphics.Color.rgb(20, 20, 20), stamped.getPixel(2, stamped.height - 2))
+
+        // The page: guided shots walk you through the job, one shot at a time.
+        InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.CAMERA)
+        rule.setContent { HandyTheme { com.handytools.app.tools.power.ProCameraToolScreen() } }
+        rule.onNodeWithContentDescription("Guided shots").performScrollTo().performClick()
+        rule.onNodeWithTag("procam-job-rental").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals("1 / 12 · Front", text("procam-badge"))
+        assertEquals("Step back until the whole front fits, number plate readable", text("procam-tip"))
+        rule.onNodeWithText("Skip this one").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals("2 / 12 · Front left corner", text("procam-badge"))
+        // If the emulator has a camera, a shot is really taken and counted.
+        rule.onNodeWithTag("procam-guided-shoot").performScrollTo().performClick()
+        val shotTaken = runCatching { rule.waitUntil(15_000) { text("procam-taken").startsWith("1 of 12") }; true }.getOrDefault(false)
+        log("procam guided shot taken on emulator camera: $shotTaken")
+        // The photo tab shows the scene and its one big button.
+        rule.onNodeWithContentDescription("Photo").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("procam-shoot").assertExists()
+        log("procam ok")
     }
 }

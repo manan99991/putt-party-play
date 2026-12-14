@@ -51058,5 +51058,1965 @@
   "ja": "表",
   "pt": "Tabelas",
   "zh": "表格"
+ },
+ "As shot": {
+  "de": "Original",
+  "es": "Original",
+  "fr": "Telle quelle",
+  "hi": "जैसी खींची",
+  "it": "Originale",
+  "ja": "撮影したまま",
+  "pt": "Original",
+  "zh": "原图"
+ },
+ "Dramatic": {
+  "de": "Dramatisch",
+  "es": "Dramático",
+  "fr": "Dramatique",
+  "hi": "ड्रामैटिक",
+  "it": "Drammatico",
+  "ja": "ドラマチック",
+  "pt": "Dramático",
+  "zh": "戏剧化"
+ },
+ "Soft glow": {
+  "de": "Weicher Glanz",
+  "es": "Brillo suave",
+  "fr": "Halo doux",
+  "hi": "हल्की चमक",
+  "it": "Bagliore soffuso",
+  "ja": "ソフトグロー",
+  "pt": "Brilho suave",
+  "zh": "柔光"
+ },
+ "Silhouette": {
+  "de": "Silhouette",
+  "es": "Silueta",
+  "fr": "Silhouette",
+  "hi": "सिल्हूट",
+  "it": "Silhouette",
+  "ja": "シルエット",
+  "pt": "Silhueta",
+  "zh": "剪影"
+ },
+ "Crisp": {
+  "de": "Klar",
+  "es": "Nítido",
+  "fr": "Net",
+  "hi": "साफ़",
+  "it": "Nitido",
+  "ja": "くっきり",
+  "pt": "Nítido",
+  "zh": "清晰"
+ },
+ "Sunset spotted": {
+  "de": "Sonnenuntergang erkannt",
+  "es": "Atardecer detectado",
+  "fr": "Coucher de soleil repéré",
+  "hi": "सूर्यास्त दिखा",
+  "it": "Tramonto rilevato",
+  "ja": "夕日を検出",
+  "pt": "Pôr do sol detectado",
+  "zh": "发现日落"
+ },
+ "Take the best sunset shot": {
+  "de": "Bestes Sonnenuntergangsfoto",
+  "es": "Mejor foto del atardecer",
+  "fr": "Meilleure photo du coucher de soleil",
+  "hi": "सबसे अच्छी सूर्यास्त फ़ोटो लें",
+  "it": "Il miglior scatto al tramonto",
+  "ja": "最高の夕日を撮る",
+  "pt": "Melhor foto do pôr do sol",
+  "zh": "拍出最美日落"
+ },
+ "Warmer colour and a slightly darker exposure so the sky keeps its glow.": {
+  "de": "Wärmere Farben und etwas dunkler belichtet, damit der Himmel leuchtet.",
+  "es": "Color más cálido y exposición algo más oscura para que el cielo conserve su brillo.",
+  "fr": "Couleurs plus chaudes et exposition un peu plus sombre pour garder l'éclat du ciel.",
+  "hi": "गर्म रंग और थोड़ा गहरा एक्सपोज़र, ताकि आसमान की चमक बनी रहे।",
+  "it": "Colori più caldi ed esposizione un po' più scura per mantenere il bagliore del cielo.",
+  "ja": "暖かい色味と少し暗めの露出で、空の輝きを残します。",
+  "pt": "Cor mais quente e exposição um pouco mais escura para o céu manter o brilho.",
+  "zh": "色调更暖、曝光略暗，保留天空的光辉。"
+ },
+ "Night sky spotted": {
+  "de": "Nachthimmel erkannt",
+  "es": "Cielo nocturno detectado",
+  "fr": "Ciel nocturne repéré",
+  "hi": "रात का आसमान दिखा",
+  "it": "Cielo notturno rilevato",
+  "ja": "夜空を検出",
+  "pt": "Céu noturno detectado",
+  "zh": "发现夜空"
+ },
+ "Take the best night-sky shot": {
+  "de": "Bestes Nachthimmelfoto",
+  "es": "Mejor foto del cielo nocturno",
+  "fr": "Meilleure photo du ciel nocturne",
+  "hi": "सबसे अच्छी रात के आसमान की फ़ोटो लें",
+  "it": "Il miglior scatto del cielo notturno",
+  "ja": "最高の夜空を撮る",
+  "pt": "Melhor foto do céu noturno",
+  "zh": "拍出最美夜空"
+ },
+ "Long exposure and focus set to the far distance.": {
+  "de": "Langzeitbelichtung, Fokus auf unendlich.",
+  "es": "Exposición larga y enfoque al infinito.",
+  "fr": "Pose longue et mise au point à l'infini.",
+  "hi": "लंबा एक्सपोज़र और फ़ोकस दूर तक सेट।",
+  "it": "Esposizione lunga e messa a fuoco all'infinito.",
+  "ja": "長時間露光、ピントは遠くに設定。",
+  "pt": "Exposição longa e foco no infinito.",
+  "zh": "长曝光，焦点设在远处。"
+ },
+ "It's dark — night mode": {
+  "de": "Es ist dunkel – Nachtmodus",
+  "es": "Está oscuro: modo noche",
+  "fr": "Il fait sombre — mode nuit",
+  "hi": "अंधेरा है — नाइट मोड",
+  "it": "È buio: modalità notte",
+  "ja": "暗いのでナイトモード",
+  "pt": "Está escuro — modo noturno",
+  "zh": "光线暗——夜间模式"
+ },
+ "Take the best night photo": {
+  "de": "Bestes Nachtfoto",
+  "es": "Mejor foto nocturna",
+  "fr": "Meilleure photo de nuit",
+  "hi": "सबसे अच्छी नाइट फ़ोटो लें",
+  "it": "La miglior foto notturna",
+  "ja": "最高の夜景を撮る",
+  "pt": "Melhor foto noturna",
+  "zh": "拍出最好的夜景"
+ },
+ "Brighter exposure; the phone stacks frames to keep it clean.": {
+  "de": "Hellere Belichtung; das iPhone kombiniert Bilder für weniger Rauschen.",
+  "es": "Exposición más brillante; el teléfono combina fotogramas para que quede limpia.",
+  "fr": "Exposition plus claire ; le téléphone empile les images pour un rendu propre.",
+  "hi": "ज़्यादा रोशन एक्सपोज़र; फ़ोन फ़्रेम जोड़कर फ़ोटो साफ़ रखता है।",
+  "it": "Esposizione più luminosa; il telefono unisce più fotogrammi per un'immagine pulita.",
+  "ja": "明るめの露出。複数の画像を合成してノイズを抑えます。",
+  "pt": "Exposição mais clara; o celular junta quadros para manter a foto limpa.",
+  "zh": "曝光更亮；手机叠加多帧保持画面干净。"
+ },
+ "Portrait spotted": {
+  "de": "Porträt erkannt",
+  "es": "Retrato detectado",
+  "fr": "Portrait repéré",
+  "hi": "पोर्ट्रेट दिखा",
+  "it": "Ritratto rilevato",
+  "ja": "ポートレートを検出",
+  "pt": "Retrato detectado",
+  "zh": "发现人像"
+ },
+ "Take the best portrait": {
+  "de": "Bestes Porträt",
+  "es": "Mejor retrato",
+  "fr": "Meilleur portrait",
+  "hi": "सबसे अच्छा पोर्ट्रेट लें",
+  "it": "Il miglior ritratto",
+  "ja": "最高のポートレートを撮る",
+  "pt": "Melhor retrato",
+  "zh": "拍出最好的人像"
+ },
+ "Focus and exposure follow the face.": {
+  "de": "Fokus und Belichtung folgen dem Gesicht.",
+  "es": "El enfoque y la exposición siguen la cara.",
+  "fr": "La mise au point et l'exposition suivent le visage.",
+  "hi": "फ़ोकस और एक्सपोज़र चेहरे के साथ चलते हैं।",
+  "it": "Messa a fuoco ed esposizione seguono il viso.",
+  "ja": "ピントと露出が顔を追いかけます。",
+  "pt": "Foco e exposição acompanham o rosto.",
+  "zh": "对焦和曝光跟随面部。"
+ },
+ "Group photo spotted": {
+  "de": "Gruppenfoto erkannt",
+  "es": "Foto de grupo detectada",
+  "fr": "Photo de groupe repérée",
+  "hi": "ग्रुप फ़ोटो दिखी",
+  "it": "Foto di gruppo rilevata",
+  "ja": "集合写真を検出",
+  "pt": "Foto em grupo detectada",
+  "zh": "发现合影"
+ },
+ "Take the best group photo": {
+  "de": "Bestes Gruppenfoto",
+  "es": "Mejor foto de grupo",
+  "fr": "Meilleure photo de groupe",
+  "hi": "सबसे अच्छी ग्रुप फ़ोटो लें",
+  "it": "La miglior foto di gruppo",
+  "ja": "最高の集合写真を撮る",
+  "pt": "Melhor foto em grupo",
+  "zh": "拍出最好的合影"
+ },
+ "Fast enough to catch everyone, exposure balanced across faces.": {
+  "de": "Schnell genug für alle, Belichtung über alle Gesichter ausgeglichen.",
+  "es": "Lo bastante rápido para captar a todos, con la exposición equilibrada entre caras.",
+  "fr": "Assez rapide pour saisir tout le monde, exposition équilibrée sur les visages.",
+  "hi": "सबको कैद करने लायक तेज़, सभी चेहरों पर संतुलित एक्सपोज़र।",
+  "it": "Abbastanza veloce per tutti, esposizione bilanciata sui volti.",
+  "ja": "全員をとらえる速さで、顔の明るさもそろえます。",
+  "pt": "Rápido o bastante para pegar todo mundo, com exposição equilibrada nos rostos.",
+  "zh": "速度足以拍到每个人，各张脸曝光均衡。"
+ },
+ "Pet spotted": {
+  "de": "Haustier erkannt",
+  "es": "Mascota detectada",
+  "fr": "Animal repéré",
+  "hi": "पालतू दिखा",
+  "it": "Animale rilevato",
+  "ja": "ペットを検出",
+  "pt": "Pet detectado",
+  "zh": "发现宠物"
+ },
+ "Take the best pet photo": {
+  "de": "Bestes Haustierfoto",
+  "es": "Mejor foto de tu mascota",
+  "fr": "Meilleure photo de votre animal",
+  "hi": "पालतू की सबसे अच्छी फ़ोटो लें",
+  "it": "La miglior foto del tuo animale",
+  "ja": "最高のペット写真を撮る",
+  "pt": "Melhor foto do pet",
+  "zh": "拍出最好的宠物照"
+ },
+ "Faster shutter so a moving pet stays sharp.": {
+  "de": "Kürzere Verschlusszeit, damit ein bewegtes Tier scharf bleibt.",
+  "es": "Obturación más rápida para que una mascota en movimiento salga nítida.",
+  "fr": "Obturation plus rapide pour qu'un animal en mouvement reste net.",
+  "hi": "तेज़ शटर, ताकि हिलता पालतू साफ़ आए।",
+  "it": "Otturatore più rapido perché un animale in movimento resti nitido.",
+  "ja": "速いシャッターで、動くペットもくっきり。",
+  "pt": "Obturador mais rápido para o pet em movimento sair nítido.",
+  "zh": "更快的快门，让活动的宠物也清晰。"
+ },
+ "Food spotted": {
+  "de": "Essen erkannt",
+  "es": "Comida detectada",
+  "fr": "Plat repéré",
+  "hi": "खाना दिखा",
+  "it": "Cibo rilevato",
+  "ja": "料理を検出",
+  "pt": "Comida detectada",
+  "zh": "发现美食"
+ },
+ "Take the best food photo": {
+  "de": "Bestes Essensfoto",
+  "es": "Mejor foto de comida",
+  "fr": "Meilleure photo de plat",
+  "hi": "खाने की सबसे अच्छी फ़ोटो लें",
+  "it": "La miglior foto di cibo",
+  "ja": "最高の料理写真を撮る",
+  "pt": "Melhor foto de comida",
+  "zh": "拍出最好的美食照"
+ },
+ "A touch brighter and warmer, so it looks as good as it tastes.": {
+  "de": "Etwas heller und wärmer – sieht so gut aus, wie es schmeckt.",
+  "es": "Un poco más luminosa y cálida, para que se vea tan rica como sabe.",
+  "fr": "Un peu plus lumineux et chaud, pour qu'il ait l'air aussi bon qu'il l'est.",
+  "hi": "थोड़ा ज़्यादा रोशन और गर्म, ताकि स्वाद जितना अच्छा दिखे।",
+  "it": "Un po' più luminoso e caldo, così sembra buono quanto è.",
+  "ja": "少し明るく暖かく。味と同じくらいおいしそうに。",
+  "pt": "Um pouco mais claro e quente, pra parecer tão gostoso quanto é.",
+  "zh": "稍亮稍暖，看起来和吃起来一样好。"
+ },
+ "Page spotted": {
+  "de": "Seite erkannt",
+  "es": "Página detectada",
+  "fr": "Page repérée",
+  "hi": "पेज दिखा",
+  "it": "Pagina rilevata",
+  "ja": "書類を検出",
+  "pt": "Página detectada",
+  "zh": "发现文档"
+ },
+ "Take the clearest page photo": {
+  "de": "Klarste Seitenaufnahme",
+  "es": "La foto de página más nítida",
+  "fr": "Photo de page la plus nette",
+  "hi": "सबसे साफ़ पेज फ़ोटो लें",
+  "it": "La foto della pagina più nitida",
+  "ja": "いちばん読みやすく書類を撮る",
+  "pt": "Foto de página mais nítida",
+  "zh": "拍出最清晰的文档"
+ },
+ "Sharp, even exposure so every word reads.": {
+  "de": "Scharf und gleichmäßig belichtet, damit jedes Wort lesbar ist.",
+  "es": "Nítida y con exposición uniforme para que se lea cada palabra.",
+  "fr": "Net et exposé uniformément pour que chaque mot soit lisible.",
+  "hi": "साफ़ और एक-सा एक्सपोज़र, ताकि हर शब्द पढ़ा जा सके।",
+  "it": "Nitido ed esposto in modo uniforme perché ogni parola si legga.",
+  "ja": "くっきり均一な露出で、どの文字も読めます。",
+  "pt": "Nítida e com exposição uniforme para ler cada palavra.",
+  "zh": "清晰、曝光均匀，每个字都看得清。"
+ },
+ "Bright snow or beach": {
+  "de": "Heller Schnee oder Strand",
+  "es": "Nieve o playa brillante",
+  "fr": "Neige ou plage lumineuse",
+  "hi": "चमकीली बर्फ़ या बीच",
+  "it": "Neve o spiaggia luminosa",
+  "ja": "明るい雪やビーチ",
+  "pt": "Neve ou praia clara",
+  "zh": "明亮的雪地或海滩"
+ },
+ "Take the best bright-scene shot": {
+  "de": "Bestes Foto heller Szene",
+  "es": "Mejor foto de escena luminosa",
+  "fr": "Meilleure photo de scène lumineuse",
+  "hi": "चमकीले दृश्य की सबसे अच्छी फ़ोटो लें",
+  "it": "Il miglior scatto di scena luminosa",
+  "ja": "明るいシーンを最高に撮る",
+  "pt": "Melhor foto de cena clara",
+  "zh": "拍好明亮场景"
+ },
+ "Brighter exposure so white looks white, not grey.": {
+  "de": "Hellere Belichtung, damit Weiß weiß aussieht, nicht grau.",
+  "es": "Exposición más brillante para que el blanco se vea blanco, no gris.",
+  "fr": "Exposition plus claire pour que le blanc reste blanc, pas gris.",
+  "hi": "ज़्यादा रोशन एक्सपोज़र, ताकि सफ़ेद सफ़ेद दिखे, धूसर नहीं।",
+  "it": "Esposizione più luminosa perché il bianco resti bianco, non grigio.",
+  "ja": "明るめの露出で、白をグレーではなく白に。",
+  "pt": "Exposição mais clara para o branco ficar branco, não cinza.",
+  "zh": "曝光更亮，白色不发灰。"
+ },
+ "Strong light behind": {
+  "de": "Starkes Gegenlicht",
+  "es": "Luz fuerte detrás",
+  "fr": "Forte lumière derrière",
+  "hi": "पीछे तेज़ रोशनी",
+  "it": "Luce forte dietro",
+  "ja": "強い逆光",
+  "pt": "Luz forte atrás",
+  "zh": "强烈逆光"
+ },
+ "Take the best shot into the light": {
+  "de": "Bestes Gegenlichtfoto",
+  "es": "Mejor foto a contraluz",
+  "fr": "Meilleure photo à contre-jour",
+  "hi": "रोशनी की ओर सबसे अच्छी फ़ोटो लें",
+  "it": "Il miglior scatto controluce",
+  "ja": "逆光で最高に撮る",
+  "pt": "Melhor foto contra a luz",
+  "zh": "拍好逆光照"
+ },
+ "Exposure lifted so your subject isn't a dark shape.": {
+  "de": "Belichtung angehoben, damit dein Motiv keine dunkle Silhouette ist.",
+  "es": "Exposición elevada para que el sujeto no sea una sombra oscura.",
+  "fr": "Exposition relevée pour que le sujet ne soit pas une forme sombre.",
+  "hi": "एक्सपोज़र बढ़ाया, ताकि आपका विषय काली परछाईं न लगे।",
+  "it": "Esposizione alzata perché il soggetto non sia una sagoma scura.",
+  "ja": "露出を上げて、被写体が黒くつぶれないように。",
+  "pt": "Exposição aumentada para o assunto não virar uma sombra escura.",
+  "zh": "提高曝光，主体不会成为黑影。"
+ },
+ "Movement spotted": {
+  "de": "Bewegung erkannt",
+  "es": "Movimiento detectado",
+  "fr": "Mouvement repéré",
+  "hi": "हलचल दिखी",
+  "it": "Movimento rilevato",
+  "ja": "動きを検出",
+  "pt": "Movimento detectado",
+  "zh": "发现移动"
+ },
+ "Freeze the action": {
+  "de": "Bewegung einfrieren",
+  "es": "Congela la acción",
+  "fr": "Figer l'action",
+  "hi": "एक्शन को रोकें",
+  "it": "Congela l'azione",
+  "ja": "動きを止めて撮る",
+  "pt": "Congele a ação",
+  "zh": "定格动作"
+ },
+ "Shutter never slower than 1/500 s — motion freezes.": {
+  "de": "Verschlusszeit nie länger als 1/500 s – Bewegung wird eingefroren.",
+  "es": "Obturación nunca más lenta de 1/500 s: el movimiento se congela.",
+  "fr": "Obturation jamais plus lente que 1/500 s — le mouvement est figé.",
+  "hi": "शटर कभी 1/500 s से धीमा नहीं — हलचल थम जाती है।",
+  "it": "Otturatore mai più lento di 1/500 s: il movimento si congela.",
+  "ja": "シャッターは常に1/500秒以上。動きを止めます。",
+  "pt": "Obturador nunca mais lento que 1/500 s — o movimento congela.",
+  "zh": "快门不慢于 1/500 秒——定格动作。"
+ },
+ "Landscape spotted": {
+  "de": "Landschaft erkannt",
+  "es": "Paisaje detectado",
+  "fr": "Paysage repéré",
+  "hi": "लैंडस्केप दिखा",
+  "it": "Paesaggio rilevato",
+  "ja": "風景を検出",
+  "pt": "Paisagem detectada",
+  "zh": "发现风景"
+ },
+ "Take the best landscape": {
+  "de": "Beste Landschaft",
+  "es": "Mejor paisaje",
+  "fr": "Meilleur paysage",
+  "hi": "सबसे अच्छा लैंडस्केप लें",
+  "it": "Il miglior paesaggio",
+  "ja": "最高の風景を撮る",
+  "pt": "Melhor paisagem",
+  "zh": "拍出最好的风景"
+ },
+ "Slightly darker exposure to keep detail in the sky.": {
+  "de": "Etwas dunkler belichtet, damit der Himmel Details behält.",
+  "es": "Exposición algo más oscura para conservar el detalle del cielo.",
+  "fr": "Exposition un peu plus sombre pour garder les détails du ciel.",
+  "hi": "थोड़ा गहरा एक्सपोज़र, ताकि आसमान का ब्योरा बना रहे।",
+  "it": "Esposizione un po' più scura per conservare i dettagli del cielo.",
+  "ja": "少し暗めの露出で、空のディテールを残します。",
+  "pt": "Exposição um pouco mais escura para manter detalhes no céu.",
+  "zh": "曝光略暗，保留天空细节。"
+ },
+ "Close-up spotted": {
+  "de": "Nahaufnahme erkannt",
+  "es": "Primer plano detectado",
+  "fr": "Gros plan repéré",
+  "hi": "क्लोज़-अप दिखा",
+  "it": "Primo piano rilevato",
+  "ja": "クローズアップを検出",
+  "pt": "Close detectado",
+  "zh": "发现特写"
+ },
+ "Take the best close-up": {
+  "de": "Beste Nahaufnahme",
+  "es": "Mejor primer plano",
+  "fr": "Meilleur gros plan",
+  "hi": "सबसे अच्छा क्लोज़-अप लें",
+  "it": "Il miglior primo piano",
+  "ja": "最高のクローズアップを撮る",
+  "pt": "Melhor close",
+  "zh": "拍出最好的特写"
+ },
+ "Focus on the nearest detail.": {
+  "de": "Fokus auf das nächste Detail.",
+  "es": "Enfoque en el detalle más cercano.",
+  "fr": "Mise au point sur le détail le plus proche.",
+  "hi": "सबसे नज़दीकी हिस्से पर फ़ोकस।",
+  "it": "Messa a fuoco sul dettaglio più vicino.",
+  "ja": "いちばん近いところにピント。",
+  "pt": "Foco no detalhe mais próximo.",
+  "zh": "对焦最近的细节。"
+ },
+ "Indoor light": {
+  "de": "Innenlicht",
+  "es": "Luz interior",
+  "fr": "Lumière intérieure",
+  "hi": "घर के अंदर की रोशनी",
+  "it": "Luce interna",
+  "ja": "室内の光",
+  "pt": "Luz interna",
+  "zh": "室内光线"
+ },
+ "Take the best indoor photo": {
+  "de": "Bestes Innenfoto",
+  "es": "Mejor foto en interior",
+  "fr": "Meilleure photo en intérieur",
+  "hi": "घर के अंदर की सबसे अच्छी फ़ोटो लें",
+  "it": "La miglior foto in interni",
+  "ja": "室内で最高に撮る",
+  "pt": "Melhor foto em ambiente interno",
+  "zh": "拍出最好的室内照"
+ },
+ "Exposure and colour balanced for indoor light.": {
+  "de": "Belichtung und Farbe für Innenlicht abgestimmt.",
+  "es": "Exposición y color ajustados a la luz interior.",
+  "fr": "Exposition et couleurs équilibrées pour la lumière intérieure.",
+  "hi": "घर के अंदर की रोशनी के हिसाब से एक्सपोज़र और रंग।",
+  "it": "Esposizione e colore bilanciati per la luce interna.",
+  "ja": "室内の光に合わせて露出と色を調整。",
+  "pt": "Exposição e cor equilibradas para luz interna.",
+  "zh": "曝光和色彩适配室内光线。"
+ },
+ "Take the best photo": {
+  "de": "Bestes Foto",
+  "es": "Mejor foto",
+  "fr": "Meilleure photo",
+  "hi": "सबसे अच्छी फ़ोटो लें",
+  "it": "La foto migliore",
+  "ja": "最高の一枚を撮る",
+  "pt": "Melhor foto",
+  "zh": "拍出最好的照片"
+ },
+ "The camera's own best automatic settings.": {
+  "de": "Die besten Automatik-Einstellungen der Kamera.",
+  "es": "Los mejores ajustes automáticos de la cámara.",
+  "fr": "Les meilleurs réglages automatiques de l'appareil.",
+  "hi": "कैमरे की अपनी सबसे अच्छी ऑटो सेटिंग।",
+  "it": "Le migliori impostazioni automatiche della fotocamera.",
+  "ja": "カメラ本来の最適な自動設定。",
+  "pt": "As melhores configurações automáticas da câmera.",
+  "zh": "相机自身的最佳自动设置。"
+ },
+ "dish": {
+  "de": "Gericht",
+  "es": "plato",
+  "fr": "plat",
+  "hi": "व्यंजन",
+  "it": "piatto",
+  "ja": "品",
+  "pt": "prato",
+  "zh": "道菜"
+ },
+ "Hold still — brace your elbows or lean on something.": {
+  "de": "Ruhig halten – Ellbogen abstützen oder anlehnen.",
+  "es": "Quédate quieto: apoya los codos o recuéstate en algo.",
+  "fr": "Ne bougez pas — calez vos coudes ou appuyez-vous.",
+  "hi": "स्थिर रहें — कोहनियाँ टिकाएँ या किसी चीज़ से सहारा लें।",
+  "it": "Stai fermo: appoggia i gomiti o appoggiati a qualcosa.",
+  "ja": "動かないで — ひじを固定するか、何かにもたれて。",
+  "pt": "Fique parado — apoie os cotovelos ou encoste em algo.",
+  "zh": "保持不动——稳住手肘或靠着东西。"
+ },
+ "Tilt left a little — the horizon is crooked.": {
+  "de": "Etwas nach links neigen – der Horizont ist schief.",
+  "es": "Inclina un poco a la izquierda: el horizonte está torcido.",
+  "fr": "Inclinez un peu à gauche — l'horizon penche.",
+  "hi": "थोड़ा बाईं ओर झुकाएँ — क्षितिज टेढ़ा है।",
+  "it": "Inclina un po' a sinistra: l'orizzonte è storto.",
+  "ja": "少し左に傾けて — 水平線が曲がっています。",
+  "pt": "Incline um pouco para a esquerda — o horizonte está torto.",
+  "zh": "向左稍微倾斜——地平线歪了。"
+ },
+ "Tilt right a little — the horizon is crooked.": {
+  "de": "Etwas nach rechts neigen – der Horizont ist schief.",
+  "es": "Inclina un poco a la derecha: el horizonte está torcido.",
+  "fr": "Inclinez un peu à droite — l'horizon penche.",
+  "hi": "थोड़ा दाईं ओर झुकाएँ — क्षितिज टेढ़ा है।",
+  "it": "Inclina un po' a destra: l'orizzonte è storto.",
+  "ja": "少し右に傾けて — 水平線が曲がっています。",
+  "pt": "Incline um pouco para a direita — o horizonte está torto.",
+  "zh": "向右稍微倾斜——地平线歪了。"
+ },
+ "Step back a little — you're very close to their face.": {
+  "de": "Geh etwas zurück – du bist sehr nah am Gesicht.",
+  "es": "Retrocede un poco: estás muy cerca de su cara.",
+  "fr": "Reculez un peu — vous êtes très près du visage.",
+  "hi": "थोड़ा पीछे हटें — आप चेहरे के बहुत पास हैं।",
+  "it": "Fai un passo indietro: sei molto vicino al viso.",
+  "ja": "少し下がって — 顔に近すぎます。",
+  "pt": "Afaste-se um pouco — você está muito perto do rosto.",
+  "zh": "后退一点——离脸太近了。"
+ },
+ "Move so their face isn't at the edge of the frame.": {
+  "de": "Verschieb das Bild, damit das Gesicht nicht am Rand ist.",
+  "es": "Muévete para que su cara no quede en el borde.",
+  "fr": "Décalez-vous pour que le visage ne soit pas au bord.",
+  "hi": "ऐसे हिलें कि चेहरा फ़्रेम के किनारे पर न हो।",
+  "it": "Spostati perché il viso non sia sul bordo.",
+  "ja": "顔がフレームの端に来ないよう動いて。",
+  "pt": "Mexa-se para o rosto não ficar na borda.",
+  "zh": "调整位置，别让脸在画面边缘。"
+ },
+ "Light is behind them — I've brightened their face. Turning them toward the light is even better.": {
+  "de": "Licht von hinten – ich habe das Gesicht aufgehellt. Noch besser: zum Licht drehen.",
+  "es": "La luz está detrás: he iluminado su cara. Mejor aún si se gira hacia la luz.",
+  "fr": "La lumière est derrière — j'ai éclairci le visage. Encore mieux : tournez-le vers la lumière.",
+  "hi": "रोशनी पीछे है — मैंने चेहरा रोशन किया है। उन्हें रोशनी की ओर मोड़ें तो और अच्छा।",
+  "it": "La luce è dietro: ho schiarito il viso. Ancora meglio girarlo verso la luce.",
+  "ja": "逆光です — 顔を明るくしました。光の方を向くとさらに良くなります。",
+  "pt": "A luz está atrás — clareei o rosto. Virar para a luz é ainda melhor.",
+  "zh": "逆光——我已提亮面部。让对方转向光线会更好。"
+ },
+ "Tap their face to lock focus, then shoot.": {
+  "de": "Tippe aufs Gesicht, um den Fokus zu fixieren, dann auslösen.",
+  "es": "Toca su cara para fijar el enfoque y dispara.",
+  "fr": "Touchez le visage pour verrouiller la mise au point, puis déclenchez.",
+  "hi": "फ़ोकस लॉक करने के लिए चेहरे पर टैप करें, फिर फ़ोटो लें।",
+  "it": "Tocca il viso per bloccare la messa a fuoco, poi scatta.",
+  "ja": "顔をタップしてピントを固定してから撮影。",
+  "pt": "Toque no rosto para travar o foco e fotografe.",
+  "zh": "点按面部锁定对焦，然后拍摄。"
+ },
+ "Everyone in? Leave a little room around the edges.": {
+  "de": "Alle drauf? Lass etwas Platz am Rand.",
+  "es": "¿Están todos? Deja un poco de espacio en los bordes.",
+  "fr": "Tout le monde y est ? Laissez un peu de marge.",
+  "hi": "सब आ गए? किनारों पर थोड़ी जगह छोड़ें।",
+  "it": "Ci sono tutti? Lascia un po' di spazio ai bordi.",
+  "ja": "全員入った？端に少し余白を。",
+  "pt": "Todo mundo? Deixe um pouco de espaço nas bordas.",
+  "zh": "都在画面里吗？边缘留点空间。"
+ },
+ "The sun is very bright — I've darkened it to keep the colours.": {
+  "de": "Die Sonne ist sehr hell – ich habe abgedunkelt, damit die Farben bleiben.",
+  "es": "El sol es muy brillante: lo he oscurecido para conservar los colores.",
+  "fr": "Le soleil est très vif — j'ai assombri pour garder les couleurs.",
+  "hi": "सूरज बहुत तेज़ है — रंग बचाने के लिए मैंने इसे गहरा किया है।",
+  "it": "Il sole è molto forte: ho scurito per mantenere i colori.",
+  "ja": "太陽がとても明るいので、色を残すために暗くしました。",
+  "pt": "O sol está muito forte — escureci para manter as cores.",
+  "zh": "太阳很亮——我已压暗以保留色彩。"
+ },
+ "Put the horizon on the lower line for more sky.": {
+  "de": "Setz den Horizont auf die untere Linie – für mehr Himmel.",
+  "es": "Pon el horizonte en la línea inferior para más cielo.",
+  "fr": "Placez l'horizon sur la ligne du bas pour plus de ciel.",
+  "hi": "ज़्यादा आसमान के लिए क्षितिज को नीचे वाली रेखा पर रखें।",
+  "it": "Metti l'orizzonte sulla linea bassa per più cielo.",
+  "ja": "空を広く入れるなら、水平線を下の線に。",
+  "pt": "Coloque o horizonte na linha de baixo para mais céu.",
+  "zh": "把地平线放在下方线上，天空更多。"
+ },
+ "Rest the phone on something still — this one takes a few seconds.": {
+  "de": "Leg das Handy auf etwas Ruhiges – das dauert ein paar Sekunden.",
+  "es": "Apoya el teléfono en algo firme: tarda unos segundos.",
+  "fr": "Posez le téléphone sur un support stable — cela prend quelques secondes.",
+  "hi": "फ़ोन को किसी स्थिर चीज़ पर टिकाएँ — इसमें कुछ सेकंड लगते हैं।",
+  "it": "Appoggia il telefono su qualcosa di fermo: ci vuole qualche secondo.",
+  "ja": "スマホを安定した所に置いて — 数秒かかります。",
+  "pt": "Apoie o celular em algo firme — leva alguns segundos.",
+  "zh": "把手机放稳——这张需要几秒钟。"
+ },
+ "Hold still for a moment after you tap.": {
+  "de": "Nach dem Tippen kurz ruhig halten.",
+  "es": "Quédate quieto un momento después de tocar.",
+  "fr": "Restez immobile un instant après avoir touché.",
+  "hi": "टैप करने के बाद कुछ पल स्थिर रहें।",
+  "it": "Resta fermo un attimo dopo il tocco.",
+  "ja": "タップしたら少し動かさないで。",
+  "pt": "Fique parado um instante depois de tocar.",
+  "zh": "点按后保持片刻不动。"
+ },
+ "Get down to their eye level for the best shot.": {
+  "de": "Geh auf Augenhöhe – so wird's am schönsten.",
+  "es": "Ponte a la altura de sus ojos para la mejor foto.",
+  "fr": "Mettez-vous à hauteur de ses yeux pour la meilleure photo.",
+  "hi": "सबसे अच्छी फ़ोटो के लिए उनकी आँखों की ऊँचाई पर आएँ।",
+  "it": "Mettiti all'altezza dei suoi occhi per lo scatto migliore.",
+  "ja": "目線の高さまで下がると最高の一枚に。",
+  "pt": "Abaixe até a altura dos olhos dele para a melhor foto.",
+  "zh": "蹲到它的视线高度，拍得最好。"
+ },
+ "Straight from above — keep the phone flat so the plate stays round.": {
+  "de": "Direkt von oben – halte das Telefon flach, damit der Teller rund bleibt.",
+  "es": "Desde arriba: mantén el teléfono plano para que el plato salga redondo.",
+  "fr": "Juste au-dessus — gardez le téléphone à plat pour que l’assiette reste ronde.",
+  "hi": "सीधे ऊपर से — फ़ोन सपाट रखें ताकि प्लेट गोल दिखे।",
+  "it": "Dall’alto — tieni il telefono piatto così il piatto resta rotondo.",
+  "ja": "真上から — 端末を水平に保つとお皿が丸く写ります。",
+  "pt": "Mesmo de cima — mantenha o telemóvel plano para o prato ficar redondo.",
+  "zh": "正上方拍——手机保持水平，盘子才是圆的。"
+ },
+ "Try straight from above, or a 45° angle near a window.": {
+  "de": "Probier's direkt von oben oder im 45°-Winkel am Fenster.",
+  "es": "Prueba desde arriba, o a 45° cerca de una ventana.",
+  "fr": "Essayez du dessus, ou à 45° près d'une fenêtre.",
+  "hi": "सीधे ऊपर से, या खिड़की के पास 45° के कोण से आज़माएँ।",
+  "it": "Prova dall'alto, o a 45° vicino a una finestra.",
+  "ja": "真上から、または窓辺で45°の角度から。",
+  "pt": "Tente de cima, ou num ângulo de 45° perto de uma janela.",
+  "zh": "试试正上方，或在窗边 45° 角拍。"
+ },
+ "Hold the phone flat above the page, filling the frame.": {
+  "de": "Halte das Handy flach über die Seite, bildfüllend.",
+  "es": "Sostén el teléfono plano sobre la página, llenando el encuadre.",
+  "fr": "Tenez le téléphone à plat au-dessus de la page, en remplissant le cadre.",
+  "hi": "फ़ोन को पेज के ऊपर सीधा रखें, पूरा फ़्रेम भरें।",
+  "it": "Tieni il telefono piatto sopra la pagina, riempiendo l'inquadratura.",
+  "ja": "ページの真上で水平に構え、画面いっぱいに。",
+  "pt": "Segure o celular reto sobre a página, preenchendo o quadro.",
+  "zh": "手机平放在页面正上方，填满画面。"
+ },
+ "Follow the movement and tap — the shutter is set to freeze it.": {
+  "de": "Folge der Bewegung und tippe – der Verschluss friert sie ein.",
+  "es": "Sigue el movimiento y toca: el obturador está listo para congelarlo.",
+  "fr": "Suivez le mouvement et touchez — l'obturateur est réglé pour le figer.",
+  "hi": "हलचल के साथ चलें और टैप करें — शटर उसे थामने के लिए सेट है।",
+  "it": "Segui il movimento e tocca: l'otturatore è pronto a congelarlo.",
+  "ja": "動きを追ってタップ — 動きを止める設定です。",
+  "pt": "Acompanhe o movimento e toque — o obturador vai congelá-lo.",
+  "zh": "跟着动作点按——快门已设为定格。"
+ },
+ "Bright scene — I've lifted the exposure so white stays white.": {
+  "de": "Helle Szene – ich habe die Belichtung angehoben, damit Weiß weiß bleibt.",
+  "es": "Escena luminosa: he subido la exposición para que el blanco siga blanco.",
+  "fr": "Scène lumineuse — j'ai relevé l'exposition pour que le blanc reste blanc.",
+  "hi": "चमकीला दृश्य — मैंने एक्सपोज़र बढ़ाया है ताकि सफ़ेद सफ़ेद रहे।",
+  "it": "Scena luminosa: ho alzato l'esposizione perché il bianco resti bianco.",
+  "ja": "明るいシーン — 白が白く写るよう露出を上げました。",
+  "pt": "Cena clara — aumentei a exposição para o branco ficar branco.",
+  "zh": "明亮场景——已提高曝光，白色保持白色。"
+ },
+ "Strong light behind — I've lifted the exposure. Moving so the light is beside you helps too.": {
+  "de": "Starkes Gegenlicht – ich habe die Belichtung angehoben. Seitliches Licht hilft auch.",
+  "es": "Luz fuerte detrás: he subido la exposición. Ponerte con la luz de lado también ayuda.",
+  "fr": "Forte lumière derrière — j'ai relevé l'exposition. Avoir la lumière de côté aide aussi.",
+  "hi": "पीछे तेज़ रोशनी — मैंने एक्सपोज़र बढ़ाया है। रोशनी को बगल में रखना भी मदद करता है।",
+  "it": "Luce forte dietro: ho alzato l'esposizione. Anche mettere la luce di lato aiuta.",
+  "ja": "強い逆光 — 露出を上げました。光を横に受けるとさらに良くなります。",
+  "pt": "Luz forte atrás — aumentei a exposição. Deixar a luz de lado também ajuda.",
+  "zh": "强烈逆光——已提高曝光。让光从侧面来也有帮助。"
+ },
+ "Looking up — keep the phone upright so buildings don't lean.": {
+  "de": "Nach oben – halte das Telefon aufrecht, damit Gebäude nicht kippen.",
+  "es": "Mirando hacia arriba: mantén el teléfono recto para que los edificios no se inclinen.",
+  "fr": "Vers le haut — gardez le téléphone droit pour que les bâtiments ne penchent pas.",
+  "hi": "ऊपर की ओर — फ़ोन सीधा रखें ताकि इमारतें झुकी न दिखें।",
+  "it": "Verso l’alto — tieni il telefono dritto così gli edifici non pendono.",
+  "ja": "見上げています — 建物が傾かないよう端末をまっすぐに。",
+  "pt": "A olhar para cima — mantenha o telemóvel direito para os edifícios não inclinarem.",
+  "zh": "向上拍——手机保持竖直，建筑才不会倾斜。"
+ },
+ "The sun is low — the best light of the day. Shoot now.": {
+  "de": "Die Sonne steht tief – das schönste Licht des Tages. Jetzt fotografieren.",
+  "es": "El sol está bajo: la mejor luz del día. Dispara ahora.",
+  "fr": "Le soleil est bas — la plus belle lumière de la journée. Prenez la photo maintenant.",
+  "hi": "सूरज नीचे है — दिन की सबसे अच्छी रोशनी। अभी फ़ोटो लें।",
+  "it": "Il sole è basso — la luce migliore della giornata. Scatta ora.",
+  "ja": "太陽が低い — 一日でいちばんきれいな光です。今撮りましょう。",
+  "pt": "O sol está baixo — a melhor luz do dia. Fotografe agora.",
+  "zh": "太阳很低——一天中最好的光线，现在就拍。"
+ },
+ "Put the horizon on a line, not across the middle.": {
+  "de": "Setz den Horizont auf eine Linie, nicht in die Mitte.",
+  "es": "Pon el horizonte en una línea, no en el centro.",
+  "fr": "Placez l'horizon sur une ligne, pas au milieu.",
+  "hi": "क्षितिज को बीच में नहीं, किसी रेखा पर रखें।",
+  "it": "Metti l'orizzonte su una linea, non al centro.",
+  "ja": "水平線は真ん中ではなく線の上に。",
+  "pt": "Coloque o horizonte numa linha, não no meio.",
+  "zh": "把地平线放在线上，别在正中间。"
+ },
+ "Get close and tap the detail you want sharp.": {
+  "de": "Geh nah ran und tippe auf das Detail, das scharf sein soll.",
+  "es": "Acércate y toca el detalle que quieras nítido.",
+  "fr": "Approchez-vous et touchez le détail à rendre net.",
+  "hi": "पास जाएँ और जिस हिस्से को साफ़ चाहते हैं उस पर टैप करें।",
+  "it": "Avvicinati e tocca il dettaglio da mettere a fuoco.",
+  "ja": "近づいて、くっきりさせたい所をタップ。",
+  "pt": "Chegue perto e toque no detalhe que quer nítido.",
+  "zh": "靠近并点按想拍清楚的细节。"
+ },
+ "Near a window is the best light indoors.": {
+  "de": "Am Fenster ist das beste Licht drinnen.",
+  "es": "Junto a una ventana está la mejor luz en interiores.",
+  "fr": "Près d'une fenêtre, c'est la meilleure lumière en intérieur.",
+  "hi": "घर के अंदर खिड़की के पास सबसे अच्छी रोशनी होती है।",
+  "it": "Vicino a una finestra c'è la luce migliore al chiuso.",
+  "ja": "室内なら窓際の光がいちばん。",
+  "pt": "Perto da janela é a melhor luz em ambientes internos.",
+  "zh": "室内靠窗的光线最好。"
+ },
+ "Sports & kids": {
+  "de": "Sport & Kinder",
+  "es": "Deporte y niños",
+  "fr": "Sport & enfants",
+  "hi": "खेल और बच्चे",
+  "it": "Sport e bambini",
+  "ja": "スポーツ・子ども",
+  "pt": "Esportes e crianças",
+  "zh": "运动与孩子"
+ },
+ "Low light": {
+  "de": "Wenig Licht",
+  "es": "Poca luz",
+  "fr": "Faible lumière",
+  "hi": "कम रोशनी",
+  "it": "Poca luce",
+  "ja": "暗所",
+  "pt": "Pouca luz",
+  "zh": "弱光"
+ },
+ "Interview": {
+  "de": "Interview",
+  "es": "Entrevista",
+  "fr": "Interview",
+  "hi": "इंटरव्यू",
+  "it": "Intervista",
+  "ja": "インタビュー",
+  "pt": "Entrevista",
+  "zh": "采访"
+ },
+ "Walk & talk": {
+  "de": "Gehen & Reden",
+  "es": "Caminar y hablar",
+  "fr": "Marche & parole",
+  "hi": "चलते हुए बात",
+  "it": "Cammina e parla",
+  "ja": "歩き撮り",
+  "pt": "Andar e falar",
+  "zh": "边走边说"
+ },
+ "Slow down — smooth steps keep it watchable.": {
+  "de": "Langsamer – ruhige Schritte machen es ansehbar.",
+  "es": "Más despacio: pasos suaves hacen que se vea bien.",
+  "fr": "Ralentissez — des pas souples rendent la vidéo regardable.",
+  "hi": "धीरे चलें — सधे कदम वीडियो को देखने लायक रखते हैं।",
+  "it": "Rallenta: passi fluidi lo rendono guardabile.",
+  "ja": "ゆっくり — なめらかに歩くと見やすくなります。",
+  "pt": "Mais devagar — passos suaves deixam assistível.",
+  "zh": "慢一点——步子平稳更好看。"
+ },
+ "Hold steady — move the phone slower.": {
+  "de": "Ruhig halten – bewege das Telefon langsamer.",
+  "es": "Mantén firme: mueve el teléfono más despacio.",
+  "fr": "Restez stable — bougez le téléphone plus lentement.",
+  "hi": "स्थिर रखें — फ़ोन धीरे घुमाएँ।",
+  "it": "Tieni fermo: muovi il telefono più piano.",
+  "ja": "手ブレ注意 — ゆっくり動かして。",
+  "pt": "Mantenha firme — mova o telefone mais devagar.",
+  "zh": "拿稳——慢一点移动手机。"
+ },
+ "Very dark — rest the phone on something steady.": {
+  "de": "Sehr dunkel – leg das Telefon auf etwas Stabiles.",
+  "es": "Muy oscuro: apoya el teléfono en algo firme.",
+  "fr": "Très sombre — posez le téléphone sur un appui stable.",
+  "hi": "बहुत अंधेरा — फ़ोन किसी स्थिर चीज़ पर टिकाएँ।",
+  "it": "Molto buio: appoggia il telefono su qualcosa di stabile.",
+  "ja": "とても暗い — 安定した所に置いてください。",
+  "pt": "Muito escuro — apoie o telefone em algo firme.",
+  "zh": "很暗——把手机放在稳的地方。"
+ },
+ "Too dark — find more light or switch to Low light.": {
+  "de": "Zu dunkel – such mehr Licht oder wechsle zu Wenig Licht.",
+  "es": "Demasiado oscuro: busca más luz o cambia a Poca luz.",
+  "fr": "Trop sombre — trouvez plus de lumière ou passez en Faible lumière.",
+  "hi": "बहुत अंधेरा — ज़्यादा रोशनी ढूँढें या कम रोशनी चुनें।",
+  "it": "Troppo buio: cerca più luce o passa a Poca luce.",
+  "ja": "暗すぎます — 明るい所へ行くか「暗所」に切り替えて。",
+  "pt": "Muito escuro — procure mais luz ou mude para Pouca luz.",
+  "zh": "太暗——找更亮的地方或切换到弱光。"
+ },
+ "The bright part is blown out — tap it to expose for it.": {
+  "de": "Der helle Teil ist überbelichtet – tippe darauf, um darauf zu belichten.",
+  "es": "La parte clara está quemada: tócala para exponer para ella.",
+  "fr": "La partie claire est brûlée — touchez-la pour l'exposer correctement.",
+  "hi": "चमकीला हिस्सा ज़्यादा उजला है — उस पर टैप करें।",
+  "it": "La parte chiara è bruciata: toccala per esporre su di essa.",
+  "ja": "明るい部分が白飛び — タップして露出を合わせて。",
+  "pt": "A parte clara estourou — toque nela para expor por ela.",
+  "zh": "亮部过曝——点一下按它测光。"
+ },
+ "Turn the phone sideways for a video that fills TVs and YouTube.": {
+  "de": "Dreh das Telefon quer – für Videos, die Fernseher und YouTube füllen.",
+  "es": "Gira el teléfono en horizontal para un vídeo que llene la tele y YouTube.",
+  "fr": "Tournez le téléphone à l'horizontale pour une vidéo qui remplit la TV et YouTube.",
+  "hi": "फ़ोन आड़ा करें ताकि वीडियो टीवी और YouTube पर पूरा दिखे।",
+  "it": "Gira il telefono in orizzontale per un video che riempie TV e YouTube.",
+  "ja": "横向きにするとテレビやYouTubeいっぱいに映ります。",
+  "pt": "Gire o telefone de lado para um vídeo que preenche TVs e YouTube.",
+  "zh": "横过手机，视频在电视和 YouTube 上才能铺满。"
+ },
+ "Keep going — clips under 3 seconds feel too short.": {
+  "de": "Weiter – Clips unter 3 Sekunden wirken zu kurz.",
+  "es": "Sigue: los clips de menos de 3 segundos se quedan cortos.",
+  "fr": "Continuez — les clips de moins de 3 secondes paraissent trop courts.",
+  "hi": "जारी रखें — 3 सेकंड से छोटी क्लिप बहुत छोटी लगती है।",
+  "it": "Continua: i clip sotto i 3 secondi sembrano troppo brevi.",
+  "ja": "続けて — 3秒未満は短すぎます。",
+  "pt": "Continue — clipes com menos de 3 segundos parecem curtos.",
+  "zh": "继续——少于 3 秒的视频太短。"
+ },
+ "Get close: the mic is on the phone, so 1 metre from the speaker sounds best.": {
+  "de": "Geh nah ran: Das Mikro ist im Telefon, 1 Meter vom Sprecher klingt am besten.",
+  "es": "Acércate: el micro está en el teléfono, a 1 metro de quien habla suena mejor.",
+  "fr": "Rapprochez-vous : le micro est dans le téléphone, à 1 mètre de la personne c'est idéal.",
+  "hi": "पास जाएँ: माइक फ़ोन में है, बोलने वाले से 1 मीटर पर सबसे अच्छा लगता है।",
+  "it": "Avvicinati: il microfono è nel telefono, a 1 metro da chi parla suona meglio.",
+  "ja": "近づいて：マイクは本体にあるので、話す人から1mが最適です。",
+  "pt": "Chegue perto: o microfone é do telefone, 1 metro de quem fala soa melhor.",
+  "zh": "靠近点：麦克风在手机上，离说话人 1 米效果最好。"
+ },
+ "Rental car check": {
+  "de": "Mietwagen-Check",
+  "es": "Revisión del coche de alquiler",
+  "fr": "Contrôle de la voiture de location",
+  "hi": "किराये की कार की जाँच",
+  "it": "Controllo auto a noleggio",
+  "ja": "レンタカーのチェック",
+  "pt": "Vistoria do carro alugado",
+  "zh": "租车检查"
+ },
+ "Every side, the wheels, mileage and fuel — before you drive off": {
+  "de": "Jede Seite, die Räder, Kilometerstand und Tank – bevor du losfährst",
+  "es": "Cada lado, las ruedas, el kilometraje y el combustible, antes de salir",
+  "fr": "Chaque côté, les roues, le kilométrage et le carburant – avant de partir",
+  "hi": "हर तरफ़, पहिए, माइलेज और ईंधन — निकलने से पहले",
+  "it": "Ogni lato, ruote, chilometri e carburante, prima di partire",
+  "ja": "出発前に全面・タイヤ・走行距離・燃料を",
+  "pt": "Cada lado, as rodas, a quilometragem e o combustível — antes de sair",
+  "zh": "出发前拍下每一面、车轮、里程和油量"
+ },
+ "Front": {
+  "de": "Vorne",
+  "es": "Frente",
+  "fr": "Avant",
+  "hi": "सामने",
+  "it": "Davanti",
+  "ja": "前面",
+  "pt": "Frente",
+  "zh": "正面"
+ },
+ "Step back until the whole front fits, number plate readable": {
+  "de": "Zurücktreten, bis die ganze Front drauf ist, Kennzeichen lesbar",
+  "es": "Retrocede hasta que quepa todo el frontal, matrícula legible",
+  "fr": "Recule jusqu'à voir tout l'avant, plaque lisible",
+  "hi": "पीछे हटें जब तक पूरा आगे का हिस्सा आ जाए, नंबर प्लेट पढ़ने लायक",
+  "it": "Indietreggia finché entra tutto il frontale, targa leggibile",
+  "ja": "前面全体が入るまで下がって、ナンバーが読めるように",
+  "pt": "Afaste-se até a frente toda caber, placa legível",
+  "zh": "后退到整个车头入镜，车牌清晰"
+ },
+ "Front left corner": {
+  "de": "Vorne links",
+  "es": "Esquina delantera izquierda",
+  "fr": "Angle avant gauche",
+  "hi": "आगे का बायाँ कोना",
+  "it": "Angolo anteriore sinistro",
+  "ja": "左前の角",
+  "pt": "Canto dianteiro esquerdo",
+  "zh": "左前角"
+ },
+ "Stand at an angle so the bumper and wing are in": {
+  "de": "Schräg stellen, damit Stoßstange und Kotflügel drauf sind",
+  "es": "Ponte en ángulo para que salgan el parachoques y la aleta",
+  "fr": "Place-toi en biais pour avoir le pare-chocs et l'aile",
+  "hi": "तिरछे खड़े हों ताकि बम्पर और फ़ेंडर आ जाएँ",
+  "it": "Mettiti di sbieco per prendere paraurti e parafango",
+  "ja": "バンパーとフェンダーが入るよう斜めに立って",
+  "pt": "Fique em ângulo para pegar o para-choque e o para-lama",
+  "zh": "斜着站，把保险杠和翼子板拍进去"
+ },
+ "Driver side": {
+  "de": "Fahrerseite",
+  "es": "Lado del conductor",
+  "fr": "Côté conducteur",
+  "hi": "ड्राइवर की तरफ़",
+  "it": "Lato guidatore",
+  "ja": "運転席側",
+  "pt": "Lado do motorista",
+  "zh": "驾驶员一侧"
+ },
+ "Step back until the whole side fits": {
+  "de": "Zurücktreten, bis die ganze Seite drauf ist",
+  "es": "Retrocede hasta que quepa todo el lateral",
+  "fr": "Recule jusqu'à voir tout le côté",
+  "hi": "पीछे हटें जब तक पूरी साइड आ जाए",
+  "it": "Indietreggia finché entra tutta la fiancata",
+  "ja": "側面全体が入るまで下がって",
+  "pt": "Afaste-se até a lateral toda caber",
+  "zh": "后退到整个侧面入镜"
+ },
+ "Rear left corner": {
+  "de": "Hinten links",
+  "es": "Esquina trasera izquierda",
+  "fr": "Angle arrière gauche",
+  "hi": "पीछे का बायाँ कोना",
+  "it": "Angolo posteriore sinistro",
+  "ja": "左後ろの角",
+  "pt": "Canto traseiro esquerdo",
+  "zh": "左后角"
+ },
+ "Bumper and wing at an angle": {
+  "de": "Stoßstange und Kotflügel schräg",
+  "es": "Parachoques y aleta en ángulo",
+  "fr": "Pare-chocs et aile en biais",
+  "hi": "बम्पर और फ़ेंडर तिरछे कोण से",
+  "it": "Paraurti e parafango in diagonale",
+  "ja": "バンパーとフェンダーを斜めから",
+  "pt": "Para-choque e para-lama em ângulo",
+  "zh": "斜拍保险杠和翼子板"
+ },
+ "Whole back, number plate readable": {
+  "de": "Ganzes Heck, Kennzeichen lesbar",
+  "es": "Toda la parte trasera, matrícula legible",
+  "fr": "Tout l'arrière, plaque lisible",
+  "hi": "पूरा पिछला हिस्सा, नंबर प्लेट पढ़ने लायक",
+  "it": "Tutto il retro, targa leggibile",
+  "ja": "後ろ全体、ナンバーが読めるように",
+  "pt": "Traseira inteira, placa legível",
+  "zh": "整个车尾，车牌清晰"
+ },
+ "Rear right corner": {
+  "de": "Hinten rechts",
+  "es": "Esquina trasera derecha",
+  "fr": "Angle arrière droit",
+  "hi": "पीछे का दायाँ कोना",
+  "it": "Angolo posteriore destro",
+  "ja": "右後ろの角",
+  "pt": "Canto traseiro direito",
+  "zh": "右后角"
+ },
+ "Passenger side": {
+  "de": "Beifahrerseite",
+  "es": "Lado del acompañante",
+  "fr": "Côté passager",
+  "hi": "सवारी की तरफ़",
+  "it": "Lato passeggero",
+  "ja": "助手席側",
+  "pt": "Lado do passageiro",
+  "zh": "副驾驶一侧"
+ },
+ "Front right corner": {
+  "de": "Vorne rechts",
+  "es": "Esquina delantera derecha",
+  "fr": "Angle avant droit",
+  "hi": "आगे का दायाँ कोना",
+  "it": "Angolo anteriore destro",
+  "ja": "右前の角",
+  "pt": "Canto dianteiro direito",
+  "zh": "右前角"
+ },
+ "Wheels and tyres": {
+  "de": "Räder und Reifen",
+  "es": "Ruedas y neumáticos",
+  "fr": "Roues et pneus",
+  "hi": "पहिए और टायर",
+  "it": "Ruote e pneumatici",
+  "ja": "ホイールとタイヤ",
+  "pt": "Rodas e pneus",
+  "zh": "车轮和轮胎"
+ },
+ "Close up on any scuffed rim": {
+  "de": "Nahaufnahme von zerkratzten Felgen",
+  "es": "De cerca cualquier llanta rozada",
+  "fr": "Gros plan sur les jantes rayées",
+  "hi": "घिसे रिम को पास से",
+  "it": "Da vicino i cerchi graffiati",
+  "ja": "傷のあるホイールをアップで",
+  "pt": "De perto qualquer roda raspada",
+  "zh": "特写有刮痕的轮毂"
+ },
+ "Dashboard: mileage and fuel": {
+  "de": "Armaturenbrett: Kilometerstand und Tank",
+  "es": "Tablero: kilometraje y combustible",
+  "fr": "Tableau de bord : kilométrage et carburant",
+  "hi": "डैशबोर्ड: माइलेज और ईंधन",
+  "it": "Cruscotto: chilometri e carburante",
+  "ja": "メーター：走行距離と燃料",
+  "pt": "Painel: quilometragem e combustível",
+  "zh": "仪表盘：里程和油量"
+ },
+ "Engine on, so the numbers show": {
+  "de": "Motor an, damit die Zahlen sichtbar sind",
+  "es": "Motor encendido, para que se vean los números",
+  "fr": "Moteur allumé, pour que les chiffres s'affichent",
+  "hi": "इंजन चालू, ताकि नंबर दिखें",
+  "it": "Motore acceso, così si vedono i numeri",
+  "ja": "数字が出るようエンジンをかけて",
+  "pt": "Motor ligado, para os números aparecerem",
+  "zh": "发动引擎，让数字显示出来"
+ },
+ "Inside: seats and floor": {
+  "de": "Innen: Sitze und Boden",
+  "es": "Interior: asientos y suelo",
+  "fr": "Intérieur : sièges et plancher",
+  "hi": "अंदर: सीटें और फ़र्श",
+  "it": "Interno: sedili e pavimento",
+  "ja": "車内：座席と床",
+  "pt": "Interior: bancos e assoalho",
+  "zh": "车内：座椅和地板"
+ },
+ "Any stains or tears": {
+  "de": "Flecken oder Risse",
+  "es": "Manchas o roturas",
+  "fr": "Taches ou déchirures",
+  "hi": "कोई दाग या फटन",
+  "it": "Macchie o strappi",
+  "ja": "シミや破れ",
+  "pt": "Manchas ou rasgos",
+  "zh": "任何污渍或破损"
+ },
+ "Any damage close up": {
+  "de": "Schäden aus der Nähe",
+  "es": "Cualquier daño de cerca",
+  "fr": "Les dégâts en gros plan",
+  "hi": "कोई भी नुकसान पास से",
+  "it": "Eventuali danni da vicino",
+  "ja": "傷はアップで",
+  "pt": "Qualquer dano de perto",
+  "zh": "任何损坏的特写"
+ },
+ "Fill the frame with the scratch or dent": {
+  "de": "Kratzer oder Delle bildfüllend",
+  "es": "Que el arañazo o la abolladura llene el encuadre",
+  "fr": "Remplis le cadre avec la rayure ou la bosse",
+  "hi": "खरोंच या डेंट से पूरा फ़्रेम भरें",
+  "it": "Riempi l'inquadratura con il graffio o l'ammaccatura",
+  "ja": "傷やへこみを画面いっぱいに",
+  "pt": "Encha o quadro com o arranhão ou amassado",
+  "zh": "让划痕或凹痕占满画面"
+ },
+ "Moving in or out": {
+  "de": "Ein- oder Auszug",
+  "es": "Mudanza (entrada o salida)",
+  "fr": "Emménagement ou déménagement",
+  "hi": "घर में आना या छोड़ना",
+  "it": "Trasloco in entrata o uscita",
+  "ja": "入居・退去",
+  "pt": "Mudança (entrada ou saída)",
+  "zh": "搬入或搬出"
+ },
+ "Room by room, so the deposit comes back": {
+  "de": "Zimmer für Zimmer, damit die Kaution zurückkommt",
+  "es": "Habitación por habitación, para recuperar la fianza",
+  "fr": "Pièce par pièce, pour récupérer la caution",
+  "hi": "कमरा-दर-कमरा, ताकि डिपॉज़िट वापस मिले",
+  "it": "Stanza per stanza, così riavrai la cauzione",
+  "ja": "敷金が戻るよう部屋ごとに",
+  "pt": "Cômodo por cômodo, para recuperar o depósito",
+  "zh": "一间间拍，押金才能退回"
+ },
+ "Front door and hallway": {
+  "de": "Haustür und Flur",
+  "es": "Puerta de entrada y pasillo",
+  "fr": "Porte d'entrée et couloir",
+  "hi": "मुख्य दरवाज़ा और गलियारा",
+  "it": "Porta d'ingresso e corridoio",
+  "ja": "玄関と廊下",
+  "pt": "Porta de entrada e corredor",
+  "zh": "前门和走廊"
+ },
+ "Walls and floor in one shot": {
+  "de": "Wände und Boden in einem Bild",
+  "es": "Paredes y suelo en una foto",
+  "fr": "Murs et sol en une photo",
+  "hi": "दीवारें और फ़र्श एक शॉट में",
+  "it": "Pareti e pavimento in uno scatto",
+  "ja": "壁と床を1枚に",
+  "pt": "Paredes e piso numa foto",
+  "zh": "一张照片拍下墙和地板"
+ },
+ "From the doorway, then any marks close up": {
+  "de": "Von der Tür aus, dann Spuren aus der Nähe",
+  "es": "Desde la puerta y luego cualquier marca de cerca",
+  "fr": "Depuis la porte, puis les marques en gros plan",
+  "hi": "दरवाज़े से, फिर कोई भी निशान पास से",
+  "it": "Dalla porta, poi eventuali segni da vicino",
+  "ja": "入口から、その後キズをアップで",
+  "pt": "Da porta, depois qualquer marca de perto",
+  "zh": "先从门口拍，再特写任何痕迹"
+ },
+ "Worktops, cupboards and the hob": {
+  "de": "Arbeitsflächen, Schränke und Kochfeld",
+  "es": "Encimeras, armarios y la placa",
+  "fr": "Plans de travail, placards et plaques",
+  "hi": "काउंटर, अलमारियाँ और चूल्हा",
+  "it": "Piani di lavoro, armadietti e fornelli",
+  "ja": "天板、戸棚、コンロ",
+  "pt": "Bancadas, armários e o fogão",
+  "zh": "台面、橱柜和灶台"
+ },
+ "Appliances inside": {
+  "de": "Geräte innen",
+  "es": "Electrodomésticos por dentro",
+  "fr": "Appareils à l'intérieur",
+  "hi": "अंदर के उपकरण",
+  "it": "Elettrodomestici all'interno",
+  "ja": "家電の内部",
+  "pt": "Eletrodomésticos por dentro",
+  "zh": "家电内部"
+ },
+ "Open the oven and fridge": {
+  "de": "Ofen und Kühlschrank öffnen",
+  "es": "Abre el horno y la nevera",
+  "fr": "Ouvre le four et le frigo",
+  "hi": "ओवन और फ़्रिज खोलें",
+  "it": "Apri forno e frigo",
+  "ja": "オーブンと冷蔵庫を開けて",
+  "pt": "Abra o forno e a geladeira",
+  "zh": "打开烤箱和冰箱"
+ },
+ "Bath or shower, sink, tiles and grout": {
+  "de": "Bad oder Dusche, Waschbecken, Fliesen und Fugen",
+  "es": "Bañera o ducha, lavabo, azulejos y juntas",
+  "fr": "Baignoire ou douche, lavabo, carrelage et joints",
+  "hi": "बाथटब या शावर, सिंक, टाइलें और ग्राउट",
+  "it": "Vasca o doccia, lavandino, piastrelle e fughe",
+  "ja": "浴槽・シャワー、洗面台、タイルと目地",
+  "pt": "Banheira ou chuveiro, pia, azulejos e rejunte",
+  "zh": "浴缸或淋浴、洗手池、瓷砖和填缝"
+ },
+ "From the doorway": {
+  "de": "Von der Tür aus",
+  "es": "Desde la puerta",
+  "fr": "Depuis la porte",
+  "hi": "दरवाज़े से",
+  "it": "Dalla porta",
+  "ja": "入口から",
+  "pt": "Da porta",
+  "zh": "从门口拍"
+ },
+ "Windows and blinds": {
+  "de": "Fenster und Jalousien",
+  "es": "Ventanas y persianas",
+  "fr": "Fenêtres et stores",
+  "hi": "खिड़कियाँ और ब्लाइंड्स",
+  "it": "Finestre e tapparelle",
+  "ja": "窓とブラインド",
+  "pt": "Janelas e persianas",
+  "zh": "窗户和百叶窗"
+ },
+ "Any cracks or broken slats": {
+  "de": "Risse oder gebrochene Latten",
+  "es": "Grietas o lamas rotas",
+  "fr": "Fissures ou lattes cassées",
+  "hi": "कोई दरार या टूटी पट्टियाँ",
+  "it": "Crepe o doghe rotte",
+  "ja": "ひびや割れた板",
+  "pt": "Rachaduras ou ripas quebradas",
+  "zh": "任何裂缝或断板"
+ },
+ "Carpets and floors": {
+  "de": "Teppiche und Böden",
+  "es": "Alfombras y suelos",
+  "fr": "Tapis et sols",
+  "hi": "कालीन और फ़र्श",
+  "it": "Tappeti e pavimenti",
+  "ja": "カーペットと床",
+  "pt": "Tapetes e pisos",
+  "zh": "地毯和地板"
+ },
+ "Stains or burns close up": {
+  "de": "Flecken oder Brandstellen aus der Nähe",
+  "es": "Manchas o quemaduras de cerca",
+  "fr": "Taches ou brûlures en gros plan",
+  "hi": "दाग या जले निशान पास से",
+  "it": "Macchie o bruciature da vicino",
+  "ja": "シミや焦げをアップで",
+  "pt": "Manchas ou queimaduras de perto",
+  "zh": "污渍或烧痕特写"
+ },
+ "Meter readings": {
+  "de": "Zählerstände",
+  "es": "Lecturas de contadores",
+  "fr": "Relevés de compteurs",
+  "hi": "मीटर रीडिंग",
+  "it": "Letture dei contatori",
+  "ja": "メーターの数値",
+  "pt": "Leituras dos medidores",
+  "zh": "表读数"
+ },
+ "Electricity, gas and water — numbers readable": {
+  "de": "Strom, Gas und Wasser – Zahlen lesbar",
+  "es": "Luz, gas y agua: números legibles",
+  "fr": "Électricité, gaz et eau – chiffres lisibles",
+  "hi": "बिजली, गैस और पानी — नंबर पढ़ने लायक",
+  "it": "Luce, gas e acqua: numeri leggibili",
+  "ja": "電気・ガス・水道。数字が読めるように",
+  "pt": "Luz, gás e água — números legíveis",
+  "zh": "电、气、水——数字清晰可读"
+ },
+ "Keys handed over": {
+  "de": "Übergebene Schlüssel",
+  "es": "Llaves entregadas",
+  "fr": "Clés remises",
+  "hi": "सौंपी गई चाबियाँ",
+  "it": "Chiavi consegnate",
+  "ja": "引き渡した鍵",
+  "pt": "Chaves entregues",
+  "zh": "交出的钥匙"
+ },
+ "All keys laid out together": {
+  "de": "Alle Schlüssel nebeneinander",
+  "es": "Todas las llaves juntas",
+  "fr": "Toutes les clés ensemble",
+  "hi": "सारी चाबियाँ एक साथ रखी हुई",
+  "it": "Tutte le chiavi insieme",
+  "ja": "鍵を全部並べて",
+  "pt": "Todas as chaves juntas",
+  "zh": "所有钥匙摆在一起"
+ },
+ "Something to sell": {
+  "de": "Etwas zum Verkaufen",
+  "es": "Algo para vender",
+  "fr": "Quelque chose à vendre",
+  "hi": "बेचने के लिए कुछ",
+  "it": "Qualcosa da vendere",
+  "ja": "売りたい物",
+  "pt": "Algo para vender",
+  "zh": "要卖的东西"
+ },
+ "Every angle buyers ask for, and any flaws shown honestly": {
+  "de": "Jeder Blickwinkel, den Käufer sehen wollen, und Mängel ehrlich gezeigt",
+  "es": "Todos los ángulos que piden los compradores, y los defectos mostrados con honestidad",
+  "fr": "Tous les angles que les acheteurs demandent, et les défauts montrés honnêtement",
+  "hi": "हर वह कोण जो खरीदार माँगते हैं, और कमियाँ ईमानदारी से",
+  "it": "Ogni angolazione che chiedono i compratori, e i difetti mostrati onestamente",
+  "ja": "買い手が見たい全アングルと、正直に傷も",
+  "pt": "Todos os ângulos que os compradores pedem, e defeitos mostrados com honestidade",
+  "zh": "买家想看的每个角度，瑕疵也如实展示"
+ },
+ "Plain background, good light, fill the frame": {
+  "de": "Schlichter Hintergrund, gutes Licht, Bild ausfüllen",
+  "es": "Fondo liso, buena luz, llena el encuadre",
+  "fr": "Fond uni, bonne lumière, remplis le cadre",
+  "hi": "सादा बैकग्राउंड, अच्छी रोशनी, फ़्रेम भरें",
+  "it": "Sfondo semplice, buona luce, riempi l'inquadratura",
+  "ja": "無地の背景、明るい光、画面いっぱいに",
+  "pt": "Fundo liso, boa luz, encha o quadro",
+  "zh": "纯色背景、光线充足、占满画面"
+ },
+ "Same light and background": {
+  "de": "Gleiches Licht und gleicher Hintergrund",
+  "es": "Misma luz y fondo",
+  "fr": "Même lumière et même fond",
+  "hi": "वही रोशनी और बैकग्राउंड",
+  "it": "Stessa luce e sfondo",
+  "ja": "同じ光と背景で",
+  "pt": "Mesma luz e fundo",
+  "zh": "相同的光线和背景"
+ },
+ "Sides": {
+  "de": "Seiten",
+  "es": "Laterales",
+  "fr": "Côtés",
+  "hi": "किनारे",
+  "it": "Lati",
+  "ja": "側面",
+  "pt": "Laterais",
+  "zh": "侧面"
+ },
+ "Both sides if they differ": {
+  "de": "Beide Seiten, wenn sie sich unterscheiden",
+  "es": "Ambos lados si son distintos",
+  "fr": "Les deux côtés s'ils diffèrent",
+  "hi": "दोनों तरफ़, अगर अलग हों",
+  "it": "Entrambi i lati se diversi",
+  "ja": "表裏が違えば両面",
+  "pt": "Os dois lados se forem diferentes",
+  "zh": "两面不同就都拍"
+ },
+ "Label, model or serial number": {
+  "de": "Etikett, Modell- oder Seriennummer",
+  "es": "Etiqueta, modelo o número de serie",
+  "fr": "Étiquette, modèle ou numéro de série",
+  "hi": "लेबल, मॉडल या सीरियल नंबर",
+  "it": "Etichetta, modello o numero di serie",
+  "ja": "ラベル・型番・シリアル番号",
+  "pt": "Etiqueta, modelo ou número de série",
+  "zh": "标签、型号或序列号"
+ },
+ "Close enough to read": {
+  "de": "Nah genug zum Lesen",
+  "es": "Lo bastante cerca para leerlo",
+  "fr": "Assez près pour lire",
+  "hi": "पढ़ने लायक पास से",
+  "it": "Abbastanza vicino da leggere",
+  "ja": "読めるくらい近くで",
+  "pt": "Perto o bastante para ler",
+  "zh": "近到能看清文字"
+ },
+ "Any wear or damage": {
+  "de": "Abnutzung oder Schäden",
+  "es": "Desgaste o daños",
+  "fr": "Usure ou dégâts",
+  "hi": "कोई घिसावट या नुकसान",
+  "it": "Usura o danni",
+  "ja": "摩耗や傷",
+  "pt": "Desgaste ou danos",
+  "zh": "任何磨损或损坏"
+ },
+ "Close up — buyers trust honest photos": {
+  "de": "Nahaufnahme – Käufer vertrauen ehrlichen Fotos",
+  "es": "De cerca: los compradores confían en fotos honestas",
+  "fr": "En gros plan – les acheteurs font confiance aux photos honnêtes",
+  "hi": "पास से — खरीदार ईमानदार फ़ोटो पर भरोसा करते हैं",
+  "it": "Da vicino: chi compra si fida delle foto oneste",
+  "ja": "アップで。正直な写真は買い手の信頼に",
+  "pt": "De perto — compradores confiam em fotos honestas",
+  "zh": "特写——买家信任真实的照片"
+ },
+ "Working or in use": {
+  "de": "Funktionierend oder in Gebrauch",
+  "es": "Funcionando o en uso",
+  "fr": "En marche ou en usage",
+  "hi": "चालू या इस्तेमाल में",
+  "it": "Funzionante o in uso",
+  "ja": "動作中・使用中",
+  "pt": "Funcionando ou em uso",
+  "zh": "运行中或使用中"
+ },
+ "Switched on, or with everything it comes with": {
+  "de": "Eingeschaltet oder mit allem Zubehör",
+  "es": "Encendido, o con todo lo que trae",
+  "fr": "Allumé, ou avec tous ses accessoires",
+  "hi": "चालू हालत में, या उसके साथ आने वाली हर चीज़ के साथ",
+  "it": "Acceso, o con tutto ciò che include",
+  "ja": "電源を入れた状態、または付属品すべてと",
+  "pt": "Ligado, ou com tudo que vem junto",
+  "zh": "开机状态，或连同全部配件"
+ },
+ "Parcel arrived damaged": {
+  "de": "Paket beschädigt angekommen",
+  "es": "El paquete llegó dañado",
+  "fr": "Colis arrivé abîmé",
+  "hi": "पार्सल खराब हालत में आया",
+  "it": "Pacco arrivato danneggiato",
+  "ja": "荷物が破損して届いた",
+  "pt": "Encomenda chegou danificada",
+  "zh": "包裹到货时已损坏"
+ },
+ "Proof for the seller or courier": {
+  "de": "Nachweis für Verkäufer oder Kurier",
+  "es": "Prueba para el vendedor o la mensajería",
+  "fr": "Preuve pour le vendeur ou le transporteur",
+  "hi": "विक्रेता या कूरियर के लिए सबूत",
+  "it": "Prova per il venditore o il corriere",
+  "ja": "販売者や配送業者への証拠",
+  "pt": "Prova para o vendedor ou a transportadora",
+  "zh": "给卖家或快递的证据"
+ },
+ "Box as delivered": {
+  "de": "Karton wie geliefert",
+  "es": "La caja tal como llegó",
+  "fr": "Le carton tel que livré",
+  "hi": "डिब्बा जैसा आया",
+  "it": "La scatola come consegnata",
+  "ja": "届いたままの箱",
+  "pt": "A caixa como chegou",
+  "zh": "送达时的包装盒"
+ },
+ "Before opening, all sides if you can": {
+  "de": "Vor dem Öffnen, möglichst von allen Seiten",
+  "es": "Antes de abrir, por todos los lados si puedes",
+  "fr": "Avant d'ouvrir, de tous les côtés si possible",
+  "hi": "खोलने से पहले, हो सके तो हर तरफ़ से",
+  "it": "Prima di aprire, da tutti i lati se puoi",
+  "ja": "開ける前に、できれば全面を",
+  "pt": "Antes de abrir, de todos os lados se puder",
+  "zh": "打开前，尽量拍到每一面"
+ },
+ "Shipping label": {
+  "de": "Versandetikett",
+  "es": "Etiqueta de envío",
+  "fr": "Étiquette d'expédition",
+  "hi": "शिपिंग लेबल",
+  "it": "Etichetta di spedizione",
+  "ja": "配送ラベル",
+  "pt": "Etiqueta de envio",
+  "zh": "快递单"
+ },
+ "Tracking number readable": {
+  "de": "Sendungsnummer lesbar",
+  "es": "Número de seguimiento legible",
+  "fr": "Numéro de suivi lisible",
+  "hi": "ट्रैकिंग नंबर पढ़ने लायक",
+  "it": "Numero di tracciamento leggibile",
+  "ja": "追跡番号が読めるように",
+  "pt": "Código de rastreio legível",
+  "zh": "快递单号清晰可读"
+ },
+ "Damage to the box": {
+  "de": "Schäden am Karton",
+  "es": "Daños en la caja",
+  "fr": "Dégâts sur le carton",
+  "hi": "डिब्बे का नुकसान",
+  "it": "Danni alla scatola",
+  "ja": "箱の傷み",
+  "pt": "Danos na caixa",
+  "zh": "包装盒损坏"
+ },
+ "Close up on dents, tears or wet patches": {
+  "de": "Nahaufnahme von Dellen, Rissen oder nassen Stellen",
+  "es": "De cerca abolladuras, roturas o manchas de humedad",
+  "fr": "Gros plan sur les bosses, déchirures ou traces d'humidité",
+  "hi": "डेंट, फटन या गीले धब्बों को पास से",
+  "it": "Da vicino ammaccature, strappi o macchie d'umido",
+  "ja": "へこみ・破れ・濡れ跡をアップで",
+  "pt": "De perto amassados, rasgos ou manchas molhadas",
+  "zh": "特写凹痕、破损或湿迹"
+ },
+ "Inside, as opened": {
+  "de": "Innen, wie geöffnet",
+  "es": "Por dentro, tal como se abrió",
+  "fr": "L'intérieur, tel qu'ouvert",
+  "hi": "अंदर से, जैसा खोला",
+  "it": "L'interno, appena aperto",
+  "ja": "開けたままの中身",
+  "pt": "Por dentro, como foi aberto",
+  "zh": "打开时的内部"
+ },
+ "Packing and contents as they arrived": {
+  "de": "Verpackung und Inhalt wie angekommen",
+  "es": "Embalaje y contenido tal como llegaron",
+  "fr": "Emballage et contenu à l'arrivée",
+  "hi": "पैकिंग और सामान जैसा आया",
+  "it": "Imballo e contenuto come sono arrivati",
+  "ja": "届いたままの梱包と中身",
+  "pt": "Embalagem e conteúdo como chegaram",
+  "zh": "送达时的包装和物品"
+ },
+ "Damage to the item": {
+  "de": "Schäden am Artikel",
+  "es": "Daños en el artículo",
+  "fr": "Dégâts sur l'article",
+  "hi": "सामान का नुकसान",
+  "it": "Danni all'articolo",
+  "ja": "商品の傷",
+  "pt": "Danos no item",
+  "zh": "物品损坏"
+ },
+ "Close up": {
+  "de": "Nahaufnahme",
+  "es": "De cerca",
+  "fr": "En gros plan",
+  "hi": "पास से",
+  "it": "Da vicino",
+  "ja": "アップで",
+  "pt": "De perto",
+  "zh": "特写"
+ },
+ "Long exposure failed.": {
+  "de": "Langzeitbelichtung fehlgeschlagen.",
+  "es": "La larga exposición falló.",
+  "fr": "La pose longue a échoué.",
+  "hi": "लंबा एक्सपोज़र नहीं हुआ।",
+  "it": "Lunga esposizione non riuscita.",
+  "ja": "長時間露光に失敗しました。",
+  "pt": "A longa exposição falhou.",
+  "zh": "长曝光失败。"
+ },
+ "Guided shots": {
+  "de": "Geführte Aufnahmen",
+  "es": "Fotos guiadas",
+  "fr": "Prises de vue guidées",
+  "hi": "गाइडेड शॉट्स",
+  "it": "Scatti guidati",
+  "ja": "ガイド付き撮影",
+  "pt": "Fotos guiadas",
+  "zh": "引导拍摄"
+ },
+ "Long exposure": {
+  "de": "Langzeitbelichtung",
+  "es": "Larga exposición",
+  "fr": "Pose longue",
+  "hi": "लंबा एक्सपोज़र",
+  "it": "Lunga esposizione",
+  "ja": "長時間露光",
+  "pt": "Longa exposição",
+  "zh": "长曝光"
+ },
+ "Focus": {
+  "de": "Fokus",
+  "es": "Enfoque",
+  "fr": "Mise au point",
+  "hi": "फ़ोकस",
+  "it": "Messa a fuoco",
+  "ja": "フォーカス",
+  "pt": "Foco",
+  "zh": "对焦"
+ },
+ "White balance": {
+  "de": "Weißabgleich",
+  "es": "Balance de blancos",
+  "fr": "Balance des blancs",
+  "hi": "व्हाइट बैलेंस",
+  "it": "Bilanciamento del bianco",
+  "ja": "ホワイトバランス",
+  "pt": "Balanço de branco",
+  "zh": "白平衡"
+ },
+ "Start long exposure": {
+  "de": "Langzeitbelichtung starten",
+  "es": "Iniciar larga exposición",
+  "fr": "Lancer la pose longue",
+  "hi": "लंबा एक्सपोज़र शुरू करें",
+  "it": "Avvia lunga esposizione",
+  "ja": "長時間露光を開始",
+  "pt": "Iniciar longa exposição",
+  "zh": "开始长曝光"
+ },
+ "Take photo": {
+  "de": "Foto aufnehmen",
+  "es": "Hacer foto",
+  "fr": "Prendre la photo",
+  "hi": "फ़ोटो लें",
+  "it": "Scatta foto",
+  "ja": "撮影",
+  "pt": "Tirar foto",
+  "zh": "拍照"
+ },
+ "Start recording": {
+  "de": "Aufnahme starten",
+  "es": "Empezar a grabar",
+  "fr": "Démarrer l'enregistrement",
+  "hi": "रिकॉर्डिंग शुरू करें",
+  "it": "Avvia registrazione",
+  "ja": "録画開始",
+  "pt": "Começar a gravar",
+  "zh": "开始录制"
+ },
+ "Make the PDF": {
+  "de": "PDF erstellen",
+  "es": "Crear el PDF",
+  "fr": "Créer le PDF",
+  "hi": "PDF बनाएं",
+  "it": "Crea il PDF",
+  "ja": "PDFを作成",
+  "pt": "Criar o PDF",
+  "zh": "生成 PDF"
+ },
+ "Love it — save": {
+  "de": "Gefällt mir – speichern",
+  "es": "Me encanta: guardar",
+  "fr": "J'adore — enregistrer",
+  "hi": "पसंद है — सहेजें",
+  "it": "Mi piace: salva",
+  "ja": "いいね — 保存",
+  "pt": "Amei — salvar",
+  "zh": "喜欢——保存"
+ },
+ "Your clip": {
+  "de": "Dein Clip",
+  "es": "Tu clip",
+  "fr": "Votre clip",
+  "hi": "आपकी क्लिप",
+  "it": "Il tuo clip",
+  "ja": "撮った動画",
+  "pt": "Seu clipe",
+  "zh": "你的视频"
+ },
+ "no sound": {
+  "de": "kein Ton",
+  "es": "sin sonido",
+  "fr": "sans son",
+  "hi": "आवाज़ नहीं",
+  "it": "senza audio",
+  "ja": "音声なし",
+  "pt": "sem som",
+  "zh": "无声音"
+ },
+ "Daylight": {
+  "de": "Tageslicht",
+  "es": "Luz de día",
+  "fr": "Lumière du jour",
+  "hi": "दिन का उजाला",
+  "it": "Luce diurna",
+  "ja": "昼光",
+  "pt": "Luz do dia",
+  "zh": "日光"
+ },
+ "Cloudy": {
+  "de": "Bewölkt",
+  "es": "Nublado",
+  "fr": "Nuageux",
+  "hi": "बादल",
+  "it": "Nuvoloso",
+  "ja": "曇り",
+  "pt": "Nublado",
+  "zh": "阴天"
+ },
+ "Shade": {
+  "de": "Schatten",
+  "es": "Sombra",
+  "fr": "Ombre",
+  "hi": "छाया",
+  "it": "Ombra",
+  "ja": "日陰",
+  "pt": "Sombra",
+  "zh": "阴影"
+ },
+ "Tungsten": {
+  "de": "Glühlampe",
+  "es": "Tungsteno",
+  "fr": "Tungstène",
+  "hi": "टंगस्टन",
+  "it": "Tungsteno",
+  "ja": "電球",
+  "pt": "Tungstênio",
+  "zh": "白炽灯"
+ },
+ "Fluorescent": {
+  "de": "Leuchtstoff",
+  "es": "Fluorescente",
+  "fr": "Fluorescent",
+  "hi": "फ्लोरोसेंट",
+  "it": "Fluorescente",
+  "ja": "蛍光灯",
+  "pt": "Fluorescente",
+  "zh": "荧光灯"
+ },
+ "30 frames a second, steadied, exposure and focus follow what's in the middle.": {
+  "de": "30 Bilder pro Sekunde, stabilisiert, Belichtung und Fokus folgen der Bildmitte.",
+  "es": "30 fotogramas por segundo, estabilizado; la exposición y el enfoque siguen el centro.",
+  "fr": "30 images par seconde, stabilisé, l'exposition et la mise au point suivent le centre.",
+  "hi": "30 फ़्रेम प्रति सेकंड, स्थिर, एक्सपोज़र और फ़ोकस बीच वाली चीज़ पर।",
+  "it": "30 fotogrammi al secondo, stabilizzato, esposizione e messa a fuoco seguono il centro.",
+  "ja": "毎秒30コマ、手ぶれ補正あり。露出とピントは中央に合わせます。",
+  "pt": "30 quadros por segundo, estabilizado; exposição e foco seguem o centro.",
+  "zh": "每秒 30 帧，防抖，曝光和对焦跟随画面中央。"
+ },
+ "60 frames a second and a fast shutter, so running kids and a ball stay sharp — and slow-mo looks smooth.": {
+  "de": "60 Bilder pro Sekunde und kurze Verschlusszeit: rennende Kinder und Bälle bleiben scharf – und Zeitlupe wirkt flüssig.",
+  "es": "60 fotogramas por segundo y obturador rápido: niños corriendo y una pelota salen nítidos, y la cámara lenta se ve fluida.",
+  "fr": "60 images par seconde et obturation rapide : enfants qui courent et ballon restent nets, et le ralenti est fluide.",
+  "hi": "60 फ़्रेम प्रति सेकंड और तेज़ शटर — दौड़ते बच्चे और गेंद साफ़ रहते हैं, और स्लो-मो स्मूद दिखता है।",
+  "it": "60 fotogrammi al secondo e otturatore veloce: bambini che corrono e palla restano nitidi, e lo slow motion è fluido.",
+  "ja": "毎秒60コマと速いシャッターで、走る子どもやボールもくっきり。スローモーションも滑らか。",
+  "pt": "60 quadros por segundo e obturador rápido: crianças correndo e a bola ficam nítidas, e a câmera lenta fica suave.",
+  "zh": "每秒 60 帧加快门速度，奔跑的孩子和球都清晰——慢动作也流畅。"
+ },
+ "Lets each frame gather as much light as it can and turns on low-light boost. Keep the phone still.": {
+  "de": "Jedes Bild sammelt so viel Licht wie möglich, die Schwachlicht-Verstärkung ist an. Halte das Handy ruhig.",
+  "es": "Cada fotograma recoge toda la luz posible y se activa el modo de poca luz. Mantén el teléfono quieto.",
+  "fr": "Chaque image capte le plus de lumière possible et le mode faible lumière s'active. Gardez le téléphone immobile.",
+  "hi": "हर फ़्रेम जितनी हो सके रोशनी लेता है और लो-लाइट बूस्ट चालू होता है। फ़ोन स्थिर रखें।",
+  "it": "Ogni fotogramma raccoglie più luce possibile e si attiva la modalità poca luce. Tieni fermo il telefono.",
+  "ja": "各コマができるだけ光を集め、低照度ブーストがオンになります。スマホを動かさないで。",
+  "pt": "Cada quadro capta o máximo de luz e o modo pouca luz é ativado. Mantenha o celular parado.",
+  "zh": "每帧尽量多收光，并开启弱光增强。请保持手机稳定。"
+ },
+ "Focus and exposure stay on the face in the middle; steady and quiet. Get close to the person talking.": {
+  "de": "Fokus und Belichtung bleiben auf dem Gesicht in der Mitte; ruhig und leise. Geh nah an die sprechende Person.",
+  "es": "El enfoque y la exposición se quedan en la cara del centro; estable y silencioso. Acércate a quien habla.",
+  "fr": "La mise au point et l'exposition restent sur le visage au centre ; stable et silencieux. Rapprochez-vous de la personne qui parle.",
+  "hi": "फ़ोकस और एक्सपोज़र बीच वाले चेहरे पर रहते हैं; स्थिर और शांत। बोलने वाले के पास जाएँ।",
+  "it": "Messa a fuoco ed esposizione restano sul volto al centro; stabile e silenzioso. Avvicinati a chi parla.",
+  "ja": "ピントと露出は中央の顔に固定。安定して静か。話す人に近づいて。",
+  "pt": "Foco e exposição ficam no rosto do centro; estável e silencioso. Aproxime-se de quem fala.",
+  "zh": "对焦和曝光锁定中间的人脸，稳定安静。靠近说话的人。"
+ },
+ "Strongest steadying for walking. Hold the phone at chest height and walk smoothly.": {
+  "de": "Stärkste Stabilisierung fürs Gehen. Halte das Handy auf Brusthöhe und geh gleichmäßig.",
+  "es": "La estabilización más fuerte para caminar. Sostén el teléfono a la altura del pecho y camina con suavidad.",
+  "fr": "Stabilisation maximale pour la marche. Tenez le téléphone à hauteur de poitrine et marchez en douceur.",
+  "hi": "चलते हुए सबसे मज़बूत स्थिरता। फ़ोन को सीने की ऊँचाई पर रखें और आराम से चलें।",
+  "it": "La stabilizzazione più forte per camminare. Tieni il telefono all'altezza del petto e cammina con calma.",
+  "ja": "歩き撮り用の最強の手ぶれ補正。スマホを胸の高さで持ち、なめらかに歩いて。",
+  "pt": "A estabilização mais forte para caminhar. Segure o celular na altura do peito e ande com suavidade.",
+  "zh": "最强走路防抖。把手机放在胸口高度，平稳行走。"
+ },
+ "24 frames a second with a 1/48 shutter — the film look, with natural motion blur.": {
+  "de": "24 Bilder pro Sekunde mit 1/48 s Verschluss – der Kinolook mit natürlicher Bewegungsunschärfe.",
+  "es": "24 fotogramas por segundo con obturador de 1/48: el aspecto de cine, con desenfoque de movimiento natural.",
+  "fr": "24 images par seconde avec obturation à 1/48 : le rendu cinéma, avec un flou de mouvement naturel.",
+  "hi": "1/48 शटर के साथ 24 फ़्रेम प्रति सेकंड — फ़िल्मी लुक, प्राकृतिक मोशन ब्लर के साथ।",
+  "it": "24 fotogrammi al secondo con otturatore 1/48: l'effetto cinema, con sfocatura di movimento naturale.",
+  "ja": "1/48秒シャッターで毎秒24コマ。自然なモーションブラーの映画風。",
+  "pt": "24 quadros por segundo com obturador de 1/48: o visual de cinema, com desfoque de movimento natural.",
+  "zh": "每秒 24 帧、1/48 快门——电影质感，自然的动态模糊。"
+ },
+ "%@ photos, each stamped with the time it was taken": {
+  "de": "%@ Fotos, jedes mit der Aufnahmezeit gestempelt",
+  "es": "%@ fotos, cada una con la hora en que se tomó",
+  "fr": "%@ photos, chacune marquée de l'heure de la prise",
+  "hi": "%@ फ़ोटो, हर एक पर खींचे जाने का समय",
+  "it": "%@ foto, ognuna con l'ora dello scatto",
+  "ja": "%@ 枚の写真、それぞれに撮影時刻入り",
+  "pt": "%@ fotos, cada uma com a hora em que foi tirada",
+  "zh": "%@ 张照片，每张都标有拍摄时间"
+ },
+ "Made with Tenzy on this phone. Photos are unedited apart from the stamp.": {
+  "de": "Mit Tenzy auf diesem Handy erstellt. Die Fotos sind bis auf den Stempel unbearbeitet.",
+  "es": "Hecho con Tenzy en este teléfono. Las fotos no están editadas, salvo el sello.",
+  "fr": "Créé avec Tenzy sur ce téléphone. Les photos ne sont pas retouchées, à part le tampon.",
+  "hi": "इस फ़ोन पर Tenzy से बनाया गया। स्टैम्प के अलावा फ़ोटो में कोई बदलाव नहीं।",
+  "it": "Creato con Tenzy su questo telefono. Le foto non sono modificate, a parte il timbro.",
+  "ja": "このスマホのTenzyで作成。スタンプ以外は写真を編集していません。",
+  "pt": "Feito com o Tenzy neste celular. As fotos não foram editadas, exceto o carimbo.",
+  "zh": "在本机用 Tenzy 制作。除时间戳外，照片未做任何修改。"
+ },
+ "Couldn't take that shot — try again.": {
+  "de": "Das Foto hat nicht geklappt – versuch es noch mal.",
+  "es": "No se pudo hacer la foto: inténtalo de nuevo.",
+  "fr": "Impossible de prendre la photo — réessayez.",
+  "hi": "फ़ोटो नहीं खिंच पाई — फिर से कोशिश करें।",
+  "it": "Non è stato possibile scattare — riprova.",
+  "ja": "撮影できませんでした。もう一度どうぞ。",
+  "pt": "Não foi possível tirar a foto — tente de novo.",
+  "zh": "没拍成——再试一次。"
+ },
+ "Couldn't save that clip — try again.": {
+  "de": "Der Clip konnte nicht gespeichert werden – versuch es noch mal.",
+  "es": "No se pudo guardar el clip: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer le clip — réessayez.",
+  "hi": "क्लिप सेव नहीं हो पाई — फिर से कोशिश करें।",
+  "it": "Non è stato possibile salvare la clip — riprova.",
+  "ja": "クリップを保存できませんでした。もう一度どうぞ。",
+  "pt": "Não foi possível salvar o clipe — tente de novo.",
+  "zh": "视频没能保存——再试一次。"
+ },
+ "Saved to Movies/Tenzy": {
+  "de": "In Filme/Tenzy gespeichert",
+  "es": "Guardado en Películas/Tenzy",
+  "fr": "Enregistré dans Films/Tenzy",
+  "hi": "Movies/Tenzy में सेव हुआ",
+  "it": "Salvato in Filmati/Tenzy",
+  "ja": "Movies/Tenzy に保存しました",
+  "pt": "Salvo em Filmes/Tenzy",
+  "zh": "已保存到 Movies/Tenzy"
+ },
+ "Couldn't save to Movies on this phone — use Share": {
+  "de": "Speichern in Filme ging auf diesem Handy nicht – nutze Teilen",
+  "es": "No se pudo guardar en Películas en este teléfono: usa Compartir",
+  "fr": "Impossible d'enregistrer dans Films sur ce téléphone — utilisez Partager",
+  "hi": "इस फ़ोन पर Movies में सेव नहीं हो पाया — शेयर करें",
+  "it": "Impossibile salvare in Filmati su questo telefono — usa Condividi",
+  "ja": "このスマホではMoviesに保存できません。共有を使ってください",
+  "pt": "Não foi possível salvar em Filmes neste celular — use Compartilhar",
+  "zh": "此手机无法保存到 Movies——请使用分享"
+ },
+ "Pick a job — the camera walks you round every angle that matters, stamps each photo with what it shows and when, and makes one dated PDF.": {
+  "de": "Wähle eine Aufgabe – die Kamera führt dich um jeden wichtigen Winkel, stempelt jedes Foto mit Inhalt und Zeit und macht ein datiertes PDF.",
+  "es": "Elige una tarea: la cámara te guía por cada ángulo importante, sella cada foto con lo que muestra y cuándo, y crea un PDF con fecha.",
+  "fr": "Choisissez une tâche — l'appareil vous guide sur chaque angle utile, marque chaque photo de ce qu'elle montre et de l'heure, et crée un PDF daté.",
+  "hi": "एक काम चुनें — कैमरा हर ज़रूरी कोण पर ले चलता है, हर फ़ोटो पर क्या है और कब लिया, यह छापता है, और एक तारीख़ वाली PDF बनाता है।",
+  "it": "Scegli un lavoro: la fotocamera ti guida in ogni angolo che conta, timbra ogni foto con cosa mostra e quando, e crea un PDF datato.",
+  "ja": "用途を選ぶと、カメラが大事な角度を順に案内し、各写真に内容と日時を入れて、日付入りPDFを1つ作ります。",
+  "pt": "Escolha uma tarefa: a câmera guia você por cada ângulo importante, carimba cada foto com o que mostra e quando, e cria um PDF datado.",
+  "zh": "选一项任务——相机带你拍完每个重要角度，在每张照片上标注内容和时间，并生成一份带日期的 PDF。"
+ },
+ "%@ shots": {
+  "de": "%@ Aufnahmen",
+  "es": "%@ fotos",
+  "fr": "%@ prises",
+  "hi": "%@ शॉट",
+  "it": "%@ scatti",
+  "ja": "%@ 枚",
+  "pt": "%@ fotos",
+  "zh": "%@ 张"
+ },
+ "Exposing… %@%%": {
+  "de": "Belichtet… %@%%",
+  "es": "Exponiendo… %@%%",
+  "fr": "Exposition… %@%%",
+  "hi": "एक्सपोज़ हो रहा है… %@%%",
+  "it": "Esposizione… %@%%",
+  "ja": "露光中… %@%%",
+  "pt": "Expondo… %@%%",
+  "zh": "曝光中… %@%%"
+ },
+ "All done — make the PDF.": {
+  "de": "Alles fertig – erstelle das PDF.",
+  "es": "Listo: crea el PDF.",
+  "fr": "Terminé — créez le PDF.",
+  "hi": "सब हो गया — PDF बनाएँ।",
+  "it": "Fatto — crea il PDF.",
+  "ja": "完了 — PDFを作りましょう。",
+  "pt": "Pronto — crie o PDF.",
+  "zh": "全部完成——生成 PDF。"
+ },
+ "Manual — your settings. Tap Auto to let Tenzy set it up again.": {
+  "de": "Manuell – deine Einstellungen. Tippe auf Auto, damit Tenzy wieder übernimmt.",
+  "es": "Manual: tus ajustes. Toca Auto para que Tenzy lo configure otra vez.",
+  "fr": "Manuel — vos réglages. Touchez Auto pour que Tenzy reprenne la main.",
+  "hi": "मैनुअल — आपकी सेटिंग। Tenzy से फिर सेट कराने के लिए Auto दबाएँ।",
+  "it": "Manuale: le tue impostazioni. Tocca Auto per far impostare di nuovo a Tenzy.",
+  "ja": "手動 — あなたの設定。Autoをタップすると Tenzy が再設定します。",
+  "pt": "Manual — suas configurações. Toque em Auto para o Tenzy ajustar de novo.",
+  "zh": "手动——你的设置。点 Auto 让 Tenzy 重新设置。"
+ },
+ "This phone doesn't allow manual ISO and shutter, so exposure stays automatic.": {
+  "de": "Dieses Handy erlaubt kein manuelles ISO und keine manuelle Verschlusszeit, die Belichtung bleibt automatisch.",
+  "es": "Este teléfono no permite ISO ni obturador manuales, así que la exposición sigue automática.",
+  "fr": "Ce téléphone ne permet pas l'ISO et la vitesse manuels, l'exposition reste automatique.",
+  "hi": "यह फ़ोन मैनुअल ISO और शटर की अनुमति नहीं देता, इसलिए एक्सपोज़र ऑटो रहता है।",
+  "it": "Questo telefono non consente ISO e otturatore manuali, quindi l'esposizione resta automatica.",
+  "ja": "このスマホは手動ISOとシャッターに対応していないため、露出は自動のままです。",
+  "pt": "Este celular não permite ISO e obturador manuais, então a exposição fica automática.",
+  "zh": "此手机不支持手动 ISO 和快门，曝光保持自动。"
+ },
+ "Focus: auto": {
+  "de": "Fokus: automatisch",
+  "es": "Enfoque: automático",
+  "fr": "Mise au point : auto",
+  "hi": "फ़ोकस: ऑटो",
+  "it": "Messa a fuoco: auto",
+  "ja": "ピント：自動",
+  "pt": "Foco: automático",
+  "zh": "对焦：自动"
+ },
+ "Rest the phone on something still. Frames are stacked into one picture — water turns silky, lights leave trails.": {
+  "de": "Leg das Handy auf etwas Ruhiges. Bilder werden zu einem gestapelt – Wasser wird seidig, Lichter ziehen Spuren.",
+  "es": "Apoya el teléfono en algo firme. Los fotogramas se apilan en una imagen: el agua se vuelve sedosa y las luces dejan estelas.",
+  "fr": "Posez le téléphone sur quelque chose de stable. Les images sont empilées en une seule — l'eau devient soyeuse, les lumières laissent des traînées.",
+  "hi": "फ़ोन को किसी स्थिर चीज़ पर रखें। फ़्रेम मिलाकर एक तस्वीर बनती है — पानी रेशमी, रोशनी की लकीरें।",
+  "it": "Appoggia il telefono su qualcosa di fermo. I fotogrammi si sommano in un'unica immagine: l'acqua diventa setosa, le luci lasciano scie.",
+  "ja": "スマホを動かないものに置いて。コマを重ねて1枚に — 水はシルクのように、光は軌跡に。",
+  "pt": "Apoie o celular em algo firme. Os quadros são empilhados numa imagem — a água fica sedosa, as luzes deixam rastros.",
+  "zh": "把手机放在稳的地方。多帧叠成一张——水变得如丝，灯光留下轨迹。"
+ },
+ "Exposing…": {
+  "de": "Belichtet…",
+  "es": "Exponiendo…",
+  "fr": "Exposition…",
+  "hi": "एक्सपोज़ हो रहा है…",
+  "it": "Esposizione…",
+  "ja": "露光中…",
+  "pt": "Expondo…",
+  "zh": "曝光中…"
+ },
+ "The microphone is off for Tenzy, so clips are filmed silent.": {
+  "de": "Das Mikrofon ist für Tenzy aus, Clips werden ohne Ton gefilmt.",
+  "es": "El micrófono está desactivado para Tenzy, así que los clips se graban sin sonido.",
+  "fr": "Le micro est désactivé pour Tenzy, les clips sont filmés sans son.",
+  "hi": "Tenzy के लिए माइक बंद है, इसलिए क्लिप बिना आवाज़ के बनेंगी।",
+  "it": "Il microfono è disattivato per Tenzy, quindi le clip sono senza audio.",
+  "ja": "Tenzyのマイクがオフのため、クリップは無音で撮影されます。",
+  "pt": "O microfone está desativado para o Tenzy, então os clipes são gravados sem som.",
+  "zh": "Tenzy 的麦克风已关闭，视频将无声录制。"
+ },
+ "Take: %@": {
+  "de": "Aufnehmen: %@",
+  "es": "Hacer: %@",
+  "fr": "Prendre : %@",
+  "hi": "लें: %@",
+  "it": "Scatta: %@",
+  "ja": "撮影：%@",
+  "pt": "Tirar: %@",
+  "zh": "拍摄：%@"
+ },
+ "Skip this one": {
+  "de": "Diese überspringen",
+  "es": "Saltar esta",
+  "fr": "Passer celle-ci",
+  "hi": "इसे छोड़ें",
+  "it": "Salta questa",
+  "ja": "これはスキップ",
+  "pt": "Pular esta",
+  "zh": "跳过这张"
+ },
+ "%@ of %@ taken": {
+  "de": "%@ von %@ aufgenommen",
+  "es": "%@ de %@ hechas",
+  "fr": "%@ sur %@ prises",
+  "hi": "%@ में से %@ ली गईं",
+  "it": "%@ di %@ scattate",
+  "ja": "%@ / %@ 枚撮影済み",
+  "pt": "%@ de %@ tiradas",
+  "zh": "已拍 %@ / %@"
+ },
+ "Make the PDF now (%@ photos)": {
+  "de": "PDF jetzt erstellen (%@ Fotos)",
+  "es": "Crear el PDF ahora (%@ fotos)",
+  "fr": "Créer le PDF maintenant (%@ photos)",
+  "hi": "अभी PDF बनाएँ (%@ फ़ोटो)",
+  "it": "Crea il PDF ora (%@ foto)",
+  "ja": "今すぐPDFを作る（%@ 枚）",
+  "pt": "Criar o PDF agora (%@ fotos)",
+  "zh": "现在生成 PDF（%@ 张）"
+ },
+ "Pick another job": {
+  "de": "Andere Aufgabe wählen",
+  "es": "Elegir otra tarea",
+  "fr": "Choisir une autre tâche",
+  "hi": "दूसरा काम चुनें",
+  "it": "Scegli un altro lavoro",
+  "ja": "別の用途を選ぶ",
+  "pt": "Escolher outra tarefa",
+  "zh": "换一个任务"
+ },
+ "Everything stays on the phone. Manual ISO, shutter and focus work where the phone allows it; elsewhere Pro Camera stays automatic so you always get the shot.": {
+  "de": "Alles bleibt auf dem Handy. Manuelles ISO, Verschluss und Fokus gehen, wo das Handy es erlaubt; sonst bleibt Pro Camera automatisch, damit du immer das Foto bekommst.",
+  "es": "Todo se queda en el teléfono. ISO, obturador y enfoque manuales funcionan donde el teléfono lo permite; si no, Pro Camera sigue automática para que siempre tengas la foto.",
+  "fr": "Tout reste sur le téléphone. ISO, vitesse et mise au point manuels fonctionnent si le téléphone le permet ; sinon Pro Camera reste automatique pour que vous ayez toujours la photo.",
+  "hi": "सब कुछ फ़ोन पर ही रहता है। मैनुअल ISO, शटर और फ़ोकस वहाँ चलते हैं जहाँ फ़ोन अनुमति दे; बाकी जगह Pro Camera ऑटो रहता है ताकि फ़ोटो हमेशा मिले।",
+  "it": "Tutto resta sul telefono. ISO, otturatore e messa a fuoco manuali funzionano dove il telefono lo consente; altrimenti Pro Camera resta automatica, così hai sempre lo scatto.",
+  "ja": "すべてスマホの中だけ。手動ISO・シャッター・ピントは対応機種で使え、それ以外はPro Cameraが自動のままなので必ず撮れます。",
+  "pt": "Tudo fica no celular. ISO, obturador e foco manuais funcionam onde o celular permite; nos demais, a Pro Camera fica automática para você sempre ter a foto.",
+  "zh": "一切都留在手机上。手动 ISO、快门和对焦在手机支持时可用；否则 Pro Camera 保持自动，保证你总能拍到。"
+ },
+ "Film another": {
+  "de": "Noch einen filmen",
+  "es": "Grabar otro",
+  "fr": "Filmer un autre",
+  "hi": "एक और फ़िल्माएँ",
+  "it": "Riprendi un'altra",
+  "ja": "もう1本撮る",
+  "pt": "Filmar outro",
+  "zh": "再拍一段"
  }
 }
