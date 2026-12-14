@@ -27,6 +27,11 @@ has one tile, no tab scrolls, and every tile says a different job.
    each needs its own tile and screen)
 3. Photo: Photo Studio, Sticker, Collage, Comic, Face Emoji; Video: effects, Post a Video, Animate, Fit under a limit
 4. Audio: Editor, Convert, Song info, Soundboard, Audio Lab, Notes from Speech
+   - 14 Dec (branch android-tools-b): Trim & Fade, Ringtone, Join & Speed, Audio Cleanup, Compress Audio, Audio Convert,
+     Name My Audio, Change a Voice, Meeting Notes, plus the Audio Editor and Notes from Speech menus, ported (tools/audio).
+     Android differences: no Shazam, so Name My Audio names from what's said (Android 13+) or the day; formats are M4A, WAV
+     and OGG/Opus (no AIFF/CAF, no MP3 writer on either phone); Ringtone adds the tone to the phone's own Ringtones list and
+     opens Sound settings (no WRITE_SETTINGS permission); Meeting Notes needs Android 13+ to read a file; Join is sound only.
 5. Menu Assistant, Business Cards, Price Watch, Vault, Measure (ARCore), Fix files that won't open, Zip
 
 Each one ships with: its tile and job name, translations in the 8 languages, a JVM test for its engine, and a
