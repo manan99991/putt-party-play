@@ -1,0 +1,1 @@
+SLOW| main thread busy at 13:56:55 (sample 5): 66% busy in: protocol witness for View.body.getter in conformance MakeTile | MakeTile.body.getter | closure #1 in MakeTile.body.getter | closure #1 in closure #1 in MakeTile.body.getter
