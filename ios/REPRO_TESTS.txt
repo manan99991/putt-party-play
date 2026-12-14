@@ -1,2 +1,3 @@
 HandyToolsTests/FileLandingTests
 HandyToolsUITests/FileOpenTests
+HandyToolsTests/ShareHandOffTests

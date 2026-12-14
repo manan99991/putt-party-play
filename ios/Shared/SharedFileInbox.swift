@@ -1,4 +1,5 @@
 import Foundation
+import UserNotifications
 
 /// Files the Share sheet hands to Tenzy (14 Dec, Manan: a video shared to Tenzy hit "open Tenzy and tap Start with what
 /// you have"). Apple gives a share extension no supported way to open its app ("There's no supported way for you to
@@ -42,6 +43,20 @@ enum SharedFileInbox {
         }
         if n == 0 { try? fm.removeItem(at: batch) }
         return n
+    }
+
+    /// The "Ready in Tenzy" alert the Share sheet posts once the files are here (only when alerts are already allowed).
+    /// Tapping it opens Tenzy on the file page: `open: fileviewer` is what the app's alert handler follows. One builder
+    /// for the share extension and the UI test that taps a real alert, so the test checks the alert people get. The
+    /// caller passes the words already translated (L in the share sheet and the app; this file is also in the widget).
+    static let readyUserInfo: [String: String] = ["open": "fileviewer"]
+    static func readyAlert(title: String, body: String) -> UNMutableNotificationContent {
+        let c = UNMutableNotificationContent()
+        c.title = title
+        c.body = body
+        c.userInfo = readyUserInfo
+        c.sound = nil
+        return c
     }
 
     /// True when a batch is waiting.

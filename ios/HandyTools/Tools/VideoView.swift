@@ -88,6 +88,7 @@ struct VideoView: View {
                         Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
+                PickAnyFileButton(accepts: [.movie]) { open($0) }
                 Text(L("Or make a GIF from photos:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 PhotosPicker(selection: $gifPhotoItems, maxSelectionCount: 30, matching: .images) {
                     Label(L("Choose photos for a GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)

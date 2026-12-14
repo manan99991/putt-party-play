@@ -106,11 +106,7 @@ final class ShareModel: ObservableObject {
             let settings = await center.notificationSettings()
             let canAlert = [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus)
             if canAlert {
-                let c = UNMutableNotificationContent()
-                c.title = L("Ready in Tenzy")
-                c.body = L(n == 1 ? "Tap to open your file." : "Tap to open your files.")
-                c.userInfo = ["open": "fileviewer"]
-                c.sound = nil
+                let c = SharedFileInbox.readyAlert(title: L("Ready in Tenzy"), body: L(n == 1 ? "Tap to open your file." : "Tap to open your files."))
                 try? await center.add(UNNotificationRequest(identifier: "shared-file-\(UUID().uuidString.prefix(6))", content: c, trigger: nil))
             }
             phase = .handedOff(alerted: canAlert)

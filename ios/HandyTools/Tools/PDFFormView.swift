@@ -34,9 +34,7 @@ struct PDFFormView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .handoff("pdfform") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
@@ -48,6 +46,7 @@ struct PDFFormView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)

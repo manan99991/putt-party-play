@@ -60,10 +60,7 @@ struct AudioMixView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie],
-                      allowsMultipleSelection: true) { res in
-            if case .success(let urls) = res { add(urls) }
-        }
+        .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in add(urls) }
         // The clips you picked stay picked on both sides — switching to Change speed never drops any.
         .onChange(of: mode) { _, _ in errorText = nil }
         .finishes(working, tool: "Join & Speed")
@@ -130,6 +127,7 @@ struct AudioMixView: View {
                 Button { showFiles = true } label: {
                     Label(L("From Files"), systemImage: "folder").frame(maxWidth: .infinity)
                 }.primaryButton()
+                PickAnyFileButton(accepts: [.audio, .movie]) { add([$0]) }
                 FromVideosButton(multiple: true) { add($0) }
             } else {
                 ForEach(clips) { c in

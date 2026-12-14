@@ -149,6 +149,8 @@ enum FileLanding {
 
     /// Files the Share sheet left in the app group: opened now, on their page. Called whenever Tenzy comes to the front.
     @MainActor static func checkSharedInbox() {
+        // The "Ready in Tenzy" test leaves its file waiting for the relaunch the tapped alert makes, not this launch.
+        if Launch.uitest, Launch.args.contains("-sharedready") { return }
         let urls = SharedFileInbox.takeNewest()
         if !urls.isEmpty { openedFromOutside(urls) }
     }

@@ -78968,5 +78968,165 @@
   "ja": "ファイル",
   "pt": "Um ficheiro",
   "zh": "一个文件"
+ },
+ "Pick any file": {
+  "de": "Beliebige Datei wählen",
+  "es": "Elegir cualquier archivo",
+  "fr": "Choisir n'importe quel fichier",
+  "hi": "कोई भी फ़ाइल चुनें",
+  "it": "Scegli un file qualsiasi",
+  "ja": "どのファイルでも選ぶ",
+  "pt": "Escolher qualquer ficheiro",
+  "zh": "选择任意文件"
+ },
+ "This phone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone.": {
+  "de": "Dieses Handy kann diese Art Video nicht selbst abspielen, deshalb macht Tenzy daraus auf deinem Handy ein MP4.",
+  "es": "Este teléfono no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en MP4 en tu teléfono.",
+  "fr": "Ce téléphone ne sait pas lire ce type de vidéo tout seul, alors Tenzy la transforme en MP4 sur votre téléphone.",
+  "hi": "यह फ़ोन इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर ही MP4 में बदल रहा है।",
+  "it": "Questo telefono non riesce a riprodurre da solo questo tipo di video, quindi Tenzy lo sta trasformando in un MP4 sul tuo telefono.",
+  "ja": "この端末はこの種類の動画をそのまま再生できないため、Tenzy が端末上で MP4 に変換しています。",
+  "pt": "Este telemóvel não consegue reproduzir sozinho este tipo de vídeo, por isso o Tenzy está a convertê-lo em MP4 no seu telemóvel.",
+  "zh": "这部手机无法直接播放这类视频，所以 Tenzy 正在手机上把它转换成 MP4。"
+ },
+ "Making it an MP4…": {
+  "de": "Wird zu MP4…",
+  "es": "Convirtiendo a MP4…",
+  "fr": "Conversion en MP4…",
+  "hi": "MP4 बना रहे हैं…",
+  "it": "Conversione in MP4…",
+  "ja": "MP4 に変換中…",
+  "pt": "A converter para MP4…",
+  "zh": "正在转换为 MP4…"
+ },
+ "DVD video": {
+  "de": "DVD-Video",
+  "es": "Vídeo de DVD",
+  "fr": "Vidéo DVD",
+  "hi": "DVD वीडियो",
+  "it": "Video DVD",
+  "ja": "DVD ビデオ",
+  "pt": "Vídeo de DVD",
+  "zh": "DVD 视频"
+ },
+ "MPEG video": {
+  "de": "MPEG-Video",
+  "es": "Vídeo MPEG",
+  "fr": "Vidéo MPEG",
+  "hi": "MPEG वीडियो",
+  "it": "Video MPEG",
+  "ja": "MPEG ビデオ",
+  "pt": "Vídeo MPEG",
+  "zh": "MPEG 视频"
+ },
+ "Windows Media video": {
+  "de": "Windows-Media-Video",
+  "es": "Vídeo de Windows Media",
+  "fr": "Vidéo Windows Media",
+  "hi": "Windows Media वीडियो",
+  "it": "Video Windows Media",
+  "ja": "Windows Media ビデオ",
+  "pt": "Vídeo Windows Media",
+  "zh": "Windows Media 视频"
+ },
+ "Flash video": {
+  "de": "Flash-Video",
+  "es": "Vídeo Flash",
+  "fr": "Vidéo Flash",
+  "hi": "Flash वीडियो",
+  "it": "Video Flash",
+  "ja": "Flash ビデオ",
+  "pt": "Vídeo Flash",
+  "zh": "Flash 视频"
+ },
+ "RealVideo": {
+  "de": "RealVideo",
+  "es": "RealVideo",
+  "fr": "RealVideo",
+  "hi": "RealVideo",
+  "it": "RealVideo",
+  "ja": "RealVideo",
+  "pt": "RealVideo",
+  "zh": "RealVideo"
+ },
+ "AVI video": {
+  "de": "AVI-Video",
+  "es": "Vídeo AVI",
+  "fr": "Vidéo AVI",
+  "hi": "AVI वीडियो",
+  "it": "Video AVI",
+  "ja": "AVI ビデオ",
+  "pt": "Vídeo AVI",
+  "zh": "AVI 视频"
+ },
+ "Camcorder video": {
+  "de": "Camcorder-Video",
+  "es": "Vídeo de videocámara",
+  "fr": "Vidéo de caméscope",
+  "hi": "कैमकॉर्डर वीडियो",
+  "it": "Video della videocamera",
+  "ja": "ビデオカメラの動画",
+  "pt": "Vídeo de câmara de vídeo",
+  "zh": "摄像机视频"
+ },
+ "Your video is ready to play. Tap to see it.": {
+  "de": "Dein Video ist bereit. Tippe, um es anzusehen.",
+  "es": "Tu vídeo está listo. Toca para verlo.",
+  "fr": "Votre vidéo est prête. Touchez pour la voir.",
+  "hi": "आपका वीडियो चलने के लिए तैयार है। देखने के लिए टैप करें।",
+  "it": "Il tuo video è pronto. Tocca per vederlo.",
+  "ja": "動画の準備ができました。タップして見る。",
+  "pt": "O seu vídeo está pronto. Toque para o ver.",
+  "zh": "你的视频已可播放。轻点查看。"
+ },
+ "Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings.": {
+  "de": "Alte Videos (DVD, WMV, Flash und mehr) werden mit FFmpeg 7.1 (ffmpeg.org) abgespielt, lizenziert unter der LGPL 2.1 und unverändert als eigene Bibliotheken genutzt. Quellcode: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Die genauen Build-Einstellungen bekommst du auf Anfrage.",
+  "es": "Los vídeos antiguos (DVD, WMV, Flash y más) se reproducen con FFmpeg 7.1 (ffmpeg.org), con licencia LGPL 2.1 y usado sin cambios como bibliotecas separadas. Su código fuente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Pídenos la configuración exacta de compilación.",
+  "fr": "Les anciennes vidéos (DVD, WMV, Flash et autres) sont lues avec FFmpeg 7.1 (ffmpeg.org), sous licence LGPL 2.1 et utilisé sans modification sous forme de bibliothèques séparées. Son code source : ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Demandez-nous les réglages de compilation exacts.",
+  "hi": "पुराने वीडियो (DVD, WMV, Flash और अन्य) FFmpeg 7.1 (ffmpeg.org) से चलाए जाते हैं, जो LGPL 2.1 के तहत लाइसेंस है और बिना बदलाव के अलग लाइब्रेरी के रूप में इस्तेमाल होता है। इसका सोर्स: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. सटीक बिल्ड सेटिंग्स के लिए हमसे पूछें।",
+  "it": "I video vecchi (DVD, WMV, Flash e altri) vengono riprodotti con FFmpeg 7.1 (ffmpeg.org), con licenza LGPL 2.1 e usato senza modifiche come librerie separate. Il codice sorgente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Chiedici le impostazioni di compilazione esatte.",
+  "ja": "古い動画（DVD、WMV、Flash など）は FFmpeg 7.1（ffmpeg.org）で再生しています。LGPL 2.1 でライセンスされ、変更せずに個別のライブラリとして使っています。ソース：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。正確なビルド設定はお問い合わせください。",
+  "pt": "Os vídeos antigos (DVD, WMV, Flash e outros) são reproduzidos com o FFmpeg 7.1 (ffmpeg.org), licenciado sob a LGPL 2.1 e usado sem alterações como bibliotecas separadas. O código-fonte: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Peça-nos as definições exatas de compilação.",
+  "zh": "旧视频（DVD、WMV、Flash 等）使用 FFmpeg 7.1（ffmpeg.org）播放，采用 LGPL 2.1 许可，以独立库的形式原样使用。源代码：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。如需确切的编译设置，请联系我们。"
+ },
+ "Read the licence": {
+  "de": "Lizenz lesen",
+  "es": "Leer la licencia",
+  "fr": "Lire la licence",
+  "hi": "लाइसेंस पढ़ें",
+  "it": "Leggi la licenza",
+  "ja": "ライセンスを読む",
+  "pt": "Ler a licença",
+  "zh": "阅读许可证"
+ },
+ "Hide the licence": {
+  "de": "Lizenz ausblenden",
+  "es": "Ocultar la licencia",
+  "fr": "Masquer la licence",
+  "hi": "लाइसेंस छिपाएँ",
+  "it": "Nascondi la licenza",
+  "ja": "ライセンスを隠す",
+  "pt": "Ocultar a licença",
+  "zh": "隐藏许可证"
+ },
+ "Tap a file to open it and see everything for it. Tap Select to save or share several at once.": {
+  "de": "Tippe auf eine Datei, um sie zu öffnen und alles dafür zu sehen. Tippe auf Auswählen, um mehrere auf einmal zu sichern oder zu teilen.",
+  "es": "Toca un archivo para abrirlo y ver todo lo que puedes hacer. Toca Seleccionar para guardar o compartir varios a la vez.",
+  "fr": "Touchez un fichier pour l'ouvrir et voir tout ce qu'on peut en faire. Touchez Sélectionner pour en enregistrer ou partager plusieurs à la fois.",
+  "hi": "किसी फ़ाइल को खोलने और उसके लिए सब कुछ देखने के लिए टैप करें। कई फ़ाइलें एक साथ सेव या शेयर करने के लिए चुनें पर टैप करें।",
+  "it": "Tocca un file per aprirlo e vedere tutto quello che puoi farci. Tocca Seleziona per salvarne o condividerne diversi insieme.",
+  "ja": "ファイルをタップすると開いて、できることがすべて表示されます。複数をまとめて保存・共有するには「選択」をタップ。",
+  "pt": "Toque num ficheiro para o abrir e ver tudo o que pode fazer com ele. Toque em Selecionar para guardar ou partilhar vários de uma vez.",
+  "zh": "轻点文件即可打开并查看能做的一切。轻点“选择”可一次保存或分享多个。"
+ },
+ "Send it on, or keep a copy": {
+  "de": "Weitergeben oder eine Kopie behalten",
+  "es": "Envíalo o guarda una copia",
+  "fr": "L'envoyer ou en garder une copie",
+  "hi": "आगे भेजें, या एक कॉपी रखें",
+  "it": "Invialo o tienine una copia",
+  "ja": "送る、またはコピーを保存",
+  "pt": "Enviar ou guardar uma cópia",
+  "zh": "发送出去，或保存一份"
  }
 }
