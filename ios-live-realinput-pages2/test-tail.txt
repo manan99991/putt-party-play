@@ -1,40 +1,40 @@
-    t =   724.55s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   724.59s Checking existence of `Button (Element at index 0)`
-    t =   724.64s Find the Button (Element at index 0)
-    t =   724.70s Find the "chevron.left" Button
-    t =   724.76s Find the "chevron.left" Button
-    t =   724.84s Find the "chevron.left" Button
-    t =   724.87s Checking existence of `"ActivityListView" Other`
-    t =   724.95s Checking existence of `"ActivityListView" Other`
-    t =   725.02s Checking existence of `"ActivityListView" Other`
-    t =   725.09s Tap "chevron.left" Button[0.50, 0.50]
-    t =   725.09s     Wait for com.tenzy.toolkit to idle
-    t =   725.10s     Find the "chevron.left" Button
-    t =   725.15s     Check for interrupting elements affecting "chevron.left" Button
-    t =   725.21s     Synthesize event
-    t =   725.21s         Find the "chevron.left" Button
-    t =   725.26s         Find the "chevron.left" Button
-    t =   725.32s         Find the "chevron.left" Button
-    t =   725.68s     Wait for com.tenzy.toolkit to idle
-    t =   726.90s Checking existence of `"Leave" Button`
-    t =   727.08s Checking existence of `"Leave" Button`
-    t =   727.13s Checking existence of `"Discard" Button`
-    t =   727.18s Checking existence of `"Discard" Button`
-    t =   727.22s Checking existence of `"Close" Button`
-    t =   727.27s Checking existence of `"Close" Button`
-    t =   727.31s Checking existence of `"Don't Save" Button`
-    t =   727.37s Checking existence of `"Don't Save" Button`
-    t =   727.44s Waiting 10.0s for "chevron.left" Button to not exist
-<unknown>:0: warning: -[HandyToolsUITests.ResultPageTests testFlowResultPages4] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =   728.51s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
-    t =   728.51s         Checking existence of `"chevron.left" Button`
-    t =   728.57s Waiting 10.0s for Any (First Match) to exist
-    t =   729.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   729.61s         Checking existence of `Any (First Match)`
-RESULTPAGE run-video-post: ok — 0 share button(s), 76s
-    t =   729.65s Terminate com.tenzy.toolkit:54262
-    t =   730.71s Open com.tenzy.toolkit
-    t =   730.71s     Launch com.tenzy.toolkit
-2026-12-14 12:09:55.158 xcodebuild[3055:15388] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 12:09:55.158 xcodebuild[3055:15388] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   731.66s         Setting up automation session
+    t =  1311.84s Find the Button (Element at index 0)
+    t =  1311.91s Find the "chevron.left" Button
+    t =  1311.98s Find the "chevron.left" Button
+    t =  1312.10s Find the "chevron.left" Button
+    t =  1312.18s Checking existence of `"ActivityListView" Other`
+    t =  1312.27s Checking existence of `"ActivityListView" Other`
+    t =  1312.35s Checking existence of `"ActivityListView" Other`
+    t =  1312.46s Tap "chevron.left" Button[0.50, 0.50]
+    t =  1312.46s     Wait for com.tenzy.toolkit to idle
+    t =  1312.46s     Find the "chevron.left" Button
+    t =  1312.52s     Check for interrupting elements affecting "chevron.left" Button
+    t =  1312.58s     Synthesize event
+    t =  1312.58s         Find the "chevron.left" Button
+    t =  1312.65s         Find the "chevron.left" Button
+    t =  1312.72s         Find the "chevron.left" Button
+    t =  1313.08s     Wait for com.tenzy.toolkit to idle
+    t =  1314.29s Checking existence of `"Leave" Button`
+    t =  1314.43s Checking existence of `"Leave" Button`
+    t =  1314.52s Checking existence of `"Discard" Button`
+    t =  1314.60s Checking existence of `"Discard" Button`
+    t =  1314.68s Checking existence of `"Close" Button`
+    t =  1314.75s Checking existence of `"Close" Button`
+    t =  1314.79s Checking existence of `"Don't Save" Button`
+    t =  1314.83s Checking existence of `"Don't Save" Button`
+    t =  1314.90s Waiting 10.0s for "chevron.left" Button to not exist
+    t =  1315.92s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
+    t =  1315.93s         Checking existence of `"chevron.left" Button`
+    t =  1316.02s Waiting 10.0s for Any (First Match) to exist
+    t =  1317.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1317.08s         Checking existence of `Any (First Match)`
+RESULTPAGE run-voice-giant: ok — 1 share button(s), 71s
+    t =  1317.12s Terminate com.tenzy.toolkit:70894
+    t =  1318.56s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' passed (1322.190 seconds).
+Test Suite 'ResultPageTests' passed at 2026-12-14 12:19:46.637.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2475.856 (2475.916) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-14 12:19:46.645.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2475.856 (2475.924) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 12:19:46.645.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2475.856 (2475.926) seconds
