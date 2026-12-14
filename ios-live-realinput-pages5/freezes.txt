@@ -1,1 +1,2 @@
 SLOW| main thread busy at 12:54:15 (sample 2): 73% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | outlined init with copy of BuilderView | protocol witness for View.body.getter in conformance TenzyMark
+SLOW| main thread busy at 13:02:12 (sample 4): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
