@@ -77,5 +77,6 @@ class TextRulesTest {
         assertTrue(s.toString(), s[0].startsWith("Regarding:") && s[0].lowercase().contains("budget"))
         assertTrue(s.toString(), s.any { it.startsWith("Question about") })
         assertTrue(s.toString(), s.any { it.contains("Friday") })
+        assertTrue(s.toString(), s.none { it.contains("moved") })
     }
 }

@@ -165,7 +165,9 @@ object TextRules {
         val sents = TextWork.sentences(text)
         val freq = HashMap<String, Int>()
         val order = ArrayList<String>()
-        for (w in TextWork.words(text)) { if (w !in TextWork.fillers && w.none { it.isDigit() }) { if (w !in freq) order.add(w); freq[w] = (freq[w] ?: 0) + 1 } }
+        // What it's about: the things named, not what happened to them ("moved", "sending" make poor subjects).
+        val verbish = Regex("(ed|ing)$")
+        for (w in TextWork.words(text)) { if (w !in TextWork.fillers && w.none { it.isDigit() } && !(w.length > 4 && verbish.containsMatchIn(w))) { if (w !in freq) order.add(w); freq[w] = (freq[w] ?: 0) + 1 } }
         val top = order.sortedWith(compareByDescending<String> { freq[it] ?: 0 }.thenBy { order.indexOf(it) }).take(3)
         val topic = order.filter { it in top }.joinToString(" ").replaceFirstChar { it.uppercaseChar() }.ifEmpty { "Your message" }
         val asks = sents.any { it.endsWith("?") }
