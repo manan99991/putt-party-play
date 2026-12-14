@@ -85,7 +85,9 @@ jobs:
           done
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation 2>&1 | tail -3
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation 2>&1 | tee build.log | tail -3
+          # Every compile error, so one run shows them all (14 Dec).
+          grep -E "\.swift:[0-9]+:[0-9]+: error:" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -40 || true
           # Every 20 s, a 1-second sample of the app: if its main thread is stuck (the app stopped answering), where.
           # Function names only (tools/main_stack.py); nothing when the main thread is idle.
           ( while sleep 20; do
