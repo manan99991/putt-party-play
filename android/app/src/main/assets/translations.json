@@ -35438,5 +35438,95 @@
   "ja": "またはサウンドツールで開く",
   "pt": "Ou abra-o numa ferramenta de som",
   "zh": "或在声音工具中打开"
+ },
+ "Speak and watch the words appear, with a summary at the end.": {
+  "de": "Sprich und sieh die Wörter erscheinen – mit Zusammenfassung am Ende.",
+  "es": "Habla y mira cómo aparecen las palabras, con un resumen al final.",
+  "fr": "Parlez et regardez les mots apparaître, avec un résumé à la fin.",
+  "hi": "बोलें और शब्द दिखते देखें, आखिर में सारांश के साथ।",
+  "it": "Parla e guarda apparire le parole, con un riassunto alla fine.",
+  "ja": "話すと文字が表示され、最後に要約が付きます。",
+  "pt": "Fale e veja as palavras aparecerem, com um resumo no fim.",
+  "zh": "边说边看文字出现，结束时附上摘要。"
+ },
+ "Notes kept on your phone": {
+  "de": "Notizen bleiben auf deinem Handy",
+  "es": "Notas guardadas en tu teléfono",
+  "fr": "Notes gardées sur votre téléphone",
+  "hi": "नोट्स आपके फ़ोन पर रहते हैं",
+  "it": "Appunti salvati sul telefono",
+  "ja": "メモはスマホに保存",
+  "pt": "Notas guardadas no telemóvel",
+  "zh": "笔记保存在你的手机上"
+ },
+ "Summary, to-dos and an email": {
+  "de": "Zusammenfassung, To-dos und eine E-Mail",
+  "es": "Resumen, tareas y un correo",
+  "fr": "Résumé, tâches et un e-mail",
+  "hi": "सारांश, काम और एक ईमेल",
+  "it": "Riassunto, cose da fare e un'email",
+  "ja": "要約、ToDo、メール",
+  "pt": "Resumo, tarefas e um e-mail",
+  "zh": "摘要、待办和一封邮件"
+ },
+ "A clean M4A or WAV, heard first": {
+  "de": "Ein sauberes M4A oder WAV, vorher angehört",
+  "es": "Un M4A o WAV limpio, escuchado antes",
+  "fr": "Un M4A ou WAV propre, écouté d'abord",
+  "hi": "साफ़ M4A या WAV, पहले सुनकर",
+  "it": "Un M4A o WAV pulito, ascoltato prima",
+  "ja": "きれいなM4AかWAV、先に試聴",
+  "pt": "Um M4A ou WAV limpo, ouvido primeiro",
+  "zh": "干净的 M4A 或 WAV，先试听"
+ },
+ "A ringtone in your sound settings": {
+  "de": "Ein Klingelton in deinen Toneinstellungen",
+  "es": "Un tono en tus ajustes de sonido",
+  "fr": "Une sonnerie dans vos paramètres de son",
+  "hi": "आपकी साउंड सेटिंग में एक रिंगटोन",
+  "it": "Una suoneria nelle impostazioni audio",
+  "ja": "サウンド設定に着信音",
+  "pt": "Um toque nas definições de som",
+  "zh": "声音设置里的铃声"
+ },
+ "Join recordings into one, or play them faster or slower.": {
+  "de": "Aufnahmen zu einer verbinden oder schneller oder langsamer abspielen.",
+  "es": "Une grabaciones en una, o reprodúcelas más rápido o más lento.",
+  "fr": "Joignez des enregistrements en un seul, ou écoutez-les plus vite ou plus lentement.",
+  "hi": "रिकॉर्डिंग को एक में जोड़ें, या तेज़ या धीमा चलाएँ।",
+  "it": "Unisci registrazioni in una, o riproducile più veloci o più lente.",
+  "ja": "録音を1つにまとめたり、速く・遅く再生したり。",
+  "pt": "Junte gravações numa só, ou ouça-as mais rápido ou mais devagar.",
+  "zh": "把录音合成一个，或加快、放慢播放。"
+ },
+ "One file, heard before saving": {
+  "de": "Eine Datei, vor dem Speichern angehört",
+  "es": "Un archivo, escuchado antes de guardar",
+  "fr": "Un fichier, écouté avant d'enregistrer",
+  "hi": "एक फ़ाइल, सहेजने से पहले सुनी",
+  "it": "Un file, ascoltato prima di salvare",
+  "ja": "保存前に試聴できる1つのファイル",
+  "pt": "Um ficheiro, ouvido antes de guardar",
+  "zh": "一个文件，保存前可试听"
+ },
+ "Clearer, before and after": {
+  "de": "Klarer, vorher und nachher",
+  "es": "Más claro, antes y después",
+  "fr": "Plus clair, avant et après",
+  "hi": "और साफ़, पहले और बाद में",
+  "it": "Più chiaro, prima e dopo",
+  "ja": "よりクリアに、ビフォー・アフター付き",
+  "pt": "Mais claro, antes e depois",
+  "zh": "更清晰，前后可对比"
+ },
+ "Voice memo": {
+  "de": "Sprachmemo",
+  "es": "Nota de voz",
+  "fr": "Mémo vocal",
+  "hi": "वॉइस मेमो",
+  "it": "Memo vocale",
+  "ja": "ボイスメモ",
+  "pt": "Nota de voz",
+  "zh": "语音备忘录"
  }
 }

@@ -91,14 +91,14 @@ data class HubJob(val route: String, val title: String, val line: String, val ge
 
 fun hubJobs(hub: String): List<HubJob> = when (hub) {
     "speechnotes" -> listOf(
-        HubJob("voice", "Talk and take notes", "Speak and watch the words appear. When you stop, you get a summary and the to-dos.", "Notes kept on your phone, searchable and shareable"),
-        HubJob("meetingnotes", "Notes from a meeting recording", "Pick a recording or a video of a meeting.", "A summary, a to-do list and a ready follow-up email"),
+        HubJob("voice", "Talk and take notes", "Speak and watch the words appear, with a summary at the end.", "Notes kept on your phone"),
+        HubJob("meetingnotes", "Notes from a meeting recording", "Pick a recording or a video of a meeting.", "Summary, to-dos and an email"),
     )
     "audiostudio" -> listOf(
-        HubJob("audioedit", "Trim and fade", "Keep just the part you want, fade it in and out, cut long silences.", "A clean M4A or WAV you can hear before saving"),
-        HubJob("ringtone", "Make a ringtone", "Choose up to 30 seconds of any song or video.", "A ringtone, set in your phone's sound settings"),
-        HubJob("audiomix", "Join clips or change speed", "Put recordings in order as one file, or play a lecture faster or slower without the chipmunk effect.", "One file, played back before you save"),
-        HubJob("audioclean", "Make it clearer", "Remove hum and hiss, and bring a quiet recording up to an even volume.", "A clearer recording, before and after to compare"),
+        HubJob("audioedit", "Trim and fade", "Keep just the part you want, fade it in and out, cut long silences.", "A clean M4A or WAV, heard first"),
+        HubJob("ringtone", "Make a ringtone", "Choose up to 30 seconds of any song or video.", "A ringtone in your sound settings"),
+        HubJob("audiomix", "Join clips or change speed", "Join recordings into one, or play them faster or slower.", "One file, heard before saving"),
+        HubJob("audioclean", "Make it clearer", "Remove hum and hiss, and bring a quiet recording up to an even volume.", "Clearer, before and after"),
     )
     else -> emptyList()
 }
@@ -108,18 +108,19 @@ fun hubJobs(hub: String): List<HubJob> = when (hub) {
 fun AudioHubScreen(hub: String, open: (String) -> Unit) {
     val ctx = LocalContext.current
     PowerToolPage(hub) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(t("What would you like to do?"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             hubJobs(hub).forEach { j ->
                 val art = remember(j.route) { ctx.resources.getIdentifier("art_" + (if (j.route == "voice") "voicenotes" else j.route), "drawable", ctx.packageName) }
                 HCard(Modifier.fillMaxWidth(), onClick = { open(j.route) }) {
-                    Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (art != 0) Image(painterResource(art), null, Modifier.size(52.dp))
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (art != 0) Image(painterResource(art), null, Modifier.size(44.dp))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Text(t(j.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
+                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, maxLines = 1)
                         }
                         Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = Handy.palette.textSecondary)
                     }
