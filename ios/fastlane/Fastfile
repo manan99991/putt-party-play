@@ -82,7 +82,11 @@ platform :ios do
     # Ruby in a lane runs from ios/fastlane while actions run from ios/, so use absolute paths here.
     pdir = File.expand_path("../build/profiles", __dir__)
     pdir = File.expand_path("build/profiles", __dir__) unless Dir.exist?(pdir)
-    main_profile = Dir["#{pdir}/*#{BUNDLE_IDS.first}*.mobileprovision"].first || Dir["#{pdir}/*.mobileprovision"].min_by { |f| File.basename(f).length }
+    # Exact name first: "*com.tenzy.toolkit*" also matches the keyboard's profile (com.tenzy.toolkit.keyboard), and on
+    # 14 Dec that one was read instead, so the build missed the cloud entitlement. Fall back to the shortest name.
+    candidates = Dir["#{pdir}/*.mobileprovision"]
+    main_profile = candidates.find { |f| File.basename(f) =~ /\A[^.]*_?#{Regexp.escape(BUNDLE_IDS.first)}\.mobileprovision\z/ } ||
+                   candidates.select { |f| File.basename(f).include?(BUNDLE_IDS.first) }.min_by { |f| File.basename(f).length }
     if main_profile
       sh("security cms -D -i '#{main_profile}' > #{pdir}/main.plist")
       plist = File.read("#{pdir}/main.plist")
