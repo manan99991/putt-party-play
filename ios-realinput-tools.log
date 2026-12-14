@@ -1,34 +1,221 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 58s
-TOOLINPUT procam: ok 34s
-TOOLINPUT video: ok 45s
-TOOLINPUT formatfix: ok 38s
-TOOLINPUT fitit: ok 40s
-TOOLINPUT scrub: ok 44s
-TOOLINPUT identify: ok 42s
-TOOLINPUT stitch: ok 36s
-TOOLINPUT qrwifi: ok 48s
-TOOLINPUT cleaner: ok 41s
-TOOLINPUT scan: ok 38s
-TOOLINPUT datagrab: ok 38s
-TOOLINPUT pdfredact: ok 36s
-TOOLINPUT sorted: ok 39s
-TOOLINPUT memory: ok 39s
-TOOLINPUT warranty: ok 45s
-TOOLINPUT textstudio: ok 40s
-TOOLINPUT thinking: ok 71s
-TOOLINPUT medreminder: ok 35s
-TOOLINPUT pricewatch: ok 32s
-TOOLINPUT planner: ok 39s
-TOOLINPUT brief: ok 41s
-TOOLINPUT daydiary: ok 41s
-TOOLINPUT untangle: ok 38s
-TOOLINPUT menu: ok 38s
-TOOLINPUT cards: ok 35s
-TOOLINPUT pdfannotate: ok 37s
-TOOLINPUT pdfconvert: ok 155s
-TOOLINPUT pdfpages: ok 48s
-TOOLINPUT pdfsign: ok 37s
-TOOLINPUT pdfprotect: ok 45s
-TOOLINPUT pdfsearchable: ok 34s
-TOOLINPUT pdfform: ok 37s
+TOOLINPUT studio: ok 62s
+TOOLINPUT procam: ok 36s
+TOOLINPUT video: ok 31s
+TOOLINPUT formatfix: ok 31s
+TOOLINPUT fitit: ok 30s
+TOOLINPUT scrub: ok 32s
+TOOLINPUT identify: ok 33s
+TOOLINPUT stitch: ok 28s
+TOOLINPUT qrwifi: ok 28s
+TOOLINPUT cleaner: CRASHED 15s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT scan: CRASHED 16s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT datagrab: CRASHED 14s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT pdfredact: CRASHED 13s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT sorted: CRASHED 14s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT memory: CRASHED 13s
+TOOLINPUT warranty: CRASHED 13s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT textstudio: CRASHED 12s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+TOOLINPUT thinking: CRASHED 13s
+TOOLINPUT medreminder: CRASHED 16s
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : local.pid.3809 crashed in SBSystemAppMain
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+} (error = Error Domain=NSPOSIXErrorDomain Code=64 "Host is down" UserInfo={BSErrorCodeDescription=host down, NSUnderlyingError=0x7cd0f79fb0 {Error Domain=NSPOSIXErrorDomain Code=64 "Host is down" UserInfo={NSLocalizedFailure=The request to terminate "com.tenzy.toolkit" failed., NSLocalizedFailureReason=The system shell (SpringBoard:3809) probably crashed., BSErrorCodeDescription=host down}}, NSLocalizedDescription=Simulator device failed to launch com.tenzy.toolkit., NSLocalizedFailure=The request to terminate "com.tenzy.toolkit" failed., SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedFailureReason=The system shell (SpringBoard:3809) probably crashed.})
+2026-12-14 07:25:39.980 xcodebuild[5243:21776] [MT] IDELaunchReport: c9be4fac7f1748c0:c9be4fac7f174c00:Launching HandyTools Finished with error: Simulator device failed to launch com.tenzy.toolkit.
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+2026-12-14 07:25:40.018 xcodebuild[5243:21776] [MT] IDELaunchReport: c9be4fac7f1748c0:c9be4fac7f1748c0: Finished with error: Simulator device failed to launch com.tenzy.toolkit.
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (560.914 seconds).
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.963) seconds
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.971) seconds
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.972) seconds
+** TEST EXECUTE FAILED **
+== /Users/runner/Library/Logs/DiagnosticReports/HandyTools-2026-12-14-072448.ips
+exception: {'codes': '0x000000000000000a, 0x00000001eabf8ab0', 'rawCodes': [10, 8233388720], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGBUS', 'subtype': 'KERN_MEMORY_ERROR at 0x00000001eabf8ab0'}
+crashed thread frames: 31
+app frames: 6
+     1  MedStore.meds.getter  [HandyTools.debug.dylib]
+     1  MedStore.reschedule()  [HandyTools.debug.dylib]
+     1  closure #1 in closure #1 in MedRemindersView.askPermission()  [HandyTools.debug.dylib]
+     1  thunk for @escaping @callee_guaranteed () -> ()  [HandyTools.debug.dylib]
+     1  static TenzyApp.$main()  [HandyTools.debug.dylib]
+     1  __debug_main_executable_dylib_entry_point  [HandyTools.debug.dylib]
+outermost 60 frames:
+    libswiftCore.dylib swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  
+    libswiftCore.dylib swift_conformsToProtocolWithExecutionContext  
+    libswiftCore.dylib swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  
+    libswiftCore.dylib swift::_conformsToProtocolInContext(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, bool)  
+    libswiftCore.dylib _conformsToProtocols(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetExistentialTypeMetadata<swift::InProcess> const*, swift::TargetWitnessTable<swift::InProcess> const**, bool)  
+    libswiftCore.dylib tryCastToConstrainedOpaqueExistential(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)  
+    libswiftCore.dylib tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)  
+    libswiftCore.dylib swift_dynamicCast  
+    Combine specialized static Published.access<A>(_:keyPath:storage:)  
+    Combine static Published.subscript.getter  
+    HandyTools.debug.dylib MedStore.meds.getter  
+    HandyTools.debug.dylib MedStore.reschedule()  
+    HandyTools.debug.dylib closure #1 in closure #1 in MedRemindersView.askPermission()  
+    HandyTools.debug.dylib thunk for @escaping @callee_guaranteed () -> ()  
+    libdispatch.dylib _dispatch_call_block_and_release  
+    libdispatch.dylib _dispatch_client_callout  
+    libdispatch.dylib <deduplicated_symbol>  
+    libdispatch.dylib _dispatch_main_queue_drain  
+    libdispatch.dylib _dispatch_main_queue_callback_4CF  
+    CoreFoundation __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  
+    CoreFoundation __CFRunLoopRun  
+    CoreFoundation _CFRunLoopRunSpecificWithOptions  
+    GraphicsServices GSEventRunModal  
+    UIKitCore UIApplicationMain  
+    SwiftUI closure #1 in KitRendererCommon(_:)  
+    SwiftUI runApp<A>(_:)  
+    SwiftUI static App.main()  
+    HandyTools.debug.dylib static TenzyApp.$main()  
+    HandyTools.debug.dylib __debug_main_executable_dylib_entry_point  
+    dyld_sim start_sim  
+    dyld start  
+most repeated:
+     1  swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)
+     1  swift_conformsToProtocolWithExecutionContext
+     1  swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)
+     1  swift::_conformsToProtocolInContext(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, bool)
+     1  _conformsToProtocols(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetExistentialTypeMetadata<swift::InProcess> const*, swift::TargetWitnessTable<swift::InProcess> const**, bool)
+     1  tryCastToConstrainedOpaqueExistential(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)
+     1  tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)
+     1  swift_dynamicCast
+     1  specialized static Published.access<A>(_:keyPath:storage:)
+     1  static Published.subscript.getter
+     1  MedStore.meds.getter
+     1  MedStore.reschedule()
+     1  closure #1 in closure #1 in MedRemindersView.askPermission()
+     1  thunk for @escaping @callee_guaranteed () -> ()
+     1  _dispatch_call_block_and_release
+== /Users/runner/Library/Logs/DiagnosticReports/HandyTools-2026-12-14-072431.ips
+exception: {'codes': '0x0000000000000000, 0x0000000000000000', 'rawCodes': [0, 0], 'type': 'EXC_CRASH', 'signal': 'SIGBUS'}
+crashed thread frames: 16
+app frames: 2
+     1  static TenzyApp.$main()  [HandyTools.debug.dylib]
+     1  __debug_main_executable_dylib_entry_point  [HandyTools.debug.dylib]
+outermost 60 frames:
+    libsystem_kernel.dylib mach_msg2_trap  
+    libsystem_kernel.dylib mach_msg2_internal  
+    libsystem_kernel.dylib mach_msg_overwrite  
+    libsystem_kernel.dylib mach_msg  
+    CoreFoundation __CFRunLoopServiceMachPort  
+    CoreFoundation __CFRunLoopRun  
+    CoreFoundation _CFRunLoopRunSpecificWithOptions  
+    GraphicsServices GSEventRunModal  
+    UIKitCore UIApplicationMain  
+    SwiftUI closure #1 in KitRendererCommon(_:)  
+    SwiftUI runApp<A>(_:)  
+    SwiftUI static App.main()  
+    HandyTools.debug.dylib static TenzyApp.$main()  
+    HandyTools.debug.dylib __debug_main_executable_dylib_entry_point  
+    dyld_sim start_sim  
+    dyld start  
+most repeated:
+     1  mach_msg2_trap
+     1  mach_msg2_internal
+     1  mach_msg_overwrite
+     1  mach_msg
+     1  __CFRunLoopServiceMachPort
+     1  __CFRunLoopRun
+     1  _CFRunLoopRunSpecificWithOptions
+     1  GSEventRunModal
+     1  UIApplicationMain
+     1  closure #1 in KitRendererCommon(_:)
+     1  runApp<A>(_:)
+     1  static App.main()
+     1  static TenzyApp.$main()
+     1  __debug_main_executable_dylib_entry_point
+     1  start_sim
+== /Users/runner/Library/Logs/DiagnosticReports/HandyTools-2026-12-14-072416.ips
+exception: {'codes': '0x000000000000000a, 0x00000001eabf8ab0', 'rawCodes': [10, 8233388720], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGBUS', 'subtype': 'KERN_MEMORY_ERROR at 0x00000001eabf8ab0'}
+crashed thread frames: 46
+app frames: 8
+     1  SpeechStream.locale.getter  [HandyTools.debug.dylib]
+     1  BuilderView.homeBody.getter  [HandyTools.debug.dylib]
+     1  closure #1 in BuilderView.body.getter  [HandyTools.debug.dylib]
+     1  Group.init(content:)  [HandyTools.debug.dylib]
+     1  BuilderView.body.getter  [HandyTools.debug.dylib]
+     1  protocol witness for View.body.getter in conformance BuilderView  [HandyTools.debug.dylib]
+     1  static TenzyApp.$main()  [HandyTools.debug.dylib]
+     1  __debug_main_executable_dylib_entry_point  [HandyTools.debug.dylib]
+outermost 60 frames:
+    libswiftCore.dylib swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  
+    libswiftCore.dylib swift_conformsToProtocolWithExecutionContext  
+    libswiftCore.dylib swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  
+    libswiftCore.dylib swift::_conformsToProtocolInContext(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, bool)  
+    libswiftCore.dylib _conformsToProtocols(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetExistentialTypeMetadata<swift::InProcess> const*, swift::TargetWitnessTable<swift::InProcess> const**, bool)  
+    libswiftCore.dylib tryCastToConstrainedOpaqueExistential(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)  
+    libswiftCore.dylib tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)  
+    libswiftCore.dylib swift_dynamicCast  
+    Combine specialized static Published.access<A>(_:keyPath:storage:)  
+    Combine static Published.subscript.getter  
+    HandyTools.debug.dylib SpeechStream.locale.getter  
+    HandyTools.debug.dylib BuilderView.homeBody.getter  
+    HandyTools.debug.dylib closure #1 in BuilderView.body.getter  
+    HandyTools.debug.dylib Group.init(content:)  
+    HandyTools.debug.dylib BuilderView.body.getter  
+    HandyTools.debug.dylib protocol witness for View.body.getter in conformance BuilderView  
+    SwiftUICore closure #1 in ViewBodyAccessor.updateBody(of:changed:)  
+    SwiftUICore ViewBodyAccessor.updateBody(of:changed:)  
+    SwiftUICore protocol witness for BodyAccessor.updateBody(of:changed:) in conformance ViewBodyAccessor<A>  
+    SwiftUICore closure #1 in DynamicBody.updateValue()  
+    SwiftUICore DynamicBody.updateValue()  
+    SwiftUICore partial apply for implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:)  
+    AttributeGraph AG::Graph::UpdateStack::update()  
+    AttributeGraph AG::Subgraph::update(unsigned int)  
+    SwiftUICore GraphHost.flushTransactions()  
+    SwiftUI <deduplicated_symbol>  
+    SwiftUICore <deduplicated_symbol>  
+    SwiftUICore ViewGraphRootValueUpdater._updateViewGraph<A>(body:)  
+    SwiftUICore ViewGraphRootValueUpdater.updateGraph<A>(body:)  
+    SwiftUI closure #1 in closure #1 in _UIHostingView.beginTransaction()  
+    SwiftUICore <deduplicated_symbol>  
+    SwiftUICore specialized static NSRunLoop.flushObservers()  
+    SwiftUICore @objc closure #1 in static NSRunLoop.addObserver(_:)  
+    CoreFoundation __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__  
+    CoreFoundation __CFRunLoopDoObservers  
+    CoreFoundation __CFRunLoopRun  
+    CoreFoundation _CFRunLoopRunSpecificWithOptions  
+    GraphicsServices GSEventRunModal  
+    UIKitCore UIApplicationMain  
+    SwiftUI closure #1 in KitRendererCommon(_:)  
+    SwiftUI runApp<A>(_:)  
+    SwiftUI static App.main()  
+    HandyTools.debug.dylib static TenzyApp.$main()  
+    HandyTools.debug.dylib __debug_main_executable_dylib_entry_point  
+    dyld_sim start_sim  
+    dyld start  
+most repeated:
+     3  <deduplicated_symbol>
+     1  swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)
+     1  swift_conformsToProtocolWithExecutionContext
+     1  swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)
+     1  swift::_conformsToProtocolInContext(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, bool)
+     1  _conformsToProtocols(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetExistentialTypeMetadata<swift::InProcess> const*, swift::TargetWitnessTable<swift::InProcess> const**, bool)
+     1  tryCastToConstrainedOpaqueExistential(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)
+     1  tryCast(swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::OpaqueValue*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetMetadata<swift::InProcess> const*&, swift::TargetMetadata<swift::InProcess> const*&, bool, bool, bool)
+     1  swift_dynamicCast
+     1  specialized static Published.access<A>(_:keyPath:storage:)
+     1  static Published.subscript.getter
+     1  SpeechStream.locale.getter
+     1  BuilderView.homeBody.getter
+     1  closure #1 in BuilderView.body.getter
+     1  Group.init(content:)
