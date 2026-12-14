@@ -1,1 +1,2 @@
 SLOW| main thread busy at 05:37:45 (sample 5): 100% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:) | Localizer.shared.unsafeMutableAddressor
+SLOW| main thread busy at 05:45:17 (sample 17): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | implicit closure #2 in implicit closure #1 in variable initialization expression of CelebrateView._playerHold | PlayerHold.__allocating_init() | PlayerHold.init()
