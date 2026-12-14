@@ -55,8 +55,11 @@ placeholder replaced it. Now the new tools are left out of the placeholder loop.
 
 Home: "Thinking tools" is now "Think it through" on Home, as on the iPhone, and "Plan my day" is the new tool.
 
-Not started yet: the Build-your-own steps `postTo` and `videoCelebrate`, the 35 ready-made tools, and the partial
-tools listed below.
+Build your own: `postTo` ("Get it ready to post") is ported, with the iPhone's planner words, the ready-made "Post a
+video to TikTok, Reels or Shorts" and Post it's own finish card. `videoCelebrate` is still missing, because Android has
+no Celebrate engine yet (50 celebrations with decorations and a greeting kept clear of faces).
+
+Not started yet: the other 34 ready-made tools and the partial tools listed below.
 
 ## Missing on Android
 

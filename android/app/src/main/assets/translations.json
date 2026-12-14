@@ -46888,5 +46888,165 @@
   "ja": "このスマホはカメラで測れません（AR非対応）。画面の定規を使うか、カードを写した写真から測ってください。",
   "pt": "Este telemóvel não consegue medir com a câmara (não tem RA). Use a régua no ecrã ou meça a partir de uma foto com um cartão.",
   "zh": "这台手机无法用相机测量（不支持 AR）。请用屏幕直尺，或用一张带银行卡的照片来测量。"
+ },
+ "Get it ready to post": {
+  "de": "Zum Posten vorbereiten",
+  "es": "Prepararlo para publicar",
+  "fr": "La préparer à publier",
+  "hi": "पोस्ट के लिए तैयार करें",
+  "it": "Preparalo da pubblicare",
+  "ja": "投稿用に準備",
+  "pt": "Preparar para publicar",
+  "zh": "准备好发布"
+ },
+ "Made for": {
+  "de": "Gemacht für",
+  "es": "Hecho para",
+  "fr": "Fait pour",
+  "hi": "इसके लिए बना:",
+  "it": "Fatto per",
+  "ja": "対象：",
+  "pt": "Feito para",
+  "zh": "适配"
+ },
+ "Post a video to TikTok, Reels or Shorts": {
+  "de": "Ein Video auf TikTok, Reels oder Shorts posten",
+  "es": "Publicar un vídeo en TikTok, Reels o Shorts",
+  "fr": "Publier une vidéo sur TikTok, Reels ou Shorts",
+  "hi": "वीडियो को TikTok, Reels या Shorts पर पोस्ट करो",
+  "it": "Pubblica un video su TikTok, Reels o Shorts",
+  "ja": "動画をTikTok・リール・ショートに投稿",
+  "pt": "Publicar um vídeo no TikTok, Reels ou Shorts",
+  "zh": "把视频发到 TikTok、Reels 或 Shorts"
+ },
+ "Then it opens the app with the video ready.": {
+  "de": "Dann öffnet sich die App mit dem fertigen Video.",
+  "es": "Luego se abre la app con el vídeo listo.",
+  "fr": "Puis l'app s'ouvre avec la vidéo prête.",
+  "hi": "फिर तैयार वीडियो के साथ ऐप खुलता है।",
+  "it": "Poi l'app si apre con il video pronto.",
+  "ja": "そして動画が用意された状態でアプリが開きます。",
+  "pt": "Depois o app abre com o vídeo pronto.",
+  "zh": "然后打开应用，视频已就绪。"
+ },
+ "keeps its shape": {
+  "de": "behält seine Form",
+  "es": "mantiene su forma",
+  "fr": "garde sa forme",
+  "hi": "आकार वैसा ही रहता है",
+  "it": "mantiene la forma",
+  "ja": "形はそのまま",
+  "pt": "mantém o formato",
+  "zh": "保持原画幅"
+ },
+ "tall 9:16": {
+  "de": "Hochformat 9:16",
+  "es": "vertical 9:16",
+  "fr": "vertical 9:16",
+  "hi": "लंबा 9:16",
+  "it": "verticale 9:16",
+  "ja": "縦長 9:16",
+  "pt": "vertical 9:16",
+  "zh": "竖屏 9:16"
+ },
+ "up to": {
+  "de": "bis zu",
+  "es": "hasta",
+  "fr": "jusqu'à",
+  "hi": "इतना तक:",
+  "it": "fino a",
+  "ja": "最大",
+  "pt": "até",
+  "zh": "最长"
+ },
+ "Already the right shape, length and size.": {
+  "de": "Hat schon die richtige Form, Länge und Größe.",
+  "es": "Ya tiene la forma, la duración y el tamaño correctos.",
+  "fr": "Déjà au bon format, à la bonne durée et à la bonne taille.",
+  "hi": "आकार, लंबाई और साइज़ पहले से सही हैं।",
+  "it": "Ha già la forma, la durata e le dimensioni giuste.",
+  "ja": "すでに形・長さ・サイズが合っています。",
+  "pt": "Já tem a forma, a duração e o tamanho certos.",
+  "zh": "形状、时长和大小都已合适。"
+ },
+ "Caption (optional)": {
+  "de": "Bildunterschrift (optional)",
+  "es": "Texto (opcional)",
+  "fr": "Légende (facultatif)",
+  "hi": "कैप्शन (वैकल्पिक)",
+  "it": "Didascalia (facoltativa)",
+  "ja": "キャプション（任意）",
+  "pt": "Legenda (opcional)",
+  "zh": "配文（可选）"
+ },
+ "Couldn't save the video.": {
+  "de": "Das Video konnte nicht gespeichert werden.",
+  "es": "No se pudo guardar el vídeo.",
+  "fr": "Impossible d'enregistrer la vidéo.",
+  "hi": "वीडियो सेव नहीं हो सका।",
+  "it": "Impossibile salvare il video.",
+  "ja": "動画を保存できませんでした。",
+  "pt": "Não foi possível guardar o vídeo.",
+  "zh": "无法保存视频。"
+ },
+ "Install the app, then tap again.": {
+  "de": "Installiere die App und tippe dann noch einmal.",
+  "es": "Instala la app y vuelve a tocar.",
+  "fr": "Installez l'appli, puis touchez à nouveau.",
+  "hi": "ऐप इंस्टॉल करें, फिर दोबारा टैप करें।",
+  "it": "Installa l'app, poi tocca di nuovo.",
+  "ja": "アプリをインストールしてから、もう一度タップしてください。",
+  "pt": "Instale a app e toque de novo.",
+  "zh": "请先安装应用，然后再点一次。"
+ },
+ "Saved to your videos.": {
+  "de": "In deinen Videos gespeichert.",
+  "es": "Guardado en tus vídeos.",
+  "fr": "Enregistrée dans vos vidéos.",
+  "hi": "आपके वीडियो में सेव हो गया।",
+  "it": "Salvato nei tuoi video.",
+  "ja": "動画に保存しました。",
+  "pt": "Guardado nos seus vídeos.",
+  "zh": "已保存到你的视频。"
+ },
+ "That video couldn't be made ready — try another, or use Post it.": {
+  "de": "Dieses Video konnte nicht vorbereitet werden – versuch ein anderes oder nutze Post it.",
+  "es": "No se pudo preparar ese vídeo: prueba otro o usa Publícalo.",
+  "fr": "Impossible de préparer cette vidéo — essayez-en une autre ou utilisez Publier.",
+  "hi": "यह वीडियो तैयार नहीं हो सका — दूसरा आज़माएँ, या Post it इस्तेमाल करें।",
+  "it": "Impossibile preparare questo video: provane un altro o usa Pubblica.",
+  "ja": "この動画は準備できませんでした。別の動画にするか「投稿」を使ってください。",
+  "pt": "Não foi possível preparar esse vídeo — experimente outro ou use Publicar.",
+  "zh": "这个视频无法准备好——换一个，或使用“发布”工具。"
+ },
+ "The app didn't open. Save the video and post it from the app.": {
+  "de": "Die App hat sich nicht geöffnet. Speichere das Video und poste es aus der App.",
+  "es": "La app no se abrió. Guarda el vídeo y publícalo desde la app.",
+  "fr": "L'appli ne s'est pas ouverte. Enregistrez la vidéo et publiez-la depuis l'appli.",
+  "hi": "ऐप नहीं खुला। वीडियो सेव करें और ऐप से पोस्ट करें।",
+  "it": "L'app non si è aperta. Salva il video e pubblicalo dall'app.",
+  "ja": "アプリが開きませんでした。動画を保存して、アプリから投稿してください。",
+  "pt": "A app não abriu. Guarde o vídeo e publique-o a partir da app.",
+  "zh": "应用没有打开。请保存视频，然后在应用里发布。"
+ },
+ "The caption is copied — paste it in.": {
+  "de": "Die Bildunterschrift ist kopiert – füge sie ein.",
+  "es": "El texto está copiado: pégalo.",
+  "fr": "La légende est copiée — collez-la.",
+  "hi": "कैप्शन कॉपी हो गया — इसे पेस्ट करें।",
+  "it": "La didascalia è copiata: incollala.",
+  "ja": "キャプションをコピーしました。貼り付けてください。",
+  "pt": "A legenda foi copiada — cole-a.",
+  "zh": "配文已复制——粘贴进去即可。"
+ },
+ "The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status, then it opens the app.": {
+  "de": "Die richtige Form, Länge und Größe für TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X oder WhatsApp-Status – dann öffnet sich die App.",
+  "es": "La forma, duración y tamaño correctos para TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X o Estados de WhatsApp; luego abre la app.",
+  "fr": "Le bon format, la bonne durée et la bonne taille pour TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X ou le Statut WhatsApp, puis l'appli s'ouvre.",
+  "hi": "TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X या WhatsApp Status के लिए सही आकार, लंबाई और साइज़, फिर ऐप खुलता है।",
+  "it": "La forma, la durata e le dimensioni giuste per TikTok, Reels, Storie, Shorts, YouTube, Facebook, Snapchat, X o lo Stato di WhatsApp, poi si apre l'app.",
+  "ja": "TikTok、リール、ストーリーズ、ショート、YouTube、Facebook、Snapchat、X、WhatsAppステータスに合う形・長さ・サイズにして、アプリを開きます。",
+  "pt": "A forma, a duração e o tamanho certos para TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X ou Estado do WhatsApp, e depois abre a app.",
+  "zh": "为 TikTok、Reels、快拍、Shorts、YouTube、Facebook、Snapchat、X 或 WhatsApp 状态调整为合适的形状、时长和大小，然后打开应用。"
  }
 }

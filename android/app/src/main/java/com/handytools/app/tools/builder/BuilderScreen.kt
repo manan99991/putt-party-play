@@ -120,6 +120,7 @@ private fun defaults(b: Block): Map<String, String> = when (b) {
     Block.EMOJI_FACES -> mapOf("emoji" to TextTidy.FACE_EMOJIS[0]); Block.MEME -> mapOf("top" to "", "bottom" to "")
     Block.VIDEO_SPEED -> mapOf("speed" to "slow"); Block.VIDEO_LOOP -> mapOf("style" to "boomerang")
     Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
+    Block.POST_TO -> mapOf("platform" to "tiktok")
     else -> emptyMap()
 }
 
@@ -748,6 +749,15 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },
             TextTidy.VOICES.firstOrNull { it.first == s.settings["voice"] }?.first ?: "chipmunk") { set("voice", it) }
+        Block.POST_TO -> {
+            val current = com.handytools.app.tools.postit.PostIt.platform(s.settings["platform"] ?: "")?.id ?: "tiktok"
+            ChoiceChips(com.handytools.app.tools.postit.PostIt.platforms.map { it.id to it.name }, current) { set("platform", it) }
+            com.handytools.app.tools.postit.PostIt.platform(current)?.let { p ->
+                Text(com.handytools.app.I18n.t("Made for") + " " + p.name + ": " + com.handytools.app.I18n.t(if (p.shape == com.handytools.app.tools.postit.PostIt.Shape.TALL) "tall 9:16" else "keeps its shape") +
+                    (p.maxSeconds?.let { ", " + com.handytools.app.I18n.t("up to") + " " + com.handytools.app.tools.postit.PostIt.clock(it) } ?: "") + ". " + com.handytools.app.I18n.t("Then it opens the app with the video ready."),
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
+        }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
                 TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
@@ -1189,7 +1199,10 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     Share.file(ctx, f, "image/jpeg")
                 }
             }
-            is Payload.Clip -> {
+            is Payload.Clip -> if (chain.steps.lastOrNull()?.block == Block.POST_TO) {
+                // Post it's own finish: made ready for the platform, then one tap into the app.
+                PostReadyCard(r.uri, com.handytools.app.tools.postit.PostIt.platform(chain.steps.last().settings["platform"] ?: "") ?: com.handytools.app.tools.postit.PostIt.platforms[0])
+            } else {
                 val f = r.uri.path?.let { File(it) }
                 Text(com.handytools.app.I18n.t("Your video is ready") + (f?.takeIf { it.exists() }?.let { " · ${MediaEngine.human(it.length())}" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 HPrimaryButton("Save or share") { if (f != null && f.exists()) Share.file(ctx, f, "video/mp4") else message = "The video couldn't be found to share. Run the tool again." }
