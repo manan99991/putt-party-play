@@ -22,28 +22,27 @@ enum Look {
 /// any animation on screen (a progress ring, a spinner) — on the test Macs that slowed a flipbook render past its limit,
 /// and on a phone it is battery spent on a background that never changes.
 struct AuroraGround: View {
-    @MainActor private static var cache: [String: UIImage] = [:]
+    /// Drawn ONCE, at the screen's size, and reused by every page for every size (14 Dec: drawing it per size froze
+    /// All helpers — while the keyboard slid up the size changed every frame, so it redrew every frame on the main thread).
+    @MainActor private static let picture: UIImage? = {
+        let size = UIScreen.main.bounds.size
+        guard size.width > 10, size.height > 10 else { return nil }
+        let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
+        r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
+        return r.uiImage
+    }()
     var body: some View {
-        GeometryReader { g in
-            if let img = Self.picture(g.size) {
-                Image(uiImage: img).resizable().frame(width: g.size.width, height: g.size.height)
+        Group {
+            if let img = Self.picture {
+                // Takes exactly the space it is given; the picture fills it without ever pushing the layout.
+                Color.clear.overlay { Image(uiImage: img).resizable().scaledToFill() }.clipped().contentShape(Rectangle())
             } else {
-                AuroraArt()
+                Look.navy
             }
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-    @MainActor private static func picture(_ size: CGSize) -> UIImage? {
-        guard size.width > 10, size.height > 10 else { return nil }
-        let key = "\(Int(size.width))x\(Int(size.height))"
-        if let hit = cache[key] { return hit }
-        let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
-        r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
-        guard let img = r.uiImage else { return nil }
-        cache[key] = img
-        return img
     }
 }
 
