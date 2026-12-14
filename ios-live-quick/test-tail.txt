@@ -1,40 +1,40 @@
-2026-12-14 03:01:34.711392+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.711515+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.740214+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.740350+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.775135+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.775249+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.828749+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.829015+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.877970+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.878267+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.922733+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.922992+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.979124+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:34.979707+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.018985+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.019111+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.044273+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.044550+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.068282+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.068576+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.087770+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.087880+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.119034+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.119251+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.160075+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.160327+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.188243+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.188441+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.216708+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.216849+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.244135+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.244340+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.271564+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.271667+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.315916+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.316144+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.359429+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.359704+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 03:01:35.644678+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 03:01:35.647035+0000 HandyTools[4535:119465] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' started.
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' passed (0.820 seconds).
+Test Suite 'UpsideDownPageTests' passed at 2026-12-14 03:11:19.694.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.820 (0.822) seconds
+Test Suite 'VaultExpiryTests' started at 2026-12-14 03:11:19.694.
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
+Test Suite 'VaultExpiryTests' passed at 2026-12-14 03:11:19.761.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.065 (0.067) seconds
+Test Suite 'VideoFXPlaybackTests' started at 2026-12-14 03:11:19.761.
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-14 03:11:20.342280+0000 HandyTools[4535:167505] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:11:20.354294+0000 HandyTools[4535:167505] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:11:21.377560+0000 HandyTools[4535:164903] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:21.582987+0000 HandyTools[4535:151595] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:21.740773+0000 HandyTools[4535:164903] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:24.248319+0000 HandyTools[4535:167505] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:24.409764+0000 HandyTools[4535:164903] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:24.575264+0000 HandyTools[4535:164903] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:30.110089+0000 HandyTools[4535:169016] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:30.246516+0000 HandyTools[4535:169016] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:30.321181+0000 HandyTools[4535:169016] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:33.103050+0000 HandyTools[4535:164903] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 03:11:34.024235+0000 HandyTools[4535:169393] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
+2026-12-14 03:11:36.676017+0000 HandyTools[4535:169824] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+2026-12-14 03:11:36.693206+0000 HandyTools[4535:169824] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 03:11:36.693468+0000 HandyTools[4535:169824] [] (Fig) signalled err=-12900 at <>:1250
+VIDEOFX| plain: frames 9 screen false status 1 t 1.64 wait - err - 0 - under - 0 log -
+VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
+2026-12-14 03:11:38.485664+0000 HandyTools[4535:170058] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
