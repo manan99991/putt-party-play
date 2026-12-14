@@ -1,40 +1,40 @@
-    t =   118.52s         Capturing element debug description
-    t =   119.21s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   119.21s         Checking existence of `"studio-post" Any`
-    t =   119.49s         Capturing element debug description
-    t =   119.49s     Checking existence of `"studio-post" Any`
-    t =   119.75s Collecting debug information to assist test failure triage
-    t =   119.75s     Requesting snapshot of accessibility hierarchy for app with pid 30358
-    t =   119.94s Checking existence of `"studio-post" Any`
-    t =   120.20s Checking existence of `StaticText (First Match)`
-    t =   120.24s Find the StaticText (First Match)
-    t =   120.31s Waiting 10.0s for "studio-post" Any to exist
-    t =   121.33s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   121.33s         Checking existence of `"studio-post" Any`
-    t =   121.63s         Capturing element debug description
-    t =   122.33s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   122.33s         Checking existence of `"studio-post" Any`
-    t =   122.63s         Capturing element debug description
-    t =   123.35s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   123.35s         Checking existence of `"studio-post" Any`
-    t =   123.69s         Capturing element debug description
-    t =   124.32s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   124.32s         Checking existence of `"studio-post" Any`
-    t =   124.58s         Capturing element debug description
-    t =   125.32s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   125.32s         Checking existence of `"studio-post" Any`
-    t =   125.66s         Capturing element debug description
-    t =   126.38s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   126.38s         Checking existence of `"studio-post" Any`
-    t =   126.71s         Capturing element debug description
-    t =   127.31s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   127.32s         Checking existence of `"studio-post" Any`
-    t =   127.60s         Capturing element debug description
-    t =   128.34s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   128.34s         Checking existence of `"studio-post" Any`
-    t =   128.65s         Capturing element debug description
-    t =   129.38s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   129.38s         Checking existence of `"studio-post" Any`
-    t =   129.65s         Capturing element debug description
-    t =   130.32s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   130.32s         Checking existence of `"studio-post" Any`
+    t =    65.68s         Wait for com.tenzy.toolkit to idle
+    t =    70.78s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    70.78s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    71.85s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    71.85s         Checking existence of `"What would you like to do?" StaticText`
+    t =    77.28s Terminate com.tenzy.toolkit:49308
+    t =    78.31s Open com.tenzy.toolkit
+    t =    78.31s     Launch com.tenzy.toolkit
+2026-12-14 01:19:04.906 xcodebuild[2962:15396] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 01:19:04.906 xcodebuild[2962:15396] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    82.74s         Setting up automation session
+    t =    92.84s         Wait for com.tenzy.toolkit to idle
+    t =   101.33s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   101.33s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =   102.40s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   102.40s         Checking existence of `"What would you like to do?" StaticText`
+    t =   103.94s         Capturing element debug description
+    t =   104.37s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   104.38s         Checking existence of `"What would you like to do?" StaticText`
+    t =   104.76s         Capturing element debug description
+    t =   105.40s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   105.41s         Checking existence of `"What would you like to do?" StaticText`
+    t =   105.52s         Capturing element debug description
+    t =   106.34s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   106.35s         Checking existence of `"What would you like to do?" StaticText`
+    t =   106.49s         Capturing element debug description
+    t =   107.33s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   107.35s         Checking existence of `"What would you like to do?" StaticText`
+    t =   107.56s         Capturing element debug description
+    t =   108.38s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   108.39s         Checking existence of `"What would you like to do?" StaticText`
+    t =   114.19s Terminate com.tenzy.toolkit:49602
+    t =   115.20s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (115.464 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-14 01:19:42.055.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 262.771 (262.788) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-14 01:19:42.071.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1812.709 (1812.888) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:19:42.071.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1812.709 (1812.890) seconds

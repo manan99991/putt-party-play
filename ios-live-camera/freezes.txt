@@ -1,1 +1,2 @@
 SLOW| main thread busy at 01:07:23 (sample 5): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance HaveTile | protocol witness for View.body.getter in conformance MakeTile | MakeTile.body.getter
+SLOW| main thread busy at 01:17:20 (sample 9): 79% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance StickerMakerView | protocol witness for View.body.getter in conformance ToolDestination | ToolDestination.body.getter | Group.init(content:)
