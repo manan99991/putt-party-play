@@ -1,0 +1,66 @@
+Analysis of sampling HandyTools (pid 7879) every 10 milliseconds
+Process:         HandyTools [7879]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/7C579730-1377-4FEE-9B4B-84077618836C/HandyTools.app/HandyTools
+Load Address:    0x1001c0000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [4254]
+Target Type:     live task
+
+Date/Time:       2026-12-14 06:47:43.336 +0000
+Launch Time:     2026-12-14 06:47:35.067 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         10.3M
+Physical footprint (peak):  10.3M
+Idle exit:                  untracked
+----
+
+Call graph:
+    13 Thread_30263   DispatchQueue_1: com.apple.main-thread  (serial)
+      13 start  (in dyld) + 6688  [0x1005c5e80]
+        13 start_sim  (in dyld_sim) + 20  [0x10028c350]
+          11 __debug_blank_executor_main  (in HandyTools) + 776  [0x1001c0bb8]
+          + 11 dyld4::APIs::dlsym(void*, char const*)  (in dyld_sim) + 592  [0x100284904]
+          +   11 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x100292fdc]
+          +     11 invocation function for block in dyld4::APIs::dlsym(void*, char const*)  (in dyld_sim) + 156  [0x100285014]
+          +       11 dyld4::Loader::hasExportedSymbol(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::ExportedSymbolMode, dyld4::Loader::ResolverMode, dyld4::Loader::ResolvedSymbol*, bool, dyld3::Array<dyld4::Loader const*>*) const  (in dyld_sim) + 624  [0x1002a3f30]
+          +         11 mach_o::ExportsTrie::hasExportedSymbol(CString, mach_o::Symbol&, bool) const  (in dyld_sim) + 44  [0x1002b0ae8]
+          +           11 mach_o::GenericTrie::find(CString, bool) const  (in dyld_sim) + 100  [0x1002b04f4]
+          2 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x112c95864]
+            2 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x112c2f780]
+              2 static App.main()  (in SwiftUI) + 132  [0x1c9b09740]
+                2 protocol witness for App.init() in conformance TenzyApp  (in HandyTools.debug.dylib) + 12  [0x112c2f7ac]
+                  1 TenzyApp.init()  (in HandyTools.debug.dylib) + 196  [0x112c27cc4]
+                  ! 1 property wrapper backing initializer of TenzyApp.store  (in HandyTools.debug.dylib) + 60  [0x112c25190]
+                  !   1 type metadata accessor for StoreManager  (in HandyTools.debug.dylib) + 64  [0x115675700]
+                  !     1 swift_getSingletonMetadata  (in libswiftCore.dylib) + 796  [0x1c15ea854]
+                  !       1 swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::doInitialization(swift::MetadataWaitQueue::Worker&, swift::MetadataRequest)  (in libswiftCore.dylib) + 272  [0x1c15ff58c]
+                  !         1 type metadata completion function for StoreManager  (in HandyTools.debug.dylib) + 28  [0x115680158]
+                  !           1 type metadata accessor for Published<Product?>  (in HandyTools.debug.dylib) + 68  [0x1156802dc]
+                  !             1 __swift_instantiateConcreteTypeFromMangledNameAbstractV2  (in HandyTools.debug.dylib) + 96  [0x112ad7c7c]
+                  !               1 swift_getTypeByMangledNameInContextInMetadataStateImpl(unsigned long, char const*, unsigned long, swift::TargetContextDescriptor<swift::InProcess> const*, void const* const*)  (in libswiftCore.dylib) + 152  [0x1c160a4c0]
+                  !                 1 swift_getTypeByMangledName  (in libswiftCore.dylib) + 272  [0x1c1609e88]
+                  !                   1 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 1020  [0x1c160fa28]
+                  !                     1 swift_getTypeByMangledNode  (in libswiftCore.dylib) + 272  [0x1c160b8b4]
+                  !                       1 swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 580  [0x1c160f228]
+                  !                         1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 912  [0x1c16133dc]
+                  !                           1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeGenericArgs(swift::Demangle::__runtime::Node*, unsigned int, __swift::__runtime::llvm::SmallVectorImpl<swift::MetadataPackOrValue>&)  (in libswiftCore.dylib) + 448  [0x1c1618d90]
+                  !                             1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 6728  [0x1c1614a94]
+                  !                               1 (anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType(swift::TargetContextDescriptor<swift::InProcess> const*, __swift::__runtime::llvm::ArrayRef<swift::MetadataPackOrValue>, swift::MetadataPackOrValue) const  (in libswiftCore.dylib) + 520  [0x1c161912c]
+                  !                                 1 ???  (in StoreKit)  load address 0x1e65f8000 + 0xff864  [0x1e66f7864]
+                  1 TenzyApp.init()  (in HandyTools.debug.dylib) + 236  [0x112c27cec]
+                    1 property wrapper backing initializer of TenzyApp.theme  (in HandyTools.debug.dylib) + 60  [0x112c254d8]
+                      1 type metadata accessor for ThemeManager  (in HandyTools.debug.dylib) + 0  [0x11579228c]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        mach_o::GenericTrie::find(CString, bool) const  (in dyld_sim)        11
+
+Binary images description not available
+
