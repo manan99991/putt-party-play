@@ -276,6 +276,9 @@ class MainActivity : ComponentActivity() {
                     // The iPhone's audio tools (tools/audio): one page each, plus the two menus of jobs.
                     composable("audioconvert") { com.handytools.app.tools.audio.AudioConvertScreen() }
                     composable("audiocompress") { com.handytools.app.tools.audio.AudioCompressScreen() }
+                    composable("ringtone") { com.handytools.app.tools.audio.RingtoneScreen() }
+                    composable("audioedit") { com.handytools.app.tools.audio.AudioEditScreen() }
+                    composable("audiomix") { com.handytools.app.tools.audio.AudioMixScreen() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }
@@ -315,7 +318,7 @@ class MainActivity : ComponentActivity() {
                     // New catalog tools not yet ported to Android show a placeholder (never shipped
                     // to Play until real). Existing routes above keep their real screens.
                     val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
-                        "audioconvert", "audiocompress", "audiostudio", "speechnotes")
+                        "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix")
                     TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)

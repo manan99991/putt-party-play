@@ -400,7 +400,8 @@ fun mimeFor(file: File): String = when (file.extension.lowercase()) {
  * tool's own landing (set as ringtone, open in email…).
  */
 @Composable
-fun ResultCard(result: AudioJobs.Result, again: String, onAgain: () -> Unit, extra: @Composable ColumnScope.() -> Unit = {}) {
+fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = null, onSave: ((List<File>) -> String)? = null,
+               extra: @Composable ColumnScope.() -> Unit = {}, onAgain: () -> Unit) {
     val ctx = LocalContext.current
     var saved by remember(result) { mutableStateOf<String?>(null) }
     HCard(Modifier.fillMaxWidth()) {
@@ -411,9 +412,11 @@ fun ResultCard(result: AudioJobs.Result, again: String, onAgain: () -> Unit, ext
                 Text(t(result.headline), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
             if (result.facts.isNotEmpty()) Text(result.facts.joinToString(" · ") { t(it) }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            result.files.firstOrNull()?.let { PlayRow(it) }
+            // Every file is heard before it leaves (a batch shows each one, the first six).
+            if (result.files.size == 1) PlayRow(result.files[0]) else result.files.take(6).forEach { PlayRow(it, it.nameWithoutExtension) }
             extra()
-            HPrimaryButton(if (result.files.size > 1) "Save all" else "Save") {
+            HPrimaryButton(saveLabel ?: if (result.files.size > 1) "Save all" else "Save") {
+                if (onSave != null) { saved = onSave(result.files); return@HPrimaryButton }
                 val ok = result.files.all { saveAudio(ctx, it, mimeFor(it)) }
                 saved = if (ok) t("Saved to Music › Tenzy.") else t("Couldn't save here. Use Share to send it to Files instead.")
                 if (ok) HandyHaptics.success(ctx)
