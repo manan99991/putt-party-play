@@ -361,4 +361,30 @@ class BuilderParityOnDeviceTest {
         val dark = count(out, 0.45f, 0.65f) { r, g, bl -> r < 40 && g < 40 && bl < 40 }
         assertTrue("no length written on it ($dark)", dark > 100)
     }
+
+    @Test fun animatedStickersGoToWhatsAppAsAnAnimatedPack() {
+        // A made-up cut-out: a red ball on a see-through background.
+        val cut = Bitmap.createBitmap(600, 600, Bitmap.Config.ARGB_8888)
+        Canvas(cut).drawCircle(300f, 300f, 220f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(220, 40, 40) })
+        val motion = com.handytools.app.tools.sticker.StickerLogic.Motion.values().first()
+        val frames = com.handytools.app.tools.sticker.StickerMotion.frames(cut, motion, 512)
+        val webp = com.handytools.app.tools.sticker.WhatsAppPacks.animatedWebp(frames) ?: throw AssertionError("no animated sticker")
+        log("animated sticker ${webp.size} bytes, ${com.handytools.app.tools.sticker.AnimatedWebp.frames(webp).size} frames")
+        assertTrue("over WhatsApp's 500 KB (${webp.size})", webp.size <= 500 * 1024)
+        assertTrue(com.handytools.app.tools.sticker.AnimatedWebp.frames(webp).size >= 6)
+        // The phone itself plays it as an animation: proof the file is a real animated WebP.
+        val f = File(shots, "animated-sticker.webp").also { it.writeBytes(webp) }
+        val d = android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(f))
+        assertTrue("not decoded as an animation: ${d.javaClass.simpleName}", d is android.graphics.drawable.AnimatedImageDrawable)
+        assertEquals(512, d.intrinsicWidth)
+        // A pack of three, marked animated for WhatsApp.
+        val id = com.handytools.app.tools.sticker.WhatsAppPacks.writeAnimated(ctx, "Test pack", List(3) { frames }, List(3) { listOf("😀") })
+            ?: throw AssertionError("the animated pack wasn't written")
+        val meta = Uri.parse("content://" + com.handytools.app.tools.sticker.WhatsAppPacks.authority(ctx) + "/metadata/" + id)
+        ctx.contentResolver.query(meta, null, null, null, null)!!.use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals(1, c.getInt(c.getColumnIndexOrThrow("animated_sticker_pack")))
+        }
+        File(com.handytools.app.tools.sticker.WhatsAppPacks.dir(ctx), id).deleteRecursively()
+    }
 }
