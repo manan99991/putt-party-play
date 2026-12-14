@@ -32338,5 +32338,1315 @@
   "ja": "1〜2か月分の支払いで十分です。",
   "pt": "Um ou dois meses de pagamentos bastam.",
   "zh": "一两个月的付款记录就够了。"
+ },
+ "Sign PDF": {
+  "de": "PDF signieren",
+  "es": "Firmar PDF",
+  "fr": "Signer un PDF",
+  "hi": "PDF साइन करें",
+  "it": "Firma PDF",
+  "ja": "PDFに署名",
+  "pt": "Assinar PDF",
+  "zh": "签署 PDF"
+ },
+ "Sign a PDF with your finger": {
+  "de": "PDF mit dem Finger unterschreiben",
+  "es": "Firma un PDF con el dedo",
+  "fr": "Signer un PDF du doigt",
+  "hi": "उंगली से PDF पर हस्ताक्षर करें",
+  "it": "Firma un PDF con il dito",
+  "ja": "指でPDFに署名",
+  "pt": "Assine um PDF com o dedo",
+  "zh": "用手指签署 PDF"
+ },
+ "Your signature, the date or any text on any page — drag it where it goes.": {
+  "de": "Deine Unterschrift, das Datum oder beliebiger Text auf jeder Seite – zieh es an die richtige Stelle.",
+  "es": "Tu firma, la fecha o cualquier texto en cualquier página: arrástralo a su sitio.",
+  "fr": "Votre signature, la date ou un texte sur n'importe quelle page — glissez-les à leur place.",
+  "hi": "आपके हस्ताक्षर, तारीख या कोई भी टेक्स्ट किसी भी पेज पर — सही जगह खींचें।",
+  "it": "La tua firma, la data o qualsiasi testo su qualsiasi pagina: trascinali al loro posto.",
+  "ja": "署名、日付、好きな文字をどのページにも。ドラッグで配置。",
+  "pt": "A sua assinatura, a data ou qualquer texto em qualquer página — arraste para o sítio certo.",
+  "zh": "在任意页面放上签名、日期或任意文字——拖到需要的位置。"
+ },
+ "Fill a Form": {
+  "de": "Formular ausfüllen",
+  "es": "Rellenar un formulario",
+  "fr": "Remplir un formulaire",
+  "hi": "फ़ॉर्म भरें",
+  "it": "Compila un modulo",
+  "ja": "フォームに記入",
+  "pt": "Preencher formulário",
+  "zh": "填写表单"
+ },
+ "Fill in a PDF form on your phone": {
+  "de": "PDF-Formular am Handy ausfüllen",
+  "es": "Rellena un formulario PDF en el móvil",
+  "fr": "Remplir un formulaire PDF sur le téléphone",
+  "hi": "फ़ोन पर PDF फ़ॉर्म भरें",
+  "it": "Compila un modulo PDF dal telefono",
+  "ja": "PDFの書類をスマホで記入",
+  "pt": "Preencha um formulário PDF no celular",
+  "zh": "在手机上填写 PDF 表单"
+ },
+ "Type into a PDF form's boxes, tick its checkboxes, pick its options.": {
+  "de": "In PDF-Formularfelder tippen, Kästchen ankreuzen, Optionen wählen.",
+  "es": "Escribe en las casillas de un formulario PDF, marca y elige opciones.",
+  "fr": "Remplissez les champs d'un formulaire PDF, cochez les cases, choisissez les options.",
+  "hi": "PDF फ़ॉर्म के बॉक्स में लिखें, चेकबॉक्स पर टिक करें, विकल्प चुनें।",
+  "it": "Scrivi nei campi di un modulo PDF, spunta le caselle, scegli le opzioni.",
+  "ja": "PDFフォームの欄に入力し、チェックや選択肢を選ぶ。",
+  "pt": "Digite nos campos de um formulário PDF, marque as caixas e escolha opções.",
+  "zh": "在PDF表单中输入、勾选、选择选项。"
+ },
+ "Redact PDF": {
+  "de": "PDF schwärzen",
+  "es": "Tachar PDF",
+  "fr": "Caviarder un PDF",
+  "hi": "PDF से जानकारी छिपाएँ",
+  "it": "Oscura PDF",
+  "ja": "PDFを黒塗り",
+  "pt": "Tarjar PDF",
+  "zh": "涂黑PDF"
+ },
+ "Black out text so it's truly gone": {
+  "de": "Text schwärzen – wirklich entfernt",
+  "es": "Tapa texto para que desaparezca de verdad",
+  "fr": "Masquez du texte pour qu'il disparaisse vraiment",
+  "hi": "टेक्स्ट को काला करें ताकि वह सच में हट जाए",
+  "it": "Oscura il testo in modo che sparisca davvero",
+  "ja": "文字を黒塗りして完全に消す",
+  "pt": "Tape o texto para que desapareça de verdade",
+  "zh": "涂黑文字，真正删除"
+ },
+ "Black out anything — the hidden text is destroyed, not just covered over.": {
+  "de": "Schwärze alles – der Text wird gelöscht, nicht nur verdeckt.",
+  "es": "Tapa lo que quieras: el texto oculto se destruye, no solo se cubre.",
+  "fr": "Masque ce que tu veux – le texte caché est détruit, pas juste recouvert.",
+  "hi": "कुछ भी काला करें — छिपा टेक्स्ट मिट जाता है, सिर्फ़ ढकता नहीं।",
+  "it": "Oscura qualsiasi cosa: il testo nascosto viene distrutto, non solo coperto.",
+  "ja": "何でも黒塗りに。隠した文字は覆うだけでなく削除されます。",
+  "pt": "Tape o que quiser — o texto escondido é destruído, não só coberto.",
+  "zh": "涂黑任何内容——被遮的文字会被彻底删除，而不只是盖住。"
+ },
+ "Annotate PDF": {
+  "de": "PDF markieren",
+  "es": "Anotar PDF",
+  "fr": "Annoter un PDF",
+  "hi": "PDF पर एनोटेट करें",
+  "it": "Annota PDF",
+  "ja": "PDFに書き込み",
+  "pt": "Anotar PDF",
+  "zh": "批注PDF"
+ },
+ "Highlight and draw on a PDF": {
+  "de": "PDF markieren und darauf zeichnen",
+  "es": "Resalta y dibuja en un PDF",
+  "fr": "Surligner et dessiner sur un PDF",
+  "hi": "PDF पर हाइलाइट करें और ड्रॉ करें",
+  "it": "Evidenzia e disegna su un PDF",
+  "ja": "PDFにマーカーや書き込み",
+  "pt": "Destaque e desenhe num PDF",
+  "zh": "在 PDF 上标注和画画"
+ },
+ "Highlight a line or draw on the page — the marks are written into the file.": {
+  "de": "Markiere eine Zeile oder zeichne auf die Seite – die Markierungen werden in die Datei geschrieben.",
+  "es": "Resalta una línea o dibuja en la página: las marcas se escriben en el archivo.",
+  "fr": "Surlignez une ligne ou dessinez sur la page — les marques sont écrites dans le fichier.",
+  "hi": "किसी लाइन को हाइलाइट करें या पेज पर बनाएँ — निशान फ़ाइल में लिख दिए जाते हैं।",
+  "it": "Evidenzia una riga o disegna sulla pagina: i segni vengono scritti nel file.",
+  "ja": "行をハイライトしたりページに描いたり。書き込みはファイルに保存されます。",
+  "pt": "Destaque uma linha ou desenhe na página — as marcas ficam escritas no ficheiro.",
+  "zh": "高亮一行或在页面上画——标注会写入文件。"
+ },
+ "Make Searchable": {
+  "de": "Durchsuchbar machen",
+  "es": "Hacer buscable",
+  "fr": "Rendre consultable",
+  "hi": "सर्च करने लायक बनाएँ",
+  "it": "Rendi ricercabile",
+  "ja": "検索可能にする",
+  "pt": "Tornar pesquisável",
+  "zh": "使其可搜索"
+ },
+ "Make a scan's words searchable": {
+  "de": "Text eines Scans durchsuchbar machen",
+  "es": "Haz que el texto de un escaneo se pueda buscar",
+  "fr": "Rendre le texte d'un scan cherchable",
+  "hi": "स्कैन के शब्द खोजने योग्य बनाएँ",
+  "it": "Rendi ricercabile il testo di una scansione",
+  "ja": "スキャンの文字を検索可能に",
+  "pt": "Deixe o texto do scan pesquisável",
+  "zh": "让扫描件的文字可搜索"
+ },
+ "Turn a scanned PDF into one you can search and copy text from.": {
+  "de": "Mach aus einem gescannten PDF eins, in dem du Text suchen und kopieren kannst.",
+  "es": "Convierte un PDF escaneado en uno donde puedes buscar y copiar texto.",
+  "fr": "Transformez un PDF scanné en PDF où chercher et copier du texte.",
+  "hi": "स्कैन किए PDF को ऐसा बनाएँ जिसमें टेक्स्ट खोजा और कॉपी किया जा सके।",
+  "it": "Trasforma un PDF scansionato in uno in cui cercare e copiare il testo.",
+  "ja": "スキャンしたPDFを、文字を検索・コピーできるPDFに。",
+  "pt": "Transforme um PDF escaneado em um que dá para pesquisar e copiar texto.",
+  "zh": "把扫描PDF变成可搜索、可复制文字的PDF。"
+ },
+ "Sign a PDF": {
+  "de": "PDF unterschreiben",
+  "es": "Firmar un PDF",
+  "fr": "Signer un PDF",
+  "hi": "PDF पर साइन करें",
+  "it": "Firma un PDF",
+  "ja": "PDFに署名",
+  "pt": "Assinar um PDF",
+  "zh": "签署 PDF"
+ },
+ "Black out text": {
+  "de": "Text schwärzen",
+  "es": "Tachar texto",
+  "fr": "Caviarder du texte",
+  "hi": "टेक्स्ट काला करें",
+  "it": "Oscura il testo",
+  "ja": "文字を黒塗り",
+  "pt": "Tarjar texto",
+  "zh": "涂黑文字"
+ },
+ "Fill in a form": {
+  "de": "Formular ausfüllen",
+  "es": "Rellenar un formulario",
+  "fr": "Remplir un formulaire",
+  "hi": "फ़ॉर्म भरें",
+  "it": "Compila un modulo",
+  "ja": "フォームに記入",
+  "pt": "Preencher formulário",
+  "zh": "填写表格"
+ },
+ "Mark up a PDF": {
+  "de": "PDF markieren",
+  "es": "Anotar un PDF",
+  "fr": "Annoter un PDF",
+  "hi": "PDF पर निशान लगाएँ",
+  "it": "Annota un PDF",
+  "ja": "PDFに書き込む",
+  "pt": "Marcar um PDF",
+  "zh": "标注 PDF"
+ },
+ "Make a PDF searchable": {
+  "de": "PDF durchsuchbar machen",
+  "es": "Hacer un PDF buscable",
+  "fr": "Rendre un PDF cherchable",
+  "hi": "PDF को खोजने योग्य बनाएँ",
+  "it": "Rendi ricercabile un PDF",
+  "ja": "PDFを検索可能に",
+  "pt": "Deixar um PDF pesquisável",
+  "zh": "让 PDF 可搜索"
+ },
+ "Sign, black out, fill, organize, lock and open files": {
+  "de": "Unterschreiben, schwärzen, ausfüllen, ordnen, sperren, Dateien öffnen",
+  "es": "Firma, tacha, rellena, organiza, bloquea y abre archivos",
+  "fr": "Signer, caviarder, remplir, organiser, verrouiller et ouvrir des fichiers",
+  "hi": "साइन करें, काला करें, भरें, व्यवस्थित करें, लॉक करें, फ़ाइलें खोलें",
+  "it": "Firma, oscura, compila, organizza, blocca e apri file",
+  "ja": "署名、黒塗り、記入、整理、ロック、ファイルを開く",
+  "pt": "Assine, tarje, preencha, organize, bloqueie e abra arquivos",
+  "zh": "签名、涂黑、填写、整理、加锁、打开文件"
+ },
+ "Signed — check it below, then save or share.": {
+  "de": "Unterschrieben – unten prüfen, dann sichern oder teilen.",
+  "es": "Firmado: revísalo abajo y luego guárdalo o compártelo.",
+  "fr": "Signé — vérifiez ci-dessous, puis enregistrez ou partagez.",
+  "hi": "हस्ताक्षर हो गया — नीचे जांचें, फिर सहेजें या शेयर करें।",
+  "it": "Firmato — controlla qui sotto, poi salva o condividi.",
+  "ja": "署名完了 — 下で確認して、保存または共有。",
+  "pt": "Assinado — confira abaixo e depois salve ou compartilhe.",
+  "zh": "已签名——在下方检查，然后保存或分享。"
+ },
+ "placed": {
+  "de": "platziert",
+  "es": "colocados",
+  "fr": "placés",
+  "hi": "लगाए गए",
+  "it": "inseriti",
+  "ja": "配置済み",
+  "pt": "colocados",
+  "zh": "已放置"
+ },
+ "Keep editing": {
+  "de": "Weiter bearbeiten",
+  "es": "Seguir editando",
+  "fr": "Continuer à modifier",
+  "hi": "एडिट जारी रखें",
+  "it": "Continua a modificare",
+  "ja": "編集を続ける",
+  "pt": "Continuar editando",
+  "zh": "继续编辑"
+ },
+ "Choose a PDF, then drop your signature where it needs to go.": {
+  "de": "Wähle ein PDF und setz deine Unterschrift an die richtige Stelle.",
+  "es": "Elige un PDF y coloca tu firma donde haga falta.",
+  "fr": "Choisissez un PDF, puis placez votre signature au bon endroit.",
+  "hi": "PDF चुनें, फिर हस्ताक्षर सही जगह पर रखें।",
+  "it": "Scegli un PDF, poi metti la firma dove serve.",
+  "ja": "PDFを選び、必要な場所に署名を置きます。",
+  "pt": "Escolha um PDF e coloque sua assinatura onde precisa.",
+  "zh": "选择 PDF，然后把签名放到需要的位置。"
+ },
+ "Your signature and the date, placed on the line — the page stays sharp.": {
+  "de": "Deine Unterschrift und das Datum auf der Linie – die Seite bleibt scharf.",
+  "es": "Tu firma y la fecha, sobre la línea; la página sigue nítida.",
+  "fr": "Votre signature et la date, posées sur la ligne — la page reste nette.",
+  "hi": "आपके हस्ताक्षर और तारीख, लाइन पर — पेज साफ़ रहता है।",
+  "it": "La tua firma e la data, sulla riga: la pagina resta nitida.",
+  "ja": "署名と日付を線の上に。ページはくっきりのまま。",
+  "pt": "A sua assinatura e a data, na linha — a página continua nítida.",
+  "zh": "你的签名和日期放在签名线上——页面保持清晰。"
+ },
+ "Drag to move. Tap one to pick it, then resize or remove it.": {
+  "de": "Zum Verschieben ziehen. Antippen zum Auswählen, dann Größe ändern oder entfernen.",
+  "es": "Arrastra para mover. Toca uno para elegirlo y luego cambia su tamaño o quítalo.",
+  "fr": "Glissez pour déplacer. Touchez-en un pour le choisir, puis redimensionnez-le ou retirez-le.",
+  "hi": "हटाने के लिए खींचें। चुनने के लिए टैप करें, फिर आकार बदलें या हटाएँ।",
+  "it": "Trascina per spostare. Tocca un elemento per sceglierlo, poi ridimensionalo o toglilo.",
+  "ja": "ドラッグで移動。タップで選んで、サイズ変更や削除ができます。",
+  "pt": "Arraste para mover. Toque num para o escolher e depois redimensione ou remova.",
+  "zh": "拖动可移动。轻点选中后，可调整大小或删除。"
+ },
+ "Add signature": {
+  "de": "Unterschrift hinzufügen",
+  "es": "Añadir firma",
+  "fr": "Ajouter une signature",
+  "hi": "हस्ताक्षर जोड़ें",
+  "it": "Aggiungi firma",
+  "ja": "署名を追加",
+  "pt": "Adicionar assinatura",
+  "zh": "添加签名"
+ },
+ "Redo my signature": {
+  "de": "Unterschrift neu zeichnen",
+  "es": "Rehacer mi firma",
+  "fr": "Refaire ma signature",
+  "hi": "हस्ताक्षर फिर से बनाएं",
+  "it": "Rifai la firma",
+  "ja": "署名を書き直す",
+  "pt": "Refazer minha assinatura",
+  "zh": "重新签名"
+ },
+ "Draw your signature": {
+  "de": "Unterschrift zeichnen",
+  "es": "Dibuja tu firma",
+  "fr": "Dessinez votre signature",
+  "hi": "अपना हस्ताक्षर बनाएं",
+  "it": "Disegna la tua firma",
+  "ja": "署名を書く",
+  "pt": "Desenhe sua assinatura",
+  "zh": "绘制你的签名"
+ },
+ "Add date": {
+  "de": "Datum hinzufügen",
+  "es": "Añadir fecha",
+  "fr": "Ajouter la date",
+  "hi": "तारीख़ जोड़ें",
+  "it": "Aggiungi data",
+  "ja": "日付を追加",
+  "pt": "Adicionar data",
+  "zh": "添加日期"
+ },
+ "Draw your signature first — then Tenzy puts it on every line that asks.": {
+  "de": "Zeichne zuerst deine Unterschrift – dann setzt Tenzy sie auf jede Linie, die danach fragt.",
+  "es": "Primero dibuja tu firma; luego Tenzy la pone en cada línea que la pide.",
+  "fr": "Dessinez d'abord votre signature — Tenzy la place ensuite sur chaque ligne qui la demande.",
+  "hi": "पहले अपने हस्ताक्षर बनाएँ — फिर Tenzy उन्हें हर उस लाइन पर लगा देगा जहाँ माँगे गए हैं।",
+  "it": "Prima disegna la tua firma: poi Tenzy la mette su ogni riga che la chiede.",
+  "ja": "まず署名を書いてください。Tenzyが署名欄すべてに入れます。",
+  "pt": "Desenhe primeiro a sua assinatura — depois o Tenzy coloca-a em cada linha que a pede.",
+  "zh": "先画好你的签名——Tenzy 会把它放到每一处需要签名的地方。"
+ },
+ "No signature or date lines found — tap Add signature and drag it into place.": {
+  "de": "Keine Unterschrifts- oder Datumszeilen gefunden – tippe auf „Unterschrift hinzufügen“ und zieh sie an die Stelle.",
+  "es": "No se encontraron líneas de firma o fecha: toca Añadir firma y arrástrala a su sitio.",
+  "fr": "Aucune ligne de signature ou de date trouvée — touchez Ajouter une signature et faites-la glisser.",
+  "hi": "कोई हस्ताक्षर या तारीख वाली लाइन नहीं मिली — हस्ताक्षर जोड़ें टैप करें और जगह पर खींचें।",
+  "it": "Nessuna riga di firma o data trovata: tocca Aggiungi firma e trascinala al suo posto.",
+  "ja": "署名欄や日付欄が見つかりません。「署名を追加」をタップして位置までドラッグしてください。",
+  "pt": "Nenhuma linha de assinatura ou data encontrada — toque em Adicionar assinatura e arraste até o lugar.",
+  "zh": "未找到签名或日期栏——点按“添加签名”并拖到位置上。"
+ },
+ "Signed %@ places and dated %@. Check each page — drag anything that's off.": {
+  "de": "%@ Stellen unterschrieben und %@ datiert. Prüfe jede Seite – zieh alles zurecht, was nicht passt.",
+  "es": "Firmado en %@ lugares y fechado en %@. Revisa cada página y arrastra lo que no encaje.",
+  "fr": "Signé à %@ endroits et daté %@ fois. Vérifiez chaque page — déplacez ce qui est mal placé.",
+  "hi": "%@ जगह हस्ताक्षर और %@ जगह तारीख लगाई। हर पेज जाँचें — जो ठीक न हो उसे खींचें।",
+  "it": "Firmato in %@ punti e datato %@ volte. Controlla ogni pagina e trascina ciò che non va.",
+  "ja": "%@か所に署名し、%@か所に日付を入れました。各ページを確認し、ずれていればドラッグしてください。",
+  "pt": "Assinado em %@ locais e datado em %@. Verifique cada página — arraste o que estiver fora do sítio.",
+  "zh": "已在 %@ 处签名、%@ 处填写日期。请逐页检查，位置不对就拖动调整。"
+ },
+ "Reading each page for where to sign…": {
+  "de": "Jede Seite wird nach Unterschriftsstellen gelesen…",
+  "es": "Leyendo cada página para ver dónde firmar…",
+  "fr": "Lecture de chaque page pour trouver où signer…",
+  "hi": "हर पेज पढ़ा जा रहा है कि कहाँ हस्ताक्षर करने हैं…",
+  "it": "Leggo ogni pagina per trovare dove firmare…",
+  "ja": "署名する場所を各ページから読み取っています…",
+  "pt": "A ler cada página para ver onde assinar…",
+  "zh": "正在逐页查找需要签名的位置…"
+ },
+ "Name, initials or any text": {
+  "de": "Name, Initialen oder beliebiger Text",
+  "es": "Nombre, iniciales o cualquier texto",
+  "fr": "Nom, initiales ou tout texte",
+  "hi": "नाम, आद्याक्षर या कोई भी टेक्स्ट",
+  "it": "Nome, iniziali o qualsiasi testo",
+  "ja": "名前、イニシャル、任意のテキスト",
+  "pt": "Nome, iniciais ou qualquer texto",
+  "zh": "姓名、首字母或任意文字"
+ },
+ "Initials on every page": {
+  "de": "Initialen auf jeder Seite",
+  "es": "Iniciales en cada página",
+  "fr": "Initiales sur chaque page",
+  "hi": "हर पेज पर आद्याक्षर",
+  "it": "Iniziali su ogni pagina",
+  "ja": "全ページにイニシャル",
+  "pt": "Iniciais em todas as páginas",
+  "zh": "每页加首字母签名"
+ },
+ "Type your initials in the box above first.": {
+  "de": "Gib zuerst deine Initialen oben ins Feld ein.",
+  "es": "Primero escribe tus iniciales en el cuadro de arriba.",
+  "fr": "Tapez d'abord vos initiales dans le champ ci-dessus.",
+  "hi": "पहले ऊपर वाले बॉक्स में अपने आद्याक्षर लिखें।",
+  "it": "Prima scrivi le tue iniziali nella casella qui sopra.",
+  "ja": "まず上の欄にイニシャルを入力してください。",
+  "pt": "Escreva primeiro as suas iniciais na caixa acima.",
+  "zh": "请先在上面的框里输入你的姓名缩写。"
+ },
+ "Initials added to all %@ pages, bottom right.": {
+  "de": "Initialen unten rechts auf allen %@ Seiten hinzugefügt.",
+  "es": "Iniciales añadidas en las %@ páginas, abajo a la derecha.",
+  "fr": "Initiales ajoutées sur les %@ pages, en bas à droite.",
+  "hi": "सभी %@ पेजों पर नीचे दाईं ओर आद्याक्षर जोड़ दिए।",
+  "it": "Iniziali aggiunte su tutte le %@ pagine, in basso a destra.",
+  "ja": "全%@ページの右下にイニシャルを入れました。",
+  "pt": "Iniciais adicionadas às %@ páginas, em baixo à direita.",
+  "zh": "已在全部 %@ 页的右下角加上缩写。"
+ },
+ "Signing your PDF…": {
+  "de": "PDF wird unterschrieben…",
+  "es": "Firmando tu PDF…",
+  "fr": "Signature de ton PDF…",
+  "hi": "आपके PDF पर हस्ताक्षर हो रहे हैं…",
+  "it": "Firmo il PDF…",
+  "ja": "PDFに署名中…",
+  "pt": "Assinando seu PDF…",
+  "zh": "正在签署PDF…"
+ },
+ "Couldn't sign the PDF — try again.": {
+  "de": "PDF ließ sich nicht unterschreiben – versuch es erneut.",
+  "es": "No se pudo firmar el PDF: vuelve a intentarlo.",
+  "fr": "Impossible de signer le PDF — réessayez.",
+  "hi": "PDF पर साइन नहीं हो सका — फिर कोशिश करें।",
+  "it": "Impossibile firmare il PDF: riprova.",
+  "ja": "PDFに署名できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível assinar o PDF — tente de novo.",
+  "zh": "无法签署 PDF，请重试。"
+ },
+ "Choose a different PDF": {
+  "de": "Anderes PDF wählen",
+  "es": "Elegir otro PDF",
+  "fr": "Choisir un autre PDF",
+  "hi": "दूसरा PDF चुनें",
+  "it": "Scegli un altro PDF",
+  "ja": "別のPDFを選ぶ",
+  "pt": "Escolher outro PDF",
+  "zh": "选择其他PDF"
+ },
+ "Sign where it asks": {
+  "de": "Unterschreiben, wo gefragt",
+  "es": "Firmar donde lo pide",
+  "fr": "Signer où c'est demandé",
+  "hi": "जहाँ माँगा है वहाँ हस्ताक्षर",
+  "it": "Firma dove richiesto",
+  "ja": "署名欄に署名",
+  "pt": "Assinar onde pede",
+  "zh": "在需要处签名"
+ },
+ "Sign & preview": {
+  "de": "Unterschreiben & Vorschau",
+  "es": "Firmar y ver",
+  "fr": "Signer et prévisualiser",
+  "hi": "हस्ताक्षर करें और देखें",
+  "it": "Firma e anteprima",
+  "ja": "署名してプレビュー",
+  "pt": "Assinar e visualizar",
+  "zh": "签名并预览"
+ },
+ "Redacted — the hidden text is gone, not just covered.": {
+  "de": "Geschwärzt – der verdeckte Text ist weg, nicht nur abgedeckt.",
+  "es": "Censurado: el texto oculto ha desaparecido, no solo está tapado.",
+  "fr": "Caviardé — le texte masqué a disparu, il n'est pas juste recouvert.",
+  "hi": "छिपा दिया गया — छिपा टेक्स्ट हट गया है, सिर्फ़ ढका नहीं है।",
+  "it": "Oscurato: il testo nascosto è sparito, non solo coperto.",
+  "ja": "黒塗りしました。隠した文字は覆われただけでなく、消えています。",
+  "pt": "Rasurado — o texto escondido desapareceu, não está só tapado.",
+  "zh": "已涂黑——隐藏的文字已被删除，而不只是被遮住。"
+ },
+ "Checking the hidden words are really gone…": {
+  "de": "Prüfe, ob die verborgenen Wörter wirklich weg sind …",
+  "es": "Comprobando que las palabras ocultas ya no están…",
+  "fr": "Vérification que les mots masqués ont bien disparu…",
+  "hi": "जांच रहे हैं कि छिपाए गए शब्द सच में हट गए…",
+  "it": "Verifico che le parole nascoste siano davvero sparite…",
+  "ja": "隠した文字が本当に消えたか確認中…",
+  "pt": "Verificando se as palavras ocultas sumiram mesmo…",
+  "zh": "正在确认隐藏的文字确实已删除…"
+ },
+ "regions": {
+  "de": "Bereiche",
+  "es": "zonas",
+  "fr": "zones",
+  "hi": "हिस्से",
+  "it": "aree",
+  "ja": "か所",
+  "pt": "áreas",
+  "zh": "个区域"
+ },
+ "Edit the redactions": {
+  "de": "Schwärzungen bearbeiten",
+  "es": "Editar lo tapado",
+  "fr": "Modifier les caviardages",
+  "hi": "छिपाए हिस्से बदलें",
+  "it": "Modifica gli oscuramenti",
+  "ja": "黒塗りを編集",
+  "pt": "Editar as tarjas",
+  "zh": "编辑涂黑区域"
+ },
+ "Choose a PDF, then drag a box over anything you want gone.": {
+  "de": "Wähle ein PDF und zieh einen Kasten über alles, was weg soll.",
+  "es": "Elige un PDF y arrastra un recuadro sobre lo que quieras quitar.",
+  "fr": "Choisissez un PDF, puis tracez un cadre sur ce qui doit disparaître.",
+  "hi": "PDF चुनें, फिर जो हटाना है उस पर बॉक्स खींचें।",
+  "it": "Scegli un PDF, poi trascina un riquadro su ciò che vuoi eliminare.",
+  "ja": "PDFを選び、消したい部分を枠で囲みます。",
+  "pt": "Escolha um PDF e arraste uma caixa sobre o que quiser apagar.",
+  "zh": "选择 PDF，然后在要去掉的内容上拖出方框。"
+ },
+ "Card and account numbers blacked out for good — then checked that they're really gone.": {
+  "de": "Karten- und Kontonummern dauerhaft geschwärzt – und geprüft, dass sie wirklich weg sind.",
+  "es": "Números de tarjeta y de cuenta tachados para siempre, y comprobado que de verdad han desaparecido.",
+  "fr": "Numéros de carte et de compte noircis pour de bon — puis vérifiés comme réellement supprimés.",
+  "hi": "कार्ड और खाता नंबर हमेशा के लिए काले — फिर जाँचा कि वे सच में हट गए।",
+  "it": "Numeri di carta e di conto oscurati per sempre, poi verificato che siano spariti davvero.",
+  "ja": "カード番号や口座番号を完全に黒塗りし、本当に消えたか確認します。",
+  "pt": "Números de cartão e de conta rasurados de vez — e confirmado que desapareceram mesmo.",
+  "zh": "卡号和账号被彻底涂黑——并检查确认它们真的已删除。"
+ },
+ "Drag on the page to black out a region. Tap a box to remove it.": {
+  "de": "Zieh auf der Seite, um einen Bereich zu schwärzen. Tippe auf einen Kasten, um ihn zu entfernen.",
+  "es": "Arrastra en la página para tapar una zona. Toca un recuadro para quitarlo.",
+  "fr": "Faites glisser sur la page pour noircir une zone. Touchez un cadre pour le retirer.",
+  "hi": "किसी हिस्से को काला करने के लिए पेज पर खींचें। बॉक्स हटाने के लिए उस पर टैप करें।",
+  "it": "Trascina sulla pagina per oscurare un'area. Tocca un riquadro per rimuoverlo.",
+  "ja": "ページ上をドラッグして黒塗りします。枠をタップで削除。",
+  "pt": "Arraste na página para tarjar uma área. Toque numa caixa para removê-la.",
+  "zh": "在页面上拖动以涂黑区域。轻点方框可移除。"
+ },
+ "Nothing personal found — drag boxes over anything else you want gone.": {
+  "de": "Nichts Persönliches gefunden – zieh Kästen über alles, was sonst weg soll.",
+  "es": "No se encontró nada personal: arrastra recuadros sobre lo que quieras ocultar.",
+  "fr": "Rien de personnel trouvé — tracez des cadres sur ce que vous voulez masquer.",
+  "hi": "कुछ निजी नहीं मिला — जो छिपाना है उस पर बॉक्स खींचें।",
+  "it": "Niente di personale trovato: trascina riquadri su ciò che vuoi togliere.",
+  "ja": "個人情報は見つかりませんでした。消したい部分に枠をドラッグしてください。",
+  "pt": "Nada pessoal encontrado — arraste caixas sobre o que mais quiser ocultar.",
+  "zh": "未找到个人信息——在其他想去掉的内容上拖出方框。"
+ },
+ "Boxed %@ personal details — account and card numbers, phones, emails, addresses, IDs. Check each page; tap a box to remove it.": {
+  "de": "%@ persönliche Angaben markiert – Konto- und Kartennummern, Telefonnummern, E-Mails, Adressen, Ausweisnummern. Prüfe jede Seite; tippe auf ein Feld, um es zu entfernen.",
+  "es": "Marcados %@ datos personales: números de cuenta y tarjeta, teléfonos, correos, direcciones, documentos. Revisa cada página; toca un recuadro para quitarlo.",
+  "fr": "%@ données personnelles encadrées — numéros de compte et de carte, téléphones, e-mails, adresses, pièces d'identité. Vérifiez chaque page ; touchez un cadre pour le retirer.",
+  "hi": "%@ निजी जानकारियाँ चिह्नित — खाता व कार्ड नंबर, फ़ोन, ईमेल, पते, आईडी। हर पेज जाँचें; हटाने के लिए बॉक्स पर टैप करें।",
+  "it": "Riquadrati %@ dati personali: numeri di conto e carta, telefoni, email, indirizzi, documenti. Controlla ogni pagina; tocca un riquadro per toglierlo.",
+  "ja": "個人情報を%@件囲みました（口座・カード番号、電話、メール、住所、ID）。各ページを確認し、不要な枠はタップで外せます。",
+  "pt": "Assinalados %@ dados pessoais — números de conta e cartão, telefones, e-mails, moradas, documentos. Verifique cada página; toque numa caixa para a remover.",
+  "zh": "已框出 %@ 处个人信息——账号和卡号、电话、邮箱、地址、证件号。请逐页检查；轻点方框可移除。"
+ },
+ "Reading each page…": {
+  "de": "Jede Seite wird gelesen…",
+  "es": "Leyendo cada página…",
+  "fr": "Lecture de chaque page…",
+  "hi": "हर पेज पढ़ा जा रहा है…",
+  "it": "Leggo ogni pagina…",
+  "ja": "各ページを読み取り中…",
+  "pt": "A ler cada página…",
+  "zh": "正在逐页读取…"
+ },
+ "Burning in the redactions…": {
+  "de": "Schwärzungen werden eingebrannt…",
+  "es": "Aplicando la censura de forma permanente…",
+  "fr": "Application définitive du caviardage…",
+  "hi": "छिपाव स्थायी रूप से लगाया जा रहा है…",
+  "it": "Applico gli oscuramenti in modo permanente…",
+  "ja": "黒塗りを焼き付けています…",
+  "pt": "A aplicar as rasuras de forma permanente…",
+  "zh": "正在永久写入涂黑…"
+ },
+ "Couldn't redact the PDF — try again.": {
+  "de": "Das PDF konnte nicht geschwärzt werden – versuch es noch einmal.",
+  "es": "No se pudo censurar el PDF. Inténtalo de nuevo.",
+  "fr": "Impossible de caviarder le PDF — réessayez.",
+  "hi": "PDF में छिपाव नहीं हो सका — फिर से कोशिश करें।",
+  "it": "Impossibile oscurare il PDF: riprova.",
+  "ja": "PDFを黒塗りできませんでした。もう一度お試しください。",
+  "pt": "Não foi possível rasurar o PDF — tente de novo.",
+  "zh": "无法涂黑此 PDF——请重试。"
+ },
+ "Checked: nothing readable was under the boxes.": {
+  "de": "Geprüft: Unter den Kästen war nichts Lesbares.",
+  "es": "Comprobado: no había nada legible bajo los recuadros.",
+  "fr": "Vérifié : rien de lisible sous les cadres.",
+  "hi": "जांचा गया: बॉक्स के नीचे कुछ पढ़ने लायक नहीं था।",
+  "it": "Verificato: sotto i riquadri non c'era nulla di leggibile.",
+  "ja": "確認済み：枠の下に読める文字はありませんでした。",
+  "pt": "Verificado: nada legível sob as caixas.",
+  "zh": "已检查：方框下没有可识别的文字。"
+ },
+ "Proved: searched the finished file for all %@ hidden words — none can be found.": {
+  "de": "Bewiesen: Die fertige Datei wurde nach allen %@ verdeckten Wörtern durchsucht – keines ist zu finden.",
+  "es": "Comprobado: se buscaron en el archivo final las %@ palabras ocultas y no aparece ninguna.",
+  "fr": "Prouvé : les %@ mots masqués ont été recherchés dans le fichier final — aucun n'est trouvable.",
+  "hi": "साबित: तैयार फ़ाइल में सभी %@ छिपे शब्द खोजे — कोई नहीं मिला।",
+  "it": "Dimostrato: ho cercato nel file finale tutte le %@ parole nascoste e non se ne trova nessuna.",
+  "ja": "確認済み：完成したファイルで隠した%@語をすべて検索しましたが、どれも見つかりません。",
+  "pt": "Comprovado: procurámos no ficheiro final as %@ palavras escondidas — nenhuma aparece.",
+  "zh": "已验证：在成品文件中搜索了全部 %@ 个隐藏词——一个都找不到。"
+ },
+ "Still readable in the file:": {
+  "de": "Noch lesbar in der Datei:",
+  "es": "Aún legible en el archivo:",
+  "fr": "Encore lisible dans le fichier :",
+  "hi": "फ़ाइल में अब भी पढ़ा जा सकता है:",
+  "it": "Ancora leggibile nel file:",
+  "ja": "ファイル内でまだ読める文字：",
+  "pt": "Ainda legível no arquivo:",
+  "zh": "文件中仍可识别："
+ },
+ "Make those boxes bigger and redact again.": {
+  "de": "Vergrößere diese Kästen und schwärze erneut.",
+  "es": "Agranda esos recuadros y vuelve a tapar.",
+  "fr": "Agrandissez ces cadres et caviardez à nouveau.",
+  "hi": "उन बॉक्स को बड़ा करें और फिर से छिपाएं।",
+  "it": "Ingrandisci quei riquadri e oscura di nuovo.",
+  "ja": "その枠を大きくして、もう一度黒塗りしてください。",
+  "pt": "Aumente essas caixas e tarje de novo.",
+  "zh": "把这些方框调大，然后重新涂黑。"
+ },
+ "1 region": {
+  "de": "1 Bereich",
+  "es": "1 zona",
+  "fr": "1 zone",
+  "hi": "1 हिस्सा",
+  "it": "1 area",
+  "ja": "1 か所",
+  "pt": "1 área",
+  "zh": "1 个区域"
+ },
+ "Redact": {
+  "de": "Schwärzen",
+  "es": "Ocultar",
+  "fr": "Caviarder",
+  "hi": "छिपाएँ",
+  "it": "Oscura",
+  "ja": "黒塗り",
+  "pt": "Ocultar",
+  "zh": "涂黑"
+ },
+ "Your redacted PDF is ready. Tap to see it.": {
+  "de": "Dein geschwärztes PDF ist fertig. Tippe, um es anzusehen.",
+  "es": "Tu PDF censurado está listo. Toca para verlo.",
+  "fr": "Votre PDF caviardé est prêt. Touchez pour le voir.",
+  "hi": "आपका छिपाया हुआ PDF तैयार है। देखने के लिए टैप करें।",
+  "it": "Il tuo PDF oscurato è pronto. Tocca per vederlo.",
+  "ja": "黒塗りしたPDFができました。タップして確認。",
+  "pt": "O seu PDF rasurado está pronto. Toque para o ver.",
+  "zh": "涂黑后的 PDF 已就绪。轻点查看。"
+ },
+ "Find personal details for me": {
+  "de": "Persönliche Angaben für mich finden",
+  "es": "Buscar datos personales por mí",
+  "fr": "Trouver les infos personnelles pour moi",
+  "hi": "मेरे लिए निजी जानकारी ढूंढें",
+  "it": "Trova i dati personali per me",
+  "ja": "個人情報を自動で探す",
+  "pt": "Encontrar dados pessoais para mim",
+  "zh": "帮我找出个人信息"
+ },
+ "Redact & preview": {
+  "de": "Schwärzen & Vorschau",
+  "es": "Tapar y ver",
+  "fr": "Caviarder et prévisualiser",
+  "hi": "छिपाएं और देखें",
+  "it": "Oscura e anteprima",
+  "ja": "黒塗りしてプレビュー",
+  "pt": "Tarjar e visualizar",
+  "zh": "涂黑并预览"
+ },
+ "Marked up — written into the page, and the words are still selectable.": {
+  "de": "Markiert – direkt in die Seite geschrieben, und der Text ist weiter auswählbar.",
+  "es": "Anotado: escrito en la página, y el texto sigue siendo seleccionable.",
+  "fr": "Annoté — écrit dans la page, et le texte reste sélectionnable.",
+  "hi": "चिह्नित — पेज में ही लिखा गया, और शब्द अब भी चुने जा सकते हैं।",
+  "it": "Annotato: scritto nella pagina, e il testo resta selezionabile.",
+  "ja": "マークアップしました。ページに書き込まれ、文字は選択可能なままです。",
+  "pt": "Anotado — escrito na página, e o texto continua selecionável.",
+  "zh": "已标注——写入页面，文字仍可选中。"
+ },
+ "What you highlighted": {
+  "de": "Was du markiert hast",
+  "es": "Lo que resaltaste",
+  "fr": "Ce que vous avez surligné",
+  "hi": "आपने क्या हाइलाइट किया",
+  "it": "Cosa hai evidenziato",
+  "ja": "ハイライトした内容",
+  "pt": "O que você destacou",
+  "zh": "你高亮的内容"
+ },
+ "Share the highlights": {
+  "de": "Markierungen teilen",
+  "es": "Compartir lo resaltado",
+  "fr": "Partager les surlignages",
+  "hi": "हाइलाइट शेयर करें",
+  "it": "Condividi le evidenziazioni",
+  "ja": "ハイライトを共有",
+  "pt": "Partilhar os destaques",
+  "zh": "分享高亮内容"
+ },
+ "Highlights from": {
+  "de": "Markierungen aus",
+  "es": "Resaltados de",
+  "fr": "Passages surlignés de",
+  "hi": "हाइलाइट:",
+  "it": "Evidenziati da",
+  "ja": "ハイライト：",
+  "pt": "Destaques de",
+  "zh": "高亮内容："
+ },
+ "Edit the marks": {
+  "de": "Markierungen bearbeiten",
+  "es": "Editar las marcas",
+  "fr": "Modifier les marques",
+  "hi": "निशान बदलें",
+  "it": "Modifica i segni",
+  "ja": "マークを編集",
+  "pt": "Editar as marcas",
+  "zh": "编辑标记"
+ },
+ "Choose a PDF, then highlight lines or draw on the page.": {
+  "de": "Wähle ein PDF und markiere Zeilen oder zeichne auf die Seite.",
+  "es": "Elige un PDF y resalta líneas o dibuja en la página.",
+  "fr": "Choisissez un PDF, puis surlignez des lignes ou dessinez sur la page.",
+  "hi": "PDF चुनें, फिर पंक्तियां हाइलाइट करें या पेज पर बनाएं।",
+  "it": "Scegli un PDF, poi evidenzia righe o disegna sulla pagina.",
+  "ja": "PDFを選び、行をハイライトしたりページに書き込んだりします。",
+  "pt": "Escolha um PDF e destaque linhas ou desenhe na página.",
+  "zh": "选择 PDF，然后高亮文字行或在页面上绘制。"
+ },
+ "Highlights and pen marks written into the page — every PDF app shows them.": {
+  "de": "Markierungen und Stiftstriche direkt in der Seite – jede PDF-App zeigt sie.",
+  "es": "Resaltados y trazos escritos en la página: cualquier app de PDF los muestra.",
+  "fr": "Surlignages et traits écrits dans la page — toutes les apps PDF les affichent.",
+  "hi": "हाइलाइट और पेन के निशान पेज में ही — हर PDF ऐप में दिखते हैं।",
+  "it": "Evidenziazioni e tratti di penna scritti nella pagina: ogni app PDF li mostra.",
+  "ja": "ハイライトとペンの書き込みをページに直接。どのPDFアプリでも表示されます。",
+  "pt": "Destaques e traços de caneta escritos na página — qualquer app de PDF os mostra.",
+  "zh": "高亮和笔迹写入页面——任何 PDF 应用都能显示。"
+ },
+ "Highlight": {
+  "de": "Markieren",
+  "es": "Resaltar",
+  "fr": "Surligner",
+  "hi": "हाइलाइट",
+  "it": "Evidenzia",
+  "ja": "ハイライト",
+  "pt": "Destacar",
+  "zh": "高亮"
+ },
+ "Draw": {
+  "de": "Zeichnen",
+  "es": "Dibujar",
+  "fr": "Dessiner",
+  "hi": "बनाएं",
+  "it": "Disegna",
+  "ja": "描く",
+  "pt": "Desenhar",
+  "zh": "绘制"
+ },
+ "Drag to draw.": {
+  "de": "Zum Zeichnen ziehen.",
+  "es": "Arrastra para dibujar.",
+  "fr": "Glissez pour dessiner.",
+  "hi": "बनाने के लिए खींचें।",
+  "it": "Trascina per disegnare.",
+  "ja": "ドラッグで描画。",
+  "pt": "Arraste para desenhar.",
+  "zh": "拖动即可绘制。"
+ },
+ "Writing your marks into the PDF…": {
+  "de": "Deine Markierungen werden ins PDF geschrieben…",
+  "es": "Escribiendo tus marcas en el PDF…",
+  "fr": "Écriture de vos annotations dans le PDF…",
+  "hi": "आपके निशान PDF में लिखे जा रहे हैं…",
+  "it": "Scrivo i tuoi segni nel PDF…",
+  "ja": "書き込みをPDFに反映しています…",
+  "pt": "A escrever as suas marcas no PDF…",
+  "zh": "正在把你的标注写入 PDF…"
+ },
+ "Couldn't apply the marks — try again.": {
+  "de": "Die Markierungen konnten nicht übernommen werden – versuch es noch einmal.",
+  "es": "No se pudieron aplicar las marcas. Inténtalo de nuevo.",
+  "fr": "Impossible d'appliquer les annotations — réessayez.",
+  "hi": "निशान नहीं लग सके — फिर से कोशिश करें।",
+  "it": "Impossibile applicare i segni: riprova.",
+  "ja": "書き込みを反映できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível aplicar as marcas — tente de novo.",
+  "zh": "无法应用标注——请重试。"
+ },
+ "1 mark": {
+  "de": "1 Markierung",
+  "es": "1 marca",
+  "fr": "1 marque",
+  "hi": "1 निशान",
+  "it": "1 segno",
+  "ja": "1 件のマーク",
+  "pt": "1 marca",
+  "zh": "1 处标记"
+ },
+ "marks": {
+  "de": "Markierungen",
+  "es": "marcas",
+  "fr": "marques",
+  "hi": "निशान",
+  "it": "segni",
+  "ja": "件のマーク",
+  "pt": "marcas",
+  "zh": "处标记"
+ },
+ "Drag across a line to highlight it.": {
+  "de": "Zieh über eine Zeile, um sie zu markieren.",
+  "es": "Arrastra sobre una línea para resaltarla.",
+  "fr": "Faites glisser sur une ligne pour la surligner.",
+  "hi": "हाइलाइट करने के लिए पंक्ति पर खींचें।",
+  "it": "Trascina su una riga per evidenziarla.",
+  "ja": "行をなぞるとハイライトされます。",
+  "pt": "Arraste sobre uma linha para destacá-la.",
+  "zh": "在一行上拖动即可高亮。"
+ },
+ "Apply & preview": {
+  "de": "Anwenden & Vorschau",
+  "es": "Aplicar y ver",
+  "fr": "Appliquer et prévisualiser",
+  "hi": "लागू करें और देखें",
+  "it": "Applica e anteprima",
+  "ja": "適用してプレビュー",
+  "pt": "Aplicar e visualizar",
+  "zh": "应用并预览"
+ },
+ "Filled": {
+  "de": "Ausgefüllt",
+  "es": "Rellenado",
+  "fr": "Rempli",
+  "hi": "भर गया",
+  "it": "Compilato",
+  "ja": "記入済み",
+  "pt": "Preenchido",
+  "zh": "已填写"
+ },
+ "It's still a working form — you or anyone can change the answers later.": {
+  "de": "Es bleibt ein funktionierendes Formular – du oder andere können die Antworten später ändern.",
+  "es": "Sigue siendo un formulario funcional: tú o cualquiera puede cambiar las respuestas después.",
+  "fr": "C'est toujours un formulaire actif – vous ou d'autres pourrez modifier les réponses.",
+  "hi": "यह अब भी काम करने वाला फ़ॉर्म है — आप या कोई भी बाद में जवाब बदल सकता है।",
+  "it": "È ancora un modulo funzionante: tu o chiunque potete cambiare le risposte in seguito.",
+  "ja": "入力可能なフォームのままです — 後から誰でも回答を変更できます。",
+  "pt": "Continua um formulário funcional — você ou qualquer pessoa pode mudar as respostas depois.",
+  "zh": "它仍是可用的表单——你或他人之后都能修改答案。"
+ },
+ "Choose a PDF form — an application, a tax or school form — and fill it in here.": {
+  "de": "Wähle ein PDF-Formular – Antrag, Steuer- oder Schulformular – und fülle es hier aus.",
+  "es": "Elige un formulario PDF (solicitud, impuestos o escolar) y rellénalo aquí.",
+  "fr": "Choisissez un formulaire PDF – demande, impôts ou école – et remplissez-le ici.",
+  "hi": "कोई PDF फ़ॉर्म चुनें — आवेदन, टैक्स या स्कूल फ़ॉर्म — और यहीं भरें।",
+  "it": "Scegli un modulo PDF (domanda, tasse o scuola) e compilalo qui.",
+  "ja": "PDFフォーム（申請書・税・学校の書類など）を選んで、ここで記入。",
+  "pt": "Escolha um formulário PDF — inscrição, impostos ou escola — e preencha aqui.",
+  "zh": "选择PDF表单——申请表、税表或学校表格——在这里填写。"
+ },
+ "Couldn't open that PDF.": {
+  "de": "Dieses PDF ließ sich nicht öffnen.",
+  "es": "No se pudo abrir ese PDF.",
+  "fr": "Impossible d'ouvrir ce PDF.",
+  "hi": "वह PDF नहीं खुला।",
+  "it": "Impossibile aprire quel PDF.",
+  "ja": "そのPDFを開けませんでした。",
+  "pt": "Não foi possível abrir esse PDF.",
+  "zh": "无法打开该PDF。"
+ },
+ "That PDF is password-locked — take the lock off with Lock a PDF first.": {
+  "de": "Dieses PDF ist mit einem Passwort gesperrt – entferne die Sperre zuerst mit „PDF sperren“.",
+  "es": "Ese PDF está bloqueado con contraseña: quita primero el bloqueo con «Bloquear un PDF».",
+  "fr": "Ce PDF est verrouillé par mot de passe — retirez d'abord le verrou avec « Verrouiller un PDF ».",
+  "hi": "यह PDF पासवर्ड से लॉक है — पहले “PDF लॉक करें” से लॉक हटाएँ।",
+  "it": "Questo PDF è protetto da password: togli prima il blocco con «Blocca un PDF».",
+  "ja": "このPDFはパスワードでロックされています。先に「PDFをロック」でロックを外してください。",
+  "pt": "Esse PDF está bloqueado com palavra-passe — retire primeiro o bloqueio com «Bloquear um PDF».",
+  "zh": "此 PDF 有密码锁——请先用“锁定 PDF”去掉密码。"
+ },
+ "Every box of the form as a simple row — your name, address and today's date filled in one tap.": {
+  "de": "Jedes Feld des Formulars als einfache Zeile – Name, Adresse und heutiges Datum mit einem Tipp ausgefüllt.",
+  "es": "Cada casilla del formulario como una fila sencilla: tu nombre, dirección y la fecha de hoy con un toque.",
+  "fr": "Chaque case du formulaire en une ligne simple — nom, adresse et date du jour remplis d'un toucher.",
+  "hi": "फ़ॉर्म का हर बॉक्स एक आसान पंक्ति में — आपका नाम, पता और आज की तारीख एक टैप में भरें।",
+  "it": "Ogni casella del modulo come una riga semplice: nome, indirizzo e data di oggi con un tocco.",
+  "ja": "フォームの各欄をシンプルな行で。名前・住所・今日の日付をワンタップで入力。",
+  "pt": "Cada caixa do formulário numa linha simples — nome, morada e a data de hoje preenchidos num toque.",
+  "zh": "表单的每一栏都是一行——一键填好姓名、地址和今天的日期。"
+ },
+ "This PDF has no fillable boxes — it's a flat form.": {
+  "de": "Dieses PDF hat keine ausfüllbaren Felder – es ist ein flaches Formular.",
+  "es": "Este PDF no tiene casillas rellenables: es un formulario plano.",
+  "fr": "Ce PDF n'a pas de champs remplissables – c'est un formulaire plat.",
+  "hi": "इस PDF में भरने वाले बॉक्स नहीं हैं — यह सपाट फ़ॉर्म है।",
+  "it": "Questo PDF non ha campi compilabili: è un modulo piatto.",
+  "ja": "このPDFには入力欄がありません — 紙の書式です。",
+  "pt": "Este PDF não tem campos preenchíveis — é um formulário plano.",
+  "zh": "此PDF没有可填写的框——是扁平表单。"
+ },
+ "You can still fill it: open Sign a PDF and type anywhere on the page, then add your signature.": {
+  "de": "Du kannst es trotzdem ausfüllen: Öffne „PDF unterschreiben“, tippe an beliebiger Stelle Text ein und füge deine Unterschrift hinzu.",
+  "es": "Aun así puedes rellenarlo: abre «Firmar un PDF», escribe en cualquier parte de la página y añade tu firma.",
+  "fr": "Vous pouvez quand même le remplir : ouvrez « Signer un PDF », tapez n'importe où sur la page, puis ajoutez votre signature.",
+  "hi": "फिर भी भर सकते हैं: “PDF पर हस्ताक्षर” खोलें, पेज पर कहीं भी लिखें, फिर हस्ताक्षर जोड़ें।",
+  "it": "Puoi comunque compilarlo: apri «Firma un PDF», scrivi dove vuoi sulla pagina e aggiungi la firma.",
+  "ja": "それでも記入できます。「PDFに署名」を開いてページのどこにでも入力し、署名を加えてください。",
+  "pt": "Ainda o pode preencher: abra «Assinar um PDF», escreva em qualquer ponto da página e adicione a sua assinatura.",
+  "zh": "仍然可以填写：打开“签署 PDF”，在页面任意位置输入文字，再加上签名。"
+ },
+ "Type on it with Sign a PDF": {
+  "de": "Mit „PDF unterschreiben“ beschriften",
+  "es": "Escribir en él con Firmar un PDF",
+  "fr": "Écrire dessus avec Signer un PDF",
+  "hi": "“PDF पर हस्ताक्षर” से लिखें",
+  "it": "Scrivici con Firma un PDF",
+  "ja": "「PDFに署名」で入力",
+  "pt": "Escrever nele com Assinar um PDF",
+  "zh": "用“签署 PDF”在上面输入"
+ },
+ "field": {
+  "de": "Feld",
+  "es": "campo",
+  "fr": "champ",
+  "hi": "फ़ील्ड",
+  "it": "campo",
+  "ja": "項目",
+  "pt": "campo",
+  "zh": "个字段"
+ },
+ "Fill from My details": {
+  "de": "Aus „Meine Angaben“ ausfüllen",
+  "es": "Rellenar con Mis datos",
+  "fr": "Remplir avec Mes infos",
+  "hi": "मेरी जानकारी से भरें",
+  "it": "Compila da I miei dati",
+  "ja": "マイ情報から入力",
+  "pt": "Preencher com Meus dados",
+  "zh": "用“我的信息”填写"
+ },
+ "Add your details below first — they're kept only on this phone.": {
+  "de": "Trag zuerst unten deine Daten ein – sie bleiben nur auf diesem Telefon.",
+  "es": "Añade primero tus datos abajo: solo se guardan en este teléfono.",
+  "fr": "Ajoutez d'abord vos informations ci-dessous — elles restent sur ce téléphone.",
+  "hi": "पहले नीचे अपनी जानकारी जोड़ें — यह सिर्फ़ इसी फ़ोन पर रहती है।",
+  "it": "Aggiungi prima i tuoi dati qui sotto: restano solo su questo telefono.",
+  "ja": "先に下で自分の情報を入力してください。この端末にだけ保存されます。",
+  "pt": "Adicione primeiro seus dados abaixo — eles ficam só neste telefone.",
+  "zh": "请先在下方填写你的信息——仅保存在这部手机上。"
+ },
+ "No empty fields matched your details.": {
+  "de": "Keine leeren Felder passten zu deinen Daten.",
+  "es": "Ningún campo vacío coincide con tus datos.",
+  "fr": "Aucun champ vide ne correspond à vos informations.",
+  "hi": "कोई खाली फ़ील्ड आपकी जानकारी से मेल नहीं खाया।",
+  "it": "Nessun campo vuoto corrisponde ai tuoi dati.",
+  "ja": "あなたの情報に合う空欄はありませんでした。",
+  "pt": "Nenhum campo vazio corresponde aos seus dados.",
+  "zh": "没有与你的信息匹配的空白字段。"
+ },
+ "Filled %@ fields from My details — check them below.": {
+  "de": "%@ Felder aus „Meine Angaben“ ausgefüllt – prüfe sie unten.",
+  "es": "Rellenados %@ campos con Mis datos: revísalos abajo.",
+  "fr": "%@ champs remplis depuis Mes infos — vérifiez-les ci-dessous.",
+  "hi": "मेरी जानकारी से %@ फ़ील्ड भरे — नीचे जाँच लें।",
+  "it": "Compilati %@ campi da I miei dati: controllali qui sotto.",
+  "ja": "マイ情報から%@件入力しました。下で確認してください。",
+  "pt": "Preenchidos %@ campos com Os meus dados — verifique-os abaixo.",
+  "zh": "已用“我的信息”填好 %@ 栏——请在下方核对。"
+ },
+ "Hide My details": {
+  "de": "Meine Angaben ausblenden",
+  "es": "Ocultar Mis datos",
+  "fr": "Masquer Mes infos",
+  "hi": "मेरी जानकारी छिपाएँ",
+  "it": "Nascondi I miei dati",
+  "ja": "マイ情報を隠す",
+  "pt": "Ocultar Os meus dados",
+  "zh": "隐藏我的信息"
+ },
+ "First name": {
+  "de": "Vorname",
+  "es": "Nombre",
+  "fr": "Prénom",
+  "hi": "पहला नाम",
+  "it": "Nome",
+  "ja": "名",
+  "pt": "Nome",
+  "zh": "名"
+ },
+ "Last name": {
+  "de": "Nachname",
+  "es": "Apellidos",
+  "fr": "Nom",
+  "hi": "उपनाम",
+  "it": "Cognome",
+  "ja": "姓",
+  "pt": "Sobrenome",
+  "zh": "姓"
+ },
+ "Street address": {
+  "de": "Straße und Hausnummer",
+  "es": "Dirección",
+  "fr": "Adresse",
+  "hi": "पता",
+  "it": "Indirizzo",
+  "ja": "番地",
+  "pt": "Endereço",
+  "zh": "街道地址"
+ },
+ "City": {
+  "de": "Stadt",
+  "es": "Ciudad",
+  "fr": "Ville",
+  "hi": "शहर",
+  "it": "Città",
+  "ja": "市区町村",
+  "pt": "Cidade",
+  "zh": "城市"
+ },
+ "State / county": {
+  "de": "Bundesland / Region",
+  "es": "Provincia / estado",
+  "fr": "Région / département",
+  "hi": "राज्य / ज़िला",
+  "it": "Provincia / regione",
+  "ja": "都道府県",
+  "pt": "Estado / região",
+  "zh": "省 / 州"
+ },
+ "Postcode / ZIP": {
+  "de": "Postleitzahl",
+  "es": "Código postal",
+  "fr": "Code postal",
+  "hi": "पिन कोड / ZIP",
+  "it": "CAP",
+  "ja": "郵便番号",
+  "pt": "CEP / código postal",
+  "zh": "邮政编码"
+ },
+ "Date of birth": {
+  "de": "Geburtsdatum",
+  "es": "Fecha de nacimiento",
+  "fr": "Date de naissance",
+  "hi": "जन्म तिथि",
+  "it": "Data di nascita",
+  "ja": "生年月日",
+  "pt": "Data de nascimento",
+  "zh": "出生日期"
+ },
+ "Kept only on this phone, never sent anywhere.": {
+  "de": "Nur auf diesem Handy gespeichert, nie irgendwohin gesendet.",
+  "es": "Solo se guarda en este teléfono y nunca se envía.",
+  "fr": "Conservé uniquement sur ce téléphone, jamais envoyé.",
+  "hi": "सिर्फ़ इसी फ़ोन पर रखा जाता है, कहीं भेजा नहीं जाता।",
+  "it": "Conservato solo su questo telefono, mai inviato.",
+  "ja": "この端末にのみ保存され、送信されることはありません。",
+  "pt": "Guardado só neste celular, nunca enviado.",
+  "zh": "仅保存在这部手机上，不会发送到任何地方。"
+ },
+ "Filling your form…": {
+  "de": "Formular wird ausgefüllt …",
+  "es": "Rellenando tu formulario…",
+  "fr": "Remplissage du formulaire…",
+  "hi": "आपका फ़ॉर्म भरा जा रहा है…",
+  "it": "Compilazione del modulo…",
+  "ja": "フォームに記入中…",
+  "pt": "Preenchendo seu formulário…",
+  "zh": "正在填写表单…"
+ },
+ "Couldn't save the form — try again.": {
+  "de": "Formular konnte nicht gesichert werden – versuch es erneut.",
+  "es": "No se pudo guardar el formulario: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer le formulaire – réessayez.",
+  "hi": "फ़ॉर्म सेव नहीं हुआ — फिर से कोशिश करें।",
+  "it": "Impossibile salvare il modulo: riprova.",
+  "ja": "フォームを保存できませんでした — もう一度お試しください。",
+  "pt": "Não foi possível salvar o formulário — tente de novo.",
+  "zh": "无法保存表单——请重试。"
+ },
+ "page": {
+  "de": "Seite",
+  "es": "página",
+  "fr": "page",
+  "hi": "पेज",
+  "it": "pagina",
+  "ja": "ページ",
+  "pt": "página",
+  "zh": "页"
+ },
+ "Choose…": {
+  "de": "Wählen …",
+  "es": "Elegir…",
+  "fr": "Choisir…",
+  "hi": "चुनें…",
+  "it": "Scegli…",
+  "ja": "選択…",
+  "pt": "Escolher…",
+  "zh": "选择…"
+ },
+ "I agree to the terms": {
+  "de": "Ich stimme den Bedingungen zu",
+  "es": "Acepto las condiciones",
+  "fr": "J'accepte les conditions",
+  "hi": "मैं शर्तों से सहमत हूँ",
+  "it": "Accetto i termini",
+  "ja": "規約に同意します",
+  "pt": "Aceito os termos",
+  "zh": "我同意条款"
+ },
+ "1 answer": {
+  "de": "1 Antwort",
+  "es": "1 respuesta",
+  "fr": "1 réponse",
+  "hi": "1 उत्तर",
+  "it": "1 risposta",
+  "ja": "回答1件",
+  "pt": "1 resposta",
+  "zh": "1 个答案"
+ },
+ "answers": {
+  "de": "Antworten",
+  "es": "respuestas",
+  "fr": "réponses",
+  "hi": "जवाब",
+  "it": "risposte",
+  "ja": "件の回答",
+  "pt": "respostas",
+  "zh": "个答案"
+ },
+ "fields": {
+  "de": "Felder",
+  "es": "campos",
+  "fr": "champs",
+  "hi": "फ़ील्ड",
+  "it": "campi",
+  "ja": "項目",
+  "pt": "campos",
+  "zh": "个字段"
+ },
+ "My details": {
+  "de": "Meine Angaben",
+  "es": "Mis datos",
+  "fr": "Mes infos",
+  "hi": "मेरी जानकारी",
+  "it": "I miei dati",
+  "ja": "マイ情報",
+  "pt": "Meus dados",
+  "zh": "我的信息"
+ },
+ "Fill & preview": {
+  "de": "Ausfüllen & Vorschau",
+  "es": "Rellenar y previsualizar",
+  "fr": "Remplir et prévisualiser",
+  "hi": "भरें और प्रीव्यू देखें",
+  "it": "Compila e anteprima",
+  "ja": "記入してプレビュー",
+  "pt": "Preencher e visualizar",
+  "zh": "填写并预览"
+ },
+ "Full name": {
+  "de": "Vollständiger Name",
+  "es": "Nombre completo",
+  "fr": "Nom complet",
+  "hi": "पूरा नाम",
+  "it": "Nome completo",
+  "ja": "氏名",
+  "pt": "Nome completo",
+  "zh": "全名"
+ },
+ "Searchable now": {
+  "de": "Jetzt durchsuchbar",
+  "es": "Ya es buscable",
+  "fr": "Désormais consultable",
+  "hi": "अब सर्च हो सकता है",
+  "it": "Ora ricercabile",
+  "ja": "検索可能になりました",
+  "pt": "Agora pesquisável",
+  "zh": "现在可搜索"
+ },
+ "words found": {
+  "de": "Wörter gefunden",
+  "es": "palabras encontradas",
+  "fr": "mots trouvés",
+  "hi": "शब्द मिले",
+  "it": "parole trovate",
+  "ja": "語を検出",
+  "pt": "palavras encontradas",
+  "zh": "个词"
+ },
+ "Here's the text it can now find and copy:": {
+  "de": "Diesen Text kann es jetzt finden und kopieren:",
+  "es": "Este es el texto que ahora puede buscar y copiar:",
+  "fr": "Voici le texte qu'il peut maintenant trouver et copier :",
+  "hi": "अब यह टेक्स्ट खोजा और कॉपी किया जा सकता है:",
+  "it": "Ecco il testo che ora si può trovare e copiare:",
+  "ja": "検索・コピーできるようになった文字：",
+  "pt": "Este é o texto que agora dá para pesquisar e copiar:",
+  "zh": "现在可以查找和复制的文字："
+ },
+ "(No readable words were found — the scan may be too faint or handwritten.)": {
+  "de": "(Keine lesbaren Wörter gefunden – der Scan ist vielleicht zu blass oder handschriftlich.)",
+  "es": "(No se encontraron palabras legibles: el escaneo puede ser muy tenue o manuscrito.)",
+  "fr": "(Aucun mot lisible trouvé – le scan est peut-être trop pâle ou manuscrit.)",
+  "hi": "(कोई पढ़ने लायक शब्द नहीं मिला — स्कैन बहुत हल्का या हाथ से लिखा हो सकता है।)",
+  "it": "(Nessuna parola leggibile: la scansione potrebbe essere troppo chiara o scritta a mano.)",
+  "ja": "（読める文字が見つかりません — スキャンが薄いか手書きかもしれません。）",
+  "pt": "(Nenhuma palavra legível — o escaneamento pode estar fraco ou ser manuscrito.)",
+  "zh": "（未找到可读文字——扫描件可能太淡或为手写。）"
+ },
+ "Choose a scanned PDF and Tenzy will read every page so you can search and copy its text.": {
+  "de": "Wähle ein gescanntes PDF – Tenzy liest jede Seite, damit du Text suchen und kopieren kannst.",
+  "es": "Elige un PDF escaneado y Tenzy leerá cada página para que puedas buscar y copiar el texto.",
+  "fr": "Choisissez un PDF scanné : Tenzy lit chaque page pour que vous puissiez chercher et copier le texte.",
+  "hi": "कोई स्कैन किया PDF चुनें, Tenzy हर पेज पढ़ेगा ताकि आप टेक्स्ट खोज और कॉपी कर सकें।",
+  "it": "Scegli un PDF scansionato: Tenzy legge ogni pagina così puoi cercare e copiare il testo.",
+  "ja": "スキャンしたPDFを選ぶと、Tenzyが全ページを読み取り、文字の検索・コピーが可能に。",
+  "pt": "Escolha um PDF escaneado e o Tenzy lê cada página para você pesquisar e copiar o texto.",
+  "zh": "选择扫描的PDF，Tenzy会读取每一页，让你能搜索和复制文字。"
+ },
+ "A scan that used to be just a picture — now Find and copy work on its words.": {
+  "de": "Ein Scan, der nur ein Bild war – jetzt funktionieren Suchen und Kopieren mit seinem Text.",
+  "es": "Un escaneo que solo era una imagen: ahora puedes buscar y copiar sus palabras.",
+  "fr": "Un scan qui n'était qu'une image — maintenant Rechercher et Copier marchent sur ses mots.",
+  "hi": "जो स्कैन सिर्फ़ तस्वीर था — अब उसके शब्द खोजे और कॉपी किए जा सकते हैं।",
+  "it": "Una scansione che era solo un'immagine: ora Trova e Copia funzionano sulle sue parole.",
+  "ja": "ただの画像だったスキャンも、文字の検索やコピーができるように。",
+  "pt": "Uma digitalização que era só uma imagem — agora pesquisar e copiar funcionam nas palavras.",
+  "zh": "原本只是图片的扫描件——现在可以搜索和复制其中的文字。"
+ },
+ "Search “412” → found on page 1": {
+  "de": "Suche „412“ → auf Seite 1 gefunden",
+  "es": "Buscar «412» → encontrado en la página 1",
+  "fr": "Rechercher « 412 » → trouvé page 1",
+  "hi": "“412” खोजें → पेज 1 पर मिला",
+  "it": "Cerca «412» → trovato a pagina 1",
+  "ja": "「412」を検索 → 1ページ目で見つかりました",
+  "pt": "Pesquisar «412» → encontrado na página 1",
+  "zh": "搜索“412”→ 在第 1 页找到"
+ },
+ "This PDF already has searchable text. Pages that have words are left as they are; only picture pages are read.": {
+  "de": "Dieses PDF hat schon durchsuchbaren Text. Seiten mit Text bleiben, wie sie sind; nur Bildseiten werden gelesen.",
+  "es": "Este PDF ya tiene texto buscable. Las páginas con texto se quedan como están; solo se leen las que son imagen.",
+  "fr": "Ce PDF contient déjà du texte cherchable. Les pages avec du texte restent telles quelles ; seules les pages-images sont lues.",
+  "hi": "इस PDF में पहले से खोजने योग्य टेक्स्ट है। जिन पेजों पर शब्द हैं वे वैसे ही रहेंगे; सिर्फ़ तस्वीर वाले पेज पढ़े जाएँगे।",
+  "it": "Questo PDF ha già testo ricercabile. Le pagine con testo restano così; vengono lette solo quelle che sono immagini.",
+  "ja": "このPDFにはすでに検索できる文字があります。文字のあるページはそのまま、画像のページだけ読み取ります。",
+  "pt": "Este PDF já tem texto pesquisável. As páginas com texto ficam como estão; só as páginas-imagem são lidas.",
+  "zh": "此 PDF 已有可搜索文字。有文字的页面保持不变，只读取图片页面。"
+ },
+ "Reading page %@ of %@…": {
+  "de": "Seite %@ von %@ wird gelesen…",
+  "es": "Leyendo la página %@ de %@…",
+  "fr": "Lecture de la page %@ sur %@…",
+  "hi": "%@ में से पेज %@ पढ़ा जा रहा है…",
+  "it": "Leggo la pagina %@ di %@…",
+  "ja": "%@ / %@ページを読み取り中…",
+  "pt": "A ler a página %@ de %@…",
+  "zh": "正在读取第 %@ 页，共 %@ 页…"
+ },
+ "Couldn't read that PDF — try again.": {
+  "de": "Dieses PDF ließ sich nicht lesen – versuch es erneut.",
+  "es": "No se pudo leer ese PDF: inténtalo de nuevo.",
+  "fr": "Impossible de lire ce PDF – réessayez.",
+  "hi": "वह PDF पढ़ा नहीं जा सका — फिर से कोशिश करें।",
+  "it": "Impossibile leggere quel PDF: riprova.",
+  "ja": "そのPDFを読み取れませんでした — もう一度お試しください。",
+  "pt": "Não foi possível ler esse PDF — tente de novo.",
+  "zh": "无法读取该PDF——请重试。"
+ },
+ "Your PDF is searchable now. Tap to see it.": {
+  "de": "Dein PDF ist jetzt durchsuchbar. Tippe, um es anzusehen.",
+  "es": "Tu PDF ya se puede buscar. Toca para verlo.",
+  "fr": "Votre PDF est maintenant cherchable. Touchez pour le voir.",
+  "hi": "आपका PDF अब खोजने योग्य है। देखने के लिए टैप करें।",
+  "it": "Ora il tuo PDF è ricercabile. Tocca per vederlo.",
+  "ja": "PDFが検索できるようになりました。タップして確認。",
+  "pt": "O seu PDF já é pesquisável. Toque para o ver.",
+  "zh": "你的 PDF 现在可以搜索了。轻点查看。"
+ },
+ "Make it searchable": {
+  "de": "Durchsuchbar machen",
+  "es": "Hacerlo buscable",
+  "fr": "Le rendre consultable",
+  "hi": "सर्च करने लायक बनाएँ",
+  "it": "Rendilo ricercabile",
+  "ja": "検索可能にする",
+  "pt": "Torná-lo pesquisável",
+  "zh": "使其可搜索"
+ },
+ "Previous page": {
+  "de": "Vorherige Seite",
+  "es": "Página anterior",
+  "fr": "Page précédente",
+  "hi": "पिछला पेज",
+  "it": "Pagina precedente",
+  "ja": "前のページ",
+  "pt": "Página anterior",
+  "zh": "上一页"
+ },
+ "Next page": {
+  "de": "Nächste Seite",
+  "es": "Página siguiente",
+  "fr": "Page suivante",
+  "hi": "अगला पेज",
+  "it": "Pagina successiva",
+  "ja": "次のページ",
+  "pt": "Página seguinte",
+  "zh": "下一页"
+ },
+ "Use this signature": {
+  "de": "Diese Unterschrift nehmen",
+  "es": "Usar esta firma",
+  "fr": "Utiliser cette signature",
+  "hi": "यह हस्ताक्षर इस्तेमाल करें",
+  "it": "Usa questa firma",
+  "ja": "この署名を使う",
+  "pt": "Usar esta assinatura",
+  "zh": "使用这个签名"
+ },
+ "About %@ left": {
+  "de": "Noch etwa %@",
+  "es": "Quedan unos %@",
+  "fr": "Environ %@ restantes",
+  "hi": "लगभग %@ बाकी",
+  "it": "Circa %@ rimanenti",
+  "ja": "残り約%@",
+  "pt": "Faltam cerca de %@",
+  "zh": "约剩 %@"
  }
 }

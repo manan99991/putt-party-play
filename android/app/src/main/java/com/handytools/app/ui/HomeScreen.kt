@@ -54,6 +54,11 @@ import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Transform
 import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Draw
+import androidx.compose.material.icons.outlined.FactCheck
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.BorderColor
+import androidx.compose.material.icons.outlined.FindInPage
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PieChart
@@ -297,6 +302,27 @@ val TOOLS = listOf(
         listOf("password","protect","lock","encrypt","unlock","secure","pdf"),
         about = "Lock a PDF with a password so only people you tell can open it — or take the lock off one you know the password to.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Lock),
+    // 14 Dec: the iPhone's PDF tools, each with its own page (the old "Sign & fill" tab inside Docs & Capture is gone).
+    HTool("pdfsign", "Sign PDF", "Sign a PDF with your finger", 0, 0,
+        listOf("sign","signature","signing","e-sign","esign","sign a document","initial","initials","contract","agreement","lease","date","pdf"),
+        about = "Your signature, the date or any text on any page — drag it where it goes.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.Draw),
+    HTool("pdfform", "Fill a Form", "Fill in a PDF form on your phone", 0, 0,
+        listOf("fill a form","fill in","form filler","application","tax form","checkbox","tick boxes","fillable","questionnaire","enrollment","form","pdf"),
+        about = "Type into a PDF form's boxes, tick its checkboxes, pick its options.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
+    HTool("pdfredact", "Redact PDF", "Black out text so it's truly gone", 0, 0,
+        listOf("redact","redaction","black out","hide","censor","pdf","private","confidential","remove","text","leak","cover","account number"),
+        about = "Black out anything — the hidden text is destroyed, not just covered over.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.VisibilityOff),
+    HTool("pdfannotate", "Annotate PDF", "Highlight and draw on a PDF", 0, 0,
+        listOf("annotate","annotation","highlight","highlighter","marker","markup","mark up","draw","drawing","pen","freehand","note","notes","comment","pdf"),
+        about = "Highlight a line or draw on the page — the marks are written into the file.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.BorderColor),
+    HTool("pdfsearchable", "Make Searchable", "Make a scan's words searchable", 0, 0,
+        listOf("searchable","make searchable","ocr","selectable text","copy text from scan","find text","scanned","text layer","scan","pdf"),
+        about = "Turn a scanned PDF into one you can search and copy text from.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.FindInPage),
     HTool("zipmaker", "Make a Zip", "Put many files into one zip", 0, 0,
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
@@ -352,7 +378,8 @@ val MORE_TOOLS = listOf(
  *  first two custom tools stay free too (see [com.handytools.app.tools.builder.BuilderLimits]).
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
-    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone")
+    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
+        "pdfsign")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
