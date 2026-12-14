@@ -2,22 +2,26 @@ e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:442:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:491:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:218:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 6m
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:258:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+BUILD SUCCESSFUL in 4m 23s
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:442:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:491:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:218:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 6m 14s
--rw-r--r-- 1 runner runner 375837207 Dec 14 16:46 app/build/outputs/apk/debug/app-debug.apk
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:258:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+BUILD SUCCESSFUL in 4m 18s
+-rw-r--r-- 1 runner runner 387957498 Dec 14 19:20 app/build/outputs/apk/debug/app-debug.apk
+== APK size: 387957498 bytes
+== FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
+== FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
+== FFmpeg libs arm64-v8a: 4234856 bytes (4234856 in the APK)
 FILEOPEN| Open with, file:// MKV, no type: page ok
 
 == device tests
@@ -28,7 +32,7 @@ INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
@@ -41,17 +45,56 @@ INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 0
-OK (5 tests)
+INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=interlacedVobIsDeinterlaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=interlacedVobIsDeinterlaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=readerIsInThisBuild
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=readerIsInThisBuild
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysTheMp4AndTheVideoToolsGetIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a 'can't play' line showed expected null, but was:<androidx.test.uiautomator.UiObject2@1a59a>
+java.lang.AssertionError: a 'can't play' line showed expected null, but was:<androidx.test.uiautomator.UiObject2@1a59a>
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysTheMp4AndTheVideoToolsGetIt
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: files/bundle.tar.gz
+java.io.FileNotFoundException: files/bundle.tar.gz
+INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
+INSTRUMENTATION_STATUS_CODE: 0
+java.lang.AssertionError: a 'can't play' line showed expected null, but was:<androidx.test.uiautomator.UiObject2@1a59a>
+java.io.FileNotFoundException: files/bundle.tar.gz
+FAILURES!!!
+Tests run: 12,  Failures: 3
 == what each door showed
 FILEOPEN| Open with, file:// MKV, no type: page ok
 FILEOPEN| Open with, MKV: opened
 FILEOPEN| Share, PDF + ZIP: page ok
-FILEOPEN| one of two, the ZIP: page ok
-FILEOPEN| the ZIP on its own: opened
 FILEOPEN| Open with, VOB as octet-stream: page ok
 FILEOPEN| Open with, VOB: opened
 FILEOPEN| Share, unknown .xyz: page ok
 FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1422), 31 progress steps, 259 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1400), 31 progress steps, 556 ms
+LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
+LEGACY| bundle.zip › notes.txt: own page, Open first, opened
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 1395), 58 progress steps, 385 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1381), 14 progress steps, 128 ms
 == app errors
