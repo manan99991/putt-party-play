@@ -1,40 +1,40 @@
-    t =  1012.14s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1012.19s     Synthesize event
-    t =  1012.63s     Wait for com.tenzy.toolkit to idle
-    t =  1013.12s Checking existence of `"ActivityListView" Other`
-DIAG| invoice after swipe 2: Share sheet in tree=false
-    t =  1013.26s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1013.26s     Wait for com.tenzy.toolkit to idle
-    t =  1013.26s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1013.30s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1013.40s     Synthesize event
-    t =  1013.83s     Wait for com.tenzy.toolkit to idle
-    t =  1014.33s Checking existence of `"ActivityListView" Other`
-DIAG| invoice after swipe 3: Share sheet in tree=false
-    t =  1017.52s Checking existence of `"ActivityListView" Other`
-DIAG| invoice after the scroll rests: Share sheet in tree=false
-    t =  1017.61s Find the Window (First Match)
-    t =  1017.62s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =  1017.69s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =  1017.75s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =  1017.82s Checking existence of `Button (Element at index 0)`
-    t =  1017.89s Find the Button (Element at index 0)
-    t =  1017.99s Find the Window (First Match)
-    t =  1018.00s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =  1018.07s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =  1018.12s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =  1018.18s Checking existence of `Button (Element at index 0)`
-    t =  1018.22s Find the Button (Element at index 0)
-    t =  1018.30s Find the "page-back" Button
-    t =  1018.37s Checking existence of `"ActivityListView" Other`
-    t =  1018.48s Checking existence of `"ActivityListView" Other`
-    t =  1018.57s Checking existence of `"ActivityListView" Other`
-    t =  1018.68s Tap "page-back" Button[0.50, 0.50]
-    t =  1018.68s     Wait for com.tenzy.toolkit to idle
-    t =  1018.69s     Find the "page-back" Button
-    t =  1018.77s     Check for interrupting elements affecting "page-back" Button
-    t =  1018.85s     Synthesize event
-    t =  1018.86s         Find the "page-back" Button
-    t =  1018.93s         Find the "page-back" Button
-    t =  1018.99s         Find the "page-back" Button
-    t =  1019.34s     Wait for com.tenzy.toolkit to idle
+    t =   543.86s     Synthesize event
+    t =   544.29s     Wait for com.tenzy.toolkit to idle
+    t =   544.76s Checking existence of `"ActivityListView" Other`
+DIAG| audioconvert after swipe 3: Share sheet in tree=false
+    t =   547.91s Checking existence of `"ActivityListView" Other`
+DIAG| audioconvert after the scroll rests: Share sheet in tree=false
+    t =   548.10s Find the Window (First Match)
+    t =   548.13s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   548.17s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   548.21s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   548.26s Checking existence of `Button (Element at index 0)`
+    t =   548.32s Find the Button (Element at index 0)
+    t =   548.42s Find the Window (First Match)
+    t =   548.43s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   548.48s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   548.52s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   548.57s Checking existence of `Button (Element at index 0)`
+    t =   548.61s Find the Button (Element at index 0)
+    t =   548.67s Find the "page-back" Button
+    t =   548.71s Checking existence of `"ActivityListView" Other`
+    t =   548.83s Checking existence of `"ActivityListView" Other`
+    t =   548.96s Checking existence of `"ActivityListView" Other`
+    t =   549.07s Tap "page-back" Button[0.50, 0.50]
+    t =   549.07s     Wait for com.tenzy.toolkit to idle
+    t =   549.07s     Find the "page-back" Button
+    t =   549.12s     Check for interrupting elements affecting "page-back" Button
+    t =   549.17s     Synthesize event
+    t =   549.18s         Find the "page-back" Button
+    t =   549.23s         Find the "page-back" Button
+    t =   549.28s         Find the "page-back" Button
+    t =   549.63s     Wait for com.tenzy.toolkit to idle
+    t =   550.82s Checking existence of `"Leave" Button`
+    t =   550.93s Checking existence of `"Leave" Button`
+    t =   550.98s Checking existence of `"Discard" Button`
+    t =   551.02s Checking existence of `"Discard" Button`
+    t =   551.09s Checking existence of `"Close" Button`
+    t =   551.15s Checking existence of `"Close" Button`
+    t =   551.19s Checking existence of `"Don't Save" Button`
+    t =   551.24s Checking existence of `"Don't Save" Button`
+    t =   551.29s Waiting 10.0s for "page-back" Button to not exist
