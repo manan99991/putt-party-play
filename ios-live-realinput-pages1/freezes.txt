@@ -1,1 +1,2 @@
 SLOW| main thread busy at 11:26:47 (sample 5): 69% busy in: system code only
+SLOW| main thread busy at 11:36:45 (sample 7): 69% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
