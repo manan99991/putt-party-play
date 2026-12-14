@@ -1,4 +1,1 @@
-passed: 15
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/CameraButtonTests.swift:47: error: -[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked] : XCTAssertTrue failed - the chosen video never got ready for the platform picked — on screen: no known page — Size a video for social / Size a video for social / Size a video for social, One video, ready for every app you post on — the right shape, length and size, with captions. / Size a video for social / One video, ready for every app you post on — the right shape, length and size, with captions. / Getting it ready for TikTok and Instagram Stories / Making it tall… / Working…
-<unknown>:0: error: -[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"post-open" IN identifiers'`, given input App element pid: 14175
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' failed (185.878 seconds).
+passed: 5
