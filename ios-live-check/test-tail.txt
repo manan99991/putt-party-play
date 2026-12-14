@@ -1,40 +1,40 @@
-    t =     8.06s     Requesting snapshot of accessibility hierarchy for app with pid 14149
-    t =     8.22s     Requesting snapshot of accessibility hierarchy for app with pid 14149
-    t =     8.26s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =     8.27s         Wait for com.tenzy.toolkit to idle
-    t =     8.27s         Find the Target Application 'com.tenzy.toolkit'
-    t =     8.30s         Check for interrupting elements affecting "Tenzy" Application
-    t =     8.56s         Synthesize event
-    t =     9.17s         Wait for com.tenzy.toolkit to idle
-    t =     9.34s     Requesting snapshot of accessibility hierarchy for app with pid 14149
-    t =     9.44s     Requesting snapshot of accessibility hierarchy for app with pid 14149
-    t =     9.47s     Terminate com.tenzy.toolkit:14149
-    t =    10.48s SMOKE findphone
-SMOKE| findphone opening at 2026-12-14 05:09:56 +0000
-    t =    10.48s     Open com.tenzy.toolkit
-    t =    10.48s         Launch com.tenzy.toolkit
-2026-12-14 05:09:56.249 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 05:09:56.249 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    10.74s             Setting up automation session
-    t =    15.12s             Wait for com.tenzy.toolkit to idle
-    t =    18.32s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    19.33s     Requesting snapshot of accessibility hierarchy for app with pid 14673
-    t =    19.76s     Requesting snapshot of accessibility hierarchy for app with pid 14673
-    t =    19.83s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    19.83s         Wait for com.tenzy.toolkit to idle
-    t =    19.83s         Find the Target Application 'com.tenzy.toolkit'
-    t =    19.86s         Check for interrupting elements affecting "Tenzy" Application
-    t =    19.90s         Synthesize event
-    t =    20.33s         Wait for com.tenzy.toolkit to idle
-    t =    21.29s     Requesting snapshot of accessibility hierarchy for app with pid 14673
-    t =    21.57s     Requesting snapshot of accessibility hierarchy for app with pid 14673
-    t =    21.63s     Terminate com.tenzy.toolkit:14673
-    t =    22.66s SMOKE fixit
-SMOKE| fixit opening at 2026-12-14 05:10:08 +0000
-    t =    22.67s     Open com.tenzy.toolkit
-    t =    22.67s         Launch com.tenzy.toolkit
-2026-12-14 05:10:08.424 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 05:10:08.424 xcodebuild[5353:21244] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    23.09s             Setting up automation session
-    t =    26.60s             Wait for com.tenzy.toolkit to idle
-    t =    29.23s     Wait for com.tenzy.toolkit to become Running Foreground
+2026-12-14 05:06:33.137173+0000 HandyTools[62130:158205] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:06:33.160663+0000 HandyTools[62130:158205] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 24.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (35.876 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 05:07:02.992052+0000 HandyTools[62130:158187] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:07:02.997885+0000 HandyTools[62130:158187] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 23.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (29.096 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 05:07:30.248853+0000 HandyTools[62130:158207] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:07:30.255777+0000 HandyTools[62130:158207] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 24.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (28.421 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-14 05:07:58.540875+0000 HandyTools[62130:162996] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:07:58.544944+0000 HandyTools[62130:162996] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 24.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (27.646 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-14 05:08:31.856778+0000 HandyTools[62130:158196] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:08:31.859911+0000 HandyTools[62130:158196] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 15.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (24.352 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-14 05:08:59.630865+0000 HandyTools[62130:170835] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:08:59.634408+0000 HandyTools[62130:170835] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 30.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (42.647 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 05:09:34.237764+0000 HandyTools[62130:174796] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:09:34.239981+0000 HandyTools[62130:174796] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 18.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (23.128 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-14 05:09:55.356882+0000 HandyTools[62130:158187] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:09:55.358983+0000 HandyTools[62130:158187] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 23.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (25.597 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
