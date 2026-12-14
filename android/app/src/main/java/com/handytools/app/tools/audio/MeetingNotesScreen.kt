@@ -93,7 +93,7 @@ fun MeetingNotesScreen() {
 
     androidx.compose.runtime.LaunchedEffect(Unit) { AudioInbox.take("meetingnotes")?.let { run(it) } }
 
-    PowerToolPage("meetingnotes") {
+    PowerToolPage("meetingnotes", compactHeader = job.result != null || job.running) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val out = job.result?.extra as? MeetingOut
             when {

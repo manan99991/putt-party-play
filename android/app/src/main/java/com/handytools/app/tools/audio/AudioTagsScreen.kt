@@ -241,7 +241,7 @@ fun AudioTagsScreen() {
         }
     }
 
-    PowerToolPage("audiotags") {
+    PowerToolPage("audiotags", compactHeader = file != null || job.result != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file

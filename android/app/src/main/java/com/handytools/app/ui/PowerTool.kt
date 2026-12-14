@@ -68,6 +68,8 @@ fun PowerToolPage(
     // When a tool passes a per-mode colour, the page backdrop eases to it — so the background visibly
     // "syncs" with whatever sub-tool is open. Null keeps the tool's single signature tint.
     accent: Color? = null,
+    // Once a tool is busy with a file, its big header card steps aside so the work fits one screen (the name stays in the bar).
+    compactHeader: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // Resolve this screen's own metadata. Fall back to a route-named header (no icon/art) rather than
@@ -94,7 +96,8 @@ fun PowerToolPage(
                     color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).imePadding()) {
-                Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
+                if (compactHeader) Spacer(Modifier.height(8.dp))
+                else Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
                     .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     if (headerArt != 0) Image(painterResource(headerArt), null, Modifier.size(86.dp))

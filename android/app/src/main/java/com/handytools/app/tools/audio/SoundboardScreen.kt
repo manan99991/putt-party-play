@@ -126,7 +126,7 @@ fun SoundboardScreen() {
         }
     }
 
-    PowerToolPage("soundboard") {
+    PowerToolPage("soundboard", compactHeader = file != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val cur = file
             if (cur == null) {

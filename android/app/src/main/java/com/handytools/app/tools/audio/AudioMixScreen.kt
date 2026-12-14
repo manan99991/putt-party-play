@@ -114,7 +114,7 @@ fun AudioMixScreen() {
         }
     }
 
-    PowerToolPage("audiomix") {
+    PowerToolPage("audiomix", compactHeader = clips.isNotEmpty() || job.result != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             if (res != null) { ResultCard(res, "Back to editing") { job.clear() }; return@Column }

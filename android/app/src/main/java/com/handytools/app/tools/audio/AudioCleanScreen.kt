@@ -138,7 +138,7 @@ fun AudioCleanScreen() {
         }
     }
 
-    PowerToolPage("audioclean") {
+    PowerToolPage("audioclean", compactHeader = file != null || job.result != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file

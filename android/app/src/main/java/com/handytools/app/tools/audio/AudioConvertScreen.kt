@@ -97,7 +97,7 @@ fun AudioConvertScreen() {
         }
     }
 
-    PowerToolPage("audioconvert") {
+    PowerToolPage("audioconvert", compactHeader = files.isNotEmpty() || job.result != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             when {
