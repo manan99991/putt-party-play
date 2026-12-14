@@ -1,1 +1,0 @@
-SLOW| main thread busy at 18:15:39 (sample 2): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
