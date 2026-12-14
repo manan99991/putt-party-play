@@ -5,22 +5,52 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "B342F81D-E6F5-4565-BE21-497AB0A022C0.txt",
+        "exportedFileName" : "3D3B5287-CC68-495B-8080-B6C724D5CFD7.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Spindump_0_08C67D85-C778-49CF-95C0-C94F011C475E.txt",
-        "timestamp" : 1796505106.123
+        "suggestedHumanReadableName" : "Spindump_0_B3388DDE-0724-431A-8DB2-77E2EFC43EEF.txt",
+        "timestamp" : 1797205355.333
+      }
+    ],
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "43ECC2CB-D650-4937-9E43-171810196AFC.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-13 at 11.47.05 PM.mp4",
+        "timestamp" : 1797205625.925
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "8D950333-D24B-433F-B8A1-4FA63B8A7436.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 09.08.04 PM.mp4",
-        "timestamp" : 1796504884.436
+        "exportedFileName" : "C485EA8C-6034-4CF7-94DC-58CDFE7D19AA.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Spindump_0_CE81E30C-DB92-414D-A5AD-716594017AFE.txt",
+        "timestamp" : 1797205781.902
       }
     ],
-    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3"
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart4()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart4"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "CDFF2C8B-E20E-43C7-A5ED-7A84E4C9FF9D.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-13 at 11.53.26 PM.mp4",
+        "timestamp" : 1797206006.781
+      }
+    ],
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart7()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart7"
   }
 ]
