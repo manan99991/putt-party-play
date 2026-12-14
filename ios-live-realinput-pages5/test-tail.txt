@@ -1,40 +1,40 @@
-    t =   516.53s     Wait for com.tenzy.toolkit to idle
-    t =   518.06s Checking existence of `"Leave" Button`
-    t =   518.16s Checking existence of `"Leave" Button`
-    t =   518.20s Checking existence of `"Discard" Button`
-    t =   518.23s Checking existence of `"Discard" Button`
-    t =   518.27s Checking existence of `"Close" Button`
-    t =   518.30s Checking existence of `"Close" Button`
-    t =   518.34s Checking existence of `"Don't Save" Button`
-    t =   518.37s Checking existence of `"Don't Save" Button`
-    t =   518.41s Waiting 10.0s for "page-back" Button to not exist
-    t =   519.42s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =   519.42s         Checking existence of `"page-back" Button`
-    t =   519.45s Waiting 10.0s for Any (First Match) to exist
-    t =   520.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   520.50s         Checking existence of `Any (First Match)`
-RESULTPAGE audiocompress: ok — 0 share button(s), 61s
-    t =   520.52s Terminate com.tenzy.toolkit:15588
-    t =   521.61s Open com.tenzy.toolkit
-    t =   521.61s     Launch com.tenzy.toolkit
-2026-12-14 08:25:47.494 xcodebuild[2804:14619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 08:25:47.494 xcodebuild[2804:14619] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   523.99s         Setting up automation session
-    t =   528.93s         Wait for com.tenzy.toolkit to idle
-    t =   532.44s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   534.46s Checking existence of `"Allow" Button`
-    t =   534.52s Checking existence of `"OK" Button`
-    t =   534.55s Checking existence of `"Allow Full Access" Button`
-    t =   534.57s Checking existence of `"Allow While Using App" Button`
-    t =   536.60s Checking existence of `"Allow" Button`
-    t =   536.63s Checking existence of `"OK" Button`
-    t =   536.65s Checking existence of `"Allow Full Access" Button`
-    t =   536.67s Checking existence of `"Allow While Using App" Button`
-    t =   538.71s Checking existence of `"Allow" Button`
-    t =   538.74s Checking existence of `"OK" Button`
-    t =   538.76s Checking existence of `"Allow Full Access" Button`
-    t =   538.78s Checking existence of `"Allow While Using App" Button`
-    t =   540.82s Checking existence of `"Allow" Button`
-    t =   540.85s Checking existence of `"OK" Button`
-    t =   540.88s Checking existence of `"Allow Full Access" Button`
-    t =   540.90s Checking existence of `"Allow While Using App" Button`
+    t =  1113.79s     Wait for com.tenzy.toolkit to idle
+    t =  1113.79s     Find the "page-back" Button
+    t =  1113.85s     Check for interrupting elements affecting "page-back" Button
+    t =  1113.89s     Synthesize event
+    t =  1113.90s         Find the "page-back" Button
+    t =  1113.96s         Find the "page-back" Button
+    t =  1114.04s         Find the "page-back" Button
+    t =  1114.39s     Wait for com.tenzy.toolkit to idle
+    t =  1115.73s Checking existence of `"Leave" Button`
+<unknown>:0: warning: -[HandyToolsUITests.ResultPageTests testToolPages3] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =  1115.90s Checking existence of `"Leave" Button`
+    t =  1115.97s Checking existence of `"Discard" Button`
+    t =  1116.04s Checking existence of `"Discard" Button`
+    t =  1116.15s Checking existence of `"Close" Button`
+    t =  1116.21s Checking existence of `"Close" Button`
+    t =  1116.26s Checking existence of `"Don't Save" Button`
+    t =  1116.33s Checking existence of `"Don't Save" Button`
+    t =  1116.39s Waiting 10.0s for "page-back" Button to not exist
+    t =  1117.40s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =  1117.40s         Checking existence of `"page-back" Button`
+    t =  1117.45s Waiting 10.0s for Any (First Match) to exist
+    t =  1118.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1118.50s         Checking existence of `Any (First Match)`
+RESULTPAGE translate: ok — 0 share button(s), 61s
+    t =  1118.55s Terminate com.tenzy.toolkit:31749
+    t =  1119.59s Open com.tenzy.toolkit
+    t =  1119.59s     Launch com.tenzy.toolkit
+2026-12-14 08:35:45.473 xcodebuild[2804:14619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 08:35:45.473 xcodebuild[2804:14619] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1121.24s         Setting up automation session
+    t =  1131.84s         Wait for com.tenzy.toolkit to idle
+    t =  1138.96s Wait for com.tenzy.toolkit to become Running Foreground
+    t =  1140.97s Checking existence of `"Allow" Button`
+    t =  1141.02s Checking existence of `"OK" Button`
+    t =  1141.06s Checking existence of `"Allow Full Access" Button`
+    t =  1141.10s Checking existence of `"Allow While Using App" Button`
+    t =  1143.14s Checking existence of `"Allow" Button`
+    t =  1143.21s Checking existence of `"OK" Button`
+    t =  1143.26s Checking existence of `"Allow Full Access" Button`
+    t =  1143.30s Checking existence of `"Allow While Using App" Button`
