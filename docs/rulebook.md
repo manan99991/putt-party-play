@@ -239,6 +239,13 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Listing changes for Build your own are drafted in `docs/listing-draft.md`. That file is not pushed by the pipeline; copy
   from it into the metadata folders only after the features ship and Manan approves.
 
+- Sticker Maker on Android (14 Dec, parity port): cut-outs use Google's on-device subject cut-out (a one-time Play-services
+  model download, asked for at the first cut). "Add to WhatsApp" uses WhatsApp's own sticker-pack API: an exported, read-only
+  `StickerPackProvider` (`<applicationId>.stickercontentprovider`, readable only with WhatsApp's `com.whatsapp.sticker.READ`)
+  hands WhatsApp the pack the person just made, after they tap Add in WhatsApp's own box. Packs live in the app's files; nothing
+  is uploaded or collected, no new permission, so Data safety stays "no data collected". Never describe it as an official
+  WhatsApp feature or use WhatsApp's logo in the listing.
+
 ## 7. Release gating (nothing ships by accident)
 
 - iOS TestFlight: `TESTFLIGHT_ENABLED=true` + commit trailer `Ship-Build=YES`. (29 Nov, Manan: faster turnaround,

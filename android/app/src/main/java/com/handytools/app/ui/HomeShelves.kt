@@ -30,7 +30,7 @@ object HomeShelves {
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "scancsv", "colorvision")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
-            listOf("media", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
+            listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
         Shelf("video", "Video", "Add effects, make reels and trailers, post anywhere",
             listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post", "fitit")),
@@ -55,7 +55,7 @@ object HomeShelves {
     val jobNames: Map<String, String> = mapOf(
         "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
-        "media" to "Shrink or cut out", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
+        "media" to "Shrink or cut out", "sticker" to "Make a sticker", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
         "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo",
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
         "pdfprotect" to "Lock a PDF", "pdfsign" to "Sign a PDF", "pdfredact" to "Black out text", "pdfform" to "Fill in a form",

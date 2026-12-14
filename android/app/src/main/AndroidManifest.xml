@@ -79,6 +79,14 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- Sticker Maker: WhatsApp reads a sticker pack the person chose to add (read-only, WhatsApp's own permission). -->
+        <provider
+            android:name=".tools.sticker.StickerPackProvider"
+            android:authorities="${applicationId}.stickercontentprovider"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

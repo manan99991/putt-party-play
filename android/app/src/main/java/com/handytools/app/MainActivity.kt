@@ -287,6 +287,8 @@ class MainActivity : ComponentActivity() {
                     if (com.handytools.app.BuildConfig.DEBUG) com.handytools.app.tools.audio.AudioDemo.tools.forEach { tl -> composable("demo_$tl") { com.handytools.app.tools.audio.AudioDemo.Screen(tl) } }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("demo_selftest") { com.handytools.app.tools.audio.AudioSelfTest() }
                     if (com.handytools.app.BuildConfig.DEBUG) listOf("audioconvert", "ringtone", "meetingnotes").forEach { tl -> composable("done_$tl") { com.handytools.app.tools.audio.AudioDoneDemo(tl) } }
+                    // 14 Dec, Android parity: the iPhone tools Android was missing.
+                    composable("sticker") { com.handytools.app.tools.sticker.StickerMakerScreen() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }

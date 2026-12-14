@@ -40228,5 +40228,1125 @@
   "ja": "ラジオ",
   "pt": "Rádio",
   "zh": "收音机"
+ },
+ "Badge": {
+  "de": "Abzeichen",
+  "es": "Insignia",
+  "fr": "Badge",
+  "hi": "बैज",
+  "it": "Badge",
+  "ja": "バッジ",
+  "pt": "Selo",
+  "zh": "徽章"
+ },
+ "Best friend": {
+  "de": "Bester Freund",
+  "es": "Mejor amigo",
+  "fr": "Meilleur ami",
+  "hi": "सबसे अच्छा दोस्त",
+  "it": "Migliore amico",
+  "ja": "親友",
+  "pt": "Melhor amigo",
+  "zh": "好朋友"
+ },
+ "Black": {
+  "de": "Schwarz",
+  "es": "Negro",
+  "fr": "Noir",
+  "hi": "काला",
+  "it": "Nero",
+  "ja": "黒",
+  "pt": "Preto",
+  "zh": "黑色"
+ },
+ "Burst": {
+  "de": "Strahlen",
+  "es": "Estallido",
+  "fr": "Éclat",
+  "hi": "बर्स्ट",
+  "it": "Esplosione",
+  "ja": "バースト",
+  "pt": "Explosão",
+  "zh": "爆炸星"
+ },
+ "Chef's kiss": {
+  "de": "Ein Gedicht",
+  "es": "De chef",
+  "fr": "Le top",
+  "hi": "लाजवाब",
+  "it": "Da chef",
+  "ja": "最高",
+  "pt": "Perfeito",
+  "zh": "绝了"
+ },
+ "Circle": {
+  "de": "Kreis",
+  "es": "Círculo",
+  "fr": "Cercle",
+  "hi": "गोला",
+  "it": "Cerchio",
+  "ja": "円",
+  "pt": "Círculo",
+  "zh": "圆形"
+ },
+ "Couldn't find a person, pet or thing to cut out. Try a photo where it stands clear of the background.": {
+  "de": "Keine Person, kein Tier oder Ding zum Ausschneiden gefunden. Versuch ein Foto, auf dem es sich klar vom Hintergrund abhebt.",
+  "es": "No se encontró persona, mascota u objeto que recortar. Prueba una foto donde destaque del fondo.",
+  "fr": "Aucune personne, animal ou objet à détourer. Essayez une photo où le sujet se détache du fond.",
+  "hi": "काटने के लिए कोई व्यक्ति, पालतू या चीज़ नहीं मिली। ऐसी फ़ोटो लें जिसमें वह पृष्ठभूमि से अलग दिखे।",
+  "it": "Nessuna persona, animale o oggetto da ritagliare. Prova una foto in cui si stacchi dallo sfondo.",
+  "ja": "切り抜く人・ペット・物が見つかりません。背景からはっきり分かれた写真をお試しください。",
+  "pt": "Nenhuma pessoa, pet ou objeto para recortar. Tente uma foto em que ele se destaque do fundo.",
+  "zh": "没找到可抠出的人物、宠物或物品。请换一张主体和背景分明的照片。"
+ },
+ "Die-cut": {
+  "de": "Stanzrand",
+  "es": "Troquelado",
+  "fr": "Découpe",
+  "hi": "डाई-कट",
+  "it": "Fustellato",
+  "ja": "ダイカット",
+  "pt": "Recorte",
+  "zh": "模切"
+ },
+ "Dinner's ready": {
+  "de": "Essen ist fertig",
+  "es": "La cena está lista",
+  "fr": "À table !",
+  "hi": "खाना तैयार है",
+  "it": "La cena è pronta",
+  "ja": "ごはんできたよ",
+  "pt": "O jantar está pronto",
+  "zh": "开饭啦"
+ },
+ "Disco": {
+  "de": "Disco",
+  "es": "Disco",
+  "fr": "Disco",
+  "hi": "डिस्को",
+  "it": "Disco",
+  "ja": "ディスコ",
+  "pt": "Disco",
+  "zh": "迪斯科"
+ },
+ "Double": {
+  "de": "Doppelt",
+  "es": "Doble",
+  "fr": "Double",
+  "hi": "डबल",
+  "it": "Doppio",
+  "ja": "ダブル",
+  "pt": "Duplo",
+  "zh": "双层"
+ },
+ "Feed me": {
+  "de": "Füttere mich",
+  "es": "Dame de comer",
+  "fr": "Nourris-moi",
+  "hi": "खाना दो",
+  "it": "Dammi da mangiare",
+  "ja": "ごはんちょうだい",
+  "pt": "Me alimenta",
+  "zh": "喂我"
+ },
+ "Flip": {
+  "de": "Salto",
+  "es": "Voltereta",
+  "fr": "Salto",
+  "hi": "पलटी",
+  "it": "Capriola",
+  "ja": "宙返り",
+  "pt": "Cambalhota",
+  "zh": "翻转"
+ },
+ "Float": {
+  "de": "Schweben",
+  "es": "Flotar",
+  "fr": "Flotter",
+  "hi": "तैरना",
+  "it": "Fluttua",
+  "ja": "ふわふわ",
+  "pt": "Flutuar",
+  "zh": "漂浮"
+ },
+ "Good boy!": {
+  "de": "Braver Junge!",
+  "es": "¡Buen chico!",
+  "fr": "Bon chien !",
+  "hi": "शाबाश!",
+  "it": "Bravo!",
+  "ja": "いい子！",
+  "pt": "Bom garoto!",
+  "zh": "好狗狗！"
+ },
+ "Happy place": {
+  "de": "Lieblingsort",
+  "es": "Mi lugar feliz",
+  "fr": "Mon endroit préféré",
+  "hi": "मेरी पसंदीदा जगह",
+  "it": "Il mio posto felice",
+  "ja": "お気に入りの場所",
+  "pt": "Meu lugar feliz",
+  "zh": "快乐的地方"
+ },
+ "Holographic": {
+  "de": "Holografisch",
+  "es": "Holográfico",
+  "fr": "Holographique",
+  "hi": "होलोग्राफ़िक",
+  "it": "Olografico",
+  "ja": "ホログラム",
+  "pt": "Holográfico",
+  "zh": "全息"
+ },
+ "Jelly": {
+  "de": "Wackelpudding",
+  "es": "Gelatina",
+  "fr": "Gelée",
+  "hi": "जेली",
+  "it": "Gelatina",
+  "ja": "ぷるぷる",
+  "pt": "Gelatina",
+  "zh": "果冻"
+ },
+ "LOL": {
+  "de": "LOL",
+  "es": "LOL",
+  "fr": "MDR",
+  "hi": "LOL",
+  "it": "LOL",
+  "ja": "爆笑",
+  "pt": "KKK",
+  "zh": "哈哈"
+ },
+ "Love": {
+  "de": "Liebe",
+  "es": "Amor",
+  "fr": "Amour",
+  "hi": "प्यार",
+  "it": "Amore",
+  "ja": "ラブ",
+  "pt": "Amor",
+  "zh": "爱"
+ },
+ "Love you": {
+  "de": "Hab dich lieb",
+  "es": "Te quiero",
+  "fr": "Je t'aime",
+  "hi": "लव यू",
+  "it": "Ti voglio bene",
+  "ja": "大好き",
+  "pt": "Te amo",
+  "zh": "爱你"
+ },
+ "Mint": {
+  "de": "Mint",
+  "es": "Menta",
+  "fr": "Menthe",
+  "hi": "पुदीना",
+  "it": "Menta",
+  "ja": "ミント",
+  "pt": "Menta",
+  "zh": "薄荷"
+ },
+ "Miss you": {
+  "de": "Vermisse dich",
+  "es": "Te echo de menos",
+  "fr": "Tu me manques",
+  "hi": "तुम्हारी याद आती है",
+  "it": "Mi manchi",
+  "ja": "会いたい",
+  "pt": "Saudade",
+  "zh": "想你"
+ },
+ "Miss you all": {
+  "de": "Vermisse euch",
+  "es": "Os echo de menos",
+  "fr": "Vous me manquez",
+  "hi": "सबकी याद आती है",
+  "it": "Mi mancate",
+  "ja": "みんなに会いたい",
+  "pt": "Saudades de vocês",
+  "zh": "想你们"
+ },
+ "Noir": {
+  "de": "Noir",
+  "es": "Noir",
+  "fr": "Noir",
+  "hi": "नॉयर",
+  "it": "Noir",
+  "ja": "ノワール",
+  "pt": "Noir",
+  "zh": "黑白"
+ },
+ "Nope.": {
+  "de": "Nö.",
+  "es": "No.",
+  "fr": "Non.",
+  "hi": "ना।",
+  "it": "No.",
+  "ja": "ムリ。",
+  "pt": "Não.",
+  "zh": "不要。"
+ },
+ "Not today": {
+  "de": "Heute nicht",
+  "es": "Hoy no",
+  "fr": "Pas aujourd'hui",
+  "hi": "आज नहीं",
+  "it": "Oggi no",
+  "ja": "今日はムリ",
+  "pt": "Hoje não",
+  "zh": "今天不行"
+ },
+ "On my way": {
+  "de": "Bin unterwegs",
+  "es": "Voy de camino",
+  "fr": "J'arrive",
+  "hi": "रास्ते में हूँ",
+  "it": "Sto arrivando",
+  "ja": "今向かってる",
+  "pt": "Tô chegando",
+  "zh": "在路上了"
+ },
+ "Pencil": {
+  "de": "Bleistift",
+  "es": "Lápiz",
+  "fr": "Crayon",
+  "hi": "पेंसिल",
+  "it": "Matita",
+  "ja": "鉛筆",
+  "pt": "Lápis",
+  "zh": "铅笔"
+ },
+ "Pink": {
+  "de": "Pink",
+  "es": "Rosa",
+  "fr": "Rose",
+  "hi": "गुलाबी",
+  "it": "Rosa",
+  "ja": "ピンク",
+  "pt": "Rosa",
+  "zh": "粉色"
+ },
+ "Pop burst": {
+  "de": "Pop-Explosion",
+  "es": "Estallido pop",
+  "fr": "Éclat pop",
+  "hi": "पॉप बर्स्ट",
+  "it": "Esplosione pop",
+  "ja": "ポップバースト",
+  "pt": "Explosão pop",
+  "zh": "波普爆炸"
+ },
+ "Purrfect": {
+  "de": "Schnurrfekt",
+  "es": "Purrfecto",
+  "fr": "Ronron-parfait",
+  "hi": "एकदम सही",
+  "it": "Fusa-perfetto",
+  "ja": "ニャイス",
+  "pt": "Ronronfeito",
+  "zh": "喵极了"
+ },
+ "Rainbow": {
+  "de": "Regenbogen",
+  "es": "Arcoíris",
+  "fr": "Arc-en-ciel",
+  "hi": "इंद्रधनुष",
+  "it": "Arcobaleno",
+  "ja": "レインボー",
+  "pt": "Arco-íris",
+  "zh": "彩虹"
+ },
+ "Retro": {
+  "de": "Retro",
+  "es": "Retro",
+  "fr": "Rétro",
+  "hi": "रेट्रो",
+  "it": "Retrò",
+  "ja": "レトロ",
+  "pt": "Retrô",
+  "zh": "复古"
+ },
+ "Sketch": {
+  "de": "Skizze",
+  "es": "Boceto",
+  "fr": "Croquis",
+  "hi": "स्केच",
+  "it": "Schizzo",
+  "ja": "スケッチ",
+  "pt": "Esboço",
+  "zh": "素描"
+ },
+ "Sky": {
+  "de": "Himmelblau",
+  "es": "Celeste",
+  "fr": "Ciel",
+  "hi": "आसमानी",
+  "it": "Azzurro",
+  "ja": "スカイ",
+  "pt": "Céu",
+  "zh": "天蓝"
+ },
+ "Squad": {
+  "de": "Crew",
+  "es": "La pandilla",
+  "fr": "La bande",
+  "hi": "हमारी टोली",
+  "it": "La squadra",
+  "ja": "いつメン",
+  "pt": "A turma",
+  "zh": "好友团"
+ },
+ "Sticker": {
+  "de": "Sticker",
+  "es": "Sticker",
+  "fr": "Autocollant",
+  "hi": "स्टिकर",
+  "it": "Sticker",
+  "ja": "ステッカー",
+  "pt": "Figurinha",
+  "zh": "贴纸"
+ },
+ "Sticker Maker": {
+  "de": "Sticker-Macher",
+  "es": "Creador de stickers",
+  "fr": "Créateur de stickers",
+  "hi": "स्टिकर मेकर",
+  "it": "Crea sticker",
+  "ja": "ステッカーメーカー",
+  "pt": "Criador de figurinhas",
+  "zh": "贴纸制作"
+ },
+ "Thank you!": {
+  "de": "Danke!",
+  "es": "¡Gracias!",
+  "fr": "Merci !",
+  "hi": "धन्यवाद!",
+  "it": "Grazie!",
+  "ja": "ありがとう！",
+  "pt": "Obrigado!",
+  "zh": "谢谢！"
+ },
+ "Thin": {
+  "de": "Dünn",
+  "es": "Fino",
+  "fr": "Fin",
+  "hi": "पतला",
+  "it": "Sottile",
+  "ja": "細め",
+  "pt": "Fina",
+  "zh": "细"
+ },
+ "Tile": {
+  "de": "Kachel",
+  "es": "Mosaico",
+  "fr": "Carreau",
+  "hi": "टाइल",
+  "it": "Riquadro",
+  "ja": "タイル",
+  "pt": "Ladrilho",
+  "zh": "方块"
+ },
+ "Treat please": {
+  "de": "Leckerli bitte",
+  "es": "Un premio, porfa",
+  "fr": "Une friandise ?",
+  "hi": "ट्रीट प्लीज़",
+  "it": "Un premio?",
+  "ja": "おやつちょうだい",
+  "pt": "Petisco, por favor",
+  "zh": "给点零食"
+ },
+ "Vibes": {
+  "de": "Stimmungen",
+  "es": "Ambientes",
+  "fr": "Ambiances",
+  "hi": "माहौल",
+  "it": "Atmosfere",
+  "ja": "雰囲気",
+  "pt": "Vibes",
+  "zh": "氛围"
+ },
+ "Walkies?": {
+  "de": "Gassi?",
+  "es": "¿Paseo?",
+  "fr": "Promenade ?",
+  "hi": "घूमने चलें?",
+  "it": "Passeggiata?",
+  "ja": "お散歩？",
+  "pt": "Passear?",
+  "zh": "去散步？"
+ },
+ "White": {
+  "de": "Weiß",
+  "es": "Blanco",
+  "fr": "Blanc",
+  "hi": "सफ़ेद",
+  "it": "Bianco",
+  "ja": "白",
+  "pt": "Branco",
+  "zh": "白色"
+ },
+ "Wish you were here": {
+  "de": "Wärst du hier",
+  "es": "Ojalá estuvieras aquí",
+  "fr": "J'aimerais que tu sois là",
+  "hi": "काश तुम यहाँ होते",
+  "it": "Vorrei fossi qui",
+  "ja": "一緒にいたかった",
+  "pt": "Queria você aqui",
+  "zh": "真希望你也在"
+ },
+ "Wow": {
+  "de": "Wow",
+  "es": "Guau",
+  "fr": "Waouh",
+  "hi": "वाह",
+  "it": "Wow",
+  "ja": "すごい",
+  "pt": "Uau",
+  "zh": "哇"
+ },
+ "Yay!": {
+  "de": "Juhu!",
+  "es": "¡Bien!",
+  "fr": "Youpi !",
+  "hi": "याय!",
+  "it": "Evviva!",
+  "ja": "やったー！",
+  "pt": "Eba!",
+  "zh": "耶！"
+ },
+ "Yellow": {
+  "de": "Gelb",
+  "es": "Amarillo",
+  "fr": "Jaune",
+  "hi": "पीला",
+  "it": "Giallo",
+  "ja": "黄",
+  "pt": "Amarelo",
+  "zh": "黄色"
+ },
+ "Yum!": {
+  "de": "Lecker!",
+  "es": "¡Ñam!",
+  "fr": "Miam !",
+  "hi": "वाह, स्वादिष्ट!",
+  "it": "Gnam!",
+  "ja": "おいしい！",
+  "pt": "Delícia!",
+  "zh": "好吃！"
+ },
+ "Animated": {
+  "de": "Animiert",
+  "es": "Animado",
+  "fr": "Animé",
+  "hi": "एनिमेटेड",
+  "it": "Animato",
+  "ja": "動く",
+  "pt": "Animada",
+  "zh": "动态"
+ },
+ "Animated sticker": {
+  "de": "Animierter Sticker",
+  "es": "Sticker animado",
+  "fr": "Sticker animé",
+  "hi": "एनिमेटेड स्टिकर",
+  "it": "Sticker animato",
+  "ja": "動くステッカー",
+  "pt": "Figurinha animada",
+  "zh": "动态贴纸"
+ },
+ "Backdrop colour": {
+  "de": "Hintergrundfarbe",
+  "es": "Color del fondo",
+  "fr": "Couleur du fond",
+  "hi": "पृष्ठभूमि का रंग",
+  "it": "Colore dello sfondo",
+  "ja": "背景の色",
+  "pt": "Cor do fundo",
+  "zh": "背景颜色"
+ },
+ "Behind it": {
+  "de": "Dahinter",
+  "es": "Detrás",
+  "fr": "Derrière",
+  "hi": "पीछे",
+  "it": "Dietro",
+  "ja": "背景",
+  "pt": "Atrás",
+  "zh": "背后"
+ },
+ "Comic outline": {
+  "de": "Comic-Kontur",
+  "es": "Contorno de cómic",
+  "fr": "Contour BD",
+  "hi": "कॉमिक आउटलाइन",
+  "it": "Contorno fumetto",
+  "ja": "コミック風の輪郭",
+  "pt": "Contorno de quadrinho",
+  "zh": "漫画描边"
+ },
+ "Copied — paste it into any chat": {
+  "de": "Kopiert – in jeden Chat einfügen",
+  "es": "Copiado: pégalo en cualquier chat",
+  "fr": "Copié – collez-le dans n'importe quelle discussion",
+  "hi": "कॉपी हुआ — किसी भी चैट में पेस्ट करें",
+  "it": "Copiato: incollalo in qualsiasi chat",
+  "ja": "コピーしました — どのチャットにも貼り付けられます",
+  "pt": "Copiado — cole em qualquer conversa",
+  "zh": "已复制——可粘贴到任何聊天"
+ },
+ "Copy sticker": {
+  "de": "Sticker kopieren",
+  "es": "Copiar sticker",
+  "fr": "Copier le sticker",
+  "hi": "स्टिकर कॉपी करें",
+  "it": "Copia sticker",
+  "ja": "ステッカーをコピー",
+  "pt": "Copiar figurinha",
+  "zh": "复制贴纸"
+ },
+ "Couldn't make the animated sticker. Try another move.": {
+  "de": "Der animierte Sticker ließ sich nicht erstellen. Versuch eine andere Bewegung.",
+  "es": "No se pudo crear el sticker animado. Prueba otro movimiento.",
+  "fr": "Impossible de créer le sticker animé. Essayez un autre mouvement.",
+  "hi": "एनिमेटेड स्टिकर नहीं बन सका। कोई और मूव आज़माएँ।",
+  "it": "Impossibile creare lo sticker animato. Prova un'altra mossa.",
+  "ja": "動くステッカーを作れませんでした。別の動きを試してください。",
+  "pt": "Não foi possível criar a figurinha animada. Tente outro movimento.",
+  "zh": "无法制作动态贴纸。换个动作试试。"
+ },
+ "Couldn't make the sticker sheet.": {
+  "de": "Der Stickerbogen konnte nicht erstellt werden.",
+  "es": "No se pudo crear la hoja de stickers.",
+  "fr": "Impossible de créer la planche d'autocollants.",
+  "hi": "स्टिकर शीट नहीं बन सकी।",
+  "it": "Impossibile creare il foglio di sticker.",
+  "ja": "ステッカーシートを作成できませんでした。",
+  "pt": "Não foi possível criar a folha de figurinhas.",
+  "zh": "无法生成贴纸页。"
+ },
+ "Cutting out your stickers…": {
+  "de": "Deine Sticker werden ausgeschnitten …",
+  "es": "Recortando tus stickers…",
+  "fr": "Découpage de vos autocollants…",
+  "hi": "आपके स्टिकर काटे जा रहे हैं…",
+  "it": "Ritaglio dei tuoi sticker…",
+  "ja": "ステッカーを切り抜いています…",
+  "pt": "Recortando suas figurinhas…",
+  "zh": "正在抠出你的贴纸…"
+ },
+ "Drop shadow": {
+  "de": "Schlagschatten",
+  "es": "Sombra",
+  "fr": "Ombre portée",
+  "hi": "छाया",
+  "it": "Ombra",
+  "ja": "ドロップシャドウ",
+  "pt": "Sombra",
+  "zh": "投影"
+ },
+ "Edge": {
+  "de": "Rand",
+  "es": "Borde",
+  "fr": "Bord",
+  "hi": "किनारा",
+  "it": "Bordo",
+  "ja": "フチ",
+  "pt": "Borda",
+  "zh": "边框"
+ },
+ "Edge colour": {
+  "de": "Randfarbe",
+  "es": "Color del borde",
+  "fr": "Couleur du bord",
+  "hi": "किनारे का रंग",
+  "it": "Colore del bordo",
+  "ja": "フチの色",
+  "pt": "Cor da borda",
+  "zh": "边框颜色"
+ },
+ "Fine-tune": {
+  "de": "Feinabstimmung",
+  "es": "Ajustar",
+  "fr": "Affiner",
+  "hi": "बारीकी से बदलें",
+  "it": "Regola",
+  "ja": "細かく調整",
+  "pt": "Ajustar",
+  "zh": "微调"
+ },
+ "Finishing your stickers…": {
+  "de": "Deine Sticker werden fertiggestellt …",
+  "es": "Terminando tus stickers…",
+  "fr": "Finalisation de vos autocollants…",
+  "hi": "आपके स्टिकर तैयार हो रहे हैं…",
+  "it": "Completamento dei tuoi sticker…",
+  "ja": "ステッカーを仕上げています…",
+  "pt": "Finalizando suas figurinhas…",
+  "zh": "正在完成你的贴纸…"
+ },
+ "Keep them in your sticker drawer": {
+  "de": "Bewahre sie in deiner Sticker-Schublade auf",
+  "es": "Guárdalos en tu cajón de stickers",
+  "fr": "Gardez-les dans votre tiroir d'autocollants",
+  "hi": "इन्हें अपने स्टिकर ड्रॉअर में रखें",
+  "it": "Tienili nel cassetto degli sticker",
+  "ja": "ステッカードロワーに保存",
+  "pt": "Guarde-as na sua gaveta de figurinhas",
+  "zh": "保存到你的贴纸抽屉"
+ },
+ "Make more": {
+  "de": "Mehr erstellen",
+  "es": "Hacer más",
+  "fr": "En créer d'autres",
+  "hi": "और बनाएं",
+  "it": "Creane altri",
+  "ja": "さらに作る",
+  "pt": "Fazer mais",
+  "zh": "再做一些"
+ },
+ "Making your animated stickers…": {
+  "de": "Deine animierten Sticker entstehen …",
+  "es": "Creando tus stickers animados…",
+  "fr": "Création de vos stickers animés…",
+  "hi": "आपके एनिमेटेड स्टिकर बन रहे हैं…",
+  "it": "Sto creando i tuoi sticker animati…",
+  "ja": "動くステッカーを作成中…",
+  "pt": "Criando suas figurinhas animadas…",
+  "zh": "正在制作你的动态贴纸……"
+ },
+ "Neon glow": {
+  "de": "Neon-Leuchten",
+  "es": "Brillo neón",
+  "fr": "Halo néon",
+  "hi": "नियॉन चमक",
+  "it": "Bagliore neon",
+  "ja": "ネオングロー",
+  "pt": "Brilho neon",
+  "zh": "霓虹光晕"
+ },
+ "Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from.": {
+  "de": "Wähle ein oder mehrere Fotos – Menschen, Haustiere, Essen, alles. Tenzy schneidet sie aus und zeigt dir zehn Sticker-Stile zur Auswahl.",
+  "es": "Elige una foto o varias: personas, mascotas, comida, lo que sea. Tenzy las recorta y te muestra diez estilos de sticker para elegir.",
+  "fr": "Choisissez une ou plusieurs photos — personnes, animaux, plats, tout. Tenzy les détoure et vous propose dix styles d'autocollant.",
+  "hi": "एक या कुछ फ़ोटो चुनें — लोग, पालतू, खाना, कुछ भी। Tenzy उन्हें काटकर आपको चुनने के लिए दस स्टिकर स्टाइल दिखाता है।",
+  "it": "Scegli una o più foto — persone, animali, cibo, qualsiasi cosa. Tenzy le ritaglia e ti mostra dieci stili di sticker tra cui scegliere.",
+  "ja": "写真を1枚または数枚選んでください。人、ペット、料理、何でもOK。Tenzyが切り抜いて、10種類のステッカースタイルを表示します。",
+  "pt": "Escolha uma ou algumas fotos — pessoas, pets, comida, qualquer coisa. O Tenzy recorta e mostra dez estilos de figurinha para você escolher.",
+  "zh": "选择一张或几张照片——人物、宠物、美食，什么都行。Tenzy 会抠出主体，并给你十种贴纸风格任选。"
+ },
+ "Saved": {
+  "de": "Gespeichert",
+  "es": "Guardadas",
+  "fr": "Enregistrées",
+  "hi": "सहेजे गए",
+  "it": "Salvate",
+  "ja": "保存済み",
+  "pt": "Salvas",
+  "zh": "已保存"
+ },
+ "Sparkles": {
+  "de": "Glitzer",
+  "es": "Destellos",
+  "fr": "Paillettes",
+  "hi": "चमक",
+  "it": "Brillantini",
+  "ja": "キラキラ",
+  "pt": "Brilhos",
+  "zh": "闪光"
+ },
+ "Sticker sheet to print": {
+  "de": "Stickerbogen zum Drucken",
+  "es": "Hoja de stickers para imprimir",
+  "fr": "Planche à imprimer",
+  "hi": "प्रिंट के लिए स्टिकर शीट",
+  "it": "Foglio di sticker da stampare",
+  "ja": "印刷用ステッカーシート",
+  "pt": "Folha de figurinhas para imprimir",
+  "zh": "可打印的贴纸页"
+ },
+ "Where it plays": {
+  "de": "Wo er sich bewegt",
+  "es": "Dónde se reproduce",
+  "fr": "Où il s'anime",
+  "hi": "यह कहाँ चलता है",
+  "it": "Dove si anima",
+  "ja": "動く場所",
+  "pt": "Onde ela se mexe",
+  "zh": "在哪里能动起来"
+ },
+ "Your style applies to the whole pack.": {
+  "de": "Dein Stil gilt für das ganze Paket.",
+  "es": "Tu estilo se aplica a todo el paquete.",
+  "fr": "Votre style s'applique à tout le pack.",
+  "hi": "आपका स्टाइल पूरे पैक पर लागू होता है।",
+  "it": "Il tuo stile vale per tutto il pacchetto.",
+  "ja": "スタイルはパック全体に適用されます。",
+  "pt": "Seu estilo vale para o pacote inteiro.",
+  "zh": "你的风格会应用到整套贴纸。"
+ },
+ "photo(s) skipped — no clear subject found.": {
+  "de": "Foto(s) übersprungen – kein klares Motiv gefunden.",
+  "es": "foto(s) omitida(s): no se encontró un sujeto claro.",
+  "fr": "photo(s) ignorée(s) — aucun sujet net trouvé.",
+  "hi": "फ़ोटो छोड़ी गई — कोई साफ़ विषय नहीं मिला।",
+  "it": "foto saltate — nessun soggetto chiaro trovato.",
+  "ja": "枚の写真をスキップ（はっきりした被写体が見つかりません）。",
+  "pt": "foto(s) ignorada(s) — nenhum objeto claro encontrado.",
+  "zh": "张照片已跳过——未找到清晰主体。"
+ },
+ "Add all to WhatsApp": {
+  "de": "Alle zu WhatsApp hinzufügen",
+  "es": "Añadir todos a WhatsApp",
+  "fr": "Tout ajouter à WhatsApp",
+  "hi": "सभी को WhatsApp में जोड़ें",
+  "it": "Aggiungi tutti a WhatsApp",
+  "ja": "すべてWhatsAppに追加",
+  "pt": "Adicionar todos ao WhatsApp",
+  "zh": "全部添加到 WhatsApp"
+ },
+ "Add to WhatsApp": {
+  "de": "Zu WhatsApp hinzufügen",
+  "es": "Añadir a WhatsApp",
+  "fr": "Ajouter à WhatsApp",
+  "hi": "WhatsApp में जोड़ें",
+  "it": "Aggiungi a WhatsApp",
+  "ja": "WhatsAppに追加",
+  "pt": "Adicionar ao WhatsApp",
+  "zh": "添加到 WhatsApp"
+ },
+ "Added to WhatsApp. Find them under the sticker button in any chat.": {
+  "de": "Zu WhatsApp hinzugefügt. Du findest sie in jedem Chat unter der Sticker-Taste.",
+  "es": "Añadidos a WhatsApp. Están en el botón de stickers de cualquier chat.",
+  "fr": "Ajoutés à WhatsApp. Retrouvez-les sous le bouton stickers de n'importe quelle discussion.",
+  "hi": "WhatsApp में जुड़ गए। किसी भी चैट में स्टिकर बटन के नीचे मिलेंगे।",
+  "it": "Aggiunti a WhatsApp. Li trovi sotto il pulsante adesivi in qualsiasi chat.",
+  "ja": "WhatsAppに追加しました。どのチャットでもステッカーボタンから使えます。",
+  "pt": "Adicionados ao WhatsApp. Estão no botão de figurinhas em qualquer conversa.",
+  "zh": "已添加到 WhatsApp。在任意聊天的贴纸按钮里就能找到。"
+ },
+ "Couldn't make the sticker pack. Try again, or use Share.": {
+  "de": "Das Sticker-Paket ließ sich nicht erstellen. Versuch es noch einmal oder nutze Teilen.",
+  "es": "No se pudo crear el paquete de stickers. Inténtalo de nuevo o usa Compartir.",
+  "fr": "Impossible de créer le pack de stickers. Réessayez ou utilisez Partager.",
+  "hi": "स्टिकर पैक नहीं बन सका। फिर से कोशिश करें या शेयर करें।",
+  "it": "Impossibile creare il pacchetto di adesivi. Riprova o usa Condividi.",
+  "ja": "ステッカーパックを作れませんでした。もう一度試すか、共有を使ってください。",
+  "pt": "Não foi possível criar o pacote de figurinhas. Tente de novo ou use Partilhar.",
+  "zh": "无法制作贴纸包。请重试，或使用分享。"
+ },
+ "Couldn't save to the gallery. Use Share instead.": {
+  "de": "Speichern in der Galerie hat nicht geklappt. Nutze stattdessen Teilen.",
+  "es": "No se pudo guardar en la galería. Usa Compartir.",
+  "fr": "Impossible d'enregistrer dans la galerie. Utilisez plutôt Partager.",
+  "hi": "गैलरी में सेव नहीं हो सका। इसके बजाय शेयर करें।",
+  "it": "Impossibile salvare nella galleria. Usa Condividi.",
+  "ja": "ギャラリーに保存できませんでした。代わりに共有を使ってください。",
+  "pt": "Não foi possível guardar na galeria. Use Partilhar.",
+  "zh": "无法保存到相册。请改用分享。"
+ },
+ "Cutting out needs a one-time download from Google that couldn't finish. Connect to the internet and try again.": {
+  "de": "Zum Ausschneiden ist ein einmaliger Download von Google nötig, der nicht fertig wurde. Verbinde dich mit dem Internet und versuch es erneut.",
+  "es": "Recortar necesita una descarga única de Google que no terminó. Conéctate a internet y vuelve a intentarlo.",
+  "fr": "Le détourage nécessite un téléchargement unique de Google qui n'a pas abouti. Connectez-vous à Internet et réessayez.",
+  "hi": "काटने के लिए Google से एक बार का डाउनलोड चाहिए, जो पूरा नहीं हुआ। इंटरनेट से जुड़ें और फिर कोशिश करें।",
+  "it": "Per ritagliare serve un download una tantum da Google che non è terminato. Connettiti a internet e riprova.",
+  "ja": "切り抜きにはGoogleからの一度だけのダウンロードが必要ですが、完了しませんでした。インターネットに接続してもう一度お試しください。",
+  "pt": "Recortar precisa de uma transferência única da Google que não terminou. Ligue-se à internet e tente de novo.",
+  "zh": "抠图需要从 Google 进行一次性下载，但未能完成。请连接网络后重试。"
+ },
+ "In any WhatsApp chat, tap the sticker button next to the emoji key.": {
+  "de": "Tippe in einem WhatsApp-Chat auf die Sticker-Taste neben der Emoji-Taste.",
+  "es": "En cualquier chat de WhatsApp, toca el botón de stickers junto a la tecla de emojis.",
+  "fr": "Dans une discussion WhatsApp, touchez le bouton stickers à côté de la touche emoji.",
+  "hi": "किसी भी WhatsApp चैट में इमोजी बटन के पास स्टिकर बटन दबाएँ।",
+  "it": "In qualsiasi chat di WhatsApp, tocca il pulsante adesivi accanto al tasto emoji.",
+  "ja": "WhatsAppのチャットで、絵文字キーの横のステッカーボタンをタップします。",
+  "pt": "Em qualquer conversa do WhatsApp, toque no botão de figurinhas ao lado da tecla de emojis.",
+  "zh": "在任意 WhatsApp 聊天中，点表情键旁边的贴纸按钮。"
+ },
+ "Install WhatsApp to keep them in its sticker drawer, or tap Share.": {
+  "de": "Installiere WhatsApp, um sie in seiner Sticker-Leiste zu behalten, oder tippe auf Teilen.",
+  "es": "Instala WhatsApp para guardarlos en sus stickers, o toca Compartir.",
+  "fr": "Installez WhatsApp pour les garder dans ses stickers, ou touchez Partager.",
+  "hi": "इन्हें स्टिकर ड्रॉअर में रखने के लिए WhatsApp इंस्टॉल करें, या शेयर दबाएँ।",
+  "it": "Installa WhatsApp per tenerli tra i suoi adesivi, oppure tocca Condividi.",
+  "ja": "ステッカー一覧に入れるにはWhatsAppをインストールするか、共有をタップしてください。",
+  "pt": "Instale o WhatsApp para os guardar nas figurinhas, ou toque em Partilhar.",
+  "zh": "安装 WhatsApp 即可把它们放进贴纸栏，或点分享。"
+ },
+ "Making your WhatsApp pack…": {
+  "de": "Dein WhatsApp-Paket wird erstellt…",
+  "es": "Creando tu paquete para WhatsApp…",
+  "fr": "Création de votre pack WhatsApp…",
+  "hi": "आपका WhatsApp पैक बन रहा है…",
+  "it": "Creazione del pacchetto WhatsApp…",
+  "ja": "WhatsApp用パックを作成中…",
+  "pt": "A criar o seu pacote do WhatsApp…",
+  "zh": "正在制作 WhatsApp 贴纸包…"
+ },
+ "Making your animated sticker…": {
+  "de": "Dein animierter Sticker wird erstellt…",
+  "es": "Creando tu sticker animado…",
+  "fr": "Création de votre sticker animé…",
+  "hi": "आपका एनिमेटेड स्टिकर बन रहा है…",
+  "it": "Creazione dell'adesivo animato…",
+  "ja": "動くステッカーを作成中…",
+  "pt": "A criar a sua figurinha animada…",
+  "zh": "正在制作动态贴纸…"
+ },
+ "Making your sticker sheet…": {
+  "de": "Dein Stickerbogen wird erstellt…",
+  "es": "Creando tu hoja de stickers…",
+  "fr": "Création de votre planche de stickers…",
+  "hi": "आपकी स्टिकर शीट बन रही है…",
+  "it": "Creazione del foglio di adesivi…",
+  "ja": "ステッカーシートを作成中…",
+  "pt": "A criar a sua folha de autocolantes…",
+  "zh": "正在制作贴纸页…"
+ },
+ "Or tap Copy, then paste it in the chat.": {
+  "de": "Oder tippe auf Kopieren und füge ihn im Chat ein.",
+  "es": "O toca Copiar y pégalo en el chat.",
+  "fr": "Ou touchez Copier, puis collez-le dans la discussion.",
+  "hi": "या कॉपी दबाएँ, फिर चैट में पेस्ट करें।",
+  "it": "Oppure tocca Copia e incollalo nella chat.",
+  "ja": "またはコピーをタップして、チャットに貼り付けます。",
+  "pt": "Ou toque em Copiar e cole na conversa.",
+  "zh": "或点复制，然后粘贴到聊天里。"
+ },
+ "Other apps: tap Copy, then paste in the chat — or tap Share.": {
+  "de": "Andere Apps: Tippe auf Kopieren und füge ihn im Chat ein – oder tippe auf Teilen.",
+  "es": "Otras apps: toca Copiar y pégalo en el chat, o toca Compartir.",
+  "fr": "Autres apps : touchez Copier puis collez dans la discussion, ou touchez Partager.",
+  "hi": "दूसरे ऐप: कॉपी दबाएँ, फिर चैट में पेस्ट करें — या शेयर दबाएँ।",
+  "it": "Altre app: tocca Copia e incolla nella chat, oppure tocca Condividi.",
+  "ja": "ほかのアプリ：コピーしてチャットに貼り付けるか、共有をタップします。",
+  "pt": "Outras apps: toque em Copiar e cole na conversa, ou toque em Partilhar.",
+  "zh": "其他应用：点复制后粘贴到聊天里，或点分享。"
+ },
+ "Photos into stickers for WhatsApp and more": {
+  "de": "Fotos als Sticker für WhatsApp und mehr",
+  "es": "Fotos convertidas en stickers para WhatsApp y más",
+  "fr": "Des photos en stickers pour WhatsApp et plus",
+  "hi": "WhatsApp और बाकी के लिए फ़ोटो से स्टिकर",
+  "it": "Foto trasformate in adesivi per WhatsApp e altro",
+  "ja": "写真をWhatsAppなどのステッカーに",
+  "pt": "Fotos em figurinhas para o WhatsApp e mais",
+  "zh": "把照片做成 WhatsApp 等应用的贴纸"
+ },
+ "Print at 100% on A4 sticker paper, then cut around the white edge.": {
+  "de": "In 100 % auf A4-Stickerpapier drucken und am weißen Rand ausschneiden.",
+  "es": "Imprime al 100 % en papel adhesivo A4 y recorta por el borde blanco.",
+  "fr": "Imprimez à 100 % sur du papier autocollant A4, puis découpez le long du bord blanc.",
+  "hi": "A4 स्टिकर पेपर पर 100% पर प्रिंट करें, फिर सफ़ेद किनारे से काटें।",
+  "it": "Stampa al 100% su carta adesiva A4, poi ritaglia lungo il bordo bianco.",
+  "ja": "A4のステッカー用紙に100%で印刷し、白いふちに沿って切り取ります。",
+  "pt": "Imprima a 100% em papel autocolante A4 e recorte pela margem branca.",
+  "zh": "用 A4 贴纸纸按 100% 打印，然后沿白边剪下。"
+ },
+ "Saved to the gallery, it plays there too, ready to send any time.": {
+  "de": "In der Galerie gespeichert, läuft er dort auch und ist jederzeit bereit zum Senden.",
+  "es": "Guardado en la galería, también se reproduce allí, listo para enviar cuando quieras.",
+  "fr": "Enregistré dans la galerie, il s'y anime aussi, prêt à être envoyé à tout moment.",
+  "hi": "गैलरी में सेव होकर वहीं भी चलता है, कभी भी भेजने के लिए तैयार।",
+  "it": "Salvato nella galleria, si anima anche lì, pronto da inviare quando vuoi.",
+  "ja": "ギャラリーに保存すると、そこでも動き、いつでも送れます。",
+  "pt": "Guardada na galeria, também se mexe lá, pronta a enviar quando quiser.",
+  "zh": "保存到相册后在那里也会动，随时可以发送。"
+ },
+ "Saved to your gallery, in Pictures › Tenzy.": {
+  "de": "In deiner Galerie gespeichert, unter Bilder › Tenzy.",
+  "es": "Guardado en tu galería, en Imágenes › Tenzy.",
+  "fr": "Enregistré dans votre galerie, dans Images › Tenzy.",
+  "hi": "आपकी गैलरी में, Pictures › Tenzy में सेव हो गया।",
+  "it": "Salvato nella galleria, in Immagini › Tenzy.",
+  "ja": "ギャラリーの「Pictures › Tenzy」に保存しました。",
+  "pt": "Guardado na galeria, em Imagens › Tenzy.",
+  "zh": "已保存到相册的 Pictures › Tenzy。"
+ },
+ "Share animated sticker": {
+  "de": "Animierten Sticker teilen",
+  "es": "Compartir sticker animado",
+  "fr": "Partager le sticker animé",
+  "hi": "एनिमेटेड स्टिकर शेयर करें",
+  "it": "Condividi adesivo animato",
+  "ja": "動くステッカーを共有",
+  "pt": "Partilhar figurinha animada",
+  "zh": "分享动态贴纸"
+ },
+ "Share or print": {
+  "de": "Teilen oder drucken",
+  "es": "Compartir o imprimir",
+  "fr": "Partager ou imprimer",
+  "hi": "शेयर या प्रिंट करें",
+  "it": "Condividi o stampa",
+  "ja": "共有または印刷",
+  "pt": "Partilhar ou imprimir",
+  "zh": "分享或打印"
+ },
+ "Share sticker": {
+  "de": "Sticker teilen",
+  "es": "Compartir sticker",
+  "fr": "Partager le sticker",
+  "hi": "स्टिकर शेयर करें",
+  "it": "Condividi adesivo",
+  "ja": "ステッカーを共有",
+  "pt": "Partilhar figurinha",
+  "zh": "分享贴纸"
+ },
+ "Sticker sheet": {
+  "de": "Stickerbogen",
+  "es": "Hoja de stickers",
+  "fr": "Planche de stickers",
+  "hi": "स्टिकर शीट",
+  "it": "Foglio di adesivi",
+  "ja": "ステッカーシート",
+  "pt": "Folha de autocolantes",
+  "zh": "贴纸页"
+ },
+ "Tap Add to WhatsApp, then Add in WhatsApp's box.": {
+  "de": "Tippe auf Zu WhatsApp hinzufügen und dann im WhatsApp-Fenster auf Hinzufügen.",
+  "es": "Toca Añadir a WhatsApp y luego Añadir en el cuadro de WhatsApp.",
+  "fr": "Touchez Ajouter à WhatsApp, puis Ajouter dans la fenêtre de WhatsApp.",
+  "hi": "WhatsApp में जोड़ें दबाएँ, फिर WhatsApp के बॉक्स में जोड़ें दबाएँ।",
+  "it": "Tocca Aggiungi a WhatsApp, poi Aggiungi nella finestra di WhatsApp.",
+  "ja": "「WhatsAppに追加」をタップし、WhatsAppの画面で「追加」をタップします。",
+  "pt": "Toque em Adicionar ao WhatsApp e depois em Adicionar na janela do WhatsApp.",
+  "zh": "点“添加到 WhatsApp”，再在 WhatsApp 的提示框里点“添加”。"
+ },
+ "Tap Share and pick WhatsApp, Messages or any chat — it sends as a moving GIF.": {
+  "de": "Tippe auf Teilen und wähle WhatsApp, Nachrichten oder einen Chat – er wird als bewegtes GIF gesendet.",
+  "es": "Toca Compartir y elige WhatsApp, Mensajes o cualquier chat: se envía como GIF animado.",
+  "fr": "Touchez Partager et choisissez WhatsApp, Messages ou une discussion : il part en GIF animé.",
+  "hi": "शेयर दबाएँ और WhatsApp, Messages या कोई भी चैट चुनें — यह चलते GIF के रूप में जाता है।",
+  "it": "Tocca Condividi e scegli WhatsApp, Messaggi o qualsiasi chat: viene inviato come GIF animata.",
+  "ja": "共有をタップしてWhatsApp、メッセージなどを選ぶと、動くGIFとして送られます。",
+  "pt": "Toque em Partilhar e escolha o WhatsApp, Mensagens ou qualquer conversa — vai como GIF animado.",
+  "zh": "点分享，选择 WhatsApp、信息或任意聊天——会以动图 GIF 发送。"
+ },
+ "Tenzy sticker sheet · print at 100% on sticker paper, then cut around the white edge": {
+  "de": "Tenzy-Stickerbogen · in 100 % auf Stickerpapier drucken, dann am weißen Rand ausschneiden",
+  "es": "Hoja de stickers de Tenzy · imprime al 100 % en papel adhesivo y recorta por el borde blanco",
+  "fr": "Planche de stickers Tenzy · imprimez à 100 % sur papier autocollant, puis découpez le long du bord blanc",
+  "hi": "Tenzy स्टिकर शीट · स्टिकर पेपर पर 100% पर प्रिंट करें, फिर सफ़ेद किनारे से काटें",
+  "it": "Foglio di adesivi Tenzy · stampa al 100% su carta adesiva, poi ritaglia lungo il bordo bianco",
+  "ja": "Tenzy ステッカーシート・ステッカー用紙に100%で印刷し、白いふちに沿って切り取ってください",
+  "pt": "Folha de autocolantes Tenzy · imprima a 100% em papel autocolante e recorte pela margem branca",
+  "zh": "Tenzy 贴纸页 · 用贴纸纸按 100% 打印，然后沿白边剪下"
+ },
+ "Tenzy stickers": {
+  "de": "Tenzy-Sticker",
+  "es": "Stickers de Tenzy",
+  "fr": "Stickers Tenzy",
+  "hi": "Tenzy स्टिकर",
+  "it": "Adesivi Tenzy",
+  "ja": "Tenzy ステッカー",
+  "pt": "Figurinhas Tenzy",
+  "zh": "Tenzy 贴纸"
+ },
+ "Turn photos into designed stickers for WhatsApp, Messages and more — still or animated.": {
+  "de": "Mach aus Fotos gestaltete Sticker für WhatsApp, Nachrichten und mehr – still oder animiert.",
+  "es": "Convierte fotos en stickers con diseño para WhatsApp, Mensajes y más, fijos o animados.",
+  "fr": "Transformez vos photos en stickers stylés pour WhatsApp, Messages et plus — fixes ou animés.",
+  "hi": "फ़ोटो को WhatsApp, Messages और बाकी के लिए डिज़ाइन किए स्टिकर बनाएँ — स्थिर या एनिमेटेड।",
+  "it": "Trasforma le foto in adesivi curati per WhatsApp, Messaggi e altro, fissi o animati.",
+  "ja": "写真をWhatsAppやメッセージ用のおしゃれなステッカーに。静止画でも動きでも。",
+  "pt": "Transforme fotos em figurinhas com estilo para o WhatsApp, Mensagens e mais — fixas ou animadas.",
+  "zh": "把照片做成精美贴纸，用于 WhatsApp、信息等——静态或动态皆可。"
+ },
+ "WhatsApp didn't open. Use Share to send the sticker instead.": {
+  "de": "WhatsApp hat sich nicht geöffnet. Sende den Sticker stattdessen über Teilen.",
+  "es": "WhatsApp no se abrió. Usa Compartir para enviar el sticker.",
+  "fr": "WhatsApp ne s'est pas ouvert. Utilisez Partager pour envoyer le sticker.",
+  "hi": "WhatsApp नहीं खुला। स्टिकर भेजने के लिए शेयर इस्तेमाल करें।",
+  "it": "WhatsApp non si è aperto. Usa Condividi per inviare l'adesivo.",
+  "ja": "WhatsAppが開きませんでした。共有でステッカーを送ってください。",
+  "pt": "O WhatsApp não abriu. Use Partilhar para enviar a figurinha.",
+  "zh": "WhatsApp 没有打开。请用分享来发送贴纸。"
+ },
+ "WhatsApp didn't take the pack. Try again, or use Share.": {
+  "de": "WhatsApp hat das Paket nicht übernommen. Versuch es noch einmal oder nutze Teilen.",
+  "es": "WhatsApp no aceptó el paquete. Inténtalo de nuevo o usa Compartir.",
+  "fr": "WhatsApp n'a pas accepté le pack. Réessayez ou utilisez Partager.",
+  "hi": "WhatsApp ने पैक नहीं लिया। फिर से कोशिश करें या शेयर करें।",
+  "it": "WhatsApp non ha accettato il pacchetto. Riprova o usa Condividi.",
+  "ja": "WhatsAppがパックを受け付けませんでした。もう一度試すか、共有を使ってください。",
+  "pt": "O WhatsApp não aceitou o pacote. Tente de novo ou use Partilhar.",
+  "zh": "WhatsApp 未接受这个贴纸包。请重试，或使用分享。"
+ },
+ "WhatsApp needs at least 3 stickers in a pack, so this sticker is in two more styles too.": {
+  "de": "WhatsApp braucht mindestens 3 Sticker pro Paket, deshalb ist dieser Sticker zusätzlich in zwei weiteren Stilen dabei.",
+  "es": "WhatsApp necesita al menos 3 stickers por paquete, así que este sticker va también en dos estilos más.",
+  "fr": "WhatsApp demande au moins 3 stickers par pack : ce sticker est donc aussi ajouté dans deux autres styles.",
+  "hi": "WhatsApp को एक पैक में कम से कम 3 स्टिकर चाहिए, इसलिए यह स्टिकर दो और स्टाइल में भी है।",
+  "it": "WhatsApp richiede almeno 3 adesivi per pacchetto, quindi questo adesivo c'è anche in altri due stili.",
+  "ja": "WhatsAppのパックには3枚以上必要なので、このステッカーを別の2つのスタイルでも入れました。",
+  "pt": "O WhatsApp precisa de pelo menos 3 figurinhas por pacote, por isso esta vai também em mais dois estilos.",
+  "zh": "WhatsApp 每个贴纸包至少需要 3 张，所以这张贴纸也以另外两种风格加入。"
+ },
+ "Words on it (optional)": {
+  "de": "Text darauf (optional)",
+  "es": "Texto encima (opcional)",
+  "fr": "Texte dessus (facultatif)",
+  "hi": "इस पर शब्द (वैकल्पिक)",
+  "it": "Scritta sopra (facoltativa)",
+  "ja": "入れる文字（任意）",
+  "pt": "Texto por cima (opcional)",
+  "zh": "上面的文字（可选）"
+ },
+ "Your sticker": {
+  "de": "Dein Sticker",
+  "es": "Tu sticker",
+  "fr": "Votre sticker",
+  "hi": "आपका स्टिकर",
+  "it": "Il tuo adesivo",
+  "ja": "あなたのステッカー",
+  "pt": "A sua figurinha",
+  "zh": "你的贴纸"
+ },
+ "Your sticker sheet": {
+  "de": "Dein Stickerbogen",
+  "es": "Tu hoja de stickers",
+  "fr": "Votre planche de stickers",
+  "hi": "आपकी स्टिकर शीट",
+  "it": "Il tuo foglio di adesivi",
+  "ja": "あなたのステッカーシート",
+  "pt": "A sua folha de autocolantes",
+  "zh": "你的贴纸页"
+ },
+ "Your stickers are ready.": {
+  "de": "Deine Sticker sind fertig.",
+  "es": "Tus stickers están listos.",
+  "fr": "Vos stickers sont prêts.",
+  "hi": "आपके स्टिकर तैयार हैं।",
+  "it": "I tuoi adesivi sono pronti.",
+  "ja": "ステッカーができました。",
+  "pt": "As suas figurinhas estão prontas.",
+  "zh": "你的贴纸做好了。"
+ },
+ "e.g. LOL, Yay, Miss you": {
+  "de": "z. B. LOL, Yay, Vermiss dich",
+  "es": "p. ej. LOL, Yupi, Te extraño",
+  "fr": "ex. MDR, Youpi, Tu me manques",
+  "hi": "जैसे LOL, Yay, Miss you",
+  "it": "es. LOL, Evviva, Mi manchi",
+  "ja": "例：LOL、やった、会いたい",
+  "pt": "ex.: LOL, Viva, Saudades",
+  "zh": "例如 LOL、耶、想你"
+ },
+ "Make a sticker": {
+  "de": "Sticker machen",
+  "es": "Crear sticker",
+  "fr": "Créer un autocollant",
+  "hi": "स्टिकर बनाएं",
+  "it": "Crea uno sticker",
+  "ja": "ステッカーにする",
+  "pt": "Fazer figurinha",
+  "zh": "做成贴纸"
  }
 }

@@ -359,7 +359,7 @@ val TOOLS = listOf(
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
         tint = Color(0xFF64748B), vicon = Icons.Outlined.FolderZip),
-) + com.handytools.app.tools.audio.AUDIO_TOOLS   // the iPhone's audio tools, ported (tools/audio)
+) + com.handytools.app.tools.audio.AUDIO_TOOLS + PARITY_TOOLS   // the iPhone's audio tools (tools/audio) and the tools Android was missing (ui/ParityTools.kt)
 
 /** The tools folded into the "Scan & Sort" tile — snap paper, get data/actions back. Off the main
  *  grid but reached from Scan & Sort and by search; kept here for PowerToolPage + group rendering. */
@@ -411,7 +411,8 @@ val MORE_TOOLS = listOf(
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
     val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
-        "pdfsign", "vault")   // free on the iPhone too (Tool.freeIDs)
+        "pdfsign", "vault",
+        "sticker")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
