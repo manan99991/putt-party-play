@@ -1,1 +1,3 @@
 passed: 5
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6] : Failed to error getting main window kAXErrorServerNotFound
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' failed (2336.755 seconds).
