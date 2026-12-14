@@ -1,0 +1,1 @@
+SLOW| main thread busy at 12:54:15 (sample 2): 73% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | outlined init with copy of BuilderView | protocol witness for View.body.getter in conformance TenzyMark

@@ -1,40 +1,40 @@
-    t =   492.05s     Check for interrupting elements affecting "Tenzy" Application
-    t =   492.08s     Synthesize event
-    t =   492.53s     Wait for com.tenzy.toolkit to idle
-    t =   493.00s Checking existence of `"ActivityListView" Other`
-DIAG| audioconvert after swipe 3: Share sheet in tree=false
-    t =   496.15s Checking existence of `"ActivityListView" Other`
-DIAG| audioconvert after the scroll rests: Share sheet in tree=false
-    t =   496.22s Find the Window (First Match)
-    t =   496.24s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   496.28s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   496.34s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   496.40s Checking existence of `Button (Element at index 0)`
-    t =   496.47s Find the Button (Element at index 0)
-    t =   496.54s Find the Window (First Match)
-    t =   496.56s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   496.61s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   496.66s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   496.69s Checking existence of `Button (Element at index 0)`
-    t =   496.72s Find the Button (Element at index 0)
-    t =   496.81s Find the "page-back" Button
-    t =   496.84s Checking existence of `"ActivityListView" Other`
-    t =   496.92s Checking existence of `"ActivityListView" Other`
-    t =   497.00s Checking existence of `"ActivityListView" Other`
-    t =   497.10s Tap "page-back" Button[0.50, 0.50]
-    t =   497.10s     Wait for com.tenzy.toolkit to idle
-    t =   497.11s     Find the "page-back" Button
-    t =   497.15s     Check for interrupting elements affecting "page-back" Button
-    t =   497.24s     Synthesize event
-    t =   497.25s         Find the "page-back" Button
-    t =   497.34s         Find the "page-back" Button
-    t =   497.39s         Find the "page-back" Button
-    t =   497.75s     Wait for com.tenzy.toolkit to idle
-    t =   499.05s Checking existence of `"Leave" Button`
-    t =   499.20s Checking existence of `"Leave" Button`
-    t =   499.25s Checking existence of `"Discard" Button`
-    t =   499.29s Checking existence of `"Discard" Button`
-    t =   499.36s Checking existence of `"Close" Button`
-    t =   499.43s Checking existence of `"Close" Button`
-    t =   499.49s Checking existence of `"Don't Save" Button`
-    t =   499.55s Checking existence of `"Don't Save" Button`
+    t =  1083.98s Find the Window (First Match)
+    t =  1083.99s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1084.03s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1084.07s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1084.12s Checking existence of `Button (Element at index 0)`
+    t =  1084.16s Find the Button (Element at index 0)
+    t =  1084.24s Find the "page-back" Button
+    t =  1084.27s Checking existence of `"ActivityListView" Other`
+    t =  1084.34s Checking existence of `"ActivityListView" Other`
+    t =  1084.40s Checking existence of `"ActivityListView" Other`
+    t =  1084.51s Tap "page-back" Button[0.50, 0.50]
+    t =  1084.51s     Wait for com.tenzy.toolkit to idle
+    t =  1084.51s     Find the "page-back" Button
+    t =  1084.56s     Check for interrupting elements affecting "page-back" Button
+    t =  1084.64s     Synthesize event
+    t =  1084.64s         Find the "page-back" Button
+    t =  1084.68s         Find the "page-back" Button
+    t =  1084.74s         Find the "page-back" Button
+    t =  1085.20s     Wait for com.tenzy.toolkit to idle
+    t =  1086.49s Checking existence of `"Leave" Button`
+    t =  1086.62s Checking existence of `"Leave" Button`
+    t =  1086.67s Checking existence of `"Discard" Button`
+    t =  1086.72s Checking existence of `"Discard" Button`
+    t =  1086.78s Checking existence of `"Close" Button`
+    t =  1086.84s Checking existence of `"Close" Button`
+    t =  1086.90s Checking existence of `"Don't Save" Button`
+    t =  1086.95s Checking existence of `"Don't Save" Button`
+    t =  1087.00s Waiting 10.0s for "page-back" Button to not exist
+    t =  1088.01s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =  1088.01s         Checking existence of `"page-back" Button`
+    t =  1088.07s Waiting 10.0s for Any (First Match) to exist
+    t =  1089.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1089.11s         Checking existence of `Any (First Match)`
+RESULTPAGE meetingnotes: ok — 0 share button(s), 63s
+    t =  1089.15s Terminate com.tenzy.toolkit:24492
+    t =  1100.24s Open com.tenzy.toolkit
+    t =  1100.24s     Launch com.tenzy.toolkit
+2026-12-14 12:57:11.331 xcodebuild[3355:16620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 12:57:11.331 xcodebuild[3355:16620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1102.43s         Setting up automation session
