@@ -43118,5 +43118,725 @@
   "ja": "行・SheetsやExcelで開けます",
   "pt": "linhas · abre no Sheets ou no Excel",
   "zh": "行 · 可在 Sheets 或 Excel 中打开"
+ },
+ "Anyone can scan this with their camera to add the contact.": {
+  "de": "Jeder kann das mit der Kamera scannen und den Kontakt hinzufügen.",
+  "es": "Cualquiera puede escanearlo con la cámara para añadir el contacto.",
+  "fr": "N'importe qui peut le scanner avec l'appareil photo pour ajouter le contact.",
+  "hi": "कोई भी इसे कैमरे से स्कैन करके कॉन्टैक्ट जोड़ सकता है।",
+  "it": "Chiunque può scansionarlo con la fotocamera per aggiungere il contatto.",
+  "ja": "カメラで読み取るだけで連絡先を追加できます。",
+  "pt": "Qualquer pessoa pode escanear com a câmera para adicionar o contato.",
+  "zh": "任何人用相机扫一扫即可添加联系人。"
+ },
+ "Business Cards": {
+  "de": "Visitenkarten",
+  "es": "Tarjetas de visita",
+  "fr": "Cartes de visite",
+  "hi": "बिज़नेस कार्ड",
+  "it": "Biglietti da visita",
+  "ja": "名刺",
+  "pt": "Cartões de visita",
+  "zh": "名片"
+ },
+ "Choose card photos": {
+  "de": "Kartenfotos wählen",
+  "es": "Elegir fotos de tarjetas",
+  "fr": "Choisir des photos de cartes",
+  "hi": "कार्ड की फ़ोटो चुनें",
+  "it": "Scegli foto dei biglietti",
+  "ja": "名刺の写真を選ぶ",
+  "pt": "Escolher fotos de cartões",
+  "zh": "选择名片照片"
+ },
+ "Couldn't read any words in that — try a sharper photo with the card filling the frame.": {
+  "de": "Keine Wörter lesbar – versuch ein schärferes Foto, auf dem die Karte das Bild füllt.",
+  "es": "No se pudo leer nada: prueba una foto más nítida con la tarjeta llenando el encuadre.",
+  "fr": "Aucun mot lisible — essayez une photo plus nette où la carte remplit le cadre.",
+  "hi": "इसमें कोई शब्द नहीं पढ़ा जा सका — ऐसी साफ़ फ़ोटो आज़माएँ जिसमें कार्ड पूरा फ़्रेम भरे।",
+  "it": "Nessuna parola leggibile: prova una foto più nitida con il biglietto a tutto schermo.",
+  "ja": "文字を読み取れませんでした。名刺が画面いっぱいの鮮明な写真でお試しください。",
+  "pt": "Não foi possível ler nada — tente uma foto mais nítida com o cartão preenchendo a tela.",
+  "zh": "读不到文字——请换一张更清晰、名片占满画面的照片。"
+ },
+ "Find on LinkedIn": {
+  "de": "Auf LinkedIn finden",
+  "es": "Buscar en LinkedIn",
+  "fr": "Trouver sur LinkedIn",
+  "hi": "LinkedIn पर खोजें",
+  "it": "Trova su LinkedIn",
+  "ja": "LinkedInで探す",
+  "pt": "Encontrar no LinkedIn",
+  "zh": "在领英上查找"
+ },
+ "Follow-up reminder": {
+  "de": "Erinnerung zum Nachfassen",
+  "es": "Recordatorio de seguimiento",
+  "fr": "Rappel de relance",
+  "hi": "फ़ॉलो-अप रिमाइंडर",
+  "it": "Promemoria di follow-up",
+  "ja": "フォローアップのリマインダー",
+  "pt": "Lembrete de retorno",
+  "zh": "跟进提醒"
+ },
+ "In 2 weeks": {
+  "de": "In 2 Wochen",
+  "es": "En 2 semanas",
+  "fr": "Dans 2 semaines",
+  "hi": "2 हफ़्ते में",
+  "it": "Tra 2 settimane",
+  "ja": "2週間後",
+  "pt": "Em 2 semanas",
+  "zh": "两周后"
+ },
+ "In 3 days": {
+  "de": "In 3 Tagen",
+  "es": "En 3 días",
+  "fr": "Dans 3 jours",
+  "hi": "3 दिन में",
+  "it": "Tra 3 giorni",
+  "ja": "3日後",
+  "pt": "Em 3 dias",
+  "zh": "3 天后"
+ },
+ "In a week": {
+  "de": "In einer Woche",
+  "es": "En una semana",
+  "fr": "Dans une semaine",
+  "hi": "एक हफ़्ते में",
+  "it": "Tra una settimana",
+  "ja": "1週間後",
+  "pt": "Em uma semana",
+  "zh": "一周后"
+ },
+ "My cards have a back side — pair them front, back": {
+  "de": "Meine Karten haben eine Rückseite – Vorder- und Rückseite koppeln",
+  "es": "Mis tarjetas tienen reverso: emparejar anverso y reverso",
+  "fr": "Mes cartes ont un verso — associer recto et verso",
+  "hi": "मेरे कार्ड के पीछे भी जानकारी है — आगे-पीछे जोड़ें",
+  "it": "I biglietti hanno un retro: abbina fronte e retro",
+  "ja": "裏面あり — 表と裏をセットで",
+  "pt": "Meus cartões têm verso — juntar frente e verso",
+  "zh": "名片有背面——正反面配对"
+ },
+ "New contact": {
+  "de": "Neuer Kontakt",
+  "es": "Nuevo contacto",
+  "fr": "Nouveau contact",
+  "hi": "नया कॉन्टैक्ट",
+  "it": "Nuovo contatto",
+  "ja": "新しい連絡先",
+  "pt": "Novo contato",
+  "zh": "新联系人"
+ },
+ "QR code": {
+  "de": "QR-Code",
+  "es": "Código QR",
+  "fr": "Code QR",
+  "hi": "QR कोड",
+  "it": "Codice QR",
+  "ja": "QRコード",
+  "pt": "Código QR",
+  "zh": "二维码"
+ },
+ "Reading your cards…": {
+  "de": "Karten werden gelesen …",
+  "es": "Leyendo tus tarjetas…",
+  "fr": "Lecture de vos cartes…",
+  "hi": "आपके कार्ड पढ़ रहे हैं…",
+  "it": "Lettura dei biglietti…",
+  "ja": "名刺を読み取り中…",
+  "pt": "Lendo seus cartões…",
+  "zh": "正在读取名片…"
+ },
+ "Save a business card": {
+  "de": "Visitenkarte speichern",
+  "es": "Guardar una tarjeta",
+  "fr": "Garder une carte de visite",
+  "hi": "विज़िटिंग कार्ड सहेजें",
+  "it": "Salva un biglietto",
+  "ja": "名刺を保存",
+  "pt": "Salvar cartão de visita",
+  "zh": "保存名片"
+ },
+ "Scan a whole stack in one go — each card becomes its own contact.": {
+  "de": "Scanne einen ganzen Stapel auf einmal – jede Karte wird ein eigener Kontakt.",
+  "es": "Escanea un montón de una vez: cada tarjeta será un contacto.",
+  "fr": "Scannez une pile d'un coup — chaque carte devient un contact.",
+  "hi": "पूरा ढेर एक बार में स्कैन करें — हर कार्ड अलग कॉन्टैक्ट बनेगा।",
+  "it": "Scansiona una pila in una volta: ogni biglietto diventa un contatto.",
+  "ja": "まとめてスキャン。1枚ずつ別の連絡先になります。",
+  "pt": "Escaneie uma pilha de uma vez — cada cartão vira um contato.",
+  "zh": "一次扫描一叠——每张名片都会成为单独的联系人。"
+ },
+ "Scan cards into real contacts — check every detail first, never a duplicate.": {
+  "de": "Karten in echte Kontakte scannen – jedes Detail vorher prüfen, nie doppelt.",
+  "es": "Escanea tarjetas como contactos reales: revisa cada dato antes, sin duplicados.",
+  "fr": "Scannez des cartes en vrais contacts — vérifiez chaque détail, jamais de doublon.",
+  "hi": "कार्ड स्कैन करके असली कॉन्टैक्ट बनाएँ — पहले हर जानकारी जाँचें, कोई डुप्लिकेट नहीं।",
+  "it": "Scansiona biglietti in contatti veri: controlla ogni dettaglio prima, mai doppioni.",
+  "ja": "名刺を本物の連絡先に。保存前にすべて確認、重複なし。",
+  "pt": "Escaneie cartões como contatos de verdade — confira cada detalhe antes, sem duplicados.",
+  "zh": "把名片扫描成真正的联系人——先核对每项信息，绝不重复。"
+ },
+ "Scan cards with the camera": {
+  "de": "Karten mit der Kamera scannen",
+  "es": "Escanear tarjetas con la cámara",
+  "fr": "Scanner des cartes avec l'appareil photo",
+  "hi": "कैमरे से कार्ड स्कैन करें",
+  "it": "Scansiona con la fotocamera",
+  "ja": "カメラで名刺をスキャン",
+  "pt": "Escanear cartões com a câmera",
+  "zh": "用相机扫描名片"
+ },
+ "Share contact": {
+  "de": "Kontakt teilen",
+  "es": "Compartir contacto",
+  "fr": "Partager le contact",
+  "hi": "कॉन्टैक्ट शेयर करें",
+  "it": "Condividi contatto",
+  "ja": "連絡先を共有",
+  "pt": "Compartilhar contato",
+  "zh": "分享联系人"
+ },
+ "Tap ✕ on any card you don't want — it won't be saved.": {
+  "de": "Tippe auf ✕ bei Karten, die du nicht willst – sie werden nicht gespeichert.",
+  "es": "Toca ✕ en las tarjetas que no quieras: no se guardarán.",
+  "fr": "Touchez ✕ sur les cartes inutiles : elles ne seront pas enregistrées.",
+  "hi": "जो कार्ड नहीं चाहिए उस पर ✕ दबाएँ — वह सहेजा नहीं जाएगा।",
+  "it": "Tocca ✕ sui biglietti che non vuoi: non verranno salvati.",
+  "ja": "不要な名刺は ✕ をタップ。保存されません。",
+  "pt": "Toque em ✕ nos cartões que não quiser: não serão salvos.",
+  "zh": "点按不需要的名片上的 ✕，它就不会被保存。"
+ },
+ "Tenzy needs Contacts access to save them all at once — allow it in Settings, or save each card on its own.": {
+  "de": "Tenzy braucht Zugriff auf Kontakte, um alle auf einmal zu sichern – in den Einstellungen erlauben oder jede Karte einzeln sichern.",
+  "es": "Tenzy necesita acceso a Contactos para guardarlas todas: permítelo en Ajustes o guarda cada tarjeta por separado.",
+  "fr": "Tenzy a besoin d'accéder à Contacts pour tout enregistrer d'un coup — autorisez-le dans Réglages, ou enregistrez chaque carte séparément.",
+  "hi": "सबको एक साथ सहेजने के लिए Tenzy को Contacts की अनुमति चाहिए — Settings में दें, या हर कार्ड अलग सहेजें।",
+  "it": "Tenzy ha bisogno dell'accesso a Contatti per salvarli tutti insieme: consentilo in Impostazioni o salva un biglietto alla volta.",
+  "ja": "まとめて保存するには連絡先へのアクセスが必要です。設定で許可するか、1枚ずつ保存してください。",
+  "pt": "O Tenzy precisa de acesso aos Contatos para salvar todos de uma vez — permita em Ajustes ou salve um por um.",
+  "zh": "一次全部保存需要通讯录权限——请在“设置”中允许，或逐张保存。"
+ },
+ "There's no phone number or email laid out like a card. Here's what it says — copy it, or try a clearer photo of the card.": {
+  "de": "Keine Telefonnummer oder E-Mail wie auf einer Karte. Hier steht, was drauf ist – kopieren oder ein klareres Foto versuchen.",
+  "es": "No hay teléfono ni correo dispuestos como en una tarjeta. Esto es lo que dice: cópialo o prueba una foto más clara.",
+  "fr": "Aucun numéro ni e-mail présenté comme sur une carte. Voici le texte — copiez-le, ou essayez une photo plus nette.",
+  "hi": "कार्ड जैसा कोई फ़ोन नंबर या ईमेल नहीं है। इसमें यह लिखा है — कॉपी करें, या कार्ड की साफ़ फ़ोटो आज़माएँ।",
+  "it": "Nessun telefono o email disposti come su un biglietto. Ecco cosa dice: copialo o prova una foto più chiara.",
+  "ja": "名刺のような電話番号やメールがありません。読み取った文字はこちら。コピーするか、鮮明な写真でお試しください。",
+  "pt": "Não há telefone nem e-mail dispostos como num cartão. Aqui está o que diz — copie ou tente uma foto mais nítida.",
+  "zh": "没有像名片那样的电话或邮箱。下面是读到的文字——可复制，或换一张更清晰的名片照片。"
+ },
+ "This doesn't look like a business card": {
+  "de": "Das sieht nicht wie eine Visitenkarte aus",
+  "es": "Esto no parece una tarjeta de visita",
+  "fr": "Cela ne ressemble pas à une carte de visite",
+  "hi": "यह बिज़नेस कार्ड जैसा नहीं लगता",
+  "it": "Non sembra un biglietto da visita",
+  "ja": "名刺ではないようです",
+  "pt": "Isso não parece um cartão de visita",
+  "zh": "这看起来不像名片"
+ },
+ "Tomorrow": {
+  "de": "Morgen",
+  "es": "Mañana",
+  "fr": "Demain",
+  "hi": "कल",
+  "it": "Domani",
+  "ja": "明日",
+  "pt": "Amanhã",
+  "zh": "明天"
+ },
+ "Website": {
+  "de": "Website",
+  "es": "Sitio web",
+  "fr": "Site web",
+  "hi": "वेबसाइट",
+  "it": "Sito web",
+  "ja": "ウェブサイト",
+  "pt": "Site",
+  "zh": "网站"
+ },
+ "Where did you meet?": {
+  "de": "Wo habt ihr euch getroffen?",
+  "es": "¿Dónde os conocisteis?",
+  "fr": "Où vous êtes-vous rencontrés ?",
+  "hi": "आप कहाँ मिले?",
+  "it": "Dove vi siete conosciuti?",
+  "ja": "どこで会いましたか？",
+  "pt": "Onde vocês se conheceram?",
+  "zh": "你们在哪里认识的？"
+ },
+ "already there": {
+  "de": "schon vorhanden",
+  "es": "ya está",
+  "fr": "déjà présent",
+  "hi": "पहले से मौजूद",
+  "it": "già presente",
+  "ja": "すでにあります",
+  "pt": "já existe",
+  "zh": "已存在"
+ },
+ "e.g. HIMSS conference, Chicago (optional)": {
+  "de": "z. B. HIMSS-Konferenz, Chicago (optional)",
+  "es": "p. ej., congreso HIMSS, Chicago (opcional)",
+  "fr": "ex. conférence HIMSS, Chicago (facultatif)",
+  "hi": "जैसे HIMSS कॉन्फ़्रेंस, शिकागो (वैकल्पिक)",
+  "it": "es. conferenza HIMSS, Chicago (facoltativo)",
+  "ja": "例：HIMSSカンファレンス、シカゴ（任意）",
+  "pt": "ex.: conferência HIMSS, Chicago (opcional)",
+  "zh": "例如：HIMSS 大会，芝加哥（可选）"
+ },
+ "to Contacts": {
+  "de": "in Kontakte",
+  "es": "en Contactos",
+  "fr": "dans Contacts",
+  "hi": "Contacts में",
+  "it": "in Contatti",
+  "ja": "件を連絡先へ",
+  "pt": "nos Contatos",
+  "zh": "到通讯录"
+ },
+ "Couldn't open Contacts. Use Share contact instead.": {
+  "de": "Kontakte ließ sich nicht öffnen. Nutze stattdessen Kontakt teilen.",
+  "es": "No se pudo abrir Contactos. Usa Compartir contacto.",
+  "fr": "Impossible d'ouvrir Contacts. Utilisez plutôt Partager le contact.",
+  "hi": "Contacts नहीं खुला। इसके बजाय संपर्क शेयर करें।",
+  "it": "Impossibile aprire Contatti. Usa Condividi contatto.",
+  "ja": "連絡先を開けませんでした。代わりに「連絡先を共有」を使ってください。",
+  "pt": "Não foi possível abrir os Contactos. Use Partilhar contacto.",
+  "zh": "无法打开通讯录。请改用“分享联系人”。"
+ },
+ "Follow up with": {
+  "de": "Nachfassen bei",
+  "es": "Hacer seguimiento con",
+  "fr": "Relancer",
+  "hi": "इनसे फ़ॉलो-अप करें:",
+  "it": "Ricontatta",
+  "ja": "フォローアップ：",
+  "pt": "Fazer seguimento com",
+  "zh": "跟进"
+ },
+ "Follow-ups": {
+  "de": "Nachfassen",
+  "es": "Seguimientos",
+  "fr": "Relances",
+  "hi": "फ़ॉलो-अप",
+  "it": "Ricontatti",
+  "ja": "フォローアップ",
+  "pt": "Seguimentos",
+  "zh": "跟进提醒"
+ },
+ "Scan cards into real contacts": {
+  "de": "Visitenkarten als echte Kontakte",
+  "es": "Escanea tarjetas como contactos reales",
+  "fr": "Des cartes en vrais contacts",
+  "hi": "कार्ड स्कैन करके असली संपर्क बनाएँ",
+  "it": "Scansiona biglietti in contatti veri",
+  "ja": "名刺を本物の連絡先に",
+  "pt": "Digitalize cartões em contactos reais",
+  "zh": "把名片扫成真正的联系人"
+ },
+ "The camera scanner isn't available on this phone, so choose photos instead.": {
+  "de": "Der Kamera-Scanner ist auf diesem Handy nicht verfügbar, wähle stattdessen Fotos.",
+  "es": "El escáner de cámara no está disponible en este teléfono; elige fotos.",
+  "fr": "Le scanner de l'appareil photo n'est pas disponible sur ce téléphone : choisissez plutôt des photos.",
+  "hi": "इस फ़ोन पर कैमरा स्कैनर नहीं है, इसलिए फ़ोटो चुनें।",
+  "it": "Lo scanner della fotocamera non è disponibile su questo telefono: scegli delle foto.",
+  "ja": "このスマホではカメラスキャナーを使えないので、写真を選んでください。",
+  "pt": "O digitalizador da câmara não está disponível neste telemóvel; escolha fotos.",
+  "zh": "这台手机没有相机扫描器，请改为选择照片。"
+ },
+ "The card": {
+  "de": "Die Karte",
+  "es": "La tarjeta",
+  "fr": "La carte",
+  "hi": "कार्ड",
+  "it": "Il biglietto",
+  "ja": "名刺",
+  "pt": "O cartão",
+  "zh": "名片"
+ },
+ "Time to follow up": {
+  "de": "Zeit nachzufassen",
+  "es": "Hora de hacer seguimiento",
+  "fr": "C'est le moment de relancer",
+  "hi": "फ़ॉलो-अप का समय",
+  "it": "È ora di ricontattare",
+  "ja": "フォローアップの時間です",
+  "pt": "Hora de fazer seguimento",
+  "zh": "该跟进了"
+ },
+ "is already in your Contacts — nothing duplicated.": {
+  "de": "ist schon in deinen Kontakten – nichts doppelt.",
+  "es": "ya está en tus contactos: no se ha duplicado nada.",
+  "fr": "est déjà dans vos contacts — aucun doublon.",
+  "hi": "पहले से आपके संपर्कों में है — कुछ दोहराया नहीं गया।",
+  "it": "è già nei tuoi contatti: nessun duplicato.",
+  "ja": "はすでに連絡先にあります。重複は作っていません。",
+  "pt": "já está nos seus contactos — nada duplicado.",
+  "zh": "已在你的通讯录中——没有重复添加。"
+ },
+ "your new contact": {
+  "de": "deinem neuen Kontakt",
+  "es": "tu nuevo contacto",
+  "fr": "votre nouveau contact",
+  "hi": "आपका नया संपर्क",
+  "it": "il tuo nuovo contatto",
+  "ja": "新しい連絡先",
+  "pt": "o seu novo contacto",
+  "zh": "你的新联系人"
+ },
+ "Expand": {
+  "de": "Erweitern",
+  "es": "Ampliar",
+  "fr": "Développer",
+  "hi": "विस्तार करें",
+  "it": "Espandi",
+  "ja": "膨らませる",
+  "pt": "Expandir",
+  "zh": "扩写"
+ },
+ "Expand it": {
+  "de": "Ausbauen",
+  "es": "Ampliarlo",
+  "fr": "Développer",
+  "hi": "विस्तार करें",
+  "it": "Espandilo",
+  "ja": "詳しくする",
+  "pt": "Expandir",
+  "zh": "扩写"
+ },
+ "Fix or rewrite text": {
+  "de": "Text korrigieren",
+  "es": "Corregir o reescribir",
+  "fr": "Corriger ou réécrire",
+  "hi": "टेक्स्ट सुधारें या लिखें",
+  "it": "Correggi o riscrivi",
+  "ja": "文章を直す",
+  "pt": "Corrigir ou reescrever",
+  "zh": "修改或改写文字"
+ },
+ "Fix spelling & grammar": {
+  "de": "Rechtschreibung & Grammatik korrigieren",
+  "es": "Corregir ortografía y gramática",
+  "fr": "Corriger orthographe et grammaire",
+  "hi": "स्पेलिंग और ग्रामर ठीक करें",
+  "it": "Correggi ortografia e grammatica",
+  "ja": "スペルと文法を修正",
+  "pt": "Corrigir ortografia e gramática",
+  "zh": "修正拼写和语法"
+ },
+ "Fix, rewrite, shorten, bullet, summarize, or draft a reply — then send it on.": {
+  "de": "Korrigieren, umschreiben, kürzen, auflisten, zusammenfassen oder Antwort entwerfen – dann weitersenden.",
+  "es": "Corrige, reescribe, acorta, haz viñetas, resume o redacta una respuesta, y envíalo.",
+  "fr": "Corrigez, réécrivez, raccourcissez, listez, résumez ou rédigez une réponse – puis envoyez.",
+  "hi": "सुधारें, दोबारा लिखें, छोटा करें, बुलेट बनाएँ, सारांश करें या जवाब लिखें — फिर भेज दें।",
+  "it": "Correggi, riscrivi, accorcia, elenca, riassumi o prepara una risposta, poi invia.",
+  "ja": "修正・書き直し・短縮・箇条書き・要約・返信下書き — そのまま送信。",
+  "pt": "Corrija, reescreva, encurte, liste, resuma ou rascunhe uma resposta — e envie.",
+  "zh": "修改、改写、缩短、列要点、总结或草拟回复——然后发出去。"
+ },
+ "Key sentences, picked by what the text talks about most.": {
+  "de": "Kernsätze, gewählt danach, worüber der Text am meisten spricht.",
+  "es": "Frases clave, elegidas según lo que más trata el texto.",
+  "fr": "Phrases clés, choisies selon ce dont le texte parle le plus.",
+  "hi": "मुख्य वाक्य, उस आधार पर चुने गए जिस बारे में टेक्स्ट सबसे ज़्यादा बात करता है।",
+  "it": "Frasi chiave, scelte in base a ciò di cui il testo parla di più.",
+  "ja": "文章で最も多く語られている内容から選んだ要点の文。",
+  "pt": "Frases-chave, escolhidas pelo que o texto mais fala.",
+  "zh": "根据文中谈得最多的内容挑出的关键句。"
+ },
+ "Make it shorter": {
+  "de": "Kürzer machen",
+  "es": "Acortarlo",
+  "fr": "Raccourcir",
+  "hi": "छोटा करें",
+  "it": "Accorcialo",
+  "ja": "短くする",
+  "pt": "Encurtar",
+  "zh": "缩短"
+ },
+ "More casual": {
+  "de": "Lockerer",
+  "es": "Más informal",
+  "fr": "Plus décontracté",
+  "hi": "ज़्यादा सहज",
+  "it": "Più informale",
+  "ja": "カジュアルに",
+  "pt": "Mais casual",
+  "zh": "更随意"
+ },
+ "More formal": {
+  "de": "Förmlicher",
+  "es": "Más formal",
+  "fr": "Plus formel",
+  "hi": "ज़्यादा औपचारिक",
+  "it": "Più formale",
+  "ja": "より丁寧に",
+  "pt": "Mais formal",
+  "zh": "更正式"
+ },
+ "Neutral": {
+  "de": "Neutral",
+  "es": "Neutra",
+  "fr": "Neutre",
+  "hi": "सामान्य",
+  "it": "Neutra",
+  "ja": "無表情",
+  "pt": "Neutra",
+  "zh": "自然"
+ },
+ "No misspellings found; tidied spacing and capitals.": {
+  "de": "Keine Tippfehler gefunden; Abstände und Großschreibung aufgeräumt.",
+  "es": "Sin faltas; se ordenaron espacios y mayúsculas.",
+  "fr": "Aucune faute trouvée ; espaces et majuscules corrigés.",
+  "hi": "कोई गलत स्पेलिंग नहीं मिली; स्पेस और कैपिटल ठीक किए।",
+  "it": "Nessun errore di ortografia; sistemati spazi e maiuscole.",
+  "ja": "誤字はありません。空白と大文字を整えました。",
+  "pt": "Nenhum erro de ortografia; espaços e maiúsculas ajustados.",
+  "zh": "未发现拼写错误；已整理空格和大小写。"
+ },
+ "No, sorry": {
+  "de": "Nein, leider",
+  "es": "No, lo siento",
+  "fr": "Non, désolé",
+  "hi": "नहीं, माफ़ कीजिए",
+  "it": "No, mi dispiace",
+  "ja": "ごめんなさい、無理です",
+  "pt": "Não, desculpe",
+  "zh": "抱歉，不行"
+ },
+ "Reply": {
+  "de": "Antworten",
+  "es": "Responder",
+  "fr": "Répondre",
+  "hi": "जवाब",
+  "it": "Rispondi",
+  "ja": "返信",
+  "pt": "Responder",
+  "zh": "回复"
+ },
+ "Rewrite": {
+  "de": "Umschreiben",
+  "es": "Reescribir",
+  "fr": "Réécrire",
+  "hi": "दोबारा लिखें",
+  "it": "Riscrivi",
+  "ja": "書き直し",
+  "pt": "Reescrever",
+  "zh": "改写"
+ },
+ "Shorten": {
+  "de": "Kürzen",
+  "es": "Acortar",
+  "fr": "Raccourcir",
+  "hi": "छोटा करें",
+  "it": "Accorcia",
+  "ja": "短く",
+  "pt": "Encurtar",
+  "zh": "缩短"
+ },
+ "Subject line": {
+  "de": "Betreffzeile",
+  "es": "Línea de asunto",
+  "fr": "Objet",
+  "hi": "विषय पंक्ति",
+  "it": "Oggetto",
+  "ja": "件名",
+  "pt": "Linha de assunto",
+  "zh": "邮件主题"
+ },
+ "Suggest subject lines": {
+  "de": "Betreffzeilen vorschlagen",
+  "es": "Sugerir asuntos",
+  "fr": "Suggérer des objets",
+  "hi": "सब्जेक्ट लाइन सुझाएँ",
+  "it": "Suggerisci oggetti",
+  "ja": "件名を提案",
+  "pt": "Sugerir assuntos",
+  "zh": "建议邮件主题"
+ },
+ "Summarize": {
+  "de": "Zusammenfassen",
+  "es": "Resumir",
+  "fr": "Résumer",
+  "hi": "सारांश",
+  "it": "Riassumi",
+  "ja": "要約",
+  "pt": "Resumir",
+  "zh": "总结"
+ },
+ "Summarize this": {
+  "de": "Zusammenfassen",
+  "es": "Resumir esto",
+  "fr": "Résumer",
+  "hi": "इसका सारांश दें",
+  "it": "Riassumi",
+  "ja": "要約する",
+  "pt": "Resumir",
+  "zh": "总结一下"
+ },
+ "Thank them": {
+  "de": "Bedanken",
+  "es": "Dar las gracias",
+  "fr": "Remercier",
+  "hi": "धन्यवाद कहें",
+  "it": "Ringrazia",
+  "ja": "お礼を言う",
+  "pt": "Agradecer",
+  "zh": "表示感谢"
+ },
+ "Tone": {
+  "de": "Ton",
+  "es": "Tono",
+  "fr": "Son",
+  "hi": "टोन",
+  "it": "Tono",
+  "ja": "トーン",
+  "pt": "Tom",
+  "zh": "音调"
+ },
+ "Turn into bullet points": {
+  "de": "In Stichpunkte umwandeln",
+  "es": "Convertir en viñetas",
+  "fr": "Transformer en liste à puces",
+  "hi": "बुलेट पॉइंट में बदलें",
+  "it": "Trasforma in elenco puntato",
+  "ja": "箇条書きにする",
+  "pt": "Transformar em tópicos",
+  "zh": "转为要点"
+ },
+ "Yes, but later": {
+  "de": "Ja, aber später",
+  "es": "Sí, pero más tarde",
+  "fr": "Oui, mais plus tard",
+  "hi": "हाँ, पर थोड़ी देर से",
+  "it": "Sì, ma più tardi",
+  "ja": "はい、ただ少し後で",
+  "pt": "Sim, mas depois",
+  "zh": "可以，但要晚一点"
+ },
+ "Apologetic": {
+  "de": "Entschuldigend",
+  "es": "Disculpándose",
+  "fr": "Avec des excuses",
+  "hi": "माफ़ी माँगते हुए",
+  "it": "Di scuse",
+  "ja": "お詫びの",
+  "pt": "Pedindo desculpa",
+  "zh": "致歉的"
+ },
+ "Change case and count": {
+  "de": "Schreibung ändern und zählen",
+  "es": "Cambiar mayúsculas y contar",
+  "fr": "Changer la casse et compter",
+  "hi": "केस बदलें और गिनें",
+  "it": "Cambia maiuscole e conta",
+  "ja": "大文字小文字と文字数",
+  "pt": "Mudar maiúsculas e contar",
+  "zh": "改大小写和计数"
+ },
+ "Clearer": {
+  "de": "Klarer",
+  "es": "Más claro",
+  "fr": "Plus clair",
+  "hi": "और साफ़",
+  "it": "Più chiaro",
+  "ja": "わかりやすく",
+  "pt": "Mais claro",
+  "zh": "更清楚"
+ },
+ "Confident": {
+  "de": "Selbstbewusst",
+  "es": "Seguro",
+  "fr": "Assuré",
+  "hi": "आत्मविश्वासी",
+  "it": "Sicuro",
+  "ja": "自信のある",
+  "pt": "Confiante",
+  "zh": "自信的"
+ },
+ "Fix, rewrite, shorten, summarize or reply": {
+  "de": "Korrigieren, umschreiben, kürzen, zusammenfassen oder antworten",
+  "es": "Corregir, reescribir, acortar, resumir o responder",
+  "fr": "Corriger, réécrire, raccourcir, résumer ou répondre",
+  "hi": "ठीक करें, दोबारा लिखें, छोटा करें, सार या जवाब",
+  "it": "Correggi, riscrivi, accorcia, riassumi o rispondi",
+  "ja": "修正・言い換え・短縮・要約・返信",
+  "pt": "Corrigir, reescrever, encurtar, resumir ou responder",
+  "zh": "修正、改写、缩短、总结或回复"
+ },
+ "Fixed misspellings and tidied spacing and capitals:": {
+  "de": "Tippfehler korrigiert und Abstände und Großschreibung bereinigt:",
+  "es": "Faltas corregidas y espacios y mayúsculas ordenados:",
+  "fr": "Fautes corrigées, espaces et majuscules remis en ordre :",
+  "hi": "गलत वर्तनी ठीक की, स्पेस और बड़े अक्षर सुधारे:",
+  "it": "Errori corretti e spazi e maiuscole sistemati:",
+  "ja": "スペルを直し、空白と大文字を整えました：",
+  "pt": "Erros corrigidos e espaços e maiúsculas arrumados:",
+  "zh": "已修正拼写，整理了空格和大写："
+ },
+ "Friendlier": {
+  "de": "Freundlicher",
+  "es": "Más amable",
+  "fr": "Plus amical",
+  "hi": "और दोस्ताना",
+  "it": "Più cordiale",
+  "ja": "親しみやすく",
+  "pt": "Mais simpático",
+  "zh": "更友好"
+ },
+ "Kept the most informative sentences.": {
+  "de": "Die aussagekräftigsten Sätze behalten.",
+  "es": "Se han mantenido las frases más informativas.",
+  "fr": "Les phrases les plus informatives ont été gardées.",
+  "hi": "सबसे ज़्यादा जानकारी वाले वाक्य रखे।",
+  "it": "Mantenute le frasi più informative.",
+  "ja": "最も情報の多い文を残しました。",
+  "pt": "Ficaram as frases mais informativas.",
+  "zh": "保留了信息量最大的句子。"
+ },
+ "The phone's AI was busy — used the built-in engine instead.": {
+  "de": "Die KI des Handys war beschäftigt – stattdessen wurde die eingebaute Funktion genutzt.",
+  "es": "La IA del teléfono estaba ocupada: se usó el motor integrado.",
+  "fr": "L'IA du téléphone était occupée — le moteur intégré a été utilisé.",
+  "hi": "फ़ोन का AI व्यस्त था — इसकी जगह बिल्ट-इन इंजन इस्तेमाल हुआ।",
+  "it": "L'IA del telefono era occupata: è stato usato il motore integrato.",
+  "ja": "スマホのAIが混んでいたので、内蔵エンジンを使いました。",
+  "pt": "A IA do telemóvel estava ocupada — foi usado o motor integrado.",
+  "zh": "手机的 AI 正忙——已改用内置引擎。"
+ },
+ "Working on your text…": {
+  "de": "Dein Text wird bearbeitet…",
+  "es": "Trabajando en tu texto…",
+  "fr": "Travail sur votre texte…",
+  "hi": "आपके टेक्स्ट पर काम हो रहा है…",
+  "it": "Lavoro sul tuo testo…",
+  "ja": "テキストを処理しています…",
+  "pt": "A trabalhar no seu texto…",
+  "zh": "正在处理你的文字…"
+ },
+ "needs the phone's own AI (Gemini Nano, on recent Pixel and Galaxy phones). Fix, Shorten, Bullets and Summarize work on every phone.": {
+  "de": "braucht die KI des Handys (Gemini Nano, auf neueren Pixel- und Galaxy-Handys). Korrigieren, Kürzen, Stichpunkte und Zusammenfassen gehen auf jedem Handy.",
+  "es": "necesita la IA del teléfono (Gemini Nano, en Pixel y Galaxy recientes). Corregir, Acortar, Viñetas y Resumir funcionan en cualquier teléfono.",
+  "fr": "nécessite l'IA du téléphone (Gemini Nano, sur les Pixel et Galaxy récents). Corriger, Raccourcir, Puces et Résumer marchent sur tous les téléphones.",
+  "hi": "के लिए फ़ोन का अपना AI चाहिए (Gemini Nano, नए Pixel और Galaxy फ़ोन पर)। ठीक करें, छोटा करें, बुलेट और सार हर फ़ोन पर चलते हैं।",
+  "it": "richiede l'IA del telefono (Gemini Nano, sui Pixel e Galaxy recenti). Correggi, Accorcia, Elenco e Riassumi funzionano su ogni telefono.",
+  "ja": "にはスマホのAI（最近のPixelやGalaxyのGemini Nano）が必要です。修正・短縮・箇条書き・要約はどのスマホでも使えます。",
+  "pt": "precisa da IA do telemóvel (Gemini Nano, nos Pixel e Galaxy recentes). Corrigir, Encurtar, Tópicos e Resumir funcionam em qualquer telemóvel.",
+  "zh": "需要手机自带的 AI（较新的 Pixel 和 Galaxy 手机上的 Gemini Nano）。修正、缩短、要点和总结在任何手机上都能用。"
+ },
+ "needs the phone's own AI, which this phone doesn't have.": {
+  "de": "braucht die KI des Handys, die dieses Handy nicht hat.",
+  "es": "necesita la IA del teléfono, que este teléfono no tiene.",
+  "fr": "nécessite l'IA du téléphone, absente sur ce téléphone.",
+  "hi": "के लिए फ़ोन का अपना AI चाहिए, जो इस फ़ोन में नहीं है।",
+  "it": "richiede l'IA del telefono, che questo telefono non ha.",
+  "ja": "にはスマホのAIが必要ですが、このスマホにはありません。",
+  "pt": "precisa da IA do telemóvel, que este telemóvel não tem.",
+  "zh": "需要手机自带的 AI，而这台手机没有。"
  }
 }

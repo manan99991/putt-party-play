@@ -28,7 +28,7 @@ object HomeShelves {
      *  so Photos and video share a tab and Files holds the file tools. */
     val all: List<Shelf> = listOf(
         Shelf("camera", "Camera", "Point your camera at something",
-            listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "menu", "scancsv", "colorvision", "instruments")),
+            listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "menu", "cards", "scancsv", "colorvision", "instruments")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
             listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
@@ -40,7 +40,7 @@ object HomeShelves {
         Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
             listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing")),
         Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
-            listOf("terms", "translate", "lens", "safety", "texttools", "thinking", "daydiary", "meetingnotes")),
+            listOf("textstudio", "terms", "translate", "lens", "safety", "texttools", "thinking", "daydiary", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
@@ -55,7 +55,7 @@ object HomeShelves {
     val jobNames: Map<String, String> = mapOf(
         "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
-        "media" to "Shrink or cut out", "sticker" to "Make a sticker", "menu" to "Read a menu", "contacts" to "Contacts and backup", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
+        "media" to "Shrink or cut out", "sticker" to "Make a sticker", "menu" to "Read a menu", "contacts" to "Contacts and backup", "cards" to "Save a business card", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
         "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo",
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
         "pdfprotect" to "Lock a PDF", "pdfsign" to "Sign a PDF", "pdfredact" to "Black out text", "pdfform" to "Fill in a form",
@@ -68,7 +68,7 @@ object HomeShelves {
         "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
         "audiostudio" to "Edit a recording", "speechnotes" to "Notes from speech",
         "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
-        "texttools" to "Fix up text", "thinking" to "Plan my day",
+        "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "thinking" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
@@ -137,7 +137,7 @@ object HomeShelves {
         BusinessJob("pricelist", "My price list", "pricelist"),
         BusinessJob("expense", "Log an expense", "receipts"),
         BusinessJob("table", "Receipt to spreadsheet", "scancsv"),
-        BusinessJob("customer", "Save a customer", "docs"),
+        BusinessJob("customer", "Save a customer", "cards"),
         BusinessJob("reviewqr", "Make a QR code", "codes"),
         BusinessJob("product", "Product photo to sell", "media"),
     )

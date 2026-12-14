@@ -168,6 +168,11 @@
             android:name=".tools.vault.VaultReceiver"
             android:exported="false" />
 
+        <!-- Business Cards: the follow-up nudge N days after meeting someone (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.cards.FollowUpReceiver"
+            android:exported="false" />
+
         <!-- Contacts: the daily "birthday tomorrow" check (inexact, no exact-alarm permission); re-armed after a restart. -->
         <receiver
             android:name=".tools.contacts.BirthdayReceiver"

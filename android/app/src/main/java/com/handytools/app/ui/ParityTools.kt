@@ -2,6 +2,8 @@ package com.handytools.app.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCut
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.RestaurantMenu
 import androidx.compose.ui.graphics.Color
@@ -26,4 +28,14 @@ val PARITY_TOOLS = listOf(
             "no email", "missing numbers", "export contacts", "spreadsheet", "csv", "country code", "delete contacts", "move contacts", "gmail contacts"),
         about = "Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.",
         tint = Color(0xFF14B8A6), vicon = Icons.Outlined.Contacts),
+    HTool("cards", "Business Cards", "Scan cards into real contacts", 0, 0,
+        listOf("business card", "business cards", "card scanner", "scan card", "visiting card", "contact card", "networking", "conference",
+            "save a business card", "stack of cards", "linkedin", "follow up", "follow-up", "vcard", "qr contact"),
+        about = "Scan cards into real contacts — check every detail first, never a duplicate.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.Badge),
+    HTool("textstudio", "Text Studio", "Fix, rewrite, shorten, summarize or reply", 0, 0,
+        listOf("text studio", "fix spelling", "spell check", "grammar", "rewrite", "shorten", "make shorter", "expand", "bullet points", "summarize",
+            "summary", "reply", "draft a reply", "answer an email", "subject line", "tone", "formal", "casual", "proofread", "typo"),
+        about = "Fix, rewrite, shorten, bullet, summarize, or draft a reply — then send it on.",
+        tint = Color(0xFF22C55E), vicon = Icons.Outlined.EditNote),
 )

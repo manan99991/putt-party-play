@@ -291,6 +291,8 @@ class MainActivity : ComponentActivity() {
                     composable("sticker") { com.handytools.app.tools.sticker.StickerMakerScreen() }
                     composable("menu") { com.handytools.app.tools.menu.MenuScreen() }
                     composable("contacts") { com.handytools.app.tools.contacts.ContactsScreen() }
+                    composable("cards") { com.handytools.app.tools.cards.BusinessCardsScreen() }
+                    composable("textstudio") { com.handytools.app.tools.textstudio.TextStudioScreen() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }

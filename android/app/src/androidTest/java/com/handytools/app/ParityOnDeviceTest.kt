@@ -183,4 +183,29 @@ class ParityOnDeviceTest {
         assertTrue(dish("Vegetable Curry")!!.flags.contains(MenuReader.Flag.VEGETARIAN))
         assertEquals(MenuReader.Verdict.Clash(listOf(MenuReader.Flag.NUTS)), MenuReader.verdict(dish("Pad Thai")!!, setOf(MenuReader.Diet.NO_NUTS)))
     }
+
+    /** A made-up business card, printed and read through the camera's text reader, becomes the right contact. */
+    @Test fun aPrintedBusinessCardBecomesTheRightContact() {
+        val b = Bitmap.createBitmap(1050, 600, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b); c.drawColor(Color.WHITE)
+        val big = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 56f; isFakeBoldText = true }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 38f }
+        c.drawText("Wei Zhang", 70f, 120f, big)
+        c.drawText("Lead Engineer", 70f, 180f, p)
+        c.drawText("Northwind Robotics Inc.", 70f, 240f, p)
+        c.drawText("(415) 555-0199", 70f, 380f, p)
+        c.drawText("wei@northwindrobotics.com", 70f, 440f, p)
+        c.drawText("northwindrobotics.com", 70f, 500f, p)
+        val text = kotlinx.coroutines.runBlocking { com.handytools.app.tools.cards.cardText(b) }
+        log("card text ${text.replace("\n", " | ")}")
+        assertTrue("not read as a card: $text", com.handytools.app.tools.cards.CardReader.looksLikeCard(text))
+        val card = com.handytools.app.tools.cards.CardReader.card(text)
+        assertEquals("Wei Zhang", card.name)
+        assertEquals("Lead Engineer", card.title)
+        assertEquals("Northwind Robotics Inc.", card.company)
+        assertEquals("4155550199", card.phones.single().filter { it.isDigit() })
+        assertEquals("wei@northwindrobotics.com", card.emails.single().lowercase())
+        val v = com.handytools.app.tools.cards.CardReader.vcard(card)
+        assertTrue(v.contains("FN:Wei Zhang") && v.contains("ORG:Northwind Robotics Inc."))
+    }
 }
