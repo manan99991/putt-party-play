@@ -4,15 +4,15 @@ Daemon will be stopped at the end of the build
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:generateDebugBuildConfig
-> Task :app:checkDebugAarMetadata
 > Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
+> Task :app:mergeDebugResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
@@ -168,9 +168,6 @@ exception:              ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
 exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:181:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
-exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
 exception:         overridePendingTransition(0, 0)
 exception:         ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -216,7 +213,7 @@ exception:                                                                      
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:638:56: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:     HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                        ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:296:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -225,13 +222,16 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:137:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
 exception:             val gps = if (exif.getLatLong(ll)) "%.4f, %.4f".format(ll[0], ll[1]) else null
 exception:                                ^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:70:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(ExperimentalCamera2Interop::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:74:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:391:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:622:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: @OptIn(ExperimentalCamera2Interop::class)
+exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:425:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:100:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
@@ -246,9 +246,6 @@ exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
 exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
@@ -321,16 +318,16 @@ exception:                                 ^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:processDebugJavaRes
-> Task :app:bundleDebugClassesToCompileJar
 > Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
 > Task :app:kspDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestKotlin
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797275051995.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797276054760.json
 
-BUILD SUCCESSFUL in 6m 13s
+BUILD SUCCESSFUL in 6m 24s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -367,8 +364,8 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
 > Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeDebugJavaResource
 
 > Task :app:stripDebugDebugSymbols
@@ -382,9 +379,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797275424881.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797276440011.json
 
-BUILD SUCCESSFUL in 2m 13s
+BUILD SUCCESSFUL in 2m 28s
 38 actionable tasks: 19 executed, 19 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -417,10 +414,10 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:mergeReleaseResources
 > Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseManifestForPackage
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
 > Task :app:validateSigningRelease
@@ -580,9 +577,6 @@ exception:              ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
 exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:181:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
-exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
 exception:         overridePendingTransition(0, 0)
 exception:         ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -628,7 +622,7 @@ exception:                                                                      
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:638:56: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:     HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                        ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:296:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -637,13 +631,16 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:137:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
 exception:             val gps = if (exif.getLatLong(ll)) "%.4f, %.4f".format(ll[0], ll[1]) else null
 exception:                                ^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:70:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:134:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
 exception: @OptIn(ExperimentalCamera2Interop::class)
 exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:74:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:138:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:391:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+exception: app/src/main/java/com/handytools/app/tools/power/ProCameraToolScreen.kt:622:1: warning: annotation 'androidx.camera.camera2.interop.ExperimentalCamera2Interop' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
+exception: @OptIn(ExperimentalCamera2Interop::class)
+exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+exception: app/src/main/java/com/handytools/app/tools/power/SafetyToolScreen.kt:425:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ScrubberToolScreen.kt:100:1: warning: annotation 'androidx.media3.common.util.UnstableApi' is not annotated with '@RequiresOptIn'. '@OptIn' has no effect.
@@ -658,9 +655,6 @@ exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/CelebrateVideo.kt:210:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
-exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
-exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/FunnyMaker.kt:119:67: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(
 exception:                                                                   ^^^^^^^^^^^^^^^^^^^^^^^
@@ -749,6 +743,8 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
+WARNING: R8: An error occurred when parsing kotlin metadata. This normally happens when using a newer version of kotlin than the kotlin version released when this version of R8 was created. To find compatible kotlin versions, please see: https://developer.android.com/studio/build/kotlin-d8-r8-versions
 
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
@@ -759,7 +755,7 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797275558455.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797276589004.json
 
-BUILD SUCCESSFUL in 9m 45s
+BUILD SUCCESSFUL in 11m 2s
 50 actionable tasks: 50 executed
