@@ -78348,5 +78348,15 @@
   "ja": "ランニングシューズ",
   "pt": "Sapatilhas de corrida",
   "zh": "跑鞋"
+ },
+ "Add another message": {
+  "de": "Noch eine Nachricht aufnehmen",
+  "es": "Añadir otro mensaje",
+  "fr": "Ajouter un autre message",
+  "hi": "एक और संदेश जोड़ें",
+  "it": "Aggiungi un altro messaggio",
+  "ja": "メッセージをもう1つ追加",
+  "pt": "Adicionar outra mensagem",
+  "zh": "再添加一条留言"
  }
 }

@@ -107,6 +107,8 @@ fun DayDiaryScreen() {
     val recordNow = remember { (ctx as? Activity)?.intent?.getBooleanExtra("diary.record", false) == true }
     var today by remember { mutableStateOf<DiaryStore.Day?>(null) }
     var askWhy by remember { mutableStateOf<DayDiary.Mood?>(null) }
+    // Today is finished (a message saved, or "That's all"): one calm card, never the Good/Bad question again (Manan, 13 Dec).
+    var finished by remember { mutableStateOf<DayDiary.Mood?>(null) }
     var recording by remember { mutableStateOf<DayDiary.Mood?>(null) }
     var started by remember { mutableLongStateOf(0L) }
     var recorder by remember { mutableStateOf<MediaRecorder?>(null) }
@@ -121,11 +123,15 @@ fun DayDiaryScreen() {
     var notifOff by remember { mutableStateOf(false) }
     var tick by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
-    LaunchedEffect(Unit) { today = withContext(Dispatchers.IO) { DiaryStore.day(ctx, DayDiary.key(DayDiary.diaryDay(System.currentTimeMillis()))) } }
+    LaunchedEffect(Unit) {
+        today = withContext(Dispatchers.IO) { DiaryStore.day(ctx, DayDiary.key(DayDiary.diaryDay(System.currentTimeMillis()))) }
+        // Already answered today (e.g. from the notification): show it as done, don't ask Good or Bad again.
+        today?.let { d -> if (finished == null && recording == null && !recordNow) finished = d.mood }
+    }
     LaunchedEffect(recording) { while (recording != null) { tick = System.currentTimeMillis(); delay(500) } }
     DisposableEffect(Unit) { onDispose { runCatching { recorder?.stop() }; recorder?.release() } }
 
-    fun done(m: DayDiary.Mood) { thanks = DayDiary.message(m); askWhy = null }
+    fun done(m: DayDiary.Mood) { thanks = DayDiary.message(m); askWhy = null; finished = m }
     fun quick(m: DayDiary.Mood) {
         scope.launch {
             val d = withContext(Dispatchers.IO) { DiaryStore.log(ctx, m) }
@@ -181,7 +187,7 @@ fun DayDiaryScreen() {
         Text(DateFormat.getDateInstance(DateFormat.FULL).format(Date(DayDiary.diaryDay(System.currentTimeMillis()))), fontSize = 13.sp,
             color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(10.dp))
-        val rec = recording; val why = askWhy
+        val rec = recording; val why = askWhy; val fin = finished
         when {
             rec != null -> HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -194,6 +200,20 @@ fun DayDiaryScreen() {
                     Spacer(Modifier.height(10.dp))
                     HPrimaryButton("Stop and save", modifier = Modifier.testTag("day-stop")) { stopAndSave(rec) }
                     HTextButton(I18n.t("Cancel")) { runCatching { recorder?.stop() }; recorder?.release(); recorder = null; recFile?.delete(); recFile = null; recording = null; done(rec) }
+                }
+            }
+            fin != null -> HCard(Modifier.fillMaxWidth().testTag("day-finished")) {
+                val good = fin == DayDiary.Mood.GOOD
+                val notes = today?.notes?.size ?: 0
+                Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(76.dp).clip(CircleShape).background(if (good) GREEN else RED), contentAlignment = Alignment.Center) {
+                        Text("✓", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(I18n.t(if (good) "Saved — a good day" else "Saved — a hard day"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                    Text(I18n.t(DayDiary.message(fin)), fontSize = 14.sp, textAlign = TextAlign.Center, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
+                    if (notes > 0) Text("$notes " + I18n.t("voice note(s)"), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                    HTextButton(I18n.t(if (notes > 0) "Add another message" else "Record a short message"), Modifier.testTag("day-add-message")) { finished = null; record(fin) }
                 }
             }
             why != null -> HCard(Modifier.fillMaxWidth()) {
@@ -215,7 +235,7 @@ fun DayDiaryScreen() {
             else -> MoodButton { quick(it) }
         }
         if (saving) com.handytools.app.ui.WorkProgress("Saving and writing it out in words…")
-        thanks?.let { Text("✓ " + I18n.t(it), fontSize = 15.sp, color = GREEN, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("day-thanks")) }
+        if (fin != null) Unit else thanks?.let { Text("✓ " + I18n.t(it), fontSize = 15.sp, color = GREEN, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("day-thanks")) }
             ?: today?.let { d -> Text(I18n.t("Today so far:") + " " + I18n.t(if (d.mood == DayDiary.Mood.GOOD) "a good day" else "a hard day") +
                 (if (d.notes.isEmpty()) "" else " · ${d.notes.size} " + I18n.t("voice note(s)")), fontSize = 13.sp, color = Handy.palette.textSecondary,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) }
