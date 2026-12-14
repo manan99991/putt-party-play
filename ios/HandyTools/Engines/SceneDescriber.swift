@@ -60,7 +60,7 @@ enum SceneDescriber {
         scene labels (confidence): \(p.labels.map { "\($0.0) \(Int($0.1 * 100))%" }.joined(separator: ", "))
         people: \(p.people); animals: \(p.animals.joined(separator: ", ")); text: \(p.text.prefix(6).joined(separator: " | "))
         """
-        let out = try? await AIEngine.run(instructions: "You narrate a phone camera view for a blind or low-vision person. From the detections, write ONE or TWO short plain sentences: what the place or object is, people or animals, and any text worth reading. Be concrete and calm. Never mention confidence numbers, never guess beyond the facts, never give safety or navigation advice.", prompt: facts)
+        let out = try? await AIEngine.run(instructions: "You narrate a phone camera view for a blind or low-vision person. From the detections, write ONE or TWO short plain sentences: what the place or object is, people or animals, and any text worth reading. Be concrete and calm. Never mention confidence numbers, never guess beyond the facts, never give safety or navigation advice.", prompt: facts, cloud: false)
         return out?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false ? out! : fallback
     }
 }

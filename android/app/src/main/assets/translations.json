@@ -32338,5 +32338,25 @@
   "ja": "1〜2か月分の支払いで十分です。",
   "pt": "Um ou dois meses de pagamentos bastam.",
   "zh": "一两个月的付款记录就够了。"
+ },
+ "Use Apple's private cloud": {
+  "de": "Apples private Cloud nutzen",
+  "es": "Usar la nube privada de Apple",
+  "fr": "Utiliser le cloud privé d'Apple",
+  "hi": "Apple का प्राइवेट क्लाउड इस्तेमाल करें",
+  "it": "Usa il cloud privato di Apple",
+  "ja": "Appleのプライベートクラウドを使う",
+  "pt": "Usar a nuvem privada da Apple",
+  "zh": "使用 Apple 私有云"
+ },
+ "Smarter answers; Apple keeps nothing": {
+  "de": "Klügere Antworten; Apple speichert nichts",
+  "es": "Respuestas más listas; Apple no guarda nada",
+  "fr": "Des réponses plus fines ; Apple ne garde rien",
+  "hi": "बेहतर जवाब; Apple कुछ नहीं रखता",
+  "it": "Risposte più intelligenti; Apple non conserva nulla",
+  "ja": "より賢い答え。Appleは何も保存しません",
+  "pt": "Respostas mais inteligentes; a Apple não guarda nada",
+  "zh": "回答更聪明；Apple 不保留任何内容"
  }
 }
