@@ -107,82 +107,92 @@ final class CleanerMemoryTests: XCTestCase {
         XCTAssertLessThan(grew, 250 << 20, "the duplicate check grew the app by \(grew >> 20) MB over \(found.photos) photos — pictures are held until the whole library is read")
     }
 
-    /// Cleaner's "No people" check reads every screenshot at 512 px, four at a time. Over the same big photos it must
-    /// stay small too (a big picture decoded at full size, four at once, is ~200 MB), and it must finish.
+    /// Written straight to stderr (unbuffered), so a line survives even if the test is killed at its time limit.
+    static func diag(_ line: String) {
+        FileHandle.standardError.write(Data(("DIAG| CLEANERMEM " + line + "\n").utf8))
+    }
+
+    /// Runs `work` on a plain thread and waits at most `seconds`. Returns false if it was still running (it is left
+    /// behind, stuck, so the rest of the test can still report).
+    static func timed(_ seconds: Double, _ work: @escaping @Sendable () -> Void) -> Bool {
+        let done = DispatchSemaphore(value: 0)
+        Thread { work(); done.signal() }.start()
+        return done.wait(timeout: .now() + seconds) == .success
+    }
+
+    /// Cleaner's "No people" check reads every screenshot at 512 px, four at a time, and looks for a face in each. It must
+    /// finish, and stay small.
     ///
-    /// Run 49319481299: this test never finished (10-minute time-out, main thread idle, memory falling). The check then
-    /// used synchronous Photos requests, four at once on Swift's shared worker threads. PeopleScan now asks without
-    /// blocking and gives up on one picture after 15 s. After the scan, `probeOldWay` runs the old synchronous request
-    /// alone and four at once on plain threads, with time limits, and prints what happened: that is the mechanism check.
+    /// Runs 49319481299 and 49331867519: this test hit its 10-minute limit both times, the second time AFTER PeopleScan
+    /// stopped blocking on Photos (async request, 15 s give-up) and with a 4-minute watchdog that never printed. So the
+    /// first theory (a synchronous Photos request) was wrong or incomplete. Same failure twice: no more code changes until
+    /// these steps say where it stops. Each runs on a plain thread with its own limit and prints as it goes:
+    ///   1. the new async 512 px request for one photo, 2. face detection (Vision) on that picture,
+    ///   3. the old synchronous request, 4. the whole scan, raced against 4 minutes without waiting for it to end.
     func testPeopleCheckOverBigPhotosStaysSmall() async throws {
         executionTimeAllowance = 600
         let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         XCTAssertEqual(status, .authorized, "grant photo access first: xcrun simctl privacy <sim> grant photos com.tenzy.toolkit")
         guard status == .authorized else { return }
+        Self.diag("people: start")
         try await seed()
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: Self.seededIDs(), options: nil)
         var list: [PHAsset] = []; assets.enumerateObjects { a, _, _ in list.append(a) }
+        Self.diag("people: \(list.count) photos fetched")
         XCTAssertGreaterThanOrEqual(list.count, Self.count)
+        guard let first = list.first else { return }
 
+        // 1. The new request (async, gives up after 15 s).
+        final class Pic: @unchecked Sendable { var cg: CGImage? }
+        let pic = Pic()
+        let t0 = Date()
+        pic.cg = await PeopleScan.smallPicture(first, timeout: 15)
+        Self.diag("step1 async request: picture=\(pic.cg != nil) \(Int(Date().timeIntervalSince(t0) * 1000))ms")
+
+        // 2. Face detection on that picture (Vision), with a 30 s limit.
+        if let cg = pic.cg {
+            let t1 = Date()
+            let ok = Self.timed(30) { let f = PeopleScan.faces(in: cg); Self.diag("step2 vision returned faces=\(f)") }
+            Self.diag("step2 vision: \(ok ? "finished" : "STUCK over 30 s") \(Int(Date().timeIntervalSince(t1) * 1000))ms")
+            XCTAssertTrue(ok, "face detection never returned on this simulator")
+        }
+
+        // 3. The old synchronous request, alone, with a 30 s limit.
+        let t2 = Date()
+        let okSync = Self.timed(30) {
+            let o = PHImageRequestOptions()
+            o.isSynchronous = true; o.deliveryMode = .highQualityFormat; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
+            var got = false
+            PHImageManager.default().requestImage(for: list[1 % list.count], targetSize: CGSize(width: 512, height: 512), contentMode: .aspectFit, options: o) { img, _ in got = img != nil }
+            Self.diag("step3 sync request returned picture=\(got)")
+        }
+        Self.diag("step3 sync request: \(okSync ? "finished" : "STUCK over 30 s") \(Int(Date().timeIntervalSince(t2) * 1000))ms")
+
+        // 4. The whole scan, raced against 4 minutes; a stuck scan is left behind rather than waited for.
         let before = Self.footprint()
         let watch = PeakWatch(); watch.start()
-        let scanner = PeopleScan()
-        final class Count: @unchecked Sendable { var n = 0 }
+        final class Count: @unchecked Sendable { let lock = NSLock(); var n = 0; var done = false }
         let answers = Count()
         let began = Date()
-        // Never hang the run: if the scan hasn't finished in 4 minutes, say how far it got and fail.
-        let finished = await withTaskGroup(of: Bool.self) { group -> Bool in
-            group.addTask { await scanner.scan(list) { _, _ in answers.n += 1 }; return true }
-            group.addTask { try? await Task.sleep(for: .seconds(240)); return false }
-            let first = await group.next() ?? false
-            group.cancelAll()
-            return first
+        let scanner = PeopleScan()
+        Task.detached {
+            await scanner.scan(list) { _, _ in answers.lock.lock(); answers.n += 1; answers.lock.unlock() }
+            answers.lock.lock(); answers.done = true; answers.lock.unlock()
+        }
+        var finished = false
+        var lastSaid = -1
+        while Date().timeIntervalSince(began) < 240 {
+            try? await Task.sleep(for: .seconds(1))
+            answers.lock.lock(); let n = answers.n; finished = answers.done; answers.lock.unlock()
+            if n / 4 != lastSaid { lastSaid = n / 4; Self.diag("step4 scan: \(n)/\(list.count) answered at \(Int(Date().timeIntervalSince(began)))s") }
+            if finished { break }
         }
         let peak = watch.stop()
         let grew = Int64(peak) - Int64(before)
-        print("DIAG| CLEANERMEM people: finished=\(finished) before=\(before >> 20)MB peak=\(peak >> 20)MB grew=\(grew >> 20)MB answers=\(answers.n)/\(list.count) \(Int(Date().timeIntervalSince(began)))s")
-        XCTAssertTrue(finished, "the people check didn't finish in 4 minutes (\(answers.n) of \(list.count) answered)")
-        XCTAssertEqual(answers.n, list.count)
+        answers.lock.lock(); let n = answers.n; answers.lock.unlock()
+        Self.diag("people: finished=\(finished) before=\(before >> 20)MB peak=\(peak >> 20)MB grew=\(grew >> 20)MB answers=\(n)/\(list.count) \(Int(Date().timeIntervalSince(began)))s")
+        XCTAssertTrue(finished, "the people check didn't finish in 4 minutes (\(n) of \(list.count) answered)")
+        XCTAssertEqual(n, list.count)
         XCTAssertLessThan(grew, 250 << 20, "the people check grew the app by \(grew >> 20) MB")
-        Self.probeOldWay(Array(list.prefix(8)))
-    }
-
-    /// The old way (synchronous Photos request at 512 px, then face detection), timed: one picture at a time, then four
-    /// at once, each on a plain thread with a time limit so a stuck request can't stop the run. Prints only.
-    static func probeOldWay(_ list: [PHAsset]) {
-        func request(_ a: PHAsset) -> CGImage? {
-            let o = PHImageRequestOptions()
-            o.isSynchronous = true; o.deliveryMode = .highQualityFormat; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
-            var cg: CGImage?
-            PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: 512, height: 512), contentMode: .aspectFit, options: o) { img, _ in cg = img?.cgImage }
-            return cg
-        }
-        final class Log: @unchecked Sendable { let lock = NSLock(); var lines: [String] = []; func add(_ s: String) { lock.lock(); lines.append(s); lock.unlock() } }
-        let log = Log()
-        // One at a time.
-        for (i, a) in list.prefix(4).enumerated() {
-            let done = DispatchSemaphore(value: 0)
-            Thread {
-                let t0 = Date(); let cg = request(a); let t1 = Date()
-                let faces = cg.map { PeopleScan.faces(in: $0) } ?? false
-                log.add("one \(i): picture=\(cg != nil) request=\(Int(t1.timeIntervalSince(t0) * 1000))ms vision=\(Int(Date().timeIntervalSince(t1) * 1000))ms faces=\(faces)")
-                done.signal()
-            }.start()
-            if done.wait(timeout: .now() + 30) == .timedOut { log.add("one \(i): STUCK over 30 s") }
-        }
-        // Four at once, like the old scan.
-        let group = DispatchGroup()
-        for (i, a) in list.suffix(4).enumerated() {
-            group.enter()
-            Thread {
-                let t0 = Date(); let cg = request(a); let t1 = Date()
-                let faces = cg.map { PeopleScan.faces(in: $0) } ?? false
-                log.add("four \(i): picture=\(cg != nil) request=\(Int(t1.timeIntervalSince(t0) * 1000))ms vision=\(Int(Date().timeIntervalSince(t1) * 1000))ms faces=\(faces)")
-                group.leave()
-            }.start()
-        }
-        if group.wait(timeout: .now() + 60) == .timedOut { log.add("four at once: STUCK over 60 s") }
-        log.lock.lock(); let lines = log.lines; log.lock.unlock()
-        for l in lines { print("DIAG| CLEANERMEM oldway \(l)") }
     }
 }
