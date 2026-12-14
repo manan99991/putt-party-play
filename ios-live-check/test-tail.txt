@@ -1,40 +1,40 @@
-    t =    10.76s     Requesting snapshot of accessibility hierarchy for app with pid 19532
-    t =    12.13s     Requesting snapshot of accessibility hierarchy for app with pid 19532
-    t =    12.25s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    12.25s         Wait for com.tenzy.toolkit to idle
-    t =    12.26s         Find the Target Application 'com.tenzy.toolkit'
-    t =    12.29s         Check for interrupting elements affecting "Tenzy" Application
-    t =    12.36s         Synthesize event
-    t =    12.79s         Wait for com.tenzy.toolkit to idle
-    t =    12.95s     Requesting snapshot of accessibility hierarchy for app with pid 19532
-    t =    13.13s     Requesting snapshot of accessibility hierarchy for app with pid 19532
-    t =    13.18s     Terminate com.tenzy.toolkit:19532
-    t =    14.19s SMOKE pricewatch
-SMOKE| pricewatch opening at 2026-12-14 19:22:15 +0000
-    t =    14.19s     Open com.tenzy.toolkit
-    t =    14.19s         Launch com.tenzy.toolkit
-2026-12-14 19:22:15.364 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 19:22:15.365 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    14.93s             Setting up automation session
-    t =    20.82s             Wait for com.tenzy.toolkit to idle
-    t =    24.09s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    25.09s     Requesting snapshot of accessibility hierarchy for app with pid 19868
-    t =    25.96s     Requesting snapshot of accessibility hierarchy for app with pid 19868
-    t =    26.03s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    26.03s         Wait for com.tenzy.toolkit to idle
-    t =    26.03s         Find the Target Application 'com.tenzy.toolkit'
-    t =    26.06s         Check for interrupting elements affecting "Tenzy" Application
-    t =    26.10s         Synthesize event
-    t =    26.53s         Wait for com.tenzy.toolkit to idle
-    t =    27.15s     Requesting snapshot of accessibility hierarchy for app with pid 19868
-    t =    27.35s     Requesting snapshot of accessibility hierarchy for app with pid 19868
-    t =    27.39s     Terminate com.tenzy.toolkit:19868
-    t =    28.46s SMOKE planner
-SMOKE| planner opening at 2026-12-14 19:22:29 +0000
-    t =    28.46s     Open com.tenzy.toolkit
-    t =    28.46s         Launch com.tenzy.toolkit
-2026-12-14 19:22:29.612 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 19:22:29.612 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    29.09s             Setting up automation session
-    t =    35.40s             Wait for com.tenzy.toolkit to idle
-    t =    38.29s     Wait for com.tenzy.toolkit to become Running Foreground
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:148:49: warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+146 |             guard self.done != nil else { return }
+147 |             // The address is a nicety; with no connection the map link alone is still enough.
+148 |             let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
+    |                                                 `- warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+149 |             let p = marks?.first
+150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:177:66: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+171 |         interrupted = false
+172 |         if let p = MicCheck.blocked() { failed(p); return }
+173 |         Permission.microphone { ok in
+    |                               |- note: 'self' implicitly strongly captured here
+    |                               `- note: add 'self' as a capture list item to silence
+174 |             Task { @MainActor in
+175 |                 guard ok else { failed(.denied); return }
+176 |                 guard self.begin() else { failed(MicCheck.diagnose()); return }
+177 |                 self.watch = MicCheck.watchInterruptions { [weak self] in
+    |                                                                  |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                  `- note: explicitly assign the capture list item to silence
+178 |                     guard let self, self.running else { return }
+179 |                     self.recorder?.stop(); self.running = false; self.interrupted = true
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderIntents.swift:92:6: warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 90 | 
+ 91 |     @Parameter(title: "Tool") var tool: ToolEntity
+ 92 |     @Parameter(title: "Photo", supportedTypeIdentifiers: ["public.image"]) var photo: IntentFile
+    |      `- warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 93 | 
+ 94 |     static var parameterSummary: some ParameterSummary { Summary("Run \(\.$tool) on \(\.$photo)") }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift:531:46: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 529 |     /// A short screen (an iPhone SE, a folded phone: under 760 points tall) gets the compact Home so a full tab of
+ 530 |     /// tools still fits without scrolling (23 Nov: on a 678-point screen the third row sat under the tab bar).
+ 531 |     private var shortScreen: Bool { UIScreen.main.bounds.height < 760 }
+     |                                              `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 532 |     /// A Business job: its ready-made chain runs straight away (the same runner as My tools), or its tool opens.
+ 533 |     private func openBusinessJob(_ j: HomeShelves.BusinessJob) {
+
