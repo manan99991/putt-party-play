@@ -78688,5 +78688,25 @@
   "ja": "記録した日数",
   "pt": "dias registados",
   "zh": "记录天数"
+ },
+ "Notifications are off for Tenzy, so the monthly review can't arrive.": {
+  "de": "Benachrichtigungen sind für Tenzy aus, daher kann der Monatsrückblick nicht ankommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas, así que el resumen mensual no puede llegar.",
+  "fr": "Les notifications de Tenzy sont désactivées, le bilan mensuel ne peut donc pas arriver.",
+  "hi": "Tenzy के लिए सूचनाएँ बंद हैं, इसलिए मासिक समीक्षा नहीं पहुँच सकती।",
+  "it": "Le notifiche di Tenzy sono disattivate, quindi il riepilogo mensile non può arrivare.",
+  "ja": "Tenzyの通知がオフなので、月のふり返りが届きません。",
+  "pt": "As notificações do Tenzy estão desativadas, por isso a retrospetiva mensal não pode chegar.",
+  "zh": "Tenzy 的通知已关闭，所以每月回顾无法送达。"
+ },
+ "Test sent — check your notifications. That's what the 1st looks like.": {
+  "de": "Test gesendet – sieh in deinen Benachrichtigungen nach. So sieht der 1. aus.",
+  "es": "Prueba enviada: revisa tus notificaciones. Así se ve el día 1.",
+  "fr": "Test envoyé — regarde tes notifications. Voilà à quoi ressemble le 1er.",
+  "hi": "परीक्षण भेजा गया — अपनी सूचनाएँ देखें। पहली तारीख़ ऐसी दिखती है।",
+  "it": "Prova inviata: controlla le notifiche. Ecco com'è il giorno 1.",
+  "ja": "テストを送信しました。通知を確認してください。1日はこう届きます。",
+  "pt": "Teste enviado — vê as tuas notificações. É assim que fica o dia 1.",
+  "zh": "测试已发送——查看你的通知。每月1日就是这个样子。"
  }
 }

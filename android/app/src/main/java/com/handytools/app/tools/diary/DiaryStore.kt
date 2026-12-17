@@ -156,6 +156,43 @@ object DiaryStore {
         if (remindOn(ctx)) am.setWindow(AlarmManager.RTC_WAKEUP, DayDiary.nextAt(System.currentTimeMillis(), hour(ctx), minute(ctx)), 10 * 60_000L, alarmPi(ctx))
     }
 
+    // ---- Monthly review reminder (on the 1st of each month)
+
+    fun monthRemindOn(ctx: Context) = prefs(ctx).getBoolean("month.remind", false)
+    fun monthHour(ctx: Context) = prefs(ctx).getInt("month.hour", 10)
+    fun monthMinute(ctx: Context) = prefs(ctx).getInt("month.minute", 0)
+    fun setMonthReminder(ctx: Context, on: Boolean, hour: Int, minute: Int) {
+        prefs(ctx).edit().putBoolean("month.remind", on).putInt("month.hour", hour).putInt("month.minute", minute).apply(); armMonth(ctx)
+    }
+
+    private fun monthAlarmPi(ctx: Context) = PendingIntent.getBroadcast(ctx, 7770, Intent(ctx, DiaryReceiver::class.java).setAction(DiaryReceiver.MONTH),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    /** An ordinary inexact alarm on the 1st of each month (no exact-alarm permission); re-armed after each and after a restart. */
+    fun armMonth(ctx: Context) {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        am.cancel(monthAlarmPi(ctx))
+        if (monthRemindOn(ctx)) am.setWindow(AlarmManager.RTC_WAKEUP,
+            MonthReview.nextFirstOfMonth(System.currentTimeMillis(), monthHour(ctx), monthMinute(ctx)), 30 * 60_000L, monthAlarmPi(ctx))
+    }
+
+    const val MONTH_NOTE_ID = 7771
+
+    private fun openMonth(ctx: Context) = PendingIntent.getActivity(ctx, 7772,
+        Intent(ctx, MainActivity::class.java).putExtra("route", "daydiary-month")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    /** "Your month, looked back on" — tapping opens the review page (never Home). */
+    fun askMonthReview(ctx: Context, test: Boolean = false) {
+        if (!Permissions.canPostNotifications(ctx)) return
+        val nm = channel(ctx) ?: return
+        runCatching { nm.notify(MONTH_NOTE_ID, NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle((if (test) I18n.t("Test") + " · " else "") + I18n.t("Your month, looked back on"))
+            .setContentText(I18n.t("A gentle look back at the month just gone — the few things that mattered, and how it felt. Only you can read it."))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(I18n.t("A gentle look back at the month just gone — the few things that mattered, and how it felt. Only you can read it.")))
+            .setContentIntent(openMonth(ctx)).setAutoCancel(true).build()) }
+    }
+
     const val CHANNEL = "daydiary"
     const val NOTE_ID = 7761
 
@@ -196,16 +233,17 @@ object DiaryStore {
 
 /** The evening question, the Good / Bad buttons on it, and re-arming after a restart. */
 class DiaryReceiver : BroadcastReceiver() {
-    companion object { const val ASK = "com.tenzy.diary.ASK"; const val GOOD = "com.tenzy.diary.GOOD"; const val BAD = "com.tenzy.diary.BAD" }
+    companion object { const val ASK = "com.tenzy.diary.ASK"; const val GOOD = "com.tenzy.diary.GOOD"; const val BAD = "com.tenzy.diary.BAD"; const val MONTH = "com.tenzy.diary.MONTH" }
     override fun onReceive(ctx: Context, intent: Intent) {
         runCatching {
             when (intent.action) {
                 ASK -> { if (DiaryStore.remindOn(ctx)) DiaryStore.ask(ctx); DiaryStore.arm(ctx) }
+                MONTH -> { if (DiaryStore.monthRemindOn(ctx)) DiaryStore.askMonthReview(ctx); DiaryStore.armMonth(ctx) }
                 GOOD, BAD -> {
                     val mood = if (intent.action == GOOD) DayDiary.Mood.GOOD else DayDiary.Mood.BAD
                     if (DiaryStore.log(ctx, mood) != null) DiaryStore.confirm(ctx, mood)
                 }
-                Intent.ACTION_BOOT_COMPLETED -> DiaryStore.arm(ctx)
+                Intent.ACTION_BOOT_COMPLETED -> { DiaryStore.arm(ctx); DiaryStore.armMonth(ctx) }
             }
         }
     }

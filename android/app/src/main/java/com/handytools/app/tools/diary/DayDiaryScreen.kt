@@ -117,6 +117,7 @@ fun DayDiaryScreen() {
     var thanks by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var review by remember { mutableStateOf(false) }
+    var monthReview by remember { mutableStateOf(false) }
     var remind by remember { mutableStateOf(DiaryStore.remindOn(ctx)) }
     var hour by remember { mutableIntStateOf(DiaryStore.hour(ctx)) }
     var minute by remember { mutableIntStateOf(DiaryStore.minute(ctx)) }
@@ -242,6 +243,8 @@ fun DayDiaryScreen() {
         error?.let { Text(I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
         HSecondaryButton("Review my days", Modifier.testTag("day-review")) { review = true }
+        Spacer(Modifier.height(10.dp))
+        HSecondaryButton("Look back on the month", Modifier.testTag("day-month-review")) { monthReview = true }
         Spacer(Modifier.height(12.dp))
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
@@ -274,7 +277,13 @@ fun DayDiaryScreen() {
     }
 
     if (review) Dialog(onDismissRequest = { review = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { ReviewGate { review = false } }
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { ReviewGate(onClose = { review = false }) { DiaryCalendar() } }
+    }
+    if (monthReview) Dialog(onDismissRequest = { monthReview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val ym = remember { monthToShow(ctx) }
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            ReviewGate(onClose = { monthReview = false }, title = "Your month") { MonthlyReviewContent(ym.first, ym.second) }
+        }
     }
 }
 
@@ -295,9 +304,12 @@ private fun MoodButton(onMood: (DayDiary.Mood) -> Unit) {
     }
 }
 
-/** Asks for the diary PIN, sets one up the first time, offers recovery, then shows the colour calendar. */
+/**
+ * Asks for the diary PIN, sets one up the first time, offers recovery, then shows [destination] (the colour
+ * calendar by default, or the monthly review). One lock/setup/recovery flow for every way of looking back.
+ */
 @Composable
-private fun ReviewGate(onClose: () -> Unit) {
+internal fun ReviewGate(onClose: () -> Unit, title: String = "My days", destination: @Composable () -> Unit) {
     val ctx = LocalContext.current
     var stage by remember { mutableStateOf(if (DiaryStore.hasPin(ctx)) "lock" else "setup") }
     var pin by remember { mutableStateOf("") }
@@ -309,9 +321,9 @@ private fun ReviewGate(onClose: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, I18n.t("Close")) }
-            Text(I18n.t(if (stage == "open") "My days" else "My Day is locked"), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(I18n.t(if (stage == "open") title else "My Day is locked"), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
         }
-        if (stage == "open") DiaryCalendar() else Column(Modifier.verticalScroll(rememberScrollState())) {
+        if (stage == "open") destination() else Column(Modifier.verticalScroll(rememberScrollState())) {
             when (stage) {
                 "lock" -> {
                     Text(I18n.t("Enter your diary PIN"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(vertical = 12.dp))
@@ -378,6 +390,7 @@ private fun DiaryCalendar() {
     var days by remember { mutableStateOf<Map<String, DiaryStore.Day>>(emptyMap()) }
     var picked by remember { mutableStateOf<DiaryStore.Day?>(null) }
     var streak by remember { mutableIntStateOf(0) }
+    var showMonth by remember { mutableStateOf(false) }
     val y = month.get(Calendar.YEAR); val m = month.get(Calendar.MONTH) + 1
     LaunchedEffect(y, m) { days = withContext(Dispatchers.IO) { DiaryStore.month(ctx, y, m) }; streak = withContext(Dispatchers.IO) { DayDiary.streak(DiaryStore.allKeys(ctx), System.currentTimeMillis()) } }
     val now = Calendar.getInstance()
@@ -409,7 +422,21 @@ private fun DiaryCalendar() {
             Text("● $g " + I18n.t("good"), color = GREEN, fontSize = 13.sp); Text("● $b " + I18n.t("hard"), color = RED, fontSize = 13.sp)
             Text("🔥 $streak " + I18n.t("days in a row"), color = Color(0xFFF59E0B), fontSize = 13.sp)
         }
+        Spacer(Modifier.height(10.dp))
+        // Already unlocked here, so the month's review opens straight away — no second PIN.
+        HSecondaryButton("This month's review", Modifier.testTag("month-open")) { showMonth = true }
         picked?.let { d -> DayCard(d) { picked = null } }
+    }
+    if (showMonth) Dialog(onDismissRequest = { showMonth = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { showMonth = false }) { Icon(Icons.Outlined.Close, I18n.t("Close")) }
+                    Text(I18n.t("Your month"), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                }
+                MonthlyReviewContent(y, m)
+            }
+        }
     }
 }
 
