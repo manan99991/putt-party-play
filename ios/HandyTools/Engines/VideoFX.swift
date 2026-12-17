@@ -43,10 +43,13 @@ enum VideoFX {
         var era: String?
         /// The person's words for the era: the title card, the WANTED name, the news ticker, the name on screen.
         var eraText: String?
+        /// A stage the whole finished frame is placed into (Manan: the clip "on a real billboard, like an advert in the
+        /// scene"): "billboard". Drawn on the phone (Engines/BillboardFX.swift), nothing downloaded.
+        var stage: String?
 
         var isPlain: Bool {
             look == "none" && light == "none" && motion == "none" && texture == "none" && sparkle == "none" && background == "none" && funny == "none" && music == "original"
-                && (era ?? "none") == "none"
+                && (era ?? "none") == "none" && (stage ?? "none") == "none"
         }
     }
 
@@ -61,6 +64,7 @@ enum VideoFX {
             return Applied(key: key, name: c.name, emoji: c.emoji)
         }
         var out: [Applied] = []
+        if r.stage == "billboard" { out.append(Applied(key: "stage", name: "On a billboard", emoji: "📺")) }
         if let e = TimeMachine.era(r.era) { out.append(Applied(key: "era", name: e.name, emoji: e.emoji)) }
         if let a = pick("funny", funnies, r.funny) { out.append(a) }
         if r.background == "photo" { out.append(Applied(key: "background", name: "Your photo behind", emoji: "🖼️")) }
@@ -82,6 +86,7 @@ enum VideoFX {
     static func removing(_ key: String, from r: Recipe) -> Recipe {
         var n = r
         switch key {
+        case "stage": n.stage = nil
         case "era": n.era = nil; n.eraText = nil
         case "funny": n.funny = "none"
         case "background": n.background = "none"; n.backdrop = nil
@@ -129,8 +134,15 @@ enum VideoFX {
         Choice(id: "none", name: "As filmed", emoji: "⚪️"), Choice(id: "blur", name: "Portrait blur", emoji: "🌫️"),
         Choice(id: "colorpop", name: "Colour pop", emoji: "🎨"), Choice(id: "studio", name: "Studio", emoji: "🤍"),
         Choice(id: "sunset", name: "Sunset", emoji: "🌇"), Choice(id: "night", name: "Night city", emoji: "🌃"),
+        // Put me in a scene (bundled, moving): the person is read off the clip, dropped into the scene and lit by it
+        // (a light-wrap over their outline) so they look immersed, not pasted. ai_tokyo / ai_beach are the named presets.
+        Choice(id: "ai_tokyo", name: "Tokyo nights", emoji: "🏙️"), Choice(id: "ai_beach", name: "Beach day", emoji: "🏖️"),
         Choice(id: "pastel", name: "Pastel", emoji: "🩵"), Choice(id: "photo", name: "Your photo", emoji: "🖼️"),
     ]
+    /// Painted, bundled scenes the person is composited into (so they get a light-wrap). Not blur/colour-pop/their own photo.
+    static func sceneBackground(_ id: String) -> Bool {
+        ["studio", "sunset", "night", "pastel", "ai_tokyo", "ai_beach"].contains(id)
+    }
     /// Every face and body effect (Engines/FaceFun.swift), with "Off" first.
     static let funnies: [Choice] = [Choice(id: "none", name: "Off", emoji: "⚪️")] + FaceFun.effects.map { Choice(id: $0.id, name: $0.name, emoji: $0.emoji) }
     static let wordStyles: [Choice] = [
@@ -152,6 +164,7 @@ enum VideoFX {
         Vibe(id: "noir", name: "Noir", emoji: "🖤", recipe: Recipe(look: "noir", light: "vignette", motion: "zoom", texture: "grain")),
         Vibe(id: "epic", name: "Epic", emoji: "⚡️", recipe: Recipe(look: "vivid", light: "flare", motion: "pulse", texture: "bars")),
         Vibe(id: "night", name: "Night sky", emoji: "🌙", recipe: Recipe(look: "moon", light: "glow", motion: "drift", sparkle: "stars")),
+        Vibe(id: "billboard", name: "On a billboard", emoji: "📺", recipe: Recipe(light: "glow", stage: "billboard")),
         Vibe(id: "original", name: "Original", emoji: "⚪️", recipe: Recipe()),
     ]
 
@@ -440,6 +453,40 @@ enum VideoFX {
                 if let g = gradient(CGPoint(x: x, y: y), short * 0.16, c, 0.55) { bg = screen(g.cropped(to: rect), over: bg) }
             }
             return bg
+        case "ai_tokyo":
+            // Neon Tokyo night: deep sky, a parallax skyline, and drifting neon signs out of focus behind the person.
+            var bg = linear((0.04, 0.03, 0.12), (0.30, 0.10, 0.36))
+            let dark = CIImage(color: CIColor(red: 0.02, green: 0.02, blue: 0.06))
+            let count = 9
+            for i in 0..<count {
+                let bw = W / CGFloat(count)
+                let bx = CGFloat(i) * bw + CGFloat(3 * sin(t * 0.2 + Double(i)))
+                let bh = H * (0.12 + 0.18 * CGFloat((i * 53) % 10) / 10)
+                bg = dark.cropped(to: CGRect(x: bx, y: 0, width: bw * 0.92, height: bh)).composited(over: bg)
+            }
+            let neon: [(Double, Double, Double)] = [(1, 0.2, 0.6), (0.3, 0.9, 1), (1, 0.85, 0.2), (0.7, 0.3, 1)]
+            for i in 0..<9 {
+                let drift = (Double(i) * 0.12 + 0.05 * sin(t * 0.5 + Double(i))).truncatingRemainder(dividingBy: 1)
+                let x = W * CGFloat(drift)
+                let y = H * (0.18 + 0.5 * CGFloat((i * 29) % 10) / 10)
+                if let g = gradient(CGPoint(x: x, y: y), short * 0.12, neon[i % neon.count], 0.7) { bg = screen(g.cropped(to: rect), over: bg) }
+            }
+            return bg.cropped(to: rect)
+        case "ai_beach":
+            // Warm shore: a bright sky, a rolling sea with a moving highlight, and a soft sun that drifts.
+            var bg = linear((0.55, 0.78, 0.98), (0.98, 0.90, 0.74))
+            let sea = CIImage(color: CIColor(red: 0.12, green: 0.42, blue: 0.62))
+            bg = sea.cropped(to: CGRect(x: 0, y: 0, width: W, height: H * 0.42)).composited(over: bg)
+            let wy = H * (0.30 + 0.05 * CGFloat(sin(t * 1.2)))
+            if let hl = gradient(CGPoint(x: W * 0.5, y: wy), short * 0.5, (0.8, 0.95, 1.0), 0.5) {
+                let streak = hl.transformed(by: CGAffineTransform(translationX: -W * 0.5, y: -wy)
+                    .concatenating(CGAffineTransform(scaleX: 1, y: 0.1))
+                    .concatenating(CGAffineTransform(translationX: W * 0.5, y: wy)))
+                bg = screen(streak.cropped(to: rect), over: bg)
+            }
+            let sx = W * (0.5 + 0.08 * CGFloat(sin(t * 0.3)))
+            if let sun = gradient(CGPoint(x: sx, y: H * 0.82), short * 0.4, (1.0, 0.95, 0.7), 0.95) { bg = screen(sun.cropped(to: rect), over: bg) }
+            return bg.cropped(to: rect)
         default: return src
         }
     }
@@ -534,6 +581,14 @@ enum VideoFX {
             }
             let soft = parts == nil ? mask.clampedToExtent().applyingGaussianBlur(sigma: 1.5).cropped(to: rect) : mask
             base = src.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: bg, kCIInputMaskImageKey: soft]).cropped(to: rect)
+            // Light-wrap: a thin band of the scene's own light bled over the person's outline, so they read as lit by the
+            // scene and immersed in it, not pasted on top. Painted, bundled scenes only (not portrait blur or their photo).
+            if sceneBackground(r.background) {
+                let edge = soft.applyingFilter("CIMorphologyGradient", parameters: [kCIInputRadiusKey: max(2.0, Double(short) * 0.01)])
+                    .clampedToExtent().applyingGaussianBlur(sigma: Double(short) * 0.006).cropped(to: rect)
+                let glow = bg.clampedToExtent().applyingGaussianBlur(sigma: Double(short) * 0.02).cropped(to: rect)
+                base = glow.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: base, kCIInputMaskImageKey: edge]).cropped(to: rect)
+            }
         }
         if r.funny != "none" {
             // 30 Nov, Manan's video: effects went on a big cartoon statue behind the child. Only faces on a real person
@@ -663,6 +718,9 @@ enum VideoFX {
             img = placed.composited(over: img)
         }
         if let e = kit.era { img = TimeMachine.top(img, t: t, duration: duration, size: size, kit: e) }
+        // On a billboard: the whole finished clip is placed onto a real-world billboard in a street scene, so it reads as
+        // an advert playing on the panel. Drawn on the phone; keeps the output's own size.
+        if r.stage == "billboard" { img = BillboardFX.wrap(img, t: t, size: size).cropped(to: rect) }
         return img.cropped(to: rect)
     }
 

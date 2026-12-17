@@ -40228,5 +40228,35 @@
   "ja": "ラジオ",
   "pt": "Rádio",
   "zh": "收音机"
+ },
+ "Tokyo nights": {
+  "de": "Tokio bei Nacht",
+  "es": "Noches de Tokio",
+  "fr": "Tokyo la nuit",
+  "hi": "टोक्यो की रातें",
+  "it": "Notti di Tokyo",
+  "ja": "東京の夜",
+  "pt": "Noites de Tóquio",
+  "zh": "东京夜景"
+ },
+ "Beach day": {
+  "de": "Strandtag",
+  "es": "Día de playa",
+  "fr": "Journée plage",
+  "hi": "समुद्र तट का दिन",
+  "it": "Giorno in spiaggia",
+  "ja": "ビーチの一日",
+  "pt": "Dia de praia",
+  "zh": "海滩日"
+ },
+ "On a billboard": {
+  "de": "Auf einer Werbetafel",
+  "es": "En una valla publicitaria",
+  "fr": "Sur un panneau",
+  "hi": "बिलबोर्ड पर",
+  "it": "Su un cartellone",
+  "ja": "ビルボードに",
+  "pt": "Num outdoor",
+  "zh": "广告牌上"
  }
 }
