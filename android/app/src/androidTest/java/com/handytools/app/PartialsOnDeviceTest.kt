@@ -630,4 +630,32 @@ class PartialsOnDeviceTest {
         rule.onNodeWithTag("procam-shoot").assertExists()
         log("procam ok")
     }
+
+    // Think it through: a decision is answered with weighable options and a bottom line, not chopped into a list.
+    @Test fun thinkItThroughAnswersADecision() {
+        com.handytools.app.tools.untangle.ThinkSeed.text = null
+        rule.setContent { HandyTheme { com.handytools.app.tools.thinking.ThinkingScreen() } }
+        rule.onNodeWithTag("think-input").performTextInput("should I take the new job or stay at my current one")
+        rule.onNodeWithTag("think-go").performScrollTo().performClick()
+        rule.waitForIdle()
+        // The real output: the question is understood as a decision, with both choices on a weighable board.
+        rule.onNodeWithText("Questions that settle it").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Take the new job").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Stay at my current one").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Even so far — tap a reason to make it matter more, or add your own").performScrollTo().assertIsDisplayed()
+        log("think decision ok")
+    }
+
+    // Think it through: a brain-dump of worries is answered kindly with real next steps, never a bare timetable.
+    @Test fun thinkItThroughAnswersAWorry() {
+        com.handytools.app.tools.untangle.ThinkSeed.text = null
+        rule.setContent { HandyTheme { com.handytools.app.tools.thinking.ThinkingScreen() } }
+        rule.onNodeWithTag("think-input").performTextInput("overwhelmed, money, credit card debt, work deadline Friday, can't sleep")
+        rule.onNodeWithTag("think-go").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Make it smaller, one piece at a time").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Money — what you can do").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("General guidance, not financial advice.").performScrollTo().assertIsDisplayed()
+        log("think worry ok")
+    }
 }

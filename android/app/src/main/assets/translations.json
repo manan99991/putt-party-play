@@ -53138,5 +53138,385 @@
   "ja": "Tenzyが閉じていても自動で保存するには、位置情報を「常に許可」にしてください。それまでは、Tenzyを開いたときと下のボタンで場所を保存します。",
   "pt": "Para guardar sem mãos mesmo com o Tenzy fechado, permita a localização com «Permitir sempre». Até lá, o seu lugar é guardado ao abrir o Tenzy, além do botão abaixo.",
   "zh": "若要在 Tenzy 关闭时也能自动保存，请将定位设为“始终允许”。在此之前，打开 Tenzy 时会保存车位，也可用下方按钮。"
+ },
+ "Something weighing on you": {
+  "de": "Etwas, das dich belastet",
+  "es": "Algo que te preocupa",
+  "fr": "Quelque chose qui vous pèse",
+  "hi": "कुछ जो आपको परेशान कर रहा है",
+  "it": "Qualcosa che ti pesa",
+  "ja": "気がかりなこと",
+  "pt": "Algo que te preocupa",
+  "zh": "让你烦心的事"
+ },
+ "A decision": {
+  "de": "Eine Entscheidung",
+  "es": "Una decisión",
+  "fr": "Une décision",
+  "hi": "एक निर्णय",
+  "it": "Una decisione",
+  "ja": "決断",
+  "pt": "Uma decisão",
+  "zh": "一个决定"
+ },
+ "Things to get done": {
+  "de": "Zu erledigende Dinge",
+  "es": "Cosas por hacer",
+  "fr": "Choses à faire",
+  "hi": "करने के काम",
+  "it": "Cose da fare",
+  "ja": "やるべきこと",
+  "pt": "Coisas a fazer",
+  "zh": "待办事项"
+ },
+ "A question": {
+  "de": "Eine Frage",
+  "es": "Una pregunta",
+  "fr": "Une question",
+  "hi": "एक सवाल",
+  "it": "Una domanda",
+  "ja": "質問",
+  "pt": "Uma pergunta",
+  "zh": "一个问题"
+ },
+ "A message to get right": {
+  "de": "Eine Nachricht, die sitzen soll",
+  "es": "Un mensaje para acertar",
+  "fr": "Un message à bien formuler",
+  "hi": "एक संदेश जिसे सही करना है",
+  "it": "Un messaggio da azzeccare",
+  "ja": "うまく伝えたいメッセージ",
+  "pt": "Uma mensagem para acertar",
+  "zh": "要斟酌的一条消息"
+ },
+ "Getting ready": {
+  "de": "Vorbereiten",
+  "es": "Prepararse",
+  "fr": "Se préparer",
+  "hi": "तैयारी करना",
+  "it": "Prepararsi",
+  "ja": "準備する",
+  "pt": "Preparar-se",
+  "zh": "做准备"
+ },
+ "An idea to shape": {
+  "de": "Eine Idee ausarbeiten",
+  "es": "Una idea por desarrollar",
+  "fr": "Une idée à façonner",
+  "hi": "एक विचार को आकार देना",
+  "it": "Un'idea da sviluppare",
+  "ja": "形にしたいアイデア",
+  "pt": "Uma ideia a desenvolver",
+  "zh": "待梳理的想法"
+ },
+ "A meal from what you have": {
+  "de": "Ein Gericht aus dem, was du hast",
+  "es": "Una comida con lo que tienes",
+  "fr": "Un repas avec ce que vous avez",
+  "hi": "जो है उससे एक भोजन",
+  "it": "Un pasto con ciò che hai",
+  "ja": "あるもので作る一品",
+  "pt": "Uma refeição com o que tens",
+  "zh": "用现有食材做一餐"
+ },
+ "How a message comes across": {
+  "de": "Wie eine Nachricht ankommt",
+  "es": "Cómo suena un mensaje",
+  "fr": "Comment un message est perçu",
+  "hi": "एक संदेश कैसा लगता है",
+  "it": "Come arriva un messaggio",
+  "ja": "メッセージの伝わり方",
+  "pt": "Como uma mensagem soa",
+  "zh": "一条消息给人的感觉"
+ },
+ "How long it will take": {
+  "de": "Wie lange es dauert",
+  "es": "Cuánto tardará",
+  "fr": "Combien de temps cela prendra",
+  "hi": "इसमें कितना समय लगेगा",
+  "it": "Quanto tempo ci vorrà",
+  "ja": "どれくらいかかるか",
+  "pt": "Quanto tempo vai levar",
+  "zh": "需要多长时间"
+ },
+ "Places near you": {
+  "de": "Orte in deiner Nähe",
+  "es": "Lugares cerca de ti",
+  "fr": "Lieux près de vous",
+  "hi": "आपके पास की जगहें",
+  "it": "Luoghi vicino a te",
+  "ja": "近くの場所",
+  "pt": "Lugares perto de ti",
+  "zh": "你附近的地点"
+ },
+ "Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands.": {
+  "de": "Eingebaute Antwort, auf deinem Telefon berechnet. Nichts hat dein Telefon verlassen. Eine ausführlichere, KI-geschriebene Antwort kommt auf Android, sobald ein Modell auf dem Gerät verfügbar ist.",
+  "es": "Respuesta integrada, calculada en tu teléfono. Nada salió de tu teléfono. Una respuesta más completa escrita por IA llegará a Android cuando haya un modelo en el dispositivo.",
+  "fr": "Réponse intégrée, calculée sur votre téléphone. Rien n'a quitté votre téléphone. Une réponse plus complète rédigée par l'IA arrivera sur Android dès qu'un modèle sur l'appareil sera disponible.",
+  "hi": "अंतर्निहित उत्तर, आपके फ़ोन पर ही तैयार किया गया। कुछ भी आपके फ़ोन से बाहर नहीं गया। डिवाइस पर मॉडल आने पर Android को एआई-लिखित अधिक विस्तृत उत्तर मिलेगा।",
+  "it": "Risposta integrata, elaborata sul tuo telefono. Niente ha lasciato il telefono. Una risposta più completa scritta dall'IA arriverà su Android quando sarà disponibile un modello sul dispositivo.",
+  "ja": "端末上で導き出した組み込みの回答です。情報は端末の外に出ていません。端末内モデルが使えるようになると、AIが書くより詳しい回答がAndroidにも届きます。",
+  "pt": "Resposta integrada, calculada no teu telemóvel. Nada saiu do teu telemóvel. Uma resposta mais completa escrita por IA chegará ao Android quando houver um modelo no dispositivo.",
+  "zh": "内置回答，在你的手机上生成。没有任何内容离开手机。待设备端模型上线后，Android 也将获得由 AI 撰写的更完整回答。"
+ },
+ "A few big steps": {
+  "de": "Ein paar große Schritte",
+  "es": "Unos pocos pasos grandes",
+  "fr": "Quelques grandes étapes",
+  "hi": "कुछ बड़े कदम",
+  "it": "Pochi grandi passi",
+  "ja": "大きなステップ少なめ",
+  "pt": "Alguns passos grandes",
+  "zh": "几个大步骤"
+ },
+ "Tiny steps": {
+  "de": "Winzige Schritte",
+  "es": "Pasos muy pequeños",
+  "fr": "Toutes petites étapes",
+  "hi": "बहुत छोटे कदम",
+  "it": "Piccolissimi passi",
+  "ja": "ごく小さなステップ",
+  "pt": "Passos minúsculos",
+  "zh": "微小步骤"
+ },
+ "What's on your mind?": {
+  "de": "Was beschäftigt dich?",
+  "es": "¿Qué tienes en mente?",
+  "fr": "Qu'avez-vous en tête ?",
+  "hi": "आपके मन में क्या है?",
+  "it": "Cosa hai in mente?",
+  "ja": "何を考えていますか？",
+  "pt": "O que tens em mente?",
+  "zh": "你在想什么？"
+ },
+ "\"money, debts, overwhelmed\", \"should I take the new job?\", \"call mum, pay rent, book dentist\"": {
+  "de": "„Geld, Schulden, überfordert“, „soll ich den neuen Job annehmen?“, „Mama anrufen, Miete zahlen, Zahnarzt buchen“",
+  "es": "«dinero, deudas, agobiado», «¿acepto el nuevo trabajo?», «llamar a mamá, pagar el alquiler, pedir cita al dentista»",
+  "fr": "« argent, dettes, débordé », « dois-je accepter le nouveau poste ? », « appeler maman, payer le loyer, prendre rendez-vous chez le dentiste »",
+  "hi": "\"पैसा, कर्ज़, घबराहट\", \"क्या मैं नई नौकरी लूँ?\", \"माँ को कॉल करें, किराया भरें, डेंटिस्ट बुक करें\"",
+  "it": "«soldi, debiti, sopraffatto», «accetto il nuovo lavoro?», «chiama mamma, paga l'affitto, prenota il dentista»",
+  "ja": "「お金、借金、いっぱいいっぱい」「新しい仕事を受けるべき？」「母に電話、家賃を払う、歯医者を予約」",
+  "pt": "«dinheiro, dívidas, sobrecarregado», «aceito o novo emprego?», «ligar à mãe, pagar a renda, marcar dentista»",
+  "zh": "“钱、债务、压力大”、“我该接受这份新工作吗？”、“给妈妈打电话、交房租、预约牙医”"
+ },
+ "How much detail in the steps": {
+  "de": "Wie ausführlich die Schritte",
+  "es": "Cuánto detalle en los pasos",
+  "fr": "Niveau de détail des étapes",
+  "hi": "कदमों में कितना विवरण",
+  "it": "Quanto dettaglio nei passi",
+  "ja": "ステップの細かさ",
+  "pt": "Quanto detalhe nos passos",
+  "zh": "步骤的详细程度"
+ },
+ "Ask a follow-up…": {
+  "de": "Eine Rückfrage stellen …",
+  "es": "Haz una pregunta de seguimiento…",
+  "fr": "Poser une question de suivi…",
+  "hi": "एक और सवाल पूछें…",
+  "it": "Fai una domanda di approfondimento…",
+  "ja": "追加で質問する…",
+  "pt": "Faz uma pergunta de seguimento…",
+  "zh": "追问一句…"
+ },
+ "Talk to someone now": {
+  "de": "Jetzt mit jemandem sprechen",
+  "es": "Habla con alguien ahora",
+  "fr": "Parler à quelqu'un maintenant",
+  "hi": "अभी किसी से बात करें",
+  "it": "Parla con qualcuno adesso",
+  "ja": "今すぐ誰かに相談",
+  "pt": "Fala com alguém agora",
+  "zh": "现在就找人聊聊"
+ },
+ "You sound": {
+  "de": "Du klingst",
+  "es": "Suenas",
+  "fr": "Vous semblez",
+  "hi": "आप लग रहे हैं",
+  "it": "Sembri",
+  "ja": "あなたは",
+  "pt": "Pareces",
+  "zh": "你听起来"
+ },
+ "kept this calm and short.": {
+  "de": "habe das ruhig und kurz gehalten.",
+  "es": "lo he mantenido tranquilo y breve.",
+  "fr": "j'ai gardé cela calme et bref.",
+  "hi": "इसे शांत और संक्षिप्त रखा।",
+  "it": "l'ho tenuto calmo e breve.",
+  "ja": "落ち着いて短くまとめました。",
+  "pt": "mantive isto calmo e breve.",
+  "zh": "我把回答写得平和简短。"
+ },
+ "straight to the point.": {
+  "de": "direkt auf den Punkt.",
+  "es": "directo al grano.",
+  "fr": "droit au but.",
+  "hi": "सीधे मुद्दे पर।",
+  "it": "dritto al punto.",
+  "ja": "要点だけに。",
+  "pt": "direto ao assunto.",
+  "zh": "直奔重点。"
+ },
+ "kept this steady and practical.": {
+  "de": "habe das sachlich und praktisch gehalten.",
+  "es": "lo he mantenido firme y práctico.",
+  "fr": "j'ai gardé cela posé et pratique.",
+  "hi": "इसे स्थिर और व्यावहारिक रखा।",
+  "it": "l'ho tenuto fermo e pratico.",
+  "ja": "落ち着いて実際的にまとめました。",
+  "pt": "mantive isto firme e prático.",
+  "zh": "我把回答写得沉稳务实。"
+ },
+ "let's make the most of it.": {
+  "de": "machen wir das Beste daraus.",
+  "es": "aprovechémoslo al máximo.",
+  "fr": "profitons-en au maximum.",
+  "hi": "चलिए इसका पूरा फायदा उठाएँ।",
+  "it": "sfruttiamolo al massimo.",
+  "ja": "存分に活かしましょう。",
+  "pt": "vamos aproveitar ao máximo.",
+  "zh": "让我们好好把握。"
+ },
+ "you're not alone.": {
+  "de": "du bist nicht allein.",
+  "es": "no estás solo.",
+  "fr": "vous n'êtes pas seul.",
+  "hi": "आप अकेले नहीं हैं।",
+  "it": "non sei solo.",
+  "ja": "あなたは一人ではありません。",
+  "pt": "não estás sozinho.",
+  "zh": "你并不孤单。"
+ },
+ "answered to match.": {
+  "de": "habe passend darauf geantwortet.",
+  "es": "he respondido en consecuencia.",
+  "fr": "j'ai répondu en conséquence.",
+  "hi": "उसी के अनुसार उत्तर दिया।",
+  "it": "ho risposto di conseguenza.",
+  "ja": "それに合わせて答えました。",
+  "pt": "respondi em conformidade.",
+  "zh": "据此作了回答。"
+ },
+ "If you want to reply": {
+  "de": "Falls du antworten möchtest",
+  "es": "Si quieres responder",
+  "fr": "Si vous voulez répondre",
+  "hi": "अगर आप जवाब देना चाहें",
+  "it": "Se vuoi rispondere",
+  "ja": "返信したいなら",
+  "pt": "Se quiseres responder",
+  "zh": "如果你想回复"
+ },
+ "Ready to send": {
+  "de": "Zum Senden bereit",
+  "es": "Listo para enviar",
+  "fr": "Prêt à envoyer",
+  "hi": "भेजने के लिए तैयार",
+  "it": "Pronto da inviare",
+  "ja": "送信できます",
+  "pt": "Pronto a enviar",
+  "zh": "可直接发送"
+ },
+ "Leaning": {
+  "de": "Tendenz",
+  "es": "Inclinación",
+  "fr": "Penche vers",
+  "hi": "झुकाव",
+  "it": "Propende per",
+  "ja": "傾き",
+  "pt": "Inclinação",
+  "zh": "倾向"
+ },
+ "Even so far — tap a reason to make it matter more, or add your own": {
+  "de": "Bisher ausgeglichen – tippe auf einen Grund, damit er mehr zählt, oder füge einen eigenen hinzu",
+  "es": "Empate por ahora: toca un motivo para que pese más o añade el tuyo",
+  "fr": "Égalité pour l'instant — touchez une raison pour qu'elle compte plus, ou ajoutez la vôtre",
+  "hi": "अभी बराबर — किसी कारण को ज़्यादा महत्व देने के लिए टैप करें, या अपना जोड़ें",
+  "it": "Per ora pari — tocca un motivo per dargli più peso, o aggiungi il tuo",
+  "ja": "今は互角 — 理由をタップして重みを変えるか、自分の理由を追加",
+  "pt": "Empatado até agora — toca num motivo para pesar mais, ou adiciona o teu",
+  "zh": "目前持平——点按某个理由以提高其权重，或添加你自己的"
+ },
+ "Add your own reason…": {
+  "de": "Eigenen Grund hinzufügen …",
+  "es": "Añade tu propio motivo…",
+  "fr": "Ajoutez votre propre raison…",
+  "hi": "अपना कारण जोड़ें…",
+  "it": "Aggiungi un tuo motivo…",
+  "ja": "自分の理由を追加…",
+  "pt": "Adiciona o teu motivo…",
+  "zh": "添加你自己的理由…"
+ },
+ "Con": {
+  "de": "Contra",
+  "es": "Contra",
+  "fr": "Contre",
+  "hi": "विपक्ष",
+  "it": "Contro",
+  "ja": "短所",
+  "pt": "Contra",
+  "zh": "缺点"
+ },
+ "Dots show how much each reason matters — tap to change it.": {
+  "de": "Punkte zeigen, wie viel jeder Grund zählt – tippe, um das zu ändern.",
+  "es": "Los puntos muestran cuánto importa cada motivo: toca para cambiarlo.",
+  "fr": "Les points indiquent l'importance de chaque raison — touchez pour la modifier.",
+  "hi": "बिंदु दिखाते हैं कि हर कारण कितना मायने रखता है — बदलने के लिए टैप करें।",
+  "it": "I pallini indicano quanto conta ogni motivo — tocca per cambiarlo.",
+  "ja": "ドットは各理由の重みを表します。タップで変更できます。",
+  "pt": "Os pontos mostram o peso de cada motivo — toca para alterar.",
+  "zh": "圆点表示每个理由的权重——点按即可更改。"
+ },
+ "Your list": {
+  "de": "Deine Liste",
+  "es": "Tu lista",
+  "fr": "Votre liste",
+  "hi": "आपकी सूची",
+  "it": "Il tuo elenco",
+  "ja": "あなたのリスト",
+  "pt": "A tua lista",
+  "zh": "你的清单"
+ },
+ "Small first steps": {
+  "de": "Kleine erste Schritte",
+  "es": "Primeros pasos pequeños",
+  "fr": "Petits premiers pas",
+  "hi": "छोटे पहले कदम",
+  "it": "Piccoli primi passi",
+  "ja": "小さな第一歩",
+  "pt": "Pequenos primeiros passos",
+  "zh": "小小的第一步"
+ },
+ "Too big? Break it down": {
+  "de": "Zu groß? Zerlege es",
+  "es": "¿Demasiado grande? Divídelo",
+  "fr": "Trop gros ? Décomposez-le",
+  "hi": "बहुत बड़ा? इसे बाँट लें",
+  "it": "Troppo grande? Scomponilo",
+  "ja": "大きすぎ？ 分解する",
+  "pt": "Demasiado grande? Divide-o",
+  "zh": "太大？拆解一下"
+ },
+ "What I'd do": {
+  "de": "Was ich tun würde",
+  "es": "Lo que yo haría",
+  "fr": "Ce que je ferais",
+  "hi": "मैं क्या करूँगा",
+  "it": "Cosa farei io",
+  "ja": "私ならこうする",
+  "pt": "O que eu faria",
+  "zh": "我会怎么做"
+ },
+ "Ask next": {
+  "de": "Als Nächstes fragen",
+  "es": "Pregunta a continuación",
+  "fr": "À demander ensuite",
+  "hi": "आगे पूछें",
+  "it": "Chiedi poi",
+  "ja": "次に聞く",
+  "pt": "Pergunta a seguir",
+  "zh": "接着问"
  }
 }
