@@ -31,9 +31,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
+        # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
+        # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
+        # GITHUB_ENV carries it to every later step — same Xcode, no root, works on GitHub's Macs and the Mac mini alike.
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
-          xcodebuild -version
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$DEV" xcodebuild -version
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
