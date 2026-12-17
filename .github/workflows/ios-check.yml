@@ -41,7 +41,10 @@ jobs:
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          # The self-hosted Mac mini's runner shell doesn't source the login profile, so brew isn't on PATH.
+          # Add both Homebrew prefixes (Apple Silicon /opt/homebrew, Intel /usr/local) and only install if missing.
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          { command -v xcodegen >/dev/null 2>&1 || brew install xcodegen; xcodegen generate; xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: Test (engine unit + every-tool UI smoke)
         # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
         # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs
