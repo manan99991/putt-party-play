@@ -40228,5 +40228,55 @@
   "ja": "ラジオ",
   "pt": "Rádio",
   "zh": "收音机"
+ },
+ "Do you like it?": {
+  "de": "Gefällt es dir?",
+  "es": "¿Te gusta?",
+  "fr": "Ça vous plaît ?",
+  "hi": "क्या यह पसंद आया?",
+  "it": "Ti piace?",
+  "ja": "気に入りましたか？",
+  "pt": "Gostou?",
+  "zh": "喜欢吗？"
+ },
+ "As shot": {
+  "de": "Original",
+  "es": "Original",
+  "fr": "Telle quelle",
+  "hi": "जैसी खींची",
+  "it": "Originale",
+  "ja": "撮影したまま",
+  "pt": "Original",
+  "zh": "原图"
+ },
+ "Saved": {
+  "de": "Gespeichert",
+  "es": "Guardadas",
+  "fr": "Enregistrées",
+  "hi": "सहेजे गए",
+  "it": "Salvate",
+  "ja": "保存済み",
+  "pt": "Salvas",
+  "zh": "已保存"
+ },
+ "Retake": {
+  "de": "Neu aufnehmen",
+  "es": "Repetir",
+  "fr": "Reprendre",
+  "hi": "फिर से लें",
+  "it": "Rifai",
+  "ja": "撮り直す",
+  "pt": "Tirar de novo",
+  "zh": "重拍"
+ },
+ "Pro is the brain's best version of your shot — brighter, cleaner and sharper. As shot is the untouched photo. Nothing saves until you tap Save.": {
+  "de": "„Pro“ ist die beste Version deiner Aufnahme – heller, sauberer und schärfer. „Original“ ist das unbearbeitete Foto. Es wird nichts gespeichert, bis du auf „Speichern“ tippst.",
+  "es": "«Pro» es la mejor versión de tu foto: más brillante, más limpia y más nítida. «Original» es la foto sin retocar. No se guarda nada hasta que tocas Guardar.",
+  "fr": "« Pro » est la meilleure version de votre photo : plus lumineuse, plus nette et plus propre. « Original » est la photo non retouchée. Rien n'est enregistré tant que vous n'appuyez pas sur Enregistrer.",
+  "hi": "“Pro” आपकी तस्वीर का सबसे बेहतर रूप है — ज़्यादा उजली, साफ़ और शार्प। “जैसी ली” बिना बदली तस्वीर है। जब तक आप सेव नहीं दबाते, कुछ भी सेव नहीं होता।",
+  "it": "«Pro» è la versione migliore del tuo scatto: più luminosa, più pulita e più nitida. «Originale» è la foto non ritoccata. Non viene salvato nulla finché non tocchi Salva.",
+  "ja": "「Pro」は、明るく、クリアで、くっきり仕上げた写真のベスト版です。「撮ったまま」は未加工の写真です。保存をタップするまで何も保存されません。",
+  "pt": "«Pro» é a melhor versão da tua foto: mais clara, mais limpa e mais nítida. «Original» é a foto sem retoques. Nada é guardado até tocares em Guardar.",
+  "zh": "“Pro”是这张照片的最佳版本——更亮、更干净、更清晰。“原图”是未处理的照片。点按“保存”前不会保存任何内容。"
  }
 }
