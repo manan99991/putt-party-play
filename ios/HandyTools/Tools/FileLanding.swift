@@ -144,7 +144,11 @@ enum FileLanding {
     @MainActor static func openedFromOutside(_ urls: [URL]) {
         guard !urls.isEmpty else { return }
         FileOpenInbox.shared.receive(urls)
-        NotificationCenter.default.post(name: .openTool, object: "fileviewer")
+        // The file is in the inbox now (receive is synchronous); the screen is told on the next tick. Posting on this
+        // same call let a File Opener that was already on screen take the file out mid-hand-off — so a shortcut or a
+        // second file dropped while File Opener was open could be swallowed before it landed. Deferring the nudge keeps
+        // the inbox the single source of truth: whoever reads it next (this post, or Home's onAppear) always finds the file.
+        DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: "fileviewer") }
     }
 
     /// Files the Share sheet left in the app group: opened now, on their page. Called whenever Tenzy comes to the front.

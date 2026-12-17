@@ -65,7 +65,7 @@ final class FileLandingTests: XCTestCase {
         OpenFileIntent.open([(data: Data("hello".utf8), name: "note.xyz")])
         let waiting = FileOpenInbox.shared.takeAll()
         XCTAssertEqual(waiting.map(\.lastPathComponent), ["note.xyz"], "the shortcut's file keeps its name and waits for File Opener")
-        XCTAssertEqual(try? String(contentsOf: waiting[0], encoding: .utf8), "hello")
+        XCTAssertEqual(waiting.first.flatMap { try? String(contentsOf: $0, encoding: .utf8) }, "hello")
     }
 
     func testTheShareSheetInboxHandsOverEveryFileOnce() {
