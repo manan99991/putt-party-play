@@ -33,39 +33,39 @@ Creating working copy of package ‘FFmpegBuild’
 
 Checking out 4.1.1 of package ‘FFmpegBuild’
 
-Creating working copy of package ‘ogg-swift’
+Creating working copy of package ‘BitByteData’
 
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
+Checking out 2.0.4 of package ‘BitByteData’
 
 Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
 
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
 Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
-Creating working copy of package ‘BitByteData’
+Creating working copy of package ‘swift-ogg’
 
-Checking out 2.0.4 of package ‘BitByteData’
+Checking out main (a00a22b) of package ‘swift-ogg’
 
 
 Resolved source packages:
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
 
-resolved source packages: YbridOgg, FFmpegBuild, BitByteData, SwiftOGG, YbridOpus, SWCompression, StbVorbis, Unrar, TFLite
+resolved source packages: YbridOpus, SwiftOGG, SWCompression, BitByteData, YbridOgg, Unrar, TFLite, StbVorbis, FFmpegBuild
 == build.log (errors)
 error: error: cannot execute tool 'metal' due to missing Metal Toolchain; use: xcodebuild -downloadComponent MetalToolchain
 ** TEST FAILED **
