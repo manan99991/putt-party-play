@@ -531,6 +531,7 @@ struct ToolDestination: View {
         case "medreminder": MedRemindersView()
         case "daydiary": DayDiaryView()
         case "daydiary-record": DayDiaryView(recordNow: true)
+        case "daydiary-month": MonthlyReviewView()   // the month's review, opened from its notification or the diary
         case "planner": PlannerView()
         case "brief": DailyBriefView()
         case "pricewatch": PriceWatchView()

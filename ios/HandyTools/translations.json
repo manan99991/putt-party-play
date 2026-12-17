@@ -78358,5 +78358,335 @@
   "ja": "メッセージをもう1つ追加",
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
+ },
+ "A bright start that got heavier.": {
+  "de": "Ein heller Start, der schwerer wurde.",
+  "es": "Un comienzo luminoso que se fue haciendo más pesado.",
+  "fr": "Un début lumineux qui s'est alourdi.",
+  "hi": "उज्ज्वल शुरुआत जो भारी होती गई।",
+  "it": "Un inizio luminoso che si è fatto più pesante.",
+  "ja": "明るく始まり、だんだん重くなった月。",
+  "pt": "Um começo luminoso que foi ficando mais pesado.",
+  "zh": "开头明亮，后来渐渐沉重。"
+ },
+ "A calm, even month.": {
+  "de": "Ein ruhiger, gleichmäßiger Monat.",
+  "es": "Un mes tranquilo y parejo.",
+  "fr": "Un mois calme et régulier.",
+  "hi": "एक शांत, समान महीना।",
+  "it": "Un mese calmo e regolare.",
+  "ja": "穏やかで落ち着いた月。",
+  "pt": "Um mês calmo e constante.",
+  "zh": "平静而均匀的一个月。"
+ },
+ "A couple of days logged this month — a start.": {
+  "de": "Ein paar Tage diesen Monat festgehalten – ein Anfang.",
+  "es": "Un par de días registrados este mes: un comienzo.",
+  "fr": "Quelques jours notés ce mois‑ci — un début.",
+  "hi": "इस महीने कुछ दिन दर्ज किए — एक शुरुआत।",
+  "it": "Un paio di giorni segnati questo mese: un inizio.",
+  "ja": "今月は数日を記録しました。よいスタートです。",
+  "pt": "Alguns dias registados este mês — um começo.",
+  "zh": "这个月记录了几天——一个开始。"
+ },
+ "A good month, mostly.": {
+  "de": "Ein überwiegend guter Monat.",
+  "es": "Un buen mes, en general.",
+  "fr": "Un bon mois, dans l'ensemble.",
+  "hi": "ज़्यादातर एक अच्छा महीना।",
+  "it": "Un mese per lo più buono.",
+  "ja": "おおむね良い月でした。",
+  "pt": "Um bom mês, na maior parte.",
+  "zh": "大体上是不错的一个月。"
+ },
+ "A heavy month — and you kept showing up.": {
+  "de": "Ein schwerer Monat – und du bist drangeblieben.",
+  "es": "Un mes difícil, y seguiste apareciendo.",
+  "fr": "Un mois lourd — et tu as tenu bon.",
+  "hi": "एक भारी महीना — और तुम डटे रहे।",
+  "it": "Un mese pesante, e hai continuato a esserci.",
+  "ja": "重い月でした。それでも向き合い続けましたね。",
+  "pt": "Um mês pesado — e continuaste a aparecer.",
+  "zh": "沉重的一个月——而你一直坚持着。"
+ },
+ "A quiet start on the diary.": {
+  "de": "Ein ruhiger Start im Tagebuch.",
+  "es": "Un comienzo tranquilo en el diario.",
+  "fr": "Un début tout en douceur dans le journal.",
+  "hi": "डायरी पर एक शांत शुरुआत।",
+  "it": "Un inizio tranquillo sul diario.",
+  "ja": "日記は静かな滑り出しです。",
+  "pt": "Um começo tranquilo no diário.",
+  "zh": "日记的一个安静开端。"
+ },
+ "A real mix of days.": {
+  "de": "Ein echtes Auf und Ab.",
+  "es": "Una verdadera mezcla de días.",
+  "fr": "Un vrai mélange de journées.",
+  "hi": "दिनों का असली मिश्रण।",
+  "it": "Un vero mix di giornate.",
+  "ja": "いろいろな日が入り混じった月。",
+  "pt": "Uma verdadeira mistura de dias.",
+  "zh": "好坏参半的日子。"
+ },
+ "A steady month, give or take.": {
+  "de": "Ein recht gleichmäßiger Monat.",
+  "es": "Un mes estable, más o menos.",
+  "fr": "Un mois plutôt régulier.",
+  "hi": "कमोबेश एक स्थिर महीना।",
+  "it": "Un mese tutto sommato stabile.",
+  "ja": "だいたい安定した月。",
+  "pt": "Um mês estável, mais ou menos.",
+  "zh": "大致平稳的一个月。"
+ },
+ "It started rough and lifted.": {
+  "de": "Es begann schwer und wurde leichter.",
+  "es": "Empezó duro y fue mejorando.",
+  "fr": "Un début difficile, puis ça s'est éclairci.",
+  "hi": "शुरुआत कठिन रही और फिर हल्की हो गई।",
+  "it": "È iniziato duro e poi si è alleggerito.",
+  "ja": "つらく始まり、後半で上向きました。",
+  "pt": "Começou difícil e foi melhorando.",
+  "zh": "开头艰难，后来好转。"
+ },
+ "Look back on the month": {
+  "de": "Auf den Monat zurückblicken",
+  "es": "Mira atrás en el mes",
+  "fr": "Revenir sur le mois",
+  "hi": "महीने पर नज़र डालें",
+  "it": "Guarda indietro al mese",
+  "ja": "今月をふり返る",
+  "pt": "Olhar para trás no mês",
+  "zh": "回顾这个月"
+ },
+ "My month": {
+  "de": "Mein Monat",
+  "es": "Mi mes",
+  "fr": "Mon mois",
+  "hi": "मेरा महीना",
+  "it": "Il mio mese",
+  "ja": "私の月",
+  "pt": "O meu mês",
+  "zh": "我的月份"
+ },
+ "Nothing logged this month yet": {
+  "de": "Diesen Monat noch nichts festgehalten",
+  "es": "Aún no hay nada registrado este mes",
+  "fr": "Rien de noté ce mois‑ci pour l'instant",
+  "hi": "इस महीने अभी कुछ दर्ज नहीं हुआ",
+  "it": "Ancora niente segnato questo mese",
+  "ja": "今月はまだ記録がありません",
+  "pt": "Ainda nada registado este mês",
+  "zh": "这个月还没有记录"
+ },
+ "On the 1st of each month, a gentle look back at the month just gone. Tap it and this page opens.": {
+  "de": "Am 1. jedes Monats ein sanfter Rückblick auf den vergangenen Monat. Tippe darauf, und diese Seite öffnet sich.",
+  "es": "El día 1 de cada mes, una mirada amable al mes que acaba de pasar. Tócalo y se abre esta página.",
+  "fr": "Le 1er de chaque mois, un retour tout en douceur sur le mois écoulé. Touche‑le et cette page s'ouvre.",
+  "hi": "हर महीने की पहली तारीख़ को बीते महीने पर एक कोमल नज़र। टैप करें और यह पेज खुल जाएगा।",
+  "it": "Il 1° di ogni mese, uno sguardo gentile al mese appena passato. Toccalo e si apre questa pagina.",
+  "ja": "毎月1日に、過ぎた月をそっとふり返ります。タップするとこのページが開きます。",
+  "pt": "No dia 1 de cada mês, um olhar carinhoso sobre o mês que passou. Toca e esta página abre.",
+  "zh": "每月1日，温柔回望刚过去的一个月。点一下就打开这个页面。"
+ },
+ "On the 1st, at": {
+  "de": "Am 1., um",
+  "es": "El día 1, a las",
+  "fr": "Le 1er, à",
+  "hi": "पहली तारीख़ को,",
+  "it": "Il 1°, alle",
+  "ja": "1日の",
+  "pt": "No dia 1, às",
+  "zh": "每月1日，于"
+ },
+ "One day logged this month — a start.": {
+  "de": "Ein Tag diesen Monat festgehalten – ein Anfang.",
+  "es": "Un día registrado este mes: un comienzo.",
+  "fr": "Un jour noté ce mois‑ci — un début.",
+  "hi": "इस महीने एक दिन दर्ज किया — एक शुरुआत।",
+  "it": "Un giorno segnato questo mese: un inizio.",
+  "ja": "今月は1日を記録しました。よいスタートです。",
+  "pt": "Um dia registado este mês — um começo.",
+  "zh": "这个月记录了一天——一个开始。"
+ },
+ "Only a few days logged this month — this will get richer the more you check in. Even a tap a day is enough.": {
+  "de": "Nur wenige Tage diesen Monat festgehalten – das wird reicher, je öfter du vorbeischaust. Schon ein Tipp pro Tag reicht.",
+  "es": "Solo unos pocos días registrados este mes: se enriquecerá cuanto más lo uses. Basta con un toque al día.",
+  "fr": "Seulement quelques jours notés ce mois‑ci — ce sera plus riche à mesure que tu reviens. Un appui par jour suffit.",
+  "hi": "इस महीने सिर्फ़ कुछ दिन दर्ज हुए — जितना ज़्यादा लिखोगे, यह उतना समृद्ध होगा। दिन में एक टैप भी काफ़ी है।",
+  "it": "Solo pochi giorni segnati questo mese: diventerà più ricco man mano che torni. Basta un tocco al giorno.",
+  "ja": "今月の記録はまだ数日だけ。続けるほど豊かになります。1日ひとタップでも十分です。",
+  "pt": "Apenas alguns dias registados este mês — ficará mais rico quanto mais usares. Basta um toque por dia.",
+  "zh": "这个月只记录了几天——用得越多内容越丰富。每天点一下就够了。"
+ },
+ "Polishing…": {
+  "de": "Wird verfeinert …",
+  "es": "Puliendo…",
+  "fr": "Peaufinage…",
+  "hi": "निखार रहे हैं…",
+  "it": "Rifinitura…",
+  "ja": "仕上げ中…",
+  "pt": "A aperfeiçoar…",
+  "zh": "润色中…"
+ },
+ "Send me the month's review": {
+  "de": "Schick mir den Monatsrückblick",
+  "es": "Envíame el resumen del mes",
+  "fr": "Envoie‑moi le bilan du mois",
+  "hi": "मुझे महीने की समीक्षा भेजें",
+  "it": "Inviami il riepilogo del mese",
+  "ja": "今月のふり返りを送ってね",
+  "pt": "Envia‑me a retrospetiva do mês",
+  "zh": "把本月回顾发给我"
+ },
+ "Sending a test…": {
+  "de": "Test wird gesendet …",
+  "es": "Enviando una prueba…",
+  "fr": "Envoi d'un test…",
+  "hi": "परीक्षण भेजा जा रहा है…",
+  "it": "Invio di una prova…",
+  "ja": "テストを送信中…",
+  "pt": "A enviar um teste…",
+  "zh": "正在发送测试…"
+ },
+ "Share this review": {
+  "de": "Diesen Rückblick teilen",
+  "es": "Compartir este resumen",
+  "fr": "Partager ce bilan",
+  "hi": "यह समीक्षा साझा करें",
+  "it": "Condividi questo riepilogo",
+  "ja": "このふり返りを共有",
+  "pt": "Partilhar esta retrospetiva",
+  "zh": "分享这份回顾"
+ },
+ "Share your month": {
+  "de": "Teile deinen Monat",
+  "es": "Comparte tu mes",
+  "fr": "Partage ton mois",
+  "hi": "अपना महीना साझा करें",
+  "it": "Condividi il tuo mese",
+  "ja": "あなたの月を共有",
+  "pt": "Partilha o teu mês",
+  "zh": "分享你的月份"
+ },
+ "Tap a day Good or Bad in the Mood Diary, and your month builds its own review here — the few things that mattered, and how it all felt.": {
+  "de": "Tippe im Stimmungstagebuch einen Tag als Gut oder Schlecht an, und dein Monat erstellt hier seinen eigenen Rückblick – die wenigen Dinge, die zählten, und wie es sich angefühlt hat.",
+  "es": "Marca un día como Bueno o Malo en el Diario de ánimo, y tu mes crea aquí su propio resumen: las pocas cosas que importaron y cómo se sintió todo.",
+  "fr": "Marque un jour Bien ou Mauvais dans le Journal d'humeur, et ton mois crée ici son propre bilan — les quelques choses qui ont compté, et le ressenti d'ensemble.",
+  "hi": "मूड डायरी में किसी दिन को अच्छा या बुरा टैप करें, और आपका महीना यहीं अपनी समीक्षा बना लेगा — वे कुछ बातें जो मायने रखीं, और सब कैसा महसूस हुआ।",
+  "it": "Segna un giorno come Bello o Brutto nel Diario dell'umore, e il tuo mese costruisce qui il suo riepilogo: le poche cose che hanno contato e come ci si è sentiti.",
+  "ja": "気分日記で1日を「良い」か「悪い」でタップすると、ここに今月のふり返りができます。大切だったいくつかのこと、そして全体の気分を。",
+  "pt": "Marca um dia como Bom ou Mau no Diário de humor, e o teu mês cria aqui a sua própria retrospetiva — as poucas coisas que importaram e como tudo se sentiu.",
+  "zh": "在心情日记里把某天标为好或坏，你的月份就会在这里生成自己的回顾——那些重要的小事，以及整体的感受。"
+ },
+ "The back half felt heavier than the start.": {
+  "de": "Die zweite Hälfte fühlte sich schwerer an als der Anfang.",
+  "es": "La segunda mitad se sintió más pesada que el inicio.",
+  "fr": "La seconde moitié a semblé plus lourde que le début.",
+  "hi": "उत्तरार्ध शुरुआत से भारी महसूस हुआ।",
+  "it": "La seconda metà è sembrata più pesante dell'inizio.",
+  "ja": "後半は序盤より重く感じられました。",
+  "pt": "A segunda metade pareceu mais pesada do que o início.",
+  "zh": "后半段比开头更沉重。"
+ },
+ "Things lifted as the month went on.": {
+  "de": "Im Lauf des Monats wurde es leichter.",
+  "es": "Las cosas mejoraron a medida que avanzó el mes.",
+  "fr": "Les choses se sont éclaircies au fil du mois.",
+  "hi": "महीना बीतने के साथ चीज़ें हल्की होती गईं।",
+  "it": "Le cose sono migliorate con l'avanzare del mese.",
+  "ja": "月が進むにつれて上向いていきました。",
+  "pt": "As coisas melhoraram à medida que o mês avançou.",
+  "zh": "随着月份推进，情况逐渐好转。"
+ },
+ "This is what you'll share": {
+  "de": "Das wirst du teilen",
+  "es": "Esto es lo que compartirás",
+  "fr": "Voici ce que tu vas partager",
+  "hi": "आप यही साझा करेंगे",
+  "it": "Ecco cosa condividerai",
+  "ja": "これが共有される内容です",
+  "pt": "Isto é o que vais partilhar",
+  "zh": "这就是你将分享的内容"
+ },
+ "This month's review": {
+  "de": "Rückblick auf diesen Monat",
+  "es": "El resumen de este mes",
+  "fr": "Le bilan de ce mois",
+  "hi": "इस महीने की समीक्षा",
+  "it": "Il riepilogo di questo mese",
+  "ja": "今月のふり返り",
+  "pt": "A retrospetiva deste mês",
+  "zh": "本月回顾"
+ },
+ "What stood out": {
+  "de": "Was herausstach",
+  "es": "Lo que destacó",
+  "fr": "Ce qui a marqué",
+  "hi": "जो खास रहा",
+  "it": "Cosa è spiccato",
+  "ja": "印象に残ったこと",
+  "pt": "O que se destacou",
+  "zh": "最突出的时刻"
+ },
+ "You checked in almost every day.": {
+  "de": "Du hast fast jeden Tag vorbeigeschaut.",
+  "es": "Hiciste tu registro casi todos los días.",
+  "fr": "Tu as fait ton point presque chaque jour.",
+  "hi": "आपने लगभग हर दिन चेक‑इन किया।",
+  "it": "Hai fatto il punto quasi ogni giorno.",
+  "ja": "ほぼ毎日チェックインしました。",
+  "pt": "Fizeste o teu registo quase todos os dias.",
+  "zh": "你几乎每天都记录了。"
+ },
+ "You checked in on about half the days.": {
+  "de": "Du hast an etwa der Hälfte der Tage vorbeigeschaut.",
+  "es": "Hiciste tu registro aproximadamente la mitad de los días.",
+  "fr": "Tu as fait ton point environ un jour sur deux.",
+  "hi": "आपने लगभग आधे दिनों में चेक‑इन किया।",
+  "it": "Hai fatto il punto in circa metà dei giorni.",
+  "ja": "およそ半分の日にチェックインしました。",
+  "pt": "Fizeste o teu registo em cerca de metade dos dias.",
+  "zh": "你大约有一半的日子做了记录。"
+ },
+ "Your month": {
+  "de": "Dein Monat",
+  "es": "Tu mes",
+  "fr": "Ton mois",
+  "hi": "आपका महीना",
+  "it": "Il tuo mese",
+  "ja": "あなたの月",
+  "pt": "O teu mês",
+  "zh": "你的月份"
+ },
+ "Your month, in a few words": {
+  "de": "Dein Monat, in wenigen Worten",
+  "es": "Tu mes, en pocas palabras",
+  "fr": "Ton mois, en quelques mots",
+  "hi": "आपका महीना, कुछ शब्दों में",
+  "it": "Il tuo mese, in poche parole",
+  "ja": "あなたの月を、ひとことで",
+  "pt": "O teu mês, em poucas palavras",
+  "zh": "用几句话说说你的月份"
+ },
+ "best run": {
+  "de": "beste Serie",
+  "es": "mejor racha",
+  "fr": "meilleure série",
+  "hi": "सर्वश्रेष्ठ दौर",
+  "it": "serie migliore",
+  "ja": "最長の連続",
+  "pt": "melhor sequência",
+  "zh": "最佳连续"
+ },
+ "days logged": {
+  "de": "Tage erfasst",
+  "es": "días registrados",
+  "fr": "jours notés",
+  "hi": "दर्ज दिन",
+  "it": "giorni segnati",
+  "ja": "記録した日数",
+  "pt": "dias registados",
+  "zh": "记录天数"
  }
 }
