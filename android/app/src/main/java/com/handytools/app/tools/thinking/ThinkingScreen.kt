@@ -61,6 +61,7 @@ import java.io.File
 private val GREEN = Color(0xFF2E9E5B)
 private val RED = Color(0xFFD1453B)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ThinkingScreen() {
     val ctx = LocalContext.current
