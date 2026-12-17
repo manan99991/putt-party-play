@@ -1,5 +1,5 @@
 == setup.log
-/Users/mananshah/actions-runner/_work/_temp/3713ea64-3de2-451a-9297-11ae4ae04e53.sh: line 2: brew: command not found
+/Users/mananshah/actions-runner/_work/_temp/f4a18d68-5436-408d-a384-5bc2ff2b2397.sh: line 5: brew: command not found
 == build.log (errors)
 == every failure ( passed)
 == tests (last 80; the final 'started' with no result is the one that hung)
