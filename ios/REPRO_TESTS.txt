@@ -1,1 +1,2 @@
-HandyToolsUITests/PromiseTests/testMyDaySavesFirstThenOffersAShortMessage
+HandyToolsUITests/VaultNoTimerTests/testVaultUnlockOpensInstantWithNoTimer
+HandyToolsUITests/VaultNoTimerTests/testInstantToolsShowNoClockOnOpen
