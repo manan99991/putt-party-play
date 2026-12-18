@@ -1,40 +1,40 @@
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:606:20: warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+604 |         export.outputFileType = .m4a
+605 |         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+606 |             export.exportAsynchronously { cont.resume() }
+    |                    `- warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+607 |         }
+608 |         return export.status == .completed ? out : url
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:148:49: warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
-146 |             guard self.done != nil else { return }
-147 |             // The address is a nicety; with no connection the map link alone is still enough.
-148 |             let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
-    |                                                 `- warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
-149 |             let p = marks?.first
-150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:608:23: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+606 |             export.exportAsynchronously { cont.resume() }
+607 |         }
+608 |         return export.status == .completed ? out : url
+    |                       `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+609 |     }
+610 | 
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:177:66: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
-171 |         interrupted = false
-172 |         if let p = MicCheck.blocked() { failed(p); return }
-173 |         Permission.microphone { ok in
-    |                               |- note: 'self' implicitly strongly captured here
-    |                               `- note: add 'self' as a capture list item to silence
-174 |             Task { @MainActor in
-175 |                 guard ok else { failed(.denied); return }
-176 |                 guard self.begin() else { failed(MicCheck.diagnose()); return }
-177 |                 self.watch = MicCheck.watchInterruptions { [weak self] in
-    |                                                                  |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
-    |                                                                  `- note: explicitly assign the capture list item to silence
-178 |                     guard let self, self.running else { return }
-179 |                     self.recorder?.stop(); self.running = false; self.interrupted = true
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:572:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 570 |         var value = input
+ 571 |         for step in chain.steps {
+ 572 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 573 |             case .success(let next): value = next
+ 574 |             case .failure(let f): return .failure(f)
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderIntents.swift:92:6: warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
- 90 | 
- 91 |     @Parameter(title: "Tool") var tool: ToolEntity
- 92 |     @Parameter(title: "Photo", supportedTypeIdentifiers: ["public.image"]) var photo: IntentFile
-    |      `- warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
- 93 | 
- 94 |     static var parameterSummary: some ParameterSummary { Summary("Run \(\.$tool) on \(\.$photo)") }
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:597:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 595 |             let isLast = i == chain.steps.count - 1
+ 596 |             if isLast { lastIn = value }
+ 597 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 598 |             case .success(let next): value = next; best = next
+ 599 |             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift:531:46: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
- 529 |     /// A short screen (an iPhone SE, a folded phone: under 760 points tall) gets the compact Home so a full tab of
- 530 |     /// tools still fits without scrolling (23 Nov: on a 678-point screen the third row sat under the tab bar).
- 531 |     private var shortScreen: Bool { UIScreen.main.bounds.height < 760 }
-     |                                              `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
- 532 |     /// A Business job: its ready-made chain runs straight away (the same runner as My tools), or its tool opens.
- 533 |     private func openBusinessJob(_ j: HomeShelves.BusinessJob) {
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:593:13: warning: variable 'lastIn' was written to, but never read
+ 591 |         var value = input
+ 592 |         var best: ChainPayload? = nil   // the furthest useful result past the raw input
+ 593 |         var lastIn: ChainPayload? = nil
+     |             `- warning: variable 'lastIn' was written to, but never read
+ 594 |         for (i, step) in chain.steps.enumerated() {
+ 595 |             let isLast = i == chain.steps.count - 1
 
