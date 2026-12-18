@@ -905,17 +905,66 @@ class PartialsOnDeviceTest {
         assertNotNull("converted to mp4", mp4)
         assertNotNull("converted clip has dimensions", ME.videoDims(ctx, android.net.Uri.fromFile(mp4!!)))
 
-        // Reshape to 9:16 (fill): the result is taller than it is wide.
+        // Reshape to 9:16 (fill): the result's aspect is 9:16 and no longer the square source (orientation is
+        // rotation-dependent, so check the ratio itself, not which raw dimension is larger).
         val reframed = kotlinx.coroutines.runBlocking { VS.reframe(ctx, uri, 9, 16, fit = false) }
         assertNotNull("reframed", reframed)
         val dims = ME.videoDims(ctx, android.net.Uri.fromFile(reframed!!))!!.split("×").map { it.trim().toInt() }
-        assertTrue("9:16 is portrait ($dims)", dims[1] > dims[0])
+        val ratio = minOf(dims[0], dims[1]).toFloat() / maxOf(dims[0], dims[1])
+        assertTrue("reshaped to a 9:16 aspect ($dims)", kotlin.math.abs(ratio - 9f / 16f) < 0.05f)
+        assertTrue("aspect changed from the square source ($dims)", dims[0] != dims[1])
 
         // GIF: a real file + a preview frame.
         val gif = ME.videoToGif(ctx, uri, 320, maxSpanMs = 2000L)
         assertNotNull("made a gif", gif)
         assertTrue("gif has bytes (${gif!!.first.length()})", gif.first.length() > 100)
         log("video hub ok dur=$durMs reframe=$dims")
+    }
+
+    // Search My Photos: reads ALL photos (not just screenshots), records words + what they show, and ranks with a reason.
+    @Test fun searchMyPhotosReadsAllPhotosAndRanksWithWhy() {
+        val ME = com.handytools.app.tools.memory.MemoryEngine
+        val Lab = com.handytools.app.tools.memory.MemLabel
+        val Ent = com.handytools.app.tools.memory.MemEntry
+        // Cache round-trip keeps labels + the video flag.
+        ME.saveCache(ctx, listOf(Ent(42L, 1000L, "Invoice 1042", listOf(Lab("document", 0.9f)), false)))
+        val back = ME.loadCache(ctx)
+        assertEquals(1, back.size); assertEquals("document", back[0].labels[0].text); assertEquals(0.9f, back[0].labels[0].conf, 0.01f); assertTrue(!back[0].video)
+
+        // Search ranks by what it shows, and says why.
+        val dog = Ent(1L, 2000L, "", listOf(Lab("Dog", 0.82f)), false)
+        val doc = Ent(2L, 1000L, "receipt total 12.00", emptyList(), false)
+        val byLabel = ME.search("find my dog photo", listOf(dog, doc))
+        assertEquals(1L, byLabel.first().entry.id)
+        assertTrue(byLabel.first().why, byLabel.first().why.startsWith("Shows Dog"))
+        val byText = ME.search("receipt", listOf(dog, doc))
+        assertEquals(2L, byText.first().entry.id); assertTrue(byText.first().why.startsWith("Says"))
+
+        // The battery/thermal guard answers without crashing.
+        com.handytools.app.tools.memory.ThermalGuard.busy(ctx)
+
+        // End to end: a real photo (NOT a screenshot) with clear text is indexed as part of all photos, and found.
+        val b = android.graphics.Bitmap.createBitmap(800, 500, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(b); c.drawColor(android.graphics.Color.WHITE)
+        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = 56f; color = android.graphics.Color.BLACK }
+        listOf("BOARDING PASS", "Zebra Airlines", "Seat 14C").forEachIndexed { i, l -> c.drawText(l, 40f, 120f + i * 90f, p) }
+        val v = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "mem-test-${System.currentTimeMillis()}.jpg")
+            put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures")   // a normal photo, not a screenshot
+        }
+        val uri = ctx.contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)!!
+        ctx.contentResolver.openOutputStream(uri)!!.use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+        val id = android.content.ContentUris.parseId(uri)
+        ctx.getSharedPreferences("memory_index", 0).edit().clear().apply()
+        val entries = kotlinx.coroutines.runBlocking { ME.index(ctx, limit = 12, shouldPause = { false }) {} }
+        val mine = entries.firstOrNull { it.id == id && !it.video }
+        assertNotNull("the photo (not a screenshot) was indexed", mine)
+        assertTrue("its text was read (${mine?.text})", mine!!.text.contains("Zebra") || mine.text.contains("BOARDING"))
+        val found = ME.search("zebra boarding", entries)
+        assertTrue("found the photo by a word in it", found.any { it.entry.id == id })
+        ctx.contentResolver.delete(uri, null, null)
+        log("search my photos ok indexed=${entries.size}")
     }
 
     private fun hasAudioTrack(f: File): Boolean {

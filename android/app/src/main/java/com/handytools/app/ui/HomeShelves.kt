@@ -33,7 +33,7 @@ object HomeShelves {
             listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
         Shelf("video", "Video", "Add effects, make reels and trailers, post anywhere",
-            listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post", "fitit")),
+            listOf("video", "videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post", "fitit")),
         // 14 Dec: the iPhone's Documents tab (Sign, Black out, Fill, Mark up, Searchable); Join screenshots moved to Photos, as there.
         Shelf("pdf", "Documents", "Sign, black out, fill, organize, lock and open files",
             listOf("pdfsign", "pdfredact", "pdfform", "pdfannotate", "pdfpages", "pdfconvert", "pdfprotect", "pdfsearchable", "zipmaker", "fileviewer", "converter", "share")),
@@ -56,7 +56,7 @@ object HomeShelves {
         "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos", "measure" to "Measure a room",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
         "media" to "Shrink or cut out", "sticker" to "Make a sticker", "menu" to "Read a menu", "contacts" to "Contacts and backup", "cards" to "Save a business card", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
-        "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo",
+        "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo", "video" to "Edit a video",
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
         "pdfprotect" to "Lock a PDF", "pdfsign" to "Sign a PDF", "pdfredact" to "Black out text", "pdfform" to "Fill in a form",
         "pdfannotate" to "Mark up a PDF", "pdfsearchable" to "Make a PDF searchable",

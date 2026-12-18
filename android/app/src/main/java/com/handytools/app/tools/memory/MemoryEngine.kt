@@ -2,24 +2,45 @@ package com.handytools.app.tools.memory
 
 import android.content.Context
 import android.net.Uri
+import android.os.BatteryManager
+import android.os.Build
+import android.os.PowerManager
 import android.provider.MediaStore
 import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.label.ImageLabeling
+import com.google.mlkit.vision.label.defaults.ImageLabelerOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.handytools.app.tools.power.MediaEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class MemEntry(val id: Long, val date: Long, val text: String)
+/** One recognised thing in a photo/video, with how sure the on-device labeller is. */
+data class MemLabel(val text: String, val conf: Float)
 
-/** Reads the text in the phone's screenshots once (Vision OCR), caches it, and finds things by plain
- *  words. All on-device — nothing is uploaded. A one-line AI answer needs Gemini Nano; everywhere
- *  else it returns the best-matching screenshot and line. */
+/** One indexed photo or video: the text read from it (OCR), what it shows (ML Kit labels), and when it was taken. */
+data class MemEntry(val id: Long, val date: Long, val text: String, val labels: List<MemLabel> = emptyList(), val video: Boolean = false)
+
+/** A search hit, with a plain-words reason it matched (what the user asked about). */
+data class MemHit(val entry: MemEntry, val score: Double, val why: String, val line: String)
+
+/**
+ * Search My Photos — reads every photo and video once on-device: the words in them (Vision OCR) and what they show
+ * (ML Kit image labels). Everything is cached, so only the first pass is slow, and indexing is battery- and
+ * thermal-aware (it backs off when the phone is hot, in power-save, or low and unplugged) and resumable — it picks up
+ * where it left off next time. Search ranks by label and text match with a recency nudge, and says why each matched.
+ * Nothing is uploaded. Mirrors the iPhone's Search My Photos.
+ */
 object MemoryEngine {
     private const val PREF = "memory_index"
     private const val KEY = "entries"
+    const val DEFAULT_LIMIT = 600
+
+    private fun key(video: Boolean, id: Long) = (if (video) "v" else "i") + id
+    private fun key(e: MemEntry) = key(e.video, e.id)
 
     fun loadCache(ctx: Context): List<MemEntry> {
         val raw = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
@@ -27,94 +48,141 @@ object MemoryEngine {
             val arr = JSONArray(raw)
             (0 until arr.length()).map { i ->
                 val o = arr.getJSONObject(i)
-                MemEntry(o.getLong("id"), o.getLong("date"), o.getString("text"))
+                val labs = o.optJSONArray("labels")?.let { la -> (0 until la.length()).map { j -> la.getJSONObject(j).let { MemLabel(it.getString("t"), it.getDouble("c").toFloat()) } } } ?: emptyList()
+                MemEntry(o.getLong("id"), o.getLong("date"), o.getString("text"), labs, o.optBoolean("video", false))
             }
         }.getOrDefault(emptyList())
     }
 
     fun saveCache(ctx: Context, entries: List<MemEntry>) {
         val arr = JSONArray()
-        for (e in entries) arr.put(JSONObject().put("id", e.id).put("date", e.date).put("text", e.text))
+        for (e in entries) {
+            val labs = JSONArray(); for (l in e.labels) labs.put(JSONObject().put("t", l.text).put("c", l.conf.toDouble()))
+            arr.put(JSONObject().put("id", e.id).put("date", e.date).put("text", e.text).put("video", e.video).put("labels", labs))
+        }
         ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putString(KEY, arr.toString()).apply()
     }
 
-    suspend fun index(ctx: Context, limit: Int = 400, onProgress: (Float) -> Unit): List<MemEntry> = withContext(Dispatchers.IO) {
-        val cache = loadCache(ctx).associateBy { it.id }
-        val shots = screenshots(ctx, limit)
-        val liveIds = shots.mapTo(HashSet()) { it.first }
-        // Only OCR the shots that still need it — brand-new ones, or ones changed since we read them.
-        // Anything already cached and current is left untouched and never re-read.
-        val todo = shots.filter { (id, date) ->
-            val hit = cache[id]; !(hit != null && hit.date == date && hit.text.isNotEmpty())
-        }
-        // Forget screenshots that no longer exist so counts and search stay honest.
-        val merged = HashMap(cache.filterKeys { liveIds.contains(it) })
+    private data class Ref(val id: Long, val date: Long, val video: Boolean)
 
-        // Nothing new since last time — the common path on every open after the first build. Do no
-        // OCR work: hand back the saved index instantly.
+    /**
+     * Index photos + videos. Only the new or changed ones are read; the rest are left as cached. Backs off when the
+     * phone is busy (hot / power-save / low battery), persisting as it goes so the next call resumes. [paused] is
+     * reported true when it stopped early for that reason (so the UI can say "paused — tap to continue"). 
+     */
+    suspend fun index(ctx: Context, limit: Int = DEFAULT_LIMIT, shouldPause: () -> Boolean = { ThermalGuard.busy(ctx) }, onProgress: (Float) -> Unit): List<MemEntry> = withContext(Dispatchers.IO) {
+        val cache = loadCache(ctx).associateBy { key(it) }
+        val refs = mediaRefs(ctx, limit)
+        val liveKeys = refs.mapTo(HashSet()) { key(it.video, it.id) }
+        val merged = HashMap(cache.filterKeys { liveKeys.contains(it) })
+        // New, changed, or an old text-only entry that never got labels.
+        val todo = refs.filter { r -> val h = merged[key(r.video, r.id)]; h == null || h.date != r.date || h.labels.isEmpty() }
         if (todo.isEmpty()) {
             val snap = merged.values.sortedByDescending { it.date }
-            onProgress(1f); saveCache(ctx, snap)
-            return@withContext snap
+            onProgress(1f); saveCache(ctx, snap); return@withContext snap
         }
-
-        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        val ocr = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        val labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS)
         val total = todo.size
-        todo.forEachIndexed { i, pair ->
-            val id = pair.first
-            val date = pair.second
-            val uri = Uri.withAppendedPath(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id.toString())
-            // getOrNull() distinguishes a real read failure (null) from a successful read with no
-            // text (""). Only a failure must be retried — caching "" as done makes a screenshot
-            // that failed OCR once permanently unsearchable, even on Re-index.
-            val text = runCatching {
-                val img = InputImage.fromFilePath(ctx, uri)
-                recognizer.process(img).await().text
-            }.getOrNull()
-            if (text != null) merged[id] = MemEntry(id, date, text)   // success (text may be empty); failure keeps any existing entry and is retried later
-            onProgress((i + 1).toFloat() / total)
+        try {
+            for ((i, r) in todo.withIndex()) {
+                if (shouldPause()) break   // resumable: keep what we have, pick up next time
+                val uri = contentUri(r)
+                val frame = if (r.video) MediaEngine.videoFrame(ctx, uri) else null
+                val image = if (r.video) frame?.let { InputImage.fromBitmap(it, 0) }
+                            else runCatching { InputImage.fromFilePath(ctx, uri) }.getOrNull()
+                if (image == null) { frame?.recycle(); onProgress((i + 1).toFloat() / total); continue }  // unreadable — retried later
+                val text = runCatching { ocr.process(image).await().text }.getOrNull() ?: ""
+                val labels = runCatching { labeler.process(image).await() }.getOrNull()
+                    ?.filter { it.confidence >= 0.5f }?.sortedByDescending { it.confidence }?.take(6)?.map { MemLabel(it.text, it.confidence) } ?: emptyList()
+                merged[key(r.video, r.id)] = MemEntry(r.id, r.date, text, labels, r.video)
+                frame?.recycle()
+                if (i % 12 == 11) saveCache(ctx, merged.values.sortedByDescending { it.date })   // persist so we never lose work
+                onProgress((i + 1).toFloat() / total)
+            }
+        } finally {
+            runCatching { ocr.close() }; runCatching { labeler.close() }
         }
         val snap = merged.values.sortedByDescending { it.date }
         saveCache(ctx, snap)
         snap
     }
 
-    private fun screenshots(ctx: Context, limit: Int): List<Pair<Long, Long>> {
-        val proj = arrayOf(MediaStore.Images.Media._ID, MediaStore.Images.Media.DATE_ADDED)
-        val sel = "${MediaStore.Images.Media.BUCKET_DISPLAY_NAME} = ?"
-        val args = arrayOf("Screenshots")
-        val sort = "${MediaStore.Images.Media.DATE_ADDED} DESC"
-        val out = ArrayList<Pair<Long, Long>>()
-        ctx.contentResolver.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, proj, sel, args, sort)?.use { c ->
-            val idCol = c.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
-            val dateCol = c.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_ADDED)
-            while (c.moveToNext() && out.size < limit) out.add(Pair(c.getLong(idCol), c.getLong(dateCol)))
-        }
-        return out
+    /** How many photos/videos still need reading, so the UI can show the backlog and offer to continue. */
+    fun pending(ctx: Context, limit: Int = DEFAULT_LIMIT): Int {
+        val cache = loadCache(ctx).associateBy { key(it) }
+        return mediaRefs(ctx, limit).count { r -> val h = cache[key(r.video, r.id)]; h == null || h.date != r.date || h.labels.isEmpty() }
     }
 
-    private val stop = setOf("the", "a", "an", "my", "me", "i", "is", "was", "of", "to", "in", "on", "for", "what", "whats", "where", "show", "find", "that", "this", "it", "and", "do", "did", "have", "had", "saved", "photo", "photos", "screenshot", "screenshots", "picture")
+    private fun contentUri(r: Ref): Uri =
+        Uri.withAppendedPath(if (r.video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI, r.id.toString())
+
+    /** All photos and videos (any album), newest first, up to [limit]. */
+    private fun mediaRefs(ctx: Context, limit: Int): List<Ref> {
+        val out = ArrayList<Ref>()
+        fun load(base: Uri, video: Boolean) {
+            val proj = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATE_ADDED)
+            runCatching {
+                ctx.contentResolver.query(base, proj, null, null, "${MediaStore.MediaColumns.DATE_ADDED} DESC")?.use { c ->
+                    val idCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+                    val dCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_ADDED)
+                    var n = 0
+                    while (c.moveToNext() && n < limit) { out.add(Ref(c.getLong(idCol), c.getLong(dCol), video)); n++ }
+                }
+            }
+        }
+        load(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false)
+        load(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true)
+        return out.sortedByDescending { it.date }.take(limit)
+    }
+
+    private val stop = setOf("the", "a", "an", "my", "me", "i", "is", "was", "of", "to", "in", "on", "for", "what", "whats", "where", "show", "find", "that", "this", "it", "and", "do", "did", "have", "had", "saved", "with", "pic", "pics")
     fun tokens(s: String) = s.lowercase().split(Regex("[^a-z0-9]+")).filter { it.length > 1 && it !in stop }
 
-    fun search(query: String, entries: List<MemEntry>, top: Int = 6): List<MemEntry> {
+    /** Rank the indexed photos/videos for [query], richest signal first (what it shows, then words in it), with a
+     *  recency nudge, and a plain reason each matched. */
+    fun search(query: String, entries: List<MemEntry>, top: Int = 8): List<MemHit> {
         val terms = tokens(query)
         if (terms.isEmpty()) return emptyList()
         val now = System.currentTimeMillis() / 1000
         return entries.mapNotNull { e ->
-            val hay = e.text.lowercase()
             var score = 0.0
-            for (t in terms) if (hay.contains(t)) score += 1 + t.length / 12.0
+            var why = ""
+            // What it shows (labels) — a strong signal, weighted by how sure the labeller was.
+            val lab = e.labels.firstOrNull { l -> val lt = l.text.lowercase(); terms.any { lt.contains(it) || it.contains(lt) } }
+            if (lab != null) { score += 2.0 + lab.conf; why = "Shows ${lab.text} (${(lab.conf * 100).toInt()}%)" }
+            // Words in it (OCR).
+            val hay = e.text.lowercase()
+            var textScore = 0.0
+            for (t in terms) if (hay.contains(t)) textScore += 1 + t.length / 12.0
+            if (textScore > 0) { score += textScore; if (why.isEmpty()) why = "Says: \u201C${bestLine(query, e).take(60)}\u201D" }
             if (score <= 0) null else {
                 val ageDays = (now - e.date) / 86400.0
                 score += (1.5 - ageDays / 120).coerceAtLeast(0.0)
-                Pair(e, score)
+                MemHit(e, score, why, bestLine(query, e))
             }
-        }.sortedByDescending { it.second }.take(top).map { it.first }
+        }.sortedByDescending { it.score }.take(top)
     }
 
     fun bestLine(query: String, entry: MemEntry): String {
         val terms = tokens(query)
         val lines = entry.text.split("\n").map { it.trim() }.filter { it.isNotEmpty() }
-        return lines.maxByOrNull { l -> terms.count { l.lowercase().contains(it) } } ?: (lines.firstOrNull() ?: "")
+        return lines.maxByOrNull { l -> terms.count { l.lowercase().contains(it) } } ?: (lines.firstOrNull() ?: entry.labels.joinToString(", ") { it.text })
+    }
+}
+
+/** True when indexing should ease off to protect battery and heat. */
+object ThermalGuard {
+    fun busy(ctx: Context): Boolean {
+        val pm = ctx.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return false
+        if (pm.isPowerSaveMode) return true
+        if (Build.VERSION.SDK_INT >= 29 && pm.currentThermalStatus >= PowerManager.THERMAL_STATUS_SEVERE) return true
+        val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+        if (bm != null) {
+            val level = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            val charging = if (Build.VERSION.SDK_INT >= 23) bm.isCharging else true
+            if (level in 1..14 && !charging) return true
+        }
+        return false
     }
 }

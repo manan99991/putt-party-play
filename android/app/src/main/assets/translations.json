@@ -55187,5 +55187,225 @@
   "ja": "この端末で作れる最小サイズです。",
   "pt": "O menor que deu para fazer neste telefone.",
   "zh": "这是此手机能做到的最小尺寸。"
+ },
+ "Search My Photos reads your photos and videos": {
+  "de": "Fotos durchsuchen liest deine Fotos und Videos",
+  "es": "Buscar en mis fotos lee tus fotos y vídeos",
+  "fr": "Rechercher dans mes photos lit tes photos et vidéos",
+  "hi": "मेरी फ़ोटो खोजें आपकी फ़ोटो और वीडियो पढ़ता है",
+  "it": "Cerca nelle mie foto legge le tue foto e i tuoi video",
+  "ja": "写真を検索は、あなたの写真と動画を読み取ります",
+  "pt": "Buscar nas minhas fotos lê suas fotos e vídeos",
+  "zh": "搜索我的照片会读取你的照片和视频"
+ },
+ "It needs access to your photos and videos to find things in them. Nothing is uploaded — it stays on your phone.": {
+  "de": "Es braucht Zugriff auf deine Fotos und Videos, um darin Dinge zu finden. Nichts wird hochgeladen – es bleibt auf deinem Gerät.",
+  "es": "Necesita acceso a tus fotos y vídeos para encontrar cosas en ellos. Nada se sube; se queda en tu teléfono.",
+  "fr": "Il a besoin d'accéder à tes photos et vidéos pour y trouver des choses. Rien n'est envoyé — tout reste sur ton téléphone.",
+  "hi": "इनमें चीज़ें ढूँढने के लिए इसे आपकी फ़ोटो और वीडियो तक पहुँच चाहिए। कुछ भी अपलोड नहीं होता — सब आपके फ़ोन पर रहता है।",
+  "it": "Ha bisogno di accedere a foto e video per trovarci le cose. Niente viene caricato: resta sul telefono.",
+  "ja": "写真や動画の中から探すために、それらへのアクセスが必要です。何もアップロードされず、端末内にとどまります。",
+  "pt": "Ele precisa de acesso às suas fotos e vídeos para encontrar coisas nelas. Nada é enviado — fica no seu telefone.",
+  "zh": "它需要访问你的照片和视频才能在其中查找内容。不会上传任何内容——都留在你的手机上。"
+ },
+ "Search your photos — 'dog', 'receipt', 'passport'…": {
+  "de": "Durchsuche deine Fotos – „Hund“, „Beleg“, „Reisepass“ …",
+  "es": "Busca en tus fotos: «perro», «recibo», «pasaporte»…",
+  "fr": "Cherche dans tes photos — « chien », « reçu », « passeport »…",
+  "hi": "अपनी फ़ोटो खोजें — 'कुत्ता', 'रसीद', 'पासपोर्ट'…",
+  "it": "Cerca nelle tue foto — «cane», «scontrino», «passaporto»…",
+  "ja": "写真を検索 — 「犬」「レシート」「パスポート」…",
+  "pt": "Busque nas suas fotos — 'cachorro', 'recibo', 'passaporte'…",
+  "zh": "搜索你的照片——“狗”“收据”“护照”…"
+ },
+ "Reading your photos and videos…": {
+  "de": "Deine Fotos und Videos werden gelesen …",
+  "es": "Leyendo tus fotos y vídeos…",
+  "fr": "Lecture de tes photos et vidéos…",
+  "hi": "आपकी फ़ोटो और वीडियो पढ़े जा रहे हैं…",
+  "it": "Lettura di foto e video…",
+  "ja": "写真と動画を読み取り中…",
+  "pt": "Lendo suas fotos e vídeos…",
+  "zh": "正在读取你的照片和视频…"
+ },
+ "Read your photos and videos once so you can search them. It happens on your phone and is cached — only slow the first time, and it eases off when your phone is hot or low on battery.": {
+  "de": "Lies deine Fotos und Videos einmal, damit du sie durchsuchen kannst. Das passiert auf deinem Gerät und wird gespeichert – nur beim ersten Mal langsam, und es bremst ab, wenn das Gerät heiß oder der Akku niedrig ist.",
+  "es": "Lee tus fotos y vídeos una vez para poder buscarlos. Ocurre en tu teléfono y se guarda en caché; solo es lento la primera vez y se ralentiza si el teléfono se calienta o tiene poca batería.",
+  "fr": "Lis tes photos et vidéos une fois pour pouvoir les rechercher. Ça se passe sur ton téléphone et c'est mis en cache — lent seulement la première fois, et ça ralentit si le téléphone chauffe ou que la batterie est faible.",
+  "hi": "अपनी फ़ोटो और वीडियो एक बार पढ़ें ताकि आप उन्हें खोज सकें। यह आपके फ़ोन पर होता है और कैश होता है — सिर्फ़ पहली बार धीमा, और फ़ोन गरम या बैटरी कम होने पर धीमा हो जाता है।",
+  "it": "Leggi foto e video una volta per poterli cercare. Avviene sul telefono ed è in cache: lento solo la prima volta, e rallenta se il telefono è caldo o la batteria è scarica.",
+  "ja": "検索できるように、写真と動画を一度読み取ります。処理は端末内で行われキャッシュされます。遅いのは最初だけで、端末が熱いときやバッテリーが少ないときは控えめになります。",
+  "pt": "Leia suas fotos e vídeos uma vez para poder pesquisá-los. Acontece no seu telefone e fica em cache — só é lento na primeira vez, e desacelera quando o telefone esquenta ou está com pouca bateria.",
+  "zh": "把你的照片和视频读取一次，以便搜索。处理在手机上完成并会缓存——只有第一次较慢，手机发烫或电量低时会放缓。"
+ },
+ "Read my photos": {
+  "de": "Meine Fotos lesen",
+  "es": "Leer mis fotos",
+  "fr": "Lire mes photos",
+  "hi": "मेरी फ़ोटो पढ़ें",
+  "it": "Leggi le mie foto",
+  "ja": "写真を読み取る",
+  "pt": "Ler minhas fotos",
+  "zh": "读取我的照片"
+ },
+ "Nothing matched that. Try a simple word for what's in the photo, or read more photos below.": {
+  "de": "Nichts hat gepasst. Versuche ein einfaches Wort für das, was auf dem Foto ist, oder lies unten mehr Fotos.",
+  "es": "No hubo coincidencias. Prueba una palabra sencilla de lo que hay en la foto, o lee más fotos abajo.",
+  "fr": "Rien ne correspond. Essaie un mot simple pour ce qui est sur la photo, ou lis plus de photos ci-dessous.",
+  "hi": "कुछ मेल नहीं खाया। फ़ोटो में जो है उसके लिए एक आसान शब्द आज़माएँ, या नीचे और फ़ोटो पढ़ें।",
+  "it": "Nessuna corrispondenza. Prova una parola semplice per ciò che c'è nella foto, o leggi altre foto qui sotto.",
+  "ja": "一致するものがありませんでした。写真に写っているものを表す簡単な言葉を試すか、下でさらに写真を読み取ってください。",
+  "pt": "Nada correspondeu. Tente uma palavra simples para o que está na foto, ou leia mais fotos abaixo.",
+  "zh": "没有匹配项。试试用一个简单的词描述照片里的东西，或在下方读取更多照片。"
+ },
+ "Match": {
+  "de": "Treffer",
+  "es": "Coincidencia",
+  "fr": "Correspondance",
+  "hi": "मेल",
+  "it": "Corrispondenza",
+  "ja": "一致",
+  "pt": "Correspondência",
+  "zh": "匹配"
+ },
+ "Tap to open the video": {
+  "de": "Tippen, um das Video zu öffnen",
+  "es": "Toca para abrir el vídeo",
+  "fr": "Touche pour ouvrir la vidéo",
+  "hi": "वीडियो खोलने के लिए टैप करें",
+  "it": "Tocca per aprire il video",
+  "ja": "タップして動画を開く",
+  "pt": "Toque para abrir o vídeo",
+  "zh": "点按打开视频"
+ },
+ "Tap to open the photo": {
+  "de": "Tippen, um das Foto zu öffnen",
+  "es": "Toca para abrir la foto",
+  "fr": "Touche pour ouvrir la photo",
+  "hi": "फ़ोटो खोलने के लिए टैप करें",
+  "it": "Tocca per aprire la foto",
+  "ja": "タップして写真を開く",
+  "pt": "Toque para abrir a foto",
+  "zh": "点按打开照片"
+ },
+ "photos & videos read": {
+  "de": "Fotos & Videos gelesen",
+  "es": "fotos y vídeos leídos",
+  "fr": "photos et vidéos lues",
+  "hi": "फ़ोटो और वीडियो पढ़े गए",
+  "it": "foto e video letti",
+  "ja": "件の写真・動画を読み取り済み",
+  "pt": "fotos e vídeos lidos",
+  "zh": "张照片和视频已读取"
+ },
+ "to go": {
+  "de": "übrig",
+  "es": "por leer",
+  "fr": "restants",
+  "hi": "बाकी",
+  "it": "rimasti",
+  "ja": "残り",
+  "pt": "restantes",
+  "zh": "待处理"
+ },
+ "Keep reading": {
+  "de": "Weiterlesen",
+  "es": "Seguir leyendo",
+  "fr": "Continuer la lecture",
+  "hi": "पढ़ना जारी रखें",
+  "it": "Continua a leggere",
+  "ja": "続けて読み取る",
+  "pt": "Continuar lendo",
+  "zh": "继续读取"
+ },
+ "Read the rest": {
+  "de": "Rest lesen",
+  "es": "Leer el resto",
+  "fr": "Lire le reste",
+  "hi": "बाकी पढ़ें",
+  "it": "Leggi il resto",
+  "ja": "残りを読み取る",
+  "pt": "Ler o restante",
+  "zh": "读取其余部分"
+ },
+ "Check for new photos": {
+  "de": "Nach neuen Fotos suchen",
+  "es": "Buscar fotos nuevas",
+  "fr": "Chercher de nouvelles photos",
+  "hi": "नई फ़ोटो देखें",
+  "it": "Controlla nuove foto",
+  "ja": "新しい写真を確認",
+  "pt": "Procurar novas fotos",
+  "zh": "检查新照片"
+ },
+ "Reads the words in your photos and what they show (objects, scenes), on your phone. Nothing is uploaded.": {
+  "de": "Liest die Wörter in deinen Fotos und was sie zeigen (Objekte, Szenen) – auf deinem Gerät. Nichts wird hochgeladen.",
+  "es": "Lee las palabras de tus fotos y lo que muestran (objetos, escenas), en tu teléfono. Nada se sube.",
+  "fr": "Lit les mots de tes photos et ce qu'elles montrent (objets, scènes), sur ton téléphone. Rien n'est envoyé.",
+  "hi": "आपकी फ़ोटो में लिखे शब्द और वे क्या दिखाती हैं (वस्तुएँ, दृश्य) आपके फ़ोन पर पढ़ता है। कुछ भी अपलोड नहीं होता।",
+  "it": "Legge le parole nelle tue foto e ciò che mostrano (oggetti, scene), sul telefono. Niente viene caricato.",
+  "ja": "写真の中の文字と、写っているもの（物・シーン）を端末内で読み取ります。何もアップロードされません。",
+  "pt": "Lê as palavras das suas fotos e o que elas mostram (objetos, cenas), no seu telefone. Nada é enviado.",
+  "zh": "在你的手机上读取照片里的文字以及照片显示的内容（物体、场景）。不会上传任何内容。"
+ },
+ "Video frame": {
+  "de": "Videobild",
+  "es": "Fotograma del vídeo",
+  "fr": "Image de la vidéo",
+  "hi": "वीडियो फ़्रेम",
+  "it": "Fotogramma del video",
+  "ja": "動画のフレーム",
+  "pt": "Quadro do vídeo",
+  "zh": "视频画面"
+ },
+ "This item isn't on your phone anymore.": {
+  "de": "Dieses Element ist nicht mehr auf deinem Gerät.",
+  "es": "Este elemento ya no está en tu teléfono.",
+  "fr": "Cet élément n'est plus sur ton téléphone.",
+  "hi": "यह आइटम अब आपके फ़ोन पर नहीं है।",
+  "it": "Questo elemento non è più sul telefono.",
+  "ja": "この項目は端末にもうありません。",
+  "pt": "Este item não está mais no seu telefone.",
+  "zh": "该项目已不在你的手机上。"
+ },
+ "What it shows": {
+  "de": "Was es zeigt",
+  "es": "Lo que muestra",
+  "fr": "Ce qu'elle montre",
+  "hi": "यह क्या दिखाता है",
+  "it": "Cosa mostra",
+  "ja": "写っているもの",
+  "pt": "O que mostra",
+  "zh": "显示的内容"
+ },
+ "Words in it": {
+  "de": "Wörter darin",
+  "es": "Palabras en ella",
+  "fr": "Mots qu'elle contient",
+  "hi": "इसमें लिखे शब्द",
+  "it": "Parole al suo interno",
+  "ja": "含まれる文字",
+  "pt": "Palavras nela",
+  "zh": "其中的文字"
+ },
+ "Open the video": {
+  "de": "Video öffnen",
+  "es": "Abrir el vídeo",
+  "fr": "Ouvrir la vidéo",
+  "hi": "वीडियो खोलें",
+  "it": "Apri il video",
+  "ja": "動画を開く",
+  "pt": "Abrir o vídeo",
+  "zh": "打开视频"
+ },
+ "Open the photo": {
+  "de": "Foto öffnen",
+  "es": "Abrir la foto",
+  "fr": "Ouvrir la photo",
+  "hi": "फ़ोटो खोलें",
+  "it": "Apri la foto",
+  "ja": "写真を開く",
+  "pt": "Abrir a foto",
+  "zh": "打开照片"
  }
 }
