@@ -640,17 +640,26 @@ enum RootTab: String, CaseIterable { case home, mine, settings
 }
 
 /// The bottom tab bar: five even places, the picked one lifted on a soft pill of the theme's colour.
+/// The Figma tab bar (spec §4): a floating glass bar (r=32), three tabs — the active one a lime pill
+/// with dark-ink icon + label, the rest transparent with lavender icon + label. On the Pro themes the
+/// same shape uses the theme's own surface/accent so every look keeps the floating-pill bar.
 private struct TenzyTabBar: View {
     @Binding var selection: RootTab
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: HandySpacing.s4) {
             ForEach(RootTab.allCases, id: \.self) { item($0) }
         }
-        .padding(.horizontal, 6)
+        .padding(6)
+        .background {
+            if Look.aurora { GlassPanel(radius: 32) }
+            else {
+                Capsule().fill(.ultraThinMaterial)
+                    .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1))
+            }
+        }
+        .padding(.horizontal, HandySpacing.s16)   // spec §4: Bar inset 16 px each side
         .padding(.top, 6)
         .padding(.bottom, 2)
-        .background(.ultraThinMaterial)
-        .overlay(Rectangle().frame(height: 0.5).foregroundStyle(HandyColor.border), alignment: .top)
     }
     @ViewBuilder private func item(_ t: RootTab) -> some View {
         let on = selection == t
@@ -659,15 +668,15 @@ private struct TenzyTabBar: View {
             HandyHaptics.light()
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = t }
         } label: {
-            VStack(spacing: 3) {
-                Image(systemName: t.icon).font(.nunito(size: 18, weight: .semibold))
-                    .frame(width: 52, height: 30)
-                    .background(on ? HandyColor.accent.opacity(0.16) : .clear, in: Capsule())
-                Text(t.shown).font(.nunito(size: 10, weight: on ? .bold : .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            VStack(spacing: 2) {
+                Image(systemName: t.icon).font(.nunito(size: 20, weight: .semibold))   // spec: icon 20
+                Text(t.shown).font(.nunito(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)   // spec: SemiBold 13
             }
-            .frame(maxWidth: .infinity)
-            .foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
-            .contentShape(Rectangle())
+            .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textSecondary)   // active = ink #0B0A2A
+            .frame(maxWidth: .infinity, minHeight: 52)   // spec: tab ~113.6 × 52, r=26
+            .background(on ? AnyShapeStyle(HandyColor.accent) : AnyShapeStyle(Color.clear), in: Capsule())
+            .shadow(color: Look.aurora && on ? HandyColor.accent.opacity(0.40) : .clear, radius: 8)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(t.testID)

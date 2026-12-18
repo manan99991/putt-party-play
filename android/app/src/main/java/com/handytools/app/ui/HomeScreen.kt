@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -603,25 +605,32 @@ private fun TenzyTabBar(selected: Int, onSelect: (Int) -> Unit) {
         Triple(1, Icons.Outlined.Inventory2, "My stuff"),
         Triple(2, Icons.Outlined.Settings, "Settings")
     )
+    // Spec §4: a floating glass bar (r=32) inset 16dp, three tabs — the active one a full lime pill
+    // with dark-ink icon + label, the rest transparent with lavender icon + label. As the iPhone.
+    val aurora = isAurora()
     Row(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-            .navigationBarsPadding().padding(top = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
+        Modifier.fillMaxWidth().navigationBarsPadding()
+            .padding(horizontal = HandyTokens.Space16, vertical = HandyTokens.Space8)
+            .then(if (aurora) Modifier.glass(32.dp) else Modifier.background(MaterialTheme.colorScheme.surface, CircleShape))
+            .padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         items.forEach { (i, icon, label) ->
             val on = i == selected
-            val tint = if (on) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary
+            val tint = if (on) HandyColors.OnAccent else Handy.palette.textSecondary
             Column(
-                Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable { onSelect(i) }
-                    .padding(vertical = HandyTokens.Space8),
-                horizontalAlignment = Alignment.CenterHorizontally
+                Modifier.weight(1f).clip(CircleShape).background(if (on) HandyColors.Accent else Color.Transparent)
+                    .clickable { onSelect(i) }.heightIn(min = 52.dp).padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
                 // "Home" alone is also an address label (Contacts) and translates as a place; the tab has its own word.
                 val shown = if (label == "Home") com.handytools.app.I18n.t("Home (tab)").let { if (it == "Home (tab)") "Home" else it }
                             else com.handytools.app.I18n.t(label)
-                Icon(icon, shown, tint = tint)
+                Icon(icon, shown, tint = tint, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.height(2.dp))
-                Text(shown, style = MaterialTheme.typography.labelSmall, color = tint)
+                Text(shown, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
             }
         }
     }
