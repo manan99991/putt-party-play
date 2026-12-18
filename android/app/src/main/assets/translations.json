@@ -56348,5 +56348,95 @@
   "ja": "貼り付けるものがまだありません。まずメッセージかスクリーンショットをコピーしてください。",
   "pt": "Ainda não há nada para colar — copie primeiro uma mensagem ou uma captura de ecrã.",
   "zh": "还没有可粘贴的内容——请先复制一条消息或一张截图。"
+ },
+ "Already Pro on this account? Get it back": {
+  "de": "Schon Pro auf diesem Konto? Hol es dir zurück",
+  "es": "¿Ya tienes Pro en esta cuenta? Recupéralo",
+  "fr": "Déjà Pro sur ce compte ? Récupérez-le",
+  "hi": "इस खाते पर पहले से Pro हैं? उसे वापस पाएं",
+  "it": "Già Pro su questo account? Recuperalo",
+  "ja": "このアカウントですでにPro？復元します",
+  "pt": "Já tens Pro nesta conta? Recupera-o",
+  "zh": "此账号已是 Pro？恢复它"
+ },
+ "Checking your purchases…": {
+  "de": "Deine Käufe werden geprüft …",
+  "es": "Comprobando tus compras…",
+  "fr": "Vérification de vos achats…",
+  "hi": "आपकी खरीदारी जाँची जा रही है…",
+  "it": "Controllo dei tuoi acquisti…",
+  "ja": "購入内容を確認しています…",
+  "pt": "A verificar as tuas compras…",
+  "zh": "正在检查你的购买…"
+ },
+ "Tenzy Pro restored.": {
+  "de": "Tenzy Pro wiederhergestellt.",
+  "es": "Tenzy Pro restaurado.",
+  "fr": "Tenzy Pro restauré.",
+  "hi": "Tenzy Pro बहाल हो गया।",
+  "it": "Tenzy Pro ripristinato.",
+  "ja": "Tenzy Proを復元しました。",
+  "pt": "Tenzy Pro restaurado.",
+  "zh": "已恢复 Tenzy Pro。"
+ },
+ "No earlier purchase found on this account.": {
+  "de": "Kein früherer Kauf für dieses Konto gefunden.",
+  "es": "No se encontró ninguna compra anterior en esta cuenta.",
+  "fr": "Aucun achat antérieur trouvé sur ce compte.",
+  "hi": "इस खाते पर कोई पुरानी खरीदारी नहीं मिली।",
+  "it": "Nessun acquisto precedente trovato su questo account.",
+  "ja": "このアカウントに以前の購入は見つかりませんでした。",
+  "pt": "Nenhuma compra anterior encontrada nesta conta.",
+  "zh": "此账号未找到以前的购买。"
+ },
+ "Change or cancel in Google Play": {
+  "de": "In Google Play ändern oder kündigen",
+  "es": "Cambia o cancela en Google Play",
+  "fr": "Modifier ou annuler dans Google Play",
+  "hi": "Google Play में बदलें या रद्द करें",
+  "it": "Modifica o annulla in Google Play",
+  "ja": "Google Playで変更または解約",
+  "pt": "Alterar ou cancelar no Google Play",
+  "zh": "在 Google Play 中更改或取消"
+ },
+ "How your data is handled": {
+  "de": "Wie mit deinen Daten umgegangen wird",
+  "es": "Cómo se tratan tus datos",
+  "fr": "Comment vos données sont traitées",
+  "hi": "आपके डेटा का उपयोग कैसे होता है",
+  "it": "Come vengono gestiti i tuoi dati",
+  "ja": "データの扱いについて",
+  "pt": "Como os teus dados são tratados",
+  "zh": "你的数据如何处理"
+ },
+ "Terms of Service": {
+  "de": "Nutzungsbedingungen",
+  "es": "Términos del servicio",
+  "fr": "Conditions d'utilisation",
+  "hi": "सेवा की शर्तें",
+  "it": "Termini di servizio",
+  "ja": "利用規約",
+  "pt": "Termos de Serviço",
+  "zh": "服务条款"
+ },
+ "The agreement in plain words": {
+  "de": "Die Vereinbarung in einfachen Worten",
+  "es": "El acuerdo en palabras sencillas",
+  "fr": "L'accord en mots simples",
+  "hi": "सरल शब्दों में समझौता",
+  "it": "L'accordo in parole semplici",
+  "ja": "わかりやすい言葉での規約",
+  "pt": "O acordo em palavras simples",
+  "zh": "用简单的话说明协议"
+ },
+ "Privacy Policy": {
+  "de": "Datenschutzrichtlinie",
+  "es": "Política de privacidad",
+  "fr": "Politique de confidentialité",
+  "hi": "गोपनीयता नीति",
+  "it": "Informativa sulla privacy",
+  "ja": "プライバシーポリシー",
+  "pt": "Política de Privacidade",
+  "zh": "隐私政策"
  }
 }

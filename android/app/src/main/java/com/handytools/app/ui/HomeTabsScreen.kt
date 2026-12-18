@@ -117,6 +117,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -316,6 +318,30 @@ private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_
     else -> "Good evening"
 }
 
+/** Live "I run a small business" state: re-reads the pref the moment it changes (the Settings toggle writes the same
+ *  prefs file) and again on resume, so the Business tab appears/disappears instantly with no app restart. */
+@Composable
+private fun rememberBusinessOn(ctx: Context): Boolean {
+    val prefs = remember { ctx.getSharedPreferences(HomeShelves.PREFS, 0) }
+    var on by remember { mutableStateOf(HomeShelves.businessOn(ctx)) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val lis = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == null || key == HomeShelves.BUSINESS_KEY) on = HomeShelves.businessOn(ctx)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(lis)
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) on = HomeShelves.businessOn(ctx)
+        }
+        owner.lifecycle.addObserver(obs)
+        onDispose {
+            prefs.unregisterOnSharedPreferenceChangeListener(lis)
+            owner.lifecycle.removeObserver(obs)
+        }
+    }
+    return on
+}
+
 /**
  * Home: a greeting, a search box (typing shows every tool that does it), at most one "For you" card, the tabs — all
  * on screen at once — and the chosen tab's tools as tiles named for the job. It fits one screen; nothing scrolls
@@ -325,9 +351,13 @@ private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_
 fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onSeeAll: () -> Unit = {}) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences(HomeShelves.PREFS, 0) }
-    val business = remember { HomeShelves.businessOn(ctx) }
+    // Reactive: the Business tab appears the instant "I run a small business" is turned on, and goes the instant it's
+    // turned off — no app restart (the old `remember` cached the pref at first composition).
+    val business = rememberBusinessOn(ctx)
     val tabs = HomeShelves.tabs(business)
     var tabId by remember { mutableStateOf(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { id -> tabs.any { it.id == id } } ?: tabs.first().id) }
+    // If Business was the open tab and it's turned off, fall back so the page never shows an empty tab.
+    LaunchedEffect(business) { if (tabs.none { it.id == tabId }) tabId = tabs.first().id }
     var query by remember { mutableStateOf("") }
     var cards by remember { mutableStateOf(ForYouAndroid.cards(ForYouAndroid.parkedAt(ctx), System.currentTimeMillis(), ForYouAndroid.hidden(ctx),
         com.handytools.app.tools.invoice.InvoiceStore.load(ctx), medDoses(ctx)).ifEmpty { habitOffer(ctx) }) }
@@ -422,17 +452,17 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         }
 
         // ── The design from Figma (12 Dec, Manan: "looks perfect"): what you have, today, the most loved, then the rest.
-        val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
-        val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
-        // The File tile takes one file or several, any type.
+        // Every tile takes ONE or MANY at once (owner's rule: pickers allow single + multiple). Photo/Video use the
+        // multi photo picker; PDF/Audio/File use multi document open. One file still works exactly as before.
+        val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
         val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
-                HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFile.launch(arrayOf("application/pdf")) }
-                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/" + "*")) }
+                HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+                HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFiles.launch(arrayOf("application/pdf")) }
+                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFiles.launch(arrayOf("audio/" + "*")) }
                 HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFiles.launch(arrayOf("*" + "/" + "*")) }
             }
 
@@ -523,7 +553,10 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 @Composable
 fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    val tabs = remember { HomeShelves.tabs(HomeShelves.businessOn(ctx)).filter { it.id != "business" } }
+    // Show Business here too when it's on (it was explicitly filtered out before, so its invoices/expenses/customers/QR
+    // never appeared in All helpers), and keep it reactive so turning the toggle on/off updates this list live.
+    val business = rememberBusinessOn(ctx)
+    val tabs = HomeShelves.tabs(business)
     var query by remember { mutableStateOf("") }
     // 13 Dec, the Figma All helpers: the sections as cards first; a section's helpers show only once it is tapped.
     var open by remember { mutableStateOf<String?>(null) }

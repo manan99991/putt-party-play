@@ -34,6 +34,9 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material.icons.outlined.Policy
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Tune
@@ -46,6 +49,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.text.style.TextAlign
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -77,6 +83,7 @@ const val SUPPORT_EMAIL = "tenzy.app@gmail.com"
 @Composable
 fun SettingsScreen(onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
     var showAbout by remember { mutableStateOf(false) }
 
@@ -146,12 +153,39 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 }
             }
 
-            // 3 — privacy and about.
+            // 3 — purchases and subscription (store-expected, and they fill what used to be dead space below).
+            Group {
+                Row2(Icons.Outlined.Restore, 0xFF14B8A6, t.t("Restore purchases"), t.t("Already Pro on this account? Get it back")) {
+                    android.widget.Toast.makeText(ctx, t.t("Checking your purchases…"), android.widget.Toast.LENGTH_SHORT).show()
+                    scope.launch {
+                        HandyApp.instance.billing.refreshEntitlement()
+                        android.widget.Toast.makeText(ctx, t.t(if (HandyApp.instance.billing.isPremium.value) "Tenzy Pro restored." else "No earlier purchase found on this account."), android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
+                Divider2()
+                Row2(Icons.Outlined.CreditCard, 0xFF8B5CFF, t.t("Manage subscription"), t.t("Change or cancel in Google Play")) {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }
+
+            // 4 — privacy and legal.
             Group {
                 Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Everything stays on your phone")) { onOpen("privacy") }
                 Divider2()
+                Row2(Icons.Outlined.Policy, 0xFF0EA5E9, t.t("Privacy Policy"), t.t("How your data is handled")) {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/privacy.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                Divider2()
+                Row2(Icons.Outlined.Description, 0xFF64748B, t.t("Terms of Service"), t.t("The agreement in plain words")) {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/terms.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                Divider2()
                 Row2(Icons.Outlined.Info, 0xFF64748B, t.t("About"), "Version ${BuildConfig.VERSION_NAME} · Made by one person in Illinois") { showAbout = true }
             }
+            Spacer(Modifier.height(HandyTokens.Space8))
+            // A quiet version footer so the page reads as finished on a tall screen — no dead space below the last card.
+            Text("Tenzy ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})", fontSize = 12.sp,
+                color = Handy.palette.textSecondary, modifier = Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space8), textAlign = TextAlign.Center)
             Spacer(Modifier.height(HandyTokens.Space8))
         }
         BannerAd()

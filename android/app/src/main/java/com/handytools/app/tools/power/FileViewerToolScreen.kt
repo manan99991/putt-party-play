@@ -95,12 +95,20 @@ import java.io.File
 @Composable
 fun FileViewerToolScreen(initialUri: Uri? = null) {
     val ctx = LocalContext.current
+    val openTool = com.handytools.app.LocalOpenTool.current
     var uri by remember { mutableStateOf(initialUri) }
     var meta by remember { mutableStateOf<FileViewer.Meta?>(null) }
     var loading by remember { mutableStateOf(false) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
-        if (picked != null) { uri = picked; meta = null }
+    // Pick one OR several files, then hand them to the file-options page — Open first, then every tool for that kind.
+    // This is why a video now plays in-app smoothly (software decode, no 4 GB "converting" wait) with the full video
+    // tools, exactly as a shared-in video does: every way in lands on the same FileOptionsScreen. If there's nowhere
+    // to route (no nav host), fall back to showing the first file inline here.
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
+        if (!picked.isNullOrEmpty()) {
+            if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
+            else { uri = picked.first(); meta = null }
+        }
     }
 
     LaunchedEffect(uri) {
