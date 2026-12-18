@@ -1,40 +1,40 @@
-    builtin-SwiftPerFileCompile SizeTarget.swift
+        ➜ Explicit dependency on target 'TFLite' in project 'TFLite'
+    Target 'TFLite' in project 'TFLite' (no dependencies)
+    Target 'StickyWidget' in project 'HandyTools' (no dependencies)
+    Target 'ShareExtension' in project 'HandyTools' (no dependencies)
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift (in target 'ShareExtension' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile StickerStudio.swift
+GatherProvisioningInputs
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift (in target 'ShareExtension' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile TextTidy.swift
+CreateBuildDescription
 
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift (in target 'ShareExtension' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile TextTools.swift
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
 
-PrecompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
-    cd /
-    builtin-precompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -x c -c /dev/null
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -x c++ -c /dev/null
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Assets.xcassets
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -x c -c /dev/null
 
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.18_07-13-51-+0000.xcresult
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
-Testing failed:
-	Type 'Font' has no member 'nunito'
-	Testing cancelled because the build failed.
+Build description signature: e1ecb9bd9f98a148904fbb1dcae5cc65
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/XCBuildData/e1ecb9bd9f98a148904fbb1dcae5cc65.xcbuilddata
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
 
-** TEST FAILED **
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
 
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
 
-The following build commands failed:
-	SwiftCompile normal arm64 Compiling\ BuilderSend.swift,\ BuilderStyle.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainRunner.swift,\ CollageLayout.swift,\ DataGrab.swift,\ DocEngine.swift,\ EngineShims.swift,\ GrayPixels.swift,\ Identifier.swift,\ ImageStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSend.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DataGrab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DocEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/ShareExtension/EngineShims.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/GrayPixels.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Identifier.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ImageStudio.swift (in target 'ShareExtension' from project 'HandyTools')
-	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift (in target 'ShareExtension' from project 'HandyTools')
-	Testing project HandyTools with scheme HandyTools
-(3 failures)
+ClangStatCache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
