@@ -1,0 +1,240 @@
+window.__ppPacksCfg={"base":"https://mgg-packs.manan-qatester.workers.dev/packs/","bases":["https://mgg-packs.manan-qatester.workers.dev/packs/","https://manan99991.github.io/putt-party-play/packs/"],"worlds":{"4":{"k":"2f5d242cf7954840","bytes":43708614,"files":285,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"5":{"k":"d3076cd23623df52","bytes":42426440,"files":281,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"6":{"k":"55c3d9de35dcfff5","bytes":44331228,"files":277,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"7":{"k":"441c26b18bb36dd9","bytes":34713395,"files":258,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"8":{"k":"d8f48842137fe939","bytes":30227485,"files":240,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"9":{"k":"9ee3636a06a77e64","bytes":28348489,"files":228,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"10":{"k":"bc820d20e12dadd8","bytes":37498834,"files":225,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]},"11":{"k":"8927960998293c95","bytes":35833152,"files":244,"slots":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]}}};
+/* PACKS RUNTIME — paid worlds as later-download DATA packs (owner 6 Dec, size step 1; built by tools/app-ci/packs.mjs, which writes
+   window.__ppPacksCfg = { base, worlds: { <n>: { k, bytes, files, slots } } } above this code into www/packs-rt.js). This file is
+   part of the app BINARY; a pack carries only JSON + pictures/sounds (Apple 2.5.2: no code is ever downloaded).
+   Two places load it:
+     a paid hole page (window.__ppPack = { w, s, k }): its HOLE_DATA lives in the pack — read it from the phone's storage, point
+       its file names at the stored files, set window.HOLE_DATA, then start the engine (its <script> was parked by packs.mjs).
+       Pack not on the phone yet: a card — the world is yours → it downloads with a progress bar (↻ Try again on any failure,
+       ⌂ Menu always there); not yours → "unlock it from the world list" + ⌂ Menu. Never a dead end.
+     the menu: tapping a world you own whose pack is not on the phone opens the download sheet first (then the world, as before);
+       the world cards show "⬇ 48 MB" / the % while it downloads; the list of owned worlds is written for the hole pages
+       (pp_pack_own — read from the game's own store: purchases, passes, coins, the beta Tester unlock).
+   Storage: in the app the Filesystem + FileTransfer plugins (Library/NoCloud/packs/: not in iCloud backups, never purged by the
+   system); on the web the Cache API (QA in Chromium). Every file's SHA-256 is checked against the pack manifest before it counts;
+   a resumed download skips the files already checked (pp_packs_part). Installed = localStorage pp_packs[n] === this build's key.
+   Plain ES5, no per-frame work, nothing synchronous on the network. */
+(function () {
+  var W = window, D = document, C = W.__ppPacksCfg || { worlds: {} }, LSK = 'pp_packs', PART = 'pp_packs_part', OWN = 'pp_pack_own';
+  var ls = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  var lss = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var cfgOf = function (n) { return (C.worlds || {})[n] || null; };
+  var dirOf = function (n) { var c = cfgOf(n); return c ? 'w' + n + '-' + c.k + '/' : ''; };
+  var installed = function (n) { var c = cfgOf(n); return !!(c && ls(LSK, {})[n] === c.k); };
+  var mb = function (b) { return Math.max(1, Math.round(b / 1048576)); };
+
+  /* ---------------------------------------------------------------- sha-256 (WebCrypto; a sliced plain-JS fallback) */
+  var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function shaJs(u8) {   // ~64 KB per slice, a timer between slices (never one long task)
+    return new Promise(function (ok) {
+      var n = u8.length, L = ((n + 9 + 63) >> 6) << 6, m = new Uint8Array(L); m.set(u8); m[n] = 0x80;
+      var bits = n * 8; for (var i = 0; i < 8; i++) m[L - 1 - i] = Math.floor(bits / Math.pow(2, 8 * i)) & 255;
+      var h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], w = new Array(64), p = 0;
+      var rot = function (x, r) { return (x >>> r) | (x << (32 - r)); };
+      (function slice() {
+        var end = Math.min(L, p + 65536);
+        for (; p < end; p += 64) {
+          for (var t = 0; t < 16; t++) w[t] = (m[p + 4 * t] << 24) | (m[p + 4 * t + 1] << 16) | (m[p + 4 * t + 2] << 8) | m[p + 4 * t + 3];
+          for (t = 16; t < 64; t++) { var a0 = w[t - 15], a1 = w[t - 2]; w[t] = (w[t - 16] + (rot(a0, 7) ^ rot(a0, 18) ^ (a0 >>> 3)) + w[t - 7] + (rot(a1, 17) ^ rot(a1, 19) ^ (a1 >>> 10))) | 0; }
+          var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], k = h[7];
+          for (t = 0; t < 64; t++) { var t1 = (k + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0, t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            k = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0; }
+          h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0; h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + k) | 0;
+        }
+        if (p < L) { setTimeout(slice, 0); return; }
+        ok(h.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join(''));
+      })();
+    });
+  }
+  function sha256(buf) {
+    var u8 = new Uint8Array(buf), s = W.crypto && W.crypto.subtle;
+    if (s && s.digest) return s.digest('SHA-256', u8).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }, function () { return shaJs(u8); });
+    return shaJs(u8);
+  }
+
+  /* ---------------------------------------------------------------- storage: the app (files) or the web (Cache API) */
+  var CAP = function () { var c = W.Capacitor; try { if (!c && W.parent && W.parent !== W) c = W.parent.Capacitor; } catch (e) {} return c || null; };
+  var FS = function () { var c = CAP(); return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins ? c.Plugins.Filesystem : null; };
+  var FT = function () { var c = CAP(); return c && c.Plugins ? c.Plugins.FileTransfer : null; };
+  var DIRK = 'LIBRARY_NO_CLOUD';
+  var NATIVE = {
+    on: function () { return !!(FS() && FT()); },
+    uri: function (p) { return FS().getUri({ directory: DIRK, path: 'packs/' + p }).then(function (r) { return r.uri; }); },
+    url: function (p) { return NATIVE.uri(p).then(function (u) { return CAP().convertFileSrc(u); }); },
+    read: function (p) { return NATIVE.url(p).then(function (u) { return fetch(u); }).then(function (r) { if (!r.ok) throw new Error('missing ' + p); return r.arrayBuffer(); }); },
+    fetchTo: function (url, p) { var dir = p.replace(/[^/]*$/, '');
+      return FS().mkdir({ directory: DIRK, path: 'packs/' + dir, recursive: true }).catch(function () {})
+        .then(function () { return NATIVE.uri(p); }).then(function (u) { return FT().downloadFile({ url: url, path: u }); })
+        .then(function () { return NATIVE.read(p); }); },
+    write: function (p, text) { return FS().writeFile({ directory: DIRK, path: 'packs/' + p, data: text, encoding: 'utf8', recursive: true }); },
+    drop: function (dir) { return FS().rmdir({ directory: DIRK, path: 'packs/' + dir.replace(/\/$/, ''), recursive: true }).catch(function () {}); },
+    base: function (dir) { return NATIVE.url(dir); }
+  };
+  var CN = 'pp-packs-v1', key = function (p) { return new URL('/__pp_packs__/' + p, location.href).href; };
+  var WEB = {
+    on: function () { return !!W.caches; },
+    read: function (p) { return caches.open(CN).then(function (c) { return c.match(key(p)); }).then(function (r) { if (!r) throw new Error('missing ' + p); return r.arrayBuffer(); }); },
+    fetchTo: function (url, p, check) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function (b) { return check(b).then(function (ok) { if (!ok) return b; return caches.open(CN).then(function (c) { return c.put(key(p), new Response(b)); }).then(function () { return b; }); }); }); },
+    write: function (p, text) { return caches.open(CN).then(function (c) { return c.put(key(p), new Response(text)); }); },
+    drop: function (dir) { return caches.open(CN).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return r.url.indexOf(key(dir)) === 0; }).map(function (r) { return c.delete(r); })); }); }).catch(function () {}); },
+    base: function () { return Promise.resolve(null); }
+  };
+  var ST = function () { return NATIVE.on() ? NATIVE : WEB; };
+
+  /* ---------------------------------------------------------------- install one world's pack (resumable, every file checked) */
+  var jobs = {}, listeners = [];
+  /* MIRRORS (owner 7 Dec — free unlimited downloads): C.bases = [Cloudflare (mgg-packs Worker), GitHub Pages], the same packs/ tree
+     on both (tools/app-ci/packs-cdn-sync.sh). The manifest comes from the first base that answers with THIS build's key; each file
+     is tried on that same base first and, on a network error, an HTTP error or a SHA-256 mismatch, on the next base at once (one
+     manifest, every file checked against it, so a file from any mirror is the same file). The base that answered last is tried
+     first for the rest of this app session (sessionStorage, never saved). Only in a build with a CDN: packs.mjs cuts these blocks
+     out of a one-base build, which is then byte for byte the runtime from before the mirrors. */
+  var BASES = C.bases && C.bases.length ? C.bases : [C.base], SB = '__ppPacksBase';
+  var order = function () { var p = null; try { p = sessionStorage.getItem(SB); } catch (e) {} var L = BASES.slice(), i = L.indexOf(p); if (i > 0) { L.splice(i, 1); L.unshift(p); } return L; };
+  var worked = function (b) { try { if (sessionStorage.getItem(SB) !== b) sessionStorage.setItem(SB, b); } catch (e) {} };
+  var manifestFrom = function (dir, c, n) { var L = order(), i = 0;
+    var next = function (e0) { if (i >= L.length) return Promise.reject(e0 || new Error('network')); var b = L[i++];
+      return fetch(b + dir + 'manifest.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+        .then(function (txt) { var M = JSON.parse(txt); if (M.format !== 1 || M.key !== c.k || !M.world || M.world.n !== n) throw new Error('pack does not match this app');
+          worked(b); return { ok: true, text: function () { return Promise.resolve(txt); } }; })
+        .then(null, function (e) { return next(e); }); };
+    return next(null); };
+  var tell = function (n, st) { for (var i = 0; i < listeners.length; i++) { try { listeners[i](n, st); } catch (e) {} } };
+  function install(n) {
+    if (jobs[n]) return jobs[n].p;
+    var c = cfgOf(n), S = ST(), job = { n: n, done: 0, total: (c && c.bytes) || 1, why: '' }; jobs[n] = job;
+    var dir = dirOf(n);
+    var fail = function (e) { job.why = (e && e.message) || 'network'; delete jobs[n]; tell(n, { fail: job.why }); throw e; };
+    job.p = (!c ? Promise.reject(new Error('not a pack world')) : !S.on() ? Promise.reject(new Error('no storage')) : manifestFrom(dir, c, n))
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function (txt) {
+        var M = JSON.parse(txt); if (M.format !== 1 || M.key !== c.k || !M.world || M.world.n !== n) throw new Error('pack does not match this app');
+        if (M.off) throw new Error('resting');
+        job.total = M.bytes || job.total;
+        var part = ls(PART, {}); if (!part[n] || part[n].k !== c.k) part[n] = { k: c.k, ok: {} }; lss(PART, part);
+        var todo = M.files.filter(function (f) { if (part[n].ok[f.path]) { job.done += f.bytes; return false; } return true; });
+        tell(n, { pct: job.done / job.total });
+        var i = 0, last = 0;
+        
+        var one = function (f, tries, L, bi) {   // L: this file's base order (the last good base first), bi: the base tried now
+          if (!L) { L = order(); bi = 0; }
+          var check = function (b) { return sha256(b).then(function (h) { return h === f.sha256 && b.byteLength === f.bytes; }); };
+          var again = function (e) { if (job.err) throw e; if (bi + 1 < L.length) return one(f, tries, L, bi + 1);
+            if (tries < 2) return new Promise(function (r) { setTimeout(r, 800 * (tries + 1)); }).then(function () { return one(f, tries + 1); }); throw e; };
+          return S.fetchTo(L[bi] + dir + f.path, dir + f.path, check).then(function (b) { return check(b); }).then(function (ok) {
+            if (!ok) return again(new Error('checksum ' + f.path));
+            worked(L[bi]); job.done += f.bytes; var P = ls(PART, {}); if (P[n]) { P[n].ok[f.path] = 1; lss(PART, P); }
+            var t = Date.now(); if (t - last > 200) { last = t; tell(n, { pct: job.done / job.total }); } }, again); };
+        /* three lanes; the first file that fails for good stops every lane from taking another file, and the job reports only when
+           all lanes are idle — so "Download paused" never leaves a download running behind it, and ↻ Try again starts clean */
+        var lane = function () { if (job.err || i >= todo.length) return Promise.resolve(); var f = todo[i++]; return one(f, 0).then(lane, function (e) { job.err = job.err || e; }); };
+        return Promise.all([lane(), lane(), lane()]).then(function () { if (job.err) throw job.err; return S.write(dir + 'manifest.json', txt); });
+      })
+      .then(function () {
+        var I = ls(LSK, {}), old = I[n]; I[n] = c.k; lss(LSK, I); var P = ls(PART, {}); delete P[n]; lss(PART, P);
+        if (old && old !== c.k) S.drop('w' + n + '-' + old + '/');
+        delete jobs[n]; tell(n, { pct: 1, done: true }); return true;
+      }, fail);
+    return job.p;
+  }
+
+  /* ---------------------------------------------------------------- UI: one card (the hole page) / sheet (the menu) */
+  var css = function () { if (D.getElementById('ppk-css')) return; var s = D.createElement('style'); s.id = 'ppk-css';
+    s.textContent = '.ppk{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,16,26,.72);font:600 16px/1.35 system-ui,-apple-system,sans-serif;color:#fff}'
+      + '.ppk>div{width:100%;max-width:360px;background:#1b2433;border-radius:22px;padding:22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:center}'
+      + '.ppk small{display:block;opacity:.7;letter-spacing:.08em;font-size:12px}.ppk b{display:block;font-size:21px;margin:4px 0 8px}.ppk p{margin:0 0 14px;font-weight:500;opacity:.92}'
+      + '.ppk .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 0 6px}.ppk .bar i{display:block;height:100%;width:0;background:#ffd23f;border-radius:6px;transition:width .25s}'
+      + '.ppk .pc{font-size:13px;opacity:.8;margin-bottom:12px}.ppk button{display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:700 16px system-ui,-apple-system,sans-serif;background:#ffd23f;color:#1b2433}'
+      + '.ppk button.g{background:rgba(255,255,255,.12);color:#fff}'
+      + '.ppkb{position:absolute;right:12px;top:12px;z-index:3;padding:5px 10px;border-radius:999px;background:rgba(10,16,26,.72);color:#fff;font:700 12px system-ui,-apple-system,sans-serif;pointer-events:none}';
+    (D.head || D.documentElement).appendChild(s); };
+  function card(o) {   // o: { kicker, title, text, bar, buttons: [{ label, go, ghost }] } → { el, set(o) }
+    css(); var el = D.getElementById('ppk') || D.createElement('div'); el.id = 'ppk'; el.className = 'ppk'; el.setAttribute('role', 'dialog');
+    var set = function (q) { el.innerHTML = '<div><small></small><b></b><p></p>' + (q.bar != null ? '<div class="bar"><i></i></div><div class="pc"></div>' : '') + '</div>';
+      var box = el.firstChild; box.querySelector('small').textContent = q.kicker || ''; box.querySelector('b').textContent = q.title || ''; box.querySelector('p').textContent = q.text || '';
+      if (q.bar != null) { box.querySelector('.bar i').style.width = Math.round(q.bar * 100) + '%'; box.querySelector('.pc').textContent = Math.round(q.bar * 100) + ' %'; }
+      (q.buttons || []).forEach(function (b) { var x = D.createElement('button'); x.type = 'button'; x.textContent = b.label; if (b.ghost) x.className = 'g'; x.onclick = function () { b.go(el); }; box.appendChild(x); }); };
+    set(o); (D.body || D.documentElement).appendChild(el);
+    return { el: el, set: set, bar: function (p) { var i = el.querySelector('.bar i'), t = el.querySelector('.pc'); if (i) i.style.width = Math.round(p * 100) + '%'; if (t) t.textContent = Math.round(p * 100) + ' %'; }, close: function () { if (el.parentNode) el.parentNode.removeChild(el); } };
+  }
+  var why = function (e) { var m = (e && e.message) || ''; return /resting/.test(m) ? 'This world is resting for a quick fix — please try again a little later.' : /match/.test(m) ? 'This world needs the latest version of the app.' : 'The download stopped — check your connection and try again. What is already down is kept.'; };
+
+  /* ---------------------------------------------------------------- a paid HOLE page */
+  function holePage(P) {
+    var c = cfgOf(P.w), S = ST(), dir = 'w' + P.w + '-' + P.k + '/';
+    var toMenu = function () { try { if (W.__ppSH && W.__ppSH.menu) { W.__ppSH.menu(); return; } } catch (e) {} location.href = ['..', '..', 'menu', 'index.html'].join('/'); };   /* (a hole page <tree>/w<N>/<slot>/ → <tree>/menu/; joined so check-www, which reads this file from the menu page too, does not take it for a menu-relative link) */
+    var mbtn = { label: '⌂ Menu', ghost: true, go: toMenu };
+    var start = function () {
+      return S.read(dir + 'manifest.json').then(function (mb_) { var M = JSON.parse(new TextDecoder().decode(mb_)), hf = 'h' + P.s + '.json', f = null;
+        for (var i = 0; i < M.files.length; i++) if (M.files[i].path === hf) f = M.files[i];
+        if (!f || M.key !== P.k) throw new Error('missing hole');
+        return S.read(dir + hf).then(function (b) { return sha256(b).then(function (h) { if (h !== f.sha256) throw new Error('missing hole (checksum)'); return b; }); }); })
+        .then(function (b) {
+          var Dt = JSON.parse(new TextDecoder().decode(b)), refs = [];
+          (function walk(o) { for (var k in o) { if (!Object.prototype.hasOwnProperty.call(o, k)) continue; var v = o[k]; if (typeof v === 'string') { if (v.indexOf('@pk/') === 0) refs.push([o, k, v.slice(4)]); } else if (v && typeof v === 'object') walk(v); } })(Dt);
+          return S.base(dir).then(function (base) {
+            if (base) { refs.forEach(function (r) { r[0][r[1]] = base + r[2]; }); return Dt; }
+            var memo = {}; return Promise.all(refs.map(function (r) { if (!memo[r[2]]) memo[r[2]] = S.read(dir + r[2]).then(function (x) { return URL.createObjectURL(new Blob([x], { type: /\.webp$/.test(r[2]) ? 'image/webp' : /\.png$/.test(r[2]) ? 'image/png' : /\.jpe?g$/.test(r[2]) ? 'image/jpeg' : /\.mp3$/.test(r[2]) ? 'audio/mpeg' : '' })); });
+              return memo[r[2]].then(function (u) { r[0][r[1]] = u; }); })).then(function () { return Dt; });
+          });
+        })
+        .then(function (Dt) {
+          if (Dt.grid && Dt.grid.zf === 2) gridz(Dt.grid);
+          W.HOLE_DATA = Dt; try { W.dispatchEvent(new Event('pp-holedata')); } catch (e) {}
+          var park = D.querySelector('script[type="text/x-pp-engine"]'); if (!park) return;
+          var s = D.createElement('script'); s.src = park.getAttribute('data-src'); s.async = false; park.parentNode.replaceChild(s, park);
+        });
+    };
+    var get = function () {
+      if (ls(OWN, []).indexOf(P.w) < 0 && !installed(P.w)) {
+        card({ kicker: 'WORLD ' + P.w, title: 'This world is locked', text: 'Unlock it from the world list to play it.', buttons: [mbtn] }); return; }
+      var k = card({ kicker: 'WORLD ' + P.w, title: 'Getting this world ready', text: 'A one-time download of ' + mb((c && c.bytes) || 0) + ' MB — after that it plays offline.', bar: 0, buttons: [mbtn] });
+      var on = function (n, st) { if (n !== P.w) return; if (st.pct != null) k.bar(st.pct); };
+      listeners.push(on);
+      install(P.w).then(function () { k.close(); return start(); }).catch(function (e) {
+        k.set({ kicker: 'WORLD ' + P.w, title: 'Download paused', text: why(e), buttons: [{ label: '↻ Try again', go: function () { k.close(); get(); } }, mbtn] }); });
+    };
+    var go = function () { start().catch(function () { var I = ls(LSK, {}); if (I[P.w] === P.k) { delete I[P.w]; lss(LSK, I); } get(); }); };
+    if (!c || c.k !== P.k) { card({ kicker: 'WORLD ' + P.w, title: 'This world needs an update', text: 'Please update the app to play it.', buttons: [mbtn] }); return; }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+  }
+
+  /* the physics grid's compact form (tools/app-ci/gridz.mjs DECODER — the same steps) */
+  function gridz(g) { var s = atob(g.z), n = g.w * g.h, w = g.w, u = new Uint8Array(n), i = 0, p = 0, L = s.length, x = 0, v, k, c, r, m, b;
+    while (p < L) { v = s.charCodeAt(p++);
+      if (v === 255) { k = 0; m = 1; do { b = s.charCodeAt(p++); k += (b & 127) * m; m *= 128; } while (b & 128); if (k) { for (c = 0; c < k; c++, i += w) u.copyWithin(i, i - w, i); continue; } }
+      r = 0; m = 1; do { b = s.charCodeAt(p++); r += (b & 127) * m; m *= 128; } while (b & 128); if (v) { u.fill(v, i, i + r); if (v > x) x = v; } i += r; }
+    if (i !== n) throw new Error('gridz ' + i + '/' + n);
+    var o = ''; if (x < 128 && typeof TextDecoder === 'function') try { o = new TextDecoder('latin1').decode(u); } catch (e) { o = ''; }
+    if (o.length !== n) { o = ''; for (var q = 0, CH = 32768; q < n; q += CH) o += String.fromCharCode.apply(null, u.subarray(q, q + CH)); }
+    g.b64 = btoa(o); delete g.z; delete g.zf; }
+
+  /* ---------------------------------------------------------------- the MENU */
+  function menuPage() {
+    var has = function (n) { try { return !!(W.PPStore && W.PPStore.hasWorld(n)); } catch (e) { return false; } };
+    var own = function () { var L = [], ws = C.worlds || {}; for (var n in ws) if (has(+n)) L.push(+n); var o = ls(OWN, null); if (!o || o.join() !== L.join()) lss(OWN, L); return L; };
+    var sheet = function (n, then) {
+      var c = cfgOf(n), k = card({ kicker: 'WORLD ' + n, title: 'Downloading this world', text: 'A one-time download of ' + mb(c.bytes) + ' MB — after that it plays offline.', bar: jobs[n] ? jobs[n].done / jobs[n].total : 0,
+        buttons: [{ label: 'Keep playing — download in the background', ghost: true, go: function () { k.close(); k = null; } }] });
+      var on = function (m, st) { if (m !== n || !k) return; if (st.pct != null) k.bar(st.pct); };
+      listeners.push(on);
+      install(n).then(function () { if (k) { k.close(); k = null; then(); } }).catch(function (e) {
+        if (!k) return; k.set({ kicker: 'WORLD ' + n, title: 'Download paused', text: why(e), buttons: [{ label: '↻ Try again', go: function () { k.close(); k = null; sheet(n, then); } }, { label: 'Close', ghost: true, go: function () { k.close(); k = null; } }] }); });
+    };
+    var wrap = function () { var f = W.showWorld; if (typeof f !== 'function' || f.__ppk) return;
+      var g = function (n) { own(); if (cfgOf(n) && has(n) && !installed(n)) { sheet(n, function () { f(n); }); return; } return f.apply(this, arguments); };
+      g.__ppk = 1; W.showWorld = g; };
+    /* the world cards: "⬇ 48 MB" on a world you own that is not on the phone, the % while it downloads (on change only) */
+    var badges = function () { own(); var cs = D.querySelectorAll('.wcard');
+      for (var i = 0; i < cs.length; i++) { var el = cs[i], nn = el.querySelector('.wnum'), n = nn ? +nn.textContent : 0, c = cfgOf(n), t = '';
+        if (c && !installed(n) && has(n)) t = jobs[n] ? '⬇ ' + Math.round(jobs[n].done / jobs[n].total * 100) + ' %' : '⬇ ' + mb(c.bytes) + ' MB';
+        var b = el.querySelector('.ppkb'); if (!t) { if (b) b.parentNode.removeChild(b); continue; }
+        if (!b) { css(); b = D.createElement('div'); b.className = 'ppkb'; el.appendChild(b); } if (b.textContent !== t) b.textContent = t; } };
+    var boot = function () { wrap(); badges(); setInterval(function () { wrap(); badges(); }, 1000); };
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
+  }
+
+  W.__ppPacks = { install: install, installed: installed, cfg: C, jobs: jobs, on: function (f) { listeners.push(f); }, sha256: sha256, shaJs: shaJs, gridz: gridz };   // (sha256/shaJs/gridz: unit tests)
+  if (W.__ppPack) holePage(W.__ppPack); else menuPage();
+})();
