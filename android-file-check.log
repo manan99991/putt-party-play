@@ -6,7 +6,7 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 5m 22s
+BUILD SUCCESSFUL in 5m 44s
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
@@ -16,8 +16,8 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 5m 37s
--rw-r--r-- 1 runner runner 387962298 Dec 17 23:33 app/build/outputs/apk/debug/app-debug.apk
+BUILD SUCCESSFUL in 5m 54s
+-rw-r--r-- 1 runner runner 387962298 Dec 18 00:03 app/build/outputs/apk/debug/app-debug.apk
 == APK size: 387962298 bytes
 == FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
 == FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
@@ -69,8 +69,13 @@ INSTRUMENTATION_STATUS: test=openWithAVobPlaysTheMp4AndTheVideoToolsGetIt
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=androidx.test.uiautomator.StaleObjectException
+	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
+Error in eachFileInsideAnArchiveGetsItsOwnPage(com.handytools.app.LegacyVideoOnDeviceTest):
+androidx.test.uiautomator.StaleObjectException
+	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
-INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
@@ -81,8 +86,10 @@ INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
 java.lang.AssertionError: Open didn't play the converted MP4 (no 'Plays for' line)
 	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysTheMp4AndTheVideoToolsGetIt(LegacyVideoOnDeviceTest.kt:142)
+androidx.test.uiautomator.StaleObjectException
+	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
 FAILURES!!!
-Tests run: 12,  Failures: 1
+Tests run: 12,  Failures: 2
 == what each door showed
 FILEOPEN| Open with, file:// MKV, no type: page ok
 FILEOPEN| Open with, MKV: opened
@@ -95,12 +102,10 @@ FILEOPEN| Share, unknown .xyz: page ok
 FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
-LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1408), 31 progress steps, 1004 ms
-LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1400), 31 progress steps, 452 ms
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1410), 31 progress steps, 613 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1405), 31 progress steps, 513 ms
 LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
 LEGACY| file page: the video tools are offered with the MP4
-LEGACY| bundle.zip › notes.txt: own page, Open first, opened
-LEGACY| bundle.tgz › list.txt: own page, Open first, opened
-LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 1395), 58 progress steps, 436 ms
-LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1382), 14 progress steps, 179 ms
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 1392), 58 progress steps, 616 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1373), 14 progress steps, 217 ms
 == app errors
