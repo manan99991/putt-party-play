@@ -99,7 +99,7 @@ object SeeLogic {
         else p.labels.firstOrNull()?.first?.let { parts.add("I see $it.") }
         if (p.people == 1) parts.add("One person in view.") else if (p.people > 1) parts.add("${p.people} people in view.")
         if (p.animals.isNotEmpty()) {
-            val counts = p.animals.groupingBy { it }.eachCount().map { (k, n) -> if (n == 1) "a $k" else "$n ${k}s" }
+            val counts = p.animals.groupBy { it }.mapValues { it.value.size }.map { (k, n) -> if (n == 1) "a $k" else "$n ${k}s" }
             parts.add("Also " + counts.joinToString(" and ") + ".")
         }
         val others = p.labels.drop(1).map { it.first }.filter { it !in generic && it != scene }.take(3)

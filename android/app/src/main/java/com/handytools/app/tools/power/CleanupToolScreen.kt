@@ -173,7 +173,7 @@ fun CleanupToolScreen() {
             // In grouped categories (duplicates / look-alikes) a group left with only one photo is no
             // longer a duplicate of anything — drop the leftover so it doesn't linger as a false match.
             if (c.grouped) {
-                val counts = kept.groupingBy { it.group }.eachCount()
+                val counts = kept.groupBy { it.group }.mapValues { it.value.size }
                 kept = kept.filter { (counts[it.group] ?: 0) >= 2 }
             }
             c.items = kept

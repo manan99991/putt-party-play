@@ -66,7 +66,7 @@ object ContactsTransfer {
     }
 
     fun accounts(ctx: Context): List<ContactAccount> =
-        rawAccounts(ctx).values.groupingBy { it }.eachCount().map { (k, n) ->
+        rawAccounts(ctx).values.groupBy { it }.mapValues { it.value.size }.map { (k, n) ->
             val (name, type) = k
             ContactAccount(name, type, n, writable = type == null || readOnlyTypes.none { type.contains(it, true) })
         }.sortedByDescending { it.count }

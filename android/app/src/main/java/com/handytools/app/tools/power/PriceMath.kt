@@ -58,7 +58,7 @@ object PriceMath {
      */
     fun rank(entries: List<Entry>, troyOunce: Boolean = false): List<Ranked> {
         val parsed = entries.map { it to PriceDeal.parseSize(it.sizeText, troyOunce) }
-        val compareBase = parsed.mapNotNull { it.second?.base }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+        val compareBase = parsed.mapNotNull { it.second?.base }.groupBy { it }.mapValues { it.value.size }.maxByOrNull { it.value }?.key
         fun perBase(e: Entry, size: PriceDeal.Size?): Double? {
             if (e.price <= 0 || size == null || size.qty <= 0 || compareBase == null || size.base != compareBase) return null
             return if (size.base == PriceDeal.Base.COUNT) e.price / size.qty else e.price / size.qty * 100
