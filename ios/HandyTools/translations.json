@@ -78378,5 +78378,35 @@
   "ja": "「Pro」は、明るく、クリアで、くっきり仕上げた写真のベスト版です。「撮ったまま」は未加工の写真です。保存をタップするまで何も保存されません。",
   "pt": "«Pro» é a melhor versão da tua foto: mais clara, mais limpa e mais nítida. «Original» é a foto sem retoques. Nada é guardado até tocares em Guardar.",
   "zh": "“Pro”是这张照片的最佳版本——更亮、更干净、更清晰。“原图”是未处理的照片。点按“保存”前不会保存任何内容。"
+ },
+ "Tokyo nights": {
+  "de": "Tokio bei Nacht",
+  "es": "Noches de Tokio",
+  "fr": "Tokyo la nuit",
+  "hi": "टोक्यो की रातें",
+  "it": "Notti di Tokyo",
+  "ja": "東京の夜",
+  "pt": "Noites de Tóquio",
+  "zh": "东京夜景"
+ },
+ "Beach day": {
+  "de": "Strandtag",
+  "es": "Día de playa",
+  "fr": "Journée plage",
+  "hi": "समुद्र तट का दिन",
+  "it": "Giorno in spiaggia",
+  "ja": "ビーチの一日",
+  "pt": "Dia de praia",
+  "zh": "海滩日"
+ },
+ "On a billboard": {
+  "de": "Auf einer Werbetafel",
+  "es": "En una valla publicitaria",
+  "fr": "Sur un panneau",
+  "hi": "बिलबोर्ड पर",
+  "it": "Su un cartellone",
+  "ja": "ビルボードに",
+  "pt": "Num outdoor",
+  "zh": "广告牌上"
  }
 }
