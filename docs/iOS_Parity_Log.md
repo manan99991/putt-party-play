@@ -336,3 +336,14 @@ Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic) 
   workflow catches androidTest issues.
 iOS was only read; no iOS file changed. Proven: device 50225323983 (PartialsOnDeviceTest flipbook + scan split, "OK"),
 build 50216483286 (unit incl. DocSplitTest). Still short on Scan: size-limit export, reminder-from-bill.
+
+## Android parity — partials, Cleaner Quick Sort (18 Dec 2026, branch android-parity-partials)
+Ported `ios/HandyTools/Tools/QuickSortView.swift` + its `QuickSort` engine. `tools/power/QuickSort.kt` is an
+immutable, unit-tested port (keep/delete/undo/pile/pileBytes/goal; `QuickSortTest`). `tools/power/QuickSortScreen.kt`
+is the full-screen card deck reached from a card at the top of the Cleaner's Space tab: six sources (Quick 20, This
+month, Free 1 GB, Free 5 GB, Screenshots, Videos) via MediaStore, swipe right to keep / left to a delete pile (or the
+Keep/Delete/Undo buttons), a pile-review grid (tap to keep after all), and a one-tap clear through the recoverable
+Trash — Android's system "move to trash" confirm on R+, Tenzy's own `.trash` on API 26–29. Nothing deleted until the
+end. iOS was only read; no iOS file changed. Proven: build 50228985637 (unit QuickSortTest), device 50228988216
+(PartialsOnDeviceTest: the screen opens with its source picker). Note: the screenshots with/without-people split was
+already on Android (ShotsReview) — that audit row was stale. Still short on Cleaner: the "notify when it's time to clean" reminder.
