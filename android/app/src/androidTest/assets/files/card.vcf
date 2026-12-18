@@ -1,0 +1,6 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Test Person
+TEL:+15551234567
+EMAIL:t@example.com
+END:VCARD

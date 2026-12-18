@@ -143,4 +143,71 @@ class FileOpenOnDeviceTest {
         assertFilePage("Open with, file:// MKV, no type")
         openAndCheck("Open with, MKV", "clip.mkv")
     }
+
+    /**
+     * The permanent intake-matrix gate (18 Dec, Manan: "that bar on all the file types… from all the locations"): EVERY
+     * kind of file Tenzy can receive lands on the File Options page with Open FIRST and no "couldn't open" line — images,
+     * every video (incl. legacy VOB/WMV/AVI/MOV/MKV), audio, PDF, CSV/text, contacts (.vcf), calendar (.ics), archives,
+     * and an unknown type. A kind missing from this list — i.e. a category Tenzy stops routing to the page — fails the
+     * build (the category check below), and any kind that dead-ends fails its own row.
+     */
+    @Test fun everyFileTypeLandsOnFileOptionsOpenFirst() {
+        // (fixture, mime, category) — `category` groups kinds so the gate can prove every category is covered.
+        val types = listOf(
+            Triple("img.png", "image/png", "image"),
+            Triple("img.jpg", "image/jpeg", "image"),
+            Triple("img.gif", "image/gif", "image"),
+            Triple("img.webp", "image/webp", "image"),
+            Triple("clip.mov", "video/quicktime", "video"),
+            Triple("clip.mkv", "video/x-matroska", "video"),
+            Triple("clip.avi", "video/x-msvideo", "legacy-video"),
+            Triple("clip.wmv", "video/x-ms-wmv", "legacy-video"),
+            Triple("dvd-mp2.vob", "application/octet-stream", "legacy-video"),
+            Triple("sound.mp3", "audio/mpeg", "audio"),
+            Triple("sound.m4a", "audio/mp4", "audio"),
+            Triple("letter.pdf", "application/pdf", "pdf"),
+            Triple("data.csv", "text/csv", "csv"),
+            Triple("note.txt", "text/plain", "text"),
+            Triple("card.vcf", "text/vcard", "contacts"),
+            Triple("event.ics", "text/calendar", "calendar"),
+            Triple("bundle.zip", "application/zip", "archive"),
+            Triple("mystery.xyz", "application/octet-stream", "unknown"),
+        )
+        // Build fails if a whole category is dropped from the matrix.
+        val required = setOf("image", "video", "legacy-video", "audio", "pdf", "csv", "text", "contacts", "calendar", "archive", "unknown")
+        val covered = types.map { it.third }.toSet()
+        assertTrue("intake matrix is missing categories: ${required - covered}", covered.containsAll(required))
+
+        // Tap Open on a few representative kinds to prove the file really shows; for the rest, Open-first + no error is the gate.
+        val tapOpen = setOf("img.png", "letter.pdf", "note.txt", "data.csv", "bundle.zip")
+        for ((file, mime, cat) in types) {
+            val f = fixture(file)
+            launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(f), mime))
+            assertFilePage("ACTION_VIEW $cat ($file)", listOf("Open with another app"))
+            if (file in tapOpen) openAndCheck("ACTION_VIEW $cat ($file)", file.substringBefore('.'))
+            device.pressHome()
+        }
+        android.util.Log.i("FILEOPEN", "FILEOPEN| intake matrix: ${types.size} kinds, all land on File Options Open-first")
+    }
+
+    /**
+     * The other entry points converge on the same File Options page (18 Dec): the Share sheet (ACTION_SEND), and the
+     * generic open with no declared type — the mechanisms behind "Open in", AirDrop, mail/message attachments and cloud
+     * files. Each must land on the page, Open first, no error. (The Home file tile uses the in-app picker; covered by the
+     * File Opener tool's own flow.)
+     */
+    @Test fun everyEntryPointLandsOnFileOptions() {
+        // Share sheet, a few kinds.
+        for ((file, mime) in listOf("img.png" to "image/png", "letter.pdf" to "application/pdf", "sound.mp3" to "audio/mpeg")) {
+            val f = fixture(file)
+            launch(Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, content(f)))
+            assertFilePage("ACTION_SEND ($file)", listOf("Open with another app"))
+            device.pressHome()
+        }
+        // Open with, no declared type at all (some senders): still lands on the page.
+        val f = fixture("event.ics")
+        launch(Intent(Intent.ACTION_VIEW).setData(content(f)))
+        assertFilePage("ACTION_VIEW no-type (event.ics)")
+        device.pressHome()
+    }
 }
