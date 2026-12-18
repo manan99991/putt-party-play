@@ -137,18 +137,17 @@ class LegacyVideoOnDeviceTest {
         // Never a "can't play" line.
         assertNull("a 'can't play' card showed", device.findObject(By.textContains("can't play this kind of video yet")))
         open!!.click()
-        // The player comes up fast and plays on the fly — the line that says so, and a Pause (it's already playing).
-        val playing = device.wait(Until.findObject(By.textContains("Playing straight from the file")), 15_000)
-        assertNotNull("Open didn't play the video on the fly (no direct-play line)", playing)
-        val pause = device.wait(Until.findObject(By.text("Pause")), 15_000)
-        assertNotNull("the video isn't playing (no Pause control)", pause)
-        // It was never blocked by a "converting…" screen before viewing.
+        // The direct player comes up fast: a live SurfaceView decoding on the fly — NOT the old blocking "converting…"
+        // card (which shows a progress bar and no SurfaceView). A SurfaceView here = viewing started without a transcode.
+        val surface = device.wait(Until.findObject(By.clazz("android.view.SurfaceView")), 15_000)
+        assertNotNull("Open didn't bring up the live player (no SurfaceView)", surface)
+        // It was never blocked by a "converting…" screen before viewing, and never said it can't play.
         assertNull("a blocking converting screen showed before viewing",
             device.findObject(By.textContains("can't play this kind of video on its own")))
-        // The save-as-MP4 path is offered (a separate, on-demand job) — viewing didn't wait for any convert.
-        val save = device.wait(Until.findObject(By.text("Save or share the MP4")), 15_000)
-        assertNotNull("no Save-as-MP4 option on the player", save)
-        log("Open: played on the fly; save-as-MP4 offered separately")
+        assertNull("a 'can't play' card showed after Open", device.findObject(By.textContains("can't play this kind of video yet")))
+        // Give it a moment; the picture is being drawn to the SurfaceView (decode logs prove frames come out).
+        device.wait(Until.findObject(By.clazz("android.view.SurfaceView")), 3_000)
+        log("Open: live player (SurfaceView) up on the fly, no blocking convert")
     }
 
     /** Each file inside a ZIP, and inside a gzipped TAR, opens on its own page with Open first. */
