@@ -1,5 +1,3 @@
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-e: The daemon has terminated unexpectedly on startup attempt #2 with error code: 0. The daemon process output:
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:442:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
@@ -8,7 +6,7 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 4m 55s
+BUILD SUCCESSFUL in 5m 49s
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
@@ -18,8 +16,8 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 4m 49s
--rw-r--r-- 1 runner runner 387996238 Dec 18 06:20 app/build/outputs/apk/debug/app-debug.apk
+BUILD SUCCESSFUL in 6m 9s
+-rw-r--r-- 1 runner runner 387996238 Dec 18 06:43 app/build/outputs/apk/debug/app-debug.apk
 == APK size: 387996238 bytes
 == FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
 == FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
@@ -65,13 +63,8 @@ INSTRUMENTATION_STATUS: test=readerIsInThisBuild
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:166)
-Error in eachFileInsideAnArchiveGetsItsOwnPage(com.handytools.app.LegacyVideoOnDeviceTest):
-androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:166)
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
@@ -80,10 +73,7 @@ INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:166)
-FAILURES!!!
-Tests run: 12,  Failures: 1
+OK (12 tests)
 == what each door showed
 FILEOPEN| Open with, file:// MKV, no type: page ok
 FILEOPEN| Open with, MKV: opened
@@ -97,12 +87,14 @@ FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
 LEGACY| Open: played on the fly (player reached Playing), no blocking convert
-LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1044), 31 progress steps, 1036 ms
-LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1085), 31 progress steps, 940 ms
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1063), 31 progress steps, 1245 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1045), 31 progress steps, 1020 ms
 LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
 LEGACY| bundle.zip › notes.txt: own page, Open first, opened
-LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 979), 58 progress steps, 1119 ms
-LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1049), 14 progress steps, 580 ms
+LEGACY| bundle.tgz › list.txt: own page, Open first, opened
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 1022), 58 progress steps, 994 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1001), 14 progress steps, 693 ms
 == app errors
-E/BufferQueueProducer(  348): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15c00000013,api:0,p:-1,c:348) disconnect: not connected (req=2)
-E/BufferQueueProducer(  348): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15c00000020,api:0,p:-1,c:348) disconnect: not connected (req=2)
+E/BufferQueueProducer(  334): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:14e00000013,api:0,p:-1,c:334) disconnect: not connected (req=2)
+E/SurfaceFlinger(  334): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0] rejecting buffer: bufWidth=974, bufHeight=548, front.active_legacy.{w=974, h=649}
+E/BufferQueueProducer(  334): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:14e00000020,api:0,p:-1,c:334) disconnect: not connected (req=2)
