@@ -26,6 +26,11 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
           xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        # Xcode 27's GitHub image no longer bundles the metal compiler, so building the app's .metal shaders died with
+        # "cannot execute tool 'metal' due to missing Metal Toolchain". Download it (a no-op where it's already present,
+        # e.g. the Mac mini). Keep going if the component can't be fetched — the build then fails with the clear metal error.
+        run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
