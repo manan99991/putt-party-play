@@ -214,6 +214,21 @@ fun CleanupToolScreen() {
         }
     }
 
+    // Free 1 GB — move the biggest things across every category to the (recoverable) Trash in one tap.
+    fun freeBiggest() {
+        val s = scan ?: return
+        val items = CleanupEngine.pickBiggest(s)
+        if (items.isEmpty()) return
+        val sender = CleanupEngine.trashRequest(ctx, items.map { it.uri }, true)
+        if (sender != null) { pending = items; trashLauncher.launch(IntentSenderRequest.Builder(sender).build()) }
+        else scope.launch {
+            val moved = withContext(Dispatchers.IO) { CleanupEngine.legacyTrash(ctx, items) }
+            val names = moved.map { it.name }.toHashSet()
+            applyTrashed(items.filter { it.name in names })
+            if (moved.isEmpty()) status = "Couldn't move those — storage permission may be missing."
+        }
+    }
+
     val trashAll = (sessionTrash + systemTrash).distinctBy { it.uri.toString() }
     fun restoreAll() {
         if (modern) {
@@ -273,7 +288,8 @@ fun CleanupToolScreen() {
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
                 scanning, phase, progress, scan, scanFailed, tick, reviewing, selected, status,
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.items?.map { it.uri }?.toSet() ?: emptySet(); status = null },
-                onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() }
+                onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() },
+                onFreeBiggest = { freeBiggest() }
             )
             1 -> ContactsTab(
                 contactsGranted, contactsDenied, settingsIntent, { contactsLauncher.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)) },
@@ -325,6 +341,7 @@ private fun SpaceTab(
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     reviewing: String?, selected: Set<Uri>, status: String?,
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
+    onFreeBiggest: () -> Unit = {},
 ) {
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
@@ -350,6 +367,10 @@ private fun SpaceTab(
         status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }
         if (scan != null) {
             Spacer(Modifier.height(8.dp))
+            if (reclaim >= 1_000_000_000L) {
+                HSecondaryButton(com.handytools.app.I18n.t("Free 1 GB — the biggest first"), Modifier.fillMaxWidth()) { onFreeBiggest() }
+                Spacer(Modifier.height(8.dp))
+            }
             val cats = scan.categories
             if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, "Nothing to clean — your photos are tidy.")
             cats.forEach { c ->

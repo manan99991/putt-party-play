@@ -54257,5 +54257,15 @@
   "ja": "「位置情報とメタデータを削除」をオンにすれば、クリーンなコピーには残りません。",
   "pt": "Mantém \"Remover localização e metadados\" ligado e a cópia limpa não a levará.",
   "zh": "保持“清除位置与元数据”开启，干净副本就不会带有它。"
+ },
+ "Free 1 GB — the biggest first": {
+  "de": "1 GB freigeben – die größten zuerst",
+  "es": "Liberar 1 GB: los más grandes primero",
+  "fr": "Libérer 1 Go — les plus gros d'abord",
+  "hi": "1 GB खाली करें — सबसे बड़े पहले",
+  "it": "Libera 1 GB — prima i più grandi",
+  "ja": "1 GBを空ける — 大きいものから",
+  "pt": "Libertar 1 GB — os maiores primeiro",
+  "zh": "释放 1 GB——先清理最大的"
  }
 }

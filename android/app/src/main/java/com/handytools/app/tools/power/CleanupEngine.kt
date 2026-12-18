@@ -37,6 +37,19 @@ internal object CleanupEngine {
     private const val BLUR_CAP = 500
     private const val PREFS = "tenzy_cleanup_trash"
 
+    /** "Free 1 GB" — the biggest items first until [target] bytes are covered. Pure and generic, so a JVM test
+     *  holds it without needing a Uri. */
+    fun <T> biggestUntil(items: List<T>, target: Long, size: (T) -> Long): List<T> {
+        val out = ArrayList<T>()
+        var sum = 0L
+        for (i in items.sortedByDescending(size)) { if (sum >= target) break; out.add(i); sum += size(i) }
+        return out
+    }
+
+    /** The biggest things across every category to free [targetBytes] (defaults to 1 GB), each once. */
+    fun pickBiggest(scan: CleanScan, targetBytes: Long = 1_000_000_000L): List<CleanItem> =
+        biggestUntil(scan.categories.flatMap { it.items }.distinctBy { it.uri.toString() }, targetBytes) { it.size }
+
     fun scan(ctx: Context, onPhase: (String, Float) -> Unit): CleanScan {
         onPhase("Measuring storage…", 0.08f)
         val storage = runCatching { StorageEngine.scan(ctx) }.getOrNull()
