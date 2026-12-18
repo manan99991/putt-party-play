@@ -347,3 +347,13 @@ Trash — Android's system "move to trash" confirm on R+, Tenzy's own `.trash` o
 end. iOS was only read; no iOS file changed. Proven: build 50228985637 (unit QuickSortTest), device 50228988216
 (PartialsOnDeviceTest: the screen opens with its source picker). Note: the screenshots with/without-people split was
 already on Android (ShotsReview) — that audit row was stale. Still short on Cleaner: the "notify when it's time to clean" reminder.
+
+## Android parity — partials, Cleaner "notify when it's time to clean" (18 Dec 2026, branch android-parity-partials)
+`tools/power/CleanReminder.kt` (+ CleanReminderReceiver in the manifest) is a screenshots-count reminder modelled on
+the shipped ShrinkReminder: a daily inexact alarm (no exact-alarm permission) and an on-open check nudge once the
+phone holds more than a chosen number of screenshots (100/300/500 or your own), at most once a day, with a "Send me a
+test" button; the notification opens the Cleaner (route "cleanup"). `CleanupEngine.screenshotCount` is a cheap
+MediaStore count. The firing rule + message are pure and unit-tested (CleanReminderTest); the Test-run notification is
+checked on device. UI card lives at the top of the Cleaner's Space tab. Proven: build 50231682815 (unit), device
+50231685594. This closes the Cleaner's smart-alert gap (big-video "notify" already ships in Shrink Videos; a low-space
+nudge is the one remaining kind). iOS was only read.
