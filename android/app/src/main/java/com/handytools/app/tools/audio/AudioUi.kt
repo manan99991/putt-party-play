@@ -112,7 +112,9 @@ fun rememberSoundPicker(multiple: Boolean = false, onPicked: (List<Uri>) -> Unit
         val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { if (it.isNotEmpty()) onPicked(it) }
         return { l.launch(types) }
     }
-    val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) onPicked(listOf(u)) }
+    val openRoute = com.handytools.app.LocalOpenTool.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) onPicked(listOf(u)) }
     return { l.launch(types) }
 }
 

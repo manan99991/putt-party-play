@@ -1,0 +1,87 @@
+name: Android file opening check
+
+# 14 Dec: builds the app, runs the unit tests, and runs the file-opening tests (FileOpenOnDeviceTest) on an emulator —
+# every way a file comes in lands on the file page with Open first. Never publishes an APK or touches Play.
+on:
+  push:
+    branches: [fix-file-open]
+    paths: ["android/**", ".github/workflows/android-file-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-file-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+
+      - name: Old-video reader (FFmpeg, LGPL; cached)
+        uses: ./.github/actions/android-ffmpeg
+
+      - name: Unit tests
+        continue-on-error: true   # reported in the log; the file-opening tests still run
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../check.log
+      - name: Build the app and its on-device tests
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true --warning-mode none 2>&1 | tee -a ../check.log
+          ls -la app/build/outputs/apk/debug/app-debug.apk | tee -a ../check.log
+          # What FFmpeg adds: per phone type (a Play install downloads only its own), from the APK itself.
+          { echo "== APK size: $(stat -c %s app/build/outputs/apk/debug/app-debug.apk) bytes"
+            unzip -lv app/build/outputs/apk/debug/app-debug.apk | awk '$NF ~ /^lib\/.*\/lib(av|sw|tenzyff)/ { split($NF, p, "/"); raw[p[2]] += $1; packed[p[2]] += $3 } END { for (a in raw) printf "== FFmpeg libs %s: %d bytes (%d in the APK)\n", a, raw[a], packed[a] }'; } | tee -a ../check.log
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Boot an emulator and run the file-opening tests
+        run: |
+          set -o pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          yes | sdkmanager "system-images;android-30;google_apis;x86_64" >/dev/null 2>&1 && echo "image ok"
+          echo no | avdmanager --verbose create avd --force --name dev --package "system-images;android-30;google_apis;x86_64" --device pixel_6 2>&1 | tail -2
+          nohup emulator -avd dev -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emulator.log 2>&1 &
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done
+          adb shell settings put global hide_error_dialogs 1 || true
+          adb shell settings put global window_animation_scale 0 || true
+          adb shell settings put global transition_animation_scale 0 || true
+          adb shell settings put global animator_duration_scale 0 || true
+          sleep 30
+          adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r -g android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb logcat -c || true
+          adb shell am instrument -w -r -e class com.handytools.app.FileOpenOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest \
+            com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
+          { echo "== device tests"; grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|INSTRUMENTATION_STATUS: stack=|Error|Exception|at com\.handytools|^OK \(|FAILURES|Tests run" device-tests.log | head -160 || true
+            echo "== what each door showed"; adb logcat -d -v brief 2>/dev/null | grep -o -E "(FILEOPEN|LEGACY)\|.*" | head -120 || true
+            echo "== app errors"; adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "AndroidRuntime|com.tenzy" | head -60 || true; } | tee -a check.log || true
+          adb exec-out screencap -p > last-screen.png || true
+          grep -q "^OK (" device-tests.log
+
+      - name: Publish the log
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          { grep -E "error:|e: |FAILED|BUILD|tests completed|Test.*FAILED|app-debug.apk|== APK size|== FFmpeg libs" check.log | head -120; echo; sed -n '/== device tests/,$p' check.log | head -260; } > android-file-check.log 2>/dev/null || true
+          bash .github/publish-log.sh android-file-check android-file-check.log || true

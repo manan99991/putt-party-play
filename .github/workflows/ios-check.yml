@@ -7,6 +7,11 @@ on:
     branches-ignore: [handytools, ci-logs]
     paths: ["ios/**", ".github/workflows/ios-check.yml"]   # an empty commit runs nothing; to re-run, touch a file here
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "'mac' = Manan's Mac mini (self-hosted, waits in its queue as long as it needs); empty = GitHub's Macs"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -17,19 +22,34 @@ concurrency:
 
 jobs:
   build:
-    runs-on: xcode-27
+    # 14 Dec: two dispatches on GitHub's Macs were cancelled after 15 min in the queue with no runner (zero steps) while
+    # two other branches held the Macs; that limit is GitHub's and can't be raised here. A self-hosted job waits as
+    # long as it needs, so a dispatch can ask for the Mac mini instead (runner: mac).
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     defaults:
       run: { working-directory: ios }
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
+        # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
+        # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
+        # GITHUB_ENV carries it to every later step — same Xcode, no root, works on GitHub's Macs and the Mac mini alike.
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
-          xcodebuild -version
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$DEV" xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        # Xcode 27's GitHub image no longer bundles the metal compiler, so building the app's .metal shaders died with
+        # "cannot execute tool 'metal' due to missing Metal Toolchain". Download it (a no-op where it's already present,
+        # e.g. the Mac mini). Keep going if the component can't be fetched — the build then fails with the clear metal error.
+        run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          # The self-hosted Mac mini's runner shell doesn't source the login profile, so brew isn't on PATH.
+          # Add both Homebrew prefixes (Apple Silicon /opt/homebrew, Intel /usr/local) and only install if missing.
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          { command -v xcodegen >/dev/null 2>&1 || brew install xcodegen; xcodegen generate; xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: Test (engine unit + every-tool UI smoke)
         # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
         # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs

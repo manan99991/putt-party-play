@@ -48,9 +48,7 @@ struct PDFConvertView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onChange(of: mode) { _, _ in clearResults() }
         .onAppear { if Launch.sample, pages.isEmpty { loadSample() } }
         .handoff("pdfconvert") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
@@ -66,6 +64,7 @@ struct PDFConvertView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }

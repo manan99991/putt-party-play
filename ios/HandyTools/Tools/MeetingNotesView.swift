@@ -49,9 +49,7 @@ struct MeetingNotesView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .finishes(working, tool: "Meeting Notes")
         .handoff("meetingnotes") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
@@ -68,6 +66,7 @@ struct MeetingNotesView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a recording"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             if !store.isPremium { QuotaChip(name: "ai", limit: Limits.freeAiPerDay).environmentObject(store) }
         }

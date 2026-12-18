@@ -156,8 +156,10 @@ fun ScrubberToolScreen() {
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> usePhotos(picked) }
     val camera = com.handytools.app.ui.rememberCamera { usePhotos(listOf(it)) }
 
+    val openRoute = com.handytools.app.LocalOpenTool.current
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
         if (picked == null) return@rememberLauncherForActivityResult
+        if (LegacyVideo.sendIfOld(ctx, picked, openRoute)) return@rememberLauncherForActivityResult
         shots.clear(); manual.clear(); preview = null
         videoUri = picked; videoStatus = null; videoProgress = null
     }

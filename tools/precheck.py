@@ -253,6 +253,18 @@ for f, s2 in code.items():
         langs = tr.get(rv) or {}
         if any(not langs.get(l) for l in ("de", "es", "fr", "hi", "it", "ja", "pt", "zh")):
             bad.append(f"{os.path.relpath(f, ios)}: a word chosen at run time has no translation in every language: {rv[:60]}")
+# 14 Dec: the share sheet carries its own short table (ios/ShareExtension/translations.json); it must hold every string the
+# share sheet shows, with the app's own translations. tools/share_translations.py refreshes it.
+sys.path.insert(0, os.path.join(root, "tools"))
+import share_translations as _st
+_want = _st.table()
+_have_path = os.path.join(ios, "ShareExtension", "translations.json")
+_have = json.load(open(_have_path, encoding="utf-8")) if os.path.exists(_have_path) else {}
+if _have != _want:
+    bad.append("ShareExtension/translations.json is out of date with the share sheet's strings: run python3 tools/share_translations.py")
+for _k in _st.wanted():
+    if any(not tr.get(_k, {}).get(l) for l in ("de", "es", "fr", "hi", "it", "ja", "pt", "zh")):
+        bad.append(f"ShareExtension: \"{_k[:60]}\" has no translation in every language")
 if _data_miss: print(f"! {len(_data_miss)} on-screen strings in data without translations:", "; ".join(sorted(_data_miss)[:10]))
 for b in bad: print("✗", b)
 if miss: print(f"! {len(miss)} strings without translations (run the translation pass):", "; ".join(sorted(miss)[:15]), "…" if len(miss) > 15 else "")

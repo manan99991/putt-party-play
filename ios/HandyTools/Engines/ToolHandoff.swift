@@ -11,6 +11,11 @@ final class ToolHandoff {
     static let shared = ToolHandoff()
     private var pending: [String: ChainPayload] = [:]
     private var more: [String: [UIImage]] = [:]
+    private var files: [String: [URL]] = [:]
+
+    /// Several files for a tool that takes many (Make a Zip): every file from a share or a drop, used once.
+    func putFiles(_ urls: [URL], for tool: String) { files[tool] = urls }
+    func takeFiles(_ tool: String) -> [URL] { files.removeValue(forKey: tool) ?? [] }
 
     /// `others`: the rest of the photos when several were picked at once (the first is `payload`).
     func put(_ payload: ChainPayload, for tool: String, others: [UIImage] = []) {

@@ -45,6 +45,12 @@ struct Given: Identifiable {
     var count: Int { 1 + more.count }
     /// The file's own name when it came from Files or another app ("Vacation.jpg"), shown on the file card.
     var name: String? = nil
+    /// 14 Dec (FileLanding): the file itself on disk, name kept, so Open shows exactly what was handed over.
+    var source: URL? = nil
+    /// Several files handed over at once (a share, a drop, Open in… with many): one page lists them all.
+    var files: [URL] = []
+    /// An old video iPhone can't play (VOB, WMV, Flash…): Open converts it, and every tool gets the MP4 copy.
+    var needsConvert = false
 
     /// Markup (HTML/XML) stripped down to its readable words, so a tool — and the chooser preview —
     /// gets the text a person would read, never a wall of tags. Plain text passes straight through.
@@ -321,15 +327,6 @@ struct Given: Identifiable {
         return (try? data.write(to: tmp)) != nil ? tmp : nil
     }
 
-    /// A specific, non-dead-end message when a file can't be opened — so a ZIP isn't a vague "couldn't open"
-    /// (the app handles files, but an archive is a container of files, not a file to work on).
-    static func unsupportedNote(for url: URL) -> String {
-        let ext = url.pathExtension.lowercased()
-        if archiveExts.contains(ext) {
-            return "That's a \(ext.uppercased()) archive — a bundle of other files. Tenzy works on the files inside it, not the box. Open it in the Files app to unzip, then share one of the files from it back here."
-        }
-        return "Tenzy couldn't open that file, or has no tool for that kind of file yet."
-    }
 }
 
 /// Inline player for a video result — so a sped-up / trimmed / converted clip is watched in the app
@@ -646,10 +643,21 @@ struct BuilderView: View {
             }
             Button(L("Cancel"), role: .cancel) { renaming = nil }
         }
-        .fileImporter(isPresented: $pickingAny, allowedContentTypes: pickTypes) { r in
-            guard case .success(let url) = r else { return }
-            if Given.isZip(url), let staged = Given.stageZip(url) { note = nil; unzipping = UnzipTarget(url: staged); return }
-            if let g = Given.from(file: url) { note = nil; given = g } else { note = Given.unsupportedNote(for: url) }
+        // 14 Dec (Manan's .vob, "Tenzy couldn't open that file"): whatever is picked — one file or several, any kind —
+        // lands on its file page, Open first. Never a line on Home.
+        .fileImporter(isPresented: $pickingAny, allowedContentTypes: pickTypes, allowsMultipleSelection: true) { r in
+            guard case .success(let urls) = r, !urls.isEmpty else { return }
+            landPicked(urls)
+        }
+        .task {
+            guard case .home = face else { return }
+            // UI tests: what the Files picker hands back to the File tile, through the very same path (-pickfile <path|path>).
+            if let urls = FileLanding.testURLs("-pickfile") { try? await Task.sleep(nanoseconds: 1_500_000_000); landPicked(urls) }
+            // UI tests: a copied file pasted with the Paste button (-pastefile <path>).
+            if let urls = FileLanding.testURLs("-pastefile") {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                pasteHome(urls.compactMap { NSItemProvider(contentsOf: $0) })
+            }
         }
         .onChange(of: anyPhotos) { _, items in
             // One photo or many: all of them go to the chooser together, in the order they were picked.
@@ -1698,7 +1706,7 @@ struct BuilderView: View {
     /// can never be refused — a custom button reading UIPasteboard asked every time, and dead-ended on "Don't Allow".
     private var pasteTile: some View {
         // 4 Dec: Paste sits beside "Start with what you have" as a small pill, so the five tiles stay one clean row.
-        PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
+        PasteButton(supportedContentTypes: [.image, .url, .plainText, .fileURL, .pdf, .movie, .audio, .zip, .data]) { providers in pasteHome(providers) }
             .labelStyle(.titleAndIcon)
             .buttonBorderShape(.capsule)
             .controlSize(.small)
@@ -1707,7 +1715,18 @@ struct BuilderView: View {
             .accessibilityIdentifier("have-paste")
             .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
     }
-    /// What the paste control handed over: a picture, a link or text, each starting the matching tools.
+    /// Picked files → their file page (copied off the main thread first, so a big video never stalls Home).
+    private func landPicked(_ urls: [URL]) {
+        note = nil; gettingReady = true
+        Diagnostics.shared.crumb("Home: picked \(urls.count) file\(urls.count == 1 ? "" : "s")")
+        Task {
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            gettingReady = false
+            given = g
+        }
+    }
+
+    /// What the paste control handed over: a picture, a file, a link or text, each starting the matching tools.
     private func pasteHome(_ providers: [NSItemProvider]) {
         func done(_ g: Given?) {
             DispatchQueue.main.async {
@@ -1715,10 +1734,27 @@ struct BuilderView: View {
                 refreshClipKind()
             }
         }
+        // A copied file (a PDF, a video, a document, anything from Files): its file page, like every other way in.
+        let isFile: (NSItemProvider) -> Bool = { p in
+            let types = p.registeredTypeIdentifiers.compactMap(UTType.init)
+            return !types.contains { $0.conforms(to: .image) || $0.conforms(to: .plainText) || $0.conforms(to: .url) && !$0.conforms(to: .fileURL) }
+                && types.contains { $0.conforms(to: .data) || $0.conforms(to: .fileURL) }
+        }
         if let p = providers.first(where: { $0.canLoadObject(ofClass: UIImage.self) }) {
             _ = p.loadObject(ofClass: UIImage.self) { obj, _ in done((obj as? UIImage).map { Given(payload: .image($0), label: "A photo") }) }
+        } else if providers.contains(where: isFile) {
+            gettingReady = true
+            Task {
+                let urls = await FileLanding.files(from: providers.filter(isFile))
+                gettingReady = false
+                if urls.isEmpty { done(nil) } else { landPicked(urls); refreshClipKind() }
+            }
         } else if let p = providers.first(where: { $0.canLoadObject(ofClass: URL.self) }) {
-            _ = p.loadObject(ofClass: URL.self) { obj, _ in done((obj as? URL).flatMap { Given.from(text: $0.absoluteString) }) }
+            _ = p.loadObject(ofClass: URL.self) { obj, _ in
+                // A file's own address is a file, not a link.
+                if let u = obj as? URL, u.isFileURL { DispatchQueue.main.async { landPicked([u]) }; return }
+                done((obj as? URL).flatMap { Given.from(text: $0.absoluteString) })
+            }
         } else if let p = providers.first(where: { $0.canLoadObject(ofClass: String.self) }) {
             _ = p.loadObject(ofClass: String.self) { obj, _ in done((obj as? String).flatMap { Given.from(text: $0) }) }
         } else { done(nil) }

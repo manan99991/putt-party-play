@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +75,7 @@ fun PrivacyScreen() {
             "Ads and purchases, as described above.",
         ), null)
         Block("Children", false, listOf("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them."), null)
+        OpenSourceCredits()
         Text("Questions: $SUPPORT_EMAIL · Last updated November 5, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space32))
     }
@@ -92,3 +96,23 @@ private fun Block(title: String, checks: Boolean, lines: List<String>, note: Str
     if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
     Spacer(Modifier.height(HandyTokens.Space24))
 }
+
+/** LGPL (14 Dec): say Tenzy uses FFmpeg, how, where its source is, and show the licence itself. */
+@Composable
+private fun OpenSourceCredits() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val version = androidx.compose.runtime.remember { com.handytools.app.tools.power.LegacyVideo.version() }
+    Block(com.handytools.app.I18n.t("Open-source credits"), false, listOfNotNull(
+        com.handytools.app.I18n.t("Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings."),
+        version,
+    ), null)
+    Text(com.handytools.app.I18n.t(if (open) "Hide the licence" else "Read the licence"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(bottom = HandyTokens.Space16).clickable { open = !open })
+    if (open) {
+        val text = androidx.compose.runtime.remember { runCatching { ctx.assets.open("licenses/FFmpeg-LGPL-2.1.txt").bufferedReader().readText() }.getOrDefault("") }
+        Text(text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = HandyTokens.Space24))
+    }
+}
+
+

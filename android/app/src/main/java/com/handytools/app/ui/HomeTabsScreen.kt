@@ -424,6 +424,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // ── The design from Figma (12 Dec, Manan: "looks perfect"): what you have, today, the most loved, then the rest.
         val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
         val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
+        // The File tile takes one file or several, any type.
+        val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -431,7 +433,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
                 HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFile.launch(arrayOf("application/pdf")) }
                 HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/" + "*")) }
-                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*" + "/" + "*")) }
+                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFiles.launch(arrayOf("*" + "/" + "*")) }
             }
 
             // Today for you (the design): always there — your car and your next dose when they're set, the way to set
@@ -749,7 +751,9 @@ fun BusinessSwitchRow() {
 object HomeHandoff {
     var uri: android.net.Uri? = null
     var mime: String? = null
-    fun give(u: android.net.Uri, m: String?) { uri = u; mime = m }
+    /** 14 Dec: what a Home tile picked goes to the file page (Open first, then every tool for it), like every way in. */
+    fun give(u: android.net.Uri, m: String?) { uri = u; mime = m; com.handytools.app.tools.power.FileArrivals.give(listOf(u), m) }
+    fun give(list: List<android.net.Uri>) { uri = list.firstOrNull(); mime = null; com.handytools.app.tools.power.FileArrivals.give(list) }
 }
 
 @Composable

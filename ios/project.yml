@@ -167,7 +167,7 @@ targets:
           - CFBundleTypeName: More pictures and video
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
-            LSItemContentTypes: [public.camera-raw-image, com.adobe.photoshop-image, com.truevision.tga-image, public.avif, com.microsoft.ico, com.microsoft.bmp, public.tiff, public.3gpp, public.mpeg-2-transport-stream, com.tenzy.mkv]
+            LSItemContentTypes: [public.camera-raw-image, com.adobe.photoshop-image, com.truevision.tga-image, public.avif, com.microsoft.ico, com.microsoft.bmp, public.tiff, public.3gpp, public.mpeg-2-transport-stream, com.tenzy.mkv, com.tenzy.legacy-video, public.mpeg, public.mpeg-2-video, com.microsoft.windows-media-wmv, com.microsoft.advanced-systems-format, com.adobe.flash.video, com.real.realmedia]
           - CFBundleTypeName: Any file
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
@@ -265,6 +265,14 @@ targets:
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:
               public.filename-extension: [mkv, mka, webm]
+          # 14 Dec: old video Tenzy turns into an MP4 (DVD VOB, Windows Media, Flash, Real, camcorder), named so Files'
+          # Open With lists Tenzy for them. Audiovisual content, not public.movie: tool pickers that ask for movies must
+          # not be offered files AVFoundation can't read (those land on the file page, which converts them first).
+          - UTTypeIdentifier: com.tenzy.legacy-video
+            UTTypeDescription: Video
+            UTTypeConformsTo: [public.audiovisual-content]
+            UTTypeTagSpecification:
+              public.filename-extension: [vob, wmv, asf, flv, f4v, rm, rmvb, divx, mod, tod, m2v, m2p, dv, mxf]
         LSSupportsOpeningDocumentsInPlace: false
         # --- Tool permissions ---
         NSCameraUsageDescription: Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded.
@@ -343,8 +351,10 @@ targets:
               NSExtensionActivationSupportsText: true
               NSExtensionActivationSupportsWebURLWithMaxCount: 1
               NSExtensionActivationSupportsImageWithMaxCount: 20
-              # PDFs (and other files, which the sheet politely turns away) so a PDF tool runs from any app's Share menu.
+              # 14 Dec: any file (a PDF, a video, a recording, a document, a ZIP…) and videos from Photos: the share sheet
+              # previews it (Open) and hands it to Tenzy, which opens on its file page with every tool for it.
               NSExtensionActivationSupportsFileWithMaxCount: 10
+              NSExtensionActivationSupportsMovieWithMaxCount: 10
 
   StickyWidget:
     type: app-extension

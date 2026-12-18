@@ -37,8 +37,8 @@ struct PDFPagesView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { if adding { append(url) } else { load(url) } }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { url in
+            if adding { append(url) } else { load(url) }
             adding = false
         }
         .onAppear { if Launch.sample, thumbs.isEmpty { loadSample() } }
@@ -55,6 +55,7 @@ struct PDFPagesView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText {
                 Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
             }

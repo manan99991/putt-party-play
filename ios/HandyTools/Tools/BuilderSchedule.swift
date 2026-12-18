@@ -90,6 +90,19 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             OnboardingFlag.seen = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { OpenFromAlert.go(page) }
         }
+        // UI tests (-sharedready <path>): what the Share sheet's "Open in Tenzy" does — the file into the inbox and the same
+        // "Ready in Tenzy" alert, in 12 s — so the test can close Tenzy, tap the real alert and see the file page with the file.
+        if Launch.uitest, let urls = FileLanding.testURLs("-sharedready") {
+            OnboardingFlag.seen = true
+            UserDefaults.standard.set(true, forKey: "uitest.marker")   // the tap relaunches Tenzy with no arguments: keep the page marker on
+            let n = SharedFileInbox.put(urls)
+            print("DIAG| -sharedready: \(n) file(s) in the inbox at \(SharedFileInbox.folder?.path ?? "none")")
+            let c = SharedFileInbox.readyAlert(title: L("Ready in Tenzy"), body: L(n == 1 ? "Tap to open your file." : "Tap to open your files."))
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
+                UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "uitest-shared", content: c,
+                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 12, repeats: false)))
+            }
+        }
         // UI tests (-sendalert <page>): an alert for that page in 12 s (after the test has closed Tenzy; a shorter wait fired while Tenzy was still open and showed no banner), to be tapped from the Lock Screen with Tenzy closed.
         if Launch.uitest, let i = Launch.args.firstIndex(of: "-sendalert"), Launch.args.indices.contains(i + 1) {
             let c = UNMutableNotificationContent()

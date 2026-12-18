@@ -123,8 +123,9 @@ fun GifMakerScreen() {
         }
     }
 
+    val openRoute = com.handytools.app.LocalOpenTool.current
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { u: Uri? ->
-        if (u != null) build(u)
+        if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) build(u)
     }
     val camera = com.handytools.app.ui.rememberCamera(video = true) { build(it) }
 

@@ -55817,5 +55817,435 @@
   "ja": "写真を開く",
   "pt": "Abrir a foto",
   "zh": "打开照片"
+ },
+ "See what's inside": {
+  "de": "Sehen, was drin ist",
+  "es": "Mira lo que hay dentro",
+  "fr": "Voir ce qu'il contient",
+  "hi": "अंदर क्या है देखें",
+  "it": "Guarda cosa c'è dentro",
+  "ja": "中身を見る",
+  "pt": "Ver o que tem dentro",
+  "zh": "查看里面的内容"
+ },
+ "Play it here": {
+  "de": "Hier abspielen",
+  "es": "Reprodúcelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं चलाएँ",
+  "it": "Riproducilo qui",
+  "ja": "ここで再生",
+  "pt": "Reproduzir aqui",
+  "zh": "在这里播放"
+ },
+ "See it full size": {
+  "de": "In voller Größe ansehen",
+  "es": "Velo a tamaño completo",
+  "fr": "Voir en taille réelle",
+  "hi": "पूरे आकार में देखें",
+  "it": "Guardala a grandezza piena",
+  "ja": "フルサイズで見る",
+  "pt": "Ver em tamanho real",
+  "zh": "查看原尺寸"
+ },
+ "Read it here": {
+  "de": "Hier lesen",
+  "es": "Léelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं पढ़ें",
+  "it": "Leggilo qui",
+  "ja": "ここで読む",
+  "pt": "Ler aqui",
+  "zh": "在这里阅读"
+ },
+ "File options": {
+  "de": "Dateioptionen",
+  "es": "Opciones del archivo",
+  "fr": "Options du fichier",
+  "hi": "फ़ाइल विकल्प",
+  "it": "Opzioni file",
+  "ja": "ファイルのオプション",
+  "pt": "Opções do arquivo",
+  "zh": "文件选项"
+ },
+ "Nothing came through from that app. Try sharing it again, or open the file from the Files app.": {
+  "de": "Aus dieser App kam nichts an. Teile es noch einmal oder öffne die Datei in der Dateien-App.",
+  "es": "No llegó nada desde esa app. Prueba a compartirlo otra vez o abre el archivo desde la app Archivos.",
+  "fr": "Rien n'est arrivé depuis cette app. Partagez-le à nouveau ou ouvrez le fichier depuis l'app Fichiers.",
+  "hi": "उस ऐप से कुछ नहीं आया। फिर से शेयर करें, या Files ऐप से फ़ाइल खोलें।",
+  "it": "Da quell'app non è arrivato nulla. Prova a condividerlo di nuovo o apri il file dall'app File.",
+  "ja": "そのアプリから何も届きませんでした。もう一度共有するか、ファイルAppから開いてください。",
+  "pt": "Não chegou nada dessa app. Tente partilhar de novo ou abra o ficheiro na app Ficheiros.",
+  "zh": "那个应用没有传过来任何内容。请重新分享，或在“文件”App 中打开该文件。"
+ },
+ "Send it to an app made for it": {
+  "de": "An eine passende App senden",
+  "es": "Envíalo a una app hecha para ello",
+  "fr": "L'envoyer à une app faite pour ça",
+  "hi": "इसके लिए बने ऐप में भेजें",
+  "it": "Invialo a un'app fatta apposta",
+  "ja": "対応するAppに送る",
+  "pt": "Enviar para uma app feita para isso",
+  "zh": "发送到合适的 App"
+ },
+ "Send it on, or keep a copy": {
+  "de": "Weitergeben oder eine Kopie behalten",
+  "es": "Envíalo o guarda una copia",
+  "fr": "L'envoyer ou en garder une copie",
+  "hi": "आगे भेजें, या एक कॉपी रखें",
+  "it": "Invialo o tienine una copia",
+  "ja": "送る、またはコピーを保存",
+  "pt": "Enviar ou guardar uma cópia",
+  "zh": "发送出去，或保存一份"
+ },
+ "See each one here": {
+  "de": "Jede einzeln hier ansehen",
+  "es": "Ve cada uno aquí",
+  "fr": "Voir chacun ici",
+  "hi": "हर एक यहीं देखें",
+  "it": "Guardali uno per uno qui",
+  "ja": "ここで1つずつ見る",
+  "pt": "Ver cada um aqui",
+  "zh": "在这里逐个查看"
+ },
+ "Share or save them all": {
+  "de": "Alle teilen oder sichern",
+  "es": "Comparte o guarda todos",
+  "fr": "Tout partager ou enregistrer",
+  "hi": "सब शेयर या सेव करें",
+  "it": "Condividi o salva tutti",
+  "ja": "すべて共有・保存",
+  "pt": "Partilhar ou guardar todos",
+  "zh": "全部分享或保存"
+ },
+ "Send them on together": {
+  "de": "Alle zusammen weitergeben",
+  "es": "Envíalos todos juntos",
+  "fr": "Les envoyer tous ensemble",
+  "hi": "सबको एक साथ भेजें",
+  "it": "Inviali tutti insieme",
+  "ja": "まとめて送る",
+  "pt": "Enviá-los todos juntos",
+  "zh": "一起发送"
+ },
+ "Each file": {
+  "de": "Jede Datei",
+  "es": "Cada archivo",
+  "fr": "Chaque fichier",
+  "hi": "हर फ़ाइल",
+  "it": "Ogni file",
+  "ja": "ファイルごと",
+  "pt": "Cada ficheiro",
+  "zh": "每个文件"
+ },
+ "Open it and everything for it": {
+  "de": "Öffnen und alles dafür",
+  "es": "Ábrelo y todo lo que puedes hacer",
+  "fr": "L'ouvrir, et tout le reste",
+  "hi": "खोलें और इसके सारे विकल्प",
+  "it": "Aprilo e tutto ciò che puoi farci",
+  "ja": "開く・できることすべて",
+  "pt": "Abri-lo e tudo o que dá para fazer",
+  "zh": "打开它及所有相关操作"
+ },
+ "Pick any file": {
+  "de": "Beliebige Datei wählen",
+  "es": "Elegir cualquier archivo",
+  "fr": "Choisir n'importe quel fichier",
+  "hi": "कोई भी फ़ाइल चुनें",
+  "it": "Scegli un file qualsiasi",
+  "ja": "どのファイルでも選ぶ",
+  "pt": "Escolher qualquer ficheiro",
+  "zh": "选择任意文件"
+ },
+ "This phone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone.": {
+  "de": "Dieses Handy kann diese Art Video nicht selbst abspielen, deshalb macht Tenzy daraus auf deinem Handy ein MP4.",
+  "es": "Este teléfono no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en MP4 en tu teléfono.",
+  "fr": "Ce téléphone ne sait pas lire ce type de vidéo tout seul, alors Tenzy la transforme en MP4 sur votre téléphone.",
+  "hi": "यह फ़ोन इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर ही MP4 में बदल रहा है।",
+  "it": "Questo telefono non riesce a riprodurre da solo questo tipo di video, quindi Tenzy lo sta trasformando in un MP4 sul tuo telefono.",
+  "ja": "この端末はこの種類の動画をそのまま再生できないため、Tenzy が端末上で MP4 に変換しています。",
+  "pt": "Este telemóvel não consegue reproduzir sozinho este tipo de vídeo, por isso o Tenzy está a convertê-lo em MP4 no seu telemóvel.",
+  "zh": "这部手机无法直接播放这类视频，所以 Tenzy 正在手机上把它转换成 MP4。"
+ },
+ "Making it an MP4…": {
+  "de": "Wird zu MP4…",
+  "es": "Convirtiendo a MP4…",
+  "fr": "Conversion en MP4…",
+  "hi": "MP4 बना रहे हैं…",
+  "it": "Conversione in MP4…",
+  "ja": "MP4 に変換中…",
+  "pt": "A converter para MP4…",
+  "zh": "正在转换为 MP4…"
+ },
+ "DVD video": {
+  "de": "DVD-Video",
+  "es": "Vídeo de DVD",
+  "fr": "Vidéo DVD",
+  "hi": "DVD वीडियो",
+  "it": "Video DVD",
+  "ja": "DVD ビデオ",
+  "pt": "Vídeo de DVD",
+  "zh": "DVD 视频"
+ },
+ "MPEG video": {
+  "de": "MPEG-Video",
+  "es": "Vídeo MPEG",
+  "fr": "Vidéo MPEG",
+  "hi": "MPEG वीडियो",
+  "it": "Video MPEG",
+  "ja": "MPEG ビデオ",
+  "pt": "Vídeo MPEG",
+  "zh": "MPEG 视频"
+ },
+ "Windows Media video": {
+  "de": "Windows-Media-Video",
+  "es": "Vídeo de Windows Media",
+  "fr": "Vidéo Windows Media",
+  "hi": "Windows Media वीडियो",
+  "it": "Video Windows Media",
+  "ja": "Windows Media ビデオ",
+  "pt": "Vídeo Windows Media",
+  "zh": "Windows Media 视频"
+ },
+ "Flash video": {
+  "de": "Flash-Video",
+  "es": "Vídeo Flash",
+  "fr": "Vidéo Flash",
+  "hi": "Flash वीडियो",
+  "it": "Video Flash",
+  "ja": "Flash ビデオ",
+  "pt": "Vídeo Flash",
+  "zh": "Flash 视频"
+ },
+ "RealVideo": {
+  "de": "RealVideo",
+  "es": "RealVideo",
+  "fr": "RealVideo",
+  "hi": "RealVideo",
+  "it": "RealVideo",
+  "ja": "RealVideo",
+  "pt": "RealVideo",
+  "zh": "RealVideo"
+ },
+ "AVI video": {
+  "de": "AVI-Video",
+  "es": "Vídeo AVI",
+  "fr": "Vidéo AVI",
+  "hi": "AVI वीडियो",
+  "it": "Video AVI",
+  "ja": "AVI ビデオ",
+  "pt": "Vídeo AVI",
+  "zh": "AVI 视频"
+ },
+ "Camcorder video": {
+  "de": "Camcorder-Video",
+  "es": "Vídeo de videocámara",
+  "fr": "Vidéo de caméscope",
+  "hi": "कैमकॉर्डर वीडियो",
+  "it": "Video della videocamera",
+  "ja": "ビデオカメラの動画",
+  "pt": "Vídeo de câmara de vídeo",
+  "zh": "摄像机视频"
+ },
+ "Your video is ready to play. Tap to see it.": {
+  "de": "Dein Video ist bereit. Tippe, um es anzusehen.",
+  "es": "Tu vídeo está listo. Toca para verlo.",
+  "fr": "Votre vidéo est prête. Touchez pour la voir.",
+  "hi": "आपका वीडियो चलने के लिए तैयार है। देखने के लिए टैप करें।",
+  "it": "Il tuo video è pronto. Tocca per vederlo.",
+  "ja": "動画の準備ができました。タップして見る。",
+  "pt": "O seu vídeo está pronto. Toque para o ver.",
+  "zh": "你的视频已可播放。轻点查看。"
+ },
+ "Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings.": {
+  "de": "Alte Videos (DVD, WMV, Flash und mehr) werden mit FFmpeg 7.1 (ffmpeg.org) abgespielt, lizenziert unter der LGPL 2.1 und unverändert als eigene Bibliotheken genutzt. Quellcode: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Die genauen Build-Einstellungen bekommst du auf Anfrage.",
+  "es": "Los vídeos antiguos (DVD, WMV, Flash y más) se reproducen con FFmpeg 7.1 (ffmpeg.org), con licencia LGPL 2.1 y usado sin cambios como bibliotecas separadas. Su código fuente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Pídenos la configuración exacta de compilación.",
+  "fr": "Les anciennes vidéos (DVD, WMV, Flash et autres) sont lues avec FFmpeg 7.1 (ffmpeg.org), sous licence LGPL 2.1 et utilisé sans modification sous forme de bibliothèques séparées. Son code source : ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Demandez-nous les réglages de compilation exacts.",
+  "hi": "पुराने वीडियो (DVD, WMV, Flash और अन्य) FFmpeg 7.1 (ffmpeg.org) से चलाए जाते हैं, जो LGPL 2.1 के तहत लाइसेंस है और बिना बदलाव के अलग लाइब्रेरी के रूप में इस्तेमाल होता है। इसका सोर्स: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. सटीक बिल्ड सेटिंग्स के लिए हमसे पूछें।",
+  "it": "I video vecchi (DVD, WMV, Flash e altri) vengono riprodotti con FFmpeg 7.1 (ffmpeg.org), con licenza LGPL 2.1 e usato senza modifiche come librerie separate. Il codice sorgente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Chiedici le impostazioni di compilazione esatte.",
+  "ja": "古い動画（DVD、WMV、Flash など）は FFmpeg 7.1（ffmpeg.org）で再生しています。LGPL 2.1 でライセンスされ、変更せずに個別のライブラリとして使っています。ソース：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。正確なビルド設定はお問い合わせください。",
+  "pt": "Os vídeos antigos (DVD, WMV, Flash e outros) são reproduzidos com o FFmpeg 7.1 (ffmpeg.org), licenciado sob a LGPL 2.1 e usado sem alterações como bibliotecas separadas. O código-fonte: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Peça-nos as definições exatas de compilação.",
+  "zh": "旧视频（DVD、WMV、Flash 等）使用 FFmpeg 7.1（ffmpeg.org）播放，采用 LGPL 2.1 许可，以独立库的形式原样使用。源代码：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。如需确切的编译设置，请联系我们。"
+ },
+ "Read the licence": {
+  "de": "Lizenz lesen",
+  "es": "Leer la licencia",
+  "fr": "Lire la licence",
+  "hi": "लाइसेंस पढ़ें",
+  "it": "Leggi la licenza",
+  "ja": "ライセンスを読む",
+  "pt": "Ler a licença",
+  "zh": "阅读许可证"
+ },
+ "Hide the licence": {
+  "de": "Lizenz ausblenden",
+  "es": "Ocultar la licencia",
+  "fr": "Masquer la licence",
+  "hi": "लाइसेंस छिपाएँ",
+  "it": "Nascondi la licenza",
+  "ja": "ライセンスを隠す",
+  "pt": "Ocultar a licença",
+  "zh": "隐藏许可证"
+ },
+ "Tap a file to open it and see everything for it. Tap Select to save or share several at once.": {
+  "de": "Tippe auf eine Datei, um sie zu öffnen und alles dafür zu sehen. Tippe auf Auswählen, um mehrere auf einmal zu sichern oder zu teilen.",
+  "es": "Toca un archivo para abrirlo y ver todo lo que puedes hacer. Toca Seleccionar para guardar o compartir varios a la vez.",
+  "fr": "Touchez un fichier pour l'ouvrir et voir tout ce qu'on peut en faire. Touchez Sélectionner pour en enregistrer ou partager plusieurs à la fois.",
+  "hi": "किसी फ़ाइल को खोलने और उसके लिए सब कुछ देखने के लिए टैप करें। कई फ़ाइलें एक साथ सेव या शेयर करने के लिए चुनें पर टैप करें।",
+  "it": "Tocca un file per aprirlo e vedere tutto quello che puoi farci. Tocca Seleziona per salvarne o condividerne diversi insieme.",
+  "ja": "ファイルをタップすると開いて、できることがすべて表示されます。複数をまとめて保存・共有するには「選択」をタップ。",
+  "pt": "Toque num ficheiro para o abrir e ver tudo o que pode fazer com ele. Toque em Selecionar para guardar ou partilhar vários de uma vez.",
+  "zh": "轻点文件即可打开并查看能做的一切。轻点“选择”可一次保存或分享多个。"
+ },
+ "Plays for": {
+  "de": "Dauer",
+  "es": "Dura",
+  "fr": "Durée",
+  "hi": "अवधि",
+  "it": "Durata",
+  "ja": "再生時間",
+  "pt": "Duração",
+  "zh": "时长"
+ },
+ "Made into an MP4 on your phone so it plays everywhere. The original file is unchanged.": {
+  "de": "Auf deinem Handy in ein MP4 umgewandelt, damit es überall läuft. Die Originaldatei bleibt unverändert.",
+  "es": "Convertido en MP4 en tu teléfono para que se reproduzca en todas partes. El archivo original no cambia.",
+  "fr": "Converti en MP4 sur ton téléphone pour être lu partout. Le fichier d'origine n'est pas modifié.",
+  "hi": "आपके फ़ोन पर MP4 बनाया गया ताकि यह हर जगह चले। मूल फ़ाइल नहीं बदली।",
+  "it": "Convertito in MP4 sul telefono, così si riproduce ovunque. Il file originale non cambia.",
+  "ja": "どこでも再生できるよう、スマホ内でMP4に変換しました。元のファイルはそのままです。",
+  "pt": "Convertido em MP4 no seu celular para tocar em qualquer lugar. O arquivo original não muda.",
+  "zh": "已在手机上转换为 MP4，随处都能播放。原文件保持不变。"
+ },
+ "Save or share the MP4": {
+  "de": "MP4 sichern oder teilen",
+  "es": "Guardar o compartir el MP4",
+  "fr": "Enregistrer ou partager le MP4",
+  "hi": "MP4 सेव या शेयर करें",
+  "it": "Salva o condividi l'MP4",
+  "ja": "MP4を保存・共有",
+  "pt": "Salvar ou compartilhar o MP4",
+  "zh": "保存或分享 MP4"
+ },
+ "Getting your video ready for this tool — it's made into an MP4 on your phone first.": {
+  "de": "Dein Video wird für dieses Werkzeug vorbereitet – zuerst wird auf deinem Telefon ein MP4 daraus.",
+  "es": "Preparando tu vídeo para esta herramienta: primero se convierte en MP4 en tu teléfono.",
+  "fr": "Votre vidéo est préparée pour cet outil : elle est d'abord convertie en MP4 sur votre téléphone.",
+  "hi": "आपका वीडियो इस टूल के लिए तैयार हो रहा है — पहले आपके फ़ोन पर ही इसे MP4 बनाया जाता है।",
+  "it": "Sto preparando il video per questo strumento: prima viene trasformato in MP4 sul telefono.",
+  "ja": "このツール用に動画を準備しています。まず端末上でMP4に変換します。",
+  "pt": "A preparar o seu vídeo para esta ferramenta — primeiro é convertido em MP4 no telemóvel.",
+  "zh": "正在为这个工具准备你的视频——先在手机上转成 MP4。"
+ },
+ "Open-source credits": {
+  "de": "Open-Source-Hinweise",
+  "es": "Créditos de código abierto",
+  "fr": "Crédits open source",
+  "hi": "ओपन-सोर्स श्रेय",
+  "it": "Crediti open source",
+  "ja": "オープンソースのクレジット",
+  "pt": "Créditos de código aberto",
+  "zh": "开源致谢"
+ },
+ "Ready in Tenzy": {
+  "de": "Bereit in Tenzy",
+  "es": "Listo en Tenzy",
+  "fr": "Prêt dans Tenzy",
+  "hi": "Tenzy में तैयार",
+  "it": "Pronto in Tenzy",
+  "ja": "Tenzyで準備完了",
+  "pt": "Pronto no Tenzy",
+  "zh": "已在 Tenzy 中准备好"
+ },
+ "Tap to open your file.": {
+  "de": "Tippen, um deine Datei zu öffnen.",
+  "es": "Toca para abrir tu archivo.",
+  "fr": "Touchez pour ouvrir votre fichier.",
+  "hi": "अपनी फ़ाइल खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire il file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir o seu ficheiro.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Tap to open your files.": {
+  "de": "Tippen, um deine Dateien zu öffnen.",
+  "es": "Toca para abrir tus archivos.",
+  "fr": "Touchez pour ouvrir vos fichiers.",
+  "hi": "अपनी फ़ाइलें खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire i file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir os seus ficheiros.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Playing straight from the file on your phone — nothing to wait for. Save it as an MP4 to keep or share it anywhere.": {
+  "de": "Wird direkt aus der Datei auf deinem Telefon abgespielt – kein Warten. Speichere es als MP4, um es zu behalten oder überall zu teilen.",
+  "es": "Se reproduce directamente desde el archivo en tu teléfono: nada que esperar. Guárdalo como MP4 para conservarlo o compartirlo donde quieras.",
+  "fr": "Lu directement depuis le fichier sur ton téléphone — rien à attendre. Enregistre-le en MP4 pour le garder ou le partager partout.",
+  "hi": "आपके फ़ोन की फ़ाइल से सीधे चल रहा है — कुछ भी इंतज़ार नहीं। इसे रखने या कहीं भी साझा करने के लिए MP4 के रूप में सहेजें।",
+  "it": "Viene riprodotto direttamente dal file sul telefono: niente attese. Salvalo come MP4 per tenerlo o condividerlo ovunque.",
+  "ja": "スマホ内のファイルからそのまま再生中 — 待ち時間なし。どこでも保存・共有できるよう、MP4として保存できます。",
+  "pt": "A reproduzir diretamente do ficheiro no teu telemóvel — nada a esperar. Guarda-o como MP4 para manter ou partilhar em qualquer lado.",
+  "zh": "正在直接播放手机上的文件——无需等待。保存为 MP4 即可留存或随处分享。"
+ },
+ "Getting a saveable MP4 ready…": {
+  "de": "MP4 zum Speichern wird vorbereitet …",
+  "es": "Preparando un MP4 para guardar…",
+  "fr": "Préparation d'un MP4 à enregistrer…",
+  "hi": "सहेजने योग्य MP4 तैयार हो रहा है…",
+  "it": "Preparazione di un MP4 da salvare…",
+  "ja": "保存できるMP4を準備中…",
+  "pt": "A preparar um MP4 para guardar…",
+  "zh": "正在准备可保存的 MP4…"
+ },
+ "Play again": {
+  "de": "Erneut abspielen",
+  "es": "Reproducir de nuevo",
+  "fr": "Revoir",
+  "hi": "फिर से चलाएँ",
+  "it": "Riproduci di nuovo",
+  "ja": "もう一度再生",
+  "pt": "Reproduzir de novo",
+  "zh": "再次播放"
+ },
+ "Playing video": {
+  "de": "Video wird abgespielt",
+  "es": "Reproduciendo vídeo",
+  "fr": "Lecture de la vidéo",
+  "hi": "वीडियो चल रहा है",
+  "it": "Riproduzione del video",
+  "ja": "動画を再生中",
+  "pt": "A reproduzir vídeo",
+  "zh": "正在播放视频"
+ },
+ "Video paused": {
+  "de": "Video pausiert",
+  "es": "Vídeo en pausa",
+  "fr": "Vidéo en pause",
+  "hi": "वीडियो रुका हुआ",
+  "it": "Video in pausa",
+  "ja": "動画を一時停止",
+  "pt": "Vídeo em pausa",
+  "zh": "视频已暂停"
+ },
+ "Video ended": {
+  "de": "Video beendet",
+  "es": "Vídeo finalizado",
+  "fr": "Vidéo terminée",
+  "hi": "वीडियो समाप्त",
+  "it": "Video terminato",
+  "ja": "動画終了",
+  "pt": "Vídeo terminado",
+  "zh": "视频已结束"
+ },
+ "Loading video": {
+  "de": "Video wird geladen",
+  "es": "Cargando vídeo",
+  "fr": "Chargement de la vidéo",
+  "hi": "वीडियो लोड हो रहा है",
+  "it": "Caricamento del video",
+  "ja": "動画を読み込み中",
+  "pt": "A carregar vídeo",
+  "zh": "正在加载视频"
  }
 }

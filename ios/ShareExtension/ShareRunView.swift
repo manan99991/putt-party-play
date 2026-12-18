@@ -4,6 +4,7 @@ import SwiftUI
 import UIKit
 import ImageIO
 import UniformTypeIdentifiers
+import UserNotifications
 
 /// One shared item's outcome.
 struct ShareResult: Identifiable {
@@ -16,7 +17,7 @@ struct ShareResult: Identifiable {
 
 @MainActor
 final class ShareModel: ObservableObject {
-    enum Phase: Equatable { case loading, pick, running(String), done, saved, nothing }
+    enum Phase: Equatable { case loading, pick, running(String), done, saved, nothing, files, handedOff(alerted: Bool) }
 
     @Published var phase: Phase = .loading
     @Published var tools: [Chain] = []
@@ -30,6 +31,9 @@ final class ShareModel: ObservableObject {
     /// Shared PDFs, copied the same way. A share is photos, or PDFs, or text; never a mix.
     private(set) var pdfs: [URL] = []
     private(set) var text: String?
+    /// 14 Dec: any other file (a video, a recording, a document, a ZIP, a kind Tenzy doesn't know) — or a mix. Shown here
+    /// (Open previews each one), and handed to Tenzy, which opens straight on its file page with every tool for it.
+    private(set) var others: [URL] = []
     var finish: () -> Void = {}
     var shareOn: ([Any]) -> Void = { _ in }
 
@@ -39,7 +43,9 @@ final class ShareModel: ObservableObject {
         return d
     }()
 
-    var isText: Bool { photos.isEmpty && pdfs.isEmpty }
+    var isText: Bool { photos.isEmpty && pdfs.isEmpty && others.isEmpty }
+    /// The files this share would hand to Tenzy.
+    var handOver: [URL] { !others.isEmpty ? others : (!photos.isEmpty ? photos : pdfs) }
     /// What each result is called in the list.
     var noun: String { pdfs.isEmpty ? "Photo" : "PDF" }
     var summary: String {
@@ -50,6 +56,21 @@ final class ShareModel: ObservableObject {
 
     func load(_ providers: [NSItemProvider], typedText: String?) async {
         var n = 0
+        // A video, a recording, a document, a ZIP or anything else — alone or mixed with photos or PDFs: every file is
+        // kept as it is, and the whole share goes to the file page (14 Dec: a shared video used to hit a dead end here).
+        let isOther: (NSItemProvider) -> Bool = { p in
+            !p.hasItemConformingToTypeIdentifier(UTType.image.identifier) && !p.hasItemConformingToTypeIdentifier(UTType.pdf.identifier)
+                && (p.hasItemConformingToTypeIdentifier(UTType.data.identifier) || p.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier))
+                && !p.hasItemConformingToTypeIdentifier(UTType.plainText.identifier)
+        }
+        if providers.contains(where: isOther) {
+            for p in providers where p.hasItemConformingToTypeIdentifier(UTType.data.identifier) || p.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+                n += 1
+                if let u = await ShareModel.copyAny(p, to: dir, n: n) { others.append(u) }
+            }
+            phase = others.isEmpty ? .nothing : .files
+            return
+        }
         for p in providers where p.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
             n += 1
             if let u = await ShareModel.copyImage(p, to: dir, n: n) { photos.append(u) }
@@ -72,6 +93,25 @@ final class ShareModel: ObservableObject {
         if isText && (text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { phase = .nothing; return }
         tools = ChainStore.offers(for: isText ? .text : pdfs.isEmpty ? .image : .pdf, mine: ChainStore.load(), last: ChainStore.lastShared)
         phase = .pick
+    }
+
+    /// "Open in Tenzy": the files go into the app group, then Tenzy is brought forward the one way Apple supports from a
+    /// share sheet — an alert to tap. Tenzy opens straight on the file page. With alerts off for Tenzy, the file still
+    /// waits and opens the moment Tenzy is opened.
+    func openInTenzy() {
+        let n = SharedFileInbox.put(handOver)
+        guard n > 0 else { phase = .handedOff(alerted: false); return }
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let settings = await center.notificationSettings()
+            let canAlert = [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus)
+            if canAlert {
+                let c = SharedFileInbox.readyAlert(title: L("Ready in Tenzy"), body: L(n == 1 ? "Tap to open your file." : "Tap to open your files."))
+                try? await center.add(UNNotificationRequest(identifier: "shared-file-\(UUID().uuidString.prefix(6))", content: c, trigger: nil))
+            }
+            phase = .handedOff(alerted: canAlert)
+            if canAlert { try? await Task.sleep(for: .milliseconds(1400)); finish() }
+        }
     }
 
     func saveToClips() {
@@ -197,6 +237,28 @@ final class ShareModel: ObservableObject {
         }
     }
 
+    /// Any shared file, kept with its own name (in its own folder, so two files with one name both survive).
+    static func copyAny(_ p: NSItemProvider, to dir: URL, n: Int) async -> URL? {
+        let types = p.registeredTypeIdentifiers.compactMap(UTType.init)
+        guard let type = types.first(where: { $0.conforms(to: .data) && !$0.conforms(to: .plainText) }) ?? types.first(where: { $0.conforms(to: .data) }) ?? types.first else { return nil }
+        let slot = dir.appendingPathComponent(String(format: "%03d", n), isDirectory: true)
+        try? FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
+        return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            _ = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+                if let url {
+                    let dst = slot.appendingPathComponent(url.lastPathComponent.isEmpty ? (p.suggestedName ?? "File \(n)") : url.lastPathComponent)
+                    if (try? FileManager.default.copyItem(at: url, to: dst)) != nil { cont.resume(returning: dst); return }
+                }
+                _ = p.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
+                    let base = p.suggestedName ?? "File \(n)"
+                    let name = (base as NSString).pathExtension.isEmpty ? "\(base).\(type.preferredFilenameExtension ?? "bin")" : base
+                    let dst = slot.appendingPathComponent(name)
+                    if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
+                }
+            }
+        }
+    }
+
     static func copyImage(_ p: NSItemProvider, to dir: URL, n: Int) async -> URL? {
         await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             _ = p.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
@@ -242,12 +304,74 @@ struct ShareRunView: View {
             Label("Saved to Clips", systemImage: "checkmark.circle.fill").font(.title3.bold()).frame(maxWidth: .infinity, maxHeight: .infinity)
         case .nothing:
             VStack(spacing: 12) {
-                Text("Tenzy can run your tools on photos, PDFs, links and text from here. For a video or a recording, open Tenzy and tap Start with what you have.").multilineTextAlignment(.center)
-                Button("Close") { model.finish() }.buttonStyle(.borderedProminent)
+                Text(L("Nothing came through from that app. Try sharing it again, or open the file from the Files app.")).multilineTextAlignment(.center)
+                Button(L("Close")) { model.finish() }.buttonStyle(.borderedProminent)
             }.padding().frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .files: filesPage
+        case .handedOff(let alerted): handedOff(alerted)
         case .pick: picker
         case .done: done
         }
+    }
+
+    /// Any file, or a mix: Open first (each one previewed right here), then Tenzy with every tool for it.
+    @State private var previewing = false
+    private var filesPage: some View {
+        List {
+            Section {
+                Button { previewing = true } label: {
+                    Label { VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Open")).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                        Text(L(model.others.count == 1 ? "See it right here" : "See each one right here")).font(.footnote).foregroundStyle(.secondary)
+                    } } icon: { Image(systemName: "eye.fill") }
+                }
+                .accessibilityIdentifier("share-open")
+                ForEach(model.others, id: \.self) { u in
+                    HStack(spacing: 12) {
+                        SharePreviewThumb(url: u, all: model.others).frame(width: 56, height: 56).clipped()
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(u.lastPathComponent).lineLimit(1).truncationMode(.middle)
+                            Text(ByteCountFormatter.string(fromByteCount: Int64((try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0), countStyle: .file))
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            } header: { Text(L(model.others.count == 1 ? "Your file" : "Your files")) }
+            Section { openInTenzyButton } footer: {
+                Text(L("Tenzy opens on it, with everything it can do for this kind of file."))
+            }
+        }
+        .fullScreenCover(isPresented: $previewing) {
+            NavigationStack {
+                QuickLookPages(urls: model.others, start: 0)
+                    .ignoresSafeArea(edges: .bottom)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { previewing = false } } }
+            }
+        }
+    }
+
+    /// The one clear way into Tenzy, in lime, the same on every screen of the share sheet.
+    private var openInTenzyButton: some View {
+        Button { model.openInTenzy() } label: {
+            Label(L("Open in Tenzy"), systemImage: "arrow.up.forward.app.fill")
+                .font(.headline).foregroundStyle(.black)
+                .frame(maxWidth: .infinity).padding(.vertical, 14)
+                .background(Color(red: 0.74, green: 0.93, blue: 0.24), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
+        .accessibilityIdentifier("share-open-in-tenzy")
+    }
+
+    private func handedOff(_ alerted: Bool) -> some View {
+        VStack(spacing: 14) {
+            Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(.green)
+            Text(L(alerted ? "Tap the Tenzy alert at the top to open it." : "It's waiting in Tenzy. Open Tenzy and it opens straight on your file."))
+                .font(.headline).multilineTextAlignment(.center)
+            if !alerted { Button(L("Done")) { model.finish() }.buttonStyle(.borderedProminent) }
+        }
+        .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var picker: some View {
@@ -255,6 +379,10 @@ struct ShareRunView: View {
             Section {
                 Text(model.summary).lineLimit(3).foregroundStyle(.secondary)
             } header: { Text("You shared") }
+            // Photos and PDFs: every tool in Tenzy for them is one tap away too.
+            if !model.isText {
+                Section { openInTenzyButton } footer: { Text(L("Tenzy opens on it, with everything it can do for this kind of file.")) }
+            }
             if model.isText {
                 Section {
                     Button { model.saveToClips() } label: { Label("Save to Clips", systemImage: "doc.on.clipboard") }

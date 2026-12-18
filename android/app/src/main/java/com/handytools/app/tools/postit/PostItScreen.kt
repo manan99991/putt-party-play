@@ -88,7 +88,8 @@ fun PostItScreen() {
 
     fun use(u: Uri) { source = u; made = emptyMap(); showing = null; makeAll() }
 
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) use(u) }
+    val openRoute = com.handytools.app.LocalOpenTool.current
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) }
     val camera = rememberCamera(video = true) { use(it) }
 
     fun toggle(id: String) {

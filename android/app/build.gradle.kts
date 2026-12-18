@@ -76,6 +76,8 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("junit:junit:4.13.2")
+    // 14 Dec: the file-opening tests read the screen as a person sees it (every way a file comes in).
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(composeBom)
     // Compose UI tests (androidTest): the ported pages driven on an emulator, their output checked.

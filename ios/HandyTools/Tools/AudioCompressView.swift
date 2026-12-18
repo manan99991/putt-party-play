@@ -37,9 +37,7 @@ struct AudioCompressView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie]) { load($0) }
         .finishes(working, tool: "Compress Audio")
         .handoff("audiocompress") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
@@ -52,6 +50,7 @@ struct AudioCompressView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a file"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             RecordOrSampleRow { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }

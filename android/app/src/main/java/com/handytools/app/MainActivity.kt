@@ -128,6 +128,9 @@ class MainActivity : ComponentActivity() {
         sharedFileUri = extractFileUri(intent)
         sharedText = extractSharedText(intent)
         sharedMime = sharedType(intent)
+        // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
+        val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
+        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
         Interstitials.preload(this)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
@@ -140,7 +143,7 @@ class MainActivity : ComponentActivity() {
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
-        val startRoute = routeExtra ?: if (sharedFileUri != null) sharedFileRoute(intent) else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
+        val startRoute = routeExtra ?: if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
 
         setContent {
             // The nav controller is created OUTSIDE HandyTheme so it survives a theme switch: HandyTheme
@@ -339,11 +342,26 @@ class MainActivity : ComponentActivity() {
                     composable("thinking") { com.handytools.app.tools.thinking.ThinkingScreen() }
                     composable("builder") { com.handytools.app.tools.builder.BuilderScreen() }
                     // Home › Start with what you have: the picked file, then every tool for it.
+                    // 14 Dec: the file page — Open first, then every tool for that kind of file — from every way a file comes in:
+                    // the Home tiles ("have"), Open with and Share (one file or several, any type).
+                    val fileOpen: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.opening = u; nav.navigate("fileopen") }
+                    // Each file of several, and each file inside a ZIP or other archive: its own page (its own place in Back).
+                    val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate(com.handytools.app.tools.power.FileArrivals.page(u)) }
                     composable("have") {
-                        val u = com.handytools.app.ui.HomeHandoff.uri
-                        com.handytools.app.tools.builder.ShareToToolScreen(uri = u, mime = com.handytools.app.ui.HomeHandoff.mime, otherWay = "Just open the file",
-                            onOpenInstead = { sharedFileUri = u; nav.navigate("fileviewer") })
+                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
                     }
+                    composable("fileoptions") {
+                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                    }
+                    composable("fileone") {
+                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne)
+                    }
+                    composable("filepage/{i}", arguments = listOf(androidx.navigation.navArgument("i") { type = androidx.navigation.NavType.IntType })) { entry ->
+                        val u = com.handytools.app.tools.power.FileArrivals.pageAt(entry.arguments?.getInt("i") ?: -1)
+                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne)
+                    }
+                    composable("fileopen") { com.handytools.app.tools.power.FileViewerToolScreen(initialUri = com.handytools.app.tools.power.FileArrivals.opening) }
+                    composable("fileopenall") { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) }
                     composable("sharetool") {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
@@ -409,8 +427,10 @@ class MainActivity : ComponentActivity() {
         if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
+        val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
+        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent.type)
         if (routeExtra != null) pendingRoute = routeExtra
-        else if (sharedFileUri != null) pendingRoute = sharedFileRoute(intent)
+        else if (arrived.isNotEmpty()) pendingRoute = "fileoptions"
         else if (sharedText != null) pendingRoute = "sharetool"
     }
 

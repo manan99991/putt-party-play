@@ -126,9 +126,21 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   ML Kit's on-device translate packs (already used by the Translate tool) plus `com.google.mlkit:language-id` to detect the language on the
   phone. No text is sent to a server by Tenzy.
 - A PDF password set in "Lock with a password" is stored with the tool on the device and stripped from shared tools. Do not log it.
-- The iPhone share sheet declares `NSExtensionActivationSupportsFileWithMaxCount` so PDFs can be shared to Tenzy. It therefore also appears
-  for other files; those get a plain "Tenzy can run your tools on photos, PDFs, links and text from here" screen. Do not claim video or
-  audio sharing on iPhone in any listing.
+- The iPhone share sheet declares `NSExtensionActivationSupportsFileWithMaxCount` and (14 Dec) `…MovieWithMaxCount`, so any file or
+  video can be shared to Tenzy. Photos, PDFs and text still run tools right in the sheet; every file gets Open (Apple's own preview) and a
+  lime "Open in Tenzy". A share extension has **no supported way to open its app** (Apple DTS: "no supported way … except Today and
+  Widgets"), so never use the responder-chain `openURL` trick (a 2.5.1 / private-API rejection risk). Instead the files go into the app
+  group (`SharedFileInbox`) and the sheet posts a local "Ready in Tenzy" alert (only if notifications are already allowed; no new
+  permission); tapping it, or simply opening Tenzy, lands on the file page. Do not claim video or audio sharing in a listing until Manan
+  approves that listing change.
+- Every way a file comes in (Home tiles, Open in…, the share sheet, drop, paste, the "Open a File in Tenzy" Shortcuts action, a ZIP's
+  contents) lands on the one file page (`FileLanding` → GuideView): Open first, then the tools for that kind. Never a line on Home saying a
+  file couldn't be opened. Unknown kinds get Open, Open with another app and "Ask us to support this file type".
+- Old video on Android (14 Dec): FFmpeg 7.1, LGPL 2.1 only, built in CI by `android/native/build-ffmpeg.sh` as separate shared
+  libraries (decoders, demuxers, parsers, the deinterlacer; no encoders, muxers, network or GPL/non-free parts: the script
+  fails the build if GPL creeps in). Never add `--enable-gpl`/`--enable-nonfree`, never link it statically, and keep the
+  Privacy screen's Open-source credits (source link + licence text) in step with the version. arm64-v8a + armeabi-v7a
+  ship (~4.2 MB / ~3.2 MB); x86_64 is debug-only for the emulator. Conversion is on the phone; nothing new collected.
 - Android home-screen shortcuts for tools use the launcher's own pin prompt (`ShortcutManagerCompat.requestPinShortcut`): no permission, the
   person confirms each one. The iPhone My Tools widget reads only tool names from the app group.
 - Build your own, the "Just for fun" steps (sticker, emoji over faces, meme text, emoji mosaic, boomerang GIF, speed change, photos as a GIF): all

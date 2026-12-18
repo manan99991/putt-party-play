@@ -135,6 +135,9 @@ enum ThinkBrain {
             || has(t, #"^(hi|hey|hello|dear)\b.{25,}"#) { return .message }
         if isPlaces(t) { return .places }
         if has(t, #"^how long (will|does|would|should|do|might)|\bhow long (it|this|that) (will|would)? ?take|\bestimate (how long|the time)|\bhow much time\b"#) { return .estimate }
+        // 14 Dec: "My kid is being bullied at school, what should I do?" was read as a decision ("should i") and came back as
+        // "You're deciding whether to My kid is being bullied…". Asking what to do about something is asking for help.
+        if isHelpRequest(t) { return count(t, worryWords) >= 2 ? .worry : .question }
         if has(t, #"\bshould i\b|\bor not\b|\bvs\.?\b|\bversus\b|which (one|is better|should)|\bdecid|\bchoose between\b|\bworth it\b|\bpros and cons\b"#) { return .decision }
         if has(t, #"(what (can|should) i (cook|make)|recipe|dinner (idea|with)|i have .*(eggs|chicken|rice|pasta|potato|tofu|beans|spinach|onion))"#) { return .recipe }
         if has(t, #"(getting ready|prepare|prep for|packing for|before (my|the) (interview|appointment|trip|meeting|surgery|exam)|first day|checklist for)"#) { return .prep }
@@ -150,6 +153,22 @@ enum ThinkBrain {
         let words = t.split(separator: " ").count
         let startsWithVerb = has(t, #"^("# + taskVerbs.joined(separator: "|") + #")\b"#)
         return looksLikeList(t) || count(t, taskVerbs) >= 2 || (words <= 8 && startsWithVerb) ? .tasks : .question
+    }
+
+    /// The same ask, worded for a model whose safety filter stopped the first try: a parent or a person asking for calm,
+    /// practical, safe guidance about a real situation.
+    static func gentlePrompt(_ text: String) -> String {
+        "Someone is asking for calm, practical and safe guidance about a real situation in their life. Give supportive, "
+            + "general steps a caring adult would suggest, and who they can turn to for help. Their situation, in their words:\n\(text)"
+    }
+
+    /// "What should I do?", "how do I handle this?", "any advice?" — asking for help with a situation, not weighing two
+    /// choices. A real choice ("…or…", "vs") and a meal ("what should I cook") are not this.
+    static func isHelpRequest(_ t: String) -> Bool {
+        let asks = has(t, #"\b(what|how)\s+(should|do|can|could|would)\s+(i|we)\b|\bwhat (to|can i) do\b|\b(any )?advice\b|\bhow (to|do i|should i) (handle|deal|cope|help|respond|talk|approach|support)"#)
+        let choice = has(t, #"\b(or|vs\.?|versus)\b|\bwhich\b|\bwhether\b"#)
+        let meal = has(t, #"what (can|should) i (cook|make|eat)|recipe|dinner"#)
+        return asks && !choice && !meal
     }
 
     /// Several short items — one per line, or three or more separated by commas or semicolons — or said to be a list.
@@ -400,7 +419,10 @@ enum ThinkBrain {
                                      Variant(label: "Clear the air", text: "Just checking — is everything all right? Happy to talk it through.")])
         case .decision:
             let q = text.replacingOccurrences(of: #"(?i)^should i\s+"#, with: "", options: .regularExpression).trimmingCharacters(in: CharacterSet(charactersIn: "?. "))
-            return Answer(kind: .decision, understood: "You're deciding whether to \(q).",
+            // Their words go into "whether to …" only when they asked it that way ("Should I switch jobs?"). Anything else
+            // reads as a broken sentence, so it gets a plain line instead.
+            let clean = has(text, #"^\s*should i\b"#) && !q.contains(",") && q.split(separator: " ").count <= 14
+            return Answer(kind: .decision, understood: clean ? "You're deciding whether to \(q)." : L("You're weighing up a decision."),
                           headline: "Questions that settle it",
                           sections: [Section(title: "Ask yourself", bullets: [
                             "A year from now, which would I regret more — doing it or not doing it?",
@@ -419,6 +441,8 @@ enum ThinkBrain {
                             "Sports bars show the big games on their screens; a stadium or arena has its own schedule. Tap a place to see its hours, or check today's listings below."])] : [],
                           recommendation: "Pick one place from each list below; the drive times are from where you are now. Tap one to open it in Maps.",
                           followUps: [], places: qs)
+        case .question where isHelpRequest(text):
+            return helpAnswer(text)
         case .question, .message, .prep, .idea, .recipe, .estimate:
             return Answer(kind: k, understood: "You asked: \u{201C}\(String(text.prefix(160)))\(text.count > 160 ? "…" : "")\u{201D}",
                           headline: "This one needs Apple Intelligence",
@@ -426,6 +450,44 @@ enum ThinkBrain {
                             "Explaining, rewording and planning something new need a language model. Tenzy uses Apple's, which runs on iPhone 15 Pro and newer with Apple Intelligence turned on — free and private."])],
                           recommendation: "Turn on Apple Intelligence in Settings if your iPhone supports it, then ask again.")
         }
+    }
+
+    /// A sensible, general answer for "what should I do about…" when there's no model (or it refused): what usually
+    /// helps, in order, never their sentence pasted into a template. Bullying gets its own steps.
+    static func helpAnswer(_ text: String) -> Answer {
+        if has(text, #"\bbull(y|ied|ies|ying)\b"#) {
+            let child = has(text, #"\b(kid|kids|child|children|son|daughter|boy|girl|teen|teenager|school)\b"#)
+            return Answer(kind: .question,
+                          understood: L(child ? "Your child is being bullied, and you want to help." : "Someone is being bullied, and you want to know what to do."),
+                          headline: L("What helps most with bullying"),
+                          sections: [Section(title: L("Right now"), bullets: [
+                                        L("Listen calmly and tell them it's not their fault. Thank them for telling you."),
+                                        L("Ask what happened, who was involved, where and when. Write it down with dates."),
+                                        L("Keep screenshots of any messages or posts. Don't reply to the bully.")]),
+                                     Section(title: L("With the school"), bullets: [
+                                        L("Ask for a meeting with the teacher or head of year. Bring your notes."),
+                                        L("Ask what the school will do, and when you'll hear back. Follow up in writing."),
+                                        L("If nothing changes, take it to the principal, then the school board.")])],
+                          steps: [Step(text: L("Talk with your child somewhere calm and just listen"), minutes: 15),
+                                  Step(text: L("Write down what happened, with dates and names"), minutes: 10),
+                                  Step(text: L("Email the school to ask for a meeting"), minutes: 10)],
+                          recommendation: L("Start with a calm talk tonight, then contact the school tomorrow with what you've written down. If your child is hurt, threatened or scared to go to school, call the school today."),
+                          followUps: [L("What should I say to the teacher?"), L("How do I help my child feel safe?")],
+                          caution: L("If anyone is in danger right now, call your local emergency number."))
+        }
+        return Answer(kind: .question,
+                      understood: L("You want to know what to do about a hard situation."),
+                      headline: L("Steps that usually help"),
+                      sections: [Section(title: L("Make it clear"), bullets: [
+                                    L("Write down what's happening in a few lines: what, who, since when."),
+                                    L("Write the outcome you want. That tells you the next step.")]),
+                                 Section(title: L("Get help"), bullets: [
+                                    L("Think of one person who can do something about it, and one who can support you."),
+                                    L("Tell them today. Problems shared get smaller.")])],
+                      steps: [Step(text: L("Write down what's happening and what you want to happen"), minutes: 10),
+                              Step(text: L("Pick the one person who can help most, and contact them"), minutes: 10)],
+                      recommendation: L("Do the smallest useful step today. You can ask again with more detail for a fuller answer."),
+                      followUps: [L("Who should I talk to about this?"), L("What should I say first?")])
     }
 
     /// "rent" → "Rent", but "iPhone" stays "iPhone".
@@ -457,6 +519,9 @@ enum ThinkBrain {
             }
         }
         let what = body.replacingOccurrences(of: #"(?i)\s+or not$"#, with: "", options: .regularExpression)
+        // 14 Dec: a whole sentence is not a choice ("My kid is being bullied at school, what should I do"). Only a short
+        // "should I …" becomes "… / Stay as you are"; anything else starts with no options for the person to add their own.
+        guard !what.contains(","), what.split(separator: " ").count <= 14, !isHelpRequest(t) else { return [] }
         return [Option(name: capFirst(what), pros: [], cons: []),
                 Option(name: "Stay as you are", pros: [], cons: [])]
     }
@@ -684,6 +749,12 @@ enum ThinkBrain {
                     return a
                 } catch {
                     Diagnostics.shared.crumb("Think: model failed — \(error)"); Self.lastFailure = Self.plain(error)
+                    // 14 Dec: the safety filter stopped "My kid is being bullied at school, what should I do?". Ask once more,
+                    // on a fresh session, worded as the request for caring, practical guidance it is.
+                    if !retried, "\(error)".lowercased().contains("guardrail"), let fresh = Self.phoneSession() {
+                        self.session = fresh; engine = .phone
+                        return await askModel(text, prompt: ThinkBrain.gentlePrompt(text), retried: true)
+                    }
                     // The cloud was unreachable or over today's limit, or a long conversation filled the model's
                     // memory: start once more on a fresh on-phone session, told what was said before.
                     guard !retried, let fresh = Self.phoneSession() else { return nil }
