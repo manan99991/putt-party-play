@@ -33,39 +33,39 @@ Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
-Creating working copy of package ‘FFmpegBuild’
+Creating working copy of package ‘swift-ogg’
 
-Checking out 4.1.1 of package ‘FFmpegBuild’
+Checking out main (a00a22b) of package ‘swift-ogg’
 
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
 
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
 
-Creating working copy of package ‘swift-ogg’
+Creating working copy of package ‘FFmpegBuild’
 
-Checking out main (a00a22b) of package ‘swift-ogg’
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
 
 
 Resolved source packages:
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
 
-resolved source packages: Unrar, StbVorbis, BitByteData, YbridOgg, SwiftOGG, FFmpegBuild, YbridOpus, SWCompression, TFLite
+resolved source packages: TFLite, YbridOpus, YbridOgg, SWCompression, FFmpegBuild, BitByteData, SwiftOGG, StbVorbis, Unrar
 == build.log (errors)
 == every failure (0 passed)
 == tests (last 80; the final 'started' with no result is the one that hung)
