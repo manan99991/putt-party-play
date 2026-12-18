@@ -87,9 +87,9 @@ jobs:
         run: |
           set -o pipefail
           HW_LOG=unit.log HW_PART=check-unit GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-unit.log 2>&1 &
-          # The per-test limits stay: they turn a hang into a fast failure instead of eating the whole budget.
+          # No per-test -*-execution-time-allowance flags here: xcodebuild rejects them alongside -xctestrun (ran 0 tests).
+          # ios.yml's proven test-without-building omits them too — the step timeout-minutes + hangwatch bound a hang instead.
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
             -destination "id=$SIM_UDID" -only-testing:HandyToolsTests \
             2>&1 | tee unit.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           grep -E "error: -\[|Test Case .*failed|exceeded|timed out" unit.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
@@ -104,7 +104,6 @@ jobs:
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
             -destination "id=$SIM_UDID" \
             -only-testing:HandyToolsUITests/ToolSmokeTests \
             -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
@@ -116,5 +115,5 @@ jobs:
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; } > ios-check.log
+          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
