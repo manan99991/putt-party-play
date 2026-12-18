@@ -22,6 +22,7 @@ struct DayDiaryView: View {
     @State private var saving = false
     @State private var thanks: String?
     @State private var showReview = false
+    @State private var showMonth = false
     @State private var remind = UserDefaults.standard.bool(forKey: "daydiary.remind")
     @State private var remindAt: Date = {
         let h = UserDefaults.standard.object(forKey: "daydiary.hour") as? Int ?? 21
@@ -53,6 +54,10 @@ struct DayDiaryView: View {
                     Label(L("Review my days"), systemImage: "calendar").frame(maxWidth: .infinity)
                 }.secondaryButton()
 
+                Button { showMonth = true } label: {
+                    Label(L("Look back on the month"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
+                }.secondaryButton().accessibilityIdentifier("day-month-review")
+
                 reminderCard
                 Text(L("Saving a day never needs your PIN. Looking back does. Your diary is encrypted on this phone and never uploaded."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
@@ -74,7 +79,8 @@ struct DayDiaryView: View {
             errorText = "A call came in, so the recording stopped. What you said before it is saved."
         }
         .onReceive(timer) { tick = $0 }
-        .sheet(isPresented: $showReview) { DiaryReviewGate() }
+        .sheet(isPresented: $showReview) { DiaryReviewGate { DiaryCalendarView() } }
+        .sheet(isPresented: $showMonth) { MonthlyReviewView() }
     }
 
     // MARK: - The button
@@ -251,8 +257,12 @@ struct DayDiaryView: View {
 
 // MARK: - Review (locked)
 
-/// Asks for the diary PIN (or Face ID), sets one up the first time, and offers recovery.
-struct DiaryReviewGate: View {
+/// Asks for the diary PIN (or Face ID), sets one up the first time, and offers recovery. Generic over what it
+/// unlocks to — the colour calendar by default, or the monthly review — so looking back is gated by one flow
+/// everywhere (set the PIN once, recover it once).
+struct DiaryReviewGate<Destination: View>: View {
+    var titleWhenUnlocked = "My days"
+    @ViewBuilder let destination: () -> Destination
     @Environment(\.dismiss) private var dismiss
     @State private var unlocked = false
     @State private var pin = ""
@@ -267,13 +277,13 @@ struct DiaryReviewGate: View {
     var body: some View {
         NavigationStack {
             Group {
-                if unlocked { DiaryCalendarView() }
+                if unlocked { destination() }
                 else if !store.hasPIN { setup }
                 else if resetting { newPIN }
                 else if recovering { recover }
                 else { lock }
             }
-            .navigationTitle(L(unlocked ? "My days" : "My Day is locked"))
+            .navigationTitle(L(unlocked ? titleWhenUnlocked : "My Day is locked"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
@@ -367,6 +377,7 @@ struct DiaryCalendarView: View {
     @State private var month: Date = Date()
     @State private var days: [String: DayDiary.Day] = [:]
     @State private var picked: DayDiary.Day?
+    @State private var showMonthReview = false
     private let cal = Calendar.current
     private let store = DiaryStore.shared
 
@@ -396,8 +407,17 @@ struct DiaryCalendarView: View {
                     Label("\(t.bad) \(L("hard"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0xFF5A5F))
                     Label("\(DayDiary.streak(store.allKeys())) \(L("days in a row"))", systemImage: "flame.fill").foregroundStyle(HandyColor.amber)
                 }.font(HandyFont.caption)
+
+                // Already unlocked here, so the month's review opens straight away — no second PIN.
+                Button { showMonthReview = true } label: {
+                    Label(L("This month's review"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
+                }.secondaryButton().padding(.top, HandySpacing.s8)
             }
             .padding(HandySpacing.gutter)
+        }
+        .sheet(isPresented: $showMonthReview) {
+            let c = cal.dateComponents([.year, .month], from: month)
+            NavigationStack { MonthlyReviewScreen(year: c.year ?? 2026, month: c.month ?? 1) }
         }
         .onAppear(perform: load)
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }

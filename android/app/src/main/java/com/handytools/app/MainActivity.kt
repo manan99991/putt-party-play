@@ -306,6 +306,7 @@ class MainActivity : ComponentActivity() {
                     composable("vault") { com.handytools.app.tools.vault.VaultScreen() }
                     composable("scenes") { com.handytools.app.tools.scenes.ScenesScreen() }
                     composable("daydiary") { com.handytools.app.tools.diary.DayDiaryScreen() }
+                    composable("daydiary-month") { com.handytools.app.tools.diary.MonthlyReviewScreen { if (!nav.popBackStack()) nav.navigate("home") } }
                     composable("pricewatch") { com.handytools.app.tools.pricewatch.PriceWatchScreen() }
                     composable("mileage") { com.handytools.app.tools.business.MileageScreen() }
                     composable("pricelist") { com.handytools.app.tools.business.PriceListScreen() }
