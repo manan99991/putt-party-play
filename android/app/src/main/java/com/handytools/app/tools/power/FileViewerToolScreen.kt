@@ -651,11 +651,11 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
     LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
     if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
-    if (old == true) { LegacyOpen(uri, m.name) { CantPlayCard(uri, m) }; return }
+    if (old == true) { LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) }; return }
     val f = frame
     if (tried && f == null && meta.isEmpty()) {
-        // Nothing here could read it after all: Tenzy's own reader makes it an MP4 before saying it can't.
-        if (LegacyVideo.available) LegacyOpen(uri, m.name) { CantPlayCard(uri, m) } else CantPlayCard(uri, m)
+        // Nothing here could read it after all: Tenzy's own reader plays it on the fly before saying it can't.
+        if (LegacyVideo.available) LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) } else CantPlayCard(uri, m)
         return
     }
     Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {

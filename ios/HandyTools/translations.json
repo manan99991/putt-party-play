@@ -79128,5 +79128,35 @@
   "ja": "送る、またはコピーを保存",
   "pt": "Enviar ou guardar uma cópia",
   "zh": "发送出去，或保存一份"
+ },
+ "Playing straight from the file on your phone — nothing to wait for. Save it as an MP4 to keep or share it anywhere.": {
+  "de": "Wird direkt aus der Datei auf deinem Telefon abgespielt – kein Warten. Speichere es als MP4, um es zu behalten oder überall zu teilen.",
+  "es": "Se reproduce directamente desde el archivo en tu teléfono: nada que esperar. Guárdalo como MP4 para conservarlo o compartirlo donde quieras.",
+  "fr": "Lu directement depuis le fichier sur ton téléphone — rien à attendre. Enregistre-le en MP4 pour le garder ou le partager partout.",
+  "hi": "आपके फ़ोन की फ़ाइल से सीधे चल रहा है — कुछ भी इंतज़ार नहीं। इसे रखने या कहीं भी साझा करने के लिए MP4 के रूप में सहेजें।",
+  "it": "Viene riprodotto direttamente dal file sul telefono: niente attese. Salvalo come MP4 per tenerlo o condividerlo ovunque.",
+  "ja": "スマホ内のファイルからそのまま再生中 — 待ち時間なし。どこでも保存・共有できるよう、MP4として保存できます。",
+  "pt": "A reproduzir diretamente do ficheiro no teu telemóvel — nada a esperar. Guarda-o como MP4 para manter ou partilhar em qualquer lado.",
+  "zh": "正在直接播放手机上的文件——无需等待。保存为 MP4 即可留存或随处分享。"
+ },
+ "Getting a saveable MP4 ready…": {
+  "de": "MP4 zum Speichern wird vorbereitet …",
+  "es": "Preparando un MP4 para guardar…",
+  "fr": "Préparation d'un MP4 à enregistrer…",
+  "hi": "सहेजने योग्य MP4 तैयार हो रहा है…",
+  "it": "Preparazione di un MP4 da salvare…",
+  "ja": "保存できるMP4を準備中…",
+  "pt": "A preparar um MP4 para guardar…",
+  "zh": "正在准备可保存的 MP4…"
+ },
+ "Play again": {
+  "de": "Erneut abspielen",
+  "es": "Reproducir de nuevo",
+  "fr": "Revoir",
+  "hi": "फिर से चलाएँ",
+  "it": "Riproduci di nuovo",
+  "ja": "もう一度再生",
+  "pt": "Reproduzir de novo",
+  "zh": "再次播放"
  }
 }

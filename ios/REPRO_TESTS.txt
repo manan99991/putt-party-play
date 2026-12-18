@@ -1,3 +1,5 @@
 HandyToolsTests/FileLandingTests
 HandyToolsUITests/FileOpenTests
 HandyToolsTests/ShareHandOffTests
+HandyToolsTests/LegacyVideoDecoderTests
+HandyToolsTests/LegacyVideoTests

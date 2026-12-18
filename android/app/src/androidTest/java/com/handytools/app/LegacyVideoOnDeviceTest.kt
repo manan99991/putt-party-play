@@ -26,9 +26,9 @@ import java.io.File
 
 /**
  * 14 Dec: old video on Android (VOB with MPEG-2 + AC3, an interlaced VOB, a WMV) becomes an MP4 that plays — FFmpeg (LGPL,
- * decoders only) reads it, the phone's encoders write H.264/AAC. Then the same from the outside: Open with a VOB lands on the
- * file page, Open converts it and plays it ("Plays for"), and every video tool is offered with the MP4. And each file inside
- * a ZIP or a TAR.GZ gets its own file page, Open first.
+ * decoders only) reads it, the phone's encoders write H.264/AAC (the save path). 18 Dec: Open now PLAYS the old video on the
+ * fly (no blocking transcode), and a saveable MP4 is prepared in the background. From the outside: Open with a VOB lands on
+ * the file page, Open plays it straight away. And each file inside a ZIP or a TAR.GZ gets its own file page, Open first.
  *
  * Made-up files only (FFmpeg colour bars / test pattern and a tone; a made-up list), never anyone's own.
  */
@@ -123,25 +123,32 @@ class LegacyVideoOnDeviceTest {
 
     @Test fun mpeg2WithMp2SoundBecomesAPlayingMp4() { convertAndPlay("dvd-mp2.vob") }
 
-    /** From outside, as a file manager sends it: the file page, Open first; Open converts and plays it. */
-    @Test fun openWithAVobPlaysTheMp4AndTheVideoToolsGetIt() {
+    /**
+     * From outside, as a file manager sends it: the file page, Open first; Open PLAYS the old video straight away
+     * (decoded on the fly), never a blocking "converting…" wait, and a saveable MP4 is prepared in the background.
+     */
+    @Test fun openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst() {
         val f = fixture("dvd-ac3.vob")
-        // A fresh conversion every run (the MP4 is kept between opens of the same file).
+        // A fresh start every run (the MP4 is kept between opens of the same file).
         File(ctx.cacheDir, "converted").deleteRecursively()
         launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(f), "application/octet-stream"))
         val open = find("Open", 30_000)
         assertNotNull("no file page (no Open row) for a VOB", open)
-        // While it converts, or once it's done, the tools page — never a "can't" line.
+        // Never a "can't play" line.
         assertNull("a 'can't play' card showed", device.findObject(By.textContains("can't play this kind of video yet")))
-        // The page becomes the video page once the MP4 is ready: the video tools are listed, the sound tools too.
-        val tools = device.wait(Until.findObject(By.textContains("What to do with")), 90_000)
-        assertNotNull("the video tools never appeared after converting", tools)
-        log("file page: the video tools are offered with the MP4")
-        find("Open")!!.click()
-        val plays = device.wait(Until.findObject(By.textStartsWith("Plays for")), 90_000)
-        assertNotNull("Open didn't play the converted MP4 (no 'Plays for' line)", plays)
-        assertTrue("'Plays for' says 0:00", !plays!!.text.endsWith("0:00"))
-        log("Open: ${plays.text}")
+        open!!.click()
+        // The player comes up fast and plays on the fly — the line that says so, and a Pause (it's already playing).
+        val playing = device.wait(Until.findObject(By.textContains("Playing straight from the file")), 15_000)
+        assertNotNull("Open didn't play the video on the fly (no direct-play line)", playing)
+        val pause = device.wait(Until.findObject(By.text("Pause")), 15_000)
+        assertNotNull("the video isn't playing (no Pause control)", pause)
+        // It was never blocked by a "converting…" screen before viewing.
+        assertNull("a blocking converting screen showed before viewing",
+            device.findObject(By.textContains("can't play this kind of video on its own")))
+        // The save-as-MP4 path is offered (a separate, on-demand job) — viewing didn't wait for any convert.
+        val save = device.wait(Until.findObject(By.text("Save or share the MP4")), 15_000)
+        assertNotNull("no Save-as-MP4 option on the player", save)
+        log("Open: played on the fly; save-as-MP4 offered separately")
     }
 
     /** Each file inside a ZIP, and inside a gzipped TAR, opens on its own page with Open first. */

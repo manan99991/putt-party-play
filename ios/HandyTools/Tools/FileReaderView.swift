@@ -72,7 +72,8 @@ struct FileReaderView: View {
         case .image(let img):
             ZoomableImage(image: img)
         case .convertible(let kind):
-            ConvertVideoCard(source: url, kind: kind)
+            // Old video iPhone can't decode: PLAY it on the fly (no blocking transcode); saving an MP4 is on-demand inside.
+            LegacyVideoPlayerView(source: url, kind: kind) { NotYetCard(kind: kind, ext: url.pathExtension) }
         case .notYet(let kind):
             NotYetCard(kind: kind, ext: url.pathExtension)
         case .info(let kind, let detail, let hex):
