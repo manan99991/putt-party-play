@@ -1,40 +1,40 @@
-  114 |     else
-      |     ^
-18 warnings generated.
+    |13 | 
+    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
+    +-------------------------------------------------------------------
+374 |     @State private var sound = true
+375 | 
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-B0KZQNY8TTE741JIZKGD2DYQ2.pcm
+macro expansion @State:16:39: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:373:65: note: expanded code originates here
+371 |     @State private var player: AVAudioPlayer?
+372 |     @State private var flasher: Task<Void, Never>?
+373 |     @State private var saved: CGFloat = UIScreen.main.brightness
+    |     `- note: in expansion of macro 'State' on property 'saved' here
+    +--- macro expansion @State ----------------------------------------
+    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
+    |15 | private static var $s10HandyTools19EmergencyLightSheet33_A3B7C93CA78B9266F976A65E99DEE31BLLV5saved5StatefMp_20_initialStoredValue_fMu_ = (SwiftUICore.State._makeStorage(initialValue: {
+    |16 |             let x: CGFloat = UIScreen.main.brightness
+    |   |                                       `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+    |17 |             return x
+    |18 |         }()))
+    +-------------------------------------------------------------------
+374 |     @State private var sound = true
+375 | 
 
-CompileC /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp normal arm64 c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'Unrar' from project 'Unrar')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
-    
-    Using response file: /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp
-    
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c++ -ivfsstatcache /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-c6da2a957b134b2e825a549b8064f0c7.sdkstatcache -target arm64-apple-ios15.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-c++11-extensions -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -fstrict-aliasing -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Wno-infinite-recursion -Wno-move -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-range-loop-analysis -Wno-semicolon-before-method-body -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Index.noindex/DataStore @/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp -MMD -MT dependencies -MF /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.d --serialize-diagnostics /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.dia -c /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp -o /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o -index-unit-output-path /Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o
-In file included from /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:1:
-In file included from /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/rar.hpp:35:
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/file.hpp:142:14: warning: implicit conversion loses integer precision: 'FileHandle' (aka 'long long') to 'int' [-Wshorten-64-to-32]
-  142 |       return hFile;
-      |       ~~~~~~ ^~~~~
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:170:18: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
-  170 |       int Length=mbrlen(Dest+DestPos,MB_CUR_MAX,&ps);
-      |           ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:222:18: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
-  222 |       int Length=mbrlen(Src+SrcPos,MB_CUR_MAX,&ps);
-      |           ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-3 warnings generated.
+macro expansion @State:8:59: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:65: note: expanded code originates here
+436 |     @State private var toneIdx = 0
+437 |     @State private var brightness: Double = 1
+438 |     @State private var saved: CGFloat = UIScreen.main.brightness
+    |     `- note: in expansion of macro 'State' on property 'saved' here
+    +--- macro expansion @State ----------------------------------------
+    | 6 | @SwiftUICore._StatePropertyWrapperStorage(initialValue: "JHMxMEhhbmR5VG9vbHMxNlNjcmVlbkxpZ2h0U2hlZXQzM19BM0I3QzkzQ0E3OEI5MjY2Rjk3NkE2NUU5OURFRTMxQkxMVjVzYXZlZDVTdGF0ZWZNcF8yMF9pbml0aWFsU3RvcmVkVmFsdWVfZk11Xw==")
+    | 7 | private var _saved: SwiftUICore.State<_>! = SwiftUICore._stateNil(of: {
+    | 8 |         SwiftUICore.State<CGFloat>(initialValue: UIScreen.main.brightness)
+    |   |                                                           `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+    | 9 |     })
+    |10 | 
+    +-------------------------------------------------------------------
+439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
+440 |     var body: some View {
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/MetalKit-7SWATUFBW3CHIAU50KK2NPP7J.pcm
-
-SwiftEmitModule normal arm64 Emitting\ module\ for\ SwiftOGG (in target 'SwiftOGG' from project 'SwiftOGG')
-
-SwiftCompile normal arm64 (in target 'SwiftOGG' from project 'SwiftOGG')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
-    
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/MapKit-B59BVJTQ4EYHXHJ276ESZ48NL.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-D74X4CPXFRCENUR6A0O8Q0X29.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/PencilKit-8KOFXQ9GAQHCKT4IEL1XLG9NJ.pcm
-
-SwiftEmitModule normal arm64 Emitting\ module\ for\ StickyWidget (in target 'StickyWidget' from project 'HandyTools')
