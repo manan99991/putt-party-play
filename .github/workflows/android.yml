@@ -18,6 +18,9 @@ on:
       ship:
         description: "'yes' = upload the AAB + listing to Play; 'listing' = push listing/changelog/rollout only (no new bundle); anything else = build-only"
         default: "no"
+      track:
+        description: "Play track for a dispatched ship. 'internal' (default) = internal testers only, no public listing touched. 'production' = public release (use only for a real public launch)."
+        default: "internal"
       version_code:
         description: "With ship=listing: the version code (run number) of the already-uploaded release to attach the changelog to / roll out"
         default: ""
@@ -148,8 +151,11 @@ jobs:
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
           export SUPPLY_JSON_KEY_PATH="$GITHUB_WORKSPACE/play-key.json"
-          # "Ship-Track=internal" in the commit sends the bundle to internal testing (the TestFlight of Play), not production.
-          if echo "${{ github.event.head_commit.message }}" | grep -q "Ship-Track=internal"; then export SUPPLY_TRACK=internal; fi
+          # A manual dispatch picks its track via the 'track' input, which DEFAULTS to internal — so a dispatched ship
+          # never reaches production unless someone explicitly sets track=production. A push to handytools has no such
+          # input, so it keeps the old rule: production unless the commit says "Ship-Track=internal" (the TestFlight of Play).
+          if [ -n "${{ github.event.inputs.track }}" ]; then export SUPPLY_TRACK="${{ github.event.inputs.track }}";
+          elif echo "${{ github.event.head_commit.message }}" | grep -q "Ship-Track=internal"; then export SUPPLY_TRACK=internal; fi
           echo "Play track: ${SUPPLY_TRACK:-production}"
           # The runner's gems can land outside PATH (23 Nov: "fastlane: command not found"), so put both gem bin
           # folders on PATH and fail loudly if fastlane still isn't there.
@@ -174,8 +180,9 @@ jobs:
       # service-account secret is set, and never blocks the build. Play accepts this only after the
       # app's one-time content declarations (data safety, content rating) are completed in console.
       - name: Push Play store listing (metadata + graphics)
-        # An internal-testing build never touches the public listing.
-        if: ${{ success() && env.PLAY_JSON != '' && !contains(github.event.head_commit.message, 'Ship-Track=internal') && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
+        # An internal-testing build never touches the public listing — skip it both when a commit says Ship-Track=internal
+        # and when a dispatch picks the internal track (the default).
+        if: ${{ success() && env.PLAY_JSON != '' && !contains(github.event.head_commit.message, 'Ship-Track=internal') && github.event.inputs.track != 'internal' && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
         continue-on-error: true
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
