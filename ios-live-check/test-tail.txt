@@ -1,40 +1,40 @@
-192 |                 // Some apps hand the file over as data instead.
-193 |                 _ = p.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
-    |                     `- warning: capture of 'p' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure [#SendableClosureCaptures]
-194 |                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
-195 |                 }
 
-/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSItemProvider.h:123:12: note: class 'NSItemProvider' does not conform to the 'Sendable' protocol
-121 | /// A single item provider may use custom blocks to provide its data in many different formats. When configuring an item provider, use the ``registerItem(forTypeIdentifier:loadHandler:)`` method to register your blocks and the formats each one supports. When a client requests data in a particular format, the item provider executes the corresponding block, which is then responsible for coercing the data to the appropriate type and returning it to the client.
-122 | API_AVAILABLE(macos(10.10), ios(8.0), watchos(2.0), tvos(9.0))
-123 | @interface NSItemProvider : NSObject <NSCopying>
-    |            `- note: class 'NSItemProvider' does not conform to the 'Sendable' protocol
-124 | 
-125 | #pragma mark - Binary interface
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:148:49: warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+146 |             guard self.done != nil else { return }
+147 |             // The address is a nicety; with no connection the map link alone is still enough.
+148 |             let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
+    |                                                 `- warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+149 |             let p = marks?.first
+150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
 
-PrecompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
-    cd /
-    builtin-precompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:177:66: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+171 |         interrupted = false
+172 |         if let p = MicCheck.blocked() { failed(p); return }
+173 |         Permission.microphone { ok in
+    |                               |- note: 'self' implicitly strongly captured here
+    |                               `- note: add 'self' as a capture list item to silence
+174 |             Task { @MainActor in
+175 |                 guard ok else { failed(.denied); return }
+176 |                 guard self.begin() else { failed(MicCheck.diagnose()); return }
+177 |                 self.watch = MicCheck.watchInterruptions { [weak self] in
+    |                                                                  |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                  `- note: explicitly assign the capture list item to silence
+178 |                     guard let self, self.running else { return }
+179 |                     self.recorder?.stop(); self.running = false; self.interrupted = true
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderIntents.swift:92:6: warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 90 | 
+ 91 |     @Parameter(title: "Tool") var tool: ToolEntity
+ 92 |     @Parameter(title: "Photo", supportedTypeIdentifiers: ["public.image"]) var photo: IntentFile
+    |      `- warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 93 | 
+ 94 |     static var parameterSummary: some ParameterSummary { Summary("Run \(\.$tool) on \(\.$photo)") }
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift:531:46: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 529 |     /// A short screen (an iPhone SE, a folded phone: under 760 points tall) gets the compact Home so a full tab of
+ 530 |     /// tools still fits without scrolling (23 Nov: on a 678-point screen the third row sat under the tab bar).
+ 531 |     private var shortScreen: Bool { UIScreen.main.bounds.height < 760 }
+     |                                              `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 532 |     /// A Business job: its ready-made chain runs straight away (the same runner as My tools), or its tool opens.
+ 533 |     private func openBusinessJob(_ j: HomeShelves.BusinessJob) {
 
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-
-
-Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.18_05-52-18-+0000.xcresult
-
-Testing failed:
-	Type 'Font' has no member 'nunito'
-	Testing cancelled because the build failed.
-
-** TEST FAILED **
-
-
-The following build commands failed:
-	SwiftCompile normal arm64 Compiling\ BuilderSend.swift,\ BuilderStyle.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainRunner.swift,\ CollageLayout.swift,\ DataGrab.swift,\ DocEngine.swift,\ EngineShims.swift,\ GrayPixels.swift,\ Identifier.swift,\ ImageStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSend.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DataGrab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DocEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/ShareExtension/EngineShims.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/GrayPixels.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Identifier.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ImageStudio.swift (in target 'ShareExtension' from project 'HandyTools')
-	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift (in target 'ShareExtension' from project 'HandyTools')
-	Testing project HandyTools with scheme HandyTools
-(3 failures)
