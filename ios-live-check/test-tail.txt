@@ -1,40 +1,40 @@
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:606:20: warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
-604 |         export.outputFileType = .m4a
-605 |         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-606 |             export.exportAsynchronously { cont.resume() }
-    |                    `- warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
-607 |         }
-608 |         return export.status == .completed ? out : url
+    builtin-SwiftPerFileCompile SizeTarget.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:608:23: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
-606 |             export.exportAsynchronously { cont.resume() }
-607 |         }
-608 |         return export.status == .completed ? out : url
-    |                       `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
-609 |     }
-610 | 
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift (in target 'ShareExtension' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile StickerStudio.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:572:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 570 |         var value = input
- 571 |         for step in chain.steps {
- 572 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
-     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 573 |             case .success(let next): value = next
- 574 |             case .failure(let f): return .failure(f)
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift (in target 'ShareExtension' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile TextTidy.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:597:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 595 |             let isLast = i == chain.steps.count - 1
- 596 |             if isLast { lastIn = value }
- 597 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
-     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 598 |             case .success(let next): value = next; best = next
- 599 |             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift (in target 'ShareExtension' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile TextTools.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:593:13: warning: variable 'lastIn' was written to, but never read
- 591 |         var value = input
- 592 |         var best: ChainPayload? = nil   // the furthest useful result past the raw input
- 593 |         var lastIn: ChainPayload? = nil
-     |             `- warning: variable 'lastIn' was written to, but never read
- 594 |         for (i, step) in chain.steps.enumerated() {
- 595 |             let isLast = i == chain.steps.count - 1
+PrecompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
+    cd /
+    builtin-precompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
 
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.18_07-13-51-+0000.xcresult
+
+Testing failed:
+	Type 'Font' has no member 'nunito'
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ BuilderSend.swift,\ BuilderStyle.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainRunner.swift,\ CollageLayout.swift,\ DataGrab.swift,\ DocEngine.swift,\ EngineShims.swift,\ GrayPixels.swift,\ Identifier.swift,\ ImageStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSend.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DataGrab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DocEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/ShareExtension/EngineShims.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/GrayPixels.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Identifier.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ImageStudio.swift (in target 'ShareExtension' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift (in target 'ShareExtension' from project 'HandyTools')
+	Testing project HandyTools with scheme HandyTools
+(3 failures)
