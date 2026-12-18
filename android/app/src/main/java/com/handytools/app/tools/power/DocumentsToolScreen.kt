@@ -100,6 +100,7 @@ internal class DocScanState {
     val pages = mutableStateListOf<DocScanPage>()
     var current by mutableIntStateOf(-1)
     var filter by mutableStateOf(DocScanFilter.COLOR)
+    var watermark by mutableStateOf("")
     var status by mutableStateOf<String?>(null)
     var working by mutableStateOf(false)
 }
@@ -254,6 +255,13 @@ internal fun DocScanPanel(st: DocScanState) {
     }
 
     Spacer(Modifier.height(12.dp))
+    OutlinedTextField(
+        value = st.watermark, onValueChange = { st.watermark = it }, singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(com.handytools.app.I18n.t("Watermark for a copy (optional)")) },
+        placeholder = { Text(com.handytools.app.I18n.t("e.g. For Acme Bank only")) }
+    )
+    Spacer(Modifier.height(12.dp))
     val n = st.pages.size
     HPrimaryButton(
         if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)" else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
@@ -261,7 +269,7 @@ internal fun DocScanPanel(st: DocScanState) {
     ) {
         st.working = true; st.status = "Recognising text…"
         scope.launch {
-            val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter) }
+            val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter, st.watermark.ifBlank { null }) }
             st.working = false
             if (file != null) {
                 Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)

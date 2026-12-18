@@ -121,7 +121,7 @@ internal object DocEngine {
      * underneath the page image at the block positions so the PDF is searchable without the text
      * ever being visible. If OCR fails for a page we still export the image page — never fail.
      */
-    suspend fun exportSearchablePdf(ctx: Context, pages: List<DocScanPage>, filter: DocScanFilter): File? {
+    suspend fun exportSearchablePdf(ctx: Context, pages: List<DocScanPage>, filter: DocScanFilter, watermark: String? = null): File? {
         if (pages.isEmpty()) return null
         val recognizer = try { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) } catch (_: Exception) { null }
         val doc = PdfDocument()
@@ -162,6 +162,18 @@ internal object DocEngine {
                     }
                 }
                 c.drawBitmap(bmp, null, RectF(left, top, left + w, top + h), Paint(Paint.FILTER_BITMAP_FLAG))
+                // Watermark for a copy — a faint diagonal stamp (who it's for), burned into every page.
+                val mark = watermark?.trim()
+                if (!mark.isNullOrEmpty()) {
+                    c.save()
+                    val wp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = Color.argb(60, 110, 110, 120); textAlign = Paint.Align.CENTER
+                        textSize = (pw * 0.11f) / (1f + mark.length * 0.03f)
+                    }
+                    c.rotate(-30f, pw / 2f, ph / 2f)
+                    c.drawText(mark, pw / 2f, ph / 2f, wp)
+                    c.restore()
+                }
                 doc.finishPage(page)
             }
             val f = outFile(ctx, "Tenzy-scan")

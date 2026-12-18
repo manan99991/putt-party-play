@@ -54267,5 +54267,25 @@
   "ja": "1 GBを空ける — 大きいものから",
   "pt": "Libertar 1 GB — os maiores primeiro",
   "zh": "释放 1 GB——先清理最大的"
+ },
+ "Watermark for a copy (optional)": {
+  "de": "Wasserzeichen für eine Kopie (optional)",
+  "es": "Marca de agua para una copia (opcional)",
+  "fr": "Filigrane pour une copie (facultatif)",
+  "hi": "कॉपी के लिए वॉटरमार्क (वैकल्पिक)",
+  "it": "Filigrana per una copia (facoltativo)",
+  "ja": "コピー用の透かし（任意）",
+  "pt": "Marca de água para uma cópia (opcional)",
+  "zh": "副本水印（可选）"
+ },
+ "e.g. For Acme Bank only": {
+  "de": "z. B. Nur für Acme Bank",
+  "es": "p. ej. Solo para Acme Bank",
+  "fr": "p. ex. Pour Acme Bank uniquement",
+  "hi": "उदा. केवल Acme Bank के लिए",
+  "it": "es. Solo per Acme Bank",
+  "ja": "例：Acme Bank 専用",
+  "pt": "ex. Apenas para o Acme Bank",
+  "zh": "例如：仅供 Acme Bank 使用"
  }
 }
