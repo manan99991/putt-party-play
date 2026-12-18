@@ -22,6 +22,7 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
@@ -57,6 +58,11 @@ struct TenzyApp: App {
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
             }
+            .overlay(alignment: .topTrailing) {
+                // The "no freeze" gate reads the worst main-thread stall here. At the window level, so it stays
+                // readable even when a tool is pushed over Home. Only under -uitest; invisible and inert otherwise.
+                if Launch.uitest { FreezeReadout().frame(width: 8, height: 8).allowsHitTesting(false) }
+            }
             .overlay(alignment: .bottom) { DeletedBanner() }   // after any delete: nothing is gone for good
             .copyToastHost()   // one shared "Copied" confirmation for every tool
             // 14 Dec: a file dragged onto Tenzy from another app (iPad, or iPhone with two fingers) opens on its file page.
@@ -89,7 +95,7 @@ struct TenzyApp: App {
                 if p == .active, !Launch.uitest, !Launch.sample {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
-                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush() }
+                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush(); ToolDraft.shared.notifyOnLeaveIfPending() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
@@ -862,6 +868,8 @@ struct HomeView: View {
                 // UI tests read which page is showing (a tapped alert must land on its own page).
                 if Launch.uitest || UserDefaults.standard.bool(forKey: "uitest.marker") { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
             }
+            // "Pick up where you left off" — only on the Home front door, never over a tool you're still in.
+            .overlay(alignment: .bottom) { if path.isEmpty && tab == .home { DraftNudgeBanner() } }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {
                 PaywallView().presentationDetents([.large]).presentationDragIndicator(.visible)
