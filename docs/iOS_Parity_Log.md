@@ -320,3 +320,19 @@ per-row "was page N · 90°" line so a moved or turned page is obvious. Engine o
 Kotlin, unit-tested (`PdfPagesLogicTest`); the real rebuilt-PDF rotation and reorder are checked on device. iOS was only
 read; no iOS file changed. Proven: build 50209892883 (unit), device 50209895815 (PartialsOnDeviceTest "OK (18 tests)").
 Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic) — left for a later pass.
+
+## Android parity — partials, Animate flipbook + Scan reorder/split (18 Dec 2026, branch android-parity-partials)
+- **Animate "Print it as a paper flipbook"** (`tools/animate/AnimateRender.flipbookPdf` + AnimateScreen result card): matches
+  `ios/HandyTools/Engines/Animate.swift` flipbookPDF — samples the chosen animation into stills laid 2×4 on A4 pages with a
+  staple gutter, page number and dashed cut line, drawn with android.graphics.pdf + the GPU `still` renderer. First page
+  previews in-app before Save/print. No new permission.
+- **Scan page reorder + split** (`tools/power/DocumentsToolScreen` + `DocEngine.splitParts`): matches `ScanView.swift` — ◀/▶
+  move the selected scanned page; "Split into separate PDFs" with a parts spec ("1-2, 3, 4-", blank = one PDF per page)
+  slices the exported searchable PDF via PdfPages.build so each part keeps its invisible text layer. `splitParts` is pure and
+  unit-tested (`DocSplitTest`).
+- **Device-build fix**: `groupingBy{}.eachCount()` (six call sites incl. PriceDeal/PriceMath) emitted a synthetic inlined
+  class the Kotlin compiler failed to load once the androidTest source set forced a cross-source-set recompile; rewrote all to
+  `groupBy{}.mapValues{it.value.size}`. android.yml (unit source set only) never compiles androidTest, so only the device
+  workflow catches androidTest issues.
+iOS was only read; no iOS file changed. Proven: device 50225323983 (PartialsOnDeviceTest flipbook + scan split, "OK"),
+build 50216483286 (unit incl. DocSplitTest). Still short on Scan: size-limit export, reminder-from-bill.
