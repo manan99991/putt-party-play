@@ -270,6 +270,14 @@ struct SettingsView: View {
                     group {
                         row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
                         divider
+                        row(icon: "hand.raised.fill", hex: 0x0EA5E9, title: L("Privacy Policy"), sub: L("How your data is handled")) {
+                            UIApplication.shared.open(URL(string: "https://manan99991.github.io/tenzy/privacy.html")!)
+                        }
+                        divider
+                        row(icon: "doc.text.fill", hex: 0x64748B, title: L("Terms of Service"), sub: L("The agreement in plain words")) {
+                            UIApplication.shared.open(URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                        }
+                        divider
                         NavigationLink(value: "myalerts") {
                             rowFace(icon: "iphone.gen3", hex: 0x14B8A6, title: L("Looks after your phone"), sub: L("Space, screenshots, big videos"))
                         }
