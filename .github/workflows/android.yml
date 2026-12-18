@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       ship:
-        description: "'yes' = upload the AAB + listing to Play; 'listing' = push listing/changelog/rollout only (no new bundle); anything else = build-only"
+        description: "'yes' = upload AAB + listing to Play; 'sharing' = Internal App Sharing quick-QA link (bypasses content declarations); 'listing' = listing only; else build-only"
         default: "no"
       track:
         description: "Play track for a dispatched ship. 'internal' (default) = internal testers only, no public listing touched. 'production' = public release (use only for a real public launch)."
@@ -167,6 +167,21 @@ jobs:
           set -o pipefail
           fastlane upload 2>&1 | tee "$GITHUB_WORKSPACE/upload.log"
 
+      # Internal App Sharing: a quick-QA upload that bypasses Play's App Content declarations and review and returns
+      # an install link — so the owner can test TODAY while the Foreground-Service / location declarations are done.
+      - name: Upload to Internal App Sharing (quick QA)
+        if: ${{ success() && env.PLAY_JSON != '' && github.event.inputs.ship == 'sharing' }}
+        run: |
+          echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
+          export SUPPLY_JSON_KEY_PATH="$GITHUB_WORKSPACE/play-key.json"
+          gem install fastlane --no-document --quiet --user-install || sudo gem install fastlane --no-document --quiet
+          export PATH="$(ruby -e 'print Gem.user_dir')/bin:$(gem environment gemdir)/bin:$PATH"
+          command -v fastlane || { echo "fastlane is not installed"; exit 1; }
+          set -o pipefail
+          fastlane internal_sharing 2>&1 | tee "$GITHUB_WORKSPACE/upload.log"
+          echo "== Internal App Sharing install link ==" | tee -a "$GITHUB_WORKSPACE/upload.log"
+          cat "$GITHUB_WORKSPACE/ias_url.txt" 2>/dev/null | tee -a "$GITHUB_WORKSPACE/upload.log" || echo "(no ias_url.txt written)"
+
       # Route the upload log out via the GitHub Release (the one retrieval channel that works here),
       # so the real supply error is readable even when the CI log branch is stuck.
       - name: Publish Play upload log (diagnosis)
@@ -175,7 +190,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: handytools-android-latest
-          files: upload.log
+          files: |
+            upload.log
+            ias_url.txt
 
       # Push the store LISTING (title, descriptions, changelog, feature graphic, icon, screenshots)
       # from android/fastlane/metadata via fastlane supply. Best-effort: runs only once the Play
