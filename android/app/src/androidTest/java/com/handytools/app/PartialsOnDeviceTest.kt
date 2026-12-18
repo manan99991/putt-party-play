@@ -924,16 +924,14 @@ class PartialsOnDeviceTest {
     // Search My Photos: reads ALL photos (not just screenshots), records words + what they show, and ranks with a reason.
     @Test fun searchMyPhotosReadsAllPhotosAndRanksWithWhy() {
         val ME = com.handytools.app.tools.memory.MemoryEngine
-        val Lab = com.handytools.app.tools.memory.MemLabel
-        val Ent = com.handytools.app.tools.memory.MemEntry
         // Cache round-trip keeps labels + the video flag.
-        ME.saveCache(ctx, listOf(Ent(42L, 1000L, "Invoice 1042", listOf(Lab("document", 0.9f)), false)))
+        ME.saveCache(ctx, listOf(com.handytools.app.tools.memory.MemEntry(42L, 1000L, "Invoice 1042", listOf(com.handytools.app.tools.memory.MemLabel("document", 0.9f)), false)))
         val back = ME.loadCache(ctx)
         assertEquals(1, back.size); assertEquals("document", back[0].labels[0].text); assertEquals(0.9f, back[0].labels[0].conf, 0.01f); assertTrue(!back[0].video)
 
         // Search ranks by what it shows, and says why.
-        val dog = Ent(1L, 2000L, "", listOf(Lab("Dog", 0.82f)), false)
-        val doc = Ent(2L, 1000L, "receipt total 12.00", emptyList(), false)
+        val dog = com.handytools.app.tools.memory.MemEntry(1L, 2000L, "", listOf(com.handytools.app.tools.memory.MemLabel("Dog", 0.82f)), false)
+        val doc = com.handytools.app.tools.memory.MemEntry(2L, 1000L, "receipt total 12.00", emptyList(), false)
         val byLabel = ME.search("find my dog photo", listOf(dog, doc))
         assertEquals(1L, byLabel.first().entry.id)
         assertTrue(byLabel.first().why, byLabel.first().why.startsWith("Shows Dog"))
