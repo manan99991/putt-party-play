@@ -64,6 +64,54 @@ enum DayDiary {
         return n
     }
 
+    /// The day a yyyy-MM-dd key stands for (the reverse of `key`). Pure; nil on a malformed key.
+    static func parseKey(_ key: String, cal: Calendar = .current) -> Date? {
+        let p = key.split(separator: "-")
+        guard p.count == 3, let y = Int(p[0]), let m = Int(p[1]), let d = Int(p[2]) else { return nil }
+        return cal.date(from: DateComponents(year: y, month: m, day: d))
+    }
+
+    /// What the days logged so far add up to — shown inside the locked Review so looking back gives
+    /// something back, not just a wall of colour. A flame streak, how many days were good, and (once there
+    /// are enough days) the weekday that tends to go best or worst. Pure and deterministic: inject a
+    /// calendar and `today` in tests.
+    struct Insight: Equatable {
+        var total: Int
+        var good: Int
+        var streak: Int
+        var brightWeekday: Int?   // Calendar weekday 1–7 that stands out as mostly good, when one clearly does
+        var hardWeekday: Int?     // 1–7 that stands out as mostly hard, when one clearly does
+        var goodPct: Int { total == 0 ? 0 : Int((Double(good) / Double(total) * 100).rounded()) }
+    }
+
+    static func insight(_ days: [Day], today: Date = Date(), cal: Calendar = .current) -> Insight {
+        let good = days.filter { $0.mood == .good }.count
+        var total: [Int: Int] = [:], goodBy: [Int: Int] = [:]
+        for d in days {
+            guard let date = parseKey(d.key, cal: cal) else { continue }
+            let wd = cal.component(.weekday, from: date)
+            total[wd, default: 0] += 1
+            if d.mood == .good { goodBy[wd, default: 0] += 1 }
+        }
+        // A weekday only "stands out" once there are a handful of days overall, that weekday has been seen
+        // at least twice, and its lean is real (mostly good, or mostly hard).
+        var bright: Int?, hard: Int?
+        if days.count >= 5 {
+            var bestRatio = -1.0, worstRatio = 2.0
+            for (wd, n) in total where n >= 2 {
+                let r = Double(goodBy[wd] ?? 0) / Double(n)
+                if r > bestRatio { bestRatio = r; bright = wd }
+                if r < worstRatio { worstRatio = r; hard = wd }
+            }
+            if bestRatio < 0.6 { bright = nil }     // no day is clearly good
+            if worstRatio > 0.4 { hard = nil }      // no day is clearly hard
+            if bright == hard { bright = nil; hard = nil }   // the same day can't be both
+        }
+        return Insight(total: days.count, good: good,
+                       streak: streak(Set(days.map { $0.key }), today: today, cal: cal),
+                       brightWeekday: bright, hardWeekday: hard)
+    }
+
     static func message(for mood: Mood) -> String {
         mood == .good ? "Saved. We hope tomorrow is just as beautiful." : "Saved. We hope tomorrow is kinder to you."
     }
@@ -215,6 +263,9 @@ final class DiaryStore {
         for k in allKeys() where k.hasPrefix(prefix) { if let d = day(k) { out[k] = d } }
         return out
     }
+
+    /// Every logged day, for the Review's look-back insight. Decrypted on this device only.
+    func allDays() -> [DayDiary.Day] { allKeys().compactMap { day($0) } }
 
     /// One tap: today's mood (the latest tap wins). Returns the saved day.
     @discardableResult

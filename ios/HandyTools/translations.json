@@ -1,4 +1,34 @@
 {
+ "tend to be your good days": {
+  "de": "ist für dich oft ein guter Tag",
+  "es": "suele ser un buen día para ti",
+  "fr": "est souvent une bonne journée pour vous",
+  "hi": "अक्सर आपका अच्छा दिन होता है",
+  "it": "è spesso una buona giornata per te",
+  "ja": "はたいてい良い日です",
+  "pt": "costuma ser um bom dia para você",
+  "zh": "通常是你状态不错的一天"
+ },
+ "have often been the hardest": {
+  "de": "waren oft am schwersten",
+  "es": "suelen ser los más difíciles",
+  "fr": "ont souvent été les plus difficiles",
+  "hi": "अक्सर सबसे मुश्किल रहे हैं",
+  "it": "sono spesso i più difficili",
+  "ja": "はつらい日になりがちです",
+  "pt": "costumam ser os mais difíceis",
+  "zh": "往往是最难熬的一天"
+ },
+ "of your logged days were good": {
+  "de": "deiner erfassten Tage waren gut",
+  "es": "de tus días registrados fueron buenos",
+  "fr": "de vos jours enregistrés étaient bons",
+  "hi": "आपके दर्ज किए गए दिनों में अच्छे थे",
+  "it": "dei tuoi giorni registrati sono stati buoni",
+  "ja": "の記録した日は良い日でした",
+  "pt": "dos seus dias registrados foram bons",
+  "zh": "的记录天数状态不错"
+ },
  "  All on a single page (both sides of an ID)": {
   "de": "  Alles auf einer Seite (beide Seiten eines Ausweises)",
   "es": "  Todo en una sola página (ambas caras de un documento)",
