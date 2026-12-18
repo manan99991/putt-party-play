@@ -313,6 +313,39 @@ All 14 elevation targets exist on **both** iOS and Android except `mileage` and 
 `parked`/`business` tiles but not these two; Android parity for them is a later step per `docs/android-parity.md`).
 Elevate iOS first, port the validated batch to Android before any store submit (owner's standing rule).
 
+## Addendum — code-read corrections (be honest about method)
+
+The ranked table above was a first pass scored mostly from catalog blurbs + Deep-Pass history. Reading the actual
+source of the "below-bar" tools changed several scores **upward** — the blurbs undersell tools that have already been
+elevated. Recording this so the audit is truthful, not just tidy:
+
+| id | first-pass | after code-read | what the code actually already has |
+|---|---|---|---|
+| audioconvert | 3.0 | **3.75** | "What's it for?" purpose chips that auto-pick the format, batch convert, extract-from-video, silent-file detection, honest video-sound sizing. The smart-default wow move I "proposed" is already built; only the single hero action + "already plays everywhere" detection remain. |
+| audiocompress | 3.0 | **3.75** | A full "Fit under a size" mode (1/5/10/20/25 MB) with `AudioConvert.level(fitting:)` choosing the best quality that fits, size compare, video sound, honest "trim it first" guidance. My proposed "Fit my email" is essentially there — only the named mail/iMessage presets as a one-tap default remain. |
+| faceemoji | 3.5 | **4.0** | Auto-covers **every** face on open; tap to uncover; handles video (`VideoFormat.fitRect`). My "no auto-pick" claim was wrong. |
+| daydiary | 3.5 | **3.75 → 4.25 (elevated)** | Already had a colour-calendar Review + `streak` + `tally`. Real gap was narrower: no weekday-pattern insight and the look-back gave only raw colour. **Elevated this run** (see below). |
+| zipmaker | 3.5 | **3.75** | Progress + readback-verify + photo-shrink + GPS-strip + email note + KeepShare already present; only surfacing the "email-ready" one-tap + a password-zip remain. |
+| fileviewer | 3.5 | **3.75** | Custom readers for EPUB/MOBI/CBZ/EML/SQLite/RAW beyond QuickLook, "open from anywhere" card, text-instead-of-blank handling. Remaining gap: the "now do something with it" action chain. |
+
+**Net:** the genuinely below-bar set is smaller and sharper than the first pass implied. The tools with a *confirmed*
+real gap on code inspection are **mileage** (free-text entry only — no MapKit address autocomplete, no auto-detect) and
+**pricelist** (no photo/OCR import — only `SwiftUI`+`PDFKit`), both iOS-only. The rest sit at 3.75–4 and need a single
+hero-action/wow-surfacing tweak rather than a rebuild. Lesson for the next pass: score from source, not blurbs.
+
+## Elevated this run
+
+### daydiary — Mood Diary (3.75 → 4.25) — built, CI-pending
+The look-back now gives something back. New pure engine `DayDiary.insight(_:today:cal:)` + `Insight` struct computes,
+over every logged day, the weekday that tends to go **best** or **worst** (only when one clearly stands out — ≥5 days,
+≥2 samples that weekday, a real lean) plus the overall good-day percentage; surfaced inside the **locked** Review
+(privacy boundary kept — it's an aggregate, the notes stay behind the PIN), computed off the main thread (never-freeze).
+- Files: `ios/HandyTools/Engines/DayDiary.swift` (`parseKey`, `insight`, `Insight`, `DiaryStore.allDays()`),
+  `ios/HandyTools/Tools/DayDiaryView.swift` (Review insight lines), 3 new strings ×8 languages in both `translations.json`.
+- Proof: `ios/HandyToolsTests/MoodTrendTests.swift` — asserts bright/hard weekday on a seeded Sat-good/Mon-hard set,
+  the streak over a consecutive run, the quiet-until-enough-data guard, no-false-pattern on 50/50 days, and parseKey↔key.
+  (Real-output assertions, not "it opened".) CI run id recorded once ios-check completes on rebuild-wow.
+
 ## How each elevation is proven
 Per the gold-book Proof gate: build green on `ios-check.yml` (Mac, serial — do not cancel other branches' runs) and
 Android CI green (`android.yml` compiles `test`; run `android-device.yml` before calling green), a **real-output**

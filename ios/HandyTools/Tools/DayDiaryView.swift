@@ -367,6 +367,7 @@ struct DiaryCalendarView: View {
     @State private var month: Date = Date()
     @State private var days: [String: DayDiary.Day] = [:]
     @State private var picked: DayDiary.Day?
+    @State private var insight: DayDiary.Insight?
     private let cal = Calendar.current
     private let store = DiaryStore.shared
 
@@ -391,15 +392,34 @@ struct DiaryCalendarView: View {
                     }
                 }
                 let t = DayDiary.tally(Array(days.values))
-                HStack(spacing: HandySpacing.s16) {
-                    Label("\(t.good) \(L("good"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0x2FBF71))
-                    Label("\(t.bad) \(L("hard"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0xFF5A5F))
-                    Label("\(DayDiary.streak(store.allKeys())) \(L("days in a row"))", systemImage: "flame.fill").foregroundStyle(HandyColor.amber)
+                VStack(spacing: HandySpacing.s8) {
+                    HStack(spacing: HandySpacing.s16) {
+                        Label("\(t.good) \(L("good"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0x2FBF71))
+                        Label("\(t.bad) \(L("hard"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0xFF5A5F))
+                        Label("\(DayDiary.streak(store.allKeys())) \(L("days in a row"))", systemImage: "flame.fill").foregroundStyle(HandyColor.amber)
+                    }
+                    // Looking back gives something back: the weekday that tends to go best or worst, and how
+                    // many of your logged days were good. Computed once over every day (see onAppear).
+                    if let ins = insight {
+                        if let wd = ins.brightWeekday {
+                            Label("\(cal.standaloneWeekdaySymbols[wd - 1]) \(L("tend to be your good days"))", systemImage: "sun.max.fill")
+                                .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        } else if let wd = ins.hardWeekday {
+                            Label("\(cal.standaloneWeekdaySymbols[wd - 1]) \(L("have often been the hardest"))", systemImage: "cloud.rain.fill")
+                                .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        if ins.total >= 3 {
+                            Text("\(ins.goodPct)% \(L("of your logged days were good"))")
+                                .foregroundStyle(HandyColor.textSecondary)
+                        }
+                    }
                 }.font(HandyFont.caption)
             }
             .padding(HandySpacing.gutter)
         }
         .onAppear(perform: load)
+        // The look-back insight decrypts every logged day, so it's computed off the main thread (never freeze).
+        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all) } }
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }
     }
 
