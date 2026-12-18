@@ -682,4 +682,34 @@ class PartialsOnDeviceTest {
         assertTrue("a moved page is flagged", P.moved(P.start(2).reversed(), 0))
         log("pdfpages turn+reorder ok")
     }
+
+    // Animate: the paper-flipbook print is a real A4 PDF, one page number per frame, the right number of pages.
+    @Test fun animateMakesAPrintablePaperFlipbook() {
+        fun pic(c: Int) = android.graphics.Bitmap.createBitmap(300, 300, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(c) }
+        val photos = listOf(pic(android.graphics.Color.RED), pic(android.graphics.Color.GREEN), pic(android.graphics.Color.BLUE))
+        val plan = com.handytools.app.tools.animate.AnimatePlan
+        val s = plan.Settings(style = plan.Style.CROSSFADE)
+        val frameCount = plan.timeline(plan.sequence(photos.size, s).size, s, 12).frameCount
+        val wanted = 16
+        val count = minOf(maxOf(8, wanted), frameCount)
+        val expectedPages = (count + 7) / 8
+        val out = File(ctx.cacheDir, "animate/flip-test.pdf")
+        assertTrue(com.handytools.app.tools.animate.AnimateRender.flipbookPdf(photos, s, out, wanted))
+        assertTrue("the flipbook PDF has real bytes", out.length() > 1000L)
+        android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use { r ->
+            assertEquals("one page per 8 frames", expectedPages, r.pageCount)
+            val pg = r.openPage(0)
+            assertTrue("A4 portrait pages", pg.height > pg.width)
+            // The page is actually drawn on (cut lines + numbers), not an empty sheet.
+            val bmp = android.graphics.Bitmap.createBitmap(pg.width, pg.height, android.graphics.Bitmap.Config.ARGB_8888)
+            bmp.eraseColor(android.graphics.Color.WHITE)
+            pg.render(bmp, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+            pg.close()
+            var ink = 0
+            var y = 0
+            while (y < bmp.height) { var x = 0; while (x < bmp.width) { if (bmp.getPixel(x, y) != android.graphics.Color.WHITE) ink++; x += 7 }; y += 7 }
+            assertTrue("the flipbook page has drawn content ($ink)", ink > 50)
+        }
+        log("animate flipbook ok pages=$expectedPages frames=$frameCount")
+    }
 }

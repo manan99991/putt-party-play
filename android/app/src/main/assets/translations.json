@@ -24799,6 +24799,56 @@
   "pt": "Criar também um GIF (para conversas)",
   "zh": "同时生成GIF（用于聊天）"
  },
+ "Print it as a paper flipbook": {
+  "de": "Als Papier-Daumenkino drucken",
+  "es": "Imprimir como un folioscopio de papel",
+  "fr": "Imprimer en folioscope papier",
+  "hi": "कागज़ी फ्लिपबुक के रूप में प्रिंट करें",
+  "it": "Stampa come flipbook di carta",
+  "ja": "紙のパラパラ漫画として印刷",
+  "pt": "Imprimir como um flipbook de papel",
+  "zh": "打印成纸质翻页动画册"
+ },
+ "Making the flipbook…": {
+  "de": "Daumenkino wird erstellt …",
+  "es": "Creando el folioscopio…",
+  "fr": "Création du folioscope…",
+  "hi": "फ्लिपबुक बन रही है…",
+  "it": "Creazione del flipbook…",
+  "ja": "パラパラ漫画を作成中…",
+  "pt": "A criar o flipbook…",
+  "zh": "正在制作翻页动画册…"
+ },
+ "Save or print the flipbook": {
+  "de": "Daumenkino speichern oder drucken",
+  "es": "Guardar o imprimir el folioscopio",
+  "fr": "Enregistrer ou imprimer le folioscope",
+  "hi": "फ्लिपबुक सहेजें या प्रिंट करें",
+  "it": "Salva o stampa il flipbook",
+  "ja": "パラパラ漫画を保存または印刷",
+  "pt": "Guardar ou imprimir o flipbook",
+  "zh": "保存或打印翻页动画册"
+ },
+ "Flipbook preview": {
+  "de": "Daumenkino-Vorschau",
+  "es": "Vista previa del folioscopio",
+  "fr": "Aperçu du folioscope",
+  "hi": "फ्लिपबुक पूर्वावलोकन",
+  "it": "Anteprima del flipbook",
+  "ja": "パラパラ漫画のプレビュー",
+  "pt": "Pré-visualização do flipbook",
+  "zh": "翻页动画册预览"
+ },
+ "Couldn't make the printable flipbook.": {
+  "de": "Das druckbare Daumenkino konnte nicht erstellt werden.",
+  "es": "No se pudo crear el folioscopio imprimible.",
+  "fr": "Impossible de créer le folioscope à imprimer.",
+  "hi": "प्रिंट करने योग्य फ्लिपबुक नहीं बन सकी।",
+  "it": "Impossibile creare il flipbook stampabile.",
+  "ja": "印刷用のパラパラ漫画を作成できませんでした。",
+  "pt": "Não foi possível criar o flipbook para impressão.",
+  "zh": "无法生成可打印的翻页动画册。"
+ },
  "Couldn't make the GIF. The video is still ready to share.": {
   "de": "Das GIF konnte nicht erstellt werden. Das Video ist trotzdem bereit zum Teilen.",
   "es": "No se pudo crear el GIF. El vídeo sigue listo para compartir.",

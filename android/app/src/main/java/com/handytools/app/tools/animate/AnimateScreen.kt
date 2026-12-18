@@ -50,6 +50,9 @@ fun AnimateScreen() {
     var cancel by remember { mutableStateOf(false) }
     var gif by remember { mutableStateOf<File?>(null) }
     var makingGif by remember { mutableStateOf(false) }
+    var flipbook by remember { mutableStateOf<File?>(null) }
+    var flipPreview by remember { mutableStateOf<Bitmap?>(null) }
+    var makingFlip by remember { mutableStateOf(false) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
@@ -69,7 +72,7 @@ fun AnimateScreen() {
     }
 
     fun make() {
-        video = null; gif = null; status = null; cancel = false; progress = 0.0
+        video = null; gif = null; flipbook = null; flipPreview = null; status = null; cancel = false; progress = 0.0
         scope.launch {
             val out = withContext(Dispatchers.Default) {
                 AnimateRender.render(photos, settings, File(ctx.cacheDir, "animate"), cancelled = { cancel }) { p -> progress = p }
@@ -169,6 +172,27 @@ fun AnimateScreen() {
                         gif = withContext(Dispatchers.IO) { AnimateRender.gif(f, File(ctx.cacheDir, "animate")) }
                         makingGif = false
                         if (gif == null) status = "Couldn't make the GIF. The video is still ready to share."
+                    }
+                }
+            }
+            Spacer(Modifier.size(8.dp))
+            val fb = flipbook
+            if (fb != null && fb.exists()) {
+                flipPreview?.let {
+                    Image(it.asImageBitmap(), I18n.t("Flipbook preview"), contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(10.dp)).testTag("animate-flip-preview"))
+                    Spacer(Modifier.size(8.dp))
+                }
+                HSecondaryButton(I18n.t("Save or print the flipbook"), Modifier.testTag("animate-flip-share")) { Share.file(ctx, fb, "application/pdf") }
+            } else {
+                HSecondaryButton(I18n.t(if (makingFlip) "Making the flipbook…" else "Print it as a paper flipbook"), Modifier.testTag("animate-flip"), enabled = !makingFlip) {
+                    makingFlip = true
+                    scope.launch {
+                        val outFile = File(ctx.cacheDir, "animate/Tenzy flipbook to print.pdf")
+                        val ok = withContext(Dispatchers.Default) { AnimateRender.flipbookPdf(photos, settings, outFile) }
+                        val prev = if (ok) withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.init(ctx); com.handytools.app.tools.pdf.PdfCore.render(outFile, 0, 900) } else null
+                        makingFlip = false
+                        if (ok) { flipbook = outFile; flipPreview = prev } else status = "Couldn't make the printable flipbook."
                     }
                 }
             }
