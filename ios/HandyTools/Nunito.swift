@@ -57,9 +57,10 @@ extension Font {
         .custom(NunitoFace.name(for: weight), fixedSize: size)
     }
 
-    /// Nunito at a fixed size that DOES scale with Dynamic Type (relative to a text style). Offered
-    /// for new code that wants accessible sizing; the shell uses the fixed `nunito(size:weight:)`.
-    static func nunito(size: CGFloat, weight: Font.Weight = .regular, relativeTo textStyle: Font.TextStyle) -> Font {
+    /// Nunito at a size that DOES scale with Dynamic Type (relative to a text style). A distinct name,
+    /// not an overload of `nunito`, so the common `.nunito(size:weight:)` stays a single, fast-to-resolve
+    /// candidate (an extra overload made one heavy chained expression exceed the type-checker's limit).
+    static func nunitoRelative(size: CGFloat, weight: Font.Weight = .regular, relativeTo textStyle: Font.TextStyle) -> Font {
         .custom(NunitoFace.name(for: weight), size: size, relativeTo: textStyle)
     }
 }

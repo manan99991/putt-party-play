@@ -52,7 +52,7 @@ struct TenzyApp: App {
             // Nunito is the app's default typeface (Figma spec §2): any Text that doesn't set its own
             // font inherits Nunito body here, so native/unstyled text matches the designed screens.
             // Relative to .body so it still honours Dynamic Type.
-            .font(.nunito(size: 16, relativeTo: .body))
+            .font(.nunitoRelative(size: 16, relativeTo: .body))
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
             }
