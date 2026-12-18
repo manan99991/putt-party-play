@@ -1,22 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 -project HandyTools.xcodeproj -scheme HandyTools -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation "-only-testing:HandyToolsTests" "-only-testing:HandyToolsUITests/ToolSmokeTests"
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:606:20: warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+604 |         export.outputFileType = .m4a
+605 |         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+606 |             export.exportAsynchronously { cont.resume() }
+    |                    `- warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+607 |         }
+608 |         return export.status == .completed ? out : url
 
-Build settings from command line:
-    CODE_SIGNING_ALLOWED = NO
-    CODE_SIGNING_REQUIRED = NO
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:608:23: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+606 |             export.exportAsynchronously { cont.resume() }
+607 |         }
+608 |         return export.status == .completed ? out : url
+    |                       `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+609 |     }
+610 | 
 
-Resolve Package Graph
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:572:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 570 |         var value = input
+ 571 |         for step in chain.steps {
+ 572 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 573 |             case .success(let next): value = next
+ 574 |             case .failure(let f): return .failure(f)
 
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:597:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 595 |             let isLast = i == chain.steps.count - 1
+ 596 |             if isLast { lastIn = value }
+ 597 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 598 |             case .success(let next): value = next; best = next
+ 599 |             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
 
-Resolved source packages:
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:593:13: warning: variable 'lastIn' was written to, but never read
+ 591 |         var value = input
+ 592 |         var best: ChainPayload? = nil   // the furthest useful result past the raw input
+ 593 |         var lastIn: ChainPayload? = nil
+     |             `- warning: variable 'lastIn' was written to, but never read
+ 594 |         for (i, step) in chain.steps.enumerated() {
+ 595 |             let isLast = i == chain.steps.count - 1
 
-ComputePackagePrebuildTargetDependencyGraph
