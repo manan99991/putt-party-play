@@ -157,7 +157,8 @@ class LegacyPlayback(private val srcPath: String) {
             val out = LongArray(4)
             val clock = PlaybackClock()
 
-            if (hasAudio) track = newTrack().also { it.play() }
+            // Sound is best-effort: if the sound card can't be set up, the picture still plays (it just runs silent).
+            if (hasAudio) track = runCatching { newTrack().also { it.play() } }.getOrNull()
             var firstShown = false
             var wallAnchorMs = 0L              // when there's no sound: the clock's zero
             var firstPtsUs = Long.MIN_VALUE
