@@ -54167,5 +54167,85 @@
   "ja": "マゼンタ",
   "pt": "Magenta",
   "zh": "品红"
+ },
+ "This link really goes to": {
+  "de": "Dieser Link führt wirklich zu",
+  "es": "Este enlace lleva realmente a",
+  "fr": "Ce lien mène réellement à",
+  "hi": "यह लिंक वास्तव में यहाँ ले जाता है",
+  "it": "Questo link porta davvero a",
+  "ja": "このリンクの実際の宛先",
+  "pt": "Esta ligação leva mesmo a",
+  "zh": "此链接实际前往"
+ },
+ "Tracking removed — open the clean link below.": {
+  "de": "Tracking entfernt – unten den sauberen Link öffnen.",
+  "es": "Rastreo eliminado: abre el enlace limpio de abajo.",
+  "fr": "Suivi supprimé — ouvrez le lien propre ci-dessous.",
+  "hi": "ट्रैकिंग हटाई गई — नीचे साफ़ लिंक खोलें।",
+  "it": "Tracciamento rimosso — apri il link pulito qui sotto.",
+  "ja": "トラッキングを除去 — 下のクリーンなリンクを開いてください。",
+  "pt": "Rastreio removido — abre a ligação limpa abaixo.",
+  "zh": "已移除追踪参数——请打开下方的干净链接。"
+ },
+ "Copy clean link": {
+  "de": "Sauberen Link kopieren",
+  "es": "Copiar enlace limpio",
+  "fr": "Copier le lien propre",
+  "hi": "साफ़ लिंक कॉपी करें",
+  "it": "Copia link pulito",
+  "ja": "クリーンなリンクをコピー",
+  "pt": "Copiar ligação limpa",
+  "zh": "复制干净链接"
+ },
+ "A website, Windows or Android won't open it": {
+  "de": "Eine Website, Windows oder Android öffnet es nicht",
+  "es": "Una web, Windows o Android no lo abre",
+  "fr": "Un site, Windows ou Android ne l'ouvre pas",
+  "hi": "कोई वेबसाइट, Windows या Android इसे नहीं खोलता",
+  "it": "Un sito, Windows o Android non lo apre",
+  "ja": "ウェブ・Windows・Androidで開けない",
+  "pt": "Um site, o Windows ou o Android não abre",
+  "zh": "网站、Windows 或 Android 打不开"
+ },
+ "Keep the see-through background": {
+  "de": "Transparenten Hintergrund behalten",
+  "es": "Mantener el fondo transparente",
+  "fr": "Garder le fond transparent",
+  "hi": "पारदर्शी बैकग्राउंड बनाए रखें",
+  "it": "Mantieni lo sfondo trasparente",
+  "ja": "透明な背景を保つ",
+  "pt": "Manter o fundo transparente",
+  "zh": "保留透明背景"
+ },
+ "Smallest file": {
+  "de": "Kleinste Datei",
+  "es": "Archivo más pequeño",
+  "fr": "Fichier le plus petit",
+  "hi": "सबसे छोटी फ़ाइल",
+  "it": "File più piccolo",
+  "ja": "最小のファイル",
+  "pt": "Ficheiro mais pequeno",
+  "zh": "最小文件"
+ },
+ "Print or a document": {
+  "de": "Druck oder Dokument",
+  "es": "Imprimir o un documento",
+  "fr": "Impression ou document",
+  "hi": "प्रिंट या दस्तावेज़",
+  "it": "Stampa o documento",
+  "ja": "印刷・書類",
+  "pt": "Impressão ou documento",
+  "zh": "打印或文档"
+ },
+ "Just the sound": {
+  "de": "Nur der Ton",
+  "es": "Solo el sonido",
+  "fr": "Juste le son",
+  "hi": "सिर्फ़ ध्वनि",
+  "it": "Solo l'audio",
+  "ja": "音声だけ",
+  "pt": "Apenas o som",
+  "zh": "仅音频"
  }
 }

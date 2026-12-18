@@ -297,6 +297,18 @@ fun ConverterToolScreen() {
             else -> null
         }
 
+        // What's it for? — job-worded targets that set the format for you (the chips below still change it).
+        if (category != null) {
+            SectionLabel(com.handytools.app.I18n.t("What's it for?"))
+            ChipRow {
+                FormatPurpose.all.forEach { p ->
+                    val on = imgTarget == p.imgTarget && vidMode == p.vidMode
+                    HChip(com.handytools.app.I18n.t(p.name), on) { imgTarget = p.imgTarget; vidMode = p.vidMode; reset() }
+                }
+            }
+            Spacer(Modifier.height(HandyTokens.Space8))
+        }
+
         when (category) {
             ConverterEngine.Category.IMAGE -> {
                 SectionLabel("Convert to")
