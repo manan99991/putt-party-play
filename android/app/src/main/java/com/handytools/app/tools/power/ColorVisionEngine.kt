@@ -60,4 +60,27 @@ object ColorVisionEngine {
         }
         Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     } catch (_: Throwable) { null }
+
+    private fun lin(v: Float) = if (v <= 0.04045f) v / 12.92f else Math.pow(((v + 0.055f) / 1.055f).toDouble(), 2.4).toFloat()
+    private fun srgb(v: Float): Float { val x = v.coerceIn(0f, 1f); return if (x <= 0.0031308f) x * 12.92f else (1.055f * Math.pow(x.toDouble(), 1.0 / 2.4).toFloat() - 0.055f) }
+
+    /** How the photo looks to a person with [type] (0 protan, 1 deutan, 2 tritan) — the Viénot simulation applied
+     *  in linear light, matching iOS's "Simulate". Returns a new bitmap, or null on failure. */
+    fun simulate(src: Bitmap, type: Int): Bitmap? = try {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        val d = ColorTools.Deficiency.values()[type.coerceIn(0, 2)]
+        val m = ColorTools.simulationMatrix(d, 1f)
+        for (i in px.indices) {
+            val p = px[i]
+            val a = p and 0xFF000000.toInt()
+            val r = lin(((p shr 16) and 0xFF) / 255f); val g = lin(((p shr 8) and 0xFF) / 255f); val b = lin((p and 0xFF) / 255f)
+            val or = srgb(m[0] * r + m[1] * g + m[2] * b)
+            val og = srgb(m[3] * r + m[4] * g + m[5] * b)
+            val ob = srgb(m[6] * r + m[7] * g + m[8] * b)
+            px[i] = a or ((or.coerceIn(0f, 1f) * 255).toInt() shl 16) or ((og.coerceIn(0f, 1f) * 255).toInt() shl 8) or (ob.coerceIn(0f, 1f) * 255).toInt()
+        }
+        Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+    } catch (_: Throwable) { null }
 }

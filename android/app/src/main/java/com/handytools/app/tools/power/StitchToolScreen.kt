@@ -129,13 +129,13 @@ fun StitchToolScreen() {
         PreviewBox(minHeight = 220.dp) {
             if (r != null) {
                 Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
+                    val lineColor = Handy.palette.accent
                     Box(Modifier.fillMaxWidth()) {
                         Image(r.asImageBitmap(), null, Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.FillWidth)
                         if (seams.isNotEmpty()) Canvas(Modifier.matchParentSize().testTag("stitch-seams")) {
-                            val line = Handy.palette.accent
                             for (s in seams) {
                                 val y = (s.toFloat() / r.height) * size.height
-                                drawLine(line, androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = 3f)
+                                drawLine(lineColor, androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = 3f)
                             }
                         }
                     }
