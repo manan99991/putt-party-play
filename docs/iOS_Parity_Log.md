@@ -298,3 +298,15 @@ Status and the gaps still left are in docs/Android_Parity_Audit.md under Progres
 
 Found while porting (iOS, not changed):
 - UntangleCheckIns notifications open "thinking", not "untangle". The rulebook says notifications open the right page.
+
+## Android parity — partials, Think it through (18 Dec 2026, branch android-parity-partials)
+Ported iOS `ThinkBrain`'s built-in (no-model) engine to Android as a pure, unit-tested pair — `tools/thinking/ThinkBrain.kt`
+and `tools/thinking/ThinkNumbers.kt` — and rebuilt the `thinking` tool as the one "Think it through" box (ThinkingScreen.kt),
+matching `ios/HandyTools/Tools/ThinkBoxView.swift`: kind detection (worry/decision/tasks/judge/places plus the model-only
+kinds), weighable decision board with a live lean, "The numbers" from the person's own amounts, region crisis-help, message
+tone variants, places hand-off to Maps, small steps with break-down, and it reads `ThinkSeed.take()` on open so Plan My Day's
+hand-off lands. iOS was only read; no iOS file changed. `ThinkKind.kt` (ThinkKind + ThinkSeed) was copied from
+android-parity-builder into partials because the partials branch predates it. Proven: build 50185967608 (unit tests),
+device 50185970660 (PartialsOnDeviceTest: a decision and a worry render real output on the emulator).
+Android has no on-device LLM, so the built-in engine is the floor that ships; the kinds that need a model to write fresh
+prose say so honestly rather than faking one. Remaining partials and the gaps are tracked in docs/Android_Parity_Audit.md.

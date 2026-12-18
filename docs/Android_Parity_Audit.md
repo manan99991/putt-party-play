@@ -73,7 +73,8 @@ does that the Android port does not.
 | `pricecheck` Price Check | e68c49c | Proven: device 49370480743 | All 5 modes. Nothing known. |
 | `pdfprotect` Protect | e68c49c | Proven: device 49370480743 | Nothing known. Non-Latin watermark text is drawn as a picture (PDFBox's built-in font is Latin only). |
 | `warranty` Warranty & Receipts | e68c49c | Proven: device 49370480743 | Nothing known. |
-| `gpsdash` GPS Dashboard | 8fc0dd7 | Proven: device 49370480743 | Automatic "you parked" detection isn't ported: it needs background location, which needs a Play declaration — Manan to decide. Find my car opens the Parked tool. |
+| `gpsdash` GPS Dashboard | 8fc0dd7 | Proven: device 49370480743 | Trip computer, speed warning, HUD, meter countdown all ported. Find my car opens the Parked tool. |
+| `parked` Auto-park (save my spot hands-free) | 37343c0 | Proven: device 49376795072 | GPS-speed drive/park detection (no activity chip on Android), spot picked to 25/50/100/500 m, "Car parked" notification opening Find my car, all on-device. Background location is requested only when Parking is switched on, with a plain reason (Manan accepted this on iOS). **Needs Manan's approval of the Play background-location declaration before a production submit — see below. Do not submit.** |
 | `datagrab` Data Grabber | 8fc0dd7 | Proven: device 49370480743 | The AI tidy-up of messy text (iPhone: on-device model) isn't ported; Gemini Nano is on few phones. |
 | `studio` Photo Studio jobs | 8fc0dd7 | Proven: device 49370480743 | Product photo, profile picture and fix-a-photo done. Passport photo with rule check and the cut-out on your own photo backdrop are not ported yet. |
 | `light` Flashlight+ | a7bf4dd | Proven: device 49370480743 | "Flash when someone calls" opens the system setting (Android's own flash alerts) with a Test run; the app can't flash the LED for calls itself without a call-screening role. |
@@ -83,11 +84,37 @@ does that the Android port does not.
 | `procam` Pro Camera | c9e24a4 | Proven: build 49366600978, device 49370480743 (looks, report PDF, guided flow; a real shot on the emulator camera) | Scene reading uses ML Kit labels and faces instead of Apple Vision (no text-line count, so "page spotted" relies on labels). Android auto-exposure can't be given a slowest shutter, so action/pet/page scenes hold the frame rate up instead (30 fps = never slower than 1/30 s, not 1/500 s). White balance is 5 presets, not a Kelvin slider. No RAW, focus peaking, zebras or histogram yet. Video stabilisation is on/off (no "cinematic extended"). |
 | `pdfannotate` Annotate | — | Checked: already matches | Same 6 colours, highlight and pen, undo and clear page as the iPhone. The audit row was out of date. |
 | `comicstrip` Comic Strip | — | Not matched | The iPhone's extra looks come from Apple's Image Playground, which has no Android equivalent. |
+| `thinking` Think it through | 8111868 | Proven: build 50185967608 (unit: ThinkBrainTest, ThinkNumbersTest), device 50185970660 (a decision renders both options on a weighable board with the even-lean label; a worry gives the money + work guidance, real steps and the finance caution) | The one box, matched to the iPhone's built-in engine: reads what you typed (worry, decision, to-dos, how a message comes across, places near you) and answers that — weighable decision board with a live lean, "The numbers" worked out exactly from your own amounts, a region crisis-help card, message tone variants, small steps with break-down, and it reads Plan My Day's hand-off (`ThinkSeed`) on open. Short of the iPhone: text + paste input only (no speech or screenshot-OCR input), no saved-conversation history list, no one-step-at-a-time focus screen. The kinds that need a language model to write fresh prose — explain, reword, plan something new, recipe, time estimate — say so honestly and point back to what it can answer on-device; Android has no on-device LLM yet, the same floor the iPhone shows without Apple Intelligence, so the model-written refinement chips and a decision "reply you could send" aren't shown. |
 
 Not started on this branch: Video Studio vibes and sparkle (they share the Celebrate engine the Build-your-own worker is
-porting), Format Fixer, Privacy Scrubber, QR & Wi-Fi, Cleaner, Scan, Receipts & Bills, Search My Photos, Lens, Think it
-through, Voice notes summary card, Color Vision, Animate, Organize Pages drag grid, Identify, Social Video, Long
+porting), Format Fixer, Privacy Scrubber, QR & Wi-Fi, Cleaner, Scan, Receipts & Bills, Search My Photos, Lens,
+Voice notes summary card, Color Vision, Animate, Organize Pages drag grid, Identify, Social Video, Long
 Screenshot, Medicine Reminders, Translate, Video.
+
+## Needs Manan's approval — Play background-location declaration (do not submit)
+
+Auto-park (`parked`) is built, green and shipping-ready, but ACCESS_BACKGROUND_LOCATION means Google Play's
+**App content → Location permissions** form must be filled before a production release. It is NOT submitted. The
+app only asks for background location after the person turns Parking on, with a plain reason, and nothing leaves
+the phone. Draft answers for Manan to approve, then paste in the Play Console (App content → Sensitive app
+permissions → Location):
+
+- **Which feature uses background location:** "Save where I parked" (auto-park) in the GPS Dashboard / Where I Parked tool.
+- **Why the app needs it in the background:** To notice, with no action from the user, when a drive ends and the car is
+  parked, and save the spot so they can walk back to it later — the car is parked while the app is closed, so the fix
+  must be read in the background.
+- **Is foreground access enough? No.** The event to capture (getting out of the car) happens while the app is not open.
+- **How often / why continuous:** A coarse fix about every 30 s or 20 m only while Parking is switched on; it stops as
+  soon as Parking is switched off.
+- **User benefit (shown to the user):** "Tenzy saves where you parked by itself, so you never lose your car."
+- **Data handling:** On-device only. No location is uploaded, shared or collected (matches the Data safety form).
+- **Demo video Play requires:** a short screen recording showing — (1) opening Where I Parked, (2) turning Parking on,
+  (3) the system background-location prompt and the in-app reason shown first, (4) a simulated drive ending with the
+  "Car parked" notification, (5) turning Parking off. (To be recorded from the release build on Manan's phone.)
+
+If Manan would rather not take on the background-location review, the fallback is already shipped and is not a dead
+end: manual "Save this spot", the Control Center / quick-save, and Find my car all work without background location,
+and the page explains how to turn hands-free saving on in Settings.
 
 ## Missing on Android
 
