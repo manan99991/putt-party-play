@@ -70,6 +70,12 @@ jobs:
       - name: Boot a clean simulator (once, reused by both test runs)
         run: |
           set -o pipefail
+          # "CoreSimulator is out of date … Simulator device support disabled" after an Xcode update leaves xcodebuild
+          # unable to resolve any -destination id=… (only placeholder destinations remain), even though simctl can boot
+          # a sim. The cached CoreSimulatorService is from an older Xcode; kill it so it relaunches under the active
+          # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
+          killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
