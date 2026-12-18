@@ -687,9 +687,9 @@ class PartialsOnDeviceTest {
     @Test fun animateMakesAPrintablePaperFlipbook() {
         fun pic(c: Int) = android.graphics.Bitmap.createBitmap(300, 300, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(c) }
         val photos = listOf(pic(android.graphics.Color.RED), pic(android.graphics.Color.GREEN), pic(android.graphics.Color.BLUE))
-        val plan = com.handytools.app.tools.animate.AnimatePlan
-        val s = plan.Settings(style = plan.Style.CROSSFADE)
-        val frameCount = plan.timeline(plan.sequence(photos.size, s).size, s, 12).frameCount
+        val s = com.handytools.app.tools.animate.AnimatePlan.Settings(style = com.handytools.app.tools.animate.AnimatePlan.Style.CROSSFADE)
+        val frameCount = com.handytools.app.tools.animate.AnimatePlan.timeline(
+            com.handytools.app.tools.animate.AnimatePlan.sequence(photos.size, s).size, s, 12).frameCount
         val wanted = 16
         val count = minOf(maxOf(8, wanted), frameCount)
         val expectedPages = (count + 7) / 8
