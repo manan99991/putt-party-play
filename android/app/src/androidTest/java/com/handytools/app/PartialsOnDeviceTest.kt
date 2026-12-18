@@ -816,4 +816,58 @@ class PartialsOnDeviceTest {
         nm.cancelAll()
         log("bill reminder ok")
     }
+
+    // Animate music-on-beat: find the tempo, snap cuts to whole beats, encode+mux the song so the output video
+    // actually carries an audio track. Made-up audio (a synthetic click track + sine), made-up photos.
+    @Test fun animateFindsTheBeatSyncsCutsAndMuxesTheSong() {
+        val BS = com.handytools.app.tools.animate.BeatSync
+        val P = com.handytools.app.tools.animate.AnimatePlan
+        val rate = 22_050
+        val secs = 6
+        val pcm = FloatArray(rate * secs)
+        val period = rate / 2                       // a beat every 0.5 s = 120 BPM
+        for (i in pcm.indices) {
+            val inClick = (i % period) < (rate / 50) // ~20 ms click
+            pcm[i] = if (inClick) (kotlin.math.sin(i * 2 * Math.PI * 1000 / rate)).toFloat() * 0.9f else 0f
+        }
+        // 1) The tempo is found: ~0.5 s between beats.
+        val (per, first) = BS.detectPeriod(pcm, rate)
+        assertTrue("beat ~0.5 s ($per)", per in 0.45..0.55)
+
+        // 2) The timeline snaps each photo to a whole number of beats, so cuts land on the beat.
+        val s = P.Settings(style = P.Style.ZOOM_PULSE, beatPeriod = 0.5)
+        val tl = P.timeline(4, s, 30)
+        val beats = (tl.hold + tl.trans) / 0.5
+        assertTrue("each photo is whole beats (${tl.hold + tl.trans} s)", kotlin.math.abs(beats - Math.round(beats)) < 0.01)
+
+        // 3) Round-trip: encode to AAC .m4a, decode it back, the beat survives (proves decode + encode).
+        val m4a = File(ctx.cacheDir, "beat-test.m4a")
+        assertTrue("wrote an m4a", BS.writeM4a(pcm, rate, m4a))
+        assertTrue("the m4a has real bytes", m4a.length() > 500)
+        val dec = BS.decodeMonoPcm(ctx, android.net.Uri.fromFile(m4a), rate, 30)!!
+        val (per2, _) = BS.detectPeriod(dec.first, dec.second)
+        assertTrue("beat survives encode+decode ($per2)", per2 in 0.4..0.6)
+
+        // 4) End to end: a short animation + the song → an MP4 that really carries an audio track.
+        fun pic(c: Int) = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(c) }
+        val photos = listOf(pic(android.graphics.Color.RED), pic(android.graphics.Color.GREEN), pic(android.graphics.Color.BLUE))
+        val song = BS.Song(pcm, rate, secs.toDouble(), per, first, Math.round(60.0 / per).toInt())
+        val dir = File(ctx.cacheDir, "animate-music-test")
+        val silent = com.handytools.app.tools.animate.AnimateRender.render(photos, s, dir, scale = 0.3f)
+        assertNotNull("made the silent video", silent)
+        // The silent render has no audio track.
+        assertTrue("silent video has no audio", !hasAudioTrack(silent!!))
+        val withMusic = BS.addMusic(silent, song, dir)
+        assertNotNull("muxed the music in", withMusic)
+        assertTrue("the music video carries an audio track", hasAudioTrack(withMusic!!))
+        log("animate music ok per=$per per2=$per2 out=${withMusic.length()}")
+    }
+
+    private fun hasAudioTrack(f: File): Boolean {
+        val ex = android.media.MediaExtractor()
+        return try {
+            ex.setDataSource(f.absolutePath)
+            (0 until ex.trackCount).any { ex.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
+        } catch (_: Throwable) { false } finally { runCatching { ex.release() } }
+    }
 }

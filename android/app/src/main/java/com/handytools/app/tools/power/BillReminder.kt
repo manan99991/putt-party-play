@@ -38,7 +38,7 @@ object BillDue {
     private data class Hit(val at: Int, val date: LocalDate)
 
     /** Read the pages on-device and find a bill's due date, or null. */
-    suspend fun scan(ctx: Context, pages: List<DocScanPage>, filter: DocScanFilter, today: LocalDate = LocalDate.now()): Found? {
+    internal suspend fun scan(ctx: Context, pages: List<DocScanPage>, filter: DocScanFilter, today: LocalDate = LocalDate.now()): Found? {
         if (pages.isEmpty()) return null
         val recognizer = try { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) } catch (_: Exception) { return null }
         val sb = StringBuilder()

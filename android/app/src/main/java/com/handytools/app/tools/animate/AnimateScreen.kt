@@ -53,6 +53,22 @@ fun AnimateScreen() {
     var flipbook by remember { mutableStateOf<File?>(null) }
     var flipPreview by remember { mutableStateOf<Bitmap?>(null) }
     var makingFlip by remember { mutableStateOf(false) }
+    var song by remember { mutableStateOf<BeatSync.Song?>(null) }
+    var songName by remember { mutableStateOf<String?>(null) }
+    var analyzingMusic by remember { mutableStateOf(false) }
+    var syncBeat by remember { mutableStateOf(true) }
+
+    val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        analyzingMusic = true; status = null; video = null
+        songName = com.handytools.app.tools.power.MediaEngine.displayName(ctx, uri)
+        scope.launch {
+            val s = withContext(Dispatchers.IO) { BeatSync.analyze(ctx, uri) }
+            analyzingMusic = false
+            if (s == null) { song = null; songName = null; status = "Couldn't read that song. Try another file." }
+            else { song = s; settings = settings.copy(beatPeriod = if (syncBeat) s.periodSec else null) }
+        }
+    }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
@@ -74,12 +90,20 @@ fun AnimateScreen() {
     fun make() {
         video = null; gif = null; flipbook = null; flipPreview = null; status = null; cancel = false; progress = 0.0
         scope.launch {
-            val out = withContext(Dispatchers.Default) {
-                AnimateRender.render(photos, settings, File(ctx.cacheDir, "animate"), cancelled = { cancel }) { p -> progress = p }
+            val dir = File(ctx.cacheDir, "animate")
+            val silent = withContext(Dispatchers.Default) {
+                AnimateRender.render(photos, settings, dir, cancelled = { cancel }) { p -> progress = p }
             }
+            if (silent == null) { progress = null; status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."; return@launch }
+            val s = song
+            if (s != null) {
+                progress = null; status = "Adding your music…"
+                val withMusic = withContext(Dispatchers.Default) { BeatSync.addMusic(silent, s, dir) }
+                video = withMusic ?: silent
+                status = if (withMusic == null) "Here's your video. The music couldn't be added on this phone, so it's silent." else null
+            } else { video = silent }
             progress = null
-            if (out == null) status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."
-            else { video = out; HandyHaptics.success(ctx) }
+            HandyHaptics.success(ctx)
         }
     }
 
@@ -134,6 +158,27 @@ fun AnimateScreen() {
             Spacer(Modifier.size(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AnimatePlan.Framing.entries.forEach { f -> HChip(I18n.t(f.title), f == settings.framing) { settings = settings.copy(framing = f); video = null } }
+            }
+        }
+
+        // Add your own music — cuts land on the beat.
+        Spacer(Modifier.size(12.dp))
+        Text(I18n.t("Music (optional)"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(6.dp))
+        val sng = song
+        if (sng == null) {
+            HSecondaryButton(I18n.t(if (analyzingMusic) "Finding the beat…" else "Add a song"), Modifier.fillMaxWidth().testTag("animate-music"), enabled = !analyzingMusic) {
+                musicPicker.launch("audio/*")
+            }
+        } else {
+            Text("♪ ${songName ?: I18n.t("Your song")} · ${sng.bpm} ${I18n.t("BPM")}", color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("animate-music-info"))
+            Spacer(Modifier.size(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HChip(I18n.t("Sync cuts to the beat"), syncBeat) {
+                    syncBeat = !syncBeat; settings = settings.copy(beatPeriod = if (syncBeat) sng.periodSec else null); video = null
+                }
+                HChip(I18n.t("Change song"), false) { musicPicker.launch("audio/*") }
+                HChip(I18n.t("Remove"), false) { song = null; songName = null; settings = settings.copy(beatPeriod = null); video = null }
             }
         }
 

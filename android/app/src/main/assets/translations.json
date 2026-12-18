@@ -54777,5 +54777,95 @@
   "ja": "請求書リマインダー",
   "pt": "Lembretes de contas",
   "zh": "账单提醒"
+ },
+ "Music (optional)": {
+  "de": "Musik (optional)",
+  "es": "Música (opcional)",
+  "fr": "Musique (facultatif)",
+  "hi": "संगीत (वैकल्पिक)",
+  "it": "Musica (facoltativa)",
+  "ja": "音楽（任意）",
+  "pt": "Música (opcional)",
+  "zh": "音乐（可选）"
+ },
+ "Finding the beat…": {
+  "de": "Beat wird gesucht …",
+  "es": "Buscando el ritmo…",
+  "fr": "Recherche du rythme…",
+  "hi": "बीट ढूँढ रहे हैं…",
+  "it": "Ricerca del ritmo…",
+  "ja": "ビートを検出中…",
+  "pt": "Encontrando o ritmo…",
+  "zh": "正在检测节拍…"
+ },
+ "Add a song": {
+  "de": "Song hinzufügen",
+  "es": "Añadir una canción",
+  "fr": "Ajouter une chanson",
+  "hi": "गाना जोड़ें",
+  "it": "Aggiungi un brano",
+  "ja": "曲を追加",
+  "pt": "Adicionar uma música",
+  "zh": "添加歌曲"
+ },
+ "BPM": {
+  "de": "BPM",
+  "es": "BPM",
+  "fr": "BPM",
+  "hi": "BPM",
+  "it": "BPM",
+  "ja": "BPM",
+  "pt": "BPM",
+  "zh": "BPM"
+ },
+ "Sync cuts to the beat": {
+  "de": "Schnitte auf den Beat",
+  "es": "Sincronizar los cortes con el ritmo",
+  "fr": "Caler les coupures sur le rythme",
+  "hi": "कट्स को बीट से मिलाएँ",
+  "it": "Sincronizza i tagli al ritmo",
+  "ja": "カットをビートに合わせる",
+  "pt": "Sincronizar os cortes com o ritmo",
+  "zh": "让切换踩在节拍上"
+ },
+ "Change song": {
+  "de": "Song ändern",
+  "es": "Cambiar canción",
+  "fr": "Changer de chanson",
+  "hi": "गाना बदलें",
+  "it": "Cambia brano",
+  "ja": "曲を変更",
+  "pt": "Trocar de música",
+  "zh": "更换歌曲"
+ },
+ "Couldn't read that song. Try another file.": {
+  "de": "Dieser Song ließ sich nicht lesen. Versuche eine andere Datei.",
+  "es": "No se pudo leer esa canción. Prueba con otro archivo.",
+  "fr": "Impossible de lire cette chanson. Essaie un autre fichier.",
+  "hi": "वह गाना नहीं पढ़ा जा सका। कोई दूसरी फ़ाइल आज़माएँ।",
+  "it": "Impossibile leggere quel brano. Prova un altro file.",
+  "ja": "その曲を読み込めませんでした。別のファイルをお試しください。",
+  "pt": "Não foi possível ler essa música. Tente outro arquivo.",
+  "zh": "无法读取该歌曲，请换一个文件。"
+ },
+ "Adding your music…": {
+  "de": "Deine Musik wird hinzugefügt …",
+  "es": "Añadiendo tu música…",
+  "fr": "Ajout de ta musique…",
+  "hi": "आपका संगीत जोड़ा जा रहा है…",
+  "it": "Aggiunta della tua musica…",
+  "ja": "音楽を追加しています…",
+  "pt": "Adicionando sua música…",
+  "zh": "正在添加你的音乐…"
+ },
+ "Here's your video. The music couldn't be added on this phone, so it's silent.": {
+  "de": "Hier ist dein Video. Die Musik ließ sich auf diesem Gerät nicht hinzufügen, es ist daher ohne Ton.",
+  "es": "Aquí tienes tu vídeo. No se pudo añadir la música en este teléfono, así que está sin sonido.",
+  "fr": "Voici ta vidéo. La musique n'a pas pu être ajoutée sur ce téléphone, elle est donc sans son.",
+  "hi": "यह रही आपकी वीडियो। इस फ़ोन पर संगीत नहीं जोड़ा जा सका, इसलिए यह बिना आवाज़ के है।",
+  "it": "Ecco il tuo video. Non è stato possibile aggiungere la musica su questo telefono, quindi è senza audio.",
+  "ja": "動画ができました。この端末では音楽を追加できなかったため、無音です。",
+  "pt": "Aqui está o seu vídeo. Não foi possível adicionar a música neste telefone, então está sem som.",
+  "zh": "这是你的视频。此手机无法添加音乐，因此没有声音。"
  }
 }
