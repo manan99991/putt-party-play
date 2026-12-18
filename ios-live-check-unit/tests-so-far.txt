@@ -1,0 +1,20 @@
+2026-12-18 19:26:30.077296+0000 HandyTools[31256:87650] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.110 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.299 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (12.728 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.818 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.036 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.

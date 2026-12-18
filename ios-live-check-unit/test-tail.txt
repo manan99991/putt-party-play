@@ -1,0 +1,40 @@
+2026-12-18 19:29:16.829603+0000 HandyTools[31256:86302] [AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+<unknown>:0: warning: -[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-18 19:29:16.868474+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:16.868643+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.170420+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.170600+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.313100+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.313306+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.357126+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.357409+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.461645+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.461913+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.499325+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.499454+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.637310+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.637574+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.738925+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.739270+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.842900+0000 HandyTools[31256:86302] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-18 19:29:17.917416+0000 HandyTools[31256:86302] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-18 19:29:17.936014+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.936294+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.999223+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:17.999510+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:18.014780+0000 HandyTools[31256:86302] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-18 19:29:18.037184+0000 HandyTools[31256:86302] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-18 19:29:18.073543+0000 HandyTools[31256:86302] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-18 19:29:18.132180+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:18.132555+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:18.175801+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+2026-12-18 19:29:18.176006+0000 HandyTools[31256:86302] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.818 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.036 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-18 19:29:18.259.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 15.582 (15.586) seconds
+Test Suite 'Animate3DTests' started at 2026-12-18 19:29:18.262.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-18 19:29:28.543106+0000 HandyTools[31256:100407] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-18 19:29:28.586210+0000 HandyTools[31256:100407] [] (Fig) signalled err=-12900 at <>:2705
