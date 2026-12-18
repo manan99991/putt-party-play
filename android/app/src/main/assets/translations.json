@@ -54697,5 +54697,85 @@
   "ja": "この枚数で知らせて",
   "pt": "Avisa-me a partir de",
   "zh": "达到这么多时提醒"
+ },
+ "Keep it under a size limit": {
+  "de": "Unter einer Dateigröße halten",
+  "es": "Mantenerlo por debajo de un límite de tamaño",
+  "fr": "Le garder sous une limite de taille",
+  "hi": "इसे एक साइज़ सीमा के अंदर रखें",
+  "it": "Mantienilo sotto un limite di dimensione",
+  "ja": "サイズ上限内に収める",
+  "pt": "Manter abaixo de um limite de tamanho",
+  "zh": "控制在大小上限内"
+ },
+ "Size limit: on": {
+  "de": "Größenlimit: an",
+  "es": "Límite de tamaño: activado",
+  "fr": "Limite de taille : activée",
+  "hi": "साइज़ सीमा: चालू",
+  "it": "Limite di dimensione: attivo",
+  "ja": "サイズ上限：オン",
+  "pt": "Limite de tamanho: ativado",
+  "zh": "大小上限：开"
+ },
+ "The searchable text stays — only the page pictures shrink to fit. If it can't reach the size, you get the smallest we can make it and a note why.": {
+  "de": "Der durchsuchbare Text bleibt – nur die Seitenbilder werden verkleinert. Wird die Größe nicht erreicht, erhältst du die kleinstmögliche Version mit einem Hinweis warum.",
+  "es": "El texto que se puede buscar se mantiene; solo se reducen las imágenes de las páginas. Si no se alcanza el tamaño, obtienes la versión más pequeña posible y una nota del porqué.",
+  "fr": "Le texte consultable est conservé — seules les images des pages sont réduites. Si la taille n'est pas atteinte, vous obtenez la plus petite version possible avec une explication.",
+  "hi": "खोजा जा सकने वाला टेक्स्ट बना रहता है — सिर्फ़ पेज की तस्वीरें छोटी होती हैं। अगर साइज़ तक नहीं पहुँचा, तो आपको सबसे छोटा संभव संस्करण और कारण का नोट मिलेगा।",
+  "it": "Il testo ricercabile resta — si riducono solo le immagini delle pagine. Se non si raggiunge la dimensione, ottieni la versione più piccola possibile e una nota sul perché.",
+  "ja": "検索できるテキストは残り、縮小されるのはページ画像だけです。サイズに届かない場合は、作れる最小のものと理由のメモをお渡しします。",
+  "pt": "O texto pesquisável permanece — só as imagens das páginas diminuem. Se não atingir o tamanho, você recebe a menor versão possível e uma nota do motivo.",
+  "zh": "可搜索的文字会保留，只缩小页面图片。若达不到该大小，会给你能做到的最小文件并说明原因。"
+ },
+ "Is this a bill?": {
+  "de": "Ist das eine Rechnung?",
+  "es": "¿Es esto una factura?",
+  "fr": "Est-ce une facture ?",
+  "hi": "क्या यह एक बिल है?",
+  "it": "È una bolletta?",
+  "ja": "これは請求書ですか？",
+  "pt": "Isto é uma conta?",
+  "zh": "这是账单吗？"
+ },
+ "Find the due date on the page and I'll remind you the day before.": {
+  "de": "Finde das Fälligkeitsdatum auf der Seite, und ich erinnere dich am Tag davor.",
+  "es": "Encuentra la fecha de vencimiento en la página y te avisaré el día anterior.",
+  "fr": "Trouve la date d'échéance sur la page et je te rappellerai la veille.",
+  "hi": "पेज पर देय तिथि ढूँढें और मैं आपको एक दिन पहले याद दिला दूँगा।",
+  "it": "Trova la data di scadenza sulla pagina e ti avviso il giorno prima.",
+  "ja": "ページ内の支払期日を見つけて、前日にお知らせします。",
+  "pt": "Encontre a data de vencimento na página e eu aviso você no dia anterior.",
+  "zh": "在页面上找到到期日，我会在前一天提醒你。"
+ },
+ "Find a due date": {
+  "de": "Fälligkeitsdatum finden",
+  "es": "Buscar fecha de vencimiento",
+  "fr": "Trouver une date d'échéance",
+  "hi": "देय तिथि ढूँढें",
+  "it": "Trova una scadenza",
+  "ja": "支払期日を見つける",
+  "pt": "Encontrar data de vencimento",
+  "zh": "查找到期日"
+ },
+ "Remind me the day before": {
+  "de": "Erinnere mich am Tag davor",
+  "es": "Recordármelo el día anterior",
+  "fr": "Me rappeler la veille",
+  "hi": "एक दिन पहले याद दिलाएँ",
+  "it": "Ricordamelo il giorno prima",
+  "ja": "前日にリマインドする",
+  "pt": "Lembrar-me no dia anterior",
+  "zh": "提前一天提醒我"
+ },
+ "Bill reminders": {
+  "de": "Rechnungserinnerungen",
+  "es": "Recordatorios de facturas",
+  "fr": "Rappels de factures",
+  "hi": "बिल रिमाइंडर",
+  "it": "Promemoria bollette",
+  "ja": "請求書リマインダー",
+  "pt": "Lembretes de contas",
+  "zh": "账单提醒"
  }
 }

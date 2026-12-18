@@ -11,6 +11,7 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.pdf.PdfDocument
 import android.graphics.pdf.PdfRenderer
@@ -183,6 +184,124 @@ internal object DocEngine {
             return null
         } finally {
             doc.close()
+            try { recognizer?.close() } catch (_: Exception) {}
+        }
+    }
+
+    // ------------------------------------------------------------------ scan → searchable PDF under a size limit
+
+    /** One recognised line and where it sits on the processed page bitmap. */
+    internal data class OcrLine(val text: String, val box: Rect)
+
+    /** Recognise every line on [bmp] (on-device, Latin), returning each line with its box. Empty if OCR can't run. */
+    private suspend fun ocrLines(recognizer: com.google.mlkit.vision.text.TextRecognizer?, bmp: Bitmap): List<OcrLine> {
+        if (recognizer == null) return emptyList()
+        return try {
+            val ocrIn = if (bmp.config == Bitmap.Config.ARGB_8888) bmp else (bmp.copy(Bitmap.Config.ARGB_8888, false) ?: bmp)
+            val t = recognizer.process(InputImage.fromBitmap(ocrIn, 0)).await()
+            if (ocrIn !== bmp) ocrIn.recycle()
+            val out = ArrayList<OcrLine>()
+            for (block in t.textBlocks) for (line in block.lines) {
+                val box = line.boundingBox ?: continue
+                if (box.height() < 1 || line.text.isBlank()) continue
+                out += OcrLine(line.text, box)
+            }
+            out
+        } catch (_: Exception) { emptyList() }
+    }
+
+    /** Draw the invisible, searchable text layer for one page from its OCR lines, scaled onto the page. */
+    private fun drawTextLayer(c: Canvas, lines: List<OcrLine>, scale: Float, left: Float, top: Float) {
+        // Alpha 1 (not 0): the PDF backend drops fully transparent draws entirely, so the text stays searchable but unseen.
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; alpha = 1 }
+        for (l in lines) {
+            val box = l.box
+            val lh = box.height() * scale
+            if (lh < 1f) continue
+            paint.textSize = lh * 0.85f
+            paint.textScaleX = 1f
+            val measured = paint.measureText(l.text)
+            if (measured > 0f) paint.textScaleX = (box.width() * scale / measured).coerceIn(0.3f, 3f)
+            c.drawText(l.text, left + box.left * scale, top + box.bottom * scale - lh * 0.2f, paint)
+        }
+    }
+
+    private class PreparedPage(val bmp: Bitmap, val lines: List<OcrLine>)
+
+    /** Write the pages to a PDF with the searchable text layer kept, drawing each page image capped at [imageMaxEdge] px
+     *  on its longest side. The text is drawn as real (invisible) text, never rasterised, so it stays searchable however
+     *  small the image gets. */
+    private fun renderPrepared(ctx: Context, prepared: List<PreparedPage>, imageMaxEdge: Int, watermark: String?): File? {
+        val doc = PdfDocument()
+        try {
+            prepared.forEachIndexed { i, p ->
+                val full = p.bmp
+                val landscape = full.width > full.height
+                val pw = if (landscape) 842 else 595
+                val ph = if (landscape) 595 else 842
+                val page = doc.startPage(PdfDocument.PageInfo.Builder(pw, ph, i + 1).create())
+                val c = page.canvas
+                c.drawColor(Color.WHITE)
+                val scale = minOf(pw.toFloat() / full.width, ph.toFloat() / full.height)
+                val w = full.width * scale; val h = full.height * scale
+                val leftPx = (pw - w) / 2f; val topPx = (ph - h) / 2f
+                drawTextLayer(c, p.lines, scale, leftPx, topPx)
+                // Downsample the drawn image only (text layer above is untouched).
+                val longest = maxOf(full.width, full.height)
+                val img = if (longest > imageMaxEdge) {
+                    val s = imageMaxEdge.toFloat() / longest
+                    Bitmap.createScaledBitmap(full, (full.width * s).toInt().coerceAtLeast(1), (full.height * s).toInt().coerceAtLeast(1), true)
+                } else full
+                c.drawBitmap(img, null, RectF(leftPx, topPx, leftPx + w, topPx + h), Paint(Paint.FILTER_BITMAP_FLAG))
+                if (img !== full) img.recycle()
+                val mark = watermark?.trim()
+                if (!mark.isNullOrEmpty()) {
+                    c.save()
+                    val wp = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        color = Color.argb(60, 110, 110, 120); textAlign = Paint.Align.CENTER
+                        textSize = (pw * 0.11f) / (1f + mark.length * 0.03f)
+                    }
+                    c.rotate(-30f, pw / 2f, ph / 2f)
+                    c.drawText(mark, pw / 2f, ph / 2f, wp)
+                    c.restore()
+                }
+                doc.finishPage(page)
+            }
+            val f = outFile(ctx, "Tenzy-scan")
+            FileOutputStream(f).use { doc.writeTo(it) }
+            return f
+        } catch (_: Exception) {
+            return null
+        } finally { doc.close() }
+    }
+
+    /**
+     * Export the scanned pages as a searchable PDF kept under [targetBytes]. The invisible OCR text layer is always
+     * kept (drawn as real text, never flattened); only the page images are downsampled, step by step, until the file
+     * fits. Best-effort: if even the smallest image can't reach the target, the smallest attempt is returned with
+     * fits=false so the page can say so honestly — never a dead end. OCR runs once per page.
+     */
+    suspend fun exportSearchablePdfUnderBytes(ctx: Context, pages: List<DocScanPage>, filter: DocScanFilter, targetBytes: Long, watermark: String? = null): Pair<File, Boolean>? {
+        if (pages.isEmpty() || targetBytes <= 0) return null
+        val recognizer = try { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) } catch (_: Exception) { null }
+        val prepared = ArrayList<PreparedPage>()
+        try {
+            pages.forEach { src ->
+                val bmp = process(src.source, src.rotation, filter, lowMem = true)
+                prepared += PreparedPage(bmp, ocrLines(recognizer, bmp))
+            }
+            var best: File? = null
+            for (edge in listOf(2200, 1700, 1300, 1000, 800, 650, 500, 380, 300)) {
+                val f = renderPrepared(ctx, prepared, edge, watermark) ?: continue
+                if (best != null && best !== f) best!!.delete()
+                best = f
+                if (f.length() <= targetBytes) return f to true
+            }
+            return best?.let { it to false }
+        } catch (_: Exception) {
+            return null
+        } finally {
+            prepared.forEach { it.bmp.recycle() }
             try { recognizer?.close() } catch (_: Exception) {}
         }
     }

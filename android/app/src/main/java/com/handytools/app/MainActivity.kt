@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
@@ -403,6 +404,7 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
         if (routeExtra != null) pendingRoute = routeExtra

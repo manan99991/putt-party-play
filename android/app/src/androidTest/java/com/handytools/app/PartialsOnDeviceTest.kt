@@ -765,4 +765,55 @@ class PartialsOnDeviceTest {
         nm.cancelAll()
         log("clean reminder ok")
     }
+
+    // Scan size-limit export: keep a searchable PDF under a byte target by downsampling the page images, NOT by
+    // rasterizing — the invisible text layer must survive even when the limit is tight.
+    @Test fun scanSizeLimitKeepsSearchableTextUnderTheLimit() {
+        com.handytools.app.tools.pdf.PdfCore.init(ctx)
+        fun page(label: String): android.graphics.Bitmap {
+            val b = android.graphics.Bitmap.createBitmap(1600, 2200, android.graphics.Bitmap.Config.ARGB_8888)
+            val c = android.graphics.Canvas(b); c.drawColor(android.graphics.Color.WHITE)
+            val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.BLACK; textSize = 72f }
+            listOf("INVOICE $label", "Acme Utilities", "Account 55512", "Amount due 128.40").forEachIndexed { i, s -> c.drawText(s, 90f, 220f + i * 130f, p) }
+            // Colour blocks so there's real image data to shrink between attempts.
+            for (i in 0 until 40) c.drawRect((i * 40).toFloat(), 1200f, (i * 40 + 38).toFloat(), 2100f, android.graphics.Paint().apply { color = android.graphics.Color.rgb((i * 6) % 255, 120, 200) })
+            return b
+        }
+        val D = com.handytools.app.tools.power.DocEngine
+        val F = com.handytools.app.tools.power.DocScanFilter.COLOR
+        fun pages() = listOf(com.handytools.app.tools.power.DocScanPage(page("A")), com.handytools.app.tools.power.DocScanPage(page("B")))
+        // Generous limit: fits, two pages, and a real searchable text layer (non-blank extraction is impossible if rasterized).
+        val big = kotlinx.coroutines.runBlocking { D.exportSearchablePdfUnderBytes(ctx, pages(), F, 5_000_000L) }!!
+        assertTrue("fits the generous limit", big.second)
+        assertTrue("under the limit (${big.first.length()})", big.first.length() <= 5_000_000L)
+        assertEquals(2, com.handytools.app.tools.pdf.PdfCore.pageCount(big.first))
+        val words = com.handytools.app.tools.pdf.PdfMarkup.text(ctx, big.first, 0)
+        assertTrue("a searchable text layer is kept, not rasterized ($words)", words.isNotBlank())
+        // A tight limit forces harder downsampling → a strictly smaller file, text layer still kept.
+        val small = kotlinx.coroutines.runBlocking { D.exportSearchablePdfUnderBytes(ctx, pages(), F, 120_000L) }!!
+        assertTrue("tighter target → smaller file (${small.first.length()} vs ${big.first.length()})", small.first.length() < big.first.length())
+        assertTrue("the small one still keeps a searchable layer", com.handytools.app.tools.pdf.PdfMarkup.text(ctx, small.first, 0).isNotBlank())
+        log("scan sizelimit big=${big.first.length()} small=${small.first.length()}")
+    }
+
+    // Reminder from a scanned bill: a due date is read off the text, the one-shot time is set, and a Test run lands.
+    @Test fun billReminderReadsDueDateSetsItAndTestRuns() {
+        val B = com.handytools.app.tools.power.BillDue
+        val today = java.time.LocalDate.of(2026, 12, 1)
+        assertEquals(java.time.LocalDate.of(2027, 1, 15), B.find("Electric bill\nAmount due \$128.40\nDue date: 01/15/2027\nThank you", today)?.date)
+        assertEquals(java.time.LocalDate.of(2026, 12, 20), B.find("Please pay by December 20 to avoid a late fee", today)?.date)
+        assertEquals("\$128.40", B.find("Amount due \$128.40 due by 01/15/2027", today)?.amount)
+        assertEquals("a random date with no 'due' context is not treated as a bill", null, B.find("Meeting on 03/04/2027 at the office", today))
+        val due = java.time.LocalDate.now().plusDays(10)
+        assertTrue("reminds before it's due", com.handytools.app.tools.power.BillReminder.triggerAt(due) > System.currentTimeMillis())
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+        val (title, body) = com.handytools.app.tools.power.BillReminder.words(due, "\$128.40")
+        com.handytools.app.tools.power.BillReminder.post(ctx, title, body, test = true)
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == com.handytools.app.tools.power.BillReminder.NOTE_ID } }
+        val note = nm.activeNotifications.first { it.id == com.handytools.app.tools.power.BillReminder.NOTE_ID }.notification
+        assertTrue((note.extras.getCharSequence("android.title")?.toString() ?: "").startsWith(com.handytools.app.I18n.t("Test")))
+        assertTrue("tapping it opens the app", note.contentIntent != null)
+        nm.cancelAll()
+        log("bill reminder ok")
+    }
 }
