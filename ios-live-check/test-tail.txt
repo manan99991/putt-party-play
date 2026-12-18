@@ -1,20 +1,3 @@
-    Target 'BitByteData' in project 'BitByteData'
-        ➜ Explicit dependency on target 'BitByteData_BitByteData' in project 'BitByteData'
-    Target 'BitByteData_BitByteData' in project 'BitByteData' (no dependencies)
-    Target 'SWCompression_SWCompression' in project 'SWCompression' (no dependencies)
-    Target 'SwiftOGG-product' in project 'SwiftOGG'
-        ➜ Explicit dependency on target 'SwiftOGG' in project 'SwiftOGG'
-        ➜ Explicit dependency on target 'Copustools' in project 'SwiftOGG'
-        ➜ Explicit dependency on target 'YbridOpus-product' in project 'YbridOpus'
-        ➜ Explicit dependency on target 'YbridOgg-product' in project 'YbridOgg'
-    Target 'SwiftOGG' in project 'SwiftOGG'
-        ➜ Explicit dependency on target 'Copustools' in project 'SwiftOGG'
-        ➜ Explicit dependency on target 'YbridOpus-product' in project 'YbridOpus'
-        ➜ Explicit dependency on target 'YbridOgg-product' in project 'YbridOgg'
-    Target 'YbridOgg-product' in project 'YbridOgg' (no dependencies)
-    Target 'YbridOpus-product' in project 'YbridOpus' (no dependencies)
-    Target 'Copustools' in project 'SwiftOGG' (no dependencies)
-    Target 'TFLite-product' in project 'TFLite'
         ➜ Explicit dependency on target 'TFLite' in project 'TFLite'
     Target 'TFLite' in project 'TFLite' (no dependencies)
     Target 'StickyWidget' in project 'HandyTools' (no dependencies)
@@ -38,3 +21,20 @@ ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Deve
 
 ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
+Build description signature: bea4d5815a22adff12b73bfae3640e46
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/XCBuildData/bea4d5815a22adff12b73bfae3640e46.xcbuilddata
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+ClangStatCache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
