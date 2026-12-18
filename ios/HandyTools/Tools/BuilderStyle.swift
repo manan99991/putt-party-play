@@ -151,11 +151,12 @@ struct BlockBadge: View {
     let block: Block
     var size: CGFloat = 38
     var body: some View {
-        // `tint` extracted to a local (as Backgrounds.swift does) so the whole badge stays one quick-to-
-        // type-check expression — inlining block.tint twice in the gradient made the chain too heavy.
         let tint = block.tint
+        // Explicitly-typed Font constant: `.nunito` resolves against Font, not the Optional `Font?`
+        // that the inline `.font(.nunito(...))` form left the type-checker unable to solve here.
+        let iconFont: Font = .nunito(size: size * 0.46, weight: .semibold)
         return Image(systemName: block.icon)
-            .font(.nunito(size: size * 0.46, weight: .semibold))
+            .font(iconFont)
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(LinearGradient(colors: [tint, tint.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
