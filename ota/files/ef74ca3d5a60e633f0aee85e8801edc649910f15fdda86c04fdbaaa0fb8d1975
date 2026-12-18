@@ -1,0 +1,6 @@
+/* written by tools/app-ci/ads-build.mjs — this app build's flavour + ad settings (read by tools/engine3d/ads.js) */
+window.__MGG_BUILD={"flavor":"beta","builtAt":"2026-12-18T20:02:59.409Z","ads":{"order":["unity","admob"],"testMode":true,"personalized":true,"umpDebug":null,"admobSample":false,"unity":{"ios":{"gameId":"800453457","inter":"BP_Interstitial_iOS","reward":"BP_Rewarded_iOS"},"android":{"gameId":"800453462","inter":"BP_Interstitial_Android","reward":"BP_Rewarded_Android"}},"admob":{"ios":{"inter":"ca-app-pub-5414801919054534/3355751957","reward":"ca-app-pub-5414801919054534/2637566651"},"android":{"inter":"ca-app-pub-5414801919054534/6713834031","reward":"ca-app-pub-5414801919054534/4087670698"}}}};
+/* MGG_TESTER_PANEL: tester world access (beta only) */
+window.__ppTester={allWorlds:function(){try{return localStorage.getItem('pp_tester_worlds')==='1';}catch(e){return false;}}};
+/* beta build only: the Tester panel (tools/app-ci/tester-panel.js) */
+(function(){try{var s=document.currentScript&&document.currentScript.src;var e=document.createElement('script');e.src=s?new URL('tester-panel.js',s).href:'tester-panel.js';e.defer=true;(document.head||document.documentElement).appendChild(e);}catch(x){}})();
