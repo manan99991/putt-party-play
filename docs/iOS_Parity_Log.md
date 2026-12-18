@@ -310,3 +310,13 @@ android-parity-builder into partials because the partials branch predates it. Pr
 device 50185970660 (PartialsOnDeviceTest: a decision and a worry render real output on the emulator).
 Android has no on-device LLM, so the built-in engine is the floor that ships; the kinds that need a model to write fresh
 prose say so honestly rather than faking one. Remaining partials and the gaps are tracked in docs/Android_Parity_Audit.md.
+
+## Android parity — partials, Organize Pages quick-actions (18 Dec 2026, branch android-parity-partials)
+Read `ios/HandyTools/Tools/PDFPagesView.swift`: it reorders with up/down **arrow buttons** (`items.swapAt`), not a drag
+grid — so the audit's "thumbnail grid drag to reorder" gap was stale. The genuine iPhone extras over Android were the
+quick-actions, now ported in `tools/pdf/PdfPagesScreen.kt`: Turn all (one tap turns every page), Undo all (rebuilds the
+first page order straight from the source pages via `PdfPages.original(thumbs.keys)`, shown only once edited), and a
+per-row "was page N · 90°" line so a moved or turned page is obvious. Engine ops (`turnAll`/`original`/`moved`) are pure
+Kotlin, unit-tested (`PdfPagesLogicTest`); the real rebuilt-PDF rotation and reorder are checked on device. iOS was only
+read; no iOS file changed. Proven: build 50209892883 (unit), device 50209895815 (PartialsOnDeviceTest "OK (18 tests)").
+Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic) — left for a later pass.

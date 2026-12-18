@@ -97,12 +97,13 @@ does that the Android port does not.
 | `identify` Identify | — | Closest alternative shipped | Android names objects (with a confidence %) and reads barcodes via ML Kit image labelling — the honest closest alternative. Plant/breed naming needs an on-device fine-grained classifier Google doesn't bundle on Android, so it isn't a dead end but it isn't the iPhone's species/breed names. |
 | `voice` Voice → Notes | — | Checked: already matches | Android shows the transcript, a Summary and To-dos (as tabs); the iPhone shows them in one card — a layout choice, the content is at parity. The audit row was out of date. |
 | `medreminder` Medicine Reminders | — | Checked: already matches | Caregiver + refill are already there: followUps, shareText/import a list to another phone ("tenzy-meds:"), weekSummary, the caregiver update text, refillMessage + the crossed-refill alert. The audit row was out of date. |
-| `animate` Animate | — | Partly matched | Android already has the 26 styles. Still iPhone-only: add-your-music-on-the-beat, "where will you post it" sizes, and the paper-flipbook print. |
+| `animate` Animate | — | Partly matched | Android already has the 26 styles. Still iPhone-only: add-your-music-on-the-beat, "where will you post it" sizes. The paper-flipbook print is now ported (built; CI pending). |
+| `pdfpages` Organize Pages | 8263adc | Proven: build 50209892883 (unit PdfPagesLogicTest), device 50209895815 | The audit's "drag-reorder grid" was stale — the iPhone's `PDFPagesView` uses up/down arrow buttons too, not a drag grid. The real iPhone extras over Android were the quick-actions: now added Turn all, Undo all (rebuilds the first order from the source pages, shown only once edited) and a per-row "was page N · 90°" line. Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic). |
 
 Not started on this branch (genuinely still short of the iPhone): Cleaner (Quick Sort swipe, "free 1 GB", category splits), Scan
 (per-page looks, reorder, watermark, size-limit/split), Receipts & Bills (fix fields before saving, reminder choice, Test run,
 My letters), Search My Photos (all photos/videos + what-it-shows, not just screenshots), Lens (link/PDF input, sentence skip,
-save-as-audio, plain-English label), Organize Pages (drag-reorder grid vs arrows), Identify (plants/breeds — needs a classifier
+save-as-audio, plain-English label), Identify (plants/breeds — needs a classifier
 model Android doesn't bundle; names objects + barcodes today), Social Video (burned-in captions via the builder branch's
 `videoCaptions`, and the cover-frame picker), Translate (two-way conversation layout), Video (one-place trim/convert/mute/
 shrink hub). Video Studio vibes and sparkle are left for the rebuild-effects worker.
@@ -177,7 +178,7 @@ and the page explains how to turn hands-free saving on in Settings.
 | `pricecheck` Price Check | `pricecheck` | Cart vs budget, sale price stacking, split the bill, decode a label (Android has best deal only) |
 | `pdfprotect` Protect | `pdfprotect` | Watermark every page (who it's for, burned in), block printing/copying, make a strong password |
 | `pdfconvert` Convert | `pdfconvert` | Page range, image quality, Word-style text export (check) |
-| `pdfpages` Organize Pages | `pdfpages` | Thumbnail grid drag to reorder (Android uses arrows) |
+| `pdfpages` Organize Pages | `pdfpages` | At parity (both use arrow buttons — the "drag grid" row was stale). Turn all, Undo all and per-row "was page N" now ported. iPhone-only: Fix upside-down pages. |
 | `zipmaker` Make a Zip | `zipmaker` | Password zip, file list preview |
 | `identify` Identify | `identify` | Plants and breeds named (Android names objects and barcodes) |
 | `post` Social Video | `post` | Checked 18 Dec: the engine already matches (all 14 platforms, per-app plan/steps, captions-with-tags, splits, size limits, groups, prepare, send) and neither phone shows the plan steps in the UI — so the audit's "per-app checklist" note was wrong. Two real gaps remain: (1) burned-in on-screen captions of what's said (iOS has a Captions toggle; Android's recogniser-based caption burn lives on `android-parity-builder` as `videoCaptions`, not on this branch yet), and (2) the cover-frame picker (iOS lets you choose the opening still). |
