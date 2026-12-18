@@ -28,6 +28,7 @@ import com.handytools.app.ui.HandyTheme
 import com.handytools.app.tools.power.ProSense
 import com.handytools.app.tools.power.ProShots
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -835,7 +836,7 @@ class PartialsOnDeviceTest {
         assertTrue("beat ~0.5 s ($per)", per in 0.45..0.55)
 
         // 2) The timeline snaps each photo to a whole number of beats, so cuts land on the beat.
-        val s = P.Settings(style = P.Style.ZOOM_PULSE, beatPeriod = 0.5)
+        val s = com.handytools.app.tools.animate.AnimatePlan.Settings(style = com.handytools.app.tools.animate.AnimatePlan.Style.ZOOM_PULSE, beatPeriod = 0.5)
         val tl = P.timeline(4, s, 30)
         val beats = (tl.hold + tl.trans) / 0.5
         assertTrue("each photo is whole beats (${tl.hold + tl.trans} s)", kotlin.math.abs(beats - Math.round(beats)) < 0.01)
@@ -851,7 +852,7 @@ class PartialsOnDeviceTest {
         // 4) End to end: a short animation + the song → an MP4 that really carries an audio track.
         fun pic(c: Int) = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(c) }
         val photos = listOf(pic(android.graphics.Color.RED), pic(android.graphics.Color.GREEN), pic(android.graphics.Color.BLUE))
-        val song = BS.Song(pcm, rate, secs.toDouble(), per, first, Math.round(60.0 / per).toInt())
+        val song = com.handytools.app.tools.animate.BeatSync.Song(pcm, rate, secs.toDouble(), per, first, Math.round(60.0 / per).toInt())
         val dir = File(ctx.cacheDir, "animate-music-test")
         val silent = com.handytools.app.tools.animate.AnimateRender.render(photos, s, dir, scale = 0.3f)
         assertNotNull("made the silent video", silent)
@@ -861,6 +862,60 @@ class PartialsOnDeviceTest {
         assertNotNull("muxed the music in", withMusic)
         assertTrue("the music video carries an audio track", hasAudioTrack(withMusic!!))
         log("animate music ok per=$per per2=$per2 out=${withMusic.length()}")
+    }
+
+    // Video hub: the seven engines behind the unified Video tool, each proven on a real clip (built on the phone).
+    @Test fun videoHubTrimsMutesConvertsReframesExtractsAndMakesAGif() {
+        val VS = com.handytools.app.tools.builder.VideoSteps
+        val ME = com.handytools.app.tools.power.MediaEngine
+        // A short source clip WITH sound: render a silent animation, then mux a tone into it.
+        fun pic(c: Int) = android.graphics.Bitmap.createBitmap(360, 360, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(c) }
+        val photos = listOf(pic(android.graphics.Color.RED), pic(android.graphics.Color.BLUE))
+        val s = com.handytools.app.tools.animate.AnimatePlan.Settings(style = com.handytools.app.tools.animate.AnimatePlan.Style.SLIDE, format = com.handytools.app.tools.animate.AnimatePlan.format("square"), pace = com.handytools.app.tools.animate.AnimatePlan.Pace.QUICK)
+        val dir = File(ctx.cacheDir, "videohub-test")
+        val silent = com.handytools.app.tools.animate.AnimateRender.render(photos, s, dir, scale = 0.3f)
+        assertNotNull("built a source clip", silent)
+        val rate = 22_050
+        val pcm = FloatArray(rate * 4) { (kotlin.math.sin(it * 2 * Math.PI * 440 / rate) * 0.6).toFloat() }
+        val song = com.handytools.app.tools.animate.BeatSync.Song(pcm, rate, 4.0, 0.5, 0.0, 120)
+        val src = com.handytools.app.tools.animate.BeatSync.addMusic(silent!!, song, dir)
+        assertNotNull("source clip has sound", src)
+        val uri = android.net.Uri.fromFile(src)
+        assertTrue("source carries audio", hasAudioTrack(src!!))
+        val durMs = ME.videoDurationMs(ctx, uri)
+        assertTrue("source has a length ($durMs)", durMs > 500)
+
+        // Trim keeps the first half (shorter) and keeps the sound.
+        val trimmed = kotlinx.coroutines.runBlocking { VS.trim(ctx, uri, 0L, durMs / 2) }
+        assertNotNull("trimmed", trimmed)
+        assertTrue("trim is shorter (${ME.videoDurationMs(ctx, android.net.Uri.fromFile(trimmed))} < $durMs)", ME.videoDurationMs(ctx, android.net.Uri.fromFile(trimmed!!)) < durMs - 200)
+
+        // Mute drops the audio track.
+        val muted = kotlinx.coroutines.runBlocking { VS.mute(ctx, uri) }
+        assertNotNull("muted", muted)
+        assertTrue("muted video has no audio", !hasAudioTrack(muted!!))
+
+        // Audio only: a real m4a with bytes.
+        val aud = kotlinx.coroutines.runBlocking { VS.audio(ctx, uri) }
+        assertNotNull("pulled the audio", aud)
+        assertTrue("audio has real bytes (${aud!!.size})", aud.size > 200)
+
+        // Convert keeps a playable video (dims readable).
+        val mp4 = kotlinx.coroutines.runBlocking { VS.toMp4(ctx, uri) }
+        assertNotNull("converted to mp4", mp4)
+        assertNotNull("converted clip has dimensions", ME.videoDims(ctx, android.net.Uri.fromFile(mp4!!)))
+
+        // Reshape to 9:16 (fill): the result is taller than it is wide.
+        val reframed = kotlinx.coroutines.runBlocking { VS.reframe(ctx, uri, 9, 16, fit = false) }
+        assertNotNull("reframed", reframed)
+        val dims = ME.videoDims(ctx, android.net.Uri.fromFile(reframed!!))!!.split("×").map { it.trim().toInt() }
+        assertTrue("9:16 is portrait ($dims)", dims[1] > dims[0])
+
+        // GIF: a real file + a preview frame.
+        val gif = ME.videoToGif(ctx, uri, 320, maxSpanMs = 2000L)
+        assertNotNull("made a gif", gif)
+        assertTrue("gif has bytes (${gif!!.first.length()})", gif.first.length() > 100)
+        log("video hub ok dur=$durMs reframe=$dims")
     }
 
     private fun hasAudioTrack(f: File): Boolean {

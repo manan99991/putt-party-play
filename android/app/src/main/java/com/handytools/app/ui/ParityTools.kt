@@ -11,6 +11,7 @@ import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.RestaurantMenu
+import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -68,4 +69,10 @@ val PARITY_TOOLS = listOf(
             "wall", "floor", "will it fit", "paint", "flooring", "tiles", "sofa"),
         about = "Pick what you're measuring. Tenzy walks you through it, writes the size on every line, and works out what to buy.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.Straighten),
+    HTool("video", "Video", "Trim, shrink, mute, convert, GIF — one clip, one place", 0, 0,
+        listOf("video", "clip", "movie", "mp4", "mov", "trim", "cut", "shorten", "shrink video", "compress video", "smaller video", "mute",
+            "remove sound", "silent", "convert", "to mp4", "extract audio", "pull audio", "rip audio", "gif", "make a gif", "reframe",
+            "resize video", "9:16", "reels", "tiktok", "shorts", "social", "whatsapp video", "under 25mb", "email video"),
+        about = "One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone.",
+        tint = Color(0xFF6366F1), vicon = Icons.Outlined.Movie),
 )

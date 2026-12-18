@@ -54867,5 +54867,325 @@
   "ja": "動画ができました。この端末では音楽を追加できなかったため、無音です。",
   "pt": "Aqui está o seu vídeo. Não foi possível adicionar a música neste telefone, então está sem som.",
   "zh": "这是你的视频。此手机无法添加音乐，因此没有声音。"
+ },
+ "Pick a clip, then choose one thing to do — trim, shrink to a size, convert, mute, pull the audio, make a GIF, or reshape it for social.": {
+  "de": "Wähle einen Clip und dann eine Sache: kürzen, auf eine Größe verkleinern, umwandeln, stummschalten, den Ton herausziehen, ein GIF machen oder fürs Posten umformen.",
+  "es": "Elige un clip y luego una acción: recortar, reducir a un tamaño, convertir, silenciar, extraer el audio, hacer un GIF o adaptarlo para redes.",
+  "fr": "Choisis un clip puis une action : rogner, réduire à une taille, convertir, couper le son, extraire l'audio, faire un GIF ou l'adapter pour les réseaux.",
+  "hi": "एक क्लिप चुनें, फिर एक काम चुनें — ट्रिम, किसी साइज़ तक छोटा, कन्वर्ट, म्यूट, ऑडियो निकालें, GIF बनाएँ, या सोशल के लिए रीशेप करें।",
+  "it": "Scegli un clip, poi una cosa da fare: taglia, riduci a una dimensione, converti, togli l'audio, estrai l'audio, crea una GIF o adattalo ai social.",
+  "ja": "クリップを選び、やることを1つ選びます：トリミング、サイズ縮小、変換、ミュート、音声の抽出、GIF作成、SNS向けの形に変更。",
+  "pt": "Escolha um clipe e depois uma ação: cortar, reduzir a um tamanho, converter, silenciar, extrair o áudio, fazer um GIF ou adaptar para redes.",
+  "zh": "选择一个片段，然后选一件事做：裁剪、压到某个大小、转换、静音、提取音频、做成 GIF，或改成适合社交平台的尺寸。"
+ },
+ "Do one thing to it": {
+  "de": "Eine Sache damit machen",
+  "es": "Haz una cosa con él",
+  "fr": "Fais-en une chose",
+  "hi": "इसके साथ एक काम करें",
+  "it": "Fai una cosa",
+  "ja": "1つだけ処理する",
+  "pt": "Faça uma coisa com ele",
+  "zh": "对它做一件事"
+ },
+ "To MP4": {
+  "de": "In MP4",
+  "es": "A MP4",
+  "fr": "En MP4",
+  "hi": "MP4 में",
+  "it": "In MP4",
+  "ja": "MP4に",
+  "pt": "Para MP4",
+  "zh": "转为 MP4"
+ },
+ "Mute": {
+  "de": "Stumm",
+  "es": "Silenciar",
+  "fr": "Couper le son",
+  "hi": "म्यूट",
+  "it": "Muto",
+  "ja": "ミュート",
+  "pt": "Silenciar",
+  "zh": "静音"
+ },
+ "Audio only": {
+  "de": "Nur Ton",
+  "es": "Solo audio",
+  "fr": "Audio seul",
+  "hi": "केवल ऑडियो",
+  "it": "Solo audio",
+  "ja": "音声のみ",
+  "pt": "Só áudio",
+  "zh": "仅音频"
+ },
+ "GIF": {
+  "de": "GIF",
+  "es": "GIF",
+  "fr": "GIF",
+  "hi": "GIF",
+  "it": "GIF",
+  "ja": "GIF",
+  "pt": "GIF",
+  "zh": "GIF"
+ },
+ "For social": {
+  "de": "Für Social",
+  "es": "Para redes",
+  "fr": "Pour les réseaux",
+  "hi": "सोशल के लिए",
+  "it": "Per i social",
+  "ja": "SNS向け",
+  "pt": "Para redes",
+  "zh": "用于社交"
+ },
+ "Drag the ends to choose what stays.": {
+  "de": "Zieh an den Enden, um zu wählen, was bleibt.",
+  "es": "Arrastra los extremos para elegir qué se queda.",
+  "fr": "Fais glisser les extrémités pour choisir ce qui reste.",
+  "hi": "जो हिस्सा रखना है वह चुनने के लिए सिरों को खींचें।",
+  "it": "Trascina le estremità per scegliere cosa resta.",
+  "ja": "端をドラッグして残す部分を選びます。",
+  "pt": "Arraste as pontas para escolher o que fica.",
+  "zh": "拖动两端选择要保留的部分。"
+ },
+ "Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped.": {
+  "de": "Neu kodiert als H.264-MP4 – das eine Format, das Windows, Android, WhatsApp und das Web abspielen. Ort und Gerätedetails werden entfernt.",
+  "es": "Se recodifica como MP4 H.264, el formato que reproducen Windows, Android, WhatsApp y la web. Se elimina la ubicación y los datos del dispositivo.",
+  "fr": "Réencodé en MP4 H.264 — le format que lisent Windows, Android, WhatsApp et le web. Le lieu et les détails de l'appareil sont retirés.",
+  "hi": "H.264 MP4 के रूप में फिर से एन्कोड — वही फ़ॉर्मेट जो Windows, Android, WhatsApp और वेब सब चलाते हैं। लोकेशन और डिवाइस की जानकारी हटा दी जाती है।",
+  "it": "Ricodificato in MP4 H.264 — l'unico formato che Windows, Android, WhatsApp e il web riproducono. Posizione e dettagli del dispositivo vengono rimossi.",
+  "ja": "H.264のMP4に再エンコードします。Windows、Android、WhatsApp、Webのいずれでも再生できる形式です。位置情報や端末情報は削除されます。",
+  "pt": "Recodifica como MP4 H.264 — o formato que Windows, Android, WhatsApp e a web reproduzem. Local e dados do aparelho são removidos.",
+  "zh": "重新编码为 H.264 MP4——Windows、Android、WhatsApp 和网页都能播放的格式。位置和设备信息会被去除。"
+ },
+ "Keeps the picture, removes every sound track. Handy before posting something recorded in a loud room.": {
+  "de": "Behält das Bild, entfernt jede Tonspur. Praktisch, bevor man etwas aus einem lauten Raum postet.",
+  "es": "Mantiene la imagen y quita todas las pistas de sonido. Útil antes de publicar algo grabado en un lugar ruidoso.",
+  "fr": "Garde l'image, retire toute piste sonore. Pratique avant de publier quelque chose filmé dans un endroit bruyant.",
+  "hi": "तस्वीर रखता है, हर ऑडियो ट्रैक हटा देता है। शोरगुल वाली जगह में रिकॉर्ड की गई चीज़ पोस्ट करने से पहले उपयोगी।",
+  "it": "Mantiene l'immagine e rimuove ogni traccia audio. Utile prima di pubblicare qualcosa registrato in un posto rumoroso.",
+  "ja": "映像はそのまま、すべての音声トラックを削除します。騒がしい場所で撮ったものを投稿する前に便利です。",
+  "pt": "Mantém a imagem e remove todas as faixas de som. Útil antes de publicar algo gravado num lugar barulhento.",
+  "zh": "保留画面，去掉所有声音轨道。在发布嘈杂环境里录的内容前很有用。"
+ },
+ "Saves just the sound as an M4A you can send, transcribe or set as a ringtone source.": {
+  "de": "Speichert nur den Ton als M4A, das du senden, transkribieren oder als Klingelton-Quelle nutzen kannst.",
+  "es": "Guarda solo el sonido como un M4A que puedes enviar, transcribir o usar como tono de llamada.",
+  "fr": "Enregistre uniquement le son en M4A, que tu peux envoyer, transcrire ou utiliser comme sonnerie.",
+  "hi": "सिर्फ़ आवाज़ को M4A के रूप में सहेजता है जिसे आप भेज सकते हैं, लिख सकते हैं या रिंगटोन के लिए इस्तेमाल कर सकते हैं।",
+  "it": "Salva solo l'audio come M4A da inviare, trascrivere o usare come suoneria.",
+  "ja": "音声だけをM4Aとして保存します。送信、文字起こし、着信音の素材に使えます。",
+  "pt": "Salva só o som como um M4A que você pode enviar, transcrever ou usar como toque.",
+  "zh": "仅把声音保存为 M4A，可发送、转文字或用作铃声素材。"
+ },
+ "First": {
+  "de": "Erste",
+  "es": "Primeros",
+  "fr": "Premières",
+  "hi": "पहले",
+  "it": "Primi",
+  "ja": "最初の",
+  "pt": "Primeiros",
+  "zh": "前"
+ },
+ "YouTube": {
+  "de": "YouTube",
+  "es": "YouTube",
+  "fr": "YouTube",
+  "hi": "YouTube",
+  "it": "YouTube",
+  "ja": "YouTube",
+  "pt": "YouTube",
+  "zh": "YouTube"
+ },
+ "Show the whole video": {
+  "de": "Ganzes Video zeigen",
+  "es": "Mostrar todo el vídeo",
+  "fr": "Montrer toute la vidéo",
+  "hi": "पूरा वीडियो दिखाएँ",
+  "it": "Mostra tutto il video",
+  "ja": "動画全体を表示",
+  "pt": "Mostrar o vídeo inteiro",
+  "zh": "显示整个视频"
+ },
+ "you can switch apps — it keeps going": {
+  "de": "du kannst die App wechseln – es läuft weiter",
+  "es": "puedes cambiar de app; sigue en marcha",
+  "fr": "tu peux changer d'appli — ça continue",
+  "hi": "आप ऐप बदल सकते हैं — यह चलता रहेगा",
+  "it": "puoi cambiare app — continua",
+  "ja": "アプリを切り替えても処理は続きます",
+  "pt": "você pode trocar de app — continua",
+  "zh": "可以切换应用——它会继续运行"
+ },
+ "Trim it": {
+  "de": "Kürzen",
+  "es": "Recortar",
+  "fr": "Rogner",
+  "hi": "ट्रिम करें",
+  "it": "Taglia",
+  "ja": "トリミング",
+  "pt": "Cortar",
+  "zh": "裁剪"
+ },
+ "Convert to MP4": {
+  "de": "In MP4 umwandeln",
+  "es": "Convertir a MP4",
+  "fr": "Convertir en MP4",
+  "hi": "MP4 में बदलें",
+  "it": "Converti in MP4",
+  "ja": "MP4に変換",
+  "pt": "Converter para MP4",
+  "zh": "转换为 MP4"
+ },
+ "Remove the sound": {
+  "de": "Ton entfernen",
+  "es": "Quitar el sonido",
+  "fr": "Retirer le son",
+  "hi": "आवाज़ हटाएँ",
+  "it": "Togli l'audio",
+  "ja": "音を消す",
+  "pt": "Remover o som",
+  "zh": "去掉声音"
+ },
+ "Save the audio": {
+  "de": "Ton speichern",
+  "es": "Guardar el audio",
+  "fr": "Enregistrer l'audio",
+  "hi": "ऑडियो सहेजें",
+  "it": "Salva l'audio",
+  "ja": "音声を保存",
+  "pt": "Salvar o áudio",
+  "zh": "保存音频"
+ },
+ "Reshape it": {
+  "de": "Umformen",
+  "es": "Reencuadrar",
+  "fr": "Recadrer",
+  "hi": "रीशेप करें",
+  "it": "Riformatta",
+  "ja": "形を変える",
+  "pt": "Reenquadrar",
+  "zh": "重新构图"
+ },
+ "You've used today's free video jobs. Go Pro for unlimited.": {
+  "de": "Du hast die kostenlosen Video-Aufgaben für heute aufgebraucht. Mit Pro ist es unbegrenzt.",
+  "es": "Has usado las tareas de vídeo gratis de hoy. Hazte Pro para ilimitadas.",
+  "fr": "Tu as utilisé tes tâches vidéo gratuites du jour. Passe à Pro pour un usage illimité.",
+  "hi": "आपने आज के मुफ़्त वीडियो काम इस्तेमाल कर लिए हैं। अनलिमिटेड के लिए Pro लें।",
+  "it": "Hai usato i lavori video gratuiti di oggi. Passa a Pro per usarne senza limiti.",
+  "ja": "本日の無料の動画処理を使い切りました。無制限にするにはProへ。",
+  "pt": "Você usou as tarefas de vídeo grátis de hoje. Assine o Pro para ter ilimitado.",
+  "zh": "今天的免费视频次数已用完。升级 Pro 可无限使用。"
+ },
+ "Couldn't shrink this clip on this phone. Try a larger size, or trim it shorter first.": {
+  "de": "Dieser Clip ließ sich auf diesem Gerät nicht verkleinern. Versuche eine größere Größe oder kürze ihn zuerst.",
+  "es": "No se pudo reducir este clip en este teléfono. Prueba un tamaño mayor o recórtalo primero.",
+  "fr": "Impossible de réduire ce clip sur ce téléphone. Essaie une taille plus grande, ou rogne-le d'abord.",
+  "hi": "इस फ़ोन पर यह क्लिप छोटी नहीं की जा सकी। बड़ा साइज़ आज़माएँ, या पहले इसे छोटा ट्रिम करें।",
+  "it": "Impossibile ridurre questo clip su questo telefono. Prova una dimensione più grande o taglialo prima.",
+  "ja": "この端末ではこのクリップを縮小できませんでした。サイズを大きくするか、先に短くトリミングしてください。",
+  "pt": "Não foi possível reduzir este clipe neste telefone. Tente um tamanho maior ou corte-o antes.",
+  "zh": "此手机无法压缩该片段。请换更大的尺寸，或先裁短一些。"
+ },
+ "Couldn't trim this clip. Try a slightly different range.": {
+  "de": "Dieser Clip ließ sich nicht kürzen. Versuche einen etwas anderen Bereich.",
+  "es": "No se pudo recortar este clip. Prueba un rango un poco distinto.",
+  "fr": "Impossible de rogner ce clip. Essaie une plage légèrement différente.",
+  "hi": "यह क्लिप ट्रिम नहीं हो सकी। थोड़ा अलग रेंज आज़माएँ।",
+  "it": "Impossibile tagliare questo clip. Prova un intervallo leggermente diverso.",
+  "ja": "このクリップをトリミングできませんでした。範囲を少し変えてお試しください。",
+  "pt": "Não foi possível cortar este clipe. Tente um intervalo um pouco diferente.",
+  "zh": "无法裁剪该片段。请换一个稍不同的范围。"
+ },
+ "Couldn't convert this video. It may be protected or damaged.": {
+  "de": "Dieses Video ließ sich nicht umwandeln. Es ist vielleicht geschützt oder beschädigt.",
+  "es": "No se pudo convertir este vídeo. Puede estar protegido o dañado.",
+  "fr": "Impossible de convertir cette vidéo. Elle est peut-être protégée ou endommagée.",
+  "hi": "यह वीडियो कन्वर्ट नहीं हो सका। यह सुरक्षित या खराब हो सकता है।",
+  "it": "Impossibile convertire questo video. Potrebbe essere protetto o danneggiato.",
+  "ja": "この動画を変換できませんでした。保護されているか破損している可能性があります。",
+  "pt": "Não foi possível converter este vídeo. Pode estar protegido ou corrompido.",
+  "zh": "无法转换该视频。它可能受保护或已损坏。"
+ },
+ "Couldn't remove the sound from this clip.": {
+  "de": "Der Ton dieses Clips ließ sich nicht entfernen.",
+  "es": "No se pudo quitar el sonido de este clip.",
+  "fr": "Impossible de retirer le son de ce clip.",
+  "hi": "इस क्लिप से आवाज़ नहीं हटाई जा सकी।",
+  "it": "Impossibile togliere l'audio da questo clip.",
+  "ja": "このクリップの音を消せませんでした。",
+  "pt": "Não foi possível remover o som deste clipe.",
+  "zh": "无法去掉该片段的声音。"
+ },
+ "This clip has no sound to save.": {
+  "de": "Dieser Clip hat keinen Ton zum Speichern.",
+  "es": "Este clip no tiene sonido para guardar.",
+  "fr": "Ce clip n'a pas de son à enregistrer.",
+  "hi": "इस क्लिप में सहेजने के लिए कोई आवाज़ नहीं है।",
+  "it": "Questo clip non ha audio da salvare.",
+  "ja": "このクリップには保存できる音声がありません。",
+  "pt": "Este clipe não tem som para salvar.",
+  "zh": "该片段没有可保存的声音。"
+ },
+ "Couldn't read frames from this video. Try a shorter part.": {
+  "de": "Aus diesem Video ließen sich keine Bilder lesen. Versuche einen kürzeren Teil.",
+  "es": "No se pudieron leer fotogramas de este vídeo. Prueba una parte más corta.",
+  "fr": "Impossible de lire des images de cette vidéo. Essaie une partie plus courte.",
+  "hi": "इस वीडियो से फ़्रेम नहीं पढ़े जा सके। छोटा हिस्सा आज़माएँ।",
+  "it": "Impossibile leggere i fotogrammi di questo video. Prova una parte più breve.",
+  "ja": "この動画からフレームを読み取れませんでした。短い部分でお試しください。",
+  "pt": "Não foi possível ler quadros deste vídeo. Tente uma parte mais curta.",
+  "zh": "无法从该视频读取帧。请尝试更短的一段。"
+ },
+ "Couldn't reshape this clip. It may be protected or damaged.": {
+  "de": "Dieser Clip ließ sich nicht umformen. Er ist vielleicht geschützt oder beschädigt.",
+  "es": "No se pudo reencuadrar este clip. Puede estar protegido o dañado.",
+  "fr": "Impossible de recadrer ce clip. Il est peut-être protégé ou endommagé.",
+  "hi": "यह क्लिप रीशेप नहीं हो सकी। यह सुरक्षित या खराब हो सकती है।",
+  "it": "Impossibile riformattare questo clip. Potrebbe essere protetto o danneggiato.",
+  "ja": "このクリップの形を変えられませんでした。保護されているか破損している可能性があります。",
+  "pt": "Não foi possível reenquadrar este clipe. Pode estar protegido ou corrompido.",
+  "zh": "无法重新构图该片段。它可能受保护或已损坏。"
+ },
+ "GIF preview": {
+  "de": "GIF-Vorschau",
+  "es": "Vista previa del GIF",
+  "fr": "Aperçu du GIF",
+  "hi": "GIF प्रीव्यू",
+  "it": "Anteprima GIF",
+  "ja": "GIFプレビュー",
+  "pt": "Prévia do GIF",
+  "zh": "GIF 预览"
+ },
+ "Audio saved": {
+  "de": "Ton gespeichert",
+  "es": "Audio guardado",
+  "fr": "Audio enregistré",
+  "hi": "ऑडियो सहेजा गया",
+  "it": "Audio salvato",
+  "ja": "音声を保存しました",
+  "pt": "Áudio salvo",
+  "zh": "音频已保存"
+ },
+ "Share or send": {
+  "de": "Teilen oder senden",
+  "es": "Compartir o enviar",
+  "fr": "Partager ou envoyer",
+  "hi": "शेयर या भेजें",
+  "it": "Condividi o invia",
+  "ja": "共有または送信",
+  "pt": "Compartilhar ou enviar",
+  "zh": "分享或发送"
+ },
+ "Smallest we could make it on this phone.": {
+  "de": "Das Kleinste, das auf diesem Gerät möglich war.",
+  "es": "Lo más pequeño que se pudo hacer en este teléfono.",
+  "fr": "Le plus petit possible sur ce téléphone.",
+  "hi": "इस फ़ोन पर इसे इतना ही छोटा किया जा सका।",
+  "it": "Il più piccolo possibile su questo telefono.",
+  "ja": "この端末で作れる最小サイズです。",
+  "pt": "O menor que deu para fazer neste telefone.",
+  "zh": "这是此手机能做到的最小尺寸。"
  }
 }
