@@ -47,10 +47,10 @@ jobs:
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          # The self-hosted Mac mini's runner shell doesn't source the login profile, so brew isn't on PATH.
-          # Add both Homebrew prefixes (Apple Silicon /opt/homebrew, Intel /usr/local) and only install if missing.
-          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-          { command -v xcodegen >/dev/null 2>&1 || brew install xcodegen; xcodegen generate; xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          # The Mac mini has no Homebrew and no admin password, so `brew install xcodegen` dies with "brew: command not
+          # found" (exit 127). Use the shared helper ios.yml already proves on the mini: it reuses an installed xcodegen,
+          # else Homebrew's where there is one, else drops the XcodeGen release binary into ~/.local/xcodegen — no brew needed.
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       # 18 Dec: the old single `xcodebuild test` step built the app AND ran the tests under ONE 105-min clock. On the
       # serial Mac mini (`tenzy-mac`) the build-for-testing alone ate the whole budget, so the step was cancelled at
       # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
