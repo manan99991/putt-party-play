@@ -1,40 +1,40 @@
-15 | 
-16 |     private var finished: Bool { index >= steps.count }
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MicCheck.swift
 
-Combine.Publishers.Autoconnect:2:14: note: generic class declared here
- 1 | enum Publishers {
- 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
-   |              `- note: generic class declared here
- 3 |     public typealias Output = Upstream.Output
- 4 |     public typealias Failure = Upstream.Failure
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MileageView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MileageView.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FocusRunView.swift:14:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
-12 |     @State private var done: Set<Int> = []
-13 |     @State private var now = Date()
-14 |     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-   |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
-15 | 
-16 |     private var finished: Bool { index >= steps.count }
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MobiHuff.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MobiHuff.swift
 
-Combine.Publishers:2:13: note: enum declared here
-1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-2 | public enum Publishers {
-  |             `- note: enum declared here
-3 | }
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Motion.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile Motion.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Glass.swift:28:29: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
- 26 |     /// All helpers — while the keyboard slid up the size changed every frame, so it redrew every frame on the main thread).
- 27 |     @MainActor private static let picture: UIImage? = {
- 28 |         let size = UIScreen.main.bounds.size
-    |                             `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
- 29 |         guard size.width > 10, size.height > 10 else { return nil }
- 30 |         let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MusicPicker.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MusicPicker.swift
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/PageFlatten.swift:267:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
-265 |     }
-266 | 
-267 |     nonisolated(unsafe) private static let ctx = CIContext(options: [.useSoftwareRenderer: false])
-    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
-268 | }
-269 | 
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MusicTrack.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MusicTrack.swift
 
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MyDetails.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MyDetails.swift
+
+SwiftCompile normal arm64 Compiling\ SmartCollage.swift,\ SmartContacts.swift,\ SmartInvoices.swift,\ SmartPapers.swift,\ SmartPhotoPicker.swift,\ SmartPosts.swift,\ SmartReceipts.swift,\ SmartRuns.swift,\ SmartRunsLive.swift,\ SmartRunsView.swift,\ SmartTidy.swift,\ SmartVideos.swift,\ SmartVoice.swift,\ SmartWeek.swift,\ SocialPost.swift,\ SortedEngine.swift,\ SortedLetters.swift,\ SortedView.swift,\ SoundboardView.swift,\ SpeechStream.swift,\ StickerMakerView.swift,\ StickerMotion.swift,\ StickerStudio.swift,\ StitchExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartCollage.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartInvoices.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPapers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartPhotoPicker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPosts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartReceipts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRuns.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRunsLive.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartRunsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVideos.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVoice.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartWeek.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SocialPost.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedLetters.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SortedView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SoundboardView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SpeechStream.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StickerMakerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StitchExtras.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MeasureARView.swift, MeasureMath.swift, MedCare.swift, MedReminders.swift, MedRemindersView.swift, MediaPreview.swift, MeetingDigest.swift, MeetingNotes.swift, MeetingNotesView.swift, MemeLayouts.swift, MemeMakerView.swift, MemeWriter.swift, MemoryEngine.swift, MemoryView.swift, MenuAI.swift, MenuReader.swift, MenuView.swift, MicCheck.swift, MileageView.swift, MobiHuff.swift, Motion.swift, MusicPicker.swift, MusicTrack.swift, MyDetails.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ StitchView.swift,\ Stitcher.swift,\ StoreManager.swift,\ StudioView.swift,\ SubFinder.swift,\ SubFinderView.swift,\ SummaryActions.swift,\ SummaryEngine.swift,\ Synth.swift,\ TermsExplainer.swift,\ TermsView.swift,\ TextFinish.swift,\ TextStudioView.swift,\ TextTidy.swift,\ TextTools.swift,\ Theme.swift,\ ThinkBoxView.swift,\ ThinkBrain.swift,\ ThinkNumbers.swift,\ ThinkingActions.swift,\ ThinkingContacts.swift,\ ThinkingEngine.swift,\ ThinkingMind.swift,\ ThinkingReminders.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StitchView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Stitcher.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Store/StoreManager.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SubFinder.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SubFinderView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SummaryActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SummaryEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Synth.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TermsExplainer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TermsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextStudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Theme.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ThinkBoxView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkBrain.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkNumbers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingMind.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingReminders.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AudioSources.swift, AudioStream.swift, AudioTags.swift, AudioTagsView.swift, AutoPark.swift, AutomationsView.swift, Backgrounds.swift, BeatReel.swift, BeatReelView.swift, BestPart.swift, BestSpeech.swift, BillSplit.swift, BillSplitView.swift, BoardReview.swift, Boomerang.swift, BuilderHistory.swift, BuilderInputs.swift, BuilderIntents.swift, BuilderIntro.swift, BuilderSchedule.swift, BuilderSend.swift, BuilderSheets.swift, BuilderStamp.swift, BuilderStyle.swift, BuilderView.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ DetailsAsk.swift,\ DetailsAskView.swift,\ Diagnostics.swift,\ DocEngine.swift,\ DragToSelect.swift,\ DrivePlaces.swift,\ DriveStore.swift,\ ExpenseSheetCard.swift,\ ExploreView.swift,\ FaceEmojiView.swift,\ FaceEngine.swift,\ FaceEngineScene.swift,\ FaceFun.swift,\ FaceFunEffects.swift,\ FaceStickers.swift,\ FileLanding.swift,\ FileOptions.swift,\ FileReaderView.swift,\ FileReaders.swift,\ FileTypes.swift,\ FileViewerView.swift,\ FindPhoneView.swift,\ FitItView.swift,\ FixIt.swift,\ FixItView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DetailsAsk.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/DetailsAskView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Diagnostics.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DocEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/DragToSelect.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DrivePlaces.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DriveStore.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ExpenseSheetCard.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ExploreView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FaceEmojiView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FaceEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FaceEngineScene.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FaceFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FaceFunEffects.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FaceStickers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileLanding.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileOptions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileReaderView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FileReaders.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FileTypes.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FileViewerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FindPhoneView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FitItView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FixIt.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FixItView.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for HandyTools (in target 'HandyTools' from project 'HandyTools')
+
+error: unexpected service error: The Xcode build system has crashed. Build again to continue.
