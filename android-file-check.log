@@ -6,7 +6,7 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 6m 3s
+BUILD SUCCESSFUL in 5m 50s
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
@@ -16,14 +16,13 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:193:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:196:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:496:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 6m 1s
--rw-r--r-- 1 runner runner 387962298 Dec 18 00:38 app/build/outputs/apk/debug/app-debug.apk
-== APK size: 387962298 bytes
+BUILD SUCCESSFUL in 6m 2s
+-rw-r--r-- 1 runner runner 387995886 Dec 18 05:17 app/build/outputs/apk/debug/app-debug.apk
+== APK size: 387995886 bytes
 == FFmpeg libs x86_64: 4544664 bytes (4544664 in the APK)
 == FFmpeg libs armeabi-v7a: 3160704 bytes (3160704 in the APK)
 == FFmpeg libs arm64-v8a: 4234856 bytes (4234856 in the APK)
 FILEOPEN| Open with, file:// MKV, no type: page ok
-LEGACY| file page: the video tools are offered with the MP4
 
 == device tests
 INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
@@ -46,6 +45,15 @@ INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Open didn't play the video on the fly (no direct-play line)
+	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst(LegacyVideoOnDeviceTest.kt:142)
+Error in openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst(com.handytools.app.LegacyVideoOnDeviceTest):
+java.lang.AssertionError: Open didn't play the video on the fly (no direct-play line)
+	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst(LegacyVideoOnDeviceTest.kt:142)
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst
+INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
@@ -58,24 +66,10 @@ INSTRUMENTATION_STATUS: test=readerIsInThisBuild
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=readerIsInThisBuild
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: test=openWithAVobPlaysTheMp4AndTheVideoToolsGetIt
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Open didn't play the converted MP4 (no 'Plays for' line)
-	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysTheMp4AndTheVideoToolsGetIt(LegacyVideoOnDeviceTest.kt:142)
-Error in openWithAVobPlaysTheMp4AndTheVideoToolsGetIt(com.handytools.app.LegacyVideoOnDeviceTest):
-java.lang.AssertionError: Open didn't play the converted MP4 (no 'Plays for' line)
-	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysTheMp4AndTheVideoToolsGetIt(LegacyVideoOnDeviceTest.kt:142)
-INSTRUMENTATION_STATUS: test=openWithAVobPlaysTheMp4AndTheVideoToolsGetIt
-INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
-Error in eachFileInsideAnArchiveGetsItsOwnPage(com.handytools.app.LegacyVideoOnDeviceTest):
-androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
 INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
@@ -84,12 +78,10 @@ INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: Open didn't play the converted MP4 (no 'Plays for' line)
-	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysTheMp4AndTheVideoToolsGetIt(LegacyVideoOnDeviceTest.kt:142)
-androidx.test.uiautomator.StaleObjectException
-	at com.handytools.app.LegacyVideoOnDeviceTest.eachFileInsideAnArchiveGetsItsOwnPage(LegacyVideoOnDeviceTest.kt:162)
+java.lang.AssertionError: Open didn't play the video on the fly (no direct-play line)
+	at com.handytools.app.LegacyVideoOnDeviceTest.openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst(LegacyVideoOnDeviceTest.kt:142)
 FAILURES!!!
-Tests run: 12,  Failures: 2
+Tests run: 12,  Failures: 1
 == what each door showed
 FILEOPEN| Open with, file:// MKV, no type: page ok
 FILEOPEN| Open with, MKV: opened
@@ -97,15 +89,18 @@ FILEOPEN| Share, PDF + ZIP: page ok
 FILEOPEN| one of two, the ZIP: page ok
 FILEOPEN| the ZIP on its own: opened
 FILEOPEN| Open with, VOB as octet-stream: page ok
-FILEOPEN| Open with, VOB: opened (shown, but this phone can't play it: no converter on Android yet)
+FILEOPEN| Open with, VOB: opened
 FILEOPEN| Share, unknown .xyz: page ok
 FILEOPEN| Share, unknown .xyz: opened
 FILEOPEN| Open with, PDF: page ok
 FILEOPEN| Open with, PDF: opened
-LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 1123), 31 progress steps, 925 ms
-LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 1157), 31 progress steps, 939 ms
+LEGACY| dvd-ac3.vob → 92083 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2007 ms, player 2007 ms (position after 1.5 s: 955), 31 progress steps, 1044 ms
+LEGACY| dvd-interlaced.vob → 602959 bytes, 720x576, 50 pictures (50 through the deinterlacer), 387072 bytes of sound, MP4 2010 ms, player 2010 ms (position after 1.5 s: 978), 31 progress steps, 1032 ms
 LEGACY| reader: FFmpeg 7.1 (LGPL version 2.1 or later)
-LEGACY| file page: the video tools are offered with the MP4
-LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 1099), 58 progress steps, 1196 ms
-LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 1154), 14 progress steps, 580 ms
+LEGACY| bundle.zip › notes.txt: own page, Open first, opened
+LEGACY| bundle.tgz › list.txt: own page, Open first, opened
+LEGACY| dvd-mp2.vob → 358595 bytes, 720x480, 60 pictures (0 through the deinterlacer), 387072 bytes of sound, MP4 2012 ms, player 2012 ms (position after 1.5 s: 898), 58 progress steps, 1031 ms
+LEGACY| clip.wmv → 155373 bytes, 320x240, 50 pictures (0 through the deinterlacer), 383408 bytes of sound, MP4 2030 ms, player 2030 ms (position after 1.5 s: 940), 14 progress steps, 641 ms
 == app errors
+E/BufferQueueProducer(  345): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15900000013,api:0,p:-1,c:345) disconnect: not connected (req=2)
+E/BufferQueueProducer(  345): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15900000020,api:0,p:-1,c:345) disconnect: not connected (req=2)
