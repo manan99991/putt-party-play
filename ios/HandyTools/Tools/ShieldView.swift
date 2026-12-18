@@ -39,7 +39,9 @@ struct ShieldView: View {
                     if let img = imgs.first { busy = true; Task { await read(img) } }
                 }
                 HStack(spacing: HandySpacing.s8) {
-                    PasteTextButton { text = $0; analyze() }
+                    // Paste a copied message (text) or a copied screenshot (image): text runs the check; an image is
+                    // read (OCR) and then checked, the same as Choose / Newest screenshot — pasting never dead-ends.
+                    PasteTextButton(onImage: { img in busy = true; Task { await read(img) } }, onText: { text = $0; analyze() })
                     if !text.isEmpty { Button(L("Clear")) { text = ""; report = nil }.textButton() }
                     Spacer()
                 }

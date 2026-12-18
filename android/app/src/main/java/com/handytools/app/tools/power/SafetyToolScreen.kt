@@ -1,6 +1,7 @@
 package com.handytools.app.tools.power
 
 import android.Manifest
+import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -204,6 +205,28 @@ fun SafetyToolScreen() {
             else { message = text; show(SafetyEngine.checkMessage(text)) }
         }
     }
+
+    // Paste whatever was copied and check it: a copied message (text) runs the check; a copied screenshot (an image
+    // on the clipboard) is read with OCR first, exactly like Scan a screenshot — pasting never does nothing.
+    fun pasteAndCheck() {
+        msgNote = null
+        val cm = ContextCompat.getSystemService(ctx, ClipboardManager::class.java)
+        val clip = cm?.primaryClip
+        if (clip == null || clip.itemCount == 0) {
+            msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+            return
+        }
+        val item = clip.getItemAt(0)
+        val isImage = cm.primaryClipDescription?.hasMimeType("image/*") == true
+        val uri = item.uri
+        val txt = item.coerceToText(ctx)?.toString()?.trim()
+        when {
+            isImage && uri != null -> readAndCheck(uri)                               // a copied screenshot → OCR → check
+            !txt.isNullOrBlank() -> { message = txt; show(SafetyEngine.checkMessage(txt)) }   // a copied message → check
+            uri != null -> readAndCheck(uri)                                          // best effort: try to read whatever was copied
+            else -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+        }
+    }
     // The newest screenshot on the phone, read and checked in one tap (the iPhone's "Newest screenshot").
     fun checkNewest() {
         val u = newestScreenshot(ctx)
@@ -224,6 +247,8 @@ fun SafetyToolScreen() {
                 com.handytools.app.ui.ChipRow {
                     MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
                 }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
                 Spacer(Modifier.height(HandyTokens.Space12))
                 HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
                 Spacer(Modifier.height(HandyTokens.Space8))

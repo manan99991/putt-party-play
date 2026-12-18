@@ -79688,5 +79688,15 @@
   "ja": "準備はできています。タップすると続きから再開できます。",
   "pt": "Está pronto quando tu estiveres — toca para continuar de onde paraste.",
   "zh": "随时可以继续——点按以从上次中断处接着做。"
+ },
+ "Nothing to paste yet — copy a message or a screenshot first.": {
+  "de": "Noch nichts zum Einfügen – kopiere zuerst eine Nachricht oder einen Screenshot.",
+  "es": "Aún no hay nada que pegar: copia primero un mensaje o una captura de pantalla.",
+  "fr": "Rien à coller pour l'instant — copiez d'abord un message ou une capture d'écran.",
+  "hi": "चिपकाने के लिए अभी कुछ नहीं है — पहले कोई संदेश या स्क्रीनशॉट कॉपी करें।",
+  "it": "Non c'è ancora nulla da incollare: copia prima un messaggio o uno screenshot.",
+  "ja": "貼り付けるものがまだありません。まずメッセージかスクリーンショットをコピーしてください。",
+  "pt": "Ainda não há nada para colar — copie primeiro uma mensagem ou uma captura de ecrã.",
+  "zh": "还没有可粘贴的内容——请先复制一条消息或一张截图。"
  }
 }
