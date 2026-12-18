@@ -25,7 +25,7 @@ final class ShareHandOffTests: XCTestCase {
 
     // MARK: the "Ready in Tenzy" alert
 
-    func testReadyAlertNamesTheFilePage() {
+    @MainActor func testReadyAlertNamesTheFilePage() {
         let one = SharedFileInbox.readyAlert(title: "Ready in Tenzy", body: "Tap to open your file.")
         XCTAssertEqual(one.title, "Ready in Tenzy")
         XCTAssertEqual(one.body, "Tap to open your file.")
