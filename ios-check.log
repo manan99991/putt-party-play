@@ -1,25 +1,5 @@
 == setup.log
-[32m==>[0m [1mDownloading bottle manifests[0m
-✔︎ Bottle Manifest xcodegen (2.49.1)
-[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
-✔︎ Bottle xcodegen (2.49.1)
-[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_golden_gate.bottle.tar.gz[0m
-🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
-slice ios-arm64_x86_64-simulator: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
-slice ios-arm64: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
-TensorFlowLiteC ready
-⚙️  Generating plists...
-⚙️  Generating project...
-⚙️  Writing project...
-Created project at /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
-
-Resolve Package Graph
-
-Fetching from https://github.com/element-hq/swift-ogg
-
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
-== build.log (errors)
-== every failure ( passed)
-== tests (last 80; the final 'started' with no result is the one that hung)
+/Users/mananshah/actions-runner/_work/_temp/6135081f-a010-438a-829e-4a714effbf62.sh: line 5: brew: command not found
+== build.log (compile errors)
+== unit ( passed) + smoke ( passed) failures
+== tests (last 80; a final 'started' with no result is the one that hung)
