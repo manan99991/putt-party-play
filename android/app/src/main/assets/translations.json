@@ -54657,5 +54657,45 @@
   "ja": "これを残す",
   "pt": "Manter esta",
   "zh": "保留这张"
+ },
+ "On": {
+  "de": "Ein",
+  "es": "Activado",
+  "fr": "Activé",
+  "hi": "चालू",
+  "it": "Attivo",
+  "ja": "オン",
+  "pt": "Ativado",
+  "zh": "开"
+ },
+ "Notify me when it's time to clean": {
+  "de": "Benachrichtige mich, wenn es Zeit zum Aufräumen ist",
+  "es": "Avísame cuando sea hora de limpiar",
+  "fr": "Prévenez-moi quand il est temps de faire le ménage",
+  "hi": "जब सफ़ाई का समय हो तो मुझे सूचित करें",
+  "it": "Avvisami quando è ora di fare pulizia",
+  "ja": "片付けどきになったら知らせて",
+  "pt": "Avisa-me quando for hora de limpar",
+  "zh": "该清理时提醒我"
+ },
+ "A daily check — a nudge when your screenshots pile up.": {
+  "de": "Eine tägliche Prüfung — ein Hinweis, wenn sich deine Screenshots stapeln.",
+  "es": "Una comprobación diaria: un aviso cuando se acumulan tus capturas.",
+  "fr": "Une vérification quotidienne — un rappel quand vos captures s'accumulent.",
+  "hi": "रोज़ाना जाँच — जब आपके स्क्रीनशॉट जमा हो जाएँ तो एक नज़ाकत।",
+  "it": "Un controllo giornaliero: un promemoria quando i tuoi screenshot si accumulano.",
+  "ja": "毎日チェックし、スクショがたまったら知らせます。",
+  "pt": "Uma verificação diária — um aviso quando as tuas capturas se acumulam.",
+  "zh": "每日检查——截图堆积时提醒你。"
+ },
+ "Nudge me after": {
+  "de": "Erinnere mich ab",
+  "es": "Avísame a partir de",
+  "fr": "Préviens-moi à partir de",
+  "hi": "इतने के बाद याद दिलाएँ",
+  "it": "Avvisami dopo",
+  "ja": "この枚数で知らせて",
+  "pt": "Avisa-me a partir de",
+  "zh": "达到这么多时提醒"
  }
 }

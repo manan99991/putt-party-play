@@ -358,6 +358,7 @@ private fun SpaceTab(
                 }
             }
         }
+        CleanNotifyCard()
     }
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
@@ -431,6 +432,43 @@ private fun SpaceTab(
         HSecondaryButton("← Back to categories") { onBack() }
     }
     NoteText(com.handytools.app.I18n.t("Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act."))
+}
+
+/** "Notify me when it's time to clean" — a daily nudge once screenshots pile past a number you pick, with a Test run. */
+@Composable
+private fun CleanNotifyCard() {
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(CleanReminder.on(ctx)) }
+    var limit by remember { mutableIntStateOf(CleanReminder.limit(ctx)) }
+    var custom by remember { mutableStateOf("") }
+    HCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        Column(Modifier.padding(14.dp)) {
+            Text(com.handytools.app.I18n.t("Notify me when it's time to clean"), style = MaterialTheme.typography.titleMedium)
+            Text(com.handytools.app.I18n.t("A daily check — a nudge when your screenshots pile up."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                HChip(if (on) com.handytools.app.I18n.t("On") else com.handytools.app.I18n.t("Off"), on, leading = null) {
+                    on = !on; CleanReminder.set(ctx, on, limit)
+                }
+            }
+            if (on) {
+                Spacer(Modifier.height(8.dp))
+                SectionLabel(com.handytools.app.I18n.t("Nudge me after"))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(100, 300, 500).forEach { v -> HChip("$v", limit == v && custom.isEmpty()) { custom = ""; limit = v; CleanReminder.set(ctx, true, v) } }
+                }
+                OutlinedTextField(
+                    value = custom, onValueChange = { t -> custom = t.filter(Char::isDigit).take(5); custom.toIntOrNull()?.takeIf { it > 0 }?.let { limit = it; CleanReminder.set(ctx, true, it) } },
+                    label = { Text(com.handytools.app.I18n.t("Or type a number")) }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("clean-notify-limit")
+                )
+                Spacer(Modifier.height(6.dp))
+                HSecondaryButton(com.handytools.app.I18n.t("Send me a test"), Modifier.testTag("clean-notify-test")) {
+                    CleanReminder.post(ctx, maxOf(limit, CleanupEngine.screenshotCount(ctx)), limit, test = true)
+                }
+            }
+        }
+    }
 }
 
 @Composable

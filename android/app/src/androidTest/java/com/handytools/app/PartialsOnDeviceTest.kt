@@ -753,4 +753,16 @@ class PartialsOnDeviceTest {
         rule.onNodeWithTag("quicksort-close").assertExists()
         log("quicksort opens ok")
     }
+
+    // Cleaner "time to clean" reminder: a Test run posts a real notification that opens the Cleaner.
+    @Test fun cleanReminderTestRunPostsAndOpensCleaner() {
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+        com.handytools.app.tools.power.CleanReminder.post(ctx, 240, 100, test = true)
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == com.handytools.app.tools.power.CleanReminder.NOTE_ID } }
+        val note = nm.activeNotifications.first { it.id == com.handytools.app.tools.power.CleanReminder.NOTE_ID }.notification
+        assertTrue((note.extras.getCharSequence("android.title")?.toString() ?: "").startsWith(com.handytools.app.I18n.t("Test")))
+        assertTrue("tapping it opens the Cleaner", note.contentIntent != null)
+        nm.cancelAll()
+        log("clean reminder ok")
+    }
 }

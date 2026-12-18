@@ -326,5 +326,15 @@ internal object CleanupEngine {
         return n
     }
 
+    /** How many screenshots are on the phone (MediaStore count, cheap) — for the "time to clean" reminder. */
+    fun screenshotCount(ctx: Context): Int {
+        var n = 0
+        runCatching {
+            ctx.contentResolver.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.Images.Media._ID),
+                "${MediaStore.Images.Media.BUCKET_DISPLAY_NAME} = ?", arrayOf("Screenshots"), null)?.use { n = it.count }
+        }
+        return n
+    }
+
     fun human(bytes: Long): String = SpaceCleanerEngine.humanSize(bytes)
 }

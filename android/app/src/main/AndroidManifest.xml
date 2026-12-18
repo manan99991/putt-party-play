@@ -160,6 +160,11 @@
             android:name=".tools.shrink.ShrinkReminderReceiver"
             android:exported="false" />
 
+        <!-- Cleaner: the daily "time to clean — N screenshots" check (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.power.CleanReminderReceiver"
+            android:exported="false" />
+
         <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
         <receiver
             android:name=".tools.meds.MedReceiver"
