@@ -78,4 +78,22 @@ object SortedEngine {
 
     fun titleGuess(text: String): String =
         text.split("\n").map { it.trim() }.firstOrNull { it.length > 2 } ?: "Scanned document"
+
+    private val urlRe = Pattern.compile("https?://[^\\s]+")
+
+    /** The real destination host of the first link in a bill — so a payment link's true biller is shown. Null if none. */
+    fun payLinkHost(text: String): String? {
+        val m = urlRe.matcher(text)
+        while (m.find()) {
+            val host = com.handytools.app.tools.power.LinkCleaner.host(m.group().trimEnd('.', ',', ')', ']'))
+            if (host != null) return host
+        }
+        return null
+    }
+
+    /** A caution line when a bill carries a link to pay, naming where it really goes. Null when there's no link. */
+    fun payCaution(text: String): String? {
+        val host = payLinkHost(text) ?: return null
+        return "This links to $host — before you pay, check it's your real biller, not a lookalike."
+    }
 }
