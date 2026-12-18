@@ -658,4 +658,28 @@ class PartialsOnDeviceTest {
         rule.onNodeWithText("General guidance, not financial advice.").performScrollTo().assertIsDisplayed()
         log("think worry ok")
     }
+
+    // Organize Pages: "Turn all" and reorder change the REAL rebuilt PDF, not just the on-screen list.
+    @Test fun organizePagesTurnsAllAndReordersInTheRealPdf() {
+        val P = com.handytools.app.tools.pdf.PdfPages
+        val src = samplePdf()   // 2 pages: "Invoice 1042 page 1" / "…page 2"
+        // Turn every page a quarter: both pages in the rebuilt PDF are rotated 90°.
+        val turned = P.turnAll(P.start(2))
+        val outTurn = File(ctx.cacheDir, "pages-turned.pdf")
+        assertTrue(P.build(ctx, listOf(src), turned, outTurn))
+        com.tom_roush.pdfbox.pdmodel.PDDocument.load(outTurn).use { d ->
+            assertEquals(2, d.numberOfPages)
+            assertEquals(90, d.getPage(0).rotation)
+            assertEquals(90, d.getPage(1).rotation)
+        }
+        // Reverse the order: page 2's words come first in the new PDF (pages copied, text stays readable).
+        val outRev = File(ctx.cacheDir, "pages-reversed.pdf")
+        assertTrue(P.build(ctx, listOf(src), P.start(2).reversed(), outRev))
+        val firstWords = com.handytools.app.tools.pdf.PdfMarkup.text(ctx, outRev, 0)
+        assertTrue(firstWords, firstWords.contains("page 2"))
+        // Undo all rebuilds the first order straight from the two source pages, whatever order the keys arrive in.
+        assertEquals(P.start(2), P.original(listOf(0 to 1, 0 to 0)))
+        assertTrue("a moved page is flagged", P.moved(P.start(2).reversed(), 0))
+        log("pdfpages turn+reorder ok")
+    }
 }

@@ -8739,6 +8739,36 @@
   "pt": "Rodar",
   "zh": "旋转"
  },
+ "Turn all": {
+  "de": "Alle drehen",
+  "es": "Girar todas",
+  "fr": "Tout tourner",
+  "hi": "सभी मोड़ें",
+  "it": "Ruota tutte",
+  "ja": "すべて回転",
+  "pt": "Rodar todas",
+  "zh": "全部旋转"
+ },
+ "Undo all": {
+  "de": "Alles zurücksetzen",
+  "es": "Deshacer todo",
+  "fr": "Tout annuler",
+  "hi": "सभी पूर्ववत करें",
+  "it": "Annulla tutto",
+  "ja": "すべて元に戻す",
+  "pt": "Desfazer tudo",
+  "zh": "全部撤销"
+ },
+ "was page": {
+  "de": "war Seite",
+  "es": "era la página",
+  "fr": "était la page",
+  "hi": "पहले पृष्ठ था",
+  "it": "era pagina",
+  "ja": "元ページ",
+  "pt": "era a página",
+  "zh": "原第"
+ },
  "Turn on Peaking — the red edges show exactly what's sharp.": {
   "de": "Schalte Peaking ein — die roten Kanten zeigen genau, was scharf ist.",
   "es": "Activa el Peaking: los bordes rojos muestran exactamente qué está enfocado.",
