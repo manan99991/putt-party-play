@@ -19,9 +19,9 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
-
 Fetching from https://github.com/tsolomko/SWCompression
+
+Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
 Fetching from https://github.com/vector-im/ogg-swift.git
 
@@ -33,14 +33,6 @@ Creating working copy of package ‘FFmpegBuild’
 
 Checking out 4.1.1 of package ‘FFmpegBuild’
 
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
@@ -49,28 +41,31 @@ Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
 
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
 Creating working copy of package ‘swift-ogg’
 
 Checking out main (a00a22b) of package ‘swift-ogg’
 
 
 Resolved source packages:
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
 
-resolved source packages: YbridOpus, SwiftOGG, SWCompression, FFmpegBuild, YbridOgg, TFLite, StbVorbis, Unrar, BitByteData
+resolved source packages: StbVorbis, TFLite, SwiftOGG, BitByteData, YbridOpus, FFmpegBuild, YbridOgg, SWCompression, Unrar
 == build.log (errors)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift:157:31: error: type 'Font' has no member 'nunito'
-    |                               `- error: type 'Font' has no member 'nunito'
-** TEST FAILED **
 == every failure (0 passed)
-** TEST FAILED **
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift:157:31: error: type 'Font' has no member 'nunito'
 == tests (last 80; the final 'started' with no result is the one that hung)
