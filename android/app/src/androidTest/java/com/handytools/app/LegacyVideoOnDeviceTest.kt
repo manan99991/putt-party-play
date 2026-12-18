@@ -59,6 +59,15 @@ class LegacyVideoOnDeviceTest {
 
     private fun find(text: String, ms: Long = 20_000): UiObject2? = device.wait(Until.findObject(By.text(text)), ms)
 
+    /** Tap a button by its text, re-finding it if the handle goes stale (Compose recomposes mid-tap on a busy emulator). */
+    private fun clickStable(text: String, tries: Int = 4) {
+        for (i in 0 until tries) {
+            val o = device.wait(Until.findObject(By.text(text)), 20_000) ?: continue
+            try { o.click(); return } catch (e: androidx.test.uiautomator.StaleObjectException) { device.waitForIdle(500) }
+        }
+        throw AssertionError("couldn't tap \"$text\" (stale every try)")
+    }
+
     /** Converts one fixture and checks the MP4 is a real, playable H.264/AAC video of about the right length. */
     private fun convertAndPlay(name: String, expectSound: Boolean = true): LegacyVideo.Stats {
         assertTrue("this build has no old-video reader (FFmpeg libraries missing)", LegacyVideo.available)
@@ -136,7 +145,7 @@ class LegacyVideoOnDeviceTest {
         assertNotNull("no file page (no Open row) for a VOB", open)
         // Never a "can't play" line.
         assertNull("a 'can't play' card showed", device.findObject(By.textContains("can't play this kind of video yet")))
-        open!!.click()
+        clickStable("Open")
         // The direct player comes up fast and reaches "Playing" — decoded on the fly, NOT after a full transcode. (The
         // player surface carries a spoken label with its state; a bare SurfaceView isn't in the a11y tree.)
         val playing = device.wait(Until.findObject(By.descContains("Playing video")), 20_000)
@@ -154,16 +163,17 @@ class LegacyVideoOnDeviceTest {
             val f = fixture(archive)
             launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(f), mime))
             assertNotNull("$archive: no file page", find("Open", 30_000))
-            find("Open")!!.click()
+            clickStable("Open")
             val entry = device.wait(Until.findObject(By.text(inside)), 30_000)
             assertNotNull("$archive: $inside isn't listed inside", entry)
-            entry!!.click()
+            clickStable(inside)  // open the file inside the archive
             // Its own page: Open first, then the ways on (the archive's viewer has no "Open" row, only "Open a file").
             val open = find("Open", 20_000)
             assertNotNull("$archive › $inside: its page has no Open row", open)
             val other = device.findObject(By.text("Open with another app"))
             if (other != null) assertTrue("$archive › $inside: Open isn't first", open!!.visibleBounds.top < other.visibleBounds.top)
-            open!!.click()
+            // Re-find right before tapping and retry if the handle went stale (the page recomposes under us).
+            clickStable("Open")
             assertNotNull("$archive › $inside: Open didn't show the file", device.wait(Until.findObject(By.text(inside)), 20_000))
             log("$archive › $inside: own page, Open first, opened")
             device.pressHome()
