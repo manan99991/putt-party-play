@@ -1,40 +1,22 @@
-    t =   128.59s             Wait for com.tenzy.toolkit to idle
-    t =   132.13s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   133.14s     Requesting snapshot of accessibility hierarchy for app with pid 60102
-    t =   133.73s     Requesting snapshot of accessibility hierarchy for app with pid 60102
-    t =   133.80s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   133.80s         Wait for com.tenzy.toolkit to idle
-    t =   133.80s         Find the Target Application 'com.tenzy.toolkit'
-    t =   133.83s         Check for interrupting elements affecting "Tenzy" Application
-    t =   133.89s         Synthesize event
-    t =   134.33s         Wait for com.tenzy.toolkit to idle
-    t =   134.81s     Requesting snapshot of accessibility hierarchy for app with pid 60102
-    t =   135.03s     Requesting snapshot of accessibility hierarchy for app with pid 60102
-    t =   135.12s     Terminate com.tenzy.toolkit:60102
-    t =   136.13s SMOKE describe
-SMOKE| describe opening at 2026-12-14 20:32:12 +0000
-    t =   136.13s     Open com.tenzy.toolkit
-    t =   136.13s         Launch com.tenzy.toolkit
-2026-12-14 20:32:12.154 xcodebuild[5941:24170] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 20:32:12.154 xcodebuild[5941:24170] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   136.62s             Setting up automation session
-    t =   142.35s             Wait for com.tenzy.toolkit to idle
-    t =   145.77s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   146.78s     Requesting snapshot of accessibility hierarchy for app with pid 60630
-    t =   147.63s     Requesting snapshot of accessibility hierarchy for app with pid 60630
-    t =   147.70s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   147.70s         Wait for com.tenzy.toolkit to idle
-    t =   147.70s         Find the Target Application 'com.tenzy.toolkit'
-    t =   147.73s         Check for interrupting elements affecting "Tenzy" Application
-    t =   147.77s         Synthesize event
-    t =   148.21s         Wait for com.tenzy.toolkit to idle
-    t =   148.86s     Requesting snapshot of accessibility hierarchy for app with pid 60630
-    t =   149.18s     Requesting snapshot of accessibility hierarchy for app with pid 60630
-    t =   149.24s     Terminate com.tenzy.toolkit:60630
-    t =   150.26s SMOKE meme
-SMOKE| meme opening at 2026-12-14 20:32:26 +0000
-    t =   150.26s     Open com.tenzy.toolkit
-    t =   150.26s         Launch com.tenzy.toolkit
-2026-12-14 20:32:26.286 xcodebuild[5941:24170] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 20:32:26.287 xcodebuild[5941:24170] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   150.94s             Setting up automation session
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 -project HandyTools.xcodeproj -scheme HandyTools -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation "-only-testing:HandyToolsTests" "-only-testing:HandyToolsUITests/ToolSmokeTests"
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+
+ComputePackagePrebuildTargetDependencyGraph
