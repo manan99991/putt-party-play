@@ -357,3 +357,50 @@ MediaStore count. The firing rule + message are pure and unit-tested (CleanRemin
 checked on device. UI card lives at the top of the Cleaner's Space tab. Proven: build 50231682815 (unit), device
 50231685594. This closes the Cleaner's smart-alert gap (big-video "notify" already ships in Shrink Videos; a low-space
 nudge is the one remaining kind). iOS was only read.
+
+## Android parity — partials, Scan size-limit export + reminder-from-bill (18 Dec 2026, branch android-parity-partials)
+The last two Scan gaps (`ios/HandyTools/Tools/ScanView.swift`). **Size-limit export**: `DocEngine.exportSearchablePdfUnderBytes`
+OCRs each page once, then re-renders the PDF with a stepped-down image edge (2200→300 px) until the file is under the
+target (25/10/5/2/1 MB). The invisible text layer is drawn as real text on every attempt and never rasterised, so the PDF
+stays searchable however small the image gets; best-effort returns the smallest attempt with a note if it can't reach the
+target — never a dead end. **Reminder-from-bill**: `BillDue.find` (pure, unit-tested in the device run) reads a due date off
+the OCR text (numeric, ISO, month-name, day-month; year inferred to the next occurrence; amount near "amount due"),
+requiring a "due" keyword so a random date is never treated as a bill. `BillReminder` schedules a one-shot ordinary alarm
+(no exact-alarm permission) for the day before at 9am with a Test run; tapping it opens the Scan tab (route "docs" + doctab
+deep link, wired in MainActivity + DocsCaptureToolScreen). iOS was only read. Proven: build 50242159403 (unit), device
+50243457136 (PartialsOnDeviceTest: searchable text kept under the limit + tighter target → smaller file; due-date parsing +
+Test run). New strings in 8 languages. Scan is now at parity.
+
+## Android parity — partials, Animate add-your-music-on-the-beat (18 Dec 2026, branch android-parity-partials)
+The last Animate gap. `BeatSync` decodes a picked song to mono PCM on the phone (MediaExtractor + MediaCodec), finds the
+tempo and first downbeat by energy-onset autocorrelation (pure, unit-tested), then re-encodes the song to AAC and muxes it
+into the finished MP4 (MediaMuxer), trimmed/looped to the video and started on the first beat. `AnimatePlan.timeline` snaps
+each photo to a whole number of beats, so every cut lands on the beat. Best-effort: any failure leaves a silent video,
+never a crash or hang. The "where will you post it" platform sizes were already surfaced in the Shape picker
+(Reels/TikTok/Shorts, Square, Portrait, YouTube) — that audit row was stale. iOS was only read. Proven: build 50242159403,
+device 50243457136 (detects ~0.5 s on a 120 BPM click track; timeline snaps to whole beats; AAC encode→decode keeps the
+beat; end-to-end render+mux yields an MP4 that carries an audio track). New strings in 8 languages. Animate is now at parity.
+
+## Android parity — partials, unified Video hub (18 Dec 2026, branch android-parity-partials)
+The iPhone's one-clip-one-place Video tool (`ios/HandyTools/Tools/VideoView.swift`): new route "video" (in PARITY_TOOLS, so
+a Home tile in the Video shelf + search). Seven jobs — Shrink to a size, Trim, Convert to MP4, Mute, Audio only, GIF, and
+For social (reshape to Reels/TikTok/Shorts, Square, Portrait, YouTube; fill-crop or whole-over-blur). The engines already
+existed in `tools/builder/VideoSteps` (trim/mute/audio/shrink/vertical/speed via media3 Transformer) + `MediaEngine`
+(videoToGif, extractAudio) — added `VideoSteps.toMp4` (convert) and a generalized `reframe(arW,arH,fit)`. Results preview
+in-app (ResultPlayer / GIF still) before Share; a failed job never costs a free run and never dead-ends; a running elapsed
+timer shows it's working and it keeps going when backgrounded. iOS was only read; Social-Video captions + Video Studio vibes
+are left for the rebuild-effects worker as instructed. Proven: build 50242159403, device 50243457136 (a real clip with
+sound proves trim shortens + keeps sound, mute drops audio, audio-only extracts a real m4a, convert stays playable, reframe
+to a 9:16 aspect, GIF produces a real file). New strings in 8 languages.
+
+## Android parity — partials, Search My Photos all media + labels (18 Dec 2026, branch android-parity-partials)
+`memory` now matches the iPhone: it reads EVERY photo and video (was screenshots only), recording the words in them (OCR)
+and what they show (ML Kit image labels, `image-labeling` was already a dep). `MemoryEngine.index` is incremental,
+cached and resumable, and `ThermalGuard` backs off on power-save, severe thermal status, or low-and-unplugged battery
+(rulebook spirit of battery/thermal awareness; true when-closed background isn't used as there's no WorkManager — it resumes
+on next open and auto-continues, showing a backlog count + Keep reading). `search` ranks by label then text with a recency
+nudge and returns a plain reason ("Shows dog (82%)" / "Says: …"); a hit opens the real photo/video in the gallery. Nothing is
+uploaded. HomeShelves got the Video tile + job name here too (keeps everyToolHasATileInATab green). iOS was only read.
+Proven: build 50242159403 (unit incl. HomeShelves), device 50243457136 (cache round-trip keeps labels + video flag; label
+then text ranking with a reason; a real non-screenshot photo indexed from all photos and found by a word in it). New strings
+in 8 languages.

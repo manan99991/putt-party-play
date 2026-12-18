@@ -92,21 +92,25 @@ does that the Android port does not.
 | `scrubber` Privacy Scrubber | 887818b | Proven: build 50197305649, device 50197308189 | Adds the location card ("This photo contains your location") read from EXIF before scrubbing. Already had face/text detection, the four looks (pixelate/blur/block/emoji), drag-to-add and metadata strip. Per-detected-box tap-toggle stays a group toggle on Android. |
 | `sorted` Receipts & Bills | 5cae4a0 | Proven: build 50199763714 (unit SortedEngineTest), device 50199766143 | Adds the pay-link caution: when a bill carries a link, the card names where it really goes (via LinkCleaner) so a lookalike biller is spotted before paying. Still short: fix-fields-before-saving, reminder choice + Test run, and the My-letters list. |
 | `lens` Lens | 71bd417 | Proven: device 50205379319 (app built + on-device tests) | Adds "Save as audio" — the read-aloud text is synthesised to a real WAV via on-device TTS and handed to the share sheet (a keepable file, the right landing point). Lens already had Listen + Gist. Still short of the iPhone: link/PDF input, sentence-skip + time-left, and the plain-English label view. |
-| `docs` Scan | cfd795c, 744e731f | Proven: device 50203104164 (watermark), 50225323983 (reorder + split) | Adds "watermark for a copy", page reorder (◀/▶ on the selected page) and "Split into separate PDFs" (parts spec "1-2, 3, 4-" or blank = one per page; each part keeps its searchable text layer via PdfPages.build). Already had per-page Color/Grayscale/B&W and rotation. Still short: a size-limit export and a reminder from a scanned bill. |
+| `docs` Scan | cfd795c, 744e731f, 6bc531fa | Proven: device 50203104164 (watermark), 50225323983 (reorder + split), 50243457136 (size-limit + bill reminder) | **At parity.** Adds "watermark for a copy", page reorder, "Split into separate PDFs", **size-limit export** (keeps the searchable text layer by downsampling images, not rasterizing — DocEngine.exportSearchablePdfUnderBytes) and **reminder from a scanned bill** (BillDue reads a due date off the OCR; BillReminder sets a one-shot, Test run, opens the Scan tab). Already had per-page Color/Grayscale/B&W and rotation. |
 | `cleanup` Cleaner | 12917c2, e164b29f, 928eec45 | Proven: device 50203104164 (Free 1 GB), 50228988216 (Quick Sort), 50231685594 (clean reminder) | At parity. Adds "Free 1 GB — the biggest first", the Quick Sort swipe-to-tidy screen (card deck: Quick 20 / This month / Free 1 GB / Free 5 GB / Screenshots / Videos; swipe keep-right, delete-left; pile review; system/recoverable-Trash delete), and "Notify me when it's time to clean" (a daily inexact-alarm nudge once screenshots pass a number you pick, with a Test run, opening the Cleaner). Screenshots with/without-people split was already present (ShotsReview). (Big-video "notify" ships in Shrink Videos; low-space nudge is the one remaining smart-alert.) |
 | `identify` Identify | — | Closest alternative shipped | Android names objects (with a confidence %) and reads barcodes via ML Kit image labelling — the honest closest alternative. Plant/breed naming needs an on-device fine-grained classifier Google doesn't bundle on Android, so it isn't a dead end but it isn't the iPhone's species/breed names. |
 | `voice` Voice → Notes | — | Checked: already matches | Android shows the transcript, a Summary and To-dos (as tabs); the iPhone shows them in one card — a layout choice, the content is at parity. The audit row was out of date. |
 | `medreminder` Medicine Reminders | — | Checked: already matches | Caregiver + refill are already there: followUps, shareText/import a list to another phone ("tenzy-meds:"), weekSummary, the caregiver update text, refillMessage + the crossed-refill alert. The audit row was out of date. |
-| `animate` Animate | 670a20f | Proven: device 50225323983 (flipbook print) | Android already has the 26 styles. The paper-flipbook print is now ported (A4, 2×4 frames, staple gutter, cut lines, first-page preview before share). Still iPhone-only: add-your-music-on-the-beat, "where will you post it" platform sizes. |
+| `animate` Animate | 670a20f, aaa39543 | Proven: device 50225323983 (flipbook print), 50243457136 (music-on-beat) | **At parity.** Android has the 26 styles, the paper-flipbook print, and now **add-your-music-on-the-beat** (BeatSync: on-device tempo detect, cuts snapped to whole beats, song re-encoded to AAC and muxed in). The "where will you post it" platform sizes were already in the Shape picker (Reels/TikTok/Shorts, Square, Portrait, YouTube) — that row was stale. |
 | `pdfpages` Organize Pages | 8263adc | Proven: build 50209892883 (unit PdfPagesLogicTest), device 50209895815 | The audit's "drag-reorder grid" was stale — the iPhone's `PDFPagesView` uses up/down arrow buttons too, not a drag grid. The real iPhone extras over Android were the quick-actions: now added Turn all, Undo all (rebuilds the first order from the source pages, shown only once edited) and a per-row "was page N · 90°" line. Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic). |
 
-Not started on this branch (genuinely still short of the iPhone): Scan
-(per-page looks, reorder, watermark, size-limit/split), Receipts & Bills (fix fields before saving, reminder choice, Test run,
-My letters), Search My Photos (all photos/videos + what-it-shows, not just screenshots), Lens (link/PDF input, sentence skip,
-save-as-audio, plain-English label), Identify (plants/breeds — needs a classifier
-model Android doesn't bundle; names objects + barcodes today), Social Video (burned-in captions via the builder branch's
-`videoCaptions`, and the cover-frame picker), Translate (two-way conversation layout), Video (one-place trim/convert/mute/
-shrink hub). Video Studio vibes and sparkle are left for the rebuild-effects worker.
+Done on this branch (18 Dec, last four tools): **Scan** size-limit export + reminder-from-bill (now at parity); **Animate**
+add-your-music-on-the-beat (now at parity; platform sizes were already present); **Video** — the one-place hub (shrink/trim/
+convert/mute/extract-audio/GIF/social), new route "video" with a Home tile; **Search My Photos** (`memory`) now reads all
+photos AND videos with OCR + ML Kit labels, battery/thermal-aware and resumable, ranked with "why it matched". All four
+proven green (device 50243457136, build 50242159403).
+
+Still short of the iPhone (not this branch): Receipts & Bills (fix fields before saving, reminder choice, Test run, My
+letters), Lens (link/PDF input, sentence skip, plain-English label), Identify (plants/breeds — needs a classifier model
+Android doesn't bundle; names objects + barcodes today), Social Video (burned-in captions via the builder branch's
+`videoCaptions`, and the cover-frame picker), Translate (two-way conversation layout). Video Studio vibes and sparkle are
+left for the rebuild-effects worker.
 
 ## Needs Manan's approval — Play background-location declaration (do not submit)
 
@@ -155,7 +159,7 @@ and the page explains how to turn hands-free saving on in Settings.
 | iPhone tool | Android tool | Missing on Android |
 |---|---|---|
 | `studio` Photo Studio | `media` Media Studio | Job picker (product listing photo on white with shadow, profile picture, fix a dark/dull photo with before/after, passport with rule check, score, guide lines and 4x6 sheet, cut-out with blurred/own-photo backdrops, 2x upscale) |
-| `video` Video | `media` + `gifmaker` | One place for trim (drag ends, no re-encode), convert to MP4, mute, pull audio, shrink to a size with bitrate warning, GIF from photos, "where are you sending it" presets, save and delete original |
+| `video` Video | `video` (new hub) + `media` + `gifmaker` | **Ported 18 Dec (device 50243457136):** a dedicated Video hub (route "video") with Shrink-to-a-size, Trim, Convert to MP4, Mute, Audio only, GIF, and For-social reshape — routes to VideoSteps/MediaEngine. Still iPhone-only: trim's drag-ends filmstrip (Android uses a range slider), "best part" finder, and the save-and-delete-original. |
 | `formatfix` Format Fixer | `converter` | Photos and videos set separately in one batch, job-worded targets ("website won't open it", "keep see-through"), metadata stripped from every file |
 | `scrub` Privacy Scrubber | `scrubber` | Location card ("this photo contains your location"), tap boxes to toggle, block/pixelate/sticker looks |
 | `qrwifi` QR & Wi-Fi | `codes` | Styled codes (round dots, centre picture, caption, scan-tested), batch codes, printable Wi-Fi card, "where this link really goes" safety check before opening |
@@ -164,7 +168,7 @@ and the page explains how to turn hands-free saving on in Settings.
 | `datagrab` Data Grabber | `scancsv` | Auto-detect receipt/card/event/table, contact and calendar outputs, header row switch, Excel (.xlsx) |
 | `warranty` Warranty & Receipts | `receipts` | Fuzzy search, return window, alerts before return/warranty end with Test run, claim pack PDF, problem photo |
 | `sorted` Receipts & Bills | `sorted` | Fix fields before saving, reminder choice + "again on the day", Test run, My letters list, pay-link caution |
-| `memory` Search My Photos | `memory` | Searches all photos and videos (Android: screenshots only), what a photo shows (colour, object), "why it matched" |
+| `memory` Search My Photos | `memory` | **Ported 18 Dec (device 50243457136):** now indexes all photos AND videos with OCR + ML Kit image labels (was screenshots only), battery/thermal-aware + resumable, ranked search with "why it matched" ("Shows dog 82%" / "Says: …"). Still iPhone-only: a one-line AI answer (needs Gemini Nano) and true when-app-closed background indexing (no WorkManager — resumes on next open). |
 | (See & Read's reader) | `lens` | Link and PDF input, sentence skip and time left, save as audio, plain-English view of a label |
 | `thinking` Think it through | `thinking` | Decisions with options and a best pick, plans, follow-up questions, "more simply / more detail / another angle", suggested replies |
 | `voicenotes` Voice → Notes | `voice` | Comparable (Android has more trimming). Missing: summary card with to-dos in the iPhone layout |
