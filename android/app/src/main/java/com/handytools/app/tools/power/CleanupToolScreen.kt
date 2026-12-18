@@ -111,6 +111,7 @@ fun CleanupToolScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var tab by remember { mutableIntStateOf(0) }
+    var quickSort by remember { mutableStateOf(false) }
     val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
     // ---- photo/video permission
@@ -279,6 +280,7 @@ fun CleanupToolScreen() {
     LaunchedEffect(contactsGranted, tab) { if (tab == 1 && contactsGranted && cReport == null && !cBusy) scanContacts() }
 
     // ------------------------------------------------------------------------------------------ UI
+    if (quickSort) { QuickSortScreen { quickSort = false }; return }
     val trashCount = trashAll.size
     val tabs = listOf("Space", "Contacts", if (trashCount > 0) "Trash ($trashCount)" else "Trash")
 
@@ -289,7 +291,7 @@ fun CleanupToolScreen() {
                 scanning, phase, progress, scan, scanFailed, tick, reviewing, selected, status,
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.items?.map { it.uri }?.toSet() ?: emptySet(); status = null },
                 onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() },
-                onFreeBiggest = { freeBiggest() }
+                onFreeBiggest = { freeBiggest() }, onQuickSort = { quickSort = true }
             )
             1 -> ContactsTab(
                 contactsGranted, contactsDenied, settingsIntent, { contactsLauncher.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)) },
@@ -341,8 +343,22 @@ private fun SpaceTab(
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     reviewing: String?, selected: Set<Uri>, status: String?,
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
-    onFreeBiggest: () -> Unit = {},
+    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {},
 ) {
+    if (granted && reviewing == null) {
+        HCard(Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onQuickSort) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Outlined.Delete, null, tint = HandyColors.Accent)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(com.handytools.app.I18n.t("Quick Sort: swipe to tidy"), style = MaterialTheme.typography.titleMedium)
+                    Text(com.handytools.app.I18n.t("Keep or delete one photo at a time"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+            }
+        }
+    }
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
         else AskCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", "Scanned on this phone only — nothing is uploaded.", onAsk)

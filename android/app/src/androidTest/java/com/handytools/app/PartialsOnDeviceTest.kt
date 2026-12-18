@@ -745,4 +745,12 @@ class PartialsOnDeviceTest {
         assertTrue(w2, w2.contains("page 3"))
         log("scan split ok parts=${files.size}")
     }
+
+    // Cleaner Quick Sort: the swipe-to-tidy screen opens with its source picker and a working close.
+    @Test fun quickSortOpensWithItsSourcePicker() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.power.QuickSortScreen {} } }
+        rule.onNodeWithTag("quicksort-recent").assertExists()
+        rule.onNodeWithTag("quicksort-close").assertExists()
+        log("quicksort opens ok")
+    }
 }
