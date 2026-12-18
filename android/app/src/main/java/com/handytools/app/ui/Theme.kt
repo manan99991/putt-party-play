@@ -64,8 +64,11 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.handytools.app.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.outlined.Close
@@ -191,6 +194,25 @@ private val HandyShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp)
 )
 
+// Nunito — the Figma design's typeface (docs/figma_design_spec.md §2), four static weights in
+// res/font (OFL). Compose picks the matching file per FontWeight, so the whole type scale renders
+// in Nunito while keeping every size/weight the screens already use.
+val Nunito = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_medium, FontWeight.Medium),
+    Font(R.font.nunito_semibold, FontWeight.SemiBold),
+    Font(R.font.nunito_bold, FontWeight.Bold)
+)
+
+/** Put Nunito on every slot of a Typography so no text style falls back to the system font. */
+private fun Typography.withFont(f: FontFamily) = Typography(
+    displayLarge = displayLarge.copy(fontFamily = f), displayMedium = displayMedium.copy(fontFamily = f), displaySmall = displaySmall.copy(fontFamily = f),
+    headlineLarge = headlineLarge.copy(fontFamily = f), headlineMedium = headlineMedium.copy(fontFamily = f), headlineSmall = headlineSmall.copy(fontFamily = f),
+    titleLarge = titleLarge.copy(fontFamily = f), titleMedium = titleMedium.copy(fontFamily = f), titleSmall = titleSmall.copy(fontFamily = f),
+    bodyLarge = bodyLarge.copy(fontFamily = f), bodyMedium = bodyMedium.copy(fontFamily = f), bodySmall = bodySmall.copy(fontFamily = f),
+    labelLarge = labelLarge.copy(fontFamily = f), labelMedium = labelMedium.copy(fontFamily = f), labelSmall = labelSmall.copy(fontFamily = f)
+)
+
 private val base = Typography()
 private val HandyTypography = Typography(
     displayLarge = base.displayLarge.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
@@ -205,7 +227,7 @@ private val HandyTypography = Typography(
     labelLarge = base.labelLarge.copy(fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
     labelMedium = base.labelMedium.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
     labelSmall = base.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
-)
+).withFont(Nunito)
 
 // ---------------------------------------------------------------------------------------------
 // Themes. Five looks, matching iOS (Daylight is free + adaptive to system light/dark; the rest are
@@ -231,11 +253,12 @@ enum class TenzyTheme(val title: String, val blurb: String, val isPro: Boolean, 
 
     fun tokens(systemDark: Boolean): ResolvedTokens = when (this) {
         // Aurora: near-black ground, lime accent — the one bright accent, so its button text is dark.
-        // 13 Dec: the Figma glass look — see-through violet surfaces, violet edges, lavender secondary text, the concepts' lime.
+        // Tokens aligned exactly to docs/figma_design_spec.md (§1), matching iOS: color/glass #1A1650 @62%,
+        // color/line #8D7CFF @40%, color/text2 #C9C2F5 (full), color/ink #0B0A2A, color/lime #C8F560.
         AURORA -> ResolvedTokens(
             Color(0xFFC8F560), Color(0xFFA9D63F), Color(0xFFC8F560).copy(alpha = 0.16f),
-            Color(0xFF070620), Color(0xFF1C1852).copy(alpha = 0.70f), Color(0xFF1D1953),
-            Color(0xFFF5F3FF), Color(0xFFC9C2F5).copy(alpha = 0.82f), Color(0xFF8D7CFF).copy(alpha = 0.40f), true, Color(0xFF0A0912))
+            Color(0xFF070620), Color(0xFF1A1650).copy(alpha = 0.62f), Color(0xFF1D1953),
+            Color(0xFFF5F3FF), Color(0xFFC9C2F5), Color(0xFF8D7CFF).copy(alpha = 0.40f), true, Color(0xFF0B0A2A))
         DAYLIGHT -> if (systemDark) ResolvedTokens(
             Color(0xFF1F5EFF), Color(0xFF1649D6), HandyColors.AccentSoftDark,
             HandyColors.BackgroundDark, HandyColors.SurfaceDark, HandyColors.SurfaceRaisedDark,
@@ -332,7 +355,13 @@ fun HandyTheme(content: @Composable () -> Unit) {
             MaterialTheme(colorScheme = scheme, typography = HandyTypography, shapes = HandyShapes) {
                 Box(Modifier.fillMaxSize()) {
                     if (aurora) AuroraGround()
-                    androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { content() }
+                    androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
+                        // Any Text without an explicit typography style still renders in Nunito (keeps the
+                        // inherited size/weight, swaps only the family) so no label falls back to the system font.
+                        androidx.compose.material3.ProvideTextStyle(
+                            androidx.compose.material3.LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontFamily = Nunito))
+                        ) { content() }
+                    }
                 }
             }
         }
@@ -501,8 +530,8 @@ fun ToolHeader(title: String, subtitle: String) {
 fun BackArrow(modifier: Modifier = Modifier) {
     val back = LocalOnBackPressedDispatcherOwner.current
     if (isAurora()) {
-        // The concepts' round glass X at the top-left of every page.
-        Box(modifier.padding(2.dp).size(40.dp).glass(20.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+        // The concepts' round glass X at the top-left of every page — spec §4: 44×44, glass r=22.
+        Box(modifier.padding(2.dp).size(44.dp).glass(22.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
             .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
             Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
         }

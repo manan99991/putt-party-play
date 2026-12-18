@@ -18,13 +18,13 @@ struct HaveTile: View {
                 if let art = ToolArt.have(kind) {
                     Image(uiImage: art).resizable().scaledToFit().frame(width: 46, height: 46)
                 } else {
-                    Image(systemName: icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(tint)
+                    Image(systemName: icon).font(.nunito(size: 19, weight: .semibold)).foregroundStyle(tint)
                         .frame(width: 44, height: 44).background(Color.white.opacity(0.92), in: Circle())
                         .shadow(color: tint.opacity(0.18), radius: 4, y: 2)
                 }
             }
             .accessibilityHidden(true)
-            Text(L(title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+            Text(L(title)).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                 .lineLimit(1).minimumScaleFactor(0.75)
         }
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
@@ -48,7 +48,7 @@ struct TryCard: View {
     var body: some View {
         let tint = Color(hex: hex)
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: icon).font(.system(size: 21, weight: .semibold)).foregroundStyle(tint)
+            Image(systemName: icon).font(.nunito(size: 21, weight: .semibold)).foregroundStyle(tint)
                 .frame(width: 50, height: 50).background(tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -64,9 +64,9 @@ struct TryCard: View {
                     Image(uiImage: pic).resizable().scaledToFit().frame(width: 72, height: 72)
                 } else {
                     ZStack(alignment: .bottomTrailing) {
-                        Image(systemName: art).font(.system(size: 36, weight: .regular)).foregroundStyle(tint.opacity(0.75))
+                        Image(systemName: art).font(.nunito(size: 36, weight: .regular)).foregroundStyle(tint.opacity(0.75))
                             .frame(width: 62, height: 58)
-                        Image(systemName: badge).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: badge).font(.nunito(size: 15, weight: .bold)).foregroundStyle(.white)
                             .frame(width: 26, height: 26).background(tint, in: Circle())
                             .overlay(Circle().stroke(.white, lineWidth: 2))
                     }
@@ -101,7 +101,7 @@ struct QuietCard: View {
                 if let art = UIImage(named: "art-ui-automations") {
                     Image(uiImage: art).resizable().scaledToFit().frame(width: 50, height: 50)
                 } else {
-                    Image(systemName: "bolt.badge.clock.fill").font(.system(size: 19, weight: .semibold)).foregroundStyle(Color(hex: 0xF97316))
+                    Image(systemName: "bolt.badge.clock.fill").font(.nunito(size: 19, weight: .semibold)).foregroundStyle(Color(hex: 0xF97316))
                         .frame(width: 46, height: 46).background(Color(hex: 0xF97316).opacity(0.14), in: Circle())
                 }
             }
@@ -113,11 +113,11 @@ struct QuietCard: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
-            Text(running > 0 ? "\(running) \(L("on"))" : L("Off")).font(.system(size: 12, weight: .bold))
+            Text(running > 0 ? "\(running) \(L("on"))" : L("Off")).font(.nunito(size: 12, weight: .bold))
                 .foregroundStyle(running > 0 ? Color.white : HandyColor.textSecondary)
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .background(running > 0 ? Color(hex: 0xF97316) : HandyColor.border.opacity(0.6), in: Capsule())
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
         }
         .padding(.horizontal, HandySpacing.s12).padding(.vertical, 10)
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -184,7 +184,7 @@ struct MakeTile: View {
                     if let pic = ToolArt.image(id) {
                         Image(uiImage: pic).resizable().scaledToFit()
                     } else {
-                        Image(systemName: icon).font(.system(size: art * 0.42, weight: .semibold)).foregroundStyle(tint)
+                        Image(systemName: icon).font(.nunito(size: art * 0.42, weight: .semibold)).foregroundStyle(tint)
                             .frame(width: art, height: art).background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: art * 0.28, style: .continuous))
                     }
                 }
@@ -192,12 +192,12 @@ struct MakeTile: View {
                 Spacer(minLength: 0)
                 if locked {
                     HStack(spacing: 2) {
-                        Image(systemName: "lock.fill").font(.system(size: 8, weight: .bold))
-                        Text(verbatim: "Pro").font(.system(size: 10, weight: .semibold)).fixedSize()
+                        Image(systemName: "lock.fill").font(.nunito(size: 8, weight: .bold))
+                        Text(verbatim: "Pro").font(.nunito(size: 10, weight: .semibold)).fixedSize()
                     }
                     .foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.45), in: Capsule())
                 } else {
-                    Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .bold)).foregroundStyle(tint)
+                    Image(systemName: "arrow.up.right").font(.nunito(size: 11, weight: .bold)).foregroundStyle(tint)
                         .frame(width: 24, height: 24).background(tint.opacity(0.14), in: Circle())
                 }
             }
@@ -205,7 +205,7 @@ struct MakeTile: View {
             Spacer(minLength: 0)
             Text(L(title)).font(.system(size: 15, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
                 .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
-            Text(L(line)).font(.system(size: 11.5, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
+            Text(L(line)).font(.nunito(size: 11.5, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(10)
@@ -338,13 +338,13 @@ struct TodayForYou: View {
                 HStack(alignment: .top, spacing: 8) {
                     if let pic = UIImage(named: art) { Image(uiImage: pic).resizable().scaledToFit().frame(width: 40, height: 40) }
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(title).font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
-                        Text(line).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(2).minimumScaleFactor(0.85)
+                        Text(title).font(.nunito(size: 15, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(line).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(2).minimumScaleFactor(0.85)
                     }
                     Spacer(minLength: 0)
                 }
                 Spacer(minLength: 0)
-                Text(button).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1).minimumScaleFactor(0.8)
+                Text(button).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1).minimumScaleFactor(0.8)
                     .padding(.horizontal, 14).frame(minHeight: 32).background(HandyColor.accent, in: Capsule())
             }
             .padding(10)
@@ -374,12 +374,12 @@ struct TryNewCard: View {
             HStack(spacing: 10) {
                 if let pic = UIImage(named: "art-\(pick.art)") { Image(uiImage: pic).resizable().scaledToFit().frame(width: 46, height: 46) }
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(L("Try something new")).font(.system(size: 11, weight: .semibold)).foregroundStyle(HandyColor.accent).lineLimit(1)
-                    Text(L(pick.title)).font(.system(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
-                    Text(L(pick.why)).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(L("Try something new")).font(.nunito(size: 11, weight: .semibold)).foregroundStyle(HandyColor.accent).lineLimit(1)
+                    Text(L(pick.title)).font(.nunito(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(L(pick.why)).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 4)
-                Text(L("Try it")).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
+                Text(L("Try it")).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
                     .padding(.horizontal, 14).frame(minHeight: 34).background(HandyColor.accent, in: Capsule())
             }
             .padding(.horizontal, 12).padding(.vertical, 8)

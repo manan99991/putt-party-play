@@ -36,7 +36,7 @@ struct ToolProgressBar: View {
             HStack(spacing: 6) {
                 // An always-spinning icon, so there's visible motion the entire time the tool is working.
                 Image(systemName: "arrow.triangle.2.circlepath")
-                    .font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                    .font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.accent)
                     .rotationEffect(.degrees(spin ? 360 : 0))
                     .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: spin)
                 if showsTime {
@@ -215,7 +215,7 @@ struct PermissionOffCard: View {
     var sub: String? = nil
     var body: some View {
         VStack(spacing: HandySpacing.s8) {
-            Image(systemName: icon).font(.system(size: 28)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: icon).font(.nunito(size: 28)).foregroundStyle(HandyColor.textSecondary)
             Text(line).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.center)
             if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center) }
             Button { Permission.openSettings() } label: {
@@ -274,7 +274,7 @@ private struct OutputThumb: View {
                         Image(systemName: isVideo ? "film" : "doc.fill").foregroundStyle(HandyColor.textSecondary)
                     }
                     if isVideo {
-                        Image(systemName: "play.circle.fill").font(.system(size: 28)).foregroundStyle(.white.opacity(0.9)).shadow(radius: 2)
+                        Image(systemName: "play.circle.fill").font(.nunito(size: 28)).foregroundStyle(.white.opacity(0.9)).shadow(radius: 2)
                     }
                 }
             }
@@ -318,7 +318,7 @@ struct BusySpinner: View {
             TimelineView(.periodic(from: started, by: 1)) { ctx in
                 let s = Int(ctx.date.timeIntervalSince(started))
                 if s >= 2 {
-                    Text(String(format: "%d:%02d", s / 60, s % 60)).font(.system(size: 12, weight: .semibold)).monospacedDigit()
+                    Text(String(format: "%d:%02d", s / 60, s % 60)).font(.nunito(size: 12, weight: .semibold)).monospacedDigit()
                         .accessibilityLabel(Text("\(s) seconds"))
                 }
             }

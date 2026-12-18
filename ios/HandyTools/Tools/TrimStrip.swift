@@ -75,7 +75,7 @@ struct TrimStrip: View {
     private func grip(at x: CGFloat, height: CGFloat, chevron: String) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 5).fill(Color.yellow)
-            Image(systemName: chevron).font(.system(size: 14, weight: .bold)).foregroundStyle(.black)
+            Image(systemName: chevron).font(.nunito(size: 14, weight: .bold)).foregroundStyle(.black)
         }
         .frame(width: handle, height: height)
         .contentShape(Rectangle().inset(by: -14))
@@ -83,7 +83,7 @@ struct TrimStrip: View {
     }
 
     private func nudge(_ icon: String, _ act: @escaping () -> Void, _ what: String) -> some View {
-        Button(action: act) { Image(systemName: icon).font(.system(size: 12, weight: .bold)).frame(width: 30, height: 30) }
+        Button(action: act) { Image(systemName: icon).font(.nunito(size: 12, weight: .bold)).frame(width: 30, height: 30) }
             .buttonStyle(.bordered).buttonBorderShape(.circle)
             .accessibilityLabel("\(what) \(icon == "plus" ? "+0.1s" : "−0.1s")")
     }

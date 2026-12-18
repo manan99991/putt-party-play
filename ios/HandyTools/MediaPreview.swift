@@ -25,11 +25,11 @@ struct ResultPreview: View {
                     .frame(maxHeight: maxHeight)
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
             } else {
-                Image(systemName: isVideo ? "film" : "doc.fill").font(.system(size: 28)).foregroundStyle(HandyColor.textSecondary)
+                Image(systemName: isVideo ? "film" : "doc.fill").font(.nunito(size: 28)).foregroundStyle(HandyColor.textSecondary)
                     .frame(maxWidth: .infinity, minHeight: 120)
             }
             if isVideo {
-                Image(systemName: "play.circle.fill").font(.system(size: 40)).foregroundStyle(.white.opacity(0.95)).shadow(radius: 3)
+                Image(systemName: "play.circle.fill").font(.nunito(size: 40)).foregroundStyle(.white.opacity(0.95)).shadow(radius: 3)
             }
         }
         .frame(maxWidth: .infinity)
@@ -108,7 +108,7 @@ struct MediaPlayerSheet: View {
             // A visible way out (Apple 2.1: no dead-end screens), not just a swipe-down.
             .overlay(alignment: .topTrailing) {
                 Button(L("Done")) { dismiss() }
-                    .font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
+                    .font(.nunito(size: 16, weight: .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .background(.black.opacity(0.55), in: Capsule())
                     .padding(16)

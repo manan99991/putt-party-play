@@ -116,10 +116,10 @@ struct KeepShare: View {
             if record, !urls.isEmpty, Look.aurora {
                 Button { NotificationCenter.default.post(name: .openTool, object: "results", userInfo: ["from": "keep"]) } label: {
                     HStack(spacing: 8) {
-                        Image(systemName: "folder").font(.system(size: 14, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
-                        Text(L("Kept in My stuff · Results")).font(.system(size: 13)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                        Image(systemName: "folder").font(.nunito(size: 14, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                        Text(L("Kept in My stuff · Results")).font(.nunito(size: 13)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                        Image(systemName: "chevron.right").font(.nunito(size: 11, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                     }
                     .padding(.horizontal, 14).frame(minHeight: 40)
                     .glass(radius: 20)

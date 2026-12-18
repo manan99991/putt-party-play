@@ -113,7 +113,7 @@ struct ToolIconBadge: View {
         icon
             .overlay(alignment: .bottomTrailing) {
                 if locked {
-                    Image(systemName: "lock.fill").font(.system(size: max(7, size * 0.24), weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "lock.fill").font(.nunito(size: max(7, size * 0.24), weight: .bold)).foregroundStyle(.white)
                         .frame(width: max(13, size * 0.42), height: max(13, size * 0.42))
                         .background(Color.black.opacity(0.72), in: Circle())
                         .overlay(Circle().stroke(.white.opacity(0.5), lineWidth: 0.75))
@@ -131,7 +131,7 @@ struct ToolIconBadge: View {
             // No drawn art for this tool yet: its own symbol on a glowing tile in the tool family's colour,
             // so every tool reads at a glance (never a generic placeholder).
             let tint = ToolIconBadge.tint(for: id)
-            Image(systemName: symbol).font(.system(size: size * 0.46, weight: .semibold)).foregroundStyle(.white)
+            Image(systemName: symbol).font(.nunito(size: size * 0.46, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: size, height: size)
                 .background(LinearGradient(colors: [tint, tint.opacity(0.65)], startPoint: .topLeading, endPoint: .bottomTrailing),
                             in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))

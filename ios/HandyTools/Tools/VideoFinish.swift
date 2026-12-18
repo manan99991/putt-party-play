@@ -93,7 +93,7 @@ struct VideoFinishCard: View {
             // Straight on to TikTok, Reels, Shorts… made the right shape, length and size first.
             if offersPost { Button { posting = true } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "paperplane.circle.fill").font(.system(size: 22)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "paperplane.circle.fill").font(.nunito(size: 22)).foregroundStyle(HandyColor.accent)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(L("Social Video")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         Text(L("TikTok, Reels, Shorts and more")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

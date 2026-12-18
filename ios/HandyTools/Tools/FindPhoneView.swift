@@ -274,7 +274,7 @@ struct FindPhoneView: View {
             testCard
             Button { lostScreen = true } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: "lock.iphone").font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "lock.iphone").font(.nunito(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("Make an “If found, call…” Lock Screen")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         Text(L("Whoever finds your phone can call you without unlocking it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -292,7 +292,7 @@ struct FindPhoneView: View {
     private var statusCard: some View {
         VStack(spacing: HandySpacing.s12) {
             Image(systemName: find.state == .listening ? "ear.badge.waveform" : "ear")
-                .font(.system(size: 56, weight: .semibold))
+                .font(.nunito(size: 56, weight: .semibold))
                 .foregroundStyle(find.state == .listening ? HandyColor.accent : HandyColor.textSecondary)
                 .symbolEffect(.pulse, isActive: find.state == .listening)
             Text(L(find.state == .listening ? "Listening for you" : "Off")).font(HandyFont.title)
@@ -311,7 +311,7 @@ struct FindPhoneView: View {
     private var ringingCard: some View {
         VStack(spacing: HandySpacing.s12) {
             let thief = find.reason == "moved" || find.reason == "unplugged"
-            Text(thief ? "🚨" : "📣").font(.system(size: 56))
+            Text(thief ? "🚨" : "📣").font(.nunito(size: 56))
             Text(L(thief ? (find.reason == "moved" ? "Someone picked up your phone." : "Someone unplugged your phone.") : "Here I am!")).font(HandyFont.title).multilineTextAlignment(.center)
             Button { find.found() } label: { Label(L(thief ? "Stop alarm" : "Found it"), systemImage: thief ? "faceid" : "checkmark.circle.fill").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("findphone-found")

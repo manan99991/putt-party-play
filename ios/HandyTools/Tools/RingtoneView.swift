@@ -63,7 +63,7 @@ struct RingtoneView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "bell.badge.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "bell.badge.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a song or clip, then trim up to 30 seconds for your ringtone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

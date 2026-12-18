@@ -48,7 +48,7 @@ struct PhotoResultInsight: View {
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(SizeTarget.format(a)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textSecondary).strikethrough(b < a)
-                Image(systemName: "arrow.right").font(.system(size: 13, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+                Image(systemName: "arrow.right").font(.nunito(size: 13, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
                 Text(SizeTarget.format(b)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.success)
                 Spacer()
                 if pct > 0 { Text("\(pct)% \(L("smaller"))").font(HandyFont.caption).foregroundStyle(HandyColor.success) }

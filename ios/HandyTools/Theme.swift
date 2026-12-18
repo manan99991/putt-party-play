@@ -132,7 +132,7 @@ final class ActiveTheme {
     static let shared = ThemeManager()
     private static let key = "tenzyTheme"
     @Published var current: TenzyTheme {
-        didSet { UserDefaults.standard.set(current.rawValue, forKey: Self.key); ActiveTheme.shared.theme = current; GlassAppearance.install() }
+        didSet { UserDefaults.standard.set(current.rawValue, forKey: Self.key); ActiveTheme.shared.theme = current; GlassAppearance.install(); NunitoAppearance.install() }
     }
     private init() {
         // The visual pass (and UI tests) can pin a look with "-theme <name>", so a run can be captured in any theme.
@@ -143,6 +143,7 @@ final class ActiveTheme {
         }
         ActiveTheme.shared.theme = current
         GlassAppearance.install()
+        NunitoAppearance.install()
     }
 }
 
@@ -162,13 +163,13 @@ enum HandyRadius {
 }
 
 enum HandyFont {
-    static let display = Font.system(size: 34, weight: .bold)
-    static let title = Font.system(size: 22, weight: .semibold)
-    static let cardTitle = Font.system(size: 17, weight: .semibold)
-    static let body = Font.system(size: 16)
-    static let bodyStrong = Font.system(size: 16, weight: .semibold)
-    static let caption = Font.system(size: 13)
-    static let micro = Font.system(size: 12, weight: .medium)
+    static let display = Font.nunito(size: 34, weight: .bold)
+    static let title = Font.nunito(size: 22, weight: .semibold)
+    static let cardTitle = Font.nunito(size: 17, weight: .semibold)
+    static let body = Font.nunito(size: 16)
+    static let bodyStrong = Font.nunito(size: 16, weight: .semibold)
+    static let caption = Font.nunito(size: 13)
+    static let micro = Font.nunito(size: 12, weight: .medium)
 }
 
 enum HandyMotion {
@@ -338,7 +339,7 @@ struct HandyTextButtonStyle: ButtonStyle {
 struct HandyCompactButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 14, weight: .semibold))
+            .font(.nunito(size: 14, weight: .semibold))
             .foregroundStyle(HandyColor.onAccent)
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
@@ -355,7 +356,7 @@ struct HChip: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Text(L(text)).font(.system(size: 14, weight: .medium))
+            Text(L(text)).font(.nunito(size: 14, weight: .medium))
                 .lineLimit(1).fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(Look.aurora ? (selected ? HandyColor.onAccent : HandyColor.textPrimary) : (selected ? HandyColor.accent : HandyColor.textPrimary))
                 .padding(.horizontal, HandySpacing.s16)
@@ -376,7 +377,7 @@ struct SetupCard<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         HStack(alignment: .top, spacing: HandySpacing.s12) {
-            Image(systemName: "shield").font(.system(size: 22)).foregroundStyle(HandyColor.amber)
+            Image(systemName: "shield").font(.nunito(size: 22)).foregroundStyle(HandyColor.amber)
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 Text(title).font(HandyFont.bodyStrong)
                 content()
@@ -416,7 +417,7 @@ struct EmptyState: View {
             } else {
                 ZStack {
                     Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
-                    Image(systemName: icon).font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: icon).font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
                 }
             }
             Text(line).font(HandyFont.body)
@@ -511,10 +512,10 @@ struct HowTo: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
                 HStack(spacing: HandySpacing.s8) {
-                    Image(systemName: "lightbulb.fill").font(.system(size: 13)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "lightbulb.fill").font(.nunito(size: 13)).foregroundStyle(HandyColor.accent)
                     Text(L("How to use")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     Spacer()
-                    Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+                    Image(systemName: open ? "chevron.up" : "chevron.down").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
                 }.contentShape(Rectangle())
             }.buttonStyle(.plain)
             if open {
@@ -592,7 +593,7 @@ struct TenzyMark: View {
         let sw = theme.current.swatch
         ZStack {
             Circle().fill(LinearGradient(colors: sw, startPoint: .topLeading, endPoint: .bottomTrailing))
-            Image(systemName: symbol).font(.system(size: size * 0.42, weight: .bold)).foregroundStyle(.white)
+            Image(systemName: symbol).font(.nunito(size: size * 0.42, weight: .bold)).foregroundStyle(.white)
         }
         .frame(width: size, height: size)
         .padding(3)
@@ -612,7 +613,7 @@ struct PostTileGround: View {
         ZStack(alignment: .topTrailing) {
             LinearGradient(colors: [tint.mix(with: .black, by: 0.12), tint.mix(with: .black, by: 0.38)], startPoint: .topLeading, endPoint: .bottomTrailing)
             if let icon {
-                Image(systemName: icon).font(.system(size: 50, weight: .bold)).foregroundStyle(.white.opacity(0.13))
+                Image(systemName: icon).font(.nunito(size: 50, weight: .bold)).foregroundStyle(.white.opacity(0.13))
                     .rotationEffect(.degrees(-12)).offset(x: 12, y: -6)
             }
         }
@@ -646,7 +647,7 @@ struct BrandGround: View {
             ])
             // Light catching the top edge, like glass.
             LinearGradient(colors: [.white.opacity(0.16), .clear], startPoint: .top, endPoint: .center)
-            Image(systemName: symbol).font(.system(size: 118, weight: .bold)).foregroundStyle(.white.opacity(0.10))
+            Image(systemName: symbol).font(.nunito(size: 118, weight: .bold)).foregroundStyle(.white.opacity(0.10))
                 .rotationEffect(.degrees(-14)).offset(x: 30, y: -24)
         }
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
@@ -665,15 +666,15 @@ struct TabHero<Extra: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: symbol).font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: symbol).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 48, height: 48)
                     .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L(title)).font(.system(size: 26, weight: .heavy)).foregroundStyle(.white)
+                    Text(L(title)).font(.nunito(size: 26, weight: .heavy)).foregroundStyle(.white)
                         .lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
-                    Text(L(line)).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.88))
+                    Text(L(line)).font(.nunito(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.88))
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
@@ -698,8 +699,8 @@ struct HaveChip: View {
     var height: CGFloat = 58
     var body: some View {
         VStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 17, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
-            Text(L(title)).font(.system(size: 11, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
+            Image(systemName: icon).font(.nunito(size: 17, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
+            Text(L(title)).font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
         .background(PostTileGround(hex: hex))
@@ -742,7 +743,7 @@ struct HomeToolTile: View {
     }
     /// One size everywhere (23 Nov audit: shrink-to-fit made tile names uneven); names are chosen to fit two lines.
     private var name: some View {
-        Text(title).font(.system(size: compact ? 12 : 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+        Text(title).font(.nunito(size: compact ? 12 : 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
             .lineLimit(2).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -755,7 +756,7 @@ struct HomePickTile: View {
     var body: some View {
         VStack(spacing: 5) {
             ToolIconBadge(id: pick.id == "myreminders" ? "" : pick.id, symbol: pick.icon, size: height < 62 ? 26 : 30)
-            Text(L(pick.title)).font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+            Text(L(pick.title)).font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                 .lineLimit(1).minimumScaleFactor(0.75)
         }
         .padding(.horizontal, 4)
@@ -779,7 +780,7 @@ struct HomeJobTile: View {
     var body: some View {
         Group {
             if compact {
-                Text(L(title)).font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                Text(L(title)).font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(2).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 8)
                     .frame(maxWidth: .infinity, minHeight: 48, maxHeight: 48, alignment: .leading)
@@ -788,13 +789,13 @@ struct HomeJobTile: View {
                     if let artID, ToolArt.image(artID) != nil {
                         ToolIconBadge(id: artID, symbol: icon, size: 28).accessibilityHidden(true)
                     } else {
-                        Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: icon).font(.nunito(size: 14, weight: .bold)).foregroundStyle(.white)
                             .frame(width: 28, height: 28)
                             .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                             .accessibilityHidden(true)
                     }
                     Spacer(minLength: 0)
-                    Text(L(title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                    Text(L(title)).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                         .lineLimit(2).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(10)
@@ -818,11 +819,11 @@ struct PostTile: View {
     var height: CGFloat = 76
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
+            Image(systemName: icon).font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
             Spacer(minLength: 0)
-            Text(L(title)).font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+            Text(L(title)).font(.nunito(size: 14, weight: .bold)).foregroundStyle(.white)
                 .lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.leading)
-            if let sub { Text(L(sub)).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white.opacity(0.85)).lineLimit(1) }
+            if let sub { Text(L(sub)).font(.nunito(size: 10, weight: .semibold)).foregroundStyle(.white.opacity(0.85)).lineLimit(1) }
         }
         .padding(10)
         .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .leading)

@@ -458,7 +458,7 @@ struct LinkSafetyPanel: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Goes to")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                Text(v.owner).font(.system(size: 22, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(v.owner).font(.nunito(size: 22, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
                 Text(url.absoluteString).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
                     .textSelection(.enabled)
             }

@@ -47,7 +47,7 @@ struct PDFRedactView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "doc.text.magnifyingglass").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "doc.text.magnifyingglass").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then drag a box over anything you want gone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

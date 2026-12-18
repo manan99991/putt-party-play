@@ -62,7 +62,7 @@ struct FaceEmojiView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Text("🙈").font(.system(size: 52))
+            Text("🙈").font(.nunito(size: 52))
             Text(L("Pick a photo. Tenzy finds the faces — tap to choose which get an emoji. Great for kids' photos before posting."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .people, picked: { if let i = $0.first { use(i) } }) {
@@ -86,7 +86,7 @@ struct FaceEmojiView: View {
                         Button { tap(c) } label: {
                             ZStack {
                                 if let e = c.emoji {
-                                    Text(e).font(.system(size: max(r.width, r.height) * 1.2 * scale))
+                                    Text(e).font(.nunito(size: max(r.width, r.height) * 1.2 * scale))
                                     if focused == c.id {
                                         Circle().stroke(HandyColor.accent, lineWidth: 3).shadow(radius: 2)
                                             .frame(width: max(r.width, r.height) * 1.25 * scale, height: max(r.width, r.height) * 1.25 * scale)
@@ -124,7 +124,7 @@ struct FaceEmojiView: View {
                         // 4 Dec (Manan): tapping an emoji changes the faces straight away — the tapped face if one is
                         // picked, otherwise every covered face.
                         Button { choose(e) } label: {
-                            Text(e).font(.system(size: 28)).frame(width: 44, height: 44)
+                            Text(e).font(.nunito(size: 28)).frame(width: 44, height: 44)
                                 .background(current == e ? HandyColor.accent.opacity(0.2) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(current == e ? HandyColor.accent : Color.clear, lineWidth: 2))
                         }.buttonStyle(.plain)

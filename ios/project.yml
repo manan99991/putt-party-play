@@ -111,6 +111,10 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleDisplayName: Tenzy
+        # Nunito — the Figma design's typeface (docs/figma_design_spec.md §2). Four static weights
+        # bundled in HandyTools/Fonts (OFL, credit in OFL.txt); registered here so UIFont/SwiftUI's
+        # Font.custom can resolve them by PostScript name (Nunito-Regular/Medium/SemiBold/Bold).
+        UIAppFonts: [Nunito-Regular.ttf, Nunito-Medium.ttf, Nunito-SemiBold.ttf, Nunito-Bold.ttf]
         # 6 Dec (Manan: "I just installed TikTok and it isn't in the list"): iOS only lets an app ask "is TikTok on this
         # phone?" for the apps it names here. Post a Video uses it to say "not installed — get it, or keep it in Photos"
         # BEFORE the person taps, instead of a Share sheet without the app in it.
@@ -118,7 +122,13 @@ targets:
         # 5 Dec (Manan): iPhone's own buttons and prompts (Paste, permission dialogs) showed English in a Spanish Tenzy:
         # the app has to declare the languages it speaks for iOS to use them.
         CFBundleLocalizations: [en, es, fr, de, it, pt, hi, ja, zh-Hans]
-        UILaunchScreen: {}
+        # Branded launch: the Figma background colour #070620 (LaunchBackground colour asset) shows the
+        # instant the app is tapped — never a plain black void — and it is Home's own base colour, so the
+        # hand-off to the aurora Home has no colour seam (spec §1 color/bg).
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
@@ -334,6 +344,9 @@ targets:
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift
       - HandyTools/Tools/BuilderStyle.swift
+      # BuilderStyle's BlockBadge uses Font.nunito; the extension needs the Nunito font extension to compile
+      # (the font files live in the app; Font.custom falls back to the system font in the extension).
+      - HandyTools/Nunito.swift
     entitlements:
       path: ShareExtension/ShareExtension.entitlements
       properties:

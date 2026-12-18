@@ -132,7 +132,7 @@ struct OpenedFileView: View {
     private func header(_ u: URL) -> some View {
         let size = (try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize).map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) } ?? ""
         return HStack(spacing: HandySpacing.s12) {
-            Image(systemName: FileKind.of(ext: u.pathExtension).icon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
+            Image(systemName: FileKind.of(ext: u.pathExtension).icon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text(u.lastPathComponent).font(HandyFont.bodyStrong).lineLimit(1).truncationMode(.middle)
                 Text([typeLabel(u), size].filter { !$0.isEmpty }.joined(separator: " · ")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

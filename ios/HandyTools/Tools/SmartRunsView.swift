@@ -45,7 +45,7 @@ struct SmartRunsView: View {
                     Text(L("Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
-                if seeded { Text(verbatim: "ready").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("seed-done") }
+                if seeded { Text(verbatim: "ready").font(.nunito(size: 1)).opacity(0.01).accessibilityIdentifier("seed-done") }
                 if noteFor == nil, let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
                 if photosDenied {
                     VStack(alignment: .leading, spacing: 6) {
@@ -274,7 +274,7 @@ struct SmartRunsView: View {
         let p = store.plan(k)
         return VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
-                Image(systemName: k.icon).font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: k.icon).font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 40, height: 40).background(Color(hex: k.hex).gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
@@ -804,7 +804,7 @@ struct SmartVideosReview: View {
             Button { playing = url } label: {
                 ZStack {
                     VideoThumb(url: url).frame(width: 72, height: 72).clipShape(RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle())
-                    Image(systemName: "play.circle.fill").font(.system(size: 26)).foregroundStyle(.white).shadow(radius: 2)
+                    Image(systemName: "play.circle.fill").font(.nunito(size: 26)).foregroundStyle(.white).shadow(radius: 2)
                 }
             }.buttonStyle(.plain).accessibilityLabel(L("Play the smaller copy"))
             VStack(alignment: .leading, spacing: 3) {

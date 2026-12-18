@@ -58,7 +58,7 @@ struct MedRemindersView: View {
 
     private var emptyCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "pills.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "pills.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Add your first medicine — name, dose and when. Tenzy reminds you, and you tap Taken right from the alert."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { editing = Med() } label: {
@@ -89,7 +89,7 @@ struct MedRemindersView: View {
                 Button { store.setTaken(d.med, at: d.at, !taken); if !taken { HandyHaptics.success() } } label: {
                     HStack(spacing: HandySpacing.s12) {
                         Image(systemName: taken ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 24)).foregroundStyle(taken ? HandyColor.success : HandyColor.textSecondary)
+                            .font(.nunito(size: 24)).foregroundStyle(taken ? HandyColor.success : HandyColor.textSecondary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(d.med.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                                 .strikethrough(taken)
@@ -495,7 +495,7 @@ private struct CareCard: View {
     private func step<Content: View>(_ n: Int, _ title: String, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("\(n)").font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.onAccent)
+                Text("\(n)").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 22, height: 22).background(HandyColor.accent, in: Circle())
                 Text(L(title)).font(HandyFont.bodyStrong).fixedSize(horizontal: false, vertical: true)
             }

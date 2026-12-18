@@ -63,7 +63,7 @@ struct AudioConvertView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.path").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.path").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose an audio file, then convert it to another format."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video. Pick several to convert them all at once."))

@@ -74,7 +74,7 @@ struct LimitReachedBanner: View {
                     Text(L("Tap to go Pro — unlimited")).font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary)
+                Image(systemName: "chevron.right").font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary)
             }
             .padding(HandySpacing.s12)
             .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))

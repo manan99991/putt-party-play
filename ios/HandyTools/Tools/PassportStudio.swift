@@ -154,7 +154,7 @@ struct PassportStudio: View {
     private func line(y: CGFloat, width: CGFloat, color: Color, label: String) -> some View {
         ZStack(alignment: .topLeading) {
             Rectangle().fill(color).frame(width: width, height: 1.5)
-            Text(label).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white)
+            Text(label).font(.nunito(size: 10, weight: .semibold)).foregroundStyle(.white)
                 .padding(.horizontal, 5).padding(.vertical, 1).background(color.opacity(0.85), in: Capsule())
                 .offset(x: 6, y: 3)
         }

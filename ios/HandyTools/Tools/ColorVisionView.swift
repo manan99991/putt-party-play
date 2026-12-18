@@ -78,7 +78,7 @@ struct ColorVisionView: View {
                 }
                 if source == nil {
                     VStack(spacing: 6) {
-                        Image(systemName: "camera.fill").font(.system(size: 28))
+                        Image(systemName: "camera.fill").font(.nunito(size: 28))
                         Text(L(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo")).font(HandyFont.caption).multilineTextAlignment(.center)
                     }.foregroundStyle(.white.opacity(0.8)).padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -247,7 +247,7 @@ struct ColorTypeCheckView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if let result {
-                    Image(systemName: "eye.circle.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "eye.circle.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
                     Text(L(result.line)).font(HandyFont.bodyStrong).fixedSize(horizontal: false, vertical: true)
                     Text(L("This is a quick helper, not an eye test. For a real answer, an optician can check your colour vision.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     Button { done(result.type, result.line); dismiss() } label: { Text(L("Use this")).frame(maxWidth: .infinity) }.primaryButton()

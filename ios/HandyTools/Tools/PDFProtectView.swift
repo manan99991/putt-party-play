@@ -60,7 +60,7 @@ struct PDFProtectView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "lock.doc").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "lock.doc").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

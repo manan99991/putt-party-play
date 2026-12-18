@@ -52,7 +52,7 @@ struct CollageView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "square.grid.3x3.square").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "square.grid.3x3.square").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in let p = imgs.prefix(12).map { $0.resized(maxDimension: 1600).normalizedUp() }; photos = p; layout = p.count >= 5 ? .mosaic : (p.count == 3 ? .hero : .grid); refresh() }) {
@@ -114,7 +114,7 @@ struct CollageView: View {
                     ForEach(CollageLayout.allCases) { l in
                         Button { layout = l } label: {
                             VStack(spacing: 4) {
-                                Image(systemName: l.icon).font(.system(size: 20))
+                                Image(systemName: l.icon).font(.nunito(size: 20))
                                 Text(L(l.title)).font(HandyFont.caption).lineLimit(1)
                             }
                             .frame(width: 84, height: 60)

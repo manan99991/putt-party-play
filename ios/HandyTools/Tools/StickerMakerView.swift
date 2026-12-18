@@ -90,7 +90,7 @@ struct StickerMakerView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Text("✂️").font(.system(size: 52))
+            Text("✂️").font(.nunito(size: 52))
             Text(L("Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) {
@@ -193,7 +193,7 @@ struct StickerMakerView: View {
                             ZStack {
                                 Checkerboard()
                                 if let t = motionThumbs[m.id] { PlayingImage(image: t).padding(4) }
-                                else { Image(systemName: m.icon).font(.system(size: 22, weight: .bold)).foregroundStyle(HandyColor.accent) }
+                                else { Image(systemName: m.icon).font(.nunito(size: 22, weight: .bold)).foregroundStyle(HandyColor.accent) }
                             }
                             .frame(height: 92)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))

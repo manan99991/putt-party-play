@@ -170,7 +170,7 @@ struct DealFinishCard: View {
             if let first = l.first {
                 VStack(alignment: .leading, spacing: 4) {
                     Label(L("Best deal"), systemImage: "trophy.fill").font(HandyFont.caption.weight(.bold)).foregroundStyle(Color.green)
-                    Text(first.replacingOccurrences(of: "Best deal: ", with: "")).font(.system(size: 22, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                    Text(first.replacingOccurrences(of: "Best deal: ", with: "")).font(.nunito(size: 22, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityIdentifier("deal-winner")
             }

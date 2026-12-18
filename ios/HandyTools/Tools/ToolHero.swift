@@ -25,10 +25,10 @@ struct ToolHero<Mark: View>: View {
             HStack(alignment: .center, spacing: 14) {
                 mark().frame(width: 64, height: 64)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                    Text(title).font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                         .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
                     if !subtitle.isEmpty {
-                        Text(subtitle).font(.system(size: 14)).foregroundStyle(HandyColor.textSecondary)
+                        Text(subtitle).font(.nunito(size: 14)).foregroundStyle(HandyColor.textSecondary)
                             .lineLimit(3).minimumScaleFactor(0.9).fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -38,7 +38,7 @@ struct ToolHero<Mark: View>: View {
                 HandyFlow(spacing: 6, lineSpacing: 6) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                         HStack(spacing: 5) {
-                            if i > 0 { Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.textSecondary) }
+                            if i > 0 { Image(systemName: "arrow.right").font(.nunito(size: 9, weight: .bold)).foregroundStyle(HandyColor.textSecondary) }
                             Label(s.title, systemImage: s.icon).font(HandyFont.micro).foregroundStyle(HandyColor.textPrimary)
                                 .labelStyle(.titleAndIcon)
                                 .padding(.horizontal, 9).padding(.vertical, 5)
@@ -65,10 +65,10 @@ struct ToolHero<Mark: View>: View {
             HStack(alignment: .center, spacing: 14) {
                 mark()
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 22, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                    Text(title).font(.nunito(size: 22, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     if !subtitle.isEmpty {
-                        Text(subtitle).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
+                        Text(subtitle).font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -78,7 +78,7 @@ struct ToolHero<Mark: View>: View {
                 HandyFlow(spacing: 6, lineSpacing: 6) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                         HStack(spacing: 5) {
-                            if i > 0 { Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.textSecondary) }
+                            if i > 0 { Image(systemName: "arrow.right").font(.nunito(size: 9, weight: .bold)).foregroundStyle(HandyColor.textSecondary) }
                             Label(s.title, systemImage: s.icon).font(HandyFont.micro).foregroundStyle(HandyColor.textPrimary)
                                 .labelStyle(.titleAndIcon)
                                 .padding(.horizontal, 9).padding(.vertical, 5)
@@ -128,7 +128,7 @@ struct WorkingCard: View {
                 ZStack {
                     Circle().fill(tint.opacity(0.16)).frame(width: 48, height: 48)
                         .scaleEffect(breathe ? 1.12 : 0.92).opacity(breathe ? 0.55 : 1)
-                    Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(tint)
+                    Image(systemName: icon).font(.nunito(size: 20, weight: .semibold)).foregroundStyle(tint)
                 }
                 .frame(width: 52, height: 52)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: breathe)
@@ -159,8 +159,8 @@ struct SectionLabel: View {
     var icon: String? = nil
     var body: some View {
         HStack(spacing: 6) {
-            if let icon { Image(systemName: icon).font(.system(size: 11, weight: .bold)) }
-            Text(L(text).uppercased()).font(.system(size: 12, weight: .semibold)).tracking(0.8)
+            if let icon { Image(systemName: icon).font(.nunito(size: 11, weight: .bold)) }
+            Text(L(text).uppercased()).font(.nunito(size: 12, weight: .semibold)).tracking(0.8)
         }
         .foregroundStyle(HandyColor.textSecondary)
         .accessibilityAddTraits(.isHeader)
@@ -174,12 +174,12 @@ struct ResultBanner: View {
         if Look.aurora {
             // The concepts' result head: a glowing lime tick and what was done, centred.
             VStack(spacing: 8) {
-                Image(systemName: "checkmark").font(.system(size: 26, weight: .heavy)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "checkmark").font(.nunito(size: 26, weight: .heavy)).foregroundStyle(HandyColor.accent)
                     .frame(width: 58, height: 58)
                     .overlay(Circle().stroke(HandyColor.accent, lineWidth: 3))
                     .shadow(color: HandyColor.accent.opacity(0.7), radius: 12)
                     .accessibilityHidden(true)
-                Text(L(title)).font(.system(size: 24, weight: .bold)).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.center)
+                Text(L(title)).font(.nunito(size: 24, weight: .bold)).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .combine)
@@ -188,7 +188,7 @@ struct ResultBanner: View {
     }
     private var plain: some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(HandyColor.success).accessibilityHidden(true)
+            Image(systemName: "checkmark.circle.fill").font(.nunito(size: 22)).foregroundStyle(HandyColor.success).accessibilityHidden(true)
             Text(L(title)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)
             Spacer(minLength: 0)
         }

@@ -50,6 +50,10 @@ struct TenzyApp: App {
                         .transition(.opacity)
                 }
             }
+            // Nunito is the app's default typeface (Figma spec §2): any Text that doesn't set its own
+            // font inherits Nunito body here, so native/unstyled text matches the designed screens.
+            // Relative to .body so it still honours Dynamic Type.
+            .font(.nunitoRelative(size: 16, relativeTo: .body))
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
             }
@@ -654,17 +658,26 @@ enum RootTab: String, CaseIterable { case home, mine, settings
 }
 
 /// The bottom tab bar: five even places, the picked one lifted on a soft pill of the theme's colour.
+/// The Figma tab bar (spec §4): a floating glass bar (r=32), three tabs — the active one a lime pill
+/// with dark-ink icon + label, the rest transparent with lavender icon + label. On the Pro themes the
+/// same shape uses the theme's own surface/accent so every look keeps the floating-pill bar.
 private struct TenzyTabBar: View {
     @Binding var selection: RootTab
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: HandySpacing.s4) {
             ForEach(RootTab.allCases, id: \.self) { item($0) }
         }
-        .padding(.horizontal, 6)
+        .padding(6)
+        .background {
+            if Look.aurora { GlassPanel(radius: 32) }
+            else {
+                Capsule().fill(.ultraThinMaterial)
+                    .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1))
+            }
+        }
+        .padding(.horizontal, HandySpacing.s16)   // spec §4: Bar inset 16 px each side
         .padding(.top, 6)
         .padding(.bottom, 2)
-        .background(.ultraThinMaterial)
-        .overlay(Rectangle().frame(height: 0.5).foregroundStyle(HandyColor.border), alignment: .top)
     }
     @ViewBuilder private func item(_ t: RootTab) -> some View {
         let on = selection == t
@@ -673,15 +686,15 @@ private struct TenzyTabBar: View {
             HandyHaptics.light()
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = t }
         } label: {
-            VStack(spacing: 3) {
-                Image(systemName: t.icon).font(.system(size: 18, weight: .semibold))
-                    .frame(width: 52, height: 30)
-                    .background(on ? HandyColor.accent.opacity(0.16) : .clear, in: Capsule())
-                Text(t.shown).font(.system(size: 10, weight: on ? .bold : .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            VStack(spacing: 2) {
+                Image(systemName: t.icon).font(.nunito(size: 20, weight: .semibold))   // spec: icon 20
+                Text(t.shown).font(.nunito(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)   // spec: SemiBold 13
             }
-            .frame(maxWidth: .infinity)
-            .foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
-            .contentShape(Rectangle())
+            .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textSecondary)   // active = ink #0B0A2A
+            .frame(maxWidth: .infinity, minHeight: 52)   // spec: tab ~113.6 × 52, r=26
+            .background(on ? AnyShapeStyle(HandyColor.accent) : AnyShapeStyle(Color.clear), in: Capsule())
+            .shadow(color: Look.aurora && on ? HandyColor.accent.opacity(0.40) : .clear, radius: 8)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(t.testID)
@@ -694,7 +707,7 @@ private struct TenzyTabBar: View {
 private struct SearchPrompt: View {
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").font(.system(size: 34)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "magnifyingglass").font(.nunito(size: 34)).foregroundStyle(HandyColor.textSecondary)
             Text(L("Search every tool")).font(HandyFont.cardTitle)
             Text(L("Type what you want to do — shrink a photo, scan a receipt, make a QR code."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
@@ -870,19 +883,19 @@ struct HomeView: View {
                     }
                 }
                 Text(headerCaption)
-                    .font(.system(size: 14)).foregroundStyle(HandyColor.textSecondary)
+                    .font(.nunito(size: 14)).foregroundStyle(HandyColor.textSecondary)
                     .animation(.easeOut(duration: HandyMotion.fast), value: page)
             }
             Spacer()
             HStack(spacing: HandySpacing.s8) {
                 if !store.isPremium {
                     Button { showPaywall = true } label: {
-                        Image(systemName: "crown.fill").font(.system(size: 18)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "crown.fill").font(.nunito(size: 18)).foregroundStyle(HandyColor.accent)
                             .frame(width: 40, height: 40).background(HandyColor.accentSoft, in: Circle())
                     }.accessibilityLabel(L("Go Pro"))
                 }
                 NavigationLink(value: "settings") {
-                    Image(systemName: "gearshape").font(.system(size: 18)).foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 40)
+                    Image(systemName: "gearshape").font(.nunito(size: 18)).foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 40)
                 }.accessibilityLabel(L("Settings"))
             }
         }
@@ -904,7 +917,7 @@ struct PageTabs: View {
                 let on = active && page == n
                 Button { onPick(n) } label: {
                     Text("\(n)")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.nunito(size: 15, weight: .semibold))
                         .frame(width: 28, height: 28)
                         .background(on ? HandyColor.accent : HandyColor.accentSoft, in: Circle())
                         .foregroundStyle(on ? Color.white : HandyColor.accent)
@@ -952,7 +965,7 @@ struct SearchResults: View {
         ScrollView {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 36)).foregroundStyle(HandyColor.textSecondary)
+                    Image(systemName: "magnifyingglass").font(.nunito(size: 36)).foregroundStyle(HandyColor.textSecondary)
                     Text("No tools match “\(query)”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     Text(L("Try “photo”, “pdf”, “scan”, or “ai”.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s48)
@@ -1113,7 +1126,7 @@ struct ToolCard: View {
         .overlay(alignment: .topTrailing) {
             // Pro tools carry their lock on the icon itself (ToolIconBadge), the same everywhere.
             if tool.ai && !(tool.pro && !store.isPremium) {
-                Image(systemName: "sparkle").font(.system(size: 11)).foregroundStyle(.white)
+                Image(systemName: "sparkle").font(.nunito(size: 11)).foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.5), radius: 3).padding(8)
             }
         }
@@ -1129,9 +1142,9 @@ struct ProLockView: View {
             VStack(spacing: HandySpacing.s16) {
                 ZStack {
                     Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72)
-                    Image(systemName: "lock.fill").font(.system(size: 30)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent)
                 }.padding(.top, HandySpacing.s32)
-                Text(L("A Pro tool")).font(.system(size: 22, weight: .bold))
+                Text(L("A Pro tool")).font(.nunito(size: 22, weight: .bold))
                 Text(store.showsFreeTrial
                      ? String(format: L("%@ is part of Tenzy Pro. Try it free for %@, with every other Pro tool and no daily limits."), L(tool.name), store.trialLengthWords)
                      : String(format: L("%@ is part of Tenzy Pro. Go Pro to unlock it and every other Pro tool, with no daily limits."), L(tool.name)))
@@ -1172,9 +1185,9 @@ struct PaywallView: View {
         VStack(spacing: HandySpacing.s16) {
             ZStack {
                 Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
-                Image(systemName: "crown.fill").font(.system(size: 28)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "crown.fill").font(.nunito(size: 28)).foregroundStyle(HandyColor.accent)
             }.padding(.top, HandySpacing.s24)
-            Text(L("Tenzy Pro")).font(.system(size: 28, weight: .bold))
+            Text(L("Tenzy Pro")).font(.nunito(size: 28, weight: .bold))
             Text(L("Every tool and every builder step. No daily limits.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
 
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -1252,7 +1265,7 @@ private struct PlanRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: HandySpacing.s8) {
                         Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                        if let badge { Text(badge).font(.system(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(.white) }
+                        if let badge { Text(badge).font(.nunito(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(.white) }
                     }
                     Text(caption).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }

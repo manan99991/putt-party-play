@@ -195,7 +195,7 @@ struct FlashlightView: View {
 
             VStack(spacing: HandySpacing.s12) {
                 Image(systemName: torch.isOn ? "flashlight.on.fill" : "flashlight.off.fill")
-                    .font(.system(size: 40))
+                    .font(.nunito(size: 40))
                     .foregroundStyle(torch.isOn ? HandyColor.accent : HandyColor.textSecondary)
                     .shadow(color: HandyColor.accent.opacity(torch.isOn ? Double(torch.level) * 0.6 : 0), radius: 22)
                 HStack {
@@ -219,7 +219,7 @@ struct FlashlightView: View {
                         torch.select(m)
                     } label: {
                         Text(m.label)
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.nunito(size: 14, weight: .medium))
                             .lineLimit(1).minimumScaleFactor(0.8)
                             .frame(maxWidth: .infinity, minHeight: HandySpacing.touchTarget)
                             .foregroundStyle(active ? .white : HandyColor.textPrimary)
@@ -377,7 +377,7 @@ private struct EmergencyLightSheet: View {
         ZStack {
             (bright ? Color.white : Color.red).ignoresSafeArea()
             VStack(spacing: HandySpacing.s16) {
-                Text("SOS").font(.system(size: 96, weight: .black)).foregroundStyle(bright ? Color.red : Color.white)
+                Text("SOS").font(.nunito(size: 96, weight: .black)).foregroundStyle(bright ? Color.red : Color.white)
                     .accessibilityLabel(L("Emergency light is on"))
                 Spacer()
                 if siren {
@@ -388,7 +388,7 @@ private struct EmergencyLightSheet: View {
                     }
                 }
                 Button { dismiss() } label: {
-                    Text(L("Stop")).font(.system(size: 28, weight: .bold)).frame(maxWidth: .infinity, minHeight: 72)
+                    Text(L("Stop")).font(.nunito(size: 28, weight: .bold)).frame(maxWidth: .infinity, minHeight: 72)
                         .background(.black, in: RoundedRectangle(cornerRadius: 22, style: .continuous)).foregroundStyle(.white)
                 }
                 .accessibilityIdentifier("emergency-stop")
@@ -486,16 +486,16 @@ private struct MirrorSheet: View {
                 }
             VStack {
                 HStack {
-                    Button { dismiss() } label: { Image(systemName: "xmark").accessibilityLabel(L("Close")).font(.system(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
+                    Button { dismiss() } label: { Image(systemName: "xmark").accessibilityLabel(L("Close")).font(.nunito(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
                     Spacer()
-                    Button { lit.toggle() } label: { Image(systemName: lit ? "sun.max.fill" : "sun.max").accessibilityLabel(L("Brightness")).font(.system(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
+                    Button { lit.toggle() } label: { Image(systemName: lit ? "sun.max.fill" : "sun.max").accessibilityLabel(L("Brightness")).font(.nunito(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
                 }
                 Spacer()
                 HStack(spacing: HandySpacing.s12) {
                     Image(systemName: "minus.magnifyingglass")
                     Slider(value: $zoom, in: 1...4).onChange(of: zoom) { _, z in cam.setZoom(z) }
                     Image(systemName: "plus.magnifyingglass")
-                    Button { frozen.toggle(); cam.setPaused(frozen) } label: { Image(systemName: frozen ? "play.fill" : "pause.fill").accessibilityLabel(L("Freeze")).font(.system(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
+                    Button { frozen.toggle(); cam.setPaused(frozen) } label: { Image(systemName: frozen ? "play.fill" : "pause.fill").accessibilityLabel(L("Freeze")).font(.nunito(size: 16, weight: .bold)).padding(10).background(.ultraThinMaterial, in: Circle()) }
                 }
                 .padding(.horizontal, HandySpacing.s16).padding(.vertical, HandySpacing.s12)
                 .background(.ultraThinMaterial, in: Capsule())

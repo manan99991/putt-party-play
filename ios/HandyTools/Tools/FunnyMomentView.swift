@@ -59,7 +59,7 @@ struct FunnyMomentView: View {
                     ForEach(FunnyMoment.kinds) { c in
                         Button { kind = c.id; words = c.words; moment = c.id == "rimshot" ? nil : moment } label: {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(c.emoji).font(.system(size: 28))
+                                Text(c.emoji).font(.nunito(size: 28))
                                 Text(L(c.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
                                 Text(L(c.line)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
                             }

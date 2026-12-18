@@ -56,7 +56,7 @@ struct StitchView: View {
                                     Text("\(i + 1)").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                                     Button { move(i, by: 1) } label: { Image(systemName: "chevron.right") }.disabled(i == shots.count - 1).accessibilityLabel(L("Move later"))
                                     Button { shots.remove(at: i) } label: { Image(systemName: "xmark.circle.fill") }.foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Leave this one out"))
-                                }.font(.system(size: 13)).buttonStyle(.plain).foregroundStyle(HandyColor.accent)
+                                }.font(.nunito(size: 13)).buttonStyle(.plain).foregroundStyle(HandyColor.accent)
                             }
                         }
                     }

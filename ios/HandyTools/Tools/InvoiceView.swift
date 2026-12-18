@@ -70,7 +70,7 @@ struct InvoiceView: View {
                     Text(Invoice.money(d.total, currency: d.currency)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         .lineLimit(1).minimumScaleFactor(0.8)
                     Button { withAnimation { book.setPaid(d.id, true) }; HandyHaptics.success() } label: {
-                        Text(L("Paid")).font(.system(size: 13, weight: .semibold))
+                        Text(L("Paid")).font(.nunito(size: 13, weight: .semibold))
                     }
                     .compactButton()
                     .accessibilityIdentifier("invoice-paid-\(d.number)")
@@ -213,7 +213,7 @@ struct InvoiceView: View {
         HStack {
             Text(a).font(strong ? HandyFont.bodyStrong : HandyFont.caption).foregroundStyle(strong ? HandyColor.textPrimary : HandyColor.textSecondary)
             Spacer()
-            Text(b).font(strong ? .system(size: 20, weight: .bold) : HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
+            Text(b).font(strong ? .nunito(size: 20, weight: .bold) : HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
         }
     }
 
@@ -226,7 +226,7 @@ struct InvoiceView: View {
     private func readyCard(_ d: Invoice.Doc, _ url: URL) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: "checkmark.seal.fill").font(.system(size: 28)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "checkmark.seal.fill").font(.nunito(size: 28)).foregroundStyle(HandyColor.accent)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(String(format: L(d.kind == .quote ? "Quote %@ is ready" : "Invoice %@ is ready"), d.number))
                         .font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)

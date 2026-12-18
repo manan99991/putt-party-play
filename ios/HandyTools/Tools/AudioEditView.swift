@@ -59,7 +59,7 @@ struct AudioEditView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.minus").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.badge.minus").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Any length. Stays on your phone."))
@@ -152,7 +152,7 @@ struct AudioEditView: View {
                 Spacer(minLength: 0)
                 Button { listen() } label: {
                     Image(systemName: player.now == nil ? "play.fill" : "stop.fill")
-                        .font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
+                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 48, height: 48).background(HandyColor.accent, in: Circle())
                 }
                 .accessibilityLabel(L(player.now == nil ? "Play the part you're keeping" : "Stop"))

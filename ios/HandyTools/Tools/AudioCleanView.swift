@@ -48,7 +48,7 @@ struct AudioCleanView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "wand.and.stars").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "wand.and.stars").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser."))

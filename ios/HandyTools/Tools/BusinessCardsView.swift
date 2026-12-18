@@ -203,7 +203,7 @@ private struct CardEditor: View {
                 Spacer(minLength: 0)
                 if let onRemove {
                     Button { onRemove() } label: {
-                        Image(systemName: "xmark").font(.system(size: 13, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+                        Image(systemName: "xmark").font(.nunito(size: 13, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
                             .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

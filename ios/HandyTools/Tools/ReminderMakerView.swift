@@ -200,11 +200,11 @@ struct ReminderMakerView: View {
 
     private var hero: some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: "bell.badge.fill").font(.system(size: 24, weight: .bold)).foregroundStyle(.white)
+            Image(systemName: "bell.badge.fill").font(.nunito(size: 24, weight: .bold)).foregroundStyle(.white)
                 .frame(width: 52, height: 52).background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(L("Your own reminder")).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                Text(L("Your own reminder")).font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
                 Text(L("Say what and when. It can open the tool you need, ready to go."))
                     .font(HandyFont.caption).foregroundStyle(.white.opacity(0.88)).fixedSize(horizontal: false, vertical: true)
             }
@@ -230,7 +230,7 @@ struct ReminderMakerView: View {
         let on = days.contains(d)
         let name = Calendar.current.veryShortWeekdaySymbols[d - 1]
         return Button { if on { days.remove(d) } else { days.insert(d) } } label: {
-            Text(name).font(.system(size: 13, weight: .bold))
+            Text(name).font(.nunito(size: 13, weight: .bold))
                 .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textPrimary)
                 .frame(maxWidth: .infinity, minHeight: 36)
                 .background(on ? HandyColor.accent : HandyColor.surface, in: Circle())
@@ -243,7 +243,7 @@ struct ReminderMakerView: View {
     private func row(_ r: OwnReminder) -> some View {
         HStack(spacing: HandySpacing.s12) {
             Image(systemName: r.opens.flatMap { id in TOOLS.first { $0.id == id }?.icon } ?? "bell.fill")
-                .font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
+                .font(.nunito(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
                 .frame(width: 34, height: 34).background(HandyColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {

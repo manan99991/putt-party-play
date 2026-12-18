@@ -73,7 +73,7 @@ struct AudioLabView: View {
             }
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(tuner.clarity > 0.85 ? tuner.note : "—").font(.system(size: 80, weight: .bold, design: .rounded))
-                Text(tuner.clarity > 0.85 ? "\(tuner.octave)" : "").font(.system(size: 30, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+                Text(tuner.clarity > 0.85 ? "\(tuner.octave)" : "").font(.nunito(size: 30, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
             }.foregroundStyle(inTune ? HandyColor.success : HandyColor.textPrimary)
             Text(tuner.clarity > 0.85 ? String(format: "%.1f Hz · %@%.0f cents", tuner.hz, tuner.cents >= 0 ? "+" : "", tuner.cents) : "Play a single note…")
                 .font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.textSecondary)
@@ -181,7 +181,7 @@ struct AudioLabView: View {
 
     private var ejectPanel: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "drop.fill").font(.system(size: 56)).foregroundStyle(HandyColor.accent).symbolEffect(.pulse, isActive: ejecting)
+            Image(systemName: "drop.fill").font(.nunito(size: 56)).foregroundStyle(HandyColor.accent).symbolEffect(.pulse, isActive: ejecting)
             Text(L(ejecting ? "Pulsing… hold the phone speaker-down." : "Phone or earbuds get wet? 165 Hz pulses push water out of the speaker grille, like a sports watch does."))
                 .font(HandyFont.body).multilineTextAlignment(.center).foregroundStyle(HandyColor.textSecondary)
             Button {

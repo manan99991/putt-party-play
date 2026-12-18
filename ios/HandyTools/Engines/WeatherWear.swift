@@ -98,7 +98,7 @@ struct WeatherWearCard: View {
         if let s = weather.snapshot {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: HandySpacing.s8) {
-                    Image(systemName: s.symbol).symbolRenderingMode(.multicolor).font(.system(size: 26))
+                    Image(systemName: s.symbol).symbolRenderingMode(.multicolor).font(.nunito(size: 26))
                     VStack(alignment: .leading, spacing: 1) {
                         Text("\(temp(s.tempC)) · \(s.condition)").font(HandyFont.bodyStrong)
                         Text("\(L("High")) \(temp(s.highC)) · \(L("Low")) \(temp(s.lowC)) · \(L("Feels like")) \(temp(s.feelsC))")
@@ -107,11 +107,11 @@ struct WeatherWearCard: View {
                 }
                 Text(L("What to wear")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.textSecondary)
                 ForEach(WeatherWear.advice(s, unwell: unwell, goingOut: goingOut), id: \.self) { line in
-                    Label { Text(L(line)).font(HandyFont.caption) } icon: { Image(systemName: "tshirt").font(.system(size: 11)) }
+                    Label { Text(L(line)).font(HandyFont.caption) } icon: { Image(systemName: "tshirt").font(.nunito(size: 11)) }
                 }
                 if goingOut, s.rainChance >= 0.25, let h = weather.dryHour {
                     Label { Text("\(L("Driest time to head out:")) \(h.formatted(date: .omitted, time: .shortened))").font(HandyFont.caption) }
-                        icon: { Image(systemName: "umbrella").font(.system(size: 11)) }
+                        icon: { Image(systemName: "umbrella").font(.nunito(size: 11)) }
                 }
                 HStack(spacing: 6) {
                     if let u = scheme == .dark ? weather.markDark : weather.markLight {

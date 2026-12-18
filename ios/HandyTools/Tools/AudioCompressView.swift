@@ -44,7 +44,7 @@ struct AudioCompressView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "arrow.down.right.and.arrow.up.left.circle").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "arrow.down.right.and.arrow.up.left.circle").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recording, song or video — Tenzy shrinks its sound to the size you need."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

@@ -17,7 +17,7 @@ struct RecentlyDeletedContacts: View {
             }
             ForEach(bins) { b in
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "trash.circle.fill").font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "trash.circle.fill").font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(b.count) \(L(b.count == 1 ? "contact" : "contacts")) · \(b.date.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
                             .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)

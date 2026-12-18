@@ -21,11 +21,11 @@ struct LiveCaptionsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: HandySpacing.s8) {
                         ForEach(Array(speech.committed.enumerated()), id: \.offset) { _, line in
-                            Text(line).font(.system(size: fontSize, weight: .medium)).foregroundStyle(HandyColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
+                            Text(line).font(.nunito(size: fontSize, weight: .medium)).foregroundStyle(HandyColor.textPrimary).frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        if !speech.live.isEmpty { Text(speech.live).font(.system(size: fontSize, weight: .medium)).foregroundStyle(HandyColor.accent).frame(maxWidth: .infinity, alignment: .leading) }
+                        if !speech.live.isEmpty { Text(speech.live).font(.nunito(size: fontSize, weight: .medium)).foregroundStyle(HandyColor.accent).frame(maxWidth: .infinity, alignment: .leading) }
                         if speech.committed.isEmpty && speech.live.isEmpty {
-                            Text(L(speech.running ? "Listening…" : "Tap Start and captions appear here.")).font(.system(size: fontSize * 0.8)).foregroundStyle(HandyColor.textSecondary)
+                            Text(L(speech.running ? "Listening…" : "Tap Start and captions appear here.")).font(.nunito(size: fontSize * 0.8)).foregroundStyle(HandyColor.textSecondary)
                         }
                         Color.clear.frame(height: 1).id("end")
                     }.padding(HandySpacing.s12)

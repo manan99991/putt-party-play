@@ -21,7 +21,7 @@ struct ForYouCards: View {
                 if let art = UIImage(named: ForYouCards.art(c.kind)) {
                     Image(uiImage: art).resizable().scaledToFit().frame(width: 44, height: 44)
                 } else {
-                    Image(systemName: c.icon).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: c.icon).font(.nunito(size: 16, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 36, height: 36)
                         .background(Color(hex: c.hex), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
@@ -29,13 +29,13 @@ struct ForYouCards: View {
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 // A long title takes a second line rather than being cut off ("Today's photos as one colla…").
-                Text(L(c.title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                Text(L(c.title)).font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
-                Text(L(c.why)).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)
+                Text(L(c.why)).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)
             }
             Spacer(minLength: 4)
             Button { act(c) } label: {
-                Text(L(c.button)).font(.system(size: 13, weight: .semibold))
+                Text(L(c.button)).font(.nunito(size: 13, weight: .semibold))
                     .foregroundStyle(primary ? HandyColor.onAccent : HandyColor.accent)
                     .padding(.horizontal, 12).frame(minHeight: 34)
                     .background(primary ? AnyShapeStyle(HandyColor.accent) : AnyShapeStyle(Color.clear), in: Capsule())
@@ -45,7 +45,7 @@ struct ForYouCards: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("foryou-action-\(c.kind.rawValue)")
             Button { withAnimation(.easeOut(duration: HandyMotion.fast)) { ForYou.notNow(c); changed() } } label: {
-                Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+                Image(systemName: "xmark").font(.nunito(size: 11, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
                     .frame(width: 28, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)

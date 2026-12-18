@@ -173,7 +173,7 @@ struct AudioTagsView: View {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
                 HandyColor.accent.opacity(0.15)
-                Image(systemName: "music.note").font(.system(size: 64)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "music.note").font(.nunito(size: 64)).foregroundStyle(HandyColor.accent)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
