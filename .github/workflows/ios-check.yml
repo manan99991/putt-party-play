@@ -26,6 +26,7 @@ jobs:
     # two other branches held the Macs; that limit is GitHub's and can't be raised here. A self-hosted job waits as
     # long as it needs, so a dispatch can ask for the Mac mini instead (runner: mac).
     runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    timeout-minutes: 300  # headroom for the serial mini: compile (≤150) + unit (≤45) + smoke (≤60) + setup, each step capped on its own
     defaults:
       run: { working-directory: ios }
     steps:
@@ -50,11 +51,23 @@ jobs:
           # Add both Homebrew prefixes (Apple Silicon /opt/homebrew, Intel /usr/local) and only install if missing.
           export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
           { command -v xcodegen >/dev/null 2>&1 || brew install xcodegen; xcodegen generate; xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
-      - name: Test (engine unit + every-tool UI smoke)
-        # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
-        # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs
-        # only unit + smoke; the full suites gate the TestFlight upload in ios.yml.
-        timeout-minutes: 105  # measured 11 Dec: build + unit ~50 min, smoke 9 parts ~28 min; 75 cut a passing run off
+      # 18 Dec: the old single `xcodebuild test` step built the app AND ran the tests under ONE 105-min clock. On the
+      # serial Mac mini (`tenzy-mac`) the build-for-testing alone ate the whole budget, so the step was cancelled at
+      # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
+      # heavy compile from the test runs, each with its own budget, and reuse the built products (the .xctestrun in
+      # DD/Build/Products) across the runs so the tests are fast and actually finish with a real pass/fail.
+      - name: Build the app + tests once (DD) — the one heavy compile, on its own clock
+        timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|\*\* .*(SUCCEEDED|FAILED)" || true
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+          ls DD/Build/Products/*.xctestrun
+      - name: Boot a clean simulator (once, reused by both test runs)
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '
@@ -62,34 +75,46 @@ jobs:
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
-          echo "simulator=$UDID"
-          # 11 Dec: this check skipped ios.yml's simulator setup. A unit test asked for photo access, the "Allow?"
-          # popup had nobody to tap it, and the run sat 90 min (earlier runs: 'Failed to terminate' behind the same
-          # popup). Same setup as ios.yml now: clean simulator, on-screen keyboard, every permission granted first.
+          echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
+          # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.
           xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-          # Live log to ci-logs (ios-live-check) every 10 min and on any freeze, so a stuck run is read while it runs.
-          HW_LOG=build.log HW_PART=check GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
-          # The per-test limits stay: they turned the hang into a 2.5-min failure; without them it cost 90 min.
-          xcodebuild test \
+      - name: Unit tests (engine) — reuse DD, no rebuild
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          HW_LOG=unit.log HW_PART=check-unit GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-unit.log 2>&1 &
+          # The per-test limits stay: they turn a hang into a fast failure instead of eating the whole budget.
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
-            -project HandyTools.xcodeproj -scheme HandyTools \
-            -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            -skipPackagePluginValidation -skipMacroValidation \
-            -only-testing:HandyToolsTests -only-testing:HandyToolsUITests/ToolSmokeTests \
+            -destination "id=$SIM_UDID" -only-testing:HandyToolsTests \
+            2>&1 | tee unit.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" unit.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST SUCCEEDED" unit.log
+      - name: UI smoke + freeze gates (every tool) — reuse DD, no rebuild
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          # Reboot clean between runs so the smoke pass doesn't inherit the unit pass's state (the mini keeps it).
+          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null || true; xcrun simctl erase "$SIM_UDID" || true
+          xcrun simctl boot "$SIM_UDID" || true; xcrun simctl bootstatus "$SIM_UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
+            -destination "id=$SIM_UDID" \
+            -only-testing:HandyToolsUITests/ToolSmokeTests \
             -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
-            2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD" || true
-          # Surface compile errors + failing tests as check annotations (readable via the API even when log downloads are blocked).
-          # Only real failures: app log lines also contain "error:" (Photos, model catalog) and once filled all 20 slots.
-          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|exceeded|timed out" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
-          grep -q "TEST SUCCEEDED" build.log
+            2>&1 | tee smoke.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" smoke.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST SUCCEEDED" smoke.log
       - name: Publish build log
         if: always()
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (errors)"; grep -E "error:|warning:.*unused|BUILD|\*\*" ios/build.log 2>/dev/null | head -200; echo "== every failure ($(grep -cE "Test Case .*passed" ios/build.log 2>/dev/null) passed)"; grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/build.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; the final 'started' with no result is the one that hung)"; grep -E "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/build.log 2>/dev/null | tail -80; } > ios-check.log
+          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
