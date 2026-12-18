@@ -1,7 +1,11 @@
 <resources>
     <style name="Theme.HandyTools" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <!-- Dark status-bar icons would vanish on the near-black aurora ground: use light icons. -->
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Branded launch: the brand gradient shows instantly on tap (no light flash), matching Home's
+             first paint so the hand-off to the aurora Home has no colour/brightness seam. -->
+        <item name="android:windowBackground">@drawable/launch_brand</item>
     </style>
     <style name="Theme.HandyTools.Ring" parent="android:Theme.Material.NoActionBar.Fullscreen">
         <item name="android:windowBackground">#0E0E12</item>

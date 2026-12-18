@@ -122,7 +122,11 @@ targets:
         # 5 Dec (Manan): iPhone's own buttons and prompts (Paste, permission dialogs) showed English in a Spanish Tenzy:
         # the app has to declare the languages it speaks for iOS to use them.
         CFBundleLocalizations: [en, es, fr, de, it, pt, hi, ja, zh-Hans]
-        UILaunchScreen: {}
+        # Branded launch: the Figma background colour #070620 (LaunchBackground colour asset) shows the
+        # instant the app is tapped — never a plain black void — and it is Home's own base colour, so the
+        # hand-off to the aurora Home has no colour seam (spec §1 color/bg).
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false

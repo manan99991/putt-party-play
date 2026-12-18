@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Branded launch background: the Figma base colour #070620 with the same top violet glow Home paints
+     on its first frame, so tapping Tenzy shows the brand instantly (never a light flash) and the hand-off
+     to the aurora Home has no colour or brightness seam. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="#FF070620" />
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#4D7B5CFF"
+                android:centerColor="#2E2A1F6B"
+                android:endColor="#00070620" />
+        </shape>
+    </item>
+</layer-list>
