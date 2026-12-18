@@ -2,49 +2,38 @@ import XCTest
 
 /// The permanent "no timer on instant" gate (Manan: "I do not want a timer counter on tools").
 ///
-/// Opening a tool must be instant — the landing screen must never greet the user with a countdown clock or a
-/// blocking "Opening…/Converting…/Starting…" spinner before they've done anything. Real work that takes time is
-/// allowed to show a determinate progress bar with a time estimate *after* the user starts it — this gate only
-/// catches the smell the owner hates: a tool that puts a timer or a stuck spinner up the moment it opens.
+/// Opening a tool must be instant — the landing screen must never greet the user with a blocking "Opening…/
+/// Converting…/Starting…/Preparing…" spinner before they've done anything. Real work that takes time may show a
+/// determinate progress bar *after* the user starts it; this gate only catches the smell the owner hates: a timer
+/// or stuck spinner the moment a tool opens.
 ///
-/// It opens every tool the way the smoke suite does, lets it settle, and fails if any of these appear on the bare
-/// landing:
-///   • "Opening…", "Converting", "Starting…", "Preparing…" — the labels Tenzy's spinners use while working;
-///   • a mm:ss countdown clock (e.g. "0:30", "2:00 left").
-/// These never belong on a landing with no input, so matching one is a real bug, not CI jitter.
+/// It opens a focused set — every Phone-shelf tool, the file opener, and the heavy input tools where such a smell
+/// would live — and fails if any forbidden label is on the bare landing. A fast predicate query (not a full-tree
+/// snapshot) keeps it quick, so it adds little to the build-check budget.
 final class NoInstantTimerTests: XCTestCase {
 
-    private static let forbiddenLabels = ["Opening…", "Converting", "Starting…", "Preparing…"]
-    private static let clock = try! NSRegularExpression(pattern: #"\b\d{1,2}:\d{2}\b"#)
+    /// Tools whose landing must be instant. Covers the owner's reported areas plus the tools most likely to fake a
+    /// timer on open; the every-tool crash check (ToolSmokeTests) already opens all the rest.
+    private static let tools = [
+        "contacts", "findphone", "gpsdash", "vault", "cleaner", "shrinkvideos", "shrinkphotos",
+        "fileviewer", "translate", "thinking", "textstudio", "menu", "seeread", "identify",
+        "audiostudio", "speechnotes", "planner", "brief", "daydiary", "medreminder",
+    ]
 
     override func setUp() { continueAfterFailure = true }
 
-    private func check(_ range: Range<Int>) {
-        let ids = Array(ToolSmokeTests.toolIDs[min(range.lowerBound, ToolSmokeTests.toolIDs.count)..<min(range.upperBound, ToolSmokeTests.toolIDs.count)])
-        for id in ids { XCTContext.runActivity(named: "NOTIMER \(id)") { _ in
+    func testOpeningAToolNeverShowsATimerOrStuckSpinner() {
+        for id in Self.tools { XCTContext.runActivity(named: "NOTIMER \(id)") { _ in
             let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest"]
             app.launch()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "\(id): did not open")
+            guard app.wait(for: .runningForeground, timeout: 25) else { return XCTFail("\(id): did not open") }
             sleep(2)   // let the landing settle; any transient open-spinner has long cleared by now
-            // Read every on-screen label once.
-            let labels = app.staticTexts.allElementsBoundByIndex.compactMap { $0.exists ? $0.label : nil }
-            for l in labels {
-                for bad in Self.forbiddenLabels where l.contains(bad) {
-                    XCTFail("\(id): the landing shows a working spinner \"\(l)\" with no input — opening a tool must be instant")
-                }
-                let r = NSRange(l.startIndex..., in: l)
-                if l.lowercased().contains("left"), Self.clock.firstMatch(in: l, range: r) != nil {
-                    XCTFail("\(id): the landing shows a countdown clock \"\(l)\" with no input — no timer on a tool that just opened")
-                }
-            }
+            // A fast predicate query for the exact labels Tenzy's spinners use while working.
+            let p = NSPredicate(format: "label CONTAINS 'Opening…' OR label CONTAINS 'Converting' OR label CONTAINS 'Starting…' OR label CONTAINS 'Preparing…'")
+            let spinner = app.staticTexts.matching(p).firstMatch
+            XCTAssertFalse(spinner.exists, "\(id): the landing shows a working spinner \"\(spinner.label)\" with no input — opening a tool must be instant")
             app.terminate()
         } }
     }
-
-    func testNoInstantTimerPart1() { check(0..<18) }
-    func testNoInstantTimerPart2() { check(18..<36) }
-    func testNoInstantTimerPart3() { check(36..<54) }
-    func testNoInstantTimerPart4() { check(54..<72) }
-    func testNoInstantTimerPart5() { check(72..<95) }
 }

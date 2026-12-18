@@ -26,6 +26,10 @@ struct TextStudioView: View {
 
     private var overQuota: Bool { !Usage.hasRoom("ai", limit: Limits.freeAiPerDay) }
     private var stats: TextTools.Stats { TextTools.stats(text) }
+    // Kept out of the view body so the type-checker has nothing heavy to do there.
+    private var draftTrimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var draftActive: Bool { !draftTrimmed.isEmpty && output.isEmpty }
+    private var draftSummary: String { String(draftTrimmed.prefix(80)) }
 
     private let sampleText = "teh meeting is tomorow at 3 , i think we shoud prepare the slides before then. also remember to send the invoice by friday."
     var body: some View {
@@ -92,8 +96,7 @@ struct TextStudioView: View {
             else if text.isEmpty, output.isEmpty { text = ToolDraft.shared.text(for: "textstudio") }   // pick up where you left off
         }
         // Abandoned-tool nudge: a draft while there's text with no result yet; cleared once there's a result or it's emptied.
-        .toolDraft(id: "textstudio", active: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && output.isEmpty,
-                   summary: String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(80)), text: text)
+        .toolDraft(id: "textstudio", active: draftActive, summary: draftSummary, text: text)
     }
 
     private var label: String {

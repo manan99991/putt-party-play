@@ -31,6 +31,9 @@ struct ThinkBoxView: View {
     @FocusState private var focused: Bool
 
     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
+    // Kept out of the view body so the type-checker has nothing heavy to do there.
+    private var draftActive: Bool { !trimmed.isEmpty && talk.turns.isEmpty && !thinking }
+    private var draftSummary: String { String(trimmed.prefix(80)) }
 
     var body: some View {
         ToolPage(title: "Think it through", subtitle: "Whatever's on your mind — worries, a decision, a to-do list, a question. Tenzy works out what you need.", working: thinking || reading) {
@@ -65,8 +68,7 @@ struct ThinkBoxView: View {
         .onAppear { history = ThinkHistory.load(); talk.detail = detail }
         .onChange(of: detailRaw) { _, _ in talk.detail = detail }
         // Abandoned-tool nudge: a draft while there's typed-but-unanswered input; cleared once it's answered or emptied.
-        .toolDraft(id: "thinking", active: !trimmed.isEmpty && talk.turns.isEmpty && !thinking,
-                   summary: String(trimmed.prefix(80)), text: input)
+        .toolDraft(id: "thinking", active: draftActive, summary: draftSummary, text: input)
     }
 
     // MARK: - Asking

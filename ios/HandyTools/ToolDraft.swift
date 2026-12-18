@@ -125,8 +125,9 @@ struct DraftNudgeBanner: View {
     var body: some View {
         Group {
             if let d = store.latest, !dismissed {
+                let title = L("You started") + " " + L(d.toolName)
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    Label(L("You started") + " " + L(d.toolName), systemImage: "arrow.uturn.forward.circle.fill")
+                    Label(title, systemImage: "arrow.uturn.forward.circle.fill")
                         .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     if !d.summary.isEmpty {

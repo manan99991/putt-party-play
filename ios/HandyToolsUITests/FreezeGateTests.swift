@@ -51,4 +51,25 @@ final class FreezeGateTests: XCTestCase {
 
     /// File options / File opener — opening a handed-over file must never stall (the .vob report).
     func testFileOptionsNeverFreezes() { drive("fileviewer") }
+
+    /// Startup itself: a cold launch must reach the first interactive paint without ever blocking the main thread
+    /// (the branded launch screen the shell worker is adding must not hide a startup hang). Launches to Home with no
+    /// deep-link route, waits for an interactive element (the search field) to be hittable, then checks the worst
+    /// main-thread stall since the very first line of app init stayed under the bar.
+    func testColdLaunchToFirstPaintNeverHangs() {
+        let app = XCUIApplication.tenzy()
+        app.launchArguments = ["-route", "home", "-uitest"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "cold launch did not reach the foreground")
+        // First interactive paint: an element the user can act on is on screen and hittable.
+        let search = app.textFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 20), "cold launch never reached an interactive Home — a startup hang")
+        let readout = app.descendants(matching: .any).matching(identifier: "freeze.maxms").firstMatch
+        XCTAssertTrue(readout.waitForExistence(timeout: 5), "startup: no freeze readout — FreezeWatch not wired")
+        let ms = Int(readout.label) ?? -1
+        print("FREEZE| coldlaunch maxStallMs=\(ms)")
+        XCTAssertGreaterThanOrEqual(ms, 0, "startup: freeze readout unreadable (got '\(readout.label)')")
+        XCTAssertLessThan(ms, barMs, "startup: the main thread was blocked \(ms) ms (bar \(barMs) ms) during launch — a startup freeze")
+        app.terminate()
+    }
 }
