@@ -78358,5 +78358,25 @@
   "ja": "メッセージをもう1つ追加",
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
+ },
+ "Save to gallery": {
+  "de": "In Galerie speichern",
+  "es": "Guardar en la galería",
+  "fr": "Enregistrer dans la galerie",
+  "hi": "गैलरी में सेव करें",
+  "it": "Salva in galleria",
+  "ja": "ギャラリーに保存",
+  "pt": "Salvar na galeria",
+  "zh": "保存到图库"
+ },
+ "Pro is the brain's best version of your shot — brighter, cleaner and sharper. As shot is the untouched photo. Nothing saves until you tap Save.": {
+  "de": "„Pro“ ist die beste Version deiner Aufnahme – heller, sauberer und schärfer. „Original“ ist das unbearbeitete Foto. Es wird nichts gespeichert, bis du auf „Speichern“ tippst.",
+  "es": "«Pro» es la mejor versión de tu foto: más brillante, más limpia y más nítida. «Original» es la foto sin retocar. No se guarda nada hasta que tocas Guardar.",
+  "fr": "« Pro » est la meilleure version de votre photo : plus lumineuse, plus nette et plus propre. « Original » est la photo non retouchée. Rien n'est enregistré tant que vous n'appuyez pas sur Enregistrer.",
+  "hi": "“Pro” आपकी तस्वीर का सबसे बेहतर रूप है — ज़्यादा उजली, साफ़ और शार्प। “जैसी ली” बिना बदली तस्वीर है। जब तक आप सेव नहीं दबाते, कुछ भी सेव नहीं होता।",
+  "it": "«Pro» è la versione migliore del tuo scatto: più luminosa, più pulita e più nitida. «Originale» è la foto non ritoccata. Non viene salvato nulla finché non tocchi Salva.",
+  "ja": "「Pro」は、明るく、クリアで、くっきり仕上げた写真のベスト版です。「撮ったまま」は未加工の写真です。保存をタップするまで何も保存されません。",
+  "pt": "«Pro» é a melhor versão da tua foto: mais clara, mais limpa e mais nítida. «Original» é a foto sem retoques. Nada é guardado até tocares em Guardar.",
+  "zh": "“Pro”是这张照片的最佳版本——更亮、更干净、更清晰。“原图”是未处理的照片。点按“保存”前不会保存任何内容。"
  }
 }

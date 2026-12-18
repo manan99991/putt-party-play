@@ -2,7 +2,10 @@ package com.handytools.app.tools.power
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CameraMetadata
@@ -20,9 +23,11 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,15 +46,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton
@@ -103,6 +114,14 @@ fun ProCameraToolScreen() {
     var isoFrac by remember { mutableFloatStateOf(0.3f) }
     var expFrac by remember { mutableFloatStateOf(0.3f) }
 
+    // After the shutter: the shot waits here with its Pro version, so you see exactly what you'll keep before it saves.
+    val scope = rememberCoroutineScope()
+    var shotOriginal by remember { mutableStateOf<Bitmap?>(null) }
+    var shotPro by remember { mutableStateOf<Bitmap?>(null) }
+    var showPro by remember { mutableStateOf(true) }
+    var working by remember { mutableStateOf(false) }
+    var saved by remember { mutableStateOf(false) }
+
     fun isoValue(): Int = isoRange?.let { (it.lower + (it.upper - it.lower) * isoFrac).roundToInt().coerceIn(it.lower, it.upper) } ?: 0
     // Exposure maps on a log scale so the slider feels even across 1/10000s .. 1s.
     fun expNanos(): Long = expRange?.let {
@@ -145,17 +164,35 @@ fun ProCameraToolScreen() {
         onDispose { try { provider?.unbindAll() } catch (_: Throwable) {} }
     }
 
+    // Take the shot into memory, make the Pro version (the brain: exposure, contrast, colour, denoise, sharpen), and
+    // hand both back so the person sees exactly what they'll keep before anything saves. A failed shot never saves.
     fun capture() {
-        val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "Tenzy-${System.currentTimeMillis()}.jpg")
-            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Tenzy")
-        }
-        val output = ImageCapture.OutputFileOptions.Builder(ctx.contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values).build()
-        imageCapture.takePicture(output, ContextCompat.getMainExecutor(ctx), object : ImageCapture.OnImageSavedCallback {
-            override fun onImageSaved(result: ImageCapture.OutputFileResults) { Toast.makeText(ctx, com.handytools.app.I18n.t("Saved to Pictures/Tenzy"), Toast.LENGTH_SHORT).show() }
-            override fun onError(exc: ImageCaptureException) { Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't save that shot."), Toast.LENGTH_SHORT).show() }
+        if (working) return
+        working = true; saved = false
+        imageCapture.takePicture(ContextCompat.getMainExecutor(ctx), object : ImageCapture.OnImageCapturedCallback() {
+            override fun onCaptureSuccess(image: ImageProxy) {
+                val rotation = image.imageInfo.rotationDegrees
+                val raw = try { image.toBitmap() } catch (_: Throwable) { null }
+                image.close()
+                val upright = raw?.let { uprightCapped(it, rotation) }
+                if (upright == null) { working = false; Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't save that shot."), Toast.LENGTH_SHORT).show(); return }
+                scope.launch {
+                    val pro = withContext(Dispatchers.Default) { brainEnhance(upright) }
+                    shotOriginal = upright; shotPro = pro; showPro = true; working = false
+                }
+            }
+            override fun onError(exc: ImageCaptureException) {
+                working = false; Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't save that shot."), Toast.LENGTH_SHORT).show()
+            }
         })
+    }
+
+    fun saveShot(bmp: Bitmap) {
+        scope.launch {
+            val ok = withContext(Dispatchers.Default) { saveToGallery(ctx, bmp) }
+            saved = ok
+            Toast.makeText(ctx, com.handytools.app.I18n.t(if (ok) "Saved to Pictures/Tenzy" else "Couldn't save that shot."), Toast.LENGTH_SHORT).show()
+        }
     }
 
     PowerToolPage("procam") {
@@ -163,6 +200,24 @@ fun ProCameraToolScreen() {
             Text(com.handytools.app.I18n.t("Pro Camera needs camera access. Nothing is uploaded — photos save to your gallery only."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(12.dp))
             HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
+        } else if (shotPro != null) {
+            val shown = (if (showPro) shotPro else shotOriginal) ?: shotPro!!
+            Text(com.handytools.app.I18n.t("Do you like it?"), style = MaterialTheme.typography.titleMedium, color = Handy.palette.textPrimary)
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp))) {
+                Image(shown.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth())
+            }
+            Spacer(Modifier.height(10.dp))
+            ChipRow {
+                HChip("Pro", showPro) { showPro = true }
+                HChip("As shot", !showPro) { showPro = false }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                HPrimaryButton(if (saved) "Saved" else "Save to gallery", Modifier.weight(1f), enabled = !saved) { saveShot(shown) }
+                HChip("Retake", false) { shotPro = null; shotOriginal = null; saved = false }
+            }
+            NoteText(com.handytools.app.I18n.t("Pro is the brain's best version of your shot — brighter, cleaner and sharper. As shot is the untouched photo. Nothing saves until you tap Save."))
         } else {
             Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp))) {
                 AndroidView(factory = { previewView }, modifier = Modifier.fillMaxWidth())
@@ -187,9 +242,41 @@ fun ProCameraToolScreen() {
             }
             Spacer(Modifier.height(14.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HPrimaryButton("Capture", Modifier.fillMaxWidth()) { capture() }
+                HPrimaryButton(if (working) "Working…" else "Capture", Modifier.fillMaxWidth(), enabled = !working) { capture() }
             }
         }
         NoteText(com.handytools.app.I18n.t("Manual ISO and shutter work on phones that allow it (most mid-range and up); elsewhere it falls back to auto so you always get a shot. Photos save to Pictures/Tenzy — nothing leaves the phone."))
     }
 }
+
+/// Turn the captured frame upright and cap its long edge so the brain runs fast on any phone (a share-ready photo
+/// doesn't need the full sensor resolution, and the pure enhancement is linear in pixels).
+private fun uprightCapped(src: Bitmap, rotationDegrees: Int, maxEdge: Int = 2048): Bitmap {
+    val m = Matrix()
+    if (rotationDegrees != 0) m.postRotate(rotationDegrees.toFloat())
+    val longest = maxOf(src.width, src.height)
+    if (longest > maxEdge) { val s = maxEdge.toFloat() / longest; m.postScale(s, s) }
+    return if (m.isIdentity) src else Bitmap.createBitmap(src, 0, 0, src.width, src.height, m, true)
+}
+
+/// Run the photo brain over a bitmap: read it, decide the scene-aware fix, apply it. Returns a new bitmap.
+private fun brainEnhance(src: Bitmap): Bitmap {
+    val w = src.width; val h = src.height
+    val px = IntArray(w * h)
+    src.getPixels(px, 0, w, 0, 0, w, h)
+    val out = PhotoBrain.enhance(px, w, h, null)
+    val dst = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    dst.setPixels(out, 0, w, 0, 0, w, h)
+    return dst
+}
+
+/// Write a bitmap to Pictures/Tenzy as a JPEG. Nothing leaves the phone.
+private fun saveToGallery(ctx: Context, bmp: Bitmap): Boolean = try {
+    val values = ContentValues().apply {
+        put(MediaStore.Images.Media.DISPLAY_NAME, "Tenzy-${System.currentTimeMillis()}.jpg")
+        put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Tenzy")
+    }
+    val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+    uri != null && (ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) } == true)
+} catch (_: Throwable) { false }

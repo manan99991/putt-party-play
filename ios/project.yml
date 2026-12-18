@@ -312,6 +312,7 @@ targets:
       - HandyTools/Engines/RoutePlan.swift
       - HandyTools/Engines/SizeTarget.swift
       - HandyTools/Engines/ImageStudio.swift
+      - HandyTools/Engines/PhotoBrain.swift
       - HandyTools/Engines/PassportPhoto.swift
       - HandyTools/Engines/PassportCheck.swift
       - HandyTools/Engines/GrayPixels.swift
