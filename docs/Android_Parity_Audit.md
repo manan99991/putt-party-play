@@ -164,7 +164,7 @@ and the page explains how to turn hands-free saving on in Settings.
 | `pdfpages` Organize Pages | `pdfpages` | Thumbnail grid drag to reorder (Android uses arrows) |
 | `zipmaker` Make a Zip | `zipmaker` | Password zip, file list preview |
 | `identify` Identify | `identify` | Plants and breeds named (Android names objects and barcodes) |
-| `post` Social Video | `post` | Per-app checklist and captions as on iPhone (Android shorter) |
+| `post` Social Video | `post` | Checked 18 Dec: the engine already matches (all 14 platforms, per-app plan/steps, captions-with-tags, splits, size limits, groups, prepare, send) and neither phone shows the plan steps in the UI — so the audit's "per-app checklist" note was wrong. Two real gaps remain: (1) burned-in on-screen captions of what's said (iOS has a Captions toggle; Android's recogniser-based caption burn lives on `android-parity-builder` as `videoCaptions`, not on this branch yet), and (2) the cover-frame picker (iOS lets you choose the opening still). |
 | `stitch` Long Screenshot | `stitch` | Auto overlap trim preview controls |
 | `medreminder` Medicine Reminders | `medreminder` | Caregiver share and refill flows are lighter |
 | `findphone` Find My Phone | `findphone` | Phone Guard options lighter |
