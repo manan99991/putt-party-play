@@ -137,17 +137,15 @@ class LegacyVideoOnDeviceTest {
         // Never a "can't play" line.
         assertNull("a 'can't play' card showed", device.findObject(By.textContains("can't play this kind of video yet")))
         open!!.click()
-        // The direct player comes up fast: a live SurfaceView decoding on the fly — NOT the old blocking "converting…"
-        // card (which shows a progress bar and no SurfaceView). A SurfaceView here = viewing started without a transcode.
-        val surface = device.wait(Until.findObject(By.clazz("android.view.SurfaceView")), 15_000)
-        assertNotNull("Open didn't bring up the live player (no SurfaceView)", surface)
+        // The direct player comes up fast and reaches "Playing" — decoded on the fly, NOT after a full transcode. (The
+        // player surface carries a spoken label with its state; a bare SurfaceView isn't in the a11y tree.)
+        val playing = device.wait(Until.findObject(By.descContains("Playing video")), 20_000)
+        assertNotNull("Open didn't play the video on the fly (player never reached Playing)", playing)
         // It was never blocked by a "converting…" screen before viewing, and never said it can't play.
         assertNull("a blocking converting screen showed before viewing",
             device.findObject(By.textContains("can't play this kind of video on its own")))
         assertNull("a 'can't play' card showed after Open", device.findObject(By.textContains("can't play this kind of video yet")))
-        // Give it a moment; the picture is being drawn to the SurfaceView (decode logs prove frames come out).
-        device.wait(Until.findObject(By.clazz("android.view.SurfaceView")), 3_000)
-        log("Open: live player (SurfaceView) up on the fly, no blocking convert")
+        log("Open: played on the fly (player reached Playing), no blocking convert")
     }
 
     /** Each file inside a ZIP, and inside a gzipped TAR, opens on its own page with Open first. */

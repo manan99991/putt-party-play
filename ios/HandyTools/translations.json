@@ -79158,5 +79158,45 @@
   "ja": "もう一度再生",
   "pt": "Reproduzir de novo",
   "zh": "再次播放"
+ },
+ "Playing video": {
+  "de": "Video wird abgespielt",
+  "es": "Reproduciendo vídeo",
+  "fr": "Lecture de la vidéo",
+  "hi": "वीडियो चल रहा है",
+  "it": "Riproduzione del video",
+  "ja": "動画を再生中",
+  "pt": "A reproduzir vídeo",
+  "zh": "正在播放视频"
+ },
+ "Video paused": {
+  "de": "Video pausiert",
+  "es": "Vídeo en pausa",
+  "fr": "Vidéo en pause",
+  "hi": "वीडियो रुका हुआ",
+  "it": "Video in pausa",
+  "ja": "動画を一時停止",
+  "pt": "Vídeo em pausa",
+  "zh": "视频已暂停"
+ },
+ "Video ended": {
+  "de": "Video beendet",
+  "es": "Vídeo finalizado",
+  "fr": "Vidéo terminée",
+  "hi": "वीडियो समाप्त",
+  "it": "Video terminato",
+  "ja": "動画終了",
+  "pt": "Vídeo terminado",
+  "zh": "视频已结束"
+ },
+ "Loading video": {
+  "de": "Video wird geladen",
+  "es": "Cargando vídeo",
+  "fr": "Chargement de la vidéo",
+  "hi": "वीडियो लोड हो रहा है",
+  "it": "Caricamento del video",
+  "ja": "動画を読み込み中",
+  "pt": "A carregar vídeo",
+  "zh": "正在加载视频"
  }
 }

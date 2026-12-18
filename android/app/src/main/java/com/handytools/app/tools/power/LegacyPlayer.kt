@@ -47,6 +47,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.handytools.app.I18n
@@ -306,9 +308,18 @@ private fun LegacyPlayerSurface(path: String, ctx: Context, uri: Uri, name: Stri
 
     if (state == LegacyPlayback.State.FAILED) { fallback(); return }
 
+    // A spoken label on the player surface (also what tests read, since a bare SurfaceView isn't in the a11y tree):
+    // says plainly whether it's playing, paused, ended or still loading.
+    val desc = when (state) {
+        LegacyPlayback.State.PLAYING -> "Playing video"
+        LegacyPlayback.State.PAUSED -> "Video paused"
+        LegacyPlayback.State.ENDED -> "Video ended"
+        else -> "Loading video"
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(Modifier.fillMaxWidth().aspectRatio(ratio.coerceIn(0.3f, 3f)).clip(RoundedCornerShape(12.dp))
-            .background(ComposeColor.Black).testTag("legacy-player"), contentAlignment = Alignment.Center) {
+            .background(ComposeColor.Black).testTag("legacy-player").semantics { contentDescription = I18n.t(desc) },
+            contentAlignment = Alignment.Center) {
             AndroidView(factory = { c ->
                 SurfaceView(c).apply {
                     holder.addCallback(object : SurfaceHolder.Callback {
