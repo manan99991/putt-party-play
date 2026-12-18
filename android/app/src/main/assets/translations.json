@@ -54247,5 +54247,15 @@
   "ja": "音声だけ",
   "pt": "Apenas o som",
   "zh": "仅音频"
+ },
+ "Keep \"Strip location & metadata\" on and the clean copy won't carry it.": {
+  "de": "Lass „Standort & Metadaten entfernen“ an, dann trägt die saubere Kopie es nicht.",
+  "es": "Mantén activado «Quitar ubicación y metadatos» y la copia limpia no lo llevará.",
+  "fr": "Laissez « Supprimer position et métadonnées » activé et la copie propre ne la conservera pas.",
+  "hi": "\"स्थान और मेटाडेटा हटाएँ\" चालू रखें, तो साफ़ कॉपी में यह नहीं रहेगा।",
+  "it": "Tieni attivo «Rimuovi posizione e metadati» e la copia pulita non la conterrà.",
+  "ja": "「位置情報とメタデータを削除」をオンにすれば、クリーンなコピーには残りません。",
+  "pt": "Mantém \"Remover localização e metadados\" ligado e a cópia limpa não a levará.",
+  "zh": "保持“清除位置与元数据”开启，干净副本就不会带有它。"
  }
 }

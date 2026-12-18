@@ -65,6 +65,18 @@ internal object ScrubberEngine {
         return DocEngine.loadBitmap(ctx, uri, maxEdge)
     }
 
+    /** True when the photo carries GPS coordinates in its EXIF — the "this photo contains your location"
+     *  warning, read from the original before the clean copy strips it. Never throws. */
+    fun hasLocation(ctx: Context, uri: Uri): Boolean = try {
+        ctx.contentResolver.openInputStream(uri)?.use { ins ->
+            androidx.exifinterface.media.ExifInterface(ins).latLong != null
+        } ?: false
+    } catch (_: Throwable) { false }
+
+    /** The location-card line, so a test holds the exact words. */
+    fun locationNote(hasLocation: Boolean): String =
+        if (hasLocation) "This photo contains your location" else "No location data in this photo"
+
     private val faceOptions = FaceDetectorOptions.Builder()
         .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
         .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_NONE)
