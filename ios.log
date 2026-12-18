@@ -1,0 +1,122 @@
+
+===== 02:36:34 machine
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Xcode 27.3
+Build version 27C47
+v22.12.0
+/dev/disk3s5   228Gi   149Gi    47Gi    76%    926k  493M    0%   /System/Volumes/Data
+signing team matches the saved key's team: yes
+
+===== 02:36:34 source (game files built by Claude from zzzwarm main, all checks green)
+window.ZZ_APP={lastNight:100,release:false,stamp:"2026-12-18T08:34Z",stats:""};
+
+zen tracks:        5
+
+===== 02:36:35 npm ci + cap sync ios
+✔ Updating iOS plugins in 434.67μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 9 Capacitor plugins for ios:
+       @capacitor-community/admob@8.3.0
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/screen-orientation@8.0.2
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 13.43ms
+[info] Sync finished in 0.052s
+
+===== 02:36:37 App Store Connect key
+
+===== 02:36:37 distribution certificate into a temporary keychain
+  1) 29667DAFAEA73A78D74DD14863B0BEF9B6C19BA8 "Apple Distribution: Manan Shah (5622NBPJ9W)"
+     1 valid identities found
+
+===== 02:36:37 waiting for the iPhone, cable or Wi-Fi (up to 20 min)
+device: Serendipity iPhone17,2 iOS 27.3 pair paired devmode enabled
+udid 000081…
+
+===== 02:36:42 register the iPhone with Apple (needed for an ad hoc install)
+/Users/mananshah/.local/dl/zz-cab/v/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+already registered: Serendipity ENABLED
+
+===== 02:36:47 build number
+build 2612180236
+
+===== 02:36:47 Swift packages
+  capacitor-swift-pm: https://github.com/ionic-team/capacitor-swift-pm.git @ 8.6.0
+  CapApp-SPM: /Users/mananshah/.local/dl/zz-cab/src/ios/App/CapApp-SPM @ local
+  CapacitorFilesystem: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/filesystem @ local
+  CapacitorCommunityAdmob: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor-community/admob @ local
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads.git @ 13.11.0
+  CapacitorHaptics: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/haptics @ local
+  CapacitorSplashScreen: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/splash-screen @ local
+  CapacitorCommunityInAppReview: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor-community/in-app-review @ local
+  CapacitorLocalNotifications: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/local-notifications @ local
+  IONFilesystemLib: https://github.com/ionic-team/ion-ios-filesystem.git @ 2.0.1
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  CapacitorShare: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/share @ local
+
+2026-12-18 02:36:55.616 xcodebuild[37099:2185064] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+resolved source packages: CapacitorStatusBar, CapacitorScreenOrientation, capacitor-swift-pm, CapApp-SPM, CapacitorFilesystem, CapacitorCommunityAdmob, GoogleMobileAds, CapacitorHaptics, CapacitorSplashScreen, CapacitorCommunityInAppReview, CapacitorLocalNotifications, IONFilesystemLib, GoogleUserMessagingPlatform, CapacitorShare
+
+===== 02:36:55 archive
+  Expected in:     <F6F8AD2B-437C-36B8-8514-0932E2C5709A> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
+2026-12-18 02:36:56.062 xcodebuild[37204:2185762] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
+Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <F6F8AD2B-437C-36B8-8514-0932E2C5709A> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x705404690 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <F6F8AD2B-437C-36B8-8514-0932E2C5709A> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+--
+--
+
+2026-12-18 02:36:56.072 xcodebuild[37204:2185775]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1174.21.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1174.21.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release -destination generic/platform=iOS -archivePath /Users/mananshah/.local/dl/zz-cab/Zzzwarm.xcarchive -derivedDataPath /Users/mananshah/.local/dl/zz-cab/dd DEVELOPMENT_TEAM=5622NBPJ9W CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CURRENT_PROJECT_VERSION=2612180236 MARKETING_VERSION=1.0
+
+Build settings from command line:
+--
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/zz-cab/dd/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/zz-cab/dd/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+===== 02:37:10 export ad hoc (profile includes the iPhone)
+** EXPORT SUCCEEDED **
+
+total 107544
+drwxr-xr-x   6 mananshah  staff       192 Dec 18 02:37 .
+drwxr-xr-x  17 mananshah  staff       544 Dec 18 02:37 ..
+-rw-r--r--   1 mananshah  staff  54991466 Dec 18 02:37 App.ipa
+-rw-r--r--   1 mananshah  staff      4232 Dec 18 02:37 DistributionSummary.plist
+-rw-r--r--   1 mananshah  staff       482 Dec 18 02:37 ExportOptions.plist
+-rw-r--r--   1 mananshah  staff     54130 Dec 18 02:37 Packaging.log
+
+===== 02:37:21 install on the iPhone
+Install Started
+Install Failed: Authorization is required to install the packages.
+App installed:
+• bundleID: com.zzzwarm.game
+• installationURL: file:///private/var/containers/Bundle/Application/021A3D21-F129-469F-BB38-84FE12D5AC3E/App.app/
+• launchServicesIdentifier: unknown
+• databaseUUID: B9A44D42-2879-414A-816D-17DF9649718F
+• databaseSequenceNumber: 3088
+• options: 
+
+===== 02:37:35 launch
+Install Started
+Install Failed: Authorization is required to install the packages.
+Launched application with com.zzzwarm.game bundle identifier.
+RESULT: INSTALLED Zzzwarm 1.0 build 2612180236 on the iPhone
