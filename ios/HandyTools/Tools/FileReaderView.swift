@@ -552,6 +552,11 @@ struct AskForTypeButton: View {
 /// nothing). A long video says so up front, the bar shows real progress and real time-left (both survive leaving and
 /// returning), and when it finishes while you're elsewhere a notification tells you it's ready.
 struct ConvertVideoCard: View {
+    /// A tiny thread-safe cancel flag. This card drives its own conversion through JobBus (which survives leaving the
+    /// screen), but the other legacy-video converters (GuideView's, LegacySaveButton) still cancel their background
+    /// Task through this shared type, so it stays defined here where they reference it as ConvertVideoCard.CancelFlag.
+    final class CancelFlag: @unchecked Sendable { var on = false }
+
     let source: URL
     let kind: String
     @ObservedObject private var jobs = JobBus.shared
