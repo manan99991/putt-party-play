@@ -1,40 +1,40 @@
-   31 |              Inp.InBit>=BlockHeader.BlockBitSize)
-      |                                                 
-      |                                                 )
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unpack50.cpp:132:9: warning: add explicit braces to avoid dangling else [-Wdangling-else]
-  132 |         else
-      |         ^
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unpack50.cpp:393:21: warning: '&&' within '||' [-Wlogical-op-parentheses]
-  392 |   if (WriteBorder==UnpPtr || 
-      |                           ~~
-  393 |       WrPtr!=UnpPtr && ((WrPtr-UnpPtr)&MaxWinMask)<((WriteBorder-UnpPtr)&MaxWinMask))
-      |       ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unpack50.cpp:393:21: note: place parentheses around the '&&' expression to silence this warning
-  393 |       WrPtr!=UnpPtr && ((WrPtr-UnpPtr)&MaxWinMask)<((WriteBorder-UnpPtr)&MaxWinMask))
-      |                     ^                                                               
-      |       (                                                                             )
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unpack.cpp:114:5: warning: add explicit braces to avoid dangling else [-Wdangling-else]
-  114 |     else
-      |     ^
-18 warnings generated.
+192 |                 // Some apps hand the file over as data instead.
+193 |                 _ = p.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
+    |                     `- warning: capture of 'p' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure [#SendableClosureCaptures]
+194 |                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
+195 |                 }
 
-CompileC /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp normal arm64 c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'Unrar' from project 'Unrar')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
-    
-    Using response file: /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp
-    
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c++ -ivfsstatcache /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -target arm64-apple-ios15.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-non-virtual-dtor -Wno-overloaded-virtual -Wno-exit-time-destructors -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wno-newline-eof -Wno-c++11-extensions -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -fstrict-aliasing -Wdeprecated-declarations -Winvalid-offsetof -Wno-sign-conversion -Wno-infinite-recursion -Wno-move -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-range-loop-analysis -Wno-semicolon-before-method-body -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Index.noindex/DataStore @/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/82b82416624d2658e5098eb0a28c15c5-common-args.resp -MMD -MT dependencies -MF /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.d --serialize-diagnostics /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.dia -c /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp -o /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o -index-unit-output-path /Unrar.build/Debug-iphonesimulator/Unrar-t.build/Objects-normal/arm64/unicode.o
-In file included from /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:1:
-In file included from /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/rar.hpp:35:
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/file.hpp:142:14: warning: implicit conversion loses integer precision: 'FileHandle' (aka 'long long') to 'int' [-Wshorten-64-to-32]
-  142 |       return hFile;
-      |       ~~~~~~ ^~~~~
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:170:18: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
-  170 |       int Length=mbrlen(Dest+DestPos,MB_CUR_MAX,&ps);
-      |           ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar/Sources/Unrar/unicode.cpp:222:18: warning: implicit conversion loses integer precision: 'size_t' (aka 'unsigned long') to 'int' [-Wshorten-64-to-32]
-  222 |       int Length=mbrlen(Src+SrcPos,MB_CUR_MAX,&ps);
-      |           ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-3 warnings generated.
+/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSItemProvider.h:123:12: note: class 'NSItemProvider' does not conform to the 'Sendable' protocol
+121 | /// A single item provider may use custom blocks to provide its data in many different formats. When configuring an item provider, use the ``registerItem(forTypeIdentifier:loadHandler:)`` method to register your blocks and the formats each one supports. When a client requests data in a particular format, the item provider executes the corresponding block, which is then responsible for coercing the data to the appropriate type and returning it to the client.
+122 | API_AVAILABLE(macos(10.10), ios(8.0), watchos(2.0), tvos(9.0))
+123 | @interface NSItemProvider : NSObject <NSCopying>
+    |            `- note: class 'NSItemProvider' does not conform to the 'Sendable' protocol
+124 | 
+125 | #pragma mark - Binary interface
 
-SwiftEmitModule normal arm64 Emitting\ module\ for\ StickyWidget (in target 'StickyWidget' from project 'HandyTools')
+PrecompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
+    cd /
+    builtin-precompileModule /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-ES7FV1ZM6Q91993S5JW09A3K5.scan
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.18_05-52-18-+0000.xcresult
+
+Testing failed:
+	Type 'Font' has no member 'nunito'
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ BuilderSend.swift,\ BuilderStyle.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainRunner.swift,\ CollageLayout.swift,\ DataGrab.swift,\ DocEngine.swift,\ EngineShims.swift,\ GrayPixels.swift,\ Identifier.swift,\ ImageStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSend.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DataGrab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/DocEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/ShareExtension/EngineShims.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/GrayPixels.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Identifier.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ImageStudio.swift (in target 'ShareExtension' from project 'HandyTools')
+	SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderStyle.swift (in target 'ShareExtension' from project 'HandyTools')
+	Testing project HandyTools with scheme HandyTools
+(3 failures)
