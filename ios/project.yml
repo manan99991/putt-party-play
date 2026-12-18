@@ -329,6 +329,9 @@ targets:
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift
       - HandyTools/Tools/BuilderStyle.swift
+      # BuilderStyle's BlockBadge uses Font.nunito; the extension needs the Nunito font extension to compile
+      # (the font files live in the app; Font.custom falls back to the system font in the extension).
+      - HandyTools/Nunito.swift
     entitlements:
       path: ShareExtension/ShareExtension.entitlements
       properties:
