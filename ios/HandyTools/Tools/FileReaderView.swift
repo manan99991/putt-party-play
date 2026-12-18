@@ -463,12 +463,12 @@ private struct ArchiveTile: View {
                 RoundedRectangle(cornerRadius: 10).fill(HandyColor.surface).frame(height: 92)
                     .overlay {
                         if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(height: 92).clipped().contentShape(Rectangle()) }
-                        else { Image(systemName: icon).font(.system(size: 28)).foregroundStyle(HandyColor.accent) }
+                        else { Image(systemName: icon).font(.nunito(size: 28)).foregroundStyle(HandyColor.accent) }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? HandyColor.accent : .clear, lineWidth: 3))
                 if selecting {
-                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 20)).foregroundStyle(on ? HandyColor.accent : .white)
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.nunito(size: 20)).foregroundStyle(on ? HandyColor.accent : .white)
                         .shadow(radius: 2).padding(5)
                 }
             }

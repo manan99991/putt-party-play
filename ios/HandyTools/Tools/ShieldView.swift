@@ -167,7 +167,7 @@ struct ScamVerdictCard: View {
                     Text("\(combinedScore(r))").font(.system(size: 22, weight: .bold, design: .rounded)).monospacedDigit()
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L(combinedVerdict(r).rawValue)).font(.system(size: 22, weight: .bold)).foregroundStyle(color(combinedVerdict(r)))
+                    Text(L(combinedVerdict(r).rawValue)).font(.nunito(size: 22, weight: .bold)).foregroundStyle(color(combinedVerdict(r)))
                     Text(subtitleText(r)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 Spacer()

@@ -137,7 +137,7 @@ struct UntangleView: View {
                     Text("\(Int(p.progress * 100))%").font(HandyFont.caption.weight(.bold))
                 }.frame(width: 54, height: 54)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(L("Done by")) \(Calendar.current.isDateInTomorrow(p.finishAt) ? L("tomorrow") + " " : "")\(p.finishAt.formatted(date: .omitted, time: .shortened))").font(.system(size: 22, weight: .bold))
+                    Text("\(L("Done by")) \(Calendar.current.isDateInTomorrow(p.finishAt) ? L("tomorrow") + " " : "")\(p.finishAt.formatted(date: .omitted, time: .shortened))").font(.nunito(size: 22, weight: .bold))
                     Text("\(duration(p.totalMinutes)) · \(p.steps.filter { !$0.isRest }.count) \(L("steps")) · \(L(p.energy.title))")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
@@ -170,7 +170,7 @@ struct UntangleView: View {
             Button { if expanded.contains(s.id) { expanded.remove(s.id) } else { expanded.insert(s.id) } } label: {
                 HStack(alignment: .top, spacing: HandySpacing.s12) {
                     Image(systemName: s.status == .done ? "checkmark.circle.fill" : s.kind.icon)
-                        .font(.system(size: 20)).foregroundStyle(s.status == .done ? Color.green : (s.isRest ? HandyColor.textSecondary : HandyColor.accent))
+                        .font(.nunito(size: 20)).foregroundStyle(s.status == .done ? Color.green : (s.isRest ? HandyColor.textSecondary : HandyColor.accent))
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L(s.title)).font(s.isRest ? HandyFont.caption : HandyFont.bodyStrong)
@@ -186,7 +186,7 @@ struct UntangleView: View {
             if open, !s.isRest, s.status != .skipped {
                 Text(L(s.why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 ForEach(s.substeps, id: \.self) { t in
-                    Label { Text(L(t)).font(HandyFont.caption) } icon: { Image(systemName: "circle").font(.system(size: 8)) }
+                    Label { Text(L(t)).font(HandyFont.caption) } icon: { Image(systemName: "circle").font(.nunito(size: 8)) }
                 }
                 if !s.items.isEmpty {
                     Text(L("List")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.textSecondary)

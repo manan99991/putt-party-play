@@ -63,8 +63,8 @@ struct VoicePickerView: View {
         return Button { choose(id) } label: {
             HStack(spacing: HandySpacing.s12) {
                 Image(systemName: on ? "largecircle.fill.circle" : "circle")
-                    .font(.system(size: 20)).foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
-                Text(look.emoji).font(.system(size: 30))
+                    .font(.nunito(size: 20)).foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
+                Text(look.emoji).font(.nunito(size: 30))
                     .frame(width: 52, height: 52)
                     .background((on ? HandyColor.accent : HandyColor.textSecondary).opacity(on ? 0.18 : 0.08), in: Circle())
                     .accessibilityHidden(true)
@@ -75,7 +75,7 @@ struct VoicePickerView: View {
                 }
                 Spacer(minLength: 0)
                 if rendering == id { BusySpinner() }
-                else { Image(systemName: playing == id ? "speaker.wave.2.fill" : "play.circle").font(.system(size: 22)).foregroundStyle(HandyColor.accent) }
+                else { Image(systemName: playing == id ? "speaker.wave.2.fill" : "play.circle").font(.nunito(size: 22)).foregroundStyle(HandyColor.accent) }
             }
             .padding(HandySpacing.s12)
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))

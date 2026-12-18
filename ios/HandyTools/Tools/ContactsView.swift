@@ -49,7 +49,7 @@ struct ContactsView: View {
                 if let r = report { reportBody(r) }
                 Button { showTransfer = true } label: {
                     HStack {
-                        Image(systemName: "arrow.left.arrow.right.circle.fill").font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "arrow.left.arrow.right.circle.fill").font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L("Move contacts between accounts")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                             Text(L("Gmail, iCloud, your phone: copy or move in three taps.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

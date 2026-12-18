@@ -95,7 +95,7 @@ struct QRPreviewSheet: View {
             HStack(spacing: HandySpacing.s12) {
                 ZStack {
                     Circle().fill(HandyColor.accentSoft).frame(width: 44, height: 44)
-                    Image(systemName: content.icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: content.icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Inside this QR code")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

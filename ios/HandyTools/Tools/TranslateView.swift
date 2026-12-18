@@ -176,7 +176,7 @@ struct TranslateView: View {
 
     private func resultCard(_ s: String) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text(s).font(.system(size: 20)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+            Text(s).font(.nunito(size: 20)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
             // Four even buttons, icon over word: a row of four labelled pills was wider than the phone and pushed the
             // whole page off the left edge (Manan, 23 Nov).
             HStack(spacing: HandySpacing.s8) {
@@ -191,8 +191,8 @@ struct TranslateView: View {
 
     private func actionLabel(_ title: String, _ icon: String) -> some View {
         VStack(spacing: 3) {
-            Image(systemName: icon).font(.system(size: 17, weight: .semibold))
-            Text(L(title)).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Image(systemName: icon).font(.nunito(size: 17, weight: .semibold))
+            Text(L(title)).font(.nunito(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, minHeight: 52)
@@ -212,7 +212,7 @@ struct TranslateView: View {
                     ForEach(Array(exchanges.enumerated()), id: \.offset) { _, e in
                         VStack(alignment: e.side == 0 ? .leading : .trailing, spacing: 2) {
                             Text(e.heard).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                            Text(e.said).font(.system(size: 20, weight: .medium))
+                            Text(e.said).font(.nunito(size: 20, weight: .medium))
                             Button { big = BigText(text: e.said) } label: { Label(L("Show"), systemImage: "arrow.up.left.and.arrow.down.right").font(HandyFont.micro) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
                         }
                         .padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: e.side == 0 ? .leading : .trailing)
@@ -236,7 +236,7 @@ struct TranslateView: View {
     private func talkButton(side: Int, label: String) -> some View {
         let active = talkingSide == side && speech.running
         return Button { startTalk(side) } label: {
-            VStack(spacing: 4) { Image(systemName: active ? "stop.fill" : "mic.fill").font(.system(size: 22)); Text(active ? "Tap when done" : "\(label) speaks").font(HandyFont.caption) }
+            VStack(spacing: 4) { Image(systemName: active ? "stop.fill" : "mic.fill").font(.nunito(size: 22)); Text(active ? "Tap when done" : "\(label) speaks").font(HandyFont.caption) }
                 .frame(maxWidth: .infinity, minHeight: 72)
                 .foregroundStyle(active ? .white : HandyColor.textPrimary)
                 .background(active ? HandyColor.danger : HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
@@ -414,7 +414,7 @@ struct TranslateView: View {
                         Button { sayPhrase(phrase) } label: {
                             HStack(spacing: HandySpacing.s8) {
                                 Image(systemName: on && busy ? "ellipsis" : "speaker.wave.2.fill")
-                                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 22)
+                                    .font(.nunito(size: 14, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 22)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(yours[phrase] ?? phrase).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -508,7 +508,7 @@ struct BigTextView: View {
         ZStack {
             Color.white.ignoresSafeArea()
             Text(text)
-                .font(.system(size: 64, weight: .bold)).minimumScaleFactor(0.2).foregroundStyle(.black)
+                .font(.nunito(size: 64, weight: .bold)).minimumScaleFactor(0.2).foregroundStyle(.black)
                 .multilineTextAlignment(.center).padding(24)
                 .rotationEffect(.degrees(flipped ? 180 : 0))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -571,12 +571,12 @@ struct FaceToFaceView: View {
         return VStack(spacing: 14) {
             Spacer(minLength: 8)
             Text(shown.isEmpty ? "…" : shown)
-                .font(.system(size: 34, weight: .bold)).minimumScaleFactor(0.3)
+                .font(.nunito(size: 34, weight: .bold)).minimumScaleFactor(0.3)
                 .foregroundStyle(speaking ? HandyColor.accent : HandyColor.textPrimary)
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity).padding(.horizontal, 20)
             Button { talk(side) } label: {
                 Label(speaking ? "■" : native(lang), systemImage: speaking ? "stop.fill" : "mic.fill")
-                    .font(.system(size: 20, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 56)
+                    .font(.nunito(size: 20, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 56)
                     .foregroundStyle(speaking ? .white : HandyColor.onAccent)
                     .background(speaking ? HandyColor.danger : HandyColor.accent, in: Capsule())
             }

@@ -86,13 +86,13 @@ struct DayDiaryView: View {
                 Button { quick(.bad) } label: {
                     ZStack(alignment: .top) {
                         Rectangle().fill(LinearGradient(colors: [Color(hex: 0xFF5A5F), Color(hex: 0xD93A3F)], startPoint: .top, endPoint: .bottom))
-                        Text(L("Bad day")).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).padding(.top, 48)
+                        Text(L("Bad day")).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white).padding(.top, 48)
                     }
                 }.buttonStyle(.plain).accessibilityLabel(L("Bad day"))
                 Button { quick(.good) } label: {
                     ZStack(alignment: .bottom) {
                         Rectangle().fill(LinearGradient(colors: [Color(hex: 0x2FBF71), Color(hex: 0x1E9E5A)], startPoint: .top, endPoint: .bottom))
-                        Text(L("Good day")).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).padding(.bottom, 48)
+                        Text(L("Good day")).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white).padding(.bottom, 48)
                     }
                 }.buttonStyle(.plain).accessibilityLabel(L("Good day"))
             }
@@ -109,7 +109,7 @@ struct DayDiaryView: View {
         let good = mood == .good
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
-                .overlay(Image(systemName: "checkmark").font(.system(size: 34, weight: .bold)).foregroundStyle(.white))
+                .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
             Text(good ? L("Saved — a good day") : L("Saved — a hard day")).font(HandyFont.title)
             Text(good ? L("Want to say what made it good? A few words is plenty — it's optional.")
                       : L("Want to say what made it hard? Getting it out can help — it's optional."))
@@ -135,7 +135,7 @@ struct DayDiaryView: View {
         let notes = today?.notes.count ?? 0
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
-                .overlay(Image(systemName: "checkmark").font(.system(size: 34, weight: .bold)).foregroundStyle(.white))
+                .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
             Text(good ? L("Saved — a good day") : L("Saved — a hard day")).font(HandyFont.title)
             Text(L(DayDiary.message(for: mood))).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -156,7 +156,7 @@ struct DayDiaryView: View {
         let secs = Int(tick.timeIntervalSince(started ?? tick))
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 120, height: 120)
-                .overlay(Image(systemName: "mic.fill").font(.system(size: 40)).foregroundStyle(.white))
+                .overlay(Image(systemName: "mic.fill").font(.nunito(size: 40)).foregroundStyle(.white))
                 .overlay(Circle().stroke((mood == .good ? Color.green : Color.red).opacity(0.35), lineWidth: 10).scaleEffect(1.15))
             Text(mood == .good ? L("Recording — what made it good?") : L("Recording — what made it hard?")).font(HandyFont.bodyStrong)
             Text(String(format: "%d:%02d", secs / 60, secs % 60)).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
@@ -282,10 +282,10 @@ struct DiaryReviewGate: View {
 
     private var lock: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "lock.fill").font(.system(size: 40)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "lock.fill").font(.nunito(size: 40)).foregroundStyle(HandyColor.accent)
             Text(L("Enter your diary PIN")).font(HandyFont.title)
             SecureField(L("PIN"), text: $pin).keyboardType(.numberPad).textContentType(.oneTimeCode)
-                .multilineTextAlignment(.center).font(.system(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
+                .multilineTextAlignment(.center).font(.nunito(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
                 .onChange(of: pin) { _, v in if v.count >= 4, store.check(pin: v) { open() } }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button(L("Unlock")) { store.check(pin: pin) ? open() : (errorText = "That's not it — try again.") }.primaryButton().disabled(pin.count < 4)
@@ -410,11 +410,11 @@ struct DiaryCalendarView: View {
             let k = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, n)
             let d = days[k]
             Button { if let d { picked = d } } label: {
-                Text("\(n)").font(.system(size: 15, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 42)
+                Text("\(n)").font(.nunito(size: 15, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 42)
                     .foregroundStyle(d == nil ? HandyColor.textSecondary : .white)
                     .background(d == nil ? HandyColor.surface : (d!.mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)), in: RoundedRectangle(cornerRadius: 10))
                     .overlay(alignment: .topTrailing) {
-                        if let d, !d.notes.isEmpty { Image(systemName: "mic.fill").font(.system(size: 8)).foregroundStyle(.white).padding(4) }
+                        if let d, !d.notes.isEmpty { Image(systemName: "mic.fill").font(.nunito(size: 8)).foregroundStyle(.white).padding(4) }
                     }
             }.buttonStyle(.plain).disabled(d == nil)
             .accessibilityLabel("\(n), \(d == nil ? L("nothing logged") : (d!.mood == .good ? L("Good day") : L("Bad day")))")

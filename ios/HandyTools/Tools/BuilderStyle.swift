@@ -152,7 +152,7 @@ struct BlockBadge: View {
     var size: CGFloat = 38
     var body: some View {
         Image(systemName: block.icon)
-            .font(.system(size: size * 0.46, weight: .semibold))
+            .font(.nunito(size: size * 0.46, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(LinearGradient(colors: [block.tint, block.tint.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))

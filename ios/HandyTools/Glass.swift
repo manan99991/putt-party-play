@@ -124,9 +124,9 @@ struct PageCloseButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Image(systemName: "xmark").font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
-                .frame(width: 40, height: 40)
-                .background { if Look.aurora { GlassPanel(radius: 20) } else { Circle().fill(HandyColor.surface) } }
+            Image(systemName: "xmark").font(.nunito(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                .frame(width: 44, height: 44)   // spec §4: Close Button 44×44, glass r=22
+                .background { if Look.aurora { GlassPanel(radius: 22) } else { Circle().fill(HandyColor.surface) } }
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -147,10 +147,10 @@ enum GlassAppearance {
         }
         seg.selectedSegmentTintColor = UIColor(red: 0xC8 / 255, green: 0xF5 / 255, blue: 0x60 / 255, alpha: 1)
         seg.backgroundColor = UIColor(red: 0x1A / 255, green: 0x16 / 255, blue: 0x50 / 255, alpha: 0.75)
-        seg.setTitleTextAttributes([.foregroundColor: UIColor(red: 0x0A / 255, green: 0x09 / 255, blue: 0x12 / 255, alpha: 1),
-                                    .font: UIFont.systemFont(ofSize: 14, weight: .semibold)], for: .selected)
+        seg.setTitleTextAttributes([.foregroundColor: UIColor(red: 0x0B / 255, green: 0x0A / 255, blue: 0x2A / 255, alpha: 1),
+                                    .font: UIFont.nunito(size: 14, weight: .semibold)], for: .selected)
         seg.setTitleTextAttributes([.foregroundColor: UIColor(white: 0.92, alpha: 0.85),
-                                    .font: UIFont.systemFont(ofSize: 14, weight: .medium)], for: .normal)
+                                    .font: UIFont.nunito(size: 14, weight: .medium)], for: .normal)
         UISwitch.appearance().onTintColor = UIColor(red: 0xC8 / 255, green: 0xF5 / 255, blue: 0x60 / 255, alpha: 1)
     }
 }

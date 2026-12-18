@@ -153,7 +153,7 @@ struct VideoView: View {
             // Posting (TikTok, Reels, Stories, Shorts, X, WhatsApp Status…) is Post it's job — one place for it.
             Button { posting = true } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "paperplane.circle.fill").font(.system(size: 22)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "paperplane.circle.fill").font(.nunito(size: 22)).foregroundStyle(HandyColor.accent)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(L("Social Video")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         Text(L("TikTok, Reels, Shorts and more")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -402,7 +402,7 @@ struct VideoView: View {
     private func oldResultCard(_ r: Output) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: resultNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(resultNote == nil ? HandyColor.success : HandyColor.accent).font(.system(size: 22))
+                Image(systemName: resultNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(resultNote == nil ? HandyColor.success : HandyColor.accent).font(.nunito(size: 22))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(resultTitle(r)).font(HandyFont.bodyStrong)
                     if sourceBytes > 0, r.kind == .video, r.bytes < sourceBytes {

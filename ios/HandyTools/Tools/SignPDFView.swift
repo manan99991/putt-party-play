@@ -59,7 +59,7 @@ struct SignPDFView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "signature").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "signature").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then drop your signature where it needs to go."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
@@ -190,7 +190,7 @@ struct SignPDFView: View {
             case .signature(let s):
                 Image(uiImage: s).resizable().scaledToFit().frame(width: w)
             case .text(let s):
-                Text(s).font(.system(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color.black)
+                Text(s).font(.nunito(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color.black)
                     .fixedSize()
             }
         }

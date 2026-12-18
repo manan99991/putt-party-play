@@ -186,7 +186,7 @@ struct ScrubView: View {
             if style == .emoji {
                 HStack(spacing: HandySpacing.s8) {
                     ForEach(emojiChoices, id: \.self) { e in
-                        Text(e).font(.system(size: 24)).padding(6)
+                        Text(e).font(.nunito(size: 24)).padding(6)
                             .background(emoji == e ? HandyColor.accentSoft : HandyColor.surface, in: Circle())
                             .overlay(Circle().stroke(emoji == e ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                             .onTapGesture { emoji = e }

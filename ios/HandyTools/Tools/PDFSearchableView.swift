@@ -40,7 +40,7 @@ struct PDFSearchableView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "text.viewfinder").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "text.viewfinder").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

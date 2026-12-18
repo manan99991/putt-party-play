@@ -102,7 +102,7 @@ struct FitItView: View {
 
     private var sourceCard: some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: sourceIcon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
+            Image(systemName: sourceIcon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sourceName).font(HandyFont.bodyStrong).lineLimit(1)
                 Text("Now \(SizeTarget.format(sourceBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -160,7 +160,7 @@ struct FitItView: View {
     private var resultCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.system(size: 22))
+                Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.nunito(size: 22))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(fitNote == nil ? "Fits — \(SizeTarget.format(outputBytes))" : "Smallest — \(SizeTarget.format(outputBytes))").font(HandyFont.bodyStrong)
                     Text("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

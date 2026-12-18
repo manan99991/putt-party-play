@@ -179,7 +179,7 @@ struct CelebrateView: View {
         VStack(spacing: HandySpacing.s16) {
             HStack(spacing: 10) {
                 ForEach(VideoFX.vibes.prefix(5)) { v in
-                    Text(v.emoji).font(.system(size: 30))
+                    Text(v.emoji).font(.nunito(size: 30))
                         .frame(width: 52, height: 52)
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
@@ -392,7 +392,7 @@ struct CelebrateView: View {
             ForEach(list) { c in
                 Button { set(c.id) } label: {
                     VStack(spacing: 3) {
-                        Text(c.emoji).font(.system(size: 24))
+                        Text(c.emoji).font(.nunito(size: 24))
                         Text(L(c.name)).font(HandyFont.micro).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity, minHeight: 64).padding(.vertical, 4)
@@ -489,7 +489,7 @@ struct CelebrateView: View {
 
     private func chip(_ emoji: String, _ name: String, on: Bool, translate: Bool = true) -> some View {
         VStack(spacing: 3) {
-            Text(emoji).font(.system(size: 24))
+            Text(emoji).font(.nunito(size: 24))
             Text(translate ? L(name) : name).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, minHeight: 64).padding(.vertical, 4).padding(.horizontal, 4)
@@ -516,7 +516,7 @@ struct CelebrateView: View {
                 if let img = thumbs[key] { Image(uiImage: img).resizable().scaledToFill() }
                 else if let p = poster { Image(decorative: p, scale: 1).resizable().scaledToFill().opacity(0.5) }
                 else { HandyColor.surface }
-                if thumbs[key] == nil { Text(emoji).font(.system(size: 26)) }
+                if thumbs[key] == nil { Text(emoji).font(.nunito(size: 26)) }
             }
             .frame(width: 84, height: 112).clipped().contentShape(Rectangle())
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -616,7 +616,7 @@ struct CelebrateView: View {
         let on = recipe.sparkle == "fest:" + t.id && theme.id == t.id && !theme.custom
         return Button { choose(t) } label: {
             VStack(spacing: 2) {
-                Text(t.emoji).font(.system(size: big ? 28 : 22))
+                Text(t.emoji).font(.nunito(size: big ? 28 : 22))
                 Text(L(t.name)).font(HandyFont.micro).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: big ? nil : .infinity, minHeight: 62)
@@ -658,7 +658,7 @@ struct CelebrateView: View {
                     soundOn.toggle(); player.isMuted = !soundOn
                 } label: {
                     Image(systemName: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                        .font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                        .font(.nunito(size: 15, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 40, height: 40).background(.black.opacity(0.5), in: Circle())
                 }
                 .buttonStyle(.plain)

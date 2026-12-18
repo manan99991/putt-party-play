@@ -19,7 +19,7 @@ struct CompareSlider: View {
                     .mask(alignment: .leading) { Rectangle().frame(width: max(0, w * split)) }
                 Rectangle().fill(.white).frame(width: 2).shadow(radius: 2).offset(x: w * split - 1)
                 Circle().fill(.white).frame(width: 30, height: 30).shadow(radius: 3)
-                    .overlay(Image(systemName: "arrow.left.and.right").font(.system(size: 12, weight: .bold)).foregroundStyle(.black))
+                    .overlay(Image(systemName: "arrow.left.and.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(.black))
                     .offset(x: w * split - 15)
                 HStack {
                     tag(L("Before")); Spacer(); tag(L("After"))

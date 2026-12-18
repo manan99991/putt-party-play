@@ -151,7 +151,7 @@ struct FormatFixView: View {
     private func typeRow<M: View>(icon: String, count: Int, noun: String, @ViewBuilder menu: () -> M) -> some View {
         HStack(spacing: HandySpacing.s8) {
             Label("\(count) \(noun)\(count == 1 ? "" : "s")", systemImage: icon).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "arrow.right").font(.nunito(size: 11)).foregroundStyle(HandyColor.textSecondary)
             menu()
             Spacer()
         }
@@ -174,7 +174,7 @@ struct FormatFixView: View {
     private func formatPill(_ text: String) -> some View {
         HStack(spacing: 4) {
             Text(text).font(HandyFont.micro).foregroundStyle(HandyColor.textPrimary)
-            Image(systemName: "chevron.up.chevron.down").font(.system(size: 10)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "chevron.up.chevron.down").font(.nunito(size: 10)).foregroundStyle(HandyColor.accent)
         }
         .padding(.horizontal, 12).padding(.vertical, 7)
         .background(HandyColor.surface, in: Capsule())
@@ -305,7 +305,7 @@ private struct ResultTile: View {
                     Image(systemName: isAudio ? "waveform" : isVideo ? "film" : "doc.fill").foregroundStyle(HandyColor.textSecondary)
                 }
                 if isVideo {
-                    Image(systemName: "play.circle.fill").font(.system(size: 24)).foregroundStyle(.white.opacity(0.95)).shadow(radius: 2)
+                    Image(systemName: "play.circle.fill").font(.nunito(size: 24)).foregroundStyle(.white.opacity(0.95)).shadow(radius: 2)
                 }
             }
             .frame(width: 84, height: 84)

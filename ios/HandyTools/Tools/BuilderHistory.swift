@@ -200,9 +200,9 @@ private struct HistoryThumb: View {
             HandyColor.surface
             if let img { Image(uiImage: img).resizable().scaledToFill() }
             else if !isVideo, !["jpg", "jpeg", "png", "gif", "heic"].contains(ext) {
-                Image(systemName: symbol).font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                Image(systemName: symbol).font(.nunito(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
             }
-            if isVideo { Image(systemName: "play.circle.fill").font(.system(size: 20)).foregroundStyle(.white).shadow(radius: 2) }
+            if isVideo { Image(systemName: "play.circle.fill").font(.nunito(size: 20)).foregroundStyle(.white).shadow(radius: 2) }
         }
         .task(id: url) {
             let u = url, video = isVideo

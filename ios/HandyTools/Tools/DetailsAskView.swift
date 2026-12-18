@@ -10,7 +10,7 @@ struct AskDetailsCard: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Button { showAsk = true } label: {
                 HStack {
-                    Image(systemName: "gift.fill").font(.system(size: 26)).foregroundStyle(Color(hex: 0xEC4899))
+                    Image(systemName: "gift.fill").font(.nunito(size: 26)).foregroundStyle(Color(hex: 0xEC4899))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("Ask for birthdays and details")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                         Text(L("They fill in what they like; Tenzy saves it and reminds you.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

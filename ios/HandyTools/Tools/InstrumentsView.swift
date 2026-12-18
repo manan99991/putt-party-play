@@ -64,7 +64,7 @@ struct InstrumentsView: View {
                     ForEach(Job.allCases) { j in
                         Button { open(j) } label: {
                             VStack(alignment: .leading, spacing: 6) {
-                                Image(systemName: j.icon).font(.system(size: 24, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                                Image(systemName: j.icon).font(.nunito(size: 24, weight: .semibold)).foregroundStyle(HandyColor.accent)
                                 Text(L(j.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
                                 Text(L(j.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                             }
@@ -229,7 +229,7 @@ struct InstrumentsView: View {
             .frame(width: 270, height: 270)
             .rotationEffect(.degrees(-heading.trueHeading))
             .animation(.easeOut(duration: 0.15), value: heading.trueHeading)
-            .overlay(alignment: .top) { Image(systemName: "arrowtriangle.down.fill").font(.system(size: 18)).foregroundStyle(HandyColor.accent).offset(y: -14) }
+            .overlay(alignment: .top) { Image(systemName: "arrowtriangle.down.fill").font(.nunito(size: 18)).foregroundStyle(HandyColor.accent).offset(y: -14) }
             .overlay {
                 VStack(spacing: 0) {
                     Text("\(Int(heading.trueHeading.rounded()) % 360)°").font(.system(size: 50, weight: .bold, design: .rounded)).monospacedDigit()

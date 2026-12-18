@@ -70,7 +70,7 @@ struct QuickSortView: View {
                 ForEach(Source.allCases) { s in
                     Button { start(s) } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            Image(systemName: s.icon).font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                            Image(systemName: s.icon).font(.nunito(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
                             Text(L(s.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                             Text(L(s.line)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2).multilineTextAlignment(.leading)
                         }.frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading).cardStyle(padding: HandySpacing.s12)
@@ -116,7 +116,7 @@ struct QuickSortView: View {
     }
 
     private func stamp(_ s: String, _ c: Color, _ a: Alignment) -> some View {
-        Text(s).font(.system(size: 30, weight: .heavy)).foregroundStyle(c).padding(10)
+        Text(s).font(.nunito(size: 30, weight: .heavy)).foregroundStyle(c).padding(10)
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(c, lineWidth: 4)).rotationEffect(.degrees(a == .topLeading ? -12 : 12))
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: a).padding(24)
     }

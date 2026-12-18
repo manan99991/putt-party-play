@@ -60,7 +60,7 @@ struct PDFConvertView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "doc.on.doc").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "doc.on.doc").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then turn it into images or text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

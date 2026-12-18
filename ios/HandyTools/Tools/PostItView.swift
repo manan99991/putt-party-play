@@ -143,7 +143,7 @@ struct SocialReadyCard: View {
                     let on = p.id == current.id
                     Button { Task { await show(p) } } label: {
                         HStack(spacing: 5) {
-                            Image(systemName: p.icon).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                            Image(systemName: p.icon).font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 20, height: 20).background(Color(hex: p.tint), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                             Text(L(p.name)).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.75).foregroundStyle(HandyColor.textPrimary)
                         }
@@ -366,7 +366,7 @@ struct PlatformGrid: View {
                 let on = isOn(p.id)
                 Button { tap(p.id) } label: {
                     VStack(spacing: 5) {
-                        Image(systemName: p.icon).font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: p.icon).font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
                             .frame(width: 40, height: 40)
                             .background(Color(hex: p.tint), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                             .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
@@ -378,7 +378,7 @@ struct PlatformGrid: View {
                     .frame(maxWidth: .infinity, minHeight: showsShape ? 96 : (multi ? 74 : 84)).padding(.vertical, multi ? 2 : 4)
                     .overlay(alignment: .topTrailing) {
                         if multi && on {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 15, weight: .bold))
+                            Image(systemName: "checkmark.circle.fill").font(.nunito(size: 15, weight: .bold))
                                 .foregroundStyle(.white, HandyColor.accent).padding(5)
                         }
                     }

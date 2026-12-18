@@ -42,7 +42,7 @@ struct PDFFormView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "list.bullet.rectangle.portrait").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF form — an application, a tax or school form — and fill it in here."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

@@ -60,7 +60,7 @@ struct MeetingNotesView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.mic").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.badge.mic").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recorded meeting, call or interview and Tenzy turns it into notes — on your phone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video."))

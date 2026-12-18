@@ -57,7 +57,7 @@ struct ComicStripView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Text("💥").font(.system(size: 52))
+            Text("💥").font(.nunito(size: 52))
             Text(L("Pick 1 to 4 photos. Tenzy turns the people into cartoon characters and you add what everyone's saying."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: 4, picked: { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) {

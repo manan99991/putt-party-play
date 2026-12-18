@@ -39,7 +39,7 @@ struct BeatReelView: View {
                         ForEach(Synth.styles) { s in
                             Button { style = s.id } label: {
                                 HStack(spacing: 8) {
-                                    Text(s.emoji).font(.system(size: 24))
+                                    Text(s.emoji).font(.nunito(size: 24))
                                     VStack(alignment: .leading, spacing: 1) {
                                         Text(L(s.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
                                         Text("\(Int(s.bpm)) BPM").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

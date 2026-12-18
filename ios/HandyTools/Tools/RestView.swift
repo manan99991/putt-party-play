@@ -63,7 +63,7 @@ struct RestView: View {
                 }
                 Spacer(minLength: HandySpacing.s8)
                 Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { player.playPause() } } label: {
-                    Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.system(size: 22, weight: .bold))
+                    Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.nunito(size: 22, weight: .bold))
                         .foregroundStyle(Color(hex: 0x2A1F5C))
                         .frame(width: 56, height: 56)
                         .background(Color.white, in: Circle())
@@ -109,16 +109,16 @@ struct RestView: View {
 
     private func layerRow(_ layer: NoisePlayer.Layer) -> some View {
         HStack(spacing: HandySpacing.s8) {
-            Image(systemName: layer.kind.icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+            Image(systemName: layer.kind.icon).font(.nunito(size: 14, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 32, height: 32)
                 .background(LinearGradient(colors: Self.tint(layer.kind.group), startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                 .accessibilityHidden(true)
-            Text(L(layer.kind.title)).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+            Text(L(layer.kind.title)).font(.nunito(size: 14, weight: .semibold)).foregroundStyle(.white)
                 .lineLimit(1).minimumScaleFactor(0.7).frame(width: 88, alignment: .leading)
             Slider(value: Binding(get: { layer.level }, set: { player.setLevel(layer.kind, $0) }), in: 0.05...1).tint(.white)
                 .accessibilityLabel("\(L(layer.kind.title)) \(L("level"))")
             Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { player.remove(layer.kind) } } label: {
-                Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.9))
+                Image(systemName: "xmark").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.9))
                     .frame(width: 28, height: 28).background(.white.opacity(0.15), in: Circle())
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
@@ -130,7 +130,7 @@ struct RestView: View {
     private var timerRow: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Label(L("Sleep timer"), systemImage: "timer").font(.system(size: 13, weight: .semibold))
+                Label(L("Sleep timer"), systemImage: "timer").font(.nunito(size: 13, weight: .semibold))
                 Spacer()
                 if let r = player.remaining {
                     Text("\(L("fades out in")) \(GeoFormat.duration(r))").font(HandyFont.caption).monospacedDigit()
@@ -141,7 +141,7 @@ struct RestView: View {
                 ForEach([0, 15, 30, 45, 60, 90], id: \.self) { m in
                     let on = player.timerMinutes == m
                     Button { player.setTimer(minutes: m) } label: {
-                        Text(m == 0 ? L("Off") : "\(m) min").font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
+                        Text(m == 0 ? L("Off") : "\(m) min").font(.nunito(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
                             .foregroundStyle(on ? Color(hex: 0x2A1F5C) : .white)
                             .frame(maxWidth: .infinity, minHeight: 36)
                             .background(on ? Color.white : Color.white.opacity(0.14), in: Capsule())
@@ -167,11 +167,11 @@ struct RestView: View {
         let shape = RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous)
         return Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { player.toggle(k) } } label: {
             VStack(spacing: HandySpacing.s8) {
-                Image(systemName: k.icon).font(.system(size: 19, weight: .semibold))
+                Image(systemName: k.icon).font(.nunito(size: 19, weight: .semibold))
                     .foregroundStyle(on ? Color.white : colors[0])
                     .frame(width: 40, height: 40)
                     .background(on ? Color.white.opacity(0.18) : colors[0].opacity(0.14), in: Circle())
-                Text(L(k.title)).font(.system(size: 13, weight: .semibold))
+                Text(L(k.title)).font(.nunito(size: 13, weight: .semibold))
                     .foregroundStyle(on ? Color.white : HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
@@ -184,7 +184,7 @@ struct RestView: View {
             .overlay(shape.stroke(on ? Color.white.opacity(0.22) : HandyColor.border, lineWidth: 1))
             .overlay(alignment: .topTrailing) {
                 if on {
-                    Image(systemName: player.playing ? "speaker.wave.2.fill" : "checkmark").font(.system(size: 10, weight: .bold))
+                    Image(systemName: player.playing ? "speaker.wave.2.fill" : "checkmark").font(.nunito(size: 10, weight: .bold))
                         .foregroundStyle(.white).padding(8)
                 }
             }
@@ -202,10 +202,10 @@ struct RestView: View {
         let shape = RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous)
         return Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { player.play(m) } } label: {
             VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: m.icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
+                Image(systemName: m.icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
                 Spacer(minLength: 4)
-                Text(L(m.title)).font(.system(size: 13, weight: .bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
-                Text(m.layers.map { L($0.kind.title) }.joined(separator: " · ")).font(.system(size: 10, weight: .medium))
+                Text(L(m.title)).font(.nunito(size: 13, weight: .bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.8)
+                Text(m.layers.map { L($0.kind.title) }.joined(separator: " · ")).font(.nunito(size: 10, weight: .medium))
                     .foregroundStyle(.white.opacity(0.82)).lineLimit(2).minimumScaleFactor(0.8)
             }
             .padding(10)
@@ -213,7 +213,7 @@ struct RestView: View {
             .background(LinearGradient(colors: Self.mixColors(m.id), startPoint: .topLeading, endPoint: .bottomTrailing), in: shape)
             .overlay(shape.stroke(Color.white.opacity(on ? 0.9 : 0.15), lineWidth: on ? 2 : 1))
             .overlay(alignment: .topTrailing) {
-                if on { Image(systemName: "speaker.wave.2.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(.white).padding(9) }
+                if on { Image(systemName: "speaker.wave.2.fill").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white).padding(9) }
             }
             .contentShape(shape)
         }
@@ -277,7 +277,7 @@ struct RestView: View {
                 }
                 ForEach(recorder.events.reversed()) { e in
                     HStack(spacing: HandySpacing.s12) {
-                        Button { toggle(e) } label: { Image(systemName: playingClip == e.url ? "stop.circle.fill" : "play.circle.fill").accessibilityLabel(L("Play")).font(.system(size: 30)).foregroundStyle(HandyColor.accent) }.buttonStyle(.plain)
+                        Button { toggle(e) } label: { Image(systemName: playingClip == e.url ? "stop.circle.fill" : "play.circle.fill").accessibilityLabel(L("Play")).font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }.buttonStyle(.plain)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.bodyStrong)
                             Text("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -307,7 +307,7 @@ struct RestView: View {
                     VStack(spacing: 2) {
                         RoundedRectangle(cornerRadius: 3).fill(HandyColor.accent.opacity(b.hour == sm.busiestHour ? 1 : 0.45))
                             .frame(height: max(4, 60 * b.seconds / max(1, top)))
-                        Text(RestNight.hourLabel(b.hour)).font(.system(size: 9)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(RestNight.hourLabel(b.hour)).font(.nunito(size: 9)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.6)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)

@@ -49,7 +49,7 @@ struct PDFPagesView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "rectangle.stack").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "rectangle.stack").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then move, turn or remove its pages."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
@@ -191,7 +191,7 @@ struct PDFPagesView: View {
     private func iconButton(_ symbol: String, _ label: String, disabled: Bool = false,
                             tint: Color = HandyColor.accent, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 16, weight: .semibold))
+            Image(systemName: symbol).font(.nunito(size: 16, weight: .semibold))
                 .frame(width: 36, height: 44)
         }
         .buttonStyle(.borderless)

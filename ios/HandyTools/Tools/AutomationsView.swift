@@ -92,7 +92,7 @@ struct AutomationsView: View {
                 if tab { tabHeader } else {
                     ToolHero(title: L("Your automations"), subtitle: L("Everything Tenzy does for you on its own, in one place."),
                              tint: HandyColor.accent, steps: [], hint: nil) {
-                        Image(systemName: "bolt.badge.clock.fill").font(.system(size: 26, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "bolt.badge.clock.fill").font(.nunito(size: 26, weight: .semibold)).foregroundStyle(HandyColor.accent)
                             .frame(width: 52, height: 52).background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
@@ -101,7 +101,7 @@ struct AutomationsView: View {
                 // land on a copy of Home, which read as a wrong turn).
                 Button { open("myreminders") } label: {
                     HStack(spacing: HandySpacing.s12) {
-                        Image(systemName: "wand.and.stars").font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: "wand.and.stars").font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white)
                             .frame(width: 48, height: 48)
                             .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                             .accessibilityHidden(true)
@@ -111,7 +111,7 @@ struct AutomationsView: View {
                                 .font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
+                        Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
                     }
                     .padding(HandySpacing.s16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -204,8 +204,8 @@ struct AutomationsView: View {
     private func chip(_ n: Int, _ label: String, _ route: String) -> some View {
         NavigationLink(value: route) {
             VStack(spacing: 1) {
-                Text("\(n)").font(.system(size: 20, weight: .bold)).monospacedDigit().foregroundStyle(.white)
-                Text(L(label)).font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
+                Text("\(n)").font(.nunito(size: 20, weight: .bold)).monospacedDigit().foregroundStyle(.white)
+                Text(L(label)).font(.nunito(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
         }
@@ -218,12 +218,12 @@ struct AutomationsView: View {
     private func bigTile(_ title: String, _ sub: String, _ icon: String, _ hex: UInt32, _ route: String) -> some View {
         NavigationLink(value: route) {
             VStack(alignment: .leading, spacing: 8) {
-                Image(systemName: icon).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: icon).font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 44, height: 44)
                     .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     .accessibilityHidden(true)
                 Text(L(title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                Text(L(sub)).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                Text(L(sub)).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
             .padding(HandySpacing.s12)
@@ -237,8 +237,8 @@ struct AutomationsView: View {
 
     private func stat(_ n: Int, _ label: String) -> some View {
         VStack(spacing: 1) {
-            Text("\(n)").font(.system(size: 20, weight: .bold)).monospacedDigit().foregroundStyle(.white)
-            Text(L(label)).font(.system(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
+            Text("\(n)").font(.nunito(size: 20, weight: .bold)).monospacedDigit().foregroundStyle(.white)
+            Text(L(label)).font(.nunito(size: 11, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
@@ -256,15 +256,15 @@ struct AutomationsView: View {
     private func ideaRow(_ i: (key: String, title: String, detail: String, icon: String, tool: String)) -> some View {
         Button { if i.key == "smart" || i.key == "backup" { adding = true } else { open(i.tool) } } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: i.icon).font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
+                Image(systemName: i.icon).font(.nunito(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
                     .frame(width: 34, height: 34)
                     .background(HandyColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .accessibilityHidden(true)
-                Text(L(i.title)).font(.system(size: 14, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                Text(L(i.title)).font(.nunito(size: 14, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                Text(L(i.detail)).font(.system(size: 11)).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
+                Text(L(i.detail)).font(.nunito(size: 11)).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
                 Spacer(minLength: 0)
-                Label(L("Switch on"), systemImage: "plus.circle.fill").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                Label(L("Switch on"), systemImage: "plus.circle.fill").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.accent)
             }
             .padding(HandySpacing.s12)
             .frame(maxWidth: .infinity, minHeight: 156, alignment: .topLeading)

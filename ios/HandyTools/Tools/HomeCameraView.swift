@@ -39,7 +39,7 @@ struct HomeCameraView: View {
                         Spacer()
                         if recordingNow {
                             Label(VideoFacts.clock(cam.recordSeconds), systemImage: "record.circle")
-                                .font(.system(size: 15, weight: .bold).monospacedDigit()).foregroundStyle(.white)
+                                .font(.nunito(size: 15, weight: .bold).monospacedDigit()).foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
                                 .background(Color.red.opacity(0.85), in: Capsule())
                                 .accessibilityIdentifier("homecam-recording")
@@ -51,7 +51,7 @@ struct HomeCameraView: View {
                 modeRow.padding(.vertical, 10)
                 shutterRow.padding(.bottom, 14)
                 Text(L(videoMode ? "Tap to start, tap again to stop" : "Tap for a photo · swipe to Video to film"))
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.75)).padding(.bottom, 8)
+                    .font(.nunito(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.75)).padding(.bottom, 8)
             }
         }
         .statusBarHidden()
@@ -66,16 +66,16 @@ struct HomeCameraView: View {
     private var topBar: some View {
         HStack {
             Button { close() } label: {
-                Image(systemName: "xmark").font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "xmark").font(.nunito(size: 17, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 44, height: 44).background(.white.opacity(0.15), in: Circle())
             }
             .accessibilityLabel(L("Close")).accessibilityIdentifier("homecam-close")
             Spacer()
-            Text("PRO").font(.system(size: 12, weight: .heavy)).foregroundStyle(.black)
+            Text("PRO").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(.black)
                 .padding(.horizontal, 10).padding(.vertical, 5).background(Color.yellow, in: Capsule())
                 .accessibilityLabel(L("Pro camera"))
             Spacer()
-            Text(videoMode ? "HD · \(cam.videoScene.fps)" : "HEIF").font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+            Text(videoMode ? "HD · \(cam.videoScene.fps)" : "HEIF").font(.nunito(size: 12, weight: .bold)).foregroundStyle(.white)
                 .frame(width: 64, height: 30).background(.white.opacity(0.15), in: Capsule())
         }
         .padding(.horizontal, HandySpacing.s16).padding(.vertical, 6)
@@ -97,7 +97,7 @@ struct HomeCameraView: View {
         HStack(spacing: 10) {
             ForEach([1.0, 2.0], id: \.self) { (z: CGFloat) in
                 Button { zoom = z; cam.zoom(z) } label: {
-                    Text(z == 1 ? "1×" : "2×").font(.system(size: 13, weight: .bold))
+                    Text(z == 1 ? "1×" : "2×").font(.nunito(size: 13, weight: .bold))
                         .foregroundStyle(zoom == z ? Color.yellow : .white)
                         .frame(width: 40, height: 40).background(.black.opacity(0.45), in: Circle())
                 }
@@ -110,7 +110,7 @@ struct HomeCameraView: View {
         HStack(spacing: 28) {
             ForEach([false, true], id: \.self) { video in
                 Button { if !recordingNow { setMode(video) } } label: {
-                    Text(L(video ? "VIDEO" : "PHOTO")).font(.system(size: 14, weight: .bold)).tracking(1)
+                    Text(L(video ? "VIDEO" : "PHOTO")).font(.nunito(size: 14, weight: .bold)).tracking(1)
                         .foregroundStyle(videoMode == video ? Color.yellow : .white.opacity(0.75))
                         .frame(minWidth: 70, minHeight: 36)
                 }

@@ -74,7 +74,7 @@ struct BuilderIntroCard: View {
             Text(L("Make a helper that does the whole job")).font(HandyFont.cardTitle)
             ForEach(BuilderIntro.pages, id: \.title) { p in
                 HStack(alignment: .top, spacing: HandySpacing.s12) {
-                    Image(systemName: p.icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: p.icon).font(.nunito(size: 16, weight: .semibold)).foregroundStyle(HandyColor.accent)
                         .frame(width: 34, height: 34).background(HandyColor.accentSoft, in: Circle()).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L(p.title)).font(HandyFont.bodyStrong)

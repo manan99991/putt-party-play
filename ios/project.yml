@@ -111,6 +111,10 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleDisplayName: Tenzy
+        # Nunito — the Figma design's typeface (docs/figma_design_spec.md §2). Four static weights
+        # bundled in HandyTools/Fonts (OFL, credit in OFL.txt); registered here so UIFont/SwiftUI's
+        # Font.custom can resolve them by PostScript name (Nunito-Regular/Medium/SemiBold/Bold).
+        UIAppFonts: [Nunito-Regular.ttf, Nunito-Medium.ttf, Nunito-SemiBold.ttf, Nunito-Bold.ttf]
         # 6 Dec (Manan: "I just installed TikTok and it isn't in the list"): iOS only lets an app ask "is TikTok on this
         # phone?" for the apps it names here. Post a Video uses it to say "not installed — get it, or keep it in Photos"
         # BEFORE the person taps, instead of a Share sheet without the app in it.

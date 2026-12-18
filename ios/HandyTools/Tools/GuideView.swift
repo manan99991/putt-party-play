@@ -271,7 +271,7 @@ struct GuideSteps: View {
         HStack(spacing: 6) {
             ForEach(Array(["What you want", "How", "Your result"].enumerated()), id: \.offset) { i, s in
                 HStack(spacing: 4) {
-                    Text("\(i + 1)").font(.system(size: 11, weight: .bold))
+                    Text("\(i + 1)").font(.nunito(size: 11, weight: .bold))
                         .frame(width: 18, height: 18)
                         .foregroundStyle(i + 1 <= step ? HandyColor.onAccent : HandyColor.textSecondary)
                         .background(i + 1 <= step ? HandyColor.accent : HandyColor.surface, in: Circle())
@@ -381,7 +381,7 @@ struct OptionRow: View {
                 }
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).padding(.top, 4)
+            Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).padding(.top, 4)
         }
         .contentShape(Rectangle())
         // One plain label, read out as a single button. Combining this row's children (a photo preview with a
@@ -403,12 +403,12 @@ struct OptionRow: View {
         case .tool(let id):
             let t = TOOLS.first { $0.id == id }
             Image(systemName: t?.icon ?? "wrench.and.screwdriver.fill")
-                .font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                .font(.nunito(size: size * 0.42, weight: .semibold)).foregroundStyle(HandyColor.accent)
                 .frame(width: size, height: size)
                 .background(HandyColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
                 .accessibilityHidden(true)
         case .voices:
-            Text("🐿️").font(.system(size: size * 0.5)).frame(width: size, height: size)
+            Text("🐿️").font(.nunito(size: size * 0.5)).frame(width: size, height: size)
                 .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
         }
     }

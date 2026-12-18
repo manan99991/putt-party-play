@@ -41,7 +41,7 @@ struct FileViewerView: View {
 
             if let info {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: info.kind.icon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                    Image(systemName: info.kind.icon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(info.name).font(HandyFont.bodyStrong).lineLimit(2)
                         Text("\(info.typeLabel) · \(info.size)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

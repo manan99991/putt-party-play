@@ -77,7 +77,7 @@ struct AnimateView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "sparkles.rectangle.stack").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "sparkles.rectangle.stack").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a few photos. Tenzy turns them into a smooth video — 26 styles: page turn, flipbook, 3D cube, carousel, ripple, heart and more."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: Self.maxPhotos, picked: { imgs in adopt(imgs.prefix(Self.maxPhotos).map { $0.resized(maxDimension: 1440).normalizedUp() }) }) {
@@ -147,7 +147,7 @@ struct AnimateView: View {
                 HStack(spacing: 8) { BusySpinner(); Text(L("Finding the beat and the best part…")).font(HandyFont.caption) }
             } else if let m = music {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "music.note").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "music.note").font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 40, height: 40).background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(m.song.title).font(HandyFont.bodyStrong).lineLimit(1)
@@ -155,7 +155,7 @@ struct AnimateView: View {
                     }
                     Spacer(minLength: 4)
                     Button(L("Change")) { pickingMusic = true }.font(HandyFont.caption.weight(.semibold)).accessibilityIdentifier("animate-music-change")
-                    Button { removeMusic() } label: { Image(systemName: "xmark.circle.fill").font(.system(size: 22)).foregroundStyle(HandyColor.textSecondary) }
+                    Button { removeMusic() } label: { Image(systemName: "xmark.circle.fill").font(.nunito(size: 22)).foregroundStyle(HandyColor.textSecondary) }
                         .buttonStyle(.plain).accessibilityLabel(L("Remove the music")).accessibilityIdentifier("animate-music-remove")
                 }
             } else {
@@ -207,7 +207,7 @@ struct AnimateView: View {
         let on = settings.style == s
         return Button { settings.style = s; styleTouched = true } label: {
             VStack(spacing: 4) {
-                Image(systemName: s.icon).font(.system(size: 20))
+                Image(systemName: s.icon).font(.nunito(size: 20))
                 Text(L(s.title)).font(HandyFont.caption).lineLimit(1).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, minHeight: 64)

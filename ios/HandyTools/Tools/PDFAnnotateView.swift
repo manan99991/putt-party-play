@@ -59,7 +59,7 @@ struct PDFAnnotateView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "highlighter").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "highlighter").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then highlight lines or draw on the page."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

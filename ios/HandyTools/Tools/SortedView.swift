@@ -199,7 +199,7 @@ struct SortedView: View {
             ForEach(SortedLetters.ordered(letters.items)) { i in
                 HStack(alignment: .top, spacing: HandySpacing.s12) {
                     Button { letters.toggleDone(i) } label: {
-                        Image(systemName: i.done ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(i.done ? HandyColor.success : HandyColor.textSecondary)
+                        Image(systemName: i.done ? "checkmark.circle.fill" : "circle").font(.nunito(size: 22)).foregroundStyle(i.done ? HandyColor.success : HandyColor.textSecondary)
                     }.buttonStyle(.plain).accessibilityLabel(i.done ? L("Mark as not done") : L("Mark as done"))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(i.title).font(HandyFont.bodyStrong).strikethrough(i.done).foregroundStyle(i.done ? HandyColor.textSecondary : HandyColor.textPrimary)
@@ -211,7 +211,7 @@ struct SortedView: View {
                                 Text(due.formatted(date: .abbreviated, time: .omitted)).font(HandyFont.micro).foregroundStyle(late ? HandyColor.danger : HandyColor.textSecondary)
                                 if late { Text(L("overdue")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.danger) }
                             }
-                            if i.remindDays != nil && !i.done { Image(systemName: "bell.fill").font(.system(size: 9)).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Reminder on")) }
+                            if i.remindDays != nil && !i.done { Image(systemName: "bell.fill").font(.nunito(size: 9)).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Reminder on")) }
                         }
                     }
                     Spacer(minLength: 0)

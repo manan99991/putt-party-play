@@ -67,7 +67,7 @@ struct FixItView: View {
                 ForEach(FixIt.Kind.allCases) { k in
                     Button { withAnimation { kind = k } } label: {
                         HStack(spacing: 10) {
-                            Image(systemName: k.icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
+                            Image(systemName: k.icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
                                 .frame(width: 36, height: 36).background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: k.hex)))
                             Text(L(k.title)).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
                                 .multilineTextAlignment(.leading).lineLimit(2)
@@ -118,7 +118,7 @@ struct FixItView: View {
         Button { withAnimation { open = a } } label: {
             HStack(spacing: 10) {
                 Image(systemName: UIImage(systemName: a.icon) != nil ? a.icon : "exclamationmark.triangle.fill")
-                    .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color(hex: a.urgency.hex)).frame(width: 30)
+                    .font(.nunito(size: 17, weight: .semibold)).foregroundStyle(Color(hex: a.urgency.hex)).frame(width: 30)
                 Text(L(a.title)).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
@@ -130,7 +130,7 @@ struct FixItView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: UIImage(systemName: a.icon) != nil ? a.icon : "exclamationmark.triangle.fill")
-                    .font(.system(size: 26, weight: .semibold)).foregroundStyle(Color(hex: a.urgency.hex))
+                    .font(.nunito(size: 26, weight: .semibold)).foregroundStyle(Color(hex: a.urgency.hex))
                 VStack(alignment: .leading, spacing: 4) {
                     Text(L(a.title)).font(HandyFont.cardTitle)
                     Text(L(a.urgency.label)).font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)

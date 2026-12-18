@@ -12,11 +12,11 @@ struct ParkingWhyAlways: View {
             HStack {
                 Spacer()
                 Button { done(false) } label: {
-                    Image(systemName: "xmark").font(.system(size: 15, weight: .bold)).padding(10)
+                    Image(systemName: "xmark").font(.nunito(size: 15, weight: .bold)).padding(10)
                         .background(HandyColor.textSecondary.opacity(0.15), in: Circle())
                 }.accessibilityLabel(L("Close")).accessibilityIdentifier("why-always-close")
             }
-            Image(systemName: "car.side.arrowtriangle.down.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "car.side.arrowtriangle.down.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Find your car without lifting a finger")).font(HandyFont.title)
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 row("location.fill", L("Why “Always”"), L("Your spot has to be saved the moment you park, even when Tenzy is closed. That only works with location set to Always."))
@@ -36,7 +36,7 @@ struct ParkingWhyAlways: View {
 
     private func row(_ icon: String, _ title: String, _ body: String) -> some View {
         HStack(alignment: .top, spacing: HandySpacing.s12) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 26)
+            Image(systemName: icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 26)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(HandyFont.bodyStrong)
                 Text(body).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

@@ -120,7 +120,7 @@ struct ThinkBoxView: View {
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .submitLabel(.send).onSubmit { askFollowUp() }
                     .accessibilityIdentifier("think-followup")
-                Button { askFollowUp() } label: { Image(systemName: "arrow.up.circle.fill").font(.system(size: 30)) }
+                Button { askFollowUp() } label: { Image(systemName: "arrow.up.circle.fill").font(.nunito(size: 30)) }
                     .disabled(followUp.trimmingCharacters(in: .whitespaces).isEmpty || thinking)
                     .accessibilityLabel(L("Ask"))
             }

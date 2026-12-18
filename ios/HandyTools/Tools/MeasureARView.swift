@@ -118,7 +118,7 @@ struct MeasureARView: View {
                 ForEach(Job.allCases.filter { $0 != .room || roomSupported }) { j in
                     Button { start(j) } label: {
                         VStack(alignment: .leading, spacing: 6) {
-                            Image(systemName: j.icon).font(.system(size: 26, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                            Image(systemName: j.icon).font(.nunito(size: 26, weight: .semibold)).foregroundStyle(HandyColor.accent)
                             Text(L(j.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
                             Text(L(j.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         }
@@ -200,9 +200,9 @@ struct MeasureARView: View {
     private func stepBanner(_ j: Job) -> some View {
         let s = step(j)
         return VStack(alignment: .leading, spacing: 2) {
-            if let n = s.count { Text(n).font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.8)) }
-            Text(L(s.text)).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
-            if let w = ar.warning { Label(L(w), systemImage: "exclamationmark.triangle.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(.yellow) }
+            if let n = s.count { Text(n).font(.nunito(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.8)) }
+            Text(L(s.text)).font(.nunito(size: 16, weight: .semibold)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+            if let w = ar.warning { Label(L(w), systemImage: "exclamationmark.triangle.fill").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(.yellow) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12).padding(.vertical, 8)

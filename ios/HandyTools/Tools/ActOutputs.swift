@@ -131,9 +131,9 @@ struct EventCard: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
                 VStack(spacing: 0) {
-                    Text(event.start.map { $0.formatted(.dateTime.month(.abbreviated)) }?.uppercased() ?? "—").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                    Text(event.start.map { $0.formatted(.dateTime.month(.abbreviated)) }?.uppercased() ?? "—").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 2).background(HandyColor.danger)
-                    Text(event.start.map { $0.formatted(.dateTime.day()) } ?? "?").font(.system(size: 22, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                    Text(event.start.map { $0.formatted(.dateTime.day()) } ?? "?").font(.nunito(size: 22, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                         .frame(maxWidth: .infinity).padding(.vertical, 2)
                 }
                 .frame(width: 52).background(HandyColor.surface).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
