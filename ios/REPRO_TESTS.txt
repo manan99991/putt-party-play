@@ -3,3 +3,4 @@ HandyToolsUITests/FileOpenTests
 HandyToolsTests/ShareHandOffTests
 HandyToolsTests/LegacyVideoDecoderTests
 HandyToolsTests/LegacyVideoTests
+HandyToolsTests/FileIntakeMatrixTests
