@@ -127,13 +127,20 @@ enum VaultCrypto {
     func unlock() async {
         errorText = nil
         do {
+            // Face ID / passcode (the system sheet; does not block main). Unlock must be INSTANT.
             let k = try await VaultCrypto.unlockKey()
-            key = k
-            if let data = try? Data(contentsOf: indexURL) {
-                let plain = try VaultCrypto.open(data, with: k)
-                items = (try? JSONDecoder().decode([Item].self, from: plain)) ?? []
-            } else { items = [] }
-            unlocked = true
+            // Read + AES-GCM decrypt + JSON decode the index OFF the main thread so the unlock never
+            // hangs the UI (defect-patterns #23 sync file read on main, #30 heavy work in a view Task).
+            // Returns nil only when a present index can't be decrypted (corrupt); an empty array means
+            // there is no index yet. (Sendable-clean: no error type crosses the task boundary.)
+            let url = indexURL
+            let loaded: [Item]? = await Task.detached(priority: .userInitiated) {
+                guard let data = try? Data(contentsOf: url) else { return [] }   // no index yet
+                guard let plain = try? VaultCrypto.open(data, with: k) else { return nil }   // corrupt
+                return (try? JSONDecoder().decode([Item].self, from: plain)) ?? []
+            }.value
+            if let loaded { key = k; items = loaded; unlocked = true }
+            else { errorText = VaultCrypto.VaultError.corrupt.errorDescription; unlocked = false }
         } catch { errorText = error.localizedDescription; unlocked = false }
     }
 

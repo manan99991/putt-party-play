@@ -83,14 +83,16 @@ enum TenzyTheme: String, CaseIterable, Identifiable {
         // Direction C: dark aurora ground, lime action colour with dark text on it.
         // 13 Dec: the Figma glass look. Surfaces are see-through violet so the aurora shows through every card; edges
         // are violet light; the secondary text is a soft lavender; the action colour is the concepts' lime.
+        // Tokens aligned exactly to docs/figma_design_spec.md (§1): color/glass #1A1650 @62%, color/line #8D7CFF @40%,
+        // color/text2 #C9C2F5, color/ink #0B0A2A, color/lime #C8F560, color/bg #070620, color/text #F5F3FF.
         case .aurora:
             return ThemeTokens(
                 accent: Color(hex: 0xC8F560), accentPressed: Color(hex: 0xA9D63F),
                 accentSoft: Color(hex: 0xC8F560).opacity(0.16),
                 bg: Color(hex: 0x070620),
-                surface: Color(hex: 0x1C1852).opacity(0.70), surfaceRaised: Color(hex: 0x1D1953),
-                textPrimary: Color(hex: 0xF5F3FF), textSecondary: Color(hex: 0xC9C2F5).opacity(0.82),
-                border: Color(hex: 0x8D7CFF).opacity(0.40), onAccent: Color(hex: 0x0A0912))
+                surface: Color(hex: 0x1A1650).opacity(0.62), surfaceRaised: Color(hex: 0x1D1953),
+                textPrimary: Color(hex: 0xF5F3FF), textSecondary: Color(hex: 0xC9C2F5),
+                border: Color(hex: 0x8D7CFF).opacity(0.40), onAccent: Color(hex: 0x0B0A2A))
         }
     }
 }
