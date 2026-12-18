@@ -65,6 +65,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -skipPackagePluginValidation -skipMacroValidation \
             -only-testing:HandyToolsTests -only-testing:HandyToolsUITests/ToolSmokeTests \
+            -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
             2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD" || true
           # Surface compile errors + failing tests as check annotations (readable via the API even when log downloads are blocked).
           # Only real failures: app log lines also contain "error:" (Photos, model catalog) and once filled all 20 slots.

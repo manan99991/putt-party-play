@@ -78358,5 +78358,45 @@
   "ja": "メッセージをもう1つ追加",
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
+ },
+ "iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone. A long video can take a few minutes — it keeps going if you leave this screen, and you'll get a note when it's ready.": {
+  "de": "Das iPhone kann diese Art von Video nicht selbst abspielen, deshalb wandelt Tenzy es auf deinem Handy in ein MP4 um. Ein langes Video kann ein paar Minuten dauern – es läuft weiter, wenn du diesen Bildschirm verlässt, und du bekommst eine Nachricht, sobald es fertig ist.",
+  "es": "El iPhone no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en un MP4 en tu teléfono. Un vídeo largo puede tardar unos minutos; continúa aunque salgas de esta pantalla y te avisaremos cuando esté listo.",
+  "fr": "L'iPhone ne peut pas lire ce type de vidéo tout seul, alors Tenzy la convertit en MP4 sur votre téléphone. Une vidéo longue peut prendre quelques minutes — elle continue si vous quittez cet écran, et vous recevrez une note dès qu'elle est prête.",
+  "hi": "iPhone इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर MP4 में बदल रहा है। लंबा वीडियो कुछ मिनट ले सकता है — आप यह स्क्रीन छोड़ दें तब भी यह चलता रहता है, और तैयार होने पर आपको सूचना मिलेगी।",
+  "it": "L'iPhone non può riprodurre questo tipo di video da solo, quindi Tenzy lo sta convertendo in MP4 sul tuo telefono. Un video lungo può richiedere qualche minuto: continua anche se esci da questa schermata e ti avviseremo quando è pronto.",
+  "ja": "iPhoneはこの種類の動画をそのままでは再生できないため、Tenzyがこの端末上でMP4に変換しています。長い動画は数分かかることがあります。この画面を離れても処理は続き、できあがったらお知らせします。",
+  "pt": "O iPhone não consegue reproduzir este tipo de vídeo sozinho, por isso o Tenzy está a convertê-lo num MP4 no teu telemóvel. Um vídeo longo pode demorar alguns minutos — continua mesmo que saias deste ecrã e avisamos-te quando estiver pronto.",
+  "zh": "iPhone 无法直接播放这种视频，所以 Tenzy 正在你的手机上把它转换成 MP4。较长的视频可能需要几分钟——即使你离开此页面也会继续，完成后会通知你。"
+ },
+ "Turning it into an MP4…": {
+  "de": "Wird in ein MP4 umgewandelt …",
+  "es": "Convirtiéndolo en un MP4…",
+  "fr": "Conversion en MP4…",
+  "hi": "इसे MP4 में बदला जा रहा है…",
+  "it": "Conversione in MP4…",
+  "ja": "MP4に変換しています…",
+  "pt": "A converter num MP4…",
+  "zh": "正在转换为 MP4…"
+ },
+ "Your video is ready to play.": {
+  "de": "Dein Video ist bereit zum Abspielen.",
+  "es": "Tu vídeo está listo para reproducir.",
+  "fr": "Votre vidéo est prête à être lue.",
+  "hi": "आपका वीडियो चलाने के लिए तैयार है।",
+  "it": "Il tuo video è pronto per la riproduzione.",
+  "ja": "動画の再生準備ができました。",
+  "pt": "O teu vídeo está pronto para reproduzir.",
+  "zh": "你的视频已可播放。"
+ },
+ "Couldn't convert this video.": {
+  "de": "Dieses Video konnte nicht umgewandelt werden.",
+  "es": "No se pudo convertir este vídeo.",
+  "fr": "Impossible de convertir cette vidéo.",
+  "hi": "यह वीडियो नहीं बदला जा सका।",
+  "it": "Impossibile convertire questo video.",
+  "ja": "この動画を変換できませんでした。",
+  "pt": "Não foi possível converter este vídeo.",
+  "zh": "无法转换此视频。"
  }
 }

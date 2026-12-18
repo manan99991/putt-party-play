@@ -1,0 +1,54 @@
+import XCTest
+
+/// The permanent "no freeze" gate (Manan's one standing demand: the app must never freeze — not for minutes on a
+/// menu, not for a second on a tool, not ever). It drives the heaviest screens the way a user would and reads
+/// `FreezeWatch.maxStallMs` — the longest the main thread was ever busy — straight off the running app. If any
+/// screen blocks the main thread past the bar, the build fails and names the screen.
+///
+/// The bar is 1800 ms — the exact threshold the on-device watchdog (`Diagnostics`) uses to call the UI "unresponsive"
+/// on a real phone. A stall that long is unambiguously a freeze (the owner's complaints were multi-second and
+/// multi-minute), and keeping clear of the normal cost of a cold launch plus a heavy first layout on a busy CI Mac
+/// means a smooth app stays green — this gate must catch real freezes, never break a healthy build.
+final class FreezeGateTests: XCTestCase {
+
+    private let barMs = 1800
+
+    override func setUp() { continueAfterFailure = true }
+
+    /// Open `route`, let it settle, scroll it both ways (where heavy work tends to hide), then read the worst stall.
+    private func drive(_ route: String, file: StaticString = #filePath, line: UInt = #line) {
+        let app = XCUIApplication.tenzy()
+        app.launchArguments = ["-route", route, "-uitest"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "\(route): did not reach foreground", file: file, line: line)
+        sleep(1)                                   // let first layout and any .task / onAppear work land
+        app.swipeUp(); app.swipeDown()             // force list/grid layout, where a sync decode or scan would stall
+        _ = app.debugDescription
+        XCTAssertEqual(app.state, .runningForeground, "\(route): left the foreground (crash)", file: file, line: line)
+
+        let readout = app.descendants(matching: .any).matching(identifier: "freeze.maxms").firstMatch
+        XCTAssertTrue(readout.waitForExistence(timeout: 5), "\(route): no freeze readout — FreezeWatch not wired", file: file, line: line)
+        let ms = Int(readout.label) ?? -1
+        print("FREEZE| \(route) maxStallMs=\(ms)")
+        XCTAssertGreaterThanOrEqual(ms, 0, "\(route): freeze readout unreadable (got '\(readout.label)')", file: file, line: line)
+        XCTAssertLessThan(ms, barMs, "\(route): the main thread was blocked \(ms) ms (bar \(barMs) ms) — a freeze", file: file, line: line)
+        app.terminate()
+    }
+
+    func testHomeNeverFreezes() { drive("home") }
+
+    /// The Phone hub screen itself (the shelf the owner reported a freeze on), then every tool on it.
+    func testPhoneHubNeverFreezes() { drive("category-phone") }
+
+    func testPhoneShelfToolsNeverFreeze() {
+        for r in ["contacts", "findphone", "gpsdash", "vault"] { drive(r) }
+    }
+
+    /// Free up space — Cleaner and the two Shrink tools scan storage, the classic place a sync scan locks the UI.
+    func testFreeUpSpaceNeverFreezes() {
+        for r in ["cleaner", "shrinkvideos", "shrinkphotos"] { drive(r) }
+    }
+
+    /// File options / File opener — opening a handed-over file must never stall (the .vob report).
+    func testFileOptionsNeverFreezes() { drive("fileviewer") }
+}

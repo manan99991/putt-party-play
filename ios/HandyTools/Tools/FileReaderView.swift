@@ -535,19 +535,23 @@ struct AskForTypeButton: View {
 
 /// Old video (DVD VOB, MPEG-2, WMV, Flash, RealVideo, camcorder): turned into an MP4 right here, with live progress and
 /// time left, then played like any video, ready to save or share. Converted once; opening it again is instant.
+///
+/// 18 Dec (Manan, the .vob report: "it took ages … it was converting … wasn't going anywhere … we process the file and
+/// provide a best output in no time"): the work now runs on `JobBus`, so it keeps going when you leave the screen instead
+/// of being cancelled the moment you navigate away (the old `.onDisappear` killed it, which is why coming back showed
+/// nothing). A long video says so up front, the bar shows real progress and real time-left (both survive leaving and
+/// returning), and when it finishes while you're elsewhere a notification tells you it's ready.
 struct ConvertVideoCard: View {
     let source: URL
     let kind: String
-    @State private var progress: Double = 0
-    @State private var started = Date()
+    @ObservedObject private var jobs = JobBus.shared
     @State private var result: URL?
     @State private var failed = false
-    @State private var working = false
-    @State private var cancel = CancelFlag()
 
-    final class CancelFlag: @unchecked Sendable { var on = false }
+    private var jobKey: String { "legacyvideo:" + source.path }
 
     var body: some View {
+        let s = jobs.state(jobKey)
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             if let result {
                 QuickLookPreview(url: result).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
@@ -558,38 +562,53 @@ struct ConvertVideoCard: View {
                 NotYetCard(kind: kind, ext: source.pathExtension)
             } else {
                 Label(kind, systemImage: "film.stack").font(HandyFont.bodyStrong)
-                Text(L("iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone."))
+                Text(L("iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone. A long video can take a few minutes — it keeps going if you leave this screen, and you'll get a note when it's ready."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                ProgressView(value: progress)
-                Text(timeLeft).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                // 0 progress → an indeterminate bar (never a frozen one), a real percentage once there's enough to measure.
+                if s.progress > 0.001 { ProgressView(value: s.progress) } else { ProgressView() }
+                Text(timeLeft(s)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         .accessibilityIdentifier("file-convert")
-        .task(id: source) { await run() }
-        .onDisappear { cancel.on = true }
+        .task(id: source) { await start() }
+        .onChange(of: jobs.state(jobKey).stamp) { _, _ in
+            let st = jobs.state(jobKey)
+            if let done = st.outputs.first, FileManager.default.fileExists(atPath: done.path) { result = done; failed = false }
+            else if st.error != nil { failed = true }
+        }
     }
 
-    private var timeLeft: String {
-        let spent = Date().timeIntervalSince(started)
-        guard progress > 0.03 else { return L("Starting…") }
-        let left = max(1, spent / progress - spent)
+    private func timeLeft(_ s: JobBus.State) -> String {
+        guard let began = s.startedAt else { return L("Starting…") }
+        let spent = Date().timeIntervalSince(began)
+        guard s.progress > 0.03 else { return L("Starting…") }
+        let left = max(1, spent / s.progress - spent)
         return Duration.seconds(left).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2)) + " " + L("left")
     }
 
-    private func run() async {
-        guard !working else { return }
+    private func start() async {
         let out = LegacyVideo.cachedOutput(for: source)
-        if FileManager.default.fileExists(atPath: out.path) { result = out; return }
-        working = true; started = Date(); cancel = CancelFlag()
-        let flag = cancel, src = source
-        let ok: Bool = await Task.detached(priority: .userInitiated) {
-            do {
-                try LegacyVideo.convert(src, to: out, progress: { p in Task { @MainActor in progress = p } }, cancelled: { flag.on })
-                return true
-            } catch { return false }
-        }.value
-        working = false
-        if ok { result = out } else if !flag.on { failed = true }
+        // Already converted (this session or a past one) → show it at once; opening the same file again is instant.
+        if FileManager.default.fileExists(atPath: out.path) { result = out; failed = false; return }
+        let s = jobs.state(jobKey)
+        if let done = s.outputs.first, FileManager.default.fileExists(atPath: done.path) { result = done; failed = false; return }
+        if s.error != nil, !s.working { failed = true; return }
+        if jobs.isWorking(jobKey) { return }   // a run begun before we left this screen is still going — just observe it
+
+        Completion.prime()   // so a result that lands while the app is backgrounded can reach the user
+        let src = source
+        jobs.run(jobKey, label: L("Turning it into an MP4…")) { report in
+            let ok: Bool = await Task.detached(priority: .userInitiated) {
+                do { try LegacyVideo.convert(src, to: out, progress: { p in report(p) }, cancelled: { false }); return true }
+                catch { return false }
+            }.value
+            if ok {
+                let away = await MainActor.run { UIApplication.shared.applicationState == .background }
+                if away { Completion.notifyDone("File Opener", body: L("Your video is ready to play."), open: "fileviewer") }
+                return ([out], "video", nil, nil)
+            }
+            return ([], "video", nil, L("Couldn't convert this video."))
+        }
     }
 }

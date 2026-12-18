@@ -21,6 +21,7 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
@@ -51,6 +52,11 @@ struct TenzyApp: App {
             }
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
+            }
+            .overlay(alignment: .topTrailing) {
+                // The "no freeze" gate reads the worst main-thread stall here. At the window level, so it stays
+                // readable even when a tool is pushed over Home. Only under -uitest; invisible and inert otherwise.
+                if Launch.uitest { FreezeReadout().frame(width: 8, height: 8).allowsHitTesting(false) }
             }
             .overlay(alignment: .bottom) { DeletedBanner() }   // after any delete: nothing is gone for good
             .copyToastHost()   // one shared "Copied" confirmation for every tool
