@@ -80,7 +80,7 @@ struct TenzyApp: App {
                 if p == .active, !Launch.uitest, !Launch.sample {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
-                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush() }
+                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush(); ToolDraft.shared.notifyOnLeaveIfPending() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
@@ -837,6 +837,8 @@ struct HomeView: View {
                 // UI tests read which page is showing (a tapped alert must land on its own page).
                 if Launch.uitest || UserDefaults.standard.bool(forKey: "uitest.marker") { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
             }
+            // "Pick up where you left off" — only on the Home front door, never over a tool you're still in.
+            .overlay(alignment: .bottom) { if path.isEmpty && tab == .home { DraftNudgeBanner() } }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {
                 PaywallView().presentationDetents([.large]).presentationDragIndicator(.visible)

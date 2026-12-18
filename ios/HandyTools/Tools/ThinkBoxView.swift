@@ -57,11 +57,16 @@ struct ThinkBoxView: View {
             // Screenshots and UI tests: a typical worried list, so the page shows the answer, not an empty box.
             let start = seed.isEmpty && Launch.sample && Launch.route == "thinking" ? "overwhelmed, money, credit card debt, work deadline Friday, can't sleep" : seed
             if !start.isEmpty, talk.turns.isEmpty, !thinking { input = start; ask(start) }
+            // Picking up where you left off: a draft left behind last time goes back in the box.
+            else if input.isEmpty, talk.turns.isEmpty, !thinking { input = ToolDraft.shared.text(for: "thinking") }
         }
         .sheet(item: $planDay) { s in UntangleView(seed: s.text) }
         .sheet(isPresented: Binding(get: { focus != nil }, set: { if !$0 { focus = nil } })) { FocusRunView(steps: focus ?? []) }
         .onAppear { history = ThinkHistory.load(); talk.detail = detail }
         .onChange(of: detailRaw) { _, _ in talk.detail = detail }
+        // Abandoned-tool nudge: a draft while there's typed-but-unanswered input; cleared once it's answered or emptied.
+        .toolDraft(id: "thinking", active: !trimmed.isEmpty && talk.turns.isEmpty && !thinking,
+                   summary: String(trimmed.prefix(80)), text: input)
     }
 
     // MARK: - Asking

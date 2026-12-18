@@ -87,7 +87,13 @@ struct TextStudioView: View {
                 }.cardStyle()
             }
         }
-        .onAppear { if Launch.sample, text.isEmpty { text = sampleText } }
+        .onAppear {
+            if Launch.sample, text.isEmpty { text = sampleText }
+            else if text.isEmpty, output.isEmpty { text = ToolDraft.shared.text(for: "textstudio") }   // pick up where you left off
+        }
+        // Abandoned-tool nudge: a draft while there's text with no result yet; cleared once there's a result or it's emptied.
+        .toolDraft(id: "textstudio", active: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && output.isEmpty,
+                   summary: String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(80)), text: text)
     }
 
     private var label: String {

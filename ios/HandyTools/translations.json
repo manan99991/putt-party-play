@@ -78398,5 +78398,25 @@
   "ja": "この動画を変換できませんでした。",
   "pt": "Não foi possível converter este vídeo.",
   "zh": "无法转换此视频。"
+ },
+ "You started": {
+  "de": "Du hast begonnen",
+  "es": "Empezaste",
+  "fr": "Vous avez commencé",
+  "hi": "आपने शुरू किया",
+  "it": "Hai iniziato",
+  "ja": "開始しました",
+  "pt": "Começaste",
+  "zh": "你开始了"
+ },
+ "It's ready when you are — tap to pick up where you left off.": {
+  "de": "Es ist bereit, wenn du es bist – tippe, um dort weiterzumachen, wo du aufgehört hast.",
+  "es": "Está listo cuando tú lo estés: toca para continuar donde lo dejaste.",
+  "fr": "C'est prêt quand vous l'êtes — appuyez pour reprendre là où vous en étiez.",
+  "hi": "जब आप तैयार हों तब यह तैयार है — वहीं से जारी रखने के लिए टैप करें जहाँ छोड़ा था।",
+  "it": "È pronto quando lo sei tu: tocca per riprendere da dove avevi lasciato.",
+  "ja": "準備はできています。タップすると続きから再開できます。",
+  "pt": "Está pronto quando tu estiveres — toca para continuar de onde paraste.",
+  "zh": "随时可以继续——点按以从上次中断处接着做。"
  }
 }
