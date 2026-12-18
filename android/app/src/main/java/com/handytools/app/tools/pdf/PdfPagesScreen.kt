@@ -57,6 +57,14 @@ object PdfPages {
         return items.toMutableList().apply { add(to, removeAt(from)) }
     }
     fun turn(items: List<PageItem>, i: Int) = items.mapIndexed { j, p -> if (j == i) p.copy(turn = (p.turn + 90) % 360) else p }
+    /** Turn every page a quarter clockwise — for a whole PDF scanned sideways. */
+    fun turnAll(items: List<PageItem>) = items.map { it.copy(turn = (it.turn + 90) % 360) }
+    /** The pages back in their first order: every source in turn, every page, no turns. Rebuilt from the
+     *  thumbnail keys so "Undo all" works even after pages were added, moved, turned or dropped. */
+    fun original(keys: Collection<Pair<Int, Int>>): List<PageItem> =
+        keys.sortedWith(compareBy({ it.first }, { it.second })).map { PageItem(it.first, it.second) }
+    /** True when a page has been moved, turned or came from a PDF added later — so the row can say "was page N". */
+    fun moved(items: List<PageItem>, i: Int): Boolean { val p = items[i]; return p.source != 0 || p.page != i || p.turn != 0 }
 
     /** Builds the new PDF from [sources] in [items] order. Pages are copied, not redrawn, so text stays sharp. */
     fun build(ctx: Context, sources: List<File>, items: List<PageItem>, out: File): Boolean = runCatching {
@@ -115,7 +123,12 @@ fun PdfPagesScreen() {
                 "${items.size} " + I18n.t("pages") + " · " + r.name) { result = null }
             sources.isEmpty() -> PdfPicker("Choose a PDF, then move, turn or remove its pages.") { add(it, true) }
             else -> {
-                Text("${items.size} " + I18n.t("pages"), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                val original = remember(thumbs) { PdfPages.original(thumbs.keys) }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${items.size} " + I18n.t("pages"), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+                    if (items != original) Text(I18n.t("Undo all"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable(onClickLabel = I18n.t("Undo all")) { items = original; note = null }.padding(4.dp).testTag("pdfpages-undo"))
+                }
                 Spacer(Modifier.size(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HSecondaryButton("Add a PDF", modifier = Modifier.weight(1f)) { more.launch(arrayOf("application/pdf")) }
@@ -126,7 +139,10 @@ fun PdfPagesScreen() {
                     }
                 }
                 Spacer(Modifier.size(6.dp))
-                HSecondaryButton("Reverse the order") { items = items.reversed() }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HSecondaryButton("Reverse the order", modifier = Modifier.weight(1f)) { items = items.reversed() }
+                    HSecondaryButton("Turn all", modifier = Modifier.weight(1f)) { items = PdfPages.turnAll(items) }
+                }
                 note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 items.forEachIndexed { i, p ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -134,7 +150,12 @@ fun PdfPagesScreen() {
                         if (b != null) Image(remember(b) { b.asImageBitmap() }, null,
                             Modifier.width(64.dp).height(84.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, Handy.palette.border, RoundedCornerShape(6.dp)).rotate(p.turn.toFloat()))
                         Spacer(Modifier.width(12.dp))
-                        Text("${i + 1}", fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+                        Column(Modifier.weight(1f)) {
+                            Text("${I18n.t("Page")} ${i + 1}", fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
+                            if (PdfPages.moved(items, i)) Text(
+                                I18n.t("was page") + " ${p.page + 1}" + if (p.turn != 0) " · ${p.turn}°" else "",
+                                fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("pdfpages-was-$i"))
+                        }
                         Ctl("↑", "Move up") { items = PdfPages.move(items, i, -1) }
                         Ctl("↓", "Move down") { items = PdfPages.move(items, i, 1) }
                         Ctl("⟳", "Turn") { items = PdfPages.turn(items, i) }

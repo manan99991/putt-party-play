@@ -78,6 +78,10 @@ dependencies {
     androidTestImplementation("junit:junit:4.13.2")
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
     implementation(composeBom)
+    // Compose UI tests (androidTest): the ported pages driven on an emulator, their output checked.
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
@@ -122,6 +126,9 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
     implementation("com.google.mlkit:face-detection:16.1.7")
+    // Measure: the AR tape measure on Google Play Services for AR. "AR Optional" (see the manifest), so the app installs
+    // on every phone; phones without it get the on-screen ruler and measuring from a photo.
+    implementation("com.google.ar:core:1.45.0")
     // Finds the person in each look at a video, for Video Effects' backgrounds (bundled, on-device, nothing sent).
     implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
     implementation("androidx.media3:media3-transformer:1.5.1")
@@ -133,6 +140,7 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.4.1")
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
+    implementation("androidx.camera:camera-video:1.4.1")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")

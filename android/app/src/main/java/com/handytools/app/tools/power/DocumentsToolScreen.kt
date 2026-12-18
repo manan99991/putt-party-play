@@ -2,6 +2,8 @@ package com.handytools.app.tools.power
 
 import android.graphics.Bitmap
 import android.net.Uri
+import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.PickVisualMediaRequest
@@ -14,6 +16,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +44,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -60,6 +64,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -70,6 +75,7 @@ import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 import com.handytools.app.Limits
+import com.handytools.app.Permissions
 import com.handytools.app.Usage
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HChip
@@ -100,8 +106,19 @@ internal class DocScanState {
     val pages = mutableStateListOf<DocScanPage>()
     var current by mutableIntStateOf(-1)
     var filter by mutableStateOf(DocScanFilter.COLOR)
+    var watermark by mutableStateOf("")
+    var splitOn by mutableStateOf(false)
+    var splitSpec by mutableStateOf("")
     var status by mutableStateOf<String?>(null)
     var working by mutableStateOf(false)
+    // Size-limit export: keep it under an email/portal limit, text layer kept.
+    var sizeLimitOn by mutableStateOf(false)
+    var sizeLimitBytes by mutableStateOf(5_000_000L)
+    // Reminder from a scanned bill.
+    var billBusy by mutableStateOf(false)
+    var billFound by mutableStateOf<BillDue.Found?>(null)
+    var billSet by mutableStateOf(false)
+    var billStatus by mutableStateOf<String?>(null)
 }
 
 internal class DocSignState {
@@ -162,6 +179,10 @@ internal fun DocScanPanel(st: DocScanState) {
         addPages(result?.pages?.map { it.imageUri } ?: emptyList())
     }
     val libraryPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { addPages(it) }
+    val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
+        else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."
+    }
 
     fun scan() {
         val activity = DocEngine.findActivity(ctx)
@@ -246,6 +267,16 @@ internal fun DocScanPanel(st: DocScanState) {
             if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360) }
             else st.status = "Scan or pick a page first."
         }
+        if (st.pages.size > 1) {
+            HChip("◀ Move", false) {
+                val i = st.current
+                if (i in 1..st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i - 1, p); st.current = i - 1; st.status = "Page moved to ${i}" }
+            }
+            HChip("Move ▶", false) {
+                val i = st.current
+                if (i in 0 until st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i + 1, p); st.current = i + 1; st.status = "Page moved to ${i + 2}" }
+            }
+        }
         HChip("Remove page", false) {
             val i = st.current
             if (i in st.pages.indices) { st.pages.removeAt(i); st.current = minOf(i, st.pages.lastIndex); st.status = "Page removed" }
@@ -254,26 +285,129 @@ internal fun DocScanPanel(st: DocScanState) {
     }
 
     Spacer(Modifier.height(12.dp))
+    OutlinedTextField(
+        value = st.watermark, onValueChange = { st.watermark = it }, singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(com.handytools.app.I18n.t("Watermark for a copy (optional)")) },
+        placeholder = { Text(com.handytools.app.I18n.t("e.g. For Acme Bank only")) }
+    )
+    Spacer(Modifier.height(10.dp))
+    com.handytools.app.ui.ChipRow {
+        HChip(if (st.splitOn) "Split: on" else "Split into separate PDFs", st.splitOn) { st.splitOn = !st.splitOn; if (st.splitOn) st.sizeLimitOn = false }
+    }
+    if (st.splitOn) {
+        OutlinedTextField(
+            value = st.splitSpec, onValueChange = { st.splitSpec = it }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            label = { Text(com.handytools.app.I18n.t("Parts, e.g. 1-2, 3, 4-")) },
+            placeholder = { Text(com.handytools.app.I18n.t("blank = one PDF per page")) }
+        )
+    }
+
+    // Keep it under a size limit — the text layer is kept; only the page pictures shrink to fit.
+    Spacer(Modifier.height(10.dp))
+    com.handytools.app.ui.ChipRow {
+        HChip(if (st.sizeLimitOn) "Size limit: on" else "Keep it under a size limit", st.sizeLimitOn) { st.sizeLimitOn = !st.sizeLimitOn; if (st.sizeLimitOn) st.splitOn = false }
+    }
+    if (st.sizeLimitOn) {
+        val limits = listOf(25_000_000L to "25 MB", 10_000_000L to "10 MB", 5_000_000L to "5 MB", 2_000_000L to "2 MB", 1_000_000L to "1 MB")
+        com.handytools.app.ui.ChipRow {
+            limits.forEach { (b, lbl) -> HChip(lbl, st.sizeLimitBytes == b) { st.sizeLimitBytes = b } }
+        }
+        NoteText(com.handytools.app.I18n.t("The searchable text stays — only the page pictures shrink to fit. If it can't reach the size, you get the smallest we can make it and a note why."))
+    }
+
+    Spacer(Modifier.height(12.dp))
     val n = st.pages.size
     HPrimaryButton(
-        if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)" else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
+        if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)"
+        else if (st.splitOn) "Split & export ($n page${if (n > 1) "s" else ""})"
+        else if (st.sizeLimitOn) "Export under ${DocEngine.prettySize(st.sizeLimitBytes)} ($n page${if (n > 1) "s" else ""})"
+        else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
         enabled = n > 0 && !st.working && hasRoom
     ) {
         st.working = true; st.status = "Recognising text…"
         scope.launch {
-            val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter) }
-            st.working = false
-            if (file != null) {
+            if (st.sizeLimitOn) {
+                val r = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdfUnderBytes(ctx, st.pages.toList(), st.filter, st.sizeLimitBytes, st.watermark.ifBlank { null }) }
+                st.working = false
+                if (r == null) { st.status = "Couldn't write the PDF. Try again, or remove a page."; return@launch }
+                val (file, fits) = r
+                Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
+                st.status = if (fits) "PDF exported · ${DocEngine.prettySize(file.length())} (under ${DocEngine.prettySize(st.sizeLimitBytes)})"
+                    else "Smallest we could make it · ${DocEngine.prettySize(file.length())}. To get under ${DocEngine.prettySize(st.sizeLimitBytes)}, split it or use fewer pages."
+                HandyHaptics.success(ctx)
+                Share.file(ctx, file, "application/pdf")
+                return@launch
+            }
+            val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter, st.watermark.ifBlank { null }) }
+            if (file == null) { st.working = false; st.status = "Couldn't write the PDF. Try again, or remove a page."; return@launch }
+            if (st.splitOn) {
+                // Split the finished searchable PDF into parts (text layer kept) — one PDF per comma part.
+                val parts = DocEngine.splitParts(st.splitSpec, st.pages.size)
+                val files = withContext(Dispatchers.IO) {
+                    parts.mapIndexedNotNull { idx, idxs ->
+                        val out = com.handytools.app.tools.pdf.PdfCore.out(ctx, "Scan part ${idx + 1}.pdf")
+                        val items = idxs.map { com.handytools.app.tools.pdf.PageItem(0, it) }
+                        if (com.handytools.app.tools.pdf.PdfPages.build(ctx, listOf(file), items, out)) out else null
+                    }
+                }
+                st.working = false
+                if (files.isNotEmpty()) {
+                    Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
+                    st.status = "Split into ${files.size} PDF${if (files.size > 1) "s" else ""}"
+                    HandyHaptics.success(ctx)
+                    Share.files(ctx, files, "application/pdf")
+                } else st.status = "Couldn't split the PDF. Try a different range."
+            } else {
+                st.working = false
                 Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
                 st.status = "PDF exported · ${DocEngine.prettySize(file.length())}"
                 HandyHaptics.success(ctx)
                 Share.file(ctx, file, "application/pdf")
-            } else st.status = "Couldn't write the PDF. Try again, or remove a page."
+            }
         }
     }
     if (!hasRoom) Text("You've used today's ${Limits.FREE_SCAN_PAGES} free exports. Go Pro for unlimited.",
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
     st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
+
+    // Reminder from a scanned bill: read the due date off the page and set a one-shot reminder.
+    if (st.pages.isNotEmpty()) {
+        Spacer(Modifier.height(14.dp))
+        com.handytools.app.ui.HCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(com.handytools.app.I18n.t("Is this a bill?"), style = MaterialTheme.typography.titleSmall)
+                val found = st.billFound
+                if (found == null) {
+                    Text(com.handytools.app.I18n.t("Find the due date on the page and I'll remind you the day before."),
+                        style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    HSecondaryButton(if (st.billBusy) "Reading…" else "Find a due date", Modifier.fillMaxWidth().testTag("scan-bill-find"), enabled = !st.billBusy) {
+                        st.billBusy = true; st.billStatus = null
+                        scope.launch {
+                            val f = withContext(Dispatchers.Default) { BillDue.scan(ctx, st.pages.toList(), st.filter) }
+                            st.billBusy = false; st.billFound = f
+                            st.billStatus = if (f == null) "No due date found on these pages." else null
+                        }
+                    }
+                } else {
+                    val dateText = found.date.format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy"))
+                    Text(com.handytools.app.I18n.t("Due") + ": " + dateText + (found.amount?.let { "  ·  $it" } ?: ""),
+                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("scan-bill-due"))
+                    if (!st.billSet) HPrimaryButton("Remind me the day before", Modifier.fillMaxWidth().testTag("scan-bill-set")) {
+                        if (Build.VERSION.SDK_INT >= 33 && !Permissions.canPostNotifications(ctx)) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        else { BillReminder.schedule(ctx, found.date, found.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before."; HandyHaptics.success(ctx) }
+                    }
+                    HSecondaryButton("Test run", Modifier.fillMaxWidth().testTag("scan-bill-test")) {
+                        val (title, body) = BillReminder.words(found.date, found.amount)
+                        BillReminder.post(ctx, title, body, test = true)
+                    }
+                }
+                st.billStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.testTag("scan-bill-status")) }
+            }
+        }
+    }
+
     NoteText(com.handytools.app.I18n.t("Edge detection and the text layer run on the phone. The PDF is searchable — the recognised text sits invisibly under each page."))
 }
 

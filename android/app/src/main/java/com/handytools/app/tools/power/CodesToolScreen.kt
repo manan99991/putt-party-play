@@ -209,17 +209,33 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                 }
                 else -> {
                     PayloadText(d.raw)
-                    Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        when (d.kind) {
-                            CodesEngine.Kind.URL -> HChip("Open link", false) { openUrl(ctx, if (d.raw.startsWith("www", true)) "https://${d.raw}" else d.raw) }
-                            CodesEngine.Kind.EMAIL -> HChip("Email", false) { val to = d.raw.removePrefix("mailto:").removePrefix("MAILTO:"); runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$to")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-                            CodesEngine.Kind.PHONE -> HChip("Call", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(if (d.raw.startsWith("tel:")) d.raw else "tel:${d.raw}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-                            CodesEngine.Kind.GEO -> HChip("Open map", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.raw)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-                            CodesEngine.Kind.SMS -> HChip("Message", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.raw)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-                            else -> {}
+                    if (d.kind == CodesEngine.Kind.URL) {
+                        // Where this link really goes: unwrap redirectors and strip tracking before you open it.
+                        val norm = if (d.raw.startsWith("www", true)) "https://${d.raw}" else d.raw
+                        val cleaned = LinkCleaner.clean(norm)
+                        val realHost = LinkCleaner.host(cleaned)
+                        Spacer(Modifier.height(8.dp))
+                        if (realHost != null) Text("${com.handytools.app.I18n.t("This link really goes to")}: $realHost",
+                            style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
+                        if (cleaned != norm) Text(com.handytools.app.I18n.t("Tracking removed — open the clean link below."),
+                            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        Spacer(Modifier.height(10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            HChip("Open link", false) { openUrl(ctx, cleaned) }
+                            HChip("Copy clean link", false) { CodesEngine.copy(ctx, "Link", cleaned); toast(ctx, "Copied") }
                         }
-                        HChip("Copy", false) { CodesEngine.copy(ctx, "Code", d.raw); toast(ctx, "Copied") }
+                    } else {
+                        Spacer(Modifier.height(10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            when (d.kind) {
+                                CodesEngine.Kind.EMAIL -> HChip("Email", false) { val to = d.raw.removePrefix("mailto:").removePrefix("MAILTO:"); runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$to")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                                CodesEngine.Kind.PHONE -> HChip("Call", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(if (d.raw.startsWith("tel:")) d.raw else "tel:${d.raw}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                                CodesEngine.Kind.GEO -> HChip("Open map", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.raw)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                                CodesEngine.Kind.SMS -> HChip("Message", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(d.raw)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                                else -> {}
+                            }
+                            HChip("Copy", false) { CodesEngine.copy(ctx, "Code", d.raw); toast(ctx, "Copied") }
+                        }
                     }
                 }
             }

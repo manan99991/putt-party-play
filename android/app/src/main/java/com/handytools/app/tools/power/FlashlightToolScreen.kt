@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.handytools.app.ui.ChipRow
@@ -111,6 +112,9 @@ fun FlashlightToolScreen() {
     var colourLamp by remember { mutableStateOf(false) }
     var colourIdx by remember { mutableIntStateOf(0) }
     var mirror by remember { mutableStateOf(false) }
+    var emergency by remember { mutableStateOf(false) }
+    var siren by remember { mutableStateOf(true) }
+    var autoOff by remember { mutableIntStateOf(0) }
 
     fun setLamp(v: Float) { lamp = v; torch.setFraction(v) }
 
@@ -177,7 +181,11 @@ fun FlashlightToolScreen() {
     DisposableEffect(Unit) {
         onDispose { job?.cancel(); morseJob?.cancel(); torch.set(false) }
     }
-    BackHandler(enabled = screenLight || colourLamp) { screenLight = false; colourLamp = false }
+    BackHandler(enabled = screenLight || colourLamp || emergency) { screenLight = false; colourLamp = false; emergency = false }
+    // Auto-off: the light goes out by itself after the chosen time, so it never drains the battery in a bag.
+    androidx.compose.runtime.LaunchedEffect(on, autoOff) {
+        if (on && autoOff > 0) { delay(autoOff * 60_000L); on = false; runPattern() }
+    }
 
     val stateText = when {
         morseRunning -> "Flashing Morse"
@@ -199,6 +207,17 @@ fun FlashlightToolScreen() {
                 }
                 HSecondaryButton("🖥 Screen light", Modifier.weight(1f)) { screenLight = true }
             }
+
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton("Emergency light", Modifier.fillMaxWidth().semantics { contentDescription = "Emergency light" }) {
+                on = false; stopPattern(); morseJob?.cancel(); emergency = true
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(com.handytools.app.I18n.t("Sound a siren with it"), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                androidx.compose.material3.Switch(siren, { siren = it }, Modifier.semantics { contentDescription = "Sound a siren with it" })
+            }
+            SectionLabel("Auto-off")
+            ChipRow { TorchExtras.autoOffChoices.forEach { m -> HChip(if (m == 0) "Never" else "$m min", autoOff == m) { autoOff = m } } }
 
             SectionLabel("Pattern")
             ChipRow {
@@ -250,6 +269,8 @@ fun FlashlightToolScreen() {
                 HSecondaryButton("🎨 Colour lamp", Modifier.weight(1f)) { colourIdx = 0; colourLamp = true }
             }
             if (mirror) MirrorView()
+            Spacer(Modifier.height(12.dp))
+            FlashForCallsCard()
             NoteText(com.handytools.app.I18n.t("The torch is the real camera flash. Patterns and Morse run on it; without a flash unit they run on the screen light."))
         }
 
@@ -259,6 +280,7 @@ fun FlashlightToolScreen() {
             ScreenLightOverlay(alpha = (0.3f + brightness * 0.7f) * patternDim, brightness = brightness,
                 onBrightness = { brightness = it }, onClose = { screenLight = false })
         }
+        if (emergency) EmergencyLight(torch, siren) { emergency = false; torch.set(false) }
         if (colourLamp) {
             ColourLampOverlay(LAMP_COLOURS[colourIdx], onTap = { colourIdx = (colourIdx + 1) % LAMP_COLOURS.size }, onClose = { colourLamp = false })
         }
@@ -369,5 +391,80 @@ private fun ColourLampOverlay(colour: Color, onTap: () -> Unit, onClose: () -> U
             color = Color(0x80000000), textAlign = TextAlign.Center,
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = 30.dp)
         )
+    }
+}
+
+
+/**
+ * Emergency: SOS on the LED and the whole screen at full brightness, with a siren that keeps playing (the iPhone's
+ * EmergencyLightSheet). One big Stop; the siren can be muted.
+ */
+@Composable
+private fun EmergencyLight(torch: FlTorch, siren: Boolean, onStop: () -> Unit) {
+    val ctx = LocalContext.current
+    var lit by remember { mutableStateOf(false) }
+    var sound by remember { mutableStateOf(siren) }
+    DisposableEffect(Unit) {
+        flSetWindowBrightness(ctx, 1f)
+        (ctx as? android.app.Activity)?.window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        onDispose { flSetWindowBrightness(ctx, null); (ctx as? android.app.Activity)?.window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); torch.set(false) }
+    }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        val seq = FlMorse.sequence(FlMorse.encode("SOS"))
+        while (isActive) { for ((v, d) in seq) { lit = v; torch.setFraction(if (v) 1f else 0f); delay(d) }; lit = false; torch.setFraction(0f); delay(1200) }
+    }
+    DisposableEffect(sound) {
+        val track = if (!sound) null else runCatching {
+            val pcm = TorchExtras.siren()
+            android.media.AudioTrack.Builder()
+                .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                .setAudioFormat(android.media.AudioFormat.Builder().setSampleRate(22050).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build())
+                .setBufferSizeInBytes(pcm.size * 2).setTransferMode(android.media.AudioTrack.MODE_STATIC).build().apply {
+                    write(pcm, 0, pcm.size); setLoopPoints(0, pcm.size, -1); play()
+                }
+        }.getOrNull()
+        onDispose { runCatching { track?.stop(); track?.release() } }
+    }
+    Box(Modifier.fillMaxSize().background(if (lit) Color.White else Color(0xFFB00020)).semantics { contentDescription = "Emergency light is on" }) {
+        Column(Modifier.fillMaxSize().padding(24.dp).navigationBarsPadding(), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("SOS", fontSize = 64.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Black, color = if (lit) Color(0xFFB00020) else Color.White)
+            Spacer(Modifier.height(24.dp))
+            if (siren) HSecondaryButton(if (sound) "Mute siren" else "Siren on", Modifier.fillMaxWidth()) { sound = !sound }
+            Spacer(Modifier.height(10.dp))
+            HPrimaryButton("Stop", Modifier.fillMaxWidth().semantics { contentDescription = "Stop the emergency light" }) { onStop() }
+        }
+    }
+}
+
+/**
+ * "Flash when someone calls": Android can blink the camera flash (and the screen) for calls and alerts — a built-in
+ * setting most people never find. Tenzy says where it is, opens Settings, and a Test run proves it blinks.
+ */
+@Composable
+private fun FlashForCallsCard() {
+    val ctx = LocalContext.current
+    var sent by remember { mutableStateOf(false) }
+    com.handytools.app.ui.HCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("📳 " + com.handytools.app.I18n.t("Flash when someone calls"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+            Text(com.handytools.app.I18n.t("See calls and messages in a loud room or with the sound off: Android can blink the flash for every call and alert. Turn on Flash notifications in Settings › Accessibility (on some phones it's under Notifications)."),
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            HSecondaryButton("Open Settings", Modifier.fillMaxWidth()) {
+                runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
+            HSecondaryButton("Test run", Modifier.fillMaxWidth()) {
+                if (com.handytools.app.Permissions.canPostNotifications(ctx)) {
+                    val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+                    nm?.createNotificationChannel(android.app.NotificationChannel("flash", com.handytools.app.I18n.t("Flashlight+"), android.app.NotificationManager.IMPORTANCE_HIGH))
+                    val open = android.app.PendingIntent.getActivity(ctx, 7481, android.content.Intent(ctx, com.handytools.app.MainActivity::class.java).putExtra("route", "flashlight")
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP), android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)
+                    runCatching { nm?.notify(7482, androidx.core.app.NotificationCompat.Builder(ctx, "flash").setSmallIcon(com.handytools.app.R.drawable.ic_notif)
+                        .setContentTitle(com.handytools.app.I18n.t("Flashlight+ test")).setContentText(com.handytools.app.I18n.t("Did the flash blink? Then calls and alerts will blink it too."))
+                        .setContentIntent(open).setAutoCancel(true).build()) }
+                    sent = true
+                }
+            }
+            if (sent) Text(com.handytools.app.I18n.t("Test sent — it's in your notifications now."), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
+        }
     }
 }

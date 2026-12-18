@@ -5,28 +5,43 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.handytools.app.I18n
 import com.handytools.app.SafeBitmap
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HPrimaryButton
@@ -43,36 +58,55 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Long Screenshot — stitch a set of scrolling screenshots into one tall image. It detects the band
- * each shot shares with the next and removes the duplication, so a chat, article or page reads as one
- * continuous picture. Everything runs on the phone.
+ * Long Screenshot — stitch a set of scrolling screenshots into one tall image. Tenzy works out the real
+ * top-to-bottom order even if they're picked out of order, shows the fixed header/footer once, and removes
+ * the overlap between each pair. You can reorder, drop or reverse the shots before stitching, and the joins
+ * are marked on the result so you can check nothing is doubled or missing. Everything runs on the phone.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StitchToolScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var sources by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    var thumbs by remember { mutableStateOf<Map<Uri, Bitmap>>(emptyMap()) }
     var result by remember { mutableStateOf<Bitmap?>(null) }
+    var seams by remember { mutableStateOf<List<Int>>(emptyList()) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(8)) { uris ->
-        if (uris.isNotEmpty()) { sources = uris; result = null; error = null }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris ->
+        if (uris.isNotEmpty()) { sources = uris; result = null; seams = emptyList(); error = null }
     }
+
+    LaunchedEffect(sources) {
+        val missing = sources.filter { it !in thumbs }
+        if (missing.isEmpty()) return@LaunchedEffect
+        val loaded = withContext(Dispatchers.IO) { missing.mapNotNull { u -> SafeBitmap.decode(ctx, u, 240)?.let { u to it } } }
+        thumbs = thumbs + loaded.toMap()
+    }
+
+    fun move(i: Int, d: Int) {
+        val j = i + d
+        if (i !in sources.indices || j !in sources.indices) return
+        val m = sources.toMutableList(); val t = m[i]; m[i] = m[j]; m[j] = t
+        sources = m; result = null; seams = emptyList()
+    }
+    fun removeAt(i: Int) { sources = sources.filterIndexed { k, _ -> k != i }; result = null; seams = emptyList() }
 
     fun stitch() {
         if (sources.size < 2) return
-        working = true; result = null; error = null
+        working = true; result = null; seams = emptyList(); error = null
         scope.launch {
-            val out = withContext(Dispatchers.IO) {
+            val made = withContext(Dispatchers.IO) {
                 try {
                     val bmps = sources.mapNotNull { SafeBitmap.decode(ctx, it, 1600) }
-                    if (bmps.size < 2) null else StitchEngine.stitch(bmps)
+                    if (bmps.size < 2) null else StitchEngine.stitchWithSeams(bmps)
                 } catch (_: Throwable) { null }
             }
             working = false
-            if (out == null) error = "Couldn't stitch those. Use screenshots from the same screen, picked top-to-bottom."
-            else result = out
+            if (made == null) error = "Couldn't line those up. Use screenshots from the same screen that overlap a little."
+            else { result = made.first; seams = made.second }
         }
     }
 
@@ -93,24 +127,78 @@ fun StitchToolScreen() {
     PowerToolPage("stitch") {
         val r = result
         PreviewBox(minHeight = 220.dp) {
-            if (r != null) Image(r.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.FillWidth)
-            else Text(if (working) "Stitching…" else if (sources.isNotEmpty()) "${sources.size} shots ready — tap Stitch." else "Pick 2–8 scrolling screenshots, in order from top to bottom.",
-                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
+            if (r != null) {
+                Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
+                    val lineColor = Handy.palette.accent
+                    Box(Modifier.fillMaxWidth()) {
+                        Image(r.asImageBitmap(), null, Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.FillWidth)
+                        if (seams.isNotEmpty()) Canvas(Modifier.matchParentSize().testTag("stitch-seams")) {
+                            for (s in seams) {
+                                val y = (s.toFloat() / r.height) * size.height
+                                drawLine(lineColor, androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = 3f)
+                            }
+                        }
+                    }
+                }
+            } else Text(
+                if (working) I18n.t("Stitching…") else if (sources.isNotEmpty()) "${sources.size} ${I18n.t("shots ready — put them in order, then Stitch.")}" else I18n.t("Pick 2–12 scrolling screenshots. Tenzy puts them in order and joins them."),
+                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp)
+            )
         }
         Spacer(Modifier.height(12.dp))
-        HSecondaryButton(if (sources.isEmpty()) "Pick screenshots" else "Pick different screenshots", Modifier.fillMaxWidth(), enabled = !working) {
+        HSecondaryButton(if (sources.isEmpty()) I18n.t("Pick screenshots") else I18n.t("Pick different screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) {
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
-        if (sources.size >= 2) {
+
+        // Reorder / drop before stitching — Tenzy still auto-orders, but you have the final say.
+        if (sources.size >= 2 && result == null) {
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                SectionLabel("${sources.size} ${I18n.t("in this order")}")
+                Spacer(Modifier.weight(1f))
+                HSecondaryButton(I18n.t("Reverse order")) { sources = sources.reversed(); result = null; seams = emptyList() }
+            }
+            Spacer(Modifier.height(6.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                sources.forEachIndexed { i, u ->
+                    Column(Modifier.width(96.dp).testTag("stitch-shot-$i"), horizontalAlignment = Alignment.CenterHorizontally) {
+                        val t = thumbs[u]
+                        Box(Modifier.size(96.dp, 150.dp).clip(RoundedCornerShape(8.dp))) {
+                            if (t != null) Image(t.asImageBitmap(), null, Modifier.fillMaxWidth().height(150.dp), contentScale = ContentScale.Crop)
+                            Text("${i + 1}", Modifier.align(Alignment.TopStart).padding(4.dp), color = Handy.palette.accent, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+            // Move / drop controls as a clear row list under the grid (taps don't need tiny icons on the thumbnail).
+            sources.forEachIndexed { i, _ ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${i + 1}", Modifier.width(24.dp), color = Handy.palette.textSecondary)
+                    Spacer(Modifier.weight(1f))
+                    if (i > 0) HSecondaryButton(I18n.t("Up"), Modifier.testTag("stitch-up-$i")) { move(i, -1) }
+                    Spacer(Modifier.width(6.dp))
+                    if (i < sources.size - 1) HSecondaryButton(I18n.t("Down"), Modifier.testTag("stitch-down-$i")) { move(i, 1) }
+                    Spacer(Modifier.width(6.dp))
+                    HSecondaryButton(I18n.t("Remove"), Modifier.testTag("stitch-remove-$i")) { removeAt(i) }
+                }
+            }
             Spacer(Modifier.height(8.dp))
-            HPrimaryButton(if (working) "Stitching…" else "Stitch into one", enabled = !working) { stitch() }
+            HPrimaryButton(if (working) I18n.t("Stitching…") else I18n.t("Stitch into one"), Modifier.fillMaxWidth().testTag("stitch-go"), enabled = !working) { stitch() }
         }
+
         if (r != null) {
             Spacer(Modifier.height(8.dp))
             SectionLabel("${r.width} × ${r.height}")
-            HPrimaryButton("Save & share", Modifier.fillMaxWidth()) { save() }
+            if (seams.isNotEmpty()) Text(
+                "${I18n.t("Joined in")} ${seams.size} ${I18n.t(if (seams.size == 1) "place — the line shows where. Check nothing is doubled or missing." else "places — the lines show where. Check nothing is doubled or missing.")}",
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary
+            )
+            Spacer(Modifier.height(6.dp))
+            HPrimaryButton(I18n.t("Save & share"), Modifier.fillMaxWidth().testTag("stitch-save")) { save() }
+            Spacer(Modifier.height(4.dp))
+            HSecondaryButton(I18n.t("Start over"), Modifier.fillMaxWidth()) { sources = emptyList(); thumbs = emptyMap(); result = null; seams = emptyList(); error = null }
         }
-        error?.let { Spacer(Modifier.height(10.dp)); Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
-        NoteText(com.handytools.app.I18n.t("Works best on screenshots of the same screen taken as you scroll, picked in order. Tenzy finds the overlap between each pair and joins them seamlessly — all on your phone."))
+        error?.let { Spacer(Modifier.height(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
+        NoteText(I18n.t("Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone."))
     }
 }

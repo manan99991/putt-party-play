@@ -13,8 +13,10 @@ import android.location.LocationListener
 import android.location.LocationManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +28,8 @@ import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -37,10 +41,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import com.handytools.app.ads.BannerAd
 import com.handytools.app.ui.Handy
@@ -125,7 +131,67 @@ fun ParkedScreen() {
         onDispose { if (listener != null) sm.unregisterListener(listener) }
     }
 
+    // Save my spot automatically (the iPhone's AutoPark): off by default, asks for background location only when
+    // switched on, after a plain explanation, and never a dead end if it's declined.
+    var autoOn by remember { mutableStateOf(AutoPark.isOn(ctx)) }
+    var showWhy by remember { mutableStateOf(false) }
+    var bgLimited by remember { mutableStateOf(AutoPark.isOn(ctx) && !AutoPark.hasBackground(ctx)) }
+    val bgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        AutoPark.turnOn(ctx); autoOn = true; bgLimited = !AutoPark.hasBackground(ctx)
+    }
+    val autoFgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        granted = hasLoc()
+        if (hasLoc()) {
+            if (android.os.Build.VERSION.SDK_INT >= 29 && !AutoPark.hasBackground(ctx))
+                bgLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+            else { AutoPark.turnOn(ctx); autoOn = true; bgLimited = !AutoPark.hasBackground(ctx) }
+        } else { autoOn = false }
+    }
+
+    if (showWhy) Dialog(onDismissRequest = { showWhy = false }) {
+        Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.large) {
+            ParkingWhyBackground(
+                onContinue = {
+                    showWhy = false
+                    if (!hasLoc()) autoFgLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                    else if (android.os.Build.VERSION.SDK_INT >= 29 && !AutoPark.hasBackground(ctx)) bgLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+                    else { AutoPark.turnOn(ctx); autoOn = true; bgLimited = !AutoPark.hasBackground(ctx) }
+                },
+                onCancel = { showWhy = false }
+            )
+        }
+    }
+
     PowerToolPage("parked") {
+        // The hands-free switch sits above the pin, as on the iPhone's GPS Dashboard.
+        Surface(color = Handy.palette.surfaceRaised, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(com.handytools.app.I18n.t("Save my spot automatically"), fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onBackground)
+                        Text(com.handytools.app.I18n.t("Tenzy drops a pin the moment you park, hands-free."),
+                            color = Handy.palette.textSecondary, fontSize = 13.sp)
+                    }
+                    Switch(checked = autoOn, modifier = Modifier.testTag("parked-auto-switch"), onCheckedChange = { on ->
+                        if (on) { showWhy = true } else { AutoPark.turnOff(ctx); autoOn = false; bgLimited = false }
+                    })
+                }
+                if (autoOn && bgLimited) {
+                    Spacer(Modifier.size(8.dp))
+                    Text(com.handytools.app.I18n.t("For hands-free saving even when Tenzy is closed, allow location \"Allow all the time\". Until then, your spot is saved when you open Tenzy, plus the manual button below."),
+                        color = HandyColors.Amber, fontSize = 13.sp, modifier = Modifier.testTag("parked-auto-limited"))
+                    Spacer(Modifier.size(6.dp))
+                    HSecondaryButton("Open Settings", modifier = Modifier.fillMaxWidth()) {
+                        runCatching {
+                            ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:${ctx.packageName}")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.size(16.dp))
         if (!granted) {
             Text(
                 com.handytools.app.I18n.t("Turn on location to drop and find your parking pin. Your location is used only on this phone to measure the distance back — it's never uploaded."),

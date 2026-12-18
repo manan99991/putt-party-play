@@ -103,6 +103,60 @@ object AnimateRender {
         } catch (e: Throwable) { android.util.Log.e("Animate", "still failed", e); null } finally { egl.release() }
     }
 
+    /** A printable paper flipbook: the animation sampled into still frames, laid 2×4 on A4 pages with a staple
+     *  gutter, a page number and a dashed cut line round each — cut the stack, staple the left edge, riffle it.
+     *  Matches the iPhone's `Animate.flipbookPDF`. Drawn on the phone (android.graphics.pdf), nothing uploaded. */
+    fun flipbookPdf(photos: List<Bitmap>, s: AnimatePlan.Settings, out: File, wanted: Int = 32): Boolean {
+        if (photos.isEmpty()) return false
+        val tl = AnimatePlan.timeline(AnimatePlan.sequence(photos.size, s).size, s, 12)
+        val count = min(max(8, wanted), tl.frameCount)
+        val pageW = 595; val pageH = 842; val margin = 28f; val cols = 2; val rows = 4   // A4 points
+        val cellW = (pageW - margin * 2) / cols; val cellH = (pageH - margin * 2) / rows
+        val staple = cellW * 0.22f
+        val frameW = cellW - staple - 10f
+        val frameH = min(cellH - 14f, frameW * s.format.height / s.format.width)
+        val scale = min(1f, 600f / max(s.format.width, s.format.height))
+        val perPage = cols * rows
+        val doc = android.graphics.pdf.PdfDocument()
+        val number = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 11f; color = android.graphics.Color.GRAY; isFakeBoldText = true
+        }
+        val cut = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            style = android.graphics.Paint.Style.STROKE; strokeWidth = 0.5f; color = android.graphics.Color.rgb(191, 191, 191)
+            pathEffect = android.graphics.DashPathEffect(floatArrayOf(3f, 3f), 0f)
+        }
+        val fit = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+        return try {
+            var page: android.graphics.pdf.PdfDocument.Page? = null
+            var canvas: android.graphics.Canvas? = null
+            for (i in 0 until count) {
+                val slot = i % perPage
+                if (slot == 0) {
+                    page?.let { doc.finishPage(it) }
+                    page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(pageW, pageH, i / perPage + 1).create())
+                    canvas = page!!.canvas
+                }
+                val c = canvas!!
+                val cx = margin + (slot % cols) * cellW
+                val cy = margin + (slot / cols) * cellH
+                val frac = i.toDouble() / max(1, count - 1)
+                still(photos, s, frac, scale)?.let { bmp ->
+                    val top = cy + (cellH - frameH) / 2
+                    c.drawBitmap(bmp, null, android.graphics.RectF(cx + staple, top, cx + staple + frameW, top + frameH), fit)
+                    bmp.recycle()
+                }
+                c.drawText("${i + 1}", cx + 6f, cy + 16f, number)
+                c.drawRect(cx, cy, cx + cellW, cy + cellH, cut)
+            }
+            page?.let { doc.finishPage(it) }
+            out.parentFile?.mkdirs()
+            out.outputStream().use { doc.writeTo(it) }
+            out.length() > 0
+        } catch (e: Throwable) {
+            android.util.Log.e("Animate", "flipbook failed", e); false
+        } finally { doc.close() }
+    }
+
     /** A small looping GIF of a finished video (chats and email show GIFs where they won't play video): up to 8 s
      *  at 12 frames a second, 360 pixels across. Null if it couldn't be made. */
     fun gif(video: File, dir: File): File? = runCatching {

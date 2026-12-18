@@ -180,7 +180,12 @@ object PriceDeal {
     /** Only entries sharing the most common kind of size are compared: per 100 g, per 100 ml, or each. */
     fun rank(entries: List<Entry>): List<Ranked> {
         val parsed = entries.map { it to parseSize(it.sizeText) }
-        val compareBase = parsed.mapNotNull { it.second?.base }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+        // Most common base, written without `groupingBy{}.eachCount()`: that emits a synthetic inlined class whose
+        // metadata the Kotlin compiler fails to load when the androidTest source set forces a cross-source-set
+        // recompile ("Couldn't load KotlinClass … PriceDeal$rank$$inlined$groupingBy$1"), which reddened the
+        // device build. A plain count is equivalent and emits no such class.
+        val bases = parsed.mapNotNull { it.second?.base }
+        val compareBase = bases.toSet().maxByOrNull { b -> bases.count { it == b } }
         val label = when (compareBase) { Base.MASS -> "per 100 g"; Base.VOLUME -> "per 100 ml"; Base.COUNT -> "each"; null -> "" }
         return parsed.map { (e, size) ->
             val pb = if (e.price > 0 && size != null && size.qty > 0 && size.base == compareBase) (if (size.base == Base.COUNT) e.price / size.qty else e.price / size.qty * 100) else null

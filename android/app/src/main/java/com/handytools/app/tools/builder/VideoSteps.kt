@@ -74,6 +74,31 @@ object VideoSteps {
         return best
     }
 
+    /** Re-encode to a plain H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Drops metadata. */
+    suspend fun toMp4(ctx: Context, uri: Uri): File? {
+        val out = outFile(ctx, "mp4")
+        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out, null)
+        return if (ok && out.length() > 0L) out else { out.delete(); null }
+    }
+
+    /** Reshape the video to [arW]:[arH]. fill crops to the centre; fit keeps the whole picture — over a soft blurred
+     *  copy of itself when the source is wider than the target (as "vertical" does), otherwise scaled to fit. */
+    suspend fun reframe(ctx: Context, uri: Uri, arW: Int, arH: Int, fit: Boolean): File? {
+        val out = outFile(ctx, "mp4")
+        val ar = arW.toFloat() / arH
+        val effects: List<androidx.media3.common.Effect> = if (!fit) {
+            listOf(Presentation.createForAspectRatio(ar, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+        } else {
+            val src = displayAspect(ctx, uri)
+            if (src != null && src > ar) listOf(
+                Presentation.createForAspectRatio(ar, Presentation.LAYOUT_STRETCH_TO_FIT),
+                androidx.media3.effect.GaussianBlurWithFrameOverlaid(24f, 1f, ar / src))
+            else listOf(Presentation.createForAspectRatio(ar, Presentation.LAYOUT_SCALE_TO_FIT))
+        }
+        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
+        return if (ok && out.length() > 0L) out else { out.delete(); null }
+    }
+
     /** The same video with no sound. */
     suspend fun mute(ctx: Context, uri: Uri): File? {
         val out = outFile(ctx, "mp4")

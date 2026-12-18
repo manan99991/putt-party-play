@@ -58,6 +58,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
@@ -111,6 +112,7 @@ fun CleanupToolScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var tab by remember { mutableIntStateOf(0) }
+    var quickSort by remember { mutableStateOf(false) }
     val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
     // ---- photo/video permission
@@ -173,7 +175,7 @@ fun CleanupToolScreen() {
             // In grouped categories (duplicates / look-alikes) a group left with only one photo is no
             // longer a duplicate of anything — drop the leftover so it doesn't linger as a false match.
             if (c.grouped) {
-                val counts = kept.groupingBy { it.group }.eachCount()
+                val counts = kept.groupBy { it.group }.mapValues { it.value.size }
                 kept = kept.filter { (counts[it.group] ?: 0) >= 2 }
             }
             c.items = kept
@@ -210,6 +212,21 @@ fun CleanupToolScreen() {
             val moved = withContext(Dispatchers.IO) { CleanupEngine.legacyTrash(ctx, items) }
             val movedNames = moved.map { it.name }.toHashSet()
             applyTrashed(items.filter { it.name in movedNames })
+            if (moved.isEmpty()) status = "Couldn't move those — storage permission may be missing."
+        }
+    }
+
+    // Free 1 GB — move the biggest things across every category to the (recoverable) Trash in one tap.
+    fun freeBiggest() {
+        val s = scan ?: return
+        val items = CleanupEngine.pickBiggest(s)
+        if (items.isEmpty()) return
+        val sender = CleanupEngine.trashRequest(ctx, items.map { it.uri }, true)
+        if (sender != null) { pending = items; trashLauncher.launch(IntentSenderRequest.Builder(sender).build()) }
+        else scope.launch {
+            val moved = withContext(Dispatchers.IO) { CleanupEngine.legacyTrash(ctx, items) }
+            val names = moved.map { it.name }.toHashSet()
+            applyTrashed(items.filter { it.name in names })
             if (moved.isEmpty()) status = "Couldn't move those — storage permission may be missing."
         }
     }
@@ -264,6 +281,7 @@ fun CleanupToolScreen() {
     LaunchedEffect(contactsGranted, tab) { if (tab == 1 && contactsGranted && cReport == null && !cBusy) scanContacts() }
 
     // ------------------------------------------------------------------------------------------ UI
+    if (quickSort) { QuickSortScreen { quickSort = false }; return }
     val trashCount = trashAll.size
     val tabs = listOf("Space", "Contacts", if (trashCount > 0) "Trash ($trashCount)" else "Trash")
 
@@ -273,7 +291,8 @@ fun CleanupToolScreen() {
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
                 scanning, phase, progress, scan, scanFailed, tick, reviewing, selected, status,
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.items?.map { it.uri }?.toSet() ?: emptySet(); status = null },
-                onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() }
+                onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() },
+                onFreeBiggest = { freeBiggest() }, onQuickSort = { quickSort = true }
             )
             1 -> ContactsTab(
                 contactsGranted, contactsDenied, settingsIntent, { contactsLauncher.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)) },
@@ -325,7 +344,23 @@ private fun SpaceTab(
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     reviewing: String?, selected: Set<Uri>, status: String?,
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
+    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {},
 ) {
+    if (granted && reviewing == null) {
+        HCard(Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onQuickSort) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Outlined.Delete, null, tint = HandyColors.Accent)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(com.handytools.app.I18n.t("Quick Sort: swipe to tidy"), style = MaterialTheme.typography.titleMedium)
+                    Text(com.handytools.app.I18n.t("Keep or delete one photo at a time"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+            }
+        }
+        CleanNotifyCard()
+    }
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
         else AskCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", "Scanned on this phone only — nothing is uploaded.", onAsk)
@@ -350,6 +385,10 @@ private fun SpaceTab(
         status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }
         if (scan != null) {
             Spacer(Modifier.height(8.dp))
+            if (reclaim >= 1_000_000_000L) {
+                HSecondaryButton(com.handytools.app.I18n.t("Free 1 GB — the biggest first"), Modifier.fillMaxWidth()) { onFreeBiggest() }
+                Spacer(Modifier.height(8.dp))
+            }
             val cats = scan.categories
             if (tick >= 0 && cats.all { it.items.isEmpty() }) EmptyState(Icons.Outlined.Photo, "Nothing to clean — your photos are tidy.")
             cats.forEach { c ->
@@ -394,6 +433,43 @@ private fun SpaceTab(
         HSecondaryButton("← Back to categories") { onBack() }
     }
     NoteText(com.handytools.app.I18n.t("Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act."))
+}
+
+/** "Notify me when it's time to clean" — a daily nudge once screenshots pile past a number you pick, with a Test run. */
+@Composable
+private fun CleanNotifyCard() {
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(CleanReminder.on(ctx)) }
+    var limit by remember { mutableIntStateOf(CleanReminder.limit(ctx)) }
+    var custom by remember { mutableStateOf("") }
+    HCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        Column(Modifier.padding(14.dp)) {
+            Text(com.handytools.app.I18n.t("Notify me when it's time to clean"), style = MaterialTheme.typography.titleMedium)
+            Text(com.handytools.app.I18n.t("A daily check — a nudge when your screenshots pile up."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                HChip(if (on) com.handytools.app.I18n.t("On") else com.handytools.app.I18n.t("Off"), on, leading = null) {
+                    on = !on; CleanReminder.set(ctx, on, limit)
+                }
+            }
+            if (on) {
+                Spacer(Modifier.height(8.dp))
+                SectionLabel(com.handytools.app.I18n.t("Nudge me after"))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(100, 300, 500).forEach { v -> HChip("$v", limit == v && custom.isEmpty()) { custom = ""; limit = v; CleanReminder.set(ctx, true, v) } }
+                }
+                OutlinedTextField(
+                    value = custom, onValueChange = { t -> custom = t.filter(Char::isDigit).take(5); custom.toIntOrNull()?.takeIf { it > 0 }?.let { limit = it; CleanReminder.set(ctx, true, it) } },
+                    label = { Text(com.handytools.app.I18n.t("Or type a number")) }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("clean-notify-limit")
+                )
+                Spacer(Modifier.height(6.dp))
+                HSecondaryButton(com.handytools.app.I18n.t("Send me a test"), Modifier.testTag("clean-notify-test")) {
+                    CleanReminder.post(ctx, maxOf(limit, CleanupEngine.screenshotCount(ctx)), limit, test = true)
+                }
+            }
+        }
+    }
 }
 
 @Composable

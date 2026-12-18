@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
@@ -287,6 +288,18 @@ class MainActivity : ComponentActivity() {
                     if (com.handytools.app.BuildConfig.DEBUG) com.handytools.app.tools.audio.AudioDemo.tools.forEach { tl -> composable("demo_$tl") { com.handytools.app.tools.audio.AudioDemo.Screen(tl) } }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("demo_selftest") { com.handytools.app.tools.audio.AudioSelfTest() }
                     if (com.handytools.app.BuildConfig.DEBUG) listOf("audioconvert", "ringtone", "meetingnotes").forEach { tl -> composable("done_$tl") { com.handytools.app.tools.audio.AudioDoneDemo(tl) } }
+                    // 14 Dec, Android parity: the iPhone tools Android was missing.
+                    composable("sticker") { com.handytools.app.tools.sticker.StickerMakerScreen() }
+                    composable("menu") { com.handytools.app.tools.menu.MenuScreen() }
+                    composable("contacts") { com.handytools.app.tools.contacts.ContactsScreen() }
+                    composable("cards") { com.handytools.app.tools.cards.BusinessCardsScreen() }
+                    composable("textstudio") { com.handytools.app.tools.textstudio.TextStudioScreen() }
+                    composable("planner") { com.handytools.app.tools.planner.PlannerScreen() }
+                    composable("untangle") { com.handytools.app.tools.untangle.UntangleScreen() }
+                    composable("audiolab") { com.handytools.app.tools.audiolab.AudioLabScreen() }
+                    composable("seeread") { com.handytools.app.tools.seeread.SeeReadScreen() }
+                    composable("measure") { com.handytools.app.tools.measure.MeasureScreen() }
+                    composable("video") { com.handytools.app.tools.power.VideoHubScreen(initialUri = sharedFileUri) }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }
@@ -342,7 +355,10 @@ class MainActivity : ComponentActivity() {
                     val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
                         "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix",
                         "audioclean", "audiotags", "soundboard", "meetingnotes")
-                    TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
+                    // The tools Android was missing (ui/ParityTools.kt) each have a real page above; a placeholder registered after it
+                    // would replace it.
+                    val parity = com.handytools.app.ui.PARITY_TOOLS.map { it.route }.toSet()
+                    TOOLS.map { it.route }.filter { it !in ported && it !in parity }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)
                             else ComingSoonScreen(TOOLS.first { it.route == r }.name)
@@ -390,6 +406,7 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
         if (routeExtra != null) pendingRoute = routeExtra

@@ -29,7 +29,20 @@ object GifEncoder {
      */
     internal fun playOrder(count: Int): List<Int> = if (count == 1) listOf(0, 0) else List(count) { it }
 
-    fun encode(frames: List<Bitmap>, delaysCs: List<Int>): ByteArray {
+    fun encode(frames: List<Bitmap>, delaysCs: List<Int>): ByteArray = encode(frames, delaysCs, clear = false)
+
+    /**
+     * A looping GIF whose see-through pixels stay see-through (animated stickers): palette entry 255 is the clear one,
+     * and each frame is wiped before the next is drawn so nothing smears.
+     */
+    fun encodeClear(frames: List<Bitmap>, delayCs: Int): ByteArray = encode(frames, List(frames.size) { delayCs }, clear = true)
+
+    /** The palette index for one pixel; [CLEAR] when [clear] and the pixel is mostly see-through. Pure. */
+    internal fun indexOf(argb: Int, clear: Boolean): Int =
+        if (clear && (argb ushr 24) < 128) CLEAR else paletteIndex((argb ushr 16) and 0xff, (argb ushr 8) and 0xff, argb and 0xff)
+    const val CLEAR = 255
+
+    private fun encode(frames: List<Bitmap>, delaysCs: List<Int>, clear: Boolean): ByteArray {
         require(delaysCs.size == frames.size)
         val order = playOrder(frames.size)
         val o = ByteArrayOutputStream()
@@ -46,14 +59,15 @@ object GifEncoder {
 
         for (n in order) {
             val f = frames[n]
-            o.write(byteArrayOf(0x21, 0xF9.toByte(), 0x04, 0x00)); writeShort(o, delaysCs[n]); o.write(0x00); o.write(0x00) // GCE
+            // GCE: with [clear], dispose to background (2) and mark entry 255 see-through.
+            o.write(byteArrayOf(0x21, 0xF9.toByte(), 0x04, (if (clear) 0x09 else 0x00).toByte())); writeShort(o, delaysCs[n]); o.write(if (clear) CLEAR else 0x00); o.write(0x00)
             o.write(0x2C); writeShort(o, 0); writeShort(o, 0); writeShort(o, w); writeShort(o, h); o.write(0x00) // image descriptor
             val px = IntArray(w * h)
             f.getPixels(px, 0, w, 0, 0, w, h)
             val indices = ByteArray(w * h)
             for (i in px.indices) {
                 val c = px[i]
-                indices[i] = paletteIndex((c ushr 16) and 0xff, (c ushr 8) and 0xff, c and 0xff).toByte()
+                indices[i] = indexOf(c, clear).toByte()
             }
             o.write(8) // LZW minimum code size for a 256-colour table
             val data = lzw(indices, 8)

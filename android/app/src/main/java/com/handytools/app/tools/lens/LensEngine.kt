@@ -7,7 +7,7 @@ object LensEngine {
         val sentences = text.split(Regex("(?<=[.!?])\\s+")).map { it.trim() }.filter { it.length > 15 }
         if (sentences.size <= maxSentences) return sentences.joinToString("\n") { "• $it" }
         val freq = text.lowercase().split(Regex("[^a-z0-9]+")).filter { it.length > 3 }
-            .groupingBy { it }.eachCount()
+            .groupBy { it }.mapValues { it.value.size }
         val top = sentences
             .map { s -> s to s.lowercase().split(Regex("[^a-z0-9]+")).sumOf { freq[it] ?: 0 } }
             .sortedByDescending { it.second }

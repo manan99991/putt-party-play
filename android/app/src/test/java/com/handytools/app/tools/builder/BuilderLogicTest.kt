@@ -372,12 +372,13 @@ class BuilderLogicTest {
             "hideSensitive", "passportPhoto", "cleanText", "pullDetails", "makeTable", "scamCheck", "cleanLinks", "priceCompare", "makeQr", "describe", "identify", "photoPdf",
             "watermark", "resizePhoto", "stamp", "expenseRow", "addToList", "chatLink", "contactQr", "wifiQr", "returnBy", "videoShrink", "videoStill", "videoMute", "videoAudio",
             "videoTrim", "videoGif", "videoRotate", "videoVertical", "videoCaptions", "speechText", "readAloud", "translate", "rewrite", "readCode", "pageText", "textPdf",
-            "pdfShrink", "pdfLock", "pdfPages", "pdfText", "sticker", "emojiFaces", "meme", "emojiMosaic", "videoSpeed", "videoLoop", "artFilter", "voiceChange")
+            "pdfShrink", "pdfLock", "pdfPages", "pdfText", "sticker", "emojiFaces", "meme", "emojiMosaic", "videoSpeed", "videoLoop", "artFilter", "voiceChange", "postTo")
+        // Still to port: "videoCelebrate" (it needs the iPhone's Celebrate engine).
         assertEquals(emptyList<String>(), ios.filter { Block.byId(it) == null })
         assertEquals("both phones have exactly the same steps", ios.size, Block.values().size)
     }
     @Test fun videoStepsOnlyFitAVideo() {
-        val v = listOf(Block.VIDEO_SHRINK, Block.VIDEO_STILL, Block.VIDEO_MUTE, Block.VIDEO_AUDIO, Block.VIDEO_TRIM, Block.VIDEO_GIF, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS, Block.VIDEO_SPEED, Block.VIDEO_LOOP)
+        val v = listOf(Block.VIDEO_SHRINK, Block.VIDEO_STILL, Block.VIDEO_MUTE, Block.VIDEO_AUDIO, Block.VIDEO_TRIM, Block.VIDEO_GIF, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS, Block.VIDEO_SPEED, Block.VIDEO_LOOP, Block.POST_TO)
         assertTrue(v.all { it.takes == Kind.VIDEO })
         assertEquals(v.toSet(), BlockGoals.starting(Kind.VIDEO).toSet())
         assertFalse(Block.VIDEO_SHRINK in BlockGoals.starting(Kind.IMAGE)); assertFalse(Block.VIDEO_STILL in BlockGoals.starting(Kind.TEXT))
@@ -493,7 +494,7 @@ class BuilderLogicTest {
         assertTrue(ChainTemplates.all.first { it.id == "pdf-join" }.combine)
         assertEquals(listOf(Block.VIDEO_AUDIO, Block.SPEECH_TEXT), ChainTemplates.all.first { it.id == "video-words" }.steps.map { it.block })
         assertFalse(chain(Block.CLEAN_TEXT).collage)
-        assertEquals(63, ChainTemplates.all.size); assertEquals(63, ChainTemplates.all.map { it.id }.toSet().size)
+        assertEquals(64, ChainTemplates.all.size); assertEquals(64, ChainTemplates.all.map { it.id }.toSet().size)
     }
     @Test fun describeItUnderstandsTheNewKinds() {
         fun blocks(ask: String) = ChainPlanner.plan(ask)?.steps?.map { it.block } ?: emptyList()
@@ -785,5 +786,15 @@ class BuilderLogicTest {
         val t = chain(Block.READ_TEXT, Block.HIDE_SENSITIVE, Block.TRANSLATE)
         assertTrue(t.needsPro); assertEquals(listOf(Block.HIDE_SENSITIVE), t.proSteps)
         assertEquals(2, chain(Block.STICKER, Block.SHRINK).proSteps.size)
+    }
+    @Test fun postToGetsAVideoReadyForThePlatformNamed() {
+        fun plan(ask: String) = ChainPlanner.plan(ask)?.steps?.map { it.block to it.settings["platform"] }
+        assertEquals(listOf(Block.POST_TO to "tiktok"), plan("post this video on tiktok"))
+        assertEquals(listOf(Block.POST_TO to "reels"), plan("make it a reel"))
+        assertEquals(listOf(Block.POST_TO to "shorts"), plan("upload my clip to youtube shorts"))
+        assertEquals(listOf(Block.POST_TO to "whatsapp"), plan("put this video on my whatsapp status"))
+        assertTrue(plan("post this photo on instagram")?.none { it.first == Block.POST_TO } ?: true)
+        assertEquals("Make it easy to send", Block.POST_TO.goal)
+        assertNotNull(ChainTemplates.all.firstOrNull { it.id == "video-post" })
     }
 }
