@@ -645,8 +645,11 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
         tried = true
     }
     // 14 Dec: old video this phone can't play (VOB, MPEG-2, WMV, Flash, Real, camcorder) becomes an MP4 right here and plays.
-    var old by remember(uri) { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(uri) { old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
+    // If the file page already converted this file (Open came from there), it's known to be old — go straight to the player
+    // instead of decoding a frame of the original again (needsConvert probes the old codec, which is slow on some phones).
+    val alreadyConverted = remember(uri) { LegacyVideo.available && LegacyJobs.get(uri)?.output != null }
+    var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
+    LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
     if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
     if (old == true) { LegacyOpen(uri, m.name) { CantPlayCard(uri, m) }; return }
     val f = frame
