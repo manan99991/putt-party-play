@@ -712,4 +712,37 @@ class PartialsOnDeviceTest {
         }
         log("animate flipbook ok pages=$expectedPages frames=$frameCount")
     }
+
+    // Scan: "Split" turns one export into separate PDFs, one per comma part, keeping each page's text.
+    @Test fun scanSplitProducesSeparatePdfsPerPartKeepingText() {
+        com.handytools.app.tools.pdf.PdfCore.init(ctx)
+        val src = File(ctx.cacheDir, "scan-split-src.pdf")
+        com.tom_roush.pdfbox.pdmodel.PDDocument().use { d ->
+            repeat(4) { n ->
+                val pg = com.tom_roush.pdfbox.pdmodel.PDPage(com.tom_roush.pdfbox.pdmodel.common.PDRectangle.LETTER); d.addPage(pg)
+                com.tom_roush.pdfbox.pdmodel.PDPageContentStream(d, pg).use { cs ->
+                    cs.beginText(); cs.setFont(com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA, 18f); cs.newLineAtOffset(72f, 700f)
+                    cs.showText("Statement page ${n + 1}"); cs.endText()
+                }
+            }
+            d.save(src)
+        }
+        // "1-2, 3, 4-" over 4 pages → three parts: pages 1-2, page 3, page 4.
+        val parts = com.handytools.app.tools.power.DocEngine.splitParts("1-2, 3, 4-", 4)
+        assertEquals(listOf(listOf(0, 1), listOf(2), listOf(3)), parts)
+        val files = parts.mapIndexed { idx, idxs ->
+            val out = File(ctx.cacheDir, "scan-part-${idx + 1}.pdf")
+            val items = idxs.map { com.handytools.app.tools.pdf.PageItem(0, it) }
+            assertTrue(com.handytools.app.tools.pdf.PdfPages.build(ctx, listOf(src), items, out)); out
+        }
+        assertEquals(3, files.size)
+        assertEquals(2, com.handytools.app.tools.pdf.PdfCore.pageCount(files[0]))
+        assertEquals(1, com.handytools.app.tools.pdf.PdfCore.pageCount(files[1]))
+        // The text layer survives the split: part 1 starts on page 1, part 2 is page 3.
+        val w1 = com.handytools.app.tools.pdf.PdfMarkup.text(ctx, files[0], 0)
+        assertTrue(w1, w1.contains("page 1"))
+        val w2 = com.handytools.app.tools.pdf.PdfMarkup.text(ctx, files[1], 0)
+        assertTrue(w2, w2.contains("page 3"))
+        log("scan split ok parts=${files.size}")
+    }
 }

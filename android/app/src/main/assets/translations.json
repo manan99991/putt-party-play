@@ -54358,6 +54358,66 @@
   "pt": "Marca de água para uma cópia (opcional)",
   "zh": "副本水印（可选）"
  },
+ "Split into separate PDFs": {
+  "de": "In separate PDFs aufteilen",
+  "es": "Dividir en PDF separados",
+  "fr": "Diviser en PDF séparés",
+  "hi": "अलग-अलग PDF में बाँटें",
+  "it": "Dividi in PDF separati",
+  "ja": "別々のPDFに分割",
+  "pt": "Dividir em PDFs separados",
+  "zh": "拆分为多个 PDF"
+ },
+ "Split: on": {
+  "de": "Aufteilen: ein",
+  "es": "Dividir: activado",
+  "fr": "Division : activée",
+  "hi": "बाँटना: चालू",
+  "it": "Divisione: attiva",
+  "ja": "分割：オン",
+  "pt": "Dividir: ativado",
+  "zh": "拆分：开"
+ },
+ "◀ Move": {
+  "de": "◀ Verschieben",
+  "es": "◀ Mover",
+  "fr": "◀ Déplacer",
+  "hi": "◀ खिसकाएँ",
+  "it": "◀ Sposta",
+  "ja": "◀ 移動",
+  "pt": "◀ Mover",
+  "zh": "◀ 移动"
+ },
+ "Move ▶": {
+  "de": "Verschieben ▶",
+  "es": "Mover ▶",
+  "fr": "Déplacer ▶",
+  "hi": "खिसकाएँ ▶",
+  "it": "Sposta ▶",
+  "ja": "移動 ▶",
+  "pt": "Mover ▶",
+  "zh": "移动 ▶"
+ },
+ "Parts, e.g. 1-2, 3, 4-": {
+  "de": "Teile, z. B. 1-2, 3, 4-",
+  "es": "Partes, p. ej. 1-2, 3, 4-",
+  "fr": "Parties, p. ex. 1-2, 3, 4-",
+  "hi": "भाग, जैसे 1-2, 3, 4-",
+  "it": "Parti, es. 1-2, 3, 4-",
+  "ja": "パート（例：1-2, 3, 4-）",
+  "pt": "Partes, ex. 1-2, 3, 4-",
+  "zh": "分段，例如 1-2, 3, 4-"
+ },
+ "blank = one PDF per page": {
+  "de": "leer = ein PDF pro Seite",
+  "es": "en blanco = un PDF por página",
+  "fr": "vide = un PDF par page",
+  "hi": "खाली = हर पृष्ठ का अलग PDF",
+  "it": "vuoto = un PDF per pagina",
+  "ja": "空欄＝1ページごとに1つのPDF",
+  "pt": "vazio = um PDF por página",
+  "zh": "留空＝每页一个 PDF"
+ },
  "e.g. For Acme Bank only": {
   "de": "z. B. Nur für Acme Bank",
   "es": "p. ej. Solo para Acme Bank",

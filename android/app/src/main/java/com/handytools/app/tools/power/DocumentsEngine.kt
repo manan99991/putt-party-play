@@ -418,6 +418,26 @@ internal object DocEngine {
         return out
     }
 
+    /** Split a spec into groups of 0-based page indices, one group per comma part (so each part becomes its own PDF).
+     *  "1-2, 3, 4-" over 6 pages → [[0,1],[2],[3,4,5]]. "4-" is open-ended to the last page. Blank/garbage → one
+     *  group per page (split everything). Pure; unit-tested. Matches the iPhone's split spec. */
+    fun splitParts(spec: String, pageCount: Int): List<List<Int>> {
+        if (pageCount <= 0) return emptyList()
+        val tokens = spec.split(",", ";").map { it.trim() }.filter { it.isNotEmpty() }
+        if (tokens.isEmpty()) return (0 until pageCount).map { listOf(it) }
+        val parts = ArrayList<List<Int>>()
+        for (t in tokens) {
+            val m = Regex("""^(\d+)\s*[-–]\s*(\d*)$""").find(t)
+            val idxs = if (m != null) {
+                val a = m.groupValues[1].toInt()
+                val b = m.groupValues[2].toIntOrNull() ?: pageCount
+                (minOf(a, b)..maxOf(a, b)).filter { it in 1..pageCount }.map { it - 1 }
+            } else t.toIntOrNull()?.let { if (it in 1..pageCount) listOf(it - 1) else null } ?: emptyList()
+            if (idxs.isNotEmpty()) parts += idxs
+        }
+        return if (parts.isEmpty()) (0 until pageCount).map { listOf(it) } else parts
+    }
+
     /** "1-3, 5" → [0,1,2,4] clipped to [max]. Empty/garbage → empty list (meaning: every page). */
     fun parseRange(s: String, max: Int): List<Int> {
         val out = LinkedHashSet<Int>()

@@ -101,6 +101,8 @@ internal class DocScanState {
     var current by mutableIntStateOf(-1)
     var filter by mutableStateOf(DocScanFilter.COLOR)
     var watermark by mutableStateOf("")
+    var splitOn by mutableStateOf(false)
+    var splitSpec by mutableStateOf("")
     var status by mutableStateOf<String?>(null)
     var working by mutableStateOf(false)
 }
@@ -247,6 +249,16 @@ internal fun DocScanPanel(st: DocScanState) {
             if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360) }
             else st.status = "Scan or pick a page first."
         }
+        if (st.pages.size > 1) {
+            HChip("◀ Move", false) {
+                val i = st.current
+                if (i in 1..st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i - 1, p); st.current = i - 1; st.status = "Page moved to ${i}" }
+            }
+            HChip("Move ▶", false) {
+                val i = st.current
+                if (i in 0 until st.pages.lastIndex) { val p = st.pages.removeAt(i); st.pages.add(i + 1, p); st.current = i + 1; st.status = "Page moved to ${i + 2}" }
+            }
+        }
         HChip("Remove page", false) {
             val i = st.current
             if (i in st.pages.indices) { st.pages.removeAt(i); st.current = minOf(i, st.pages.lastIndex); st.status = "Page removed" }
@@ -261,22 +273,54 @@ internal fun DocScanPanel(st: DocScanState) {
         label = { Text(com.handytools.app.I18n.t("Watermark for a copy (optional)")) },
         placeholder = { Text(com.handytools.app.I18n.t("e.g. For Acme Bank only")) }
     )
+    Spacer(Modifier.height(10.dp))
+    com.handytools.app.ui.ChipRow {
+        HChip(if (st.splitOn) "Split: on" else "Split into separate PDFs", st.splitOn) { st.splitOn = !st.splitOn }
+    }
+    if (st.splitOn) {
+        OutlinedTextField(
+            value = st.splitSpec, onValueChange = { st.splitSpec = it }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            label = { Text(com.handytools.app.I18n.t("Parts, e.g. 1-2, 3, 4-")) },
+            placeholder = { Text(com.handytools.app.I18n.t("blank = one PDF per page")) }
+        )
+    }
     Spacer(Modifier.height(12.dp))
     val n = st.pages.size
     HPrimaryButton(
-        if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)" else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
+        if (st.working) "Working…" else if (n == 0) "Export PDF (searchable)"
+        else if (st.splitOn) "Split & export ($n page${if (n > 1) "s" else ""})"
+        else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
         enabled = n > 0 && !st.working && hasRoom
     ) {
         st.working = true; st.status = "Recognising text…"
         scope.launch {
             val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter, st.watermark.ifBlank { null }) }
-            st.working = false
-            if (file != null) {
+            if (file == null) { st.working = false; st.status = "Couldn't write the PDF. Try again, or remove a page."; return@launch }
+            if (st.splitOn) {
+                // Split the finished searchable PDF into parts (text layer kept) — one PDF per comma part.
+                val parts = DocEngine.splitParts(st.splitSpec, st.pages.size)
+                val files = withContext(Dispatchers.IO) {
+                    parts.mapIndexedNotNull { idx, idxs ->
+                        val out = com.handytools.app.tools.pdf.PdfCore.out(ctx, "Scan part ${idx + 1}.pdf")
+                        val items = idxs.map { com.handytools.app.tools.pdf.PageItem(0, it) }
+                        if (com.handytools.app.tools.pdf.PdfPages.build(ctx, listOf(file), items, out)) out else null
+                    }
+                }
+                st.working = false
+                if (files.isNotEmpty()) {
+                    Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
+                    st.status = "Split into ${files.size} PDF${if (files.size > 1) "s" else ""}"
+                    HandyHaptics.success(ctx)
+                    Share.files(ctx, files, "application/pdf")
+                } else st.status = "Couldn't split the PDF. Try a different range."
+            } else {
+                st.working = false
                 Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
                 st.status = "PDF exported · ${DocEngine.prettySize(file.length())}"
                 HandyHaptics.success(ctx)
                 Share.file(ctx, file, "application/pdf")
-            } else st.status = "Couldn't write the PDF. Try again, or remove a page."
+            }
         }
     }
     if (!hasRoom) Text("You've used today's ${Limits.FREE_SCAN_PAGES} free exports. Go Pro for unlimited.",
