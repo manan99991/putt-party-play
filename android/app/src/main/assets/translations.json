@@ -53518,5 +53518,114 @@
   "ja": "次に聞く",
   "pt": "Pergunta a seguir",
   "zh": "接着问"
+ },
+ "shots ready — put them in order, then Stitch.": {
+  "de": "Aufnahmen bereit – ordne sie, dann Zusammenfügen.",
+  "es": "capturas listas: ordénalas y pulsa Unir.",
+  "fr": "captures prêtes — classez-les, puis Assembler.",
+  "hi": "शॉट तैयार — क्रम में लगाएँ, फिर जोड़ें।",
+  "it": "scatti pronti — mettili in ordine, poi Unisci.",
+  "ja": "枚の準備完了 — 並べ替えてから結合。",
+  "pt": "capturas prontas — ordena-as e toca Unir.",
+  "zh": "张已就绪——排好顺序后拼接。"
+ },
+ "Pick 2–12 scrolling screenshots. Tenzy puts them in order and joins them.": {
+  "de": "Wähle 2–12 Scroll-Screenshots. Tenzy ordnet sie und fügt sie zusammen.",
+  "es": "Elige 2–12 capturas del desplazamiento. Tenzy las ordena y las une.",
+  "fr": "Choisissez 2 à 12 captures du défilement. Tenzy les classe et les assemble.",
+  "hi": "स्क्रॉल करते हुए ली 2–12 स्क्रीनशॉट चुनें। Tenzy उन्हें क्रम में लगाकर जोड़ देगा।",
+  "it": "Scegli 2–12 screenshot dello scorrimento. Tenzy li ordina e li unisce.",
+  "ja": "スクロール中の2〜12枚のスクショを選ぶと、Tenzyが並べて結合します。",
+  "pt": "Escolhe 2–12 capturas do deslocamento. O Tenzy ordena-as e une-as.",
+  "zh": "选择滚动时截取的 2–12 张截图，Tenzy 会排序并拼接。"
+ },
+ "Pick screenshots": {
+  "de": "Screenshots wählen",
+  "es": "Elegir capturas",
+  "fr": "Choisir des captures",
+  "hi": "स्क्रीनशॉट चुनें",
+  "it": "Scegli screenshot",
+  "ja": "スクショを選ぶ",
+  "pt": "Escolher capturas",
+  "zh": "选择截图"
+ },
+ "Pick different screenshots": {
+  "de": "Andere Screenshots wählen",
+  "es": "Elegir otras capturas",
+  "fr": "Choisir d'autres captures",
+  "hi": "अलग स्क्रीनशॉट चुनें",
+  "it": "Scegli altri screenshot",
+  "ja": "別のスクショを選ぶ",
+  "pt": "Escolher outras capturas",
+  "zh": "选择其他截图"
+ },
+ "in this order": {
+  "de": "in dieser Reihenfolge",
+  "es": "en este orden",
+  "fr": "dans cet ordre",
+  "hi": "इसी क्रम में",
+  "it": "in quest'ordine",
+  "ja": "この順序で",
+  "pt": "nesta ordem",
+  "zh": "按此顺序"
+ },
+ "Joined in": {
+  "de": "Verbunden an",
+  "es": "Unido en",
+  "fr": "Assemblé à",
+  "hi": "जोड़ा गया",
+  "it": "Unito in",
+  "ja": "結合箇所",
+  "pt": "Unido em",
+  "zh": "拼接于"
+ },
+ "place — the line shows where. Check nothing is doubled or missing.": {
+  "de": "Stelle – die Linie zeigt wo. Prüfe, dass nichts doppelt ist oder fehlt.",
+  "es": "lugar: la línea indica dónde. Comprueba que nada se duplique ni falte.",
+  "fr": "endroit — la ligne montre où. Vérifiez que rien n'est doublé ni manquant.",
+  "hi": "जगह — रेखा दिखाती है कहाँ। जाँचें कि कुछ दोहरा या गायब न हो।",
+  "it": "punto — la linea mostra dove. Controlla che nulla sia doppio o mancante.",
+  "ja": "箇所 — 線が位置を示します。重複や欠落がないか確認してください。",
+  "pt": "local — a linha mostra onde. Verifica que nada está duplicado nem em falta.",
+  "zh": "处——线条标示位置。请检查没有重复或缺失。"
+ },
+ "places — the lines show where. Check nothing is doubled or missing.": {
+  "de": "Stellen – die Linien zeigen wo. Prüfe, dass nichts doppelt ist oder fehlt.",
+  "es": "lugares: las líneas indican dónde. Comprueba que nada se duplique ni falte.",
+  "fr": "endroits — les lignes montrent où. Vérifiez que rien n'est doublé ni manquant.",
+  "hi": "जगहें — रेखाएँ दिखाती हैं कहाँ। जाँचें कि कुछ दोहरा या गायब न हो।",
+  "it": "punti — le linee mostrano dove. Controlla che nulla sia doppio o mancante.",
+  "ja": "箇所 — 線が位置を示します。重複や欠落がないか確認してください。",
+  "pt": "locais — as linhas mostram onde. Verifica que nada está duplicado nem em falta.",
+  "zh": "处——线条标示位置。请检查没有重复或缺失。"
+ },
+ "Stitch into one": {
+  "de": "Zu einem zusammenfügen",
+  "es": "Unir en una",
+  "fr": "Assembler en une",
+  "hi": "एक में जोड़ें",
+  "it": "Unisci in una",
+  "ja": "1枚に結合",
+  "pt": "Unir numa só",
+  "zh": "拼接为一张"
+ },
+ "Stitching…": {
+  "de": "Wird zusammengefügt …",
+  "es": "Uniendo…",
+  "fr": "Assemblage…",
+  "hi": "जोड़ा जा रहा है…",
+  "it": "Unione…",
+  "ja": "結合中…",
+  "pt": "A unir…",
+  "zh": "拼接中…"
+ },
+ "Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone.": {
+  "de": "Funktioniert am besten mit Screenshots desselben Bildschirms, beim Scrollen aufgenommen. Tenzy findet die Überlappung jedes Paars und die gemeinsamen Leisten und fügt sie zusammen – alles auf deinem Telefon.",
+  "es": "Funciona mejor con capturas de la misma pantalla tomadas al desplazarte. Tenzy encuentra el solape de cada par y las barras comunes, y las une: todo en tu teléfono.",
+  "fr": "Fonctionne mieux avec des captures du même écran prises en défilant. Tenzy trouve le chevauchement de chaque paire et les barres communes, puis les assemble — tout sur votre téléphone.",
+  "hi": "एक ही स्क्रीन की, स्क्रॉल करते हुए ली गई स्क्रीनशॉट पर सबसे अच्छा काम करता है। Tenzy हर जोड़ी का ओवरलैप और साझा बार ढूँढकर उन्हें जोड़ देता है — सब आपके फ़ोन पर।",
+  "it": "Funziona meglio con screenshot della stessa schermata presi mentre scorri. Tenzy trova la sovrapposizione di ogni coppia e le barre condivise e li unisce — tutto sul telefono.",
+  "ja": "同じ画面をスクロールしながら撮ったスクショで最適に動きます。Tenzyが各ペアの重なりと共通バーを見つけて結合します — すべて端末内で。",
+  "pt": "Funciona melhor com capturas do mesmo ecrã tiradas ao deslocar. O Tenzy encontra a sobreposição de cada par e as barras comuns e une-as — tudo no teu telemóvel."
  }
 }
