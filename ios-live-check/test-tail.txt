@@ -1,40 +1,40 @@
-    |13 | 
-    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
-    +-------------------------------------------------------------------
-374 |     @State private var sound = true
-375 | 
+15 | 
+16 |     private var finished: Bool { index >= steps.count }
 
-macro expansion @State:16:39: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:373:65: note: expanded code originates here
-371 |     @State private var player: AVAudioPlayer?
-372 |     @State private var flasher: Task<Void, Never>?
-373 |     @State private var saved: CGFloat = UIScreen.main.brightness
-    |     `- note: in expansion of macro 'State' on property 'saved' here
-    +--- macro expansion @State ----------------------------------------
-    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
-    |15 | private static var $s10HandyTools19EmergencyLightSheet33_A3B7C93CA78B9266F976A65E99DEE31BLLV5saved5StatefMp_20_initialStoredValue_fMu_ = (SwiftUICore.State._makeStorage(initialValue: {
-    |16 |             let x: CGFloat = UIScreen.main.brightness
-    |   |                                       `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-    |17 |             return x
-    |18 |         }()))
-    +-------------------------------------------------------------------
-374 |     @State private var sound = true
-375 | 
+Combine.Publishers.Autoconnect:2:14: note: generic class declared here
+ 1 | enum Publishers {
+ 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
+   |              `- note: generic class declared here
+ 3 |     public typealias Output = Upstream.Output
+ 4 |     public typealias Failure = Upstream.Failure
 
-macro expansion @State:8:59: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:65: note: expanded code originates here
-436 |     @State private var toneIdx = 0
-437 |     @State private var brightness: Double = 1
-438 |     @State private var saved: CGFloat = UIScreen.main.brightness
-    |     `- note: in expansion of macro 'State' on property 'saved' here
-    +--- macro expansion @State ----------------------------------------
-    | 6 | @SwiftUICore._StatePropertyWrapperStorage(initialValue: "JHMxMEhhbmR5VG9vbHMxNlNjcmVlbkxpZ2h0U2hlZXQzM19BM0I3QzkzQ0E3OEI5MjY2Rjk3NkE2NUU5OURFRTMxQkxMVjVzYXZlZDVTdGF0ZWZNcF8yMF9pbml0aWFsU3RvcmVkVmFsdWVfZk11Xw==")
-    | 7 | private var _saved: SwiftUICore.State<_>! = SwiftUICore._stateNil(of: {
-    | 8 |         SwiftUICore.State<CGFloat>(initialValue: UIScreen.main.brightness)
-    |   |                                                           `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-    | 9 |     })
-    |10 | 
-    +-------------------------------------------------------------------
-439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
-440 |     var body: some View {
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FocusRunView.swift:14:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+12 |     @State private var done: Set<Int> = []
+13 |     @State private var now = Date()
+14 |     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+   |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+15 | 
+16 |     private var finished: Bool { index >= steps.count }
+
+Combine.Publishers:2:13: note: enum declared here
+1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+2 | public enum Publishers {
+  |             `- note: enum declared here
+3 | }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Glass.swift:28:29: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 26 |     /// All helpers — while the keyboard slid up the size changed every frame, so it redrew every frame on the main thread).
+ 27 |     @MainActor private static let picture: UIImage? = {
+ 28 |         let size = UIScreen.main.bounds.size
+    |                             `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+ 29 |         guard size.width > 10, size.height > 10 else { return nil }
+ 30 |         let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/PageFlatten.swift:267:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+265 |     }
+266 | 
+267 |     nonisolated(unsafe) private static let ctx = CIContext(options: [.useSoftwareRenderer: false])
+    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+268 | }
+269 | 
 
