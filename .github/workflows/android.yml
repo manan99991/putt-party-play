@@ -124,6 +124,9 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/HandyTools-debug.apk
+          # A clearly-named sideload copy for the owner: this debug APK is INTERNAL_UNLOCK on a dispatch (every Pro
+          # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.21-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
           bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
           bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
@@ -144,6 +147,7 @@ jobs:
           prerelease: true
           files: |
             out/HandyTools-debug.apk
+            out/tenzy-1.0.21-unlocked.apk
             out/HandyTools-release-unsigned.aab
 
       # Upload the signed AAB via fastlane supply (same tool that successfully pushed the listing).
