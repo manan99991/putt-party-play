@@ -221,7 +221,7 @@ val TOOLS = listOf(
         listOf("terms","terms of service","privacy policy","agreement","fine print","policy update","updated terms","what am i agreeing to","explain terms","contract","cardholder agreement","arbitration"),
         about = "Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice.",
         tint = Color(0xFF4F46E5), vicon = Icons.Outlined.Gavel),
-    HTool("findphone", "Find My Phone", "Clap or whistle and it rings", 0, 0,
+    HTool("findphone", "Find My Phone", "Guard it from theft, or ring it when it's lost", 0, 0,
         listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
         about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Hearing),

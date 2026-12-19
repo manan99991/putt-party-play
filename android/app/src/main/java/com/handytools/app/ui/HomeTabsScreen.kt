@@ -374,7 +374,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Text(I18n.t("The Everything App"), fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 12.sp)
             }
         }
-        Spacer(Modifier.height(HandyTokens.Space12))
+        Spacer(Modifier.height(HandyTokens.Space8))
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
@@ -421,9 +421,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
         }
-        Spacer(Modifier.height(HandyTokens.Space12))
+        Spacer(Modifier.height(HandyTokens.Space8))
 
-        reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space12)) }
+        reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space8)) }
 
         if (query.isNotBlank()) {
             val results = searchTools(query)
@@ -456,7 +456,11 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // multi photo picker; PDF/Audio/File use multi document open. One file still works exactly as before.
         val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
         val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Home must fit one screen without scrolling (owner's standing rule). The tiles and spacing below are tightened
+        // so the whole page lands inside a normal phone; verticalScroll stays only as the fallback for genuinely small
+        // screens (iPhone parity — FitSteps scales to fit and falls back to scrolling only when it can't), so every tool
+        // stays reachable and nothing is clipped.
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -492,7 +496,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     } else onOpen("medreminder")
                 }
             }
-            cards.filter { it.kind != "car" && it.kind != "dose" }.let { extra -> if (extra.isNotEmpty()) {
+            // One more card at most (iPhone parity): Home stays one screen without scrolling, so the extra "for you"
+            // cards are capped to the single most useful one rather than stacking and pushing the grid off-screen.
+            cards.filter { it.kind != "car" && it.kind != "dose" }.take(1).let { extra -> if (extra.isNotEmpty()) {
                 extra.forEach { c ->
                     ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
                         // An autorun offer, put off, is never offered again (as on the iPhone).
@@ -797,7 +803,7 @@ private fun HomeSection(title: String) {
 /** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
 @Composable
 private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(62.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+    Column(modifier.height(56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
         .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
@@ -810,7 +816,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(102.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.height(94.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {
@@ -837,7 +843,7 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
 private fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
-    Column(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
+    Column(modifier.height(96.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {

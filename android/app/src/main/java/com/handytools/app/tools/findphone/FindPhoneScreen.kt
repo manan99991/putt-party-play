@@ -62,6 +62,7 @@ import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.NoteText
 import com.handytools.app.ui.PowerToolPage
+import com.handytools.app.ui.SectionLabel
 import com.handytools.app.ui.SliderRow
 import java.text.DateFormat
 import java.util.Date
@@ -163,13 +164,23 @@ fun FindPhoneScreen() {
             Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
                 fun save(k: String, v: Boolean) = prefs.edit().putBoolean(k, v).apply()
                 if (busy) NoteText(t("Turn it off to change these."))
-                BigToggle(t("Clap 3 times"), claps) { if (!busy) { claps = it; save("claps", it) } }
-                BigToggle(t("Whistle"), whistle) { if (!busy) { whistle = it; save("whistle", it) } }
+                // Lead with Phone Guard — the dependable watch (accelerometer + charger, not the microphone): a loud alarm
+                // if the phone is picked up or unplugged, and only your screen lock stops it.
+                SectionLabel(t("Protect it from theft"))
                 BigToggle(t("Alarm if someone picks it up"), guardPickup) { if (!busy) { guardPickup = it; save("guardPickup", it) } }
                 BigToggle(t("Alarm if someone unplugs it"), guardUnplug) { if (!busy) { guardUnplug = it; save("guardUnplug", it) } }
                 if (guarding) NoteText(t("For a café, a library or charging at the airport. Only your screen lock stops the alarm."))
                 if (needsCharger) Text(t("Plug in your charger first, then turn it on."), color = HandyColors.Danger, fontSize = 13.sp)
+                // How it alarms: the siren always plays on the alarm stream (heard on silent); the flashing light is optional.
+                SectionLabel(t("When it goes off"))
                 BigToggle(t("Flash the light too"), flash) { if (!busy) { flash = it; save("flash", it) } }
+                // Make a misplaced phone ring by sound — a secondary, best-effort trigger. Whistle leads (it carries);
+                // clap is demoted below it with an honest caveat, since claps are easily missed over noise or distance.
+                SectionLabel(t("Make a lost phone ring"))
+                BigToggle(t("Whistle"), whistle) { if (!busy) { whistle = it; save("whistle", it) } }
+                NoteText(t("A one-second whistle is the surest way — it carries across a room and is hard to miss."))
+                BigToggle(t("Clap 3 times"), claps) { if (!busy) { claps = it; save("claps", it) } }
+                NoteText(t("Claps must be three firm, even claps from a fairly quiet room, so they can be missed over noise or from far away — whistling is more reliable."))
                 SliderRow(t("How far away"), t(if (sens < 0.85f) "Same room" else if (sens < 1.4f) "Next room" else "Across the house"), sens,
                     onChange = { if (!busy) sens = it }, range = 0.6f..1.8f, onFinished = { prefs.edit().putFloat("sens", sens).apply() })
                 Text(t("Keep listening for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
