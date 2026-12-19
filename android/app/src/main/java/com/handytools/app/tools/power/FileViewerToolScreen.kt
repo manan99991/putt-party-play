@@ -13,6 +13,12 @@ import android.graphics.pdf.PdfRenderer
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -644,13 +650,9 @@ private fun AudioRenderer(uri: Uri, m: FileViewer.Meta) {
 @Composable
 private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     val ctx = LocalContext.current
-    var frame by remember(uri) { mutableStateOf<Bitmap?>(null) }
     var meta by remember(uri) { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
-    var tried by remember(uri) { mutableStateOf(false) }
     LaunchedEffect(uri) {
-        frame = withContext(Dispatchers.IO) { runCatching { FileViewer.videoFrame(ctx, uri) }.getOrNull() }
         meta = withContext(Dispatchers.IO) { runCatching { FileViewer.mediaMeta(ctx, uri) }.getOrDefault(emptyList()) }
-        tried = true
     }
     // 14 Dec: old video this phone can't play (VOB, MPEG-2, WMV, Flash, Real, camcorder) becomes an MP4 right here and plays.
     // If the file page already converted this file (Open came from there), it's known to be old — go straight to the player
@@ -659,22 +661,74 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
     LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
     if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    // Old/odd formats the system decoder can't read: Tenzy's own on-the-fly reader plays them in-app.
     if (old == true) { LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) }; return }
-    val f = frame
-    if (tried && f == null && meta.isEmpty()) {
-        // Nothing here could read it after all: Tenzy's own reader plays it on the fly before saying it can't.
+    // 19 Dec: a standard, decodable video (mp4/mov/webm/…) now PLAYS IN-APP on a SurfaceView, hardware-decoded and
+    // prepared off the main thread — never a still-frame-plus-"open in another app" hand-off, never a freeze. If the
+    // system player errors on it after all, fall through to the on-the-fly reader, then to the kind "can't play" card.
+    ModernVideoPlayer(uri) {
         if (LegacyVideo.available) LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) } else CantPlayCard(uri, m)
-        return
     }
-    Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
-        if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
-        Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)
-    }
-    Spacer(Modifier.height(8.dp))
-    HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
     if (meta.isNotEmpty()) {
         Spacer(Modifier.height(10.dp))
         HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { meta.forEach { kv(it.first, it.second) } } }
+    }
+}
+
+/**
+ * In-app player for a standard, system-decodable video. A [SurfaceView] plus the platform [MediaPlayer]: prepared
+ * asynchronously (prepareAsync, never on the main thread), hardware-decoded, play/pause by tap. On any decode/IO
+ * error it hands off to [fallback] (the on-the-fly legacy reader) rather than freezing or bouncing to another app.
+ * A spoken label on the surface ("Playing video" / "Video paused" / …) carries state into the a11y tree so a device
+ * test can assert it reaches a playing state (a bare SurfaceView draws nothing testable on its own).
+ */
+@Composable
+private fun ModernVideoPlayer(uri: Uri, fallback: @Composable () -> Unit) {
+    val ctx = LocalContext.current
+    // 0 = loading, 1 = playing, 2 = paused, 3 = ended, 4 = failed.
+    var state by remember(uri) { mutableStateOf(0) }
+    var ratio by remember(uri) { mutableFloatStateOf(16f / 9f) }
+    val player = remember(uri) { MediaPlayer() }
+    DisposableEffect(uri) {
+        runCatching {
+            player.setOnVideoSizeChangedListener { _, w, h -> if (w > 0 && h > 0) ratio = w.toFloat() / h }
+            player.setOnPreparedListener { it.start(); state = 1 }
+            player.setOnCompletionListener { state = 3 }
+            player.setOnErrorListener { _, _, _ -> state = 4; true }
+            player.setDataSource(ctx, uri)
+            player.prepareAsync()           // async: the main thread never blocks on decode/IO
+        }.onFailure { state = 4 }
+        onDispose { runCatching { player.stop() }; runCatching { player.release() } }
+    }
+    if (state == 4) { fallback(); return }
+
+    val desc = when (state) { 1 -> "Playing video"; 2 -> "Video paused"; 3 -> "Video ended"; else -> "Loading video" }
+    Box(Modifier.fillMaxWidth().aspectRatio(ratio.coerceIn(0.3f, 3f)).clip(RoundedCornerShape(12.dp))
+        .background(HandyColors.SurfaceDark).testTag("modern-player")
+        .semantics { contentDescription = com.handytools.app.I18n.t(desc) }, contentAlignment = Alignment.Center) {
+        AndroidView(factory = { c ->
+            SurfaceView(c).apply {
+                holder.addCallback(object : SurfaceHolder.Callback {
+                    override fun surfaceCreated(h: SurfaceHolder) { runCatching { player.setDisplay(h) } }
+                    override fun surfaceChanged(h: SurfaceHolder, f: Int, w: Int, hh: Int) {}
+                    override fun surfaceDestroyed(h: SurfaceHolder) { runCatching { player.setDisplay(null) } }
+                })
+            }
+        }, modifier = Modifier.fillMaxWidth())
+        if (state == 0) CircularProgressIndicator(color = HandyColors.Accent)
+        if (state == 2 || state == 3) Icon(Icons.Outlined.PlayArrow, com.handytools.app.I18n.t("Play"), Modifier.size(56.dp), tint = HandyColors.Accent)
+    }
+    Spacer(Modifier.height(8.dp))
+    val label = when (state) { 1 -> "Pause"; 3 -> "Play again"; else -> "Play" }
+    val icon = if (state == 1) Icons.Outlined.Pause else Icons.Outlined.PlayArrow
+    HPrimaryButton(label, icon = icon, modifier = Modifier.testTag("modern-playpause")) {
+        runCatching {
+            when (state) {
+                1 -> { player.pause(); state = 2 }
+                3 -> { player.seekTo(0); player.start(); state = 1 }
+                else -> { player.start(); state = 1 }
+            }
+        }
     }
 }
 
