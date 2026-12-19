@@ -151,11 +151,19 @@ struct BlockBadge: View {
     let block: Block
     var size: CGFloat = 38
     var body: some View {
-        Image(systemName: block.icon)
-            .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(.white)
+        // Fully decomposed with explicit types: the one-expression form made SwiftUI's type-checker
+        // give up and mis-report `.nunito` as a missing member. Each sub-value is pinned so resolution
+        // is trivial (Font.nunito is the module-wide extension on SwiftUI.Font).
+        let tint: Color = block.tint
+        let fontSize: CGFloat = size * 0.46
+        let corner: CGFloat = size * 0.3
+        let iconFont: Font = Font.nunito(size: fontSize, weight: .semibold)
+        let fill = LinearGradient(colors: [tint, tint.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        return Image(systemName: block.icon)
+            .font(iconFont)
+            .foregroundStyle(Color.white)
             .frame(width: size, height: size)
-            .background(LinearGradient(colors: [block.tint, block.tint.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .background(fill, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
             .accessibilityHidden(true)
     }
 }

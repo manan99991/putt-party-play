@@ -9,7 +9,7 @@ final class VideoProTests: XCTestCase {
 
     func testAFrameIsLevelledWithoutLeavingTheFrame() {
         let img = CIImage(color: CIColor(red: 0.4, green: 0.5, blue: 0.6)).cropped(to: CGRect(x: 0, y: 0, width: 640, height: 360))
-        let plan = VideoPro.Plan(tilt: 3, steps: [("CIVibrance", ["inputAmount": 0.3])])
+        let plan = VideoPro.Plan(tilt: 3, params: PhotoBrain.Params(vibrance: 0.3))
         let out = VideoPro.finish(img, plan: plan)
         XCTAssertEqual(out.extent, img.extent, "a finished frame keeps the clip's size")
         // The corners are filled by the slight zoom, not left black.
@@ -17,7 +17,7 @@ final class VideoProTests: XCTestCase {
         var px = [UInt8](repeating: 0, count: 4)
         ctx.render(out, toBitmap: &px, rowBytes: 4, bounds: CGRect(x: 0, y: 0, width: 1, height: 1), format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
         XCTAssertGreaterThan(Int(px[2]), 60, "a black corner after straightening")
-        XCTAssertTrue(VideoPro.Plan(tilt: nil, steps: []).isEmpty)
+        XCTAssertTrue(VideoPro.Plan(tilt: nil, params: nil).isEmpty)
     }
 
     func testAClipComesOutFinishedAtTheSameLength() async throws {

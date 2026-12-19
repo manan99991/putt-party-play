@@ -76,6 +76,8 @@ object VideoEffects {
     )
     /** Every face and body effect (FaceFun), with "Off" first. */
     val funnies: List<Choice> = listOf(Choice("none", "Off", "⚪️")) + FaceFun.effects.map { Choice(it.id, it.name, it.emoji) }
+    /** Put me in a scene/place: the finished clip placed onto a surface in a scene drawn on the phone (StageFX.kt). */
+    val stages: List<Choice> = listOf(Choice("none", "None", "⚪️")) + StageFX.scenes.map { Choice(it.id, it.name, it.emoji) }
 
     data class Recipe(val look: String = "none", val light: String = "none", val motion: String = "none", val texture: String = "none",
                       val words: String = "", val wordStyle: String = "pop", val background: String = "none", val funny: String = "none",
@@ -84,9 +86,11 @@ object VideoEffects {
                       val backdrop: String? = null, val music: String = "original", val song: String? = null, val keep: Double = 0.25,
                       val amount: Float = 0.6f,
                       /** Time Machine (TimeMachine.kt): the era, and the person's words for it (title card, WANTED name, ticker, name). */
-                      val era: String = "none", val eraText: String = "") {
+                      val era: String = "none", val eraText: String = "",
+                      /** Put me in a scene/place (StageFX.kt): a scene the whole finished clip is placed into ("billboard", "mirror", …). */
+                      val stage: String = "none") {
         val isPlain: Boolean get() = look == "none" && light == "none" && motion == "none" && texture == "none" && words.isBlank() &&
-            background == "none" && funny == "none" && music == "original" && era == "none"
+            background == "none" && funny == "none" && music == "original" && era == "none" && stage == "none"
     }
 
     // MARK: pure timings (the iPhone's)
@@ -301,6 +305,19 @@ object VideoEffects {
         }
         era?.let { layers += it.cards }
         if (layers.isNotEmpty()) video += OverlayEffect(ImmutableList.copyOf(layers))
+
+        // Put me in a scene/place: cover-scale the finished frame onto the scene's panel, then lay the scene (opaque,
+        // with a transparent panel hole) over the top so the clip reads as part of the place (StageFX.kt). Last, so the
+        // whole finished clip — look, light, words and all — is what lands on the panel (the iPhone's order).
+        if (r.stage != "none") {
+            StageFX.tint(r.stage)?.let { video += it }
+            val flip = StageFX.flip(r.stage)
+            video += MatrixTransformation { _ -> StageFX.ndcMatrix(r.stage, flip) }
+            val stageLayers = mutableListOf<TextureOverlay>()
+            stageLayers += BitmapOverlay.createStaticBitmapOverlay(withContext(Dispatchers.Default) { StageFX.sceneBitmap(r.stage, w, h) })
+            StageFX.scanBitmap(r.stage, w, h)?.let { stageLayers += BitmapOverlay.createStaticBitmapOverlay(it) }
+            video += OverlayEffect(ImmutableList.copyOf(stageLayers))
+        }
 
         val edited = EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), video)).setRemoveAudio(music != "original").build()
         val out = File(File(ctx.cacheDir, "effects").also { it.mkdirs() }, (if (preview) "preview-" else "Tenzy video ") + System.currentTimeMillis() + ".mp4")

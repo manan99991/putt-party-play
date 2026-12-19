@@ -2,7 +2,11 @@ package com.handytools.app.tools.lens
 
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import androidx.core.content.ContextCompat
+import java.io.File
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -80,6 +84,27 @@ fun LensScreen() {
         else { engine.speak(text.text, TextToSpeech.QUEUE_FLUSH, null, "lens"); speaking = true }
     }
 
+    var savingAudio by remember { mutableStateOf(false) }
+    // Save as audio — synthesise the text to a real audio file that lands in the share sheet (a keepable file,
+    // not a throwaway), so a label or page can be listened to later or sent on.
+    fun saveAudio() {
+        val engine = tts.value ?: return
+        if (savingAudio) return
+        engine.setLanguage(Locale.getDefault())
+        val f = File(ctx.cacheDir, "Tenzy-read-${System.currentTimeMillis()}.wav")
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) {}
+            override fun onDone(id: String?) {
+                if (id == "lens-save") ContextCompat.getMainExecutor(ctx).execute { savingAudio = false; Share.file(ctx, f, "audio/x-wav") }
+            }
+            override fun onError(id: String?) { ContextCompat.getMainExecutor(ctx).execute { savingAudio = false; error = "Couldn't save the audio on this phone." } }
+        })
+        savingAudio = true
+        if (engine.synthesizeToFile(text.text, Bundle(), f, "lens-save") != TextToSpeech.SUCCESS) {
+            savingAudio = false; error = "Couldn't save the audio on this phone."
+        }
+    }
+
     val hasText = text.text.trim().length >= 2
 
     PowerToolPage("lens") {
@@ -109,8 +134,9 @@ fun LensScreen() {
                 HPrimaryButton(if (speaking) "Stop" else "Listen", modifier = Modifier.fillMaxWidth()) { speak() }
             }
             Spacer(Modifier.size(8.dp))
-            Row(Modifier.fillMaxWidth()) {
-                HSecondaryButton("Gist", modifier = Modifier.fillMaxWidth()) { gist = LensEngine.gist(text.text) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HSecondaryButton("Gist", modifier = Modifier.weight(1f)) { gist = LensEngine.gist(text.text) }
+                HSecondaryButton(if (savingAudio) com.handytools.app.I18n.t("Saving…") else com.handytools.app.I18n.t("Save as audio"), modifier = Modifier.weight(1f)) { saveAudio() }
             }
             if (gist.isNotEmpty()) {
                 Spacer(Modifier.size(12.dp))

@@ -102,7 +102,7 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert")
+private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert", "Product photo", "Profile picture", "Fix a photo")
 private val SHRINK_TARGETS = listOf("Under 500 KB", "Under 1 MB", "Under 2 MB", "Under 5 MB", "1080p", "720p")
 private val SHRINK_KB = listOf(500L, 1024L, 2048L, 5120L, 0L, 0L)
 private val SHRINK_PX = listOf(0, 0, 0, 0, 1080, 720)
@@ -212,7 +212,9 @@ fun MediaToolScreen() {
     }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) loadPhoto(u) }
+    val openRoute = com.handytools.app.LocalOpenTool.current
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { list ->
+        if (list.size == 1 && LegacyVideo.sendIfOld(ctx, list[0], openRoute)) return@rememberLauncherForActivityResult
         if (list.isNotEmpty()) {
             loadVideo(list.first())
             queue.clear(); queue.addAll(list.drop(1)); batchRun = false; batchIdx = 1; batchTotal = list.size
@@ -517,6 +519,9 @@ fun MediaToolScreen() {
         Color(0xFF3B82F6), // Passport
         Color(0xFF10B981), // Strip location
         Color(0xFF06B6D4), // Convert
+        Color(0xFFF59E0B), // Product photo
+        Color(0xFF14B8A6), // Profile picture
+        Color(0xFFEAB308), // Fix a photo
     )
     PowerToolPage("media", tabs = TABS, selected = tab, onTab = { tab = it }, accent = tabTints.getOrNull(tab)) {
         val shown = result ?: photo?.bitmap
@@ -658,6 +663,11 @@ fun MediaToolScreen() {
                 HPrimaryButton(if (working) "Saving…" else if (stripped) "Stripped ✓ — saved" else "Strip metadata & save", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
                 NoteText(com.handytools.app.I18n.t("Re-encodes the image so nothing hidden travels with it."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("This reads photo metadata — choose a photo above. Shrinking a video re-encodes it from scratch."))
+            }
+            in 6..8 -> {
+                // Photo Studio's jobs (the iPhone's): before → after with what changed, then Save or Share.
+                PhotoJobPanel(tab - 6, photo?.bitmap, photo?.name ?: "photo") { result = it; resultTransparent = false; resultDims = it?.let { b -> "${b.width}×${b.height}" } }
+                if (hasVideo && !hasPhoto) NoteText(com.handytools.app.I18n.t("That one needs a photo — tap Choose photo above."))
             }
             else -> {
                 Spacer(Modifier.height(10.dp))

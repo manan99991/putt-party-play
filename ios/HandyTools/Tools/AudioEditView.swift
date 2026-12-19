@@ -49,9 +49,7 @@ struct AudioEditView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioedit") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
         .finishes(working, tool: "Trim & Fade")
         .onDisappear { player.stop() }
@@ -61,7 +59,7 @@ struct AudioEditView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.minus").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.badge.minus").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Any length. Stays on your phone."))
@@ -69,6 +67,7 @@ struct AudioEditView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             RecordOrSampleRow { load($0) }
         }
@@ -153,7 +152,7 @@ struct AudioEditView: View {
                 Spacer(minLength: 0)
                 Button { listen() } label: {
                     Image(systemName: player.now == nil ? "play.fill" : "stop.fill")
-                        .font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
+                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 48, height: 48).background(HandyColor.accent, in: Circle())
                 }
                 .accessibilityLabel(L(player.now == nil ? "Play the part you're keeping" : "Stop"))

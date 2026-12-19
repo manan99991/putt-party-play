@@ -329,46 +329,35 @@ enum ImageStudio {
         guard let cg0 = image.normalizedUp().cgImage else { return nil }
         let ctx = CIContext()
         let source = CIImage(cgImage: cg0)
-        var ci = source
         let before = meanLight(source, ctx)
 
-        for f in ci.autoAdjustmentFilters(options: [.enhance: true, .redEye: false]) {
-            f.setValue(ci, forKey: kCIInputImageKey)
-            if let out = f.outputImage { ci = out }
-        }
-        // Open the shadows and hold the highlights, so the subject reads even when the frame has a bright patch.
-        if let hs = CIFilter(name: "CIHighlightShadowAdjust", parameters: [kCIInputImageKey: ci, "inputShadowAmount": 0.45, "inputHighlightAmount": 0.85]),
-           let out = hs.outputImage { ci = out }
+        // The brain does the measured, scene-aware clean-up — white balance, black/white point, a shadow/highlight
+        // tone curve, local contrast, vibrance, denoise and sharpening — the same engine the Pro camera uses, so one
+        // tap makes a dull or soft phone shot genuinely better instead of barely touching it.
+        var ci = PhotoBrain.enhance(source, scene: .everyday, context: ctx)
         // Never darker than it came in when it came in dim; aim for a healthy middle.
-        if let b = before, let a = meanLight(ci, ctx), a > 0.02 {
-            let target = b < 0.42 ? max(b, min(0.46, b * 1.25)) : b
+        if let b = before, let a = meanLight(ci, ctx), a > 0.02, b < 0.42 {
+            let target = max(b, min(0.46, b * 1.25))
             if a < target - 0.01 {
                 let ev = log2(target / a)
                 if let ex = CIFilter(name: "CIExposureAdjust", parameters: [kCIInputImageKey: ci, kCIInputEVKey: min(1.2, ev)]),
                    let out = ex.outputImage { ci = out }
             }
         }
-        // Clarity: a wide, soft unsharp mask lifts local contrast without halos.
-        if let cl = CIFilter(name: "CIUnsharpMask", parameters: [kCIInputImageKey: ci, kCIInputRadiusKey: 18.0, kCIInputIntensityKey: 0.25]),
-           let out = cl.outputImage { ci = out }
+        // The chosen look sits on top of the clean base.
         switch look {
         case .natural:
-            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.18]), let out = v.outputImage { ci = out }
+            break
         case .vivid:
-            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.55]), let out = v.outputImage { ci = out }
+            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.4]), let out = v.outputImage { ci = out }
             if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.08, kCIInputSaturationKey: 1.06]), let out = c.outputImage { ci = out }
         case .warm:
             if let t = CIFilter(name: "CITemperatureAndTint", parameters: [kCIInputImageKey: ci, "inputNeutral": CIVector(x: 6500, y: 0), "inputTargetNeutral": CIVector(x: 5600, y: 0)]),
                let out = t.outputImage { ci = out }
-            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.25]), let out = v.outputImage { ci = out }
         case .mono:
             if let m = CIFilter(name: "CIPhotoEffectTonal", parameters: [kCIInputImageKey: ci]), let out = m.outputImage { ci = out }
             if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.12]), let out = c.outputImage { ci = out }
         }
-        if let nr = CIFilter(name: "CINoiseReduction", parameters: [kCIInputImageKey: ci, "inputNoiseLevel": 0.015, "inputSharpness": 0.4]),
-           let out = nr.outputImage { ci = out }
-        if let s = CIFilter(name: "CIUnsharpMask", parameters: [kCIInputImageKey: ci, kCIInputRadiusKey: 2.2, kCIInputIntensityKey: 0.5]),
-           let out = s.outputImage { ci = out }
         // Filters such as the soft unsharp mask reach past the edges; the picture is cut back to its own frame.
         var frame = source.extent
         if upscale {

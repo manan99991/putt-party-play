@@ -1,0 +1,241 @@
+package com.handytools.app.tools.power
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BlurMaskFilter
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.face.FaceDetection
+import com.google.mlkit.vision.face.FaceDetectorOptions
+import com.google.mlkit.vision.segmentation.Segmentation
+import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
+import com.handytools.app.I18n
+import com.handytools.app.tools.Share
+import com.handytools.app.ui.ChipRow
+import com.handytools.app.ui.HCard
+import com.handytools.app.ui.HChip
+import com.handytools.app.ui.HPrimaryButton
+import com.handytools.app.ui.HSecondaryButton
+import com.handytools.app.ui.Handy
+import com.handytools.app.ui.HandyColors
+import com.handytools.app.ui.HandyHaptics
+import com.handytools.app.ui.WorkProgress
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlin.math.min
+
+/** The Photo Studio jobs drawn on the phone (the iPhone's ImageStudio listing, profile and enhance). */
+object PhotoJobs {
+    /** The product, cut out on the phone (Google's on-device subject cut-out; fetched once if missing). */
+    suspend fun cutout(ctx: Context, bmp: Bitmap): Bitmap? {
+        val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
+        return try {
+            val mi = ModuleInstall.getClient(ctx)
+            if (!mi.areModulesAvailable(seg).await().areModulesAvailable()) mi.installModules(ModuleInstallRequest.newBuilder().addApi(seg).build()).await()
+            seg.process(InputImage.fromBitmap(bmp, 0)).await().foregroundBitmap
+        } catch (_: Throwable) { null } finally { seg.close() }
+    }
+
+    /** The cut-out placed on pure white for [m]: trimmed, centred, filling the square, with a soft contact shadow. */
+    fun listing(cut: Bitmap, m: PhotoJobsMath.Market, shadow: Boolean): Bitmap? {
+        val px = IntArray(cut.width * cut.height); cut.getPixels(px, 0, cut.width, 0, 0, cut.width, cut.height)
+        val box = PhotoJobsMath.opaqueBounds(px, cut.width, cut.height) ?: return null
+        val p = PhotoJobsMath.placement(box, m.side, m.fill)
+        val out = Bitmap.createBitmap(m.side, m.side, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out); c.drawColor(Color.WHITE)
+        val dst = RectF(p[0].toFloat(), p[1].toFloat(), (p[0] + p[2]).toFloat(), (p[1] + p[3]).toFloat())
+        if (shadow) {
+            val sp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(70, 0, 0, 0); maskFilter = BlurMaskFilter(m.side * 0.02f, BlurMaskFilter.Blur.NORMAL) }
+            val w = dst.width()
+            c.drawOval(RectF(dst.left + w * 0.12f, dst.bottom - m.side * 0.012f, dst.left + w * 0.88f, dst.bottom + m.side * 0.012f), sp)
+        }
+        c.drawBitmap(cut, Rect(box.x, box.y, box.x + box.w, box.y + box.h), dst, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        return out
+    }
+
+    /** The biggest face (ML Kit, bundled, on the phone). */
+    suspend fun face(bmp: Bitmap): Rect? {
+        val f = FaceDetection.getClient(FaceDetectorOptions.Builder().setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE).build())
+        return try { f.process(InputImage.fromBitmap(bmp, 0)).await().maxByOrNull { it.boundingBox.width() * it.boundingBox.height() }?.boundingBox } catch (_: Throwable) { null } finally { f.close() }
+    }
+
+    /** A 1080 px square profile picture with the face centred; the background kept, blurred or a plain colour. */
+    suspend fun profile(bmp: Bitmap, bg: PhotoJobsMath.ProfileBackground, plain: Int = Color.rgb(219, 230, 245)): Bitmap? {
+        val f = face(bmp) ?: return null
+        val c = PhotoJobsMath.profileCrop(f.left, f.top, f.width(), f.height(), bmp.width, bmp.height)
+        var piece = Bitmap.createBitmap(bmp, c[0], c[1], c[2].coerceAtMost(bmp.width - c[0]), c[2].coerceAtMost(bmp.height - c[1]))
+        piece = Bitmap.createScaledBitmap(piece, 1080, 1080, true)
+        if (bg == PhotoJobsMath.ProfileBackground.KEEP) return piece
+        val seg = Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build())
+        val mask = try { seg.process(InputImage.fromBitmap(piece, 0)).await() } catch (_: Throwable) { null } finally { seg.close() } ?: return piece
+        val behind = if (bg == PhotoJobsMath.ProfileBackground.PLAIN) Bitmap.createBitmap(1080, 1080, Bitmap.Config.ARGB_8888).apply { eraseColor(plain) }
+            else blur(piece)
+        val out = behind.copy(Bitmap.Config.ARGB_8888, true)
+        val mw = mask.width; val mh = mask.height; val buf = mask.buffer; buf.rewind()
+        val conf = FloatArray(mw * mh); for (i in conf.indices) conf[i] = buf.float
+        val src = IntArray(1080 * 1080); piece.getPixels(src, 0, 1080, 0, 0, 1080, 1080)
+        val dst = IntArray(1080 * 1080); out.getPixels(dst, 0, 1080, 0, 0, 1080, 1080)
+        for (y in 0 until 1080) for (x in 0 until 1080) {
+            val a = conf[(y * mh / 1080) * mw + (x * mw / 1080)].coerceIn(0f, 1f)
+            val s = src[y * 1080 + x]; val d = dst[y * 1080 + x]
+            fun mix(sh: Int) = (((s shr sh) and 0xFF) * a + ((d shr sh) and 0xFF) * (1 - a)).toInt()
+            dst[y * 1080 + x] = (0xFF shl 24) or (mix(16) shl 16) or (mix(8) shl 8) or mix(0)
+        }
+        out.setPixels(dst, 0, 1080, 0, 0, 1080, 1080)
+        return out
+    }
+
+    /** A soft blur, by shrinking and growing back. */
+    fun blur(b: Bitmap): Bitmap {
+        val small = Bitmap.createScaledBitmap(b, (b.width / 24).coerceAtLeast(2), (b.height / 24).coerceAtLeast(2), true)
+        return Bitmap.createScaledBitmap(small, b.width, b.height, true)
+    }
+
+    /** The fix: brighter, clearer, sharper in the chosen look, and 2× bigger if asked (up to ~4096 px). */
+    fun enhance(b: Bitmap, look: PhotoJobsMath.Look, upscale: Boolean): Bitmap {
+        var src = b.copy(Bitmap.Config.ARGB_8888, true)
+        if (upscale) {
+            val scale = min(2.0, maxOf(1.0, 4096.0 / maxOf(src.width, src.height)))
+            if (scale > 1.01) src = Bitmap.createScaledBitmap(src, (src.width * scale).toInt(), (src.height * scale).toInt(), true)
+        }
+        val px = IntArray(src.width * src.height); src.getPixels(px, 0, src.width, 0, 0, src.width, src.height)
+        PhotoJobsMath.enhance(px, src.width, src.height, look)
+        src.setPixels(px, 0, src.width, 0, 0, src.width, src.height)
+        return src
+    }
+
+    fun pixels(b: Bitmap): IntArray {
+        val s = Bitmap.createScaledBitmap(b, 64, 64, true); val px = IntArray(64 * 64); s.getPixels(px, 0, 64, 0, 0, 64, 64); return px
+    }
+}
+
+/**
+ * The three jobs Media Studio gained from the iPhone's Photo Studio: a product photo for a listing (pure white, centred,
+ * square, sized per marketplace, soft shadow), a profile picture (face centred for the round crop; background kept,
+ * blurred or plain) and fixing a dark or dull photo (looks, optional 2× bigger) — each shown before → after with what
+ * changed, then saved or shared.
+ */
+@Composable
+fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var market by remember { mutableStateOf(0) }
+    var shadow by remember { mutableStateOf(true) }
+    var bg by remember { mutableStateOf(PhotoJobsMath.ProfileBackground.KEEP) }
+    var look by remember { mutableStateOf(PhotoJobsMath.Look.NATURAL) }
+    var upscale by remember { mutableStateOf(false) }
+    var working by remember { mutableStateOf(false) }
+    var out by remember(photo, job) { mutableStateOf<Bitmap?>(null) }
+    var changed by remember(photo, job) { mutableStateOf<List<String>>(emptyList()) }
+    var error by remember(photo, job) { mutableStateOf<String?>(null) }
+    var savedNote by remember(photo, job) { mutableStateOf<String?>(null) }
+    val t = { s: String -> I18n.t(s) }
+
+    suspend fun run() {
+        val p = photo ?: return
+        working = true; error = null; savedNote = null
+        val r: Bitmap? = when (job) {
+            0 -> PhotoJobs.cutout(ctx, p)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it, PhotoJobsMath.markets[market], shadow) } }
+            1 -> PhotoJobs.profile(p, bg)
+            else -> withContext(Dispatchers.Default) { PhotoJobs.enhance(p, look, upscale) }
+        }
+        working = false
+        if (r == null) {
+            error = t(when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
+                1 -> "Couldn't find a face. Try a photo where your face is clear and facing the camera."; else -> "Couldn't fix that photo. Try another." })
+            out = null; onShow(null); return
+        }
+        out = r; onShow(r)
+        changed = when (job) {
+            0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centred and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
+            1 -> listOf(t("Face centred for the round crop"), "1080 × 1080 px")
+            else -> PhotoJobsMath.changes(PhotoJobs.pixels(p), p.width, PhotoJobs.pixels(r), r.width).map { s -> s.replace(Regex("^(\\d+)% (brighter|darker|more contrast)$")) { I18n.fmt("%d%% " + it.groupValues[2], it.groupValues[1].toInt()) } }
+                .ifEmpty { listOf(t("Already well exposed — colour and sharpness tidied")) }
+        }
+        HandyHaptics.success(ctx)
+    }
+    // Re-run when an option changes, so the preview always shows the current choice.
+    LaunchedEffect(photo, job, market, shadow, bg, look, upscale) { if (photo != null) run() }
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 10.dp)) {
+        Text(t(listOf("On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed")[job]),
+            fontSize = 13.sp, color = Handy.palette.textSecondary)
+        when (job) {
+            0 -> {
+                ChipRow { PhotoJobsMath.markets.forEachIndexed { i, m -> HChip(m.name, market == i) { market = i } } }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text(t("Soft shadow"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface); Switch(shadow, { shadow = it }) }
+            }
+            1 -> ChipRow { PhotoJobsMath.ProfileBackground.entries.forEach { b -> HChip(b.title, bg == b) { bg = b } } }
+            else -> {
+                ChipRow { PhotoJobsMath.Look.entries.forEach { l -> HChip(l.title, look == l) { look = l } } }
+                Row(verticalAlignment = Alignment.CenterVertically) { Text(t("Make it 2× bigger"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface); Switch(upscale, { upscale = it }, Modifier.testTag("studio-upscale")) }
+            }
+        }
+        if (photo == null) Text(t("Choose a photo above to start."), color = Handy.palette.textSecondary)
+        if (working) WorkProgress("Working on your photo…")
+        error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+        val o = out
+        if (o != null && photo != null && !working) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(t("Before") to photo, t("After") to o).forEach { (label, b) ->
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        val img = remember(b) { b.asImageBitmap() }
+                        Image(img, label, Modifier.fillMaxWidth().height(150.dp).clip(if (job == 1) CircleShape else RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
+                        Text(label, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    }
+                }
+            }
+            HCard(Modifier.fillMaxWidth().testTag("studio-changed")) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(t("What changed"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+                    changed.forEach { Text("✓ $it", fontSize = 12.sp, color = Handy.palette.textSecondary) }
+                }
+            }
+            val file = MediaEngine.baseName(name) + listOf("-listing", "-profile", "-fixed")[job] + ".jpg"
+            HPrimaryButton("Save to Photos", Modifier.testTag("studio-save")) {
+                val bytes = MediaEngine.jpeg(o, 92)
+                savedNote = if (MediaEngine.saveToGallery(ctx, file, "image/jpeg", MediaEngine.Kind.IMAGE, bytes = bytes) != null) t("Saved to Pictures/Tenzy") else t("Couldn't save to Pictures on this phone — use Share")
+            }
+            HSecondaryButton("Share", Modifier.fillMaxWidth()) { Share.file(ctx, MediaEngine.cacheFile(ctx, file, MediaEngine.jpeg(o, 92)), "image/jpeg") }
+            savedNote?.let { Text("✓ $it", fontSize = 12.sp, color = HandyColors.Accent) }
+        }
+    }
+}

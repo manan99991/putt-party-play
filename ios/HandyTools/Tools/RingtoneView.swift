@@ -42,9 +42,7 @@ struct RingtoneView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .onChange(of: videoPick) { _, item in
             guard let item else { return }
             Task {
@@ -65,12 +63,13 @@ struct RingtoneView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "bell.badge.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "bell.badge.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a song or clip, then trim up to 30 seconds for your ringtone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a song or audio file"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             PhotosPicker(selection: $videoPick, matching: .videos) {
                 Label(L("Use the sound from a video"), systemImage: "video").frame(maxWidth: .infinity)
             }.secondaryButton()

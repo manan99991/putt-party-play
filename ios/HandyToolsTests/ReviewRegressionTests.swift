@@ -78,17 +78,22 @@ final class ReviewRegressionTests: XCTestCase {
         XCTAssertEqual(Given.readable("Just some words.", ext: "txt"), "Just some words.")
     }
 
-    // MARK: - ZIP / unsupported file gives an honest, specific next step (not a vague dead-end)
+    // MARK: - ZIP / unknown file: never a "couldn't open" line — its own file page (14 Dec, FileLanding)
 
-    func testZipArchiveGetsASpecificMessage() {
-        let note = Given.unsupportedNote(for: URL(fileURLWithPath: "/tmp/photos.zip"))
-        XCTAssertTrue(note.contains("ZIP"), "a zip must be named as an archive")
-        XCTAssertTrue(note.lowercased().contains("inside"), "the message must point at the files inside, the real next step")
+    func testZipArchiveLandsOnItsFilePage() {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("photos-\(UUID().uuidString.prefix(4)).zip")
+        try? Data([0x50, 0x4B, 0x05, 0x06] + [UInt8](repeating: 0, count: 18)).write(to: u)
+        let g = FileLanding.given(for: [u])
+        XCTAssertEqual(g.payload.kind, .file, "a zip is a box of files: its page opens it, it is not refused")
+        XCTAssertEqual(FileLanding.openLine(g), "See what's inside")
     }
 
-    func testUnknownFileStillGetsTheGenericMessage() {
-        let note = Given.unsupportedNote(for: URL(fileURLWithPath: "/tmp/drawing.dwg"))
-        XCTAssertFalse(note.contains("archive"), "a non-archive must not be mislabelled an archive")
+    func testUnknownFileStillGetsAPage() {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("drawing-\(UUID().uuidString.prefix(4)).dwg")
+        try? Data("not really a drawing".utf8).write(to: u)
+        let g = FileLanding.given(for: [u])
+        XCTAssertEqual(g.source?.pathExtension, "dwg", "Open shows the file itself")
+        XCTAssertTrue(FileLanding.unknownKind(u), "an unknown kind offers Ask us to support this file type")
     }
 
     // MARK: - Real coverage for rich documents (Word/RTF/OpenDocument) — read, not dead-ended

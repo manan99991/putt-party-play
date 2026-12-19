@@ -34,20 +34,19 @@ struct PDFFormView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .handoff("pdfform") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "list.bullet.rectangle.portrait").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF form — an application, a tax or school form — and fill it in here."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)

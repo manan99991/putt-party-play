@@ -87,7 +87,7 @@ struct BillSplitView: View {
                         Spacer(minLength: 4)
                         HStack(spacing: -4) {
                             ForEach(who[i].sorted(), id: \.self) { p in
-                                Text(String(people[p].prefix(1))).font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                                Text(String(people[p].prefix(1))).font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white)
                                     .frame(width: 20, height: 20).background(Circle().fill(color(p)))
                             }
                         }

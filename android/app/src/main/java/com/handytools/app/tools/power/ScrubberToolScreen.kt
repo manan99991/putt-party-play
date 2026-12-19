@@ -89,7 +89,7 @@ import java.io.File
 import androidx.compose.ui.platform.testTag
 
 /** One picked photo: the loaded bitmap plus the faces and text found in it (bitmap pixel coords). */
-private class Shot(val uri: Uri, val bitmap: Bitmap, val faces: List<Rect>, val text: List<Rect>)
+private class Shot(val uri: Uri, val bitmap: Bitmap, val faces: List<Rect>, val text: List<Rect>, val hasLocation: Boolean)
 
 /**
  * Scrubber. Hand it a photo (or several) and it finds every face and every piece of text — licence
@@ -145,7 +145,7 @@ fun ScrubberToolScreen() {
                     val bmp = ScrubberEngine.loadBitmap(ctx, uri) ?: return@mapNotNull null
                     val faces = ScrubberEngine.detectFaces(bmp)
                     val text = ScrubberEngine.detectText(bmp)
-                    Shot(uri, bmp, faces, text)
+                    Shot(uri, bmp, faces, text, ScrubberEngine.hasLocation(ctx, uri))
                 }
             }
             loading = false
@@ -156,8 +156,10 @@ fun ScrubberToolScreen() {
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> usePhotos(picked) }
     val camera = com.handytools.app.ui.rememberCamera { usePhotos(listOf(it)) }
 
+    val openRoute = com.handytools.app.LocalOpenTool.current
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
         if (picked == null) return@rememberLauncherForActivityResult
+        if (LegacyVideo.sendIfOld(ctx, picked, openRoute)) return@rememberLauncherForActivityResult
         shots.clear(); manual.clear(); preview = null
         videoUri = picked; videoStatus = null; videoProgress = null
     }
@@ -250,6 +252,20 @@ fun ScrubberToolScreen() {
         NoteText(com.handytools.app.I18n.t("Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit."))
 
         status?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+
+        // ---------------- location card (photo) ----------------
+        shots.getOrNull(current)?.let { shot ->
+            Spacer(Modifier.height(HandyTokens.Space8))
+            Text(
+                com.handytools.app.I18n.t(ScrubberEngine.locationNote(shot.hasLocation)),
+                style = MaterialTheme.typography.titleSmall,
+                color = if (shot.hasLocation) HandyColors.Accent else Handy.palette.textSecondary,
+            )
+            if (shot.hasLocation) Text(
+                com.handytools.app.I18n.t("Keep \"Strip location & metadata\" on and the clean copy won't carry it."),
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
+            )
+        }
 
         // ---------------- toggles (shared by photo + video) ----------------
         if (shots.isNotEmpty() || videoUri != null) {

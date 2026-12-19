@@ -82,6 +82,9 @@ object FunSteps {
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
                 VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
 
+            // The video goes on as it is: the finish is Post it's own card, which makes it ready for the platform and opens the app.
+            b == Block.POST_TO && input is Payload.Clip -> Outcome.Done(input)
+
             b == Block.VIDEO_LOOP && input is Payload.Clip ->
                 withContext(Dispatchers.IO) { loopGif(ctx, input.uri, step.settings["style"]) }?.let { Outcome.Done(Payload.Doc(it, "gif")) } ?: fail()
 

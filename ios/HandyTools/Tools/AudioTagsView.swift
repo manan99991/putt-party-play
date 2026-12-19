@@ -34,9 +34,7 @@ struct AudioTagsView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio]) { load($0) }
         .handoff("audiotags") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
         .onChange(of: artPick) { _, item in
             guard let item else { return }
@@ -73,6 +71,7 @@ struct AudioTagsView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a song or recording"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio]) { load($0) }
             RecordOrSampleRow(sampleLine: "Reminder for Friday: pick up the dry cleaning, call the dentist, and book the table for Saturday.") { load($0) }
         }
         .cardStyle(padding: HandySpacing.s16)
@@ -174,7 +173,7 @@ struct AudioTagsView: View {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
                 HandyColor.accent.opacity(0.15)
-                Image(systemName: "music.note").font(.system(size: 64)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "music.note").font(.nunito(size: 64)).foregroundStyle(HandyColor.accent)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

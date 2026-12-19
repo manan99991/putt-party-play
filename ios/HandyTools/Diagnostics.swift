@@ -79,12 +79,23 @@ final class Diagnostics: @unchecked Sendable {
     func start() {
         lock.lock(); let already = started; started = true; lock.unlock()
         guard !already else { return }
-        rollIfLarge()
-        log("—— session start · \(Self.appLine()) · \(Self.deviceLine()) ——")
+        // Crash/signal handlers go in first, synchronously: they must be armed before any work can crash, and
+        // installSignalHandlers sets a signal stack that has to run on the main thread.
         installCrashHandler()
         installSignalHandlers()
         startHangMonitor()
         startCrumbThread()
+        // The log roll + the session-start line are pure disk I/O (a file-attribute read, and a FileHandle
+        // open/seek/write; on a cold start the very first filesystem touch is slow). Nothing on the first frame
+        // needs them, so they move off the launch critical path — the app must never block the main thread at
+        // startup (defect-patterns §I, FreezeGate cold-launch). The session line is built here (cheap, no disk)
+        // so the device read stays on this thread; only the writes go to the background queue.
+        let sessionLine = "—— session start · \(Self.appLine()) · \(Self.deviceLine()) ——"
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            guard let self else { return }
+            self.rollIfLarge()
+            self.log(sessionLine)
+        }
     }
 
     // MARK: writing

@@ -48,9 +48,7 @@ struct PDFProtectView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onChange(of: mode) { _, _ in errorText = nil }
         .onChange(of: prot) { _, _ in refreshPreview() }
         .onChange(of: useMark) { _, _ in refreshPreview() }
@@ -62,12 +60,13 @@ struct PDFProtectView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "lock.doc").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "lock.doc").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)

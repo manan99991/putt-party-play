@@ -2853,6 +2853,103 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(DayDiary.key(DayDiary.diaryDay(morning)), "2026-12-11")
     }
 
+    // MARK: Monthly review of the day logs
+
+    /// Real-output test of the review engine: made-up months (never Manan's own diary) must produce the right
+    /// overall trend, name the right highlights, and stay calm on a quiet month. Deterministic — no model.
+    func testMonthlyReviewSummarisesTheShapeOfAMonth() {
+        func day(_ key: String, _ mood: DayDiary.Mood, _ note: String? = nil) -> DayDiary.Day {
+            let notes = note.map { [DayDiary.Note(at: Date(), mood: mood, transcript: $0)] } ?? []
+            return DayDiary.Day(key: key, mood: mood, notes: notes, updated: Date())
+        }
+        func days(_ year: Int, _ month: Int, _ items: [(Int, DayDiary.Mood, String?)]) -> [DayDiary.Day] {
+            items.map { day(String(format: "%04d-%02d-%02d", year, month, $0.0), $0.1, $0.2) }
+        }
+
+        // 1) A mostly-good month with a clear highlight and a run of good days.
+        let good = days(2026, 10, [
+            (1, .good, nil), (2, .good, "Lunch with Sam, felt light again after a long week"), (3, .good, nil),
+            (4, .good, nil), (5, .good, nil), (6, .bad, "Work pile-up, tense call with the team"),
+            (7, .good, nil), (8, .good, nil), (9, .good, nil), (10, .good, nil), (12, .good, nil),
+            (14, .good, nil), (16, .good, nil), (18, .good, nil), (20, .good, nil), (22, .bad, nil),
+            (24, .good, nil), (26, .good, nil)])
+        var r = MonthReview.summarize(good, year: 2026, month: 10, cal: .gregorianUTC)
+        XCTAssertEqual(r.trend, .mostlyGood)
+        XCTAssertGreaterThanOrEqual(r.longestGoodRun, 5)
+        XCTAssertTrue(r.highlights.contains { $0.text.contains("Sam") }, "names the day that mattered")
+        XCTAssertLessThanOrEqual(r.highlights.count, 3)
+        XCTAssertTrue(r.observations.contains { $0.contains("good days in a row") })
+        XCTAssertFalse(MonthReview.plainText(r).isEmpty)
+        XCTAssertTrue(MonthReview.plainText(r).contains("Sam"))
+
+        // 2) A quiet month: all good, nothing written — stays calm, invents no drama.
+        let quiet = days(2026, 2, (1...7).map { ($0, .good, nil) })
+        r = MonthReview.summarize(quiet, year: 2026, month: 2, cal: .gregorianUTC)
+        XCTAssertEqual(r.trend, .quiet)
+        XCTAssertTrue(r.highlights.isEmpty)
+        XCTAssertLessThanOrEqual(r.observations.count, 1)
+        XCTAssertFalse(r.observations.contains { $0.contains("heavier") || $0.contains("lifted") })
+
+        // 3) Brightening: hard start, good finish — highlights span both moods.
+        let bright = days(2026, 11, [
+            (1, .bad, nil), (2, .bad, nil), (3, .bad, "Rough start, couldn't sleep"), (4, .bad, nil),
+            (5, .bad, nil), (6, .bad, nil), (7, .bad, nil), (8, .bad, nil),
+            (20, .good, nil), (21, .good, nil), (22, .good, "Things turning a corner, good news at last"),
+            (23, .good, nil), (24, .good, nil), (25, .good, nil), (26, .good, nil), (27, .good, nil)])
+        r = MonthReview.summarize(bright, year: 2026, month: 11, cal: .gregorianUTC)
+        XCTAssertEqual(r.trend, .brightening)
+        XCTAssertTrue(r.observations.contains { $0.contains("lifted") })
+        XCTAssertEqual(Set(r.highlights.map(\.mood)).count, 2)
+
+        // 4) Dimming: good start, hard finish.
+        let dim = days(2026, 9, (1...8).map { ($0, DayDiary.Mood.good, nil) } + (20...27).map { ($0, DayDiary.Mood.bad, nil) })
+        r = MonthReview.summarize(dim, year: 2026, month: 9, cal: .gregorianUTC)
+        XCTAssertEqual(r.trend, .dimming)
+        XCTAssertTrue(r.observations.contains { $0.contains("heavier") })
+
+        // 5) Mostly hard.
+        let hard = days(2026, 3, (1...7).map { ($0, DayDiary.Mood.bad, nil) } + [(10, .good, nil), (12, .good, nil), (14, .bad, "Long day")])
+        XCTAssertEqual(MonthReview.summarize(hard, year: 2026, month: 3, cal: .gregorianUTC).trend, .mostlyHard)
+
+        // 6) Mixed / balanced.
+        let mixed = days(2026, 4, [(1, .good, nil), (2, .bad, nil), (3, .good, nil), (4, .bad, nil), (5, .good, nil), (6, .bad, nil)])
+        XCTAssertEqual(MonthReview.summarize(mixed, year: 2026, month: 4, cal: .gregorianUTC).trend, .mixed)
+
+        // 7) Too few entries: graceful and still useful, never empty, never an error.
+        let few = days(2026, 5, [(3, .good, "First entry")])
+        r = MonthReview.summarize(few, year: 2026, month: 5, cal: .gregorianUTC)
+        XCTAssertEqual(r.trend, .tooFew)
+        XCTAssertEqual(r.observations.count, 1)
+        XCTAssertEqual(r.highlights.count, 1)
+        XCTAssertFalse(MonthReview.plainText(r).isEmpty)
+
+        // 8) Empty month: safe, and plainText still says something kind — no dead end.
+        let empty = MonthReview.summarize([], year: 2026, month: 6, cal: .gregorianUTC)
+        XCTAssertEqual(empty.logged, 0)
+        XCTAssertEqual(empty.trend, .tooFew)
+        XCTAssertFalse(empty.hasAny)
+        XCTAssertFalse(MonthReview.plainText(empty).isEmpty)
+
+        // 9) A weekday that leaned hard against an otherwise-good month is surfaced.
+        var cal = Calendar.gregorianUTC
+        let mondays = (1...30).filter { cal.component(.weekday, from: cal.date(from: DateComponents(year: 2026, month: 6, day: $0))!) == 2 }.prefix(4)
+        let others = (1...30).filter { !mondays.contains($0) }.prefix(16)
+        let wd = days(2026, 6, mondays.map { ($0, DayDiary.Mood.bad, nil) } + others.map { ($0, DayDiary.Mood.good, nil) })
+        r = MonthReview.summarize(wd, year: 2026, month: 6, cal: .gregorianUTC)
+        XCTAssertTrue(r.observations.contains { $0.contains("Mondays were often hard") }, "weekday pattern surfaced: \(r.observations)")
+
+        // 10) Snippets trim long transcripts on a word boundary.
+        let longNote = String(repeating: "word ", count: 60)
+        let snip = MonthReview.snippet(longNote)
+        XCTAssertLessThanOrEqual(snip.count, 161)
+        XCTAssertTrue(snip.hasSuffix("\u{2026}"))
+
+        // The AI prompt carries the facts and the person's own words, for the warm rewrite.
+        let prompt = MonthReview.aiPrompt(MonthReview.summarize(good, year: 2026, month: 10, cal: .gregorianUTC))
+        XCTAssertTrue(prompt.contains("Sam"))
+        XCTAssertTrue(prompt.contains("October"))
+    }
+
     func testSmartAlertsFireOnlyWhenTrueAndOnceADay() {
         typealias A = SmartAlerts
         let now = Date()

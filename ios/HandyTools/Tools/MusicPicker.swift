@@ -108,7 +108,7 @@ struct MusicPickerSheet: View {
         HStack(spacing: HandySpacing.s12) {
             Button { toggle(s) } label: {
                 Image(systemName: playing == s.id ? "pause.circle.fill" : "play.circle.fill")
-                    .font(.system(size: 30)).foregroundStyle(HandyColor.accent)
+                    .font(.nunito(size: 30)).foregroundStyle(HandyColor.accent)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(L(playing == s.id ? "Stop" : "Listen"))

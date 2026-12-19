@@ -53,6 +53,19 @@ platform :android do
     end
   end
 
+  # Internal App Sharing: a quick-QA upload that BYPASSES Play's App Content declarations (background-location,
+  # Foreground-Service) and review, and returns an install link. For getting the signed build onto the tester's
+  # phone today while those heavyweight declarations for the real internal/production release are still being done.
+  # The tester (manan.qatester@gmail.com) must be on the app's Internal App Sharing uploader/tester list in Console.
+  lane :internal_sharing do
+    url = upload_to_play_store_internal_app_sharing(
+      aab: "app/build/outputs/bundle/release/app-release.aab"
+    )
+    UI.success("Internal App Sharing URL: #{url}")
+    out = ENV["GITHUB_WORKSPACE"] ? File.join(ENV["GITHUB_WORKSPACE"], "ias_url.txt") : "ias_url.txt"
+    File.write(out, "#{url}\n")
+  end
+
   # Tenzy Pro's two plans on Google Play, set by the pipeline instead of by hand (26 Nov — the same as the iPhone):
   # monthly $2.99 (tenzy_pro_month) and yearly $29.99 (tenzy_pro_yearly), each with a 7-day free trial for people who
   # have never subscribed. Prices in every country are Play's own conversion of the US price. People already on yearly

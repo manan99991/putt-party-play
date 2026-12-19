@@ -50,7 +50,7 @@ struct MileageView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Rough deduction this year")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Text(Invoice.money(yr.estimate, currency: "USD", locale: Locale(identifier: "en_US")))
-                        .font(.system(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
+                        .font(.nunito(size: 24, weight: .bold)).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
                         .accessibilityIdentifier("mileage-estimate")
                 }
                 Spacer()
@@ -72,8 +72,8 @@ struct MileageView: View {
 
     private func stat(_ v: Double, _ label: String) -> some View {
         VStack(spacing: 1) {
-            Text(String(format: "%.1f", v)).font(.system(size: 22, weight: .bold)).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
-            Text(label).font(.system(size: 11, weight: .medium)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.7)
+            Text(String(format: "%.1f", v)).font(.nunito(size: 22, weight: .bold)).monospacedDigit().foregroundStyle(HandyColor.textPrimary)
+            Text(label).font(.nunito(size: 11, weight: .medium)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
@@ -190,7 +190,7 @@ struct MileageView: View {
     private func previewRow(_ cells: [String], head: Bool = false) -> some View {
         HStack(spacing: 6) {
             ForEach(Array(cells.enumerated()), id: \.offset) { i, c in
-                Text(i == 0 || i == 3 ? c : L(c)).font(.system(size: 12, weight: head ? .semibold : .regular)).lineLimit(1)
+                Text(i == 0 || i == 3 ? c : L(c)).font(.nunito(size: 12, weight: head ? .semibold : .regular)).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: i == 3 ? .trailing : .leading)
             }
         }

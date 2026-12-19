@@ -38,7 +38,7 @@ struct ShotGuideView: View {
                     whereAmI.find { text in place = text?.components(separatedBy: "\n").first }
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: j.icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                        Image(systemName: j.icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L(j.title)).font(HandyFont.body.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
                             Text("\(L(j.line)) · \(j.shots.count) \(L("shots"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading)
@@ -79,7 +79,7 @@ struct ShotGuideView: View {
                     ZStack(alignment: .bottomLeading) {
                         if let t = taken[i] { Image(uiImage: t.image).resizable().scaledToFill() }
                         else { Rectangle().fill(HandyColor.border.opacity(0.3)) }
-                        Text("\(i + 1). \(L(job.shots[i].name))").font(.system(size: 10, weight: .semibold)).lineLimit(2)
+                        Text("\(i + 1). \(L(job.shots[i].name))").font(.nunito(size: 10, weight: .semibold)).lineLimit(2)
                             .padding(4).background(.black.opacity(0.55)).foregroundStyle(.white)
                     }
                     .frame(height: 96).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).contentShape(Rectangle())

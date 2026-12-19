@@ -3,6 +3,7 @@ import StoreKit
 import UIKit
 import Contacts
 import UserNotifications
+import UniformTypeIdentifiers
 
 @main
 struct TenzyApp: App {
@@ -21,6 +22,8 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        if Launch.profile { LaunchProf.reset() }
+        if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
         SmartAlerts.registerBackground()      // "tell me when…" checks, when iPhone grants a background refresh
@@ -33,6 +36,16 @@ struct TenzyApp: App {
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
         // 7 Dec: the first talk with the notification service can wait on it; done here, off the main thread.
         Task.detached(priority: .utility) { _ = await UNUserNotificationCenter.current().notificationSettings() }
+        if Launch.profile {
+            let route = Launch.route ?? "home"
+            LaunchProf.mark("init.end")   // t since launch-start ≈ App.init cost
+            // Print the worst main-thread stall of the whole launch a few seconds in, after first paint + any
+            // deferred work (the aurora render) has run — the same number the FreezeGate reads.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                let stallLine = "TENZY_PROF| route=\(route) maxStallMs=\(FreezeWatch.shared.maxStallMs)"
+                NSLog("%@", stallLine); print(stallLine)
+            }
+        }
     }
     @Environment(\.scenePhase) private var phase
 
@@ -49,12 +62,31 @@ struct TenzyApp: App {
                         .transition(.opacity)
                 }
             }
+            // Nunito is the app's default typeface (Figma spec §2): any Text that doesn't set its own
+            // font inherits Nunito body here, so native/unstyled text matches the designed screens.
+            // Relative to .body so it still honours Dynamic Type.
+            .font(.nunitoRelative(size: 16, relativeTo: .body))
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
             }
+            .overlay(alignment: .topTrailing) {
+                // The "no freeze" gate reads the worst main-thread stall here. At the window level, so it stays
+                // readable even when a tool is pushed over Home. Only under -uitest; invisible and inert otherwise.
+                if Launch.uitest { FreezeReadout().frame(width: 8, height: 8).allowsHitTesting(false) }
+            }
             .overlay(alignment: .bottom) { DeletedBanner() }   // after any delete: nothing is gone for good
             .copyToastHost()   // one shared "Copied" confirmation for every tool
+            // 14 Dec: a file dragged onto Tenzy from another app (iPad, or iPhone with two fingers) opens on its file page.
+            .onDrop(of: [.item], isTargeted: nil) { providers in
+                Task { @MainActor in
+                    let files = await FileLanding.files(from: providers)
+                    if !files.isEmpty { showOnboarding = false; FileLanding.openedFromOutside(files) }
+                }
+                return true
+            }
             .onChange(of: phase) { _, p in
+                // Files shared to Tenzy from the Share sheet wait in the app group: open them on their page now.
+                if p == .active, SharedFileInbox.hasWaiting { showOnboarding = false; FileLanding.checkSharedInbox() }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
@@ -69,12 +101,15 @@ struct TenzyApp: App {
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
+                // AdMob (free tier only): the first foreground kicks off UMP consent then the ad SDK, after first frame.
+                // No-op for Pro/trial users and under UI tests / screenshots (AdsBootstrap.allowed guards it).
+                if p == .active, !Launch.uitest, !Launch.screenshots { AdsBootstrap.start() }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
                 if p == .active, !Launch.uitest, !Launch.sample {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
-                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush() }
+                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush(); ToolDraft.shared.notifyOnLeaveIfPending() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
@@ -90,6 +125,7 @@ struct TenzyApp: App {
                 if let r = Launch.route, r.hasPrefix("onboarding") { onboardingPage = Int(r.dropFirst("onboarding".count)).map { $0 - 1 } ?? 0; showOnboarding = true }
                 if crashReport == nil, !Launch.uitest { crashReport = Diagnostics.shared.takePendingCrash() }
                 RatingAsk.noteLaunch()
+                FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 TenzyShortcuts.updateAppShortcutParameters()   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
@@ -97,8 +133,13 @@ struct TenzyApp: App {
                 // show it straight away in File Opener.
                 if url.isFileURL {
                     showOnboarding = false
-                    FileOpenInbox.shared.receive(url)
-                    NotificationCenter.default.post(name: .openTool, object: "fileviewer")
+                    FileLanding.openedFromOutside([url])
+                    return
+                }
+                // tenzy://file — a widget or an alert that carries a file (the Share sheet's hand-off): open what's waiting.
+                if url.scheme == "tenzy", url.host == "file" {
+                    showOnboarding = false
+                    FileLanding.checkSharedInbox()
                     return
                 }
                 // tenzy://run/<id> from the My Tools widget: open that Build-your-own tool ready to run.
@@ -531,6 +572,7 @@ struct ToolDestination: View {
         case "medreminder": MedRemindersView()
         case "daydiary": DayDiaryView()
         case "daydiary-record": DayDiaryView(recordNow: true)
+        case "daydiary-month": MonthlyReviewView()   // the month's review, opened from its notification or the diary
         case "planner": PlannerView()
         case "brief": DailyBriefView()
         case "pricewatch": PriceWatchView()
@@ -573,6 +615,9 @@ enum Launch {
     static var route: String? { args.firstIndex(of: "-route").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
     static var screenshots: Bool { args.contains("-screenshots") }
     static var uitest: Bool { args.contains("-uitest") }
+    /// Launch profiling: the app prints `TENZY_PROF|` timing lines (init cost, aurora render, worst main-thread
+    /// stall) so the ios-check mini job can attribute the first-frame cost from the console. No effect otherwise.
+    static var profile: Bool { args.contains("-profile") }
     static var live: Bool { args.contains("-live") }
     /// Whether camera / mic / audio should auto-start: normally yes; in the `-live` UI test that
     /// deliberately drives those paths yes; in the ordinary `-uitest` smoke run no.
@@ -582,6 +627,46 @@ enum Launch {
     static var sample: Bool { args.contains("-sample") }
     /// UI test only: Translate's translator never answers, to prove the screen stops waiting and says so.
     static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
+}
+
+/// Launch-path profiler (only under `-profile`). Prints `TENZY_PROF| mark <name> t=<ms>` lines so the ios-check
+/// mini job can see, from the console, where the cold-launch first-frame time goes and whether the residual stall
+/// (the part that isn't App.init or the aurora render) sits in SwiftUI's first layout / first CoreAnimation+Metal
+/// commit. `markOnce` fires a given mark only the first time (first launch of the process). No effect otherwise.
+enum LaunchProf {
+    nonisolated(unsafe) static var t0 = CFAbsoluteTimeGetCurrent()
+    nonisolated(unsafe) private static var seen = Set<String>()
+    private static let lock = NSLock()
+
+    static func reset() { t0 = CFAbsoluteTimeGetCurrent() }
+
+    static func mark(_ name: String) {
+        guard Launch.profile else { return }
+        let line = "TENZY_PROF| mark \(name) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
+        NSLog("%@", line); print(line)
+    }
+
+    static func markOnce(_ name: String) {
+        guard Launch.profile else { return }
+        lock.lock(); let isNew = seen.insert(name).inserted; lock.unlock()
+        if isNew { mark(name) }
+    }
+
+    nonisolated(unsafe) private static var counts: [String: Int] = [:]
+    /// Count how many times something runs (e.g. how often Home rebuilds while FitSteps converges), with timestamps.
+    static func tick(_ name: String) {
+        guard Launch.profile else { return }
+        lock.lock(); counts[name, default: 0] += 1; let n = counts[name] ?? 0; lock.unlock()
+        let line = "TENZY_PROF| tick \(name) #\(n) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
+        NSLog("%@", line); print(line)
+    }
+
+    /// Mark on the NEXT main run-loop turn — i.e. after the current main-thread work (first layout + first CA/Metal
+    /// commit) has finished. The gap from the last pre-commit mark to this one is that first-frame stall.
+    static func markAfterRunloop(_ name: String) {
+        guard Launch.profile else { return }
+        DispatchQueue.main.async { markOnce(name) }
+    }
 }
 
 /// Five tabs, each with its own job (Manan, 24 Nov): Home, the front door — say it, or start with what you have; Tools,
@@ -636,17 +721,26 @@ enum RootTab: String, CaseIterable { case home, mine, settings
 }
 
 /// The bottom tab bar: five even places, the picked one lifted on a soft pill of the theme's colour.
+/// The Figma tab bar (spec §4): a floating glass bar (r=32), three tabs — the active one a lime pill
+/// with dark-ink icon + label, the rest transparent with lavender icon + label. On the Pro themes the
+/// same shape uses the theme's own surface/accent so every look keeps the floating-pill bar.
 private struct TenzyTabBar: View {
     @Binding var selection: RootTab
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: HandySpacing.s4) {
             ForEach(RootTab.allCases, id: \.self) { item($0) }
         }
-        .padding(.horizontal, 6)
+        .padding(6)
+        .background {
+            if Look.aurora { GlassPanel(radius: 32) }
+            else {
+                Capsule().fill(.ultraThinMaterial)
+                    .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1))
+            }
+        }
+        .padding(.horizontal, HandySpacing.s16)   // spec §4: Bar inset 16 px each side
         .padding(.top, 6)
         .padding(.bottom, 2)
-        .background(.ultraThinMaterial)
-        .overlay(Rectangle().frame(height: 0.5).foregroundStyle(HandyColor.border), alignment: .top)
     }
     @ViewBuilder private func item(_ t: RootTab) -> some View {
         let on = selection == t
@@ -655,15 +749,15 @@ private struct TenzyTabBar: View {
             HandyHaptics.light()
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = t }
         } label: {
-            VStack(spacing: 3) {
-                Image(systemName: t.icon).font(.system(size: 18, weight: .semibold))
-                    .frame(width: 52, height: 30)
-                    .background(on ? HandyColor.accent.opacity(0.16) : .clear, in: Capsule())
-                Text(t.shown).font(.system(size: 10, weight: on ? .bold : .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            VStack(spacing: 2) {
+                Image(systemName: t.icon).font(.nunito(size: 20, weight: .semibold))   // spec: icon 20
+                Text(t.shown).font(.nunito(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)   // spec: SemiBold 13
             }
-            .frame(maxWidth: .infinity)
-            .foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
-            .contentShape(Rectangle())
+            .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textSecondary)   // active = ink #0B0A2A
+            .frame(maxWidth: .infinity, minHeight: 52)   // spec: tab ~113.6 × 52, r=26
+            .background(on ? AnyShapeStyle(HandyColor.accent) : AnyShapeStyle(Color.clear), in: Capsule())
+            .shadow(color: Look.aurora && on ? HandyColor.accent.opacity(0.40) : .clear, radius: 8)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(t.testID)
@@ -676,7 +770,7 @@ private struct TenzyTabBar: View {
 private struct SearchPrompt: View {
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").font(.system(size: 34)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "magnifyingglass").font(.nunito(size: 34)).foregroundStyle(HandyColor.textSecondary)
             Text(L("Search every tool")).font(HandyFont.cardTitle)
             Text(L("Type what you want to do — shrink a photo, scan a receipt, make a QR code."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
@@ -715,6 +809,7 @@ struct HomeView: View {
     }
 
     var body: some View {
+        let _ = LaunchProf.markOnce("home.body.begin")   // first SwiftUI body eval (pre-layout/commit)
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 Group {
@@ -788,6 +883,8 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: path) { _, p in searching = false; if p.last == "paywall" { path.removeLast(); showPaywall = true } }
             .onAppear {
+                LaunchProf.markOnce("home.onAppear")             // view inserted (around first commit)
+                LaunchProf.markAfterRunloop("home.firstframe")   // next run-loop: after first layout + CA/Metal commit
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder
@@ -831,6 +928,8 @@ struct HomeView: View {
                 // UI tests read which page is showing (a tapped alert must land on its own page).
                 if Launch.uitest || UserDefaults.standard.bool(forKey: "uitest.marker") { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
             }
+            // "Pick up where you left off" — only on the Home front door, never over a tool you're still in.
+            .overlay(alignment: .bottom) { if path.isEmpty && tab == .home { DraftNudgeBanner() } }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {
                 PaywallView().presentationDetents([.large]).presentationDragIndicator(.visible)
@@ -852,19 +951,19 @@ struct HomeView: View {
                     }
                 }
                 Text(headerCaption)
-                    .font(.system(size: 14)).foregroundStyle(HandyColor.textSecondary)
+                    .font(.nunito(size: 14)).foregroundStyle(HandyColor.textSecondary)
                     .animation(.easeOut(duration: HandyMotion.fast), value: page)
             }
             Spacer()
             HStack(spacing: HandySpacing.s8) {
                 if !store.isPremium {
                     Button { showPaywall = true } label: {
-                        Image(systemName: "crown.fill").font(.system(size: 18)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "crown.fill").font(.nunito(size: 18)).foregroundStyle(HandyColor.accent)
                             .frame(width: 40, height: 40).background(HandyColor.accentSoft, in: Circle())
                     }.accessibilityLabel(L("Go Pro"))
                 }
                 NavigationLink(value: "settings") {
-                    Image(systemName: "gearshape").font(.system(size: 18)).foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 40)
+                    Image(systemName: "gearshape").font(.nunito(size: 18)).foregroundStyle(HandyColor.textSecondary).frame(width: 40, height: 40)
                 }.accessibilityLabel(L("Settings"))
             }
         }
@@ -886,7 +985,7 @@ struct PageTabs: View {
                 let on = active && page == n
                 Button { onPick(n) } label: {
                     Text("\(n)")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.nunito(size: 15, weight: .semibold))
                         .frame(width: 28, height: 28)
                         .background(on ? HandyColor.accent : HandyColor.accentSoft, in: Circle())
                         .foregroundStyle(on ? Color.white : HandyColor.accent)
@@ -934,7 +1033,7 @@ struct SearchResults: View {
         ScrollView {
             if results.isEmpty {
                 VStack(spacing: HandySpacing.s8) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 36)).foregroundStyle(HandyColor.textSecondary)
+                    Image(systemName: "magnifyingglass").font(.nunito(size: 36)).foregroundStyle(HandyColor.textSecondary)
                     Text("No tools match “\(query)”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     Text(L("Try “photo”, “pdf”, “scan”, or “ai”.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity).padding(.top, HandySpacing.s48)
@@ -1095,7 +1194,7 @@ struct ToolCard: View {
         .overlay(alignment: .topTrailing) {
             // Pro tools carry their lock on the icon itself (ToolIconBadge), the same everywhere.
             if tool.ai && !(tool.pro && !store.isPremium) {
-                Image(systemName: "sparkle").font(.system(size: 11)).foregroundStyle(.white)
+                Image(systemName: "sparkle").font(.nunito(size: 11)).foregroundStyle(.white)
                     .shadow(color: .black.opacity(0.5), radius: 3).padding(8)
             }
         }
@@ -1111,9 +1210,9 @@ struct ProLockView: View {
             VStack(spacing: HandySpacing.s16) {
                 ZStack {
                     Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72)
-                    Image(systemName: "lock.fill").font(.system(size: 30)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent)
                 }.padding(.top, HandySpacing.s32)
-                Text(L("A Pro tool")).font(.system(size: 22, weight: .bold))
+                Text(L("A Pro tool")).font(.nunito(size: 22, weight: .bold))
                 Text(store.showsFreeTrial
                      ? String(format: L("%@ is part of Tenzy Pro. Try it free for %@, with every other Pro tool and no daily limits."), L(tool.name), store.trialLengthWords)
                      : String(format: L("%@ is part of Tenzy Pro. Go Pro to unlock it and every other Pro tool, with no daily limits."), L(tool.name)))
@@ -1154,9 +1253,9 @@ struct PaywallView: View {
         VStack(spacing: HandySpacing.s16) {
             ZStack {
                 Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
-                Image(systemName: "crown.fill").font(.system(size: 28)).foregroundStyle(HandyColor.accent)
+                Image(systemName: "crown.fill").font(.nunito(size: 28)).foregroundStyle(HandyColor.accent)
             }.padding(.top, HandySpacing.s24)
-            Text(L("Tenzy Pro")).font(.system(size: 28, weight: .bold))
+            Text(L("Tenzy Pro")).font(.nunito(size: 28, weight: .bold))
             Text(L("Every tool and every builder step. No daily limits.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
 
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -1234,7 +1333,7 @@ private struct PlanRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: HandySpacing.s8) {
                         Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                        if let badge { Text(badge).font(.system(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(.white) }
+                        if let badge { Text(badge).font(.nunito(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(.white) }
                     }
                     Text(caption).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }

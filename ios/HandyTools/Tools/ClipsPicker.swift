@@ -38,7 +38,7 @@ struct ClipsPicker: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                             Button { pieces.removeAll { $0.id == p.id } } label: {
-                                Image(systemName: "xmark.circle.fill").font(.system(size: 20)).foregroundStyle(.white, .black.opacity(0.55))
+                                Image(systemName: "xmark.circle.fill").font(.nunito(size: 20)).foregroundStyle(.white, .black.opacity(0.55))
                             }.buttonStyle(.plain).padding(4).accessibilityLabel(L("Remove"))
                         }
                     }

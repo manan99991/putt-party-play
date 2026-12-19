@@ -103,7 +103,7 @@ struct SmartPhotoPicker: View {
 
     private var header: some View {
         HStack(spacing: HandySpacing.s8) {
-            Image(systemName: kind.icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent)
+            Image(systemName: kind.icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L(kind.title)).font(HandyFont.bodyStrong)
                 // What it's looking for, in plain words, then how to pick.
@@ -197,7 +197,7 @@ struct SmartPhotoPicker: View {
             PhotoThumb(asset: a, loaded: Launch.uitest ? { sz in thumbSizes[a.localIdentifier] = sz } : nil)
                 .overlay(alignment: .topTrailing) {
                     if maxCount > 1 {
-                        Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
+                        Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.nunito(size: 22))
                             .foregroundStyle(on ? HandyColor.accent : .white).shadow(radius: 2).padding(6)
                     }
                 }

@@ -16,7 +16,7 @@ extension View {
         overlay(alignment: .topTrailing) {
             Button(action: onClose) {
                 Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 28))
+                    .font(.nunito(size: 28))
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(HandyColor.textSecondary, HandyColor.surface)
             }
@@ -48,7 +48,7 @@ struct SetupView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
                     Text(L("Set up once")).font(HandyFont.display)
-                    Text(L("Grant what you'll use; skip the rest. Any tool will ask again the first time it needs something.")).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("Grant what you'll use; skip the rest. Any tool will ask again the first time it needs something.")).font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
                     Text("\(done) of 5 granted").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                     SetupRow(icon: "camera", title: "Camera", why: "Scan, Capture, Color Vision, Magnifier+, Pro Camera, Measure and the light meter. Frames are processed on the phone.", unlocks: "Camera tools", granted: camera) {
                         Permission.camera { _ in Task { @MainActor in await refresh() } }
@@ -112,7 +112,7 @@ private struct SetupRow: View {
         HStack(alignment: .center, spacing: HandySpacing.s12) {
             ZStack {
                 Circle().fill(granted ? HandyColor.accent : HandyColor.accentSoft).frame(width: 40, height: 40)
-                Image(systemName: granted ? "checkmark" : icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(granted ? .white : HandyColor.accent)
+                Image(systemName: granted ? "checkmark" : icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(granted ? .white : HandyColor.accent)
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(L(title)).font(HandyFont.bodyStrong)
@@ -154,7 +154,7 @@ struct SettingsView: View {
             } else {
                 ZStack {
                     RoundedRectangle(cornerRadius: 10, style: .continuous).fill(HandyColor.accentSoft).frame(width: 40, height: 40)
-                    Image(systemName: symbol).font(.system(size: 18)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: symbol).font(.nunito(size: 18)).foregroundStyle(HandyColor.accent)
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
@@ -176,9 +176,9 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     // The concepts' head: a big title and one line, on the aurora — no card.
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Settings")).font(.system(size: 34, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                        Text(L("Settings")).font(.nunito(size: 34, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                             .accessibilityAddTraits(.isHeader)
-                        Text(L("Make Tenzy yours")).font(.system(size: 16)).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("Make Tenzy yours")).font(.nunito(size: 16)).foregroundStyle(HandyColor.textSecondary)
                     }
                     .padding(.top, 6)
                     .contentShape(Rectangle())
@@ -195,18 +195,18 @@ struct SettingsView: View {
                         else { UIApplication.shared.open(URL(string: "https://apps.apple.com/account/subscriptions")!) }
                     } label: {
                         HStack(spacing: 12) {
-                            Image(systemName: "crown.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                            Image(systemName: "crown.fill").font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 44, height: 44)
                                 .background(LinearGradient(colors: [Color(hex: 0x9B6BFF), Color(hex: 0x5B3BE0)], startPoint: .topLeading, endPoint: .bottomTrailing),
                                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L("Tenzy Pro")).font(.system(size: 19, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                                Text(L("Tenzy Pro")).font(.nunito(size: 19, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                                 Text(store.isPremium ? (AppEnv.isTestBuild ? L("On for testing · tap to see the plans") : L("Every helper, no limits")) : String(format: L("%@ a month or %@ a year"), store.monthlyPrice, store.yearlyPrice))
-                                    .font(.system(size: 13)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                                    .font(.nunito(size: 13)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                             }
                             Spacer(minLength: 4)
                             Text(L(store.isPremium && !AppEnv.isTestBuild ? "Manage subscription" : "See Pro"))
-                                .font(.system(size: 14, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
+                                .font(.nunito(size: 14, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
                                 .padding(.horizontal, 16).frame(minHeight: 36).background(HandyColor.accent, in: Capsule())
                                 .shadow(color: HandyColor.accent.opacity(0.4), radius: 8)
                         }
@@ -269,6 +269,14 @@ struct SettingsView: View {
                     // 3 — privacy, the phone, purchases.
                     group {
                         row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
+                        divider
+                        row(icon: "hand.raised.fill", hex: 0x0EA5E9, title: L("Privacy Policy"), sub: L("How your data is handled")) {
+                            UIApplication.shared.open(URL(string: "https://manan99991.github.io/tenzy/privacy.html")!)
+                        }
+                        divider
+                        row(icon: "doc.text.fill", hex: 0x64748B, title: L("Terms of Service"), sub: L("The agreement in plain words")) {
+                            UIApplication.shared.open(URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                        }
                         divider
                         NavigationLink(value: "myalerts") {
                             rowFace(icon: "iphone.gen3", hex: 0x14B8A6, title: L("Looks after your phone"), sub: L("Space, screenshots, big videos"))
@@ -354,19 +362,19 @@ struct SettingsView: View {
     private func rowFace(icon: String, hex: UInt32, title: String, sub: String? = nil, value: String? = nil, chevron: String = "chevron.right") -> some View {
         let tint = Color(hex: hex)
         return HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+            Image(systemName: icon).font(.nunito(size: 16, weight: .bold)).foregroundStyle(.white)
                 .frame(width: 34, height: 34)
                 .background(LinearGradient(colors: [tint, tint.mix(with: .black, by: 0.25)], startPoint: .topLeading, endPoint: .bottomTrailing),
                             in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .shadow(color: tint.opacity(0.45), radius: 6)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
-                if let sub { Text(sub).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85) }
+                Text(title).font(.nunito(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                if let sub { Text(sub).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85) }
             }
             Spacer(minLength: 4)
-            if let value { Text(value).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
-            Image(systemName: chevron).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+            if let value { Text(value).font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
+            Image(systemName: chevron).font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
         }
         .padding(.horizontal, 14).frame(minHeight: 52)
         .contentShape(Rectangle())
@@ -389,13 +397,13 @@ struct SettingsView: View {
                             .frame(width: 34, height: 34)
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 6) {
-                                Text(th.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                                Text(th.title).font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                                 if th.isPro {
-                                    Text(L("PRO")).font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.accent)
+                                    Text(L("PRO")).font(.nunito(size: 9, weight: .bold)).foregroundStyle(HandyColor.accent)
                                         .padding(.horizontal, 5).padding(.vertical, 1).background(HandyColor.accentSoft, in: Capsule())
                                 }
                             }
-                            Text(th.blurb).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                            Text(th.blurb).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
                         }
                         Spacer()
                         if theme.current == th { Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.accent) }
@@ -407,7 +415,7 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
             }
             if !store.isPremium {
-                Text(L("Aurora is free. The rest unlock with Pro.")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).padding(.bottom, 8)
+                Text(L("Aurora is free. The rest unlock with Pro.")).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).padding(.bottom, 8)
             }
         }
         .padding(.top, 4)
@@ -432,7 +440,7 @@ private struct SettingsRow: View {
                     if let art = UIImage(named: Self.art[icon] ?? "") {
                         Image(uiImage: art).resizable().scaledToFit().frame(width: 34, height: 34).accessibilityHidden(true)
                     } else {
-                        Image(systemName: icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 34)
+                        Image(systemName: icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 34)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
@@ -465,10 +473,10 @@ struct AboutView: View {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .fill(LinearGradient(colors: [HandyColor.accent, HandyColor.accentPressed], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 92, height: 92)
-                    Image(systemName: "square.grid.2x2.fill").font(.system(size: 40)).foregroundStyle(.white)
+                    Image(systemName: "square.grid.2x2.fill").font(.nunito(size: 40)).foregroundStyle(.white)
                 }.padding(.top, HandySpacing.s32)
 
-                Text(L("Tenzy")).font(.system(size: 30, weight: .bold))
+                Text(L("Tenzy")).font(.nunito(size: 30, weight: .bold))
                 Text("Version \(version)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
                 Text(L(AIEngine.cloudOn ? "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Nothing is collected or stored." : "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
@@ -594,8 +602,8 @@ struct PrivacyView: View {
             Text(L(title)).font(HandyFont.bodyStrong)
             ForEach(lines, id: \.self) { l in
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
-                    Image(systemName: check ? "checkmark.circle.fill" : "minus.circle").font(.system(size: 15)).foregroundStyle(check ? HandyColor.accent : HandyColor.textSecondary).padding(.top, 2)
-                    Text(L(l)).font(.system(size: 15))
+                    Image(systemName: check ? "checkmark.circle.fill" : "minus.circle").font(.nunito(size: 15)).foregroundStyle(check ? HandyColor.accent : HandyColor.textSecondary).padding(.top, 2)
+                    Text(L(l)).font(.nunito(size: 15))
                 }
             }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
@@ -610,13 +618,13 @@ struct CloudSwitch: View {
     var body: some View {
         Toggle(isOn: $on) {
             HStack(spacing: 12) {
-                Image(systemName: "icloud.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "icloud.fill").font(.nunito(size: 16, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 34, height: 34)
                     .background(Color(hex: 0x4C6BFF), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(L("Use Apple's private cloud")).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
-                    Text(L("Smarter answers; Apple keeps nothing")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(L("Use Apple's private cloud")).font(.nunito(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                    Text(L("Smarter answers; Apple keeps nothing")).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
         }
@@ -636,13 +644,13 @@ struct BusinessSwitch: View {
         if inGroup {
             Toggle(isOn: $on) {
                 HStack(spacing: 12) {
-                    Image(systemName: "briefcase.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "briefcase.fill").font(.nunito(size: 16, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 34, height: 34)
                         .background(Color(hex: 0xF97316), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(L("I run a small business")).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
-                        Text(L("Adds a Business section to All helpers")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L("I run a small business")).font(.nunito(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                        Text(L("Adds a Business section to All helpers")).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                 }
             }

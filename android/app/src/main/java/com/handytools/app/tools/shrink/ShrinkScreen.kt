@@ -68,6 +68,7 @@ import kotlinx.coroutines.withContext
 fun ShrinkScreen(videos: Boolean) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
+    val openReclaim = com.handytools.app.LocalOpenTool.current
     val noun = if (videos) "videos" else "photos"
     var stage by remember { mutableStateOf("start") }
     val found = remember { mutableStateListOf<ShrinkEngine.Item>() }
@@ -140,6 +141,7 @@ fun ShrinkScreen(videos: Boolean) {
                             else "JPEG photos are saved again with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."),
                      color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
                 HPrimaryButton(I18n.t(if (videos) "Find big videos" else "Find big photos"), Modifier.fillMaxWidth().testTag("shrink-find")) { askAndFind() }
+                HSecondaryButton(I18n.t("Free up space in bulk (photos + videos)"), Modifier.fillMaxWidth()) { openReclaim?.invoke("reclaim") }
             }
             "picking" -> {
                 if (found.isEmpty()) {

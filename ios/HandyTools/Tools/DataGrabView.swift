@@ -164,7 +164,7 @@ struct DataGrabView: View {
                             GridRow {
                                 ForEach(rows[r].indices, id: \.self) { c in
                                     Text(rows[r][c].isEmpty ? " " : rows[r][c])
-                                        .font(.system(size: 13, weight: tableHeader && r == 0 ? .semibold : .regular))
+                                        .font(.nunito(size: 13, weight: tableHeader && r == 0 ? .semibold : .regular))
                                         .lineLimit(1)
                                         .frame(minWidth: 60, alignment: XLSXWriter.number(rows[r][c]) != nil ? .trailing : .leading)
                                         .padding(.horizontal, 8).padding(.vertical, 6)

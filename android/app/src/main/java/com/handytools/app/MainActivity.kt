@@ -128,6 +128,9 @@ class MainActivity : ComponentActivity() {
         sharedFileUri = extractFileUri(intent)
         sharedText = extractSharedText(intent)
         sharedMime = sharedType(intent)
+        // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
+        val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
+        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
         Interstitials.preload(this)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
@@ -135,11 +138,12 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
-        val startRoute = routeExtra ?: if (sharedFileUri != null) sharedFileRoute(intent) else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
+        val startRoute = routeExtra ?: if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
 
         setContent {
             // The nav controller is created OUTSIDE HandyTheme so it survives a theme switch: HandyTheme
@@ -245,6 +249,7 @@ class MainActivity : ComponentActivity() {
                     composable("scrubber") { com.handytools.app.tools.power.ScrubberToolScreen() }
                     composable("media") { com.handytools.app.tools.power.MediaToolScreen() }
                     composable("cleanup") { com.handytools.app.tools.power.CleanupToolScreen() }
+                    composable("reclaim") { com.handytools.app.tools.reclaim.ReclaimScreen() }
                     composable("voice") { com.handytools.app.tools.power.VoiceToolScreen() }
                     composable("instruments") { com.handytools.app.tools.power.InstrumentsToolScreen() }
                     composable("flashlight") { com.handytools.app.tools.power.FlashlightToolScreen() }
@@ -287,6 +292,18 @@ class MainActivity : ComponentActivity() {
                     if (com.handytools.app.BuildConfig.DEBUG) com.handytools.app.tools.audio.AudioDemo.tools.forEach { tl -> composable("demo_$tl") { com.handytools.app.tools.audio.AudioDemo.Screen(tl) } }
                     if (com.handytools.app.BuildConfig.DEBUG) composable("demo_selftest") { com.handytools.app.tools.audio.AudioSelfTest() }
                     if (com.handytools.app.BuildConfig.DEBUG) listOf("audioconvert", "ringtone", "meetingnotes").forEach { tl -> composable("done_$tl") { com.handytools.app.tools.audio.AudioDoneDemo(tl) } }
+                    // 14 Dec, Android parity: the iPhone tools Android was missing.
+                    composable("sticker") { com.handytools.app.tools.sticker.StickerMakerScreen() }
+                    composable("menu") { com.handytools.app.tools.menu.MenuScreen() }
+                    composable("contacts") { com.handytools.app.tools.contacts.ContactsScreen() }
+                    composable("cards") { com.handytools.app.tools.cards.BusinessCardsScreen() }
+                    composable("textstudio") { com.handytools.app.tools.textstudio.TextStudioScreen() }
+                    composable("planner") { com.handytools.app.tools.planner.PlannerScreen() }
+                    composable("untangle") { com.handytools.app.tools.untangle.UntangleScreen() }
+                    composable("audiolab") { com.handytools.app.tools.audiolab.AudioLabScreen() }
+                    composable("seeread") { com.handytools.app.tools.seeread.SeeReadScreen() }
+                    composable("measure") { com.handytools.app.tools.measure.MeasureScreen() }
+                    composable("video") { com.handytools.app.tools.power.VideoHubScreen(initialUri = sharedFileUri) }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }
@@ -306,6 +323,7 @@ class MainActivity : ComponentActivity() {
                     composable("vault") { com.handytools.app.tools.vault.VaultScreen() }
                     composable("scenes") { com.handytools.app.tools.scenes.ScenesScreen() }
                     composable("daydiary") { com.handytools.app.tools.diary.DayDiaryScreen() }
+                    composable("daydiary-month") { com.handytools.app.tools.diary.MonthlyReviewScreen { if (!nav.popBackStack()) nav.navigate("home") } }
                     composable("pricewatch") { com.handytools.app.tools.pricewatch.PriceWatchScreen() }
                     composable("mileage") { com.handytools.app.tools.business.MileageScreen() }
                     composable("pricelist") { com.handytools.app.tools.business.PriceListScreen() }
@@ -325,11 +343,26 @@ class MainActivity : ComponentActivity() {
                     composable("thinking") { com.handytools.app.tools.thinking.ThinkingScreen() }
                     composable("builder") { com.handytools.app.tools.builder.BuilderScreen() }
                     // Home › Start with what you have: the picked file, then every tool for it.
+                    // 14 Dec: the file page — Open first, then every tool for that kind of file — from every way a file comes in:
+                    // the Home tiles ("have"), Open with and Share (one file or several, any type).
+                    val fileOpen: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.opening = u; nav.navigate("fileopen") }
+                    // Each file of several, and each file inside a ZIP or other archive: its own page (its own place in Back).
+                    val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate(com.handytools.app.tools.power.FileArrivals.page(u)) }
                     composable("have") {
-                        val u = com.handytools.app.ui.HomeHandoff.uri
-                        com.handytools.app.tools.builder.ShareToToolScreen(uri = u, mime = com.handytools.app.ui.HomeHandoff.mime, otherWay = "Just open the file",
-                            onOpenInstead = { sharedFileUri = u; nav.navigate("fileviewer") })
+                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
                     }
+                    composable("fileoptions") {
+                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                    }
+                    composable("fileone") {
+                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne)
+                    }
+                    composable("filepage/{i}", arguments = listOf(androidx.navigation.navArgument("i") { type = androidx.navigation.NavType.IntType })) { entry ->
+                        val u = com.handytools.app.tools.power.FileArrivals.pageAt(entry.arguments?.getInt("i") ?: -1)
+                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne)
+                    }
+                    composable("fileopen") { com.handytools.app.tools.power.FileViewerToolScreen(initialUri = com.handytools.app.tools.power.FileArrivals.opening) }
+                    composable("fileopenall") { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) }
                     composable("sharetool") {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
@@ -341,7 +374,10 @@ class MainActivity : ComponentActivity() {
                     val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
                         "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix",
                         "audioclean", "audiotags", "soundboard", "meetingnotes")
-                    TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
+                    // The tools Android was missing (ui/ParityTools.kt) each have a real page above; a placeholder registered after it
+                    // would replace it.
+                    val parity = com.handytools.app.ui.PARITY_TOOLS.map { it.route }.toSet()
+                    TOOLS.map { it.route }.filter { it !in ported && it !in parity }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)
                             else ComingSoonScreen(TOOLS.first { it.route == r }.name)
@@ -389,10 +425,13 @@ class MainActivity : ComponentActivity() {
         }
         intent.getStringExtra("autorun")?.let { com.handytools.app.tools.autoruns.Autoruns.pending = it }   // a tapped autorun notification
         importTool(intent)
+        if (intent.hasExtra("doctab")) com.handytools.app.tools.power.DocsOpenTab.tab = intent.getIntExtra("doctab", 0)   // a tapped bill reminder opens the Scan tab
         val routeExtra = intent.getStringExtra("route")
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
+        val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
+        if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent.type)
         if (routeExtra != null) pendingRoute = routeExtra
-        else if (sharedFileUri != null) pendingRoute = sharedFileRoute(intent)
+        else if (arrived.isNotEmpty()) pendingRoute = "fileoptions"
         else if (sharedText != null) pendingRoute = "sharetool"
     }
 

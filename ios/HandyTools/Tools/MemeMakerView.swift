@@ -17,7 +17,7 @@ struct MemeMakerView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if photo == nil {
                     VStack(spacing: HandySpacing.s12) {
-                        Text("😂").font(.system(size: 52))
+                        Text("😂").font(.nunito(size: 52))
                         Text(L("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme.")).font(HandyFont.body)
                             .foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                         SmartPhotoButton(kind: .photo, max: 1, picked: { if let i = $0.first { take(i) } }) {

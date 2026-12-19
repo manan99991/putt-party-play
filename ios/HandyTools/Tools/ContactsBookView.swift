@@ -146,7 +146,7 @@ struct ContactsBookView: View {
         let n = counts[f] ?? 0
         return Button { finding = ContactFinding(filters: [f]) } label: {
             HStack(spacing: 8) {
-                Image(systemName: f.icon).font(.system(size: small ? 14 : 16, weight: .semibold))
+                Image(systemName: f.icon).font(.nunito(size: small ? 14 : 16, weight: .semibold))
                     .foregroundStyle(n == 0 ? HandyColor.textSecondary : (missing ? HandyColor.amber : HandyColor.accent)).frame(width: 22)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(L(f.title)).font(small ? HandyFont.caption.weight(.semibold) : HandyFont.caption.weight(.semibold))
@@ -235,7 +235,7 @@ struct ContactRow: View {
     var body: some View {
         HStack(spacing: HandySpacing.s12) {
             if let on = picked {
-                Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
+                Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.nunito(size: 22))
                     .foregroundStyle(on ? HandyColor.accent : HandyColor.textSecondary)
             }
             ContactAvatar(person: person, size: 40)
@@ -243,7 +243,7 @@ struct ContactRow: View {
                 HStack(spacing: 4) {
                     Text(person.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
                     ForEach(ContactBook.Tag.allCases.filter { marks.contains($0) }) { t in
-                        Image(systemName: t.icon).font(.system(size: 11)).foregroundStyle(t == .emergency ? HandyColor.danger : HandyColor.amber)
+                        Image(systemName: t.icon).font(.nunito(size: 11)).foregroundStyle(t == .emergency ? HandyColor.danger : HandyColor.amber)
                             .accessibilityLabel(L(t.title))
                     }
                 }
@@ -327,7 +327,7 @@ struct ContactResultsView: View {
                                 if picked.contains(p.id) { picked.remove(p.id) } else { picked.insert(p.id) }
                             } label: { ContactRow(person: p, marks: tags[p.id] ?? [], picked: picked.contains(p.id)) }
                                 .buttonStyle(.plain).swipeCell(p.id, in: "contact-picks")
-                            Button { open = p } label: { Image(systemName: "info.circle").font(.system(size: 20)).frame(width: 36, height: 44) }
+                            Button { open = p } label: { Image(systemName: "info.circle").font(.nunito(size: 20)).frame(width: 36, height: 44) }
                                 .buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel("\(L("Open")) \(p.name)")
                         }
                     }
@@ -436,7 +436,7 @@ struct ContactResultsView: View {
     }
     private func tileLabel(_ title: String, _ icon: String, danger: Bool = false) -> some View {
         VStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold))
+            Image(systemName: icon).font(.nunito(size: 18, weight: .semibold))
             Text(L(title)).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8)
         }
         .foregroundStyle(chosen.isEmpty ? HandyColor.textSecondary : (danger ? HandyColor.danger : HandyColor.accent))
@@ -520,7 +520,7 @@ struct ContactAvatar: View {
             if let img { Image(uiImage: img).resizable().scaledToFill() }
             else {
                 Circle().fill(HandyColor.accentSoft)
-                Text(person.initials).font(.system(size: size * 0.38, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                Text(person.initials).font(.nunito(size: size * 0.38, weight: .semibold)).foregroundStyle(HandyColor.accent)
             }
         }
         .frame(width: size, height: size).clipShape(Circle()).contentShape(Rectangle())

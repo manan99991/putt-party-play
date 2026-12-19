@@ -77,14 +77,15 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     VIDEO_SPEED("videoSpeed", "Slow it down or speed it up", Kind.VIDEO, Kind.VIDEO, "Slow motion, or two or four times faster. Comes out without sound."),
     VIDEO_LOOP("videoLoop", "Boomerang GIF", Kind.VIDEO, Kind.FILE, "The first couple of seconds played forwards and back, as a GIF that loops for ever."),
     ART_FILTER("artFilter", "Sketch, comic or pop art", Kind.IMAGE, Kind.IMAGE, "Redraws the photo as a pencil sketch, a comic, black and white or pop art."),
-    VOICE_CHANGE("voiceChange", "Change the voice", Kind.AUDIO, Kind.AUDIO, "Plays the recording as a chipmunk, a deep voice or a giant.");
+    VOICE_CHANGE("voiceChange", "Change the voice", Kind.AUDIO, Kind.AUDIO, "Plays the recording as a chipmunk, a deep voice or a giant."),
+    POST_TO("postTo", "Get it ready to post", Kind.VIDEO, Kind.VIDEO, "The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status, then it opens the app.");
 
     companion object { fun byId(id: String) = values().firstOrNull { it.id == id } }
 }
 
 /** What the person is trying to get done. The builder groups steps under these goals. Same wording as iOS. */
 val Block.goal: String get() = when (this) {
-    Block.SHRINK, Block.CONVERT, Block.RESIZE_PHOTO, Block.VIDEO_SHRINK, Block.VIDEO_TRIM, Block.PDF_SHRINK -> "Make it easy to send"
+    Block.SHRINK, Block.CONVERT, Block.RESIZE_PHOTO, Block.VIDEO_SHRINK, Block.VIDEO_TRIM, Block.PDF_SHRINK, Block.POST_TO -> "Make it easy to send"
     Block.STRIP_LOCATION, Block.HIDE_SENSITIVE, Block.WATERMARK, Block.VIDEO_MUTE, Block.PDF_LOCK -> "Keep it private"
     Block.READ_TEXT, Block.IDENTIFY, Block.DESCRIBE, Block.READ_CODE, Block.SPEECH_TEXT, Block.PAGE_TEXT, Block.PDF_TEXT -> "Read what's in it"
     Block.CUTOUT, Block.ENHANCE, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS -> "Make it look better"
@@ -466,6 +467,7 @@ object ChainTemplates {
         Chain("meme", "Make a meme", listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to "")))),
         Chain("emoji-mosaic", "Photo made of emojis", listOf(Step(Block.EMOJI_MOSAIC))),
         Chain("video-boomerang", "Boomerang GIF from a video", listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "boomerang")))),
+        Chain("video-post", "Post a video to TikTok, Reels or Shorts", listOf(Step(Block.POST_TO, mapOf("platform" to "tiktok")))),
         Chain("video-slowmo", "Slow-motion video", listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to "slow")))),
         Chain("video-fast", "Speed a video up", listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to "fast")))),
         Chain("photo-sketch", "Photo to a pencil sketch", listOf(Step(Block.ART_FILTER, mapOf("style" to "sketch")))),
@@ -554,6 +556,11 @@ object ChainPlanner {
         // Just for fun. These requests name exactly what they want, so they are read before anything else.
         val film = has("video", " clip", "movie", "footage", "live photo")
         if (has("boomerang")) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "boomerang"))))
+        // "Post on TikTok", "make it a reel", "upload to YouTube Shorts": made ready for that platform, then the app opens.
+        postPlatform(s)?.let { platform ->
+            if (!has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
+                (film || has("post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"))) return made(listOf(Step(Block.POST_TO, mapOf("platform" to platform))))
+        }
         if (has("reverse", "backwards", "backward") && (film || has(" gif"))) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "reverse"))))
         if (has("slow mo", "slow-mo", "slowmo", "slow motion", "slow it down", "slow down", "half speed")) return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to "slow"))))
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
@@ -861,5 +868,24 @@ object ToolLink {
         }.substringBefore('&')
         val json = try { String(java.util.Base64.getUrlDecoder().decode(packed), Charsets.UTF_8) } catch (_: Exception) { return null }
         return Chain.imported(Chain.PREFIX + json)
+    }
+}
+
+/** The platform a sentence names, for "Get it ready to post" (the iPhone's ChainPlanner.postPlatform). */
+fun postPlatform(text: String): String? {
+    val s = " " + text.lowercase() + " "
+    fun has(vararg w: String) = w.any { s.contains(it) }
+    return when {
+        has("whatsapp status") -> "whatsapp"
+        has("facebook", " fb ") -> "facebook"
+        has("instagram stor", "insta stor", " ig stor") -> "stories"
+        has(" reel") -> "reels"
+        has("youtube short", " shorts ") -> "shorts"
+        has("youtube", " yt ") -> "youtube"
+        has("tiktok", "tik tok") -> "tiktok"
+        has("snapchat", " snap story") -> "snapchat"
+        has("twitter", " on x ", " to x ", " for x ") -> "x"
+        has("instagram", " insta ") -> "reels"
+        else -> null
     }
 }

@@ -71,7 +71,7 @@ struct ParkSignView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: 12) {
                 Image(systemName: a.verdict == .no ? "xmark.octagon.fill" : a.verdict == .yes ? "checkmark.circle.fill" : a.verdict == .unknown ? "questionmark.circle.fill" : "clock.badge.exclamationmark.fill")
-                    .font(.system(size: 40, weight: .semibold)).foregroundStyle(color(a.verdict))
+                    .font(.nunito(size: 40, weight: .semibold)).foregroundStyle(color(a.verdict))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(headline(a)).font(HandyFont.title).foregroundStyle(color(a.verdict))
                     if let d = detail(a) { Text(d).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }

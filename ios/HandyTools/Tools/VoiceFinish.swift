@@ -30,7 +30,7 @@ struct VoiceFinishCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s8) {
-                Text(ChainText.voiceLooks[voice]?.emoji ?? "🎙️").font(.system(size: 34))
+                Text(ChainText.voiceLooks[voice]?.emoji ?? "🎙️").font(.nunito(size: 34))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(L(name(voice))) \(L("voice"))").font(HandyFont.bodyStrong)
                     if let line = ChainText.voiceLooks[voice]?.line { Text(L(line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

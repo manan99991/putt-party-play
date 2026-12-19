@@ -115,7 +115,7 @@ struct ScanView: View {
             Button { showScanner = true } label: { Label(L("Scan more pages"), systemImage: "doc.viewfinder") }.disabled(!VNDocumentCameraViewController.isSupported)
             Button { showPDFImporter = true } label: { Label(L("Add a PDF"), systemImage: "doc.fill") }
         } label: {
-            VStack { Image(systemName: "plus").font(.system(size: 20, weight: .semibold)); Text(L("Add")).font(HandyFont.micro) }
+            VStack { Image(systemName: "plus").font(.nunito(size: 20, weight: .semibold)); Text(L("Add")).font(HandyFont.micro) }
                 .foregroundStyle(HandyColor.accent).frame(width: 56, height: 74)
                 .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
@@ -137,7 +137,7 @@ struct ScanView: View {
                     }.buttonStyle(.plain)
                 }
                 SmartPhotoButton(kind: .document, max: 40, picked: { imgs in let got = imgs.map { $0.resized(maxDimension: 2400) }; append(got); for i in max(0, pages.count - got.count)..<pages.count { pages[i].filter = .color } }) {
-                    VStack { Image(systemName: "photo").font(.system(size: 18)); Text(L("Photos")).font(HandyFont.micro) }
+                    VStack { Image(systemName: "photo").font(.nunito(size: 18)); Text(L("Photos")).font(HandyFont.micro) }
                         .foregroundStyle(HandyColor.accent).frame(width: 56, height: 74)
                         .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
@@ -172,7 +172,7 @@ struct ScanView: View {
             case .signature(let img):
                 Image(uiImage: img).resizable().scaledToFit().frame(width: w)
             case .text(let s):
-                Text(s).font(.system(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color(st.color)).lineLimit(1).fixedSize()
+                Text(s).font(.nunito(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color(st.color)).lineLimit(1).fixedSize()
             }
         }
         .padding(4)

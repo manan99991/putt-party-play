@@ -34,7 +34,7 @@ struct RecentlyDeletedView: View {
 
     private func row(_ e: AppBin.Entry) -> some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: e.kind.symbol).font(.system(size: 20)).foregroundStyle(HandyColor.accent)
+            Image(systemName: e.kind.symbol).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent)
                 .frame(width: 40, height: 40).background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 2) {
                 Text(e.title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)

@@ -287,3 +287,120 @@ Asked for after the first phone pass: "let them name the tool", "make Describe i
 ### Android Aurora theme — built to match iOS — 2026-11-13
 - Gap found: Aurora (the new Direction-C look) existed only on iOS; Android had NO Aurora at all. This is why internal testers didn't see the new theme on Play.
 - Added on Android (ui/Theme.kt + ui/HomeScreen.kt): AURORA enum (free), lime-on-near-black tokens (#D2FF3A on #05040C), a new onAccent token so the bright lime buttons get dark text (white was unreadable) wired through HandyColors.OnAccent + the Material scheme onPrimary/onSecondary + HPrimaryButton, per-tool flat gradient home tiles (auroraTile, 7 duotones by stable route hash, matching iOS auroraGradient), reusing Midnight's dark themed icons (assetKey "midnight"). Aurora is now the default (from()/LocalTenzyTheme/free-fallback), matching iOS Direction C.
+
+## Android parity ports (14 Dec 2026, branch android-parity)
+This time the iPhone is the reference and Android gets ported to match it. iOS was only read; no iOS file was changed.
+New Android tools, all built from the iPhone code: Sticker Maker (StickerStudio/StickerMotion), Menu Assistant
+(MenuReader), Contacts (ContactsView/SmartContacts), Business Cards (CardKit/DataGrab.card), Text Studio (TextWork),
+Photo to Checklist (Understand/PlannerStore), Plan My Day (UntanglePlan/ThinkingEngine.split), Audio Lab (Pitch,
+TuneGuide, ToneGenerator), See & Read (SceneDescriber, MagnifierView looks) and Measure (MeasureMath, RoomMath).
+Status and the gaps still left are in docs/Android_Parity_Audit.md under Progress.
+
+Found while porting (iOS, not changed):
+- UntangleCheckIns notifications open "thinking", not "untangle". The rulebook says notifications open the right page.
+
+## Android parity — partials, Think it through (18 Dec 2026, branch android-parity-partials)
+Ported iOS `ThinkBrain`'s built-in (no-model) engine to Android as a pure, unit-tested pair — `tools/thinking/ThinkBrain.kt`
+and `tools/thinking/ThinkNumbers.kt` — and rebuilt the `thinking` tool as the one "Think it through" box (ThinkingScreen.kt),
+matching `ios/HandyTools/Tools/ThinkBoxView.swift`: kind detection (worry/decision/tasks/judge/places plus the model-only
+kinds), weighable decision board with a live lean, "The numbers" from the person's own amounts, region crisis-help, message
+tone variants, places hand-off to Maps, small steps with break-down, and it reads `ThinkSeed.take()` on open so Plan My Day's
+hand-off lands. iOS was only read; no iOS file changed. `ThinkKind.kt` (ThinkKind + ThinkSeed) was copied from
+android-parity-builder into partials because the partials branch predates it. Proven: build 50185967608 (unit tests),
+device 50185970660 (PartialsOnDeviceTest: a decision and a worry render real output on the emulator).
+Android has no on-device LLM, so the built-in engine is the floor that ships; the kinds that need a model to write fresh
+prose say so honestly rather than faking one. Remaining partials and the gaps are tracked in docs/Android_Parity_Audit.md.
+
+## Android parity — partials, Organize Pages quick-actions (18 Dec 2026, branch android-parity-partials)
+Read `ios/HandyTools/Tools/PDFPagesView.swift`: it reorders with up/down **arrow buttons** (`items.swapAt`), not a drag
+grid — so the audit's "thumbnail grid drag to reorder" gap was stale. The genuine iPhone extras over Android were the
+quick-actions, now ported in `tools/pdf/PdfPagesScreen.kt`: Turn all (one tap turns every page), Undo all (rebuilds the
+first page order straight from the source pages via `PdfPages.original(thumbs.keys)`, shown only once edited), and a
+per-row "was page N · 90°" line so a moved or turned page is obvious. Engine ops (`turnAll`/`original`/`moved`) are pure
+Kotlin, unit-tested (`PdfPagesLogicTest`); the real rebuilt-PDF rotation and reorder are checked on device. iOS was only
+read; no iOS file changed. Proven: build 50209892883 (unit), device 50209895815 (PartialsOnDeviceTest "OK (18 tests)").
+Still iPhone-only: "Fix upside-down pages" (an on-render orientation heuristic) — left for a later pass.
+
+## Android parity — partials, Animate flipbook + Scan reorder/split (18 Dec 2026, branch android-parity-partials)
+- **Animate "Print it as a paper flipbook"** (`tools/animate/AnimateRender.flipbookPdf` + AnimateScreen result card): matches
+  `ios/HandyTools/Engines/Animate.swift` flipbookPDF — samples the chosen animation into stills laid 2×4 on A4 pages with a
+  staple gutter, page number and dashed cut line, drawn with android.graphics.pdf + the GPU `still` renderer. First page
+  previews in-app before Save/print. No new permission.
+- **Scan page reorder + split** (`tools/power/DocumentsToolScreen` + `DocEngine.splitParts`): matches `ScanView.swift` — ◀/▶
+  move the selected scanned page; "Split into separate PDFs" with a parts spec ("1-2, 3, 4-", blank = one PDF per page)
+  slices the exported searchable PDF via PdfPages.build so each part keeps its invisible text layer. `splitParts` is pure and
+  unit-tested (`DocSplitTest`).
+- **Device-build fix**: `groupingBy{}.eachCount()` (six call sites incl. PriceDeal/PriceMath) emitted a synthetic inlined
+  class the Kotlin compiler failed to load once the androidTest source set forced a cross-source-set recompile; rewrote all to
+  `groupBy{}.mapValues{it.value.size}`. android.yml (unit source set only) never compiles androidTest, so only the device
+  workflow catches androidTest issues.
+iOS was only read; no iOS file changed. Proven: device 50225323983 (PartialsOnDeviceTest flipbook + scan split, "OK"),
+build 50216483286 (unit incl. DocSplitTest). Still short on Scan: size-limit export, reminder-from-bill.
+
+## Android parity — partials, Cleaner Quick Sort (18 Dec 2026, branch android-parity-partials)
+Ported `ios/HandyTools/Tools/QuickSortView.swift` + its `QuickSort` engine. `tools/power/QuickSort.kt` is an
+immutable, unit-tested port (keep/delete/undo/pile/pileBytes/goal; `QuickSortTest`). `tools/power/QuickSortScreen.kt`
+is the full-screen card deck reached from a card at the top of the Cleaner's Space tab: six sources (Quick 20, This
+month, Free 1 GB, Free 5 GB, Screenshots, Videos) via MediaStore, swipe right to keep / left to a delete pile (or the
+Keep/Delete/Undo buttons), a pile-review grid (tap to keep after all), and a one-tap clear through the recoverable
+Trash — Android's system "move to trash" confirm on R+, Tenzy's own `.trash` on API 26–29. Nothing deleted until the
+end. iOS was only read; no iOS file changed. Proven: build 50228985637 (unit QuickSortTest), device 50228988216
+(PartialsOnDeviceTest: the screen opens with its source picker). Note: the screenshots with/without-people split was
+already on Android (ShotsReview) — that audit row was stale. Still short on Cleaner: the "notify when it's time to clean" reminder.
+
+## Android parity — partials, Cleaner "notify when it's time to clean" (18 Dec 2026, branch android-parity-partials)
+`tools/power/CleanReminder.kt` (+ CleanReminderReceiver in the manifest) is a screenshots-count reminder modelled on
+the shipped ShrinkReminder: a daily inexact alarm (no exact-alarm permission) and an on-open check nudge once the
+phone holds more than a chosen number of screenshots (100/300/500 or your own), at most once a day, with a "Send me a
+test" button; the notification opens the Cleaner (route "cleanup"). `CleanupEngine.screenshotCount` is a cheap
+MediaStore count. The firing rule + message are pure and unit-tested (CleanReminderTest); the Test-run notification is
+checked on device. UI card lives at the top of the Cleaner's Space tab. Proven: build 50231682815 (unit), device
+50231685594. This closes the Cleaner's smart-alert gap (big-video "notify" already ships in Shrink Videos; a low-space
+nudge is the one remaining kind). iOS was only read.
+
+## Android parity — partials, Scan size-limit export + reminder-from-bill (18 Dec 2026, branch android-parity-partials)
+The last two Scan gaps (`ios/HandyTools/Tools/ScanView.swift`). **Size-limit export**: `DocEngine.exportSearchablePdfUnderBytes`
+OCRs each page once, then re-renders the PDF with a stepped-down image edge (2200→300 px) until the file is under the
+target (25/10/5/2/1 MB). The invisible text layer is drawn as real text on every attempt and never rasterised, so the PDF
+stays searchable however small the image gets; best-effort returns the smallest attempt with a note if it can't reach the
+target — never a dead end. **Reminder-from-bill**: `BillDue.find` (pure, unit-tested in the device run) reads a due date off
+the OCR text (numeric, ISO, month-name, day-month; year inferred to the next occurrence; amount near "amount due"),
+requiring a "due" keyword so a random date is never treated as a bill. `BillReminder` schedules a one-shot ordinary alarm
+(no exact-alarm permission) for the day before at 9am with a Test run; tapping it opens the Scan tab (route "docs" + doctab
+deep link, wired in MainActivity + DocsCaptureToolScreen). iOS was only read. Proven: build 50242159403 (unit), device
+50243457136 (PartialsOnDeviceTest: searchable text kept under the limit + tighter target → smaller file; due-date parsing +
+Test run). New strings in 8 languages. Scan is now at parity.
+
+## Android parity — partials, Animate add-your-music-on-the-beat (18 Dec 2026, branch android-parity-partials)
+The last Animate gap. `BeatSync` decodes a picked song to mono PCM on the phone (MediaExtractor + MediaCodec), finds the
+tempo and first downbeat by energy-onset autocorrelation (pure, unit-tested), then re-encodes the song to AAC and muxes it
+into the finished MP4 (MediaMuxer), trimmed/looped to the video and started on the first beat. `AnimatePlan.timeline` snaps
+each photo to a whole number of beats, so every cut lands on the beat. Best-effort: any failure leaves a silent video,
+never a crash or hang. The "where will you post it" platform sizes were already surfaced in the Shape picker
+(Reels/TikTok/Shorts, Square, Portrait, YouTube) — that audit row was stale. iOS was only read. Proven: build 50242159403,
+device 50243457136 (detects ~0.5 s on a 120 BPM click track; timeline snaps to whole beats; AAC encode→decode keeps the
+beat; end-to-end render+mux yields an MP4 that carries an audio track). New strings in 8 languages. Animate is now at parity.
+
+## Android parity — partials, unified Video hub (18 Dec 2026, branch android-parity-partials)
+The iPhone's one-clip-one-place Video tool (`ios/HandyTools/Tools/VideoView.swift`): new route "video" (in PARITY_TOOLS, so
+a Home tile in the Video shelf + search). Seven jobs — Shrink to a size, Trim, Convert to MP4, Mute, Audio only, GIF, and
+For social (reshape to Reels/TikTok/Shorts, Square, Portrait, YouTube; fill-crop or whole-over-blur). The engines already
+existed in `tools/builder/VideoSteps` (trim/mute/audio/shrink/vertical/speed via media3 Transformer) + `MediaEngine`
+(videoToGif, extractAudio) — added `VideoSteps.toMp4` (convert) and a generalized `reframe(arW,arH,fit)`. Results preview
+in-app (ResultPlayer / GIF still) before Share; a failed job never costs a free run and never dead-ends; a running elapsed
+timer shows it's working and it keeps going when backgrounded. iOS was only read; Social-Video captions + Video Studio vibes
+are left for the rebuild-effects worker as instructed. Proven: build 50242159403, device 50243457136 (a real clip with
+sound proves trim shortens + keeps sound, mute drops audio, audio-only extracts a real m4a, convert stays playable, reframe
+to a 9:16 aspect, GIF produces a real file). New strings in 8 languages.
+
+## Android parity — partials, Search My Photos all media + labels (18 Dec 2026, branch android-parity-partials)
+`memory` now matches the iPhone: it reads EVERY photo and video (was screenshots only), recording the words in them (OCR)
+and what they show (ML Kit image labels, `image-labeling` was already a dep). `MemoryEngine.index` is incremental,
+cached and resumable, and `ThermalGuard` backs off on power-save, severe thermal status, or low-and-unplugged battery
+(rulebook spirit of battery/thermal awareness; true when-closed background isn't used as there's no WorkManager — it resumes
+on next open and auto-continues, showing a backlog count + Keep reading). `search` ranks by label then text with a recency
+nudge and returns a plain reason ("Shows dog (82%)" / "Says: …"); a hit opens the real photo/video in the gallery. Nothing is
+uploaded. HomeShelves got the Video tile + job name here too (keeps everyToolHasATileInATab green). iOS was only read.
+Proven: build 50242159403 (unit incl. HomeShelves), device 50243457136 (cache round-trip keeps labels + video flag; label
+then text ranking with a reason; a real non-screenshot photo indexed from all photos and found by a word in it). New strings
+in 8 languages.

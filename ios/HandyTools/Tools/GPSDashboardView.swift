@@ -242,7 +242,7 @@ struct GPSDashboardView: View {
                 if movedSince == nil, let here = gps.coordinate {
                     let d = CLLocation(latitude: p.latitude, longitude: p.longitude).distance(from: CLLocation(latitude: here.latitude, longitude: here.longitude))
                     HStack(spacing: 6) {
-                        Image(systemName: "car.fill").font(.system(size: 13)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "car.fill").font(.nunito(size: 13)).foregroundStyle(HandyColor.accent)
                         Text("Your car is \(GeoFormat.distance(d, metric: metric)) away").font(HandyFont.bodyStrong)
                         Spacer()
                     }
@@ -383,7 +383,7 @@ struct GPSDashboardView: View {
 
     private func tile(_ k: String, _ v: String, _ icon: String?) -> some View {
         VStack(spacing: 4) {
-            if let icon { Image(systemName: icon).font(.system(size: 14)).foregroundStyle(HandyColor.accent) }
+            if let icon { Image(systemName: icon).font(.nunito(size: 14)).foregroundStyle(HandyColor.accent) }
             Text(v).font(HandyFont.bodyStrong).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
             Text(k).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
@@ -547,19 +547,19 @@ private struct HUDSheet: View {
             Color.black.ignoresSafeArea()
             VStack(spacing: 8) {
                 Text(GeoFormat.speed(gps.speed, metric: metric)).font(.system(size: 190, weight: .heavy, design: .rounded)).monospacedDigit().minimumScaleFactor(0.5)
-                Text(GeoFormat.speedUnit(metric: metric)).font(.system(size: 34, weight: .semibold))
+                Text(GeoFormat.speedUnit(metric: metric)).font(.nunito(size: 34, weight: .semibold))
                 HStack(spacing: 40) {
-                    if gps.course >= 0 { Text(SensorMath.cardinal(gps.course)).font(.system(size: 40, weight: .bold)) }
-                    Text(GeoFormat.distance(gps.trip.distance, metric: metric)).font(.system(size: 40, weight: .bold)).monospacedDigit()
+                    if gps.course >= 0 { Text(SensorMath.cardinal(gps.course)).font(.nunito(size: 40, weight: .bold)) }
+                    Text(GeoFormat.distance(gps.trip.distance, metric: metric)).font(.nunito(size: 40, weight: .bold)).monospacedDigit()
                 }.foregroundStyle(.white.opacity(0.7))
             }
             .foregroundStyle(Color(red: 0.3, green: 1, blue: 0.4))
             .scaleEffect(x: mirrored ? -1 : 1, y: 1)
             VStack {
                 HStack {
-                    Button { dismiss() } label: { Image(systemName: "xmark").font(.system(size: 16, weight: .bold)).padding(12).background(.white.opacity(0.12), in: Circle()) }.accessibilityLabel(L("Close HUD"))
+                    Button { dismiss() } label: { Image(systemName: "xmark").font(.nunito(size: 16, weight: .bold)).padding(12).background(.white.opacity(0.12), in: Circle()) }.accessibilityLabel(L("Close HUD"))
                     Spacer()
-                    Button { mirrored.toggle() } label: { Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right").accessibilityLabel(L("Mirror")).font(.system(size: 16, weight: .bold)).padding(12).background(.white.opacity(0.12), in: Circle()) }
+                    Button { mirrored.toggle() } label: { Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right").accessibilityLabel(L("Mirror")).font(.nunito(size: 16, weight: .bold)).padding(12).background(.white.opacity(0.12), in: Circle()) }
                 }
                 Spacer()
                 Text(L(mirrored ? "Mirrored for the windshield · tap to flip" : "Normal view")).font(HandyFont.caption).foregroundStyle(.white.opacity(0.4))

@@ -37,8 +37,8 @@ struct PDFPagesView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { if adding { append(url) } else { load(url) } }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { url in
+            if adding { append(url) } else { load(url) }
             adding = false
         }
         .onAppear { if Launch.sample, thumbs.isEmpty { loadSample() } }
@@ -49,12 +49,13 @@ struct PDFPagesView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "rectangle.stack").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "rectangle.stack").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then move, turn or remove its pages."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText {
                 Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
             }
@@ -191,7 +192,7 @@ struct PDFPagesView: View {
     private func iconButton(_ symbol: String, _ label: String, disabled: Bool = false,
                             tint: Color = HandyColor.accent, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.system(size: 16, weight: .semibold))
+            Image(systemName: symbol).font(.nunito(size: 16, weight: .semibold))
                 .frame(width: 36, height: 44)
         }
         .buttonStyle(.borderless)

@@ -60,6 +60,8 @@ object AnimatePlan {
         val framing: Framing = Framing.FILL,
         val pace: Pace = Pace.NORMAL,
         val fadeIn: Boolean = true,
+        /** When a song is added and "sync to the beat" is on: the beat length in seconds. Cuts snap to whole beats. */
+        val beatPeriod: Double? = null,
     )
 
     fun suggestedStyle(count: Int): Style = when {
@@ -82,8 +84,8 @@ object AnimatePlan {
             return Timeline(fps, per.toDouble() / fps, 0.0, n, cycle * per * 3)
         }
         val baseHold = if (n == 1) 5.0 else if (n <= 3) 2.6 else if (n <= 8) 2.0 else 1.3
-        val hold = (if (s.style == Style.FLIPBOOK) 0.35 else baseHold) * f
-        val trans = when (s.style) {
+        var hold = (if (s.style == Style.FLIPBOOK) 0.35 else baseHold) * f
+        var trans = when (s.style) {
             Style.ZOOM_PULSE, Style.GLITCH -> 0.3
             Style.FLIPBOOK, Style.WHOOSH -> 0.45
             Style.CROSSFADE, Style.KEN_BURNS, Style.CAROUSEL, Style.IRIS, Style.PIXELATE, Style.BLINDS -> 0.7
@@ -91,6 +93,16 @@ object AnimatePlan {
             Style.PAGE_TURN, Style.DOORS, Style.COPY_MACHINE, Style.LIGHT_LEAK, Style.RIPPLE, Style.DUST -> 1.05
             else -> 0.5
         } * f
+        // Music on the beat: make each photo last a whole number of beats, so every cut lands on the beat.
+        val beat = s.beatPeriod
+        if (beat != null && beat > 0.05) {
+            val seg = hold + trans
+            val beats = maxOf(1, Math.round(seg / beat).toInt())
+            val snapped = beats * beat
+            val transFrac = (if (seg > 0) trans / seg else 0.4).coerceIn(0.2, 0.6)
+            trans = snapped * transFrac
+            hold = snapped - trans
+        }
         val total = n * hold + (n - 1) * trans
         return Timeline(fps, hold, trans, n, maxOf(1, Math.round(total * fps).toInt()))
     }

@@ -39,9 +39,7 @@ struct AudioCleanView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioclean") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
         .finishes(working, tool: "Audio Cleanup")
     }
@@ -50,7 +48,7 @@ struct AudioCleanView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "wand.and.stars").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "wand.and.stars").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser."))
@@ -58,6 +56,7 @@ struct AudioCleanView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             RecordOrSampleRow { load($0) }
         }

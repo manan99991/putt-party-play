@@ -40,9 +40,7 @@ struct SoundboardView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .finishes(working, tool: "Soundboard")
     }
 
@@ -50,12 +48,13 @@ struct SoundboardView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "theatermasks.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "theatermasks.fill").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recording or a video, then tap a voice to transform it."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             RecordOrSampleRow { load($0) }
         }
@@ -103,7 +102,7 @@ struct SoundboardView: View {
     private func voiceCard(_ v: Voice) -> some View {
         Button { choose(v.id) } label: {
             HStack(spacing: HandySpacing.s12) {
-                Text(v.icon).font(.system(size: 28)).frame(width: 46, height: 46)
+                Text(v.icon).font(.nunito(size: 28)).frame(width: 46, height: 46)
                     .background(HandyColor.accent.opacity(selected == v.id ? 0.18 : 0.08), in: Circle()).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L(v.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -111,7 +110,7 @@ struct SoundboardView: View {
                 }
                 Spacer()
                 Image(systemName: selected == v.id ? "largecircle.fill.circle" : "circle")
-                    .font(.system(size: 20))
+                    .font(.nunito(size: 20))
                     .foregroundStyle(selected == v.id ? HandyColor.accent : HandyColor.border)
             }
             .padding(HandySpacing.s12)

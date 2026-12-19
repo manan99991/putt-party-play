@@ -24,10 +24,10 @@ struct HeldFileCard: View {
                     Image(uiImage: thumb).resizable().scaledToFill().frame(width: 84, height: 84).clipped().contentShape(Rectangle()).accessibilityHidden(true)
                 } else {
                     tint.opacity(0.14)
-                    Image(systemName: symbol).font(.system(size: 34, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true)
+                    Image(systemName: symbol).font(.nunito(size: 34, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true)
                 }
                 if plays {
-                    Image(systemName: "play.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "play.fill").font(.nunito(size: 15, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 32, height: 32).background(.black.opacity(0.45), in: Circle())
                 }
                 if extra > 0 {
@@ -46,7 +46,7 @@ struct HeldFileCard: View {
             }
             Spacer(minLength: 0)
             if onOpen != nil {
-                Image(systemName: plays ? "play.circle" : "eye").font(.system(size: 20, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                Image(systemName: plays ? "play.circle" : "eye").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(HandyColor.accent)
                     .accessibilityHidden(true)
             }
         }
@@ -89,7 +89,7 @@ struct ActionRow: View {
                     Image(uiImage: art).resizable().scaledToFit().padding(4).accessibilityHidden(true)
                 } else {
                     tint.opacity(0.14)
-                    Image(systemName: icon).font(.system(size: 23, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true)
+                    Image(systemName: icon).font(.nunito(size: 23, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true)
                 }
             }
             .frame(width: 52, height: 52)
@@ -105,7 +105,7 @@ struct ActionRow: View {
                     .lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "chevron.right").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, HandySpacing.s16).padding(.vertical, HandySpacing.s12)
@@ -131,7 +131,7 @@ struct MoreOptionsButton: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Text("\(L(title)) (\(count))")
-                Image(systemName: "chevron.down").font(.system(size: 14, weight: .bold))
+                Image(systemName: "chevron.down").font(.nunito(size: 14, weight: .bold))
             }
             .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.onAccent)
             .frame(maxWidth: .infinity).padding(.vertical, 16)

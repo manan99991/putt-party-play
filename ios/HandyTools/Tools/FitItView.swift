@@ -58,6 +58,7 @@ struct FitItView: View {
                     }.secondaryButton()
                 }
                 Button { showFiles = true } label: { Label(L("Choose a PDF"), systemImage: "doc.fill").frame(maxWidth: .infinity) }.secondaryButton()
+                PickAnyFileButton(accepts: [.pdf]) { loadPDF($0) }
                 Text(L("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
@@ -93,16 +94,14 @@ struct FitItView: View {
             else if let img = ToolHandoff.image(p) { source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0 }
         }
         .onAppear { if Launch.sample, source == nil { let img = SampleAssets.photo(); source = .image(img); sourceName = "Sample photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0; targetBytes = 200_000 } }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { loadPDF(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { loadPDF($0) }
     }
 
     // MARK: pieces
 
     private var sourceCard: some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: sourceIcon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
+            Image(systemName: sourceIcon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(sourceName).font(HandyFont.bodyStrong).lineLimit(1)
                 Text("Now \(SizeTarget.format(sourceBytes))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -160,7 +159,7 @@ struct FitItView: View {
     private var resultCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.system(size: 22))
+                Image(systemName: fitNote == nil ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(fitNote == nil ? HandyColor.success : HandyColor.accent).font(.nunito(size: 22))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(fitNote == nil ? "Fits — \(SizeTarget.format(outputBytes))" : "Smallest — \(SizeTarget.format(outputBytes))").font(HandyFont.bodyStrong)
                     Text("Down from \(SizeTarget.format(sourceBytes)) · \(savingsText)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

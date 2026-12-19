@@ -68,7 +68,8 @@ fun VideoEffectsScreen() {
     var error by remember { mutableStateOf<String?>(null) }
     var songName by remember { mutableStateOf<String?>(null) }
 
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> source = u; preview = null; saved = null } }
+    val openRoute = com.handytools.app.LocalOpenTool.current
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) { source = u; preview = null; saved = null } } }
     val record = rememberCamera(video = true) { source = it; preview = null; saved = null }
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { u -> recipe = recipe.copy(background = "photo", backdrop = u.toString()) }
@@ -151,7 +152,7 @@ fun VideoEffectsScreen() {
         Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
         Slider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
-        val tabs = listOf("era" to "Time Machine", "faces" to "Faces", "background" to "Background", "music" to "Music", "look" to "Look", "light" to "Light",
+        val tabs = listOf("era" to "Time Machine", "faces" to "Faces", "background" to "Background", "scene" to "Scene", "music" to "Music", "look" to "Look", "light" to "Light",
             "motion" to "Motion", "texture" to "Texture", "words" to "Words")
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             tabs.forEach { (id, name) -> Box(Modifier.testTag("fx-tab-$id").semantics { selected = tab == id }) { HChip(I18n.t(name), selected = tab == id) { tab = id } } }
@@ -202,6 +203,18 @@ fun VideoEffectsScreen() {
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
                 Text(I18n.t("Tenzy finds the person on every frame and changes only what's behind them."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
+            "scene" -> {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    VideoEffects.stages.forEach { c ->
+                        Box(Modifier.testTag("fx-scene-${c.id}")) {
+                            HChip("${c.emoji} ${I18n.t(c.name)}", selected = recipe.stage == c.id) { recipe = recipe.copy(stage = c.id) }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                Text(I18n.t("Your whole video, placed into a scene — on a billboard, in a mirror, at the beach, on the big screen, a TV, a phone, a frame, a jumbotron, a magazine or a hologram. Tap one to see it; tap None to take it off."),
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
             "music" -> {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

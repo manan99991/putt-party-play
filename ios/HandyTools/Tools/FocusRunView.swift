@@ -24,7 +24,7 @@ struct FocusRunView: View {
                 if finished {
                     Spacer()
                     VStack(spacing: HandySpacing.s12) {
-                        Image(systemName: "checkmark.seal.fill").font(.system(size: 64)).foregroundStyle(HandyColor.success)
+                        Image(systemName: "checkmark.seal.fill").font(.nunito(size: 64)).foregroundStyle(HandyColor.success)
                         Text(L("All done")).font(HandyFont.display)
                         Text("\(done.count) \(L("of")) \(steps.count) \(L("steps done. That counts."))").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     }.frame(maxWidth: .infinity)
@@ -33,7 +33,7 @@ struct FocusRunView: View {
                 } else {
                     let s = steps[index]
                     Spacer()
-                    Text(s.text).font(.system(size: 30, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                    Text(s.text).font(.nunito(size: 30, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("focus-step")
                     HStack(spacing: HandySpacing.s8) {
                         Image(systemName: "timer")

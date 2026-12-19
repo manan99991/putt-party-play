@@ -45,6 +45,12 @@ struct Given: Identifiable {
     var count: Int { 1 + more.count }
     /// The file's own name when it came from Files or another app ("Vacation.jpg"), shown on the file card.
     var name: String? = nil
+    /// 14 Dec (FileLanding): the file itself on disk, name kept, so Open shows exactly what was handed over.
+    var source: URL? = nil
+    /// Several files handed over at once (a share, a drop, Open in… with many): one page lists them all.
+    var files: [URL] = []
+    /// An old video iPhone can't play (VOB, WMV, Flash…): Open converts it, and every tool gets the MP4 copy.
+    var needsConvert = false
 
     /// Markup (HTML/XML) stripped down to its readable words, so a tool — and the chooser preview —
     /// gets the text a person would read, never a wall of tags. Plain text passes straight through.
@@ -321,15 +327,6 @@ struct Given: Identifiable {
         return (try? data.write(to: tmp)) != nil ? tmp : nil
     }
 
-    /// A specific, non-dead-end message when a file can't be opened — so a ZIP isn't a vague "couldn't open"
-    /// (the app handles files, but an archive is a container of files, not a file to work on).
-    static func unsupportedNote(for url: URL) -> String {
-        let ext = url.pathExtension.lowercased()
-        if archiveExts.contains(ext) {
-            return "That's a \(ext.uppercased()) archive — a bundle of other files. Tenzy works on the files inside it, not the box. Open it in the Files app to unzip, then share one of the files from it back here."
-        }
-        return "Tenzy couldn't open that file, or has no tool for that kind of file yet."
-    }
 }
 
 /// Inline player for a video result — so a sped-up / trimmed / converted clip is watched in the app
@@ -397,9 +394,9 @@ struct AudioResultPreview: View {
     var body: some View {
         VStack(spacing: HandySpacing.s8) {
             HStack(spacing: HandySpacing.s24) {
-                Button { m.skip(-15) } label: { Image(systemName: "gobackward.15").font(.system(size: 24)) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
-                Button { m.toggle() } label: { Image(systemName: m.playing ? "pause.circle.fill" : "play.circle.fill").font(.system(size: 44)) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
-                Button { m.skip(15) } label: { Image(systemName: "goforward.15").font(.system(size: 24)) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
+                Button { m.skip(-15) } label: { Image(systemName: "gobackward.15").font(.nunito(size: 24)) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
+                Button { m.toggle() } label: { Image(systemName: m.playing ? "pause.circle.fill" : "play.circle.fill").font(.nunito(size: 44)) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
+                Button { m.skip(15) } label: { Image(systemName: "goforward.15").font(.nunito(size: 24)) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
             }
             Slider(value: Binding(get: { m.current }, set: { m.current = $0 }), in: 0...max(m.duration, 0.1)) { editing in
                 m.dragging = editing
@@ -560,6 +557,7 @@ struct BuilderView: View {
     @State private var demoRun: Chain?
 
     var body: some View {
+        let _ = LaunchProf.markOnce("builder.body.begin")   // Home's root content first body eval (pre-layout/commit)
         // Scrolls when the page is taller than the phone (small phones, big text), so nothing ever sits under the
         // clock or behind another button.
         Group {
@@ -646,10 +644,21 @@ struct BuilderView: View {
             }
             Button(L("Cancel"), role: .cancel) { renaming = nil }
         }
-        .fileImporter(isPresented: $pickingAny, allowedContentTypes: pickTypes) { r in
-            guard case .success(let url) = r else { return }
-            if Given.isZip(url), let staged = Given.stageZip(url) { note = nil; unzipping = UnzipTarget(url: staged); return }
-            if let g = Given.from(file: url) { note = nil; given = g } else { note = Given.unsupportedNote(for: url) }
+        // 14 Dec (Manan's .vob, "Tenzy couldn't open that file"): whatever is picked — one file or several, any kind —
+        // lands on its file page, Open first. Never a line on Home.
+        .fileImporter(isPresented: $pickingAny, allowedContentTypes: pickTypes, allowsMultipleSelection: true) { r in
+            guard case .success(let urls) = r, !urls.isEmpty else { return }
+            landPicked(urls)
+        }
+        .task {
+            guard case .home = face else { return }
+            // UI tests: what the Files picker hands back to the File tile, through the very same path (-pickfile <path|path>).
+            if let urls = FileLanding.testURLs("-pickfile") { try? await Task.sleep(nanoseconds: 1_500_000_000); landPicked(urls) }
+            // UI tests: a copied file pasted with the Paste button (-pastefile <path>).
+            if let urls = FileLanding.testURLs("-pastefile") {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                pasteHome(urls.compactMap { NSItemProvider(contentsOf: $0) })
+            }
         }
         .onChange(of: anyPhotos) { _, items in
             // One photo or many: all of them go to the chooser together, in the order they were picked.
@@ -721,7 +730,7 @@ struct BuilderView: View {
                                         if let art = UIImage(named: "art-ui-build") {
                                             Image(uiImage: art).resizable().scaledToFit().padding(3)
                                         } else {
-                                            Image(systemName: "wand.and.stars").font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                                            Image(systemName: "wand.and.stars").font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white)
                                         }
                                     }
                                     .frame(width: 48, height: 48)
@@ -733,7 +742,7 @@ struct BuilderView: View {
                                             .font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                                     }
                                     Spacer(minLength: 0)
-                                    Image(systemName: "plus.circle.fill").font(.system(size: 22, weight: .semibold)).foregroundStyle(.white)
+                                    Image(systemName: "plus.circle.fill").font(.nunito(size: 22, weight: .semibold)).foregroundStyle(.white)
                                 }
                                 .padding(HandySpacing.s16)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -767,7 +776,7 @@ struct BuilderView: View {
                                 Button { if pickedTools.contains(c.id) { pickedTools.remove(c.id) } else { pickedTools.insert(c.id) } } label: {
                                     HStack(spacing: HandySpacing.s12) {
                                         Image(systemName: pickedTools.contains(c.id) ? "checkmark.circle.fill" : "circle")
-                                            .font(.system(size: 24)).foregroundStyle(pickedTools.contains(c.id) ? HandyColor.accent : HandyColor.textSecondary)
+                                            .font(.nunito(size: 24)).foregroundStyle(pickedTools.contains(c.id) ? HandyColor.accent : HandyColor.textSecondary)
                                         if let f = c.steps.first { BlockBadge(block: f.block) }
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(ChainText.displayName(c)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(2).multilineTextAlignment(.leading)
@@ -1048,6 +1057,7 @@ struct BuilderView: View {
     /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
+            let _ = LaunchProf.tick("homeFace")   // how many times Home rebuilds while FitSteps converges, with timings
             brandHero(k)
             if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow
@@ -1081,17 +1091,17 @@ struct BuilderView: View {
         return HStack(spacing: HandySpacing.s12) {
             ReadyThumb(id: r.id).frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
-                Label(L("Ready for you"), systemImage: "sparkles").font(.system(size: 11, weight: .semibold))
+                Label(L("Ready for you"), systemImage: "sparkles").font(.nunito(size: 11, weight: .semibold))
                     .foregroundStyle(scam ? HandyColor.danger : HandyColor.accent)
                 Text(L(w.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
                 Text(L(w.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)
             }
             Spacer(minLength: 0)
             VStack(spacing: 4) {
-                Button { Task { await openReady(r) } } label: { Text(L(w.button)).font(.system(size: 13, weight: .semibold)).lineLimit(1) }
+                Button { Task { await openReady(r) } } label: { Text(L(w.button)).font(.nunito(size: 13, weight: .semibold)).lineLimit(1) }
                     .compactButton().accessibilityIdentifier("ready-open")
                 Button { ReadyForYou.markDone(r.id); withAnimation { ready.removeAll { $0.id == r.id } } } label: {
-                    Text(L("Not now")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 28)
+                    Text(L("Not now")).font(.nunito(size: 12)).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 28)
                 }.buttonStyle(.plain).accessibilityIdentifier("ready-dismiss")
             }
         }
@@ -1127,7 +1137,7 @@ struct BuilderView: View {
                         .lineLimit(1).accessibilityAddTraits(.isHeader)
                     // The first-visit "See it work" takes the promise's place, so Home still fits one screen (28 Nov).
                     if offerFirstTry { firstTry } else {
-                        Text(L("The Everything App")).font(.system(size: 14, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("The Everything App")).font(.nunito(size: 14, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
                             .lineLimit(1).minimumScaleFactor(0.8)
                     }
                 }
@@ -1147,8 +1157,8 @@ struct BuilderView: View {
                 Spacer()
                 NavigationLink(value: "allhelpers") {
                     HStack(spacing: 3) {
-                        Text(L("All helpers")).font(.system(size: 14, weight: .semibold))
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold))
+                        Text(L("All helpers")).font(.nunito(size: 14, weight: .semibold))
+                        Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold))
                     }
                     .foregroundStyle(HandyColor.accent).frame(minHeight: 36).contentShape(Rectangle())
                 }
@@ -1210,7 +1220,7 @@ struct BuilderView: View {
             HStack(alignment: .firstTextBaseline) {
                 SectionLabel(text: "Most loved", icon: "heart.fill")
                 Spacer()
-                Text(L("Learns what you use")).font(.system(size: 11, weight: .medium)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                Text(L("Learns what you use")).font(.nunito(size: 11, weight: .medium)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8 * k) {
                 ForEach(picks) { p in
@@ -1255,7 +1265,7 @@ struct BuilderView: View {
             }
             NavigationLink(value: "smartruns") {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "bolt.badge.clock.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "bolt.badge.clock.fill").font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 40, height: 40).background(Color(hex: 0xF97316).gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -1263,7 +1273,7 @@ struct BuilderView: View {
                         Text(L("Receipts, papers, drives, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+                    Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
                 }
                 .padding(.vertical, HandySpacing.s12 * min(k, 1)).padding(.horizontal, HandySpacing.s12)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -1287,8 +1297,8 @@ struct BuilderView: View {
                 Spacer()
                 NavigationLink(value: "allhelpers") {
                     HStack(spacing: 3) {
-                        Text(L("See all")).font(.system(size: 13, weight: .semibold))
-                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold))
+                        Text(L("See all")).font(.nunito(size: 13, weight: .semibold))
+                        Image(systemName: "chevron.right").font(.nunito(size: 11, weight: .bold))
                     }
                     .foregroundStyle(HandyColor.accent).frame(minHeight: 32).contentShape(Rectangle())
                 }
@@ -1309,9 +1319,9 @@ struct BuilderView: View {
                     NavigationLink(value: "category-\(sh.id)") {
                         // One line: the category's icon in its colour beside its name — compact, so Home's twelve fit above.
                         HStack(spacing: 5) {
-                            Image(systemName: sh.icon).font(.system(size: 12, weight: .bold)).foregroundStyle(Color(hex: sh.hex))
+                            Image(systemName: sh.icon).font(.nunito(size: 12, weight: .bold)).foregroundStyle(Color(hex: sh.hex))
                                 .accessibilityHidden(true)
-                            Text(L(sh.title)).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                            Text(L(sh.title)).font(.nunito(size: 11.5, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                                 .lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .padding(.horizontal, 4)
@@ -1320,7 +1330,7 @@ struct BuilderView: View {
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color(hex: sh.hex).opacity(0.35), lineWidth: 1))
                         // How many helpers are inside, so nothing feels hidden (25 Nov redesign).
                         .overlay(alignment: .topTrailing) {
-                            Text("\(sh.tools.count)").font(.system(size: 9, weight: .bold)).monospacedDigit().foregroundStyle(Color(hex: sh.hex))
+                            Text("\(sh.tools.count)").font(.nunito(size: 9, weight: .bold)).monospacedDigit().foregroundStyle(Color(hex: sh.hex))
                                 .padding(.horizontal, 4).padding(.vertical, 1)
                                 .background(Color(hex: sh.hex).opacity(0.14), in: Capsule()).padding(2)
                                 .accessibilityLabel("\(sh.tools.count) \(L("helpers"))")
@@ -1344,20 +1354,20 @@ struct BuilderView: View {
             if asPage {
                 ZStack {
                     HStack(spacing: 4) {
-                        Image(systemName: "sparkle").font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
-                        Text("Tenzy").font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                        Image(systemName: "sparkle").font(.nunito(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
+                        Text("Tenzy").font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                     }
                     .accessibilityHidden(true)
                     HStack { PageCloseButton { dismissPage() }; Spacer() }
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(L("All helpers")).font(.system(size: 32, weight: .bold)).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
+                Text(L("All helpers")).font(.nunito(size: 32, weight: .bold)).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
                 Text(String(format: L("%d helpers, all on your phone"), Set(homeTabs.flatMap(\.tools)).count))
-                    .font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
+                    .font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
             }
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                Image(systemName: "magnifyingglass").font(.nunito(size: 16, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                 TextField(L("Find a helper — e.g. sign, shrink, translate"), text: $findTool)
                     .font(HandyFont.body).autocorrectionDisabled().accessibilityIdentifier("tools-find")
                 if !findTool.isEmpty {
@@ -1429,13 +1439,13 @@ struct BuilderView: View {
             PageCloseButton(id: "category-back") { dismissPage() }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: sh.icon).font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: sh.icon).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 48, height: 48)
                         .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L(sh.title)).font(.system(size: 26, weight: .heavy)).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
-                        Text(L(sh.line)).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.9))
+                        Text(L(sh.title)).font(.nunito(size: 26, weight: .heavy)).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                        Text(L(sh.line)).font(.nunito(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.9))
                             .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
@@ -1454,14 +1464,14 @@ struct BuilderView: View {
                     ForEach(flows) { c in
                         Button { running = c } label: {
                             HStack(spacing: 10) {
-                                Image(systemName: c.steps.first?.block.icon ?? "bolt.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Color(hex: sh.hex))
+                                Image(systemName: c.steps.first?.block.icon ?? "bolt.fill").font(.nunito(size: 14, weight: .bold)).foregroundStyle(Color(hex: sh.hex))
                                     .frame(width: 22).accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(L(c.name)).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
                                     if !c.about.isEmpty { Text(L(c.about)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
                                 }
                                 Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                                Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                             }
                             .padding(.vertical, 10).contentShape(Rectangle())
                         }
@@ -1490,7 +1500,7 @@ struct BuilderView: View {
                         if let art = ToolArt.image(Self.categoryArt[sh.id] ?? "") {
                             Image(uiImage: art).resizable().scaledToFit().frame(width: 58, height: 58).accessibilityHidden(true)
                         } else {
-                            Image(systemName: sh.icon).font(.system(size: 24, weight: .bold)).foregroundStyle(.white)
+                            Image(systemName: sh.icon).font(.nunito(size: 24, weight: .bold)).foregroundStyle(.white)
                                 .frame(width: 52, height: 52)
                                 .background(tint.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 .accessibilityHidden(true)
@@ -1498,16 +1508,16 @@ struct BuilderView: View {
                         Spacer(minLength: 0)
                         HStack(alignment: .bottom) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L(sh.title)).font(.system(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                                Text(L(sh.title)).font(.nunito(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                                     .lineLimit(1).minimumScaleFactor(0.75)
                                 HStack(spacing: 4) {
                                     Circle().fill(HandyColor.accent).frame(width: 6, height: 6)
-                                    Text("\(n)").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+                                    Text("\(n)").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
                                 }
                                 .accessibilityLabel(n == 1 ? L("1 helper") : String(format: L("%d helpers"), n))
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                            Image(systemName: "chevron.right").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                         }
                     }
                     .padding(12)
@@ -1538,7 +1548,7 @@ struct BuilderView: View {
                     let on = flowSection == sh.id
                     Button { withAnimation(.snappy) { flowSection = on ? nil : sh.id } } label: {
                         Text("\(L(sh.title)) · \(HomeShelves.flows(sh.id).count)")
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(.nunito(size: 14, weight: .semibold))
                             .foregroundStyle(on ? .white : HandyColor.textPrimary)
                             .padding(.horizontal, 12).frame(minHeight: 40)
                             .background(on ? AnyShapeStyle(Color(hex: sh.hex).gradient) : AnyShapeStyle(.ultraThinMaterial), in: Capsule())
@@ -1552,10 +1562,10 @@ struct BuilderView: View {
                     ForEach(HomeShelves.flows(id)) { c in
                         Button { running = c } label: {
                             HStack(spacing: 10) {
-                                Image(systemName: "bolt.fill").font(.system(size: 13, weight: .bold)).foregroundStyle(Color(hex: sh.hex)).accessibilityHidden(true)
+                                Image(systemName: "bolt.fill").font(.nunito(size: 13, weight: .bold)).foregroundStyle(Color(hex: sh.hex)).accessibilityHidden(true)
                                 Text(L(c.name)).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                                Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                             }
                             .padding(.vertical, 10).contentShape(Rectangle())
                         }
@@ -1572,7 +1582,7 @@ struct BuilderView: View {
     private var makeYourOwnBox: some View {
         Button { NotificationCenter.default.post(name: .openTool, object: "buildhelper", userInfo: ["from": "allhelpers"]) } label: {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: "wand.and.stars").font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "wand.and.stars").font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 44, height: 44).background(HandyColor.accent.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
@@ -1662,10 +1672,10 @@ struct BuilderView: View {
 
     private func buildTile(_ title: String, _ sub: String, _ icon: String, _ hex: UInt32) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: icon).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
+            Image(systemName: icon).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white).accessibilityHidden(true)
             Spacer(minLength: 0)
-            Text(L(title)).font(.system(size: 16, weight: .heavy)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
-            Text(L(sub)).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.88))
+            Text(L(title)).font(.nunito(size: 16, weight: .heavy)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
+            Text(L(sub)).font(.nunito(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.88))
                 .lineLimit(2).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
         }
         .padding(12)
@@ -1678,13 +1688,13 @@ struct BuilderView: View {
     private func howStep(_ n: Int, _ title: String, _ line: String, _ icon: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
-                Text("\(n)").font(.system(size: 12, weight: .heavy)).foregroundStyle(.white)
+                Text("\(n)").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(.white)
                     .frame(width: 20, height: 20).background(HandyColor.accent, in: Circle())
-                Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.accent)
+                Image(systemName: icon).font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.accent)
             }
             .accessibilityHidden(true)
-            Text(L(title)).font(.system(size: 13, weight: .bold)).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
-            Text(L(line)).font(.system(size: 11)).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            Text(L(title)).font(.nunito(size: 13, weight: .bold)).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
+            Text(L(line)).font(.nunito(size: 11)).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -1698,7 +1708,7 @@ struct BuilderView: View {
     /// can never be refused — a custom button reading UIPasteboard asked every time, and dead-ended on "Don't Allow".
     private var pasteTile: some View {
         // 4 Dec: Paste sits beside "Start with what you have" as a small pill, so the five tiles stay one clean row.
-        PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
+        PasteButton(supportedContentTypes: [.image, .url, .plainText, .fileURL, .pdf, .movie, .audio, .zip, .data]) { providers in pasteHome(providers) }
             .labelStyle(.titleAndIcon)
             .buttonBorderShape(.capsule)
             .controlSize(.small)
@@ -1707,7 +1717,18 @@ struct BuilderView: View {
             .accessibilityIdentifier("have-paste")
             .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
     }
-    /// What the paste control handed over: a picture, a link or text, each starting the matching tools.
+    /// Picked files → their file page (copied off the main thread first, so a big video never stalls Home).
+    private func landPicked(_ urls: [URL]) {
+        note = nil; gettingReady = true
+        Diagnostics.shared.crumb("Home: picked \(urls.count) file\(urls.count == 1 ? "" : "s")")
+        Task {
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            gettingReady = false
+            given = g
+        }
+    }
+
+    /// What the paste control handed over: a picture, a file, a link or text, each starting the matching tools.
     private func pasteHome(_ providers: [NSItemProvider]) {
         func done(_ g: Given?) {
             DispatchQueue.main.async {
@@ -1715,10 +1736,27 @@ struct BuilderView: View {
                 refreshClipKind()
             }
         }
+        // A copied file (a PDF, a video, a document, anything from Files): its file page, like every other way in.
+        let isFile: (NSItemProvider) -> Bool = { p in
+            let types = p.registeredTypeIdentifiers.compactMap(UTType.init)
+            return !types.contains { $0.conforms(to: .image) || $0.conforms(to: .plainText) || $0.conforms(to: .url) && !$0.conforms(to: .fileURL) }
+                && types.contains { $0.conforms(to: .data) || $0.conforms(to: .fileURL) }
+        }
         if let p = providers.first(where: { $0.canLoadObject(ofClass: UIImage.self) }) {
             _ = p.loadObject(ofClass: UIImage.self) { obj, _ in done((obj as? UIImage).map { Given(payload: .image($0), label: "A photo") }) }
+        } else if providers.contains(where: isFile) {
+            gettingReady = true
+            Task {
+                let urls = await FileLanding.files(from: providers.filter(isFile))
+                gettingReady = false
+                if urls.isEmpty { done(nil) } else { landPicked(urls); refreshClipKind() }
+            }
         } else if let p = providers.first(where: { $0.canLoadObject(ofClass: URL.self) }) {
-            _ = p.loadObject(ofClass: URL.self) { obj, _ in done((obj as? URL).flatMap { Given.from(text: $0.absoluteString) }) }
+            _ = p.loadObject(ofClass: URL.self) { obj, _ in
+                // A file's own address is a file, not a link.
+                if let u = obj as? URL, u.isFileURL { DispatchQueue.main.async { landPicked([u]) }; return }
+                done((obj as? URL).flatMap { Given.from(text: $0.absoluteString) })
+            }
         } else if let p = providers.first(where: { $0.canLoadObject(ofClass: String.self) }) {
             _ = p.loadObject(ofClass: String.self) { obj, _ in done((obj as? String).flatMap { Given.from(text: $0) }) }
         } else { done(nil) }
@@ -1744,8 +1782,8 @@ struct BuilderView: View {
                 if let c = ChainTemplates.all.first(where: { $0.id == BuilderIntro.demoID }) { Completion.holdPrompt(true); demoRun = c }
             } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "play.circle.fill").font(.system(size: 14, weight: .semibold)).accessibilityHidden(true)
-                    Text(L("See it work in 10 seconds")).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
+                    Image(systemName: "play.circle.fill").font(.nunito(size: 14, weight: .semibold)).accessibilityHidden(true)
+                    Text(L("See it work in 10 seconds")).font(.nunito(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
                 }
                 .foregroundStyle(HandyColor.accent)
                 .padding(.horizontal, 12)
@@ -1757,7 +1795,7 @@ struct BuilderView: View {
             .buttonStyle(.plain).accessibilityIdentifier("first-try")
             .accessibilityHint(L("Hide private details, remove location, shrink — on a sample"))
             Button { withAnimation { triedFirst = true } } label: {
-                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(HandyColor.textSecondary).frame(width: 32, height: 28)
+                Image(systemName: "xmark").font(.nunito(size: 10, weight: .bold)).foregroundStyle(HandyColor.textSecondary).frame(width: 32, height: 28)
             }
             .buttonStyle(.plain).accessibilityLabel(L("Not now"))
         }
@@ -1839,7 +1877,7 @@ struct BuilderView: View {
                 Text(sub).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+            Image(systemName: "chevron.right").font(.nunito(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
         }
         .padding(8)
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -1864,7 +1902,7 @@ struct BuilderView: View {
     }
     private func subLinkRow(_ title: String, _ sub: String, _ icon: String) -> some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 38, height: 38).background(HandyColor.accent.opacity(0.14), in: Circle())
+            Image(systemName: icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 38, height: 38).background(HandyColor.accent.opacity(0.14), in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                 Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -1922,7 +1960,7 @@ struct BuilderView: View {
         // picture or a video, shown while the box is empty.
         return HStack(alignment: .bottom, spacing: HandySpacing.s8) {
                 HStack(alignment: .bottom, spacing: 8) {
-                    Image(systemName: "sparkles").font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                    Image(systemName: "sparkles").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.accent)
                         .frame(height: 40).accessibilityHidden(true)
                     TextField(L("Say what you need…"), text: $ask, axis: .vertical)
                         .lineLimit(1...5).font(HandyFont.body).padding(.vertical, 9).accessibilityIdentifier("describe-field")
@@ -1930,7 +1968,7 @@ struct BuilderView: View {
                         Button { buildFromAsk() } label: {
                             Group {
                                 if planning { ProgressView().tint(.white) }
-                                else { Image(systemName: "arrow.up").font(.system(size: 17, weight: .bold)) }
+                                else { Image(systemName: "arrow.up").font(.nunito(size: 17, weight: .bold)) }
                             }
                             .foregroundStyle(.white)
                             .frame(width: 40, height: 40)
@@ -1942,7 +1980,7 @@ struct BuilderView: View {
                     } else if canDictate {
                         // Say it instead of typing it: words appear in the box as they're heard, on the phone only.
                         Button { dictateAsk() } label: {
-                            Image(systemName: askVoice.running ? "stop.fill" : "mic.fill").font(.system(size: 17, weight: .semibold))
+                            Image(systemName: askVoice.running ? "stop.fill" : "mic.fill").font(.nunito(size: 17, weight: .semibold))
                                 .foregroundStyle(askVoice.running ? Color.white : HandyColor.accent)
                                 .frame(width: 40, height: 40)
                                 .background(askVoice.running ? HandyColor.danger : HandyColor.accentSoft,
@@ -1960,7 +1998,7 @@ struct BuilderView: View {
                 if onBrand && empty && !askVoice.running {
                     // Take a picture or a video of anything; Tenzy says what it is and what it can do with it.
                     Button { shoot() } label: {
-                        Image(systemName: "camera.fill").font(.system(size: 20, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: "camera.fill").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(HandyColor.accent)
                             .frame(width: 52, height: 52)
                             .background(Color.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
@@ -2072,9 +2110,9 @@ struct BuilderView: View {
     private var quickAnswer: QuickAnswer.Answer? { ask.isEmpty ? nil : QuickAnswer.answer(askSettled) }
     private func quickAnswerCard(_ a: QuickAnswer.Answer) -> some View {
         HStack(alignment: .center, spacing: HandySpacing.s12) {
-            Image(systemName: "equal.circle.fill").font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "equal.circle.fill").font(.nunito(size: 26)).foregroundStyle(HandyColor.accent)
             VStack(alignment: .leading, spacing: 2) {
-                Text(a.line).font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary).textSelection(.enabled)
+                Text(a.line).font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary).textSelection(.enabled)
                     .lineLimit(2).minimumScaleFactor(0.7)
                 if let d = a.detail { Text(d).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
@@ -2127,7 +2165,7 @@ struct BuilderView: View {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { NotificationCenter.default.post(name: .openTool, object: j.id, userInfo: ["from": "builder"]) }
                 } label: {
                     HStack(spacing: HandySpacing.s12) {
-                        Image(systemName: j.icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                        Image(systemName: j.icon).font(.nunito(size: 16, weight: .semibold)).foregroundStyle(HandyColor.accent)
                             .frame(width: 34, height: 34).background(HandyColor.accentSoft, in: Circle()).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L(j.name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
@@ -2153,7 +2191,7 @@ struct BuilderView: View {
         let g = [(tints.first ?? HandyColor.accent).opacity(0.18), (tints.last ?? tints.first ?? HandyColor.accent).opacity(0.10)]
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
             if let v = c.steps.first(where: { $0.block == .voiceChange })?.settings["voice"], let look = ChainText.voiceLooks[v] {
-                Text(look.emoji).font(.system(size: 26)).frame(width: 34, height: 34).accessibilityHidden(true)   // the voice's own picture
+                Text(look.emoji).font(.nunito(size: 26)).frame(width: 34, height: 34).accessibilityHidden(true)   // the voice's own picture
             } else {
                 HStack(spacing: -8) {
                     ForEach(Array(c.steps.prefix(3).enumerated()), id: \.offset) { _, s in BlockBadge(block: s.block, size: 30) }
@@ -2219,7 +2257,7 @@ struct BuilderView: View {
                 }
                 if ToolLink.live { Button(L("Share as a link or QR code")) { fromMine { linking = c } } }
                 Button(L("Delete"), role: .destructive) { confirmDelete = [c.id] }
-            } label: { Image(systemName: "ellipsis.circle").accessibilityLabel(L("More")).font(.system(size: 20)).frame(width: 44, height: 44) }
+            } label: { Image(systemName: "ellipsis.circle").accessibilityLabel(L("More")).font(.nunito(size: 20)).frame(width: 44, height: 44) }
             // A compact button with room around its word, so it never looks squeezed beside a long name.
             Button { fromMine { running = c } } label: {
                 Text(L("Run")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
@@ -2404,12 +2442,12 @@ private struct ChainEditor: View {
     }
 
     private var connector: some View {
-        Image(systemName: "arrow.down").font(.system(size: 14, weight: .bold)).foregroundStyle(HandyColor.textSecondary).frame(height: 28).accessibilityHidden(true)
+        Image(systemName: "arrow.down").font(.nunito(size: 14, weight: .bold)).foregroundStyle(HandyColor.textSecondary).frame(height: 28).accessibilityHidden(true)
     }
 
     private func node(icon: String, title: String, sub: String, tint: Color = HandyColor.accent) -> some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(tint).frame(width: 38, height: 38).background(tint.opacity(0.14), in: Circle())
+            Image(systemName: icon).font(.nunito(size: 18, weight: .semibold)).foregroundStyle(tint).frame(width: 38, height: 38).background(tint.opacity(0.14), in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(HandyFont.bodyStrong)
                 Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -2484,7 +2522,7 @@ private struct ChainEditor: View {
                 HStack(spacing: 6) {
                     flowDot("photo.fill"); flowArrow; flowDot("wand.and.stars"); flowArrow; flowDot("paperplane.fill")
                 }.accessibilityHidden(true)
-                Text(L("Your own tool, in three taps")).font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                Text(L("Your own tool, in three taps")).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                 Text(L("Pick what you start with. You only see steps that fit, and each one shows its result on a sample before you save."))
                     .font(HandyFont.caption).foregroundStyle(.white.opacity(0.88)).fixedSize(horizontal: false, vertical: true)
@@ -2513,7 +2551,7 @@ private struct ChainEditor: View {
                 HandyFlow(spacing: 6) {
                     ForEach(["JPG", "HEIC", "PNG", "GIF", "WebP", "PDF", "MOV", "MP4", "M4A", "MP3", "WAV", "AAC", "Word", "Excel", "RTF",
                              "TXT", "CSV", "HTML", "JSON", "VCF", "ICS", "ZIP"], id: \.self) { t in
-                        Text(t).font(.system(size: 11, weight: .semibold)).padding(.horizontal, 8).padding(.vertical, 4)
+                        Text(t).font(.nunito(size: 11, weight: .semibold)).padding(.horizontal, 8).padding(.vertical, 4)
                             .background(HandyColor.accent.opacity(0.12), in: Capsule()).foregroundStyle(HandyColor.accent)
                     }
                 }
@@ -2525,21 +2563,21 @@ private struct ChainEditor: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     private func flowDot(_ icon: String) -> some View {
-        Image(systemName: icon).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+        Image(systemName: icon).font(.nunito(size: 15, weight: .bold)).foregroundStyle(.white)
             .frame(width: 36, height: 36).background(.white.opacity(0.2), in: Circle())
     }
     private var flowArrow: some View {
-        Image(systemName: "arrow.right").font(.system(size: 11, weight: .heavy)).foregroundStyle(.white.opacity(0.7))
+        Image(systemName: "arrow.right").font(.nunito(size: 11, weight: .heavy)).foregroundStyle(.white.opacity(0.7))
     }
     private func startTile(_ title: String, _ sub: String, _ icon: String, _ hex: UInt32, id: String, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: icon).font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: icon).font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
                     .frame(width: 40, height: 40).background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 Spacer(minLength: 0)
-                Text(L(title)).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.85)
-                Text(L(sub)).font(.system(size: 11.5, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                Text(L(title)).font(.nunito(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.85)
+                Text(L(sub)).font(.nunito(size: 11.5, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }
             .padding(HandySpacing.s12)
             .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
@@ -3061,8 +3099,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 hero
                 VStack(spacing: HandySpacing.s12) {
-                    ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.system(size: 30)).foregroundStyle(HandyColor.accent) }
-                    Text(L("A Pro tool")).font(.system(size: 22, weight: .bold))
+                    ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }
+                    Text(L("A Pro tool")).font(.nunito(size: 22, weight: .bold))
                     Text("This tool uses \(chain.proSteps.count == 1 ? "a Pro step" : "Pro steps") (\(chain.proSteps.map(\.title).joined(separator: ", "))). Go Pro to run it — plus every Pro step, every tool, and no daily limits.")
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                     Button { showPro = true } label: { Label(store.showsFreeTrial ? String(format: L("Try Pro free for %@"), store.trialLengthWords) : L("See Pro plans"), systemImage: "crown.fill").frame(maxWidth: .infinity) }.primaryButton()
@@ -3507,7 +3545,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     }
 
     private func fillLabel(_ title: String, _ icon: String) -> some View {
-        VStack(spacing: 4) { Image(systemName: icon).font(.system(size: 18, weight: .semibold)); Text(L(title)).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.7) }
+        VStack(spacing: 4) { Image(systemName: icon).font(.nunito(size: 18, weight: .semibold)); Text(L(title)).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.7) }
             .frame(maxWidth: .infinity, minHeight: 52)
             .foregroundStyle(HandyColor.accent)
             .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -4344,7 +4382,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 /// A small "PRO" badge for a premium step a free user can see but not use yet.
 struct ProTag: View {
     var body: some View {
-        Text(L("PRO")).font(.system(size: 10, weight: .heavy)).foregroundStyle(HandyColor.onAccent)
+        Text(L("PRO")).font(.nunito(size: 10, weight: .heavy)).foregroundStyle(HandyColor.onAccent)
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(HandyColor.accent, in: Capsule())
             .accessibilityLabel(L("Pro step"))
@@ -4481,7 +4519,7 @@ struct FitSteps<Content: View>: View {
             .overlay(alignment: .topLeading) {
                 // UI tests only: how the fit was worked out, so a Home that scrolls says why.
                 if Launch.uitest {
-                    Text(verbatim: " ").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("fitsteps")
+                    Text(verbatim: " ").font(.nunito(size: 1)).opacity(0.01).accessibilityIdentifier("fitsteps")
                         .accessibilityValue("step=\(step) scale=\(scale.map { String(format: "%.3f", $0) } ?? "nil") natural=\(Int(natural)) shown=\(Int(natural * s)) room=\(Int(g.size.height)) refits=\(refits)")
                 }
             }

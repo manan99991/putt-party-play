@@ -49,9 +49,7 @@ struct MeetingNotesView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .finishes(working, tool: "Meeting Notes")
         .handoff("meetingnotes") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
@@ -60,7 +58,7 @@ struct MeetingNotesView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.mic").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.badge.mic").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recorded meeting, call or interview and Tenzy turns it into notes — on your phone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video."))
@@ -68,6 +66,7 @@ struct MeetingNotesView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a recording"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             if !store.isPremium { QuotaChip(name: "ai", limit: Limits.freeAiPerDay).environmentObject(store) }
         }

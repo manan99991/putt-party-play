@@ -14,7 +14,7 @@ import UniformTypeIdentifiers
 /// plays with it on; the saved video keeps its sound and finishes even if you leave the app.
 struct CelebrateView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case vibes, era, funny, background, music, look, light, motion, texture, sparkle, words, celebrate
+        case vibes, era, funny, background, scene, music, look, light, motion, texture, sparkle, words, celebrate
         var id: String { rawValue }
         var title: String {
             switch self {
@@ -26,6 +26,7 @@ struct CelebrateView: View {
             case .texture: return "Texture"
             case .sparkle: return "Sparkle"
             case .background: return "Background"
+            case .scene: return "Scene"
             case .funny: return "Faces"
             case .music: return "Music"
             case .words: return "Words"
@@ -42,6 +43,7 @@ struct CelebrateView: View {
             case .texture: return "film"
             case .sparkle: return "wand.and.stars"
             case .background: return "person.crop.rectangle"
+            case .scene: return "photo.artframe"
             case .funny: return "face.smiling"
             case .music: return "music.note"
             case .words: return "textformat"
@@ -179,7 +181,7 @@ struct CelebrateView: View {
         VStack(spacing: HandySpacing.s16) {
             HStack(spacing: 10) {
                 ForEach(VideoFX.vibes.prefix(5)) { v in
-                    Text(v.emoji).font(.system(size: 30))
+                    Text(v.emoji).font(.nunito(size: 30))
                         .frame(width: 52, height: 52)
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
@@ -219,6 +221,7 @@ struct CelebrateView: View {
                 case .texture: pictures(VideoFX.textures, current: recipe.texture) { recipe.texture = $0 }
                 case .sparkle: chips(VideoFX.sparkles, current: recipe.sparkle) { recipe.sparkle = $0 }
                 case .background: backgroundCard
+                case .scene: sceneCard
                 case .funny: facesCard
                 case .music: musicCard
                 case .words: wordsCard
@@ -392,7 +395,7 @@ struct CelebrateView: View {
             ForEach(list) { c in
                 Button { set(c.id) } label: {
                     VStack(spacing: 3) {
-                        Text(c.emoji).font(.system(size: 24))
+                        Text(c.emoji).font(.nunito(size: 24))
                         Text(L(c.name)).font(HandyFont.micro).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity, minHeight: 64).padding(.vertical, 4)
@@ -446,6 +449,15 @@ struct CelebrateView: View {
         .onChange(of: backdropPick) { _, item in if let item { loadBackdrop(item) } }
     }
 
+    /// Put me in a scene/place: the whole finished video placed onto a surface in a scene drawn on the phone.
+    private var sceneCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            pictures(VideoFX.stages, current: recipe.stage ?? "none") { recipe.stage = $0 == "none" ? nil : $0 }
+            Text(L("Your whole video, placed into a scene — on a billboard, in a mirror, at the beach, on the big screen, a TV, a phone, a frame, a jumbotron, a magazine or a hologram. Tap one to see it; tap None to take it off."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     /// The sound: as filmed, none, music Tenzy makes, or their own song — and how much of the video's sound stays.
     private var musicCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -489,7 +501,7 @@ struct CelebrateView: View {
 
     private func chip(_ emoji: String, _ name: String, on: Bool, translate: Bool = true) -> some View {
         VStack(spacing: 3) {
-            Text(emoji).font(.system(size: 24))
+            Text(emoji).font(.nunito(size: 24))
             Text(translate ? L(name) : name).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, minHeight: 64).padding(.vertical, 4).padding(.horizontal, 4)
@@ -516,7 +528,7 @@ struct CelebrateView: View {
                 if let img = thumbs[key] { Image(uiImage: img).resizable().scaledToFill() }
                 else if let p = poster { Image(decorative: p, scale: 1).resizable().scaledToFill().opacity(0.5) }
                 else { HandyColor.surface }
-                if thumbs[key] == nil { Text(emoji).font(.system(size: 26)) }
+                if thumbs[key] == nil { Text(emoji).font(.nunito(size: 26)) }
             }
             .frame(width: 84, height: 112).clipped().contentShape(Rectangle())
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -616,7 +628,7 @@ struct CelebrateView: View {
         let on = recipe.sparkle == "fest:" + t.id && theme.id == t.id && !theme.custom
         return Button { choose(t) } label: {
             VStack(spacing: 2) {
-                Text(t.emoji).font(.system(size: big ? 28 : 22))
+                Text(t.emoji).font(.nunito(size: big ? 28 : 22))
                 Text(L(t.name)).font(HandyFont.micro).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: big ? nil : .infinity, minHeight: 62)
@@ -658,7 +670,7 @@ struct CelebrateView: View {
                     soundOn.toggle(); player.isMuted = !soundOn
                 } label: {
                     Image(systemName: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                        .font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                        .font(.nunito(size: 15, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 40, height: 40).background(.black.opacity(0.5), in: Circle())
                 }
                 .buttonStyle(.plain)
@@ -918,6 +930,9 @@ struct CelebrateView: View {
             for c in VideoFX.textures { add("texture-\(c.id)") { r in r.texture = c.id; r.sparkle = "none" } }
         case .background:
             for c in VideoFX.backgrounds where c.id != "photo" || base.backdrop != nil { add("background-\(c.id)") { r in r.background = c.id; r.sparkle = "none" } }
+        case .scene:
+            // Each scene on its own, on the plain picture, so the tile reads at a glance.
+            for c in VideoFX.stages { add("scene-\(c.id)") { r in r.stage = c.id == "none" ? nil : c.id; r.sparkle = "none" } }
         case .funny:
             // Each face effect on its own, on the plain picture, so it reads at a glance.
             for c in VideoFX.funnies { add("funny-\(c.id)") { r in r.funny = c.id; r.sparkle = "none"; r.background = "none"; r.motion = "none" } }

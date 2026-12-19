@@ -32,7 +32,7 @@ struct PinnedDone: ViewModifier {
                     } label: {
                         // 4 Dec (Manan: "one shows Done and the other a back arrow — be consistent"): the same round back
                         // arrow as every tool page, top left. Still reads "Done" to VoiceOver and the UI tests.
-                        Image(systemName: "chevron.left").font(.system(size: 20, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                        Image(systemName: "chevron.left").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                             .frame(width: 52, height: 52)
                             .background(.regularMaterial, in: Circle())
                             .overlay(Circle().stroke(HandyColor.border, lineWidth: 0.5))

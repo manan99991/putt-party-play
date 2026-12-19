@@ -78,13 +78,35 @@ enum FunnyMoment {
         var l = Look()
         guard dt >= 0 else { return l }
         switch kind {
-        case "scratch", "crickets", "rimshot":
+        case "scratch":
+            // Needle-skip: a hard snap in with a quick recoil shake, then it holds — drained of colour, the line punched up.
+            guard dt <= freeze + 0.05 else { return l }
+            let recoil = exp(-dt * 7)
+            l.zoom = 1.18 + 0.10 * exp(-dt * 9) * cos(dt * 60)
+            l.dx = 0.012 * recoil * sin(dt * 95)
+            l.squash = 1 + 0.05 * recoil * sin(dt * 70)
+            l.grey = min(1, dt / 0.2) * 0.85
+            l.flash = dt < 0.1 ? 0.6 * (1 - dt / 0.1) : 0
+            l.words = dt > 0.3 ? min(1, (dt - 0.3) / 0.22) : 0
+        case "crickets":
+            // Awkward silence: it pulls back to a lonely, swaying wide shot, colour draining away.
             guard dt <= freeze + 0.05 else { return l }
             let p = min(1, dt / max(0.1, freeze))
-            l.zoom = 1 + (kind == "rimshot" ? -0.06 : 0.12) * p       // a slow push in (the rimshot pulls back)
-            l.grey = kind == "rimshot" ? 0 : min(1, dt / 0.25) * 0.85
-            l.flash = dt < 0.12 ? 0.55 * (1 - dt / 0.12) : 0
-            l.words = dt > 0.35 ? min(1, (dt - 0.35) / 0.25) : 0
+            l.zoom = 1 - 0.14 * p
+            l.dx = 0.010 * sin(dt * 1.6)
+            l.dy = 0.006 * sin(dt * 1.1 + 1)
+            l.grey = min(1, dt / 0.3) * 0.95
+            l.words = dt > 0.4 ? min(1, (dt - 0.4) / 0.25) : 0
+        case "rimshot":
+            // Ba-dum-tss: two quick drum punches, then a cymbal flash, holding on the end frame.
+            guard dt <= freeze + 0.05 else { return l }
+            var z = 1.0
+            for (at, amt) in [(0.0, 0.14), (0.18, 0.14), (0.42, 0.20)] where dt >= at {
+                z = 1 + amt * exp(-(dt - at) * 11)
+            }
+            l.zoom = z
+            l.flash = dt >= 0.42 && dt < 0.55 ? 0.5 * (1 - (dt - 0.42) / 0.13) : 0
+            l.grey = 0
         case "dramatic":
             guard dt <= 2.6 else { return l }
             // Snap in three steps with the three notes of the sting, then hold.

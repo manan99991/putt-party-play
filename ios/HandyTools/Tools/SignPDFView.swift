@@ -38,9 +38,7 @@ struct SignPDFView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .sheet(isPresented: $showPad) { SignaturePadSheet { img in signature = img } }
         .onAppear {
             if Launch.sample, pages.isEmpty { loadSample() }
@@ -59,12 +57,13 @@ struct SignPDFView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "signature").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "signature").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then drop your signature where it needs to go."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
@@ -190,7 +189,7 @@ struct SignPDFView: View {
             case .signature(let s):
                 Image(uiImage: s).resizable().scaledToFit().frame(width: w)
             case .text(let s):
-                Text(s).font(.system(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color.black)
+                Text(s).font(.nunito(size: DocEngine.fontSize(for: s, width: w))).foregroundStyle(Color.black)
                     .fixedSize()
             }
         }

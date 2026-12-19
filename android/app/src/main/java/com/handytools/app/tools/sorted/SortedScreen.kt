@@ -108,6 +108,10 @@ fun SortedScreen() {
                         Text(p.summary, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                         if (p.amount != null) { Spacer(Modifier.size(8.dp)); Text("Amount: ${p.amount}", style = MaterialTheme.typography.bodyLarge) }
                         if (p.due != null) { Spacer(Modifier.size(4.dp)); Text("Date: ${DateFormat.getDateInstance(DateFormat.FULL).format(p.due)}", style = MaterialTheme.typography.bodyLarge) }
+                        SortedEngine.payCaution(text.text)?.let { caution ->
+                            Spacer(Modifier.size(8.dp))
+                            Text(com.handytools.app.I18n.t(caution), style = MaterialTheme.typography.bodySmall, color = com.handytools.app.ui.HandyColors.Danger)
+                        }
                     }
                 }
                 Spacer(Modifier.size(8.dp))

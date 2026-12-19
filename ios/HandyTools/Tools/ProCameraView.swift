@@ -87,7 +87,7 @@ struct ProCameraView: View {
                             .foregroundStyle(.white).padding(.horizontal, 10).padding(.vertical, 6).background(.black.opacity(0.5), in: Capsule())
                             .accessibilityIdentifier("procam-rec-label")
                         } else if autoScene {
-                            Label(L(reader.scene.title), systemImage: "sparkles").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                            Label(L(reader.scene.title), systemImage: "sparkles").font(.nunito(size: 13, weight: .semibold)).foregroundStyle(.white)
                                 .padding(.horizontal, 10).padding(.vertical, 6).background(.black.opacity(0.5), in: Capsule())
                                 .animation(.easeInOut, value: reader.scene)
                         } else if !histogram.isEmpty {
@@ -100,12 +100,12 @@ struct ProCameraView: View {
                     }
                     Spacer()
                     if cam.videoMode, let t = coachTip {
-                        Text(L(t)).font(.system(size: 14, weight: .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
+                        Text(L(t)).font(.nunito(size: 14, weight: .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
                             .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                             .transition(.opacity).id(t)
                     }
                     if !cam.videoMode, autoScene, let t = reader.tip, !cam.accumulating {
-                        Text(L(t)).font(.system(size: 14, weight: .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
+                        Text(L(t)).font(.nunito(size: 14, weight: .medium)).foregroundStyle(.white).multilineTextAlignment(.center)
                             .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                             .transition(.opacity).id(t)
                     }
@@ -166,7 +166,7 @@ struct ProCameraView: View {
             case .long: longPanel
             }
                 }.padding(.top, HandySpacing.s8)
-            } label: { Label(L("Manual"), systemImage: "slider.horizontal.3").font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary) }
+            } label: { Label(L("Manual"), systemImage: "slider.horizontal.3").font(.nunito(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary) }
             .tint(HandyColor.accent)
             }
 
@@ -206,7 +206,7 @@ struct ProCameraView: View {
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(VideoScene.allCases) { sc in
                     Button { cam.applyVideoScene(sc) } label: {
-                        Label(L(sc.title), systemImage: sc.icon).font(.system(size: 13, weight: .medium))
+                        Label(L(sc.title), systemImage: sc.icon).font(.nunito(size: 13, weight: .medium))
                             .padding(.horizontal, HandySpacing.s12).frame(minHeight: HandySpacing.chipHeight)
                             .background(cam.videoScene == sc ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
                             .overlay(Capsule().stroke(cam.videoScene == sc ? HandyColor.accent : HandyColor.border, lineWidth: cam.videoScene == sc ? 1.5 : 1))
@@ -219,7 +219,7 @@ struct ProCameraView: View {
             Button { toggleRecording() } label: {
                 HStack(spacing: 10) {
                     Image(systemName: cam.recording ? "stop.fill" : "record.circle")
-                    Text(cam.recording ? "\(L("Stop")) · \(FilmingCoach.timeText(cam.recordSeconds))" : L("Start recording")).font(.system(size: 17, weight: .semibold)).monospacedDigit()
+                    Text(cam.recording ? "\(L("Stop")) · \(FilmingCoach.timeText(cam.recordSeconds))" : L("Start recording")).font(.nunito(size: 17, weight: .semibold)).monospacedDigit()
                 }
                 .frame(maxWidth: .infinity, minHeight: 56).foregroundStyle(.white)
                 .background(cam.recording ? Color.red : HandyColor.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -363,7 +363,7 @@ struct ProCameraView: View {
         Button { panel == .long ? startLong() : shoot() } label: {
             HStack(spacing: 10) {
                 if shooting || cam.saving { BusySpinner().tint(.white) } else { Image(systemName: panel == .long ? "drop.fill" : "camera.aperture") }
-                Text(bestLabel).font(.system(size: 17, weight: .semibold))
+                Text(bestLabel).font(.nunito(size: 17, weight: .semibold))
             }
             .frame(maxWidth: .infinity, minHeight: 56)
             .foregroundStyle(.white)
@@ -379,7 +379,7 @@ struct ProCameraView: View {
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(Preset.allCases, id: \.rawValue) { p in
                     Button { autoScene = false; preset = p; apply(p) } label: {
-                        Label(L(p.rawValue), systemImage: p.icon).font(.system(size: 13, weight: .medium))
+                        Label(L(p.rawValue), systemImage: p.icon).font(.nunito(size: 13, weight: .medium))
                             .padding(.horizontal, HandySpacing.s12).frame(minHeight: HandySpacing.chipHeight)
                             .background(preset == p ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
                             .overlay(Capsule().stroke(preset == p ? HandyColor.accent : HandyColor.border, lineWidth: preset == p ? 1.5 : 1))

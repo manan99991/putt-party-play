@@ -83,7 +83,8 @@ object ChainStore {
  * anywhere else. The person's own tools come first, and only tools this phone can run are listed.
  */
 @Composable
-fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file", onOpenInstead: () -> Unit) {
+fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file",
+                      openFirst: (() -> Unit)? = null, openLine: String = "Read it here", onOpenInstead: () -> Unit) {
     val ctx = LocalContext.current
     val kind = kindOf(if (uri != null) mime else null, !text.isNullOrBlank()) ?: Kind.IMAGE
     val tools = remember(kind, text) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx), if (kind == Kind.TEXT) text else null).filter { ExtraSteps.unavailable(ctx, it) == null } }
@@ -92,7 +93,9 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader("What to do with ${if (kind == Kind.TEXT) "this" else "this " + kind.label.removePrefix("a ")}", "Pick one. It runs right away, and the result is ready to share on.")
         if (kind == Kind.TEXT && text != null) Text(text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
-        if (tools.isEmpty()) Text("No tool takes this yet. Open Build your own, tap Blank, and build one that starts with ${kind.label}.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        // 14 Dec (file page): Open comes first, from every way a file comes in.
+        if (openFirst != null) com.handytools.app.tools.power.OpenFirstRow(openLine, openFirst)
+        if (tools.isEmpty() && openFirst == null) Text("No tool takes this yet. Open Build your own, tap Blank, and build one that starts with ${kind.label}.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         tools.forEach { c ->
             HCard(Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -120,6 +123,7 @@ private fun defaults(b: Block): Map<String, String> = when (b) {
     Block.EMOJI_FACES -> mapOf("emoji" to TextTidy.FACE_EMOJIS[0]); Block.MEME -> mapOf("top" to "", "bottom" to "")
     Block.VIDEO_SPEED -> mapOf("speed" to "slow"); Block.VIDEO_LOOP -> mapOf("style" to "boomerang")
     Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
+    Block.POST_TO -> mapOf("platform" to "tiktok")
     else -> emptyMap()
 }
 
@@ -155,6 +159,7 @@ fun BuilderScreen() {
     var givenUri by remember { mutableStateOf<Uri?>(null) }
     var givenMime by remember { mutableStateOf<String?>(null) }
     var givenText by remember { mutableStateOf<String?>(null) }
+    val openRoute = com.handytools.app.LocalOpenTool.current
     fun give(uri: Uri?) {
         if (uri == null) return
         val mime = ctx.contentResolver.getType(uri)
@@ -163,7 +168,10 @@ fun BuilderScreen() {
             // A Word/OpenDocument file opens into its real words (unzipped on-device), ready to summarise,
             // translate, turn into a PDF and share — instead of a dead "no tool for that file".
             val rich = BuilderInputs.richDocumentText(ctx, uri, name)
-            if (!rich.isNullOrBlank()) { note = null; givenText = rich } else note = unsupportedNote(mime, name)
+            // 14 Dec: any other file goes to its file page (Open first, then the ways on) — never a "couldn't open" line.
+            if (!rich.isNullOrBlank()) { note = null; givenText = rich }
+            else if (openRoute != null) { note = null; com.handytools.app.tools.power.FileArrivals.give(listOf(uri), mime); openRoute("fileoptions") }
+            else note = unsupportedNote(mime, name)
         } else { note = null; givenMime = mime; givenUri = uri }
     }
     val havePhoto = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? -> give(uri) }
@@ -748,6 +756,15 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },
             TextTidy.VOICES.firstOrNull { it.first == s.settings["voice"] }?.first ?: "chipmunk") { set("voice", it) }
+        Block.POST_TO -> {
+            val current = com.handytools.app.tools.postit.PostIt.platform(s.settings["platform"] ?: "")?.id ?: "tiktok"
+            ChoiceChips(com.handytools.app.tools.postit.PostIt.platforms.map { it.id to it.name }, current) { set("platform", it) }
+            com.handytools.app.tools.postit.PostIt.platform(current)?.let { p ->
+                Text(com.handytools.app.I18n.t("Made for") + " " + p.name + ": " + com.handytools.app.I18n.t(if (p.shape == com.handytools.app.tools.postit.PostIt.Shape.TALL) "tall 9:16" else "keeps its shape") +
+                    (p.maxSeconds?.let { ", " + com.handytools.app.I18n.t("up to") + " " + com.handytools.app.tools.postit.PostIt.clock(it) } ?: "") + ". " + com.handytools.app.I18n.t("Then it opens the app with the video ready."),
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
+        }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
                 TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
@@ -1189,7 +1206,10 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     Share.file(ctx, f, "image/jpeg")
                 }
             }
-            is Payload.Clip -> {
+            is Payload.Clip -> if (chain.steps.lastOrNull()?.block == Block.POST_TO) {
+                // Post it's own finish: made ready for the platform, then one tap into the app.
+                PostReadyCard(r.uri, com.handytools.app.tools.postit.PostIt.platform(chain.steps.last().settings["platform"] ?: "") ?: com.handytools.app.tools.postit.PostIt.platforms[0])
+            } else {
                 val f = r.uri.path?.let { File(it) }
                 Text(com.handytools.app.I18n.t("Your video is ready") + (f?.takeIf { it.exists() }?.let { " · ${MediaEngine.human(it.length())}" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 HPrimaryButton("Save or share") { if (f != null && f.exists()) Share.file(ctx, f, "video/mp4") else message = "The video couldn't be found to share. Run the tool again." }

@@ -236,7 +236,7 @@ private struct MemoryImageViewer: View {
                         BusySpinner().frame(maxWidth: .infinity, minHeight: 240)
                     } else {
                         VStack(spacing: HandySpacing.s8) {
-                            Image(systemName: "photo.badge.exclamationmark").font(.system(size: 32)).foregroundStyle(HandyColor.textSecondary)
+                            Image(systemName: "photo.badge.exclamationmark").font(.nunito(size: 32)).foregroundStyle(HandyColor.textSecondary)
                             Text(L("This photo isn't in your library anymore. Anything read from it is below.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                         }.frame(maxWidth: .infinity, minHeight: 200)
                     }

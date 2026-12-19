@@ -1,12 +1,17 @@
 package com.handytools.app.tools.power
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import com.handytools.app.ui.PowerToolPage
+
+/** A tapped bill reminder sets this so the Docs hub opens straight on the Scan tab, as the preference requires. */
+object DocsOpenTab { var tab: Int? by mutableStateOf(null) }
 
 /**
  * Capture + Documents, combined into one tool with four tabs. Capture is tab 0; the Documents
@@ -21,6 +26,7 @@ fun DocsCaptureToolScreen() {
     val scan = remember { DocScanState() }
     val merge = remember { DocMergeState() }
     val finder = remember { DocFinderState() }
+    LaunchedEffect(DocsOpenTab.tab) { DocsOpenTab.tab?.let { if (it in 0..3) tab = it; DocsOpenTab.tab = null } }
     val tabTints = listOf(
         Color(0xFF3B82F6), // Capture
         Color(0xFF6366F1), // Scan

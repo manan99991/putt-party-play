@@ -74,7 +74,7 @@ struct VaultView: View {
 
     private var lockedBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.system(size: 30)).foregroundStyle(HandyColor.accent) }.padding(.top, HandySpacing.s32)
+            ZStack { Circle().fill(HandyColor.accentSoft).frame(width: 72, height: 72); Image(systemName: "lock.fill").font(.nunito(size: 30)).foregroundStyle(HandyColor.accent) }.padding(.top, HandySpacing.s32)
             Text(L("Locked")).font(HandyFont.title)
             Text(L("Everything in here is encrypted with a key that lives only in this phone's Secure Enclave-protected keychain and is released by Face ID or your passcode."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
@@ -218,7 +218,7 @@ struct VaultView: View {
                     Button { vault.setTravel(item.id, !inPack) } label: { Label(L(inPack ? "Take out of the travel pack" : "Add to the travel pack"), systemImage: "airplane") }
                 }
                 Button(role: .destructive) { vault.delete(item); thumbs[item.id] = nil; HandyHaptics.light() } label: { Label(L("Delete (shred)"), systemImage: "trash") }
-            } label: { Image(systemName: "ellipsis.circle").accessibilityLabel(L("More")).font(.system(size: 20)).foregroundStyle(HandyColor.textSecondary) }
+            } label: { Image(systemName: "ellipsis.circle").accessibilityLabel(L("More")).font(.nunito(size: 20)).foregroundStyle(HandyColor.textSecondary) }
         }
         .padding(HandySpacing.s12)
         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))

@@ -261,6 +261,16 @@ fun toolTint(route: String): Color = when (route) {
     "invoice" -> Color(0xFF4338CA)      // indigo
     "audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "audiostudio" -> Color(0xFF8B5CF6)
     "meetingnotes", "speechnotes" -> Color(0xFF06B6D4)
+    "sticker" -> Color(0xFFEC4899)
+    "menu" -> Color(0xFFF97316)
+    "contacts" -> Color(0xFF14B8A6)
+    "cards" -> Color(0xFF0EA5E9)
+    "textstudio" -> Color(0xFF22C55E)
+    "planner" -> Color(0xFFF97316)
+    "untangle" -> Color(0xFF22C55E)
+    "audiolab" -> Color(0xFF8B5CF6)
+    "seeread" -> Color(0xFF0EA5E9)
+    "measure" -> Color(0xFF0EA5E9)
     else -> HandyColors.Accent
 }
 

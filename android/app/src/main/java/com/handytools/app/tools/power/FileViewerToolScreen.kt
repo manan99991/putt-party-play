@@ -13,6 +13,12 @@ import android.graphics.pdf.PdfRenderer
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -55,6 +61,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,12 +101,20 @@ import java.io.File
 @Composable
 fun FileViewerToolScreen(initialUri: Uri? = null) {
     val ctx = LocalContext.current
+    val openTool = com.handytools.app.LocalOpenTool.current
     var uri by remember { mutableStateOf(initialUri) }
     var meta by remember { mutableStateOf<FileViewer.Meta?>(null) }
     var loading by remember { mutableStateOf(false) }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { picked ->
-        if (picked != null) { uri = picked; meta = null }
+    // Pick one OR several files, then hand them to the file-options page — Open first, then every tool for that kind.
+    // This is why a video now plays in-app smoothly (software decode, no 4 GB "converting" wait) with the full video
+    // tools, exactly as a shared-in video does: every way in lands on the same FileOptionsScreen. If there's nowhere
+    // to route (no nav host), fall back to showing the first file inline here.
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
+        if (!picked.isNullOrEmpty()) {
+            if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
+            else { uri = picked.first(); meta = null }
+        }
     }
 
     LaunchedEffect(uri) {
@@ -119,6 +134,26 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
             Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = HandyColors.Accent) }
         } else if (u != null && m != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
+            FileShown(u, m)
+        }
+    }
+}
+
+/** 14 Dec: one file, shown the way its kind is meant to be read — the File Opener page, and each file under Open on the
+ *  file page (FileOptionsScreen), several one after another. Reads the file itself (off the main thread). */
+@Composable
+fun FilePreview(uri: Uri) {
+    val ctx = LocalContext.current
+    var meta by remember(uri) { mutableStateOf<FileViewer.Meta?>(null) }
+    LaunchedEffect(uri) { meta = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, uri) }.getOrNull() } }
+    val m = meta
+    if (m == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    FileShown(uri, m)
+}
+
+@Composable
+private fun FileShown(u: Uri, m: FileViewer.Meta) {
+    Column {
             HeaderCard(u, m)
             Spacer(Modifier.height(HandyTokens.Space12))
             when (m.kind) {
@@ -135,7 +170,6 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
                 FileViewer.Kind.DOC -> DocRenderer(u)
                 FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
             }
-        }
     }
 }
 
@@ -176,7 +210,7 @@ private fun kindIcon(k: FileViewer.Kind) = when (k) {
     else -> Icons.Outlined.InsertDriveFile
 }
 
-private fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
+internal fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         ctx.startActivity(Intent.createChooser(i, "Open with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -366,6 +400,7 @@ private fun ArchiveRenderer(uri: Uri) {
     var working by remember(uri) { mutableStateOf(false) }
     var note by remember(uri) { mutableStateOf<String?>(null) }
     val thumbs = remember(uri) { androidx.compose.runtime.mutableStateMapOf<String, Bitmap>() }
+    val openRoute = com.handytools.app.LocalOpenTool.current
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
     if (list == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
@@ -435,7 +470,7 @@ private fun ArchiveRenderer(uri: Uri) {
         Text(com.handytools.app.I18n.t(if (selecting) "Done" else "Select"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clickable { selecting = !selecting; if (!selecting) selected = emptySet() }.padding(8.dp))
     }
-    Text(com.handytools.app.I18n.t(if (selecting) "Tap, or hold and slide across files to pick them." else "Tap a file to preview it. Tap Select to save or share several at once."),
+    Text(com.handytools.app.I18n.t(if (selecting) "Tap, or hold and slide across files to pick them." else "Tap a file to open it and see everything for it. Tap Select to save or share several at once."),
         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     Spacer(Modifier.height(8.dp))
 
@@ -456,8 +491,16 @@ private fun ArchiveRenderer(uri: Uri) {
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { e ->
                     val on = e.name in selected
-                    Column(Modifier.weight(1f).onGloballyPositioned { bounds[e.name] = it.boundsInRoot() }.clickable {
+                    Column(Modifier.weight(1f).onGloballyPositioned { bounds[e.name] = it.boundsInRoot() }.testTag("archive-entry").clickable {
                         if (selecting) selected = if (on) selected - e.name else selected + e.name
+                        else if (openRoute != null) {
+                            // 14 Dec: each file inside gets its own file page — Open first, then every tool for that kind.
+                            scope.launch {
+                                val f = withContext(Dispatchers.IO) { FileViewer.extractEntries(ctx, uri, setOf(e.name)) }.firstOrNull()
+                                if (f != null) openRoute(FileArrivals.page(LegacyJobs.shareable(ctx, f)))
+                                else { peekName = e.name; peekText = null; peekBmp = null }
+                            }
+                        }
                         else { peekName = e.name; peekText = null; peekBmp = null }
                     }, horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface)
@@ -607,16 +650,93 @@ private fun AudioRenderer(uri: Uri, m: FileViewer.Meta) {
 @Composable
 private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     val ctx = LocalContext.current
-    var frame by remember(uri) { mutableStateOf<Bitmap?>(null) }
     var meta by remember(uri) { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
-    var tried by remember(uri) { mutableStateOf(false) }
     LaunchedEffect(uri) {
-        frame = withContext(Dispatchers.IO) { runCatching { FileViewer.videoFrame(ctx, uri) }.getOrNull() }
         meta = withContext(Dispatchers.IO) { runCatching { FileViewer.mediaMeta(ctx, uri) }.getOrDefault(emptyList()) }
-        tried = true
     }
-    val f = frame
-    if (tried && f == null && meta.isEmpty()) {
+    // 14 Dec: old video this phone can't play (VOB, MPEG-2, WMV, Flash, Real, camcorder) becomes an MP4 right here and plays.
+    // If the file page already converted this file (Open came from there), it's known to be old — go straight to the player
+    // instead of decoding a frame of the original again (needsConvert probes the old codec, which is slow on some phones).
+    val alreadyConverted = remember(uri) { LegacyVideo.available && LegacyJobs.get(uri)?.output != null }
+    var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
+    LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
+    if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    // Old/odd formats the system decoder can't read: Tenzy's own on-the-fly reader plays them in-app.
+    if (old == true) { LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) }; return }
+    // 19 Dec: a standard, decodable video (mp4/mov/webm/…) now PLAYS IN-APP on a SurfaceView, hardware-decoded and
+    // prepared off the main thread — never a still-frame-plus-"open in another app" hand-off, never a freeze. If the
+    // system player errors on it after all, fall through to the on-the-fly reader, then to the kind "can't play" card.
+    ModernVideoPlayer(uri) {
+        if (LegacyVideo.available) LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) } else CantPlayCard(uri, m)
+    }
+    if (meta.isNotEmpty()) {
+        Spacer(Modifier.height(10.dp))
+        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { meta.forEach { kv(it.first, it.second) } } }
+    }
+}
+
+/**
+ * In-app player for a standard, system-decodable video. A [SurfaceView] plus the platform [MediaPlayer]: prepared
+ * asynchronously (prepareAsync, never on the main thread), hardware-decoded, play/pause by tap. On any decode/IO
+ * error it hands off to [fallback] (the on-the-fly legacy reader) rather than freezing or bouncing to another app.
+ * A spoken label on the surface ("Playing video" / "Video paused" / …) carries state into the a11y tree so a device
+ * test can assert it reaches a playing state (a bare SurfaceView draws nothing testable on its own).
+ */
+@Composable
+private fun ModernVideoPlayer(uri: Uri, fallback: @Composable () -> Unit) {
+    val ctx = LocalContext.current
+    // 0 = loading, 1 = playing, 2 = paused, 3 = ended, 4 = failed.
+    var state by remember(uri) { mutableStateOf(0) }
+    var ratio by remember(uri) { mutableFloatStateOf(16f / 9f) }
+    val player = remember(uri) { MediaPlayer() }
+    DisposableEffect(uri) {
+        runCatching {
+            player.setOnVideoSizeChangedListener { _, w, h -> if (w > 0 && h > 0) ratio = w.toFloat() / h }
+            player.setOnPreparedListener { it.start(); state = 1 }
+            player.setOnCompletionListener { state = 3 }
+            player.setOnErrorListener { _, _, _ -> state = 4; true }
+            player.setDataSource(ctx, uri)
+            player.prepareAsync()           // async: the main thread never blocks on decode/IO
+        }.onFailure { state = 4 }
+        onDispose { runCatching { player.stop() }; runCatching { player.release() } }
+    }
+    if (state == 4) { fallback(); return }
+
+    val desc = when (state) { 1 -> "Playing video"; 2 -> "Video paused"; 3 -> "Video ended"; else -> "Loading video" }
+    Box(Modifier.fillMaxWidth().aspectRatio(ratio.coerceIn(0.3f, 3f)).clip(RoundedCornerShape(12.dp))
+        .background(HandyColors.SurfaceDark).testTag("modern-player")
+        .semantics { contentDescription = com.handytools.app.I18n.t(desc) }, contentAlignment = Alignment.Center) {
+        AndroidView(factory = { c ->
+            SurfaceView(c).apply {
+                holder.addCallback(object : SurfaceHolder.Callback {
+                    override fun surfaceCreated(h: SurfaceHolder) { runCatching { player.setDisplay(h) } }
+                    override fun surfaceChanged(h: SurfaceHolder, f: Int, w: Int, hh: Int) {}
+                    override fun surfaceDestroyed(h: SurfaceHolder) { runCatching { player.setDisplay(null) } }
+                })
+            }
+        }, modifier = Modifier.fillMaxWidth())
+        if (state == 0) CircularProgressIndicator(color = HandyColors.Accent)
+        if (state == 2 || state == 3) Icon(Icons.Outlined.PlayArrow, com.handytools.app.I18n.t("Play"), Modifier.size(56.dp), tint = HandyColors.Accent)
+    }
+    Spacer(Modifier.height(8.dp))
+    val label = when (state) { 1 -> "Pause"; 3 -> "Play again"; else -> "Play" }
+    val icon = if (state == 1) Icons.Outlined.Pause else Icons.Outlined.PlayArrow
+    HPrimaryButton(label, icon = icon, modifier = Modifier.testTag("modern-playpause")) {
+        runCatching {
+            when (state) {
+                1 -> { player.pause(); state = 2 }
+                3 -> { player.seekTo(0); player.start(); state = 1 }
+                else -> { player.start(); state = 1 }
+            }
+        }
+    }
+}
+
+/** A video nothing here can read: say so kindly, offer another app, and let the person ask us to support it. */
+@Composable
+private fun CantPlayCard(uri: Uri, m: FileViewer.Meta) {
+    val ctx = LocalContext.current
+    run {
         // DVD VOB, old WMV, Flash, RealVideo…: this phone's video decoders can't read it. Say so kindly, offer another
         // app (VLC and others play almost anything), and let the person ask us to support it.
         HCard(Modifier.fillMaxWidth()) {
@@ -628,17 +748,6 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
                 AskForType(m.name)
             }
         }
-        return
-    }
-    Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
-        if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
-        Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)
-    }
-    Spacer(Modifier.height(8.dp))
-    HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
-    if (meta.isNotEmpty()) {
-        Spacer(Modifier.height(10.dp))
-        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { meta.forEach { kv(it.first, it.second) } } }
     }
 }
 
@@ -728,7 +837,7 @@ private fun kv(label: String, value: String) {
 
 /** "Not yet, tell us": a thankful one-tap email asking us to support this kind of file. */
 @Composable
-private fun AskForType(name: String) {
+internal fun AskForType(name: String) {
     val ctx = LocalContext.current
     val ext = name.substringAfterLast('.', "").lowercase().take(8)
     Text(com.handytools.app.I18n.t("Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update."),

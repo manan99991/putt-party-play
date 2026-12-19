@@ -8,19 +8,12 @@ import UniformTypeIdentifiers
 /// own engine — renders the common types; for the rest we still show the details and let you share it on,
 /// so it never dead-ends on "no app can open this".
 struct FileViewerView: View {
-    @State private var info: FileInfo?
     @State private var showPicker = false
-    @State private var textPeek: String?
-    @State private var errorText: String?
-
-    struct FileInfo: Identifiable {
-        let id = UUID()
-        let name: String
-        let kind: FileKind
-        let typeLabel: String
-        let size: String
-        let url: URL
-    }
+    /// The file(s) handed over, on their page (GuideView): Open first, then every tool for that kind of file.
+    @State private var landed: Given?
+    /// What was opened last, kept on this page under the page's sheet so closing it never leaves a blank screen.
+    @State private var last: [URL] = []
+    @State private var preparing = false
 
     var body: some View {
         ToolPage(title: "File Opener", subtitle: "Open almost any file — PDFs, Office & iWork docs, images, text, code, archives and more. You pick it, it opens; nothing leaves your phone.") {
@@ -30,46 +23,56 @@ struct FileViewerView: View {
                 "Share or save it on. No permissions to grant — you chose the file.",
             ])
             Button { showPicker = true } label: {
-                Label(L(info == nil ? "Choose a file" : "Open a different file"), systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
-            }.secondaryButton()
+                Label(L(last.isEmpty ? "Choose a file" : "Open a different file"), systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
+            }.secondaryButton().accessibilityIdentifier("fileviewer-choose")
 
-            if info == nil && errorText == nil {
+            if preparing { ToolProgressBar(label: L("Opening…"), showsTime: false) }
+
+            if last.isEmpty && !preparing {
                 Text(L("Works offline and on files other apps choke on — if something can't preview, you still get its details and a way to share it, never a dead end."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 openFromAnywhereCard
+            } else if !last.isEmpty {
+                // The file(s) last opened: one tap brings their page back.
+                Button { land(last, stageAgain: false) } label: {
+                    HeldFileCard(symbol: FileKind.of(ext: last[0].pathExtension).icon, title: last.count > 1 ? "\(last.count) \(L("files"))" : last[0].lastPathComponent,
+                                 meta: L("Open it, or see what Tenzy can do with it"))
+                }.buttonStyle(.plain).accessibilityIdentifier("fileviewer-last")
             }
-
-            if let info {
-                HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: info.kind.icon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(info.name).font(HandyFont.bodyStrong).lineLimit(2)
-                        Text("\(info.typeLabel) · \(info.size)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    }
-                    Spacer()
-                }.cardStyle(padding: HandySpacing.s12)
-
-                // Read by what it really is: books by chapter, comics by page, emails with attachments, tables,
-                // archives you can open things inside, databases, code — Apple's viewer for the rest.
-                FileReaderView(url: info.url)
-
-                if let textPeek {
-                    DisclosureGroup("Text in this file") {
-                        ScrollView { Text(textPeek).font(.system(.caption, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
-                            .frame(maxHeight: 200)
-                    }.font(HandyFont.caption)
-                }
-
-                ShareLink(item: info.url) { Label(L("Share or save"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
-            }
-
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
-        .sheet(isPresented: $showPicker) { DocumentPicker { url in handlePicked(url) } }
-        .onAppear { if let u = FileOpenInbox.shared.take() { handlePicked(u) } }
-        .handoff("fileviewer") { p in if let u = ToolHandoff.fileURL(p) { handlePicked(u) } }
+        .sheet(isPresented: $showPicker) {
+            DocumentPicker { urls in
+                // The picker's sheet goes first; the file page opens once it has gone.
+                showPicker = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { land(urls) }
+            }
+        }
+        .sheet(item: $landed) { g in GuideView(given: g, mine: ChainStore.load()) }
+        .onAppear { takeWaiting() }
+        .handoff("fileviewer") { p in if let u = ToolHandoff.fileURL(p) { land([u]) } }
         .onReceive(NotificationCenter.default.publisher(for: .openTool)) { n in
-            if (n.object as? String) == "fileviewer", let u = FileOpenInbox.shared.take() { handlePicked(u) }
+            if (n.object as? String) == "fileviewer" { takeWaiting() }
+        }
+    }
+
+    private func takeWaiting() {
+        let urls = FileOpenInbox.shared.takeAll()
+        if !urls.isEmpty { land(urls) }
+    }
+
+    /// The file page for these files, worked out off the main thread (a big video is copied once, never on main).
+    private func land(_ urls: [URL], stageAgain: Bool = true) {
+        guard !urls.isEmpty else { return }
+        preparing = true
+        let wasOpen = landed != nil
+        landed = nil
+        Task {
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            last = g.files.count > 1 ? g.files : (g.source.map { [$0] } ?? urls)
+            preparing = false
+            // A sheet that was already up closes first; the new one opens once it has gone.
+            if wasOpen { try? await Task.sleep(nanoseconds: 450_000_000) }
+            landed = g
         }
     }
 
@@ -83,25 +86,70 @@ struct FileViewerView: View {
                 .font(HandyFont.micro).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true)
         }.cardStyle(padding: HandySpacing.s12)
     }
+}
 
-    private func handlePicked(_ url: URL) {
-        // The picker is configured asCopy, so `url` is a copy we own in our temp dir — no security-scoped
-        // juggling, and we can read it freely.
-        guard FileManager.default.fileExists(atPath: url.path) else { errorText = "That file couldn't be read. Try another."; return }
-        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
-        let size = (attrs?[.size] as? Int64) ?? 0
-        let ext = url.pathExtension
-        let kind = FileKind.of(ext: ext)
-        let typeLabel = UTType(filenameExtension: ext)?.localizedDescription ?? (ext.isEmpty ? "File" : ext.uppercased())
-        info = FileInfo(name: url.lastPathComponent, kind: kind, typeLabel: typeLabel.capitalized,
-                        size: ByteCountFormatter.string(fromByteCount: size, countStyle: .file), url: url)
-        errorText = nil
-        // Named like a song, video, picture or document but holding text: say so instead of a blank preview.
-        if kind != .code, kind != .text, let t = AudioIntake.textInstead(url) {
-            errorText = "\(L("This file is named like a")) \(typeLabel.lowercased()) \(L("but only holds text — usually a download that didn't finish. It says:")) \(t)"
+/// Open — the first row on every file page: the file itself, read, played or shown, right here. Several files show one
+/// after another. A file inside (a ZIP entry, an email attachment) opens on its own file page, the same way.
+struct OpenedFileView: View {
+    let urls: [URL]
+    @State private var inner: Given?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                ForEach(urls, id: \.self) { u in
+                    VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                        header(u)
+                        FileReaderView(url: u, onInner: { i in open(inner: i) })
+                        ShareLink(item: u) { Label(L("Share or save"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                            .secondaryButton()
+                        // Named like a song, video, picture or document but holding text: say so instead of a blank preview.
+                        if let t = textInstead(u) {
+                            Text("\(L("This file is named like a")) \(typeLabel(u).lowercased()) \(L("but only holds text — usually a download that didn't finish. It says:")) \(t)")
+                                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("opened-\(u.lastPathComponent)")
+                }
+            }
+            .padding(HandySpacing.gutter)
         }
-        // For text-like files, surface the content too (QuickLook shows it, but this makes it copyable).
-        textPeek = nil   // the reader shows text files in full now (find, copy)
+        .background(Ground())
+        .navigationTitle(urls.count == 1 ? urls[0].lastPathComponent : L("Open"))
+        .navigationBarTitleDisplayMode(.inline)
+        .accessibilityIdentifier("file-opened")
+        .sheet(item: $inner) { g in GuideView(given: g, mine: ChainStore.load()) }
+    }
+
+    private func open(inner u: URL) {
+        Task {
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: [u]) }.value
+            inner = g
+        }
+    }
+
+    private func header(_ u: URL) -> some View {
+        let size = (try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize).map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) } ?? ""
+        return HStack(spacing: HandySpacing.s12) {
+            Image(systemName: FileKind.of(ext: u.pathExtension).icon).font(.nunito(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(u.lastPathComponent).font(HandyFont.bodyStrong).lineLimit(1).truncationMode(.middle)
+                Text([typeLabel(u), size].filter { !$0.isEmpty }.joined(separator: " · ")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            }
+            Spacer(minLength: 0)
+        }.cardStyle(padding: HandySpacing.s12)
+    }
+
+    private func typeLabel(_ u: URL) -> String {
+        let ext = u.pathExtension
+        return (UTType(filenameExtension: ext)?.localizedDescription ?? (ext.isEmpty ? "File" : ext.uppercased())).capitalized
+    }
+
+    private func textInstead(_ u: URL) -> String? {
+        let k = FileKind.of(ext: u.pathExtension)
+        guard k != .code, k != .text else { return nil }
+        return AudioIntake.textInstead(u)
     }
 }
 
@@ -159,43 +207,51 @@ struct QuickLookPreview: UIViewControllerRepresentable {
 /// The system document picker in copy mode — the user picks any file and we get an owned copy, so there's
 /// no entitlement, no broad access, and nothing to approve beyond choosing the file.
 private struct DocumentPicker: UIViewControllerRepresentable {
-    let onPick: (URL) -> Void
+    let onPick: ([URL]) -> Void
     func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
         let p = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
-        p.delegate = context.coordinator; p.allowsMultipleSelection = false
+        p.delegate = context.coordinator; p.allowsMultipleSelection = true
         return p
     }
     func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
     final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        let onPick: (URL) -> Void
-        init(onPick: @escaping (URL) -> Void) { self.onPick = onPick }
+        let onPick: ([URL]) -> Void
+        init(onPick: @escaping ([URL]) -> Void) { self.onPick = onPick }
         func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            if let u = urls.first { onPick(u) }
+            if !urls.isEmpty { onPick(urls) }
         }
     }
 }
 
-/// A file handed to Tenzy by another app ("Open in Tenzy"), waiting for File Opener. iOS gives us a URL that
-/// may only be readable for a moment, so it is copied into Tenzy's own temporary folder first.
+/// Files handed to Tenzy from outside ("Open in Tenzy", the Share sheet's hand-off, a drop, the Shortcuts action),
+/// waiting for File Opener to show their page. iOS gives us a URL that may only be readable for a moment, so it is
+/// copied into Tenzy's own temporary folder first.
 @MainActor final class FileOpenInbox {
     static let shared = FileOpenInbox()
-    private var pending: URL?
+    private var pending: [URL] = []
 
-    func receive(_ url: URL) {
-        // 12 Dec (Manan, a .vob from Files): iOS has usually copied the file into Tenzy's own Inbox already. Copying a
-        // large video again on the main thread stalled the hand-off, so a file that's already ours is used as it is.
-        if url.standardizedFileURL.path.hasPrefix(URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path) { pending = url; return }
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("opened-\(UUID().uuidString.prefix(6))", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let copy = dir.appendingPathComponent(url.lastPathComponent.isEmpty ? "File" : url.lastPathComponent)
-        if (try? FileManager.default.copyItem(at: url, to: copy)) != nil { pending = copy } else { pending = url }
+    func receive(_ url: URL) { receive([url]) }
+
+    func receive(_ urls: [URL]) {
+        pending = urls.map { url in
+            // 12 Dec (Manan, a .vob from Files): iOS has usually copied the file into Tenzy's own Inbox already. Copying a
+            // large video again on the main thread stalled the hand-off, so a file that's already ours is used as it is.
+            if url.standardizedFileURL.path.hasPrefix(URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path) { return url }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("opened-\(UUID().uuidString.prefix(6))", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let copy = dir.appendingPathComponent(url.lastPathComponent.isEmpty ? "File" : url.lastPathComponent)
+            return (try? FileManager.default.copyItem(at: url, to: copy)) != nil ? copy : url
+        }
     }
 
-    var hasPending: Bool { pending != nil }
+    var hasPending: Bool { !pending.isEmpty }
 
-    /// The waiting file, used once.
-    func take() -> URL? { defer { pending = nil }; return pending }
+    /// The first waiting file, used once (the rest are dropped with it).
+    func take() -> URL? { takeAll().first }
+
+    /// Every waiting file, used once.
+    func takeAll() -> [URL] { defer { pending = [] }; return pending }
 }

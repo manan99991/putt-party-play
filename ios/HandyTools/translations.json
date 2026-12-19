@@ -1,4 +1,34 @@
 {
+ "tend to be your good days": {
+  "de": "ist für dich oft ein guter Tag",
+  "es": "suele ser un buen día para ti",
+  "fr": "est souvent une bonne journée pour vous",
+  "hi": "अक्सर आपका अच्छा दिन होता है",
+  "it": "è spesso una buona giornata per te",
+  "ja": "はたいてい良い日です",
+  "pt": "costuma ser um bom dia para você",
+  "zh": "通常是你状态不错的一天"
+ },
+ "have often been the hardest": {
+  "de": "waren oft am schwersten",
+  "es": "suelen ser los más difíciles",
+  "fr": "ont souvent été les plus difficiles",
+  "hi": "अक्सर सबसे मुश्किल रहे हैं",
+  "it": "sono spesso i più difficili",
+  "ja": "はつらい日になりがちです",
+  "pt": "costumam ser os mais difíceis",
+  "zh": "往往是最难熬的一天"
+ },
+ "of your logged days were good": {
+  "de": "deiner erfassten Tage waren gut",
+  "es": "de tus días registrados fueron buenos",
+  "fr": "de vos jours enregistrés étaient bons",
+  "hi": "आपके दर्ज किए गए दिनों में अच्छे थे",
+  "it": "dei tuoi giorni registrati sono stati buoni",
+  "ja": "の記録した日は良い日でした",
+  "pt": "dos seus dias registrados foram bons",
+  "zh": "的记录天数状态不错"
+ },
  "  All on a single page (both sides of an ID)": {
   "de": "  Alles auf einer Seite (beide Seiten eines Ausweises)",
   "es": "  Todo en una sola página (ambas caras de un documento)",
@@ -78358,5 +78388,1615 @@
   "ja": "メッセージをもう1つ追加",
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
+ },
+ "Save to gallery": {
+  "de": "In Galerie speichern",
+  "es": "Guardar en la galería",
+  "fr": "Enregistrer dans la galerie",
+  "hi": "गैलरी में सेव करें",
+  "it": "Salva in galleria",
+  "ja": "ギャラリーに保存",
+  "pt": "Salvar na galeria",
+  "zh": "保存到图库"
+ },
+ "Pro is the brain's best version of your shot — brighter, cleaner and sharper. As shot is the untouched photo. Nothing saves until you tap Save.": {
+  "de": "„Pro“ ist die beste Version deiner Aufnahme – heller, sauberer und schärfer. „Original“ ist das unbearbeitete Foto. Es wird nichts gespeichert, bis du auf „Speichern“ tippst.",
+  "es": "«Pro» es la mejor versión de tu foto: más brillante, más limpia y más nítida. «Original» es la foto sin retocar. No se guarda nada hasta que tocas Guardar.",
+  "fr": "« Pro » est la meilleure version de votre photo : plus lumineuse, plus nette et plus propre. « Original » est la photo non retouchée. Rien n'est enregistré tant que vous n'appuyez pas sur Enregistrer.",
+  "hi": "“Pro” आपकी तस्वीर का सबसे बेहतर रूप है — ज़्यादा उजली, साफ़ और शार्प। “जैसी ली” बिना बदली तस्वीर है। जब तक आप सेव नहीं दबाते, कुछ भी सेव नहीं होता।",
+  "it": "«Pro» è la versione migliore del tuo scatto: più luminosa, più pulita e più nitida. «Originale» è la foto non ritoccata. Non viene salvato nulla finché non tocchi Salva.",
+  "ja": "「Pro」は、明るく、クリアで、くっきり仕上げた写真のベスト版です。「撮ったまま」は未加工の写真です。保存をタップするまで何も保存されません。",
+  "pt": "«Pro» é a melhor versão da tua foto: mais clara, mais limpa e mais nítida. «Original» é a foto sem retoques. Nada é guardado até tocares em Guardar.",
+  "zh": "“Pro”是这张照片的最佳版本——更亮、更干净、更清晰。“原图”是未处理的照片。点按“保存”前不会保存任何内容。"
+ },
+ "Tokyo nights": {
+  "de": "Tokio bei Nacht",
+  "es": "Noches de Tokio",
+  "fr": "Tokyo la nuit",
+  "hi": "टोक्यो की रातें",
+  "it": "Notti di Tokyo",
+  "ja": "東京の夜",
+  "pt": "Noites de Tóquio",
+  "zh": "东京夜景"
+ },
+ "Beach day": {
+  "de": "Strandtag",
+  "es": "Día de playa",
+  "fr": "Journée plage",
+  "hi": "समुद्र तट का दिन",
+  "it": "Giorno in spiaggia",
+  "ja": "ビーチの一日",
+  "pt": "Dia de praia",
+  "zh": "海滩日"
+ },
+ "On a billboard": {
+  "de": "Auf einer Werbetafel",
+  "es": "En una valla publicitaria",
+  "fr": "Sur un panneau",
+  "hi": "बिलबोर्ड पर",
+  "it": "Su un cartellone",
+  "ja": "ビルボードに",
+  "pt": "Num outdoor",
+  "zh": "广告牌上"
+ },
+ "A bright start that got heavier.": {
+  "de": "Ein heller Start, der schwerer wurde.",
+  "es": "Un comienzo luminoso que se fue haciendo más pesado.",
+  "fr": "Un début lumineux qui s'est alourdi.",
+  "hi": "उज्ज्वल शुरुआत जो भारी होती गई।",
+  "it": "Un inizio luminoso che si è fatto più pesante.",
+  "ja": "明るく始まり、だんだん重くなった月。",
+  "pt": "Um começo luminoso que foi ficando mais pesado.",
+  "zh": "开头明亮，后来渐渐沉重。"
+ },
+ "A calm, even month.": {
+  "de": "Ein ruhiger, gleichmäßiger Monat.",
+  "es": "Un mes tranquilo y parejo.",
+  "fr": "Un mois calme et régulier.",
+  "hi": "एक शांत, समान महीना।",
+  "it": "Un mese calmo e regolare.",
+  "ja": "穏やかで落ち着いた月。",
+  "pt": "Um mês calmo e constante.",
+  "zh": "平静而均匀的一个月。"
+ },
+ "A couple of days logged this month — a start.": {
+  "de": "Ein paar Tage diesen Monat festgehalten – ein Anfang.",
+  "es": "Un par de días registrados este mes: un comienzo.",
+  "fr": "Quelques jours notés ce mois‑ci — un début.",
+  "hi": "इस महीने कुछ दिन दर्ज किए — एक शुरुआत।",
+  "it": "Un paio di giorni segnati questo mese: un inizio.",
+  "ja": "今月は数日を記録しました。よいスタートです。",
+  "pt": "Alguns dias registados este mês — um começo.",
+  "zh": "这个月记录了几天——一个开始。"
+ },
+ "A good month, mostly.": {
+  "de": "Ein überwiegend guter Monat.",
+  "es": "Un buen mes, en general.",
+  "fr": "Un bon mois, dans l'ensemble.",
+  "hi": "ज़्यादातर एक अच्छा महीना।",
+  "it": "Un mese per lo più buono.",
+  "ja": "おおむね良い月でした。",
+  "pt": "Um bom mês, na maior parte.",
+  "zh": "大体上是不错的一个月。"
+ },
+ "A heavy month — and you kept showing up.": {
+  "de": "Ein schwerer Monat – und du bist drangeblieben.",
+  "es": "Un mes difícil, y seguiste apareciendo.",
+  "fr": "Un mois lourd — et tu as tenu bon.",
+  "hi": "एक भारी महीना — और तुम डटे रहे।",
+  "it": "Un mese pesante, e hai continuato a esserci.",
+  "ja": "重い月でした。それでも向き合い続けましたね。",
+  "pt": "Um mês pesado — e continuaste a aparecer.",
+  "zh": "沉重的一个月——而你一直坚持着。"
+ },
+ "A quiet start on the diary.": {
+  "de": "Ein ruhiger Start im Tagebuch.",
+  "es": "Un comienzo tranquilo en el diario.",
+  "fr": "Un début tout en douceur dans le journal.",
+  "hi": "डायरी पर एक शांत शुरुआत।",
+  "it": "Un inizio tranquillo sul diario.",
+  "ja": "日記は静かな滑り出しです。",
+  "pt": "Um começo tranquilo no diário.",
+  "zh": "日记的一个安静开端。"
+ },
+ "A real mix of days.": {
+  "de": "Ein echtes Auf und Ab.",
+  "es": "Una verdadera mezcla de días.",
+  "fr": "Un vrai mélange de journées.",
+  "hi": "दिनों का असली मिश्रण।",
+  "it": "Un vero mix di giornate.",
+  "ja": "いろいろな日が入り混じった月。",
+  "pt": "Uma verdadeira mistura de dias.",
+  "zh": "好坏参半的日子。"
+ },
+ "A steady month, give or take.": {
+  "de": "Ein recht gleichmäßiger Monat.",
+  "es": "Un mes estable, más o menos.",
+  "fr": "Un mois plutôt régulier.",
+  "hi": "कमोबेश एक स्थिर महीना।",
+  "it": "Un mese tutto sommato stabile.",
+  "ja": "だいたい安定した月。",
+  "pt": "Um mês estável, mais ou menos.",
+  "zh": "大致平稳的一个月。"
+ },
+ "It started rough and lifted.": {
+  "de": "Es begann schwer und wurde leichter.",
+  "es": "Empezó duro y fue mejorando.",
+  "fr": "Un début difficile, puis ça s'est éclairci.",
+  "hi": "शुरुआत कठिन रही और फिर हल्की हो गई।",
+  "it": "È iniziato duro e poi si è alleggerito.",
+  "ja": "つらく始まり、後半で上向きました。",
+  "pt": "Começou difícil e foi melhorando.",
+  "zh": "开头艰难，后来好转。"
+ },
+ "Look back on the month": {
+  "de": "Auf den Monat zurückblicken",
+  "es": "Mira atrás en el mes",
+  "fr": "Revenir sur le mois",
+  "hi": "महीने पर नज़र डालें",
+  "it": "Guarda indietro al mese",
+  "ja": "今月をふり返る",
+  "pt": "Olhar para trás no mês",
+  "zh": "回顾这个月"
+ },
+ "My month": {
+  "de": "Mein Monat",
+  "es": "Mi mes",
+  "fr": "Mon mois",
+  "hi": "मेरा महीना",
+  "it": "Il mio mese",
+  "ja": "私の月",
+  "pt": "O meu mês",
+  "zh": "我的月份"
+ },
+ "Nothing logged this month yet": {
+  "de": "Diesen Monat noch nichts festgehalten",
+  "es": "Aún no hay nada registrado este mes",
+  "fr": "Rien de noté ce mois‑ci pour l'instant",
+  "hi": "इस महीने अभी कुछ दर्ज नहीं हुआ",
+  "it": "Ancora niente segnato questo mese",
+  "ja": "今月はまだ記録がありません",
+  "pt": "Ainda nada registado este mês",
+  "zh": "这个月还没有记录"
+ },
+ "On the 1st of each month, a gentle look back at the month just gone. Tap it and this page opens.": {
+  "de": "Am 1. jedes Monats ein sanfter Rückblick auf den vergangenen Monat. Tippe darauf, und diese Seite öffnet sich.",
+  "es": "El día 1 de cada mes, una mirada amable al mes que acaba de pasar. Tócalo y se abre esta página.",
+  "fr": "Le 1er de chaque mois, un retour tout en douceur sur le mois écoulé. Touche‑le et cette page s'ouvre.",
+  "hi": "हर महीने की पहली तारीख़ को बीते महीने पर एक कोमल नज़र। टैप करें और यह पेज खुल जाएगा।",
+  "it": "Il 1° di ogni mese, uno sguardo gentile al mese appena passato. Toccalo e si apre questa pagina.",
+  "ja": "毎月1日に、過ぎた月をそっとふり返ります。タップするとこのページが開きます。",
+  "pt": "No dia 1 de cada mês, um olhar carinhoso sobre o mês que passou. Toca e esta página abre.",
+  "zh": "每月1日，温柔回望刚过去的一个月。点一下就打开这个页面。"
+ },
+ "On the 1st, at": {
+  "de": "Am 1., um",
+  "es": "El día 1, a las",
+  "fr": "Le 1er, à",
+  "hi": "पहली तारीख़ को,",
+  "it": "Il 1°, alle",
+  "ja": "1日の",
+  "pt": "No dia 1, às",
+  "zh": "每月1日，于"
+ },
+ "One day logged this month — a start.": {
+  "de": "Ein Tag diesen Monat festgehalten – ein Anfang.",
+  "es": "Un día registrado este mes: un comienzo.",
+  "fr": "Un jour noté ce mois‑ci — un début.",
+  "hi": "इस महीने एक दिन दर्ज किया — एक शुरुआत।",
+  "it": "Un giorno segnato questo mese: un inizio.",
+  "ja": "今月は1日を記録しました。よいスタートです。",
+  "pt": "Um dia registado este mês — um começo.",
+  "zh": "这个月记录了一天——一个开始。"
+ },
+ "Only a few days logged this month — this will get richer the more you check in. Even a tap a day is enough.": {
+  "de": "Nur wenige Tage diesen Monat festgehalten – das wird reicher, je öfter du vorbeischaust. Schon ein Tipp pro Tag reicht.",
+  "es": "Solo unos pocos días registrados este mes: se enriquecerá cuanto más lo uses. Basta con un toque al día.",
+  "fr": "Seulement quelques jours notés ce mois‑ci — ce sera plus riche à mesure que tu reviens. Un appui par jour suffit.",
+  "hi": "इस महीने सिर्फ़ कुछ दिन दर्ज हुए — जितना ज़्यादा लिखोगे, यह उतना समृद्ध होगा। दिन में एक टैप भी काफ़ी है।",
+  "it": "Solo pochi giorni segnati questo mese: diventerà più ricco man mano che torni. Basta un tocco al giorno.",
+  "ja": "今月の記録はまだ数日だけ。続けるほど豊かになります。1日ひとタップでも十分です。",
+  "pt": "Apenas alguns dias registados este mês — ficará mais rico quanto mais usares. Basta um toque por dia.",
+  "zh": "这个月只记录了几天——用得越多内容越丰富。每天点一下就够了。"
+ },
+ "Polishing…": {
+  "de": "Wird verfeinert …",
+  "es": "Puliendo…",
+  "fr": "Peaufinage…",
+  "hi": "निखार रहे हैं…",
+  "it": "Rifinitura…",
+  "ja": "仕上げ中…",
+  "pt": "A aperfeiçoar…",
+  "zh": "润色中…"
+ },
+ "Send me the month's review": {
+  "de": "Schick mir den Monatsrückblick",
+  "es": "Envíame el resumen del mes",
+  "fr": "Envoie‑moi le bilan du mois",
+  "hi": "मुझे महीने की समीक्षा भेजें",
+  "it": "Inviami il riepilogo del mese",
+  "ja": "今月のふり返りを送ってね",
+  "pt": "Envia‑me a retrospetiva do mês",
+  "zh": "把本月回顾发给我"
+ },
+ "Sending a test…": {
+  "de": "Test wird gesendet …",
+  "es": "Enviando una prueba…",
+  "fr": "Envoi d'un test…",
+  "hi": "परीक्षण भेजा जा रहा है…",
+  "it": "Invio di una prova…",
+  "ja": "テストを送信中…",
+  "pt": "A enviar um teste…",
+  "zh": "正在发送测试…"
+ },
+ "Share this review": {
+  "de": "Diesen Rückblick teilen",
+  "es": "Compartir este resumen",
+  "fr": "Partager ce bilan",
+  "hi": "यह समीक्षा साझा करें",
+  "it": "Condividi questo riepilogo",
+  "ja": "このふり返りを共有",
+  "pt": "Partilhar esta retrospetiva",
+  "zh": "分享这份回顾"
+ },
+ "Share your month": {
+  "de": "Teile deinen Monat",
+  "es": "Comparte tu mes",
+  "fr": "Partage ton mois",
+  "hi": "अपना महीना साझा करें",
+  "it": "Condividi il tuo mese",
+  "ja": "あなたの月を共有",
+  "pt": "Partilha o teu mês",
+  "zh": "分享你的月份"
+ },
+ "Tap a day Good or Bad in the Mood Diary, and your month builds its own review here — the few things that mattered, and how it all felt.": {
+  "de": "Tippe im Stimmungstagebuch einen Tag als Gut oder Schlecht an, und dein Monat erstellt hier seinen eigenen Rückblick – die wenigen Dinge, die zählten, und wie es sich angefühlt hat.",
+  "es": "Marca un día como Bueno o Malo en el Diario de ánimo, y tu mes crea aquí su propio resumen: las pocas cosas que importaron y cómo se sintió todo.",
+  "fr": "Marque un jour Bien ou Mauvais dans le Journal d'humeur, et ton mois crée ici son propre bilan — les quelques choses qui ont compté, et le ressenti d'ensemble.",
+  "hi": "मूड डायरी में किसी दिन को अच्छा या बुरा टैप करें, और आपका महीना यहीं अपनी समीक्षा बना लेगा — वे कुछ बातें जो मायने रखीं, और सब कैसा महसूस हुआ।",
+  "it": "Segna un giorno come Bello o Brutto nel Diario dell'umore, e il tuo mese costruisce qui il suo riepilogo: le poche cose che hanno contato e come ci si è sentiti.",
+  "ja": "気分日記で1日を「良い」か「悪い」でタップすると、ここに今月のふり返りができます。大切だったいくつかのこと、そして全体の気分を。",
+  "pt": "Marca um dia como Bom ou Mau no Diário de humor, e o teu mês cria aqui a sua própria retrospetiva — as poucas coisas que importaram e como tudo se sentiu.",
+  "zh": "在心情日记里把某天标为好或坏，你的月份就会在这里生成自己的回顾——那些重要的小事，以及整体的感受。"
+ },
+ "The back half felt heavier than the start.": {
+  "de": "Die zweite Hälfte fühlte sich schwerer an als der Anfang.",
+  "es": "La segunda mitad se sintió más pesada que el inicio.",
+  "fr": "La seconde moitié a semblé plus lourde que le début.",
+  "hi": "उत्तरार्ध शुरुआत से भारी महसूस हुआ।",
+  "it": "La seconda metà è sembrata più pesante dell'inizio.",
+  "ja": "後半は序盤より重く感じられました。",
+  "pt": "A segunda metade pareceu mais pesada do que o início.",
+  "zh": "后半段比开头更沉重。"
+ },
+ "Things lifted as the month went on.": {
+  "de": "Im Lauf des Monats wurde es leichter.",
+  "es": "Las cosas mejoraron a medida que avanzó el mes.",
+  "fr": "Les choses se sont éclaircies au fil du mois.",
+  "hi": "महीना बीतने के साथ चीज़ें हल्की होती गईं।",
+  "it": "Le cose sono migliorate con l'avanzare del mese.",
+  "ja": "月が進むにつれて上向いていきました。",
+  "pt": "As coisas melhoraram à medida que o mês avançou.",
+  "zh": "随着月份推进，情况逐渐好转。"
+ },
+ "This is what you'll share": {
+  "de": "Das wirst du teilen",
+  "es": "Esto es lo que compartirás",
+  "fr": "Voici ce que tu vas partager",
+  "hi": "आप यही साझा करेंगे",
+  "it": "Ecco cosa condividerai",
+  "ja": "これが共有される内容です",
+  "pt": "Isto é o que vais partilhar",
+  "zh": "这就是你将分享的内容"
+ },
+ "This month's review": {
+  "de": "Rückblick auf diesen Monat",
+  "es": "El resumen de este mes",
+  "fr": "Le bilan de ce mois",
+  "hi": "इस महीने की समीक्षा",
+  "it": "Il riepilogo di questo mese",
+  "ja": "今月のふり返り",
+  "pt": "A retrospetiva deste mês",
+  "zh": "本月回顾"
+ },
+ "What stood out": {
+  "de": "Was herausstach",
+  "es": "Lo que destacó",
+  "fr": "Ce qui a marqué",
+  "hi": "जो खास रहा",
+  "it": "Cosa è spiccato",
+  "ja": "印象に残ったこと",
+  "pt": "O que se destacou",
+  "zh": "最突出的时刻"
+ },
+ "You checked in almost every day.": {
+  "de": "Du hast fast jeden Tag vorbeigeschaut.",
+  "es": "Hiciste tu registro casi todos los días.",
+  "fr": "Tu as fait ton point presque chaque jour.",
+  "hi": "आपने लगभग हर दिन चेक‑इन किया।",
+  "it": "Hai fatto il punto quasi ogni giorno.",
+  "ja": "ほぼ毎日チェックインしました。",
+  "pt": "Fizeste o teu registo quase todos os dias.",
+  "zh": "你几乎每天都记录了。"
+ },
+ "You checked in on about half the days.": {
+  "de": "Du hast an etwa der Hälfte der Tage vorbeigeschaut.",
+  "es": "Hiciste tu registro aproximadamente la mitad de los días.",
+  "fr": "Tu as fait ton point environ un jour sur deux.",
+  "hi": "आपने लगभग आधे दिनों में चेक‑इन किया।",
+  "it": "Hai fatto il punto in circa metà dei giorni.",
+  "ja": "およそ半分の日にチェックインしました。",
+  "pt": "Fizeste o teu registo em cerca de metade dos dias.",
+  "zh": "你大约有一半的日子做了记录。"
+ },
+ "Your month": {
+  "de": "Dein Monat",
+  "es": "Tu mes",
+  "fr": "Ton mois",
+  "hi": "आपका महीना",
+  "it": "Il tuo mese",
+  "ja": "あなたの月",
+  "pt": "O teu mês",
+  "zh": "你的月份"
+ },
+ "Your month, in a few words": {
+  "de": "Dein Monat, in wenigen Worten",
+  "es": "Tu mes, en pocas palabras",
+  "fr": "Ton mois, en quelques mots",
+  "hi": "आपका महीना, कुछ शब्दों में",
+  "it": "Il tuo mese, in poche parole",
+  "ja": "あなたの月を、ひとことで",
+  "pt": "O teu mês, em poucas palavras",
+  "zh": "用几句话说说你的月份"
+ },
+ "best run": {
+  "de": "beste Serie",
+  "es": "mejor racha",
+  "fr": "meilleure série",
+  "hi": "सर्वश्रेष्ठ दौर",
+  "it": "serie migliore",
+  "ja": "最長の連続",
+  "pt": "melhor sequência",
+  "zh": "最佳连续"
+ },
+ "days logged": {
+  "de": "Tage erfasst",
+  "es": "días registrados",
+  "fr": "jours notés",
+  "hi": "दर्ज दिन",
+  "it": "giorni segnati",
+  "ja": "記録した日数",
+  "pt": "dias registados",
+  "zh": "记录天数"
+ },
+ "Notifications are off for Tenzy, so the monthly review can't arrive.": {
+  "de": "Benachrichtigungen sind für Tenzy aus, daher kann der Monatsrückblick nicht ankommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas, así que el resumen mensual no puede llegar.",
+  "fr": "Les notifications de Tenzy sont désactivées, le bilan mensuel ne peut donc pas arriver.",
+  "hi": "Tenzy के लिए सूचनाएँ बंद हैं, इसलिए मासिक समीक्षा नहीं पहुँच सकती।",
+  "it": "Le notifiche di Tenzy sono disattivate, quindi il riepilogo mensile non può arrivare.",
+  "ja": "Tenzyの通知がオフなので、月のふり返りが届きません。",
+  "pt": "As notificações do Tenzy estão desativadas, por isso a retrospetiva mensal não pode chegar.",
+  "zh": "Tenzy 的通知已关闭，所以每月回顾无法送达。"
+ },
+ "Test sent — check your notifications. That's what the 1st looks like.": {
+  "de": "Test gesendet – sieh in deinen Benachrichtigungen nach. So sieht der 1. aus.",
+  "es": "Prueba enviada: revisa tus notificaciones. Así se ve el día 1.",
+  "fr": "Test envoyé — regarde tes notifications. Voilà à quoi ressemble le 1er.",
+  "hi": "परीक्षण भेजा गया — अपनी सूचनाएँ देखें। पहली तारीख़ ऐसी दिखती है।",
+  "it": "Prova inviata: controlla le notifiche. Ecco com'è il giorno 1.",
+  "ja": "テストを送信しました。通知を確認してください。1日はこう届きます。",
+  "pt": "Teste enviado — vê as tuas notificações. É assim que fica o dia 1.",
+  "zh": "测试已发送——查看你的通知。每月1日就是这个样子。"
+ },
+ "Ask for a meeting with the teacher or head of year. Bring your notes.": {
+  "de": "Bitte um ein Gespräch mit der Lehrkraft oder der Stufenleitung. Nimm deine Notizen mit.",
+  "es": "Pide una reunión con el profesor o el tutor del curso. Lleva tus notas.",
+  "fr": "Demandez un rendez-vous avec l'enseignant ou le responsable de niveau. Apportez vos notes.",
+  "hi": "शिक्षक या कक्षा प्रभारी से मिलने का समय माँगें। अपने नोट्स साथ ले जाएँ।",
+  "it": "Chiedi un incontro con l'insegnante o il coordinatore di classe. Porta i tuoi appunti.",
+  "ja": "担任や学年主任との面談を申し込みましょう。メモを持っていきましょう。",
+  "pt": "Peça uma reunião com o professor ou o coordenador do ano. Leve as suas notas.",
+  "zh": "约老师或年级负责人见面，带上你的记录。"
+ },
+ "Ask what happened, who was involved, where and when. Write it down with dates.": {
+  "de": "Frag, was passiert ist, wer beteiligt war, wo und wann. Schreib es mit Datum auf.",
+  "es": "Pregunta qué pasó, quién estuvo, dónde y cuándo. Anótalo con fechas.",
+  "fr": "Demandez ce qui s'est passé, qui était impliqué, où et quand. Notez-le avec les dates.",
+  "hi": "पूछें कि क्या हुआ, कौन शामिल था, कहाँ और कब। तारीख़ों के साथ लिख लें।",
+  "it": "Chiedi cosa è successo, chi era coinvolto, dove e quando. Scrivilo con le date.",
+  "ja": "何があったか、誰が関わったか、どこでいつかを聞き、日付と一緒に書き留めましょう。",
+  "pt": "Pergunte o que aconteceu, quem estava envolvido, onde e quando. Anote com as datas.",
+  "zh": "问清发生了什么、谁参与、在哪里、什么时候，并记下日期。"
+ },
+ "Ask what the school will do, and when you'll hear back. Follow up in writing.": {
+  "de": "Frag, was die Schule unternimmt und wann du Rückmeldung bekommst. Halte es schriftlich nach.",
+  "es": "Pregunta qué hará el colegio y cuándo te responderán. Haz seguimiento por escrito.",
+  "fr": "Demandez ce que l'école va faire et quand vous aurez des nouvelles. Faites un suivi par écrit.",
+  "hi": "पूछें कि स्कूल क्या करेगा और जवाब कब मिलेगा। लिखित में फ़ॉलो-अप करें।",
+  "it": "Chiedi cosa farà la scuola e quando ti risponderanno. Fai seguito per iscritto.",
+  "ja": "学校が何をするのか、いつ連絡が来るのかを確認し、書面でフォローしましょう。",
+  "pt": "Pergunte o que a escola vai fazer e quando terá resposta. Acompanhe por escrito.",
+  "zh": "问学校会怎么处理、什么时候答复你，并以书面方式跟进。"
+ },
+ "Do the smallest useful step today. You can ask again with more detail for a fuller answer.": {
+  "de": "Mach heute den kleinsten sinnvollen Schritt. Frag gern noch einmal mit mehr Details, dann wird die Antwort ausführlicher.",
+  "es": "Da hoy el paso útil más pequeño. Puedes preguntar de nuevo con más detalle para una respuesta más completa.",
+  "fr": "Faites aujourd'hui le plus petit pas utile. Vous pouvez redemander avec plus de détails pour une réponse plus complète.",
+  "hi": "आज सबसे छोटा काम का कदम उठाएँ। पूरा जवाब पाने के लिए ज़्यादा जानकारी के साथ फिर से पूछ सकते हैं।",
+  "it": "Fai oggi il passo utile più piccolo. Puoi chiedere di nuovo con più dettagli per una risposta più completa.",
+  "ja": "今日は役に立つ一番小さな一歩を。詳しく書いてもう一度聞けば、より具体的な答えが返ります。",
+  "pt": "Dê hoje o menor passo útil. Pode perguntar de novo com mais detalhes para uma resposta mais completa.",
+  "zh": "今天先做最小的一步。补充更多细节再问一次，能得到更完整的回答。"
+ },
+ "Each file": {
+  "de": "Jede Datei",
+  "es": "Cada archivo",
+  "fr": "Chaque fichier",
+  "hi": "हर फ़ाइल",
+  "it": "Ogni file",
+  "ja": "ファイルごと",
+  "pt": "Cada ficheiro",
+  "zh": "每个文件"
+ },
+ "Email the school to ask for a meeting": {
+  "de": "Der Schule eine E-Mail schreiben und um ein Gespräch bitten",
+  "es": "Escribe al colegio para pedir una reunión",
+  "fr": "Écrire à l'école pour demander un rendez-vous",
+  "hi": "मिलने का समय माँगने के लिए स्कूल को ईमेल करें",
+  "it": "Scrivi alla scuola per chiedere un incontro",
+  "ja": "学校にメールして面談を申し込む",
+  "pt": "Enviar um email à escola a pedir uma reunião",
+  "zh": "给学校发邮件约见面"
+ },
+ "Get help": {
+  "de": "Hilfe holen",
+  "es": "Busca ayuda",
+  "fr": "Obtenir de l'aide",
+  "hi": "मदद लें",
+  "it": "Chiedi aiuto",
+  "ja": "助けを求める",
+  "pt": "Peça ajuda",
+  "zh": "寻求帮助"
+ },
+ "Getting your video ready for this tool — it's made into an MP4 on your phone first.": {
+  "de": "Dein Video wird für dieses Werkzeug vorbereitet – zuerst wird auf deinem Telefon ein MP4 daraus.",
+  "es": "Preparando tu vídeo para esta herramienta: primero se convierte en MP4 en tu teléfono.",
+  "fr": "Votre vidéo est préparée pour cet outil : elle est d'abord convertie en MP4 sur votre téléphone.",
+  "hi": "आपका वीडियो इस टूल के लिए तैयार हो रहा है — पहले आपके फ़ोन पर ही इसे MP4 बनाया जाता है।",
+  "it": "Sto preparando il video per questo strumento: prima viene trasformato in MP4 sul telefono.",
+  "ja": "このツール用に動画を準備しています。まず端末上でMP4に変換します。",
+  "pt": "A preparar o seu vídeo para esta ferramenta — primeiro é convertido em MP4 no telemóvel.",
+  "zh": "正在为这个工具准备你的视频——先在手机上转成 MP4。"
+ },
+ "How do I help my child feel safe?": {
+  "de": "Wie helfe ich meinem Kind, sich sicher zu fühlen?",
+  "es": "¿Cómo ayudo a mi hijo a sentirse seguro?",
+  "fr": "Comment aider mon enfant à se sentir en sécurité ?",
+  "hi": "मैं अपने बच्चे को सुरक्षित महसूस कराने में कैसे मदद करूँ?",
+  "it": "Come aiuto mio figlio a sentirsi al sicuro?",
+  "ja": "子どもが安心できるようにするには？",
+  "pt": "Como ajudo o meu filho a sentir-se seguro?",
+  "zh": "怎样让孩子感到安全？"
+ },
+ "If anyone is in danger right now, call your local emergency number.": {
+  "de": "Wenn gerade jemand in Gefahr ist, ruf den Notruf an.",
+  "es": "Si alguien está en peligro ahora mismo, llama al número de emergencias.",
+  "fr": "Si quelqu'un est en danger en ce moment, appelez le numéro d'urgence.",
+  "hi": "अगर अभी कोई ख़तरे में है, तो अपने स्थानीय आपातकालीन नंबर पर कॉल करें।",
+  "it": "Se qualcuno è in pericolo in questo momento, chiama il numero di emergenza.",
+  "ja": "今まさに誰かが危険な状態なら、緊急通報番号に電話してください。",
+  "pt": "Se alguém estiver em perigo agora, ligue para o número de emergência.",
+  "zh": "如果有人此刻有危险，请拨打当地紧急电话。"
+ },
+ "If nothing changes, take it to the principal, then the school board.": {
+  "de": "Wenn sich nichts ändert, geh zur Schulleitung und dann zur Schulbehörde.",
+  "es": "Si nada cambia, acude al director y después a la junta escolar.",
+  "fr": "Si rien ne change, adressez-vous au directeur, puis à l'académie.",
+  "hi": "अगर कुछ नहीं बदलता, तो प्रिंसिपल से, फिर स्कूल बोर्ड से बात करें।",
+  "it": "Se non cambia nulla, rivolgiti al preside e poi al provveditorato.",
+  "ja": "変わらなければ校長に、それでもだめなら教育委員会に相談しましょう。",
+  "pt": "Se nada mudar, fale com o diretor e depois com a direção escolar.",
+  "zh": "如果没有改善，找校长，再找教育主管部门。"
+ },
+ "It's waiting in Tenzy. Open Tenzy and it opens straight on your file.": {
+  "de": "Es wartet in Tenzy. Öffne Tenzy, dann geht es direkt bei deiner Datei auf.",
+  "es": "Te espera en Tenzy. Abre Tenzy y se abrirá directamente en tu archivo.",
+  "fr": "Il vous attend dans Tenzy. Ouvrez Tenzy, il s'ouvrira directement sur votre fichier.",
+  "hi": "यह Tenzy में इंतज़ार कर रहा है। Tenzy खोलें, यह सीधे आपकी फ़ाइल पर खुलेगा।",
+  "it": "Ti aspetta in Tenzy. Apri Tenzy e si aprirà direttamente sul tuo file.",
+  "ja": "Tenzyで待っています。Tenzyを開くと、すぐにこのファイルが開きます。",
+  "pt": "Está à sua espera no Tenzy. Abra o Tenzy e ele abre logo no seu ficheiro.",
+  "zh": "它已在 Tenzy 里等你。打开 Tenzy，会直接打开你的文件。"
+ },
+ "Keep screenshots of any messages or posts. Don't reply to the bully.": {
+  "de": "Mach Screenshots von Nachrichten oder Posts. Antworte nicht auf die mobbende Person.",
+  "es": "Guarda capturas de mensajes o publicaciones. No respondas al acosador.",
+  "fr": "Gardez des captures des messages ou publications. Ne répondez pas au harceleur.",
+  "hi": "किसी भी मैसेज या पोस्ट के स्क्रीनशॉट रखें। धमकाने वाले को जवाब न दें।",
+  "it": "Conserva gli screenshot di messaggi o post. Non rispondere al bullo.",
+  "ja": "メッセージや投稿はスクリーンショットで残しましょう。いじめる相手には返信しないこと。",
+  "pt": "Guarde capturas de mensagens ou publicações. Não responda a quem faz bullying.",
+  "zh": "保存相关消息或帖子的截图，不要回复欺负人的人。"
+ },
+ "Listen calmly and tell them it's not their fault. Thank them for telling you.": {
+  "de": "Hör ruhig zu und sag, dass es nicht ihre Schuld ist. Danke fürs Erzählen.",
+  "es": "Escucha con calma y dile que no es su culpa. Agradécele que te lo haya contado.",
+  "fr": "Écoutez calmement et dites-lui que ce n'est pas sa faute. Remerciez-le de vous l'avoir dit.",
+  "hi": "शांति से सुनें और बताएँ कि यह उनकी ग़लती नहीं है। बताने के लिए धन्यवाद दें।",
+  "it": "Ascolta con calma e digli che non è colpa sua. Ringrazialo per avertelo detto.",
+  "ja": "落ち着いて話を聞き、あなたのせいではないと伝え、話してくれたことに感謝しましょう。",
+  "pt": "Ouça com calma e diga que não é culpa dele. Agradeça por lhe ter contado.",
+  "zh": "平静地倾听，告诉孩子这不是他的错，谢谢他告诉你。"
+ },
+ "Make it clear": {
+  "de": "Klarheit schaffen",
+  "es": "Aclara la situación",
+  "fr": "Y voir clair",
+  "hi": "साफ़ समझें",
+  "it": "Fai chiarezza",
+  "ja": "状況を整理する",
+  "pt": "Clarifique",
+  "zh": "先理清楚"
+ },
+ "Nothing came through from that app. Try sharing it again, or open the file from the Files app.": {
+  "de": "Aus dieser App kam nichts an. Teile es noch einmal oder öffne die Datei in der Dateien-App.",
+  "es": "No llegó nada desde esa app. Prueba a compartirlo otra vez o abre el archivo desde la app Archivos.",
+  "fr": "Rien n'est arrivé depuis cette app. Partagez-le à nouveau ou ouvrez le fichier depuis l'app Fichiers.",
+  "hi": "उस ऐप से कुछ नहीं आया। फिर से शेयर करें, या Files ऐप से फ़ाइल खोलें।",
+  "it": "Da quell'app non è arrivato nulla. Prova a condividerlo di nuovo o apri il file dall'app File.",
+  "ja": "そのアプリから何も届きませんでした。もう一度共有するか、ファイルAppから開いてください。",
+  "pt": "Não chegou nada dessa app. Tente partilhar de novo ou abra o ficheiro na app Ficheiros.",
+  "zh": "那个应用没有传过来任何内容。请重新分享，或在“文件”App 中打开该文件。"
+ },
+ "One small file to send": {
+  "de": "Eine kleine Datei zum Senden",
+  "es": "Un archivo pequeño para enviar",
+  "fr": "Un seul petit fichier à envoyer",
+  "hi": "भेजने के लिए एक छोटी फ़ाइल",
+  "it": "Un solo file piccolo da inviare",
+  "ja": "送りやすい1つの小さなファイルに",
+  "pt": "Um ficheiro pequeno para enviar",
+  "zh": "打包成一个小文件发送"
+ },
+ "One tap writes the email for you": {
+  "de": "Ein Tipp schreibt die E-Mail für dich",
+  "es": "Un toque escribe el correo por ti",
+  "fr": "Un toucher rédige l'e-mail pour vous",
+  "hi": "एक टैप में ईमेल तैयार",
+  "it": "Un tocco e l'email è pronta",
+  "ja": "タップするだけでメールを作成",
+  "pt": "Um toque escreve o email por si",
+  "zh": "轻点一下即可写好邮件"
+ },
+ "Open in Tenzy": {
+  "de": "In Tenzy öffnen",
+  "es": "Abrir en Tenzy",
+  "fr": "Ouvrir dans Tenzy",
+  "hi": "Tenzy में खोलें",
+  "it": "Apri in Tenzy",
+  "ja": "Tenzyで開く",
+  "pt": "Abrir no Tenzy",
+  "zh": "在 Tenzy 中打开"
+ },
+ "Open it and everything for it": {
+  "de": "Öffnen und alles dafür",
+  "es": "Ábrelo y todo lo que puedes hacer",
+  "fr": "L'ouvrir, et tout le reste",
+  "hi": "खोलें और इसके सारे विकल्प",
+  "it": "Aprilo e tutto ciò che puoi farci",
+  "ja": "開く・できることすべて",
+  "pt": "Abri-lo e tudo o que dá para fazer",
+  "zh": "打开它及所有相关操作"
+ },
+ "Open it, or see what Tenzy can do with it": {
+  "de": "Öffnen, oder sehen, was Tenzy damit kann",
+  "es": "Ábrelo o mira lo que Tenzy puede hacer",
+  "fr": "L'ouvrir, ou voir ce que Tenzy peut en faire",
+  "hi": "खोलें, या देखें Tenzy इससे क्या कर सकता है",
+  "it": "Aprilo o guarda cosa può farci Tenzy",
+  "ja": "開く、またはTenzyでできることを見る",
+  "pt": "Abri-lo ou ver o que o Tenzy faz com ele",
+  "zh": "打开，或看看 Tenzy 能做什么"
+ },
+ "Open with another app": {
+  "de": "Mit anderer App öffnen",
+  "es": "Abrir con otra app",
+  "fr": "Ouvrir avec une autre app",
+  "hi": "किसी और ऐप में खोलें",
+  "it": "Apri con un'altra app",
+  "ja": "ほかのAppで開く",
+  "pt": "Abrir com outra app",
+  "zh": "用其他 App 打开"
+ },
+ "Pick the one person who can help most, and contact them": {
+  "de": "Die eine Person wählen, die am meisten helfen kann, und sie kontaktieren",
+  "es": "Elige a la persona que más puede ayudar y contáctala",
+  "fr": "Choisir la personne qui peut le plus aider, et la contacter",
+  "hi": "सबसे ज़्यादा मदद कर सकने वाले एक व्यक्ति को चुनें और संपर्क करें",
+  "it": "Scegli la persona che può aiutarti di più e contattala",
+  "ja": "一番助けになる人を一人決めて連絡する",
+  "pt": "Escolha a pessoa que mais pode ajudar e contacte-a",
+  "zh": "选出最能帮上忙的那个人，联系他"
+ },
+ "Play it here": {
+  "de": "Hier abspielen",
+  "es": "Reprodúcelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं चलाएँ",
+  "it": "Riproducilo qui",
+  "ja": "ここで再生",
+  "pt": "Reproduzir aqui",
+  "zh": "在这里播放"
+ },
+ "Plays for": {
+  "de": "Dauer",
+  "es": "Dura",
+  "fr": "Durée",
+  "hi": "अवधि",
+  "it": "Durata",
+  "ja": "再生時間",
+  "pt": "Duração",
+  "zh": "时长"
+ },
+ "Read it here": {
+  "de": "Hier lesen",
+  "es": "Léelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं पढ़ें",
+  "it": "Leggilo qui",
+  "ja": "ここで読む",
+  "pt": "Ler aqui",
+  "zh": "在这里阅读"
+ },
+ "Ready in Tenzy": {
+  "de": "Bereit in Tenzy",
+  "es": "Listo en Tenzy",
+  "fr": "Prêt dans Tenzy",
+  "hi": "Tenzy में तैयार",
+  "it": "Pronto in Tenzy",
+  "ja": "Tenzyで準備完了",
+  "pt": "Pronto no Tenzy",
+  "zh": "已在 Tenzy 中准备好"
+ },
+ "See each one here": {
+  "de": "Jede einzeln hier ansehen",
+  "es": "Ve cada uno aquí",
+  "fr": "Voir chacun ici",
+  "hi": "हर एक यहीं देखें",
+  "it": "Guardali uno per uno qui",
+  "ja": "ここで1つずつ見る",
+  "pt": "Ver cada um aqui",
+  "zh": "在这里逐个查看"
+ },
+ "See each one right here": {
+  "de": "Jede einzeln gleich hier ansehen",
+  "es": "Ve cada uno aquí mismo",
+  "fr": "Voir chacun ici même",
+  "hi": "हर एक यहीं तुरंत देखें",
+  "it": "Guardali uno per uno proprio qui",
+  "ja": "この場で1つずつ見る",
+  "pt": "Ver cada um aqui mesmo",
+  "zh": "就在这里逐个查看"
+ },
+ "See it right here": {
+  "de": "Gleich hier ansehen",
+  "es": "Velo aquí mismo",
+  "fr": "Le voir ici même",
+  "hi": "यहीं तुरंत देखें",
+  "it": "Guardalo proprio qui",
+  "ja": "この場で見る",
+  "pt": "Ver aqui mesmo",
+  "zh": "就在这里查看"
+ },
+ "See what's inside": {
+  "de": "Sehen, was drin ist",
+  "es": "Mira lo que hay dentro",
+  "fr": "Voir ce qu'il contient",
+  "hi": "अंदर क्या है देखें",
+  "it": "Guarda cosa c'è dentro",
+  "ja": "中身を見る",
+  "pt": "Ver o que tem dentro",
+  "zh": "查看里面的内容"
+ },
+ "Send it to an app made for it": {
+  "de": "An eine passende App senden",
+  "es": "Envíalo a una app hecha para ello",
+  "fr": "L'envoyer à une app faite pour ça",
+  "hi": "इसके लिए बने ऐप में भेजें",
+  "it": "Invialo a un'app fatta apposta",
+  "ja": "対応するAppに送る",
+  "pt": "Enviar para uma app feita para isso",
+  "zh": "发送到合适的 App"
+ },
+ "Send them on together": {
+  "de": "Alle zusammen weitergeben",
+  "es": "Envíalos todos juntos",
+  "fr": "Les envoyer tous ensemble",
+  "hi": "सबको एक साथ भेजें",
+  "it": "Inviali tutti insieme",
+  "ja": "まとめて送る",
+  "pt": "Enviá-los todos juntos",
+  "zh": "一起发送"
+ },
+ "Several files": {
+  "de": "Mehrere Dateien",
+  "es": "Varios archivos",
+  "fr": "Plusieurs fichiers",
+  "hi": "कई फ़ाइलें",
+  "it": "Più file",
+  "ja": "複数のファイル",
+  "pt": "Vários ficheiros",
+  "zh": "多个文件"
+ },
+ "Share or save them all": {
+  "de": "Alle teilen oder sichern",
+  "es": "Comparte o guarda todos",
+  "fr": "Tout partager ou enregistrer",
+  "hi": "सब शेयर या सेव करें",
+  "it": "Condividi o salva tutti",
+  "ja": "すべて共有・保存",
+  "pt": "Partilhar ou guardar todos",
+  "zh": "全部分享或保存"
+ },
+ "Someone is being bullied, and you want to know what to do.": {
+  "de": "Jemand wird gemobbt, und du willst wissen, was zu tun ist.",
+  "es": "Alguien sufre acoso y quieres saber qué hacer.",
+  "fr": "Quelqu'un est harcelé, et vous voulez savoir quoi faire.",
+  "hi": "किसी को धमकाया जा रहा है, और आप जानना चाहते हैं कि क्या करें।",
+  "it": "Qualcuno subisce bullismo e vuoi sapere cosa fare.",
+  "ja": "誰かがいじめに遭っていて、どうすればいいか知りたいのですね。",
+  "pt": "Alguém está a sofrer bullying e quer saber o que fazer.",
+  "zh": "有人被欺负了，你想知道该怎么做。"
+ },
+ "Start with a calm talk tonight, then contact the school tomorrow with what you've written down. If your child is hurt, threatened or scared to go to school, call the school today.": {
+  "de": "Fang heute Abend mit einem ruhigen Gespräch an und melde dich morgen mit deinen Notizen bei der Schule. Ist dein Kind verletzt, bedroht oder hat Angst vor der Schule, ruf noch heute an.",
+  "es": "Empieza esta noche con una charla tranquila y mañana contacta con el colegio con lo que hayas anotado. Si tu hijo está herido, amenazado o tiene miedo de ir, llama hoy al colegio.",
+  "fr": "Commencez ce soir par une discussion calme, puis contactez l'école demain avec vos notes. Si votre enfant est blessé, menacé ou a peur d'y aller, appelez l'école dès aujourd'hui.",
+  "hi": "आज रात शांति से बात करें, फिर कल अपने नोट्स के साथ स्कूल से संपर्क करें। अगर बच्चे को चोट लगी है, धमकाया गया है या वह स्कूल जाने से डरता है, तो आज ही स्कूल को फ़ोन करें।",
+  "it": "Inizia stasera con una conversazione tranquilla, poi domani contatta la scuola con i tuoi appunti. Se tuo figlio è ferito, minacciato o ha paura di andare a scuola, chiama oggi stesso.",
+  "ja": "今夜は落ち着いて話を聞き、明日メモを持って学校に連絡しましょう。けがをしている、脅されている、学校に行くのを怖がっている場合は、今日中に学校へ電話を。",
+  "pt": "Comece hoje à noite com uma conversa calma e amanhã contacte a escola com o que anotou. Se o seu filho estiver magoado, ameaçado ou com medo de ir à escola, ligue hoje mesmo.",
+  "zh": "今晚先平静地谈一谈，明天带着记录联系学校。如果孩子受了伤、受到威胁或害怕上学，今天就给学校打电话。"
+ },
+ "Steps that usually help": {
+  "de": "Schritte, die meist helfen",
+  "es": "Pasos que suelen ayudar",
+  "fr": "Des étapes qui aident souvent",
+  "hi": "आमतौर पर मदद करने वाले कदम",
+  "it": "Passi che di solito aiutano",
+  "ja": "たいてい役立つステップ",
+  "pt": "Passos que costumam ajudar",
+  "zh": "通常有帮助的步骤"
+ },
+ "Talk with your child somewhere calm and just listen": {
+  "de": "In Ruhe mit deinem Kind reden und einfach zuhören",
+  "es": "Habla con tu hijo en un lugar tranquilo y solo escucha",
+  "fr": "Parler avec votre enfant au calme et simplement écouter",
+  "hi": "शांत जगह पर बच्चे से बात करें और बस सुनें",
+  "it": "Parla con tuo figlio in un posto tranquillo e ascolta",
+  "ja": "落ち着ける場所で子どもと話し、ただ聞く",
+  "pt": "Converse com o seu filho num sítio calmo e apenas ouça",
+  "zh": "找个安静的地方和孩子聊聊，只是倾听"
+ },
+ "Tap the Tenzy alert at the top to open it.": {
+  "de": "Tippe oben auf die Tenzy-Mitteilung, um es zu öffnen.",
+  "es": "Toca el aviso de Tenzy arriba para abrirlo.",
+  "fr": "Touchez l'alerte Tenzy en haut pour l'ouvrir.",
+  "hi": "खोलने के लिए ऊपर Tenzy की सूचना पर टैप करें।",
+  "it": "Tocca l'avviso di Tenzy in alto per aprirlo.",
+  "ja": "上に出るTenzyの通知をタップして開いてください。",
+  "pt": "Toque no aviso do Tenzy no topo para abrir.",
+  "zh": "轻点顶部的 Tenzy 通知即可打开。"
+ },
+ "Tap to open your file.": {
+  "de": "Tippen, um deine Datei zu öffnen.",
+  "es": "Toca para abrir tu archivo.",
+  "fr": "Touchez pour ouvrir votre fichier.",
+  "hi": "अपनी फ़ाइल खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire il file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir o seu ficheiro.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Tap to open your files.": {
+  "de": "Tippen, um deine Dateien zu öffnen.",
+  "es": "Toca para abrir tus archivos.",
+  "fr": "Touchez pour ouvrir vos fichiers.",
+  "hi": "अपनी फ़ाइलें खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire i file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir os seus ficheiros.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Tell them today. Problems shared get smaller.": {
+  "de": "Sag es ihnen heute. Geteilte Probleme werden kleiner.",
+  "es": "Cuéntaselo hoy. Los problemas compartidos se hacen más pequeños.",
+  "fr": "Parlez-leur aujourd'hui. Un problème partagé devient plus petit.",
+  "hi": "आज ही बताएँ। बाँटने से समस्याएँ छोटी हो जाती हैं।",
+  "it": "Diglielo oggi. I problemi condivisi diventano più piccoli.",
+  "ja": "今日伝えましょう。人に話すと問題は小さくなります。",
+  "pt": "Conte-lhes hoje. Problemas partilhados ficam mais pequenos.",
+  "zh": "今天就告诉他们。说出来，问题就会变小。"
+ },
+ "Tenzy opens on it, with everything it can do for this kind of file.": {
+  "de": "Tenzy öffnet sich damit – mit allem, was es für diese Art Datei kann.",
+  "es": "Tenzy se abre con él, con todo lo que puede hacer con este tipo de archivo.",
+  "fr": "Tenzy s'ouvre dessus, avec tout ce qu'il sait faire pour ce type de fichier.",
+  "hi": "Tenzy इसी पर खुलेगा, इस तरह की फ़ाइल के सारे विकल्पों के साथ।",
+  "it": "Tenzy si apre su questo file, con tutto ciò che può fare per questo tipo di file.",
+  "ja": "Tenzyがこのファイルを開き、この種類のファイルでできることをすべて表示します。",
+  "pt": "O Tenzy abre-se nele, com tudo o que consegue fazer com este tipo de ficheiro.",
+  "zh": "Tenzy 会直接打开它，并列出这类文件能做的所有事。"
+ },
+ "Think of one person who can do something about it, and one who can support you.": {
+  "de": "Denk an eine Person, die etwas tun kann, und eine, die dich unterstützt.",
+  "es": "Piensa en una persona que pueda hacer algo y en otra que pueda apoyarte.",
+  "fr": "Pensez à une personne qui peut agir, et à une autre qui peut vous soutenir.",
+  "hi": "एक ऐसे व्यक्ति के बारे में सोचें जो इसमें कुछ कर सके, और एक जो आपका साथ दे।",
+  "it": "Pensa a una persona che può fare qualcosa e a una che può sostenerti.",
+  "ja": "何とかできる人を一人、支えてくれる人を一人思い浮かべましょう。",
+  "pt": "Pense numa pessoa que possa fazer algo e noutra que o possa apoiar.",
+  "zh": "想一个能解决问题的人，再想一个能支持你的人。"
+ },
+ "What helps most with bullying": {
+  "de": "Was bei Mobbing am meisten hilft",
+  "es": "Lo que más ayuda ante el acoso",
+  "fr": "Ce qui aide le plus face au harcèlement",
+  "hi": "धमकाने के मामले में सबसे ज़्यादा क्या मदद करता है",
+  "it": "Cosa aiuta di più contro il bullismo",
+  "ja": "いじめに一番効くこと",
+  "pt": "O que mais ajuda contra o bullying",
+  "zh": "应对欺凌最有用的做法"
+ },
+ "What should I say first?": {
+  "de": "Was sage ich zuerst?",
+  "es": "¿Qué digo primero?",
+  "fr": "Que dois-je dire en premier ?",
+  "hi": "पहले मुझे क्या कहना चाहिए?",
+  "it": "Cosa dico per prima cosa?",
+  "ja": "最初に何と言えばいい？",
+  "pt": "O que devo dizer primeiro?",
+  "zh": "我先说什么？"
+ },
+ "What should I say to the teacher?": {
+  "de": "Was sage ich der Lehrkraft?",
+  "es": "¿Qué le digo al profesor?",
+  "fr": "Que dire à l'enseignant ?",
+  "hi": "मैं शिक्षक से क्या कहूँ?",
+  "it": "Cosa dico all'insegnante?",
+  "ja": "先生に何と言えばいい？",
+  "pt": "O que digo ao professor?",
+  "zh": "我该跟老师说什么？"
+ },
+ "Who should I talk to about this?": {
+  "de": "Mit wem sollte ich darüber reden?",
+  "es": "¿Con quién debería hablar de esto?",
+  "fr": "À qui devrais-je en parler ?",
+  "hi": "मुझे इस बारे में किससे बात करनी चाहिए?",
+  "it": "Con chi dovrei parlarne?",
+  "ja": "誰に相談すればいい？",
+  "pt": "Com quem devo falar sobre isto?",
+  "zh": "我该找谁谈这件事？"
+ },
+ "With the school": {
+  "de": "Mit der Schule",
+  "es": "Con el colegio",
+  "fr": "Avec l'école",
+  "hi": "स्कूल के साथ",
+  "it": "Con la scuola",
+  "ja": "学校と",
+  "pt": "Com a escola",
+  "zh": "和学校沟通"
+ },
+ "Write down what happened, with dates and names": {
+  "de": "Aufschreiben, was passiert ist, mit Datum und Namen",
+  "es": "Anota lo que pasó, con fechas y nombres",
+  "fr": "Noter ce qui s'est passé, avec dates et noms",
+  "hi": "जो हुआ उसे तारीख़ों और नामों के साथ लिखें",
+  "it": "Scrivi cosa è successo, con date e nomi",
+  "ja": "起きたことを日付と名前と一緒に書き留める",
+  "pt": "Anote o que aconteceu, com datas e nomes",
+  "zh": "记下发生的事，写上日期和名字"
+ },
+ "Write down what's happening and what you want to happen": {
+  "de": "Aufschreiben, was passiert und was passieren soll",
+  "es": "Anota lo que pasa y lo que quieres que pase",
+  "fr": "Noter ce qui se passe et ce que vous voulez obtenir",
+  "hi": "लिखें कि क्या हो रहा है और आप क्या होते देखना चाहते हैं",
+  "it": "Scrivi cosa succede e cosa vorresti che succedesse",
+  "ja": "何が起きていて、どうなってほしいかを書き出す",
+  "pt": "Anote o que está a acontecer e o que quer que aconteça",
+  "zh": "写下正在发生什么，以及你希望怎样"
+ },
+ "Write down what's happening in a few lines: what, who, since when.": {
+  "de": "Schreib in ein paar Zeilen auf, was los ist: was, wer, seit wann.",
+  "es": "Escribe en pocas líneas lo que pasa: qué, quién, desde cuándo.",
+  "fr": "Écrivez en quelques lignes ce qui se passe : quoi, qui, depuis quand.",
+  "hi": "कुछ लाइनों में लिखें कि क्या हो रहा है: क्या, कौन, कब से।",
+  "it": "Scrivi in poche righe cosa succede: cosa, chi, da quando.",
+  "ja": "何が起きているかを数行で書き出しましょう：何が、誰が、いつから。",
+  "pt": "Escreva em poucas linhas o que se passa: o quê, quem, desde quando.",
+  "zh": "用几句话写下发生了什么：什么事、谁、从什么时候开始。"
+ },
+ "Write the outcome you want. That tells you the next step.": {
+  "de": "Schreib auf, was am Ende stehen soll. Das zeigt dir den nächsten Schritt.",
+  "es": "Escribe el resultado que quieres. Eso te indica el siguiente paso.",
+  "fr": "Écrivez le résultat que vous voulez. Cela vous indique la prochaine étape.",
+  "hi": "जो नतीजा चाहते हैं, वह लिखें। उसी से अगला कदम पता चलता है।",
+  "it": "Scrivi il risultato che vuoi. Ti indica il passo successivo.",
+  "ja": "望む結果を書きましょう。それが次の一歩を教えてくれます。",
+  "pt": "Escreva o resultado que quer. Isso indica o próximo passo.",
+  "zh": "写下你想要的结果，下一步就清楚了。"
+ },
+ "You want to know what to do about a hard situation.": {
+  "de": "Du willst wissen, was du in einer schwierigen Lage tun kannst.",
+  "es": "Quieres saber qué hacer ante una situación difícil.",
+  "fr": "Vous voulez savoir quoi faire face à une situation difficile.",
+  "hi": "आप जानना चाहते हैं कि एक मुश्किल हालात में क्या करें।",
+  "it": "Vuoi sapere cosa fare in una situazione difficile.",
+  "ja": "難しい状況でどうすればいいか知りたいのですね。",
+  "pt": "Quer saber o que fazer perante uma situação difícil.",
+  "zh": "你想知道在困难的情况下该怎么做。"
+ },
+ "You're weighing up a decision.": {
+  "de": "Du wägst eine Entscheidung ab.",
+  "es": "Estás sopesando una decisión.",
+  "fr": "Vous pesez une décision.",
+  "hi": "आप एक फ़ैसले पर विचार कर रहे हैं।",
+  "it": "Stai valutando una decisione.",
+  "ja": "決断を比べて考えているのですね。",
+  "pt": "Está a ponderar uma decisão.",
+  "zh": "你正在权衡一个决定。"
+ },
+ "Your child is being bullied, and you want to help.": {
+  "de": "Dein Kind wird gemobbt, und du willst helfen.",
+  "es": "Tu hijo sufre acoso y quieres ayudarle.",
+  "fr": "Votre enfant est harcelé, et vous voulez l'aider.",
+  "hi": "आपके बच्चे को धमकाया जा रहा है, और आप मदद करना चाहते हैं।",
+  "it": "Tuo figlio subisce bullismo e vuoi aiutarlo.",
+  "ja": "お子さんがいじめに遭っていて、助けたいのですね。",
+  "pt": "O seu filho está a sofrer bullying e quer ajudar.",
+  "zh": "你的孩子被欺负了，你想帮助他。"
+ },
+ "Your file": {
+  "de": "Deine Datei",
+  "es": "Tu archivo",
+  "fr": "Votre fichier",
+  "hi": "आपकी फ़ाइल",
+  "it": "Il tuo file",
+  "ja": "あなたのファイル",
+  "pt": "O seu ficheiro",
+  "zh": "你的文件"
+ },
+ "Your files": {
+  "de": "Deine Dateien",
+  "es": "Tus archivos",
+  "fr": "Vos fichiers",
+  "hi": "आपकी फ़ाइलें",
+  "it": "I tuoi file",
+  "ja": "あなたのファイル",
+  "pt": "Os seus ficheiros",
+  "zh": "你的文件"
+ },
+ "Zip them together": {
+  "de": "Zusammen zippen",
+  "es": "Comprímelos juntos",
+  "fr": "Les compresser ensemble",
+  "hi": "सबको एक ज़िप में करें",
+  "it": "Comprimili insieme",
+  "ja": "まとめてZIPにする",
+  "pt": "Comprimi-los juntos",
+  "zh": "一起压缩成 ZIP"
+ },
+ "A file": {
+  "de": "Eine Datei",
+  "es": "Un archivo",
+  "fr": "Un fichier",
+  "hi": "एक फ़ाइल",
+  "it": "Un file",
+  "ja": "ファイル",
+  "pt": "Um ficheiro",
+  "zh": "一个文件"
+ },
+ "Pick any file": {
+  "de": "Beliebige Datei wählen",
+  "es": "Elegir cualquier archivo",
+  "fr": "Choisir n'importe quel fichier",
+  "hi": "कोई भी फ़ाइल चुनें",
+  "it": "Scegli un file qualsiasi",
+  "ja": "どのファイルでも選ぶ",
+  "pt": "Escolher qualquer ficheiro",
+  "zh": "选择任意文件"
+ },
+ "This phone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone.": {
+  "de": "Dieses Handy kann diese Art Video nicht selbst abspielen, deshalb macht Tenzy daraus auf deinem Handy ein MP4.",
+  "es": "Este teléfono no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en MP4 en tu teléfono.",
+  "fr": "Ce téléphone ne sait pas lire ce type de vidéo tout seul, alors Tenzy la transforme en MP4 sur votre téléphone.",
+  "hi": "यह फ़ोन इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर ही MP4 में बदल रहा है।",
+  "it": "Questo telefono non riesce a riprodurre da solo questo tipo di video, quindi Tenzy lo sta trasformando in un MP4 sul tuo telefono.",
+  "ja": "この端末はこの種類の動画をそのまま再生できないため、Tenzy が端末上で MP4 に変換しています。",
+  "pt": "Este telemóvel não consegue reproduzir sozinho este tipo de vídeo, por isso o Tenzy está a convertê-lo em MP4 no seu telemóvel.",
+  "zh": "这部手机无法直接播放这类视频，所以 Tenzy 正在手机上把它转换成 MP4。"
+ },
+ "Making it an MP4…": {
+  "de": "Wird zu MP4…",
+  "es": "Convirtiendo a MP4…",
+  "fr": "Conversion en MP4…",
+  "hi": "MP4 बना रहे हैं…",
+  "it": "Conversione in MP4…",
+  "ja": "MP4 に変換中…",
+  "pt": "A converter para MP4…",
+  "zh": "正在转换为 MP4…"
+ },
+ "DVD video": {
+  "de": "DVD-Video",
+  "es": "Vídeo de DVD",
+  "fr": "Vidéo DVD",
+  "hi": "DVD वीडियो",
+  "it": "Video DVD",
+  "ja": "DVD ビデオ",
+  "pt": "Vídeo de DVD",
+  "zh": "DVD 视频"
+ },
+ "MPEG video": {
+  "de": "MPEG-Video",
+  "es": "Vídeo MPEG",
+  "fr": "Vidéo MPEG",
+  "hi": "MPEG वीडियो",
+  "it": "Video MPEG",
+  "ja": "MPEG ビデオ",
+  "pt": "Vídeo MPEG",
+  "zh": "MPEG 视频"
+ },
+ "Windows Media video": {
+  "de": "Windows-Media-Video",
+  "es": "Vídeo de Windows Media",
+  "fr": "Vidéo Windows Media",
+  "hi": "Windows Media वीडियो",
+  "it": "Video Windows Media",
+  "ja": "Windows Media ビデオ",
+  "pt": "Vídeo Windows Media",
+  "zh": "Windows Media 视频"
+ },
+ "Flash video": {
+  "de": "Flash-Video",
+  "es": "Vídeo Flash",
+  "fr": "Vidéo Flash",
+  "hi": "Flash वीडियो",
+  "it": "Video Flash",
+  "ja": "Flash ビデオ",
+  "pt": "Vídeo Flash",
+  "zh": "Flash 视频"
+ },
+ "RealVideo": {
+  "de": "RealVideo",
+  "es": "RealVideo",
+  "fr": "RealVideo",
+  "hi": "RealVideo",
+  "it": "RealVideo",
+  "ja": "RealVideo",
+  "pt": "RealVideo",
+  "zh": "RealVideo"
+ },
+ "AVI video": {
+  "de": "AVI-Video",
+  "es": "Vídeo AVI",
+  "fr": "Vidéo AVI",
+  "hi": "AVI वीडियो",
+  "it": "Video AVI",
+  "ja": "AVI ビデオ",
+  "pt": "Vídeo AVI",
+  "zh": "AVI 视频"
+ },
+ "Camcorder video": {
+  "de": "Camcorder-Video",
+  "es": "Vídeo de videocámara",
+  "fr": "Vidéo de caméscope",
+  "hi": "कैमकॉर्डर वीडियो",
+  "it": "Video della videocamera",
+  "ja": "ビデオカメラの動画",
+  "pt": "Vídeo de câmara de vídeo",
+  "zh": "摄像机视频"
+ },
+ "Your video is ready to play. Tap to see it.": {
+  "de": "Dein Video ist bereit. Tippe, um es anzusehen.",
+  "es": "Tu vídeo está listo. Toca para verlo.",
+  "fr": "Votre vidéo est prête. Touchez pour la voir.",
+  "hi": "आपका वीडियो चलने के लिए तैयार है। देखने के लिए टैप करें।",
+  "it": "Il tuo video è pronto. Tocca per vederlo.",
+  "ja": "動画の準備ができました。タップして見る。",
+  "pt": "O seu vídeo está pronto. Toque para o ver.",
+  "zh": "你的视频已可播放。轻点查看。"
+ },
+ "Old videos (DVD, WMV, Flash and more) are played with FFmpeg 7.1 (ffmpeg.org), licensed under the LGPL 2.1 and used unchanged as separate libraries. Its source: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Ask us for the exact build settings.": {
+  "de": "Alte Videos (DVD, WMV, Flash und mehr) werden mit FFmpeg 7.1 (ffmpeg.org) abgespielt, lizenziert unter der LGPL 2.1 und unverändert als eigene Bibliotheken genutzt. Quellcode: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Die genauen Build-Einstellungen bekommst du auf Anfrage.",
+  "es": "Los vídeos antiguos (DVD, WMV, Flash y más) se reproducen con FFmpeg 7.1 (ffmpeg.org), con licencia LGPL 2.1 y usado sin cambios como bibliotecas separadas. Su código fuente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Pídenos la configuración exacta de compilación.",
+  "fr": "Les anciennes vidéos (DVD, WMV, Flash et autres) sont lues avec FFmpeg 7.1 (ffmpeg.org), sous licence LGPL 2.1 et utilisé sans modification sous forme de bibliothèques séparées. Son code source : ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Demandez-nous les réglages de compilation exacts.",
+  "hi": "पुराने वीडियो (DVD, WMV, Flash और अन्य) FFmpeg 7.1 (ffmpeg.org) से चलाए जाते हैं, जो LGPL 2.1 के तहत लाइसेंस है और बिना बदलाव के अलग लाइब्रेरी के रूप में इस्तेमाल होता है। इसका सोर्स: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. सटीक बिल्ड सेटिंग्स के लिए हमसे पूछें।",
+  "it": "I video vecchi (DVD, WMV, Flash e altri) vengono riprodotti con FFmpeg 7.1 (ffmpeg.org), con licenza LGPL 2.1 e usato senza modifiche come librerie separate. Il codice sorgente: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Chiedici le impostazioni di compilazione esatte.",
+  "ja": "古い動画（DVD、WMV、Flash など）は FFmpeg 7.1（ffmpeg.org）で再生しています。LGPL 2.1 でライセンスされ、変更せずに個別のライブラリとして使っています。ソース：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。正確なビルド設定はお問い合わせください。",
+  "pt": "Os vídeos antigos (DVD, WMV, Flash e outros) são reproduzidos com o FFmpeg 7.1 (ffmpeg.org), licenciado sob a LGPL 2.1 e usado sem alterações como bibliotecas separadas. O código-fonte: ffmpeg.org/releases/ffmpeg-7.1.tar.xz. Peça-nos as definições exatas de compilação.",
+  "zh": "旧视频（DVD、WMV、Flash 等）使用 FFmpeg 7.1（ffmpeg.org）播放，采用 LGPL 2.1 许可，以独立库的形式原样使用。源代码：ffmpeg.org/releases/ffmpeg-7.1.tar.xz。如需确切的编译设置，请联系我们。"
+ },
+ "Read the licence": {
+  "de": "Lizenz lesen",
+  "es": "Leer la licencia",
+  "fr": "Lire la licence",
+  "hi": "लाइसेंस पढ़ें",
+  "it": "Leggi la licenza",
+  "ja": "ライセンスを読む",
+  "pt": "Ler a licença",
+  "zh": "阅读许可证"
+ },
+ "Hide the licence": {
+  "de": "Lizenz ausblenden",
+  "es": "Ocultar la licencia",
+  "fr": "Masquer la licence",
+  "hi": "लाइसेंस छिपाएँ",
+  "it": "Nascondi la licenza",
+  "ja": "ライセンスを隠す",
+  "pt": "Ocultar a licença",
+  "zh": "隐藏许可证"
+ },
+ "Tap a file to open it and see everything for it. Tap Select to save or share several at once.": {
+  "de": "Tippe auf eine Datei, um sie zu öffnen und alles dafür zu sehen. Tippe auf Auswählen, um mehrere auf einmal zu sichern oder zu teilen.",
+  "es": "Toca un archivo para abrirlo y ver todo lo que puedes hacer. Toca Seleccionar para guardar o compartir varios a la vez.",
+  "fr": "Touchez un fichier pour l'ouvrir et voir tout ce qu'on peut en faire. Touchez Sélectionner pour en enregistrer ou partager plusieurs à la fois.",
+  "hi": "किसी फ़ाइल को खोलने और उसके लिए सब कुछ देखने के लिए टैप करें। कई फ़ाइलें एक साथ सेव या शेयर करने के लिए चुनें पर टैप करें।",
+  "it": "Tocca un file per aprirlo e vedere tutto quello che puoi farci. Tocca Seleziona per salvarne o condividerne diversi insieme.",
+  "ja": "ファイルをタップすると開いて、できることがすべて表示されます。複数をまとめて保存・共有するには「選択」をタップ。",
+  "pt": "Toque num ficheiro para o abrir e ver tudo o que pode fazer com ele. Toque em Selecionar para guardar ou partilhar vários de uma vez.",
+  "zh": "轻点文件即可打开并查看能做的一切。轻点“选择”可一次保存或分享多个。"
+ },
+ "Send it on, or keep a copy": {
+  "de": "Weitergeben oder eine Kopie behalten",
+  "es": "Envíalo o guarda una copia",
+  "fr": "L'envoyer ou en garder une copie",
+  "hi": "आगे भेजें, या एक कॉपी रखें",
+  "it": "Invialo o tienine una copia",
+  "ja": "送る、またはコピーを保存",
+  "pt": "Enviar ou guardar uma cópia",
+  "zh": "发送出去，或保存一份"
+ },
+ "Playing straight from the file on your phone — nothing to wait for. Save it as an MP4 to keep or share it anywhere.": {
+  "de": "Wird direkt aus der Datei auf deinem Telefon abgespielt – kein Warten. Speichere es als MP4, um es zu behalten oder überall zu teilen.",
+  "es": "Se reproduce directamente desde el archivo en tu teléfono: nada que esperar. Guárdalo como MP4 para conservarlo o compartirlo donde quieras.",
+  "fr": "Lu directement depuis le fichier sur ton téléphone — rien à attendre. Enregistre-le en MP4 pour le garder ou le partager partout.",
+  "hi": "आपके फ़ोन की फ़ाइल से सीधे चल रहा है — कुछ भी इंतज़ार नहीं। इसे रखने या कहीं भी साझा करने के लिए MP4 के रूप में सहेजें।",
+  "it": "Viene riprodotto direttamente dal file sul telefono: niente attese. Salvalo come MP4 per tenerlo o condividerlo ovunque.",
+  "ja": "スマホ内のファイルからそのまま再生中 — 待ち時間なし。どこでも保存・共有できるよう、MP4として保存できます。",
+  "pt": "A reproduzir diretamente do ficheiro no teu telemóvel — nada a esperar. Guarda-o como MP4 para manter ou partilhar em qualquer lado.",
+  "zh": "正在直接播放手机上的文件——无需等待。保存为 MP4 即可留存或随处分享。"
+ },
+ "Getting a saveable MP4 ready…": {
+  "de": "MP4 zum Speichern wird vorbereitet …",
+  "es": "Preparando un MP4 para guardar…",
+  "fr": "Préparation d'un MP4 à enregistrer…",
+  "hi": "सहेजने योग्य MP4 तैयार हो रहा है…",
+  "it": "Preparazione di un MP4 da salvare…",
+  "ja": "保存できるMP4を準備中…",
+  "pt": "A preparar um MP4 para guardar…",
+  "zh": "正在准备可保存的 MP4…"
+ },
+ "Play again": {
+  "de": "Erneut abspielen",
+  "es": "Reproducir de nuevo",
+  "fr": "Revoir",
+  "hi": "फिर से चलाएँ",
+  "it": "Riproduci di nuovo",
+  "ja": "もう一度再生",
+  "pt": "Reproduzir de novo",
+  "zh": "再次播放"
+ },
+ "Playing video": {
+  "de": "Video wird abgespielt",
+  "es": "Reproduciendo vídeo",
+  "fr": "Lecture de la vidéo",
+  "hi": "वीडियो चल रहा है",
+  "it": "Riproduzione del video",
+  "ja": "動画を再生中",
+  "pt": "A reproduzir vídeo",
+  "zh": "正在播放视频"
+ },
+ "Video paused": {
+  "de": "Video pausiert",
+  "es": "Vídeo en pausa",
+  "fr": "Vidéo en pause",
+  "hi": "वीडियो रुका हुआ",
+  "it": "Video in pausa",
+  "ja": "動画を一時停止",
+  "pt": "Vídeo em pausa",
+  "zh": "视频已暂停"
+ },
+ "Video ended": {
+  "de": "Video beendet",
+  "es": "Vídeo finalizado",
+  "fr": "Vidéo terminée",
+  "hi": "वीडियो समाप्त",
+  "it": "Video terminato",
+  "ja": "動画終了",
+  "pt": "Vídeo terminado",
+  "zh": "视频已结束"
+ },
+ "Loading video": {
+  "de": "Video wird geladen",
+  "es": "Cargando vídeo",
+  "fr": "Chargement de la vidéo",
+  "hi": "वीडियो लोड हो रहा है",
+  "it": "Caricamento del video",
+  "ja": "動画を読み込み中",
+  "pt": "A carregar vídeo",
+  "zh": "正在加载视频"
+ },
+ "iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone. A long video can take a few minutes — it keeps going if you leave this screen, and you'll get a note when it's ready.": {
+  "de": "Das iPhone kann diese Art von Video nicht selbst abspielen, deshalb wandelt Tenzy es auf deinem Handy in ein MP4 um. Ein langes Video kann ein paar Minuten dauern – es läuft weiter, wenn du diesen Bildschirm verlässt, und du bekommst eine Nachricht, sobald es fertig ist.",
+  "es": "El iPhone no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en un MP4 en tu teléfono. Un vídeo largo puede tardar unos minutos; continúa aunque salgas de esta pantalla y te avisaremos cuando esté listo.",
+  "fr": "L'iPhone ne peut pas lire ce type de vidéo tout seul, alors Tenzy la convertit en MP4 sur votre téléphone. Une vidéo longue peut prendre quelques minutes — elle continue si vous quittez cet écran, et vous recevrez une note dès qu'elle est prête.",
+  "hi": "iPhone इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर MP4 में बदल रहा है। लंबा वीडियो कुछ मिनट ले सकता है — आप यह स्क्रीन छोड़ दें तब भी यह चलता रहता है, और तैयार होने पर आपको सूचना मिलेगी।",
+  "it": "L'iPhone non può riprodurre questo tipo di video da solo, quindi Tenzy lo sta convertendo in MP4 sul tuo telefono. Un video lungo può richiedere qualche minuto: continua anche se esci da questa schermata e ti avviseremo quando è pronto.",
+  "ja": "iPhoneはこの種類の動画をそのままでは再生できないため、Tenzyがこの端末上でMP4に変換しています。長い動画は数分かかることがあります。この画面を離れても処理は続き、できあがったらお知らせします。",
+  "pt": "O iPhone não consegue reproduzir este tipo de vídeo sozinho, por isso o Tenzy está a convertê-lo num MP4 no teu telemóvel. Um vídeo longo pode demorar alguns minutos — continua mesmo que saias deste ecrã e avisamos-te quando estiver pronto.",
+  "zh": "iPhone 无法直接播放这种视频，所以 Tenzy 正在你的手机上把它转换成 MP4。较长的视频可能需要几分钟——即使你离开此页面也会继续，完成后会通知你。"
+ },
+ "Turning it into an MP4…": {
+  "de": "Wird in ein MP4 umgewandelt …",
+  "es": "Convirtiéndolo en un MP4…",
+  "fr": "Conversion en MP4…",
+  "hi": "इसे MP4 में बदला जा रहा है…",
+  "it": "Conversione in MP4…",
+  "ja": "MP4に変換しています…",
+  "pt": "A converter num MP4…",
+  "zh": "正在转换为 MP4…"
+ },
+ "Your video is ready to play.": {
+  "de": "Dein Video ist bereit zum Abspielen.",
+  "es": "Tu vídeo está listo para reproducir.",
+  "fr": "Votre vidéo est prête à être lue.",
+  "hi": "आपका वीडियो चलाने के लिए तैयार है।",
+  "it": "Il tuo video è pronto per la riproduzione.",
+  "ja": "動画の再生準備ができました。",
+  "pt": "O teu vídeo está pronto para reproduzir.",
+  "zh": "你的视频已可播放。"
+ },
+ "Couldn't convert this video.": {
+  "de": "Dieses Video konnte nicht umgewandelt werden.",
+  "es": "No se pudo convertir este vídeo.",
+  "fr": "Impossible de convertir cette vidéo.",
+  "hi": "यह वीडियो नहीं बदला जा सका।",
+  "it": "Impossibile convertire questo video.",
+  "ja": "この動画を変換できませんでした。",
+  "pt": "Não foi possível converter este vídeo.",
+  "zh": "无法转换此视频。"
+ },
+ "You started": {
+  "de": "Du hast begonnen",
+  "es": "Empezaste",
+  "fr": "Vous avez commencé",
+  "hi": "आपने शुरू किया",
+  "it": "Hai iniziato",
+  "ja": "開始しました",
+  "pt": "Começaste",
+  "zh": "你开始了"
+ },
+ "It's ready when you are — tap to pick up where you left off.": {
+  "de": "Es ist bereit, wenn du es bist – tippe, um dort weiterzumachen, wo du aufgehört hast.",
+  "es": "Está listo cuando tú lo estés: toca para continuar donde lo dejaste.",
+  "fr": "C'est prêt quand vous l'êtes — appuyez pour reprendre là où vous en étiez.",
+  "hi": "जब आप तैयार हों तब यह तैयार है — वहीं से जारी रखने के लिए टैप करें जहाँ छोड़ा था।",
+  "it": "È pronto quando lo sei tu: tocca per riprendere da dove avevi lasciato.",
+  "ja": "準備はできています。タップすると続きから再開できます。",
+  "pt": "Está pronto quando tu estiveres — toca para continuar de onde paraste.",
+  "zh": "随时可以继续——点按以从上次中断处接着做。"
+ },
+ "Nothing to paste yet — copy a message or a screenshot first.": {
+  "de": "Noch nichts zum Einfügen – kopiere zuerst eine Nachricht oder einen Screenshot.",
+  "es": "Aún no hay nada que pegar: copia primero un mensaje o una captura de pantalla.",
+  "fr": "Rien à coller pour l'instant — copiez d'abord un message ou une capture d'écran.",
+  "hi": "चिपकाने के लिए अभी कुछ नहीं है — पहले कोई संदेश या स्क्रीनशॉट कॉपी करें।",
+  "it": "Non c'è ancora nulla da incollare: copia prima un messaggio o uno screenshot.",
+  "ja": "貼り付けるものがまだありません。まずメッセージかスクリーンショットをコピーしてください。",
+  "pt": "Ainda não há nada para colar — copie primeiro uma mensagem ou uma captura de ecrã.",
+  "zh": "还没有可粘贴的内容——请先复制一条消息或一张截图。"
+ },
+ "Already Pro on this account? Get it back": {
+  "de": "Schon Pro auf diesem Konto? Hol es dir zurück",
+  "es": "¿Ya tienes Pro en esta cuenta? Recupéralo",
+  "fr": "Déjà Pro sur ce compte ? Récupérez-le",
+  "hi": "इस खाते पर पहले से Pro हैं? उसे वापस पाएं",
+  "it": "Già Pro su questo account? Recuperalo",
+  "ja": "このアカウントですでにPro？復元します",
+  "pt": "Já tens Pro nesta conta? Recupera-o",
+  "zh": "此账号已是 Pro？恢复它"
+ },
+ "Checking your purchases…": {
+  "de": "Deine Käufe werden geprüft …",
+  "es": "Comprobando tus compras…",
+  "fr": "Vérification de vos achats…",
+  "hi": "आपकी खरीदारी जाँची जा रही है…",
+  "it": "Controllo dei tuoi acquisti…",
+  "ja": "購入内容を確認しています…",
+  "pt": "A verificar as tuas compras…",
+  "zh": "正在检查你的购买…"
+ },
+ "Tenzy Pro restored.": {
+  "de": "Tenzy Pro wiederhergestellt.",
+  "es": "Tenzy Pro restaurado.",
+  "fr": "Tenzy Pro restauré.",
+  "hi": "Tenzy Pro बहाल हो गया।",
+  "it": "Tenzy Pro ripristinato.",
+  "ja": "Tenzy Proを復元しました。",
+  "pt": "Tenzy Pro restaurado.",
+  "zh": "已恢复 Tenzy Pro。"
+ },
+ "No earlier purchase found on this account.": {
+  "de": "Kein früherer Kauf für dieses Konto gefunden.",
+  "es": "No se encontró ninguna compra anterior en esta cuenta.",
+  "fr": "Aucun achat antérieur trouvé sur ce compte.",
+  "hi": "इस खाते पर कोई पुरानी खरीदारी नहीं मिली।",
+  "it": "Nessun acquisto precedente trovato su questo account.",
+  "ja": "このアカウントに以前の購入は見つかりませんでした。",
+  "pt": "Nenhuma compra anterior encontrada nesta conta.",
+  "zh": "此账号未找到以前的购买。"
+ },
+ "Change or cancel in Google Play": {
+  "de": "In Google Play ändern oder kündigen",
+  "es": "Cambia o cancela en Google Play",
+  "fr": "Modifier ou annuler dans Google Play",
+  "hi": "Google Play में बदलें या रद्द करें",
+  "it": "Modifica o annulla in Google Play",
+  "ja": "Google Playで変更または解約",
+  "pt": "Alterar ou cancelar no Google Play",
+  "zh": "在 Google Play 中更改或取消"
+ },
+ "How your data is handled": {
+  "de": "Wie mit deinen Daten umgegangen wird",
+  "es": "Cómo se tratan tus datos",
+  "fr": "Comment vos données sont traitées",
+  "hi": "आपके डेटा का उपयोग कैसे होता है",
+  "it": "Come vengono gestiti i tuoi dati",
+  "ja": "データの扱いについて",
+  "pt": "Como os teus dados são tratados",
+  "zh": "你的数据如何处理"
+ },
+ "Terms of Service": {
+  "de": "Nutzungsbedingungen",
+  "es": "Términos del servicio",
+  "fr": "Conditions d'utilisation",
+  "hi": "सेवा की शर्तें",
+  "it": "Termini di servizio",
+  "ja": "利用規約",
+  "pt": "Termos de Serviço",
+  "zh": "服务条款"
+ },
+ "The agreement in plain words": {
+  "de": "Die Vereinbarung in einfachen Worten",
+  "es": "El acuerdo en palabras sencillas",
+  "fr": "L'accord en mots simples",
+  "hi": "सरल शब्दों में समझौता",
+  "it": "L'accordo in parole semplici",
+  "ja": "わかりやすい言葉での規約",
+  "pt": "O acordo em palavras simples",
+  "zh": "用简单的话说明协议"
+ },
+ "Scene": {
+  "de": "Szene",
+  "es": "Escena",
+  "fr": "Scène",
+  "hi": "दृश्य",
+  "it": "Scena",
+  "ja": "シーン",
+  "pt": "Cena",
+  "zh": "场景"
+ },
+ "In a mirror": {
+  "de": "Im Spiegel",
+  "es": "En un espejo",
+  "fr": "Dans un miroir",
+  "hi": "आईने में",
+  "it": "In uno specchio",
+  "ja": "鏡の中に",
+  "pt": "Num espelho",
+  "zh": "镜子里"
+ },
+ "At the beach": {
+  "de": "Am Strand",
+  "es": "En la playa",
+  "fr": "À la plage",
+  "hi": "समुद्र तट पर",
+  "it": "In spiaggia",
+  "ja": "ビーチで",
+  "pt": "Na praia",
+  "zh": "在海滩"
+ },
+ "Times Square": {
+  "de": "Times Square",
+  "es": "Times Square",
+  "fr": "Times Square",
+  "hi": "टाइम्स स्क्वायर",
+  "it": "Times Square",
+  "ja": "タイムズスクエア",
+  "pt": "Times Square",
+  "zh": "时代广场"
+ },
+ "On the big screen": {
+  "de": "Auf der Leinwand",
+  "es": "En la gran pantalla",
+  "fr": "Sur grand écran",
+  "hi": "बड़े पर्दे पर",
+  "it": "Sul grande schermo",
+  "ja": "大スクリーンに",
+  "pt": "No grande ecrã",
+  "zh": "大银幕上"
+ },
+ "On the TV": {
+  "de": "Im Fernsehen",
+  "es": "En la tele",
+  "fr": "À la télé",
+  "hi": "टीवी पर",
+  "it": "In TV",
+  "ja": "テレビに",
+  "pt": "Na TV",
+  "zh": "在电视上"
+ },
+ "On a phone": {
+  "de": "Auf einem Handy",
+  "es": "En un móvil",
+  "fr": "Sur un téléphone",
+  "hi": "फ़ोन पर",
+  "it": "Su un telefono",
+  "ja": "スマホに",
+  "pt": "Num telemóvel",
+  "zh": "在手机上"
+ },
+ "Framed on the wall": {
+  "de": "Gerahmt an der Wand",
+  "es": "Enmarcado en la pared",
+  "fr": "Encadré au mur",
+  "hi": "दीवार पर फ़्रेम में",
+  "it": "Incorniciato alla parete",
+  "ja": "壁の額縁に",
+  "pt": "Emoldurado na parede",
+  "zh": "挂在墙上的相框"
+ },
+ "On the jumbotron": {
+  "de": "Auf der Stadionleinwand",
+  "es": "En la pantalla gigante",
+  "fr": "Sur l'écran géant",
+  "hi": "स्टेडियम स्क्रीन पर",
+  "it": "Sul maxischermo",
+  "ja": "スタジアムの大型ビジョンに",
+  "pt": "No ecrã gigante",
+  "zh": "在巨型屏幕上"
+ },
+ "Magazine cover": {
+  "de": "Magazin-Cover",
+  "es": "Portada de revista",
+  "fr": "Couverture de magazine",
+  "hi": "मैगज़ीन कवर",
+  "it": "Copertina di rivista",
+  "ja": "雑誌の表紙",
+  "pt": "Capa de revista",
+  "zh": "杂志封面"
+ },
+ "As a hologram": {
+  "de": "Als Hologramm",
+  "es": "Como holograma",
+  "fr": "En hologramme",
+  "hi": "होलोग्राम के रूप में",
+  "it": "Come ologramma",
+  "ja": "ホログラムとして",
+  "pt": "Como holograma",
+  "zh": "全息影像"
+ },
+ "Your whole video, placed into a scene — on a billboard, in a mirror, at the beach, on the big screen, a TV, a phone, a frame, a jumbotron, a magazine or a hologram. Tap one to see it; tap None to take it off.": {
+  "de": "Dein ganzes Video, in eine Szene gesetzt — auf eine Werbetafel, in einen Spiegel, an den Strand, auf die große Leinwand, einen Fernseher, ein Handy, einen Rahmen, eine Stadionleinwand, ein Magazin oder als Hologramm. Tippe eine an, um sie zu sehen; tippe „Keine“, um sie zu entfernen.",
+  "es": "Todo tu vídeo, puesto en una escena: en una valla, en un espejo, en la playa, en la gran pantalla, una tele, un móvil, un marco, una pantalla gigante, una revista o un holograma. Toca una para verla; toca Ninguna para quitarla.",
+  "fr": "Toute ta vidéo, placée dans une scène : sur un panneau, dans un miroir, à la plage, sur grand écran, une télé, un téléphone, un cadre, un écran géant, un magazine ou en hologramme. Touche-en une pour la voir ; touche Aucune pour l'enlever.",
+  "hi": "आपका पूरा वीडियो किसी दृश्य में — बिलबोर्ड पर, आईने में, समुद्र तट पर, बड़े पर्दे पर, टीवी, फ़ोन, फ़्रेम, स्टेडियम स्क्रीन, मैगज़ीन या होलोग्राम के रूप में। देखने के लिए किसी एक पर टैप करें; हटाने के लिए None पर टैप करें।",
+  "it": "Tutto il tuo video, messo in una scena — su un cartellone, in uno specchio, in spiaggia, sul grande schermo, una TV, un telefono, una cornice, un maxischermo, una rivista o come ologramma. Toccane una per vederla; tocca Nessuna per toglierla.",
+  "ja": "動画まるごとをシーンの中へ — ビルボード、鏡、ビーチ、大スクリーン、テレビ、スマホ、額縁、スタジアムビジョン、雑誌、ホログラムに。タップして確認、「なし」でオフにできます。",
+  "pt": "O teu vídeo inteiro, colocado numa cena — num outdoor, num espelho, na praia, no grande ecrã, numa TV, num telemóvel, numa moldura, num ecrã gigante, numa revista ou como holograma. Toca numa para ver; toca em Nenhuma para remover.",
+  "zh": "把你的整段视频放进一个场景——广告牌上、镜子里、海滩、大银幕、电视、手机、相框、巨型屏幕、杂志封面或全息影像。点按即可预览；点按“无”可取消。"
+ },
+ "Free up space in bulk (photos + videos)": {
+  "de": "Platz schaffen im Stapel (Fotos + Videos)",
+  "es": "Liberar espacio en lote (fotos + videos)",
+  "fr": "Libérer de l'espace en lot (photos + vidéos)",
+  "hi": "एक साथ जगह खाली करें (फ़ोटो + वीडियो)",
+  "it": "Libera spazio in blocco (foto + video)",
+  "ja": "まとめて空き容量を増やす（写真＋動画）",
+  "pt": "Liberar espaço em lote (fotos + vídeos)",
+  "zh": "批量释放空间（照片+视频）"
+ },
+ "Find the biggest photos & videos": {
+  "de": "Die größten Fotos & Videos finden",
+  "es": "Buscar las fotos y videos más grandes",
+  "fr": "Trouver les plus grandes photos et vidéos",
+  "hi": "सबसे बड़ी फ़ोटो और वीडियो खोजें",
+  "it": "Trova le foto e i video più grandi",
+  "ja": "一番大きい写真と動画を探す",
+  "pt": "Encontrar as maiores fotos e vídeos",
+  "zh": "查找最大的照片和视频"
+ },
+ "Nothing big enough to shrink — your photos and videos are already small.": {
+  "de": "Nichts groß genug zum Verkleinern – deine Fotos und Videos sind schon klein.",
+  "es": "Nada lo bastante grande para reducir: tus fotos y videos ya son pequeños.",
+  "fr": "Rien d'assez grand à réduire — tes photos et vidéos sont déjà petites.",
+  "hi": "छोटा करने लायक कुछ बड़ा नहीं — आपकी फ़ोटो और वीडियो पहले से ही छोटे हैं.",
+  "it": "Niente di abbastanza grande da ridurre: le tue foto e i video sono già piccoli.",
+  "ja": "小さくするほど大きいものはありません。写真も動画もすでに小さいです。",
+  "pt": "Nada grande o suficiente para reduzir — suas fotos e vídeos já são pequenos.",
+  "zh": "没有足够大的文件可压缩——你的照片和视频已经很小了。"
+ },
+ "Biggest 20": {
+  "de": "Größte 20",
+  "es": "20 más grandes",
+  "fr": "20 plus grands",
+  "hi": "सबसे बड़े 20",
+  "it": "20 più grandi",
+  "ja": "大きい順に20件",
+  "pt": "20 maiores",
+  "zh": "最大的20个"
+ },
+ "Biggest 50": {
+  "de": "Größte 50",
+  "es": "50 más grandes",
+  "fr": "50 plus grands",
+  "hi": "सबसे बड़े 50",
+  "it": "50 più grandi",
+  "ja": "大きい順に50件",
+  "pt": "50 maiores",
+  "zh": "最大的50个"
+ },
+ "Done — %@ reclaimed.": {
+  "de": "Fertig – %@ zurückgewonnen.",
+  "es": "Listo: %@ recuperados.",
+  "fr": "Terminé — %@ récupérés.",
+  "hi": "हो गया — %@ वापस मिला.",
+  "it": "Fatto: %@ recuperati.",
+  "ja": "完了 — %@ を取り戻しました。",
+  "pt": "Pronto — %@ recuperados.",
+  "zh": "完成——已释放 %@。"
+ },
+ "Free up more": {
+  "de": "Mehr freigeben",
+  "es": "Liberar más",
+  "fr": "Libérer plus",
+  "hi": "और जगह खाली करें",
+  "it": "Libera altro spazio",
+  "ja": "さらに空き容量を増やす",
+  "pt": "Liberar mais",
+  "zh": "释放更多"
+ },
+ "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, and get the space back. You see every before and after first, and the originals go to the bin for 30 days — nothing is deleted for good.": {
+  "de": "Durchsuche dein Telefon nach den größten Fotos und Videos, verkleinere einen ganzen Stapel auf einmal ohne Bildverlust und hol dir den Speicher zurück. Du siehst zuerst jedes Vorher und Nachher, und die Originale liegen 30 Tage im Papierkorb – nichts wird endgültig gelöscht.",
+  "es": "Busca en tu teléfono las fotos y videos más grandes, reduce todo un lote a la vez sin perder la imagen y recupera el espacio. Primero ves cada antes y después, y los originales van a la papelera durante 30 días: nada se borra para siempre.",
+  "fr": "Analyse ton téléphone pour trouver les plus grandes photos et vidéos, réduis tout un lot d'un coup sans perdre l'image et récupère l'espace. Tu vois d'abord chaque avant et après, et les originaux vont à la corbeille pendant 30 jours — rien n'est supprimé définitivement.",
+  "hi": "अपने फ़ोन में सबसे बड़ी फ़ोटो और वीडियो खोजें, पूरी बैच को एक साथ बिना तस्वीर खोए छोटा करें और जगह वापस पाएं. आप पहले हर बदलाव देखते हैं, और मूल फ़ाइलें 30 दिन तक बिन में रहती हैं — कुछ भी हमेशा के लिए नहीं मिटता.",
+  "it": "Cerca nel telefono le foto e i video più grandi, riduci un intero gruppo in una volta senza perdere l'immagine e recupera lo spazio. Vedi prima ogni prima e dopo, e gli originali restano nel cestino per 30 giorni: niente viene eliminato per sempre.",
+  "ja": "スマホの中で一番大きい写真や動画を探し、画質を落とさずにまとめて小さくして空き容量を取り戻します。先に一つひとつの変化を確認でき、元のファイルは30日間ゴミ箱に残ります。完全には削除されません。",
+  "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem e recupere o espaço. Você vê cada antes e depois primeiro, e os originais vão para a lixeira por 30 dias — nada é apagado para sempre.",
+  "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，把空间拿回来。你会先看到每一张的前后对比，原文件会在回收站保留30天——不会被永久删除。"
+ },
+ "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.": {
+  "de": "Durchsuche dein Telefon nach den größten Fotos und Videos, verkleinere einen ganzen Stapel auf einmal ohne Bildverlust, sieh dir jedes Vorher und Nachher an und hol dir den Speicher zurück – die Originale liegen 30 Tage im Papierkorb und werden nie endgültig gelöscht.",
+  "es": "Busca en tu teléfono las fotos y videos más grandes, reduce todo un lote a la vez sin perder la imagen, mira cada antes y después y recupera el espacio: los originales van a la papelera durante 30 días y nunca se borran para siempre.",
+  "fr": "Analyse ton téléphone pour trouver les plus grandes photos et vidéos, réduis tout un lot d'un coup sans perdre l'image, regarde chaque avant et après, puis récupère l'espace — les originaux vont à la corbeille pendant 30 jours et ne sont jamais supprimés définitivement.",
+  "hi": "अपने फ़ोन में सबसे बड़ी फ़ोटो और वीडियो खोजें, पूरी बैच को एक साथ बिना तस्वीर खोए छोटा करें, हर बदलाव देखें और जगह वापस पाएं — मूल फ़ाइलें 30 दिन तक बिन में रहती हैं और कभी हमेशा के लिए नहीं मिटतीं.",
+  "it": "Cerca nel telefono le foto e i video più grandi, riduci un intero gruppo in una volta senza perdere l'immagine, guarda ogni prima e dopo e recupera lo spazio: gli originali restano nel cestino per 30 giorni e non vengono mai eliminati per sempre.",
+  "ja": "スマホの中で一番大きい写真や動画を探し、画質を落とさずにまとめて小さくし、一つひとつの変化を確認してから空き容量を取り戻します。元のファイルは30日間ゴミ箱に残り、完全に削除されることはありません。",
+  "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem, veja cada antes e depois e recupere o espaço — os originais vão para a lixeira por 30 dias e nunca são apagados para sempre.",
+  "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，查看每一张的前后对比，然后把空间拿回来——原文件会在回收站保留30天，绝不会被永久删除。"
+ },
+ "Keep going or leave — it carries on and tells you when it's done.": {
+  "de": "Weitermachen oder weggehen – es läuft weiter und sagt Bescheid, wenn es fertig ist.",
+  "es": "Sigue aquí o sal: continúa y te avisa cuando termine.",
+  "fr": "Reste ou quitte — ça continue et te prévient quand c'est fini.",
+  "hi": "यहीं रहें या चले जाएं — यह चलता रहता है और पूरा होने पर बता देता है.",
+  "it": "Resta o esci: continua e ti avvisa quando ha finito.",
+  "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
+  "pt": "Fique ou saia — ele continua e avisa quando terminar.",
+  "zh": "留下或离开都行——它会继续处理，完成后通知你。"
  }
 }

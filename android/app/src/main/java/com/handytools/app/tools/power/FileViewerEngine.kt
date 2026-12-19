@@ -98,7 +98,7 @@ object FileViewer {
                 return zipFamily(ctx, uri, name, size, ext)
             // Non-zip archives: recognised and given real metadata/hex + "Open with" an extractor, but
             // not browsed inline yet (that lands with the archive-library pass).
-            startsWith(h, 0x1F, 0x8B) -> return Meta(name, size, "application/gzip", Kind.BINARY, "Gzip archive", "open with an extractor to unpack")
+            startsWith(h, 0x1F, 0x8B) -> return archive(ctx, uri, name, size, "application/gzip", if (ext in setOf("tgz", "taz") || name.lowercase().endsWith(".tar.gz")) "Gzipped TAR" else "Gzip archive")
             startsWith(h, 0x37, 0x7A, 0xBC, 0xAF) -> return Meta(name, size, "application/x-7z-compressed", Kind.BINARY, "7-Zip archive", "open with an extractor to unpack")
             startsWith(h, 0x52, 0x61, 0x72, 0x21) -> return Meta(name, size, "application/vnd.rar", Kind.BINARY, "RAR archive", "open with an extractor to unpack")
             startsWith(h, 0x42, 0x5A, 0x68) -> return Meta(name, size, "application/x-bzip2", Kind.BINARY, "Bzip2 archive", "open with an extractor to unpack")
@@ -106,14 +106,21 @@ object FileViewer {
             startsWith(h, 0x28, 0xB5, 0x2F, 0xFD) -> return Meta(name, size, "application/zstd", Kind.BINARY, "Zstandard archive", "open with an extractor to unpack")
             startsWith(h, 0x4D, 0x5A) -> return Meta(name, size, "application/x-msdownload", Kind.BINARY, "Windows executable (PE)", "can't run on Android — showing its bytes") // MZ
             startsWith(h, 0x7F, 0x45, 0x4C, 0x46) -> return Meta(name, size, "application/x-elf", Kind.BINARY, "ELF executable", null) // .ELF
+            // 14 Dec: old video by its first bytes (DVD/MPEG program stream, MPEG video, Windows Media, Flash, RealMedia), so a
+            // .vob sent as application/octet-stream or with no name is still a video page (LegacyVideo converts it).
+            ext !in AUDIO_EXT && (startsWith(h, 0, 0, 1, 0xBA) || startsWith(h, 0, 0, 1, 0xB3) || startsWith(h, 0x30, 0x26, 0xB2, 0x75, 0x8E, 0x66, 0xCF, 0x11)
+                || startsWith(h, 0x46, 0x4C, 0x56, 0x01) || startsWith(h, 0x2E, 0x52, 0x4D, 0x46)) ->
+                return Meta(name, size, declared.takeIf { it.startsWith("video/") } ?: "video/*", Kind.VIDEO, LegacyVideo.kindName(ext), null)
         }
+
+        if (ext == "tar" || isTar(header(ctx, uri, 512))) return archive(ctx, uri, name, size, "application/x-tar", "TAR archive")
 
         // --- by declared MIME / extension ---
         if (ext in RAW_EXT) return Meta(name, size, "image/x-raw", Kind.IMAGE, "${ext.uppercase()} camera RAW", "showing the embedded preview")
         if (ext in EBOOK_EXT) return Meta(name, size, "application/epub+zip", Kind.EBOOK, EBOOK_LABEL[ext] ?: "eBook", null)
         if (declared.startsWith("image/") || ext in IMAGE_EXT) return img(ctx, uri, name, size, declared.ifEmpty { "image/*" }, (ext.uppercase().ifEmpty { "Image" }) + " image")
         if (declared.startsWith("audio/") || ext in AUDIO_EXT) return Meta(name, size, declared.ifEmpty { "audio/*" }, Kind.AUDIO, (ext.uppercase().ifEmpty { "Audio" }) + " audio", null)
-        if (declared.startsWith("video/") || ext in VIDEO_EXT) return Meta(name, size, declared.ifEmpty { "video/*" }, Kind.VIDEO, (ext.uppercase().ifEmpty { "Video" }) + " video", null)
+        if (declared.startsWith("video/") || ext in VIDEO_EXT || ext in LegacyVideo.EXTS) return Meta(name, size, declared.ifEmpty { "video/*" }, Kind.VIDEO, (ext.uppercase().ifEmpty { "Video" }) + " video", null)
         if (ext == "apk") return Meta(name, size, "application/vnd.android.package-archive", Kind.APK, "Android app (APK)", null)
         if (ext in SQLITE_EXT) return Meta(name, size, "application/x-sqlite3", Kind.SQLITE, "SQLite database", null)
         if (ext == "json") return Meta(name, size, "application/json", Kind.JSON, "JSON data", null)
@@ -152,6 +159,12 @@ object FileViewer {
         val n = DocEngine.pdfPageCount(ctx, uri)
         if (n > 0) "$n page${if (n == 1) "" else "s"}" else null
     } catch (_: Exception) { null }
+
+    /** A TAR or gzipped archive: browsed like a ZIP, each file inside with its own page. */
+    private fun archive(ctx: Context, uri: Uri, name: String, size: Long, mime: String, label: String): Meta {
+        val count = try { zipEntries(ctx, uri).count { !it.isDir } } catch (_: Exception) { 0 }
+        return Meta(name, size, mime, Kind.ARCHIVE, label, if (count > 0) "$count item${if (count == 1) "" else "s"}" else null)
+    }
 
     private fun zipFamily(ctx: Context, uri: Uri, name: String, size: Long, ext: String): Meta {
         val label = when (ext) {
@@ -253,41 +266,102 @@ object FileViewer {
         return linkedMapOf("MD5" to hex(md5.digest()), "SHA-1" to hex(sha1.digest()), "SHA-256" to hex(sha256.digest()))
     }
 
-    fun zipEntries(ctx: Context, uri: Uri): List<ZEntry> {
-        val out = ArrayList<ZEntry>()
-        ctx.contentResolver.openInputStream(uri)?.use { ins ->
-            ZipInputStream(ins).use { zis ->
-                var e = zis.nextEntry
-                while (e != null) {
-                    out.add(ZEntry(e.name, e.size, e.isDirectory))
-                    if (out.size >= 5000) break
-                    zis.closeEntry(); e = zis.nextEntry
+    /**
+     * Walks the files in an archive: ZIP, TAR, gzipped TAR (.tgz / .tar.gz) or a single gzipped file (14 Dec: "a ZIP or
+     * other archive" — each file inside gets its own page). [visit] gets each entry with a stream of its bytes (read it
+     * or not); returning false stops the walk.
+     */
+    fun walkArchive(ctx: Context, uri: Uri, visit: (name: String, size: Long, isDir: Boolean, data: java.io.InputStream) -> Boolean) {
+        val raw = ctx.contentResolver.openInputStream(uri) ?: return
+        java.io.BufferedInputStream(raw, 64 * 1024).use { bin ->
+            val head = peek(bin, 512)
+            when {
+                startsWith(head, 0x1F, 0x8B) -> {
+                    val gz = java.io.BufferedInputStream(java.util.zip.GZIPInputStream(bin), 64 * 1024)
+                    if (isTar(peek(gz, 512))) walkTar(gz, visit)
+                    else visit(displayName(ctx, uri).removeSuffix(".gz").removeSuffix(".GZ").removeSuffix(".gzip").ifEmpty { "file" }, -1, false, gz)
+                }
+                isTar(head) -> walkTar(bin, visit)
+                else -> ZipInputStream(bin).use { zis ->
+                    var e = zis.nextEntry
+                    while (e != null) {
+                        if (!visit(e.name, e.size, e.isDirectory, zis)) break
+                        zis.closeEntry(); e = zis.nextEntry
+                    }
                 }
             }
         }
+    }
+
+    private fun peek(b: java.io.BufferedInputStream, n: Int): ByteArray {
+        b.mark(n + 16)
+        val out = ByteArray(n); var got = 0
+        while (got < n) { val r = b.read(out, got, n - got); if (r <= 0) break; got += r }
+        b.reset()
+        return out.copyOf(got)
+    }
+
+    /** "ustar" at byte 257 (POSIX and GNU tar). */
+    internal fun isTar(h: ByteArray): Boolean = h.size >= 262 && String(h, 257, 5, Charsets.US_ASCII) == "ustar"
+
+    private class Bounded(val src: java.io.InputStream, var left: Long) : java.io.InputStream() {
+        override fun read(): Int { if (left <= 0) return -1; val r = src.read(); if (r >= 0) left--; return r }
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (left <= 0) return -1
+            val r = src.read(b, off, minOf(len.toLong(), left).toInt()); if (r > 0) left -= r; return r
+        }
+        override fun close() {}
+        fun drain() { val buf = ByteArray(16 * 1024); while (left > 0) { if (read(buf, 0, buf.size) <= 0) break } }
+    }
+
+    private fun walkTar(ins: java.io.InputStream, visit: (String, Long, Boolean, java.io.InputStream) -> Boolean) {
+        val h = ByteArray(512)
+        var longName: String? = null
+        while (true) {
+            var got = 0
+            while (got < 512) { val r = ins.read(h, got, 512 - got); if (r <= 0) return; got += r }
+            if (h.all { it.toInt() == 0 }) return
+            fun str(off: Int, len: Int): String { var e = off; while (e < off + len && h[e].toInt() != 0) e++; return String(h, off, e - off, Charsets.UTF_8) }
+            val size = str(124, 12).trim().toLongOrNull(8) ?: 0L
+            val type = h[156].toInt().toChar()
+            val prefix = if (isTar(h)) str(345, 155) else ""
+            val name = longName ?: (if (prefix.isNotEmpty()) "$prefix/" else "") + str(0, 100)
+            longName = null
+            val body = Bounded(ins, size)
+            val keepGoing = when (type) {
+                'L' -> { longName = String(body.readBytes(), Charsets.UTF_8).trimEnd('\u0000'); true }
+                'x', 'g' -> true                         // pax headers: nothing a person would open
+                else -> visit(name, size, type == '5' || name.endsWith("/"), body)
+            }
+            body.drain()
+            val pad = (512 - size % 512) % 512
+            var skip = pad
+            while (skip > 0) { val r = ins.skip(skip); if (r <= 0) { if (ins.read() < 0) return; skip-- } else skip -= r }
+            if (!keepGoing) return
+        }
+    }
+
+    fun zipEntries(ctx: Context, uri: Uri): List<ZEntry> {
+        val out = ArrayList<ZEntry>()
+        walkArchive(ctx, uri) { name, size, dir, _ -> out.add(ZEntry(name, size, dir)); out.size < 5000 }
         return out.sortedWith(compareBy({ !it.isDir }, { it.name }))
     }
 
-    /** Pull one entry's bytes out of a zip (for previewing a file inside an archive). */
+    /** Pull one entry's bytes out of an archive (for previewing a file inside it). */
     fun zipEntryBytes(ctx: Context, uri: Uri, entryName: String, maxBytes: Int = 1_000_000): ByteArray? {
-        ctx.contentResolver.openInputStream(uri)?.use { ins ->
-            ZipInputStream(ins).use { zis ->
-                var e = zis.nextEntry
-                while (e != null) {
-                    if (e.name == entryName) {
-                        val bos = java.io.ByteArrayOutputStream()
-                        val buf = ByteArray(32 * 1024); var total = 0
-                        while (total < maxBytes) {
-                            val r = zis.read(buf); if (r <= 0) break
-                            bos.write(buf, 0, r); total += r
-                        }
-                        return bos.toByteArray()
-                    }
-                    zis.closeEntry(); e = zis.nextEntry
-                }
+        var found: ByteArray? = null
+        walkArchive(ctx, uri) { name, _, _, data ->
+            if (name != entryName) return@walkArchive true
+            val bos = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(32 * 1024); var total = 0
+            while (total < maxBytes) {
+                val r = data.read(buf); if (r <= 0) break
+                bos.write(buf, 0, r); total += r
             }
+            found = bos.toByteArray()
+            false
         }
-        return null
+        return found
     }
 
     /** Pull the picked entries out in one pass into a fresh cache folder (same-named files in different folders kept
@@ -296,22 +370,17 @@ object FileViewer {
         val dir = File(ctx.cacheDir, "picked-${System.currentTimeMillis()}").apply { mkdirs() }
         val used = HashSet<String>(); val out = ArrayList<File>()
         runCatching {
-            ctx.contentResolver.openInputStream(uri)?.use { ins ->
-                ZipInputStream(ins).use { zis ->
-                    var e = zis.nextEntry
-                    while (e != null && out.size < names.size) {
-                        if (!e.isDirectory && e.name in names) {
-                            var name = e.name.substringAfterLast('/').ifEmpty { "file" }
-                            val base = name.substringBeforeLast('.', name); val ext = name.substringAfterLast('.', "")
-                            var n = 2
-                            while (name.lowercase() in used) { name = if (ext.isEmpty()) "$base $n" else "$base $n.$ext"; n++ }
-                            used.add(name.lowercase())
-                            val f = File(dir, name)
-                            if (f.canonicalPath.startsWith(dir.canonicalPath)) { f.outputStream().use { zis.copyTo(it) }; out.add(f) }
-                        }
-                        zis.closeEntry(); e = zis.nextEntry
-                    }
+            walkArchive(ctx, uri) { entry, _, isDir, data ->
+                if (!isDir && entry in names) {
+                    var name = entry.substringAfterLast('/').ifEmpty { "file" }
+                    val base = name.substringBeforeLast('.', name); val ext = name.substringAfterLast('.', "")
+                    var n = 2
+                    while (name.lowercase() in used) { name = if (ext.isEmpty()) "$base $n" else "$base $n.$ext"; n++ }
+                    used.add(name.lowercase())
+                    val f = File(dir, name)
+                    if (f.canonicalPath.startsWith(dir.canonicalPath)) { f.outputStream().use { data.copyTo(it) }; out.add(f) }
                 }
+                out.size < names.size
             }
         }
         return out

@@ -13,6 +13,7 @@ import UIKit
     struct State {
         var working = false
         var progress = 0.0          // 0…1 (0 while running with no measurable progress → animated bar)
+        var startedAt: Date?        // when the current job began, so time-left survives leaving and returning to the screen
         var label = ""
         var outputs: [URL] = []     // finished file(s)
         var kind = ""               // tool-defined, e.g. "video","gif","audio","image","pdf"
@@ -29,7 +30,7 @@ import UIKit
 
     func begin(_ key: String, label: String) {
         var s = states[key] ?? State()
-        s.working = true; s.progress = 0; s.label = label
+        s.working = true; s.progress = 0; s.startedAt = Date(); s.label = label
         s.outputs = []; s.note = nil; s.error = nil
         states[key] = s
     }

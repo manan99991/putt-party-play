@@ -3,6 +3,7 @@ import WebKit
 import QuickLook
 import ImageIO
 import UIKit
+import AVFoundation
 
 /// Shows whatever FileReaders made of a file, in the way that kind of thing is meant to be gone through: a book
 /// you page through by chapter with your place kept, a comic page by page, an email with its attachments, a
@@ -13,6 +14,9 @@ struct FileReaderView: View {
     /// When set, a file opened from inside (a ZIP entry, an attachment) that a Tenzy tool can work on gets a
     /// "Use in a tool" button that hands it on.
     var useInTool: ((Given) -> Void)? = nil
+    /// 14 Dec: when set, a file inside (a ZIP entry, an email attachment) opens on its own file page through this,
+    /// the same page every other file gets, instead of a bare preview.
+    var onInner: ((URL) -> Void)? = nil
     @State private var reading: FileReaders.Reading?
     @State private var inner: URL?
 
@@ -58,17 +62,18 @@ struct FileReaderView: View {
         case .comic(let pages):
             ComicReader(pages: pages, key: url.lastPathComponent)
         case .email(let e):
-            EmailReader(email: e) { name, data in inner = temp(name, data) }
+            EmailReader(email: e) { name, data in openInner(temp(name, data)) }
         case .database(let tables):
             DatabaseReader(tables: tables, name: url.deletingPathExtension().lastPathComponent)
         case .archive(let entries, let kind):
-            ArchiveReader(entries: entries, kind: kind) { e in if let d = e.data() { inner = temp((e.name as NSString).lastPathComponent, d) } }
+            ArchiveReader(entries: entries, kind: kind) { e in if let d = e.data() { openInner(temp((e.name as NSString).lastPathComponent, d)) } }
         case .webVideo(let u):
             WebVideo(url: u).frame(height: 420).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
         case .image(let img):
             ZoomableImage(image: img)
         case .convertible(let kind):
-            ConvertVideoCard(source: url, kind: kind)
+            // Old video iPhone can't decode: PLAY it on the fly (no blocking transcode); saving an MP4 is on-demand inside.
+            LegacyVideoPlayerView(source: url, kind: kind) { NotYetCard(kind: kind, ext: url.pathExtension) }
         case .notYet(let kind):
             NotYetCard(kind: kind, ext: url.pathExtension)
         case .info(let kind, let detail, let hex):
@@ -81,6 +86,11 @@ struct FileReaderView: View {
                 AskForTypeButton(ext: url.pathExtension, kind: kind)
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         }
+    }
+
+    private func openInner(_ u: URL?) {
+        guard let u else { return }
+        if let onInner { onInner(u) } else { inner = u }
     }
 
     private func temp(_ name: String, _ data: Data) -> URL? {
@@ -463,12 +473,12 @@ private struct ArchiveTile: View {
                 RoundedRectangle(cornerRadius: 10).fill(HandyColor.surface).frame(height: 92)
                     .overlay {
                         if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(height: 92).clipped().contentShape(Rectangle()) }
-                        else { Image(systemName: icon).font(.system(size: 28)).foregroundStyle(HandyColor.accent) }
+                        else { Image(systemName: icon).font(.nunito(size: 28)).foregroundStyle(HandyColor.accent) }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? HandyColor.accent : .clear, lineWidth: 3))
                 if selecting {
-                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 20)).foregroundStyle(on ? HandyColor.accent : .white)
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.nunito(size: 20)).foregroundStyle(on ? HandyColor.accent : .white)
                         .shadow(radius: 2).padding(5)
                 }
             }
@@ -535,22 +545,41 @@ struct AskForTypeButton: View {
 
 /// Old video (DVD VOB, MPEG-2, WMV, Flash, RealVideo, camcorder): turned into an MP4 right here, with live progress and
 /// time left, then played like any video, ready to save or share. Converted once; opening it again is instant.
+///
+/// 18 Dec (Manan, the .vob report: "it took ages … it was converting … wasn't going anywhere … we process the file and
+/// provide a best output in no time"): the work now runs on `JobBus`, so it keeps going when you leave the screen instead
+/// of being cancelled the moment you navigate away (the old `.onDisappear` killed it, which is why coming back showed
+/// nothing). A long video says so up front, the bar shows real progress and real time-left (both survive leaving and
+/// returning), and when it finishes while you're elsewhere a notification tells you it's ready.
 struct ConvertVideoCard: View {
-    let source: URL
-    let kind: String
-    @State private var progress: Double = 0
-    @State private var started = Date()
-    @State private var result: URL?
-    @State private var failed = false
-    @State private var working = false
-    @State private var cancel = CancelFlag()
-
+    /// A tiny thread-safe cancel flag. This card drives its own conversion through JobBus (which survives leaving the
+    /// screen), but the other legacy-video converters (GuideView's, LegacySaveButton) still cancel their background
+    /// Task through this shared type, so it stays defined here where they reference it as ConvertVideoCard.CancelFlag.
     final class CancelFlag: @unchecked Sendable { var on = false }
 
+    let source: URL
+    let kind: String
+    @ObservedObject private var jobs = JobBus.shared
+    @State private var result: URL?
+    @State private var failed = false
+    /// How long the finished MP4 plays — shown, and read by the tests (a converted file must really play).
+    @State private var seconds: Double?
+
+    private var jobKey: String { "legacyvideo:" + source.path }
+
     var body: some View {
+        let s = jobs.state(jobKey)
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             if let result {
                 QuickLookPreview(url: result).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
+                if let seconds {
+                    Label("\(L("Plays for")) \(VideoFacts.clock(seconds))", systemImage: "checkmark.circle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("\(L("Plays for")) \(VideoFacts.clock(seconds))"))
+                        .accessibilityValue(String(format: "%.2f", seconds))
+                        .accessibilityIdentifier("file-converted")
+                }
                 ShareLink(item: result) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 Text(L("Made into an MP4 on your phone so it plays everywhere. The original file is unchanged."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -558,38 +587,61 @@ struct ConvertVideoCard: View {
                 NotYetCard(kind: kind, ext: source.pathExtension)
             } else {
                 Label(kind, systemImage: "film.stack").font(HandyFont.bodyStrong)
-                Text(L("iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone."))
+                Text(L("iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone. A long video can take a few minutes — it keeps going if you leave this screen, and you'll get a note when it's ready."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                ProgressView(value: progress)
-                Text(timeLeft).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                // 0 progress → an indeterminate bar (never a frozen one), a real percentage once there's enough to measure.
+                if s.progress > 0.001 { ProgressView(value: s.progress) } else { ProgressView() }
+                Text(timeLeft(s)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+        // A container: its own name, and the "Plays for" line inside keeps its own (an identifier on a plain stack is
+        // handed down to every element in it and hid "file-converted").
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("file-convert")
-        .task(id: source) { await run() }
-        .onDisappear { cancel.on = true }
+        .task(id: source) { await start() }
+        .task(id: result) {
+            guard let result else { return }
+            let d = (try? await AVURLAsset(url: result).load(.duration))?.seconds ?? 0
+            seconds = d.isFinite ? d : 0
+        }
+        .onChange(of: jobs.state(jobKey).stamp) { _, _ in
+            let st = jobs.state(jobKey)
+            if let done = st.outputs.first, FileManager.default.fileExists(atPath: done.path) { result = done; failed = false }
+            else if st.error != nil { failed = true }
+        }
     }
 
-    private var timeLeft: String {
-        let spent = Date().timeIntervalSince(started)
-        guard progress > 0.03 else { return L("Starting…") }
-        let left = max(1, spent / progress - spent)
+    private func timeLeft(_ s: JobBus.State) -> String {
+        guard let began = s.startedAt else { return L("Starting…") }
+        let spent = Date().timeIntervalSince(began)
+        guard s.progress > 0.03 else { return L("Starting…") }
+        let left = max(1, spent / s.progress - spent)
         return Duration.seconds(left).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2)) + " " + L("left")
     }
 
-    private func run() async {
-        guard !working else { return }
+    private func start() async {
         let out = LegacyVideo.cachedOutput(for: source)
-        if FileManager.default.fileExists(atPath: out.path) { result = out; return }
-        working = true; started = Date(); cancel = CancelFlag()
-        let flag = cancel, src = source
-        let ok: Bool = await Task.detached(priority: .userInitiated) {
-            do {
-                try LegacyVideo.convert(src, to: out, progress: { p in Task { @MainActor in progress = p } }, cancelled: { flag.on })
-                return true
-            } catch { return false }
-        }.value
-        working = false
-        if ok { result = out } else if !flag.on { failed = true }
+        // Already converted (this session or a past one) → show it at once; opening the same file again is instant.
+        if FileManager.default.fileExists(atPath: out.path) { result = out; failed = false; return }
+        let s = jobs.state(jobKey)
+        if let done = s.outputs.first, FileManager.default.fileExists(atPath: done.path) { result = done; failed = false; return }
+        if s.error != nil, !s.working { failed = true; return }
+        if jobs.isWorking(jobKey) { return }   // a run begun before we left this screen is still going — just observe it
+
+        Completion.prime()   // so a result that lands while the app is backgrounded can reach the user
+        let src = source
+        jobs.run(jobKey, label: L("Turning it into an MP4…")) { report in
+            let ok: Bool = await Task.detached(priority: .userInitiated) {
+                do { try LegacyVideo.convert(src, to: out, progress: { p in report(p) }, cancelled: { false }); return true }
+                catch { return false }
+            }.value
+            if ok {
+                let away = await MainActor.run { UIApplication.shared.applicationState == .background }
+                if away { Completion.notifyDone("File Opener", body: L("Your video is ready to play."), open: "fileviewer") }
+                return ([out], "video", nil, nil)
+            }
+            return ([], "video", nil, L("Couldn't convert this video."))
+        }
     }
 }

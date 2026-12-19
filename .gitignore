@@ -16,3 +16,6 @@ store-out/
 ios/cert-cache/
 preview/
 __pycache__/
+# Built in CI by .github/actions/android-ffmpeg (FFmpeg, LGPL): never committed
+android/app/src/main/jniLibs/
+android/app/src/debug/jniLibs/

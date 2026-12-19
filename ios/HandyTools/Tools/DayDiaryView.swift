@@ -22,6 +22,7 @@ struct DayDiaryView: View {
     @State private var saving = false
     @State private var thanks: String?
     @State private var showReview = false
+    @State private var showMonth = false
     @State private var remind = UserDefaults.standard.bool(forKey: "daydiary.remind")
     @State private var remindAt: Date = {
         let h = UserDefaults.standard.object(forKey: "daydiary.hour") as? Int ?? 21
@@ -53,6 +54,10 @@ struct DayDiaryView: View {
                     Label(L("Review my days"), systemImage: "calendar").frame(maxWidth: .infinity)
                 }.secondaryButton()
 
+                Button { showMonth = true } label: {
+                    Label(L("Look back on the month"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
+                }.secondaryButton().accessibilityIdentifier("day-month-review")
+
                 reminderCard
                 Text(L("Saving a day never needs your PIN. Looking back does. Your diary is encrypted on this phone and never uploaded."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
@@ -74,7 +79,8 @@ struct DayDiaryView: View {
             errorText = "A call came in, so the recording stopped. What you said before it is saved."
         }
         .onReceive(timer) { tick = $0 }
-        .sheet(isPresented: $showReview) { DiaryReviewGate() }
+        .sheet(isPresented: $showReview) { DiaryReviewGate { DiaryCalendarView() } }
+        .sheet(isPresented: $showMonth) { MonthlyReviewView() }
     }
 
     // MARK: - The button
@@ -86,13 +92,13 @@ struct DayDiaryView: View {
                 Button { quick(.bad) } label: {
                     ZStack(alignment: .top) {
                         Rectangle().fill(LinearGradient(colors: [Color(hex: 0xFF5A5F), Color(hex: 0xD93A3F)], startPoint: .top, endPoint: .bottom))
-                        Text(L("Bad day")).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).padding(.top, 48)
+                        Text(L("Bad day")).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white).padding(.top, 48)
                     }
                 }.buttonStyle(.plain).accessibilityLabel(L("Bad day"))
                 Button { quick(.good) } label: {
                     ZStack(alignment: .bottom) {
                         Rectangle().fill(LinearGradient(colors: [Color(hex: 0x2FBF71), Color(hex: 0x1E9E5A)], startPoint: .top, endPoint: .bottom))
-                        Text(L("Good day")).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).padding(.bottom, 48)
+                        Text(L("Good day")).font(.nunito(size: 22, weight: .bold)).foregroundStyle(.white).padding(.bottom, 48)
                     }
                 }.buttonStyle(.plain).accessibilityLabel(L("Good day"))
             }
@@ -109,7 +115,7 @@ struct DayDiaryView: View {
         let good = mood == .good
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
-                .overlay(Image(systemName: "checkmark").font(.system(size: 34, weight: .bold)).foregroundStyle(.white))
+                .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
             Text(good ? L("Saved — a good day") : L("Saved — a hard day")).font(HandyFont.title)
             Text(good ? L("Want to say what made it good? A few words is plenty — it's optional.")
                       : L("Want to say what made it hard? Getting it out can help — it's optional."))
@@ -135,7 +141,7 @@ struct DayDiaryView: View {
         let notes = today?.notes.count ?? 0
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
-                .overlay(Image(systemName: "checkmark").font(.system(size: 34, weight: .bold)).foregroundStyle(.white))
+                .overlay(Image(systemName: "checkmark").font(.nunito(size: 34, weight: .bold)).foregroundStyle(.white))
             Text(good ? L("Saved — a good day") : L("Saved — a hard day")).font(HandyFont.title)
             Text(L(DayDiary.message(for: mood))).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -156,7 +162,7 @@ struct DayDiaryView: View {
         let secs = Int(tick.timeIntervalSince(started ?? tick))
         return VStack(spacing: HandySpacing.s12) {
             Circle().fill(mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 120, height: 120)
-                .overlay(Image(systemName: "mic.fill").font(.system(size: 40)).foregroundStyle(.white))
+                .overlay(Image(systemName: "mic.fill").font(.nunito(size: 40)).foregroundStyle(.white))
                 .overlay(Circle().stroke((mood == .good ? Color.green : Color.red).opacity(0.35), lineWidth: 10).scaleEffect(1.15))
             Text(mood == .good ? L("Recording — what made it good?") : L("Recording — what made it hard?")).font(HandyFont.bodyStrong)
             Text(String(format: "%d:%02d", secs / 60, secs % 60)).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
@@ -251,8 +257,12 @@ struct DayDiaryView: View {
 
 // MARK: - Review (locked)
 
-/// Asks for the diary PIN (or Face ID), sets one up the first time, and offers recovery.
-struct DiaryReviewGate: View {
+/// Asks for the diary PIN (or Face ID), sets one up the first time, and offers recovery. Generic over what it
+/// unlocks to — the colour calendar by default, or the monthly review — so looking back is gated by one flow
+/// everywhere (set the PIN once, recover it once).
+struct DiaryReviewGate<Destination: View>: View {
+    var titleWhenUnlocked = "My days"
+    @ViewBuilder let destination: () -> Destination
     @Environment(\.dismiss) private var dismiss
     @State private var unlocked = false
     @State private var pin = ""
@@ -267,13 +277,13 @@ struct DiaryReviewGate: View {
     var body: some View {
         NavigationStack {
             Group {
-                if unlocked { DiaryCalendarView() }
+                if unlocked { destination() }
                 else if !store.hasPIN { setup }
                 else if resetting { newPIN }
                 else if recovering { recover }
                 else { lock }
             }
-            .navigationTitle(L(unlocked ? "My days" : "My Day is locked"))
+            .navigationTitle(L(unlocked ? titleWhenUnlocked : "My Day is locked"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
@@ -282,10 +292,10 @@ struct DiaryReviewGate: View {
 
     private var lock: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "lock.fill").font(.system(size: 40)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "lock.fill").font(.nunito(size: 40)).foregroundStyle(HandyColor.accent)
             Text(L("Enter your diary PIN")).font(HandyFont.title)
             SecureField(L("PIN"), text: $pin).keyboardType(.numberPad).textContentType(.oneTimeCode)
-                .multilineTextAlignment(.center).font(.system(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
+                .multilineTextAlignment(.center).font(.nunito(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
                 .onChange(of: pin) { _, v in if v.count >= 4, store.check(pin: v) { open() } }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button(L("Unlock")) { store.check(pin: pin) ? open() : (errorText = "That's not it — try again.") }.primaryButton().disabled(pin.count < 4)
@@ -367,6 +377,8 @@ struct DiaryCalendarView: View {
     @State private var month: Date = Date()
     @State private var days: [String: DayDiary.Day] = [:]
     @State private var picked: DayDiary.Day?
+    @State private var showMonthReview = false
+    @State private var insight: DayDiary.Insight?
     private let cal = Calendar.current
     private let store = DiaryStore.shared
 
@@ -391,15 +403,43 @@ struct DiaryCalendarView: View {
                     }
                 }
                 let t = DayDiary.tally(Array(days.values))
-                HStack(spacing: HandySpacing.s16) {
-                    Label("\(t.good) \(L("good"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0x2FBF71))
-                    Label("\(t.bad) \(L("hard"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0xFF5A5F))
-                    Label("\(DayDiary.streak(store.allKeys())) \(L("days in a row"))", systemImage: "flame.fill").foregroundStyle(HandyColor.amber)
+                VStack(spacing: HandySpacing.s8) {
+                    HStack(spacing: HandySpacing.s16) {
+                        Label("\(t.good) \(L("good"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0x2FBF71))
+                        Label("\(t.bad) \(L("hard"))", systemImage: "circle.fill").foregroundStyle(Color(hex: 0xFF5A5F))
+                        Label("\(DayDiary.streak(store.allKeys())) \(L("days in a row"))", systemImage: "flame.fill").foregroundStyle(HandyColor.amber)
+                    }
+                    // Looking back gives something back: the weekday that tends to go best or worst, and how
+                    // many of your logged days were good. Computed once over every day (see onAppear).
+                    if let ins = insight {
+                        if let wd = ins.brightWeekday {
+                            Label("\(cal.standaloneWeekdaySymbols[wd - 1]) \(L("tend to be your good days"))", systemImage: "sun.max.fill")
+                                .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        } else if let wd = ins.hardWeekday {
+                            Label("\(cal.standaloneWeekdaySymbols[wd - 1]) \(L("have often been the hardest"))", systemImage: "cloud.rain.fill")
+                                .foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        if ins.total >= 3 {
+                            Text("\(ins.goodPct)% \(L("of your logged days were good"))")
+                                .foregroundStyle(HandyColor.textSecondary)
+                        }
+                    }
                 }.font(HandyFont.caption)
+
+                // Already unlocked here, so the month's review opens straight away — no second PIN.
+                Button { showMonthReview = true } label: {
+                    Label(L("This month's review"), systemImage: "sparkles.rectangle.stack").frame(maxWidth: .infinity)
+                }.secondaryButton().padding(.top, HandySpacing.s8)
             }
             .padding(HandySpacing.gutter)
         }
+        .sheet(isPresented: $showMonthReview) {
+            let c = cal.dateComponents([.year, .month], from: month)
+            NavigationStack { MonthlyReviewScreen(year: c.year ?? 2026, month: c.month ?? 1) }
+        }
         .onAppear(perform: load)
+        // The look-back insight decrypts every logged day, so it's computed off the main thread (never freeze).
+        .task { if insight == nil { let all = await Task.detached { DiaryStore.shared.allDays() }.value; insight = DayDiary.insight(all) } }
         .sheet(item: Binding(get: { picked.map { DayBox(day: $0) } }, set: { picked = $0?.day })) { DiaryDayView(day: $0.day) }
     }
 
@@ -410,11 +450,11 @@ struct DiaryCalendarView: View {
             let k = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, n)
             let d = days[k]
             Button { if let d { picked = d } } label: {
-                Text("\(n)").font(.system(size: 15, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 42)
+                Text("\(n)").font(.nunito(size: 15, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 42)
                     .foregroundStyle(d == nil ? HandyColor.textSecondary : .white)
                     .background(d == nil ? HandyColor.surface : (d!.mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)), in: RoundedRectangle(cornerRadius: 10))
                     .overlay(alignment: .topTrailing) {
-                        if let d, !d.notes.isEmpty { Image(systemName: "mic.fill").font(.system(size: 8)).foregroundStyle(.white).padding(4) }
+                        if let d, !d.notes.isEmpty { Image(systemName: "mic.fill").font(.nunito(size: 8)).foregroundStyle(.white).padding(4) }
                     }
             }.buttonStyle(.plain).disabled(d == nil)
             .accessibilityLabel("\(n), \(d == nil ? L("nothing logged") : (d!.mood == .good ? L("Good day") : L("Bad day")))")

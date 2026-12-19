@@ -98,8 +98,8 @@ struct OnboardingView: View {
                         let on = picked.contains(c)
                         Button { if on { picked.remove(c) } else { picked.insert(c) } } label: {
                             HStack(spacing: 8) {
-                                Image(systemName: on ? "checkmark.circle.fill" : c.icon).font(.system(size: 15, weight: .semibold)).accessibilityHidden(true)
-                                Text(L(c.title)).font(.system(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85)
+                                Image(systemName: on ? "checkmark.circle.fill" : c.icon).font(.nunito(size: 15, weight: .semibold)).accessibilityHidden(true)
+                                Text(L(c.title)).font(.nunito(size: 14, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85)
                                     .multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                             }

@@ -117,6 +117,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -316,6 +318,30 @@ private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_
     else -> "Good evening"
 }
 
+/** Live "I run a small business" state: re-reads the pref the moment it changes (the Settings toggle writes the same
+ *  prefs file) and again on resume, so the Business tab appears/disappears instantly with no app restart. */
+@Composable
+private fun rememberBusinessOn(ctx: Context): Boolean {
+    val prefs = remember { ctx.getSharedPreferences(HomeShelves.PREFS, 0) }
+    var on by remember { mutableStateOf(HomeShelves.businessOn(ctx)) }
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val lis = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == null || key == HomeShelves.BUSINESS_KEY) on = HomeShelves.businessOn(ctx)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(lis)
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) on = HomeShelves.businessOn(ctx)
+        }
+        owner.lifecycle.addObserver(obs)
+        onDispose {
+            prefs.unregisterOnSharedPreferenceChangeListener(lis)
+            owner.lifecycle.removeObserver(obs)
+        }
+    }
+    return on
+}
+
 /**
  * Home: a greeting, a search box (typing shows every tool that does it), at most one "For you" card, the tabs — all
  * on screen at once — and the chosen tab's tools as tiles named for the job. It fits one screen; nothing scrolls
@@ -325,9 +351,13 @@ private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_
 fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onSeeAll: () -> Unit = {}) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences(HomeShelves.PREFS, 0) }
-    val business = remember { HomeShelves.businessOn(ctx) }
+    // Reactive: the Business tab appears the instant "I run a small business" is turned on, and goes the instant it's
+    // turned off — no app restart (the old `remember` cached the pref at first composition).
+    val business = rememberBusinessOn(ctx)
     val tabs = HomeShelves.tabs(business)
     var tabId by remember { mutableStateOf(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { id -> tabs.any { it.id == id } } ?: tabs.first().id) }
+    // If Business was the open tab and it's turned off, fall back so the page never shows an empty tab.
+    LaunchedEffect(business) { if (tabs.none { it.id == tabId }) tabId = tabs.first().id }
     var query by remember { mutableStateOf("") }
     var cards by remember { mutableStateOf(ForYouAndroid.cards(ForYouAndroid.parkedAt(ctx), System.currentTimeMillis(), ForYouAndroid.hidden(ctx),
         com.handytools.app.tools.invoice.InvoiceStore.load(ctx), medDoses(ctx)).ifEmpty { habitOffer(ctx) }) }
@@ -344,7 +374,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Text(I18n.t("The Everything App"), fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 12.sp)
             }
         }
-        Spacer(Modifier.height(HandyTokens.Space12))
+        Spacer(Modifier.height(HandyTokens.Space8))
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
@@ -391,9 +421,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
         }
-        Spacer(Modifier.height(HandyTokens.Space12))
+        Spacer(Modifier.height(HandyTokens.Space8))
 
-        reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space12)) }
+        reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space8)) }
 
         if (query.isNotBlank()) {
             val results = searchTools(query)
@@ -422,16 +452,22 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         }
 
         // ── The design from Figma (12 Dec, Manan: "looks perfect"): what you have, today, the most loved, then the rest.
-        val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
-        val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Every tile takes ONE or MANY at once (owner's rule: pickers allow single + multiple). Photo/Video use the
+        // multi photo picker; PDF/Audio/File use multi document open. One file still works exactly as before.
+        val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
+        val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { list -> if (list.isNotEmpty()) { HomeHandoff.give(list); onOpen("have") } }
+        // Home must fit one screen without scrolling (owner's standing rule). The tiles and spacing below are tightened
+        // so the whole page lands inside a normal phone; verticalScroll stays only as the fallback for genuinely small
+        // screens (iPhone parity — FitSteps scales to fit and falls back to scrolling only when it can't), so every tool
+        // stays reachable and nothing is clipped.
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
-                HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFile.launch(arrayOf("application/pdf")) }
-                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/" + "*")) }
-                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*" + "/" + "*")) }
+                HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+                HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFiles.launch(arrayOf("application/pdf")) }
+                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFiles.launch(arrayOf("audio/" + "*")) }
+                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFiles.launch(arrayOf("*" + "/" + "*")) }
             }
 
             // Today for you (the design): always there — your car and your next dose when they're set, the way to set
@@ -460,7 +496,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     } else onOpen("medreminder")
                 }
             }
-            cards.filter { it.kind != "car" && it.kind != "dose" }.let { extra -> if (extra.isNotEmpty()) {
+            // One more card at most (iPhone parity): Home stays one screen without scrolling, so the extra "for you"
+            // cards are capped to the single most useful one rather than stacking and pushing the grid off-screen.
+            cards.filter { it.kind != "car" && it.kind != "dose" }.take(1).let { extra -> if (extra.isNotEmpty()) {
                 extra.forEach { c ->
                     ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
                         // An autorun offer, put off, is never offered again (as on the iPhone).
@@ -521,7 +559,10 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 @Composable
 fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    val tabs = remember { HomeShelves.tabs(HomeShelves.businessOn(ctx)).filter { it.id != "business" } }
+    // Show Business here too when it's on (it was explicitly filtered out before, so its invoices/expenses/customers/QR
+    // never appeared in All helpers), and keep it reactive so turning the toggle on/off updates this list live.
+    val business = rememberBusinessOn(ctx)
+    val tabs = HomeShelves.tabs(business)
     var query by remember { mutableStateOf("") }
     // 13 Dec, the Figma All helpers: the sections as cards first; a section's helpers show only once it is tapped.
     var open by remember { mutableStateOf<String?>(null) }
@@ -749,7 +790,9 @@ fun BusinessSwitchRow() {
 object HomeHandoff {
     var uri: android.net.Uri? = null
     var mime: String? = null
-    fun give(u: android.net.Uri, m: String?) { uri = u; mime = m }
+    /** 14 Dec: what a Home tile picked goes to the file page (Open first, then every tool for it), like every way in. */
+    fun give(u: android.net.Uri, m: String?) { uri = u; mime = m; com.handytools.app.tools.power.FileArrivals.give(listOf(u), m) }
+    fun give(list: List<android.net.Uri>) { uri = list.firstOrNull(); mime = null; com.handytools.app.tools.power.FileArrivals.give(list) }
 }
 
 @Composable
@@ -760,7 +803,7 @@ private fun HomeSection(title: String) {
 /** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
 @Composable
 private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(62.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+    Column(modifier.height(56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
         .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
@@ -773,7 +816,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(102.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.height(94.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {
@@ -800,7 +843,7 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
 private fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
-    Column(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
+    Column(modifier.height(96.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {

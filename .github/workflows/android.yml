@@ -1,13 +1,15 @@
 name: Android
 
 # ┌─────────────────────────────────────────────────────────────────────────────┐
-# │ INTERNAL_UNLOCK: "true" = every install is Pro (no ads/quotas/paywall).    │
-# │ Now "false": production gate is ON (free tier + ads + Pro paywall).         │
-# │ internal testers get the full app. FLIP TO "false" BEFORE THE FIRST         │
-# │ PRODUCTION RELEASE — this is the paid gate.                                  │
+# │ INTERNAL_UNLOCK: "true" = every install is Pro (no ads/quotas/paywall), so   │
+# │ an internal tester can try every Pro tool without the paywall. It is ON only │
+# │ for a manual INTERNAL dispatch and OFF for production (a push to handytools,  │
+# │ or a dispatch with track=production) — so the public release keeps the paid  │
+# │ gate. The runtime check (BuildConfig.INTERNAL_UNLOCK) only forces Pro when    │
+# │ this is baked true, never for the public build.                               │
 # └─────────────────────────────────────────────────────────────────────────────┘
 env:
-  INTERNAL_UNLOCK: "false"
+  INTERNAL_UNLOCK: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.track != 'production') && 'true' || 'false' }}
 
 on:
   push:
@@ -16,8 +18,11 @@ on:
   workflow_dispatch:
     inputs:
       ship:
-        description: "'yes' = upload the AAB + listing to Play; 'listing' = push listing/changelog/rollout only (no new bundle); anything else = build-only"
+        description: "'yes' = upload AAB + listing to Play; 'sharing' = Internal App Sharing quick-QA link (bypasses content declarations); 'listing' = listing only; else build-only"
         default: "no"
+      track:
+        description: "Play track for a dispatched ship. 'internal' (default) = internal testers only, no public listing touched. 'production' = public release (use only for a real public launch)."
+        default: "internal"
       version_code:
         description: "With ship=listing: the version code (run number) of the already-uploaded release to attach the changelog to / roll out"
         default: ""
@@ -30,8 +35,8 @@ permissions:
 
 # Serialize runs so they don't race on the ci-logs branch / GitHub Release.
 concurrency:
-  # Parallel tool-port branches (android-tools-*) build and screenshot side by side; anything that can ship stays in one queue.
-  group: ${{ startsWith(github.ref_name, 'android-tools') && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
+  # Parallel tool-port branches (android-tools-*, android-parity) build and screenshot side by side; anything that can ship stays in one queue.
+  group: ${{ (startsWith(github.ref_name, 'android-tools') || github.ref_name == 'android-parity' || github.ref_name == 'android-parity-partials') && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
   cancel-in-progress: false
 
 jobs:
@@ -48,6 +53,9 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
+      # Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder) on Android: FFmpeg (LGPL, decoders only), cached on its build script.
+      - name: Old-video reader (FFmpeg, LGPL; cached)
+        uses: ./.github/actions/android-ffmpeg
 
       # Fast off-device logic gate: classify a corpus of every file type the File Viewer handles and
       # assert each maps to the expected Kind + readable types extract text. Catches the EPUB-as-archive
@@ -116,6 +124,9 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/HandyTools-debug.apk
+          # A clearly-named sideload copy for the owner: this debug APK is INTERNAL_UNLOCK on a dispatch (every Pro
+          # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.21-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
           bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
           bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
@@ -136,6 +147,7 @@ jobs:
           prerelease: true
           files: |
             out/HandyTools-debug.apk
+            out/tenzy-1.0.21-unlocked.apk
             out/HandyTools-release-unsigned.aab
 
       # Upload the signed AAB via fastlane supply (same tool that successfully pushed the listing).
@@ -145,8 +157,11 @@ jobs:
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
           export SUPPLY_JSON_KEY_PATH="$GITHUB_WORKSPACE/play-key.json"
-          # "Ship-Track=internal" in the commit sends the bundle to internal testing (the TestFlight of Play), not production.
-          if echo "${{ github.event.head_commit.message }}" | grep -q "Ship-Track=internal"; then export SUPPLY_TRACK=internal; fi
+          # A manual dispatch picks its track via the 'track' input, which DEFAULTS to internal — so a dispatched ship
+          # never reaches production unless someone explicitly sets track=production. A push to handytools has no such
+          # input, so it keeps the old rule: production unless the commit says "Ship-Track=internal" (the TestFlight of Play).
+          if [ -n "${{ github.event.inputs.track }}" ]; then export SUPPLY_TRACK="${{ github.event.inputs.track }}";
+          elif echo "${{ github.event.head_commit.message }}" | grep -q "Ship-Track=internal"; then export SUPPLY_TRACK=internal; fi
           echo "Play track: ${SUPPLY_TRACK:-production}"
           # The runner's gems can land outside PATH (23 Nov: "fastlane: command not found"), so put both gem bin
           # folders on PATH and fail loudly if fastlane still isn't there.
@@ -156,6 +171,21 @@ jobs:
           set -o pipefail
           fastlane upload 2>&1 | tee "$GITHUB_WORKSPACE/upload.log"
 
+      # Internal App Sharing: a quick-QA upload that bypasses Play's App Content declarations and review and returns
+      # an install link — so the owner can test TODAY while the Foreground-Service / location declarations are done.
+      - name: Upload to Internal App Sharing (quick QA)
+        if: ${{ success() && env.PLAY_JSON != '' && github.event.inputs.ship == 'sharing' }}
+        run: |
+          echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
+          export SUPPLY_JSON_KEY_PATH="$GITHUB_WORKSPACE/play-key.json"
+          gem install fastlane --no-document --quiet --user-install || sudo gem install fastlane --no-document --quiet
+          export PATH="$(ruby -e 'print Gem.user_dir')/bin:$(gem environment gemdir)/bin:$PATH"
+          command -v fastlane || { echo "fastlane is not installed"; exit 1; }
+          set -o pipefail
+          fastlane internal_sharing 2>&1 | tee "$GITHUB_WORKSPACE/upload.log"
+          echo "== Internal App Sharing install link ==" | tee -a "$GITHUB_WORKSPACE/upload.log"
+          cat "$GITHUB_WORKSPACE/ias_url.txt" 2>/dev/null | tee -a "$GITHUB_WORKSPACE/upload.log" || echo "(no ias_url.txt written)"
+
       # Route the upload log out via the GitHub Release (the one retrieval channel that works here),
       # so the real supply error is readable even when the CI log branch is stuck.
       - name: Publish Play upload log (diagnosis)
@@ -164,15 +194,18 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: handytools-android-latest
-          files: upload.log
+          files: |
+            upload.log
+            ias_url.txt
 
       # Push the store LISTING (title, descriptions, changelog, feature graphic, icon, screenshots)
       # from android/fastlane/metadata via fastlane supply. Best-effort: runs only once the Play
       # service-account secret is set, and never blocks the build. Play accepts this only after the
       # app's one-time content declarations (data safety, content rating) are completed in console.
       - name: Push Play store listing (metadata + graphics)
-        # An internal-testing build never touches the public listing.
-        if: ${{ success() && env.PLAY_JSON != '' && !contains(github.event.head_commit.message, 'Ship-Track=internal') && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
+        # An internal-testing build never touches the public listing — skip it both when a commit says Ship-Track=internal
+        # and when a dispatch picks the internal track (the default).
+        if: ${{ success() && env.PLAY_JSON != '' && !contains(github.event.head_commit.message, 'Ship-Track=internal') && github.event.inputs.track != 'internal' && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
         continue-on-error: true
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"

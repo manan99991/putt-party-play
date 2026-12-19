@@ -126,9 +126,21 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   ML Kit's on-device translate packs (already used by the Translate tool) plus `com.google.mlkit:language-id` to detect the language on the
   phone. No text is sent to a server by Tenzy.
 - A PDF password set in "Lock with a password" is stored with the tool on the device and stripped from shared tools. Do not log it.
-- The iPhone share sheet declares `NSExtensionActivationSupportsFileWithMaxCount` so PDFs can be shared to Tenzy. It therefore also appears
-  for other files; those get a plain "Tenzy can run your tools on photos, PDFs, links and text from here" screen. Do not claim video or
-  audio sharing on iPhone in any listing.
+- The iPhone share sheet declares `NSExtensionActivationSupportsFileWithMaxCount` and (14 Dec) `…MovieWithMaxCount`, so any file or
+  video can be shared to Tenzy. Photos, PDFs and text still run tools right in the sheet; every file gets Open (Apple's own preview) and a
+  lime "Open in Tenzy". A share extension has **no supported way to open its app** (Apple DTS: "no supported way … except Today and
+  Widgets"), so never use the responder-chain `openURL` trick (a 2.5.1 / private-API rejection risk). Instead the files go into the app
+  group (`SharedFileInbox`) and the sheet posts a local "Ready in Tenzy" alert (only if notifications are already allowed; no new
+  permission); tapping it, or simply opening Tenzy, lands on the file page. Do not claim video or audio sharing in a listing until Manan
+  approves that listing change.
+- Every way a file comes in (Home tiles, Open in…, the share sheet, drop, paste, the "Open a File in Tenzy" Shortcuts action, a ZIP's
+  contents) lands on the one file page (`FileLanding` → GuideView): Open first, then the tools for that kind. Never a line on Home saying a
+  file couldn't be opened. Unknown kinds get Open, Open with another app and "Ask us to support this file type".
+- Old video on Android (14 Dec): FFmpeg 7.1, LGPL 2.1 only, built in CI by `android/native/build-ffmpeg.sh` as separate shared
+  libraries (decoders, demuxers, parsers, the deinterlacer; no encoders, muxers, network or GPL/non-free parts: the script
+  fails the build if GPL creeps in). Never add `--enable-gpl`/`--enable-nonfree`, never link it statically, and keep the
+  Privacy screen's Open-source credits (source link + licence text) in step with the version. arm64-v8a + armeabi-v7a
+  ship (~4.2 MB / ~3.2 MB); x86_64 is debug-only for the emulator. Conversion is on the phone; nothing new collected.
 - Android home-screen shortcuts for tools use the launcher's own pin prompt (`ShortcutManagerCompat.requestPinShortcut`): no permission, the
   person confirms each one. The iPhone My Tools widget reads only tool names from the app group.
 - Build your own, the "Just for fun" steps (sticker, emoji over faces, meme text, emoji mosaic, boomerang GIF, speed change, photos as a GIF): all
@@ -164,6 +176,25 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   still), with a local notification and a "Not my car" undo. Nothing is uploaded, so App Privacy stays "Data Not Collected".
   Reviewer note explains it (BACKGROUND LOCATION). The privacy policy's parking line is live. Android port: same switch, foreground-service-free design to
   be chosen at port time (Android background location is a Play declaration; ask before adding it).
+  - **Android auto-park (14 Dec, parity port):** GPS Dashboard / Find my car > "Save my spot automatically", **off by default**.
+    Foreground-service-free: location is requested in the background through a `PendingIntent` (`AutoParkReceiver`), no ongoing
+    notification. A drive is read from **GPS speed alone** (`AutoParkRules.driving(speed >= carSpeed)`) — Android has no activity
+    chip here, and activity recognition is a separate permission Manan has not yet approved, so it is **not used**. Turning the
+    switch on shows a plain "why" screen (`ParkingWhyBackground`) first, then asks for `ACCESS_FINE_LOCATION`, then
+    `ACCESS_BACKGROUND_LOCATION` (Android 10+ asks for background separately). **Never a dead end if background is declined:**
+    nothing runs in the background, the manual "Save this spot" still works, the spot is picked up when Tenzy is next opened, and the
+    page shows a Settings shortcut. The pin is written to the same `parked_spot` prefs the manual Find my car reads; the alert is the
+    "Car parked" notification on the existing `gpsdash` channel, opening Find my car. Nothing is uploaded, so Data safety stays "no
+    data collected".
+    **PLAY BACKGROUND-LOCATION DECLARATION (Manan must approve this text in Play Console › App content › before any Play release
+    that ships `ACCESS_BACKGROUND_LOCATION`; don't submit until then):**
+    *"Tenzy uses location in the background only for the optional 'Save my spot automatically' feature in GPS Dashboard / Find my
+    car, which the user turns on themselves. When on, Tenzy detects from GPS that a drive has ended and saves where the car was
+    parked so the user can walk back to it, even if Tenzy is closed. Background location is not used for any other feature, and is
+    never used when the feature is switched off. All location data stays on the device — it is never uploaded, sold or shared, and
+    Tenzy has no servers. The feature works (saving when the app is next opened) without background access, so declining it is not a
+    dead end."* A short screen-recording of turning the switch on and the explanation screen accompanies the declaration. Keep this
+    text, the in-app "why" screen, the usage strings and the privacy policy in step.
 - Smart autoruns (25–26 Nov, My stuff > Set an autorun): each is **off until the person switches it on**, runs once or twice a
   day (or once a week) as a `BGProcessingTask` (`com.tenzy.toolkit.smartruns`, already in `BGTaskSchedulerPermittedIdentifiers`;
   `processing` now serves the photo index and this), and only **prepares** results for review: nothing is added to a sheet,
@@ -239,6 +270,23 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Listing changes for Build your own are drafted in `docs/listing-draft.md`. That file is not pushed by the pipeline; copy
   from it into the metadata folders only after the features ship and Manan approves.
 
+- Sticker Maker on Android (14 Dec, parity port): cut-outs use Google's on-device subject cut-out (a one-time Play-services
+  model download, asked for at the first cut). "Add to WhatsApp" uses WhatsApp's own sticker-pack API: an exported, read-only
+  `StickerPackProvider` (`<applicationId>.stickercontentprovider`, readable only with WhatsApp's `com.whatsapp.sticker.READ`)
+  hands WhatsApp the pack the person just made, after they tap Add in WhatsApp's own box. Packs live in the app's files; nothing
+  is uploaded or collected, no new permission, so Data safety stays "no data collected". Never describe it as an official
+  WhatsApp feature or use WhatsApp's logo in the listing.
+- Measure on Android (14 Dec, parity port): uses Google Play Services for AR (ARCore), approved as "AR Optional"
+  (`<meta-data android:name="com.google.ar.core" android:value="optional"/>`, no required AR `uses-feature`), so the app
+  still installs on every phone. Phones without ARCore get the on-screen ruler and measuring from a photo, never a dead end.
+  Installing ARCore is offered only when the person taps it. Google's ARCore terms require this line in the app, and it is
+  on the Measure page: "This application runs on Google Play Services for AR (ARCore), which is provided by Google and
+  governed by the Google Privacy Policy." Before release, check the Data safety form for ARCore (Google's guidance lists
+  what Play Services for AR may collect).
+- See & Read's Describe scene (14 Dec): camera frames are labelled on the phone (ML Kit image labels, faces, text). Only
+  on Gemini Nano phones is the sentence reworded by the on-device model. Nothing is uploaded. The page says it is
+  "not a mobility or safety aid".
+
 ## 7. Release gating (nothing ships by accident)
 
 - iOS TestFlight: `TESTFLIGHT_ENABLED=true` + commit trailer `Ship-Build=YES`. (29 Nov, Manan: faster turnaround,
@@ -289,6 +337,13 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   an ongoing "listening" notification and a Turn off button. **Play Console needs the foreground-service declaration for
   microphone (with a short video) before a release that includes it goes out.** The lock-screen picture uses `SET_WALLPAPER`
   (normal, install-time). Phone Guard stops only through the phone's own screen lock (`createConfirmDeviceCredentialIntent`).
+- Sleep Sounds on Android (14 Dec, parity port): the mix and the night recorder keep going with the screen locked through
+  one foreground service, `RestService`, of type `mediaPlayback|microphone` (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, new, normal and
+  install-time; `FOREGROUND_SERVICE_MICROPHONE` was already declared). Media playback while a sound plays, microphone only while
+  the night recorder listens, both started only from a tap in the app, with an ongoing notification and a Stop button; it ends
+  by itself when neither is on. **Play Console's foreground-service declaration must list media playback (sleep sounds) and
+  name the night recorder under microphone before a release with it goes out.** Clips stay in the app's files (WAV), deletes go
+  to Recently deleted; nothing is uploaded, so Data safety is unchanged. The bedtime nudge is an inexact daily alarm.
 - Swift type-check timeouts (11 Dec, HomeInventory.totals): a one-line `.map { (tuple) }.sorted { a == b ? x : y }`, nested ternaries
   inside string interpolation, or `dict[k, default: (0, 0)].0 += …` can make the compiler give up ("unable to type-check this expression
   in reasonable time"), and the whole check fails with 0 tests run. We can't compile off the Mac, so write these as plain loops,

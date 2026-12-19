@@ -19,10 +19,14 @@
          on-device, nothing recorded. Play Console needs the matching foreground-service declaration (microphone). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- AdMob advertising id (Android 13+). Required by the Mobile Ads SDK for ad serving on the free tier. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
@@ -33,7 +37,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <!-- Where'd I Park: drop a GPS pin at the car and measure the walk back (location stays on-device) -->
+    <!-- Where'd I Park: tap "Save this spot" to drop a GPS pin at the car and measure the walk back (foreground only,
+         location stays on-device). No background/auto-park: no ACCESS_BACKGROUND_LOCATION, so no heavy Play
+         location-permissions declaration — foreground When-In-Use is enough for tap-to-save and find-my-car. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Cleaned photos / scanned docs saved to Pictures via MediaStore (no storage perm needed on 29+) -->
@@ -79,6 +85,14 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- Sticker Maker: WhatsApp reads a sticker pack the person chose to add (read-only, WhatsApp's own permission). -->
+        <provider
+            android:name=".tools.sticker.StickerPackProvider"
+            android:authorities="${applicationId}.stickercontentprovider"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -117,6 +131,19 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
             </intent-filter>
+            <!-- 14 Dec: several files shared at once (any types, mixed) land on one file page. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- A file opened with no type at all (some file managers send only the content:// or file:// address). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+            </intent-filter>
         </activity>
 
         <!-- Tool reminders ("run my receipt tool on Fridays at 6"): shows the reminder, and re-arms after a restart. -->
@@ -141,6 +168,16 @@
             android:name=".tools.shrink.ShrinkReminderReceiver"
             android:exported="false" />
 
+        <!-- Cleaner: the daily "time to clean — N screenshots" check (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.power.CleanReminderReceiver"
+            android:exported="false" />
+
+        <!-- Scan: a one-shot "bill due" reminder read off a scanned bill (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.power.BillReminderReceiver"
+            android:exported="false" />
+
         <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
         <receiver
             android:name=".tools.meds.MedReceiver"
@@ -159,6 +196,40 @@
         <receiver
             android:name=".tools.vault.VaultReceiver"
             android:exported="false" />
+
+        <!-- Business Cards: the follow-up nudge N days after meeting someone (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.cards.FollowUpReceiver"
+            android:exported="false" />
+
+        <!-- Measure: ARCore is optional, so the app installs on every phone; Measure checks for it and falls back to the
+             on-screen ruler and measuring from a photo. No required uses-feature for AR. -->
+        <meta-data
+            android:name="com.google.ar.core"
+            android:value="optional" />
+
+        <!-- Plan My Day: a nudge as each step of the day's plan starts (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.untangle.UntangleReceiver"
+            android:exported="false" />
+
+        <!-- Photo to Checklist: the 8:00 note of what's due (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.planner.PlannerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Contacts: the daily "birthday tomorrow" check (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.contacts.BirthdayReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
         <receiver
@@ -181,6 +252,35 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- Sleep Sounds: the mix and the night recorder keep going with the screen locked (ongoing notification with Stop). -->
+        <service
+            android:name=".tools.power.RestService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
+
+        <!-- Warranty & Receipts: a daily 9:00 look for warranties ending and return windows closing (inexact); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.receipts.ReceiptAlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- GPS Dashboard: the parking meter's heads-up and "time's up" (inexact; the words say the real minutes left). -->
+        <receiver
+            android:name=".tools.power.MeterReceiver"
+            android:exported="false" />
+
+        <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.power.BedtimeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <service
             android:name=".tools.findphone.FindPhoneService"
             android:exported="false"
@@ -197,5 +297,10 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Google AdMob (publisher pub-2132194732587652). Required by the Mobile Ads SDK or the app crashes on init. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-2132194732587652~9873954034" />
     </application>
 </manifest>

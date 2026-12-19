@@ -7,6 +7,11 @@ on:
     branches-ignore: [handytools, ci-logs]
     paths: ["ios/**", ".github/workflows/ios-check.yml"]   # an empty commit runs nothing; to re-run, touch a file here
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "'mac' = Manan's Mac mini (self-hosted, waits in its queue as long as it needs); empty = GitHub's Macs"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -17,58 +22,190 @@ concurrency:
 
 jobs:
   build:
-    runs-on: xcode-27
+    # 14 Dec: two dispatches on GitHub's Macs were cancelled after 15 min in the queue with no runner (zero steps) while
+    # two other branches held the Macs; that limit is GitHub's and can't be raised here. A self-hosted job waits as
+    # long as it needs, so a dispatch can ask for the Mac mini instead (runner: mac).
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    timeout-minutes: 300  # headroom for the serial mini: compile (≤150) + unit (≤45) + smoke (≤60) + setup, each step capped on its own
     defaults:
       run: { working-directory: ios }
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
+        # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
+        # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
+        # GITHUB_ENV carries it to every later step — same Xcode, no root, works on GitHub's Macs and the Mac mini alike.
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
-          xcodebuild -version
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$DEV" xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        # Xcode 27's GitHub image no longer bundles the metal compiler, so building the app's .metal shaders died with
+        # "cannot execute tool 'metal' due to missing Metal Toolchain". Download it (a no-op where it's already present,
+        # e.g. the Mac mini). Keep going if the component can't be fetched — the build then fails with the clear metal error.
+        run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
-      - name: Test (engine unit + every-tool UI smoke)
-        # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
-        # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs
-        # only unit + smoke; the full suites gate the TestFlight upload in ios.yml.
-        timeout-minutes: 105  # measured 11 Dec: build + unit ~50 min, smoke 9 parts ~28 min; 75 cut a passing run off
+          # The Mac mini has no Homebrew and no admin password, so `brew install xcodegen` dies with "brew: command not
+          # found" (exit 127). Use the shared helper ios.yml already proves on the mini: it reuses an installed xcodegen,
+          # else Homebrew's where there is one, else drops the XcodeGen release binary into ~/.local/xcodegen — no brew needed.
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+      # 18 Dec: the old single `xcodebuild test` step built the app AND ran the tests under ONE 105-min clock. On the
+      # serial Mac mini (`tenzy-mac`) the build-for-testing alone ate the whole budget, so the step was cancelled at
+      # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
+      # heavy compile from the test runs, each with its own budget, and reuse the built products (the .xctestrun in
+      # DD/Build/Products) across the runs so the tests are fast and actually finish with a real pass/fail.
+      - name: Build the app + tests once (DD) — the one heavy compile, on its own clock
+        timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
         run: |
           set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|\*\* .*(SUCCEEDED|FAILED)" || true
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+          ls DD/Build/Products/*.xctestrun
+      - name: Boot a clean simulator (once, reused by both test runs)
+        run: |
+          set -o pipefail
+          # "CoreSimulator is out of date … Simulator device support disabled" after an Xcode update leaves xcodebuild
+          # unable to resolve any -destination id=… (only placeholder destinations remain), even though simctl can boot
+          # a sim. The cached CoreSimulatorService is from an older Xcode; kill it so it relaunches under the active
+          # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
+          killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
-          echo "simulator=$UDID"
-          # 11 Dec: this check skipped ios.yml's simulator setup. A unit test asked for photo access, the "Allow?"
-          # popup had nobody to tap it, and the run sat 90 min (earlier runs: 'Failed to terminate' behind the same
-          # popup). Same setup as ios.yml now: clean simulator, on-screen keyboard, every permission granted first.
+          echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
+          # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.
           xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-          # Live log to ci-logs (ios-live-check) every 10 min and on any freeze, so a stuck run is read while it runs.
-          HW_LOG=build.log HW_PART=check GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
-          # The per-test limits stay: they turned the hang into a 2.5-min failure; without them it cost 90 min.
-          xcodebuild test \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
-            -project HandyTools.xcodeproj -scheme HandyTools \
-            -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            -skipPackagePluginValidation -skipMacroValidation \
-            -only-testing:HandyToolsTests -only-testing:HandyToolsUITests/ToolSmokeTests \
-            2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD" || true
-          # Surface compile errors + failing tests as check annotations (readable via the API even when log downloads are blocked).
-          # Only real failures: app log lines also contain "error:" (Photos, model catalog) and once filled all 20 slots.
-          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|exceeded|timed out" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
-          grep -q "TEST SUCCEEDED" build.log
+      - name: Freeze gate (cool-box measurement) — isolated, before the heating runs
+        # DIAGNOSTIC MEASUREMENT (continue-on-error — it informs, it does NOT replace the real gate below, which still
+        # runs after the full every-tool smoke and still decides the build). Runs ONLY FreezeGateTests here, FIRST,
+        # while the mini is coolest (before the 8-min unit + 15-min smoke heat it), with the Home shaders pre-warmed by
+        # two quick launches — so the ms reflect a cool launch on a warm-shader sim, not a hot, 20-min-loaded box.
+        # Captures the FREEZE| maxStallMs lines, then restores a clean granted sim for the unit step.
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          set +e
+          : > freezegate-cool.log
+          APP=$(ls -d DD/Build/Products/*-iphonesimulator/*.app 2>/dev/null | head -1)
+          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
+          echo "app=$APP bundle=$BUNDLE" | tee -a freezegate-cool.log
+          # Warm the Home Metal/shader pipeline with two quick launches so this reflects a warm-shader launch (the real
+          # gate below runs after smoke, which also leaves shaders warm). Cheap: ~2x6s, nothing like the 15-min smoke.
+          xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -1
+          for n in 1 2; do
+            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -route home > /dev/null 2>&1 &
+            p=$!; sleep 6; xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null; wait "$p" 2>/dev/null
+          done
+          rm -rf TestResults-freezecool.xcresult
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -only-testing:HandyToolsUITests/FreezeGateTests \
+            -resultBundlePath TestResults-freezecool.xcresult 2>&1 | tee freezecool.log \
+            | grep -E "FREEZE\||Test Case .*(passed|failed)|the main thread was blocked|TEST (SUCCEEDED|FAILED)" >> freezegate-cool.log
+          echo "==== cool-box freeze gate ===="; grep -E "FREEZE\||the main thread was blocked|Test Case .*(passed|failed)" freezecool.log | sed 's#/Users/[^ ]*/##'
+          # Restore a clean, permission-granted sim so the unit step runs exactly as before.
+          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
+          xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
+      - name: Unit tests (engine) — reuse DD, no rebuild
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          HW_LOG=unit.log HW_PART=check-unit GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-unit.log 2>&1 &
+          # No per-test -*-execution-time-allowance flags here: xcodebuild rejects them alongside -xctestrun (ran 0 tests).
+          # ios.yml's proven test-without-building omits them too — the step timeout-minutes + hangwatch bound a hang instead.
+          rm -rf TestResults-unit.xcresult
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -only-testing:HandyToolsTests -resultBundlePath TestResults-unit.xcresult \
+            2>&1 | tee unit.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" unit.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          if ! grep -q "TEST EXECUTE SUCCEEDED" unit.log; then
+            # Nothing ran / failed to launch: surface the raw tail as annotations (readable via the API).
+            tail -25 unit.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::unit: /'
+            exit 1
+          fi
+      - name: UI smoke + freeze gates (every tool) — reuse DD, no rebuild
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          # Reboot clean between runs so the smoke pass doesn't inherit the unit pass's state (the mini keeps it).
+          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null || true; xcrun simctl erase "$SIM_UDID" || true
+          xcrun simctl boot "$SIM_UDID" || true; xcrun simctl bootstatus "$SIM_UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
+          rm -rf TestResults-smoke.xcresult
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+            -destination "id=$SIM_UDID" -resultBundlePath TestResults-smoke.xcresult \
+            -only-testing:HandyToolsUITests/ToolSmokeTests \
+            -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
+            2>&1 | tee smoke.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          grep -E "error: -\[|Test Case .*failed|exceeded|timed out" smoke.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          if ! grep -q "TEST EXECUTE SUCCEEDED" smoke.log; then
+            tail -25 smoke.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::smoke: /'
+            exit 1
+          fi
+      - name: Profile first-frame cost — attribute the cold-launch / tool-page stall
+        # Runs AFTER the gate (so it can never perturb unit/smoke). Launches the already-built app directly — no
+        # rebuild — for the three freeze-gate routes with -uitest -profile and captures the app's TENZY_PROF console
+        # lines: App.init cost, the aurora render ms, per-phase marks (home.body / builder.body / home.firstframe),
+        # and the whole-launch worst main-thread stall (the FreezeGate's number).
+        #
+        # For EACH route it erases the sim (fresh Metal/shader state), installs, then launches TWICE back-to-back
+        # WITHOUT erasing between: launch 1 = cold shaders, launch 2 = warm. If the residual stall is one-time
+        # cold-sim/shader-compile tax it drops sharply on launch 2; if it is real recurring first-layout work it
+        # stays. `if: always()` + `continue-on-error` so it runs and publishes even if the gate failed, never fails it.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          set +e
+          : > prof.log
+          APP=$(ls -d DD/Build/Products/*-iphonesimulator/*.app 2>/dev/null | head -1)
+          echo "app = $APP" | tee -a prof.log
+          [ -z "$APP" ] && { echo "no built .app found — skipping profile" | tee -a prof.log; exit 0; }
+          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
+          echo "bundle = $BUNDLE" | tee -a prof.log
+          one_launch() {   # $1 = route, $2 = launch label (cold/warm)
+            local r="$1" lbl="$2" out="route-$1-$2.txt"
+            echo "   -- launch=$lbl route=$r --" >> prof.log
+            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
+            rm -f "$out"
+            # macOS has no `timeout`: stream the console in the background, let it settle, then terminate the app so
+            # the console stream (and this launch command) ends. The +5s maxStallMs line needs the app alive past 5s.
+            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -profile -route "$r" > "$out" 2>&1 &
+            local lpid=$!
+            sleep 9
+            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
+            wait "$lpid" 2>/dev/null
+            grep -a "TENZY_PROF" "$out" | sed "s/^/   [$lbl] /" >> prof.log || echo "   (no TENZY_PROF captured)" >> prof.log
+          }
+          for r in home cleaner shrinkvideos; do
+            echo "---- route=$r (fresh sim, then cold vs warm) ----" >> prof.log
+            xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
+            xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
+            for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
+            xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -1
+            one_launch "$r" cold
+            one_launch "$r" warm
+          done
+          echo "==== TENZY_PROF summary ===="; cat prof.log
       - name: Publish build log
         if: always()
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (errors)"; grep -E "error:|warning:.*unused|BUILD|\*\*" ios/build.log 2>/dev/null | head -200; echo "== every failure ($(grep -cE "Test Case .*passed" ios/build.log 2>/dev/null) passed)"; grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/build.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; the final 'started' with no result is the one that hung)"; grep -E "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/build.log 2>/dev/null | tail -80; } > ios-check.log
+          set +e  # diagnostics: a grep with no match must never fail this publish step
+          { echo "== freeze gate (COOL-BOX isolated measurement: cold launch, warm shaders, before the heating runs)"; cat ios/freezegate-cool.log 2>/dev/null; echo "== profile (TENZY_PROF: where the first-frame time goes)"; cat ios/prof.log 2>/dev/null; echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true

@@ -23,10 +23,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubble
+import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Dashboard
@@ -161,7 +164,7 @@ val TOOLS = listOf(
         listOf("scrub","scrubber","blur","hide","face","faces","plate","licence","license","redact","anonymize","privacy","metadata","exif","gps","location","strip","personal"),
         about = "Blur faces and licence plates and strip hidden location and metadata from a photo before you post it — the covered pixels are gone for good."),
     HTool("thinking", "Thinking tools", "Untangle a task, plan your day", 0, 0,
-        listOf("think","thinking","plan","planner","day","my day","clear","head","brain","dump","todo","tasks","organise","organize","untangle","overwhelm","focus","break down","steps","mind"),
+        listOf("think","thinking","plan","planner","clear","head","brain","dump","todo","tasks","organise","organize","focus","break down","steps","mind"),
         about = "Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Psychology),
     HTool("voice", "Voice", "Record, transcribe & trim", R.drawable.tool_voice, R.drawable.card_voice,
@@ -218,7 +221,7 @@ val TOOLS = listOf(
         listOf("terms","terms of service","privacy policy","agreement","fine print","policy update","updated terms","what am i agreeing to","explain terms","contract","cardholder agreement","arbitration"),
         about = "Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice.",
         tint = Color(0xFF4F46E5), vicon = Icons.Outlined.Gavel),
-    HTool("findphone", "Find My Phone", "Clap or whistle and it rings", 0, 0,
+    HTool("findphone", "Find My Phone", "Guard it from theft, or ring it when it's lost", 0, 0,
         listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
         about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Hearing),
@@ -359,7 +362,7 @@ val TOOLS = listOf(
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
         tint = Color(0xFF64748B), vicon = Icons.Outlined.FolderZip),
-) + com.handytools.app.tools.audio.AUDIO_TOOLS   // the iPhone's audio tools, ported (tools/audio)
+) + com.handytools.app.tools.audio.AUDIO_TOOLS + PARITY_TOOLS   // the iPhone's audio tools (tools/audio) and the tools Android was missing (ui/ParityTools.kt)
 
 /** The tools folded into the "Scan & Sort" tile — snap paper, get data/actions back. Off the main
  *  grid but reached from Scan & Sort and by search; kept here for PowerToolPage + group rendering. */
@@ -411,7 +414,8 @@ val MORE_TOOLS = listOf(
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
     val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
-        "pdfsign", "vault")   // free on the iPhone too (Tool.freeIDs)
+        "pdfsign", "vault",
+        "sticker", "menu", "seeread", "measure")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
@@ -430,6 +434,9 @@ val EXTRA_TOOLS = listOf(
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Cake),
     HTool("flashlight", "Flashlight", "Torch, patterns, Morse & more", R.drawable.tool_flashlight, R.drawable.card_flashlight,
         about = "The real camera torch: tap on, pick a light pattern (steady, strobe, SOS, beacon, pulse), set the brightness, flash a Morse message, turn the whole screen into a light, or use the front camera as a mirror."),
+    HTool("reclaim", "Free up space", "Shrink the biggest photos & videos in bulk", 0, 0,
+        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
 )
 
 /** Every tool's scaffold metadata, grid + folded-in, for PowerToolPage lookup. */
@@ -603,25 +610,32 @@ private fun TenzyTabBar(selected: Int, onSelect: (Int) -> Unit) {
         Triple(1, Icons.Outlined.Inventory2, "My stuff"),
         Triple(2, Icons.Outlined.Settings, "Settings")
     )
+    // Spec §4: a floating glass bar (r=32) inset 16dp, three tabs — the active one a full lime pill
+    // with dark-ink icon + label, the rest transparent with lavender icon + label. As the iPhone.
+    val aurora = isAurora()
     Row(
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
-            .navigationBarsPadding().padding(top = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
+        Modifier.fillMaxWidth().navigationBarsPadding()
+            .padding(horizontal = HandyTokens.Space16, vertical = HandyTokens.Space8)
+            .then(if (aurora) Modifier.glass(32.dp) else Modifier.background(MaterialTheme.colorScheme.surface, CircleShape))
+            .padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         items.forEach { (i, icon, label) ->
             val on = i == selected
-            val tint = if (on) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary
+            val tint = if (on) HandyColors.OnAccent else Handy.palette.textSecondary
             Column(
-                Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable { onSelect(i) }
-                    .padding(vertical = HandyTokens.Space8),
-                horizontalAlignment = Alignment.CenterHorizontally
+                Modifier.weight(1f).clip(CircleShape).background(if (on) HandyColors.Accent else Color.Transparent)
+                    .clickable { onSelect(i) }.heightIn(min = 52.dp).padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
                 // "Home" alone is also an address label (Contacts) and translates as a place; the tab has its own word.
                 val shown = if (label == "Home") com.handytools.app.I18n.t("Home (tab)").let { if (it == "Home (tab)") "Home" else it }
                             else com.handytools.app.I18n.t(label)
-                Icon(icon, shown, tint = tint)
+                Icon(icon, shown, tint = tint, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.height(2.dp))
-                Text(shown, style = MaterialTheme.typography.labelSmall, color = tint)
+                Text(shown, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = tint, maxLines = 1)
             }
         }
     }

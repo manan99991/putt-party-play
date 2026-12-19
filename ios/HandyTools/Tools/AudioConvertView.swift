@@ -51,8 +51,7 @@ struct AudioConvertView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie], allowsMultipleSelection: true) { res in
-            guard case .success(let urls) = res, !urls.isEmpty else { return }
+        .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in
             if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) }
         }
         .onChange(of: format) { _, _ in clearResult() }
@@ -64,7 +63,7 @@ struct AudioConvertView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.path").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "waveform.path").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose an audio file, then convert it to another format."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video. Pick several to convert them all at once."))
@@ -72,6 +71,7 @@ struct AudioConvertView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose audio"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.audio, .movie]) { load($0) }
             FromVideosButton(multiple: true) { urls in if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) } }
             RecordOrSampleRow { load($0) }
         }

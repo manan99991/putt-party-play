@@ -76,7 +76,7 @@ struct ResultViewer: View {
     private func step(_ d: Int, _ icon: String, _ label: String) -> some View {
         let to = index + d
         return Button { withAnimation { index = to } } label: {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).frame(width: 52, height: 44)
+            Image(systemName: icon).font(.nunito(size: 18, weight: .semibold)).frame(width: 52, height: 44)
                 .background(HandyColor.surface, in: Capsule())
         }
         .buttonStyle(.plain).foregroundStyle(HandyColor.textPrimary)
@@ -183,7 +183,7 @@ private struct FullSizeButton: ViewModifier {
             .overlay(alignment: .bottomTrailing) {
                 if image != nil {
                     Button { open = true } label: {
-                        Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 14, weight: .bold))
+                        Image(systemName: "arrow.up.left.and.arrow.down.right").font(.nunito(size: 14, weight: .bold))
                             .foregroundStyle(.white).frame(width: 40, height: 40)
                             .background(.black.opacity(0.55), in: Circle())
                     }

@@ -117,7 +117,7 @@ struct StudioView: View {
                     ForEach(Job.allCases, id: \.rawValue) { j in
                         Button { job = j; reset(); if j != .passport && j != .smaller { run(j) } } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: j.icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                                Image(systemName: j.icon).font(.nunito(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 30)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(L(j.title)).font(HandyFont.body.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
                                     Text(L(j.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading)
@@ -222,7 +222,7 @@ struct StudioView: View {
                     HChip(text: "Blurred photo", selected: cutMode == 1) { cutMode = 1; reset(); run(.cutout) }
                     PhotosPicker(selection: $backdropItem, matching: .images) {
                         Label(L(cutMode == 2 ? "Another backdrop photo" : "Your own backdrop photo"), systemImage: "photo")
-                            .font(.system(size: 14, weight: .medium)).padding(.horizontal, 12).frame(minHeight: 36)
+                            .font(.nunito(size: 14, weight: .medium)).padding(.horizontal, 12).frame(minHeight: 36)
                             .background(cutMode == 2 ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
                             .overlay(Capsule().stroke(cutMode == 2 ? HandyColor.accent : HandyColor.border, lineWidth: 1))
                     }.buttonStyle(.plain)

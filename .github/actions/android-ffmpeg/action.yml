@@ -1,0 +1,32 @@
+name: Android old-video reader (FFmpeg, LGPL)
+description: >
+  Builds FFmpeg (LGPL, shared libraries, decoders and demuxers only, no network code) with the NDK, or restores it from
+  the cache, builds libtenzyff.so on top, and puts them in the app: arm64-v8a and armeabi-v7a for every build, x86_64 only
+  in debug builds (the emulator tests). A build without this step still works; old video then offers another app.
+inputs:
+  x86:
+    description: "'true' = also put the x86_64 libraries in debug builds (emulator tests)"
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Restore FFmpeg (cached on the build script)
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/ffmpeg-out
+        key: ffmpeg-android-${{ hashFiles('android/native/build-ffmpeg.sh') }}
+    - name: Build FFmpeg (only when the build script changed) and the reader
+      shell: bash
+      run: |
+        set -o pipefail
+        if [ "${{ steps.cache.outputs.cache-hit }}" = "true" ]; then export WRAPPER_ONLY=1; fi
+        bash android/native/build-ffmpeg.sh "$RUNNER_TEMP/ffmpeg-out" 2>&1 | tail -60
+    - name: Put the libraries in the app
+      shell: bash
+      run: |
+        O="$RUNNER_TEMP/ffmpeg-out"
+        for abi in arm64-v8a armeabi-v7a; do mkdir -p android/app/src/main/jniLibs/$abi; cp "$O/$abi"/*.so android/app/src/main/jniLibs/$abi/; done
+        if [ "${{ inputs.x86 }}" = "true" ]; then mkdir -p android/app/src/debug/jniLibs/x86_64; cp "$O/x86_64"/*.so android/app/src/debug/jniLibs/x86_64/; fi
+        echo "FFmpeg $(cat "$O/VERSION" 2>/dev/null) libraries per phone:"
+        for abi in arm64-v8a armeabi-v7a x86_64; do [ -d "$O/$abi" ] && echo "  $abi: $(du -cb "$O/$abi"/*.so | tail -1 | cut -f1) bytes"; done

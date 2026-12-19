@@ -1,6 +1,7 @@
 package com.handytools.app.tools.power
 
 import android.Manifest
+import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -57,6 +58,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -191,6 +193,49 @@ fun SafetyToolScreen() {
         if (ok) { scanning = true; qrImage = null; qrStatus = null } else { cameraDenied = true }
     }
 
+    fun readAndCheck(uri: Uri) {
+        msgBusy = true; msgNote = null
+        scope.launch {
+            val text = withContext(Dispatchers.IO) {
+                val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
+                runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+            }
+            msgBusy = false
+            if (text.isNullOrBlank()) msgNote = com.handytools.app.I18n.t("Couldn't read any text in that screenshot. Try a clearer image, or paste the text.")
+            else { message = text; show(SafetyEngine.checkMessage(text)) }
+        }
+    }
+
+    // Paste whatever was copied and check it: a copied message (text) runs the check; a copied screenshot (an image
+    // on the clipboard) is read with OCR first, exactly like Scan a screenshot — pasting never does nothing.
+    fun pasteAndCheck() {
+        msgNote = null
+        val cm = ContextCompat.getSystemService(ctx, ClipboardManager::class.java)
+        val clip = cm?.primaryClip
+        if (clip == null || clip.itemCount == 0) {
+            msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+            return
+        }
+        val item = clip.getItemAt(0)
+        val isImage = cm.primaryClipDescription?.hasMimeType("image/*") == true
+        val uri = item.uri
+        val txt = item.coerceToText(ctx)?.toString()?.trim()
+        when {
+            isImage && uri != null -> readAndCheck(uri)                               // a copied screenshot → OCR → check
+            !txt.isNullOrBlank() -> { message = txt; show(SafetyEngine.checkMessage(txt)) }   // a copied message → check
+            uri != null -> readAndCheck(uri)                                          // best effort: try to read whatever was copied
+            else -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+        }
+    }
+    // The newest screenshot on the phone, read and checked in one tap (the iPhone's "Newest screenshot").
+    fun checkNewest() {
+        val u = newestScreenshot(ctx)
+        if (u == null) msgNote = com.handytools.app.I18n.t("No screenshots yet. Take one of the message, then tap again.") else readAndCheck(u)
+    }
+    val askPhotos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok: Boolean ->
+        if (ok) checkNewest() else msgNote = com.handytools.app.I18n.t("Tenzy needs Photos access to find your newest screenshot — or tap Scan a screenshot.")
+    }
+
     PowerToolPage(route = "safety", tabs = SAFETY_TABS, selected = tab, onTab = { tab = it; if (it != 3) scanning = false }) {
         when (tab) {
             0 -> {
@@ -202,11 +247,18 @@ fun SafetyToolScreen() {
                 com.handytools.app.ui.ChipRow {
                     MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
                 }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
                 Spacer(Modifier.height(HandyTokens.Space12))
                 HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton(if (msgBusy) "Reading…" else "🖼 Scan a screenshot", modifier = Modifier.fillMaxWidth(), enabled = !msgBusy) {
                     msgPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton("Newest screenshot", modifier = Modifier.fillMaxWidth().testTag("safety-newest"), enabled = !msgBusy) {
+                    if (!hasPhotos(ctx)) askPhotos.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                    else checkNewest()
                 }
                 msgNote?.let { Text(it, color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
             }
@@ -362,6 +414,13 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 HSecondaryButton("🚩 Report", modifier = Modifier.weight(1f), onClick = onReport)
                 HSecondaryButton("⛔ Block", modifier = Modifier.weight(1f), onClick = onBlock)
             }
+            if (c.kind == SafetyEngine.Kind.MESSAGE && c.verdict != ScamAnalyzer.Verdict.LOW_RISK) {
+                Spacer(Modifier.height(HandyTokens.Space8))
+                val ctx2 = androidx.compose.ui.platform.LocalContext.current
+                HSecondaryButton("Warn my family — they may get the same one", Modifier.fillMaxWidth().testTag("safety-warn")) {
+                    Share.text(ctx2, SafetyEngine.familyWarning(c.input, c.findings.map { it.title }))
+                }
+            }
         }
     }
 }
@@ -438,3 +497,17 @@ private class CameraHolder {
         provider = null; exec = null
     }
 }
+
+
+private fun hasPhotos(ctx: android.content.Context): Boolean = androidx.core.content.ContextCompat.checkSelfPermission(ctx,
+    if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+/** The newest screenshot on the phone (MediaStore, newest first), or null. Needs photo access. */
+internal fun newestScreenshot(ctx: android.content.Context): Uri? = runCatching {
+    val uri = android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+    val col = if (android.os.Build.VERSION.SDK_INT >= 29) android.provider.MediaStore.Images.Media.RELATIVE_PATH else android.provider.MediaStore.Images.Media.DATA
+    ctx.contentResolver.query(uri, arrayOf(android.provider.MediaStore.Images.Media._ID), "$col LIKE ?", arrayOf("%Screenshot%"),
+        android.provider.MediaStore.Images.Media.DATE_ADDED + " DESC")?.use { c ->
+        if (c.moveToFirst()) android.content.ContentUris.withAppendedId(uri, c.getLong(0)) else null
+    }
+}.getOrNull()

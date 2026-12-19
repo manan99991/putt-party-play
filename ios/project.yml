@@ -55,6 +55,15 @@ packages:
     # SWCompression's own dependency, held at 2.0.4: 2.1.0 asks for iOS 17 while SWCompression's targets say 15.
     url: https://github.com/tsolomko/BitByteData
     exactVersion: 2.0.4
+  GoogleMobileAds:
+    # Google AdMob (publisher pub-2132194732587652). Free tier only; real units in production, test units in
+    # Debug/TestFlight. The -ObjC linker flag it needs is already set in base settings.
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    from: "13.0.0"
+  UserMessagingPlatform:
+    # Google UMP — EU/UK consent form shown before any ad loads.
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+    from: "3.0.0"
 
 targets:
   HandyTools:
@@ -96,6 +105,9 @@ targets:
         product: AetherLibswresample
       - package: FFmpegBuild
         product: AetherLibavfilter
+      - package: GoogleMobileAds
+      - package: UserMessagingPlatform
+        product: GoogleUserMessagingPlatform   # library product name differs from the import module (UserMessagingPlatform)
       - target: ShareExtension
       - target: StickyWidget
       - sdk: VisionKit.framework
@@ -111,6 +123,10 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleDisplayName: Tenzy
+        # Nunito — the Figma design's typeface (docs/figma_design_spec.md §2). Four static weights
+        # bundled in HandyTools/Fonts (OFL, credit in OFL.txt); registered here so UIFont/SwiftUI's
+        # Font.custom can resolve them by PostScript name (Nunito-Regular/Medium/SemiBold/Bold).
+        UIAppFonts: [Nunito-Regular.ttf, Nunito-Medium.ttf, Nunito-SemiBold.ttf, Nunito-Bold.ttf]
         # 6 Dec (Manan: "I just installed TikTok and it isn't in the list"): iOS only lets an app ask "is TikTok on this
         # phone?" for the apps it names here. Post a Video uses it to say "not installed — get it, or keep it in Photos"
         # BEFORE the person taps, instead of a Share sheet without the app in it.
@@ -118,10 +134,72 @@ targets:
         # 5 Dec (Manan): iPhone's own buttons and prompts (Paste, permission dialogs) showed English in a Spanish Tenzy:
         # the app has to declare the languages it speaks for iOS to use them.
         CFBundleLocalizations: [en, es, fr, de, it, pt, hi, ja, zh-Hans]
-        UILaunchScreen: {}
+        # Branded launch: the Figma background colour #070620 (LaunchBackground colour asset) shows the
+        # instant the app is tapped — never a plain black void — and it is Home's own base colour, so the
+        # hand-off to the aurora Home has no colour seam (spec §1 color/bg).
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
+        # Google AdMob (publisher pub-2132194732587652). Ads show on the free tier only (Pro / 7-day trial = none).
+        GADApplicationIdentifier: ca-app-pub-2132194732587652~5747520112
+        # Shown only if the ad SDK ever requests App Tracking Transparency; UMP handles EU/UK consent before any ad.
+        NSUserTrackingUsageDescription: This lets us show ads that are more relevant to you. You can keep non-personalised ads instead.
+        # Google-published SKAdNetwork identifiers (developers.google.com/admob/ios/ios14) so iOS attributes ad installs.
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+          - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
+          - SKAdNetworkIdentifier: 2fnua5tdw4.skadnetwork
+          - SKAdNetworkIdentifier: ydx93a7ass.skadnetwork
+          - SKAdNetworkIdentifier: p78axxw29g.skadnetwork
+          - SKAdNetworkIdentifier: v72qych5uu.skadnetwork
+          - SKAdNetworkIdentifier: ludvb6z3bs.skadnetwork
+          - SKAdNetworkIdentifier: cp8zw746q7.skadnetwork
+          - SKAdNetworkIdentifier: 3sh42y64q3.skadnetwork
+          - SKAdNetworkIdentifier: c6k4g5qg8m.skadnetwork
+          - SKAdNetworkIdentifier: s39g8k73mm.skadnetwork
+          - SKAdNetworkIdentifier: wg4vff78zm.skadnetwork
+          - SKAdNetworkIdentifier: 3qy4746246.skadnetwork
+          - SKAdNetworkIdentifier: f38h382jlk.skadnetwork
+          - SKAdNetworkIdentifier: hs6bdukanm.skadnetwork
+          - SKAdNetworkIdentifier: mlmmfzh3r3.skadnetwork
+          - SKAdNetworkIdentifier: v4nxqhlyqp.skadnetwork
+          - SKAdNetworkIdentifier: wzmmz9fp6w.skadnetwork
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+          - SKAdNetworkIdentifier: yclnxrl5pm.skadnetwork
+          - SKAdNetworkIdentifier: t38b2kh725.skadnetwork
+          - SKAdNetworkIdentifier: 7ug5zh24hu.skadnetwork
+          - SKAdNetworkIdentifier: gta9lk7p23.skadnetwork
+          - SKAdNetworkIdentifier: vutu7akeur.skadnetwork
+          - SKAdNetworkIdentifier: y5ghdn5j9k.skadnetwork
+          - SKAdNetworkIdentifier: v9wttpbfk9.skadnetwork
+          - SKAdNetworkIdentifier: n38lu8286q.skadnetwork
+          - SKAdNetworkIdentifier: 47vhws6wlr.skadnetwork
+          - SKAdNetworkIdentifier: kbd757ywx3.skadnetwork
+          - SKAdNetworkIdentifier: 9t245vhmpl.skadnetwork
+          - SKAdNetworkIdentifier: a2p9lx4jpn.skadnetwork
+          - SKAdNetworkIdentifier: 22mmun2rn5.skadnetwork
+          - SKAdNetworkIdentifier: 44jx6755aq.skadnetwork
+          - SKAdNetworkIdentifier: k674qkevps.skadnetwork
+          - SKAdNetworkIdentifier: 4468km3ulz.skadnetwork
+          - SKAdNetworkIdentifier: 2u9pt9hc89.skadnetwork
+          - SKAdNetworkIdentifier: 8s468mfl3y.skadnetwork
+          - SKAdNetworkIdentifier: klf5c3l5u5.skadnetwork
+          - SKAdNetworkIdentifier: ppxm28t8ap.skadnetwork
+          - SKAdNetworkIdentifier: kbmxgpxpgc.skadnetwork
+          - SKAdNetworkIdentifier: uw77j35x4d.skadnetwork
+          - SKAdNetworkIdentifier: 578prtvx9j.skadnetwork
+          - SKAdNetworkIdentifier: 4dzt52r2t5.skadnetwork
+          - SKAdNetworkIdentifier: tl55sbb4fm.skadnetwork
+          - SKAdNetworkIdentifier: c3frkrj4fj.skadnetwork
+          - SKAdNetworkIdentifier: e5fvkxwrpn.skadnetwork
+          - SKAdNetworkIdentifier: 8c4e2ghe7u.skadnetwork
+          - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
+          - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
+          - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
         UIBackgroundModes: [audio, fetch, processing, location]   # audio: Rest keeps playing with the screen off · fetch: smart alert checks · processing: the photo index finishes while charging · location: "Save my spot automatically" (Always: significant changes + visits wake Tenzy, GPS only during a drive, no location pill)
         BGTaskSchedulerPermittedIdentifiers: [com.tenzy.toolkit.smartalerts, com.tenzy.toolkit.photoindex, com.tenzy.toolkit.smartruns]
         CFBundleURLTypes:
@@ -167,7 +245,7 @@ targets:
           - CFBundleTypeName: More pictures and video
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
-            LSItemContentTypes: [public.camera-raw-image, com.adobe.photoshop-image, com.truevision.tga-image, public.avif, com.microsoft.ico, com.microsoft.bmp, public.tiff, public.3gpp, public.mpeg-2-transport-stream, com.tenzy.mkv]
+            LSItemContentTypes: [public.camera-raw-image, com.adobe.photoshop-image, com.truevision.tga-image, public.avif, com.microsoft.ico, com.microsoft.bmp, public.tiff, public.3gpp, public.mpeg-2-transport-stream, com.tenzy.mkv, com.tenzy.legacy-video, public.mpeg, public.mpeg-2-video, com.microsoft.windows-media-wmv, com.microsoft.advanced-systems-format, com.adobe.flash.video, com.real.realmedia]
           - CFBundleTypeName: Any file
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
@@ -265,6 +343,14 @@ targets:
             UTTypeConformsTo: [public.movie]
             UTTypeTagSpecification:
               public.filename-extension: [mkv, mka, webm]
+          # 14 Dec: old video Tenzy turns into an MP4 (DVD VOB, Windows Media, Flash, Real, camcorder), named so Files'
+          # Open With lists Tenzy for them. Audiovisual content, not public.movie: tool pickers that ask for movies must
+          # not be offered files AVFoundation can't read (those land on the file page, which converts them first).
+          - UTTypeIdentifier: com.tenzy.legacy-video
+            UTTypeDescription: Video
+            UTTypeConformsTo: [public.audiovisual-content]
+            UTTypeTagSpecification:
+              public.filename-extension: [vob, wmv, asf, flv, f4v, rm, rmvb, divx, mod, tod, m2v, m2p, dv, mxf]
         LSSupportsOpeningDocumentsInPlace: false
         # --- Tool permissions ---
         NSCameraUsageDescription: Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded.
@@ -312,6 +398,7 @@ targets:
       - HandyTools/Engines/RoutePlan.swift
       - HandyTools/Engines/SizeTarget.swift
       - HandyTools/Engines/ImageStudio.swift
+      - HandyTools/Engines/PhotoBrain.swift
       - HandyTools/Engines/PassportPhoto.swift
       - HandyTools/Engines/PassportCheck.swift
       - HandyTools/Engines/GrayPixels.swift
@@ -325,6 +412,9 @@ targets:
       # The email / message composer, so a tool that ends with "Email it" can do that from the share sheet too.
       - HandyTools/Tools/BuilderSend.swift
       - HandyTools/Tools/BuilderStyle.swift
+      # BuilderStyle's BlockBadge uses Font.nunito; the extension needs the Nunito font extension to compile
+      # (the font files live in the app; Font.custom falls back to the system font in the extension).
+      - HandyTools/Nunito.swift
     entitlements:
       path: ShareExtension/ShareExtension.entitlements
       properties:
@@ -342,8 +432,10 @@ targets:
               NSExtensionActivationSupportsText: true
               NSExtensionActivationSupportsWebURLWithMaxCount: 1
               NSExtensionActivationSupportsImageWithMaxCount: 20
-              # PDFs (and other files, which the sheet politely turns away) so a PDF tool runs from any app's Share menu.
+              # 14 Dec: any file (a PDF, a video, a recording, a document, a ZIP…) and videos from Photos: the share sheet
+              # previews it (Open) and hands it to Tenzy, which opens on its file page with every tool for it.
               NSExtensionActivationSupportsFileWithMaxCount: 10
+              NSExtensionActivationSupportsMovieWithMaxCount: 10
 
   StickyWidget:
     type: app-extension

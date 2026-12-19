@@ -93,7 +93,7 @@ struct CleanerView: View {
                 cleanupHero
                 Button { quickSort = true } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "hand.draw.fill").font(.system(size: 24, weight: .semibold)).foregroundStyle(.white)
+                        Image(systemName: "hand.draw.fill").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(.white)
                             .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L("Quick Sort: swipe to tidy")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -338,7 +338,7 @@ struct CleanerView: View {
 
     private var authGate: some View {
         VStack(spacing: HandySpacing.s12) {
-            Image(systemName: "photo.on.rectangle.angled").font(.system(size: 40)).foregroundStyle(HandyColor.accent).padding(.top, HandySpacing.s24)
+            Image(systemName: "photo.on.rectangle.angled").font(.nunito(size: 40)).foregroundStyle(HandyColor.accent).padding(.top, HandySpacing.s24)
             Text(L("Allow photo access to scan for space you can free. Nothing leaves your phone, and deleting always asks you first."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button {
@@ -561,7 +561,7 @@ private struct AssetThumb: View {
                     if let img { Image(uiImage: img).resizable().scaledToFill() }
                     else if unavailable {
                         Rectangle().fill(HandyColor.surface).overlay(VStack(spacing: 4) {
-                            Image(systemName: "icloud.and.arrow.down").font(.system(size: 18))
+                            Image(systemName: "icloud.and.arrow.down").font(.nunito(size: 18))
                             Text(L("In iCloud")).font(HandyFont.micro)
                         }.foregroundStyle(HandyColor.textSecondary))
                     }
@@ -571,15 +571,15 @@ private struct AssetThumb: View {
                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(selected ? HandyColor.accent : Color.clear, lineWidth: 3))
                 .overlay(alignment: .bottomLeading) {
                     HStack(spacing: 3) {
-                        if asset.mediaType == .video { Image(systemName: "play.fill").font(.system(size: 8)) }
-                        Text(label).font(.system(size: 10, weight: .medium))
+                        if asset.mediaType == .video { Image(systemName: "play.fill").font(.nunito(size: 8)) }
+                        Text(label).font(.nunito(size: 10, weight: .medium))
                     }
                     .foregroundStyle(.white)
                     .padding(.horizontal, 5).padding(.vertical, 2).background(.black.opacity(0.55), in: Capsule()).padding(4)
                 }
                 .overlay(alignment: .topTrailing) {
                     Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 20)).foregroundStyle(selected ? HandyColor.accent : .white)
+                        .font(.nunito(size: 20)).foregroundStyle(selected ? HandyColor.accent : .white)
                         .padding(5).shadow(color: .black.opacity(0.4), radius: 1)
                 }
                 .contentShape(Rectangle())

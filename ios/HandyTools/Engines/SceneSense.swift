@@ -283,6 +283,7 @@ enum SceneSense {
     static func pro(_ img: CIImage, scene: Scene) -> CIImage {
         let e = img.extent
         var out = img
+        // 1. Straighten a slightly crooked horizon (a big tilt is a choice, so it's left).
         if let deg = horizon(img), shouldStraighten(degrees: deg) {
             let s = coverScale(degrees: deg, size: e.size)
             let c = CGPoint(x: e.midX, y: e.midY)
@@ -291,30 +292,10 @@ enum SceneSense {
                 .concatenating(CGAffineTransform(scaleX: s, y: s))
                 .concatenating(CGAffineTransform(translationX: c.x, y: c.y))).cropped(to: e)
         }
-        for f in out.autoAdjustmentFilters(options: [.redEye: false]) {
-            f.setValue(out, forKey: kCIInputImageKey)
-            if let o = f.outputImage { out = o.cropped(to: e) }
-        }
-        switch scene {
-        case .sunset:
-            let t = CIFilter.temperatureAndTint(); t.inputImage = out; t.neutral = CIVector(x: 6500, y: 0); t.targetNeutral = CIVector(x: 6000, y: 0)
-            out = t.outputImage ?? out
-            let v = CIFilter.vibrance(); v.inputImage = out; v.amount = 0.35; out = v.outputImage ?? out
-        case .landscape, .snowBeach, .backlit:
-            let u = CIFilter.unsharpMask(); u.inputImage = out; u.radius = Float(max(e.width, e.height) / 120); u.intensity = 0.35
-            out = u.outputImage ?? out
-            let v = CIFilter.vibrance(); v.inputImage = out; v.amount = 0.25; out = v.outputImage ?? out
-        case .night, .stars, .indoor:
-            let n = CIFilter.noiseReduction(); n.inputImage = out; n.noiseLevel = scene == .indoor ? 0.01 : 0.025; n.sharpness = 0.5
-            out = n.outputImage ?? out
-        case .food:
-            let v = CIFilter.vibrance(); v.inputImage = out; v.amount = 0.3; out = v.outputImage ?? out
-        case .document:
-            let sh = CIFilter.sharpenLuminance(); sh.inputImage = out; sh.sharpness = 0.5; out = sh.outputImage ?? out
-        default:
-            let v = CIFilter.vibrance(); v.inputImage = out; v.amount = 0.15; out = v.outputImage ?? out
-        }
-        return out.cropped(to: e)
+        // 2. The brain: read the shot and make the measured, scene-aware fix (white balance, black/white point,
+        // shadow/highlight tone curve, local contrast, vibrance, denoise, sharpen). This is the real work that makes
+        // the Pro finish visibly beat the stock shot — far more than Apple's auto-adjust on an already-finished frame.
+        return PhotoBrain.enhance(out, scene: PhotoBrain.Scene(rawValue: scene.rawValue) ?? .everyday, context: PhotoBrain.sharedContext)
     }
 
     static func apply(_ look: Look, to img: CIImage, scene: Scene = .everyday) -> CIImage {

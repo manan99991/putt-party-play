@@ -31,21 +31,20 @@ struct PDFSearchableView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
-            if case .success(let url) = res { load(url) }
-        }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onAppear { if Launch.sample, sourceData == nil { loadSample() } }
         .handoff("pdfsearchable") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "text.viewfinder").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "text.viewfinder").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            PickAnyFileButton(accepts: [.pdf]) { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)

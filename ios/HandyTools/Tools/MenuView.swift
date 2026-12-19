@@ -87,7 +87,7 @@ struct MenuView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "menucard").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+            Image(systemName: "menucard").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Take or choose a photo of the menu. Hold it flat and fill the frame."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             // "Take or choose": both, right here (10 Dec — only Choose was offered).
