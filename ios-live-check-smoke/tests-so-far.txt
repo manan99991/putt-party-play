@@ -1,0 +1,22 @@
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("4421") is not less than ("1800") - startup: the main thread was blocked 4421 ms (bar 1800 ms) during launch — a startup freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (18.915 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:53: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("2605") is not less than ("1800") - fileviewer: the main thread was blocked 2605 ms (bar 1800 ms) — a freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (19.616 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2038") is not less than ("1800") - cleaner: the main thread was blocked 2038 ms (bar 1800 ms) — a freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (38.852 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (10.776 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (12.357 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (57.076 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (181.976 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (92.426 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (96.524 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
