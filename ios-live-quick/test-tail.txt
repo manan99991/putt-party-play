@@ -1,40 +1,6 @@
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.767 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-2026-12-14 10:06:20.094676+0000 HandyTools[4439:168803] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:06:20.289169+0000 HandyTools[4439:168803] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.986 seconds).
-Test Suite 'VoiceFXTests' passed at 2026-12-14 10:06:21.046.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 6.768 (6.770) seconds
-Test Suite 'VorbisAudioTests' started at 2026-12-14 10:06:21.046.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-2026-12-14 10:06:21.111663+0000 HandyTools[4439:19489] Does not look like an opus file.
-2026-12-14 10:06:21.153521+0000 HandyTools[4439:19489] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.131 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-14 10:06:21.178.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.131 (0.132) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-14 10:06:21.178.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.012 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-14 10:06:21.191.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
-Test Suite 'WifiTests' started at 2026-12-14 10:06:21.191.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.085 seconds).
-Test Suite 'WifiTests' passed at 2026-12-14 10:06:21.290.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.096 (0.099) seconds
-Test Suite 'WorkClockTests' started at 2026-12-14 10:06:21.291.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.074 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.017 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-14 10:06:21.389.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.092 (0.098) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-14 10:06:21.391.
-	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2256.345 (2260.286) seconds
-Test Suite 'All tests' passed at 2026-12-14 10:06:21.410.
-	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2256.345 (2260.312) seconds
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=60A4A74A-640F-4600-ABC5-2D85354622DE "-only-testing:HandyToolsTests" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
