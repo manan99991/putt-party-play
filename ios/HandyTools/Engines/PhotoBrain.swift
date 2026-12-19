@@ -294,9 +294,10 @@ enum PhotoBrain {
             add.inputImage = a; add.backgroundImage = b
             acc = add.outputImage?.cropped(to: e) ?? acc
         }
-        // Average in the gamma domain (so N opposite-noise frames land on the clean mid-grey, not a linear-light
-        // mean) and normalise the alpha the additions summed — the baked copy is a clean, opaque, display-domain frame.
-        return baked(acc, extent: e)
+        // The weighted additions sum the frames' alpha to N while leaving the (premultiplied) RGB at the true mean;
+        // force the alpha back to 1 so the baked copy reads as a clean opaque frame (RGB == the mean), not a frame
+        // darkened by an N-times alpha. Averaging in the gamma domain lands opposite-noise frames on the mid-grey.
+        return baked(acc.settingAlphaOne(in: e), extent: e)
     }
 
     private static func scale(_ img: CIImage, by k: Double) -> CIImage {
@@ -306,9 +307,9 @@ enum PhotoBrain {
         f.rVector = CIVector(x: v, y: 0, z: 0, w: 0)
         f.gVector = CIVector(x: 0, y: v, z: 0, w: 0)
         f.bVector = CIVector(x: 0, y: 0, z: v, w: 0)
-        // Scale alpha by the same weight: the frames' weights sum to 1, so additionCompositing lands on a clean
-        // opaque mean instead of summing the alphas to N (which would darken the frame when it is unpremultiplied).
-        f.aVector = CIVector(x: 0, y: 0, z: 0, w: v)
+        // Keep alpha: the frames are opaque, so premultiplied RGB equals straight RGB and the weighted sum of RGB is the
+        // true mean. (mergeMean forces alpha back to 1 after the additions; scaling alpha here would re-darken the RGB.)
+        f.aVector = CIVector(x: 0, y: 0, z: 0, w: 1)
         return f.outputImage ?? img
     }
 }
