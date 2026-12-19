@@ -2,11 +2,6 @@ package com.handytools.app
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.LinearGradient
-import android.graphics.Paint
-import android.graphics.Shader
 import android.media.MediaPlayer
 import android.net.Uri
 import androidx.core.content.FileProvider
@@ -16,8 +11,6 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import com.handytools.app.tools.power.LegacyVideo
-import com.handytools.app.tools.studio.Reels
-import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -29,10 +22,9 @@ import java.io.File
 /**
  * 19 Dec: a standard, system-decodable video (mp4/mov/webm) must PLAY IN-APP in the File Viewer — on a SurfaceView, the
  * platform player prepared off the main thread — never a still-frame-plus-"open in another app" hand-off, and never a
- * freeze (the owner hit exactly that: Open offered another app and the app froze on a plain MP4). The modern player's
- * surface carries a spoken state label ("Playing video" / "Video paused"), since a bare SurfaceView isn't in the a11y
- * tree; the test reads that label to prove it reached Playing. Made-up clip only (a gradient still turned into a 3 s
- * H.264 MP4 by the app's own encoder), never anyone's own video.
+ * freeze (the owner hit exactly that: Open offered another app and the app froze on a plain MP4). The player's surface
+ * carries a spoken state label ("Playing video" / "Video paused"), since a bare SurfaceView isn't in the a11y tree; the
+ * test reads that label to prove it reached Playing. Made-up clip only (a 3 s H.264/AAC test pattern), never anyone's own.
  */
 @RunWith(AndroidJUnit4::class)
 class ModernVideoOnDeviceTest {
@@ -43,6 +35,13 @@ class ModernVideoOnDeviceTest {
     @After fun home() { device.pressHome() }
 
     private fun log(s: String) = android.util.Log.i("MODERNVID", "MODERNVID| $s")
+
+    private fun fixture(name: String): File {
+        val dir = File(ctx.cacheDir, "fixtures").apply { mkdirs() }
+        val f = File(dir, name)
+        inst.context.assets.open("files/$name").use { i -> f.outputStream().use { i.copyTo(it) } }
+        return f
+    }
 
     private fun content(f: File): Uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
 
@@ -62,26 +61,16 @@ class ModernVideoOnDeviceTest {
         throw AssertionError("couldn't tap \"$text\" (stale every try)")
     }
 
-    /** A gradient still, which the app's own encoder turns into an ordinary 3 s H.264 MP4 the phone can decode. */
-    private fun makeStandardMp4(): File {
-        val b = Bitmap.createBitmap(720, 1280, Bitmap.Config.ARGB_8888)
-        val c = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.shader = LinearGradient(0f, 0f, 720f, 1280f, intArrayOf(0xFF1E3A8A.toInt(), 0xFFF59E0B.toInt(), 0xFF10B981.toInt()), null, Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, 720f, 1280f, p)
-        val png = File(ctx.cacheDir, "modernvid-still-${System.nanoTime()}.png")
-        png.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        val mp4 = runBlocking { Reels.photoClip(ctx, Uri.fromFile(png)) } ?: throw AssertionError("couldn't encode a test MP4")
-        // Standard, decodable MP4 that lasts a few seconds (so the modern path applies, not the legacy converter).
-        val mp = MediaPlayer(); mp.setDataSource(mp4.path); mp.prepare()
+    @Test fun aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp() {
+        val f = fixture("standard.mp4")
+        // Precondition: this is a normal, system-decodable video (so the modern in-app path applies, not the legacy
+        // converter). The phone's own player prepares it with a real duration.
+        val mp = MediaPlayer(); mp.setDataSource(f.path); mp.prepare()
         val dur = mp.duration; mp.release()
         assertTrue("the test MP4 isn't a normal, decodable video (duration $dur ms)", dur > 1_000)
-        assertTrue("a standard MP4 shouldn't need the legacy converter", !LegacyVideo.needsConvert(ctx, Uri.fromFile(mp4), mp4.name))
-        return mp4
-    }
+        assertTrue("a standard MP4 shouldn't need the legacy converter", !LegacyVideo.needsConvert(ctx, Uri.fromFile(f), f.name))
 
-    @Test fun aStandardMp4PlaysInAppAndReachesPlayingWithoutOpeningAnotherApp() {
-        val mp4 = makeStandardMp4()
-        launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(mp4), "video/mp4"))
+        launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(f), "video/mp4"))
         val open = find("Open", 30_000)
         assertNotNull("no file page (no Open row) for a standard MP4", open)
         clickStable("Open")
