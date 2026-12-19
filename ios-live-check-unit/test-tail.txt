@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
-2026-12-19 09:42:57.477709+0000 HandyTools[41418:185439] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:42:57.481390+0000 HandyTools[41418:185439] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:42:58.740708+0000 HandyTools[41418:189378] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:42:58.741804+0000 HandyTools[41418:189378] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:43:00.970476+0000 HandyTools[41418:189378] [carc] Invalidation handler: Connection cannot be formed.
-2026-12-19 09:43:02.182159+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:43:02.182633+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:43:02.326010+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-19 09:43:02.329728+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-19 09:43:02.329958+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-19 09:43:02.330021+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-19 09:43:02.608706+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1767  ReadPListFile: unable to open stream for LoudnessManager plist
-2026-12-19 09:43:02.609001+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1268  GetHardwarePlatformKey: cannot get acoustic ID
-2026-12-19 09:43:02.609204+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-19 09:43:02.609513+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-19 09:43:02.681299+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-19 09:43:02.681459+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-19 09:43:02.681577+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-19 09:43:02.681658+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-19 09:43:02.684919+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:43:02.694474+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:02.694577+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:02.713779+0000 HandyTools[41418:179380] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-19 09:43:02.723002+0000 HandyTools[41418:195925] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-19 09:43:02.723478+0000 HandyTools[41418:195925] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-19 09:43:02.866179+0000 HandyTools[41418:196057] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-19 09:43:08.359985+0000 HandyTools[41418:165470] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 09:43:12.019138+0000 HandyTools[41418:174740] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 09:43:14.657201+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:14.662852+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:16.961322+0000 HandyTools[41418:179380] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 09:43:19.604524+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:19.608939+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:21.417971+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:21.427802+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:24.283522+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:24.283651+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:26.619878+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 09:43:26.620265+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 03:47:07.397772-0600 HandyTools[104:1095074] Does not look like an opus file.
+2026-12-19 03:47:07.405166-0600 HandyTools[104:1095074] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.021 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-19 03:47:07.411.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-19 03:47:07.411.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.000 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-19 03:47:07.411.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'WifiTests' started at 2026-12-19 03:47:07.412.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.009 seconds).
+Test Suite 'WifiTests' passed at 2026-12-19 03:47:07.422.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'WorkClockTests' started at 2026-12-19 03:47:07.422.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-19 03:47:07.424.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 03:47:07.424.
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 459.672 (459.976) seconds
+Test Suite 'All tests' passed at 2026-12-19 03:47:07.425.
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 459.672 (459.977) seconds
+2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 497.941 elapsed -- Testing started completed.
+2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 497.941 sec, +497.941 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
