@@ -1,40 +1,40 @@
-2026-12-19 09:24:44.274844+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.275021+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.313709+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.313798+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.381414+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.381579+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.412347+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.412450+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.535252+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.535479+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.784842+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.784950+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.852215+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-19 09:24:44.885817+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-19 09:24:44.908133+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-19 09:24:44.911973+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.912103+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.957901+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.958003+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:44.966767+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-19 09:24:45.005374+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-19 09:24:45.051110+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:45.051253+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:45.088634+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 09:24:45.088758+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.926 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.034 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-19 09:24:45.125.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 17.718 (17.720) seconds
-Test Suite 'Animate3DTests' started at 2026-12-19 09:24:45.126.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-19 09:25:00.938858+0000 HandyTools[41418:115528] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:25:01.012325+0000 HandyTools[41418:115528] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 131.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (139.658 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-19 09:27:16.817780+0000 HandyTools[41418:117125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:27:16.906016+0000 HandyTools[41418:117125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 09:32:22.104870+0000 HandyTools[41418:125588] [Client] #Spi, Interrupted
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
+2026-12-19 09:42:57.477709+0000 HandyTools[41418:185439] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:42:57.481390+0000 HandyTools[41418:185439] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:42:58.740708+0000 HandyTools[41418:189378] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:42:58.741804+0000 HandyTools[41418:189378] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:43:00.970476+0000 HandyTools[41418:189378] [carc] Invalidation handler: Connection cannot be formed.
+2026-12-19 09:43:02.182159+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:43:02.182633+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:43:02.326010+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-19 09:43:02.329728+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-19 09:43:02.329958+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-19 09:43:02.330021+0000 HandyTools[41418:174740] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-19 09:43:02.608706+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1767  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-19 09:43:02.609001+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1268  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-19 09:43:02.609204+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-19 09:43:02.609513+0000 HandyTools[41418:179380] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-19 09:43:02.681299+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-19 09:43:02.681459+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-19 09:43:02.681577+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-19 09:43:02.681658+0000 HandyTools[41418:179380] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-19 09:43:02.684919+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:43:02.694474+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:02.694577+0000 HandyTools[41418:179380] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:02.713779+0000 HandyTools[41418:179380] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-19 09:43:02.723002+0000 HandyTools[41418:195925] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-19 09:43:02.723478+0000 HandyTools[41418:195925] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-19 09:43:02.866179+0000 HandyTools[41418:196057] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-19 09:43:08.359985+0000 HandyTools[41418:165470] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-19 09:43:12.019138+0000 HandyTools[41418:174740] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-19 09:43:14.657201+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:14.662852+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:16.961322+0000 HandyTools[41418:179380] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-19 09:43:19.604524+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:19.608939+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:21.417971+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:21.427802+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:24.283522+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:24.283651+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:26.619878+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 09:43:26.620265+0000 HandyTools[41418:196058] [] (Fig) signalled err=-12900 at <>:1250
