@@ -190,7 +190,7 @@ object StageFX {
             "jumbotron" -> {
                 vgrad(col(0.30, 0.55, 0.85), col(0.10, 0.22, 0.40))
                 fillR(0.0, 0.70, 1.0, 1.0, col(0.08, 0.10, 0.16))
-                val rng = SeededRandom(5)
+                val rng = SeededRandom(5L)   // the project's shared xorshift (Dsp.kt)
                 for (i in 0 until 160) { val x = rng.next(); val y = 0.72 + rng.next() * 0.26; fillR(x, y, x + 0.004, y + 0.004, col(rng.next() * 0.6 + 0.3, rng.next() * 0.6 + 0.3, rng.next() * 0.6 + 0.3, 0.8)) }
                 border(pn, col(0.03, 0.03, 0.05), 0.03)
             }
@@ -230,14 +230,5 @@ object StageFX {
         val step = max(3f, h / 240f)
         while (y < pn.bottom) { c.drawRect(pn.left, y, pn.right, y + step / 2f, p); y += step }
         return bmp
-    }
-}
-
-/** A tiny deterministic generator so the jumbotron crowd is the same every build (matches stages.py's seeded rng). */
-private class SeededRandom(seed: Long) {
-    private var state = seed * -0x61c8864680b583ebL + 1
-    fun next(): Double {
-        state = state xor (state shl 13); state = state xor (state ushr 7); state = state xor (state shl 17)
-        return (state ushr 11).toDouble() / (1L shl 53).toDouble()
     }
 }
