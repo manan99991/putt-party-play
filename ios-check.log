@@ -1,215 +1,65 @@
-== freeze gate (COOL-BOX isolated measurement: cold launch, warm shaders, before the heating runs)
-app=DD/Build/Products/Debug-iphonesimulator/HandyTools.app bundle=com.tenzy.toolkit
-FREEZE| coldlaunch maxStallMs=1255
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' passed (11.742 seconds).
-FREEZE| fileviewer maxStallMs=1358
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (12.242 seconds).
-FREEZE| cleaner maxStallMs=1126
-FREEZE| shrinkvideos maxStallMs=1125
-FREEZE| shrinkphotos maxStallMs=926
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' passed (35.439 seconds).
-FREEZE| home maxStallMs=734
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (10.251 seconds).
-FREEZE| category-phone maxStallMs=1010
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (11.283 seconds).
-FREEZE| contacts maxStallMs=1024
-FREEZE| findphone maxStallMs=1150
-FREEZE| gpsdash maxStallMs=1046
-FREEZE| vault maxStallMs=1024
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (52.304 seconds).
 == profile (TENZY_PROF: where the first-frame time goes)
 app = DD/Build/Products/Debug-iphonesimulator/HandyTools.app
 bundle = com.tenzy.toolkit
 ---- route=home (fresh sim, then cold vs warm) ----
-   -- launch=cold route=home --
-   [cold] 2026-12-19 13:51:34.326 HandyTools[38872:3633770] TENZY_PROF| mark init.end t=49ms
-   [cold] 2026-12-19 13:51:34.648 HandyTools[38872:3633770] TENZY_PROF| mark home.body.begin t=363ms
-   [cold] 2026-12-19 13:51:34.801 HandyTools[38872:3633770] TENZY_PROF| mark builder.body.begin t=524ms
-   [cold] 2026-12-19 13:51:34.874 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #1 t=598ms
-   [cold] 2026-12-19 13:51:35.056 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #2 t=779ms
-   [cold] 2026-12-19 13:51:35.066 HandyTools[38872:3633770] TENZY_PROF| mark home.onAppear t=790ms
-   [cold] 2026-12-19 13:51:35.078 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #3 t=802ms
-   [cold] 2026-12-19 13:51:35.124 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #4 t=848ms
-   [cold] 2026-12-19 13:51:35.133 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #5 t=857ms
-   [cold] 2026-12-19 13:51:35.140 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #6 t=864ms
-   [cold] 2026-12-19 13:51:35.156 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #7 t=880ms
-   [cold] 2026-12-19 13:51:35.406 HandyTools[38872:3633770] TENZY_PROF| mark home.firstframe t=1130ms
-   [cold] 2026-12-19 13:51:35.435 HandyTools[38872:3633770] TENZY_PROF| aurora.render ms=29 scale=0.5 size=402x874
-   [cold] 2026-12-19 13:51:35.452 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #8 t=1176ms
-   [cold] 2026-12-19 13:51:35.458 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #9 t=1182ms
-   [cold] 2026-12-19 13:51:35.466 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #10 t=1190ms
-   [cold] 2026-12-19 13:51:35.479 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #11 t=1203ms
-   [cold] 2026-12-19 13:51:35.484 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #12 t=1208ms
-   [cold] 2026-12-19 13:51:35.525 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #13 t=1249ms
-   [cold] 2026-12-19 13:51:35.532 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #14 t=1256ms
-   [cold] 2026-12-19 13:51:35.939 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #15 t=1663ms
-   [cold] 2026-12-19 13:51:35.944 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #16 t=1668ms
-   [cold] 2026-12-19 13:51:35.954 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #17 t=1678ms
-   [cold] 2026-12-19 13:51:36.115 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #18 t=1839ms
-   [cold] 2026-12-19 13:51:36.120 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #19 t=1843ms
-   [cold] 2026-12-19 13:51:36.430 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #20 t=2154ms
-   [cold] 2026-12-19 13:51:36.673 HandyTools[38872:3633770] TENZY_PROF| tick homeFace #21 t=2397ms
-   -- launch=warm route=home --
-   [warm] 2026-12-19 13:51:41.159 HandyTools[38964:3634455] TENZY_PROF| mark init.end t=23ms
-   [warm] 2026-12-19 13:51:41.421 HandyTools[38964:3634455] TENZY_PROF| mark home.body.begin t=284ms
-   [warm] 2026-12-19 13:51:41.504 HandyTools[38964:3634455] TENZY_PROF| mark builder.body.begin t=368ms
-   [warm] 2026-12-19 13:51:41.564 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #1 t=427ms
-   [warm] 2026-12-19 13:51:41.712 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #2 t=576ms
-   [warm] 2026-12-19 13:51:41.718 HandyTools[38964:3634455] TENZY_PROF| mark home.onAppear t=581ms
-   [warm] 2026-12-19 13:51:41.725 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #3 t=588ms
-   [warm] 2026-12-19 13:51:41.763 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #4 t=627ms
-   [warm] 2026-12-19 13:51:41.771 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #5 t=635ms
-   [warm] 2026-12-19 13:51:41.779 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #6 t=642ms
-   [warm] 2026-12-19 13:51:41.795 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #7 t=658ms
-   [warm] 2026-12-19 13:51:41.827 HandyTools[38964:3634455] TENZY_PROF| mark home.firstframe t=691ms
-   [warm] 2026-12-19 13:51:41.850 HandyTools[38964:3634455] TENZY_PROF| aurora.render ms=22 scale=0.5 size=402x874
-   [warm] 2026-12-19 13:51:41.853 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #8 t=717ms
-   [warm] 2026-12-19 13:51:41.862 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #9 t=725ms
-   [warm] 2026-12-19 13:51:41.869 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #10 t=733ms
-   [warm] 2026-12-19 13:51:41.888 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #11 t=751ms
-   [warm] 2026-12-19 13:51:41.893 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #12 t=756ms
-   [warm] 2026-12-19 13:51:41.899 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #13 t=762ms
-   [warm] 2026-12-19 13:51:41.925 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #14 t=788ms
-   [warm] 2026-12-19 13:51:41.931 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #15 t=794ms
-   [warm] 2026-12-19 13:51:42.045 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #16 t=908ms
-   [warm] 2026-12-19 13:51:42.052 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #17 t=915ms
-   [warm] 2026-12-19 13:51:42.060 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #18 t=923ms
-   [warm] 2026-12-19 13:51:42.069 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #19 t=932ms
-   [warm] 2026-12-19 13:51:42.073 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #20 t=937ms
-   [warm] 2026-12-19 13:51:42.238 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #21 t=1101ms
-   [warm] 2026-12-19 13:51:42.244 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #22 t=1108ms
-   [warm] 2026-12-19 13:51:42.254 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #23 t=1117ms
-   [warm] 2026-12-19 13:51:42.371 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #24 t=1234ms
-   [warm] 2026-12-19 13:51:42.422 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #25 t=1285ms
-   [warm] 2026-12-19 13:51:42.427 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #26 t=1291ms
-   [warm] 2026-12-19 13:51:42.950 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #27 t=1813ms
-   [warm] 2026-12-19 13:51:46.407 HandyTools[38964:3634455] TENZY_PROF| route=home maxStallMs=683
-   [warm] 2026-12-19 13:51:46.983 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #28 t=5846ms
-   [warm] 2026-12-19 13:51:46.993 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #29 t=5856ms
-   [warm] 2026-12-19 13:51:46.998 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #30 t=5861ms
-   [warm] 2026-12-19 13:51:47.067 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #31 t=5930ms
-   [warm] 2026-12-19 13:51:47.076 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #32 t=5939ms
-   [warm] 2026-12-19 13:51:47.081 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #33 t=5945ms
-   [warm] 2026-12-19 13:51:47.233 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #34 t=6097ms
-   [warm] 2026-12-19 13:51:47.242 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #35 t=6105ms
-   [warm] 2026-12-19 13:51:47.247 HandyTools[38964:3634455] TENZY_PROF| tick homeFace #36 t=6110ms
----- route=cleaner (fresh sim, then cold vs warm) ----
-   -- launch=cold route=cleaner --
-   [cold] 2026-12-19 13:52:30.634 HandyTools[39548:3639369] TENZY_PROF| mark init.end t=36ms
-   [cold] 2026-12-19 13:52:30.817 HandyTools[39548:3639369] TENZY_PROF| mark home.body.begin t=218ms
-   [cold] 2026-12-19 13:52:30.920 HandyTools[39548:3639369] TENZY_PROF| mark builder.body.begin t=322ms
-   [cold] 2026-12-19 13:52:30.980 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #1 t=382ms
-   [cold] 2026-12-19 13:52:31.148 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #2 t=549ms
-   [cold] 2026-12-19 13:52:31.155 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #3 t=557ms
-   [cold] 2026-12-19 13:52:31.168 HandyTools[39548:3639369] TENZY_PROF| mark home.onAppear t=570ms
-   [cold] 2026-12-19 13:52:31.181 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #4 t=582ms
-   [cold] 2026-12-19 13:52:31.625 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #5 t=1026ms
-   [cold] 2026-12-19 13:52:31.636 HandyTools[39548:3639369] TENZY_PROF| mark home.firstframe t=1037ms
-   [cold] 2026-12-19 13:52:31.702 HandyTools[39548:3639369] TENZY_PROF| aurora.render ms=66 scale=0.5 size=402x874
-   [cold] 2026-12-19 13:52:31.742 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #6 t=1143ms
-   [cold] 2026-12-19 13:52:31.760 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #7 t=1162ms
-   [cold] 2026-12-19 13:52:31.772 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #8 t=1174ms
-   [cold] unrecognised property key2026-12-19 13:52:32.883 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #9 t=2285ms
-   [cold] 2026-12-19 13:52:32.986 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #10 t=2388ms
-   [cold] 2026-12-19 13:52:32.995 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #11 t=2396ms
-   [cold] 2026-12-19 13:52:33.004 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #12 t=2406ms
-   [cold] 2026-12-19 13:52:33.515 HandyTools[39548:3639369] TENZY_PROF| tick homeFace #13 t=2916ms
-   -- launch=warm route=cleaner --
-   [warm] 2026-12-19 13:52:38.257 HandyTools[39621:3639856] TENZY_PROF| mark init.end t=25ms
-   [warm] 2026-12-19 13:52:38.456 HandyTools[39621:3639856] TENZY_PROF| mark home.body.begin t=224ms
-   [warm] 2026-12-19 13:52:38.540 HandyTools[39621:3639856] TENZY_PROF| mark builder.body.begin t=308ms
-   [warm] 2026-12-19 13:52:38.595 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #1 t=363ms
-   [warm] 2026-12-19 13:52:38.813 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #2 t=581ms
-   [warm] 2026-12-19 13:52:38.820 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #3 t=588ms
-   [warm] 2026-12-19 13:52:38.828 HandyTools[39621:3639856] TENZY_PROF| mark home.onAppear t=596ms
-   [warm] 2026-12-19 13:52:38.837 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #4 t=605ms
-   [warm] 2026-12-19 13:52:39.133 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #5 t=901ms
-   [warm] 2026-12-19 13:52:39.142 HandyTools[39621:3639856] TENZY_PROF| mark home.firstframe t=910ms
-   [warm] 2026-12-19 13:52:39.215 HandyTools[39621:3639856] TENZY_PROF| aurora.render ms=73 scale=0.5 size=402x874
-   [warm] 2026-12-19 13:52:39.227 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #6 t=995ms
-   [warm] 2026-12-19 13:52:39.232 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #7 t=1000ms
-   [warm] 2026-12-19 13:52:39.242 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #8 t=1010ms
-   [warm] 2026-12-19 13:52:39.273 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #9 t=1041ms
-   [warm] 2026-12-19 13:52:39.707 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #10 t=1475ms
-   [warm] 2026-12-19 13:52:39.759 HandyTools[39621:3639856] TENZY_PROF| tick homeFace #11 t=1527ms
-   [warm] 2026-12-19 13:52:43.506 HandyTools[39621:3639856] TENZY_PROF| route=cleaner maxStallMs=887
----- route=shrinkvideos (fresh sim, then cold vs warm) ----
-   -- launch=cold route=shrinkvideos --
-   [cold] 2026-12-19 13:53:22.958 HandyTools[40367:3644879] TENZY_PROF| mark init.end t=55ms
-   [cold] 2026-12-19 13:53:23.271 HandyTools[40367:3644879] TENZY_PROF| mark home.body.begin t=369ms
-   [cold] 2026-12-19 13:53:23.503 HandyTools[40367:3644879] TENZY_PROF| mark builder.body.begin t=600ms
-   [cold] 2026-12-19 13:53:23.590 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #1 t=687ms
-   [cold] 2026-12-19 13:53:23.930 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #2 t=1028ms
-   [cold] 2026-12-19 13:53:23.937 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #3 t=1035ms
-   [cold] 2026-12-19 13:53:23.945 HandyTools[40367:3644879] TENZY_PROF| mark home.onAppear t=1043ms
-   [cold] 2026-12-19 13:53:23.964 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #4 t=1061ms
-   [cold] 2026-12-19 13:53:24.430 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #5 t=1527ms
-   [cold] 2026-12-19 13:53:24.448 HandyTools[40367:3644879] TENZY_PROF| mark home.firstframe t=1545ms
-   [cold] 2026-12-19 13:53:24.768 HandyTools[40367:3644879] TENZY_PROF| aurora.render ms=320 scale=0.5 size=402x874
-   [cold] 2026-12-19 13:53:24.786 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #6 t=1883ms
-   [cold] 2026-12-19 13:53:24.818 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #7 t=1916ms
-   [cold] 2026-12-19 13:53:24.825 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #8 t=1923ms
-   [cold] 2026-12-19 13:53:26.936 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #9 t=4033ms
-   [cold] 2026-12-19 13:53:26.948 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #10 t=4045ms
-   [cold] 2026-12-19 13:53:28.111 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #11 t=5208ms
-   [cold] 2026-12-19 13:53:28.206 HandyTools[40367:3644879] TENZY_PROF| route=shrinkvideos maxStallMs=1472
-   [cold] 2026-12-19 13:53:28.399 HandyTools[40367:3644879] TENZY_PROF| tick homeFace #12 t=5497ms
-   -- launch=warm route=shrinkvideos --
-   [warm] 2026-12-19 13:53:32.875 HandyTools[40442:3645554] TENZY_PROF| mark init.end t=18ms
-   [warm] 2026-12-19 13:53:33.058 HandyTools[40442:3645554] TENZY_PROF| mark home.body.begin t=201ms
-   [warm] 2026-12-19 13:53:33.132 HandyTools[40442:3645554] TENZY_PROF| mark builder.body.begin t=275ms
-   [warm] 2026-12-19 13:53:33.184 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #1 t=327ms
-   [warm] 2026-12-19 13:53:33.330 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #2 t=473ms
-   [warm] 2026-12-19 13:53:33.337 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #3 t=480ms
-   [warm] 2026-12-19 13:53:33.347 HandyTools[40442:3645554] TENZY_PROF| mark home.onAppear t=490ms
-   [warm] 2026-12-19 13:53:33.354 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #4 t=497ms
-   [warm] 2026-12-19 13:53:33.603 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #5 t=746ms
-   [warm] 2026-12-19 13:53:33.609 HandyTools[40442:3645554] TENZY_PROF| mark home.firstframe t=752ms
-   [warm] 2026-12-19 13:53:33.631 HandyTools[40442:3645554] TENZY_PROF| aurora.render ms=20 scale=0.5 size=402x874
-   [warm] 2026-12-19 13:53:33.643 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #6 t=786ms
-   [warm] 2026-12-19 13:53:33.645 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #7 t=788ms
-   [warm] 2026-12-19 13:53:33.654 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #8 t=797ms
-   [warm] 2026-12-19 13:53:33.660 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #9 t=803ms
-   [warm] 2026-12-19 13:53:33.687 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #10 t=830ms
-   [warm] 2026-12-19 13:53:33.869 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #11 t=1013ms
-   [warm] 2026-12-19 13:53:34.255 HandyTools[40442:3645554] TENZY_PROF| tick homeFace #12 t=1398ms
-   [warm] 2026-12-19 13:53:38.125 HandyTools[40442:3645554] TENZY_PROF| route=shrinkvideos maxStallMs=739
 == setup.log
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.1)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.1)
+[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_golden_gate.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
 slice ios-arm64_x86_64-simulator: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 slice ios-arm64: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 TensorFlowLiteC ready
 ⚙️  Generating plists...
 ⚙️  Generating project...
 ⚙️  Writing project...
-Created project at /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+Created project at /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
 Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
 
 Resolve Package Graph
 
-Fetching from https://github.com/element-hq/swift-ogg (cached)
+Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform (cached)
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
 
-Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads (cached)
+Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
 
-Fetching from https://github.com/tsolomko/SWCompression (cached)
+Fetching from https://github.com/tsolomko/SWCompression
 
-Fetching from https://github.com/superuser404notfound/FFmpegBuild (cached)
+Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
-Fetching from https://github.com/tsolomko/BitByteData (cached)
+Fetching from https://github.com/tsolomko/BitByteData
 
-Fetching from https://github.com/vector-im/opus-swift (cached)
+Fetching from https://github.com/vector-im/ogg-swift.git
 
-Fetching from https://github.com/vector-im/ogg-swift.git (cached)
+Fetching from https://github.com/vector-im/opus-swift
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘swift-package-manager-google-mobile-ads’
+
+Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
 
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
 
-Creating working copy of package ‘SWCompression’
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
 
-Checking out 4.8.6 of package ‘SWCompression’
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
 
 Creating working copy of package ‘opus-swift’
 
@@ -219,181 +69,48 @@ Creating working copy of package ‘FFmpegBuild’
 
 Checking out 4.1.1 of package ‘FFmpegBuild’
 
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘swift-package-manager-google-mobile-ads’
-
-Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
-
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
-
 
 Resolved source packages:
-  Unrar: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  TFLite: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
   FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
 
-resolved source packages: Unrar, TFLite, StbVorbis, SwiftOGG, BitByteData, YbridOgg, GoogleMobileAds, SWCompression, YbridOpus, GoogleUserMessagingPlatform, FFmpegBuild
+resolved source packages: GoogleMobileAds, YbridOpus, FFmpegBuild, YbridOgg, Unrar, TFLite, StbVorbis, GoogleUserMessagingPlatform, BitByteData, SWCompression, SwiftOGG
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (1144 passed) + smoke (18 passed) failures
-** TEST EXECUTE SUCCEEDED **
+== unit (0 passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
-SMOKE| pdfconvert opening at 2026-12-19 19:41:19 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (89.777 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
-SMOKE| pdfpages opening at 2026-12-19 19:41:29 +0000
-SMOKE| pdfsign opening at 2026-12-19 19:41:37 +0000
-SMOKE| pdfprotect opening at 2026-12-19 19:41:46 +0000
-SMOKE| pdfsearchable opening at 2026-12-19 19:41:55 +0000
-SMOKE| pdfform opening at 2026-12-19 19:42:04 +0000
-SMOKE| zipmaker opening at 2026-12-19 19:42:13 +0000
-SMOKE| celebrate opening at 2026-12-19 19:42:21 +0000
-SMOKE| animate opening at 2026-12-19 19:42:30 +0000
-SMOKE| collage opening at 2026-12-19 19:42:39 +0000
-SMOKE| faceemoji opening at 2026-12-19 19:42:48 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (88.649 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
-SMOKE| comicstrip opening at 2026-12-19 19:42:57 +0000
-SMOKE| sticker opening at 2026-12-19 19:43:06 +0000
-SMOKE| audioconvert opening at 2026-12-19 19:43:15 +0000
-SMOKE| audiocompress opening at 2026-12-19 19:43:24 +0000
-SMOKE| ringtone opening at 2026-12-19 19:43:33 +0000
-SMOKE| audioedit opening at 2026-12-19 19:43:42 +0000
-SMOKE| audiomix opening at 2026-12-19 19:43:51 +0000
-SMOKE| audiotags opening at 2026-12-19 19:44:00 +0000
-SMOKE| audioclean opening at 2026-12-19 19:44:09 +0000
-SMOKE| meetingnotes opening at 2026-12-19 19:44:18 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (89.897 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
-SMOKE| soundboard opening at 2026-12-19 19:44:27 +0000
-SMOKE| translate opening at 2026-12-19 19:44:36 +0000
-SMOKE| voicenotes opening at 2026-12-19 19:44:45 +0000
-SMOKE| shield opening at 2026-12-19 19:44:54 +0000
-SMOKE| contacts opening at 2026-12-19 19:45:03 +0000
-SMOKE| light opening at 2026-12-19 19:45:14 +0000
-SMOKE| measure opening at 2026-12-19 19:45:25 +0000
-SMOKE| gpsdash opening at 2026-12-19 19:45:33 +0000
-SMOKE| audiolab opening at 2026-12-19 19:45:45 +0000
-SMOKE| rest opening at 2026-12-19 19:45:53 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (98.272 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-SMOKE| seeread opening at 2026-12-19 19:46:05 +0000
-SMOKE| colorvision opening at 2026-12-19 19:46:14 +0000
-SMOKE| fileviewer opening at 2026-12-19 19:46:23 +0000
-SMOKE| pricecheck opening at 2026-12-19 19:46:32 +0000
-SMOKE| vault opening at 2026-12-19 19:46:41 +0000
-SMOKE| speechnotes opening at 2026-12-19 19:46:50 +0000
-SMOKE| audiostudio opening at 2026-12-19 19:46:59 +0000
-SMOKE| post opening at 2026-12-19 19:47:08 +0000
-SMOKE| invoice opening at 2026-12-19 19:47:17 +0000
-SMOKE| mileage opening at 2026-12-19 19:47:27 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (91.035 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
-SMOKE| pricelist opening at 2026-12-19 19:47:36 +0000
-SMOKE| funny opening at 2026-12-19 19:47:45 +0000
-SMOKE| beatreel opening at 2026-12-19 19:47:54 +0000
-SMOKE| trailer opening at 2026-12-19 19:48:03 +0000
-SMOKE| magnify opening at 2026-12-19 19:48:12 +0000
-SMOKE| shareready opening at 2026-12-19 19:48:21 +0000
-SMOKE| lens opening at 2026-12-19 19:48:30 +0000
-SMOKE| livecaptions opening at 2026-12-19 19:48:39 +0000
-SMOKE| describe opening at 2026-12-19 19:48:48 +0000
-SMOKE| meme opening at 2026-12-19 19:48:57 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (89.319 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
-SMOKE| scenes opening at 2026-12-19 19:49:06 +0000
-SMOKE| findphone opening at 2026-12-19 19:49:14 +0000
-SMOKE| fixit opening at 2026-12-19 19:49:24 +0000
-SMOKE| subfinder opening at 2026-12-19 19:49:33 +0000
-SMOKE| parksign opening at 2026-12-19 19:49:42 +0000
-SMOKE| billsplit opening at 2026-12-19 19:49:51 +0000
-SMOKE| accident opening at 2026-12-19 19:50:00 +0000
-SMOKE| inventory opening at 2026-12-19 19:50:13 +0000
-SMOKE| terms opening at 2026-12-19 19:50:22 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (85.417 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.746 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.948 seconds).
-	 Executed 11 tests, with 0 failures (0 unexpected) in 836.308 (836.314) seconds
-	 Executed 18 tests, with 0 failures (0 unexpected) in 1156.053 (1156.091) seconds
-	 Executed 18 tests, with 0 failures (0 unexpected) in 1156.053 (1156.093) seconds
+2026-12-19 19:01:34.200541+0000 HandyTools[30247:85597] [error] image provider 0x11f6fca00 timed out while waiting for phase 2 (1)
 == unit.log raw tail (for when nothing ran)
-Test Suite 'WifiTests' started at 2026-12-19 13:30:32.780.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.009 seconds).
-Test Suite 'WifiTests' passed at 2026-12-19 13:30:32.790.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
-Test Suite 'WorkClockTests' started at 2026-12-19 13:30:32.791.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-19 13:30:32.793.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 13:30:32.793.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 421.423 (421.714) seconds
-Test Suite 'All tests' passed at 2026-12-19 13:30:32.794.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 421.423 (421.715) seconds
-2026-12-19 13:30:44.397 xcodebuild[25747:3551336] [MT] IDETestOperationsObserverDebug: 484.287 elapsed -- Testing started completed.
-2026-12-19 13:30:44.397 xcodebuild[25747:3551336] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 13:30:44.397 xcodebuild[25747:3551336] [MT] IDETestOperationsObserverDebug: 484.287 sec, +484.287 sec -- end
 
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-** TEST EXECUTE SUCCEEDED **
+2026-12-19 19:01:31.387009+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-19 19:01:32.748673+0000 HandyTools[30247:85590] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+2026-12-19 19:01:32.889761+0000 HandyTools[30247:84297] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
+2026-12-19 19:01:33.549720+0000 HandyTools[30247:84297] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 19:01:33.558348+0000 HandyTools[30247:84297] [Assert] -[UIApplication statusBarOrientation] API has been deprecated and is a no-op on 27.0 and later.
+2026-12-19 19:01:33.578309+0000 HandyTools[30247:85595] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with 2026-12-19 19:01:33.673560+0000 HandyTools[30247:84297] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-19 19:01:33.849683+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The 2026-12-19 19:01:34.052167+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-19 19:01:34.200541+0000 HandyTools[30247:85597] [error] image provider 0x11f6fca00 timed out while waiting for phase 2 (1)
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-19 19:01:34.237398+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 19:01:34.324982+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Co2026-12-19 19:01:34.353586+0000 HandyTools[30247:84297] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
+2026-12-19 19:01:34.939053+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 19:01:34.969472+0000 HandyTools[30247:85596] [error] building pipeline plane_color-ca16feba4 took 0.736389 seconds
+2026-12-19 19:01:35.792005+0000 HandyTools[30247:85596] [error] building pipeline primitive_coverage-e2a10hba2gemba4 took 0.636841 seconds
+2026-12-19 20:01:57.431261+0000 HandyTools[30247:85597] [Client] #Spi, Interrupted
 
-Testing started
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
 == smoke.log raw tail
-    t =     5.54s Wait for com.tenzy.toolkit to become Running Foreground
-    t =     5.54s Get number of matches for: Descendants matching type Any
-    t =     6.10s Terminate com.tenzy.toolkit:38098
-    t =     7.19s Open com.tenzy.toolkit
-    t =     7.19s     Launch com.tenzy.toolkit
-2026-12-19 13:50:48.617 xcodebuild[29910:3582531] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-19 13:50:48.617 xcodebuild[29910:3582531] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     7.41s         Setting up automation session
-    t =    10.59s         Wait for com.tenzy.toolkit to idle
-    t =    12.74s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    12.74s Get number of matches for: Descendants matching type Any
-    t =    12.81s Terminate com.tenzy.toolkit:38141
-    t =    13.88s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.948 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-19 13:50:55.372.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 836.308 (836.314) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-19 13:50:55.373.
-	 Executed 18 tests, with 0 failures (0 unexpected) in 1156.053 (1156.091) seconds
-Test Suite 'Selected tests' passed at 2026-12-19 13:50:55.374.
-	 Executed 18 tests, with 0 failures (0 unexpected) in 1156.053 (1156.093) seconds
-2026-12-19 13:50:55.786 xcodebuild[29910:3582531] [MT] IDETestOperationsObserverDebug: 1183.253 elapsed -- Testing started completed.
-2026-12-19 13:50:55.786 xcodebuild[29910:3582531] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 13:50:55.786 xcodebuild[29910:3582531] [MT] IDETestOperationsObserverDebug: 1183.253 sec, +1183.253 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
-
-** TEST EXECUTE SUCCEEDED **
-
-Testing started
