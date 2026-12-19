@@ -56648,5 +56648,15 @@
   "ja": "スマホの中で一番大きい写真や動画を探し、画質を落とさずにまとめて小さくし、一つひとつの変化を確認してから空き容量を取り戻します。元のファイルは30日間ゴミ箱に残り、完全に削除されることはありません。",
   "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem, veja cada antes e depois e recupere o espaço — os originais vão para a lixeira por 30 dias e nunca são apagados para sempre.",
   "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，查看每一张的前后对比，然后把空间拿回来——原文件会在回收站保留30天，绝不会被永久删除。"
+ },
+ "Keep going or leave — it carries on and tells you when it's done.": {
+  "de": "Weitermachen oder weggehen – es läuft weiter und sagt Bescheid, wenn es fertig ist.",
+  "es": "Sigue aquí o sal: continúa y te avisa cuando termine.",
+  "fr": "Reste ou quitte — ça continue et te prévient quand c'est fini.",
+  "hi": "यहीं रहें या चले जाएं — यह चलता रहता है और पूरा होने पर बता देता है.",
+  "it": "Resta o esci: continua e ti avvisa quando ha finito.",
+  "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
+  "pt": "Fique ou saia — ele continua e avisa quando terminar.",
+  "zh": "留下或离开都行——它会继续处理，完成后通知你。"
  }
 }
