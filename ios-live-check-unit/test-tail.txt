@@ -1,24 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-IOSurfaceClientSetSurfaceNotify failed e00002c7
-2026-12-19 08:55:37.889080+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 08:55:38.046725+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 08:55:38.774802+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 08:55:38.796484+0000 HandyTools[30979:87683] [error] building pipeline plane_color-ca16feba4 took 0.910800 seconds
-2026-12-19 08:55:39.093858+0000 HandyTools[30979:87968] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-2026-12-19 08:55:39.135973+0000 HandyTools[30979:87715] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 08:55:39.270671+0000 HandyTools[30979:86152] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 08:55:39.607474+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 08:55:39.622612+0000 HandyTools[30979:87683] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-19 08:55:39.641112+0000 HandyTools[30979:86152] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-19 08:55:39.685474+0000 HandyTools[30979:86152] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-19 08:55:39.695179+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 08:55:39.896300+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
+2026-12-19 09:24:44.274844+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.275021+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.313709+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.313798+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.381414+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.381579+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.412347+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.412450+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.535252+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.535479+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.784842+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.784950+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.852215+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-19 09:24:44.885817+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-19 09:24:44.908133+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-19 09:24:44.911973+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.912103+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.957901+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.958003+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:44.966767+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-19 09:24:45.005374+0000 HandyTools[41418:109001] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-19 09:24:45.051110+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:45.051253+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:45.088634+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:24:45.088758+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.926 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.034 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-19 09:24:45.125.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 17.718 (17.720) seconds
+Test Suite 'Animate3DTests' started at 2026-12-19 09:24:45.126.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-19 09:25:00.938858+0000 HandyTools[41418:115528] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:25:01.012325+0000 HandyTools[41418:115528] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 131.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (139.658 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-19 09:27:16.817780+0000 HandyTools[41418:117125] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:27:16.906016+0000 HandyTools[41418:117125] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 09:32:22.104870+0000 HandyTools[41418:125588] [Client] #Spi, Interrupted
