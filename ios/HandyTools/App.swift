@@ -22,6 +22,7 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
+        let profT0 = Launch.profile ? CFAbsoluteTimeGetCurrent() : 0
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
@@ -35,6 +36,17 @@ struct TenzyApp: App {
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
         // 7 Dec: the first talk with the notification service can wait on it; done here, off the main thread.
         Task.detached(priority: .utility) { _ = await UNUserNotificationCenter.current().notificationSettings() }
+        if Launch.profile {
+            let route = Launch.route ?? "home"
+            let initLine = "TENZY_PROF| init ms=\(Int((CFAbsoluteTimeGetCurrent() - profT0) * 1000)) route=\(route)"
+            NSLog("%@", initLine); print(initLine)
+            // Print the worst main-thread stall of the whole launch a few seconds in, after first paint + any
+            // deferred work (the aurora render) has run — the same number the FreezeGate reads.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                let stallLine = "TENZY_PROF| route=\(route) maxStallMs=\(FreezeWatch.shared.maxStallMs)"
+                NSLog("%@", stallLine); print(stallLine)
+            }
+        }
     }
     @Environment(\.scenePhase) private var phase
 
@@ -601,6 +613,9 @@ enum Launch {
     static var route: String? { args.firstIndex(of: "-route").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
     static var screenshots: Bool { args.contains("-screenshots") }
     static var uitest: Bool { args.contains("-uitest") }
+    /// Launch profiling: the app prints `TENZY_PROF|` timing lines (init cost, aurora render, worst main-thread
+    /// stall) so the ios-check mini job can attribute the first-frame cost from the console. No effect otherwise.
+    static var profile: Bool { args.contains("-profile") }
     static var live: Bool { args.contains("-live") }
     /// Whether camera / mic / audio should auto-start: normally yes; in the `-live` UI test that
     /// deliberately drives those paths yes; in the ordinary `-uitest` smoke run no.

@@ -88,6 +88,30 @@ jobs:
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+      - name: Profile first-frame cost (mini) — attribute the cold-launch / tool-page stall
+        # Diagnostic only: launches the built app directly (no rebuild) for the three freeze-gate routes with
+        # -uitest -profile and captures the app's TENZY_PROF console lines — init cost, the aurora backdrop
+        # render, and the worst main-thread stall of the whole launch (the same number the FreezeGate reads).
+        # This is where the first-frame time actually goes; it never fails the build.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          set +e
+          APP=$(ls -d DD/Build/Products/*-iphonesimulator/*.app 2>/dev/null | head -1)
+          echo "app = $APP"
+          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
+          echo "bundle = $BUNDLE"
+          : > prof.log
+          xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -2
+          for r in home cleaner shrinkvideos; do
+            echo "---- route=$r ----" >> prof.log
+            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
+            # --console-pty streams the app's stdout/stderr (NSLog/print) here; `timeout` ends the attach after it settles.
+            timeout 8 xcrun simctl launch --console-pty "$SIM_UDID" "$BUNDLE" -uitest -profile -route "$r" 2>&1 \
+              | grep -a "TENZY_PROF" >> prof.log
+            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
+          done
+          echo "==== TENZY_PROF summary ===="; cat prof.log
       - name: Unit tests (engine) — reuse DD, no rebuild
         timeout-minutes: 45
         run: |
@@ -131,5 +155,5 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set +e  # diagnostics: a grep with no match must never fail this publish step
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
+          { echo "== profile (TENZY_PROF: where the first-frame time goes)"; cat ios/prof.log 2>/dev/null; echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
