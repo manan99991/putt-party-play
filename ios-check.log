@@ -1,104 +1,143 @@
 == setup.log
-[32m==>[0m [1mDownloading bottle manifests[0m
-✔︎ Bottle Manifest xcodegen (2.49.1)
-[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
-✔︎ Bottle xcodegen (2.49.1)
-[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_golden_gate.bottle.tar.gz[0m
-🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
 slice ios-arm64_x86_64-simulator: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 slice ios-arm64: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 TensorFlowLiteC ready
 ⚙️  Generating plists...
 ⚙️  Generating project...
 ⚙️  Writing project...
-Created project at /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+Created project at /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
 Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
 
 Resolve Package Graph
 
-Fetching from https://github.com/element-hq/swift-ogg
-
-Fetching from https://github.com/tsolomko/SWCompression
-
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
-
-Fetching from https://github.com/vector-im/ogg-swift.git
-
-Fetching from https://github.com/tsolomko/BitByteData
-
-Fetching from https://github.com/vector-im/opus-swift
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
 
 Resolved source packages:
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  Unrar: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  StbVorbis: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  TFLite: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
 
-resolved source packages: TFLite, Unrar, SwiftOGG, YbridOpus, SWCompression, FFmpegBuild, YbridOgg, BitByteData, StbVorbis
+resolved source packages: BitByteData, SWCompression, SwiftOGG, Unrar, StbVorbis, TFLite, YbridOpus, FFmpegBuild, YbridOgg
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (0 passed) + smoke ( passed) failures
-** TEST EXECUTE FAILED **
+== unit (1132 passed) + smoke ( passed) failures
+** TEST EXECUTE SUCCEEDED **
 == tests (last 80; a final 'started' with no result is the one that hung)
+Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' passed (0.413 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.000 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.999 (1.001) seconds
+Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' started.
+Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (0.565 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' started.
+Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.007 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
+Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.081 seconds).
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.653 (0.654) seconds
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.000 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (0.389 seconds).
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.010 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.399 (0.399) seconds
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (2.513 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 2.544 (2.546) seconds
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.019 seconds).
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.295 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.295 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.598 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.188 (2.189) seconds
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.022 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.022 (0.022) seconds
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.000 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.007 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 440.036 (440.377) seconds
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 440.036 (440.379) seconds
 == unit.log raw tail (for when nothing ran)
-2026-12-19 08:55:37.889080+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 08:55:38.046725+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 08:55:38.774802+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 08:55:38.796484+0000 HandyTools[30979:87683] [error] building pipeline plane_color-ca16feba4 took 0.910800 seconds
-2026-12-19 08:55:39.135973+0000 HandyTools[30979:87715] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 08:55:39.270671+0000 HandyTools[30979:86152] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 08:55:39.607474+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 08:55:39.622612+0000 HandyTools[30979:87683] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-19 08:55:39.641112+0000 HandyTools[30979:86152] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-19 08:55:39.685474+0000 HandyTools[30979:86152] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-19 08:55:39.695179+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 08:55:39.896300+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-2026-12-19 09:09:33.654 xcodebuild[27714:77574] [MT] IDETestOperationsObserverDebug: 943.605 elapsed -- Testing started completed.
-2026-12-19 09:09:33.654 xcodebuild[27714:77574] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 09:09:33.654 xcodebuild[27714:77574] [MT] IDETestOperationsObserverDebug: 943.676 sec, +943.676 sec -- end
+Test Suite 'WifiTests' started at 2026-12-19 03:24:25.763.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.007 seconds).
+Test Suite 'WifiTests' passed at 2026-12-19 03:24:25.772.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'WorkClockTests' started at 2026-12-19 03:24:25.772.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-19 03:24:25.774.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 03:24:25.774.
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 440.036 (440.377) seconds
+Test Suite 'All tests' passed at 2026-12-19 03:24:25.775.
+	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 440.036 (440.379) seconds
+2026-12-19 03:24:38.146 xcodebuild[80628:1014288] [MT] IDETestOperationsObserverDebug: 498.641 elapsed -- Testing started completed.
+2026-12-19 03:24:38.146 xcodebuild[80628:1014288] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-19 03:24:38.146 xcodebuild[80628:1014288] [MT] IDETestOperationsObserverDebug: 498.641 sec, +498.641 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-Testing failed:
-	HandyTools (30979) encountered an error (The test runner hung before establishing connection.)
-
-** TEST EXECUTE FAILED **
+** TEST EXECUTE SUCCEEDED **
 
 Testing started
 == smoke.log raw tail
