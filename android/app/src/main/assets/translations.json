@@ -56658,5 +56658,65 @@
   "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
   "pt": "Fique ou saia — ele continua e avisa quando terminar.",
   "zh": "留下或离开都行——它会继续处理，完成后通知你。"
+ },
+ "Protect it from theft": {
+  "de": "Vor Diebstahl schützen",
+  "es": "Protégelo del robo",
+  "fr": "Protégez-le du vol",
+  "hi": "चोरी से बचाएं",
+  "it": "Proteggilo dai furti",
+  "ja": "盗難から守る",
+  "pt": "Proteja contra roubo",
+  "zh": "防止被盗"
+ },
+ "When it goes off": {
+  "de": "Wenn der Alarm losgeht",
+  "es": "Cuando suene la alarma",
+  "fr": "Quand l'alarme se déclenche",
+  "hi": "जब अलार्म बजे",
+  "it": "Quando scatta l'allarme",
+  "ja": "アラームが鳴ったとき",
+  "pt": "Quando o alarme tocar",
+  "zh": "警报响起时"
+ },
+ "Make a lost phone ring": {
+  "de": "Verlorenes Handy klingeln lassen",
+  "es": "Haz sonar un teléfono perdido",
+  "fr": "Faire sonner un téléphone perdu",
+  "hi": "खोया फ़ोन बजाएं",
+  "it": "Fai squillare un telefono smarrito",
+  "ja": "紛失した端末を鳴らす",
+  "pt": "Faça um telefone perdido tocar",
+  "zh": "让丢失的手机响铃"
+ },
+ "A one-second whistle is the surest way — it carries across a room and is hard to miss.": {
+  "de": "Ein einsekündiger Pfiff ist am sichersten – er trägt durch den ganzen Raum und ist kaum zu überhören.",
+  "es": "Un silbido de un segundo es lo más seguro: se oye en toda la habitación y es difícil de pasar por alto.",
+  "fr": "Un sifflement d'une seconde est le plus sûr : il porte dans toute la pièce et est difficile à manquer.",
+  "hi": "एक सेकंड की सीटी सबसे भरोसेमंद है — यह पूरे कमरे में सुनाई देती है और छूटना मुश्किल है।",
+  "it": "Un fischio di un secondo è il modo più sicuro: si sente in tutta la stanza ed è difficile da ignorare.",
+  "ja": "1秒の口笛が最も確実です。部屋中に響き、聞き逃しにくいです。",
+  "pt": "Um assobio de um segundo é o mais seguro — ele se espalha pela sala e é difícil de não ouvir.",
+  "zh": "吹一秒口哨最可靠——声音传遍整个房间，很难错过。"
+ },
+ "Claps must be three firm, even claps from a fairly quiet room, so they can be missed over noise or from far away — whistling is more reliable.": {
+  "de": "Klatschen müssen drei feste, gleichmäßige Klatscher in einem recht ruhigen Raum sein, daher können sie bei Lärm oder aus der Ferne überhört werden – Pfeifen ist zuverlässiger.",
+  "es": "Las palmadas deben ser tres palmadas firmes y uniformes en una habitación bastante silenciosa, por lo que pueden pasar desapercibidas con ruido o desde lejos: silbar es más fiable.",
+  "fr": "Les applaudissements doivent être trois frappes fermes et régulières dans une pièce assez calme ; ils peuvent donc passer inaperçus en cas de bruit ou de loin — siffler est plus fiable.",
+  "hi": "ताली तीन मज़बूत, एक-समान तालियाँ होनी चाहिए किसी शांत कमरे में, इसलिए शोर में या दूर से छूट सकती हैं — सीटी ज़्यादा भरोसेमंद है।",
+  "it": "I battiti devono essere tre colpi decisi e regolari in una stanza abbastanza silenziosa, quindi possono sfuggire con il rumore o da lontano: fischiare è più affidabile.",
+  "ja": "拍手は静かな部屋で3回、しっかりと均等に叩く必要があるため、騒音の中や遠くからでは聞き逃されることがあります。口笛のほうが確実です。",
+  "pt": "As palmas precisam ser três palmas firmes e uniformes num ambiente bem silencioso, por isso podem passar despercebidas com ruído ou de longe — assobiar é mais confiável.",
+  "zh": "拍手需要在较安静的房间里拍三下、用力且均匀，因此在嘈杂环境或较远处可能被忽略——吹口哨更可靠。"
+ },
+ "Guard it from theft, or ring it when it's lost": {
+  "de": "Vor Diebstahl schützen oder bei Verlust klingeln lassen",
+  "es": "Protégelo del robo o hazlo sonar si lo pierdes",
+  "fr": "Protégez-le du vol ou faites-le sonner s'il est perdu",
+  "hi": "चोरी से बचाएं, या खो जाने पर बजाएं",
+  "it": "Proteggilo dai furti o fallo squillare se lo perdi",
+  "ja": "盗難から守り、紛失時には鳴らす",
+  "pt": "Proteja contra roubo ou faça tocar se perder",
+  "zh": "防止被盗，或在丢失时响铃"
  }
 }

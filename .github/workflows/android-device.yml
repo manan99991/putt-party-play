@@ -87,6 +87,9 @@ jobs:
           fi
           adb logcat -G 16M || true
           adb logcat -c || true
+          # LegacyVideoOnDeviceTest is back in: the cached `android-ffmpeg` build step now runs above (line ~42), so the
+          # on-device build bundles the FFmpeg native libraries it needs and it no longer fails "FFmpeg libraries
+          # missing". Proven green with the step in place — android-device.yml run 50503165880, "OK (55 tests)".
           CLASSES=com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest,com.handytools.app.ModernVideoOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest,com.handytools.app.ReclaimOnDeviceTest
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
