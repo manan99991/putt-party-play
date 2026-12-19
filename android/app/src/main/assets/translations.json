@@ -56708,5 +56708,15 @@
   "ja": "盗難から守り、紛失時には鳴らす",
   "pt": "Proteja contra roubo ou faça tocar se perder",
   "zh": "防止被盗，或在丢失时响铃"
+ },
+ "Keep going or leave — it carries on and tells you when it's done.": {
+  "de": "Weitermachen oder weggehen – es läuft weiter und sagt Bescheid, wenn es fertig ist.",
+  "es": "Sigue aquí o sal: continúa y te avisa cuando termine.",
+  "fr": "Reste ou quitte — ça continue et te prévient quand c'est fini.",
+  "hi": "यहीं रहें या चले जाएं — यह चलता रहता है और पूरा होने पर बता देता है.",
+  "it": "Resta o esci: continua e ti avvisa quando ha finito.",
+  "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
+  "pt": "Fique ou saia — ele continua e avisa quando terminar.",
+  "zh": "留下或离开都行——它会继续处理，完成后通知你。"
  }
 }
