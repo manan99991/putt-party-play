@@ -1,40 +1,6 @@
-2026-12-19 10:59:07.524531-0600 HandyTools[3958:2901690] Does not look like an opus file.
-2026-12-19 10:59:07.549731-0600 HandyTools[3958:2901690] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.059 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-19 10:59:07.555.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.059 (0.060) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-19 10:59:07.555.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.001 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-19 10:59:07.557.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'WifiTests' started at 2026-12-19 10:59:07.557.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.034 seconds).
-Test Suite 'WifiTests' passed at 2026-12-19 10:59:07.592.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.035 (0.036) seconds
-Test Suite 'WorkClockTests' started at 2026-12-19 10:59:07.593.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.015 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-19 10:59:07.608.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.015 (0.016) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 10:59:07.608.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 485.718 (486.126) seconds
-Test Suite 'All tests' passed at 2026-12-19 10:59:07.609.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 485.718 (486.128) seconds
-2026-12-19 10:59:19.888 xcodebuild[3698:2900106] [MT] IDETestOperationsObserverDebug: 523.393 elapsed -- Testing started completed.
-2026-12-19 10:59:19.888 xcodebuild[3698:2900106] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 10:59:19.888 xcodebuild[3698:2900106] [MT] IDETestOperationsObserverDebug: 523.393 sec, +523.393 sec -- end
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
 
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-** TEST EXECUTE SUCCEEDED **
-
-Testing started
