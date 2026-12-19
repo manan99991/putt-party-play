@@ -1,40 +1,24 @@
-Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' passed (10.990 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' started.
-2026-12-19 08:25:01.985286+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:01.986330+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:02.093585+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:02.093810+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:02.094582+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:02.113408+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 08:25:02.113616+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 08:25:02.115908+0000 HandyTools[42534:239870] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-19 08:25:02.116665+0000 HandyTools[42534:239870] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-19 08:25:02.153750+0000 HandyTools[42534:251386] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-19 08:25:05.733160+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:05.733567+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:05.734388+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:25:05.736513+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 08:25:05.736693+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-19 08:25:05.737259+0000 HandyTools[42534:249641] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-19 08:25:05.737454+0000 HandyTools[42534:249641] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-19 08:25:05.771174+0000 HandyTools[42534:251746] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' passed (4.623 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' started.
-Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' started.
-Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' started.
-Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' started.
-Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' passed (0.030 seconds).
-Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' started.
-Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' passed (0.021 seconds).
-Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' started.
-2026-12-19 08:25:06.809568+0000 HandyTools[42534:111808] [] CVPixelBufferCreate returned err -6680. width 4000, height 3000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' passed (0.263 seconds).
-Test Suite 'EngineTests' passed at 2026-12-19 08:25:06.953.
-	 Executed 183 tests, with 0 failures (0 unexpected) in 651.381 (666.349) seconds
-Test Suite 'EventAlarmsTests' started at 2026-12-19 08:25:07.315.
-Test Case '-[HandyToolsTests.EventAlarmsTests testAlarmsLandOnTheEvent]' started.
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-19 08:55:37.889080+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 08:55:38.046725+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-19 08:55:38.774802+0000 HandyTools[30979:87683] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 08:55:38.796484+0000 HandyTools[30979:87683] [error] building pipeline plane_color-ca16feba4 took 0.910800 seconds
+2026-12-19 08:55:39.093858+0000 HandyTools[30979:87968] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+2026-12-19 08:55:39.135973+0000 HandyTools[30979:87715] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+2026-12-19 08:55:39.270671+0000 HandyTools[30979:86152] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
+2026-12-19 08:55:39.607474+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 08:55:39.622612+0000 HandyTools[30979:87683] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-19 08:55:39.641112+0000 HandyTools[30979:86152] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-19 08:55:39.685474+0000 HandyTools[30979:86152] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
+2026-12-19 08:55:39.695179+0000 HandyTools[30979:86152] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 08:55:39.896300+0000 HandyTools[30979:86152] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
