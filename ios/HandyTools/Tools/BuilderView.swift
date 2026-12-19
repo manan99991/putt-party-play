@@ -1057,6 +1057,7 @@ struct BuilderView: View {
     /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
+            let _ = LaunchProf.tick("homeFace")   // how many times Home rebuilds while FitSteps converges, with timings
             brandHero(k)
             if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow

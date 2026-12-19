@@ -649,6 +649,15 @@ enum LaunchProf {
         if isNew { mark(name) }
     }
 
+    nonisolated(unsafe) private static var counts: [String: Int] = [:]
+    /// Count how many times something runs (e.g. how often Home rebuilds while FitSteps converges), with timestamps.
+    static func tick(_ name: String) {
+        guard Launch.profile else { return }
+        lock.lock(); counts[name, default: 0] += 1; let n = counts[name] ?? 0; lock.unlock()
+        let line = "TENZY_PROF| tick \(name) #\(n) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
+        NSLog("%@", line); print(line)
+    }
+
     /// Mark on the NEXT main run-loop turn — i.e. after the current main-thread work (first layout + first CA/Metal
     /// commit) has finished. The gap from the last pre-commit mark to this one is that first-frame stall.
     static func markAfterRunloop(_ name: String) {
