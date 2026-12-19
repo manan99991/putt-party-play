@@ -4,29 +4,35 @@ Command line invocation:
 Writing result bundle at path:
 	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-2026-12-19 19:01:31.387009+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 19:01:32.748673+0000 HandyTools[30247:85590] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 19:01:32.889761+0000 HandyTools[30247:84297] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 19:01:33.549720+0000 HandyTools[30247:84297] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 19:01:33.558348+0000 HandyTools[30247:84297] [Assert] -[UIApplication statusBarOrientation] API has been deprecated and is a no-op on 27.0 and later.
-2026-12-19 19:01:33.578120+0000 HandyTools[30247:85596] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:33.578309+0000 HandyTools[30247:85595] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with 2026-12-19 19:01:33.673560+0000 HandyTools[30247:84297] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:33.810772+0000 HandyTools[30247:85596] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:33.849683+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The 2026-12-19 19:01:34.052167+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 19:01:34.200541+0000 HandyTools[30247:85597] [error] image provider 0x11f6fca00 timed out while waiting for phase 2 (1)
 IOSurfaceClientSetSurfaceNotify failed e00002c7
-2026-12-19 19:01:34.237398+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
-connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:34.324982+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Co2026-12-19 19:01:34.353586+0000 HandyTools[30247:84297] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-nnection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:34.748891+0000 HandyTools[30247:85588] [Client] Updating selectors after delegate addition failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-19 19:01:34.939053+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 19:01:34.969472+0000 HandyTools[30247:85596] [error] building pipeline plane_color-ca16feba4 took 0.736389 seconds
-2026-12-19 19:01:35.792005+0000 HandyTools[30247:85596] [error] building pipeline primitive_coverage-e2a10hba2gemba4 took 0.636841 seconds
-2026-12-19 20:01:57.932502+0000 HandyTools[30247:85587] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-12-19 20:01:57.431261+0000 HandyTools[30247:85597] [Client] #Spi, Interrupted
+2026-12-19 17:19:05.802803+0000 HandyTools[29363:84538] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 17:19:05.991594+0000 HandyTools[29363:82773] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-19 17:19:06.909147+0000 HandyTools[29363:84538] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 17:19:06.950519+0000 HandyTools[29363:84538] [error] building pipeline plane_color-ca16feba4 took 1.152431 seconds
+2026-12-19 17:19:07.392862+0000 HandyTools[29363:84525] [error] image provider 0x103b7b5c0 timed out while waiting for phase 2 (1)
+2026-12-19 17:19:07.400778+0000 HandyTools[29363:84523] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+2026-12-19 17:19:07.735268+0000 HandyTools[29363:82773] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
+2026-12-19 17:19:08.289847+0000 HandyTools[29363:82773] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 17:19:08.333212+0000 HandyTools[29363:82773] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-19 17:19:09.070833+0000 HandyTools[29363:82773] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
+2026-12-19 17:19:09.095931+0000 HandyTools[29363:82773] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 17:19:09.196086+0000 HandyTools[29363:82773] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-19 17:19:37.669612+0000 HandyTools[29363:84543] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
 
 
 *** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
+2026-12-19 17:45:37.789 xcodebuild[26841:117501]  IDETestOperationsObserverDebug: Failure collecting diagnostics from simulator: Timed out after 600.0 seconds while waiting for a response from the invoked process
+2026-12-19 17:49:29.117 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 2432.131 elapsed -- Testing started completed.
+2026-12-19 17:49:29.118 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-19 17:49:29.118 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 2432.338 sec, +2432.338 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+Testing failed:
+	HandyTools (29363) encountered an error (The test runner hung before establishing connection.)
+
+** TEST EXECUTE FAILED **
+
+Testing started
