@@ -1,40 +1,40 @@
-2026-12-19 03:47:07.397772-0600 HandyTools[104:1095074] Does not look like an opus file.
-2026-12-19 03:47:07.405166-0600 HandyTools[104:1095074] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.021 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-19 03:47:07.411.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-19 03:47:07.411.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.000 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-19 03:47:07.411.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Test Suite 'WifiTests' started at 2026-12-19 03:47:07.412.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.009 seconds).
-Test Suite 'WifiTests' passed at 2026-12-19 03:47:07.422.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
-Test Suite 'WorkClockTests' started at 2026-12-19 03:47:07.422.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-19 03:47:07.424.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 03:47:07.424.
-	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 459.672 (459.976) seconds
-Test Suite 'All tests' passed at 2026-12-19 03:47:07.425.
-	 Executed 1163 tests, with 31 tests skipped and 0 failures (0 unexpected) in 459.672 (459.977) seconds
-2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 497.941 elapsed -- Testing started completed.
-2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 03:47:19.150 xcodebuild[99723:1093448] [MT] IDETestOperationsObserverDebug: 497.941 sec, +497.941 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-** TEST EXECUTE SUCCEEDED **
-
-Testing started
+2026-12-19 09:53:24.254672+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+2026-12-19 09:53:24.254917+0000 HandyTools[41418:109001] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.PassportPhotoTests testPassportStepUsesTheSharedEngine]' passed (1.214 seconds).
+Test Case '-[HandyToolsTests.PassportPhotoTests testPrintSheetHoldsTrueSizeCopies]' started.
+Test Case '-[HandyToolsTests.PassportPhotoTests testPrintSheetHoldsTrueSizeCopies]' passed (0.227 seconds).
+Test Suite 'PassportPhotoTests' passed at 2026-12-19 09:53:24.550.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 4.149 (4.154) seconds
+Test Suite 'PeopleAndIdTests' started at 2026-12-19 09:53:24.550.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testBothSidesOfAnIdBecomeOnePageNotTwo]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testBothSidesOfAnIdBecomeOnePageNotTwo]' passed (0.130 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testCallingCodes]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testCallingCodes]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkAddsTheCountryCodeOnlyWhenItIsMissing]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkAddsTheCountryCodeOnlyWhenItIsMissing]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkBlockAndItsStarterEndByOpening]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkBlockAndItsStarterEndByOpening]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkWithNoNumberIsNil]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testChatLinkWithNoNumberIsNil]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testContactQrNeedsAWayToReachThePerson]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testContactQrNeedsAWayToReachThePerson]' passed (0.057 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testIdStarterIsWired]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testIdStarterIsWired]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PeopleAndIdTests testSlotsStackDownThePageInsideTheMargins]' started.
+Test Case '-[HandyToolsTests.PeopleAndIdTests testSlotsStackDownThePageInsideTheMargins]' passed (0.001 seconds).
+Test Suite 'PeopleAndIdTests' passed at 2026-12-19 09:53:24.757.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.200 (0.206) seconds
+Test Suite 'PhoneFinderTests' started at 2026-12-19 09:53:24.757.
+Test Case '-[HandyToolsTests.PhoneFinderTests testAHeldWhistleRings]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testAHeldWhistleRings]' passed (0.348 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testClapsOverSpeechAndMusicRing]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testClapsOverSpeechAndMusicRing]' passed (1.304 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testFourAndFiveClapsRing]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testFourAndFiveClapsRing]' passed (0.272 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testShortBeepsSpeechMusicAndNoiseDoNotWhistle]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testShortBeepsSpeechMusicAndNoiseDoNotWhistle]' passed (2.849 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testSlowOrUnevenClapsDoNot]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testSlowOrUnevenClapsDoNot]' passed (0.352 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testSoftFarClapsRing]' started.
+Test Case '-[HandyToolsTests.PhoneFinderTests testSoftFarClapsRing]' passed (0.105 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testSpeechMusicTypingKnockingDoNot]' started.
