@@ -18,9 +18,8 @@ not yet read end-to-end. **GAP** = saves/shares with no in-app preview.
 ## Headline finding (corrects the flagged list)
 Every tool the scan flagged as an Android gap — **Collage, Comic, GIF Maker, Meme, Face Emoji, Audio Convert, Audio
 Compress** — actually **shows a preview before Save/Share on Android**, with evidence below. They were false negatives
-from the grep. No confirmed gap was found by reading. The closest nuance is **Scan a table → CSV**, which shows and
-lets you edit the recognised text before export (a preview) but does not render the exported CSV as a grid — an
-enhancement, not a missing preview.
+from the grep. No confirmed gap was found by reading — not one output tool. Even **Scan a table → CSV** already
+renders a real spreadsheet-style grid of the parsed table before export, on both platforms.
 
 ## Photo / image
 | Tool | Output | iOS preview (file:line) | Android preview (file:line) | Status |
@@ -60,7 +59,7 @@ enhancement, not a missing preview.
 | Tool | Output | iOS preview | Android preview | Status |
 |---|---|---|---|---|
 | Text Studio | text | result shown before use | result text shown | PRESENT both |
-| Scan a table → CSV | csv | shows recognised table | `tools/scancsv/ScanCsvScreen.kt:23,110` shows + lets you **edit the recognised text** (`OutlinedTextField`, `showText`) and checks the printed total before export | PRESENT (text preview); minor: the exported CSV/xlsx isn't rendered as a grid — enhancement, not a dead-end |
+| Scan a table → CSV | csv/xlsx | `Tools/DataGrabView.swift:133-136` (`tableView` renders `tableRows` as a table, header toggle) before CSV/xlsx export | `tools/scancsv/ScanCsvScreen.kt:284-296` (`TablePart` renders the **full spreadsheet grid** — rows×cols, header row, zebra, numbers right-aligned, totals-check, misread cells in orange) before `datagrab-xlsx:304` / `datagrab-csv:308` | PRESENT both (real grid) |
 | Mileage / Price List → CSV/PDF | csv/pdf | PDF/CSV preview | iOS-only tools (Android parity later) | n/a Android yet |
 
 ## Long-tail output tools (read-verified 19 Dec)
@@ -79,9 +78,9 @@ Read-verified with `file:line` evidence on BOTH platforms: the 7 flagged tools, 
 audio, text), AND the long-tail named by the owner (Business Cards, QR, Identify, Data Grabber, Home Inventory,
 Receipts, Measure). **No CHECK rows remain and no genuine preview gap was found** — every output tool audited shows
 its result in-app before Save/Share, on iOS and Android. The "Android badly behind on preview" reading was a grep
-artifact. No preview was *added* because none was missing. The single enhancement (not a gap) is **Scan-to-CSV**:
-it previews the recognised text before export but does not yet render the exported CSV as a spreadsheet-style grid —
-tracked as a build item (grid preview, iOS-first then Android), separate from this parity certificate.
+artifact. No preview was *added* because none was missing — including **Scan-to-CSV**, which already renders a real
+spreadsheet-style grid of the parsed table (with a header toggle, column sums, a printed-total check, and misread
+cells flagged) before the .xlsx/.csv export, on both platforms (`ScanCsvScreen.kt:284-296` / `DataGrabView.swift:133`).
 
 Tools not individually tabulated above are either non-output (viewers/answers shown inline, e.g. Translate, Menu,
 Scam Check, Price Check) or route their result through one of the shared preview components already evidenced
