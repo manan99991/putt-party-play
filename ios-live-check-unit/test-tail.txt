@@ -1,36 +1,36 @@
-2026-12-19 11:48:27.618635-0600 HandyTools[60775:3152867] Does not look like an opus file.
-2026-12-19 11:48:27.626993-0600 HandyTools[60775:3152867] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.040 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-19 11:48:27.633.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.040 (0.040) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-19 11:48:27.633.
+2026-12-19 12:44:15.878080-0600 HandyTools[478:3372395] Does not look like an opus file.
+2026-12-19 12:44:15.887336-0600 HandyTools[478:3372395] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.038 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-19 12:44:15.893.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.038 (0.038) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-19 12:44:15.893.
 Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.001 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-19 11:48:27.634.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'WifiTests' started at 2026-12-19 11:48:27.634.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.002 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-19 12:44:15.896.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'WifiTests' started at 2026-12-19 12:44:15.896.
 Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
 Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
 Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.005 seconds).
-Test Suite 'WifiTests' passed at 2026-12-19 11:48:27.641.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
-Test Suite 'WorkClockTests' started at 2026-12-19 11:48:27.641.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.016 seconds).
+Test Suite 'WifiTests' passed at 2026-12-19 12:44:15.913.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.017 (0.017) seconds
+Test Suite 'WorkClockTests' started at 2026-12-19 12:44:15.913.
 Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.019 seconds).
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-19 11:48:27.644.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 11:48:27.644.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 465.182 (465.648) seconds
-Test Suite 'All tests' passed at 2026-12-19 11:48:27.645.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 465.182 (465.650) seconds
-2026-12-19 11:48:40.439 xcodebuild[60238:3150156] [MT] IDETestOperationsObserverDebug: 523.891 elapsed -- Testing started completed.
-2026-12-19 11:48:40.439 xcodebuild[60238:3150156] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 11:48:40.439 xcodebuild[60238:3150156] [MT] IDETestOperationsObserverDebug: 523.891 sec, +523.891 sec -- end
+Test Suite 'WorkClockTests' passed at 2026-12-19 12:44:15.933.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.019 (0.020) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-19 12:44:15.933.
+	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 481.178 (481.824) seconds
+Test Suite 'All tests' passed at 2026-12-19 12:44:15.934.
+	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 481.178 (481.827) seconds
+2026-12-19 12:44:28.649 xcodebuild[240:3370753] [MT] IDETestOperationsObserverDebug: 528.428 elapsed -- Testing started completed.
+2026-12-19 12:44:28.649 xcodebuild[240:3370753] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-19 12:44:28.649 xcodebuild[240:3370753] [MT] IDETestOperationsObserverDebug: 528.428 sec, +528.428 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
