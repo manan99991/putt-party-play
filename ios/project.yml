@@ -107,6 +107,7 @@ targets:
         product: AetherLibavfilter
       - package: GoogleMobileAds
       - package: UserMessagingPlatform
+        product: GoogleUserMessagingPlatform   # library product name differs from the import module (UserMessagingPlatform)
       - target: ShareExtension
       - target: StickyWidget
       - sdk: VisionKit.framework
