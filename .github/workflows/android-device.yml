@@ -36,6 +36,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
 
+      # Old-video reader (FFmpeg, LGPL; cached) — same step android.yml runs, so the on-device build bundles the
+      # FFmpeg decoders LegacyVideoOnDeviceTest needs. Without it that test fails "FFmpeg libraries missing" and reds
+      # the whole device run regardless of the other tools under test.
+      - name: Old-video reader (FFmpeg, LGPL; cached)
+        uses: ./.github/actions/android-ffmpeg
+
       - name: Build the app and its on-device tests
         working-directory: android
         run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true --warning-mode none
