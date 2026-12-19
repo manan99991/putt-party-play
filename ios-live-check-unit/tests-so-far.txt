@@ -30,3 +30,7 @@ Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' pass
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (27.563 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (29.851 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (47.645 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.

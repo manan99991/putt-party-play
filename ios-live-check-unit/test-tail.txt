@@ -1,16 +1,3 @@
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.021 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-19 07:45:39.421.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 14.412 (14.622) seconds
-Test Suite 'Animate3DTests' started at 2026-12-19 07:45:39.421.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-19 07:45:39.421833+0000 HandyTools[42534:111808] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 07:45:39.422021+0000 HandyTools[42534:111808] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 07:45:39.460494+0000 HandyTools[42534:111808] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 07:45:39.460793+0000 HandyTools[42534:111808] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 07:45:51.589920+0000 HandyTools[42534:123212] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 07:45:51.654259+0000 HandyTools[42534:123212] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 100.3 s
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (110.228 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
 2026-12-19 07:47:42.283596+0000 HandyTools[42534:122223] [] (Fig) signalled err=-12900 at <>:2705
@@ -38,3 +25,16 @@ Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' start
 RENDER|iris|10.1 s of video in 21.2 s
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (27.563 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-19 07:51:50.394180+0000 HandyTools[42534:131408] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 07:51:50.399273+0000 HandyTools[42534:131408] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 19.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (29.851 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-19 07:52:23.387985+0000 HandyTools[42534:128532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 07:52:23.390439+0000 HandyTools[42534:128532] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 34.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (47.645 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-19 08:04:09.316375+0000 HandyTools[42534:135172] [Client] #Spi, Interrupted
+2026-12-19 08:04:14.006814+0000 HandyTools[42534:137969] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:04:14.012260+0000 HandyTools[42534:137969] [] (Fig) signalled err=-12900 at <>:2705
