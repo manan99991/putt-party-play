@@ -23,6 +23,7 @@ import billboard  # noqa: E402
 import funny_look  # noqa: E402
 import gen_testdata  # noqa: E402
 import putmein  # noqa: E402
+import stages  # noqa: E402
 
 FAILS = []
 
@@ -91,6 +92,28 @@ def main():
         check(f"{look}: subject present (centre column has subject pixels)",
               fr and fr[16][int(fr[0].shape[0] * 0.6), int(fr[0].shape[1] * 0.5)].sum() > 60)
         check(f"{look}: scene + subject both animate", motion(fr) > 0.5, f"motion={motion(fr):.2f}")
+
+    # ---- STAGES: put me in a scene/place (billboard's siblings) ----
+    # Each stage must produce a real clip where the ad genuinely lands on the scene's panel, the
+    # output is the clip's own size, and it animates — on a portrait AND a landscape clip.
+    for sc in stages.SCENES:
+        for (W, H, shape) in ((720, 1280, "portrait"), (1280, 720, "landscape")):
+            out = os.path.join(tmp, f"stage_{sc}_{shape}.mp4")
+            meta = stages.compose(sc, os.path.join(tmp, "ad"), out, w=W, h=H, frames=36)
+            fr = read_frames(out)
+            check(f"stage {sc} {shape}: file exists & non-trivial", os.path.exists(out) and os.path.getsize(out) > 4000)
+            check(f"stage {sc} {shape}: output is the clip's size {W}x{H}", fr and fr[0].shape[:2] == (H, W), f"{fr[0].shape[:2] if fr else None}")
+            # the clip really landed on the panel: the panel centre differs from the bare scene there
+            sd = stages.build(sc, W, H)
+            bare = (stages.render_frame(sd, np.zeros((360, 640, 3), np.float32), t=8) * 255).astype(np.uint8)
+            q = sd["quad"]
+            pc = (int(sum(p[0] for p in q) / 4), int(sum(p[1] for p in q) / 4))
+            bare_rgb = bare[pc[1], pc[0]].astype(int)                 # RGB
+            got_bgr = fr[8][pc[1], pc[0]].astype(int)                 # BGR from the mp4
+            got_rgb = got_bgr[::-1]
+            check(f"stage {sc} {shape}: clip is ON the panel", np.abs(got_rgb - bare_rgb).sum() > 35,
+                  f"panel centre bare{tuple(bare_rgb)} -> got{tuple(got_rgb)}")
+            check(f"stage {sc} {shape}: output animates (clip plays)", motion(fr) > 0.6, f"motion={motion(fr):.2f}")
 
     # ---- MULTI-FORMAT ASPECTS ----
     # The export must be able to produce each platform shape. Prove the aspect-fit maths on a frame.

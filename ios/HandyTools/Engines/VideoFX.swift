@@ -64,7 +64,7 @@ enum VideoFX {
             return Applied(key: key, name: c.name, emoji: c.emoji)
         }
         var out: [Applied] = []
-        if r.stage == "billboard" { out.append(Applied(key: "stage", name: "On a billboard", emoji: "📺")) }
+        if let st = r.stage, st != "none", let sc = StageFX.scene(st) { out.append(Applied(key: "stage", name: sc.name, emoji: sc.emoji)) }
         if let e = TimeMachine.era(r.era) { out.append(Applied(key: "era", name: e.name, emoji: e.emoji)) }
         if let a = pick("funny", funnies, r.funny) { out.append(a) }
         if r.background == "photo" { out.append(Applied(key: "background", name: "Your photo behind", emoji: "🖼️")) }
@@ -145,6 +145,8 @@ enum VideoFX {
     }
     /// Every face and body effect (Engines/FaceFun.swift), with "Off" first.
     static let funnies: [Choice] = [Choice(id: "none", name: "Off", emoji: "⚪️")] + FaceFun.effects.map { Choice(id: $0.id, name: $0.name, emoji: $0.emoji) }
+    /// Put me in a scene/place: the finished clip placed onto a surface in a scene drawn on the phone (Engines/StageFX.swift).
+    static let stages: [Choice] = [Choice(id: "none", name: "None", emoji: "⚪️")] + StageFX.scenes.map { Choice(id: $0.id, name: $0.name, emoji: $0.emoji) }
     static let wordStyles: [Choice] = [
         Choice(id: "pop", name: "Pop", emoji: "💥"), Choice(id: "slide", name: "Slide up", emoji: "⬆️"),
         Choice(id: "fade", name: "Fade", emoji: "🌫️"), Choice(id: "bounce", name: "Bounce", emoji: "🏀"),
@@ -718,9 +720,10 @@ enum VideoFX {
             img = placed.composited(over: img)
         }
         if let e = kit.era { img = TimeMachine.top(img, t: t, duration: duration, size: size, kit: e) }
-        // On a billboard: the whole finished clip is placed onto a real-world billboard in a street scene, so it reads as
-        // an advert playing on the panel. Drawn on the phone; keeps the output's own size.
-        if r.stage == "billboard" { img = BillboardFX.wrap(img, t: t, size: size).cropped(to: rect) }
+        // Put me in a scene/place: the whole finished clip is placed onto a surface in a scene drawn on the phone (a
+        // billboard, a mirror, the beach, a cinema screen, a TV, a phone, a frame, a jumbotron, a magazine, a hologram),
+        // so it reads as part of the place. Keeps the output's own size.
+        if let st = r.stage, st != "none" { img = StageFX.wrap(st, img, t: t, size: size).cropped(to: rect) }
         return img.cropped(to: rect)
     }
 

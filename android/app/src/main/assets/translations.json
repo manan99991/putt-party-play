@@ -56438,5 +56438,125 @@
   "ja": "プライバシーポリシー",
   "pt": "Política de Privacidade",
   "zh": "隐私政策"
+ },
+ "Scene": {
+  "de": "Szene",
+  "es": "Escena",
+  "fr": "Scène",
+  "hi": "दृश्य",
+  "it": "Scena",
+  "ja": "シーン",
+  "pt": "Cena",
+  "zh": "场景"
+ },
+ "In a mirror": {
+  "de": "Im Spiegel",
+  "es": "En un espejo",
+  "fr": "Dans un miroir",
+  "hi": "आईने में",
+  "it": "In uno specchio",
+  "ja": "鏡の中に",
+  "pt": "Num espelho",
+  "zh": "镜子里"
+ },
+ "At the beach": {
+  "de": "Am Strand",
+  "es": "En la playa",
+  "fr": "À la plage",
+  "hi": "समुद्र तट पर",
+  "it": "In spiaggia",
+  "ja": "ビーチで",
+  "pt": "Na praia",
+  "zh": "在海滩"
+ },
+ "Times Square": {
+  "de": "Times Square",
+  "es": "Times Square",
+  "fr": "Times Square",
+  "hi": "टाइम्स स्क्वायर",
+  "it": "Times Square",
+  "ja": "タイムズスクエア",
+  "pt": "Times Square",
+  "zh": "时代广场"
+ },
+ "On the big screen": {
+  "de": "Auf der Leinwand",
+  "es": "En la gran pantalla",
+  "fr": "Sur grand écran",
+  "hi": "बड़े पर्दे पर",
+  "it": "Sul grande schermo",
+  "ja": "大スクリーンに",
+  "pt": "No grande ecrã",
+  "zh": "大银幕上"
+ },
+ "On the TV": {
+  "de": "Im Fernsehen",
+  "es": "En la tele",
+  "fr": "À la télé",
+  "hi": "टीवी पर",
+  "it": "In TV",
+  "ja": "テレビに",
+  "pt": "Na TV",
+  "zh": "在电视上"
+ },
+ "On a phone": {
+  "de": "Auf einem Handy",
+  "es": "En un móvil",
+  "fr": "Sur un téléphone",
+  "hi": "फ़ोन पर",
+  "it": "Su un telefono",
+  "ja": "スマホに",
+  "pt": "Num telemóvel",
+  "zh": "在手机上"
+ },
+ "Framed on the wall": {
+  "de": "Gerahmt an der Wand",
+  "es": "Enmarcado en la pared",
+  "fr": "Encadré au mur",
+  "hi": "दीवार पर फ़्रेम में",
+  "it": "Incorniciato alla parete",
+  "ja": "壁の額縁に",
+  "pt": "Emoldurado na parede",
+  "zh": "挂在墙上的相框"
+ },
+ "On the jumbotron": {
+  "de": "Auf der Stadionleinwand",
+  "es": "En la pantalla gigante",
+  "fr": "Sur l'écran géant",
+  "hi": "स्टेडियम स्क्रीन पर",
+  "it": "Sul maxischermo",
+  "ja": "スタジアムの大型ビジョンに",
+  "pt": "No ecrã gigante",
+  "zh": "在巨型屏幕上"
+ },
+ "Magazine cover": {
+  "de": "Magazin-Cover",
+  "es": "Portada de revista",
+  "fr": "Couverture de magazine",
+  "hi": "मैगज़ीन कवर",
+  "it": "Copertina di rivista",
+  "ja": "雑誌の表紙",
+  "pt": "Capa de revista",
+  "zh": "杂志封面"
+ },
+ "As a hologram": {
+  "de": "Als Hologramm",
+  "es": "Como holograma",
+  "fr": "En hologramme",
+  "hi": "होलोग्राम के रूप में",
+  "it": "Come ologramma",
+  "ja": "ホログラムとして",
+  "pt": "Como holograma",
+  "zh": "全息影像"
+ },
+ "Your whole video, placed into a scene — on a billboard, in a mirror, at the beach, on the big screen, a TV, a phone, a frame, a jumbotron, a magazine or a hologram. Tap one to see it; tap None to take it off.": {
+  "de": "Dein ganzes Video, in eine Szene gesetzt — auf eine Werbetafel, in einen Spiegel, an den Strand, auf die große Leinwand, einen Fernseher, ein Handy, einen Rahmen, eine Stadionleinwand, ein Magazin oder als Hologramm. Tippe eine an, um sie zu sehen; tippe „Keine“, um sie zu entfernen.",
+  "es": "Todo tu vídeo, puesto en una escena: en una valla, en un espejo, en la playa, en la gran pantalla, una tele, un móvil, un marco, una pantalla gigante, una revista o un holograma. Toca una para verla; toca Ninguna para quitarla.",
+  "fr": "Toute ta vidéo, placée dans une scène : sur un panneau, dans un miroir, à la plage, sur grand écran, une télé, un téléphone, un cadre, un écran géant, un magazine ou en hologramme. Touche-en une pour la voir ; touche Aucune pour l'enlever.",
+  "hi": "आपका पूरा वीडियो किसी दृश्य में — बिलबोर्ड पर, आईने में, समुद्र तट पर, बड़े पर्दे पर, टीवी, फ़ोन, फ़्रेम, स्टेडियम स्क्रीन, मैगज़ीन या होलोग्राम के रूप में। देखने के लिए किसी एक पर टैप करें; हटाने के लिए None पर टैप करें।",
+  "it": "Tutto il tuo video, messo in una scena — su un cartellone, in uno specchio, in spiaggia, sul grande schermo, una TV, un telefono, una cornice, un maxischermo, una rivista o come ologramma. Toccane una per vederla; tocca Nessuna per toglierla.",
+  "ja": "動画まるごとをシーンの中へ — ビルボード、鏡、ビーチ、大スクリーン、テレビ、スマホ、額縁、スタジアムビジョン、雑誌、ホログラムに。タップして確認、「なし」でオフにできます。",
+  "pt": "O teu vídeo inteiro, colocado numa cena — num outdoor, num espelho, na praia, no grande ecrã, numa TV, num telemóvel, numa moldura, num ecrã gigante, numa revista ou como holograma. Toca numa para ver; toca em Nenhuma para remover.",
+  "zh": "把你的整段视频放进一个场景——广告牌上、镜子里、海滩、大银幕、电视、手机、相框、巨型屏幕、杂志封面或全息影像。点按即可预览；点按“无”可取消。"
  }
 }
