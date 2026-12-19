@@ -22,7 +22,7 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
-        let profT0 = Launch.profile ? CFAbsoluteTimeGetCurrent() : 0
+        if Launch.profile { LaunchProf.reset() }
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
@@ -38,8 +38,7 @@ struct TenzyApp: App {
         Task.detached(priority: .utility) { _ = await UNUserNotificationCenter.current().notificationSettings() }
         if Launch.profile {
             let route = Launch.route ?? "home"
-            let initLine = "TENZY_PROF| init ms=\(Int((CFAbsoluteTimeGetCurrent() - profT0) * 1000)) route=\(route)"
-            NSLog("%@", initLine); print(initLine)
+            LaunchProf.mark("init.end")   // t since launch-start ≈ App.init cost
             // Print the worst main-thread stall of the whole launch a few seconds in, after first paint + any
             // deferred work (the aurora render) has run — the same number the FreezeGate reads.
             DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
@@ -627,6 +626,37 @@ enum Launch {
     static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
 }
 
+/// Launch-path profiler (only under `-profile`). Prints `TENZY_PROF| mark <name> t=<ms>` lines so the ios-check
+/// mini job can see, from the console, where the cold-launch first-frame time goes and whether the residual stall
+/// (the part that isn't App.init or the aurora render) sits in SwiftUI's first layout / first CoreAnimation+Metal
+/// commit. `markOnce` fires a given mark only the first time (first launch of the process). No effect otherwise.
+enum LaunchProf {
+    nonisolated(unsafe) static var t0 = CFAbsoluteTimeGetCurrent()
+    nonisolated(unsafe) private static var seen = Set<String>()
+    private static let lock = NSLock()
+
+    static func reset() { t0 = CFAbsoluteTimeGetCurrent() }
+
+    static func mark(_ name: String) {
+        guard Launch.profile else { return }
+        let line = "TENZY_PROF| mark \(name) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
+        NSLog("%@", line); print(line)
+    }
+
+    static func markOnce(_ name: String) {
+        guard Launch.profile else { return }
+        lock.lock(); let isNew = seen.insert(name).inserted; lock.unlock()
+        if isNew { mark(name) }
+    }
+
+    /// Mark on the NEXT main run-loop turn — i.e. after the current main-thread work (first layout + first CA/Metal
+    /// commit) has finished. The gap from the last pre-commit mark to this one is that first-frame stall.
+    static func markAfterRunloop(_ name: String) {
+        guard Launch.profile else { return }
+        DispatchQueue.main.async { markOnce(name) }
+    }
+}
+
 /// Five tabs, each with its own job (Manan, 24 Nov): Home, the front door — say it, or start with what you have; Tools,
 /// every tool by what it works on; Build, making your own tools and reminders; My stuff, what Tenzy keeps for you; and
 /// Settings.
@@ -767,6 +797,7 @@ struct HomeView: View {
     }
 
     var body: some View {
+        let _ = LaunchProf.markOnce("home.body.begin")   // first SwiftUI body eval (pre-layout/commit)
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 Group {
@@ -840,6 +871,8 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: path) { _, p in searching = false; if p.last == "paywall" { path.removeLast(); showPaywall = true } }
             .onAppear {
+                LaunchProf.markOnce("home.onAppear")             // view inserted (around first commit)
+                LaunchProf.markAfterRunloop("home.firstframe")   // next run-loop: after first layout + CA/Metal commit
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder

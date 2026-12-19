@@ -557,6 +557,7 @@ struct BuilderView: View {
     @State private var demoRun: Chain?
 
     var body: some View {
+        let _ = LaunchProf.markOnce("builder.body.begin")   // Home's root content first body eval (pre-layout/commit)
         // Scrolls when the page is taller than the phone (small phones, big text), so nothing ever sits under the
         // clock or behind another button.
         Group {

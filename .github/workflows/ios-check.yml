@@ -126,14 +126,18 @@ jobs:
             exit 1
           fi
       - name: Profile first-frame cost — attribute the cold-launch / tool-page stall
-        # Runs AFTER the gate (so it can never perturb unit/smoke), on its own clean sim. Launches the already-built
-        # app directly — no rebuild — for the three freeze-gate routes with -uitest -profile, and captures the app's
-        # TENZY_PROF console lines: App.init cost, the aurora backdrop render ms, and the whole-launch worst
-        # main-thread stall (the same number the FreezeGate reads). This shows where the first-frame time goes.
-        # `if: always()` + `continue-on-error` so it runs and publishes even if the gate failed, and never fails it.
+        # Runs AFTER the gate (so it can never perturb unit/smoke). Launches the already-built app directly — no
+        # rebuild — for the three freeze-gate routes with -uitest -profile and captures the app's TENZY_PROF console
+        # lines: App.init cost, the aurora render ms, per-phase marks (home.body / builder.body / home.firstframe),
+        # and the whole-launch worst main-thread stall (the FreezeGate's number).
+        #
+        # For EACH route it erases the sim (fresh Metal/shader state), installs, then launches TWICE back-to-back
+        # WITHOUT erasing between: launch 1 = cold shaders, launch 2 = warm. If the residual stall is one-time
+        # cold-sim/shader-compile tax it drops sharply on launch 2; if it is real recurring first-layout work it
+        # stays. `if: always()` + `continue-on-error` so it runs and publishes even if the gate failed, never fails it.
         if: always()
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
           set +e
           : > prof.log
@@ -142,24 +146,28 @@ jobs:
           [ -z "$APP" ] && { echo "no built .app found — skipping profile" | tee -a prof.log; exit 0; }
           BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
           echo "bundle = $BUNDLE" | tee -a prof.log
-          # Clean sim of our own (the gate's may be gone / dirty); grant the same permissions.
-          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
-          xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
-          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
-          xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -2
-          for r in home cleaner shrinkvideos; do
-            echo "---- route=$r ----" >> prof.log
+          one_launch() {   # $1 = route, $2 = launch label (cold/warm)
+            local r="$1" lbl="$2" out="route-$1-$2.txt"
+            echo "   -- launch=$lbl route=$r --" >> prof.log
             xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
+            rm -f "$out"
             # macOS has no `timeout`: stream the console in the background, let it settle, then terminate the app so
-            # the console stream (and this launch command) ends. The app prints TENZY_PROF to stdout (print) and
-            # NSLog; --console forwards both. The +5s maxStallMs line needs the app alive past 5s, so wait ~9s.
-            rm -f "route-$r.txt"
-            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -profile -route "$r" > "route-$r.txt" 2>&1 &
-            LPID=$!
+            # the console stream (and this launch command) ends. The +5s maxStallMs line needs the app alive past 5s.
+            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -profile -route "$r" > "$out" 2>&1 &
+            local lpid=$!
             sleep 9
             xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
-            wait "$LPID" 2>/dev/null
-            grep -a "TENZY_PROF" "route-$r.txt" >> prof.log || echo "(no TENZY_PROF captured for $r)" >> prof.log
+            wait "$lpid" 2>/dev/null
+            grep -a "TENZY_PROF" "$out" | sed "s/^/   [$lbl] /" >> prof.log || echo "   (no TENZY_PROF captured)" >> prof.log
+          }
+          for r in home cleaner shrinkvideos; do
+            echo "---- route=$r (fresh sim, then cold vs warm) ----" >> prof.log
+            xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
+            xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
+            for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
+            xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -1
+            one_launch "$r" cold
+            one_launch "$r" warm
           done
           echo "==== TENZY_PROF summary ===="; cat prof.log
       - name: Publish build log
