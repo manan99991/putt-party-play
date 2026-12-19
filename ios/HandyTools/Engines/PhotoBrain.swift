@@ -17,6 +17,15 @@ enum PhotoBrain {
     /// One shared GPU context for reading the small stats copy (allocating a CIContext per shot is wasteful).
     static let sharedContext = CIContext(options: [.useSoftwareRenderer: false])
 
+    /// The brain reasons entirely in the display (sRGB / gamma) domain: `readStats` measures the rendered sRGB bytes
+    /// and `decide` is tuned against the sRGB-domain Android/Python references. But Core Image runs its filters in a
+    /// *linear-light* working space by default, so a levels stretch or tone curve derived from sRGB statistics is
+    /// applied to linearised values — which, for a dark shot (scale ≈ 16, bias ≈ −0.8), crushes the frame to black.
+    /// Baking the brain's output through a context whose working space IS sRGB makes the tonal maths operate on the
+    /// same gamma-encoded values the brain measured and decided on, so the result matches intent (and the references).
+    /// GPU when available, CPU otherwise — correct on device and deterministic on the CI simulator alike.
+    static let gammaContext = CIContext(options: [.workingColorSpace: CGColorSpace(name: CGColorSpace.sRGB)!])
+
     /// The kind of shot the brain is tuning for. Its own enum (not SceneSense's) so the brain stays a small,
     /// dependency-light engine the share extension can compile too. SceneSense maps its live scene onto this.
     enum Scene: String, CaseIterable {
@@ -230,7 +239,21 @@ enum PhotoBrain {
             sh.sharpness = Float(p.sharpen)
             out = sh.outputImage ?? out
         }
-        return out.cropped(to: e)
+        out = out.cropped(to: e)
+        // Bake in the sRGB (gamma) working space so the levels/tone-curve maths above — all derived from sRGB-domain
+        // stats — act on the display values they were computed for, not on Core Image's default linear light.
+        return baked(out, extent: e)
+    }
+
+    /// Render `img` through the gamma (sRGB) working-space context and hand back a CIImage of the result, so every
+    /// downstream context sees an already-correct, display-domain image. Falls back to the lazy image if the render
+    /// cannot produce a bitmap (keeps the pipeline working rather than dropping the frame).
+    private static func baked(_ img: CIImage, extent e: CGRect) -> CIImage {
+        guard e.width >= 1, e.height >= 1,
+              let cg = gammaContext.createCGImage(img, from: e, format: .RGBA8,
+                                                  colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)
+        else { return img }
+        return CIImage(cgImage: cg).transformed(by: CGAffineTransform(translationX: e.minX, y: e.minY))
     }
 
     // MARK: convenience
@@ -271,7 +294,9 @@ enum PhotoBrain {
             add.inputImage = a; add.backgroundImage = b
             acc = add.outputImage?.cropped(to: e) ?? acc
         }
-        return acc
+        // Average in the gamma domain (so N opposite-noise frames land on the clean mid-grey, not a linear-light
+        // mean) and normalise the alpha the additions summed — the baked copy is a clean, opaque, display-domain frame.
+        return baked(acc, extent: e)
     }
 
     private static func scale(_ img: CIImage, by k: Double) -> CIImage {
@@ -281,7 +306,9 @@ enum PhotoBrain {
         f.rVector = CIVector(x: v, y: 0, z: 0, w: 0)
         f.gVector = CIVector(x: 0, y: v, z: 0, w: 0)
         f.bVector = CIVector(x: 0, y: 0, z: v, w: 0)
-        f.aVector = CIVector(x: 0, y: 0, z: 0, w: 1)
+        // Scale alpha by the same weight: the frames' weights sum to 1, so additionCompositing lands on a clean
+        // opaque mean instead of summing the alphas to N (which would darken the frame when it is unpremultiplied).
+        f.aVector = CIVector(x: 0, y: 0, z: 0, w: v)
         return f.outputImage ?? img
     }
 }

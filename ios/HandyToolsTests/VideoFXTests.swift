@@ -87,8 +87,12 @@ final class VideoFXTests: XCTestCase {
         let plain = try pixels(VideoFX.still(poster, recipe: VideoFX.Recipe()))
         XCTAssertLessThan(change(original, plain), 2, "the plain recipe changed the picture")
         for v in VideoFX.vibes where v.id != "original" {
-            var subtle = v.recipe; subtle.amount = 0.1
-            var wild = v.recipe; wild.amount = 1
+            // Compare the colour/light/texture grade at Subtle vs Dramatic. Motion is held off here on purpose: a
+            // zoom-in clamps the frame's edges, so at a high amount the whole-frame byte-diff can *fall* (more of the
+            // frame becomes flat edge-replication) — the metric can't read motion magnitude monotonically. The grade
+            // can, and it is what "amount" means for the look.
+            var subtle = v.recipe; subtle.amount = 0.1; subtle.motion = "none"
+            var wild = v.recipe; wild.amount = 1; wild.motion = "none"
             let s = change(original, try pixels(VideoFX.still(poster, recipe: subtle)))
             let w = change(original, try pixels(VideoFX.still(poster, recipe: wild)))
             XCTAssertGreaterThan(w, 3, "\(v.id) at Wild barely shows")
