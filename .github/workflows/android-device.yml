@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   # The parity branch checks its own tools side by side with the main run, never cancelling it.
-  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || github.ref_name == 'android-parity-partials' && 'partials' || 'main' }}
+  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || github.ref_name == 'android-parity-partials' && 'partials' || github.ref_name == 'rebuild-wow2' && 'wow2' || 'main' }}
   cancel-in-progress: true
 
 jobs:
