@@ -1,4 +1,6 @@
-passed: 5
+passed: 14
+	 Executed 18 tests, with 5 failures (0 unexpected) in 1162.704 (1162.743) seconds
+	 Executed 18 tests, with 5 failures (0 unexpected) in 1162.704 (1162.749) seconds
 	 Executed 6 tests, with 5 failures (0 unexpected) in 147.631 (147.657) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1805") is not less than ("1800") - findphone: the main thread was blocked 1805 ms (bar 1800 ms) — a freeze
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1994") is not less than ("1800") - contacts: the main thread was blocked 1994 ms (bar 1800 ms) — a freeze
