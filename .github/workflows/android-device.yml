@@ -18,8 +18,10 @@ permissions:
   contents: write
 
 concurrency:
-  # The parity branch checks its own tools side by side with the main run, never cancelling it.
-  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || github.ref_name == 'android-parity-partials' && 'partials' || 'main' }}
+  # Each lane gets its own group so one branch's device run never cancels another's: the parity branches, the
+  # build-integration branch (the release-candidate proof), and everything else ('main'). Within a lane, a newer run
+  # supersedes the older one.
+  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || github.ref_name == 'android-parity-partials' && 'partials' || github.ref_name == 'build-integration' && 'integration' || 'main' }}
   cancel-in-progress: true
 
 jobs:
