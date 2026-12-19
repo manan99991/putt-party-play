@@ -1,40 +1,40 @@
-2026-12-19 08:14:39.511494+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:41.104283+0000 HandyTools[42534:210600] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:41.106753+0000 HandyTools[42534:210600] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:42.101447+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:42.102514+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:43.585141+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:43.586405+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:44.951960+0000 HandyTools[42534:209079] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:44.957148+0000 HandyTools[42534:209079] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:45.764051+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:45.766763+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:45.990245+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:46.063538+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:46.150169+0000 HandyTools[42534:210600] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:47.059735+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:47.060584+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:47.363072+0000 HandyTools[42534:209079] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:48.154807+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:50.537966+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:50.543359+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:53.592119+0000 HandyTools[42534:212864] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:53.593164+0000 HandyTools[42534:212864] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:54.047561+0000 HandyTools[42534:209079] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:54.072906+0000 HandyTools[42534:210600] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:54.073834+0000 HandyTools[42534:210600] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:54.126947+0000 HandyTools[42534:209079] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:54.290108+0000 HandyTools[42534:209083] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:55.740263+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:55.741146+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:55.841327+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:56.035396+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:56.433254+0000 HandyTools[42534:203668] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-19 08:14:57.895561+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:57.898034+0000 HandyTools[42534:209079] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:59.093538+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:14:59.094603+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:15:00.417169+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:15:00.418053+0000 HandyTools[42534:211287] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:15:01.318859+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-19 08:15:01.319934+0000 HandyTools[42534:203668] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' passed (10.990 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' started.
+2026-12-19 08:25:01.985286+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:01.986330+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:02.093585+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:02.093810+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:02.094582+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:02.113408+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 08:25:02.113616+0000 HandyTools[42534:239870] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 08:25:02.115908+0000 HandyTools[42534:239870] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-19 08:25:02.116665+0000 HandyTools[42534:239870] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-19 08:25:02.153750+0000 HandyTools[42534:251386] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-19 08:25:05.733160+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:05.733567+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:05.734388+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-19 08:25:05.736513+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 08:25:05.736693+0000 HandyTools[42534:249641] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-19 08:25:05.737259+0000 HandyTools[42534:249641] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-19 08:25:05.737454+0000 HandyTools[42534:249641] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-19 08:25:05.771174+0000 HandyTools[42534:251746] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+Test Case '-[HandyToolsTests.EngineTests testVideoReframeMakesExactPlatformSizes]' passed (4.623 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoScenesAndFilmingCoach]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' started.
+Test Case '-[HandyToolsTests.EngineTests testWarrantyCountdown]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' started.
+Test Case '-[HandyToolsTests.EngineTests testWarrantyNudgeComesWhenYouChose]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' started.
+Test Case '-[HandyToolsTests.EngineTests testWeatherWearSaysWhatToWear]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' started.
+Test Case '-[HandyToolsTests.EngineTests testWifiPayloadRoundTripsThroughParser]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' started.
+Test Case '-[HandyToolsTests.EngineTests testZipMakerBuildsArchiveTheUnzipReaderOpens]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' started.
+2026-12-19 08:25:06.809568+0000 HandyTools[42534:111808] [] CVPixelBufferCreate returned err -6680. width 4000, height 3000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testZipPhotosGetSmallerAndLoseTheirLocation]' passed (0.263 seconds).
+Test Suite 'EngineTests' passed at 2026-12-19 08:25:06.953.
+	 Executed 183 tests, with 0 failures (0 unexpected) in 651.381 (666.349) seconds
+Test Suite 'EventAlarmsTests' started at 2026-12-19 08:25:07.315.
+Test Case '-[HandyToolsTests.EventAlarmsTests testAlarmsLandOnTheEvent]' started.
