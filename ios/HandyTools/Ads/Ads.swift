@@ -18,6 +18,13 @@ import UserMessagingPlatform
 // - AdMob is the only network; it would be first if any other were ever added.
 
 enum AdConfig {
+    /// MASTER SWITCH — the ONE place that turns ads on. Default OFF: AdMob is fully wired but ships DORMANT, so
+    /// there are zero ads in TestFlight and production today. While false the Google Mobile Ads SDK is NEVER
+    /// initialized (no cold-launch cost, no UMP prompt, no banner/interstitial/rewarded, no ad requests).
+    /// To turn ads on later: flip this to `true` and ship a build. (This app has no remote-config path, so the
+    /// flip needs a rebuild; everything else — IDs, gating, SKAdNetwork, UMP — is already in place.)
+    static let masterEnabled = false
+
     /// Also set in Info.plist as GADApplicationIdentifier.
     static let appID = "ca-app-pub-2132194732587652~5747520112"
     /// Configured per the owner's spec but never placed into a tool screen (clean-UI rule).
@@ -49,8 +56,9 @@ enum AdsBootstrap {
     private static var started = false
     private static var sdkReady = false
 
-    /// Ads only on the free tier, and never during UI tests / screenshot runs.
-    static var allowed: Bool { !Launch.uitest && !Launch.screenshots && !Premium.isActive }
+    /// Ads only when the master switch is ON, on the free tier, and never during UI tests / screenshot runs.
+    /// When the master switch is OFF this is false, so start() returns before touching the ad SDK (zero launch cost).
+    static var allowed: Bool { AdConfig.masterEnabled && !Launch.uitest && !Launch.screenshots && !Premium.isActive }
     static var isReady: Bool { sdkReady }
 
     static func start() {

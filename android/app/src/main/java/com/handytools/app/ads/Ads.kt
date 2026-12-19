@@ -39,6 +39,11 @@ val LocalRemoveAds = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /** Every AdMob id in one place. Live units serve only in a release build; debug/TestFlight use Google test units. */
 object AdConfig {
+    /** MASTER SWITCH — the ONE place that turns ads on. Default OFF: AdMob is fully wired but ships DORMANT (zero
+     *  ads anywhere today). While false the Mobile Ads SDK is NEVER initialized (no startup cost, no UMP prompt,
+     *  no ad requests). To turn ads on later: flip this to true and ship a build (no remote-config path in this app). */
+    const val MASTER_ENABLED = false
+
     // Application id — also set in AndroidManifest meta-data com.google.android.gms.ads.APPLICATION_ID.
     const val APP_ID = "ca-app-pub-2132194732587652~9873954034"
     private const val LIVE_INTERSTITIAL = "ca-app-pub-2132194732587652/6086752262"
@@ -63,8 +68,9 @@ fun BannerAd(modifier: Modifier = Modifier, onRemoveAds: (() -> Unit)? = LocalRe
     Spacer(Modifier.fillMaxWidth().navigationBarsPadding())
 }
 
-/** Ads are allowed only on the free tier. billing.isPremium is true for Pro AND the 7-day trial AND internal builds. */
-private fun adsAllowed(): Boolean = try { !HandyApp.instance.billing.isPremium.value } catch (e: Throwable) { false }
+/** Ads are allowed only when the master switch is ON and the user is on the free tier (billing.isPremium is true for
+ *  Pro AND the 7-day trial AND internal builds). When the master switch is OFF the SDK is never initialized. */
+private fun adsAllowed(): Boolean = AdConfig.MASTER_ENABLED && try { !HandyApp.instance.billing.isPremium.value } catch (e: Throwable) { false }
 
 /** Runs UMP (EU/UK) consent, THEN starts the SDK, THEN preloads — once, from the first Activity. Never throws. */
 object AdsManager {
