@@ -56438,5 +56438,95 @@
   "ja": "プライバシーポリシー",
   "pt": "Política de Privacidade",
   "zh": "隐私政策"
+ },
+ "Free up space in bulk (photos + videos)": {
+  "de": "Platz schaffen im Stapel (Fotos + Videos)",
+  "es": "Liberar espacio en lote (fotos + videos)",
+  "fr": "Libérer de l'espace en lot (photos + vidéos)",
+  "hi": "एक साथ जगह खाली करें (फ़ोटो + वीडियो)",
+  "it": "Libera spazio in blocco (foto + video)",
+  "ja": "まとめて空き容量を増やす（写真＋動画）",
+  "pt": "Liberar espaço em lote (fotos + vídeos)",
+  "zh": "批量释放空间（照片+视频）"
+ },
+ "Find the biggest photos & videos": {
+  "de": "Die größten Fotos & Videos finden",
+  "es": "Buscar las fotos y videos más grandes",
+  "fr": "Trouver les plus grandes photos et vidéos",
+  "hi": "सबसे बड़ी फ़ोटो और वीडियो खोजें",
+  "it": "Trova le foto e i video più grandi",
+  "ja": "一番大きい写真と動画を探す",
+  "pt": "Encontrar as maiores fotos e vídeos",
+  "zh": "查找最大的照片和视频"
+ },
+ "Nothing big enough to shrink — your photos and videos are already small.": {
+  "de": "Nichts groß genug zum Verkleinern – deine Fotos und Videos sind schon klein.",
+  "es": "Nada lo bastante grande para reducir: tus fotos y videos ya son pequeños.",
+  "fr": "Rien d'assez grand à réduire — tes photos et vidéos sont déjà petites.",
+  "hi": "छोटा करने लायक कुछ बड़ा नहीं — आपकी फ़ोटो और वीडियो पहले से ही छोटे हैं.",
+  "it": "Niente di abbastanza grande da ridurre: le tue foto e i video sono già piccoli.",
+  "ja": "小さくするほど大きいものはありません。写真も動画もすでに小さいです。",
+  "pt": "Nada grande o suficiente para reduzir — suas fotos e vídeos já são pequenos.",
+  "zh": "没有足够大的文件可压缩——你的照片和视频已经很小了。"
+ },
+ "Biggest 20": {
+  "de": "Größte 20",
+  "es": "20 más grandes",
+  "fr": "20 plus grands",
+  "hi": "सबसे बड़े 20",
+  "it": "20 più grandi",
+  "ja": "大きい順に20件",
+  "pt": "20 maiores",
+  "zh": "最大的20个"
+ },
+ "Biggest 50": {
+  "de": "Größte 50",
+  "es": "50 más grandes",
+  "fr": "50 plus grands",
+  "hi": "सबसे बड़े 50",
+  "it": "50 più grandi",
+  "ja": "大きい順に50件",
+  "pt": "50 maiores",
+  "zh": "最大的50个"
+ },
+ "Done — %@ reclaimed.": {
+  "de": "Fertig – %@ zurückgewonnen.",
+  "es": "Listo: %@ recuperados.",
+  "fr": "Terminé — %@ récupérés.",
+  "hi": "हो गया — %@ वापस मिला.",
+  "it": "Fatto: %@ recuperati.",
+  "ja": "完了 — %@ を取り戻しました。",
+  "pt": "Pronto — %@ recuperados.",
+  "zh": "完成——已释放 %@。"
+ },
+ "Free up more": {
+  "de": "Mehr freigeben",
+  "es": "Liberar más",
+  "fr": "Libérer plus",
+  "hi": "और जगह खाली करें",
+  "it": "Libera altro spazio",
+  "ja": "さらに空き容量を増やす",
+  "pt": "Liberar mais",
+  "zh": "释放更多"
+ },
+ "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, and get the space back. You see every before and after first, and the originals go to the bin for 30 days — nothing is deleted for good.": {
+  "de": "Durchsuche dein Telefon nach den größten Fotos und Videos, verkleinere einen ganzen Stapel auf einmal ohne Bildverlust und hol dir den Speicher zurück. Du siehst zuerst jedes Vorher und Nachher, und die Originale liegen 30 Tage im Papierkorb – nichts wird endgültig gelöscht.",
+  "es": "Busca en tu teléfono las fotos y videos más grandes, reduce todo un lote a la vez sin perder la imagen y recupera el espacio. Primero ves cada antes y después, y los originales van a la papelera durante 30 días: nada se borra para siempre.",
+  "fr": "Analyse ton téléphone pour trouver les plus grandes photos et vidéos, réduis tout un lot d'un coup sans perdre l'image et récupère l'espace. Tu vois d'abord chaque avant et après, et les originaux vont à la corbeille pendant 30 jours — rien n'est supprimé définitivement.",
+  "hi": "अपने फ़ोन में सबसे बड़ी फ़ोटो और वीडियो खोजें, पूरी बैच को एक साथ बिना तस्वीर खोए छोटा करें और जगह वापस पाएं. आप पहले हर बदलाव देखते हैं, और मूल फ़ाइलें 30 दिन तक बिन में रहती हैं — कुछ भी हमेशा के लिए नहीं मिटता.",
+  "it": "Cerca nel telefono le foto e i video più grandi, riduci un intero gruppo in una volta senza perdere l'immagine e recupera lo spazio. Vedi prima ogni prima e dopo, e gli originali restano nel cestino per 30 giorni: niente viene eliminato per sempre.",
+  "ja": "スマホの中で一番大きい写真や動画を探し、画質を落とさずにまとめて小さくして空き容量を取り戻します。先に一つひとつの変化を確認でき、元のファイルは30日間ゴミ箱に残ります。完全には削除されません。",
+  "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem e recupere o espaço. Você vê cada antes e depois primeiro, e os originais vão para a lixeira por 30 dias — nada é apagado para sempre.",
+  "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，把空间拿回来。你会先看到每一张的前后对比，原文件会在回收站保留30天——不会被永久删除。"
+ },
+ "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.": {
+  "de": "Durchsuche dein Telefon nach den größten Fotos und Videos, verkleinere einen ganzen Stapel auf einmal ohne Bildverlust, sieh dir jedes Vorher und Nachher an und hol dir den Speicher zurück – die Originale liegen 30 Tage im Papierkorb und werden nie endgültig gelöscht.",
+  "es": "Busca en tu teléfono las fotos y videos más grandes, reduce todo un lote a la vez sin perder la imagen, mira cada antes y después y recupera el espacio: los originales van a la papelera durante 30 días y nunca se borran para siempre.",
+  "fr": "Analyse ton téléphone pour trouver les plus grandes photos et vidéos, réduis tout un lot d'un coup sans perdre l'image, regarde chaque avant et après, puis récupère l'espace — les originaux vont à la corbeille pendant 30 jours et ne sont jamais supprimés définitivement.",
+  "hi": "अपने फ़ोन में सबसे बड़ी फ़ोटो और वीडियो खोजें, पूरी बैच को एक साथ बिना तस्वीर खोए छोटा करें, हर बदलाव देखें और जगह वापस पाएं — मूल फ़ाइलें 30 दिन तक बिन में रहती हैं और कभी हमेशा के लिए नहीं मिटतीं.",
+  "it": "Cerca nel telefono le foto e i video più grandi, riduci un intero gruppo in una volta senza perdere l'immagine, guarda ogni prima e dopo e recupera lo spazio: gli originali restano nel cestino per 30 giorni e non vengono mai eliminati per sempre.",
+  "ja": "スマホの中で一番大きい写真や動画を探し、画質を落とさずにまとめて小さくし、一つひとつの変化を確認してから空き容量を取り戻します。元のファイルは30日間ゴミ箱に残り、完全に削除されることはありません。",
+  "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem, veja cada antes e depois e recupere o espaço — os originais vão para a lixeira por 30 dias e nunca são apagados para sempre.",
+  "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，查看每一张的前后对比，然后把空间拿回来——原文件会在回收站保留30天，绝不会被永久删除。"
  }
 }
