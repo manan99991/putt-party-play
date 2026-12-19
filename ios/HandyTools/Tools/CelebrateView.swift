@@ -14,7 +14,7 @@ import UniformTypeIdentifiers
 /// plays with it on; the saved video keeps its sound and finishes even if you leave the app.
 struct CelebrateView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case vibes, era, funny, background, music, look, light, motion, texture, sparkle, words, celebrate
+        case vibes, era, funny, background, scene, music, look, light, motion, texture, sparkle, words, celebrate
         var id: String { rawValue }
         var title: String {
             switch self {
@@ -26,6 +26,7 @@ struct CelebrateView: View {
             case .texture: return "Texture"
             case .sparkle: return "Sparkle"
             case .background: return "Background"
+            case .scene: return "Scene"
             case .funny: return "Faces"
             case .music: return "Music"
             case .words: return "Words"
@@ -42,6 +43,7 @@ struct CelebrateView: View {
             case .texture: return "film"
             case .sparkle: return "wand.and.stars"
             case .background: return "person.crop.rectangle"
+            case .scene: return "photo.artframe"
             case .funny: return "face.smiling"
             case .music: return "music.note"
             case .words: return "textformat"
@@ -219,6 +221,7 @@ struct CelebrateView: View {
                 case .texture: pictures(VideoFX.textures, current: recipe.texture) { recipe.texture = $0 }
                 case .sparkle: chips(VideoFX.sparkles, current: recipe.sparkle) { recipe.sparkle = $0 }
                 case .background: backgroundCard
+                case .scene: sceneCard
                 case .funny: facesCard
                 case .music: musicCard
                 case .words: wordsCard
@@ -444,6 +447,15 @@ struct CelebrateView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .onChange(of: backdropPick) { _, item in if let item { loadBackdrop(item) } }
+    }
+
+    /// Put me in a scene/place: the whole finished video placed onto a surface in a scene drawn on the phone.
+    private var sceneCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            pictures(VideoFX.stages, current: recipe.stage ?? "none") { recipe.stage = $0 == "none" ? nil : $0 }
+            Text(L("Your whole video, placed into a scene — on a billboard, in a mirror, at the beach, on the big screen, a TV, a phone, a frame, a jumbotron, a magazine or a hologram. Tap one to see it; tap None to take it off."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     /// The sound: as filmed, none, music Tenzy makes, or their own song — and how much of the video's sound stays.
@@ -918,6 +930,9 @@ struct CelebrateView: View {
             for c in VideoFX.textures { add("texture-\(c.id)") { r in r.texture = c.id; r.sparkle = "none" } }
         case .background:
             for c in VideoFX.backgrounds where c.id != "photo" || base.backdrop != nil { add("background-\(c.id)") { r in r.background = c.id; r.sparkle = "none" } }
+        case .scene:
+            // Each scene on its own, on the plain picture, so the tile reads at a glance.
+            for c in VideoFX.stages { add("scene-\(c.id)") { r in r.stage = c.id == "none" ? nil : c.id; r.sparkle = "none" } }
         case .funny:
             // Each face effect on its own, on the plain picture, so it reads at a glance.
             for c in VideoFX.funnies { add("funny-\(c.id)") { r in r.funny = c.id; r.sparkle = "none"; r.background = "none"; r.motion = "none" } }

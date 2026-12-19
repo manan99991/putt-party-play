@@ -176,6 +176,30 @@ class StudioOnDeviceTest {
         assertTrue("with nobody in it, colour pop should grey the picture ($popped vs $plain)", popped < plain * 0.5)
     }
 
+    /** Put me in a scene/place (StageFX.kt): the whole finished clip really lands on each scene's panel, the output keeps
+     *  the clip's size and sound, and the panel follows the clip while the scene around it stays put. */
+    @Test fun videoGoesIntoAScene() {
+        for (id in listOf("billboard", "frame", "hologram")) {   // a front-facing panel, a central frame, and the tinted/scan-line path
+            val out = runBlocking { VideoEffects.make(ctx, clip(30f), VideoEffects.Recipe(stage = id)) }
+                ?: throw AssertionError("$id: the scene wasn't put on")
+            val i = info(out)
+            assertEquals("$id: keeps the clip's width", Reels.W, i.w)
+            assertEquals("$id: keeps the clip's height", Reels.H, i.h)
+            assertEquals("$id: keeps the length", 3.0, i.seconds, 0.3)
+            assertTrue("$id: keeps the sound", hasSound(out))
+        }
+        // The clip really plays ON the panel: a central-panel scene ("frame") with two different clips must differ a lot
+        // at the panel centre, while a corner of the scene (the wall) barely moves — i.e. the clip is on the panel, not
+        // smeared over the whole frame.
+        val a = frame(runBlocking { VideoEffects.make(ctx, clip(20f), VideoEffects.Recipe(stage = "frame")) }!!, 1.2)
+        val b = frame(runBlocking { VideoEffects.make(ctx, clip(260f), VideoEffects.Recipe(stage = "frame")) }!!, 1.2)
+        val onPanel = differenceIn(a, b, 0.42f, 0.40f, 0.58f, 0.56f)
+        val onWall = differenceIn(a, b, 0.0f, 0.0f, 0.12f, 0.10f)
+        println("STAGE| frame: panel centre changed by ${"%.1f".format(onPanel)}, the wall by ${"%.1f".format(onWall)}")
+        assertTrue("the clip should play on the panel ($onPanel)", onPanel > 25)
+        assertTrue("the scene around the panel should stay put ($onWall)", onWall < 12)
+    }
+
     /** The private test photos (decrypted on the build machine only, pushed to the emulator), copied in; empty when absent. */
     private fun realPhotos(): List<File> {
         val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
