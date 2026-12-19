@@ -1,4 +1,4 @@
-passed: 5
+passed: 12
 	 Executed 6 tests, with 7 failures (0 unexpected) in 174.894 (175.448) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3069") is not less than ("1800") - vault: the main thread was blocked 3069 ms (bar 1800 ms) — a freeze
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3441") is not less than ("1800") - gpsdash: the main thread was blocked 3441 ms (bar 1800 ms) — a freeze
