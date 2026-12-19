@@ -1,4 +1,4 @@
-passed: 6
+passed: 12
 	 Executed 6 tests, with 3 failures (0 unexpected) in 157.593 (157.639) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2038") is not less than ("1800") - cleaner: the main thread was blocked 2038 ms (bar 1800 ms) — a freeze
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:53: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("2605") is not less than ("1800") - fileviewer: the main thread was blocked 2605 ms (bar 1800 ms) — a freeze
