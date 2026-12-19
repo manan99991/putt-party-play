@@ -286,6 +286,8 @@ fun CleanupToolScreen() {
     val tabs = listOf("Space", "Contacts", if (trashCount > 0) "Trash ($trashCount)" else "Trash")
 
     PowerToolPage("cleanup", tabs = tabs, selected = tab, onTab = { tab = it }) {
+        val openReclaim = com.handytools.app.LocalOpenTool.current
+        HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
         when (tab) {
             0 -> SpaceTab(
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
