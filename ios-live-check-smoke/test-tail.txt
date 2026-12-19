@@ -1,40 +1,40 @@
-    t =     6.77s     Wait for com.tenzy.toolkit to idle
-    t =     8.18s Find the "describe-field" TextField
-    t =     8.21s Type 'pdf' into "describe-field" TextField
-    t =     8.21s     Wait for com.tenzy.toolkit to idle
-    t =     8.56s     Find the "describe-field" TextField
-    t =     8.58s     Check for interrupting elements affecting "describe-field" TextField
-    t =     8.61s     Synthesize event
-    t =     8.87s     Wait for com.tenzy.toolkit to idle
-    t =     8.87s Terminate com.tenzy.toolkit:45904
-    t =     9.87s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.915 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-    t =     0.00s Start Test at 2026-12-19 09:36:27.106
-    t =     0.01s Set Up
-    t =     0.01s Open com.tenzy.toolkit
-    t =     0.01s     Launch com.tenzy.toolkit
-2026-12-19 09:36:27.116 xcodebuild[31259:2568237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-19 09:36:27.116 xcodebuild[31259:2568237] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.22s         Setting up automation session
-    t =     3.46s         Wait for com.tenzy.toolkit to idle
-    t =     5.67s Wait for com.tenzy.toolkit to become Running Foreground
-    t =     5.67s Get number of matches for: Descendants matching type Any
-    t =     5.75s Terminate com.tenzy.toolkit:45953
-    t =     6.84s Open com.tenzy.toolkit
-    t =     6.84s     Launch com.tenzy.toolkit
-2026-12-19 09:36:33.948 xcodebuild[31259:2568237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-19 09:36:33.948 xcodebuild[31259:2568237] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     7.05s         Setting up automation session
-    t =    10.38s         Wait for com.tenzy.toolkit to idle
-    t =    12.70s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    12.70s Get number of matches for: Descendants matching type Any
-    t =    12.78s Terminate com.tenzy.toolkit:45991
-    t =    13.84s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.881 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-19 09:36:40.987.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 836.029 (836.038) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-19 09:36:40.990.
-	 Executed 18 tests, with 3 failures (0 unexpected) in 1162.895 (1162.961) seconds
-Test Suite 'Selected tests' failed at 2026-12-19 09:36:40.990.
-	 Executed 18 tests, with 3 failures (0 unexpected) in 1162.895 (1162.963) seconds
+    t =    23.00s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    24.01s     Requesting snapshot of accessibility hierarchy for app with pid 79807
+    t =    24.21s     Requesting snapshot of accessibility hierarchy for app with pid 79807
+    t =    24.23s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    24.23s         Wait for com.tenzy.toolkit to idle
+    t =    24.23s         Find the Target Application 'com.tenzy.toolkit'
+    t =    24.24s         Check for interrupting elements affecting "Tenzy" Application
+    t =    24.25s         Synthesize event
+    t =    24.67s         Wait for com.tenzy.toolkit to idle
+    t =    25.17s     Requesting snapshot of accessibility hierarchy for app with pid 79807
+    t =    25.25s     Requesting snapshot of accessibility hierarchy for app with pid 79807
+    t =    25.27s     Terminate com.tenzy.toolkit:79807
+    t =    26.36s SMOKE brief
+SMOKE| brief opening at 2026-12-19 16:27:05 +0000
+    t =    26.36s     Open com.tenzy.toolkit
+    t =    26.36s         Launch com.tenzy.toolkit
+2026-12-19 10:27:05.832 xcodebuild[74271:2755869] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-19 10:27:05.832 xcodebuild[74271:2755869] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    26.58s             Setting up automation session
+    t =    29.63s             Wait for com.tenzy.toolkit to idle
+    t =    31.92s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    32.93s     Requesting snapshot of accessibility hierarchy for app with pid 79978
+    t =    33.07s     Requesting snapshot of accessibility hierarchy for app with pid 79978
+    t =    33.09s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    33.09s         Wait for com.tenzy.toolkit to idle
+    t =    33.09s         Find the Target Application 'com.tenzy.toolkit'
+    t =    33.10s         Check for interrupting elements affecting "Tenzy" Application
+    t =    33.12s         Synthesize event
+    t =    33.54s         Wait for com.tenzy.toolkit to idle
+    t =    34.02s     Requesting snapshot of accessibility hierarchy for app with pid 79978
+    t =    34.10s     Requesting snapshot of accessibility hierarchy for app with pid 79978
+    t =    34.12s     Terminate com.tenzy.toolkit:79978
+    t =    35.22s SMOKE daydiary
+SMOKE| daydiary opening at 2026-12-19 16:27:14 +0000
+    t =    35.22s     Open com.tenzy.toolkit
+    t =    35.22s         Launch com.tenzy.toolkit
+2026-12-19 10:27:14.689 xcodebuild[74271:2755869] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-19 10:27:14.689 xcodebuild[74271:2755869] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    35.43s             Setting up automation session
+    t =    38.49s             Wait for com.tenzy.toolkit to idle

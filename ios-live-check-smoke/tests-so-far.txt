@@ -1,39 +1,22 @@
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("1955") is not less than ("1800") - startup: the main thread was blocked 1955 ms (bar 1800 ms) during launch — a startup freeze
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (17.301 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("3050") is not less than ("1800") - startup: the main thread was blocked 3050 ms (bar 1800 ms) during launch — a startup freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (18.349 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (12.547 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (13.968 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("1951") is not less than ("1800") - cleaner: the main thread was blocked 1951 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2020") is not less than ("1800") - shrinkvideos: the main thread was blocked 2020 ms (bar 1800 ms) — a freeze
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (37.113 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("1949") is not less than ("1800") - shrinkphotos: the main thread was blocked 1949 ms (bar 1800 ms) — a freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (37.509 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (10.241 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (12.506 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (11.579 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (12.059 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (54.341 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2385") is not less than ("1800") - contacts: the main thread was blocked 2385 ms (bar 1800 ms) — a freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (55.858 seconds).
 Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
-Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (183.745 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (178.086 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (92.071 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (93.410 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (90.419 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (89.275 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (88.146 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (87.769 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (89.980 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (99.141 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (91.028 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (88.939 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (84.740 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.915 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.881 seconds).
