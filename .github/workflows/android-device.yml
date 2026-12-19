@@ -117,3 +117,9 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/facefun" 2>/dev/null)" ]; then bash .github/publish-log.sh android-facefun "$RUNNER_TEMP/facefun" || true; fi
+
+      - name: Publish the device-test log (so failures are readable via the API, not just the run log)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -f device-tests.log ]; then bash .github/publish-log.sh android-device device-tests.log || true; fi
