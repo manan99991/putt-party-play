@@ -29,65 +29,46 @@ Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
 
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
 
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
+
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
 
 Resolved source packages:
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
 
-resolved source packages: BitByteData, Unrar, SwiftOGG, FFmpegBuild, YbridOpus, SWCompression, YbridOgg, StbVorbis, TFLite
+resolved source packages: StbVorbis, Unrar, SwiftOGG, SWCompression, BitByteData, FFmpegBuild, YbridOgg, YbridOpus, TFLite
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
 == unit (0 passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
 == unit.log raw tail (for when nothing ran)
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-IOSurfaceClientSetSurfaceNotify failed e00002c7
-2026-12-19 10:10:48.940414+0000 HandyTools[47095:124844] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 10:10:49.199019+0000 HandyTools[47095:123379] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 10:10:50.347581+0000 HandyTools[47095:124844] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 10:10:50.645477+0000 HandyTools[47095:124844] [error] building pipeline plane_color-ca16feba4 took 1.707105 seconds
-2026-12-19 10:10:51.357248+0000 HandyTools[47095:124858] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 10:10:51.628698+0000 HandyTools[47095:123379] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 10:10:52.376356+0000 HandyTools[47095:123379] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 10:10:52.392969+0000 HandyTools[47095:124844] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-19 10:10:52.453649+0000 HandyTools[47095:123379] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-19 10:10:52.512604+0000 HandyTools[47095:123379] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-19 10:10:52.524709+0000 HandyTools[47095:123379] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 10:10:52.596963+0000 HandyTools[47095:123379] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
 == smoke.log raw tail
