@@ -264,6 +264,8 @@ fun ConverterToolScreen() {
     }
 
     PowerToolPage("converter") {
+        val openReclaim = com.handytools.app.LocalOpenTool.current
+        HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
         Spacer(Modifier.height(HandyTokens.Space8))
         HSecondaryButton("Choose several photos (batch)") {

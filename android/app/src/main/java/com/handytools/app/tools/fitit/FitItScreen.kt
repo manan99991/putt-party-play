@@ -114,6 +114,8 @@ fun FitItScreen() {
     }
 
     PowerToolPage("fitit") {
+        val openReclaim = com.handytools.app.LocalOpenTool.current
+        HSecondaryButton(com.handytools.app.I18n.t("Free up space in bulk (photos + videos)")) { openReclaim?.invoke("reclaim") }
         val k = kind
         if (k == null) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

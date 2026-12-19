@@ -249,6 +249,7 @@ class MainActivity : ComponentActivity() {
                     composable("scrubber") { com.handytools.app.tools.power.ScrubberToolScreen() }
                     composable("media") { com.handytools.app.tools.power.MediaToolScreen() }
                     composable("cleanup") { com.handytools.app.tools.power.CleanupToolScreen() }
+                    composable("reclaim") { com.handytools.app.tools.reclaim.ReclaimScreen() }
                     composable("voice") { com.handytools.app.tools.power.VoiceToolScreen() }
                     composable("instruments") { com.handytools.app.tools.power.InstrumentsToolScreen() }
                     composable("flashlight") { com.handytools.app.tools.power.FlashlightToolScreen() }

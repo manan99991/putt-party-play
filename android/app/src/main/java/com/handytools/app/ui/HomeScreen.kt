@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChatBubble
+import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Dashboard
@@ -433,6 +434,9 @@ val EXTRA_TOOLS = listOf(
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Cake),
     HTool("flashlight", "Flashlight", "Torch, patterns, Morse & more", R.drawable.tool_flashlight, R.drawable.card_flashlight,
         about = "The real camera torch: tap on, pick a light pattern (steady, strobe, SOS, beacon, pulse), set the brightness, flash a Morse message, turn the whole screen into a light, or use the front camera as a mirror."),
+    HTool("reclaim", "Free up space", "Shrink the biggest photos & videos in bulk", 0, 0,
+        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
 )
 
 /** Every tool's scaffold metadata, grid + folded-in, for PowerToolPage lookup. */
