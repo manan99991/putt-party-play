@@ -1,0 +1,152 @@
+=== Which saved secrets exist (yes/no only) ===
+  ASC_KEY_ID: yes
+  ASC_ISSUER_ID: yes
+  ASC_KEY_P8_B64: yes
+  APPLE_TEAM_ID: yes
+  IOS_DIST_P12_B64: yes
+  SA_JSON: yes
+  ANDROID_KEYSTORE_B64: yes
+  shared Apple Distribution cert expires: Oct 18 15:47:43 2027 GMT
+
+=== Apple: App Store Connect API key ===
+  key works: yes
+  app: Tenzy: Personal Assistant  [com.tenzy.toolkit]
+  app: Mini Golf Guardians  [com.minigolfguardians.game]
+  app: Zzzwarm  [com.zzzwarm.game]
+  app: Reckato: Paycheck & Tax Calc  [com.reckato.app]
+  cert: DISTRIBUTION expires 2027-11-23
+  cert: DISTRIBUTION expires 2027-10-18
+  cert: IOS_DISTRIBUTION expires 2027-11-14
+  App Store profile: com.tenzy.toolkit.share AppStore 1792288488  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792288490  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792288285  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792284869  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792278863  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792301869  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792278558  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792277510  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792279909  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792278301  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792303899  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792302912  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792305320  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792285315  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792288281  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792279105  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792303894  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792284235  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792330601  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792302920  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792280248  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792287735  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792285736  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792277906  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792277507  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792305325  state=INVALID expires 2027-10-18
+  App Store profile: Mini Golf Guardians  state=ACTIVE expires 2027-11-23
+  App Store profile: com.tenzy.toolkit.share AppStore 1792285733  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1797245437  state=ACTIVE expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792287728  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792286766  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792289494  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792285525  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792284870  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792277904  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792289490  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792280246  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1797245451  state=ACTIVE expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792278299  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792277508  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792286763  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1797245444  state=ACTIVE expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792280775  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792289496  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792285133  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792277527  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792279911  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792285142  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792284239  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792278565  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792280249  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792279108  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792285312  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792277908  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792285320  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792287432  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792330598  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792287228  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792285136  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792277528  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1797245459  state=ACTIVE expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792287440  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792287231  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792284237  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792288283  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792287225  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792285139  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792278859  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792279104  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792279906  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792287437  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792279904  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792280767  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792285522  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792287731  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792288288  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792280770  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792278298  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792277525  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792277509  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792280247  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792301862  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792285517  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792303897  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792301872  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792287435  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792305323  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792278300  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792279106  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792278563  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792287223  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792280773  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792278866  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792277526  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792285520  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792284873  state=INVALID expires 2027-10-18
+  App Store profile: Shared AppStore com.reckato.app  state=ACTIVE expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792303896  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792288485  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792288487  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792274766  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792301866  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792278861  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792289492  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792284232  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792330604  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792275787  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.share AppStore 1792302917  state=INVALID expires 2027-10-18
+  App Store profile: Reckato App Store  state=INVALID expires 2027-09-25
+  App Store profile: com.tenzy.toolkit.share AppStore 1792286769  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit AppStore 1792277902  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792330607  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792305317  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792278561  state=INVALID expires 2027-10-17
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792285730  state=INVALID expires 2027-10-18
+  App Store profile: *[expo] com.reckato.app AppStore 2026-09-27T16:40:32.115Z  state=INVALID expires 2027-09-27
+  App Store profile: com.tenzy.toolkit.share AppStore 1792287733  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.keyboard AppStore 1792302915  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.share AppStore 1792284872  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit AppStore 1792285728  state=INVALID expires 2027-10-18
+  App Store profile: com.tenzy.toolkit.widget AppStore 1792286771  state=INVALID expires 2027-10-18
+  App Store profile: *[expo] com.reckato.app AppStore 2026-11-14T16:40:16.478Z  state=ACTIVE expires 2027-11-14
+  App Store profile: com.tenzy.toolkit.share AppStore 1792285317  state=INVALID expires 2027-10-18
+
+=== Google Play: service account ===
+  com.tenzy.toolkit: ACCESS OK  tracks: production, beta, alpha, internal
+  com.reckato.app: ACCESS OK  tracks: production, beta, alpha, internal
+  com.minigolfguardians.game: ACCESS OK  tracks: production, beta, alpha, internal
+  com.zzzwarm.game: NO  (no access / app not created in Play yet)
