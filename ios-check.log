@@ -19,11 +19,9 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
+Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
-
-Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
@@ -33,131 +31,145 @@ Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
 
 Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
 
 Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
 
-Creating working copy of package ‘SWCompression’
+Creating working copy of package ‘swift-ogg’
 
-Checking out 4.8.6 of package ‘SWCompression’
+Checking out main (a00a22b) of package ‘swift-ogg’
 
-Creating working copy of package ‘ogg-swift’
+Creating working copy of package ‘BitByteData’
 
-Checking out 0.8.3 of package ‘ogg-swift’
+Checking out 2.0.4 of package ‘BitByteData’
 
 Creating working copy of package ‘swift-package-manager-google-mobile-ads’
 
 Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
 
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
 Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
 
 Resolved source packages:
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
 
-resolved source packages: YbridOpus, FFmpegBuild, StbVorbis, Unrar, TFLite, GoogleUserMessagingPlatform, SwiftOGG, GoogleMobileAds, SWCompression, YbridOgg, BitByteData
+resolved source packages: BitByteData, SwiftOGG, YbridOgg, FFmpegBuild, SWCompression, GoogleMobileAds, YbridOpus, Unrar, StbVorbis, GoogleUserMessagingPlatform, TFLite
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (21 passed) + smoke ( passed) failures
+== unit (27 passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
 Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.008 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.080 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.230 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.323 (0.346) seconds
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.179 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.271 (0.291) seconds
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (12.270 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (21.019 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (3.391 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (20.020 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.043 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 15.704 (15.712) seconds
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.023 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 41.063 (41.066) seconds
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (147.063 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (523.945 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (32.476 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (74.787 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (42.815 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (534.535 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (23.098 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (107.902 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (28.854 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (25.265 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (29.557 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (18.988 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.361 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (34.224 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.122 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (43.162 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (32.377 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (30.931 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (47.515 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (23.927 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (35.340 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (21.296 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (17.690 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (24.341 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (18.804 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.041 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (16.308 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (144.375 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (28.411 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (190.356 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
 == unit.log raw tail (for when nothing ran)
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.361 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-20 19:00:07.449186+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:00:07.454722+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 33.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.122 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-20 19:00:55.171250+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:00:55.178450+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 18.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (32.377 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-20 19:01:16.227752+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:01:16.228893+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 45.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (47.515 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-20 19:02:05.553504+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:02:05.557366+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 31.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (35.340 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-20 19:02:40.208704+0000 HandyTools[34266:117336] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:02:40.213733+0000 HandyTools[34266:117336] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 14.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (17.690 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-20 19:02:59.260621+0000 HandyTools[34266:144225] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 19:02:59.270511+0000 HandyTools[34266:144225] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 1875.1 s
+RENDER|swirl|10.6 s of video in 16.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (18.804 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-20 21:49:57.356571+0000 HandyTools[38028:151907] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 21:49:57.362499+0000 HandyTools[38028:151907] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 14.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.041 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-20 21:50:13.934179+0000 HandyTools[38028:134188] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 21:50:13.935718+0000 HandyTools[38028:134188] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 14.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (16.308 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-20 21:52:24.630724+0000 HandyTools[38028:138943] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 21:52:24.645790+0000 HandyTools[38028:138943] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|carousel|15.5 s of video in 27.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (144.375 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
+2026-12-20 21:52:56.110803+0000 HandyTools[38028:114064] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 21:52:56.114114+0000 HandyTools[38028:114064] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cube|16.3 s of video in 24.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (28.411 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
+2026-12-20 21:53:26.114924+0000 HandyTools[38028:164192] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 21:53:26.123636+0000 HandyTools[38028:164192] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|doors|11.2 s of video in 185.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (190.356 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
+2026-12-20 22:04:33.411341+0000 HandyTools[38028:168184] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 22:04:33.792449+0000 HandyTools[38028:168184] [] (Fig) signalled err=-12900 at <>:2705
 == smoke.log raw tail
