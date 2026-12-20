@@ -222,6 +222,7 @@ struct Tool: Identifiable {
     Tool(id: "cleaner",    name: "Cleaner",          blurb: "Free up space on your phone",     icon: "sparkles",                            page: 1, asset: "tool_cleaner", keywords: ["clean","cleaner","storage","space","free up","duplicate","duplicates","screenshots","large","big","videos","photos","photo","images","image","pictures","delete","declutter","full"]),
     Tool(id: "shrinkvideos", name: "Shrink Videos",  blurb: "Smaller videos, same picture",   icon: "film.stack",                          page: 6, asset: "tool_shrinkvideos", keywords: ["shrink","compress","smaller","video","videos","storage","space","free up","gb","hevc","reduce","big","large","full"]),
     Tool(id: "shrinkphotos", name: "Shrink Photos",  blurb: "Smaller photos, same picture",   icon: "photo.stack",                         page: 6, asset: "tool_shrinkphotos", keywords: ["shrink","compress","smaller","photo","photos","pictures","jpeg","jpg","png","heic","storage","space","free up","reduce","big","large"]),
+    Tool(id: "reclaim",    name: "Free up space",    blurb: "Shrink the biggest photos & videos",   icon: "internaldrive.fill",             page: 6, asset: "tool_shrinkvideos", keywords: ["free up space","free space","reclaim","storage","space","full","out of space","phone full","shrink","compress","biggest","largest","bulk","batch","photos","videos","photo","video","gb","low storage","make room","clean up"]),
     // ── Page 2 · Scan, read & organize ────────────────────────
     Tool(id: "scan",       name: "Scan",             blurb: "Scan papers into clean PDFs",       icon: "doc.viewfinder.fill",                 page: 2, asset: "tool_scan", keywords: ["scan","scanner","document","pdf","ocr","sign","signature","fill","form","flatten","merge","split","pages","business card","handwriting"]),
     Tool(id: "datagrab",   name: "Data Grabber",     blurb: "Receipts, cards and tables into rows or contacts",   icon: "tablecells.fill",                     page: 2, ai: true, asset: "tool_datagrab", keywords: ["receipt","table","data","extract","csv","spreadsheet","contact","business card","calendar","event","expense","ai"]),
@@ -508,6 +509,7 @@ struct ToolDestination: View {
         case "cleaner": CleanerView()
         case "shrinkvideos": ShrinkView(media: .videos)
         case "shrinkphotos": ShrinkView(media: .photos)
+        case "reclaim": ReclaimView()
         // Everything else is being built — show an honest placeholder, never a blank screen.
         case "lens": LensView()
         case "memory": MemoryView()

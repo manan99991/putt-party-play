@@ -296,8 +296,8 @@ struct ShrinkView: View {
 
 private struct PlayURL: Identifiable { let url: URL; var id: String { url.path } }
 
-/// A shrunk photo next to its original, to see they look the same before keeping it.
-private struct PhotoCompare: View {
+/// A shrunk photo next to its original, to see they look the same before keeping it. (Shared with ReclaimView.)
+struct PhotoCompare: View {
     let made: Shrinker.Made
     @Environment(\.dismiss) private var dismiss
     @State private var showNew = true
