@@ -1,40 +1,40 @@
-    t =   102.73s     Synthesize event
-    t =   103.03s     Wait for com.tenzy.toolkit to idle
-    t =   109.98s Checking existence of `Button (First Match)`
-    t =   110.03s Find the Button (First Match)
-    t =   110.10s Tap "page-back" Button
-    t =   110.10s     Wait for com.tenzy.toolkit to idle
-    t =   110.11s     Find the "page-back" Button
-    t =   110.14s     Check for interrupting elements affecting "page-back" Button
-    t =   110.44s     Synthesize event
-    t =   110.77s     Wait for com.tenzy.toolkit to idle
-    t =   112.12s Checking existence of `Button (First Match)`
-    t =   112.13s Find the Button (First Match)
-    t =   112.17s Tap "BackButton" Button
-    t =   112.17s     Wait for com.tenzy.toolkit to idle
-    t =   112.18s     Find the "BackButton" Button
-    t =   112.19s     Check for interrupting elements affecting "BackButton" Button
-    t =   112.25s     Synthesize event
-    t =   112.55s     Wait for com.tenzy.toolkit to idle
-    t =   113.90s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (114.436 seconds).
+    t =    80.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.31s         Checking existence of `Any (First Match)`
+    t =    80.34s Tap Any (First Match)
+    t =    80.34s     Wait for com.tenzy.toolkit to idle
+    t =    80.35s     Find the Any (First Match)
+    t =    80.37s     Check for interrupting elements affecting "guide-tool-scan" Button
+    t =    80.40s     Synthesize event
+    t =    80.68s     Wait for com.tenzy.toolkit to idle
+    t =    86.77s Checking existence of `Button (First Match)`
+    t =    86.79s Find the Button (First Match)
+    t =    86.80s Tap "page-back" Button
+    t =    86.80s     Wait for com.tenzy.toolkit to idle
+    t =    86.80s     Find the "page-back" Button
+    t =    86.81s     Check for interrupting elements affecting "page-back" Button
+    t =    86.85s     Synthesize event
+    t =    87.15s     Wait for com.tenzy.toolkit to idle
+    t =    88.44s Checking existence of `Button (First Match)`
+    t =    88.45s Find the Button (First Match)
+    t =    88.46s Tap "BackButton" Button
+    t =    88.46s     Wait for com.tenzy.toolkit to idle
+    t =    88.46s     Find the "BackButton" Button
+    t =    88.47s     Check for interrupting elements affecting "BackButton" Button
+    t =    88.50s     Synthesize event
+    t =    88.78s     Wait for com.tenzy.toolkit to idle
+    t =    90.08s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (90.481 seconds).
 Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.01s Start Test at 2026-12-14 10:35:17.391
-    t =     0.10s Set Up
-    t =     0.11s Open com.tenzy.toolkit
-    t =     0.11s     Launch com.tenzy.toolkit
-    t =     0.11s         Terminate com.tenzy.toolkit:43961
-2026-12-14 10:35:18.647 xcodebuild[2542:13698] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 10:35:18.648 xcodebuild[2542:13698] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.47s         Setting up automation session
-    t =    11.62s         Wait for com.tenzy.toolkit to idle
-    t =    22.34s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    22.34s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    23.38s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    23.38s         Checking existence of `"What would you like to do?" StaticText`
-    t =    31.61s Terminate com.tenzy.toolkit:46610
-    t =    32.62s Open com.tenzy.toolkit
-2026-12-14 10:35:50.022 xcodebuild[2542:13698] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 10:35:50.023 xcodebuild[2542:13698] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    32.62s     Launch com.tenzy.toolkit
-    t =    33.98s         Setting up automation session
+    t =     0.00s Start Test at 2026-12-19 19:49:34.096
+    t =     0.02s Set Up
+    t =     0.02s Open com.tenzy.toolkit
+    t =     0.02s     Launch com.tenzy.toolkit
+    t =     0.02s         Terminate com.tenzy.toolkit:61187
+2026-12-19 19:49:35.203 xcodebuild[59636:4286392] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-19 19:49:35.203 xcodebuild[59636:4286392] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.32s         Setting up automation session
+    t =     4.57s         Wait for com.tenzy.toolkit to idle
+    t =     7.76s Wait for com.tenzy.toolkit to become Running Foreground
+    t =     7.76s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =     8.82s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =     8.82s         Checking existence of `"What would you like to do?" StaticText`
