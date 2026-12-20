@@ -50,24 +50,29 @@ enum Shrinker {
 
     /// Videos big enough to be worth a try (25 MB and up), and photos saved as JPEG or PNG of 1 MB and up (HEIC photos
     /// are already as small as they get) — biggest first.
-    static func candidates(_ m: Media, max: Int = 200) -> [Candidate] {
+    static func candidates(_ m: Media, max: Int = 200, onProgress: ((Int) -> Void)? = nil) -> [Candidate] {
         let o = PHFetchOptions()
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         var out: [Candidate] = []
+        var seen = 0
+        func tick() { seen += 1; if seen % 40 == 0 { onProgress?(seen) } }
         switch m {
         case .videos:
             PHAsset.fetchAssets(with: .video, options: o).enumerateObjects { a, _, _ in
+                tick()
                 let b = bytes(a)
                 if b >= 25_000_000 { out.append(Candidate(asset: a, bytes: b)) }
             }
         case .photos:
             PHAsset.fetchAssets(with: .image, options: o).enumerateObjects { a, _, _ in
+                tick()
                 let t = uti(a)
                 guard t == UTType.jpeg.identifier || t == UTType.png.identifier || t == "public.jpeg" || t == "public.png" else { return }
                 let b = bytes(a)
                 if b >= 1_000_000 { out.append(Candidate(asset: a, bytes: b)) }
             }
         }
+        onProgress?(seen)
         return Array(out.sorted { $0.bytes > $1.bytes }.prefix(max))
     }
 

@@ -695,7 +695,7 @@ private struct TenzyTabBar: View {
         Button {
             if selection == t { NotificationCenter.default.post(name: .tabReselected, object: t.rawValue); return }
             HandyHaptics.light()
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = t }
+            selection = t   // instant tab swap: animating it reflowed the Home flow (6-across then 3) on every switch
         } label: {
             VStack(spacing: 2) {
                 Image(systemName: t.icon).font(.nunito(size: 20, weight: .semibold))   // spec: icon 20
