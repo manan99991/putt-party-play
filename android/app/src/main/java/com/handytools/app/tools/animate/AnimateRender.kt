@@ -2,7 +2,6 @@ package com.handytools.app.tools.animate
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
@@ -27,24 +26,14 @@ import kotlin.math.min
  */
 object AnimateRender {
 
-    /** Decodes picked photos at a size that keeps every frame sharp without running out of memory. */
+    /**
+     * Decodes picked photos at a size that keeps every frame sharp without running out of memory.
+     * Routes through the shared [com.handytools.app.SafeBitmap] decoder so a valid but awkward image
+     * (content stream that can't mark/reset, HEIC, etc.) never dead-ends — SafeBitmap also applies EXIF
+     * orientation, so no manual rotation is needed here.
+     */
     fun load(ctx: Context, uris: List<Uri>, long: Int = 1600): List<Bitmap> = uris.mapNotNull { u ->
-        runCatching {
-            val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it, null, o) }
-            var s = 1; while (max(o.outWidth, o.outHeight) / (s * 2) >= long) s *= 2
-            val bmp = ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) }
-            bmp?.let { rotated(ctx, u, it) }
-        }.getOrNull()
-    }
-
-    private fun rotated(ctx: Context, u: Uri, b: Bitmap): Bitmap {
-        val deg = runCatching {
-            ctx.contentResolver.openInputStream(u)?.use { androidx.exifinterface.media.ExifInterface(it).rotationDegrees } ?: 0
-        }.getOrDefault(0)
-        if (deg == 0) return b
-        val m = android.graphics.Matrix().apply { postRotate(deg.toFloat()) }
-        return Bitmap.createBitmap(b, 0, 0, b.width, b.height, m, true).also { if (it !== b) b.recycle() }
+        com.handytools.app.SafeBitmap.decode(ctx, u, long)
     }
 
     private class Egl(surface: Surface?, w: Int, h: Int) {

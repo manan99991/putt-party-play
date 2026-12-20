@@ -162,10 +162,9 @@ object AudioNamer {
 
     /** A photo picked for the cover, as a square JPEG no bigger than 1000 px. */
     fun coverFromPhoto(ctx: Context, uri: Uri): ByteArray? = runCatching {
-        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
-        var sample = 1; while (maxOf(opts.outWidth, opts.outHeight) / sample > 2000) sample *= 2
-        val src = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) } ?: return null
+        // Robust decode so a valid PNG/JPG/WebP/HEIC cover never dead-ends; SafeBitmap bounds the size
+        // (longest edge ~2000) and orients it, then we crop a centred square.
+        val src = com.handytools.app.SafeBitmap.decode(ctx, uri, 2000) ?: return null
         val s = minOf(src.width, src.height)
         val sq = Bitmap.createBitmap(src, (src.width - s) / 2, (src.height - s) / 2, s, s)
         val scaled = Bitmap.createScaledBitmap(sq, minOf(1000, s), minOf(1000, s), true)

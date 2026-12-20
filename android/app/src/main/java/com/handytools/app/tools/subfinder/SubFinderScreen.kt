@@ -74,7 +74,7 @@ fun SubFinderScreen() {
             uris.forEachIndexed { i, u ->
                 withContext(Dispatchers.IO) {
                     runCatching {
-                        val bmp = ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it) }
+                        val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560)
                         if (bmp != null) text.append(rec.process(InputImage.fromBitmap(bmp, 0)).await().text).append('\n')
                     }
                 }

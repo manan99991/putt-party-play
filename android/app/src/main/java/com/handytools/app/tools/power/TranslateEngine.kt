@@ -2,7 +2,6 @@ package com.handytools.app.tools.power
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -202,12 +201,9 @@ object TranslateEngine {
     /** Decode a photo at most [maxSide] px on its long edge, EXIF-rotated so text is upright. */
     fun loadBitmap(ctx: Context, uri: Uri, maxSide: Int = 1600): Bitmap? {
         return try {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-            var sample = 1
-            while ((bounds.outWidth / sample) > maxSide * 2 || (bounds.outHeight / sample) > maxSide * 2) sample *= 2
-            val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-            val decoded = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } ?: return null
+            // Robust byte-based decode (no EXIF rotation — applyOrientation below does that, incl. flips),
+            // so a valid PNG/JPG/WebP/HEIC on a content stream that can't mark/reset never dead-ends.
+            val decoded = com.handytools.app.SafeBitmap.decodeBytes(ctx, uri, maxSide) ?: return null
             val longest = maxOf(decoded.width, decoded.height)
             val scaled = if (longest > maxSide) {
                 val f = maxSide.toFloat() / longest

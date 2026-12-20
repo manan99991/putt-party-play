@@ -4,7 +4,6 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.IntentSender
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
@@ -179,12 +178,11 @@ object SpaceCleanerEngine {
         if (Build.VERSION.SDK_INT >= 29) {
             runCatching { return ctx.contentResolver.loadThumbnail(uri, Size(96, 96), null) }
         }
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        var sample = 1
-        while (bounds.outWidth / (sample * 2) >= 64 && bounds.outHeight / (sample * 2) >= 64) sample *= 2
-        val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-        return ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+        // Fallback (pre-29, or when the system thumbnail fails): robust byte-based decode down to a tiny
+        // fingerprinting size. A valid image must never dead-end here — a dropped decode is a missed
+        // duplicate. SafeBitmap also orients via EXIF, so two copies that differ only by rotation tag
+        // still fingerprint alike.
+        return com.handytools.app.SafeBitmap.decode(ctx, uri, 96)
     }
 
     private fun gray(p: Int): Int {

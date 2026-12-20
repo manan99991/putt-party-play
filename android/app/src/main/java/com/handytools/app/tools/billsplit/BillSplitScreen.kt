@@ -98,7 +98,7 @@ fun BillSplitScreen() {
         scope.launch {
             val r = withContext(Dispatchers.IO) {
                 runCatching {
-                    val bmp = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } ?: return@runCatching null
+                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) ?: return@runCatching null
                     val text = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text
                     ReceiptRules.read(text)
                 }.getOrNull()
