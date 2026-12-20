@@ -231,7 +231,7 @@ struct MakeTile: View {
 enum HomeLoved {
     static let picks: [HomeStarters.Starter] = [
         .init(id: "celebrate", title: "Add effects to a video", line: "Funny faces, music", icon: "sparkles.tv", art: "", badge: "", hex: 0x8B5CF6),
-        .init(id: "findphone", title: "Clap to find your phone", line: "Even on silent", icon: "iphone.radiowaves.left.and.right", art: "", badge: "", hex: 0x14B8A6),
+        .init(id: "findphone", title: "Whistle to find your phone", line: "Even on silent", icon: "iphone.radiowaves.left.and.right", art: "", badge: "", hex: 0x14B8A6),
         .init(id: "cleaner", title: "Free up space", line: "Duplicates, big videos", icon: "trash", art: "", badge: "", hex: 0x3B82F6),
         .init(id: "shield", title: "Is this a scam?", line: "Spot fake links", icon: "exclamationmark.shield", art: "", badge: "", hex: 0xEF4444),
         .init(id: "fixit", title: "Fix a problem", line: "Photo of it → the fix", icon: "wrench.and.screwdriver", art: "", badge: "", hex: 0xF97316),
