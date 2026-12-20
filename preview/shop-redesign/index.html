@@ -162,7 +162,7 @@ const COIN_URI='data:image/svg+xml,'+encodeURIComponent(COIN_SVG);
 (function(){const s=document.createElement('style');s.textContent='.ci,.coinbig{background-image:url("'+COIN_URI+'")}';document.head.appendChild(s);})();
 const C='<i class="ci"></i>', CB='<i class="coinbig"></i>', CS='<div class="coinstack">'+C+C+C+'</div>';
 
-const TABS=[['coins','🪙 Coins'],['gems','💎 Gems'],['worlds','🌍 Worlds'],
+const TABS=[['coins',C+' Coins'],['gems','💎 Gems'],['worlds','🌍 Worlds'],
   ['looks','🎨 Looks'],['music','🎼 Music'],['power','⚡ Power-ups'],['plus','✦ Plus']];
 let tab='coins';
 
@@ -181,7 +181,7 @@ const WORLDS=[['Meadow','meadow',1,0],['Bluffs','bluffs',2,0],['Canyon','canyon'
 const LOOKS=[
   ['⚪ Balls',[['Classic','⚪','ok','Equipped'],['Sunny','🟡','ok','Owned'],['Mint','🟢','c','120'],['Sky','🔵','c','120'],['Coral','🟠','c','140'],['Gold','🟡','c','220'],['Ice Crystal','🧊','c','180'],['Lava','🔴','c','160'],['Comet','☄️','c','200'],['Galaxy','🟣','c','240'],['Aurora','🌈','c','260'],['Crystal','🔮','g','40'],['Diamond','💎','g','640'],['Shooting Star','🌟','x','Starter'],['Sovereign','👑','x','Ultimate'],['Amethyst','🟪','x','Plus'],['River Pebble','⚪','c','130'],['Sprout','🌱','c','130'],['Ember','🔥','c','150'],['Jade','🟩','c','150'],['Tidal','🌊','c','160'],['Moonstone','🌙','c','170'],['Solstice','☀️','c','190']]],
   ['✨ Trails',[['Sunbeam','🌞','ok','Equipped'],['Frost','❄️','c','90'],['Berry','🫐','c','90'],['Fire','🔥','c','120'],['Gold Dust','✨','c','150'],['Stardust','🌌','c','160'],['Rainbow','🌈','c','180'],['Gem Trail','💠','g','75'],['Plus Ribbon','🎗️','x','Plus'],['Leaf Drift','🍃','c','110'],['Bubbles','🫧','c','110'],['Sunset','🌇','c','130'],['Mint Spark','🌿','c','120'],['Comet Dust','☄️','c','150'],['Ember Line','🔥','c','140'],['Dawn Ribbon','🌅','c','150']]],
-  ['🎆 Celebrations',[['Fireworks','🎆','ok','Equipped'],['Candy Confetti','🍬','c','130'],['Gold Rush','🪙','c','150'],['Neon Night','🌃','c','160'],['Dragon Fire','🐉','c','200'],['Prism','🌈','g','230'],['Starfall','🌠','x','Plus'],['Petal Shower','🌸','c','140'],['Bubble Pop','🫧','c','120'],['Frost Burst','❄️','c','130'],['Sunburst','🌟','c','150'],['Thunderclap','⚡','c','170'],['Supernova','💥','c','210']]],
+  ['🎆 Celebrations',[['Fireworks','🎆','ok','Equipped'],['Candy Confetti','🍬','c','130'],['Gold Rush','💰','c','150'],['Neon Night','🌃','c','160'],['Dragon Fire','🐉','c','200'],['Prism','🌈','g','230'],['Starfall','🌠','x','Plus'],['Petal Shower','🌸','c','140'],['Bubble Pop','🫧','c','120'],['Frost Burst','❄️','c','130'],['Sunburst','🌟','c','150'],['Thunderclap','⚡','c','170'],['Supernova','💥','c','210']]],
   ['🚩 Flags',[['Guardians','🛡️','ok','Equipped'],['Red','🚩','ok','Owned'],['Royal','🏳️','c','1,200'],['Meadow','🌼','c','1,200'],['Checkered','🏁','c','1,400'],['Golden','🟨','c','2,000'],['Jolly Roger','🏴‍☠️','c','1,800'],['Treasure','🔶','g','120'],['Plus Banner','🎗️','x','Plus'],['Clover','🍀','c','1,300'],['Sunrise','🌅','c','1,400'],['Starry Night','🌌','c','1,600'],['Harbor','⚓','c','1,500'],['Ruby Banner','🔺','c','2,200'],['Legend','🏆','c','3,000']]],
   ['🎩 Hats',[['No hat','·','ok','Equipped'],['Golf Cap','🧢','c','1,400'],['Party Hat','🥳','c','1,600'],['Royal Crown','👑','c','3,200'],['Halo','😇','c','2,400'],['Diamond Hat','💎','g','180']]],
   ['😀 Emotes',[['Thumbs up','👍','ok','Owned'],['Laugh','😂','c','900'],['Too cool','😎','c','1,100'],['On fire','🔥','c','1,200'],['Champion','🏆','c','1,400'],['Sparkle','✨','g','15']]],
