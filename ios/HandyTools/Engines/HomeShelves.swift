@@ -160,7 +160,7 @@ enum HomeShelves {
         "brief": "Morning summary", "daydiary": "Mood diary", "sorted": "Track a bill", "warranty": "Keep receipts",
         "pricewatch": "Watch a price", "pricecheck": "Compare prices",
         "contacts": "Contacts and backup", "light": "Flashlight and SOS", "fixit": "Fix a problem", "parksign": "Read a parking sign", "billsplit": "Split a bill", "accident": "After a car accident", "inventory": "List what you own", "subfinder": "Find your subscriptions", "terms": "Explain the fine print", "findphone": "Clap to find your phone", "cleaner": "Free up space",
-        "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
+        "reclaim": "Free up gigabytes", "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
         "gpsdash": "Find my car", "vault": "Hide private photos",
     ]
     static func jobName(_ id: String) -> String? { jobNames[id] }
