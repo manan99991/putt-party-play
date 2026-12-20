@@ -1,40 +1,40 @@
-    t =    80.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    80.31s         Checking existence of `Any (First Match)`
-    t =    80.34s Tap Any (First Match)
-    t =    80.34s     Wait for com.tenzy.toolkit to idle
-    t =    80.35s     Find the Any (First Match)
-    t =    80.37s     Check for interrupting elements affecting "guide-tool-scan" Button
-    t =    80.40s     Synthesize event
-    t =    80.68s     Wait for com.tenzy.toolkit to idle
-    t =    86.77s Checking existence of `Button (First Match)`
-    t =    86.79s Find the Button (First Match)
-    t =    86.80s Tap "page-back" Button
-    t =    86.80s     Wait for com.tenzy.toolkit to idle
-    t =    86.80s     Find the "page-back" Button
-    t =    86.81s     Check for interrupting elements affecting "page-back" Button
-    t =    86.85s     Synthesize event
-    t =    87.15s     Wait for com.tenzy.toolkit to idle
-    t =    88.44s Checking existence of `Button (First Match)`
-    t =    88.45s Find the Button (First Match)
-    t =    88.46s Tap "BackButton" Button
-    t =    88.46s     Wait for com.tenzy.toolkit to idle
-    t =    88.46s     Find the "BackButton" Button
-    t =    88.47s     Check for interrupting elements affecting "BackButton" Button
-    t =    88.50s     Synthesize event
-    t =    88.78s     Wait for com.tenzy.toolkit to idle
-    t =    90.08s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (90.481 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.00s Start Test at 2026-12-19 19:49:34.096
-    t =     0.02s Set Up
-    t =     0.02s Open com.tenzy.toolkit
-    t =     0.02s     Launch com.tenzy.toolkit
-    t =     0.02s         Terminate com.tenzy.toolkit:61187
-2026-12-19 19:49:35.203 xcodebuild[59636:4286392] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-19 19:49:35.203 xcodebuild[59636:4286392] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.32s         Setting up automation session
-    t =     4.57s         Wait for com.tenzy.toolkit to idle
-    t =     7.76s Wait for com.tenzy.toolkit to become Running Foreground
-    t =     7.76s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =     8.82s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =     8.82s         Checking existence of `"What would you like to do?" StaticText`
+    t =    73.49s     Wait for com.tenzy.toolkit to idle
+    t =    73.50s     Find the "BackButton" Button
+    t =    73.51s     Check for interrupting elements affecting "BackButton" Button
+    t =    73.53s     Synthesize event
+    t =    73.82s     Wait for com.tenzy.toolkit to idle
+    t =    75.14s Find the "goal-doc" Any
+    t =    75.22s Waiting 10.0s for "goal-doc" Button to exist
+    t =    76.23s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-doc" Button`
+    t =    76.23s         Checking existence of `"goal-doc" Button`
+    t =    76.30s Tap "goal-doc" Button
+    t =    76.30s     Wait for com.tenzy.toolkit to idle
+    t =    76.30s     Find the "goal-doc" Button
+    t =    76.34s     Check for interrupting elements affecting "goal-doc" Button
+    t =    76.38s     Synthesize event
+    t =    76.67s     Wait for com.tenzy.toolkit to idle
+    t =    79.98s Waiting 8.0s for Any (First Match) to exist
+    t =    81.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    81.00s         Checking existence of `Any (First Match)`
+    t =    81.04s Tap Any (First Match)
+    t =    81.04s     Wait for com.tenzy.toolkit to idle
+    t =    81.05s     Find the Any (First Match)
+    t =    81.07s     Check for interrupting elements affecting "guide-tool-scan" Button
+    t =    81.10s     Synthesize event
+    t =    81.38s     Wait for com.tenzy.toolkit to idle
+    t =    87.46s Checking existence of `Button (First Match)`
+    t =    87.48s Find the Button (First Match)
+    t =    87.50s Tap "page-back" Button
+    t =    87.50s     Wait for com.tenzy.toolkit to idle
+    t =    87.50s     Find the "page-back" Button
+    t =    87.51s     Check for interrupting elements affecting "page-back" Button
+    t =    87.54s     Synthesize event
+    t =    87.83s     Wait for com.tenzy.toolkit to idle
+    t =    89.13s Checking existence of `Button (First Match)`
+    t =    89.15s Find the Button (First Match)
+    t =    89.17s Tap "BackButton" Button
+    t =    89.17s     Wait for com.tenzy.toolkit to idle
+    t =    89.18s     Find the "BackButton" Button
+    t =    89.19s     Check for interrupting elements affecting "BackButton" Button
+    t =    89.21s     Synthesize event
+    t =    89.50s     Wait for com.tenzy.toolkit to idle
