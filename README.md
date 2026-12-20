@@ -13,10 +13,10 @@ store credentials, saved once as secrets in the `manan99991/putt-party-play` rep
 
 ## New app checklist (nothing for Manan)
 1. Register the bundle ID and create the App Store Connect app through the API key.
-2. Create the Android upload key, save it next to the others, and send its first `.aab` to Play.
+2. Create the Android upload key and save it next to the others.
 3. Point the app's workflow at the secrets above.
 
-The one manual step Google requires: the first time a brand-new app is created in Play Console, it's made in the Console, by hand (the API can't create apps).
+The one manual step Google requires: a brand-new app has to be created in Play Console by hand, and its very first `.aab` uploaded there. The API can't create apps. Every update after that is automatic.
 
 ## Check that everything still works
 Push any commit to the `creds-check` branch. The read-only check posts its result to the `creds-check-log` branch:
