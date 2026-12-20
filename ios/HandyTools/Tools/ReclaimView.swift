@@ -331,3 +331,15 @@ struct ReclaimView: View {
 }
 
 private struct ReclaimPlay: Identifiable { let url: URL; var id: String { url.path } }
+
+/// The shared "door" into Free up space, placed in Shrink Photos/Videos, Fit Under a Limit, Format Fixer and Cleaner —
+/// the exact mirror of the Android `HSecondaryButton("Free up space in bulk (photos + videos)")` on those screens.
+struct ReclaimDoor: View {
+    var body: some View {
+        Button(L("Free up space in bulk (photos + videos)")) {
+            NotificationCenter.default.post(name: .openTool, object: "reclaim")
+        }
+        .secondaryButton()
+        .accessibilityIdentifier("reclaim-door")
+    }
+}

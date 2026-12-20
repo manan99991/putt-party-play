@@ -64,6 +64,7 @@ struct ShrinkView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button { find() } label: { Label(L(videos ? "Find big videos" : "Find big photos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("shrink-find")
+            ReclaimDoor()
             if noAccess {
                 Text(L("Tenzy needs access to your Photos to find and shrink them.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber)
                 if let u = URL(string: UIApplication.openSettingsURLString) { Link(L("Open Settings"), destination: u).font(HandyFont.bodyStrong) }
