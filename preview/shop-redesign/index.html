@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Golf Guardians — clean menu & shop</title>
+<style>
+  :root{
+    --bg:#0e1712; --bg2:#101d16; --surf:#17281f; --card:#1e3327; --card2:#24402f;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+    --tx:#eaf3ec; --mut:#9bb0a3; --mut2:#7d9488;
+    --gold:#f6c84a; --gold-d:#caa020; --gem:#5cc6ff; --ok:#54d593; --rank:#b892ff;
+    --r:18px; --r2:13px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:0}
+  /* phone */
+  .phone{width:390px;height:844px;background:
+      radial-gradient(130% 80% at 50% -10%, #1a3326 0%, var(--bg2) 46%, var(--bg) 100%);
+      color:var(--tx);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  @media (max-width:440px){ .phone{width:100vw;height:100vh;height:100dvh;border:0} }
+  .scr{position:absolute;inset:0;display:none;flex-direction:column}
+  .scr.on{display:flex}
+  .body{flex:1;overflow:auto;padding:0 16px 96px;-webkit-overflow-scrolling:touch}
+  .body::-webkit-scrollbar{display:none}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px}
+  .rankchip{display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--line);
+    padding:7px 12px 7px 8px;border-radius:999px}
+  .rankchip .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;
+    background:linear-gradient(145deg,#2a2140,#3a2d5c);box-shadow:inset 0 0 0 1px rgba(184,146,255,.5)}
+  .rankchip b{font-size:13px;font-weight:700;letter-spacing:.2px}
+  .rankchip small{display:block;font-size:10.5px;color:var(--rank);font-weight:600;line-height:1}
+  .wallet{display:flex;gap:8px}
+  .coin{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;font-weight:700;font-size:13.5px}
+  .coin i{font-style:normal;font-size:15px}
+  .coin.g i{filter:saturate(1.2)}
+  .plusbtn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-left:-2px;
+    background:var(--gold);color:#201800;font-weight:800;font-size:16px;border:0}
+
+  h1{font-size:26px;font-weight:800;letter-spacing:-.4px;margin:4px 2px 2px}
+  .sub{color:var(--mut);font-size:13.5px;margin:0 2px 16px}
+  .seclab{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 11px}
+  .seclab h2{font-size:15px;font-weight:700;margin:0;letter-spacing:.2px}
+  .seclab a{color:var(--gem);font-size:13px;font-weight:600;text-decoration:none}
+
+  /* continue hero */
+  .hero{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;
+    padding:16px;margin-top:2px;background-size:cover;background-position:center}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,16,11,.15) 0%,rgba(8,16,11,.55) 55%,rgba(8,16,11,.9) 100%)}
+  .hero>*{position:relative}
+  .hero .hbadge{font-size:11px;font-weight:700;letter-spacing:.8px;color:#d6e6db;text-transform:uppercase;
+    text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .hero h3,.hero p{text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .hero h3{margin:6px 0 2px;font-size:20px;font-weight:800}
+  .hero p{margin:0;color:var(--mut);font-size:13px}
+  .hero .stars{margin-top:10px;font-size:14px;letter-spacing:2px;color:var(--gold)}
+  .playbtn{margin-top:14px;width:100%;border:0;border-radius:14px;padding:15px;font-size:16.5px;font-weight:800;
+    background:linear-gradient(180deg,#67e39a,#36b56e);color:#06160d;letter-spacing:.3px;
+    box-shadow:0 8px 22px -8px rgba(54,181,110,.7)}
+
+  /* worlds grid */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .world{border-radius:var(--r2);border:1px solid var(--line);padding:0;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;justify-content:flex-end;min-height:118px;text-align:left;
+    background-size:cover;background-position:center}
+  .world::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,16,11,0) 30%,rgba(8,16,11,.86) 100%)}
+  .world>*{position:relative;padding:0 11px}
+  .world>*:first-child{margin-top:auto}
+  .world .wt{font-size:14.5px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .world .wm{font-size:11.5px;color:#d6e6db;padding-bottom:8px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .world .wbar{height:5px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;
+    margin:3px 11px 10px;padding:0}
+  .world .wbar i{display:block;height:100%;background:var(--gold)}
+  .world.lock::before{background:linear-gradient(180deg,rgba(8,16,11,.45) 0%,rgba(8,16,11,.9) 100%)}
+  .world.lock{filter:saturate(.7)}
+  .world .wlk{font-size:11.5px;color:#eef;font-weight:700;padding-bottom:10px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+  /* bottom nav */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:78px;padding:8px 6px 20px;
+    background:linear-gradient(180deg,rgba(14,23,18,.4),rgba(10,16,12,.96) 55%);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex}
+  .nav button{flex:1;background:none;border:0;color:var(--mut2);display:flex;flex-direction:column;
+    align-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:4px 0}
+  .nav button i{font-style:normal;font-size:21px;line-height:1}
+  .nav button.on{color:var(--tx)}
+  .nav button.on i{filter:drop-shadow(0 0 10px rgba(246,200,74,.4))}
+  .nav .mustab.on{color:var(--gold)}
+
+  /* shop grid */
+  .feat{border-radius:var(--r);border:1px solid var(--line);padding:16px;margin-bottom:14px;
+    background:linear-gradient(135deg,#2a2440,#19261f);display:flex;align-items:center;gap:14px;text-align:left}
+  .feat .fi{font-size:40px;line-height:1;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+  .feat .ft b{font-size:16px;font-weight:800;display:block}
+  .feat .ft p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+  .feat .fgo{margin-left:auto;background:var(--gem);color:#042234;border:0;font-weight:800;font-size:13px;
+    padding:9px 14px;border-radius:11px;white-space:nowrap}
+
+  .tile{border-radius:var(--r2);border:1px solid var(--line);padding:14px 12px;background:var(--card);
+    text-align:left;display:flex;flex-direction:column;gap:7px;min-height:104px}
+  .tile .ti{font-size:30px;line-height:1}
+  .tile .tn{font-size:14.5px;font-weight:700}
+  .tile .tm{font-size:11.5px;color:var(--mut);margin-top:-3px}
+  .tile .tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
+    background:rgba(255,255,255,.08);color:var(--mut)}
+  .tile .tag.new{background:rgba(92,198,255,.16);color:var(--gem)}
+  .tile.cur{background:linear-gradient(145deg,#2d2a1a,#1d2a1f)}
+  .tile.cur .ti{filter:drop-shadow(0 2px 6px rgba(246,200,74,.35))}
+
+  /* category items */
+  .item{border-radius:var(--r2);border:1px solid var(--line);background:var(--card);overflow:hidden;
+    display:flex;flex-direction:column}
+  .item .pv{height:84px;display:grid;place-items:center;font-size:40px;
+    background:radial-gradient(70% 80% at 50% 30%,rgba(255,255,255,.07),rgba(255,255,255,0))}
+  .item .meta{padding:10px 11px 11px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .item .inm{font-size:13.5px;font-weight:700}
+  .item .idesc{font-size:11px;color:var(--mut);margin-top:-5px}
+  .buy{margin-top:auto;border:0;border-radius:10px;padding:9px;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:5px;background:var(--gold);color:#201800}
+  .buy.gem{background:var(--gem);color:#042234}
+  .buy.owned{background:rgba(84,213,147,.14);color:var(--ok);border:1px solid rgba(84,213,147,.35)}
+  .buy.eq{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--line2)}
+  .buy.on{background:var(--ok);color:#052}
+
+  /* back header */
+  .bar{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+  .back{width:38px;height:38px;border-radius:50%;background:var(--surf);border:1px solid var(--line);
+    color:var(--tx);font-size:18px;display:grid;place-items:center}
+  .bar h1{font-size:21px;margin:0;flex:1}
+  .bar .wallet{margin-left:auto}
+
+  /* music */
+  .track{display:flex;align-items:center;gap:12px;border-radius:var(--r2);border:1px solid var(--line);
+    background:var(--card);padding:12px;margin-bottom:10px}
+  .track .pl{width:42px;height:42px;border-radius:50%;flex:none;border:0;display:grid;place-items:center;
+    font-size:16px;background:var(--surf);color:var(--tx);border:1px solid var(--line2)}
+  .track .pl.playing{background:var(--gold);color:#201800;border:0}
+  .track .tt b{font-size:14px;font-weight:700;display:block}
+  .track .tt small{font-size:11.5px;color:var(--mut)}
+  .track .now{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold);
+    background:rgba(246,200,74,.14);padding:4px 9px;border-radius:999px}
+  .packcard{border-radius:var(--r);border:1px solid rgba(92,198,255,.3);
+    background:linear-gradient(135deg,#17303f,#162a22);padding:16px;margin:4px 0 8px;text-align:left}
+  .packcard b{font-size:16px;font-weight:800}
+  .packcard p{margin:6px 0 13px;font-size:12.5px;color:#bcd4e2}
+  .note{font-size:12px;color:var(--mut);background:var(--surf);border:1px solid var(--line);
+    border-radius:12px;padding:11px 13px;margin-top:6px;line-height:1.45}
+
+  /* collection / ranks */
+  .ranknow{border-radius:var(--r);border:1px solid rgba(184,146,255,.3);padding:16px;
+    background:linear-gradient(135deg,#271e3e,#182218);text-align:left;margin-bottom:6px}
+  .ranknow .big{display:flex;align-items:center;gap:12px}
+  .ranknow .rr{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;
+    background:linear-gradient(145deg,#352a55,#241b3c);box-shadow:inset 0 0 0 1px rgba(184,146,255,.5)}
+  .ranknow .big b{font-size:18px;font-weight:800;display:block}
+  .ranknow .big small{color:var(--rank);font-size:12px;font-weight:600}
+  .ranknow .pg{height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin:14px 0 6px;overflow:hidden}
+  .ranknow .pg i{display:block;height:100%;background:linear-gradient(90deg,#b892ff,#8a6cff)}
+  .ranknow .pt{font-size:11.5px;color:var(--mut)}
+  .troph{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .tr{aspect-ratio:1;border-radius:var(--r2);border:1px solid var(--line);background:var(--card);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:6px}
+  .tr i{font-size:26px;filter:grayscale(.1)}
+  .tr.lk i{filter:grayscale(1);opacity:.4}
+  .tr small{font-size:9.5px;color:var(--mut);line-height:1.1}
+  .h4{font-size:15px;font-weight:700;margin:18px 2px 11px}
+</style>
+</head>
+<body>
+<div class="phone" id="app"></div>
+
+<script>
+const fmt = n => n.toLocaleString('en-US');
+const WALLET = {c:1240, g:36};
+const wallet = () => `<div class="wallet">
+  <span class="coin"><i>🪙</i>${fmt(WALLET.c)}</span>
+  <span class="coin g"><i>💎</i>${WALLET.g}</span>
+</div>`;
+
+/* ---- SHOP CATEGORIES (real labels from store.js) ---- */
+const CATS = {
+  balls:{icon:'⚪',name:'Balls',desc:'Your golf ball on every hole',cur:'g',items:[
+    {n:'Classic',e:'⚪',p:0,owned:1,eq:1},{n:'Crystal',e:'🔮',p:90,owned:1},
+    {n:'Lava',e:'🔴',p:140},{n:'Galaxy',e:'🟣',p:160,tag:'NEW'},
+    {n:'Gold',e:'🟡',p:220},{n:'Emerald',e:'🟢',p:180} ]},
+  trail:{icon:'✨',name:'Trails',desc:'The streak behind a fast ball',cur:'g',items:[
+    {n:'None',e:'·',p:0,owned:1,eq:1},{n:'Comet',e:'☄️',p:80},{n:'Sparkle',e:'✨',p:110},
+    {n:'Flame',e:'🔥',p:130},{n:'Rainbow',e:'🌈',p:160,tag:'NEW'},{n:'Frost',e:'❄️',p:120} ]},
+  cele:{icon:'🎆',name:'Celebrations',desc:'The show when you sink it',cur:'g',items:[
+    {n:'Confetti',e:'🎉',p:0,owned:1,eq:1},{n:'Fireworks',e:'🎆',p:140},
+    {n:'Stars',e:'🌟',p:120},{n:'Hearts',e:'💚',p:100} ]},
+  flag:{icon:'🚩',name:'Flags',desc:'The flag in every cup',cur:'c',items:[
+    {n:'Classic',e:'🚩',p:0,owned:1,eq:1},{n:'Party',e:'🎏',p:1200},
+    {n:'Guardian',e:'🛡️',p:2600,tag:'NEW'},{n:'Pirate',e:'🏴‍☠️',p:1800} ]},
+  hat:{icon:'🎩',name:'Hats',desc:'Sits on your ball as it rolls',cur:'c',items:[
+    {n:'None',e:'·',p:0,owned:1,eq:1},{n:'Top hat',e:'🎩',p:1600},
+    {n:'Crown',e:'👑',p:3200},{n:'Party',e:'🥳',p:1400},{n:'Wizard',e:'🧙',p:2200,tag:'NEW'} ]},
+  sound:{icon:'🔊',name:'Sounds',desc:'Your putt and the drop in the cup',cur:'c',items:[
+    {n:'Classic',e:'🔊',p:0,owned:1,eq:1},{n:'Arcade',e:'🕹️',p:1200},{n:'Wood',e:'🪵',p:1000} ]},
+  emote:{icon:'😀',name:'Emotes',desc:'React in vs Computer matches',cur:'c',items:[
+    {n:'Smile',e:'😀',p:0,owned:1},{n:'Laugh',e:'😂',p:900},{n:'Cool',e:'😎',p:1100},
+    {n:'Cry',e:'😭',p:900},{n:'Fire',e:'🔥',p:1200,tag:'NEW'} ]},
+  aim:{icon:'🎯',name:'Aim lines',desc:'Your Guide Line colour',cur:'g',items:[
+    {n:'Default',e:'🎯',p:0,owned:1,eq:1},{n:'Ember',e:'🟠',p:25},{n:'Ocean',e:'🔵',p:40},
+    {n:'Aurora',e:'🌈',p:160,tag:'NEW'},{n:'Mint',e:'🟢',p:30} ]},
+  power:{icon:'⚡',name:'Power-ups',desc:'One per hole · free ad gives one',cur:'c',items:[
+    {n:'Guide Line',e:'🎯',p:1200,sub:'See the real path'},
+    {n:'Mulligan',e:'↩️',p:1400,sub:'Re-take a shot'},
+    {n:'Big Cup',e:'🕳️',p:1600,sub:'Wider hole for one putt'},
+    {n:'Slow-mo',e:'🐌',p:1200,sub:'Ease a tricky roll'} ]},
+  worlds:{icon:'🌍',name:'Worlds',desc:'11 worlds · 40 holes each',cur:'c',items:[
+    {n:'Meadow',e:'🌼',p:0,owned:1},{n:'Bluffs',e:'🌊',p:0,owned:1},{n:'Canyon',e:'🏜️',p:0,owned:1},
+    {n:'Cascades',e:'💧',p:17400,sub:'or $2.99'},{n:'Sakura',e:'🌸',p:17400,sub:'or $2.99',tag:'NEW'},
+    {n:'All worlds',e:'🗺️',p:0,sub:'$14.99 bundle'} ]},
+};
+const MUSIC = {
+  owned:true,
+  tracks:['Still Water','Moonlit Green','Soft Fairway','Drifting','Quiet Dawn',
+          'Low Tide','Evergreen','Lantern','Snowfall','Home'],
+  playing:2
+};
+
+let scr='home', cat='balls', playing=MUSIC.playing;
+const nav=[['home','🏀','Play'],['shop','🛒','Shop'],['music','🎵','Music'],['coll','🏆','Collection'],['more','☰','More']];
+const navbar = active => `<div class="nav">${nav.map(([s,i,l])=>
+  `<button class="${s==='music'?'mustab ':''}${active===s?'on':''}" onclick="go('${s}')"><i>${i}</i>${l}</button>`).join('')}</div>`;
+
+function render(){
+  const a=document.getElementById('app');
+  a.innerHTML = {home:home, shop:shop, music:music, coll:coll, more:more, cat:category}[scr]();
+}
+function go(s){ scr=s; render(); const b=document.querySelector('.body'); if(b)b.scrollTop=0; }
+function open(c){ cat=c; scr='cat'; render(); }
+
+/* ---------- HOME ---------- */
+const IMG='img/';
+const WORLDS=[['Meadow','meadow','W1 · done','100%',1],['Bluffs','bluffs','W2 · 28/40','70%',1],
+  ['Canyon','canyon','W3 · 12/40','30%',1],['Cascades','cascades','$2.99 · 🪙17,400','',0],
+  ['Sakura','sakura','$2.99 · 🪙17,400','',0],['Obsidian','obsidian','locked','',0]];
+const home = () => `<div class="scr on">
+  <div class="top">
+    <div class="rankchip"><span class="rk">🌰</span><div><b>Acorn</b><small>Guardian Lv 4</small></div></div>
+    ${wallet()}
+  </div>
+  <div class="body">
+    <div class="hero" style="background-image:url('${IMG}canyon-flow.jpg')">
+      <div class="hbadge">Continue</div>
+      <h3>Copper Canyon</h3><p>World 3 · Hole 12 · Par 5</p>
+      <div class="stars">★★★☆☆</div>
+      <button class="playbtn" onclick="go('home')">▶  Play</button>
+    </div>
+    <div class="seclab"><h2>Worlds</h2></div>
+    <div class="grid2">
+      ${WORLDS.map(([n,s,m,p,u])=>`<button class="world ${u?'':'lock'}" style="background-image:url('${IMG}${s}-flow.jpg')">
+        <div class="wt">${n}</div>
+        ${u?`<div class="wm">${m}</div><div class="wbar"><i style="width:${p}"></i></div>`
+           :`<div class="wlk">🔒 ${m}</div>`}</button>`).join('')}
+    </div>
+  </div>
+  ${navbar('home')}</div>`;
+
+/* ---------- SHOP ---------- */
+const SHOP_ORDER=['balls','trail','cele','flag','hat','sound','emote','aim','power','worlds'];
+const shop = () => `<div class="scr on">
+  <div class="top"><h1 style="margin:0">Shop</h1>${wallet()}</div>
+  <div class="body">
+    <p class="sub" style="margin-top:2px">Everything on one screen — tap a category to buy.</p>
+    <button class="feat" onclick="go('music')">
+      <span class="fi">🎵</span>
+      <span class="ft"><b>Calm Music</b><p>10 Zen tracks that play while you putt</p></span>
+      <span class="fgo">Open</span>
+    </button>
+    <div class="grid2">
+      ${SHOP_ORDER.map(k=>{const c=CATS[k];const owned=c.items.filter(i=>i.owned).length;
+        return `<button class="tile" onclick="open('${k}')">
+          <span class="ti">${c.icon}</span>
+          <span class="tn">${c.name}</span>
+          <span class="tm">${c.desc}</span>
+          <span class="tag ${c.items.some(i=>i.tag)?'new':''}">${c.items.some(i=>i.tag)?'New items':owned+' of '+c.items.length}</span>
+        </button>`}).join('')}
+      <button class="tile cur" onclick="open('worlds')"><span class="ti">✦</span>
+        <span class="tn">Guardians Plus</span><span class="tm">No ads · ×2 coins · a look monthly</span>
+        <span class="tag new">Free trial</span></button>
+      <button class="tile" onclick="go('shop')"><span class="ti">🪙</span>
+        <span class="tn">Get Coins</span><span class="tm">Top up your balance</span>
+        <span class="tag">From $0.99</span></button>
+    </div>
+  </div>
+  ${navbar('shop')}</div>`;
+
+/* ---------- CATEGORY ---------- */
+function category(){
+  const c=CATS[cat], gem=c.cur==='g';
+  return `<div class="scr on">
+    <div class="bar"><button class="back" onclick="go('shop')">‹</button>
+      <h1>${c.icon} ${c.name}</h1></div>
+    <div class="top" style="padding-top:0">${wallet()}<span style="flex:1"></span></div>
+    <div class="body">
+      <p class="sub" style="margin-top:0">${c.desc}</p>
+      <div class="grid2">
+        ${c.items.map(i=>{
+          let btn; if(i.eq) btn=`<span class="buy on">✓ Equipped</span>`;
+          else if(i.owned) btn=`<span class="buy eq">Equip</span>`;
+          else if(i.p===0) btn=`<span class="buy eq">${i.sub||'Free'}</span>`;
+          else btn=`<span class="buy ${gem?'gem':''}">${gem?'💎':'🪙'} ${fmt(i.p)}</span>`;
+          return `<div class="item">
+            <div class="pv">${i.e}</div>
+            <div class="meta"><div class="inm">${i.n}${i.tag?' <span style="color:var(--gem);font-size:10px;font-weight:800">• NEW</span>':''}</div>
+              ${i.sub&&i.p?`<div class="idesc">${i.sub}</div>`:''}
+              ${btn}</div></div>`}).join('')}
+      </div>
+    </div>
+    ${navbar('shop')}</div>`;
+}
+
+/* ---------- MUSIC ---------- */
+const music = () => `<div class="scr on">
+  <div class="bar"><button class="back" onclick="go('home')">‹</button><h1>🎵 Music</h1></div>
+  <div class="body">
+    <p class="sub" style="margin-top:0">Calm tracks that play while you putt. Tap ▶ to preview — it stops any other music so you never hear two at once.</p>
+    ${MUSIC.owned?'':`<div class="packcard"><b>Zen Music Pack</b>
+      <p>Ten calm tracks, blending one into the next.</p>
+      <span class="buy gem" style="display:inline-flex;padding:11px 18px">💎 120 — Unlock</span></div>`}
+    <div class="h4">Your tracks ${MUSIC.owned?'<span style="color:var(--ok);font-size:12px">· owned</span>':''}</div>
+    ${MUSIC.tracks.map((t,i)=>`<div class="track">
+      <button class="pl ${i===playing?'playing':''}" onclick="playTrack(${i})">${i===playing?'❚❚':'▶'}</button>
+      <div class="tt"><b>${t}</b><small>Zen · 2:${(20+i*7)%60<10?'0':''}${(20+i*7)%60}</small></div>
+      ${i===playing?'<span class="now">Playing</span>':''}
+    </div>`).join('')}
+    <div class="note">In a hole, open <b>Pause</b> and use <b>◀ ▶</b> to switch track without leaving the game.</div>
+  </div>
+  ${navbar('music')}</div>`;
+function playTrack(i){ playing = (playing===i? -1 : i); render(); }
+
+/* ---------- COLLECTION ---------- */
+const RANKS=['🌰','🌱','🍀','🌿','🪵','🛡️','⚔️','🏅','💠','👑'];
+const TROPH=[['🏆','First world',1],['⭐','100 stars',1],['💎','Gem hunter',1],
+  ['🔥','7-day streak',1],['🥇','Online win',0],['🛡️','Beat W3 Guardian',1],
+  ['🌍','All free worlds',1],['🎯','Ace a hole',0],['♾️','Eternal Guardian',0]];
+const coll = () => `<div class="scr on">
+  <div class="top"><h1 style="margin:0">Collection</h1>${wallet()}</div>
+  <div class="body">
+    <div class="ranknow">
+      <div class="big"><span class="rr">🌰</span>
+        <div><b>Acorn — Guardian Lv 4</b><small>480 ⭐ collected</small></div></div>
+      <div class="pg"><i style="width:62%"></i></div>
+      <div class="pt">180 more stars to <b style="color:var(--rank)">🌱 Sprout</b></div>
+    </div>
+    <div class="h4">Rank ladder</div>
+    <div class="grid3" style="gap:8px">
+      ${RANKS.map((r,i)=>`<div class="tr ${i<=0?'':'lk'}"><i>${r}</i><small>${['Acorn','Sprout','Clover','Fern','Timber','Warden','Blade','Medalist','Prism','Eternal'][i]}</small></div>`).join('')}
+    </div>
+    <div class="h4">Trophies <span style="color:var(--mut);font-size:12px">· 7 of 9</span></div>
+    <div class="troph">
+      ${TROPH.map(([i,n,u])=>`<div class="tr ${u?'':'lk'}"><i>${i}</i><small>${u?n:'🔒 '+n}</small></div>`).join('')}
+    </div>
+  </div>
+  ${navbar('coll')}</div>`;
+
+/* ---------- MORE ---------- */
+const MORE=[['🤖','vs Computer','Quick match on any hole'],['📅','Daily Challenge','New hole every day · 🪙350'],
+  ['🎯','Missions','3 goals · rewards'],['🌐','Play Online','1v1 worldwide'],
+  ['⚙️','Settings','Sound, account, privacy'],['✦','Guardians Plus','No ads · ×2 coins']];
+const more = () => `<div class="scr on">
+  <div class="top"><h1 style="margin:0">More</h1>${wallet()}</div>
+  <div class="body">
+    <p class="sub" style="margin-top:2px">Everything else, one tap away.</p>
+    ${MORE.map(([i,n,d])=>`<button class="track" style="width:100%;margin-bottom:10px">
+      <span class="pl" style="background:var(--surf)">${i}</span>
+      <span class="tt"><b>${n}</b><small>${d}</small></span>
+      <span style="margin-left:auto;color:var(--mut);font-size:20px">›</span></button>`).join('')}
+  </div>
+  ${navbar('more')}</div>`;
+
+render();
+</script>
+</body>
+</html>
