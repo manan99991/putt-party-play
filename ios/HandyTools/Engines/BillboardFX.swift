@@ -7,22 +7,42 @@ import UIKit
 /// exact screen with real perspective and the screen's own light spilling into the shot. If the asset is ever missing,
 /// it falls back to the old procedural street so the tool never blanks.
 enum BillboardFX {
-    // Screen quad measured from the bundled Times Square image, as top-left-origin fractions of its size.
-    private static let quad = (tl: (0.249, 0.123), tr: (0.750, 0.246), br: (0.801, 0.638), bl: (0.214, 0.612))
+    // Screen quad measured from the bundled Times Square image, as top-left-origin fractions of ITS size
+    // (not the output canvas). Anchored to the drawn plate below so the video fills the whole screen at any aspect.
+    private static let quad = (tl: (0.249, 0.124), tr: (0.771, 0.252), br: (0.801, 0.638), bl: (0.214, 0.613))
 
     /// `clip` is the finished frame (upright, its corner at zero, `size` big). Returns the same size.
     static func wrap(_ clip: CIImage, t: Double, size: CGSize) -> CIImage {
-        guard let bg = sceneImage(size: size) else { return legacyWrap(clip, t: t, size: size) }
+        guard let plate = plateImage() else { return legacyWrap(clip, t: t, size: size) }
         let W = size.width, H = size.height
         let rect = CGRect(origin: .zero, size: size)
+        let ex = plate.extent
+        guard ex.width > 0, ex.height > 0 else { return legacyWrap(clip, t: t, size: size) }
+
+        // Cover-scale the plate to the canvas and centre it. Keep the drawn plate's rect so the screen
+        // quad can ride WITH the plate — the bug was measuring the quad against the canvas, so a portrait
+        // video cropped the plate and left black edges around the screen.
+        let s = max(W / ex.width, H / ex.height)
+        let sw = ex.width * s, sh = ex.height * s
+        let ox = (W - sw) / 2, oy = (H - sh) / 2          // drawn-plate origin in canvas (CI y-up)
+        let bg = plate.transformed(by: CGAffineTransform(translationX: -ex.minX, y: -ex.minY)
+                    .concatenating(CGAffineTransform(scaleX: s, y: s))
+                    .concatenating(CGAffineTransform(translationX: ox, y: oy)))
+                    .cropped(to: rect)
         var out = bg
 
-        // Top-left-origin fraction → Core Image coords (origin bottom-left, y up).
-        func p(_ f: (Double, Double)) -> CGPoint { CGPoint(x: CGFloat(f.0) * W, y: (1 - CGFloat(f.1)) * H) }
+        // Top-left fraction OF THE PLATE → Core Image point on the drawn plate.
+        func p(_ f: (Double, Double)) -> CGPoint { CGPoint(x: ox + CGFloat(f.0) * sw, y: oy + (1 - CGFloat(f.1)) * sh) }
         let tl = p(quad.tl), tr = p(quad.tr), br = p(quad.br), bl = p(quad.bl)
 
-        // Map the clip onto the panel with the screen's real perspective.
-        let fitted = clip.applyingFilter("CIPerspectiveTransform", parameters: [
+        // Cover-crop the clip to the screen's aspect (fills the panel exactly, never squished), then map it on.
+        let pw = hypot(tr.x - tl.x, tr.y - tl.y), pht = hypot(bl.x - tl.x, bl.y - tl.y)
+        let aspect = max(0.05, pw / max(1, pht))
+        var cw = W, ch = H
+        if W / H > aspect { cw = H * aspect } else { ch = W / aspect }
+        let cx = (W - cw) / 2, cy = (H - ch) / 2
+        let covered = clip.cropped(to: CGRect(x: cx, y: cy, width: cw, height: ch))
+        let fitted = covered.applyingFilter("CIPerspectiveTransform", parameters: [
             "inputTopLeft": CIVector(cgPoint: tl), "inputTopRight": CIVector(cgPoint: tr),
             "inputBottomRight": CIVector(cgPoint: br), "inputBottomLeft": CIVector(cgPoint: bl),
         ]).cropped(to: rect)
@@ -36,19 +56,10 @@ enum BillboardFX {
         return out.cropped(to: rect)
     }
 
-    /// The bundled billboard photo, scaled to FILL `size` (cover, centred).
-    private static func sceneImage(size: CGSize) -> CIImage? {
+    /// The bundled billboard photo as a CIImage (unscaled); `wrap` places it.
+    private static func plateImage() -> CIImage? {
         guard let ui = UIImage(named: "billboard-scene"), let cg = ui.cgImage else { return nil }
-        let img = CIImage(cgImage: cg)
-        let ex = img.extent
-        guard ex.width > 0, ex.height > 0 else { return nil }
-        let s = max(size.width / ex.width, size.height / ex.height)
-        let scaled = img.transformed(by: CGAffineTransform(scaleX: s, y: s))
-        let e = scaled.extent
-        let dx = (size.width - e.width) / 2 - e.minX
-        let dy = (size.height - e.height) / 2 - e.minY
-        return scaled.transformed(by: CGAffineTransform(translationX: dx, y: dy))
-            .cropped(to: CGRect(origin: .zero, size: size))
+        return CIImage(cgImage: cg)
     }
 
     // MARK: - Fallback (only if the bundled image is missing)

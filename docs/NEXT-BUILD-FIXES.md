@@ -6,6 +6,12 @@ AND every open item below is fixed.** He was explicit: don't miss a single one.
 Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 
 ## Fixed (on branch, awaiting his on-device confirm)
+- [x] **Billboard effect — black edges / video not filling the screen** — the quad
+      was measured against the output canvas, so a portrait video cover-cropped the
+      plate and left the plate's black screen showing around the video. Now the quad
+      rides WITH the drawn plate and the clip is cover-cropped to the screen aspect,
+      so the video fills the whole billboard at any aspect. Proven off-device on a
+      9:16 portrait clip against the real plate. commit (billboard-fill)
 - [x] **PDF protect — password security hole** — hard gate at the encrypt step
       (refuses unless password ≥4 chars AND password == confirm) + show-password
       eye on all 3 fields + live match status. commit 4d911fe5
@@ -22,6 +28,11 @@ Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 - [ ] **Multi-select everywhere** — the video button from Home picks only ONE video;
       multi-select must work for videos, images and files from every entry point.
 - [ ] **Swipe-to-select** multiple files (drag across) does not work.
+- [ ] **Scenes are buried** — all 11 scenes (billboard, mirror, beach, Times Square,
+      cinema, TV, phone, frame, jumbotron, magazine, hologram) EXIST and live in the
+      Scene tab, but that tab is one of 13 in a horizontal scroller, so Manan saw
+      "only one billboard effect and nothing else". Surface the scenes so they're
+      visible without hunting — and reachable from every video entry point.
 - [ ] **First-use per-tool explainer** — one-time, very simple: what the tool CAN and
       CANNOT do + how it works + a simple demo explanation (incl. the video tools).
 - [ ] **.VOB (and heavy video) — no scrubber/progress bar** in the player.
