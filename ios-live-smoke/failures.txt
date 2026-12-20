@@ -1,2 +1,1 @@
 passed: 0
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Failed to get background assertion for target app with pid 5029: Timed out while acquiring background assertion.
