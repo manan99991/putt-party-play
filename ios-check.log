@@ -13,185 +13,182 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg (cached)
 
-Fetching from https://github.com/tsolomko/BitByteData (cached)
-
-Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads (cached)
-
 Fetching from https://github.com/tsolomko/SWCompression (cached)
 
 Fetching from https://github.com/vector-im/ogg-swift.git (cached)
 
-Fetching from https://github.com/superuser404notfound/FFmpegBuild (cached)
-
 Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform (cached)
 
+Fetching from https://github.com/superuser404notfound/FFmpegBuild (cached)
+
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads (cached)
+
+Fetching from https://github.com/tsolomko/BitByteData (cached)
+
 Fetching from https://github.com/vector-im/opus-swift (cached)
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
-
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
 
 Creating working copy of package ‘swift-ogg’
 
 Checking out main (a00a22b) of package ‘swift-ogg’
 
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
 
 Creating working copy of package ‘swift-package-manager-google-mobile-ads’
 
 Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
 
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
 
 Resolved source packages:
-  StbVorbis: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  Unrar: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
-  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
   FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  Unrar: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   TFLite: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  StbVorbis: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
 
-resolved source packages: StbVorbis, Unrar, YbridOpus, SWCompression, BitByteData, SwiftOGG, YbridOgg, GoogleUserMessagingPlatform, GoogleMobileAds, FFmpegBuild, TFLite
+resolved source packages: SWCompression, FFmpegBuild, GoogleMobileAds, YbridOgg, Unrar, BitByteData, TFLite, StbVorbis, GoogleUserMessagingPlatform, SwiftOGG, YbridOpus
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (1141 passed) + smoke ( passed) failures
-	 Executed 1 test, with 1 failure (0 unexpected) in 0.003 (0.004) seconds
-	 Executed 10 tests, with 1 failure (0 unexpected) in 0.025 (0.027) seconds
+== unit (1143 passed) + smoke ( passed) failures
+	 Executed 10 tests, with 1 failure (0 unexpected) in 0.031 (0.033) seconds
 ** TEST EXECUTE FAILED **
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/HomeShelvesTests.swift:17: error: -[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab] : XCTAssertEqual failed: ("["reclaim"]") is not equal to ("[]") - No tile on Home: ["reclaim"]
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolCatalogCoverageTests.swift:16: error: -[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool] : XCTAssertTrue failed - Add to ToolSmokeTests.toolIDs: reclaim
-Test Case '-[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab]' failed (0.006 seconds).
-Test Case '-[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool]' failed (0.003 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/HomeShelvesTests.swift:62: error: -[HandyToolsTests.HomeShelvesTests testEveryTileHasAJobNameThatFitsTwoLines] : XCTAssertEqual failed: ("["reclaim"]") is not equal to ("[]") - No job name: ["reclaim"]
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryTileHasAJobNameThatFitsTwoLines]' failed (0.014 seconds).
 == tests (last 80; a final 'started' with no result is the one that hung)
 Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' passed (0.767 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' passed (0.404 seconds).
 Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
 Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
 Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.000 seconds).
-	 Executed 7 tests, with 0 failures (0 unexpected) in 9.374 (9.376) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.926 (0.928) seconds
 Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (0.618 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (0.614 seconds).
 Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.011 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.007 seconds).
 Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.092 seconds).
-	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.721 (0.722) seconds
+Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.083 seconds).
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.704 (0.704) seconds
 Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
 Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.000 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
 Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (1.620 seconds).
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (0.381 seconds).
 Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.015 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 1.634 (1.635) seconds
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.012 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.393 (0.394) seconds
 Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
 Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (4.238 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (1.592 seconds).
 Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.067 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.018 seconds).
 Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
 Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.000 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 4.308 (4.309) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.611 (1.612) seconds
 Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.023 seconds).
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.017 seconds).
 Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
 Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.002 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.030 (0.031) seconds
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.019 (0.020) seconds
 Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.302 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.265 seconds).
 Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.298 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.269 seconds).
 Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.655 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 2.255 (2.255) seconds
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.602 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.136 (2.137) seconds
 Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.032 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.032 (0.032) seconds
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.039 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.039 (0.039) seconds
 Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.001 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.000 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
 Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.231 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.232 (0.232) seconds
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.006 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
 Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-	 Executed 40 tests, with 1 test skipped and 0 failures (0 unexpected) in 18.613 (18.630) seconds
-	 Executed 40 tests, with 1 test skipped and 0 failures (0 unexpected) in 18.613 (18.631) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 1175 tests, with 31 tests skipped and 1 failure (0 unexpected) in 424.251 (424.546) seconds
+	 Executed 1175 tests, with 31 tests skipped and 1 failure (0 unexpected) in 424.251 (424.549) seconds
 == unit.log raw tail (for when nothing ran)
-2026-12-20 01:06:23.079201-0600 HandyTools[13182:5146928] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Qv4heb/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.231 seconds).
-Test Suite 'WifiTests' passed at 2026-12-20 01:06:23.143.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.232 (0.232) seconds
-Test Suite 'WorkClockTests' started at 2026-12-20 01:06:23.143.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.006 seconds).
+Test Suite 'WifiTests' passed at 2026-12-20 01:25:59.548.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'WorkClockTests' started at 2026-12-20 01:25:59.548.
 Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-20 01:06:23.147.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-20 01:06:23.147.
-	 Executed 40 tests, with 1 test skipped and 0 failures (0 unexpected) in 18.613 (18.630) seconds
-Test Suite 'Selected tests' passed at 2026-12-20 01:06:23.147.
-	 Executed 40 tests, with 1 test skipped and 0 failures (0 unexpected) in 18.613 (18.631) seconds
-2026-12-20 01:06:36.456 xcodebuild[11380:5122255] [MT] IDETestOperationsObserverDebug: 656.880 elapsed -- Testing started completed.
-2026-12-20 01:06:36.456 xcodebuild[11380:5122255] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-20 01:06:36.456 xcodebuild[11380:5122255] [MT] IDETestOperationsObserverDebug: 656.880 sec, +656.880 sec -- end
+Test Suite 'WorkClockTests' passed at 2026-12-20 01:25:59.551.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'HandyToolsTests.xctest' failed at 2026-12-20 01:25:59.551.
+	 Executed 1175 tests, with 31 tests skipped and 1 failure (0 unexpected) in 424.251 (424.546) seconds
+Test Suite 'All tests' failed at 2026-12-20 01:25:59.552.
+	 Executed 1175 tests, with 31 tests skipped and 1 failure (0 unexpected) in 424.251 (424.549) seconds
+2026-12-20 01:26:12.272 xcodebuild[18418:5172725] [MT] IDETestOperationsObserverDebug: 478.224 elapsed -- Testing started completed.
+2026-12-20 01:26:12.272 xcodebuild[18418:5172725] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-20 01:26:12.272 xcodebuild[18418:5172725] [MT] IDETestOperationsObserverDebug: 478.224 sec, +478.224 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
 Failing tests:
-	HomeShelvesTests.testEveryToolHasItsOwnTileInATab()
-	ToolCatalogCoverageTests.testSmokeTestOpensEveryTool()
-	VideoFXPlaybackTests.testPreviewPlaysWithTheEffectsOn()
+	HomeShelvesTests.testEveryTileHasAJobNameThatFitsTwoLines()
 
 ** TEST EXECUTE FAILED **
 
