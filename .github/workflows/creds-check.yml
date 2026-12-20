@@ -1,0 +1,84 @@
+# Read-only check: do the shared Apple + Google Play keys already cover EVERY app?
+# Changes nothing in either store. Result is posted to branch creds-check-log (no keys, IDs or emails printed).
+name: Credentials check (all apps)
+on:
+  push:
+    branches: [creds-check]
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check Apple + Play access for every app, post the result
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W=$(mktemp -d); umask 077; OUT="$W/result.txt"
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests google-api-python-client google-auth >/dev/null 2>&1
+          printf '%s' "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8" 2>/dev/null
+          printf '%s' "$SA_JSON" > "$W/sa.json"
+          {
+          echo "=== Which saved secrets exist (yes/no only) ==="
+          for n in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_B64 APPLE_TEAM_ID IOS_DIST_P12_B64 SA_JSON ANDROID_KEYSTORE_B64; do
+            [ -n "${!n}" ] && echo "  $n: yes" || echo "  $n: NO"; done
+          if [ -n "$IOS_DIST_P12_B64" ]; then
+            printf '%s' "$IOS_DIST_P12_B64" | base64 -d > "$W/d.p12"
+            END=$(openssl pkcs12 -in "$W/d.p12" -passin pass:tenzyshared -nokeys -legacy 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null || openssl pkcs12 -in "$W/d.p12" -passin pass:tenzyshared -nokeys 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null)
+            echo "  shared Apple Distribution cert expires: ${END#notAfter=}"
+          fi
+          "$W/v/bin/python" - "$W/k.p8" "$W/sa.json" <<'PY'
+          import sys, time, os, json, jwt, requests
+          print("\n=== Apple: App Store Connect API key ===")
+          try:
+              key = open(sys.argv[1]).read()
+              tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time())+900, "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+              H = {"Authorization": "Bearer " + tok}; B = "https://api.appstoreconnect.apple.com/v1"
+              def g(p, **q):
+                  r = requests.get(B+p, headers=H, params=q, timeout=60); return r.status_code, r.json()
+              s, a = g("/apps", limit=200)
+              print("  key works:", "yes" if s == 200 else f"NO ({s})")
+              for x in a.get("data", []):
+                  print(f"  app: {x['attributes']['name']}  [{x['attributes']['bundleId']}]")
+              s, c = g("/certificates", limit=200)
+              for x in c.get("data", []):
+                  at = x["attributes"]
+                  if "DISTRIBUTION" in at.get("certificateType", ""):
+                      print(f"  cert: {at['certificateType']} expires {at.get('expirationDate','?')[:10]}")
+              s, p = g("/profiles", limit=200, **{"filter[profileType]": "IOS_APP_STORE"})
+              for x in p.get("data", []):
+                  at = x["attributes"]; print(f"  App Store profile: {at['name']}  state={at['profileState']} expires {at.get('expirationDate','?')[:10]}")
+          except Exception as e:
+              print("  Apple check failed:", type(e).__name__, str(e)[:200])
+          print("\n=== Google Play: service account ===")
+          try:
+              from google.oauth2 import service_account
+              from googleapiclient.discovery import build
+              cred = service_account.Credentials.from_service_account_file(sys.argv[2], scopes=["https://www.googleapis.com/auth/androidpublisher"])
+              api = build("androidpublisher", "v3", credentials=cred, cache_discovery=False)
+              for pkg in ["com.tenzy.toolkit", "com.reckato.app", "com.minigolfguardians.game", "com.zzzwarm.game"]:
+                  try:
+                      e = api.edits().insert(packageName=pkg, body={}).execute()["id"]
+                      tr = api.edits().tracks().list(packageName=pkg, editId=e).execute().get("tracks", [])
+                      api.edits().delete(packageName=pkg, editId=e).execute()
+                      print(f"  {pkg}: ACCESS OK  tracks: {', '.join(t['track'] for t in tr) or 'none yet'}")
+                  except Exception as ex:
+                      msg = str(ex); why = "no access / app not created in Play yet" if ("403" in msg or "404" in msg or "not found" in msg.lower()) else msg[:160]
+                      print(f"  {pkg}: NO  ({why})")
+          except Exception as e:
+              print("  Play check failed:", type(e).__name__, str(e)[:200])
+          PY
+          } > "$OUT" 2>&1
+          rm -f "$W/k.p8" "$W/sa.json" "$W/d.p12"
+          grep -viE 'BEGIN|private_key|AuthKey' "$OUT" > "$W/clean.txt"; cat "$W/clean.txt"
+          T=$(mktemp -d); git -C "$T" init -q -b creds-check-log; cp "$W/clean.txt" "$T/result.txt"
+          git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" creds-check-log; rm -rf "$T" "$W"
