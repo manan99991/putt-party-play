@@ -44,7 +44,7 @@ fun ProLockScreen(route: String, onBack: () -> Unit, onPro: () -> Unit) {
             Box(Modifier.size(76.dp).background(Handy.palette.accentSoft, CircleShape), contentAlignment = Alignment.Center) {
                 Icon(Icons.Outlined.Lock, null, tint = HandyColors.Accent, modifier = Modifier.size(34.dp))
             }
-            Text("$name is a Pro tool", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Text(name, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Text(
                 com.handytools.app.I18n.t("Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself."),
                 style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = TextAlign.Center
