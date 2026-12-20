@@ -1,7 +1,3 @@
-== profile (TENZY_PROF: where the first-frame time goes)
-app = DD/Build/Products/Debug-iphonesimulator/HandyTools.app
-bundle = com.tenzy.toolkit
----- route=home (fresh sim, then cold vs warm) ----
 == setup.log
 [32m==>[0m [1mDownloading bottle manifests[0m
 ✔︎ Bottle Manifest xcodegen (2.49.1)
@@ -23,13 +19,9 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
-
-Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
 Fetching from https://github.com/tsolomko/SWCompression
-
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
 Fetching from https://github.com/tsolomko/BitByteData
 
@@ -37,25 +29,9 @@ Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘SWCompression’
+Creating working copy of package ‘FFmpegBuild’
 
-Checking out 4.8.6 of package ‘SWCompression’
-
-Creating working copy of package ‘swift-package-manager-google-mobile-ads’
-
-Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
-
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
+Checking out 4.1.1 of package ‘FFmpegBuild’
 
 Creating working copy of package ‘BitByteData’
 
@@ -65,52 +41,34 @@ Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
-Creating working copy of package ‘FFmpegBuild’
+Creating working copy of package ‘ogg-swift’
 
-Checking out 4.1.1 of package ‘FFmpegBuild’
+Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
 
 
 Resolved source packages:
-  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
   BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
 
-resolved source packages: GoogleMobileAds, YbridOpus, FFmpegBuild, YbridOgg, Unrar, TFLite, StbVorbis, GoogleUserMessagingPlatform, BitByteData, SWCompression, SwiftOGG
+resolved source packages: BitByteData, YbridOgg, SwiftOGG, FFmpegBuild, SWCompression, TFLite, Unrar, StbVorbis, YbridOpus
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (0 passed) + smoke ( passed) failures
+== unit ( passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
-2026-12-19 19:01:34.200541+0000 HandyTools[30247:85597] [error] image provider 0x11f6fca00 timed out while waiting for phase 2 (1)
 == unit.log raw tail (for when nothing ran)
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-2026-12-19 19:01:31.387009+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 19:01:32.748673+0000 HandyTools[30247:85590] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 19:01:32.889761+0000 HandyTools[30247:84297] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 19:01:33.549720+0000 HandyTools[30247:84297] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 19:01:33.558348+0000 HandyTools[30247:84297] [Assert] -[UIApplication statusBarOrientation] API has been deprecated and is a no-op on 27.0 and later.
-2026-12-19 19:01:33.578309+0000 HandyTools[30247:85595] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with 2026-12-19 19:01:33.673560+0000 HandyTools[30247:84297] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-19 19:01:33.849683+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The 2026-12-19 19:01:34.052167+0000 HandyTools[30247:84297] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 19:01:34.200541+0000 HandyTools[30247:85597] [error] image provider 0x11f6fca00 timed out while waiting for phase 2 (1)
-IOSurfaceClientSetSurfaceNotify failed e00002c7
-2026-12-19 19:01:34.237398+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 19:01:34.324982+0000 HandyTools[30247:85588] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Co2026-12-19 19:01:34.353586+0000 HandyTools[30247:84297] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-19 19:01:34.939053+0000 HandyTools[30247:85596] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 19:01:34.969472+0000 HandyTools[30247:85596] [error] building pipeline plane_color-ca16feba4 took 0.736389 seconds
-2026-12-19 19:01:35.792005+0000 HandyTools[30247:85596] [error] building pipeline primitive_coverage-e2a10hba2gemba4 took 0.636841 seconds
-2026-12-19 20:01:57.431261+0000 HandyTools[30247:85597] [Client] #Spi, Interrupted
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
 == smoke.log raw tail
