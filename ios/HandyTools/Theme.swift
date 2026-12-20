@@ -445,7 +445,10 @@ struct HandyFlow: Layout {
     var lineSpacing: CGFloat = HandySpacing.s8
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxW = proposal.width ?? .infinity
+        // A nil/infinite proposed width (happens during a tab transition) must NOT put every item on one row and
+        // then wrap to the real count a frame later (the Home "draws 6 then 3" flicker). Fall back to the screen width.
+        let pw = proposal.width ?? .infinity
+        let maxW = pw.isFinite ? pw : UIScreen.main.bounds.width
         let rows = layout(subviews, maxW: maxW)
         let height = rows.last.map { $0.y + $0.height } ?? 0
         let width = proposal.width ?? rows.map { $0.width }.max() ?? 0

@@ -65,33 +65,33 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            HandyColor.accent.ignoresSafeArea()
+            Ground().ignoresSafeArea()
             VStack(spacing: HandySpacing.s12) {
                 HStack {
                     // Choose the language before reading anything: the welcome redraws in it at once.
                     LanguageMenu {
                         Label(Localizer.chosenName, systemImage: "globe").font(HandyFont.caption.weight(.semibold))
-                            .foregroundStyle(HandyColor.onAccent)
+                            .foregroundStyle(HandyColor.textPrimary)
                             .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(HandyColor.onAccent.opacity(0.18), in: Capsule())
+                            .background(HandyColor.surface, in: Capsule())
                     }
                     .accessibilityIdentifier("welcome-language")
                     Spacer()
-                    Button(L("Skip")) { finish() }.font(HandyFont.bodyStrong).foregroundStyle(HandyColor.onAccent)
+                    Button(L("Skip")) { finish() }.font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textSecondary)
                         .frame(minHeight: 44).accessibilityIdentifier("welcome-skip")
                 }
                 // Short phones (an SE, a folded phone) leave the drawing out so the seven choices and Start still fit.
                 if UIScreen.main.bounds.height >= 760 {
-                    Image(ILLOS[idx]).resizable().renderingMode(.template).foregroundStyle(HandyColor.onAccent).scaledToFit()
+                    Image(ILLOS[idx]).resizable().renderingMode(.template).foregroundStyle(HandyColor.accent).scaledToFit()
                         .frame(width: 130, height: 130).id(idx).transition(.opacity).accessibilityHidden(true)
                 }
-                Text(L("Everyday jobs, done on your phone")).font(HandyFont.display).foregroundStyle(HandyColor.onAccent)
+                Text(L("Everyday jobs, done on your phone")).font(HandyFont.display).foregroundStyle(HandyColor.textPrimary)
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 Text(L("Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded."))
-                    .font(HandyFont.body).foregroundStyle(HandyColor.onAccent.opacity(0.85)).multilineTextAlignment(.center)
+                    .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: HandySpacing.s8)
-                Text(L("What do you want help with? (optional)")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.onAccent)
+                Text(L("What do you want help with? (optional)")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                     ForEach(WelcomeChoice.allCases) { c in
@@ -103,10 +103,10 @@ struct OnboardingView: View {
                                     .multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                             }
-                            .foregroundStyle(on ? HandyColor.accent : HandyColor.onAccent)
+                            .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textPrimary)
                             .padding(.horizontal, 12).frame(maxWidth: .infinity, minHeight: 52)
-                            .background(on ? HandyColor.onAccent : HandyColor.onAccent.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(HandyColor.onAccent.opacity(on ? 0 : 0.35), lineWidth: 1))
+                            .background(on ? HandyColor.accent : HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(HandyColor.border.opacity(on ? 0 : 1), lineWidth: 1))
                             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -115,7 +115,7 @@ struct OnboardingView: View {
                     }
                 }
                 Button(L("Start")) { finish() }
-                    .buttonStyle(OnboardingButtonStyle(onBlue: true))
+                    .buttonStyle(OnboardingButtonStyle(onBlue: false))
                     .accessibilityIdentifier("welcome-start")
             }
             .padding(.horizontal, HandySpacing.s24)

@@ -18,8 +18,9 @@ struct ReclaimView: View {
         var bytes: Int { candidate.bytes }
     }
 
-    enum Stage { case start, picking, working, results, done }
+    enum Stage { case start, scanning, picking, working, results, done }
     @State private var stage: Stage = .start
+    @State private var scanned = 0
     @State private var found: [Item] = []
     @State private var picked = Set<String>()
     @State private var made: [Shrinker.Made] = []
@@ -48,6 +49,7 @@ struct ReclaimView: View {
             ])
             switch stage {
             case .start: start
+            case .scanning: scanningCard
             case .picking: picking
             case .working: working
             case .results: results
@@ -72,6 +74,19 @@ struct ReclaimView: View {
                 Text(L("Tenzy needs access to your Photos to find and shrink them.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber)
                 if let u = URL(string: UIApplication.openSettingsURLString) { Link(L("Open Settings"), destination: u).font(HandyFont.bodyStrong) }
             }
+        }
+        .cardStyle()
+    }
+
+    private var scanningCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            HStack(spacing: HandySpacing.s8) {
+                ProgressView()
+                Text(L("Looking through your photos and videos…")).font(HandyFont.bodyStrong)
+            }
+            Text(scanned > 0 ? "\(L("Checked")) \(scanned)…" : L("Starting…"))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                .accessibilityIdentifier("reclaim-scanning")
         }
         .cardStyle()
     }
@@ -260,9 +275,11 @@ struct ReclaimView: View {
             DispatchQueue.main.async {
                 guard s == .authorized || s == .limited else { noAccess = true; return }
                 noAccess = false
+                scanned = 0
+                stage = .scanning   // show progress the instant they tap; never a dead button
                 Task.detached(priority: .userInitiated) {
-                    let photos = Shrinker.candidates(.photos)
-                    let videos = Shrinker.candidates(.videos)
+                    let photos = Shrinker.candidates(.photos) { n in Task { @MainActor in scanned = n } }
+                    let videos = Shrinker.candidates(.videos) { n in Task { @MainActor in scanned = photos.count + n } }
                     // Merge and order with the SAME pure engine the Android screen uses, so the pick is identical and tested.
                     let order = Reclaim.biggest(photos: photos.map { Reclaim.Pick(id: $0.id, bytes: $0.bytes, isVideo: false) },
                                                 videos: videos.map { Reclaim.Pick(id: $0.id, bytes: $0.bytes, isVideo: true) },
