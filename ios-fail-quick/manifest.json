@@ -1,3 +1,44 @@
 [
-
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4B84A09C-41F9-42D2-B5FC-1ACA33F8A67B",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "21827F93-776A-4F36-BAC0-E50337206978.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "AlertOpensPageTests/testEveryAlertNamesARealPage()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/AlertOpensPageTests/testEveryAlertNamesARealPage"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4B84A09C-41F9-42D2-B5FC-1ACA33F8A67B",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "F495FF39-6A38-409D-B6B3-E0F3CCF226C8.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "RealInputCoverageTests/testRealInputTestListsEveryReadyMadeFlow()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/RealInputCoverageTests/testRealInputTestListsEveryReadyMadeFlow"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4B84A09C-41F9-42D2-B5FC-1ACA33F8A67B",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "D2B1DE49-1F70-4E51-B885-9704FE6DD83F.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "ToolCatalogCoverageTests/testSmokeTestOpensEveryTool()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/ToolCatalogCoverageTests/testSmokeTestOpensEveryTool"
+  }
 ]
