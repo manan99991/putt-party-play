@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.000 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-20 01:02:59.131.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-20 01:02:59.131.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-20 01:02:59.140674-0600 HandyTools[11486:5137762] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 01:02:59.141194-0600 HandyTools[11486:5137762] [] (Fig) signalled err=-12900 at <>:2705
-VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
-2026-12-20 01:03:01.179640-0600 HandyTools[11486:5138810] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
-2026-12-20 01:03:01.180157-0600 HandyTools[11486:5138810] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:01.180186-0600 HandyTools[11486:5138810] [] (Fig) signalled err=-12900 at <>:1250
-VIDEOFX| plain: frames 8 screen false status 1 t 1.62 wait - err - 0 - under - 0 log -
-VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
-2026-12-20 01:03:02.828388-0600 HandyTools[11486:5138808] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
-2026-12-20 01:03:02.829047-0600 HandyTools[11486:5138808] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:02.829154-0600 HandyTools[11486:5138808] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:02.833352-0600 HandyTools[11486:5139645] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-VIDEOFX| effects: frames 8 screen false status 1 t 1.63 wait - err - 0 - under - 0 log -
-2026-12-20 01:03:04.592215-0600 HandyTools[11486:5139601] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
-2026-12-20 01:03:04.595216-0600 HandyTools[11486:5139601] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:04.595250-0600 HandyTools[11486:5139601] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:04.601750-0600 HandyTools[11486:5139667] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-VIDEOFX| effects on screen: frames 8 screen true status 1 t 1.61 wait - err - 0 - under - 0 log -
-VIDEOFX| live works: true on screen: true
-2026-12-20 01:03:06.273320-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 01:03:06.273597-0600 HandyTools[11486:5139591] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
-2026-12-20 01:03:06.274002-0600 HandyTools[11486:5139121] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-2026-12-20 01:03:06.274193-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-20 01:03:06.275924-0600 HandyTools[11486:5139591] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:06.275968-0600 HandyTools[11486:5139591] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:06.276034-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:06.276256-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-20 01:03:06.277629-0600 HandyTools[11486:5139574] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-20 01:03:06.277772-0600 HandyTools[11486:5139574] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
-2026-12-20 01:03:06.309787-0600 HandyTools[11486:5139774] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-2026-12-20 01:03:06.578270-0600 HandyTools[11486:5134718] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-20 01:41:05.016068-0600 HandyTools[26458:5226112] Does not look like an opus file.
+2026-12-20 01:41:05.023823-0600 HandyTools[26458:5226112] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.022 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-20 01:41:05.029.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.022 (0.022) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-20 01:41:05.029.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.000 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-20 01:41:05.030.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'WifiTests' started at 2026-12-20 01:41:05.030.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.007 seconds).
+Test Suite 'WifiTests' passed at 2026-12-20 01:41:05.038.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'WorkClockTests' started at 2026-12-20 01:41:05.038.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-20 01:41:05.040.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-20 01:41:05.040.
+	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 424.011 (424.298) seconds
+Test Suite 'All tests' passed at 2026-12-20 01:41:05.041.
+	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 424.011 (424.299) seconds
+2026-12-20 01:41:17.254 xcodebuild[26244:5224273] [MT] IDETestOperationsObserverDebug: 470.725 elapsed -- Testing started completed.
+2026-12-20 01:41:17.254 xcodebuild[26244:5224273] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-20 01:41:17.254 xcodebuild[26244:5224273] [MT] IDETestOperationsObserverDebug: 470.725 sec, +470.725 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
