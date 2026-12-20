@@ -1,26 +1,26 @@
-[10:26:17]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[10:26:17]: fastlane 2.243.0 (Ruby 3.4.13, gem)
-[10:26:19]: Sending anonymous analytics information
-[10:26:19]: Learn more at https://docs.fastlane.tools/#metrics
-[10:26:19]: No personal or sensitive data is sent.
-[10:26:19]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
-[10:26:19]: [32m------------------------------[0m
-[10:26:19]: [32m--- Step: default_platform ---[0m
-[10:26:19]: [32m------------------------------[0m
-[10:26:19]: [32mDriving the lane 'ios subscriptions' 🚀[0m
-[10:26:19]: App 6824023361
-[10:26:20]: Territories: 175
-[10:26:20]: tenzy_pro_yearly exists (6824154364)
-[10:26:22]:   price already $29.99
-[10:26:23]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
-[10:26:24]:   removed stale review screenshot; re-uploading current paywall
-[10:26:27]: [32m  uploaded subscription review screenshot (200)[0m
-[10:26:27]: tenzy_pro_month exists (6839056027)
-[10:26:29]:   price already $2.99
-[10:26:30]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
-[10:26:30]:   removed stale review screenshot; re-uploading current paywall
-[10:26:33]: [32m  uploaded subscription review screenshot (200)[0m
-[10:26:33]: [32mSubscriptions reconciled.[0m
+[10:45:15]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
+[10:45:15]: fastlane 2.243.0 (Ruby 3.4.13, gem)
+[10:45:16]: Sending anonymous analytics information
+[10:45:16]: Learn more at https://docs.fastlane.tools/#metrics
+[10:45:16]: No personal or sensitive data is sent.
+[10:45:16]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+[10:45:16]: [32m------------------------------[0m
+[10:45:16]: [32m--- Step: default_platform ---[0m
+[10:45:16]: [32m------------------------------[0m
+[10:45:16]: [32mDriving the lane 'ios subscriptions' 🚀[0m
+[10:45:16]: App 6824023361
+[10:45:17]: Territories: 175
+[10:45:17]: tenzy_pro_yearly exists (6824154364)
+[10:45:20]:   price already $29.99
+[10:45:20]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
+[10:45:21]:   removed stale review screenshot; re-uploading current paywall
+[10:45:24]: [32m  uploaded subscription review screenshot (200)[0m
+[10:45:24]: tenzy_pro_month exists (6839056027)
+[10:45:27]:   price already $2.99
+[10:45:27]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
+[10:45:28]:   removed stale review screenshot; re-uploading current paywall
+[10:45:32]: [32m  uploaded subscription review screenshot (200)[0m
+[10:45:32]: [32mSubscriptions reconciled.[0m
 
 +---------------------------------------+
 |           [32mfastlane summary[0m            |
@@ -30,4 +30,4 @@
 | 1    | default_platform | 0           |
 +------+------------------+-------------+
 
-[10:26:33]: [32mfastlane.tools finished successfully 🎉[0m
+[10:45:32]: [32mfastlane.tools finished successfully 🎉[0m
