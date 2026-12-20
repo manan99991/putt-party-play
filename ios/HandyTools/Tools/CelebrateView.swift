@@ -322,7 +322,7 @@ struct CelebrateView: View {
     private var tabs: some View {
         HandyFlow(spacing: 6) {
                 ForEach(Tab.allCases) { t in
-                    Button { withAnimation(.easeOut(duration: 0.18)) { tab = t } } label: {
+                    Button { tab = t } label: {   // no layout animation on tab switch — it made the flow visibly reflow (6 across → 3) during the 0.18s
                         Label(L(t.title), systemImage: t.icon).font(HandyFont.caption.weight(.semibold))
                             .padding(.horizontal, 12).padding(.vertical, 8)
                             .background(tab == t ? HandyColor.accent : HandyColor.surface, in: Capsule())
