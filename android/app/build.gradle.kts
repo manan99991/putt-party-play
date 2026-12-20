@@ -102,11 +102,8 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
-    // Monetization: subscriptions + AdMob (free tier only; Pro/trial = no ads). Re-added Dec 2026.
+    // Monetization (subscriptions only — AdMob removed)
     implementation("com.android.billingclient:billing-ktx:8.0.0")
-    // Google AdMob (publisher pub-2132194732587652) + UMP consent (EU/UK). App id in AndroidManifest meta-data.
-    implementation("com.google.android.gms:play-services-ads:25.6.0")
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     // Google Play's own "a newer version is ready" step, shown when the app opens. Keeps testers and users on the latest build.
     implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:review:2.0.2")

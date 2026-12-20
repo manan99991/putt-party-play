@@ -90,9 +90,6 @@ struct TenzyApp: App {
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
-                // AdMob (free tier only): first foreground kicks off UMP consent then the ad SDK, after first frame.
-                // No-op for Pro/trial and under UI tests / screenshots (AdsBootstrap.allowed guards it).
-                if p == .active, !Launch.uitest, !Launch.screenshots { AdsBootstrap.start() }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
                 if p == .active, !Launch.uitest, !Launch.sample {
