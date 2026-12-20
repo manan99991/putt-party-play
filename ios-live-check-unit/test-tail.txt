@@ -1,38 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-IOSurfaceClientSetSurfaceNotify failed e00002c7
-2026-12-19 17:19:05.802803+0000 HandyTools[29363:84538] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 17:19:05.991594+0000 HandyTools[29363:82773] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 17:19:06.909147+0000 HandyTools[29363:84538] fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 17:19:06.950519+0000 HandyTools[29363:84538] [error] building pipeline plane_color-ca16feba4 took 1.152431 seconds
-2026-12-19 17:19:07.392862+0000 HandyTools[29363:84525] [error] image provider 0x103b7b5c0 timed out while waiting for phase 2 (1)
-2026-12-19 17:19:07.400778+0000 HandyTools[29363:84523] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-19 17:19:07.735268+0000 HandyTools[29363:82773] [Invalid Configuration] Bound preference ShrinkHeightKey tried to update multiple times per frame.
-2026-12-19 17:19:08.289847+0000 HandyTools[29363:82773] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 17:19:08.333212+0000 HandyTools[29363:82773] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
-2026-12-19 17:19:09.070833+0000 HandyTools[29363:82773] [Invalid Configuration] onChange(of: Int) action tried to update multiple times per frame.
-2026-12-19 17:19:09.095931+0000 HandyTools[29363:82773] [API] cannot add handler to 0 from 0 - dropping
-2026-12-19 17:19:09.196086+0000 HandyTools[29363:82773] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-19 17:19:37.669612+0000 HandyTools[29363:84543] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-
-
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-2026-12-19 17:45:37.789 xcodebuild[26841:117501]  IDETestOperationsObserverDebug: Failure collecting diagnostics from simulator: Timed out after 600.0 seconds while waiting for a response from the invoked process
-2026-12-19 17:49:29.117 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 2432.131 elapsed -- Testing started completed.
-2026-12-19 17:49:29.118 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-19 17:49:29.118 xcodebuild[26841:74237] [MT] IDETestOperationsObserverDebug: 2432.338 sec, +2432.338 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-Testing failed:
-	HandyTools (29363) encountered an error (The test runner hung before establishing connection.)
-
-** TEST EXECUTE FAILED **
-
-Testing started
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.000 seconds).
+Test Suite 'VaultExpiryTests' passed at 2026-12-20 01:02:59.131.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'VideoFXPlaybackTests' started at 2026-12-20 01:02:59.131.
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-20 01:02:59.140674-0600 HandyTools[11486:5137762] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 01:02:59.141194-0600 HandyTools[11486:5137762] [] (Fig) signalled err=-12900 at <>:2705
+VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
+2026-12-20 01:03:01.179640-0600 HandyTools[11486:5138810] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
+2026-12-20 01:03:01.180157-0600 HandyTools[11486:5138810] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:01.180186-0600 HandyTools[11486:5138810] [] (Fig) signalled err=-12900 at <>:1250
+VIDEOFX| plain: frames 8 screen false status 1 t 1.62 wait - err - 0 - under - 0 log -
+VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
+2026-12-20 01:03:02.828388-0600 HandyTools[11486:5138808] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
+2026-12-20 01:03:02.829047-0600 HandyTools[11486:5138808] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:02.829154-0600 HandyTools[11486:5138808] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:02.833352-0600 HandyTools[11486:5139645] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+VIDEOFX| effects: frames 8 screen false status 1 t 1.63 wait - err - 0 - under - 0 log -
+2026-12-20 01:03:04.592215-0600 HandyTools[11486:5139601] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
+2026-12-20 01:03:04.595216-0600 HandyTools[11486:5139601] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:04.595250-0600 HandyTools[11486:5139601] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:04.601750-0600 HandyTools[11486:5139667] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+VIDEOFX| effects on screen: frames 8 screen true status 1 t 1.61 wait - err - 0 - under - 0 log -
+VIDEOFX| live works: true on screen: true
+2026-12-20 01:03:06.273320-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 01:03:06.273597-0600 HandyTools[11486:5139591] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22740
+2026-12-20 01:03:06.274002-0600 HandyTools[11486:5139121] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+2026-12-20 01:03:06.274193-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 01:03:06.275924-0600 HandyTools[11486:5139591] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:06.275968-0600 HandyTools[11486:5139591] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:06.276034-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:06.276256-0600 HandyTools[11486:5139574] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-20 01:03:06.277629-0600 HandyTools[11486:5139574] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-20 01:03:06.277772-0600 HandyTools[11486:5139574] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2026-12-20 01:03:06.309787-0600 HandyTools[11486:5139774] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+2026-12-20 01:03:06.578270-0600 HandyTools[11486:5134718] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

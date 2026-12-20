@@ -1,1 +1,7 @@
-passed: 0
+passed: 1102
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 10 tests, with 1 failure (0 unexpected) in 0.025 (0.027) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/HomeShelvesTests.swift:17: error: -[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab] : XCTAssertEqual failed: ("["reclaim"]") is not equal to ("[]") - No tile on Home: ["reclaim"]
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolCatalogCoverageTests.swift:16: error: -[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool] : XCTAssertTrue failed - Add to ToolSmokeTests.toolIDs: reclaim
+Test Case '-[HandyToolsTests.HomeShelvesTests testEveryToolHasItsOwnTileInATab]' failed (0.006 seconds).
+Test Case '-[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool]' failed (0.003 seconds).
