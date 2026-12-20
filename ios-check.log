@@ -1,188 +1,163 @@
 == setup.log
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest xcodegen (2.49.1)
+[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
+✔︎ Bottle xcodegen (2.49.1)
+[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_golden_gate.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
 slice ios-arm64_x86_64-simulator: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 slice ios-arm64: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
 TensorFlowLiteC ready
 ⚙️  Generating plists...
 ⚙️  Generating project...
 ⚙️  Writing project...
-Created project at /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
+Created project at /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
 Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
 
 Resolve Package Graph
 
+Fetching from https://github.com/element-hq/swift-ogg
+
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
+
+Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+
+Fetching from https://github.com/tsolomko/SWCompression
+
+Fetching from https://github.com/superuser404notfound/FFmpegBuild
+
+Fetching from https://github.com/tsolomko/BitByteData
+
+Fetching from https://github.com/vector-im/ogg-swift.git
+
+Fetching from https://github.com/vector-im/opus-swift
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
+
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘swift-package-manager-google-mobile-ads’
+
+Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
+
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
+
 
 Resolved source packages:
-  StbVorbis: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  TFLite: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  Unrar: /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
 
-resolved source packages: StbVorbis, FFmpegBuild, YbridOpus, SWCompression, BitByteData, TFLite, Unrar, YbridOgg, SwiftOGG
+resolved source packages: YbridOpus, FFmpegBuild, StbVorbis, Unrar, TFLite, GoogleUserMessagingPlatform, SwiftOGG, GoogleMobileAds, SWCompression, YbridOgg, BitByteData
 == build.log (compile errors)
 ** TEST BUILD SUCCEEDED **
-== unit (1144 passed) + smoke (13 passed) failures
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.113) seconds
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.116) seconds
-	 Executed 6 tests, with 6 failures (0 unexpected) in 160.601 (160.708) seconds
-** TEST EXECUTE FAILED **
-** TEST EXECUTE SUCCEEDED **
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:41: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("3426") is not less than ("1800") - category-phone: the main thread was blocked 3426 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1964") is not less than ("1800") - gpsdash: the main thread was blocked 1964 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2442") is not less than ("1800") - contacts: the main thread was blocked 2442 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("1967") is not less than ("1800") - shrinkvideos: the main thread was blocked 1967 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:53: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("4327") is not less than ("1800") - fileviewer: the main thread was blocked 4327 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("3127") is not less than ("1800") - startup: the main thread was blocked 3127 ms (bar 1800 ms) during launch — a startup freeze
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (18.382 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (19.504 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (39.470 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (15.441 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (57.006 seconds).
+== unit (21 passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (90.127 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
-SMOKE| pdfconvert opening at 2026-12-20 08:36:06 +0000
-SMOKE| pdfpages opening at 2026-12-20 08:36:15 +0000
-SMOKE| pdfsign opening at 2026-12-20 08:36:24 +0000
-SMOKE| pdfprotect opening at 2026-12-20 08:36:33 +0000
-SMOKE| pdfsearchable opening at 2026-12-20 08:36:41 +0000
-SMOKE| pdfform opening at 2026-12-20 08:36:50 +0000
-SMOKE| zipmaker opening at 2026-12-20 08:36:59 +0000
-SMOKE| celebrate opening at 2026-12-20 08:37:07 +0000
-SMOKE| animate opening at 2026-12-20 08:37:16 +0000
-SMOKE| collage opening at 2026-12-20 08:37:25 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (88.483 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
-SMOKE| faceemoji opening at 2026-12-20 08:37:35 +0000
-SMOKE| comicstrip opening at 2026-12-20 08:37:44 +0000
-SMOKE| sticker opening at 2026-12-20 08:37:53 +0000
-SMOKE| audioconvert opening at 2026-12-20 08:38:02 +0000
-SMOKE| audiocompress opening at 2026-12-20 08:38:10 +0000
-SMOKE| ringtone opening at 2026-12-20 08:38:20 +0000
-SMOKE| audioedit opening at 2026-12-20 08:38:29 +0000
-SMOKE| audiomix opening at 2026-12-20 08:38:38 +0000
-SMOKE| audiotags opening at 2026-12-20 08:38:47 +0000
-SMOKE| audioclean opening at 2026-12-20 08:38:56 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (90.194 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
-SMOKE| meetingnotes opening at 2026-12-20 08:39:05 +0000
-SMOKE| soundboard opening at 2026-12-20 08:39:14 +0000
-SMOKE| translate opening at 2026-12-20 08:39:22 +0000
-SMOKE| voicenotes opening at 2026-12-20 08:39:31 +0000
-SMOKE| shield opening at 2026-12-20 08:39:40 +0000
-SMOKE| contacts opening at 2026-12-20 08:39:49 +0000
-SMOKE| light opening at 2026-12-20 08:40:00 +0000
-SMOKE| measure opening at 2026-12-20 08:40:11 +0000
-SMOKE| gpsdash opening at 2026-12-20 08:40:20 +0000
-SMOKE| audiolab opening at 2026-12-20 08:40:31 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (95.296 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-SMOKE| rest opening at 2026-12-20 08:40:40 +0000
-SMOKE| seeread opening at 2026-12-20 08:40:51 +0000
-SMOKE| colorvision opening at 2026-12-20 08:41:05 +0000
-SMOKE| fileviewer opening at 2026-12-20 08:41:14 +0000
-SMOKE| pricecheck opening at 2026-12-20 08:41:24 +0000
-SMOKE| vault opening at 2026-12-20 08:41:33 +0000
-SMOKE| speechnotes opening at 2026-12-20 08:41:42 +0000
-SMOKE| audiostudio opening at 2026-12-20 08:41:51 +0000
-SMOKE| post opening at 2026-12-20 08:41:59 +0000
-SMOKE| invoice opening at 2026-12-20 08:42:08 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (97.853 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
-SMOKE| mileage opening at 2026-12-20 08:42:18 +0000
-SMOKE| pricelist opening at 2026-12-20 08:42:27 +0000
-SMOKE| funny opening at 2026-12-20 08:42:36 +0000
-SMOKE| beatreel opening at 2026-12-20 08:42:45 +0000
-SMOKE| trailer opening at 2026-12-20 08:42:53 +0000
-SMOKE| magnify opening at 2026-12-20 08:43:02 +0000
-SMOKE| shareready opening at 2026-12-20 08:43:11 +0000
-SMOKE| lens opening at 2026-12-20 08:43:20 +0000
-SMOKE| livecaptions opening at 2026-12-20 08:43:29 +0000
-SMOKE| describe opening at 2026-12-20 08:43:38 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (89.515 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
-SMOKE| meme opening at 2026-12-20 08:43:47 +0000
-SMOKE| scenes opening at 2026-12-20 08:43:56 +0000
-SMOKE| findphone opening at 2026-12-20 08:44:05 +0000
-SMOKE| fixit opening at 2026-12-20 08:44:14 +0000
-SMOKE| subfinder opening at 2026-12-20 08:44:23 +0000
-SMOKE| parksign opening at 2026-12-20 08:44:32 +0000
-SMOKE| billsplit opening at 2026-12-20 08:44:41 +0000
-SMOKE| accident opening at 2026-12-20 08:44:50 +0000
-SMOKE| inventory opening at 2026-12-20 08:45:03 +0000
-SMOKE| terms opening at 2026-12-20 08:45:12 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (93.427 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.791 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.857 seconds).
-	 Executed 11 tests, with 0 failures (0 unexpected) in 847.171 (847.178) seconds
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.113) seconds
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.116) seconds
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.230 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.323 (0.346) seconds
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (12.270 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (3.391 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.043 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 15.704 (15.712) seconds
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (147.063 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (32.476 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (42.815 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (23.098 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (28.854 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (29.557 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.361 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.122 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (32.377 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (47.515 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (35.340 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (17.690 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
 == unit.log raw tail (for when nothing ran)
-Test Suite 'WifiTests' started at 2026-12-20 02:24:41.270.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.009 seconds).
-Test Suite 'WifiTests' passed at 2026-12-20 02:24:41.280.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
-Test Suite 'WorkClockTests' started at 2026-12-20 02:24:41.280.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-20 02:24:41.282.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-20 02:24:41.282.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 460.534 (460.830) seconds
-Test Suite 'All tests' passed at 2026-12-20 02:24:41.283.
-	 Executed 1175 tests, with 31 tests skipped and 0 failures (0 unexpected) in 460.534 (460.831) seconds
-2026-12-20 02:24:54.132 xcodebuild[73477:5452402] [MT] IDETestOperationsObserverDebug: 501.715 elapsed -- Testing started completed.
-2026-12-20 02:24:54.132 xcodebuild[73477:5452402] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-20 02:24:54.132 xcodebuild[73477:5452402] [MT] IDETestOperationsObserverDebug: 501.715 sec, +501.715 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-** TEST EXECUTE SUCCEEDED **
-
-Testing started
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.361 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-20 19:00:07.449186+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:00:07.454722+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 33.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (52.122 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-20 19:00:55.171250+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:00:55.178450+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 18.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (32.377 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-20 19:01:16.227752+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:01:16.228893+0000 HandyTools[34266:93506] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 45.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (47.515 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-20 19:02:05.553504+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:02:05.557366+0000 HandyTools[34266:117335] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 31.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (35.340 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-20 19:02:40.208704+0000 HandyTools[34266:117336] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:02:40.213733+0000 HandyTools[34266:117336] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 14.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (17.690 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-20 19:02:59.260621+0000 HandyTools[34266:144225] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-20 19:02:59.270511+0000 HandyTools[34266:144225] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 1875.1 s
 == smoke.log raw tail
-    t =    10.44s         Wait for com.tenzy.toolkit to idle
-    t =    12.68s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    12.68s Get number of matches for: Descendants matching type Any
-    t =    12.77s Terminate com.tenzy.toolkit:90242
-    t =    13.82s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.857 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-20 02:45:45.020.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 847.171 (847.178) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-20 02:45:45.024.
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.113) seconds
-Test Suite 'Selected tests' failed at 2026-12-20 02:45:45.025.
-	 Executed 18 tests, with 6 failures (0 unexpected) in 1189.990 (1190.116) seconds
-2026-12-20 02:45:57.227 xcodebuild[80260:5490815] [MT] IDETestOperationsObserverDebug: 1230.787 elapsed -- Testing started completed.
-2026-12-20 02:45:57.227 xcodebuild[80260:5490815] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-20 02:45:57.227 xcodebuild[80260:5490815] [MT] IDETestOperationsObserverDebug: 1230.787 sec, +1230.787 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
-
-Failing tests:
-	FreezeGateTests.testColdLaunchToFirstPaintNeverHangs()
-	FreezeGateTests.testFileOptionsNeverFreezes()
-	FreezeGateTests.testFreeUpSpaceNeverFreezes()
-	FreezeGateTests.testPhoneHubNeverFreezes()
-	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
-	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
-
-** TEST EXECUTE FAILED **
-
-Testing started
