@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop — cleaned up</title>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<style>
+  :root{
+    --bg:#eceadf; --sheet:#ffffff; --surf:#f1efe6; --card:#ffffff; --card2:#f4f2ea;
+    --line:rgba(31,59,36,.12); --line2:rgba(31,59,36,.22);
+    --tx:#1f3b24; --mut:#6c7f70; --mut2:#93a295;
+    --gold:#eaa900; --gem:#1fa6e0; --ok:#2f9150; --rank:#7b55e6; --cash:#1fa6e0;
+    font-family:Fredoka,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);display:flex;align-items:center;justify-content:center}
+  .phone{width:390px;height:844px;position:relative;overflow:hidden;color:var(--tx);
+    background:linear-gradient(180deg,#fbfaf6,#efece2);display:flex;flex-direction:column}
+  @media (max-width:440px){ .phone{width:100vw;height:100vh;height:100dvh} }
+
+  /* the real gold coin */
+  .ci{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.18em;flex:0 0 auto;
+    background-size:contain;background-repeat:no-repeat;background-position:center}
+  .coinbig{width:40px;height:40px;background-size:contain;background-repeat:no-repeat;background-position:center;margin:0 auto}
+  .coinstack{position:relative;width:46px;height:40px;margin:0 auto}
+  .coinstack .ci{position:absolute;width:26px;height:26px}
+  .coinstack .ci:nth-child(1){left:0;top:10px}.coinstack .ci:nth-child(2){left:10px;top:4px}.coinstack .ci:nth-child(3){left:20px;top:11px}
+
+  .hdr{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+  .hdr b{font-size:22px;font-weight:800;flex:1}
+  .wal{display:flex;gap:7px}
+  .wal span{display:flex;align-items:center;gap:5px;background:var(--surf);border:1px solid var(--line);
+    padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+  .x{width:34px;height:34px;border-radius:50%;background:var(--surf);border:1px solid var(--line);
+    color:var(--tx);font-size:15px;display:grid;place-items:center}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 12px;border-bottom:1px solid var(--line)}
+  .tabs button{border:1px solid var(--line);background:var(--surf);color:#4a6450;font-weight:700;
+    font-size:12.5px;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .tabs button.on{background:#1f3b24;color:#fff;border-color:#1f3b24}
+
+  .body{flex:1;overflow:auto;padding:14px 16px 28px;-webkit-overflow-scrolling:touch}
+  .body::-webkit-scrollbar{display:none}
+  .pack,.row,.sw,.track,.pu{box-shadow:0 2px 8px rgba(31,59,36,.06)}
+  .intro{font-size:13px;color:var(--mut);margin:0 0 14px;line-height:1.45}
+  .intro b{color:var(--tx)}
+  .hd{font-size:14px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:center;gap:7px}
+  .hd:first-child{margin-top:4px}
+  .lim{font-size:10px;font-weight:800;color:#8a6500;background:rgba(234,169,0,.2);padding:2px 7px;border-radius:999px;margin-left:6px}
+
+  /* offer banner (starter / ultimate / remove ads / bundle) */
+  .offer{border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 8px rgba(31,59,36,.06);
+    padding:13px;margin-bottom:11px;display:flex;align-items:center;gap:12px}
+  .offer.hot{border-color:rgba(234,169,0,.5);background:linear-gradient(135deg,#fff7e0,#ffffff)}
+  .offer.plus{border-color:rgba(123,85,230,.4);background:linear-gradient(135deg,#f1ecff,#ffffff)}
+  .offer .oi{font-size:30px;flex:none;width:42px;text-align:center}
+  .offer .ot{flex:1;min-width:0}
+  .offer .ot b{font-size:14px;font-weight:800;display:block}
+  .offer .ot small{font-size:11.5px;color:var(--mut);display:block;margin-top:2px;line-height:1.35}
+  .offer .ob{border:0;border-radius:10px;padding:9px 13px;font-weight:800;font-size:12.5px;white-space:nowrap;
+    background:var(--cash);color:#042234}
+  .offer.hot .ob{background:var(--gold);color:#201800}
+
+  .packs{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .pack{border-radius:14px;border:1px solid var(--line);background:var(--card);padding:14px 12px;text-align:center;
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .pack.best{border-color:var(--gold)}
+  .pack .bv{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--gold);color:#201800;
+    font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pack b{font-size:14px;font-weight:800;display:flex;align-items:center;gap:5px}
+  .pack .tg{font-size:10.5px;font-weight:800;color:var(--ok)}
+  .pack .pr{width:100%;border:0;border-radius:10px;padding:9px;font-weight:800;font-size:13px;margin-top:2px;
+    background:var(--card2);color:var(--tx);border:1px solid var(--line2)}
+  .pack.best .pr{background:var(--gold);color:#201800;border:0}
+
+  .row{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);padding:12px;margin-bottom:9px}
+  .row .ri{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:19px;
+    background:var(--surf);border:1px solid var(--line);overflow:hidden}
+  .row .ri img{width:100%;height:100%;object-fit:cover}
+  .row .ri .ci{width:24px;height:24px}
+  .row .rt{min-width:0;flex:1}
+  .row .rt b{font-size:13.5px;font-weight:700;display:block}
+  .row .rt small{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .row .rt small .ci{width:12px;height:12px}
+  .row .two{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .row .rb{border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;
+    background:var(--card2);color:var(--tx);border:1px solid var(--line2);white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px}
+  .row .rb.gold{background:var(--gold);color:#201800;border:0}
+  .row .rb.cash{background:var(--cash);color:#042234;border:0}
+  .row .rb.ok{background:rgba(47,145,80,.14);color:var(--ok);border:1px solid rgba(47,145,80,.35)}
+  .row .rb.ci-b{display:inline-flex;align-items:center;gap:4px}
+
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .sw{border-radius:11px;border:1px solid var(--line);background:var(--card);overflow:hidden;text-align:center}
+  .sw .pv{height:58px;display:grid;place-items:center;font-size:27px;
+    background:radial-gradient(70% 80% at 50% 30%,rgba(31,59,36,.04),transparent)}
+  .sw .nm{font-size:11px;font-weight:700;padding:5px 4px 2px}
+  .sw .pc{font-size:11px;font-weight:800;padding:0 4px 8px;color:var(--gem);
+    display:flex;align-items:center;justify-content:center;gap:4px}
+  .sw .pc .ci{width:13px;height:13px}
+  .sw .pc.c{color:var(--gold)}
+  .sw .pc.ok{color:var(--ok)}
+  .sw .pc.x{color:var(--mut2);font-weight:700}
+
+  .pill{font-size:11px;font-weight:700;color:var(--mut);background:var(--surf);border:1px solid var(--line);
+    padding:3px 9px;border-radius:999px;margin-left:auto}
+
+  .track{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);padding:11px;margin-bottom:9px}
+  .track.use{border-color:rgba(234,169,0,.6);background:linear-gradient(135deg,#fff6df,#ffffff)}
+  .track .pl{width:40px;height:40px;border-radius:50%;flex:none;border:1px solid var(--line2);display:grid;
+    place-items:center;font-size:15px;background:var(--surf);color:var(--tx)}
+  .track .pl.playing{background:var(--gold);color:#201800;border:0}
+  .track .tt{min-width:0}
+  .track .tt b{font-size:13.5px;font-weight:700;display:block}
+  .track .tt small{font-size:11px;color:var(--mut)}
+  .track .use-b{margin-left:auto;border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:11.5px;
+    background:var(--card2);color:var(--tx);border:1px solid var(--line2);white-space:nowrap}
+  .track .use-b.on{background:rgba(234,169,0,.16);color:#8a6500;border:1px solid rgba(234,169,0,.5)}
+  .track .now{margin-left:auto;font-size:10.5px;font-weight:800;color:#8a6500;
+    background:rgba(234,169,0,.16);padding:4px 9px;border-radius:999px}
+  .subhd{font-size:11.5px;color:var(--mut);margin:0 2px 9px}
+  .note{font-size:12px;color:var(--mut);background:var(--surf);border:1px solid var(--line);
+    border-radius:11px;padding:11px 12px;margin-top:10px;line-height:1.45}
+
+  .pu{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);padding:12px;margin-bottom:9px}
+  .pu i.e{font-size:24px;font-style:normal;flex:none;width:34px;text-align:center}
+  .pu .pt{flex:1}
+  .pu .pt b{font-size:13.5px;font-weight:700}
+  .pu .pt p{margin:2px 0 0;font-size:11.5px;color:var(--mut)}
+  .pu .pb{border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;background:var(--gold);color:#201800;
+    display:inline-flex;align-items:center;gap:4px}
+
+  .shuffle{width:100%;border:1px solid rgba(234,169,0,.6);background:rgba(234,169,0,.12);color:#8a6500;
+    font-weight:800;font-size:13.5px;padding:12px;border-radius:12px;margin-bottom:12px;
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  #toast{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) translateY(10px);
+    background:rgba(20,32,25,.97);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:12.5px;font-weight:600;
+    padding:11px 16px;border-radius:12px;max-width:86%;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .18s,transform .18s;z-index:9}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="hdr"><b>Shop</b>
+    <div class="wal"><span id="wc"></span><span>💎 36</span></div>
+    <button class="x">✕</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="body" id="body"></div>
+</div>
+<script>
+const COIN_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#e09a12"/></radialGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b928"/><stop offset="1" stop-color="#a86a00"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#r)"/><circle cx="32" cy="31" r="25.5" fill="url(#g)"/><circle cx="32" cy="31" r="20" fill="none" stroke="#c98a12" stroke-width="2.2" opacity=".55"/><path d="M32 17.5l4.1 8.6 9.4 1.2-6.9 6.5 1.8 9.3L32 38.6l-8.4 4.5 1.8-9.3-6.9-6.5 9.4-1.2z" fill="#e8a417" stroke="#b97a06" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 22c3-6 9-10 16-11" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></svg>';
+const COIN_URI='data:image/svg+xml,'+encodeURIComponent(COIN_SVG);
+(function(){const s=document.createElement('style');s.textContent='.ci,.coinbig{background-image:url("'+COIN_URI+'")}';document.head.appendChild(s);})();
+const C='<i class="ci"></i>', CB='<i class="coinbig"></i>', CS='<div class="coinstack">'+C+C+C+'</div>';
+
+const TABS=[['coins','🪙 Coins'],['gems','💎 Gems'],['worlds','🌍 Worlds'],
+  ['looks','🎨 Looks'],['music','🎼 Music'],['power','⚡ Power-ups'],['plus','✦ Plus']];
+let tab='coins';
+
+let audio=null, nowPlaying=null, soundtrack='zen';
+function playSrc(key, src){ if(audio){try{audio.pause();}catch(e){}} if(nowPlaying===key){nowPlaying=null;render();return;} audio=new Audio(src); audio.play().catch(()=>{}); nowPlaying=key; render(); }
+function useTrack(s){ soundtrack=s; render(); }
+function shufflePlay(){ const i=Math.floor(Math.random()*ZEN.length); playSrc('zen'+i,'../../sounds/music/zen-'+(i+1)+'.mp3'); }
+function toast(m){ let t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1900); }
+
+const WORLDS=[['Meadow','meadow',1,0],['Bluffs','bluffs',2,0],['Canyon','canyon',3,0],
+  ['Cascades','cascades',4,'17,400'],['Sakura','sakura',5,'17,400'],['Emberfall','emberfall',6,'19,800'],
+  ['Lumen Grotto','grotto',7,'22,200'],['Obsidian','obsidian',8,'24,600'],['Aurora Fjord','fjord',9,'27,000'],
+  ['Serengeti','serengeti',10,'29,400'],['Frostpine','frostpine',11,'31,800']];
+
+/* the REAL catalogue (names from the game): 23 balls, 16 trails, 13 celebrations, 15 flags, 6 hats, 6 emotes, 6 aim lines */
+const LOOKS=[
+  ['⚪ Balls',[['Classic','⚪','ok','Equipped'],['Sunny','🟡','ok','Owned'],['Mint','🟢','c','120'],['Sky','🔵','c','120'],['Coral','🟠','c','140'],['Gold','🟡','c','220'],['Ice Crystal','🧊','c','180'],['Lava','🔴','c','160'],['Comet','☄️','c','200'],['Galaxy','🟣','c','240'],['Aurora','🌈','c','260'],['Crystal','🔮','g','40'],['Diamond','💎','g','640'],['Shooting Star','🌟','x','Starter'],['Sovereign','👑','x','Ultimate'],['Amethyst','🟪','x','Plus'],['River Pebble','⚪','c','130'],['Sprout','🌱','c','130'],['Ember','🔥','c','150'],['Jade','🟩','c','150'],['Tidal','🌊','c','160'],['Moonstone','🌙','c','170'],['Solstice','☀️','c','190']]],
+  ['✨ Trails',[['Sunbeam','🌞','ok','Equipped'],['Frost','❄️','c','90'],['Berry','🫐','c','90'],['Fire','🔥','c','120'],['Gold Dust','✨','c','150'],['Stardust','🌌','c','160'],['Rainbow','🌈','c','180'],['Gem Trail','💠','g','75'],['Plus Ribbon','🎗️','x','Plus'],['Leaf Drift','🍃','c','110'],['Bubbles','🫧','c','110'],['Sunset','🌇','c','130'],['Mint Spark','🌿','c','120'],['Comet Dust','☄️','c','150'],['Ember Line','🔥','c','140'],['Dawn Ribbon','🌅','c','150']]],
+  ['🎆 Celebrations',[['Fireworks','🎆','ok','Equipped'],['Candy Confetti','🍬','c','130'],['Gold Rush','🪙','c','150'],['Neon Night','🌃','c','160'],['Dragon Fire','🐉','c','200'],['Prism','🌈','g','230'],['Starfall','🌠','x','Plus'],['Petal Shower','🌸','c','140'],['Bubble Pop','🫧','c','120'],['Frost Burst','❄️','c','130'],['Sunburst','🌟','c','150'],['Thunderclap','⚡','c','170'],['Supernova','💥','c','210']]],
+  ['🚩 Flags',[['Guardians','🛡️','ok','Equipped'],['Red','🚩','ok','Owned'],['Royal','🏳️','c','1,200'],['Meadow','🌼','c','1,200'],['Checkered','🏁','c','1,400'],['Golden','🟨','c','2,000'],['Jolly Roger','🏴‍☠️','c','1,800'],['Treasure','🔶','g','120'],['Plus Banner','🎗️','x','Plus'],['Clover','🍀','c','1,300'],['Sunrise','🌅','c','1,400'],['Starry Night','🌌','c','1,600'],['Harbor','⚓','c','1,500'],['Ruby Banner','🔺','c','2,200'],['Legend','🏆','c','3,000']]],
+  ['🎩 Hats',[['No hat','·','ok','Equipped'],['Golf Cap','🧢','c','1,400'],['Party Hat','🥳','c','1,600'],['Royal Crown','👑','c','3,200'],['Halo','😇','c','2,400'],['Diamond Hat','💎','g','180']]],
+  ['😀 Emotes',[['Thumbs up','👍','ok','Owned'],['Laugh','😂','c','900'],['Too cool','😎','c','1,100'],['On fire','🔥','c','1,200'],['Champion','🏆','c','1,400'],['Sparkle','✨','g','15']]],
+  ['🎯 Aim lines',[['Classic','🎯','ok','Equipped'],['Ember','🟠','g','25'],['Emerald','🟢','g','30'],['Sakura','🌸','g','40'],['Royal Violet','🟣','g','60'],['Aurora','🌈','g','160']]],
+];
+const VAULT=[['Sparkle','✨','emote','g','15'],['Crystal','🔮','ball','g','40'],['Gem Trail','💠','trail','g','75'],
+  ['Treasure','🔶','flag','g','120'],['Diamond Hat','💎','hat','g','180'],['Prism','🌈','cele','g','230'],['Diamond','💎','ball','g','640']];
+const ZEN=['Still Water','Moonlit Green','Soft Fairway','Drifting','Quiet Dawn','Low Tide','Evergreen','Lantern','Snowfall','Home'];
+const SOUNDS=[['Classic','🔊','ok','Equipped'],['Retro Arcade','🕹️','c','1,200'],['Wind Chimes','🎐','c','1,000'],['Taiko Drums','🥁','c','1,300']];
+
+function swatch(n,e,cur,pc){const cls=cur==='ok'?'ok':cur==='g'?'':cur==='x'?'x':'c';
+  const pre=cur==='ok'||cur==='x'?'':cur==='g'?'💎 ':C+' ';
+  return `<div class="sw"><div class="pv">${e}</div><div class="nm">${n}</div><div class="pc ${cls}">${pre}${pc}</div></div>`;}
+
+const BODY={
+  coins(){return `<p class="intro">${C} <b>Coins</b> open worlds, power-ups and looks. Buy a pack, grab a deal, or earn them free every day.</p>
+    <div class="offer hot"><span class="oi">🎁</span><div class="ot"><b>Starter Pack <span class="lim">ENDS IN 71h</span></b>
+      <small>${C} 5,000 + 3 Mulligans + an exclusive ball — once only</small></div><button class="ob">$1.99</button></div>
+    <div class="hd">Coin packs</div>
+    <div class="packs">
+      <div class="pack">${CB}<b>+1,200</b><button class="pr">$0.99</button></div>
+      <div class="pack">${CS}<b>+7,000</b><span class="tg">+17%</span><button class="pr">$4.99</button></div>
+      <div class="pack best"><div class="bv">BEST VALUE</div>${CS}<b>+16,000</b><span class="tg">+33%</span><button class="pr">$9.99</button></div>
+      <div class="pack">${CS}<b>+36,000</b><span class="tg">+50%</span><button class="pr">$19.99</button></div>
+    </div>
+    <div class="hd">Free coins every day</div>
+    <div class="row"><span class="ri">▶️</span><div class="rt"><b>Watch an ad</b><small>+50 coins · 5 a day</small></div><button class="rb gold">+50 ${C}</button></div>
+    <div class="row"><span class="ri">📅</span><div class="rt"><b>Daily challenge</b><small>A new goal every day · pays ${C} 350</small></div><button class="rb gold">Claim</button></div>
+    <div class="row"><span class="ri">⏩</span><div class="rt"><b>×2 coins · 30 min</b><small>Free — watch a short ad</small></div><button class="rb">▶ Free</button></div>
+    <div class="hd">Boost</div>
+    <div class="row"><span class="ri">✖️</span><div class="rt"><b>Coin Doubler · 24h</b><small>Double every coin for a full day</small></div>
+      <div class="two"><button class="rb ci-b">${C} 3,000</button><button class="rb cash">$2.99</button></div></div>`;},
+  gems(){return `<p class="intro">💎 <b>Gems</b> are rare finds hidden on the courses — up to 3 per hole, each found only once. Spend them here on looks you can't get any other way.</p>
+    <div class="row" style="margin-bottom:14px"><span class="ri">💎</span><div class="rt"><b>36 gems to spend</b><small>120 found · 84 spent</small></div><span class="pill">how to find →</span></div>
+    <div class="hd">💎 Gem Vault</div>
+    <div class="grid3">${VAULT.map(v=>swatch(v[0],v[1],v[3],v[4])).join('')}</div>
+    <div class="note">💎 Gems are never sold — only found or won. 🎼 Calm music used to live down here; it now has its own <b>Music</b> tab.</div>`;},
+  worlds(){return `<p class="intro">🌍 11 worlds · 40 holes each. The first 3 are free; unlock any other with coins or a one-off $2.99.</p>
+    <div class="offer hot"><span class="oi">✦</span><div class="ot"><b>Ultimate Pack</b><small>Every paid world + Remove Ads + ${C} 25,000 + the exclusive Sovereign ball</small></div><button class="ob">$24.99</button></div>
+    <div class="offer"><span class="oi">🗺️</span><div class="ot"><b>All Worlds</b><small>Unlock every paid world at once</small></div><button class="ob">$14.99</button></div>
+    <div class="hd">Each world</div>`
+    + WORLDS.map(([n,s,num,price])=>`<div class="row">
+        <span class="ri"><img src="img/${s}.jpg" alt=""></span>
+        <div class="rt"><b>${n}</b><small>World ${num}${price?` · pick one:`:' · free'}</small></div>
+        ${price?`<div class="two"><button class="rb ci-b">${C} ${price}</button><button class="rb cash">$2.99</button></div>`:`<span class="rb ok">✓ Unlocked</span>`}</div>`).join('')
+    + `<div class="hd">Ads</div>
+    <div class="row"><span class="ri">🚫</span><div class="rt"><b>Remove Ads</b><small>No more break ads between holes</small></div><button class="rb cash">$3.99</button></div>`;},
+  looks(){return `<p class="intro">🎨 Dress up your ball and your game. Everything's here — no extra menus to dig through.</p>`
+    + LOOKS.map(([t,items])=>`<div class="hd">${t}</div><div class="grid3">${items.map(i=>swatch(i[0],i[1],i[2],i[3])).join('')}</div>`).join('')
+    + `<div class="offer" style="margin-top:16px"><span class="oi">✨</span><div class="ot"><b>Cosmic Bundle <small style="text-decoration:line-through;color:var(--mut2)">$8.97</small></b><small>Galaxy ball + Rainbow trail + Neon celebration</small></div><button class="ob">$5.99</button></div>`;},
+  music(){const worldOn=soundtrack==='world', zenOn=soundtrack==='zen';
+    return `<p class="intro">🎼 Your game soundtrack. Tap <b>▶</b> to hear it — it stops any other music, so you never hear two at once. Tap <b>Use</b> to play it in game.</p>
+    <div class="hd">Your soundtrack</div>
+    <div class="track ${worldOn?'use':''}">
+      <button class="pl ${nowPlaying==='world'?'playing':''}" onclick="playSrc('world','../../sounds/music/menu.mp3')">${nowPlaying==='world'?'❚❚':'▶'}</button>
+      <div class="tt"><b>World soundtrack</b><small>The original game music — always included</small></div>
+      <button class="use-b ${worldOn?'on':''}" onclick="useTrack('world')">${worldOn?'✓ In use':'Use'}</button></div>
+    <div class="hd">🎼 Zen Collection <span class="pill" style="color:var(--ok);background:rgba(47,145,80,.12)">owned</span>
+      <button class="use-b ${zenOn?'on':''}" style="margin-left:8px" onclick="useTrack('zen')">${zenOn?'✓ In use':'Use'}</button></div>
+    <p class="subhd">Ten calm tracks — in game they always play <b>shuffled</b>, blending one into the next.</p>
+    <button class="shuffle" onclick="shufflePlay()">🔀 Shuffle all tracks</button>
+    ${ZEN.map((t,i)=>`<div class="track">
+      <button class="pl ${nowPlaying==='zen'+i?'playing':''}" onclick="playSrc('zen${i}','../../sounds/music/zen-${i+1}.mp3')">${nowPlaying==='zen'+i?'❚❚':'▶'}</button>
+      <div class="tt"><b>${t}</b><small>Zen · tap ▶ to listen</small></div>
+      ${nowPlaying==='zen'+i?'<span class="now">Playing</span>':''}</div>`).join('')}
+    <div class="hd">🔊 Sounds</div>
+    <p class="subhd">The sound your putt and the ball dropping in the cup make.</p>
+    <div class="grid3">${SOUNDS.map(s=>swatch(s[0],s[1],s[2],s[3])).join('')}</div>
+    <div class="note">In a hole, open <b>Pause</b> and tap <b>◀ ▶</b> to switch track without leaving the game.</div>`;},
+  power(){return `<p class="intro">⚡ One power-up per hole. Stuck? The ⚡ button on the hole gives one free for a short ad (3 a day).</p>
+    ${[['🎯','Guide Line','See your shot\'s real path','1,200'],['↩️','Mulligan','Re-take a shot','1,400'],
+       ['🕳️','Big Cup','Wider hole for one putt','1,600'],['🐌','Slow-mo','Ease a tricky roll','1,200']]
+      .map(p=>`<div class="pu"><i class="e">${p[0]}</i><div class="pt"><b>${p[1]}</b><p>${p[2]}</p></div><button class="pb">${C} ${p[3]}</button></div>`).join('')}
+    <div class="hd">Bundles — save coins</div>
+    <div class="row"><span class="ri">⏪</span><div class="rt"><b>Mulligan 3-pack</b><small>3 Mulligans · save ${C} 600</small></div><button class="rb ci-b">${C} 3,900</button></div>
+    <div class="row"><span class="ri">🎁</span><div class="rt"><b>Helper Bundle</b><small>2 Mulligan · 2 Magnet · 2 Guide · save ${C} 1,400</small></div>
+      <div class="two"><button class="rb ci-b">${C} 8,000</button><button class="rb cash">$3.99</button></div></div>`;},
+  plus(){return `<p class="intro">✦ <b>Guardians Plus</b> — no break ads · ×2 coins · a free power-up every day · a new look every month.</p>
+    <div class="offer plus"><span class="oi">✦</span><div class="ot"><b>Monthly</b><small>7-day free trial, then billed monthly · cancel any time</small></div><button class="ob" style="background:var(--rank);color:#fff">$4.99/mo</button></div>
+    <div class="offer plus"><span class="oi">✦</span><div class="ot"><b>Yearly <span class="lim">SAVE 49%</span></b><small>Best price · billed yearly · cancel any time</small></div><button class="ob" style="background:var(--rank);color:#fff">$29.99/yr</button></div>
+    <p class="intro" style="margin-top:12px">Renews automatically · cancel any time in your store settings · worlds are not included.</p>`;},
+};
+function render(){
+  document.getElementById('wc').innerHTML = C+' 1,240';
+  document.getElementById('tabs').innerHTML = TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+  document.getElementById('body').innerHTML = BODY[tab]();
+}
+function go(k){ if(k!==tab && audio){try{audio.pause();}catch(e){} nowPlaying=null;} tab=k; render(); document.getElementById('body').scrollTop=0; }
+document.getElementById('body').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.classList.contains('pl')||b.classList.contains('use-b')) return;
+  toast('Preview — buying is wired in the real game ✓');
+});
+render();
+</script>
+</body>
+</html>
