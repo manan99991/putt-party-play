@@ -1,1 +1,2 @@
-SLOW| main thread busy at 04:52:28 (sample 3): 63% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+SLOW| main thread busy at 20:42:13 (sample 1): 64% busy in: protocol witness for View.body.getter in conformance SmartPhotoFilesButton<A> | SmartPhotoFilesButton.body.getter | closure #1 in CelebrateView.previewBox.getter | closure #1 in closure #1 in CelebrateView.previewBox.getter
+SLOW| main thread busy at 20:48:05 (sample 4): 67% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:)
