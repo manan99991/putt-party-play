@@ -271,7 +271,7 @@ private fun ImageRenderer(uri: Uri) {
         when {
             b != null -> Image(b.asImageBitmap(), "Image preview", Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
             !done -> CircularProgressIndicator(color = HandyColors.Accent)
-            else -> Text(com.handytools.app.I18n.t("This device can't decode this image format — try “Open with” above."), style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(24.dp))
+            else -> Text(com.handytools.app.I18n.t("This file looks damaged or uses a very rare format this phone can't open — try “Open with” above."), style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(24.dp))
         }
     }
     if (b != null) NoteText(com.handytools.app.I18n.t("Pinch to zoom, drag to pan."))

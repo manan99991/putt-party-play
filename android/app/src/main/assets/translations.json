@@ -56718,5 +56718,15 @@
   "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
   "pt": "Fique ou saia — ele continua e avisa quando terminar.",
   "zh": "留下或离开都行——它会继续处理，完成后通知你。"
+ },
+ "This file looks damaged or uses a very rare format this phone can't open — try “Open with” above.": {
+  "de": "Diese Datei scheint beschädigt zu sein oder hat ein sehr seltenes Format, das dieses Telefon nicht öffnen kann – tippen Sie oben auf „Open with“.",
+  "es": "Este archivo parece dañado o usa un formato muy poco común que este teléfono no puede abrir: toca “Open with” arriba.",
+  "fr": "Ce fichier semble endommagé ou utilise un format très rare que ce téléphone ne peut pas ouvrir — appuyez sur « Open with » ci-dessus.",
+  "hi": "यह फ़ाइल खराब लगती है या बहुत ही दुर्लभ फ़ॉर्मैट में है जिसे यह फ़ोन नहीं खोल सकता — ऊपर “Open with” आज़माएँ।",
+  "it": "Questo file sembra danneggiato o usa un formato molto raro che questo telefono non può aprire: tocca “Open with” qui sopra.",
+  "ja": "このファイルは壊れているか、この端末では開けないごくまれな形式のようです——上の「Open with」をお試しください。",
+  "pt": "Este arquivo parece danificado ou usa um formato muito raro que este telefone não consegue abrir — toque em “Open with” acima.",
+  "zh": "此文件可能已损坏，或使用了本机无法打开的极少见格式——请点按上方的「Open with」。"
  }
 }
