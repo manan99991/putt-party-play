@@ -35,10 +35,14 @@ object SafeBitmap {
                 }
             } catch (_: Throwable) { /* fall through to the BitmapFactory path */ }
         }
-        // Fallback: a bounds pass to choose inSampleSize, then a downsampled decode.
+        // Fallback: read the bytes ONCE, then decode from the byte array. decodeByteArray is robust
+        // where decodeStream returns null on content streams that don't support mark/reset (the root
+        // cause of the File Viewer "can't decode a PNG" bug). Final last resort: ImageDecoder on the
+        // same bytes. A common image (PNG/JPG/WebP/HEIC/GIF) must never dead-end here.
         return try {
+            val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
             var sample = 1
             val longest = maxOf(bounds.outWidth, bounds.outHeight)
             while (longest / sample > maxEdge) sample *= 2
@@ -46,7 +50,12 @@ object SafeBitmap {
                 inSampleSize = sample
                 inPreferredConfig = Bitmap.Config.ARGB_8888
             }
-            ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
-        } catch (_: Throwable) { null }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) runCatching {
+                    ImageDecoder.decodeBitmap(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))) { d, _, _ ->
+                        d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE; d.isMutableRequired = true
+                    }
+                }.getOrNull() else null
+        } catch (_: Throwable) { null } catch (_: OutOfMemoryError) { null }
     }
 }
