@@ -1,0 +1,49 @@
+# Tenzy — must-fix before the NEXT TestFlight build
+
+Manan is testing on-device. **Do not promote a build until he says testing is done
+AND every open item below is fixed.** He was explicit: don't miss a single one.
+
+Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
+
+## Fixed (on branch, awaiting his on-device confirm)
+- [x] **PDF protect — password security hole** — hard gate at the encrypt step
+      (refuses unless password ≥4 chars AND password == confirm) + show-password
+      eye on all 3 fields + live match status. commit 4d911fe5
+- [x] **Find My Phone — remove clap** — clap trigger gone, default off, whistle +
+      anti-theft kept, tile renamed "Whistle to find it". commits 63f9998e / 4d911fe5
+- [x] **Free up space — "Find biggest photos and videos" stuck** — added a scanning
+      stage with live "Checked N…" progress. commit 03a3b4a6 (verify on device)
+- [x] **New neon bolt-T app icon** — shipped (build 50687846686, in TestFlight)
+
+## Open — MUST fix before next build
+- [ ] **Home flicker on tab change** (My Stuff → Home: draws 6 tiles, drops to 3).
+      Root cause: FitSteps re-renders the grid at several scales before it settles.
+      Also: drop the "Most loved" 6-up, show 3. NEEDS a recording to fix exactly.
+- [ ] **Multi-select everywhere** — the video button from Home picks only ONE video;
+      multi-select must work for videos, images and files from every entry point.
+- [ ] **Swipe-to-select** multiple files (drag across) does not work.
+- [ ] **First-use per-tool explainer** — one-time, very simple: what the tool CAN and
+      CANNOT do + how it works + a simple demo explanation (incl. the video tools).
+- [ ] **.VOB (and heavy video) — no scrubber/progress bar** in the player.
+- [ ] **.VOB — video effects didn't apply.** Part of the capability engine below.
+- [ ] **File/video capability decision engine** (the big one). Every file must at least
+      OPEN. The "brain" classifies by format + size + length and shows only the tools
+      that can truly deliver, each hidden one with an honest reason. Effects apply to
+      the WHOLE video with accurate progress + ETA + a working placeholder/preview;
+      unprocessable formats get transcoded first with a clear "preparing" step.
+      Draft rules (Manan said I decide): short (≤2 min, ≤500 MB) → all tools incl. GIF/
+      effects; long/heavy (>10 min OR >2 GB) → open, shrink, convert, trim only (no GIF/
+      effects), with a reason shown.
+
+## Open — carry-over / housekeeping (confirm before build)
+- [ ] **Android port** of every iOS-first change above (billboard, flicker fix,
+      onboarding dark recolor, free-up-space scan, new icon, clap removal, PDF fix).
+      Mandatory gate before any Android store build.
+- [ ] **Smoke tests assert real OUTPUT**, not just that a screen opens (so a dead/
+      under-delivering tool fails the suite).
+- [ ] **AdMob** stays wired but OFF (masterEnabled=false). Decide AdMob-linked vs
+      cold-launch cost. Remove dead `pub-5414801919054534` from docs/app-ads.txt.
+
+## Needed from Manan to fix the UI items right (not guess)
+- A 3–5s screen recording of: the Home flicker, and the single-video pick.
+  Or green-light to run the mobileqa/Appium harness against the connected iPhone.
