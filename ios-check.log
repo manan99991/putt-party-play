@@ -19,76 +19,15 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/tsolomko/SWCompression
+Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
 
 Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
 
+Fetching from https://github.com/tsolomko/SWCompression
+
 Fetching from https://github.com/superuser404notfound/FFmpegBuild
-
-Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
-
-Fetching from https://github.com/tsolomko/BitByteData
-
-Fetching from https://github.com/vector-im/ogg-swift.git
-
-Fetching from https://github.com/vector-im/opus-swift
-
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
-
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘swift-package-manager-google-mobile-ads’
-
-Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
-
-Resolved source packages:
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-
-resolved source packages: StbVorbis, TFLite, Unrar, YbridOpus, SwiftOGG, GoogleMobileAds, SWCompression, YbridOgg, FFmpegBuild, GoogleUserMessagingPlatform, BitByteData
 == build.log (compile errors)
-** TEST BUILD SUCCEEDED **
-== unit (0 passed) + smoke ( passed) failures
+== unit ( passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
 == unit.log raw tail (for when nothing ran)
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
 == smoke.log raw tail
