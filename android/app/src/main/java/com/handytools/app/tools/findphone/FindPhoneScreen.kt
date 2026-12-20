@@ -6,7 +6,6 @@ import android.app.WallpaperManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -265,7 +264,7 @@ private fun LostScreenEditor(onClose: () -> Unit) {
     var done by remember { mutableStateOf<String?>(null) }
     val dm = ctx.resources.displayMetrics
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) photo = runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 2 }) } }.getOrNull()
+        if (uri != null) photo = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560)
         done = null
     }
     val preview = remember(phone, note, photo) {

@@ -56649,16 +56649,6 @@
   "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem, veja cada antes e depois e recupere o espaço — os originais vão para a lixeira por 30 dias e nunca são apagados para sempre.",
   "zh": "扫描手机中最大的照片和视频，一次性批量压缩且不损失画质，查看每一张的前后对比，然后把空间拿回来——原文件会在回收站保留30天，绝不会被永久删除。"
  },
- "Keep going or leave — it carries on and tells you when it's done.": {
-  "de": "Weitermachen oder weggehen – es läuft weiter und sagt Bescheid, wenn es fertig ist.",
-  "es": "Sigue aquí o sal: continúa y te avisa cuando termine.",
-  "fr": "Reste ou quitte — ça continue et te prévient quand c'est fini.",
-  "hi": "यहीं रहें या चले जाएं — यह चलता रहता है और पूरा होने पर बता देता है.",
-  "it": "Resta o esci: continua e ti avvisa quando ha finito.",
-  "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
-  "pt": "Fique ou saia — ele continua e avisa quando terminar.",
-  "zh": "留下或离开都行——它会继续处理，完成后通知你。"
- },
  "Protect it from theft": {
   "de": "Vor Diebstahl schützen",
   "es": "Protégelo del robo",
@@ -56718,5 +56708,25 @@
   "ja": "盗難から守り、紛失時には鳴らす",
   "pt": "Proteja contra roubo ou faça tocar se perder",
   "zh": "防止被盗，或在丢失时响铃"
+ },
+ "Keep going or leave — it carries on and tells you when it's done.": {
+  "de": "Weitermachen oder weggehen – es läuft weiter und sagt Bescheid, wenn es fertig ist.",
+  "es": "Sigue aquí o sal: continúa y te avisa cuando termine.",
+  "fr": "Reste ou quitte — ça continue et te prévient quand c'est fini.",
+  "hi": "यहीं रहें या चले जाएं — यह चलता रहता है और पूरा होने पर बता देता है.",
+  "it": "Resta o esci: continua e ti avvisa quando ha finito.",
+  "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
+  "pt": "Fique ou saia — ele continua e avisa quando terminar.",
+  "zh": "留下或离开都行——它会继续处理，完成后通知你。"
+ },
+ "This file looks damaged or uses a very rare format this phone can't open — try “Open with” above.": {
+  "de": "Diese Datei scheint beschädigt zu sein oder hat ein sehr seltenes Format, das dieses Telefon nicht öffnen kann – tippen Sie oben auf „Open with“.",
+  "es": "Este archivo parece dañado o usa un formato muy poco común que este teléfono no puede abrir: toca “Open with” arriba.",
+  "fr": "Ce fichier semble endommagé ou utilise un format très rare que ce téléphone ne peut pas ouvrir — appuyez sur « Open with » ci-dessus.",
+  "hi": "यह फ़ाइल खराब लगती है या बहुत ही दुर्लभ फ़ॉर्मैट में है जिसे यह फ़ोन नहीं खोल सकता — ऊपर “Open with” आज़माएँ।",
+  "it": "Questo file sembra danneggiato o usa un formato molto raro che questo telefono non può aprire: tocca “Open with” qui sopra.",
+  "ja": "このファイルは壊れているか、この端末では開けないごくまれな形式のようです——上の「Open with」をお試しください。",
+  "pt": "Este arquivo parece danificado ou usa um formato muito raro que este telefone não consegue abrir — toque em “Open with” acima.",
+  "zh": "此文件可能已损坏，或使用了本机无法打开的极少见格式——请点按上方的「Open with」。"
  }
 }

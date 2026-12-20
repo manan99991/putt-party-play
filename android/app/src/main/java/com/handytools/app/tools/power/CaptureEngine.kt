@@ -2,7 +2,6 @@ package com.handytools.app.tools.power
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -325,13 +324,9 @@ object CaptureClassifier {
 /** Bitmap in/out for Capture: decode with EXIF rotation, scale for OCR, and save as PDF / JPEG. */
 object CaptureImages {
     fun load(ctx: Context, uri: Uri, maxDim: Int = 3200): Bitmap? = runCatching {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        var sample = 1
-        while (bounds.outWidth / sample > maxDim || bounds.outHeight / sample > maxDim) sample *= 2
-        val decoded = ctx.contentResolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
-        } ?: return null
+        // Robust byte-based decode (no EXIF rotation — the orientation block below handles that, incl.
+        // flips), so a valid photo on a content stream that can't mark/reset never dead-ends.
+        val decoded = com.handytools.app.SafeBitmap.decodeBytes(ctx, uri, maxDim) ?: return null
         val orientation = runCatching {
             ctx.contentResolver.openInputStream(uri)?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
         }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL

@@ -148,8 +148,11 @@ object FileViewer {
 
     private fun img(ctx: Context, uri: Uri, name: String, size: Long, mime: String, label: String): Meta {
         val dim = try {
+            // Byte-based bounds read: decodeStream returns no size on content streams that can't
+            // mark/reset, so the dimension label would silently go blank on valid images.
+            val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, o) }
+            if (bytes != null) android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
             if (o.outWidth > 0) "${o.outWidth} × ${o.outHeight}px" else null
         } catch (_: Exception) { null }
         return Meta(name, size, mime, Kind.IMAGE, label, dim)

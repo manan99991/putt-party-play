@@ -210,4 +210,21 @@ class FileOpenOnDeviceTest {
         assertFilePage("ACTION_VIEW no-type (event.ics)")
         device.pressHome()
     }
+
+    /**
+     * 19 Dec regression (Manan hit it on his phone): a standard PNG showed "This device can't decode this image format".
+     * The File Viewer's shared decode path (FileViewer.decodeImageSmart → DocEngine.loadBitmap) must return a REAL,
+     * usable bitmap for every common image format off a content:// URI — never null, never the dead-end message. This
+     * asserts the OUTPUT (a non-empty, non-recycled bitmap with real dimensions), not that a screen merely opened.
+     */
+    @Test fun fileViewerDecodesCommonImageFormatsToARealBitmap() {
+        for (name in listOf("img.png", "img.jpg", "img.webp", "img.gif")) {
+            val uri = content(fixture(name))
+            val bmp = com.handytools.app.tools.power.FileViewer.decodeImageSmart(ctx, uri)
+            assertNotNull("$name must decode to a bitmap, not the 'can't decode' dead-end", bmp)
+            assertTrue("$name decoded to an empty bitmap", bmp!!.width > 0 && bmp.height > 0)
+            assertTrue("$name bitmap was recycled before use", !bmp.isRecycled)
+            android.util.Log.i("FILEOPEN", "FILEOPEN| decode $name -> ${bmp.width}x${bmp.height}")
+        }
+    }
 }

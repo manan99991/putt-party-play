@@ -88,37 +88,6 @@ jobs:
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-      - name: Freeze gate (cool-box measurement) — isolated, before the heating runs
-        # DIAGNOSTIC MEASUREMENT (continue-on-error — it informs, it does NOT replace the real gate below, which still
-        # runs after the full every-tool smoke and still decides the build). Runs ONLY FreezeGateTests here, FIRST,
-        # while the mini is coolest (before the 8-min unit + 15-min smoke heat it), with the Home shaders pre-warmed by
-        # two quick launches — so the ms reflect a cool launch on a warm-shader sim, not a hot, 20-min-loaded box.
-        # Captures the FREEZE| maxStallMs lines, then restores a clean granted sim for the unit step.
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          set +e
-          : > freezegate-cool.log
-          APP=$(ls -d DD/Build/Products/*-iphonesimulator/*.app 2>/dev/null | head -1)
-          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
-          echo "app=$APP bundle=$BUNDLE" | tee -a freezegate-cool.log
-          # Warm the Home Metal/shader pipeline with two quick launches so this reflects a warm-shader launch (the real
-          # gate below runs after smoke, which also leaves shaders warm). Cheap: ~2x6s, nothing like the 15-min smoke.
-          xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -1
-          for n in 1 2; do
-            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -route home > /dev/null 2>&1 &
-            p=$!; sleep 6; xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null; wait "$p" 2>/dev/null
-          done
-          rm -rf TestResults-freezecool.xcresult
-          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
-            -destination "id=$SIM_UDID" -only-testing:HandyToolsUITests/FreezeGateTests \
-            -resultBundlePath TestResults-freezecool.xcresult 2>&1 | tee freezecool.log \
-            | grep -E "FREEZE\||Test Case .*(passed|failed)|the main thread was blocked|TEST (SUCCEEDED|FAILED)" >> freezegate-cool.log
-          echo "==== cool-box freeze gate ===="; grep -E "FREEZE\||the main thread was blocked|Test Case .*(passed|failed)" freezecool.log | sed 's#/Users/[^ ]*/##'
-          # Restore a clean, permission-granted sim so the unit step runs exactly as before.
-          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
-          xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
-          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
       - name: Unit tests (engine) — reuse DD, no rebuild
         timeout-minutes: 45
         run: |
@@ -156,56 +125,11 @@ jobs:
             tail -25 smoke.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::smoke: /'
             exit 1
           fi
-      - name: Profile first-frame cost — attribute the cold-launch / tool-page stall
-        # Runs AFTER the gate (so it can never perturb unit/smoke). Launches the already-built app directly — no
-        # rebuild — for the three freeze-gate routes with -uitest -profile and captures the app's TENZY_PROF console
-        # lines: App.init cost, the aurora render ms, per-phase marks (home.body / builder.body / home.firstframe),
-        # and the whole-launch worst main-thread stall (the FreezeGate's number).
-        #
-        # For EACH route it erases the sim (fresh Metal/shader state), installs, then launches TWICE back-to-back
-        # WITHOUT erasing between: launch 1 = cold shaders, launch 2 = warm. If the residual stall is one-time
-        # cold-sim/shader-compile tax it drops sharply on launch 2; if it is real recurring first-layout work it
-        # stays. `if: always()` + `continue-on-error` so it runs and publishes even if the gate failed, never fails it.
-        if: always()
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          set +e
-          : > prof.log
-          APP=$(ls -d DD/Build/Products/*-iphonesimulator/*.app 2>/dev/null | head -1)
-          echo "app = $APP" | tee -a prof.log
-          [ -z "$APP" ] && { echo "no built .app found — skipping profile" | tee -a prof.log; exit 0; }
-          BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist" 2>/dev/null)
-          echo "bundle = $BUNDLE" | tee -a prof.log
-          one_launch() {   # $1 = route, $2 = launch label (cold/warm)
-            local r="$1" lbl="$2" out="route-$1-$2.txt"
-            echo "   -- launch=$lbl route=$r --" >> prof.log
-            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
-            rm -f "$out"
-            # macOS has no `timeout`: stream the console in the background, let it settle, then terminate the app so
-            # the console stream (and this launch command) ends. The +5s maxStallMs line needs the app alive past 5s.
-            xcrun simctl launch --console "$SIM_UDID" "$BUNDLE" -uitest -profile -route "$r" > "$out" 2>&1 &
-            local lpid=$!
-            sleep 9
-            xcrun simctl terminate "$SIM_UDID" "$BUNDLE" 2>/dev/null
-            wait "$lpid" 2>/dev/null
-            grep -a "TENZY_PROF" "$out" | sed "s/^/   [$lbl] /" >> prof.log || echo "   (no TENZY_PROF captured)" >> prof.log
-          }
-          for r in home cleaner shrinkvideos; do
-            echo "---- route=$r (fresh sim, then cold vs warm) ----" >> prof.log
-            xcrun simctl shutdown "$SIM_UDID" 2>/dev/null; xcrun simctl erase "$SIM_UDID" 2>/dev/null
-            xcrun simctl boot "$SIM_UDID" 2>/dev/null; xcrun simctl bootstatus "$SIM_UDID" -b
-            for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p "$BUNDLE" 2>/dev/null; done
-            xcrun simctl install "$SIM_UDID" "$APP" 2>&1 | tail -1
-            one_launch "$r" cold
-            one_launch "$r" warm
-          done
-          echo "==== TENZY_PROF summary ===="; cat prof.log
       - name: Publish build log
         if: always()
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set +e  # diagnostics: a grep with no match must never fail this publish step
-          { echo "== freeze gate (COOL-BOX isolated measurement: cold launch, warm shaders, before the heating runs)"; cat ios/freezegate-cool.log 2>/dev/null; echo "== profile (TENZY_PROF: where the first-frame time goes)"; cat ios/prof.log 2>/dev/null; echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
+          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (compile errors)"; grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" ios/build.log 2>/dev/null | head -200; echo "== unit ($(grep -cE "Test Case .*passed" ios/unit.log 2>/dev/null) passed) + smoke ($(grep -cE "Test Case .*passed" ios/smoke.log 2>/dev/null) passed) failures"; grep -hE "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/unit.log ios/smoke.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; a final 'started' with no result is the one that hung)"; grep -hE "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/unit.log ios/smoke.log 2>/dev/null | tail -80; echo "== unit.log raw tail (for when nothing ran)"; tail -30 ios/unit.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; echo "== smoke.log raw tail"; tail -30 ios/smoke.log 2>/dev/null | grep -vE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|NSDebug|NSBundle|NSFile|NSUnderlying|prerequisite|could.* be loaded"; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true

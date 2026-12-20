@@ -4,7 +4,6 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.IntentSender
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
@@ -132,10 +131,7 @@ internal object CleanupEngine {
 
     private fun tinyGray(ctx: Context, uri: Uri): Bitmap? = runCatching {
         val src = if (Build.VERSION.SDK_INT >= 29) ctx.contentResolver.loadThumbnail(uri, Size(96, 96), null)
-        else {
-            val opts = BitmapFactory.Options().apply { inSampleSize = 16 }
-            ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
-        } ?: return null
+        else com.handytools.app.SafeBitmap.decode(ctx, uri, 96) ?: return null
         val small = Bitmap.createScaledBitmap(src, 64, 64, true)
         if (small != src) src.recycle()
         small

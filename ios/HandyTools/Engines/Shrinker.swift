@@ -149,5 +149,32 @@ enum Shrinker {
         return (chosen.reduce(0) { $0 + $1.saving }, chosen.count, true)
     }
 
+    /// Mixed photos + videos (the bulk Free-up-space flow): same as `keep`, but the resource type for each new copy is
+    /// read from its original asset (video vs photo), so one batch of both kinds keeps in a single iPhone delete prompt.
+    @MainActor static func keepMixed(_ made: [Made]) async -> (freed: Int, kept: Int, deleted: Bool) {
+        let chosen = made.filter(\.keepNew)
+        guard !chosen.isEmpty else { return (0, 0, false) }
+        let originals = PHAsset.fetchAssets(withLocalIdentifiers: chosen.map(\.id), options: nil)
+        var byID: [String: PHAsset] = [:]
+        originals.enumerateObjects { a, _, _ in byID[a.localIdentifier] = a }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                for m in chosen {
+                    let o = byID[m.id]
+                    let req = PHAssetCreationRequest.forAsset()
+                    req.addResource(with: o?.mediaType == .video ? .video : .photo, fileURL: m.file, options: nil)
+                    req.creationDate = o?.creationDate
+                    req.location = o?.location
+                    req.isFavorite = o?.isFavorite ?? false
+                }
+            }
+        } catch { return (0, 0, false) }
+        let deleted = await SmartVideos.deleteOriginals(chosen.map(\.id))
+        if !deleted { return (0, chosen.count, false) }
+        for m in made { try? FileManager.default.removeItem(at: m.file) }
+        DeletedNote.show(.photos)
+        return (chosen.reduce(0) { $0 + $1.saving }, chosen.count, true)
+    }
+
     static func size(_ n: Int) -> String { ByteCountFormatter.string(fromByteCount: Int64(n), countStyle: .file) }
 }

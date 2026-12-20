@@ -3,7 +3,6 @@ package com.handytools.app.tools.autoruns
 import android.content.ContentUris
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -49,15 +48,9 @@ object PhotoDays {
     }.getOrDefault(emptyList())
 
     /** A photo decoded small (its long side about [px]), upright. */
-    fun small(ctx: Context, uri: Uri, px: Int = 512): Bitmap? = runCatching {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        var sample = 1
-        while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= px) sample *= 2
-        val b = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) } ?: return null
-        val deg = runCatching { ctx.contentResolver.openInputStream(uri)?.use { androidx.exifinterface.media.ExifInterface(it).rotationDegrees } ?: 0 }.getOrDefault(0)
-        if (deg == 0) b else Bitmap.createBitmap(b, 0, 0, b.width, b.height, android.graphics.Matrix().apply { postRotate(deg.toFloat()) }, true).also { if (it !== b) b.recycle() }
-    }.getOrNull()
+    fun small(ctx: Context, uri: Uri, px: Int = 512): Bitmap? =
+        // Robust + upright (EXIF-oriented) via the shared decoder, so a valid photo never dead-ends.
+        com.handytools.app.SafeBitmap.decode(ctx, uri, px)
 
     /** How sharp a picture is, 0 (blurry or flat) … 1 (crisp): the average luminance gradient on a 64×64 sampling. */
     fun sharpness(b: Bitmap): Double {

@@ -211,16 +211,34 @@ final class ShareModel: ObservableObject {
 
     /// Opens a photo at sharing size (longest side up to 3000 px) without ever decoding the full original,
     /// which keeps a 48 MP photo inside the small memory a share sheet is allowed.
+    ///
+    /// Best-effort, so a valid shared photo never dead-ends with "Couldn't open this photo": first the
+    /// memory-light thumbnail off the file URL; if that URL-backed source fails (odd container, a URL the
+    /// source won't open), read the bytes and try a data-backed thumbnail; as a last resort decode the
+    /// whole image with UIImage(data:) (ImageIO — handles PNG/JPG/WebP/HEIC/GIF) and scale it down. Only a
+    /// truly undecodable file returns nil.
     static func downsized(_ url: URL, maxPixel: CGFloat = 3000) -> UIImage? {
-        guard let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }
         let opts: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceThumbnailMaxPixelSize: maxPixel,
             kCGImageSourceShouldCacheImmediately: true,
         ]
-        guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
-        return UIImage(cgImage: cg)
+        if let src = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+           let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) {
+            return UIImage(cgImage: cg)
+        }
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        if let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+           let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) {
+            return UIImage(cgImage: cg)
+        }
+        guard let full = UIImage(data: data) else { return nil }
+        let longest = max(full.size.width, full.size.height)
+        if longest <= maxPixel || longest == 0 { return full }
+        let scale = maxPixel / longest
+        let size = CGSize(width: full.size.width * scale, height: full.size.height * scale)
+        return UIGraphicsImageRenderer(size: size).image { _ in full.draw(in: CGRect(origin: .zero, size: size)) }
     }
 
     /// A shared file of one kind (a PDF), copied into the private folder under `name`.

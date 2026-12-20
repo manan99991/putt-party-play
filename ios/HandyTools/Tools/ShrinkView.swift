@@ -64,6 +64,7 @@ struct ShrinkView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button { find() } label: { Label(L(videos ? "Find big videos" : "Find big photos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("shrink-find")
+            ReclaimDoor()
             if noAccess {
                 Text(L("Tenzy needs access to your Photos to find and shrink them.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber)
                 if let u = URL(string: UIApplication.openSettingsURLString) { Link(L("Open Settings"), destination: u).font(HandyFont.bodyStrong) }
@@ -296,8 +297,8 @@ struct ShrinkView: View {
 
 private struct PlayURL: Identifiable { let url: URL; var id: String { url.path } }
 
-/// A shrunk photo next to its original, to see they look the same before keeping it.
-private struct PhotoCompare: View {
+/// A shrunk photo next to its original, to see they look the same before keeping it. (Shared with ReclaimView.)
+struct PhotoCompare: View {
     let made: Shrinker.Made
     @Environment(\.dismiss) private var dismiss
     @State private var showNew = true

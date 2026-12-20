@@ -79998,5 +79998,65 @@
   "ja": "このままでも、離れても大丈夫。処理は続き、終わったら通知します。",
   "pt": "Fique ou saia — ele continua e avisa quando terminar.",
   "zh": "留下或离开都行——它会继续处理，完成后通知你。"
+ },
+ "Shrink the biggest photos and videos in one batch — same picture, space back.": {
+  "de": "Verkleinern Sie die größten Fotos und Videos in einem Durchgang – gleiches Bild, Platz zurück.",
+  "es": "Reduce las fotos y los vídeos más grandes de una vez: misma imagen, espacio recuperado.",
+  "fr": "Réduisez les plus grandes photos et vidéos en une fois : même image, espace récupéré.",
+  "hi": "सबसे बड़ी फ़ोटो और वीडियो को एक ही बार में छोटा करें — वही तस्वीर, जगह वापस।",
+  "it": "Riduci le foto e i video più grandi in una sola volta: stessa immagine, spazio recuperato.",
+  "ja": "いちばん大きい写真や動画をまとめて小さく——画質はそのまま、空き容量が戻ります。",
+  "pt": "Reduza as maiores fotos e vídeos de uma só vez — mesma imagem, espaço de volta.",
+  "zh": "一次缩小最大的照片和视频——画质不变，腾出空间。"
+ },
+ "Tap Find the biggest — your largest photos and videos come first.": {
+  "de": "Tippen Sie auf „Die größten finden“ – Ihre größten Fotos und Videos stehen oben.",
+  "es": "Toca Buscar los más grandes: tus fotos y vídeos más grandes aparecen primero.",
+  "fr": "Appuyez sur Trouver les plus grands : vos plus grandes photos et vidéos s’affichent en premier.",
+  "hi": "सबसे बड़े ढूँढें पर टैप करें — आपकी सबसे बड़ी फ़ोटो और वीडियो सबसे पहले दिखती हैं।",
+  "it": "Tocca Trova i più grandi: le foto e i video più grandi compaiono per primi.",
+  "ja": "「いちばん大きいものを探す」をタップ——大きい写真や動画が先頭に並びます。",
+  "pt": "Toque em Encontrar os maiores — as suas maiores fotos e vídeos aparecem primeiro.",
+  "zh": "点按「查找最大的」——最大的照片和视频会排在最前面。"
+ },
+ "Keep the Biggest 20, choose Biggest 50 or Pick all, or swipe to pick your own.": {
+  "de": "Behalten Sie die größten 20, wählen Sie die größten 50 oder Alle auswählen – oder wischen Sie, um selbst auszuwählen.",
+  "es": "Quédate con los 20 más grandes, elige los 50 más grandes o Seleccionar todo, o desliza para elegir tú mismo.",
+  "fr": "Gardez les 20 plus grands, choisissez les 50 plus grands ou Tout sélectionner, ou balayez pour choisir vous-même.",
+  "hi": "सबसे बड़े 20 रखें, सबसे बड़े 50 या सभी चुनें चुनें, या खुद चुनने के लिए स्वाइप करें।",
+  "it": "Tieni i 20 più grandi, scegli i 50 più grandi o Seleziona tutto, oppure scorri per scegliere da te.",
+  "ja": "大きい順に20件のまま、または大きい順に50件・すべて選択を選ぶか、スワイプして自分で選びます。",
+  "pt": "Fique com os 20 maiores, escolha os 50 maiores ou Selecionar tudo, ou deslize para escolher você mesmo.",
+  "zh": "保留最大的 20 个，选择最大的 50 个或全选，也可以滑动自己挑选。"
+ },
+ "Tap Shrink. It carries on if you leave and tells you when it's done.": {
+  "de": "Tippen Sie auf Verkleinern. Es läuft weiter, wenn Sie die App verlassen, und meldet sich, wenn es fertig ist.",
+  "es": "Toca Reducir. Continúa aunque salgas y te avisa cuando termina.",
+  "fr": "Appuyez sur Réduire. L’opération continue si vous quittez et vous prévient une fois terminée.",
+  "hi": "छोटा करें पर टैप करें। आप ऐप छोड़ दें तो भी यह चलता रहता है और पूरा होने पर बता देता है।",
+  "it": "Tocca Riduci. Continua anche se esci e ti avvisa quando ha finito.",
+  "ja": "「小さくする」をタップ。アプリを離れても処理は続き、終わると知らせます。",
+  "pt": "Toque em Reduzir. Continua mesmo se você sair e avisa quando terminar.",
+  "zh": "点按「缩小」。即使你离开也会继续，完成后会通知你。"
+ },
+ "Look at each before and after, then tap Keep — iPhone moves the originals to Recently Deleted for 30 days.": {
+  "de": "Sehen Sie sich jedes Vorher und Nachher an und tippen Sie dann auf Behalten – das iPhone verschiebt die Originale für 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Mira cada antes y después y luego toca Conservar: el iPhone mueve los originales a Eliminados recientemente durante 30 días.",
+  "fr": "Regardez chaque avant/après, puis appuyez sur Conserver : l’iPhone déplace les originaux vers Supprimés récemment pendant 30 jours.",
+  "hi": "हर पहले और बाद को देखें, फिर रखें पर टैप करें — iPhone मूल फ़ाइलें 30 दिनों के लिए हाल ही में हटाए गए में भेज देता है।",
+  "it": "Guarda ogni prima e dopo, poi tocca Conserva: l’iPhone sposta gli originali in Eliminati di recente per 30 giorni.",
+  "ja": "それぞれのビフォー・アフターを見て「残す」をタップ——iPhone が元の写真を30日間「最近削除した項目」に移します。",
+  "pt": "Veja cada antes e depois e toque em Manter — o iPhone move os originais para Eliminados recentemente por 30 dias.",
+  "zh": "查看每张的前后对比，然后点按「保留」——iPhone 会把原件移到「最近删除」，保留 30 天。"
+ },
+ "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, and get the space back. You see every before and after first, and the originals go to Recently Deleted in Photos for 30 days — nothing is deleted for good.": {
+  "de": "Durchsuchen Sie Ihr Telefon nach den größten Fotos und Videos, verkleinern Sie einen ganzen Stapel auf einmal ohne Bildverlust und holen Sie sich den Platz zurück. Sie sehen zuerst jedes Vorher und Nachher, und die Originale landen für 30 Tage in „Zuletzt gelöscht“ in Fotos – nichts wird endgültig gelöscht.",
+  "es": "Busca en tu teléfono las fotos y los vídeos más grandes, reduce todo un lote de una vez sin perder la imagen y recupera el espacio. Primero ves cada antes y después, y los originales van a Eliminados recientemente en Fotos durante 30 días: no se borra nada para siempre.",
+  "fr": "Analysez votre téléphone pour trouver les plus grandes photos et vidéos, réduisez tout un lot d’un coup sans perdre l’image et récupérez l’espace. Vous voyez d’abord chaque avant/après, et les originaux vont dans Supprimés récemment de Photos pendant 30 jours — rien n’est supprimé définitivement.",
+  "hi": "अपने फ़ोन में सबसे बड़ी फ़ोटो और वीडियो खोजें, पूरे बैच को तस्वीर खोए बिना एक साथ छोटा करें, और जगह वापस पाएँ। आप पहले हर पहले और बाद को देखते हैं, और मूल फ़ाइलें 30 दिनों के लिए फ़ोटो के हाल ही में हटाए गए में चली जाती हैं — कुछ भी हमेशा के लिए नहीं मिटता।",
+  "it": "Cerca nel telefono le foto e i video più grandi, riduci un intero lotto in una volta senza perdere l’immagine e recupera lo spazio. Vedi prima ogni prima e dopo, e gli originali vanno in Eliminati di recente in Foto per 30 giorni: nulla viene cancellato per sempre.",
+  "ja": "スマホの中からいちばん大きい写真や動画を探し、まとめて画質を落とさずに小さくして、空き容量を取り戻します。まず一つひとつのビフォー・アフターを確認でき、元のファイルは「写真」の「最近削除した項目」に30日間残ります——完全に消えることはありません。",
+  "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem e recupere o espaço. Você vê primeiro cada antes e depois, e os originais vão para Eliminados recentemente em Fotos por 30 dias — nada é apagado para sempre.",
+  "zh": "扫描手机里最大的照片和视频，一次缩小一整批而不损失画质，腾出空间。你会先看到每一张的前后对比，原件会放入「照片」的「最近删除」，保留 30 天——不会被永久删除。"
  }
 }

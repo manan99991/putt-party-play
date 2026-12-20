@@ -22,7 +22,6 @@ struct TenzyApp: App {
     @AppStorage(Localizer.key) private var language = ""
 
     init() {
-        if Launch.profile { LaunchProf.reset() }
         if Launch.uitest { FreezeWatch.shared.start() }   // the "no freeze" gate: records the worst main-thread stall for the UI test to read
         Diagnostics.shared.start()
         ToolNotifications.shared.install()   // so a tapped tool reminder opens that tool
@@ -36,16 +35,6 @@ struct TenzyApp: App {
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
         // 7 Dec: the first talk with the notification service can wait on it; done here, off the main thread.
         Task.detached(priority: .utility) { _ = await UNUserNotificationCenter.current().notificationSettings() }
-        if Launch.profile {
-            let route = Launch.route ?? "home"
-            LaunchProf.mark("init.end")   // t since launch-start ≈ App.init cost
-            // Print the worst main-thread stall of the whole launch a few seconds in, after first paint + any
-            // deferred work (the aurora render) has run — the same number the FreezeGate reads.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-                let stallLine = "TENZY_PROF| route=\(route) maxStallMs=\(FreezeWatch.shared.maxStallMs)"
-                NSLog("%@", stallLine); print(stallLine)
-            }
-        }
     }
     @Environment(\.scenePhase) private var phase
 
@@ -101,8 +90,8 @@ struct TenzyApp: App {
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
-                // AdMob (free tier only): the first foreground kicks off UMP consent then the ad SDK, after first frame.
-                // No-op for Pro/trial users and under UI tests / screenshots (AdsBootstrap.allowed guards it).
+                // AdMob (free tier only): first foreground kicks off UMP consent then the ad SDK, after first frame.
+                // No-op for Pro/trial and under UI tests / screenshots (AdsBootstrap.allowed guards it).
                 if p == .active, !Launch.uitest, !Launch.screenshots { AdsBootstrap.start() }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
@@ -236,6 +225,7 @@ struct Tool: Identifiable {
     Tool(id: "cleaner",    name: "Cleaner",          blurb: "Free up space on your phone",     icon: "sparkles",                            page: 1, asset: "tool_cleaner", keywords: ["clean","cleaner","storage","space","free up","duplicate","duplicates","screenshots","large","big","videos","photos","photo","images","image","pictures","delete","declutter","full"]),
     Tool(id: "shrinkvideos", name: "Shrink Videos",  blurb: "Smaller videos, same picture",   icon: "film.stack",                          page: 6, asset: "tool_shrinkvideos", keywords: ["shrink","compress","smaller","video","videos","storage","space","free up","gb","hevc","reduce","big","large","full"]),
     Tool(id: "shrinkphotos", name: "Shrink Photos",  blurb: "Smaller photos, same picture",   icon: "photo.stack",                         page: 6, asset: "tool_shrinkphotos", keywords: ["shrink","compress","smaller","photo","photos","pictures","jpeg","jpg","png","heic","storage","space","free up","reduce","big","large"]),
+    Tool(id: "reclaim",    name: "Free up space",    blurb: "Shrink the biggest photos & videos",   icon: "internaldrive.fill",             page: 6, asset: "tool_shrinkvideos", keywords: ["free up space","free space","reclaim","storage","space","full","out of space","phone full","shrink","compress","biggest","largest","bulk","batch","photos","videos","photo","video","gb","low storage","make room","clean up"]),
     // ── Page 2 · Scan, read & organize ────────────────────────
     Tool(id: "scan",       name: "Scan",             blurb: "Scan papers into clean PDFs",       icon: "doc.viewfinder.fill",                 page: 2, asset: "tool_scan", keywords: ["scan","scanner","document","pdf","ocr","sign","signature","fill","form","flatten","merge","split","pages","business card","handwriting"]),
     Tool(id: "datagrab",   name: "Data Grabber",     blurb: "Receipts, cards and tables into rows or contacts",   icon: "tablecells.fill",                     page: 2, ai: true, asset: "tool_datagrab", keywords: ["receipt","table","data","extract","csv","spreadsheet","contact","business card","calendar","event","expense","ai"]),
@@ -522,6 +512,7 @@ struct ToolDestination: View {
         case "cleaner": CleanerView()
         case "shrinkvideos": ShrinkView(media: .videos)
         case "shrinkphotos": ShrinkView(media: .photos)
+        case "reclaim": ReclaimView()
         // Everything else is being built — show an honest placeholder, never a blank screen.
         case "lens": LensView()
         case "memory": MemoryView()
@@ -615,9 +606,6 @@ enum Launch {
     static var route: String? { args.firstIndex(of: "-route").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
     static var screenshots: Bool { args.contains("-screenshots") }
     static var uitest: Bool { args.contains("-uitest") }
-    /// Launch profiling: the app prints `TENZY_PROF|` timing lines (init cost, aurora render, worst main-thread
-    /// stall) so the ios-check mini job can attribute the first-frame cost from the console. No effect otherwise.
-    static var profile: Bool { args.contains("-profile") }
     static var live: Bool { args.contains("-live") }
     /// Whether camera / mic / audio should auto-start: normally yes; in the `-live` UI test that
     /// deliberately drives those paths yes; in the ordinary `-uitest` smoke run no.
@@ -627,46 +615,6 @@ enum Launch {
     static var sample: Bool { args.contains("-sample") }
     /// UI test only: Translate's translator never answers, to prove the screen stops waiting and says so.
     static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
-}
-
-/// Launch-path profiler (only under `-profile`). Prints `TENZY_PROF| mark <name> t=<ms>` lines so the ios-check
-/// mini job can see, from the console, where the cold-launch first-frame time goes and whether the residual stall
-/// (the part that isn't App.init or the aurora render) sits in SwiftUI's first layout / first CoreAnimation+Metal
-/// commit. `markOnce` fires a given mark only the first time (first launch of the process). No effect otherwise.
-enum LaunchProf {
-    nonisolated(unsafe) static var t0 = CFAbsoluteTimeGetCurrent()
-    nonisolated(unsafe) private static var seen = Set<String>()
-    private static let lock = NSLock()
-
-    static func reset() { t0 = CFAbsoluteTimeGetCurrent() }
-
-    static func mark(_ name: String) {
-        guard Launch.profile else { return }
-        let line = "TENZY_PROF| mark \(name) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
-        NSLog("%@", line); print(line)
-    }
-
-    static func markOnce(_ name: String) {
-        guard Launch.profile else { return }
-        lock.lock(); let isNew = seen.insert(name).inserted; lock.unlock()
-        if isNew { mark(name) }
-    }
-
-    nonisolated(unsafe) private static var counts: [String: Int] = [:]
-    /// Count how many times something runs (e.g. how often Home rebuilds while FitSteps converges), with timestamps.
-    static func tick(_ name: String) {
-        guard Launch.profile else { return }
-        lock.lock(); counts[name, default: 0] += 1; let n = counts[name] ?? 0; lock.unlock()
-        let line = "TENZY_PROF| tick \(name) #\(n) t=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000))ms"
-        NSLog("%@", line); print(line)
-    }
-
-    /// Mark on the NEXT main run-loop turn — i.e. after the current main-thread work (first layout + first CA/Metal
-    /// commit) has finished. The gap from the last pre-commit mark to this one is that first-frame stall.
-    static func markAfterRunloop(_ name: String) {
-        guard Launch.profile else { return }
-        DispatchQueue.main.async { markOnce(name) }
-    }
 }
 
 /// Five tabs, each with its own job (Manan, 24 Nov): Home, the front door — say it, or start with what you have; Tools,
@@ -809,7 +757,6 @@ struct HomeView: View {
     }
 
     var body: some View {
-        let _ = LaunchProf.markOnce("home.body.begin")   // first SwiftUI body eval (pre-layout/commit)
         NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 Group {
@@ -883,8 +830,6 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: path) { _, p in searching = false; if p.last == "paywall" { path.removeLast(); showPaywall = true } }
             .onAppear {
-                LaunchProf.markOnce("home.onAppear")             // view inserted (around first commit)
-                LaunchProf.markAfterRunloop("home.firstframe")   // next run-loop: after first layout + CA/Metal commit
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder

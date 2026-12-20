@@ -790,14 +790,14 @@ enum VideoFX {
     static func previewClip(_ source: URL, recipe: Recipe, beats: [Double], seconds: Double = 8) async -> URL? {
         let built = await VideoSound.build(source, music: TimeMachine.music(recipe.era, recipe.music), song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
         guard let comp = await composition(for: built.asset, recipe: recipe, caption: nil, beats: beats.isEmpty ? built.beats : beats),
-              let s = AVAssetExportSession(asset: built.asset, presetName: AVAssetExportPreset1280x720) else { return nil }
+              let s = AVAssetExportSession(asset: built.asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let length = (try? await built.asset.load(.duration)) ?? .zero
         s.videoComposition = comp
         s.audioMix = built.mix
         s.metadata = []
         s.timeRange = CMTimeRange(start: .zero, duration: CMTimeMinimum(length, CMTime(seconds: seconds, preferredTimescale: 600)))
         let out = VideoEngine.tempURL("mp4")
-        do { try await s.export(to: out, as: .mp4) } catch { return nil }
+        do { try await s.export(to: out, as: .mp4) } catch { NSLog("VIDEOFX| previewClip export failed: %@", String(describing: error)); return nil }
         return FileManager.default.fileExists(atPath: out.path) ? out : nil
     }
 

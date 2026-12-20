@@ -93,7 +93,7 @@ fun HomeInventoryScreen() {
             for (u in uris) {
                 val added = withContext(Dispatchers.IO) {
                     runCatching {
-                        val bmp = ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it) } ?: return@runCatching null
+                        val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2000) ?: return@runCatching null
                         val label = runCatching { labeler.process(InputImage.fromBitmap(bmp, 0)).await().maxByOrNull { it.confidence }?.text }.getOrNull()
                         val file = HomeInventory.store(ctx, bmp) ?: return@runCatching null
                         HomeInventory.Item(room = r, name = (label ?: t("Something")).replaceFirstChar { it.uppercase() }, value = null, photo = file)

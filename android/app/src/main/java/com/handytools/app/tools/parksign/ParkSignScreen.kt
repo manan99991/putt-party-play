@@ -86,7 +86,7 @@ fun ParkSignScreen() {
         scope.launch {
             val r = withContext(Dispatchers.IO) {
                 runCatching {
-                    val bmp = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } ?: return@runCatching null
+                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) ?: return@runCatching null
                     bmp to TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text
                 }.getOrNull()
             }

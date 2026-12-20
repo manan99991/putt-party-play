@@ -2,7 +2,6 @@ package com.handytools.app.tools.power
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
@@ -53,14 +52,7 @@ internal object PeopleScan {
         try { Tasks.await(detector.process(InputImage.fromBitmap(bmp, 0))).isNotEmpty() } finally { bmp.recycle() }
     }.getOrNull()
 
-    private fun decode(ctx: Context, uri: Uri, target: Int): Bitmap? {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        val longest = maxOf(bounds.outWidth, bounds.outHeight)
-        if (longest <= 0) return null
-        var sample = 1
-        while (longest / (sample * 2) >= target) sample *= 2
-        val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-        return ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
-    }
+    // Robust + upright via the shared decoder, so a valid photo never dead-ends the face scan.
+    private fun decode(ctx: Context, uri: Uri, target: Int): Bitmap? =
+        com.handytools.app.SafeBitmap.decode(ctx, uri, target)
 }

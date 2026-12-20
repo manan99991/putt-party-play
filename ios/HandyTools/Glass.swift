@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 // MARK: - The Figma look (13 Dec, Manan: "it needs to match what you showed")
 //
@@ -22,56 +21,19 @@ enum Look {
 /// 13 Dec: drawn once into a picture and reused. Drawn live, its big blurred light ribbons were redone on every frame of
 /// any animation on screen (a progress ring, a spinner) — on the test Macs that slowed a flipbook render past its limit,
 /// and on a phone it is battery spent on a background that never changes.
-/// Process-wide holder for the rendered aurora picture. Lock-backed (like FreezeWatch) so it can be read from a
-/// `@State` default — a non-isolated context — without a main-actor hop, while the render itself stays on main.
-private final class AuroraCache: @unchecked Sendable {
-    static let shared = AuroraCache()
-    private let lock = NSLock()
-    private var _img: UIImage?
-    var image: UIImage? {
-        get { lock.lock(); defer { lock.unlock() }; return _img }
-        set { lock.lock(); _img = newValue; lock.unlock() }
-    }
-}
-
 struct AuroraGround: View {
-    /// Rendered ONCE per process, then reused by every page for every size. It is a cached picture, not a live
-    /// view, for two reasons: 14 Dec — drawing it per size froze All helpers, because the keyboard sliding up
-    /// changed the size every frame and it redrew the big blurred ribbons on the main thread each time; and drawn
-    /// live those blurs are redone on every frame of any on-screen animation.
-    ///
-    /// 19 Dec (FreezeGate): the render used to run at full screen resolution the first time *any* page drew, as a
-    /// lazy `static let` read from `body`. That landed a ~1.9 s main-thread stall on the cold-launch first frame —
-    /// coldlaunch, cleaner and shrinkvideos all render Home, so all three paid it and tripped the 1800 ms gate.
-    /// The art is nothing but soft gradients and 46–60 pt blurs, so (a) it rasterises at half scale with no visible
-    /// change — a wide-blur source scaled up is pixel-identical, and blur cost falls ~scale³, so this is ~8× cheaper —
-    /// and (b) the render is kicked off from `.task`, AFTER the first paint: the navy fallback shows instantly and
-    /// the aurora fades in a moment later, so the first frame is never blocked.
-
-    /// Rasterise the aurora once (half scale) and cache it. Cheap on every call after the first (returns the cache).
-    @MainActor private static func rendered() -> UIImage? {
-        if let c = AuroraCache.shared.image { return c }
+    /// Drawn ONCE, at the screen's size, and reused by every page for every size (14 Dec: drawing it per size froze
+    /// All helpers — while the keyboard slid up the size changed every frame, so it redrew every frame on the main thread).
+    @MainActor private static let picture: UIImage? = {
         let size = UIScreen.main.bounds.size
         guard size.width > 10, size.height > 10 else { return nil }
-        let t0 = CFAbsoluteTimeGetCurrent()
         let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
-        r.scale = 0.5   // soft light and wide blurs only: a half-scale source scaled up is pixel-identical and ~8× cheaper
-        let img = r.uiImage
-        AuroraCache.shared.image = img
-        if ProcessInfo.processInfo.arguments.contains("-profile") {
-            let line = "TENZY_PROF| aurora.render ms=\(Int((CFAbsoluteTimeGetCurrent() - t0) * 1000)) scale=0.5 size=\(Int(size.width))x\(Int(size.height))"
-            NSLog("%@", line); print(line)
-        }
-        return img
-    }
-
-    // Starts from the process-wide cache so a page shown after the first render draws the aurora immediately
-    // (no navy flash); nil only before the very first render, which `.task` kicks off after the first paint.
-    @State private var img: UIImage? = AuroraCache.shared.image
-
+        r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
+        return r.uiImage
+    }()
     var body: some View {
         Group {
-            if let img {
+            if let img = Self.picture {
                 // Takes exactly the space it is given; the picture fills it without ever pushing the layout.
                 Color.clear.overlay { Image(uiImage: img).resizable().scaledToFill() }.clipped().contentShape(Rectangle())
             } else {
@@ -81,16 +43,6 @@ struct AuroraGround: View {
         .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-        .task {
-            // After the first paint (the navy fallback), build the aurora off the first-frame path and fade it in.
-            // rendered() returns the process cache instantly after the first time, so this is cheap on later pages.
-            // Everything stays inside the MainActor hop — no UIImage crosses an actor boundary (it isn't Sendable).
-            await MainActor.run {
-                guard img == nil else { return }
-                let picture = AuroraGround.rendered()
-                withAnimation(.easeOut(duration: 0.35)) { img = picture }
-            }
-        }
     }
 }
 

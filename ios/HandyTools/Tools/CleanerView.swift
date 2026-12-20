@@ -87,6 +87,7 @@ struct CleanerView: View {
                 "Below that, review screenshots and big videos; tap to pick, or Select + drag across a run.",
                 "Delete when ready — iOS always asks you to confirm, and items go to Recently Deleted for 30 days.",
             ])
+            ReclaimDoor()
             if !authorized {
                 authGate
             } else {

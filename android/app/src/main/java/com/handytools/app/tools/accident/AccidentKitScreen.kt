@@ -125,7 +125,7 @@ fun AccidentKitScreen() {
     fun handle(uri: Uri, kind: String) {
         busy = true; note = null
         scope.launch {
-            val bmp = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } }.getOrNull() }
+            val bmp = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) }
             if (bmp == null) { busy = false; note = "Couldn't open that photo. Try another."; return@launch }
             val img = InputImage.fromBitmap(bmp, 0)
             when (kind) {

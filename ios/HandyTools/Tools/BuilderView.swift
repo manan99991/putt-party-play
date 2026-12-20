@@ -557,7 +557,6 @@ struct BuilderView: View {
     @State private var demoRun: Chain?
 
     var body: some View {
-        let _ = LaunchProf.markOnce("builder.body.begin")   // Home's root content first body eval (pre-layout/commit)
         // Scrolls when the page is taller than the phone (small phones, big text), so nothing ever sits under the
         // clock or behind another button.
         Group {
@@ -1057,7 +1056,6 @@ struct BuilderView: View {
     /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
-            let _ = LaunchProf.tick("homeFace")   // how many times Home rebuilds while FitSteps converges, with timings
             brandHero(k)
             if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow

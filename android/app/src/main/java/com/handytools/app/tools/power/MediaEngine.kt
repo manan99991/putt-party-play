@@ -3,7 +3,6 @@ package com.handytools.app.tools.power
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
@@ -101,14 +100,9 @@ internal object MediaEngine {
     }
 
     private fun legacyDecode(ctx: Context, uri: Uri, maxDim: Int): Bitmap? {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } }
-        val longest = max(bounds.outWidth, bounds.outHeight)
-        var sample = 1
-        if (longest > 0) while (longest / (sample * 2) >= maxDim) sample *= 2
-        val opts = BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }
-        val decoded = runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } }.getOrNull()
-            ?: return null
+        // Robust byte-based decode (no EXIF rotation — applyOrientation does that, incl. flips), so a
+        // valid image on a content stream that can't mark/reset never dead-ends on this fallback path.
+        val decoded = com.handytools.app.SafeBitmap.decodeBytes(ctx, uri, maxDim) ?: return null
         return applyOrientation(ctx, uri, decoded)
     }
 

@@ -45,6 +45,7 @@ struct FitItView: View {
                 "Choose the size it must come under, or type a custom limit.",
                 "Fit It shrinks it just under the limit and keeps it sharp — then share.",
             ])
+            ReclaimDoor()
             if source == nil {
                 HStack(spacing: HandySpacing.s8) {
                     CameraButton(took: { t in

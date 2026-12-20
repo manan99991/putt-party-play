@@ -60,18 +60,41 @@ internal object DocEngine {
 
     // ------------------------------------------------------------------ bitmaps
 
-    /** Decode an image URI honoring EXIF rotation, scaled so the long edge is at most [maxEdge]. */
+    /** Decode an image URI honoring EXIF rotation, scaled so the long edge is at most [maxEdge].
+     *
+     *  Reads the bytes ONCE and decodes with [BitmapFactory.decodeByteArray], which is robust where
+     *  `decodeStream` returns null for valid images on content-URI streams that don't support
+     *  mark/reset (the 19 Dec "can't decode a standard PNG" bug). If that still returns null — some
+     *  valid PNG/WebP/HEIC and animated-first-frame cases — it falls back to [ImageDecoder]. Only when
+     *  BOTH fail is the image treated as un-decodable, so common formats never dead-end here. Shared by
+     *  every tool that previews an image (File Viewer, photo tools, archive thumbnails, …). */
     fun loadBitmap(ctx: Context, uri: Uri, maxEdge: Int = 2000, lowMem: Boolean = false): Bitmap? {
         return try {
+            val bytes = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return null
+            if (bytes.isEmpty()) return null
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
             var sample = 1
-            while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxEdge) sample *= 2
+            while (bounds.outWidth > 0 && maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxEdge) sample *= 2
             val opts = BitmapFactory.Options().apply { inSampleSize = sample; if (lowMem) inPreferredConfig = Bitmap.Config.RGB_565 }
-            var bmp = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) } ?: return null
-            val rot = try {
-                ctx.contentResolver.openInputStream(uri)?.use { ExifInterface(it).rotationDegrees } ?: 0
-            } catch (_: Exception) { 0 }
+            var bmp = runCatching { BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts) }.getOrNull()
+            if (bmp == null && android.os.Build.VERSION.SDK_INT >= 28) {
+                // ImageDecoder reads several valid images (PNG/WebP/HEIC, GIF first frame) that decodeByteArray nulls on.
+                bmp = runCatching {
+                    val src = android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))
+                    android.graphics.ImageDecoder.decodeBitmap(src) { decoder, info, _ ->
+                        decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE  // usable with Canvas / createBitmap
+                        decoder.isMutableRequired = false
+                        val longest = maxOf(info.size.width, info.size.height)
+                        if (longest > maxEdge && longest > 0) {
+                            val s = maxEdge.toFloat() / longest
+                            decoder.setTargetSize((info.size.width * s).toInt().coerceAtLeast(1), (info.size.height * s).toInt().coerceAtLeast(1))
+                        }
+                    }
+                }.getOrNull()
+            }
+            if (bmp == null) return null
+            val rot = try { ExifInterface(java.io.ByteArrayInputStream(bytes)).rotationDegrees } catch (_: Exception) { 0 }
             val scale = maxEdge.toFloat() / maxOf(bmp.width, bmp.height)
             if (scale < 1f) bmp = Bitmap.createScaledBitmap(bmp, (bmp.width * scale).toInt().coerceAtLeast(1), (bmp.height * scale).toInt().coerceAtLeast(1), true)
             if (rot != 0) {

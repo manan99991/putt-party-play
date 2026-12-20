@@ -890,7 +890,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 else go(Payload.Doc(bytes, if (initialKind == Kind.PDF) "pdf" else BuilderInputs.audioExt(ctx, initial)))
             }
             else -> {
-                val bmp = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(initial)?.use { BitmapFactory.decodeStream(it) } }.getOrNull() }
+                val bmp = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, initial, 4096) }
                 if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
             }
         }
@@ -914,7 +914,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             noun = "Photo"
             picked.forEachIndexed { i, uri ->
                 progress = "Working… ${i + 1} of ${picked.size}"
-                val bmp = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } }.getOrNull() }
+                val bmp = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri, 4096) }
                 if (bmp == null) { out.add(BatchItem(i + 1, note = "Couldn't open this photo.")); return@forEachIndexed }
                 val r = if (perPage.steps.isEmpty()) Outcome.Done(Payload.Pic(bmp)) else ChainRunner.run(perPage, Payload.Pic(bmp))
                 when (r) {
@@ -982,7 +982,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
         if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus) {
-            val bmp = runCatching { ctx.contentResolver.openInputStream(uris[0])?.use { BitmapFactory.decodeStream(it) } }.getOrNull()
+            val bmp = com.handytools.app.SafeBitmap.decode(ctx, uris[0], 4096)
             if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
         } else runBatch(uris)
     }

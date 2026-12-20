@@ -147,7 +147,7 @@ struct SceneSwapView: View {
 
     private func got(_ url: URL) {
         working = false
-        guard let img = UIImage(contentsOfFile: url.path) else {
+        guard let img = UIImage(contentsOfFile: url.path) ?? (try? Data(contentsOf: url)).flatMap(UIImage.init(data:)) else {
             errorText = "Couldn't draw that one — try another scene or a clearer photo of a face."; return
         }
         result = img
