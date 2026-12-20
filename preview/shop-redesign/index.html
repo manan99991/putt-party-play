@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop — cleaned up</title>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <style>
   :root{
     --bg:#0c1510; --sheet:#121f18; --surf:#17281f; --card:#1c3025; --card2:#223b2d;
@@ -133,6 +136,9 @@
   .pu .pb{border:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;background:var(--gold);color:#201800;
     display:inline-flex;align-items:center;gap:4px}
 
+  .shuffle{width:100%;border:1px solid rgba(246,200,74,.5);background:rgba(246,200,74,.1);color:var(--gold);
+    font-weight:800;font-size:13.5px;padding:12px;border-radius:12px;margin-bottom:12px;
+    display:flex;align-items:center;justify-content:center;gap:8px}
   #toast{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) translateY(10px);
     background:rgba(20,32,25,.97);border:1px solid var(--line2);color:var(--tx);font-size:12.5px;font-weight:600;
     padding:11px 16px;border-radius:12px;max-width:86%;text-align:center;opacity:0;pointer-events:none;
@@ -161,6 +167,7 @@ let tab='coins';
 let audio=null, nowPlaying=null, soundtrack='zen';
 function playSrc(key, src){ if(audio){try{audio.pause();}catch(e){}} if(nowPlaying===key){nowPlaying=null;render();return;} audio=new Audio(src); audio.play().catch(()=>{}); nowPlaying=key; render(); }
 function useTrack(s){ soundtrack=s; render(); }
+function shufflePlay(){ const i=Math.floor(Math.random()*ZEN.length); playSrc('zen'+i,'../../sounds/music/zen-'+(i+1)+'.mp3'); }
 function toast(m){ let t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1900); }
 
 const WORLDS=[['Meadow','meadow',1,0],['Bluffs','bluffs',2,0],['Canyon','canyon',3,0],
@@ -174,13 +181,13 @@ const LOOKS=[
   ['🎆 Celebrations',[['Confetti','🎉','ok','Equipped'],['Fireworks','🎆','c','140'],['Stars','🌟','c','120'],['Hearts','💚','c','100']]],
   ['🚩 Flags',[['Classic','🚩','ok','Equipped'],['Party','🎏','c','1,200'],['Guardian','🛡️','c','2,600'],['Pirate','🏴‍☠️','c','1,800']]],
   ['🎩 Hats',[['None','·','ok','Equipped'],['Top hat','🎩','c','1,600'],['Crown','👑','c','3,200'],['Wizard','🧙','c','2,200']]],
-  ['🔊 Sounds',[['Classic','🔊','ok','Equipped'],['Arcade','🕹️','c','1,200'],['Wood','🪵','c','1,000']]],
   ['😀 Emotes',[['Smile','😀','ok','Owned'],['Laugh','😂','c','900'],['Cool','😎','c','1,100'],['Fire','🔥','c','1,200']]],
   ['🎯 Aim lines',[['Default','🎯','ok','Equipped'],['Ember','🟠','g','25'],['Ocean','🔵','g','40'],['Aurora','🌈','g','160']]],
 ];
 const VAULT=[['Crystal ball','🔮','g','40'],['Gem trail','💠','g','60'],['Diamond hat','👑','g','90'],
   ['Prism flag','🏳️‍🌈','g','50'],['Aurora aim','🌈','g','160'],['Starlight cele','🌟','g','70']];
 const ZEN=['Still Water','Moonlit Green','Soft Fairway','Drifting','Quiet Dawn','Low Tide','Evergreen','Lantern','Snowfall','Home'];
+const SOUNDS=[['Classic','🔊','ok','Equipped'],['Arcade','🕹️','c','1,200'],['Wood','🪵','c','1,000']];
 
 function swatch(n,e,cur,pc){const cls=cur==='ok'?'ok':cur==='g'?'':'c';const pre=cur==='ok'?'':cur==='g'?'💎 ':C+' ';
   return `<div class="sw"><div class="pv">${e}</div><div class="nm">${n}</div><div class="pc ${cls}">${pre}${pc}</div></div>`;}
@@ -230,11 +237,15 @@ const BODY={
       <button class="use-b ${worldOn?'on':''}" onclick="useTrack('world')">${worldOn?'✓ In use':'Use'}</button></div>
     <div class="hd">🎼 Zen Collection <span class="pill" style="color:var(--ok);background:rgba(84,213,147,.12)">owned</span>
       <button class="use-b ${zenOn?'on':''}" style="margin-left:8px" onclick="useTrack('zen')">${zenOn?'✓ In use':'Use'}</button></div>
-    <p class="subhd">Ten calm tracks — they blend one into the next while you play.</p>
+    <p class="subhd">Ten calm tracks — in game they always play <b>shuffled</b>, blending one into the next.</p>
+    <button class="shuffle" onclick="shufflePlay()">🔀 Shuffle all tracks</button>
     ${ZEN.map((t,i)=>`<div class="track">
       <button class="pl ${nowPlaying==='zen'+i?'playing':''}" onclick="playSrc('zen${i}','../../sounds/music/zen-${i+1}.mp3')">${nowPlaying==='zen'+i?'❚❚':'▶'}</button>
       <div class="tt"><b>${t}</b><small>Zen · tap ▶ to listen</small></div>
       ${nowPlaying==='zen'+i?'<span class="now">Playing</span>':''}</div>`).join('')}
+    <div class="hd">🔊 Sounds</div>
+    <p class="subhd">The sound your putt and the ball dropping in the cup make.</p>
+    <div class="grid3">${SOUNDS.map(s=>swatch(s[0],s[1],s[2],s[3])).join('')}</div>
     <div class="note">In a hole, open <b>Pause</b> and tap <b>◀ ▶</b> to switch track without leaving the game.</div>`;},
   power(){return `<p class="intro">⚡ One power-up per hole. Stuck? The ⚡ button on the hole gives one free for a short ad (3 a day).</p>
     ${[['🎯','Guide Line','See your shot\'s real path','1,200'],['↩️','Mulligan','Re-take a shot','1,400'],
