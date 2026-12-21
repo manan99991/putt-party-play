@@ -59,7 +59,7 @@ struct ShrinkView: View {
 
     private var start: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Text(L(videos ? "Each video is saved again in Apple's HEVC format at its own size and frame rate, then checked frame by frame. Only copies that look the same and save real space are offered."
+            Text(L(videos ? "Each video is saved again at about half the size, then checked against the original. Play both before you choose which to keep."
                           : "JPEG and PNG photos are saved again as HEIC with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button { find() } label: { Label(L(videos ? "Find big videos" : "Find big photos"), systemImage: "magnifyingglass").frame(maxWidth: .infinity) }
@@ -257,19 +257,12 @@ struct ShrinkView: View {
                                                              ok: { !$0.isEmpty },
                                                              body: { r in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Shrinker.size(r.reduce(0) { $0 + $1.saving })) },
                                                              open: m == .videos ? "shrinkvideos" : "shrinkphotos") {
-                var done: [Shrinker.Made] = []
-                for (i, c) in chosen.enumerated() {
-                    if Task.isCancelled { break }
-                    await MainActor.run { current = i; progress = Double(i) / Double(max(1, chosen.count)) }
-                    let r: Shrinker.Made?
-                    if m == .videos {
-                        r = await Shrinker.video(c) { p in Task { @MainActor in progress = (Double(i) + p) / Double(max(1, chosen.count)) } }
-                    } else {
-                        r = await Shrinker.photo(c)
-                    }
-                    if let r { done.append(r) }
+                let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
+                                             report: { p, n in Task { @MainActor in progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { c, part in
+                    if m == .videos { return await Shrinker.video(c, progress: part) }
+                    return await Shrinker.photo(c)
                 }
-                return done
+                return out.compactMap { $0 }
             }
             await MainActor.run {
                 made = out

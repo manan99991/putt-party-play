@@ -153,11 +153,13 @@ struct ComicStripView: View {
         let chosen = look, telling = storyMode && raw.count == 1, last = story?.title
         drawing = telling ? "Writing a funny story…" : "Drawing your comic…"
         job = Task {
-            let s = telling ? await ComicStory.write(previous: last) : nil
+            var s: ComicStory.Story?
+            if telling { s = await ComicStory.write(previous: last) }
             if Task.isCancelled { return }
             await MainActor.run { drawing = "Drawing your comic…" }
             let artist: ComicPanels.Artist? = chosen == .ink || usesSheet ? nil : { photo, hint in await CartoonMaker.draw(photo, look: chosen, hint: hint) }
-            let shots = telling ? await Task.detached(priority: .userInitiated) { ComicPanels.shots(raw[0]) }.value : raw
+            var shots = raw
+            if telling { shots = await Task.detached(priority: .userInitiated) { ComicPanels.shots(raw[0]) }.value }
             // Apple draws a scene from the whole photo; comic ink needs the four different shots of it.
             var strip: ComicPanels.Strip?
             if telling, artist != nil {
@@ -168,12 +170,13 @@ struct ComicStripView: View {
                 strip = await ComicPanels.draw(shots, artist: telling ? nil : artist) { p in Task { @MainActor in drawn = max(drawn, p) } }
             }
             if Task.isCancelled { return }
+            let written = s, finished = strip
             await MainActor.run {
                 inking = false; drawing = ""
-                guard let strip else { errorText = "Couldn't open those photos — try others."; return }
+                guard let strip = finished else { errorText = "Couldn't open those photos — try others."; return }
                 fellBack = artist != nil && !strip.cartoon
                 panels = strip.panels
-                if let s { story = s; words = s.panels.prefix(panels.count).map(\.line); title = s.title }
+                if let s = written { story = s; words = s.panels.prefix(panels.count).map(\.line); title = s.title }
                 else { story = nil; if words.count != panels.count { words = Array(repeating: "", count: panels.count) } }
                 waiting = usesSheet && chosen != .ink && canCartoon ? Array(panels.indices) : []
                 refresh()

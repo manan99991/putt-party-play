@@ -11,3 +11,4 @@ HandyToolsTests/CardReadingTests
 HandyToolsTests/PlanCompleteTests
 HandyToolsTests/PlannerCorpusTests
 HandyToolsTests/ChainRunnerTests
+HandyToolsTests/BatchRunTests

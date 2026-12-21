@@ -309,19 +309,12 @@ struct ReclaimView: View {
                                                             ok: { !$0.isEmpty },
                                                             body: { (r: [Shrinker.Made]) in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Reclaim.human(Reclaim.summary(outcomes(r)).reclaimed)) },
                                                             open: "reclaim") {
-                var done: [Shrinker.Made] = []
-                for (i, it) in chosen.enumerated() {
-                    if Task.isCancelled { break }
-                    await MainActor.run { current = i; progress = Double(i) / Double(max(1, chosen.count)) }
-                    let r: Shrinker.Made?
-                    if it.isVideo {
-                        r = await Shrinker.video(it.candidate) { p in Task { @MainActor in progress = (Double(i) + p) / Double(max(1, chosen.count)) } }
-                    } else {
-                        r = await Shrinker.photo(it.candidate)
-                    }
-                    if let r { done.append(r) }
+                let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
+                                             report: { p, n in Task { @MainActor in progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { it, part in
+                    if it.isVideo { return await Shrinker.video(it.candidate, progress: part) }
+                    return await Shrinker.photo(it.candidate)
                 }
-                return done
+                return out.compactMap { $0 }
             }
             await MainActor.run {
                 made = out
