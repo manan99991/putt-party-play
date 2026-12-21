@@ -1856,12 +1856,33 @@ struct BuilderView: View {
         return picture.contains(first) && c.steps.allSatisfy { $0.block != .photoPdf && $0.block != .readText }
     }
 
+    /// Search words for a ready-made flow. Flows were indexed with NO keywords while built-in tools had rich ones, so a
+    /// domain ask ("expenses", "Excel", "spreadsheet") couldn't pull up the receipt/table flows and keyword-rich but
+    /// unrelated tools (watermark, fine print, insurance, sign form) won on generic words instead (Manan, 21 Dec).
+    static func flowKeywords(_ c: Chain) -> [String] {
+        var k = Set<String>()
+        for s in c.steps {
+            switch s.block {
+            case .expenseRow, .pullReceipt:
+                k.formUnion(["expense", "expenses", "spending", "spend", "budget", "receipt", "receipts", "money", "excel", "spreadsheet", "sheet", "csv", "xls", "cost", "costs", "weekly"])
+            case .makeTable:
+                k.formUnion(["spreadsheet", "excel", "sheet", "csv", "xls", "table", "rows", "columns", "data"])
+            case .addToList:
+                k.formUnion(["list", "log", "track", "tally", "running"])
+            case .readText, .pullDetails:
+                k.formUnion(["read", "scan", "photo", "image", "picture"])
+            default: break
+            }
+        }
+        return Array(k)
+    }
+
     @MainActor static func meaningHits(_ q: String, flows: [Chain]) -> [MeaningSearch.Hit] {
         let toolDocs = TOOLS.map { t in
             MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
         }
         let flowDocs = flows.map { c in
-            MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: [])
+            MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: flowKeywords(c))
         }
         let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
         var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
@@ -1926,6 +1947,7 @@ struct BuilderView: View {
     }
 
     private func buildFromAsk() {
+        if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
         builtIn = nil; note = nil; setReminder = nil; reminderBlocked = false
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {

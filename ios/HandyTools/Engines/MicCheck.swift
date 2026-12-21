@@ -11,6 +11,19 @@ import CallKit
 enum MicCheck {
     enum Problem: Equatable { case denied, onCall, busy }
 
+    /// Posted when every live mic should stop — on app background, so the orange recording dot never lingers while the
+    /// person is in another app (Manan, 21 Dec: the mic indicator stayed on for whistle, find-phone and voice-to-tool
+    /// after leaving the screen). Each mic engine listens for this and tears itself down.
+    static let stopAll = Notification.Name("TenzyStopAllMic")
+
+    /// Tell every transient listening mic to stop (voice-to-tool, live captions, a whistle/tuner recorder). Each engine
+    /// that listens for this tears itself down, which hands the audio session back and clears the recording dot.
+    /// Find My Phone is a deliberate background listener, so it does NOT observe this — it keeps ringing-on-whistle until
+    /// the person turns it off (and its own off path releases the session).
+    @MainActor static func releaseAll() {
+        NotificationCenter.default.post(name: stopAll, object: nil)
+    }
+
     private static let observer = CXCallObserver()
 
     /// A call is in progress (phone, FaceTime, or a calling app such as Teams, WhatsApp, Zoom).
