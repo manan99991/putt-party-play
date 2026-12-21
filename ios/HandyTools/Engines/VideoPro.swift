@@ -52,9 +52,10 @@ enum VideoPro {
 
     /// Plays and exports with the finish applied (the player shows it live, before anything is saved).
     static func composition(for asset: AVAsset, plan: Plan) async -> AVVideoComposition? {
-        try? await AVVideoComposition.videoComposition(with: asset) { request in
+        let made = try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
             request.finish(with: finish(request.sourceImage, plan: plan), context: nil)
         }
+        return made?.inStandardColor()
     }
 
     /// Write the finished clip (sound kept) to a new file. nil if the phone couldn't export it — the caller keeps the original.

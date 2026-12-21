@@ -16,7 +16,8 @@ enum ChainMotion {
         let settings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.h264,
             AVVideoWidthKey: Int(size.width),
-            AVVideoHeightKey: Int(size.height)
+            AVVideoHeightKey: Int(size.height),
+            AVVideoColorPropertiesKey: VideoColor.standard
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         input.expectsMediaDataInRealTime = false

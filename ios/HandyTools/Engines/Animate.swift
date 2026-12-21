@@ -189,7 +189,8 @@ enum Animate {
         case .flipbook, .whoosh: trans = 0.45 * f
         case .crossfade, .kenBurns, .carousel, .iris, .pixelate, .blinds: trans = 0.7 * f
         case .cube, .cardFlip, .fold, .swirl, .heart, .shatter: trans = 0.85 * f
-        case .pageTurn, .doors, .copyMachine, .lightLeak, .ripple, .dust: trans = 1.05 * f
+        case .pageTurn, .doors, .copyMachine, .lightLeak, .ripple: trans = 1.05 * f
+        case .dust: trans = 1.5 * f                                         // time to see it carried away
         default: trans = 0.5 * f
         }
         // With music: every photo lasts a whole number of beats, so each one arrives exactly on a beat, and the
@@ -288,6 +289,7 @@ enum Animate {
             AVVideoCodecKey: AVVideoCodecType.h264,
             AVVideoWidthKey: Int(size.width),
             AVVideoHeightKey: Int(size.height),
+            AVVideoColorPropertiesKey: VideoColor.standard,
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: max(1_000_000, bitRate),
                 AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
@@ -959,7 +961,7 @@ enum Animate {
                     if let g = self.grain {
                         var rng = SeededRandom(seed: UInt64(k + 3) &* 2654435761)
                         let gw = CGFloat(g.width), gh = CGFloat(g.height)
-                        c.cgContext.setAlpha(0.06)
+                        c.cgContext.setAlpha(0.03)                 // more greyed the whole picture
                         c.cgContext.draw(g, in: CGRect(x: -CGFloat(rng.next()) * gw, y: -CGFloat(rng.next()) * gh, width: gw, height: gh), byTiling: true)
                     }
                 }.cgImage
@@ -971,8 +973,8 @@ enum Animate {
             let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.opaque = false
             let sz = self.size
             return UIGraphicsImageRenderer(size: sz, format: fmt).image { c in
-                let cols = [UIColor(white: 0, alpha: 0).cgColor, UIColor(white: 0, alpha: 0.12).cgColor, UIColor(white: 0, alpha: 0.42).cgColor] as CFArray
-                guard let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 0.62, 1]) else { return }
+                let cols = [UIColor(white: 0, alpha: 0).cgColor, UIColor(white: 0, alpha: 0).cgColor, UIColor(white: 0, alpha: 0.38).cgColor] as CFArray
+                guard let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 0.5, 1]) else { return }
                 let centre = CGPoint(x: sz.width / 2, y: sz.height / 2)
                 c.cgContext.drawRadialGradient(g, startCenter: centre, startRadius: 0, endCenter: centre,
                                                endRadius: hypot(sz.width, sz.height) * 0.55, options: [.drawsAfterEndLocation])

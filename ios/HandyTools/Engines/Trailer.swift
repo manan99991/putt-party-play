@@ -360,6 +360,7 @@ enum Trailer {
             if f > 0 { img = CIImage(color: CIColor(red: 1, green: 0.97, blue: 0.9, alpha: f)).cropped(to: rect).composited(over: img) }
             request.finish(with: img.cropped(to: rect), context: nil)
         }) else { return nil }
+        vc.inStandardColor()
 
         guard let s = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")

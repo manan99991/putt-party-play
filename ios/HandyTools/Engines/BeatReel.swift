@@ -134,7 +134,7 @@ enum BeatReel {
         ins.layerInstructions = [layer]
         let vc = AVMutableVideoComposition()
         vc.instructions = [ins]
-        vc.renderSize = size
+        vc.renderSize = size; vc.inStandardColor()
         vc.frameDuration = CMTime(value: 1, timescale: 30)
 
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
@@ -206,7 +206,7 @@ enum BeatReel {
                 .cropped(to: rect)
             request.finish(with: VideoFX.frame(img, t: t, duration: length, size: size, kit: kit, beats: beats, caption: nil), context: nil)
         }) else { problem("the reel's picture couldn't be set up"); return nil }
-        vc.renderSize = size
+        vc.renderSize = size; vc.inStandardColor()
         vc.frameDuration = CMTime(value: 1, timescale: 30)
 
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { problem("no export session"); return nil }

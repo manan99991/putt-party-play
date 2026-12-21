@@ -198,6 +198,7 @@ enum FunnyMoment {
             if l.words > 0, !wordsText.isEmpty { words = cache.image(wordsText, size: render) }
             request.finish(with: apply(l, to: src, size: render, focus: focus, words: words), context: nil)
         }) else { return nil }
+        vc.inStandardColor()
 
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")

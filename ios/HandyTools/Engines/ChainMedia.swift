@@ -440,7 +440,7 @@ enum ChainMedia {
         let comp = AVMutableVideoComposition(asset: asset) { request in
             request.finish(with: change(request.sourceImage, request.compositionTime.seconds), context: nil)
         }
-        comp.renderSize = size(comp.renderSize)
+        comp.renderSize = size(comp.renderSize); comp.inStandardColor()
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []

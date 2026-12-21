@@ -15,10 +15,12 @@ enum StageFX {
 
     /// The scenes, in the order the Scene tab shows them. Billboard first (the original), then the set.
     static let scenes: [Scene] = [
-        Scene(id: "billboard", name: "On a billboard", emoji: "📺"),
+        Scene(id: "billboard", name: "New York billboard", emoji: "🗽"),
+        Scene(id: "billboard-highway", name: "Highway billboard", emoji: "🛣️"),
+        Scene(id: "billboard-tokyo", name: "Tokyo big screen", emoji: "🏙️"),
+        Scene(id: "billboard-busstop", name: "Bus stop poster", emoji: "🚏"),
         Scene(id: "mirror", name: "In a mirror", emoji: "🪞"),
         Scene(id: "beach", name: "At the beach", emoji: "🏝️"),
-        Scene(id: "timessquare", name: "Times Square", emoji: "🌆"),
         Scene(id: "cinema", name: "On the big screen", emoji: "🎦"),
         Scene(id: "tv", name: "On the TV", emoji: "📺"),
         Scene(id: "phone", name: "On a phone", emoji: "📱"),
@@ -27,13 +29,16 @@ enum StageFX {
         Scene(id: "magazine", name: "Magazine cover", emoji: "📔"),
         Scene(id: "hologram", name: "As a hologram", emoji: "👾"),
     ]
-    static func scene(_ id: String?) -> Scene? { id.flatMap { i in scenes.first { $0.id == i } } }
+    /// The drawn "Times Square" (until Dec 2026) is the photo of New York now; a draft saved with it opens on that.
+    private static func current(_ id: String) -> String { id == "timessquare" ? "billboard" : id }
+    static func scene(_ id: String?) -> Scene? { id.flatMap { i in scenes.first { $0.id == current(i) } } }
 
     // MARK: - Entry
 
     /// Place the finished `clip` (upright, corner at zero, `size` big) into the scene `id`. Returns the same size.
     static func wrap(_ id: String, _ clip: CIImage, t: Double, size: CGSize) -> CIImage {
-        if id == "billboard" { return BillboardFX.wrap(clip, t: t, size: size) }
+        let id = current(id)
+        if BillboardFX.places[id] != nil { return BillboardFX.wrap(id, clip, t: t, size: size) }
         let rect = CGRect(origin: .zero, size: size)
         guard let built = cached(id, size) else { return clip }
         let W = size.width, H = size.height
@@ -193,26 +198,6 @@ enum StageFX {
             quad = [P(0.20, 0.26, s), P(0.82, 0.20, s), P(0.84, 0.74, s), P(0.22, 0.80, s)]
             bg = border(bg, quad, col((0.98, 0.98, 0.96)), 0.03, s, rect)
             glow = (1.0, 0.95, 0.8)
-
-        case "timessquare":
-            bg = vgrad((0.03, 0.03, 0.10), (0.18, 0.10, 0.26), s)
-            for (bx0, bx1) in [(0.0, 0.26), (0.74, 1.0)] {
-                bg = fill(bg, rq(bx0, 0.0, bx1, 1.0, s), col((0.05, 0.05, 0.09)), rect)
-                let cols = Int((bx1 - bx0) * 6) + 2
-                for ci in 0..<cols {
-                    for ri in 0..<14 where (ci * 7 + ri * 13) % 3 == 0 {
-                        let x = bx0 + (Double(ci) + 0.5) / Double(cols) * (bx1 - bx0)
-                        let y = 0.04 + Double(ri) * 0.066
-                        let hue = Double((ci + ri) % 5) / 5.0
-                        let c = (0.9 * (0.5 + 0.5 * sin(6.28 * hue)), 0.5, 0.9 * (0.5 + 0.5 * sin(6.28 * (hue + 0.3))))
-                        bg = fill(bg, rq(x - 0.012, y, x + 0.012, y + 0.03, s), col(c, 0.9), rect)
-                    }
-                }
-            }
-            if let st = VideoFX.gradient(P(0.5, 0.95, s), max(W, H) * 0.7, (1, 0.5, 0.3), 0.25) { bg = VideoFX.screen(st.cropped(to: rect), over: bg) }
-            quad = rq(0.28, 0.07, 0.72, 0.72, s)
-            bg = border(bg, quad, col((0.02, 0.02, 0.04)), 0.02, s, rect)
-            glow = (0.6, 0.8, 1.0)
 
         case "cinema":
             bg = vgrad((0.02, 0.02, 0.04), (0.06, 0.05, 0.08), s)

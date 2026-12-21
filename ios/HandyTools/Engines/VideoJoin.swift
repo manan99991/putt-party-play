@@ -62,7 +62,7 @@ enum VideoJoin {
             if anySound { at.scaleTimeRange(whole, toDuration: scaled) }
         }
         let vc = AVMutableVideoComposition()
-        vc.renderSize = render
+        vc.renderSize = render; vc.inStandardColor()
         vc.frameDuration = CMTime(value: 1, timescale: 30)
         vc.instructions = parts.map { p in
             let ins = AVMutableVideoCompositionInstruction()

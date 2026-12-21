@@ -233,7 +233,7 @@ enum SocialPost {
             let front = src.transformed(by: place(lay.fit))
             request.finish(with: front.composited(over: back).cropped(to: out), context: nil)
         }) else { return nil }
-        comp.renderSize = lay.out
+        comp.renderSize = lay.out; comp.inStandardColor()
         guard let s = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = VideoEngine.tempURL("mp4")
         s.outputURL = out; s.outputFileType = .mp4; s.videoComposition = comp; s.metadata = []

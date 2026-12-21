@@ -1,0 +1,5 @@
+# Tests for the tools being upgraded on this branch; ios-check.yml runs these first. One per line.
+HandyToolsTests/EffectFidelityTests
+HandyToolsTests/Animate3DTests
+HandyToolsTests/StageFXTests
+HandyToolsTests/VideoFXTests

@@ -88,6 +88,24 @@ jobs:
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+      # 21 Dec (tools upgrade branch): the tests for what is being changed right now, first, so their verdict and the pictures
+      # they draw are readable even when the long run after them stalls. Listed in .github/upgrade-tests.txt; no file, no step.
+      # Nothing is skipped: the full unit run still follows.
+      - name: The changed tools' own tests, first
+        if: hashFiles('.github/upgrade-tests.txt') != ''
+        timeout-minutes: 40
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -o pipefail
+          rm -rf ~/tenzy-upgrade-renders
+          ONLY=$(grep -v '^\s*#' ../.github/upgrade-tests.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
+            2>&1 | tee upgrade.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test" || true
+          grep -E "error: -\[" upgrade.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -30 | sed 's/^/::error::/' || true
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\|" upgrade.log | sort -u | tail -400; } > upgrade-short.log
+          bash ../.github/publish-log.sh upgrade-check upgrade-short.log || true
+          if [ -d ~/tenzy-upgrade-renders ]; then bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
+          grep -q "TEST EXECUTE SUCCEEDED" upgrade.log
       - name: Unit tests (engine) — reuse DD, no rebuild
         timeout-minutes: 45
         run: |

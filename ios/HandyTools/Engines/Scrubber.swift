@@ -230,6 +230,7 @@ enum Scrubber {
             }
             request.finish(with: out, context: nil)
         }
+        comp.inStandardColor()
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let outURL = VideoEngine.tempURL("mp4")
         session.outputURL = outURL; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []
@@ -270,5 +271,27 @@ private final class VideoRedactor {
             lastT = t
         }
         return lastRects
+    }
+}
+
+// Kept in this file because the share sheet compiles it too.
+/// The one place that says what colours Tenzy's videos are written in: standard video colour (BT.709), which every phone,
+/// TV and chat app shows the same way. Without the label a player has to guess; and an effect on an iPhone's HDR clip was
+/// saved as if it were ordinary colour, which looks grey and washed out.
+enum VideoColor {
+    static let standard: [String: Any] = [
+        AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+        AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+        AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+    ]
+}
+
+extension AVMutableVideoComposition {
+    /// Work and write in standard colour: iOS then tone-maps an HDR clip properly before an effect touches it.
+    @discardableResult func inStandardColor() -> Self {
+        colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
+        colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2
+        colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2
+        return self
     }
 }

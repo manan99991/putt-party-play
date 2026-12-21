@@ -40,7 +40,7 @@ enum VideoReframe {
             }
             request.finish(with: out, context: nil)
         }
-        comp.renderSize = target
+        comp.renderSize = target; comp.inStandardColor()
         comp.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(1, min(60, Int(fps.rounded())))))
 
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }

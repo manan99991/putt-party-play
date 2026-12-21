@@ -166,13 +166,13 @@ enum VideoFX {
         Vibe(id: "noir", name: "Noir", emoji: "🖤", recipe: Recipe(look: "noir", light: "vignette", motion: "zoom", texture: "grain")),
         Vibe(id: "epic", name: "Epic", emoji: "⚡️", recipe: Recipe(look: "vivid", light: "flare", motion: "pulse", texture: "bars")),
         Vibe(id: "night", name: "Night sky", emoji: "🌙", recipe: Recipe(look: "moon", light: "glow", motion: "drift", sparkle: "stars")),
-        Vibe(id: "billboard", name: "On a billboard", emoji: "📺", recipe: Recipe(light: "glow", stage: "billboard")),
+        Vibe(id: "billboard", name: "On a billboard", emoji: "🗽", recipe: Recipe(stage: "billboard")),
         Vibe(id: "original", name: "Original", emoji: "⚪️", recipe: Recipe()),
     ]
 
     /// The vibe a recipe matches (looks, light, motion, texture and sparkle the same), if any.
     static func vibe(of r: Recipe) -> Vibe? {
-        vibes.first { v in v.recipe.look == r.look && v.recipe.light == r.light && v.recipe.motion == r.motion && v.recipe.texture == r.texture && v.recipe.sparkle == r.sparkle }
+        vibes.first { v in v.recipe.look == r.look && v.recipe.light == r.light && v.recipe.motion == r.motion && v.recipe.texture == r.texture && v.recipe.sparkle == r.sparkle && (v.recipe.stage ?? "none") == (r.stage ?? "none") }
     }
 
     // MARK: - Looks: a colour cube per look, mixed with the original by how much
@@ -762,7 +762,7 @@ enum VideoFX {
             }
         }()
         let kit = Kit(recipe)
-        return try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
+        let made = try? await AVMutableVideoComposition.videoComposition(with: asset) { request in
             let render = request.renderSize
             var src = request.sourceImage
             if abs(src.extent.width - render.width) > 2 || abs(src.extent.height - render.height) > 2, orient != .up { src = src.oriented(orient) }
@@ -770,6 +770,7 @@ enum VideoFX {
             let out = frame(src, t: request.compositionTime.seconds, duration: duration, size: render, kit: kit, beats: beats, caption: caption)
             request.finish(with: out, context: nil)
         }
+        return made?.inStandardColor()
     }
 
     /// Saves the video with the recipe on it — picture and sound — with live progress. nil if the phone couldn't make it.
