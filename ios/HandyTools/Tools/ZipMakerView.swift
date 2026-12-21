@@ -87,7 +87,7 @@ struct ZipMakerView: View {
                     .font(HandyFont.caption)
                     .cardStyle(padding: HandySpacing.s12)
                 }
-                if let note = ZipPrep.emailNote(bytes: totalBytes), !shrinkPhotos {
+                if let note = ZipPrep.emailNote(bytes: totalBytes, hasPhotos: photoCount > 0), !shrinkPhotos {
                     Label(L(note), systemImage: "envelope.badge").font(HandyFont.micro).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
                 Text(L("Zip name")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
