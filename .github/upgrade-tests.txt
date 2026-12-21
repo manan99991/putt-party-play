@@ -8,3 +8,6 @@ HandyToolsTests/VoiceMemoTests
 HandyToolsTests/PickSeveralTests
 HandyToolsTests/SegmentsTests
 HandyToolsTests/CardReadingTests
+HandyToolsTests/PlanCompleteTests
+HandyToolsTests/PlannerCorpusTests
+HandyToolsTests/ChainRunnerTests

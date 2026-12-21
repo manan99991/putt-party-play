@@ -278,9 +278,9 @@ enum PlanCheck {
     /// When nothing can be built: say plainly which part of the request a custom tool can't do, instead of
     /// building something else. nil when the request named nothing Tenzy can't do.
     static func cantBuild(_ ask: String) -> String? {
-        let no = needs(ask).filter { !$0.supported }
+        let no = needs(ask).filter { !$0.supported }.map(\.label) + PlanComplete.beyond(" " + PlannerWords.tidy(ask) + " ")
         guard !no.isEmpty else { return nil }
-        let list = ListFormatter.localizedString(byJoining: no.map(\.label))
+        let list = ListFormatter.localizedString(byJoining: no)
         return "A custom tool can't do \(list) yet, so I didn't build one that only does part of it. Try saying it another way, or tell us from Settings › Help so we add it."
     }
 

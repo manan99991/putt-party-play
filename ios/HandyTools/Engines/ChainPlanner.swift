@@ -18,25 +18,39 @@ enum ChainPlanner {
     static func plan(_ ask: String) async -> Plan? {
         let text = ask.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
-        let g = guess(text)
+        var g = guess(text)
+        // Every job the sentence names, not just the first one a rule recognised; what can't be done is said.
+        var cannot: [String] = []
+        if let raw = g {
+            let done = PlanComplete.finish(raw.chain, ask: text)
+            g = (done.chain, raw.sure); cannot = done.cannot
+            if !done.added.isEmpty { g?.chain.name = ChainText.toolName(ask: text, chain: done.chain) }
+        }
         // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
         // ("backed up", "every 120 days", "via email") was dropped without a word. A rule's tool is only taken as sure when
         // it covers everything a custom tool could cover and starts from the right kind of thing; otherwise the model
         // gets a try and the better fit wins, and what's still missing is said in the editor.
         let rulesCoverAll = g.map { PlanCheck.missing(text, $0.chain).filter(\.supported).isEmpty } ?? false
-        if let g, g.sure, rulesCoverAll, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false) }
+        if let g, g.sure, rulesCoverAll, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false, cannotDo: cannot) }
         #if canImport(FoundationModels)
         // The model's idea is only taken when it fits the request at least as well as the rules' guess —
         // never a photo tool for a request that never mentioned a photo.
         if #available(iOS 26.0, *), var c = await modelPlan(PlannerWords.tidy(text)),
            !PlanCheck.startConflict(text, c), PlanCheck.score(text, c) >= (g.map { PlanCheck.score(text, $0.chain) } ?? Int.min) {
+            let done = PlanComplete.finish(c, ask: text)
+            c = done.chain
             c.name = ChainText.toolName(ask: text, chain: c)
-            return Plan(chain: c, usedModel: true, cannotDo: await MainActor.run { modelGaps })
+            let gaps = await MainActor.run { modelGaps }
+            return Plan(chain: c, usedModel: true, cannotDo: gaps + done.cannot.filter { d in !gaps.contains { $0.localizedCaseInsensitiveContains(d) } })
         }
         #endif
         // A tool that starts from the wrong kind of thing is never offered as a guess: the person is told what can't be done.
         guard let g, !PlanCheck.startConflict(text, g.chain) else { return nil }
-        return Plan(chain: g.chain, usedModel: false, guessed: true)
+        // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
+        if !g.sure, !PlanComplete.beyond(" " + PlannerWords.tidy(text) + " ").isEmpty, PlanCheck.score(text, g.chain) <= 2 { return nil }
+        // A guess says it is one, and offers to pass the real request on.
+        if !g.sure, cannot.isEmpty, text.split(separator: " ").count >= 5 { cannot = ["exactly what you described (this is the closest tool)"] }
+        return Plan(chain: g.chain, usedModel: false, guessed: true, cannotDo: cannot)
     }
 
     /// The tool for a sentence, and whether the sentence said enough to be sure of it.
