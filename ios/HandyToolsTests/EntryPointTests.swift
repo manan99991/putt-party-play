@@ -109,4 +109,14 @@ import AVFoundation
         print("ENTRY|two more rounds of \(TOOLS.count) tools|grew \(Int(grew)) MB")
         XCTAssertLessThan(grew, 120, "opening tools keeps \(Int(grew)) MB")
     }
+
+    /// The table people read must not fall behind the app: a new tool or flow without a row fails here.
+    func testTheWaysInTableListsEveryToolAndFlow() throws {
+        let doc = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("docs/TOOL-UPGRADES.md")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: doc.path), "only where the checkout is")
+        let text = try String(contentsOf: doc, encoding: .utf8)
+        let part = text.components(separatedBy: "## Ways in").last ?? ""
+        let missing = (TOOLS.map(\.id) + ChainTemplates.all.map(\.id)).filter { !part.contains("(`\($0)`)") }
+        XCTAssertTrue(missing.isEmpty, "no row for: \(missing.joined(separator: ", "))")
+    }
 }

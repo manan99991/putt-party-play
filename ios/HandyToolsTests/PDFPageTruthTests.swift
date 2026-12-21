@@ -2,6 +2,7 @@ import XCTest
 import PDFKit
 import UIKit
 import PhotosUI
+import SwiftUI
 @testable import HandyTools
 
 /// PDFs as they really arrive: scanned pages stored sideways with a "rotate" flag, long documents, locked and damaged
