@@ -1,1 +1,14 @@
-HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame
+# Render these effects on the Mac so the frames can be eyeballed (published to ci-logs/mac-renders).
+# Flagged by Manan (20 Dec): flipbook washout + mechanical flip, dust should look wind-blown,
+# whoosh upside down. Plus the other 3D photo effects to confirm the washout fix, and all the
+# natural surface effects he wants perfected.
+HandyToolsTests/Animate3DTests/testTheFlipbookIsARealStackOfPagesTurning
+HandyToolsTests/Animate3DTests/testDustCrumblesIntoSpecks
+HandyToolsTests/Animate3DTests/testWhooshFliesDownATunnel
+HandyToolsTests/Animate3DTests/testTheCubeIsARealTurning3DBlock
+HandyToolsTests/Animate3DTests/testThePageTurnIsARealAlbum
+HandyToolsTests/Animate3DTests/testSwirlIsAVortex
+HandyToolsTests/Animate3DTests/testRippleIsRealWater
+HandyToolsTests/Animate3DTests/testIrisOpensWithAGlowingRim
+HandyToolsTests/Animate3DTests/testHeartOpensWithAGlowingRim
+HandyToolsTests/Animate3DTests/testGlitchTearsIntoSlices

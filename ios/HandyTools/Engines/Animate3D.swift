@@ -1210,16 +1210,23 @@ final class Stage3D {
                 camera.camera?.bloomIntensity = CGFloat(0.4 + 0.8 * sin(.pi * v))
             }
         case .dust:
-            // The photo crumbles from the left into specks that drift up and away, the next photo behind it.
+            // The photo is eroded from the left and carried off downwind — specks stream to the right and lift,
+            // swirling in the gust and fading as they go — with the next photo behind. (Finer grid = dustier.)
             let next = slab(nx, w: cw, h: ch, thick: 0.02); next.position = SCNVector3(0, Float(ch / 2 + 0.02), -0.15)
             if v > 0 { cardB.addChildNode(next) }
             func noise(_ u: Float, _ vv: Float) -> Float { let x = sin(u * 127.1 + vv * 311.7) * 43758.5453; return x - floor(x) }
-            geo = sheet(w: w, h: h, cols: 64, rows: 86, a: a, b: b, loose: true, cellMove: { u, vv in
-                let n = noise(u, vv)
-                let start = u * 0.6 + n * 0.25
-                let q = max(0, min(1, (fv * 1.5 - start) / 0.55))
+            let gustT = Float(t)
+            geo = sheet(w: w, h: h, cols: 92, rows: 120, a: a, b: b, loose: true, cellMove: { u, vv in
+                let n = noise(u, vv), n2 = noise(vv * 1.7 + 3.1, u * 0.9 + 1.3)
+                let start = u * 0.5 + n * 0.32                            // frayed leading edge; erodes from the left
+                let q = max(0, min(1, (fv * 1.7 - start) / 0.45))
                 guard q > 0 else { return (SCNVector3Zero, 1) }
-                return (SCNVector3((0.6 + n) * q * q * 1.4, (0.3 + noise(vv, u) * 0.8) * q * 1.1, (n - 0.3) * q * 0.9), 1 - q * 0.9)
+                let a2 = q * q                                            // specks accelerate once the wind takes them
+                let swirl = sin(vv * 13 + n * 7 + gustT * 2.2) * 0.30 * q // turbulent up/down wobble in the gust
+                let x = (1.0 + 0.9 * n) * a2                              // streams downwind (to the right)
+                let y = (0.25 + 0.7 * n2) * q + swirl                     // lifts and swirls
+                let z = (n2 - 0.4) * q * 0.9                              // spread in depth so it isn't a flat sheet
+                return (SCNVector3(x, y, z), 1 - q)                       // fades out fully as it blows away
             }, move: { _, _ in SCNVector3Zero }, pick: { _, _ in 0 })
         default:
             // Glitch: the picture tears into slices that jump sideways, with the next photo flickering through.
