@@ -48,31 +48,66 @@ enum Shrinker {
         PHAssetResource.assetResources(for: a).first { $0.type == .photo || $0.type == .fullSizePhoto }?.uniformTypeIdentifier ?? ""
     }
 
+    // MARK: Scan cache — remember what we already measured so a re-scan only reads NEW media.
+    // Reading each asset's file size (and photo kind) is the slow part of a scan; caching it by asset id
+    // makes the first scan full and every scan after near-instant. Value meaning:
+    //   > 0  = the asset's file bytes (a video, or a JPEG/PNG photo that passed the kind filter)
+    //     0  = seen but not a candidate (wrong photo kind, or size unreadable) — don't re-check it
+    private static func cacheURL(_ m: Media) -> URL {
+        let d = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
+            ?? FileManager.default.temporaryDirectory
+        return d.appendingPathComponent("shrink-scan-\(m.rawValue).json")
+    }
+    private static func loadCache(_ m: Media) -> [String: Int] {
+        guard let d = try? Data(contentsOf: cacheURL(m)), let c = try? JSONDecoder().decode([String: Int].self, from: d) else { return [:] }
+        return c
+    }
+    private static func saveCache(_ m: Media, _ c: [String: Int]) {
+        if let d = try? JSONEncoder().encode(c) { try? d.write(to: cacheURL(m), options: .atomic) }
+    }
+
+    /// Forget one asset in the cache (e.g. after it's been shrunk/replaced), so a later scan re-measures it.
+    static func forgetScanned(_ ids: [String]) {
+        for m in [Media.videos, .photos] {
+            var c = loadCache(m); for id in ids { c[id] = nil }; saveCache(m, c)
+        }
+    }
+
     /// Videos big enough to be worth a try (25 MB and up), and photos saved as JPEG or PNG of 1 MB and up (HEIC photos
-    /// are already as small as they get) — biggest first.
+    /// are already as small as they get) — biggest first. `onProgress` reports only NEW assets measured, so a repeat
+    /// scan finishes almost immediately.
     static func candidates(_ m: Media, max: Int = 200, onProgress: ((Int) -> Void)? = nil) -> [Candidate] {
         let o = PHFetchOptions()
         o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        let cache = loadCache(m)
+        var fresh: [String: Int] = [:]               // rebuilt for the assets that still exist (drops deleted ones)
         var out: [Candidate] = []
-        var seen = 0
-        func tick() { seen += 1; if seen % 40 == 0 { onProgress?(seen) } }
-        switch m {
-        case .videos:
-            PHAsset.fetchAssets(with: .video, options: o).enumerateObjects { a, _, _ in
+        var measuredNew = 0
+        func tick() { measuredNew += 1; if measuredNew % 20 == 0 { onProgress?(measuredNew) } }
+        let type: PHAssetMediaType = (m == .videos) ? .video : .image
+        PHAsset.fetchAssets(with: type, options: o).enumerateObjects { a, _, _ in
+            let id = a.localIdentifier
+            let b: Int
+            if let cached = cache[id] {
+                b = cached                           // already measured — no slow resource read
+            } else {
+                // New asset since the last scan: measure it now (the slow part).
+                switch m {
+                case .videos:
+                    b = bytes(a)
+                case .photos:
+                    let t = uti(a)
+                    let ok = (t == UTType.jpeg.identifier || t == UTType.png.identifier || t == "public.jpeg" || t == "public.png")
+                    b = ok ? bytes(a) : 0            // 0 = seen, wrong kind — never re-checked
+                }
                 tick()
-                let b = bytes(a)
-                if b >= 25_000_000 { out.append(Candidate(asset: a, bytes: b)) }
             }
-        case .photos:
-            PHAsset.fetchAssets(with: .image, options: o).enumerateObjects { a, _, _ in
-                tick()
-                let t = uti(a)
-                guard t == UTType.jpeg.identifier || t == UTType.png.identifier || t == "public.jpeg" || t == "public.png" else { return }
-                let b = bytes(a)
-                if b >= 1_000_000 { out.append(Candidate(asset: a, bytes: b)) }
-            }
+            fresh[id] = b
+            let floor = (m == .videos) ? 25_000_000 : 1_000_000
+            if b >= floor { out.append(Candidate(asset: a, bytes: b)) }
         }
-        onProgress?(seen)
+        saveCache(m, fresh)
+        onProgress?(measuredNew)
         return Array(out.sorted { $0.bytes > $1.bytes }.prefix(max))
     }
 
