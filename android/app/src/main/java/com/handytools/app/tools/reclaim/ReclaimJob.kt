@@ -1,6 +1,5 @@
 package com.handytools.app.tools.reclaim
 
-import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -70,6 +69,7 @@ open class ShrinkRun(private val route: String, private val title: String, priva
         s.made.clear(); s.skipped = 0; s.progress = 0f; s.current = 0; s.total = picks.size
         s.etaMs = 0L; s.finished = false; s.running = true; s.startedAt = System.currentTimeMillis()
         val n = picks.size
+        com.handytools.app.tools.KeepGoing.begin(app, route)
         s.job = scope.launch {
             val me = this
             for ((i, pair) in picks.withIndex()) {
@@ -93,18 +93,12 @@ open class ShrinkRun(private val route: String, private val title: String, priva
                 }).reclaimed
                 notifyIfAway(app, I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)))
             }
-        }
+        }.also { it.invokeOnCompletion { com.handytools.app.tools.KeepGoing.end(route) } }
     }
-
-    private fun inForeground(): Boolean = runCatching {
-        val i = ActivityManager.RunningAppProcessInfo()
-        ActivityManager.getMyMemoryState(i)
-        i.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
-    }.getOrDefault(true)
 
     /** A "done" note only when they've left the app. Tapping opens the page that ran it. */
     private fun notifyIfAway(ctx: Context, line: String) {
-        if (inForeground() || !Permissions.canPostNotifications(ctx)) return
+        if (com.handytools.app.tools.KeepGoing.onScreen() || !Permissions.canPostNotifications(ctx)) return
         runCatching {
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
             nm.createNotificationChannel(NotificationChannel("reclaim-done", I18n.t("Free up space"), NotificationManager.IMPORTANCE_DEFAULT))

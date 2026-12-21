@@ -851,30 +851,33 @@ private fun sampleReceipt(): Bitmap = Bitmap.createBitmap(900, 1100, Bitmap.Conf
 @Composable
 private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind = Kind.IMAGE, initialText: String? = null, onDone: () -> Unit) {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // The run belongs to the app, so leaving this page or Tenzy doesn't stop it.
+    val run = remember(chain.id) { RunSession.of(ctx, chain) }
+    val scope = run.scope
+    val here = LocalContext.current.findHost()
+    androidx.compose.runtime.DisposableEffect(run) { onDispose { if (here?.isChangingConfigurations != true) run.closed() } }
     var text by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(null) }
-    var result by remember { mutableStateOf<Payload?>(null) }
+    var busy by run::busy
+    var message by run::message
+    var result by run::result
     // The photo a fun result was made from, so other looks can be tried on it with one tap.
-    var source by remember { mutableStateOf<Bitmap?>(null) }
-    var look by remember { mutableStateOf("") }
+    var source by run::source
+    var look by run::look
     var restyling by remember { mutableStateOf(false) }
     // A collage's or a photos GIF's photos, so its result can switch looks without picking them again.
-    var joined by remember { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
+    var joined by run::joined
     // The last single run's input and tool, so "Try another look" can run it again with one choice changed.
-    var runInput by remember { mutableStateOf<Payload?>(null) }
-    var runTool by remember { mutableStateOf<Chain?>(null) }
-    var picks by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var runInput by run::runInput
+    var runTool by run::runTool
+    var picks by run::picks
     var remaking by remember { mutableStateOf(false) }
     var remakeStart by remember { mutableStateOf(0L) }
-    var batch by remember { mutableStateOf<List<BatchItem>>(emptyList()) }
-    var progress by remember { mutableStateOf("") }
+    var batch by run::batch
+    var progress by run::progress
     // When the current run began, for the running clock under it.
-    var busySince by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(busy) { if (busy) busySince = System.currentTimeMillis() }
+    val busySince by run::busySince
     // What each result of a many-at-once run is called in the list: a photo, or a file.
-    var noun by remember { mutableStateOf("Photo") }
+    var noun by run::noun
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
     val openPaywall = com.handytools.app.ui.LocalOpenPaywall.current
     // A meme's words can be typed fresh for each run.
@@ -904,6 +907,8 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     // Opened from "Share to Tenzy": the shared photo runs straight away, no picking needed.
     // The same for anything handed over before the tool was chosen: a video, a recording, a PDF, or text.
     LaunchedEffect(initial, initialText) {
+        val given: Any = initialText ?: initial ?: return@LaunchedEffect
+        if (!run.handOver(given)) return@LaunchedEffect
         if (initialText != null) { text = initialText; go(Payload.Words(initialText)) }
         else if (initial != null) when (initialKind) {
             Kind.VIDEO -> go(Payload.Clip(initial))
@@ -1180,7 +1185,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             HPrimaryButton("Run", enabled = text.isNotBlank() && !busy) { dictation.stop(); go(Payload.Words(text)) }
         } else if (chain.start == Kind.VIDEO) {
             HPrimaryButton("Choose a video", enabled = !busy) { videoPicker.launch("video/*") }
-            Text(com.handytools.app.I18n.t("Long videos take a little while. Keep Tenzy open until it finishes."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t("Long videos take a little while. You can use other apps meanwhile."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         } else {
             HPrimaryButton("Choose photos", enabled = !busy) { picker.launch("image/*") }
             HSecondaryButton("Scan a document") { scan() }
@@ -1463,4 +1468,10 @@ private fun CelebrateStepSettings(theme: String, words: String, onTheme: (String
             label = { Text(com.handytools.app.I18n.t("Words on the video (empty = the greeting)")) })
         Text(com.handytools.app.I18n.t("The words go where they won't cover a face."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
+}
+
+private tailrec fun Context.findHost(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findHost()
+    else -> null
 }

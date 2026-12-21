@@ -63868,5 +63868,35 @@
   "ja": "チェックボックス",
   "pt": "Caixa de seleção",
   "zh": "复选框"
+ },
+ "It's ready. Tap to see it.": {
+  "de": "Fertig. Tippe zum Ansehen.",
+  "es": "Listo. Toca para verlo.",
+  "fr": "C'est prêt. Touchez pour voir.",
+  "hi": "तैयार है। देखने के लिए टैप करें।",
+  "it": "È pronto. Tocca per vederlo.",
+  "ja": "できました。タップして確認。",
+  "pt": "Está pronto. Toque para ver.",
+  "zh": "已完成，点按查看。"
+ },
+ "It couldn't finish. Tap to see why.": {
+  "de": "Es hat nicht geklappt. Tippe für den Grund.",
+  "es": "No se pudo terminar. Toca para ver por qué.",
+  "fr": "Échec. Touchez pour savoir pourquoi.",
+  "hi": "पूरा नहीं हो सका। कारण देखने के लिए टैप करें।",
+  "it": "Non è riuscito. Tocca per sapere perché.",
+  "ja": "完了できませんでした。タップして理由を確認。",
+  "pt": "Não deu para terminar. Toque para ver por quê.",
+  "zh": "未能完成，点按查看原因。"
+ },
+ "Long videos take a little while. You can use other apps meanwhile.": {
+  "de": "Lange Videos dauern etwas. Du kannst solange andere Apps nutzen.",
+  "es": "Los vídeos largos tardan un poco. Mientras, puedes usar otras apps.",
+  "fr": "Les longues vidéos prennent un peu de temps. Utilisez d'autres apps en attendant.",
+  "hi": "लंबे वीडियो में थोड़ा समय लगता है। तब तक दूसरे ऐप इस्तेमाल करें।",
+  "it": "I video lunghi richiedono un po'. Intanto puoi usare altre app.",
+  "ja": "長い動画は少し時間がかかります。その間ほかのアプリを使えます。",
+  "pt": "Vídeos longos demoram um pouco. Use outros apps enquanto isso.",
+  "zh": "长视频需要一点时间，期间可以使用其他应用。"
  }
 }

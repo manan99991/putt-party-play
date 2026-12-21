@@ -251,6 +251,12 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- Lets a job the person started (a video, a batch) finish after they switch apps. -->
+        <service
+            android:name=".tools.KeepGoingJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Notices a new photo or screenshot so a tool can offer itself (only armed while a tool asks for it). -->
         <service
             android:name=".tools.builder.PhotoWatchJob"
