@@ -49,7 +49,7 @@ struct PostItView: View {
                     Text(L("What's said, written on screen")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
             }.tint(HandyColor.accent).accessibilityIdentifier("post-captions")
-            PhotosPicker(selection: $pick, matching: .videos) {
+            LinePhotosPicker(selection: $pick, matching: .videos) {
                 Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
             }.primaryButton().accessibilityIdentifier("post-pick")
             CameraButton(video: true, took: { t in if case .video(let u) = t { use(u) } }) {

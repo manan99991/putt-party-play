@@ -71,7 +71,7 @@ struct BeatReelView: View {
             }
             if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
-        .handoff("beatreel") { p in if case .video(let u) = p { Task { await add([u]) } } }
+        .handoffAll("beatreel") { ps in let us: [URL] = ps.compactMap { if case .video(let u) = $0 { return u }; return nil }; Task { await add(us) } }
         .task {
             if Launch.uitest, Launch.sample, pieces.isEmpty {
                 let a = await SampleAssets.movie(seconds: 4), b = await SampleAssets.movie(seconds: 3, size: CGSize(width: 360, height: 640))

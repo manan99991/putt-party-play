@@ -52,7 +52,7 @@ struct BillSplitView: View {
                 if let img { run(img) } else { busy = false }
             }
         }
-        .handoffPhotos("billsplit") { imgs in if let img = imgs.first { run(img) } }
+        .handoffEach("billsplit") { run($0) }
     }
 
     private let palette: [UInt32] = [0x7B5CFF, 0xEC4899, 0x0EA5E9, 0xF59E0B, 0x22C55E, 0xEF4444, 0x14B8A6, 0x8B5CF6]

@@ -31,7 +31,7 @@ struct MemeMakerView: View {
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
-        .handoffPhotos("meme") { imgs in if let i = imgs.first { take(i) } }
+        .handoffEach("meme") { take($0) }
     }
 
     private var editor: some View {

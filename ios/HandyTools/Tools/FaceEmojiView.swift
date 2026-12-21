@@ -57,7 +57,7 @@ struct FaceEmojiView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in load(item) }
-        .handoffPhotos("faceemoji") { imgs in if let img = imgs.first { use(img) } }
+        .handoffEach("faceemoji") { use($0) }
     }
 
     private var pickCard: some View {

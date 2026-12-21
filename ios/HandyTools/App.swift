@@ -1398,6 +1398,7 @@ struct ToolPage<Content: View>: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { Diagnostics.shared.currentTool = title }
         .finishes(working, tool: title)
+        .pickLine(busy: working)
         // Every tool, one rule: while it is working, the top of the page says so and shows how far along it is (a real
         // fraction when the tool reports one, a moving bar when it can't know), so a busy tool never looks frozen.
         .safeAreaInset(edge: .top, spacing: 0) {

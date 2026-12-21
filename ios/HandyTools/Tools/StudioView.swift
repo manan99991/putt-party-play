@@ -69,7 +69,7 @@ struct StudioView: View {
                 HStack(spacing: HandySpacing.s8) {
                     CameraButton(took: tookPhoto) { Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("tool-camera")
-                    PhotosPicker(selection: $pickedItem, matching: .images) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .images) {
                         Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
@@ -129,7 +129,7 @@ struct StudioView: View {
                     }
                 }
                 HStack {
-                    PhotosPicker(selection: $pickedItem, matching: .images) { Label(L("Another photo"), systemImage: "photo.on.rectangle.angled") }.textButton()
+                    LinePhotosPicker(selection: $pickedItem, matching: .images) { Label(L("Another photo"), systemImage: "photo.on.rectangle.angled") }.textButton()
                     Spacer()
                     CameraButton(took: tookPhoto) { Label(L("Take a new one"), systemImage: "camera") }.textButton()
                 }

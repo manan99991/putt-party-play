@@ -50,7 +50,7 @@ struct ScrubView: View {
                         if case .photo(let img) = t, let d = img.jpegData(compressionQuality: 0.95) { Task { await adopt(d) } }
                     }) { Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("tool-camera")
-                    PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                         Label(L("From Photos"), systemImage: "photo").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
@@ -64,7 +64,7 @@ struct ScrubView: View {
                 metadataCard
                 canvas(original)
                 controls
-                PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
+                LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                     Label(L("Choose a different photo or video"), systemImage: "photo.on.rectangle.angled")
                 }.textButton()
             }
@@ -228,7 +228,7 @@ struct ScrubView: View {
                     }.frame(maxWidth: .infinity)
                 }.primaryButton().disabled(overQuota || videoWorking)
             }
-            PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
+            LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                 Label(L("Choose a different photo or video"), systemImage: "photo.on.rectangle.angled")
             }.textButton()
         }

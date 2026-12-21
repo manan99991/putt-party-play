@@ -25,7 +25,7 @@ struct FixItView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("fixit-camera")
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                LinePhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking at the problem…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let image {
@@ -57,7 +57,7 @@ struct FixItView: View {
                 if let img { run(img) } else { busy = false }
             }
         }
-        .handoffPhotos("fixit") { imgs in if let img = imgs.first { run(img) } }
+        .handoffEach("fixit") { run($0) }
     }
 
     private var tiles: some View {

@@ -54,7 +54,7 @@ struct ParkSignView: View {
                 if let img { run(img) } else { busy = false }
             }
         }
-        .handoffPhotos("parksign") { imgs in if let img = imgs.first { run(img) } }
+        .handoffEach("parksign") { run($0) }
     }
 
     private func color(_ v: ParkSign.Answer.Verdict) -> Color {

@@ -54,7 +54,7 @@ struct FitItView: View {
                         source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0
                     }) { Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("tool-camera")
-                    PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                         Label(L("From Photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
@@ -75,7 +75,7 @@ struct FitItView: View {
                 if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…") }
 
                 HStack {
-                    PhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
+                    LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
                     Button { showFiles = true } label: { Label(L("Different PDF"), systemImage: "doc") }.textButton()
                     Spacer()
                 }

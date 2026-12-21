@@ -190,7 +190,7 @@ struct CelebrateView: View {
             }
             Text(L("Pick a video or a photo. Give it a whole vibe in one tap — Cinematic, Golden hour, Party, Retro VHS — or build your own with looks, light, motion, sparkle and words. Any festival too."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            PhotosPicker(selection: $pick, matching: .any(of: [.videos, .images])) {
+            LinePhotosPicker(selection: $pick, matching: .any(of: [.videos, .images])) {
                 Label(L("Choose a video or photo"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton().accessibilityIdentifier("celebrate-pick")
             // Or make it now (26 Nov): record the moment, or snap a photo, right here.

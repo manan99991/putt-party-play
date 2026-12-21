@@ -46,6 +46,14 @@ enum FileLanding {
                 g.files = staged
                 return g
             }
+            // Several of one kind (videos, PDFs, recordings) that open as they are: that kind's own page, every tool on it.
+            let each = staged.map { given(for: $0) }
+            if let first = each.first, [.video, .pdf, .audio].contains(first.payload.kind), each.allSatisfy({ $0.payload.kind == first.payload.kind && !$0.needsConvert }) {
+                var g = first
+                g.files = staged
+                g.name = "\(staged.count) " + L(first.payload.kind == .video ? "videos" : first.payload.kind == .pdf ? "PDFs" : "recordings")
+                return g
+            }
             var g = Given(payload: .file(Data(), ext: ""), label: "Several files")
             g.files = staged
             g.source = staged.first

@@ -21,9 +21,9 @@ struct FromVideosButton: View {
         }.frame(maxWidth: .infinity)
         Group {
             if primary {
-                PhotosPicker(selection: $items, maxSelectionCount: multiple ? 20 : 1, matching: .videos) { label }.primaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 20, matching: .videos) { label }.primaryButton()
             } else {
-                PhotosPicker(selection: $items, maxSelectionCount: multiple ? 20 : 1, matching: .videos) { label }.secondaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 20, matching: .videos) { label }.secondaryButton()
             }
         }
         .disabled(loading)
@@ -40,7 +40,10 @@ struct FromVideosButton: View {
                     let named = dir.appendingPathComponent("\(L("Video")) \(i + 1).\(m.url.pathExtension.isEmpty ? "mov" : m.url.pathExtension)")
                     if (try? FileManager.default.moveItem(at: m.url, to: named)) != nil { urls.append(named) } else { urls.append(m.url) }
                 }
-                await MainActor.run { loading = false; if !urls.isEmpty { onURLs(urls) } }
+                await MainActor.run { loading = false; if urls.isEmpty { return }
+                    // One at a time: the first opens, the rest wait in line on the page.
+                    if multiple { onURLs(urls) } else { PickLine.open(urls) { onURLs([$0]) } }
+                }
             }
         }
     }

@@ -57,7 +57,7 @@ private struct ComparePanel: View {
                 CameraButton(took: { t in if case .photo(let img) = t { busy = true; scanNote = nil; Task { await scan(img) } } }) {
                     Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("tool-camera")
-                PhotosPicker(selection: $photoItem, matching: .images) {
+                LinePhotosPicker(selection: $photoItem, matching: .images) {
                     Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }.secondaryButton()
             }
@@ -276,7 +276,7 @@ private struct LabelPanel: View {
                 CameraButton(took: { t in if case .photo(let img) = t { busy = true; result = nil; Task { await decode(img) } } }) {
                     Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("label-camera")
-                PhotosPicker(selection: $photoItem, matching: .images) {
+                LinePhotosPicker(selection: $photoItem, matching: .images) {
                     Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }.secondaryButton()
             }

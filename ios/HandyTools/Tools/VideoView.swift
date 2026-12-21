@@ -84,7 +84,7 @@ struct VideoView: View {
                     CameraButton(video: true, took: { t in if case .video(let u) = t { open(u) } }) {
                         Label(L("Record"), systemImage: "video").frame(maxWidth: .infinity)
                     }.secondaryButton().accessibilityIdentifier("tool-record")
-                    PhotosPicker(selection: $pickedItem, matching: .videos, photoLibrary: .shared()) {
+                    LinePhotosPicker(selection: $pickedItem, matching: .videos) {
                         Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
@@ -122,7 +122,7 @@ struct VideoView: View {
                 }
 
                 // While a job runs, a new pick waits — the result shown is always for the video on screen.
-                PhotosPicker(selection: $pickedItem, matching: .videos, photoLibrary: .shared()) { Label(L(working ? "Working — pick another when it's done" : "Choose a different video"), systemImage: "film") }.textButton().disabled(working)
+                LinePhotosPicker(selection: $pickedItem, matching: .videos) { Label(L(working ? "Working — pick another when it's done" : "Choose a different video"), systemImage: "film") }.textButton().disabled(working)
             }
 
             if let loadNote { ToolProgressBar(label: loadNote, showsTime: false) }

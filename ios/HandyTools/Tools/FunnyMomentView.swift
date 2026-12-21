@@ -35,7 +35,7 @@ struct FunnyMomentView: View {
                 VStack(spacing: HandySpacing.s12) {
                     Text(L("Pick a video with a moment worth a laugh. Tenzy finds it for you.")).font(HandyFont.body)
                         .foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-                    PhotosPicker(selection: $pick, matching: .videos) { Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity) }
+                    LinePhotosPicker(selection: $pick, matching: .videos) { Label(L("Choose a video"), systemImage: "film").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("funny-pick")
                     CameraButton(video: true, took: { t in if case .video(let u) = t { Task { await use(u) } } }) {
                         Label(L("Record one now"), systemImage: "video").frame(maxWidth: .infinity)

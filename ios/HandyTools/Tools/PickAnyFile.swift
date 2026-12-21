@@ -63,8 +63,8 @@ enum PickedFile {
 extension View {
     /// A tool's Files picker, limited to `accepts`; a file it can't use goes to its file page instead of an error.
     func toolFiles(isPresented: Binding<Bool>, accepts: [UTType], load: @escaping @MainActor (URL) -> Void) -> some View {
-        fileImporter(isPresented: isPresented, allowedContentTypes: accepts) { r in
-            if case .success(let u) = r { PickedFile.take(u, accepts: accepts, load: load) }
+        fileImporter(isPresented: isPresented, allowedContentTypes: accepts, allowsMultipleSelection: true) { r in
+            if case .success(let us) = r { PickedFile.takeAll(us, accepts: accepts) { PickLine.open($0) { load($0) } } }
         }
         .onAppear { PickedFile.runTestHook(accepts: accepts) { urls in if let u = urls.first { load(u) } } }
     }
@@ -92,8 +92,8 @@ struct PickAnyFileButton: View {
         }
         .textButton()
         .accessibilityIdentifier("pick-any-file")
-        .fileImporter(isPresented: $show, allowedContentTypes: [.item]) { r in
-            if case .success(let u) = r { PickedFile.take(u, accepts: accepts, load: load) }
+        .fileImporter(isPresented: $show, allowedContentTypes: [.item], allowsMultipleSelection: true) { r in
+            if case .success(let us) = r { PickedFile.takeAll(us, accepts: accepts) { PickLine.open($0) { load($0) } } }
         }
         .onAppear { PickedFile.runTestHook(accepts: accepts) { urls in if let u = urls.first { load(u) } } }
     }

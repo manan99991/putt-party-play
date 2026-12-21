@@ -26,7 +26,7 @@ struct IdentifyView: View {
             ])
             HStack(spacing: HandySpacing.s8) {
                 Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }.primaryButton()
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                LinePhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
 
@@ -94,7 +94,7 @@ struct IdentifyView: View {
             }
         }
         .onAppear { if Launch.sample, image == nil { run(SampleAssets.receipt()) } }
-        .handoffPhotos("identify") { imgs in if let img = imgs.first { run(img) } }   // a photo just taken from Home
+        .handoffEach("identify") { run($0) }   // a photo just taken from Home
     }
 
     private func run(_ img: UIImage) {

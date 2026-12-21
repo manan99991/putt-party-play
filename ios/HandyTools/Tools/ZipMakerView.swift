@@ -40,7 +40,7 @@ struct ZipMakerView: View {
             if case .success(let urls) = res { addFiles(urls) }
         }
         .onChange(of: photoPicks) { _, items in addPhotos(items) }
-        .handoff("zipmaker") { p in if let u = ToolHandoff.fileURL(p) { addFiles([u]) } }
+        .handoffAll("zipmaker") { ps in addFiles(ps.compactMap { ToolHandoff.fileURL($0) }) }
         .onAppear { let many = ToolHandoff.shared.takeFiles("zipmaker"); if !many.isEmpty { addFiles(many) } }
     }
 

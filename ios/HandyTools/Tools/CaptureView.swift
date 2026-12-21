@@ -54,14 +54,14 @@ struct CaptureView: View {
                             }.compactButton().disabled(liveCounts.text == 0)
                         }
                         Spacer()
-                        PhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
+                        LinePhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
                     }
                     .padding(HandySpacing.s12)
                 }
                 Text(L(paused ? "Paused on what you grabbed." : "Tap any highlighted line to grab just that. Pinch to zoom."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
-                PhotosPicker(selection: $photoItem, matching: .images) {
+                LinePhotosPicker(selection: $photoItem, matching: .images) {
                     Label(L("Choose a photo with text or a code"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                 }.secondaryButton()
                 Text(L("The live camera reader needs a real iPhone (and camera access). Photos work everywhere."))

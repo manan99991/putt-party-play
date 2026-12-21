@@ -64,7 +64,7 @@ struct AudioMixView: View {
         // The clips you picked stay picked on both sides — switching to Change speed never drops any.
         .onChange(of: mode) { _, _ in errorText = nil }
         .finishes(working, tool: "Join & Speed")
-        .handoff("audiomix") { p in if let u = ToolHandoff.fileURL(p) { add([u]) } }
+        .handoffAll("audiomix") { ps in add(ps.compactMap { ToolHandoff.fileURL($0) }) }
     }
 
     // MARK: - Join

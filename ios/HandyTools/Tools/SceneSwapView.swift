@@ -100,7 +100,7 @@ struct SceneSwapView: View {
                               onCompletion: { url in got(url) },
                               onCancellation: { working = false })
         .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
-        .handoffPhotos("scenes") { imgs in if let i = imgs.first { take(i) } }
+        .handoffEach("scenes") { take($0) }
     }
 
     private var photoRow: some View {

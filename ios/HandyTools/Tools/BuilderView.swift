@@ -51,6 +51,13 @@ struct Given: Identifiable {
     var files: [URL] = []
     /// An old video iPhone can't play (VOB, WMV, Flash…): Open converts it, and every tool gets the MP4 copy.
     var needsConvert = false
+    /// Several files of one kind (three videos, five PDFs): the page for that kind, and a tool takes them all or in line.
+    var alike: Bool { files.count > 1 && count == 1 && payload.kind != .file }
+    /// The other files of an `alike` pick, for the tool that's opened.
+    var rest: [ChainPayload] {
+        guard alike else { return [] }
+        return files.dropFirst().compactMap { FileLanding.given(for: $0).payload }
+    }
 
     /// Markup (HTML/XML) stripped down to its readable words, so a tool — and the chooser preview —
     /// gets the text a person would read, never a wall of tags. Plain text passes straight through.
@@ -514,6 +521,7 @@ struct BuilderView: View {
     @ObservedObject private var storeState = StoreManager.shared
     @State private var unzipping: UnzipTarget?
     @State private var anyPick: PhotosPickerItem?
+    @State private var anyVideos: [PhotosPickerItem] = []
     @State private var anyPhotos: [PhotosPickerItem] = []
     @State private var pickingAny = false
     @State private var pickTypes: [UTType] = [.item]
@@ -683,6 +691,21 @@ struct BuilderView: View {
             gettingReady = true
             let picked = await Task.detached(priority: .userInitiated) { (0..<n).compactMap { k in BuilderView.testPhoto(k).map { ($0, "jpg") } } }.value
             await takePhotos(picked, asked: n)
+        }
+        .onChange(of: anyVideos) { _, items in
+            // One video, as always; several go to the chooser together, in the order they were picked.
+            guard !items.isEmpty else { return }
+            anyVideos = []
+            if items.count == 1 { anyPick = items[0]; return }
+            gettingReady = true; note = nil
+            Task {
+                var urls: [URL] = []
+                for it in items { if let m = await loadWithinTimeout(180, { await it.loadMovie() }) { urls.append(m.url) } }
+                gettingReady = false
+                if urls.isEmpty { note = "Those videos didn't load. If they're large iCloud videos, open them once in Photos to download them, then pick them again."; return }
+                if urls.count < items.count { note = "\(items.count - urls.count) \(L("of those videos didn't load from iCloud. The others are ready."))" }
+                landPicked(urls)
+            }
         }
         .onChange(of: anyPick) { _, item in
             guard let item else { return }
@@ -1193,7 +1216,7 @@ struct BuilderView: View {
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
                 }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyPick, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                PhotosPicker(selection: $anyVideos, maxSelectionCount: 20, selectionBehavior: .ordered, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
                 Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
@@ -2968,6 +2991,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     var initial: ChainPayload? = nil
     /// Several photos picked at once (from "What to do with it"): each one gets the same steps, like a batch picked here.
     var initialMany: [ChainPayload] = []
+    /// The other videos, recordings or PDFs picked with `initial`: each waits in line for its own run.
+    var initialRest: [ChainPayload] = []
     /// Home's first-minute demo on a sample: shown working for everyone, Pro or not (nothing of theirs is used).
     var demo = false
     @State private var started = false
@@ -3190,7 +3215,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     pdfInputs
                 } else if start == .video {
                     Group {
-                        PhotosPicker(selection: $videoPick, matching: .videos) { Label(L(result == nil ? "Choose a video" : "Choose another video"), systemImage: "film").frame(maxWidth: .infinity) }
+                        LinePhotosPicker(selection: $videoPick, matching: .videos) { Label(L(result == nil ? "Choose a video" : "Choose another video"), systemImage: "film").frame(maxWidth: .infinity) }
                             .primaryButton().accessibilityIdentifier("run-video")
                         CameraButton(video: true, took: { t in
                             guard case .video(let u) = t else { return }
@@ -3386,9 +3411,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if let picked { text = InputText.joined(text, picked) }
             }.ignoresSafeArea()
         }
-        .fileImporter(isPresented: $pickingPDF, allowedContentTypes: start == .audio ? audioImportTypes : [.pdf], allowsMultipleSelection: start == .pdf) { r in
+        .fileImporter(isPresented: $pickingPDF, allowedContentTypes: start == .audio ? audioImportTypes : [.pdf], allowsMultipleSelection: start == .pdf || start == .audio) { r in
             guard case .success(let urls) = r, let url = urls.first else { return }
-            if start == .audio {
+            if start == .audio, urls.count > 1 {
+                runMany(count: urls.count, noun: "Recording") { i in Self.read(urls[i]).map { ChainPayload.file($0, ext: urls[i].pathExtension.isEmpty ? "m4a" : urls[i].pathExtension.lowercased()) } }
+            } else if start == .audio {
                 if let d = Self.read(url) { go(.file(d, ext: url.pathExtension.isEmpty ? "m4a" : url.pathExtension.lowercased())) }
                 else { message = "That recording couldn't be opened. Try another." }
             } else if start == .pdf {
@@ -3410,6 +3437,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 else { runBatch(count: pages.count) { i in pages[i] } }
             }
         }
+        .pickLine(busy: busy)
         .onDisappear { if speech.running { speech.stop() }; if recorder.running { _ = recorder.stop() } }
         .onChange(of: recorder.interrupted) { _, cut in
             // A call came in mid-recording: run the tool on what was recorded before it, and say so.
@@ -3516,6 +3544,14 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             guard let initial, !started else { return }
             started = true
             if case .text(let t) = initial { text = t }
+            // Several PDFs or recordings: the steps run on every one, results together. Videos take turns (each is long work
+            // with its own preview).
+            if !initialRest.isEmpty, initial.kind != .video {
+                let all = [initial] + initialRest
+                runMany(count: all.count, noun: initial.kind == .audio ? "Recording" : "File") { i in all[i] }
+                return
+            }
+            PickLine.shared.start(initialRest.map { p in { go(p) } }, arriving: true)
             go(initial)
         }
         .onChange(of: videoPick) { _, item in

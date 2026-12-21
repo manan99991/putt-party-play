@@ -70,7 +70,7 @@ struct RingtoneView: View {
                 Label(L("Choose a song or audio file"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
-            PhotosPicker(selection: $videoPick, matching: .videos) {
+            LinePhotosPicker(selection: $videoPick, matching: .videos) {
                 Label(L("Use the sound from a video"), systemImage: "video").frame(maxWidth: .infinity)
             }.secondaryButton()
             Text(L("Songs from Apple Music can't be used (they're protected) — use a file you own, a voice memo or a video."))

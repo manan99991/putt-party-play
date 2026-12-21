@@ -20,7 +20,7 @@ struct GuideView: View {
     enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String) }
 
     /// Several different files handed over at once (a share, a drop): one page for all of them.
-    private var isMany: Bool { given.files.count > 1 && given.count == 1 }
+    private var isMany: Bool { given.files.count > 1 && given.count == 1 && !given.alike }
     /// The file page for one of several, opened on its own.
     @State private var each: Given?
 
@@ -222,7 +222,7 @@ struct GuideView: View {
         let canOpen = !isPhoto && given.payload.kind != .text
         return HeldFileCard(thumb: isPhoto ? previews.thumbs.first : nil, symbol: look.0, tint: look.1,
                             title: given.name ?? (isPhoto ? clues.flatMap { Guide.caption($0) }.map { L($0) } : nil) ?? L(given.label), meta: fileMeta,
-                            extra: isMany ? given.files.count - 1 : given.count - 1,
+                            extra: given.files.count > 1 ? given.files.count - 1 : given.count - 1,
                             onOpen: canOpen ? { path.append(.open) } : nil)
         .accessibilityIdentifier(canOpen ? "guide-just-open" : "guide-file")
     }
@@ -248,7 +248,7 @@ struct GuideView: View {
         case .tool(let id): ToolDestination(id: id)
         case .chain(let id):
             if let c = chains.first(where: { $0.id == id }) {
-                if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload) }
+                if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload, initialRest: given.rest) }
             }
         case .voices: VoicePickerView(payload: given.payload)
         case .open: OpenedFileView(urls: FileLanding.openURLs(given))
@@ -281,6 +281,7 @@ struct GuideView: View {
         case .tool(let id):
             if id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
             ToolHandoff.shared.put(given.payload, for: id, others: given.more)
+            ToolHandoff.shared.putRest(given.rest, for: id)
             path.append(.tool(id))
         case .chain(let c): path.append(.chain(c.id))
         case .voices: path.append(.voices)
