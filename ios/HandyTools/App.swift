@@ -1204,7 +1204,7 @@ struct PaywallView: View {
             Text(L("Every tool and every builder step. No daily limits.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
 
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                ForEach(["No ads", "Unlock every tool", "Build as many of your own tools as you like", "Every theme unlocked", "No daily limits — build and run freely"], id: \.self) { line in
+                ForEach(["Unlock every tool", "Build as many of your own tools as you like", "Every theme unlocked", "No daily limits — build and run freely"], id: \.self) { line in
                     HStack(alignment: .firstTextBaseline, spacing: HandySpacing.s12) {
                         Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.accent)
                         Text(L(line)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
