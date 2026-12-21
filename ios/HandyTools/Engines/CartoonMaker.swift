@@ -55,4 +55,35 @@ enum CartoonMaker {
         }
         return nil
     }
+
+    /// Tenzy's own FREE generator (Pollinations FLUX — no key, no cost, no per-user cap). It's text-to-image, so it
+    /// draws the described SCENE as a cartoon, not the person's exact face. Used when Apple's version is capped, off,
+    /// or gone (iOS 27). nil on any failure, so the caller can fall to the inked look — the tool never dead-ends.
+    /// Only the text prompt leaves the phone (never the photo); disclose this in the privacy note.
+    static func drawFree(hint: String, look: Look, size: CGSize = CGSize(width: 1024, height: 1024)) async -> UIImage? {
+        let base = look == .illustration ? "soft digital illustration" : "bold cartoon illustration, clean outlines"
+        let scene = hint.trimmingCharacters(in: .whitespacesAndNewlines)
+        let prompt = "\(base), \(scene.isEmpty ? "a friendly original cartoon character" : scene), vibrant colours, white background, no text, no watermark"
+        guard let enc = prompt.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "https://image.pollinations.ai/prompt/\(enc)?width=\(Int(size.width))&height=\(Int(size.height))&nologo=true&model=flux&seed=\(Int.random(in: 1...9_999_999))") else { return nil }
+        var req = URLRequest(url: url); req.timeoutInterval = 45; req.setValue("image/*", forHTTPHeaderField: "Accept")
+        do {
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            guard (resp as? HTTPURLResponse)?.statusCode == 200, let img = UIImage(data: data) else { return nil }
+            return img
+        } catch {
+            await MainActor.run { Diagnostics.shared.crumb("CartoonFree: \(error)") }
+            return nil
+        }
+    }
+
+    /// The hybrid every caller should use: Apple first (free, keeps the real likeness, Apple's own daily cap), then
+    /// Tenzy's free generator (free, best-effort likeness), else nil so the caller uses the inked look. `fromFree`
+    /// tells the UI which made it, so it can say "Apple's sharper version is used up for today — this is Tenzy's free one."
+    static func drawBestEffort(_ photo: UIImage, look: Look, hint: String = "") async -> (image: UIImage, fromFree: Bool)? {
+        guard look != .ink else { return nil }
+        if let apple = await draw(photo, look: look, hint: hint) { return (apple, false) }
+        if let free = await drawFree(hint: hint, look: look) { return (free, true) }
+        return nil
+    }
 }

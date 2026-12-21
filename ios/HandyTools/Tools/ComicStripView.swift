@@ -12,6 +12,7 @@ struct ComicStripView: View {
     @State private var canCartoon = true
     @State private var drawing = ""                     // "Drawing panel 2 of 3…"
     @State private var fellBack = false
+    @State private var usedFreeGen = false
     /// 6 Dec (Manan: "Apple Intelligence is on, so why is this not working?"): iOS 27 removed the quiet way to draw
     /// (ImageCreator). Apple's own drawing sheet does it now — the person taps Create — so each panel waiting for its
     /// cartoon is drawn there, one after another, starting by itself.
@@ -104,6 +105,10 @@ struct ComicStripView: View {
             if let whyNot, !canCartoon || fellBack {
                 Text(L(whyNot)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
+            if usedFreeGen {
+                Text(L("Apple's sharper cartoon is used up for today, so these are Tenzy's free ones — they match the scene more than the exact face. Apple's refreshes tomorrow. Always free, no charge."))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }
             }
@@ -144,22 +149,23 @@ struct ComicStripView: View {
     /// one panel at a time with its progress, else the inked comic look.
     private func ink(_ raw: [UIImage]) {
         guard !raw.isEmpty else { return }
-        inking = true; errorText = nil; resultURL = nil; fellBack = false
+        inking = true; errorText = nil; resultURL = nil; fellBack = false; usedFreeGen = false
         photos = raw
         let chosen = look
         if storyMode, raw.count == 1 { tellStory(raw[0], look: chosen); return }
         Task {
             var out: [UIImage] = []
             var missed = false
+            var freeUsed = false
             for (i, photo) in raw.enumerated() {
                 await MainActor.run { drawing = raw.count > 1 ? String(format: L("Drawing panel %d of %d…"), i + 1, raw.count) : L("Drawing your cartoon…") }
-                if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen) { out.append(drawn); continue }
+                if chosen != .ink, let r = await CartoonMaker.drawBestEffort(photo, look: chosen) { out.append(r.image); freeUsed = freeUsed || r.fromFree; continue }
                 if chosen != .ink, !usesSheet { missed = true }
                 let inked = await Task.detached(priority: .userInitiated) { ChainFun.art(photo, style: "comic", long: 1100) }.value
                 if let inked { out.append(inked) }
             }
             await MainActor.run {
-                inking = false; drawing = ""; fellBack = missed
+                inking = false; drawing = ""; fellBack = missed; usedFreeGen = freeUsed
                 guard !out.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
                 panels = out
                 if words.count != out.count { words = Array(repeating: "", count: out.count) }
@@ -177,9 +183,10 @@ struct ComicStripView: View {
             let s = await ComicStory.write(previous: last)
             var out: [UIImage] = []
             var missed = false
+            var freeUsed = false
             for (i, p) in s.panels.enumerated() {
                 await MainActor.run { drawing = String(format: L("Drawing panel %d of %d…"), i + 1, s.panels.count) }
-                if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen, hint: p.scene) { out.append(drawn); continue }
+                if chosen != .ink, let r = await CartoonMaker.drawBestEffort(photo, look: chosen, hint: p.scene) { out.append(r.image); freeUsed = freeUsed || r.fromFree; continue }
                 if chosen != .ink, !usesSheet { missed = true }
                 // No cartoon drawing here: the inked photo, framed closer in each panel so the four still differ.
                 let zoom = [1.0, 0.8, 0.65, 0.9][i % 4]
@@ -187,7 +194,7 @@ struct ComicStripView: View {
                 if let inked = await Task.detached(priority: .userInitiated, operation: { ChainFun.art(crop, style: "comic", long: 1100) }).value { out.append(inked) }
             }
             await MainActor.run {
-                inking = false; drawing = ""; fellBack = missed
+                inking = false; drawing = ""; fellBack = missed; usedFreeGen = freeUsed
                 guard !out.isEmpty else { errorText = "Couldn't open that photo — try another."; return }
                 story = s
                 panels = out
