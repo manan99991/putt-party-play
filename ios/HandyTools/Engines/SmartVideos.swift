@@ -64,27 +64,33 @@ enum SmartVideos {
         fcc == FourCharCode(0x68766331) /* hvc1 */ || fcc == FourCharCode(0x68657631) /* hev1 */
     }
 
-    /// Re-save one video smaller and prove it looks the same. nil when it can't be made smaller without a visible change.
+    /// Re-save one video SMALLER to actually free space — a reduced-bitrate HEVC copy, not a lossless re-encode (which
+    /// saves nothing on the HEVC videos iPhones record). Aims for ~45% smaller, then shows before/after so the person
+    /// keeps it only if the picture still looks good. nil when it can't be made meaningfully smaller.
     static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, progress: ((Double) -> Void)? = nil) async -> Result? {
         guard let src = await avAsset(asset) else { note("couldn't open the video"); return nil }
         let before = found.bytes > 0 ? found.bytes : ((src as? AVURLAsset).flatMap { SizeTarget.fileSize($0.url) } ?? 0)
         guard before > 0 else { note("size unknown"); return nil }
-        // Skip videos that are ALREADY HEVC: iPhones record HEVC by default, and re-encoding HEVC→HEVC at the same
-        // quality saves next to nothing while costing a full encode (minutes). This is the big time sink — only
-        // H.264/ProRes/other sources shrink a lot in HEVC, so those are the ones worth doing.
-        if isHEVC(await videoCodec(src)) { note("already HEVC — can't shrink without quality loss, skipped"); return nil }
-        // Apple's own HEVC export at the highest quality: keeps the size, frame rate and HDR, uses the hardware encoder.
-        guard let s = AVAssetExportSession(asset: src, presetName: AVAssetExportPresetHEVCHighestQuality) else { note("no HEVC export here"); return nil }
-        guard s.supportedFileTypes.contains(.mov) else { note("HEVC export can't write .mov: \(s.supportedFileTypes.map(\.rawValue))"); return nil }
-        let out = folder.appendingPathComponent("\(UUID().uuidString).mov")
-        s.outputURL = out; s.outputFileType = .mov; s.shouldOptimizeForNetworkUse = true
-        let ticker = Task { while !Task.isCancelled { progress?(Double(s.progress)); try? await Task.sleep(nanoseconds: 400_000_000) } }
-        let ok = await VideoEngine.run(s, seconds: found.seconds)
-        ticker.cancel()
-        guard ok, let after = SizeTarget.fileSize(out) else { note("export failed: \(s.error?.localizedDescription ?? "no file")"); try? FileManager.default.removeItem(at: out); return nil }
-        guard SmartRuns.worthIt(original: before, smaller: after, minSaving: Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 1_000_000 : 10_000_000) else { note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil }
+        guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
+        // Target ~55% of the original — real space back, while the bitrate stays high enough to look great. The
+        // reader/writer transcode (same engine as "Shrink to a size limit") derives the bitrate from this target.
+        let target = max(5_000_000, Int(Double(before) * 0.55))
+        guard let made = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: progress) else {
+            note("couldn't shrink this video"); return nil
+        }
+        // Stage the result in our own folder (the Result's file lives there).
+        let out = folder.appendingPathComponent("\(UUID().uuidString).mp4")
+        try? FileManager.default.removeItem(at: out)
+        guard (try? FileManager.default.moveItem(at: made.url, to: out)) != nil, let after = SizeTarget.fileSize(out) else {
+            note("couldn't stage the shrunk file"); try? FileManager.default.removeItem(at: made.url); return nil
+        }
+        guard SmartRuns.worthIt(original: before, smaller: after, minSaving: Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 1_000_000 : 10_000_000) else {
+            note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil
+        }
+        // A reduced-bitrate copy is by design a touch softer; reject only a clearly degraded one (the person still sees
+        // the before/after and keeps it only if happy), instead of the strict same-picture bar that blocked all shrinking.
         let worst = await worstMatch(src, AVURLAsset(url: out), seconds: found.seconds)
-        guard worst >= SmartRuns.samePictureDB else { note("looked different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
+        guard worst >= 30.0 else { note("looked too different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
         note("made smaller: \(before) → \(after) bytes, worst frame \(String(format: "%.1f", worst)) dB")
         return Result(id: asset.localIdentifier, file: out.lastPathComponent, before: before, after: after, seconds: found.seconds,
                       worstDB: worst, created: asset.creationDate)
