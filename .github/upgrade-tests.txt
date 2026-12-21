@@ -16,3 +16,5 @@ HandyToolsTests/LegacyVideoTests
 HandyToolsTests/FileLandingTests
 HandyToolsTests/ToolGuideTests
 HandyToolsTests/JobLiveTests
+HandyToolsTests/PriceReadTests
+HandyToolsTests/BusinessBooksTests

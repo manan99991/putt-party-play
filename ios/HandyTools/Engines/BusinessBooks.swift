@@ -210,6 +210,13 @@ final class PriceListStore: ObservableObject {
         if let data = try? Data(contentsOf: url), let i = try? JSONDecoder().decode([PriceList.Item].self, from: data) { items = i }
     }
     func add(_ i: PriceList.Item) { items.append(i); save() }
+    /// Something read off a photo: a known item gets the new price, anything else is added.
+    func take(_ f: PriceRead.Found) {
+        if let id = PriceRead.match(f, in: items).1, var i = items.first(where: { $0.id == id }) {
+            i.price = f.price; if i.unit.isEmpty { i.unit = f.unit }
+            update(i)
+        } else { add(PriceList.Item(name: f.name.trimmingCharacters(in: .whitespaces), price: f.price, unit: f.unit)) }
+    }
     func update(_ i: PriceList.Item) { if let k = items.firstIndex(where: { $0.id == i.id }) { items[k] = i; save() } }
     func remove(_ id: UUID) {
         if let i = items.first(where: { $0.id == id }) { AppBin.keep(.priceItem, title: i.binTitle, item: i) }

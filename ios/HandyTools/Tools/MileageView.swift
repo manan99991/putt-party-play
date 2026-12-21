@@ -14,6 +14,9 @@ struct MileageView: View {
     @State private var justAdded: UUID?
     @State private var showExport = false
     @State private var seeded = false
+    @State private var finding = false
+    @State private var routeNote: String?
+    @State private var waiting = 0
 
     private var year: Int { Calendar.current.component(.year, from: Date()) }
 
@@ -26,12 +29,13 @@ struct MileageView: View {
                 "Send the year as a spreadsheet (Numbers or Excel) to your accountant.",
             ])
             summary
+            if waiting > 0 { noticed }
             form
             if !log.trips.isEmpty { list }
-            Text(L("Stays on your phone. Nothing is uploaded.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(L("Your log stays on your phone. Places are looked up with Apple Maps, only when you ask.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: $showExport) { NavigationStack { exportSheet } }
-        .onAppear(perform: seedForTests)
+        .onAppear { seedForTests(); waiting = SmartRunStore.shared.drives.count }
     }
 
     // MARK: Summary
@@ -79,6 +83,23 @@ struct MileageView: View {
         .accessibilityElement(children: .combine)
     }
 
+    // MARK: Drives the phone noticed
+
+    /// Drives Find my car already saw (when it's on): sorted in a tap each instead of typed.
+    private var noticed: some View {
+        NavigationLink { SmartDrivesReview() } label: {
+            HStack(spacing: HandySpacing.s8) {
+                Image(systemName: "car.fill").foregroundStyle(HandyColor.accent).frame(width: 26)
+                Text(waiting == 1 ? L("1 drive noticed this week. Was it for work?") : String(format: L("%d drives noticed this week. Which were for work?"), waiting))
+                    .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+            }
+            .cardStyle()
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("mileage-noticed")
+    }
+
     // MARK: Add a drive
 
     private var form: some View {
@@ -99,6 +120,19 @@ struct MileageView: View {
                 TextField(L("From"), text: $from).bizField().frame(maxWidth: .infinity).accessibilityIdentifier("mileage-from")
                 Image(systemName: "arrow.right").foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
                 TextField(L("To"), text: $to).bizField().frame(maxWidth: .infinity).accessibilityIdentifier("mileage-to")
+            }
+            if filled(from), filled(to) {
+                Button(action: findMiles) {
+                    HStack(spacing: 6) {
+                        if finding { ProgressView() } else { Image(systemName: "point.topleft.down.to.point.bottomright.curvepath") }
+                        Text(L(finding ? "Looking up the road…" : "Work out the miles"))
+                    }.frame(maxWidth: .infinity)
+                }
+                .secondaryButton().disabled(finding).accessibilityIdentifier("mileage-find")
+            }
+            if let routeNote {
+                Text(routeNote).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("mileage-route-note")
             }
             TextField(L("Why — e.g. client visit, supplies run"), text: $why).bizField().accessibilityIdentifier("mileage-why")
             HStack(spacing: HandySpacing.s8) {
@@ -207,6 +241,23 @@ struct MileageView: View {
         return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
     }
 
+    private func filled(_ s: String) -> Bool { s.trimmingCharacters(in: .whitespaces).count > 1 }
+
+    private func findMiles() {
+        let a = from, b = to
+        finding = true; routeNote = nil
+        Task {
+            let r = await MileageRoute.find(from: a, to: b)
+            finding = false
+            guard a == from, b == to else { return }   // changed meanwhile: the answer is for another drive
+            if let r {
+                miles = String(format: "%g", r.miles)
+                routeNote = String(format: L("One way, %@ to %@. Not right? Add the town."), r.from, r.to)
+                HandyHaptics.success()
+            } else { routeNote = L("Couldn't find a road between those two. Add the town, or type the miles.") }
+        }
+    }
+
     private func add() {
         let m = number(miles)
         guard m > 0 else { return }
@@ -214,7 +265,7 @@ struct MileageView: View {
                              why: why.trimmingCharacters(in: .whitespaces), miles: m, roundTrip: roundTrip, purpose: purpose)
         withAnimation { log.add(t); justAdded = t.id }
         HandyHaptics.success()
-        from = ""; to = ""; why = ""; miles = ""; roundTrip = false; date = Date()
+        from = ""; to = ""; why = ""; miles = ""; roundTrip = false; date = Date(); routeNote = nil
     }
 
     /// UI tests and screenshots (`-sample`): a filled-in drive from a made-up business.

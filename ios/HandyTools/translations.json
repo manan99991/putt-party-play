@@ -1,4 +1,174 @@
 {
+ "Have a list already?": {
+  "de": "Hast du schon eine Liste?",
+  "es": "¿Ya tienes una lista?",
+  "fr": "Vous avez déjà une liste ?",
+  "hi": "क्या पहले से सूची है?",
+  "it": "Hai già un listino?",
+  "ja": "すでに価格表がありますか？",
+  "pt": "Já tem uma lista?",
+  "zh": "已经有价目表了？"
+ },
+ "Take a photo of it and Tenzy types it in.": {
+  "de": "Fotografiere sie, und Tenzy tippt sie ab.",
+  "es": "Hazle una foto y Tenzy la escribe por ti.",
+  "fr": "Prenez-la en photo et Tenzy la saisit pour vous.",
+  "hi": "उसकी फ़ोटो लें और Tenzy उसे लिख देगा।",
+  "it": "Fotografalo e Tenzy lo trascrive.",
+  "ja": "写真を撮ればTenzyが入力します。",
+  "pt": "Tire uma foto e o Tenzy digita para você.",
+  "zh": "拍张照片，Tenzy 会帮你录入。"
+ },
+ "Reading the prices…": {
+  "de": "Preise werden gelesen…",
+  "es": "Leyendo los precios…",
+  "fr": "Lecture des prix…",
+  "hi": "कीमतें पढ़ी जा रही हैं…",
+  "it": "Lettura dei prezzi…",
+  "ja": "価格を読み取り中…",
+  "pt": "Lendo os preços…",
+  "zh": "正在读取价格…"
+ },
+ "No prices found. Fill the picture with the list, in good light, and try again.": {
+  "de": "Keine Preise gefunden. Fotografiere die Liste formatfüllend bei gutem Licht und versuche es erneut.",
+  "es": "No se encontraron precios. Llena la foto con la lista, con buena luz, e inténtalo de nuevo.",
+  "fr": "Aucun prix trouvé. Cadrez la liste en entier, avec une bonne lumière, et réessayez.",
+  "hi": "कोई कीमत नहीं मिली। अच्छी रोशनी में सूची से पूरी फ़ोटो भरें और फिर कोशिश करें।",
+  "it": "Nessun prezzo trovato. Riempi l'inquadratura con il listino, con buona luce, e riprova.",
+  "ja": "価格が見つかりません。明るい場所で表を大きく写して、もう一度お試しください。",
+  "pt": "Nenhum preço encontrado. Preencha a foto com a lista, com boa luz, e tente de novo.",
+  "zh": "没有找到价格。请在光线充足处让价目表填满画面，然后重试。"
+ },
+ "Check these before they go in your list.": {
+  "de": "Prüfe sie, bevor sie in deine Liste kommen.",
+  "es": "Revísalos antes de añadirlos a tu lista.",
+  "fr": "Vérifiez avant de les ajouter à votre liste.",
+  "hi": "सूची में जोड़ने से पहले इन्हें जाँच लें।",
+  "it": "Controllali prima di aggiungerli al listino.",
+  "ja": "リストに入れる前に確認してください。",
+  "pt": "Confira antes de entrarem na sua lista.",
+  "zh": "加入价目表前请先核对。"
+ },
+ "The photo shows prices in %@, but your list is in %@.": {
+  "de": "Das Foto zeigt Preise in %@, deine Liste ist aber in %@.",
+  "es": "La foto muestra precios en %@, pero tu lista está en %@.",
+  "fr": "La photo indique des prix en %@, mais votre liste est en %@.",
+  "hi": "फ़ोटो में कीमतें %@ में हैं, पर आपकी सूची %@ में है।",
+  "it": "La foto mostra prezzi in %@, ma il tuo listino è in %@.",
+  "ja": "写真の価格は%@ですが、リストは%@です。",
+  "pt": "A foto mostra preços em %@, mas sua lista está em %@.",
+  "zh": "照片中的价格是 %@，而你的价目表是 %@。"
+ },
+ "Add %d to my list": {
+  "de": "%d zu meiner Liste hinzufügen",
+  "es": "Añadir %d a mi lista",
+  "fr": "Ajouter %d à ma liste",
+  "hi": "%d मेरी सूची में जोड़ें",
+  "it": "Aggiungi %d al mio listino",
+  "ja": "%d件をリストに追加",
+  "pt": "Adicionar %d à minha lista",
+  "zh": "将 %d 项加入价目表"
+ },
+ "What the photo says": {
+  "de": "Das steht auf dem Foto",
+  "es": "Lo que dice la foto",
+  "fr": "Ce que dit la photo",
+  "hi": "फ़ोटो में क्या लिखा है",
+  "it": "Cosa dice la foto",
+  "ja": "写真の内容",
+  "pt": "O que diz a foto",
+  "zh": "照片内容"
+ },
+ "Already in your list": {
+  "de": "Schon in deiner Liste",
+  "es": "Ya está en tu lista",
+  "fr": "Déjà dans votre liste",
+  "hi": "पहले से आपकी सूची में",
+  "it": "Già nel tuo listino",
+  "ja": "すでにリストにあります",
+  "pt": "Já está na sua lista",
+  "zh": "已在价目表中"
+ },
+ "Was %@": {
+  "de": "Vorher %@",
+  "es": "Antes %@",
+  "fr": "Avant : %@",
+  "hi": "पहले %@",
+  "it": "Prima %@",
+  "ja": "以前は%@",
+  "pt": "Antes %@",
+  "zh": "原价 %@"
+ },
+ "Work out the miles": {
+  "de": "Meilen berechnen",
+  "es": "Calcular las millas",
+  "fr": "Calculer les miles",
+  "hi": "मील निकालें",
+  "it": "Calcola le miglia",
+  "ja": "マイル数を計算",
+  "pt": "Calcular as milhas",
+  "zh": "计算英里数"
+ },
+ "Looking up the road…": {
+  "de": "Route wird gesucht…",
+  "es": "Buscando la ruta…",
+  "fr": "Recherche de l'itinéraire…",
+  "hi": "रास्ता खोजा जा रहा है…",
+  "it": "Ricerca del percorso…",
+  "ja": "ルートを検索中…",
+  "pt": "Procurando a rota…",
+  "zh": "正在查找路线…"
+ },
+ "One way, %@ to %@. Not right? Add the town.": {
+  "de": "Einfache Strecke, %@ nach %@. Falsch? Ergänze den Ort.",
+  "es": "Solo ida, de %@ a %@. ¿No es correcto? Añade la ciudad.",
+  "fr": "Aller simple, de %@ à %@. Pas le bon ? Ajoutez la ville.",
+  "hi": "एक तरफ़, %@ से %@। सही नहीं? शहर का नाम जोड़ें।",
+  "it": "Solo andata, da %@ a %@. Non è giusto? Aggiungi la città.",
+  "ja": "片道、%@から%@まで。違う場合は市区町村を追加してください。",
+  "pt": "Só ida, de %@ a %@. Não está certo? Adicione a cidade.",
+  "zh": "单程，%@ 到 %@。不对？请加上城市名。"
+ },
+ "Couldn't find a road between those two. Add the town, or type the miles.": {
+  "de": "Keine Route zwischen den beiden gefunden. Ergänze den Ort oder gib die Meilen ein.",
+  "es": "No se encontró una ruta entre los dos. Añade la ciudad o escribe las millas.",
+  "fr": "Aucun itinéraire entre ces deux lieux. Ajoutez la ville ou saisissez les miles.",
+  "hi": "इन दोनों के बीच रास्ता नहीं मिला। शहर जोड़ें या मील लिखें।",
+  "it": "Nessun percorso trovato tra i due. Aggiungi la città o scrivi le miglia.",
+  "ja": "2か所の間のルートが見つかりません。市区町村を追加するか、マイル数を入力してください。",
+  "pt": "Não achamos uma rota entre os dois. Adicione a cidade ou digite as milhas.",
+  "zh": "找不到两地之间的路线。请加上城市名，或直接输入英里数。"
+ },
+ "1 drive noticed this week. Was it for work?": {
+  "de": "1 Fahrt diese Woche erkannt. War sie beruflich?",
+  "es": "1 trayecto detectado esta semana. ¿Fue por trabajo?",
+  "fr": "1 trajet repéré cette semaine. Était-ce pour le travail ?",
+  "hi": "इस हफ़्ते 1 ड्राइव दिखी। क्या यह काम के लिए थी?",
+  "it": "1 viaggio rilevato questa settimana. Era per lavoro?",
+  "ja": "今週1件の運転を検出しました。仕事でしたか？",
+  "pt": "1 viagem percebida nesta semana. Foi a trabalho?",
+  "zh": "本周发现 1 次驾车。是因公吗？"
+ },
+ "%d drives noticed this week. Which were for work?": {
+  "de": "%d Fahrten diese Woche erkannt. Welche waren beruflich?",
+  "es": "%d trayectos detectados esta semana. ¿Cuáles fueron por trabajo?",
+  "fr": "%d trajets repérés cette semaine. Lesquels étaient pour le travail ?",
+  "hi": "इस हफ़्ते %d ड्राइव दिखीं। कौन-सी काम के लिए थीं?",
+  "it": "%d viaggi rilevati questa settimana. Quali erano per lavoro?",
+  "ja": "今週%d件の運転を検出しました。仕事はどれですか？",
+  "pt": "%d viagens percebidas nesta semana. Quais foram a trabalho?",
+  "zh": "本周发现 %d 次驾车。哪些是因公？"
+ },
+ "Your log stays on your phone. Places are looked up with Apple Maps, only when you ask.": {
+  "de": "Dein Protokoll bleibt auf deinem Telefon. Orte werden nur auf Wunsch in Apple Karten gesucht.",
+  "es": "Tu registro se queda en tu teléfono. Los lugares se buscan en Apple Maps solo cuando lo pides.",
+  "fr": "Votre journal reste sur votre téléphone. Les lieux sont cherchés dans Apple Plans, seulement à votre demande.",
+  "hi": "आपका लॉग फ़ोन पर ही रहता है। जगहें Apple Maps में तभी खोजी जाती हैं जब आप कहें।",
+  "it": "Il registro resta sul telefono. I luoghi si cercano in Apple Mappe solo quando lo chiedi.",
+  "ja": "記録はiPhone内に残ります。場所の検索は、頼んだときだけAppleマップで行います。",
+  "pt": "Seu registro fica no telefone. Os lugares são buscados no Apple Maps só quando você pede.",
+  "zh": "记录只保存在手机上。仅在你要求时才通过 Apple 地图查找地点。"
+ },
  "Working on it…": {
   "de": "Wird bearbeitet…",
   "es": "Trabajando en ello…",

@@ -19,10 +19,12 @@ struct PriceListView: View {
     var body: some View {
         ToolPage(title: "Price List", subtitle: "What you sell or charge, with prices. Send it as a PDF, and pick from it on an invoice.") {
             HowTo("pricelist", [
-                "Add what you sell or charge and its price — each, per hour, per visit.",
+                "Take a photo of a list, menu or price board you already have, and check what Tenzy read.",
+                "Or add what you sell or charge and its price — each, per hour, per visit.",
                 "Send the list to a customer as a clean PDF.",
                 "In Invoices & Quotes, tap From price list to add a line in one tap.",
             ])
+            PriceReadCard()
             addCard
             if !list.items.isEmpty { itemsCard; sendCard }
             Text(L("Stays on your phone. Nothing is uploaded.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
