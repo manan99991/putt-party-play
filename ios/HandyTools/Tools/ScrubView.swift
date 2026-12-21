@@ -272,7 +272,7 @@ struct ScrubView: View {
 
     /// A photo's file (picked here or handed over), hidden details intact so they can be shown and stripped.
     private func adopt(_ d: Data) async {
-        guard let img = UIImage(data: d) else { return }
+        guard let img = UIImage(data: d) else { await MainActor.run { errorText = "That picture couldn't be read." }; return }
         await MainActor.run {
             videoInURL = nil; result = nil; errorText = nil
             originalData = d; original = img.normalizedUp(); meta = Scrubber.metadata(in: d); detecting = true

@@ -1,6 +1,7 @@
 import XCTest
 import PDFKit
 import UIKit
+import PhotosUI
 @testable import HandyTools
 
 /// PDFs as they really arrive: scanned pages stored sideways with a "rotate" flag, long documents, locked and damaged
@@ -126,5 +127,13 @@ final class PDFPageTruthTests: XCTestCase {
         XCTAssertEqual(Given.Zip.entryData(in: out, named: "notes (2).txt"), noise.prefix(300_000), "couldn't be squeezed: kept as it was")
         let size = (try FileManager.default.attributesOfItem(atPath: out.path)[.size] as? NSNumber)?.intValue ?? 0
         XCTAssertLessThan(size, noise.count + 300_000 + words.count / 10 + 1000)
+    }
+
+    /// A photo that can't be loaded (gone, or in iCloud with no connection): every picker in the app says so.
+    @MainActor func testAPhotoThatWontLoadIsExplained() async {
+        CopyToast.shared.text = nil
+        let got = await PhotosPickerItem(itemIdentifier: "not-a-photo").loadData(seconds: 20)
+        XCTAssertNil(got)
+        XCTAssertNotNil(CopyToast.shared.text, "nothing was said")
     }
 }

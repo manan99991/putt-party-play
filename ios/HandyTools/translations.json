@@ -1,4 +1,34 @@
 {
+ "That photo didn't open. If it's in iCloud, check your connection and try again.": {
+  "de": "Das Foto ließ sich nicht öffnen. Liegt es in iCloud, prüfe die Verbindung und versuche es erneut.",
+  "es": "No se pudo abrir la foto. Si está en iCloud, revisa tu conexión e inténtalo de nuevo.",
+  "fr": "La photo ne s'est pas ouverte. Si elle est dans iCloud, vérifiez votre connexion et réessayez.",
+  "hi": "फ़ोटो नहीं खुली। अगर यह iCloud में है, तो कनेक्शन जाँचकर फिर कोशिश करें।",
+  "it": "La foto non si è aperta. Se è su iCloud, controlla la connessione e riprova.",
+  "ja": "写真を開けませんでした。iCloudにある場合は、接続を確認してもう一度お試しください。",
+  "pt": "A foto não abriu. Se estiver no iCloud, verifique a conexão e tente de novo.",
+  "zh": "照片无法打开。如果它在 iCloud 中，请检查网络后重试。"
+ },
+ "That video didn't open. If it's in iCloud, check your connection and try again.": {
+  "de": "Das Video ließ sich nicht öffnen. Liegt es in iCloud, prüfe die Verbindung und versuche es erneut.",
+  "es": "No se pudo abrir el vídeo. Si está en iCloud, revisa tu conexión e inténtalo de nuevo.",
+  "fr": "La vidéo ne s'est pas ouverte. Si elle est dans iCloud, vérifiez votre connexion et réessayez.",
+  "hi": "वीडियो नहीं खुला। अगर यह iCloud में है, तो कनेक्शन जाँचकर फिर कोशिश करें।",
+  "it": "Il video non si è aperto. Se è su iCloud, controlla la connessione e riprova.",
+  "ja": "動画を開けませんでした。iCloudにある場合は、接続を確認してもう一度お試しください。",
+  "pt": "O vídeo não abriu. Se estiver no iCloud, verifique a conexão e tente de novo.",
+  "zh": "视频无法打开。如果它在 iCloud 中，请检查网络后重试。"
+ },
+ "That's a long PDF. Scan takes up to 60 pages at a time. Make Searchable and Organize Pages take any length.": {
+  "de": "Das PDF ist lang. Scannen nimmt bis zu 60 Seiten auf einmal. Durchsuchbar machen und Seiten ordnen gehen mit jeder Länge.",
+  "es": "Es un PDF largo. Escanear admite hasta 60 páginas cada vez. Hacer buscable y Organizar páginas admiten cualquier longitud.",
+  "fr": "Ce PDF est long. Scanner accepte 60 pages à la fois. Rendre consultable et Organiser les pages acceptent toutes les longueurs.",
+  "hi": "यह लंबा PDF है। स्कैन एक बार में 60 पेज तक लेता है। खोजने लायक बनाएँ और पेज व्यवस्थित करें किसी भी लंबाई के लिए हैं।",
+  "it": "È un PDF lungo. Scansiona accetta fino a 60 pagine alla volta. Rendi ricercabile e Organizza pagine non hanno limiti.",
+  "ja": "長いPDFです。スキャンは一度に60ページまでです。「検索可能にする」と「ページ整理」は長さの制限がありません。",
+  "pt": "É um PDF longo. Digitalizar aceita até 60 páginas por vez. Tornar pesquisável e Organizar páginas aceitam qualquer tamanho.",
+  "zh": "这个 PDF 很长。扫描一次最多 60 页；“可搜索”和“整理页面”不限页数。"
+ },
  "Keep only the sound": {
   "de": "Nur den Ton behalten",
   "es": "Conservar solo el sonido",
