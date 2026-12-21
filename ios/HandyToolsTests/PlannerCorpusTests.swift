@@ -137,4 +137,43 @@ final class PlannerCorpusTests: XCTestCase {
         misses.forEach { print("PLANNER-CORPUS \($0)") }
         XCTAssertGreaterThanOrEqual(rate, 0.5, "Describe it understood only \(Int(rate * 100))% of everyday requests")
     }
+
+    // MARK: 21 Dec: the bigger set (PlannerRequests), through everything the phone does without a language model
+
+    /// What a person gets from the rules alone: the plan, completed the way `ChainPlanner.plan` completes it.
+    static func answer(_ ask: String) -> (chain: Chain?, cannot: [String]) {
+        guard let g = ChainPlanner.guess(ask) else { return (nil, []) }
+        let done = PlanComplete.finish(g.chain, ask: ask)
+        if PlanCheck.startConflict(ask, done.chain) { return (nil, done.cannot) }
+        return (done.chain, done.cannot)
+    }
+
+    static func miss(_ c: PlannerRequests.Case) -> String? {
+        let a = answer(c.ask)
+        if c.cannot { return a.chain == nil || !a.cannot.isEmpty ? nil : "PRETENDED  \(c.ask)  -> \(a.chain!.steps.map(\.block.rawValue))" }
+        guard let plan = a.chain else { return "NOTHING  \(c.ask)" }
+        let have = Set(plan.steps.map(\.block))
+        let lacking = c.needs.filter { group in !group.contains { have.contains($0) } }
+        let endOK = c.ends.map { plan.finish?.kind == $0 } ?? true
+        return lacking.isEmpty && endOK ? nil : "MISS  \(c.ask)  -> \(plan.steps.map(\.block.rawValue)) end \(plan.finish?.kind.rawValue ?? "none")"
+    }
+
+    /// The bars are what was last honestly reached, never lowered: raise them when the scores go up.
+    static let workingBar = 0.5, heldOutBar = 0.5
+
+    func testTheWorkingSet() {
+        let all = PlannerRequests.working, misses = all.compactMap(Self.miss)
+        let rate = Double(all.count - misses.count) / Double(all.count)
+        print("PLANNER-WORKING \(all.count - misses.count)/\(all.count) = \(Int(rate * 100))%")
+        misses.forEach { print("PLANNER-WORKING \($0)") }
+        XCTAssertGreaterThanOrEqual(rate, Self.workingBar)
+    }
+
+    /// Only the score is printed: see PlannerRequests.
+    func testTheHeldOutSet() {
+        let all = PlannerRequests.heldOut, wrong = all.filter { Self.miss($0) != nil }.count
+        let rate = Double(all.count - wrong) / Double(all.count)
+        print("PLANNER-HELDOUT \(all.count - wrong)/\(all.count) = \(Int(rate * 100))%")
+        XCTAssertGreaterThanOrEqual(rate, Self.heldOutBar)
+    }
 }
