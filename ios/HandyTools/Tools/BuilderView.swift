@@ -1041,6 +1041,10 @@ struct BuilderView: View {
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
+        // The keyboard must NOT shrink Home: without this the search keyboard cut the available height and FitSteps
+        // re-fit the whole page to a smaller scale, so every font/tile "became small" the moment you tapped search.
+        // Ignoring the keyboard's safe area keeps Home at its size; the keyboard just overlays the lower cards.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         .id("page-top")
         // Once for Home, not once per size it is drawn at (switching sizes re-ran the load and could bring a dismissed card back).
         .onAppear { refreshClipKind() }
