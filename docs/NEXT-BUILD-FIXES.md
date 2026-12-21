@@ -7,11 +7,16 @@ Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 
 ## Animation effects (Animate3D) — test pass 20 Dec
 - [x] **Washed-out photos** in flipbook, pageturn, whoosh AND cube — photo surfaces were
-      PBR-lit and blown out by scene lights/bloom. All photo surfaces now unlit (.constant,
-      true colour) + bloom cut. CODE-verified only (see verification gap below).
-- [ ] **Whoosh shows the photo upside down** — a UV/orientation flip in the tunnel sheet
-      (buildTunnel / sheetMaterial). NOT blind-flipped: SceneKit UV-origin convention must
-      be confirmed on a render or a wrong guess flips the correctly-oriented effects too.
+      PBR-lit. Now unlit (.constant). **CONFIRMED FIXED via Mac render (commit 8405f663):**
+      flipbook, cube, whoosh, dust, pageturn all show true vibrant colours, no wash.
+- [x] **Dust** redesigned to wind-blown — **CONFIRMED via render:** the photo frays from the
+      edge into specks that stream downwind and fade. Can tune denser/finer later if wanted.
+- [ ] **Whoosh shows the photo upside down** — the render shows it UPRIGHT, because the test
+      uses synthetic images with no rotation metadata. The bug is almost certainly the real
+      photo/video's EXIF orientation not being applied in the tunnel. NEEDS a render test
+      with a real oriented image (improve the harness) to reproduce + fix.
+- [ ] **Flipbook flip looks mechanical** — page render is clean (washout gone); the flip
+      MOTION needs judging from the mp4 / on-device, then easing/curl tuning.
 - [ ] **Cartoon/comic** — processes each photo one-by-one (4×), shows the API/"thinking"
       bubble during processing, and shows the intermediate effect steps. Should process ALL
       photos in one go and show ONLY the final comic — no per-image bubble, no step preview.
