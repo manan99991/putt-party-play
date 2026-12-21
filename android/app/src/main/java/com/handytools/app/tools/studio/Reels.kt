@@ -196,7 +196,10 @@ object Reels {
     }
 
     /** Runs one export to the end, reporting 0…1 as it goes. False if the phone refuses it or it takes over 20 minutes. */
-    suspend fun export(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean = withContext(Dispatchers.Main) {
+    suspend fun export(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean =
+        com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, composition, out, progress) }
+
+    private suspend fun exportNow(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean = withContext(Dispatchers.Main) {
         withTimeoutOrNull(20 * 60_000L) {
             suspendCancellableCoroutine<Boolean> { cont ->
                 val ticker = Handler(Looper.getMainLooper())

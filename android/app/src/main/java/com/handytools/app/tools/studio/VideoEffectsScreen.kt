@@ -58,7 +58,7 @@ fun VideoEffectsScreen() {
     val scope = rememberCoroutineScope()
     var source by remember { mutableStateOf<Uri?>(null) }
     var recipe by remember { mutableStateOf(VideoEffects.Recipe()) }
-    var tab by remember { mutableStateOf("faces") }
+    var tab by remember { mutableStateOf("vibes") }
     var preview by remember { mutableStateOf<Pair<VideoEffects.Recipe, File>?>(null) }
     var saved by remember { mutableStateOf<File?>(null) }
     var tall by remember { mutableStateOf<File?>(null) }
@@ -152,13 +152,43 @@ fun VideoEffectsScreen() {
         Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
         Slider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
-        val tabs = listOf("era" to "Time Machine", "faces" to "Faces", "background" to "Background", "scene" to "Scene", "music" to "Music", "look" to "Look", "light" to "Light",
-            "motion" to "Motion", "texture" to "Texture", "words" to "Words")
+        // What's on the video now: tap one to take it off, the rest stay.
+        val on = VideoEffects.applied(recipe)
+        if (on.isNotEmpty()) {
+            FlowRow(Modifier.fillMaxWidth().testTag("fx-applied"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                on.forEach { (c, without) -> Box(Modifier.testTag("fx-off-${c.id}")) { HChip("${c.emoji} ${I18n.t(c.name)}  ✕", selected = true) { recipe = without } } }
+            }
+            Spacer(Modifier.height(HandyTokens.Space12))
+        }
+
+        val tabs = listOf("vibes" to "Vibes", "scene" to "Scenes", "era" to "Time Machine", "faces" to "Faces", "background" to "Background", "music" to "Music", "look" to "Look",
+            "light" to "Light", "motion" to "Motion", "texture" to "Texture", "sparkle" to "Sparkle", "words" to "Words", "celebrate" to "Celebrate")
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             tabs.forEach { (id, name) -> Box(Modifier.testTag("fx-tab-$id").semantics { selected = tab == id }) { HChip(I18n.t(name), selected = tab == id) { tab = id } } }
         }
         Spacer(Modifier.height(HandyTokens.Space12))
         when (tab) {
+            "vibes" -> FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val now = VideoEffects.vibeOf(recipe)?.id
+                VideoEffects.vibes.forEach { v ->
+                    Box(Modifier.testTag("fx-vibe-${v.id}")) { HChip("${v.emoji} ${I18n.t(v.name)}", selected = now == v.id) { recipe = VideoEffects.withVibe(recipe, v) } }
+                }
+            }
+            "celebrate" -> {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CelebrateThemes.themes.forEach { th ->
+                        Box(Modifier.testTag("fx-fest-${th.id}")) {
+                            HChip("${th.emoji} ${I18n.t(th.name)}", selected = recipe.sparkle == "fest:${th.id}") {
+                                // The greeting goes on with it, unless they've written their own words.
+                                val greetings = CelebrateThemes.themes.map { I18n.t(it.greeting) }
+                                recipe = recipe.copy(sparkle = "fest:${th.id}", words = if (recipe.words.isBlank() || recipe.words in greetings) I18n.t(th.greeting) else recipe.words)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                Text(I18n.t("Decorations and a greeting. Change the greeting under Words."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
             "era" -> {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     TimeMachine.eras.forEach { e ->
@@ -252,6 +282,7 @@ fun VideoEffectsScreen() {
                     "light" -> VideoEffects.lights to recipe.light
                     "motion" -> VideoEffects.motions to recipe.motion
                     "texture" -> VideoEffects.textures to recipe.texture
+                    "sparkle" -> VideoEffects.sparkles to recipe.sparkle
                     else -> VideoEffects.looks to recipe.look
                 }
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -260,7 +291,7 @@ fun VideoEffectsScreen() {
                             HChip("${c.emoji} ${I18n.t(c.name)}", selected = now == c.id) {
                                 recipe = when (tab) {
                                     "light" -> recipe.copy(light = c.id); "motion" -> recipe.copy(motion = c.id)
-                                    "texture" -> recipe.copy(texture = c.id); else -> recipe.copy(look = c.id)
+                                    "texture" -> recipe.copy(texture = c.id); "sparkle" -> recipe.copy(sparkle = c.id); else -> recipe.copy(look = c.id)
                                 }
                             }
                         }

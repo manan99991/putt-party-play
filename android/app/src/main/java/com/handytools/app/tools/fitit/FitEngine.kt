@@ -148,7 +148,10 @@ object FitEngine {
 
     private fun dir(ctx: Context) = File(ctx.cacheDir, "fitit").also { it.mkdirs() }
 
-    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int, progress: (Float) -> Unit): Boolean = withContext(Dispatchers.Main) {
+    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int, progress: (Float) -> Unit): Boolean =
+        com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate, progress) }
+
+    private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int, progress: (Float) -> Unit): Boolean = withContext(Dispatchers.Main) {
         withTimeoutOrNull(20 * 60_000L) {
             coroutineScope {
                 var t: Transformer? = null

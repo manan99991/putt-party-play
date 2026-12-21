@@ -64248,5 +64248,125 @@
   "ja": "背景が暗いか、ごちゃついています。明るい無地の壁の前で。",
   "pt": "O fundo é escuro ou cheio. Fique diante de uma parede clara e lisa.",
   "zh": "背景太暗或杂乱，请站在浅色纯色墙前。"
+ },
+ "Decorations and a greeting. Change the greeting under Words.": {
+  "de": "Deko und ein Gruß. Den Gruß änderst du unter Text.",
+  "es": "Decoración y un saludo. Cambia el saludo en Palabras.",
+  "fr": "Décorations et un message. Changez le message dans Mots.",
+  "hi": "सजावट और शुभकामना। शुभकामना को शब्द में बदलें।",
+  "it": "Decorazioni e un augurio. Cambia l'augurio in Parole.",
+  "ja": "飾りとお祝いの言葉。言葉は「文字」で変えられます。",
+  "pt": "Decoração e uma mensagem. Mude a mensagem em Palavras.",
+  "zh": "装饰和祝福语，可在“文字”中修改。"
+ },
+ "Confetti": {
+  "de": "Konfetti",
+  "es": "Confeti",
+  "fr": "Confettis",
+  "hi": "कॉन्फ़ेटी",
+  "it": "Coriandoli",
+  "ja": "紙吹雪",
+  "pt": "Confete",
+  "zh": "彩纸"
+ },
+ "Starry": {
+  "de": "Sternenhimmel",
+  "es": "Estrellado",
+  "fr": "Étoilé",
+  "hi": "तारों भरा",
+  "it": "Stellato",
+  "ja": "星空",
+  "pt": "Estrelado",
+  "zh": "星光"
+ },
+ "Snow": {
+  "de": "Schnee",
+  "es": "Nieve",
+  "fr": "Neige",
+  "hi": "बर्फ़",
+  "it": "Neve",
+  "ja": "雪",
+  "pt": "Neve",
+  "zh": "雪花"
+ },
+ "Bubbles": {
+  "de": "Blasen",
+  "es": "Burbujas",
+  "fr": "Bulles",
+  "hi": "बुलबुले",
+  "it": "Bolle",
+  "ja": "シャボン玉",
+  "pt": "Bolhas",
+  "zh": "泡泡"
+ },
+ "Fireworks": {
+  "de": "Feuerwerk",
+  "es": "Fuegos artificiales",
+  "fr": "Feux d'artifice",
+  "hi": "आतिशबाज़ी",
+  "it": "Fuochi d'artificio",
+  "ja": "花火",
+  "pt": "Fogos de artifício",
+  "zh": "烟花"
+ },
+ "Petals": {
+  "de": "Blütenblätter",
+  "es": "Pétalos",
+  "fr": "Pétales",
+  "hi": "पंखुड़ियाँ",
+  "it": "Petali",
+  "ja": "花びら",
+  "pt": "Pétalas",
+  "zh": "花瓣"
+ },
+ "Golden hour": {
+  "de": "Goldene Stunde",
+  "es": "Hora dorada",
+  "fr": "Heure dorée",
+  "hi": "गोल्डन आवर",
+  "it": "Ora d'oro",
+  "ja": "ゴールデンアワー",
+  "pt": "Hora dourada",
+  "zh": "黄金时刻"
+ },
+ "Retro VHS": {
+  "de": "Retro-VHS",
+  "es": "Retro VHS",
+  "fr": "Rétro VHS",
+  "hi": "रेट्रो VHS",
+  "it": "Retro VHS",
+  "ja": "レトロVHS",
+  "pt": "Retro VHS",
+  "zh": "复古 VHS"
+ },
+ "Night sky": {
+  "de": "Nachthimmel",
+  "es": "Cielo nocturno",
+  "fr": "Ciel de nuit",
+  "hi": "रात का आसमान",
+  "it": "Cielo notturno",
+  "ja": "夜空",
+  "pt": "Céu noturno",
+  "zh": "夜空"
+ },
+ "Sparkle": {
+  "de": "Funkeln",
+  "es": "Brillos",
+  "fr": "Paillettes",
+  "hi": "चमक",
+  "it": "Scintille",
+  "ja": "キラキラ",
+  "pt": "Brilho",
+  "zh": "闪光"
+ },
+ "Celebrate": {
+  "de": "Feiern",
+  "es": "Celebrar",
+  "fr": "Célébrer",
+  "hi": "उत्सव",
+  "it": "Festeggia",
+  "ja": "お祝い",
+  "pt": "Celebrar",
+  "zh": "庆祝"
  }
 }

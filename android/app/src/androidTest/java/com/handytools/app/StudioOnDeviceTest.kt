@@ -145,6 +145,21 @@ class StudioOnDeviceTest {
         assertEquals("a preview is smaller", 960, max(info(preview).w, info(preview).h))
     }
 
+    /** Vibes, sparkles and a celebration are drawn on the saved video, and move. */
+    @Test fun sparklesAndCelebrationsAreDrawnAndMove() {
+        val src = clip(30f)
+        val plain = frame(File(src.path!!), 1.5)
+        for (id in listOf("snow", "fest:christmas")) {
+            val out = runBlocking { VideoEffects.make(ctx, src, VideoEffects.Recipe(sparkle = id), preview = true) } ?: throw AssertionError("$id wasn't put on")
+            val a = frame(out, 1.0); val b = frame(out, 2.0)
+            val still = Bitmap.createScaledBitmap(plain, a.width, a.height, true)
+            val drawn = differenceIn(a, still, 0f, 0f, 1f, 1f); val moved = differenceIn(a, b, 0f, 0f, 1f, 1f)
+            println("STUDIO| $id: drawn ${"%.2f".format(drawn)}, moved ${"%.2f".format(moved)}")
+            assertTrue("$id should show on the video ($drawn)", drawn > 1.0)
+            assertTrue("$id should move ($moved)", moved > 0.5)
+        }
+    }
+
     /** Colourfulness (max − min of r, g, b) at the points of [b] where [keep] says so, on a grid; -1 if too few. */
     private fun colourWhere(b: Bitmap, keep: (Float, Float) -> Boolean): Double {
         var s = 0.0; var n = 0

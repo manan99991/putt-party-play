@@ -31,7 +31,10 @@ object VideoSteps {
         File(File(ctx.cacheDir, "video-steps").also { it.mkdirs() }, "tenzy-${System.currentTimeMillis()}.$ext")
 
     /** Runs one export to the end. False if the phone's encoder refuses it or it takes longer than 15 minutes. */
-    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = withContext(Dispatchers.Main) {
+    private suspend fun export(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean =
+        com.handytools.app.tools.KeepGoing.during(ctx) { exportNow(ctx, item, out, bitrate) }
+
+    private suspend fun exportNow(ctx: Context, item: EditedMediaItem, out: File, bitrate: Int?): Boolean = withContext(Dispatchers.Main) {
         withTimeoutOrNull(15 * 60_000L) {
             suspendCancellableCoroutine<Boolean> { cont ->
                 val listener = object : Transformer.Listener {

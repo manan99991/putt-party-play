@@ -32,6 +32,14 @@ object KeepGoing {
         Handler(Looper.getMainLooper()).post { runCatching { done.first.jobFinished(done.second, false) } }
     }
 
+    /** [work] with the app kept awake for it, so a video being made doesn't freeze when they switch apps. */
+    suspend fun <T> during(ctx: Context, work: suspend () -> T): T {
+        val key = "work-${count.incrementAndGet()}"
+        begin(ctx, key)
+        return try { work() } finally { end(key) }
+    }
+    private val count = java.util.concurrent.atomic.AtomicInteger()
+
     fun busy(): Boolean = synchronized(this) { going.isNotEmpty() }
     /** True while Android is holding the app awake for us. */
     fun held(): Boolean = synchronized(this) { open != null }
