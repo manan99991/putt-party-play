@@ -11,14 +11,19 @@ rechecking what changed since. It isn't a phone check. "Same" means the same job
 
 | | Before 21 Dec | Now |
 |---|---|---|
-| Same | 63 | 69 |
-| Behind | 19 | 13 |
+| Same | 63 | 68 |
+| Behind | 19 | 14 |
 | Part of it not possible on Android | 3 | 3 |
 | Missing | 0 | 0 |
 | **Total iPhone tools** | **85** | **85** |
 
 Ready-made tools: before, 34 of the iPhone's were missing. Now none are. Android lists 74, the iPhone 72; the two extra
 are Emoji mosaic and Slow motion.
+
+The five that moved up are `sticker` (animated stickers), `menu` (misread words fixed with a dictionary), `cards` (the
+contact's photo), `contacts` (plans for calls and visits) and `stitch` (latest screenshots, PDF, private details hidden).
+Several others improved without changing group: Photo Studio got the passport check, Social Video got captions, and Video
+Studio got vibes, sparkles and celebrations.
 
 ## Behind
 
@@ -37,6 +42,7 @@ are Emoji mosaic and Slow motion.
 | `translate` Translate | `translate` | Two-way conversation layout differs |
 | `seeread` See & Read | `seeread`, `lens` | Reader takes no link or PDF, and has no skip by sentence |
 | `post` Social Video | `post` | No cover-picture chooser |
+| `celebrate` Video Studio | `videofx` | No Neon edges light, no moving Tokyo or beach backgrounds, can't start from a photo, and the preview is a short clip you ask for rather than live. Vibes, sparkles, celebrations and tags were added on 21 Dec |
 
 ## Not possible on Android, or only on some phones
 
@@ -54,7 +60,7 @@ Checklists are shared or sent to the calendar because Android has no single Remi
 
 procam, fitit, stitch, cleaner, shrinkvideos, shrinkphotos, reclaim, scan, pdfredact, warranty, textstudio, thinking,
 medreminder, pricewatch, planner, daydiary, menu, cards, pdfannotate, pdfconvert, pdfpages, pdfsign, pdfprotect,
-pdfsearchable, pdfform, zipmaker, celebrate, funny, beatreel, trailer, animate, collage, faceemoji, meme, scenes, sticker,
+pdfsearchable, pdfform, zipmaker, funny, beatreel, trailer, animate, collage, faceemoji, meme, scenes, sticker,
 audioconvert, audiocompress, ringtone, audioedit, audiomix, audiotags, audioclean, meetingnotes, soundboard, voicenotes,
 shield, contacts, light, findphone, fixit, terms, subfinder, parksign, billsplit, accident, inventory, gpsdash, audiolab,
 rest, colorvision, fileviewer, pricecheck, vault, invoice, mileage, pricelist, speechnotes, audiostudio.
@@ -72,7 +78,7 @@ rest, colorvision, fileviewer, pricecheck, vault, invoice, mileage, pricelist, s
 | Microphone let go when you leave | Done, unit-tested by scanning the code |
 | Sensible file names, and a size note for email in Zip | Done, unit-tested |
 | Find My Phone listens for a whistle only | Done |
-| Jobs finish after you leave, with a note when ready | Done for Build your own, ready-made tools and bulk shrinking. **Not done** for the other video tools, which stop if you leave their page |
+| Jobs finish after you leave, with a note when ready | Done for Build your own, ready-made tools and bulk shrinking. The other video tools now keep going when you switch apps, but **stop if you leave their page** and don't send a note |
 
 ## Not checked on a real phone
 

@@ -31,7 +31,10 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   reviewer notes and privacy policy aligned.
 - Apple App Privacy: "Data Not Collected" (no ads, no analytics). Re-check the answers in App Store Connect
   match this before the next submit — they were set when AdMob was still in.
-- Play Data safety: no data collected or shared; declare accordingly.
+- Play Data safety (corrected 21 Dec 2026): **not** "no data collected". Google's ML Kit and ARCore send device details,
+  an installation ID and how they ran, which Play counts as collected. Where a later line here says "no data collected"
+  for Android, `docs/PLAY-CONSOLE.md` wins. Our own code collects nothing.
+- Android release builds: no ad SDK and no advertising ID; `android/qa/manifest_check.py` fails the build otherwise.
 - Network calls the policy must name: See & Read / "Read the page at a link" (the page you give), Price Watch
   (the pages you add, via background refresh only), Daily Brief weather (Apple WeatherKit) and travel times
   (Apple Maps), all only with the person's own setup.
