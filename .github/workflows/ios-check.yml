@@ -101,11 +101,17 @@ jobs:
           ONLY=$(grep -v '^\s*#' ../.github/upgrade-tests.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
             2>&1 | tee upgrade.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test" || true
+          grep -q "TEST EXECUTE SUCCEEDED" upgrade.log
+      - name: Their verdict and pictures (published even when the step above ran out of time)
+        if: always() && hashFiles('.github/upgrade-tests.txt') != ''
+        timeout-minutes: 10
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          [ -f upgrade.log ] || exit 0
           grep -E "error: -\[" upgrade.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -30 | sed 's/^/::error::/' || true
           { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\|" upgrade.log | sort -u | tail -400; } > upgrade-short.log
           bash ../.github/publish-log.sh upgrade-check upgrade-short.log || true
           if [ -d ~/tenzy-upgrade-renders ]; then bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
-          grep -q "TEST EXECUTE SUCCEEDED" upgrade.log
       - name: Unit tests (engine) — reuse DD, no rebuild
         timeout-minutes: 45
         run: |

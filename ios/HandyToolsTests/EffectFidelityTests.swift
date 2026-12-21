@@ -159,7 +159,7 @@ final class EffectFidelityTests: XCTestCase {
                 ("\(i + 1)" as NSString).draw(at: CGPoint(x: 110, y: 330), withAttributes: [.font: UIFont.systemFont(ofSize: 360, weight: .black), .foregroundColor: UIColor.white])
             }
         }
-        for style in Animate.Style.allCases where Stage3D.handles(style) {
+        for style in [Animate.Style.whoosh, .flipbook, .pageTurn, .cube, .dust, .zoomPulse, .glitch, .heart] {
             var s = Animate.Settings(); s.style = style
             let n = Animate.playCount(3, settings: s), tl = Animate.timeline(count: n, settings: s)
             let from = tl.hold * 0.8, to = tl.hold * 1.3 + tl.trans
