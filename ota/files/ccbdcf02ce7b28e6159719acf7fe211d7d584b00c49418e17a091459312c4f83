@@ -1,0 +1,2 @@
+/* written by tools/app-ci/ads-build.mjs — this app build's flavour + ad settings (read by tools/engine3d/ads.js) */
+window.__MGG_BUILD={"flavor":"release","builtAt":"2026-12-21T22:03:23.210Z","ads":{"order":["unity"],"testMode":false,"personalized":true,"umpDebug":null,"admobSample":false,"unity":{"ios":{"gameId":"800453457","inter":"BP_Interstitial_iOS","reward":"BP_Rewarded_iOS"},"android":{"gameId":"800453462","inter":"BP_Interstitial_Android","reward":"BP_Rewarded_Android"}},"admob":null}};
