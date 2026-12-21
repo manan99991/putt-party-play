@@ -59,6 +59,8 @@ import AVFoundation
     private var rollTimer: Task<Void, Never>?
     private var tapInstalled = false
     private var watch: NSObjectProtocol?
+    /// Stops listening when the app backgrounds, so the mic/recording dot never lingers after the person leaves the app.
+    private var bgStop: NSObjectProtocol?
     /// Which older-recogniser request is current; replies from any earlier one are ignored.
     private var segment = 0
 
@@ -155,6 +157,11 @@ import AVFoundation
                 guard let self, self.running else { return }
                 self.stop()
                 self.errorText = "A call came in, so listening stopped. Everything heard before it is kept."
+            }
+            if self.bgStop == nil {
+                self.bgStop = NotificationCenter.default.addObserver(forName: MicCheck.stopAll, object: nil, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { guard let self, self.running else { return }; self.stop() }
+                }
             }
             if !longForm { self.newSegment() }
         }
@@ -272,6 +279,7 @@ import AVFoundation
 
     func stop(keepText: Bool = true) {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
+        if let bgStop { NotificationCenter.default.removeObserver(bgStop) }; bgStop = nil
         rollTimer?.cancel(); rollTimer = nil
         generation += 1; segment += 1   // nothing arriving after Stop changes what's kept
         endTranscriber()

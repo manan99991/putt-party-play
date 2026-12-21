@@ -25,8 +25,12 @@ enum ZipPrep {
         return out.jpegData(compressionQuality: shrink ? 0.72 : 0.92)
     }
 
-    /// Plain words about the size against the email limit.
-    static func emailNote(bytes: Int) -> String? {
-        bytes > emailLimit ? "Over 25 MB — too big for most email. Turn on Make photos smaller, or send it through a link (iCloud, Drive)." : nil
+    /// Plain words about the size against the email limit. The "Make photos smaller" tip only makes sense when the zip
+    /// actually has photos — on an audio or document zip it's noise, so leave it out and just point to a link.
+    static func emailNote(bytes: Int, hasPhotos: Bool = false) -> String? {
+        guard bytes > emailLimit else { return nil }
+        return hasPhotos
+            ? "Over 25 MB — too big for most email. Turn on Make photos smaller, or send it through a link (iCloud, Drive)."
+            : "Over 25 MB — too big for most email. Send it through a link (iCloud, Drive)."
     }
 }

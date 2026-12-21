@@ -231,7 +231,7 @@ struct MedEditor: View {
                                     Text(String(Calendar.current.veryShortWeekdaySymbols[d - 1]))
                                         .font(HandyFont.caption).frame(maxWidth: .infinity, minHeight: 36)
                                         .background(on ? HandyColor.accent : HandyColor.surface, in: Circle())
-                                        .foregroundStyle(on ? Color.white : HandyColor.textPrimary)
+                                        .foregroundStyle(on ? HandyColor.onAccent : HandyColor.textPrimary)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(Calendar.current.weekdaySymbols[d - 1])

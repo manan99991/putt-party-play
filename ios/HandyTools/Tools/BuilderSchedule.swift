@@ -276,7 +276,7 @@ struct ScheduleCard: View {
         } label: {
             Text(cal.veryShortWeekdaySymbols[d - 1]).font(HandyFont.caption)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(picked ? Color.white : HandyColor.textSecondary)
+                .foregroundStyle(picked ? HandyColor.onAccent : HandyColor.textSecondary)   // dark on the bright accent; white elsewhere
                 .background(picked ? HandyColor.accent : HandyColor.bg, in: RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)

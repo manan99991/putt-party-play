@@ -465,6 +465,9 @@ struct BuilderView: View {
     @State private var clipKind: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var ask = ""
+    /// Whether the "Say what you need…" search field has the keyboard. While it does, Home holds its size instead of
+    /// shrinking everything to fit above the keyboard (Manan: "everything changes and gets smaller when I use search").
+    @FocusState private var askFocused: Bool
     /// What the matches are worked out from: the typed words once typing pauses (10 Dec, on Manan's iPhone: ranking
     /// every tool on each key press made a fast typist's letters go missing — "next friday" came out "next frid").
     @State private var askSettled = ""
@@ -1037,7 +1040,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1853,12 +1856,33 @@ struct BuilderView: View {
         return picture.contains(first) && c.steps.allSatisfy { $0.block != .photoPdf && $0.block != .readText }
     }
 
+    /// Search words for a ready-made flow. Flows were indexed with NO keywords while built-in tools had rich ones, so a
+    /// domain ask ("expenses", "Excel", "spreadsheet") couldn't pull up the receipt/table flows and keyword-rich but
+    /// unrelated tools (watermark, fine print, insurance, sign form) won on generic words instead (Manan, 21 Dec).
+    static func flowKeywords(_ c: Chain) -> [String] {
+        var k = Set<String>()
+        for s in c.steps {
+            switch s.block {
+            case .expenseRow, .pullReceipt:
+                k.formUnion(["expense", "expenses", "spending", "spend", "budget", "receipt", "receipts", "money", "excel", "spreadsheet", "sheet", "csv", "xls", "cost", "costs", "weekly"])
+            case .makeTable:
+                k.formUnion(["spreadsheet", "excel", "sheet", "csv", "xls", "table", "rows", "columns", "data"])
+            case .addToList:
+                k.formUnion(["list", "log", "track", "tally", "running"])
+            case .readText, .pullDetails:
+                k.formUnion(["read", "scan", "photo", "image", "picture"])
+            default: break
+            }
+        }
+        return Array(k)
+    }
+
     @MainActor static func meaningHits(_ q: String, flows: [Chain]) -> [MeaningSearch.Hit] {
         let toolDocs = TOOLS.map { t in
             MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
         }
         let flowDocs = flows.map { c in
-            MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: [])
+            MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: flowKeywords(c))
         }
         let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
         var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
@@ -1923,6 +1947,7 @@ struct BuilderView: View {
     }
 
     private func buildFromAsk() {
+        if askVoice.running { askVoice.stop() }   // submitting is "done talking" — release the mic so the recording dot clears
         builtIn = nil; note = nil; setReminder = nil; reminderBlocked = false
         // "Remind me to call Mum at 6": set it now — one tap — and show exactly what was set, with Undo.
         if let r = ReminderWords.parse(ask) {
@@ -1968,6 +1993,7 @@ struct BuilderView: View {
                         .frame(height: 40).accessibilityHidden(true)
                     TextField(L("Say what you need…"), text: $ask, axis: .vertical)
                         .lineLimit(1...5).font(HandyFont.body).padding(.vertical, 9).accessibilityIdentifier("describe-field")
+                        .focused($askFocused)
                     if !empty && !askVoice.running {
                         Button { buildFromAsk() } label: {
                             Group {
@@ -3203,7 +3229,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // Ways to get the words in without typing them.
                     // System paste control: one tap, no recurring "Allow Paste" prompt. The old custom
                     // button read UIPasteboard directly, so iOS asked for permission on every single paste.
-                    PasteButton(supportedContentTypes: [.plainText, .image]) { providers in pasteInto(providers) }
+                    PasteButton(supportedContentTypes: [.plainText, .url, .image]) { providers in pasteInto(providers) }
                         .labelStyle(.titleAndIcon)
                         .buttonBorderShape(.roundedRectangle(radius: 12))
                         .tint(HandyColor.accentSoft)
@@ -3578,6 +3604,15 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// Handle what the system paste control handed over: text first (joined in), otherwise an image, whose
     /// words are read out with OCR so a pasted screenshot isn't a dead end. No clipboard prompt is involved.
     private func pasteInto(_ providers: [NSItemProvider]) {
+        // A link copied from a browser (Safari, Brave…) lands on the clipboard as a URL, not plain text — so check URL
+        // first. Without this the Paste button found nothing and did nothing on a copied link (Manan, iPhone/Brave).
+        if let p = providers.first(where: { $0.canLoadObject(ofClass: URL.self) }) {
+            _ = p.loadObject(ofClass: URL.self) { obj, _ in
+                guard let u = obj as? URL else { return }
+                DispatchQueue.main.async { text = InputText.joined(text, u.absoluteString) }
+            }
+            return
+        }
         if let p = providers.first(where: { $0.canLoadObject(ofClass: String.self) }) {
             _ = p.loadObject(ofClass: String.self) { obj, _ in
                 guard let s = obj as? String, !s.isEmpty else { return }
@@ -4495,6 +4530,9 @@ struct FitSteps<Content: View>: View {
     /// When true and the roomiest step still leaves space at the bottom, that space is handed to the content (through
     /// `\.fitSlack`) so nothing sits blank under it (Manan, 11 Dec: "there is some space at the bottom… no blank space").
     var fill = false
+    /// While true (the search field has the keyboard), ignore the room shrinking: Home keeps its size and the keyboard
+    /// just overlays the lower cards, instead of every font/tile scaling down to fit the squeezed space.
+    var freeze = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4548,6 +4586,9 @@ struct FitSteps<Content: View>: View {
                 settle(roomNow)
             }
             .onChange(of: g.size.height, initial: true) { _, r in
+                // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
+                // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
+                if freeze, room > 0, r < room { return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4567,6 +4608,10 @@ struct FitSteps<Content: View>: View {
                 }
             }
             .onChange(of: resetKey) { restart() }
+            .onChange(of: freeze) { _, nowFrozen in
+                // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
+                if !nowFrozen { restart() }
+            }
             .onChange(of: step) { _, _ in
                 // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to
                 // move the fit on: 5 Dec, Home sat on step 2 at 731 pt in 725 and scrolled. If the height hasn't changed

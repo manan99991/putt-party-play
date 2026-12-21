@@ -25,13 +25,21 @@ enum SmartCards {
         }
     }
 
-    /// The same person twice (both sides photographed, or two shots of one card) counts once: a shared email or phone.
+    /// The same person twice (both sides photographed, or two shots of one card) counts once. We merge only when the
+    /// contact info overlaps AND the names are compatible — otherwise two DIFFERENT people who happen to share a
+    /// placeholder phone/email (template cards all use 123-456-7890 / hello@…) would be wrongly combined into one.
     static func deduped(_ entries: [Entry]) -> [Entry] {
+        func norm(_ s: String) -> String { s.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) }
         var out: [Entry] = []
         for e in entries {
             let mails = Set(e.emails.map { $0.lowercased() }), phones = Set(e.phones.map(CardKit.digits).filter { $0.count >= 7 })
+            let en = norm(e.name)
             if let i = out.firstIndex(where: { o in
-                !mails.isDisjoint(with: o.emails.map { $0.lowercased() }) || !phones.isDisjoint(with: o.phones.map(CardKit.digits))
+                let overlap = !mails.isDisjoint(with: o.emails.map { $0.lowercased() }) || !phones.isDisjoint(with: o.phones.map(CardKit.digits))
+                guard overlap else { return false }
+                let on = norm(o.name)
+                // Same person: one side has no name, the names match, or one contains the other (e.g. "Kim" vs "Kim Lou Wan").
+                return en.isEmpty || on.isEmpty || en == on || en.contains(on) || on.contains(en)
             }) {
                 out[i] = Entry(id: out[i].id, taken: out[i].taken, card: CardKit.merge(out[i].card, e.card))
             } else { out.append(e) }
@@ -50,9 +58,12 @@ enum SmartCards {
 
     /// Today's business cards, read and checked against Contacts.
     static func gather(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
+        // Match creationDate OR modificationDate: a card you downloaded/saved today carries an old template date, so its
+        // creationDate falls outside the window even though it entered Photos today — that's why only some were found.
         let o = PHFetchOptions()
-        o.predicate = NSPredicate(format: "creationDate >= %@ AND creationDate <= %@", window.start as NSDate, window.end as NSDate)
-        o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+        let ws = window.start as NSDate, we = window.end as NSDate
+        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", ws, we, ws, we)
+        o.sortDescriptors = [NSSortDescriptor(key: "modificationDate", ascending: true)]
         let r = PHAsset.fetchAssets(with: .image, options: o)
         var assets: [PHAsset] = []
         r.enumerateObjects { a, _, _ in assets.append(a) }

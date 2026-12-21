@@ -23,7 +23,7 @@ enum AdConfig {
     /// initialized (no cold-launch cost, no UMP prompt, no banner/interstitial/rewarded, no ad requests).
     /// To turn ads on later: flip this to `true` and ship a build. (This app has no remote-config path, so the
     /// flip needs a rebuild; everything else — IDs, gating, SKAdNetwork, UMP — is already in place.)
-    static let masterEnabled = false
+    static let masterEnabled = false   // ads held off for now (Manan, 21 Dec); BannerAd + SDK stay wired for later
 
     /// Also set in Info.plist as GADApplicationIdentifier.
     static let appID = "ca-app-pub-2132194732587652~5747520112"
@@ -83,9 +83,42 @@ enum AdsBootstrap {
     }
 }
 
-/// Renders nothing — the banner unit stays unplaced (clean-UI rule); kept so screens that call `BannerAd()` compile.
+/// A non-blocking bottom banner. It sits above the tab bar, so the page content insets up by its height and nothing is
+/// covered. It stays ZERO height until a real ad actually loads (so there's never an empty gap), and shows nothing at all
+/// for Pro, under UI tests/screenshots, or while ads are off — so the app reads identically with or without ads.
 struct BannerAd: View {
-    var body: some View { EmptyView() }
+    @State private var loaded = false
+    var body: some View {
+        if AdsBootstrap.allowed {
+            BannerStrip(loaded: $loaded)
+                .frame(height: loaded ? 50 : 0)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+private struct BannerStrip: UIViewRepresentable {
+    @Binding var loaded: Bool
+    func makeCoordinator() -> Coordinator { Coordinator(loaded: $loaded) }
+    func makeUIView(context: Context) -> BannerView {
+        let v = BannerView(adSize: AdSizeBanner)   // standard 320×50 anchored banner
+        v.adUnitID = AdConfig.useTestAds ? AdConfig.bannerTest : AdConfig.bannerLive
+        v.rootViewController = topViewController()
+        v.delegate = context.coordinator
+        v.load(Request())
+        return v
+    }
+    func updateUIView(_ v: BannerView, context: Context) {
+        if v.rootViewController == nil { v.rootViewController = topViewController() }
+    }
+    @MainActor final class Coordinator: NSObject, BannerViewDelegate {
+        let loaded: Binding<Bool>
+        init(loaded: Binding<Bool>) { self.loaded = loaded }
+        func bannerViewDidReceiveAd(_ bannerView: BannerView) { loaded.wrappedValue = true }
+        func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) { loaded.wrappedValue = false }
+    }
 }
 
 /// Interstitial at natural breaks only (call sites fire this AFTER an action, never on launch), capped at one / 3 min.

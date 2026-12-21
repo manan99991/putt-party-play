@@ -178,10 +178,13 @@ enum SmartReceipts {
     /// Every receipt made in the window, read and checked. `progress` is the share done (0…1) and what's being read.
     static func gather(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
         var out: [Entry] = []
-        // Photos and screenshots taken in the window.
+        // Photos and screenshots taken OR saved in the window. A receipt you downloaded/saved today usually carries an
+        // old embedded date (a 2019 template), so match modificationDate too (when it entered Photos) — otherwise
+        // "today's receipts" silently misses every receipt that was saved rather than freshly photographed.
         let o = PHFetchOptions()
-        o.predicate = NSPredicate(format: "creationDate >= %@ AND creationDate <= %@", window.start as NSDate, window.end as NSDate)
-        o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+        let s = window.start as NSDate, e = window.end as NSDate
+        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", s, e, s, e)
+        o.sortDescriptors = [NSSortDescriptor(key: "modificationDate", ascending: true)]
         let found = PHAsset.fetchAssets(with: .image, options: o)
         var assets: [PHAsset] = []
         found.enumerateObjects { a, _, _ in assets.append(a) }

@@ -98,7 +98,7 @@ struct TenzyApp: App {
                 if p == .active, !Launch.uitest, !Launch.sample {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
-                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush(); ToolDraft.shared.notifyOnLeaveIfPending() }
+                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush(); ToolDraft.shared.notifyOnLeaveIfPending(); MicCheck.releaseAll() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
