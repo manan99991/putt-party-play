@@ -23,7 +23,7 @@ enum AdConfig {
     /// initialized (no cold-launch cost, no UMP prompt, no banner/interstitial/rewarded, no ad requests).
     /// To turn ads on later: flip this to `true` and ship a build. (This app has no remote-config path, so the
     /// flip needs a rebuild; everything else — IDs, gating, SKAdNetwork, UMP — is already in place.)
-    static let masterEnabled = true
+    static let masterEnabled = false   // ads held off for now (Manan, 21 Dec); BannerAd + SDK stay wired for later
 
     /// Also set in Info.plist as GADApplicationIdentifier.
     static let appID = "ca-app-pub-2132194732587652~5747520112"
