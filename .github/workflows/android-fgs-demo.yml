@@ -97,8 +97,9 @@ jobs:
           adb shell input keyevent KEYCODE_HOME; sleep 2
           adb shell cmd statusbar expand-notifications; sleep 4; shot 3-notification
           adb shell cmd statusbar collapse; sleep 2
+          HEARD=no
           for k in 1 2 3; do paplay -d whistle whistle.wav; sleep 3
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "Here I am" && { echo "heard on try $k"; break; }; done
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "Here I am" && { echo "heard on try $k"; HEARD=yes; break; }; done
           sleep 4; shot 4-heard
           tap "Found it" || { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 3; tap "Found it" || true; }
           sleep 4; shot 5-found
@@ -112,6 +113,8 @@ jobs:
           adb pull /sdcard/demo.mp4 "$OUT/Tenzy-Find-My-Phone-demo.mp4"
           ls -l "$OUT"
           adb logcat -d -v brief 2>/dev/null | grep -iE "findphone|AudioRecord|FATAL" | tail -30 || true
+          # The 12 and 21 Dec runs were green although the phone never answered (the pretend microphone didn't reach the app).
+          [ "$HEARD" = yes ] || { echo "::error::The phone never answered the whistle in this recording, so it isn't a usable demo video."; exit 1; }
 
       - name: Publish the video and stills
         if: always()

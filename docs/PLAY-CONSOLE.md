@@ -30,7 +30,8 @@ starting it.
 - If it stops: the phone can't be found by whistling, or the night recording has a gap.
 - What the person sees: a notification the whole time, with a button to turn it off.
 - Privacy: Find My Phone checks the sound on the phone and records nothing. Night recordings stay on the phone.
-- Video: run the "Android Play demo video" workflow, which now uses a whistle. Night recorder: record on a real phone.
+- Video: **record both on a real phone.** The "Android Play demo video" workflow shows turning it on, the notification and
+  turning it off, but the emulator's pretend microphone never reaches the app, so the phone never rings in it.
 
 **Media playback**
 - What: Sleep Sounds keeps playing with the screen locked, started by the person.
