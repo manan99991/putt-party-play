@@ -26,8 +26,9 @@ enum SmartCollage {
     /// The day's photos of people, read for the picking rules (labels, faces, words, how sharp).
     static func found(in window: DateInterval) async -> [(SmartRuns.Found, PHAsset)] {
         let o = PHFetchOptions()
-        o.predicate = NSPredicate(format: "creationDate >= %@ AND creationDate <= %@", window.start as NSDate, window.end as NSDate)
-        o.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+        let ws = window.start as NSDate, we = window.end as NSDate
+        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", ws, we, ws, we)
+        o.sortDescriptors = [NSSortDescriptor(key: "modificationDate", ascending: true)]
         let r = PHAsset.fetchAssets(with: .image, options: o)
         var assets: [PHAsset] = []
         r.enumerateObjects { a, _, _ in if !a.mediaSubtypes.contains(.photoScreenshot) { assets.append(a) } }
