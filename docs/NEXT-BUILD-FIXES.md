@@ -6,6 +6,15 @@ AND every open item below is fixed.** He was explicit: don't miss a single one.
 Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 
 ## Fixed (on branch, awaiting his on-device confirm)
+- [x] **Home flicker on tab change** — Most loved now always 3 tiles in one row and the
+      fit ladder no longer flips tile counts mid-layout (that 6↔3 flip was the flicker).
+- [x] **Shrink too slow for 20–50 videos** — skip already-HEVC videos (iPhone records
+      HEVC; re-encoding them saves nothing but cost 1:45+ each). Only H.264/ProRes get
+      encoded. Result explains HEVC videos + points to Video → "Shrink to a size limit".
+- [x] **Scan re-scanned the whole library every time** — sizes cached by asset id; first
+      scan full, repeat scans only measure new media.
+- [x] **Scenes buried** — moved the Scenes tab next to Vibes (was 5th of 13) so all 11
+      places are the first thing seen.
 - [x] **Billboard effect — black edges / video not filling the screen** — the quad
       was measured against the output canvas, so a portrait video cover-cropped the
       plate and left the plate's black screen showing around the video. Now the quad
