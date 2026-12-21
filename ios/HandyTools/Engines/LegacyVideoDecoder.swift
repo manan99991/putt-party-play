@@ -189,6 +189,25 @@ final class LegacyVideoDecoder {
         }
     }
 
+    /// Carries on from `seconds`: the reader jumps to the nearest whole picture before it and drops what comes earlier, so the
+    /// first picture out is the one asked for. Call where `next()` is called.
+    func seek(to seconds: Double) {
+        guard let fc = fmt, let vc = vCtx else { return }
+        let want = max(0, duration > 0 ? min(seconds, max(0, duration - 0.2)) : seconds)
+        let ts = Int64((want + startSeconds) * Double(AV_TIME_BASE))
+        guard av_seek_frame(fc, -1, ts, AVSEEK_FLAG_BACKWARD) >= 0 else { return }
+        avcodec_flush_buffers(vc)
+        if let ac = aCtx { avcodec_flush_buffers(ac) }
+        avfilter_graph_free(&graph); bufSrc = nil; bufSink = nil; graphTried = false
+        swr_free(&swr)
+        stage = 0; cur = 0; finished = false
+        lastVideoTime = -1; audioStartSeconds = nil; audioSamples = 0
+        skipTo = want
+        progress = duration > 0 ? want / duration : 0
+    }
+    /// After a jump: pictures and sound before this moment are read (later ones are built from them) but not handed out.
+    private var skipTo = 0.0
+
     /// How far through the file the reader has pulled (0…1), from the last packet's time.
     private(set) var progress: Double = 0
 
@@ -213,10 +232,11 @@ final class LegacyVideoDecoder {
     private func makeVideo(_ frm: UnsafeMutablePointer<AVFrame>, tb: AVRational) -> CMSampleBuffer? {
         var pts = frm.pointee.best_effort_timestamp
         if pts == Int64.min { pts = frm.pointee.pts }
-        var t = pts == Int64.min ? lastVideoTime + 1.0 / 30 : Double(pts) * av_q2d(tb) - startSeconds
+        var t = pts == Int64.min ? max(lastVideoTime, skipTo) + 1.0 / 30 : Double(pts) * av_q2d(tb) - startSeconds
         if t <= lastVideoTime { t = lastVideoTime + 0.001 }
         if t < 0 { t = 0 }
         if t <= lastVideoTime { return nil }
+        if t < skipTo - 0.02 { return nil }
         if duration > 0 { progress = min(0.99, max(progress, t / duration)) }
         guard let pool else { return nil }
         var pbOut: CVPixelBuffer?
@@ -262,7 +282,9 @@ final class LegacyVideoDecoder {
         }
         if audioStartSeconds == nil {
             let pts = frm.pointee.best_effort_timestamp
-            audioStartSeconds = max(0, pts == Int64.min ? 0 : Double(pts) * av_q2d(aTB) - startSeconds)
+            let at = max(0, pts == Int64.min ? skipTo : Double(pts) * av_q2d(aTB) - startSeconds)
+            if at < skipTo - 0.02 { return nil }
+            audioStartSeconds = at
         }
         let maxOut = Int(swr_get_out_samples(swr, frm.pointee.nb_samples))
         guard maxOut > 0 else { return nil }

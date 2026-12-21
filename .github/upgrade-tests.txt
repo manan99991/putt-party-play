@@ -12,3 +12,6 @@ HandyToolsTests/PlanCompleteTests
 HandyToolsTests/PlannerCorpusTests
 HandyToolsTests/ChainRunnerTests
 HandyToolsTests/BatchRunTests
+HandyToolsTests/LegacyVideoDecoderTests
+HandyToolsTests/LegacyVideoTests
+HandyToolsTests/FileLandingTests
