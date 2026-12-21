@@ -114,6 +114,7 @@ struct TenzyApp: App {
                 if let r = Launch.route, r.hasPrefix("onboarding") { onboardingPage = Int(r.dropFirst("onboarding".count)).map { $0 - 1 } ?? 0; showOnboarding = true }
                 if crashReport == nil, !Launch.uitest { crashReport = Diagnostics.shared.takePendingCrash() }
                 RatingAsk.noteLaunch()
+                Task { await JobLive.clearLeftovers() }
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 TenzyShortcuts.updateAppShortcutParameters()   // Siri learns every tool name, in the chosen language
             }

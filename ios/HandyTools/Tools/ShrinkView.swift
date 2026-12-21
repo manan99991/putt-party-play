@@ -258,7 +258,7 @@ struct ShrinkView: View {
                                                              body: { r in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Shrinker.size(r.reduce(0) { $0 + $1.saving })) },
                                                              open: m == .videos ? "shrinkvideos" : "shrinkphotos") {
                 let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
-                                             report: { p, n in Task { @MainActor in progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { c, part in
+                                             report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { c, part in
                     if m == .videos { return await Shrinker.video(c, progress: part) }
                     return await Shrinker.photo(c)
                 }

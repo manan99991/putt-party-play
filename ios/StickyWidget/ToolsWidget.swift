@@ -80,6 +80,7 @@ struct TenzyWidgets: WidgetBundle {
         StickyWidget()
         ToolsWidget()
         ParkingLiveActivity()
+        JobLiveActivity()
         TenzyControls().body
     }
 }

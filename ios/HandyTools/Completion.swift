@@ -31,7 +31,9 @@ enum Completion {
                        open: String? = nil, work: () async -> T) async -> T {
         prime()
         let id = await beginBG()
+        let live = await JobLive.begin(tool)
         let out = await work()
+        await JobLive.end(live)
         let (away, line) = await MainActor.run { (UIApplication.shared.applicationState == .background, body(out)) }
         if away { notifyDone(tool, ok: ok(out), body: line, open: open) }
         else if ok(out) { await MainActor.run { RatingAsk.madeSomething() } }
@@ -73,16 +75,19 @@ private struct FinishesModifier: ViewModifier {
     let tool: String
     @Environment(\.scenePhase) private var phase
     @State private var bgId: UIBackgroundTaskIdentifier = .invalid
+    @State private var live: UUID?
 
     func body(content: Content) -> some View {
         content.onChange(of: working) { _, now in
             if now {
+                if live == nil { live = JobLive.begin(tool) }
                 if bgId == .invalid {
                     bgId = UIApplication.shared.beginBackgroundTask(withName: "tenzy-tool") {
                         if bgId != .invalid { UIApplication.shared.endBackgroundTask(bgId); bgId = .invalid }
                     }
                 }
             } else {
+                JobLive.end(live); live = nil
                 if bgId != .invalid { UIApplication.shared.endBackgroundTask(bgId); bgId = .invalid }
                 // Tapping it opens this tool, where the result is waiting.
                 // Only when the app is really away. iOS marks it "inactive" while its own sheets are up (the Delete-photos
@@ -90,6 +95,9 @@ private struct FinishesModifier: ViewModifier {
                 if UIApplication.shared.applicationState == .background { Completion.notifyDone(tool, open: TOOLS.first { $0.name == tool || $0.id == tool }?.id) }
             }
         }
+        // Page closed mid-job: nothing would be left to take it off the Lock Screen.
+        .onDisappear { JobLive.end(live); live = nil }
+        .onAppear { if working, live == nil { live = JobLive.begin(tool) } }
     }
 }
 

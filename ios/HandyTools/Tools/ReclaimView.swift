@@ -310,7 +310,7 @@ struct ReclaimView: View {
                                                             body: { (r: [Shrinker.Made]) in r.isEmpty ? L("Nothing could get smaller without a visible change.") : String(format: L("%@ ready to save — tap to choose what to keep."), Reclaim.human(Reclaim.summary(outcomes(r)).reclaimed)) },
                                                             open: "reclaim") {
                 let out = await BatchRun.run(chosen, atOnce: BatchRun.comfortable, weight: { Double($0.bytes) },
-                                             report: { p, n in Task { @MainActor in progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { it, part in
+                                             report: { p, n in Task { @MainActor in JobLive.report(p); progress = max(progress, p); current = min(chosen.count - 1, max(current, n)) } }) { it, part in
                     if it.isVideo { return await Shrinker.video(it.candidate, progress: part) }
                     return await Shrinker.photo(it.candidate)
                 }

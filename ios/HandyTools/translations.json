@@ -1,4 +1,44 @@
 {
+ "Working on it…": {
+  "de": "Wird bearbeitet…",
+  "es": "Trabajando en ello…",
+  "fr": "C'est en cours…",
+  "hi": "काम चल रहा है…",
+  "it": "Ci sto lavorando…",
+  "ja": "処理中…",
+  "pt": "Trabalhando nisso…",
+  "zh": "正在处理…"
+ },
+ "Almost done": {
+  "de": "Fast fertig",
+  "es": "Casi listo",
+  "fr": "Presque fini",
+  "hi": "लगभग पूरा",
+  "it": "Quasi finito",
+  "ja": "もうすぐ完了",
+  "pt": "Quase pronto",
+  "zh": "快好了"
+ },
+ "About %d seconds left": {
+  "de": "Noch etwa %d Sekunden",
+  "es": "Quedan unos %d segundos",
+  "fr": "Environ %d secondes restantes",
+  "hi": "लगभग %d सेकंड बाकी",
+  "it": "Circa %d secondi rimanenti",
+  "ja": "残り約%d秒",
+  "pt": "Faltam cerca de %d segundos",
+  "zh": "大约还需 %d 秒"
+ },
+ "Paused by iOS. Open Tenzy to finish it.": {
+  "de": "Von iOS angehalten. Öffne Tenzy, um es abzuschließen.",
+  "es": "iOS lo ha pausado. Abre Tenzy para terminarlo.",
+  "fr": "Mis en pause par iOS. Ouvrez Tenzy pour terminer.",
+  "hi": "iOS ने इसे रोक दिया है। पूरा करने के लिए Tenzy खोलें।",
+  "it": "In pausa da iOS. Apri Tenzy per finire.",
+  "ja": "iOSにより一時停止中。Tenzyを開くと続行します。",
+  "pt": "Pausado pelo iOS. Abra o Tenzy para terminar.",
+  "zh": "已被 iOS 暂停。打开 Tenzy 即可完成。"
+ },
  "tend to be your good days": {
   "de": "ist für dich oft ein guter Tag",
   "es": "suele ser un buen día para ti",
