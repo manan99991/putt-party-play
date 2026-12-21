@@ -611,7 +611,7 @@ struct ContactDetailView: View {
                         Button { if on { tags.remove(t) } else { tags.insert(t) }; saveTags() } label: {
                             Label(L(t.title), systemImage: t.icon).font(HandyFont.caption).frame(maxWidth: .infinity).padding(.vertical, 8)
                                 .background(on ? (t == .emergency ? HandyColor.danger : HandyColor.accent) : HandyColor.surface, in: Capsule())
-                                .foregroundStyle(on ? Color.white : HandyColor.textPrimary)
+                                .foregroundStyle(on ? (t == .emergency ? Color.white : HandyColor.onAccent) : HandyColor.textPrimary)
                         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("tag-\(t.rawValue)")
                     }
                 }

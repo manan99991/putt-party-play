@@ -572,7 +572,7 @@ struct CelebrateView: View {
                                 Text(L(f.title)).font(Font(f.ui(15) as CTFont))
                                     .padding(.horizontal, 12).padding(.vertical, 7)
                                     .background(caption.font == f ? HandyColor.accent : HandyColor.surface, in: Capsule())
-                                    .foregroundStyle(caption.font == f ? Color.white : HandyColor.textPrimary)
+                                    .foregroundStyle(caption.font == f ? HandyColor.onAccent : HandyColor.textPrimary)
                             }.buttonStyle(.plain)
                         }
                     }

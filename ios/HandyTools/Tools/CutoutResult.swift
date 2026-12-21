@@ -109,7 +109,7 @@ struct CutoutResult: View {
                         Button { set(v) } label: {
                             Text(label(v)).font(HandyFont.caption).padding(.horizontal, 12).padding(.vertical, 8)
                                 .background(v == selected ? HandyColor.accent : HandyColor.surface, in: Capsule())
-                                .foregroundStyle(v == selected ? Color.white : HandyColor.textPrimary)
+                                .foregroundStyle(v == selected ? HandyColor.onAccent : HandyColor.textPrimary)
                         }.buttonStyle(.plain)
                     }
                 }

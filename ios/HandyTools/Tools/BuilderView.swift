@@ -3203,7 +3203,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // Ways to get the words in without typing them.
                     // System paste control: one tap, no recurring "Allow Paste" prompt. The old custom
                     // button read UIPasteboard directly, so iOS asked for permission on every single paste.
-                    PasteButton(supportedContentTypes: [.plainText, .image]) { providers in pasteInto(providers) }
+                    PasteButton(supportedContentTypes: [.plainText, .url, .image]) { providers in pasteInto(providers) }
                         .labelStyle(.titleAndIcon)
                         .buttonBorderShape(.roundedRectangle(radius: 12))
                         .tint(HandyColor.accentSoft)
@@ -3578,6 +3578,15 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// Handle what the system paste control handed over: text first (joined in), otherwise an image, whose
     /// words are read out with OCR so a pasted screenshot isn't a dead end. No clipboard prompt is involved.
     private func pasteInto(_ providers: [NSItemProvider]) {
+        // A link copied from a browser (Safari, Brave…) lands on the clipboard as a URL, not plain text — so check URL
+        // first. Without this the Paste button found nothing and did nothing on a copied link (Manan, iPhone/Brave).
+        if let p = providers.first(where: { $0.canLoadObject(ofClass: URL.self) }) {
+            _ = p.loadObject(ofClass: URL.self) { obj, _ in
+                guard let u = obj as? URL else { return }
+                DispatchQueue.main.async { text = InputText.joined(text, u.absoluteString) }
+            }
+            return
+        }
         if let p = providers.first(where: { $0.canLoadObject(ofClass: String.self) }) {
             _ = p.loadObject(ofClass: String.self) { obj, _ in
                 guard let s = obj as? String, !s.isEmpty else { return }
