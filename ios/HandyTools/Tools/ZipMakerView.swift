@@ -144,7 +144,10 @@ struct ZipMakerView: View {
             let local = FileManager.default.temporaryDirectory.appendingPathComponent("zin-\(UUID().uuidString)")
             guard (try? FileManager.default.copyItem(at: url, to: local)) != nil else { failed += 1; continue }
             let bytes = (try? local.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-            entries.append(Entry(name: url.lastPathComponent, url: local, bytes: bytes))
+            // Clean the shown name: a downloaded file keeps its web-encoded name (Jay%2520Final%2520Song…), and the
+            // Audio tool already tidies these same files this way, so the Zip list matches it. (The editable field lets
+            // the person change it; the zip stores whatever shows.)
+            entries.append(Entry(name: AudioIntake.cleanName(url.lastPathComponent), url: local, bytes: bytes))
         }
         if failed > 0 { errorText = "\(failed) file(s) couldn't be opened — folders can't be added, only files." }
     }
