@@ -1,56 +1,26 @@
-2026-12-20 21:23:27.411802+0000 HandyTools[38028:104475] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-2026-12-20 21:23:28.268367+0000 HandyTools[38028:104873] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-20 21:23:28.961505+0000 HandyTools[38028:104873] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-21 00:59:20.073554+0000 HandyTools[39480:107891] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+2026-12-21 00:59:22.540985+0000 HandyTools[39480:107893] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+2026-12-21 00:59:22.552992+0000 HandyTools[39480:107893] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
 Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.005 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.080 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.032 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.179 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.146 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (21.019 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (5.698 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (20.020 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.137 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.023 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (523.945 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (87.552 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (74.787 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (112.542 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (534.535 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (107.902 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (25.265 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (18.988 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (34.224 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (43.162 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (30.931 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (23.927 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (21.296 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (24.341 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (18.804 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.041 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (16.308 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (144.375 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (28.411 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
