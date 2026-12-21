@@ -19,68 +19,69 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
-
 Fetching from https://github.com/googleads/swift-package-manager-google-mobile-ads
 
-Fetching from https://github.com/tsolomko/SWCompression
-
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
+Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
 
 Fetching from https://github.com/tsolomko/BitByteData
 
-Fetching from https://github.com/vector-im/ogg-swift.git
+Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+Fetching from https://github.com/vector-im/ogg-swift.git
 
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+Fetching from https://github.com/superuser404notfound/FFmpegBuild
 
 Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
 
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
 Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘swift-package-manager-google-mobile-ads’
-
-Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
 
 Creating working copy of package ‘swift-ogg’
 
 Checking out main (a00a22b) of package ‘swift-ogg’
 
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
 
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
+Creating working copy of package ‘swift-package-manager-google-mobile-ads’
+
+Checking out 13.13.0 of package ‘swift-package-manager-google-mobile-ads’
+
 
 Resolved source packages:
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
 
-resolved source packages: TFLite, Unrar, GoogleUserMessagingPlatform, SwiftOGG, YbridOgg, SWCompression, FFmpegBuild, BitByteData, GoogleMobileAds, YbridOpus, StbVorbis
+resolved source packages: YbridOgg, StbVorbis, TFLite, Unrar, FFmpegBuild, SWCompression, BitByteData, YbridOpus, GoogleUserMessagingPlatform, SwiftOGG, GoogleMobileAds
 == build.log (compile errors)
+** TEST BUILD SUCCEEDED **
 == unit ( passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
 == unit.log raw tail (for when nothing ran)
