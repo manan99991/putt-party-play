@@ -31,7 +31,7 @@ final class Stage3D {
         camera.camera?.zNear = 0.05                              // nothing close to the lens is clipped away
         camera.camera?.exposureOffset = -0.35
         camera.camera?.bloomThreshold = 0.9
-        camera.camera?.bloomIntensity = 0.25
+        camera.camera?.bloomIntensity = 0.1
         camera.camera?.vignettingIntensity = 0.35
         camera.camera?.vignettingPower = 0.8
         scene.rootNode.addChildNode(camera)
@@ -141,7 +141,7 @@ final class Stage3D {
         cubeDims = (w, h)
         let box = SCNBox(width: w, height: h, length: w, chamferRadius: 0.035)
         cubeMats = (0..<6).map { _ in
-            let m = SCNMaterial(); m.lightingModel = .physicallyBased
+            let m = SCNMaterial(); m.lightingModel = .constant
             m.roughness.contents = 0.38; m.metalness.contents = 0.0
             return m
         }
@@ -278,7 +278,7 @@ final class Stage3D {
             }
             let g = SCNGeometry(sources: [SCNGeometrySource(vertices: v), SCNGeometrySource(normals: n), SCNGeometrySource(textureCoordinates: uv)],
                                 elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
-            let m = SCNMaterial(); m.lightingModel = .physicallyBased; m.roughness.contents = 0.85
+            let m = SCNMaterial(); m.lightingModel = .constant; m.roughness.contents = 0.85
             m.diffuse.contents = front ? photo(j, ratio: CGFloat(pageW / pageD), long: 900, paper: true)
                 : (back.map { photo($0, ratio: CGFloat(pageW / pageD), long: 900, paper: true) } ?? UIColor(red: 0.94, green: 0.93, blue: 0.9, alpha: 1))
             g.materials = [m]
@@ -418,7 +418,7 @@ final class Stage3D {
         let img = photo(k, ratio: w / h)
         for side in [-1, 1] {
             let half = SCNBox(width: w / 2, height: h, length: 0.03, chamferRadius: 0.006)
-            let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .physicallyBased; m.roughness.contents = 0.45
+            let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.roughness.contents = 0.45
             m.diffuse.contentsTransform = side < 0 ? SCNMatrix4MakeScale(0.5, 1, 1) : SCNMatrix4Mult(SCNMatrix4MakeScale(0.5, 1, 1), SCNMatrix4MakeTranslation(0.5, 0, 0))
             let edge = SCNMaterial(); edge.diffuse.contents = UIColor(white: 0.93, alpha: 1)
             half.materials = [m, edge, edge, edge, edge, edge]
@@ -622,7 +622,7 @@ final class Stage3D {
         shards.childNodes.forEach { $0.removeFromParentNode() }; shardInfo = []
         let (cw, ch) = cardSize
         let w = Float(cw), h = Float(ch)
-        let front = SCNMaterial(); front.diffuse.contents = photo(k, ratio: cw / ch); front.lightingModel = .physicallyBased; front.roughness.contents = 0.2
+        let front = SCNMaterial(); front.diffuse.contents = photo(k, ratio: cw / ch); front.lightingModel = .constant; front.roughness.contents = 0.2
         let edge = SCNMaterial(); edge.diffuse.contents = UIColor(red: 0.75, green: 0.88, blue: 0.85, alpha: 1); edge.lightingModel = .physicallyBased
         edge.roughness.contents = 0.1; edge.metalness.contents = 0.3
         let cols = 6, rows = 8
@@ -759,7 +759,7 @@ final class Stage3D {
         let edge = SCNMaterial(); edge.diffuse.contents = UIColor(white: 0.93, alpha: 1); edge.lightingModel = .physicallyBased
         for i in 0..<panels {
             let a = i % 2 == 0 ? theta : -theta
-            let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .physicallyBased; m.roughness.contents = 0.45
+            let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.roughness.contents = 0.45
             m.diffuse.contentsTransform = SCNMatrix4Mult(SCNMatrix4MakeScale(1 / Float(panels), 1, 1), SCNMatrix4MakeTranslation(Float(i) / Float(panels), 0, 0))
             let box = SCNBox(width: CGFloat(pw), height: h, length: 0.02, chamferRadius: 0.003)
             box.materials = [m, edge, edge, edge, edge, edge]
@@ -794,7 +794,7 @@ final class Stage3D {
         let side = SCNMaterial(); side.diffuse.contents = UIColor(white: 0.12, alpha: 1); side.lightingModel = .physicallyBased; side.roughness.contents = 0.4
         for r in 0..<rows { for c in 0..<cols {
             func tile(_ img: UIImage) -> SCNMaterial {
-                let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .physicallyBased; m.roughness.contents = 0.4
+                let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.roughness.contents = 0.4
                 m.diffuse.contentsTransform = SCNMatrix4Mult(SCNMatrix4MakeScale(1 / Float(cols), 1 / Float(rows), 1),
                                                              SCNMatrix4MakeTranslation(Float(c) / Float(cols), Float(r) / Float(rows), 0))
                 return m
@@ -1105,7 +1105,7 @@ final class Stage3D {
     }
 
     private func sheetMaterial(_ j: Int, ratio: CGFloat, gloss: Bool) -> SCNMaterial {
-        let m = SCNMaterial(); m.diffuse.contents = photo(j, ratio: ratio); m.lightingModel = .physicallyBased
+        let m = SCNMaterial(); m.diffuse.contents = photo(j, ratio: ratio); m.lightingModel = .constant
         m.roughness.contents = gloss ? 0.12 : 0.45; m.metalness.contents = gloss ? 0.15 : 0; m.isDoubleSided = true
         return m
     }
