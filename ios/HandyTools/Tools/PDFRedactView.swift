@@ -7,7 +7,8 @@ import UniformTypeIdentifiers
 /// result — the same solid blocks that go into the file — before you ever Save or Share. On device.
 struct PDFRedactView: View {
     @State private var sourceData: Data?
-    @State private var pages: [UIImage] = []
+    @State private var pages = PageImages(images: [])
+    @State private var errorText: String?
     @State private var fileName = "Document"
     @State private var boxesByPage: [Int: [CGRect]] = [:]   // normalized top-left rects, per page index
     @State private var page = 0
@@ -54,6 +55,7 @@ struct PDFRedactView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
+            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -169,9 +171,8 @@ struct PDFRedactView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { return }
-        let imgs = DocEngine.importPDF(url)
-        guard !imgs.isEmpty else { return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
+        errorText = nil
         sourceData = data; pages = imgs; boxesByPage = [:]; page = 0; result = nil
         fileName = url.deletingPathExtension().lastPathComponent
     }
@@ -180,7 +181,7 @@ struct PDFRedactView: View {
         let doc = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = false
         guard let data = DocEngine.pdf(images: [doc], ocr: [nil], options: opts) else { return }
-        sourceData = data; pages = [doc]; boxesByPage = [:]; page = 0; result = nil
+        sourceData = data; pages = PageImages(images: [doc]); boxesByPage = [:]; page = 0; result = nil
         fileName = "Sample"
     }
 

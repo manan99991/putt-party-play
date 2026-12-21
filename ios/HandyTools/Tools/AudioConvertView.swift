@@ -296,8 +296,7 @@ struct AudioConvertView: View {
                 switch outcome {
                 case .success(let tmp):
                     // Give the shared file a friendly name instead of the random temp one.
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name).\(target.ext)")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     resultBytes = ((try? FileManager.default.attributesOfItem(atPath: final.path)[.size]) as? NSNumber)?.intValue ?? 0

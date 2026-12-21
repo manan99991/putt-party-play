@@ -21,8 +21,7 @@ struct VoiceFinishCard: View {
 
     @State private var resultURL: URL?
     private func writeResult() {
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(L(name(voice))) \(L("voice")).wav")
-        try? FileManager.default.removeItem(at: u)
+        let u = ResultFile.spot("\(L(name(voice))) \(L("voice")).wav")
         resultURL = (try? result.write(to: u)) != nil ? u : nil
     }
     private func name(_ id: String) -> String { ChainText.voices.first { $0.id == id }?.name ?? "Changed" }

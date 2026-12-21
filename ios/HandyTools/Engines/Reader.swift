@@ -230,7 +230,7 @@ enum ReadSource {
         var parts: [String] = []
         for i in 0..<doc.pageCount { if let s = doc.page(at: i)?.string, s.trimmingCharacters(in: .whitespacesAndNewlines).count > 20 { parts.append(s) } }
         if parts.isEmpty {   // scanned PDF: OCR the pages
-            for img in DocEngine.importPDF(url, maxWidth: 1400).prefix(30) { parts.append(DocEngine.text(DocEngine.recognize(img))) }
+            for img in ((try? Data(contentsOf: url)).flatMap { PageImages($0, maxWidth: 1400) } ?? PageImages(images: [])).prefix(30) { parts.append(DocEngine.text(DocEngine.recognize(img))) }
         }
         return cleanup(parts.joined(separator: "\n\n"))
     }

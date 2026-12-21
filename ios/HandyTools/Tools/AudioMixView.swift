@@ -280,8 +280,7 @@ struct AudioMixView: View {
                 }
                 guard case .success(let tmp) = outcome else { failed += 1; continue }
                 let name = "\(c.name) (\(r.formatted())x)".components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-                let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).m4a")
-                try? FileManager.default.removeItem(at: named)
+                let named = ResultFile.spot("\(String(name.prefix(60))).m4a")
                 let u = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                 let d = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
                 out.append((name, u, d))
@@ -312,8 +311,7 @@ struct AudioMixView: View {
                 switch outcome {
                 case .success(let tmp):
                     resultIsVideo = false
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).m4a")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(String(name.prefix(60))).m4a")
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultSeconds = secs
                     HandyHaptics.success()
@@ -333,8 +331,7 @@ struct AudioMixView: View {
             await MainActor.run {
                 working = false
                 if let out {
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(name.prefix(60))).mp4")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(String(name.prefix(60))).mp4")
                     resultURL = (try? FileManager.default.moveItem(at: out, to: named)) != nil ? named : out
                     resultIsVideo = true
                     HandyHaptics.success()

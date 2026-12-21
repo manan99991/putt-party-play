@@ -261,24 +261,56 @@ enum DocEngine {
         return nil
     }
 
-    /// Pages from an existing PDF, rendered crisp enough to re-OCR (capped width).
+    /// One PDF page as a picture, the way a reader shows it. 21 Dec: every tool drew pages its own way and none turned a
+    /// page that is stored sideways with a "rotate" flag (most scanners do that), so such pages came out cut off and a
+    /// signature landed somewhere else. PDFKit's own thumbnail knows about the flag and about a page whose corner isn't 0,0.
+    static func renderPage(_ page: PDFPage, maxWidth: CGFloat, maxScale: CGFloat = 3) -> UIImage {
+        let b = page.bounds(for: .mediaBox), shown = PDFOverlay.displaySize(page)
+        let scale = min(maxScale, maxWidth / max(1, shown.width))
+        let size = CGSize(width: max(1, (shown.width * scale).rounded()), height: max(1, (shown.height * scale).rounded()))
+        let plain = page.rotation % 360 == 0 && b.origin == .zero
+        let turned = plain ? nil : page.thumbnail(of: size, for: .mediaBox)
+        let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: fmt).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
+            if let turned { turned.draw(in: CGRect(origin: .zero, size: size)); return }
+            c.cgContext.translateBy(x: 0, y: size.height); c.cgContext.scaleBy(x: scale, y: -scale)
+            page.draw(with: .mediaBox, to: c.cgContext)
+        }
+    }
+
+    /// Pages from an existing PDF, rendered crisp enough to re-OCR (capped width). Every page is in memory at once (about
+    /// 13 MB each): only for a tool that really keeps them all. To show or read pages, use `PageImages`.
     static func importPDF(_ url: URL, maxWidth: CGFloat = 1600) -> [UIImage] {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let doc = PDFDocument(url: url) else { return [] }
-        var out: [UIImage] = []
+        guard let doc = PDFDocument(url: url), !doc.isLocked else { return [] }
+        return (0..<doc.pageCount).compactMap { i in autoreleasepool { doc.page(at: i).map { renderPage($0, maxWidth: maxWidth) } } }
+    }
+
+    /// A PDF rebuilt from pictures of its pages, one page at a time so a long one never fills the memory.
+    static func rebuilt(_ data: Data, maxWidth: CGFloat, searchable: Bool, read: ([OCRLine]) -> Void = { _ in }, progress: ((Double) -> Void)? = nil,
+                        paint: (Int, CGSize, CGContext) -> Void = { _, _, _ in }) -> Data? {
+        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        let out = PDFDocument()
+        var opts = PDFOptions(); opts.searchable = searchable; opts.maxWidth = maxWidth
         for i in 0..<doc.pageCount {
-            guard let page = doc.page(at: i) else { continue }
-            let b = page.bounds(for: .mediaBox)
-            let scale = min(3, maxWidth / max(1, b.width))
-            let size = CGSize(width: (b.width * scale).rounded(), height: (b.height * scale).rounded())
-            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-            out.append(UIGraphicsImageRenderer(size: size, format: fmt).image { c in
-                UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
-                c.cgContext.translateBy(x: 0, y: size.height); c.cgContext.scaleBy(x: scale, y: -scale)
-                page.draw(with: .mediaBox, to: c.cgContext)
-            })
+            let ok: Bool = autoreleasepool {
+                guard let page = doc.page(at: i) else { return false }
+                let clean = renderPage(page, maxWidth: maxWidth)
+                let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
+                let img = UIGraphicsImageRenderer(size: clean.size, format: fmt).image { c in clean.draw(at: .zero); paint(i, clean.size, c.cgContext) }
+                let lines = searchable ? recognize(img) : nil
+                if let lines { read(lines) }
+                guard let one = pdf(images: [img], ocr: [lines], options: opts),
+                      let made = PDFDocument(data: one)?.page(at: 0), let copy = made.copy() as? PDFPage else { return false }
+                out.insert(copy, at: out.pageCount)
+                return true
+            }
+            // A page that couldn't be made must not be dropped without a word: the person would send a short document.
+            guard ok else { return nil }
+            progress?(Double(i + 1) / Double(doc.pageCount))
         }
-        return out
+        return out.dataRepresentation()
     }
 
     /// Pull the text out of a PDF for the PDF → text converter: the embedded text layer when the PDF
@@ -289,15 +321,7 @@ enum DocEngine {
         var out: [String] = []
         for i in 0..<doc.pageCount {
             guard let page = doc.page(at: i) else { continue }
-            let b = page.bounds(for: .mediaBox)
-            let scale = min(3, 1600 / max(1, b.width))
-            let size = CGSize(width: (b.width * scale).rounded(), height: (b.height * scale).rounded())
-            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-            let img = UIGraphicsImageRenderer(size: size, format: fmt).image { c in
-                UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
-                c.cgContext.translateBy(x: 0, y: size.height); c.cgContext.scaleBy(x: scale, y: -scale)
-                page.draw(with: .mediaBox, to: c.cgContext)
-            }
+            let img = renderPage(page, maxWidth: 1600)
             let t = text(recognize(img))
             if !t.isEmpty { out.append(t) }
         }
@@ -323,15 +347,7 @@ enum DocEngine {
         var out: [Data] = []
         for i in (only ?? Array(0..<doc.pageCount)) where i >= 0 && i < doc.pageCount {
             guard let page = doc.page(at: i) else { continue }
-            let b = page.bounds(for: .mediaBox)
-            let scale = min(4.5, maxWidth / max(1, b.width))
-            let size = CGSize(width: (b.width * scale).rounded(), height: (b.height * scale).rounded())
-            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-            let img = UIGraphicsImageRenderer(size: size, format: fmt).image { c in
-                UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
-                c.cgContext.translateBy(x: 0, y: size.height); c.cgContext.scaleBy(x: scale, y: -scale)
-                page.draw(with: .mediaBox, to: c.cgContext)
-            }
+            let img = renderPage(page, maxWidth: maxWidth, maxScale: 4.5)
             if let d = png ? img.pngData() : img.jpegData(compressionQuality: quality) { out.append(d) }
         }
         return out
@@ -344,32 +360,13 @@ enum DocEngine {
     /// images, so the whole document loses its text layer — the honest cost of guaranteed removal, and
     /// the UI states that before saving. Returns nil only if the PDF can't be read.
     static func redact(_ data: Data, boxes: [[CGRect]], maxWidth: CGFloat = 1600) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return nil }
-        var flattened: [UIImage] = []
-        for i in 0..<doc.pageCount {
-            guard let page = doc.page(at: i) else { continue }
-            let b = page.bounds(for: .mediaBox)
-            let scale = min(3, maxWidth / max(1, b.width))
-            let size = CGSize(width: (b.width * scale).rounded(), height: (b.height * scale).rounded())
-            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-            flattened.append(UIGraphicsImageRenderer(size: size, format: fmt).image { c in
-                let cg = c.cgContext
-                UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
-                cg.saveGState()
-                cg.translateBy(x: 0, y: size.height); cg.scaleBy(x: scale, y: -scale)
-                page.draw(with: .mediaBox, to: cg)
-                cg.restoreGState()
-                // Opaque redaction, baked into the raster (top-left origin) before re-encoding.
-                UIColor.black.setFill()
-                for nb in (i < boxes.count ? boxes[i] : []) {
-                    c.fill(CGRect(x: nb.minX * size.width, y: nb.minY * size.height,
-                                  width: nb.width * size.width, height: nb.height * size.height))
-                }
-            })
+        rebuilt(data, maxWidth: maxWidth, searchable: false) { i, size, cg in
+            // Opaque redaction, baked into the raster (top-left origin) before re-encoding.
+            cg.setFillColor(UIColor.black.cgColor)
+            for nb in (i < boxes.count ? boxes[i] : []) {
+                cg.fill(CGRect(x: nb.minX * size.width, y: nb.minY * size.height, width: nb.width * size.width, height: nb.height * size.height))
+            }
         }
-        guard !flattened.isEmpty else { return nil }
-        var opts = PDFOptions(); opts.searchable = false; opts.maxWidth = maxWidth
-        return pdf(images: flattened, ocr: Array(repeating: nil, count: flattened.count), options: opts)
     }
 
     // MARK: annotate
@@ -390,30 +387,10 @@ enum DocEngine {
     /// text is not destroyed, so the rebuilt pages are re-OCR'd and keep a searchable/selectable text
     /// layer. `marks[i]` are the marks on page i. Returns nil only if the PDF can't be read.
     static func annotate(_ data: Data, marks: [[Annotation]], maxWidth: CGFloat = 1600) -> Data? {
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return nil }
-        var flattened: [UIImage] = []
-        for i in 0..<doc.pageCount {
-            guard let page = doc.page(at: i) else { continue }
-            let b = page.bounds(for: .mediaBox)
-            let scale = min(3, maxWidth / max(1, b.width))
-            let size = CGSize(width: (b.width * scale).rounded(), height: (b.height * scale).rounded())
-            let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-            flattened.append(UIGraphicsImageRenderer(size: size, format: fmt).image { c in
-                let cg = c.cgContext
-                UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: size))
-                cg.saveGState()
-                cg.translateBy(x: 0, y: size.height); cg.scaleBy(x: scale, y: -scale)
-                page.draw(with: .mediaBox, to: cg)
-                cg.restoreGState()
-                // Marks are painted in the renderer's top-left pixel space (normalized → size), after the
-                // page is drawn, so they sit on top exactly where the user placed them.
-                for m in (i < marks.count ? marks[i] : []) { paint(m, in: size, context: cg) }
-            })
+        rebuilt(data, maxWidth: maxWidth, searchable: true) { i, size, cg in
+            // Marks are painted in the picture's top-left pixel space (normalized → size), on top of the page.
+            for m in (i < marks.count ? marks[i] : []) { paint(m, in: size, context: cg) }
         }
-        guard !flattened.isEmpty else { return nil }
-        let ocr: [[OCRLine]?] = flattened.map { recognize($0) }
-        var opts = PDFOptions(); opts.searchable = true; opts.maxWidth = maxWidth
-        return pdf(images: flattened, ocr: ocr, options: opts)
     }
 
     /// Paint one mark into the flattened page. Top-left pixel space; coordinates are the normalized
@@ -568,4 +545,41 @@ enum PDFMerge {
     }
 
     static func pageCount(_ url: URL) -> Int { PDFDocument(url: url)?.pageCount ?? 0 }
+}
+
+/// A PDF's pages as pictures, made one at a time when asked for and only a few kept, so opening a 300-page PDF is
+/// instant and never fills the memory. Used exactly like an array of pictures.
+struct PageImages: RandomAccessCollection, @unchecked Sendable {
+    private final class Store {
+        let doc: PDFDocument?, fixed: [UIImage], width: CGFloat, cache = NSCache<NSNumber, UIImage>(), lock = NSLock()
+        init(doc: PDFDocument?, fixed: [UIImage], width: CGFloat, keep: Int) { self.doc = doc; self.fixed = fixed; self.width = width; cache.countLimit = keep }
+    }
+    private let store: Store
+    let count: Int
+    var startIndex: Int { 0 }
+    var endIndex: Int { count }
+
+    /// nil when the PDF can't be read, is locked or has no pages (see `PDFOpen.problem`).
+    init?(_ data: Data, maxWidth: CGFloat = 1600, keep: Int = 4) {
+        guard let d = PDFDocument(data: data), !d.isLocked, d.pageCount > 0 else { return nil }
+        store = Store(doc: d, fixed: [], width: maxWidth, keep: keep); count = d.pageCount
+    }
+    init(images: [UIImage]) { store = Store(doc: nil, fixed: images, width: 0, keep: 1); count = images.count }
+
+    subscript(i: Int) -> UIImage {
+        guard let doc = store.doc else { return store.fixed[i] }
+        store.lock.lock(); defer { store.lock.unlock() }
+        if let had = store.cache.object(forKey: i as NSNumber) { return had }
+        let img = autoreleasepool { doc.page(at: i).map { DocEngine.renderPage($0, maxWidth: store.width) } } ?? UIImage()
+        store.cache.setObject(img, forKey: i as NSNumber)
+        return img
+    }
+}
+
+/// Why a PDF can't be opened, in words. The same everywhere, so no tool just stays as it was when handed a bad one.
+enum PDFOpen {
+    static func problem(_ data: Data?) -> String {
+        guard let data, let d = PDFDocument(data: data) else { return "Couldn't open that PDF." }
+        return d.isLocked ? "That PDF is password-locked — remove the password with Protect first." : "That PDF has no pages Tenzy can read."
+    }
 }

@@ -291,8 +291,7 @@ struct AudioTagsView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(AudioNamer.fileName(t)).\(tmp.pathExtension)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(AudioNamer.fileName(t)).\(tmp.pathExtension)")
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     HandyHaptics.success()
                 case .failure(let f):

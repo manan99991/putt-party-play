@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 /// signed result is reopened and previewed before you Save or Share. On device.
 struct SignPDFView: View {
     @State private var sourceData: Data?
-    @State private var pages: [UIImage] = []
+    @State private var pages = PageImages(images: [])
     @State private var fileName = "Document"
     @State private var page = 0
     @State private var stamps: [Int: [DocEngine.Stamp]] = [:]
@@ -260,9 +260,7 @@ struct SignPDFView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { errorText = "Couldn't open that PDF."; return }
-        let imgs = DocEngine.importPDF(url)
-        guard !imgs.isEmpty else { errorText = "That PDF has no pages Tenzy can read."; return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         sourceData = data; pages = imgs; page = 0; stamps = [:]; selected = nil
         fileName = url.deletingPathExtension().lastPathComponent
         resultURL = nil; resultPreview = nil; errorText = nil
@@ -272,11 +270,11 @@ struct SignPDFView: View {
         let doc = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = false
         guard let data = DocEngine.pdf(images: [doc], ocr: [nil], options: opts) else { return }
-        sourceData = data; pages = [doc]; page = 0; fileName = "Sample"
+        sourceData = data; pages = PageImages(images: [doc]); page = 0; fileName = "Sample"
     }
 
     private func reset() {
-        sourceData = nil; pages = []; stamps = [:]; selected = nil; resultURL = nil; resultPreview = nil; errorText = nil
+        sourceData = nil; pages = PageImages(images: []); stamps = [:]; selected = nil; resultURL = nil; resultPreview = nil; errorText = nil
     }
 
     private func run() {

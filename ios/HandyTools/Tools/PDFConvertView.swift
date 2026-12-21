@@ -10,7 +10,7 @@ struct PDFConvertView: View {
         var title: String { self == .images ? "Images" : "Text" } }
 
     @State private var sourceData: Data?
-    @State private var pages: [UIImage] = []
+    @State private var pages = PageImages(images: [])
     @State private var fileName = "Document"
     @State private var mode: Mode = .images
     @State private var asPNG = false
@@ -65,6 +65,7 @@ struct PDFConvertView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
+            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -205,9 +206,7 @@ struct PDFConvertView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { errorText = "Couldn't open that PDF."; return }
-        let imgs = DocEngine.importPDF(url)
-        guard !imgs.isEmpty else { errorText = "That PDF has no pages Tenzy can read."; return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         sourceData = data; pages = imgs; page = 0; allPages = true; fromPage = 1; toPage = imgs.count
         fileName = url.deletingPathExtension().lastPathComponent
         clearResults()
@@ -217,12 +216,12 @@ struct PDFConvertView: View {
         let doc = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = true
         guard let data = DocEngine.pdf(images: [doc], ocr: [DocEngine.recognize(doc)], options: opts) else { return }
-        sourceData = data; pages = [doc]; page = 0; fileName = "Sample"
+        sourceData = data; pages = PageImages(images: [doc]); page = 0; fileName = "Sample"
         clearResults()
     }
 
     private func reset() {
-        sourceData = nil; pages = []; page = 0; clearResults()
+        sourceData = nil; pages = PageImages(images: []); page = 0; clearResults()
     }
 
     private func clearResults() {
@@ -238,9 +237,9 @@ struct PDFConvertView: View {
             if m == .images {
                 let datas = DocEngine.pdfToImages(data, png: png, maxWidth: w, only: picked)
                 var urls: [URL] = []
+                let home = ResultFile.spot("pages").deletingLastPathComponent()
                 for (i, d) in datas.enumerated() {
-                    let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-\((picked.indices.contains(i) ? picked[i] : i) + 1).\(png ? "png" : "jpg")")
-                    try? FileManager.default.removeItem(at: url)
+                    let url = home.appendingPathComponent("\(name)-\((picked.indices.contains(i) ? picked[i] : i) + 1).\(png ? "png" : "jpg")")
                     if (try? d.write(to: url)) != nil { urls.append(url) }
                 }
                 let out = urls
@@ -253,8 +252,7 @@ struct PDFConvertView: View {
                 let text = DocEngine.pdfText(data)
                 var url: URL?
                 if !text.isEmpty {
-                    let u = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).txt")
-                    try? FileManager.default.removeItem(at: u)
+                    let u = ResultFile.spot("\(name).txt")
                     if (try? Data(text.utf8).write(to: u)) != nil { url = u }
                 }
                 let outText = text, outURL = url
@@ -280,7 +278,7 @@ struct PDFConvertView: View {
 /// Tables on PDF pages as spreadsheet rows: each page read by position so columns stay columns, then only the rows
 /// that have two or more filled cells kept. (Pulled out of the screen so a test can run it on a real table.)
 enum PDFTables {
-    static func rows(_ pages: [UIImage], pages picked: [Int]) -> [[String]] {
+    static func rows<P: RandomAccessCollection>(_ pages: P, pages picked: [Int]) -> [[String]] where P.Element == UIImage, P.Index == Int {
         var all: [[String]] = []
         for i in picked where pages.indices.contains(i) {
             all += DataGrab.tableRows(ChainRunner.rows(DocEngine.recognize(pages[i]))).rows.filter { $0.filter { !$0.isEmpty }.count >= 2 }

@@ -184,32 +184,30 @@ struct ZipMakerView: View {
         let shrink = shrinkPhotos, strip = stripPlaces
         Task { @MainActor in
             let out: Result<URL, ZipWriter.Failure> = await Task.detached(priority: .userInitiated) {
-                var items: [ZipWriter.Item] = []
+                var files: [(name: String, url: URL)] = [], made: [URL] = []
+                defer { made.forEach { try? FileManager.default.removeItem(at: $0) } }
                 for e in list {
-                    guard let d = try? Data(contentsOf: e.url) else { return .failure(.cannotWrite) }
                     let fileName = e.name.trimmingCharacters(in: .whitespaces).isEmpty ? "File" : e.name
                     // Photos: smaller and/or without location, when asked. Anything unreadable stays as it was.
-                    if (shrink || strip), ZipPrep.isPhoto(fileName), let p = ZipPrep.prepared(d, shrink: shrink) {
-                        items.append(ZipWriter.Item(name: ZipPrep.jpegName(fileName), data: p))
-                    } else {
-                        items.append(ZipWriter.Item(name: fileName, data: d))
+                    let smaller: URL? = autoreleasepool {
+                        guard shrink || strip, ZipPrep.isPhoto(fileName), let d = try? Data(contentsOf: e.url), let p = ZipPrep.prepared(d, shrink: shrink) else { return nil }
+                        let u = FileManager.default.temporaryDirectory.appendingPathComponent("zph-\(UUID().uuidString)")
+                        return (try? p.write(to: u)) != nil ? u : nil
                     }
+                    if let smaller { files.append((ZipPrep.jpegName(fileName), smaller)); made.append(smaller) } else { files.append((fileName, e.url)) }
                 }
-                switch ZipWriter.zip(items, progress: { p in Task { @MainActor in progress = p } }) {
-                case .failure(let f): return .failure(f)
-                case .success(let zip):
-                    let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).zip")
-                    try? FileManager.default.removeItem(at: url)
-                    guard (try? zip.write(to: url)) != nil else { return .failure(.cannotWrite) }
-                    return .success(url)
+                let url = ResultFile.spot("\(name).zip")
+                if let f = ZipWriter.write(files, to: url, progress: { p in Task { @MainActor in progress = p } }) {
+                    try? FileManager.default.removeItem(at: url); return .failure(f)
                 }
+                return .success(url)
             }.value
             working = false
             switch out {
             case .failure(let f): errorText = f.message
             case .success(let url):
                 // Check the REAL zip by reading it back with the same reader Unzip uses.
-                let count = Given.Zip.names(in: url).count
+                let count = await Task.detached { Given.Zip.names(in: url).count }.value
                 guard count == list.count else { errorText = "The zip didn't check out — try again."; return }
                 resultCount = count
                 resultBytes = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0

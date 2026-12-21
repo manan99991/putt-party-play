@@ -20,7 +20,7 @@ enum RedactFinder {
     }
 
     /// The words under the boxes on each page (what the person meant to hide).
-    static func hiddenWords(pages: [UIImage], boxes: [[CGRect]]) -> [String] {
+    static func hiddenWords<P: Sequence>(pages: P, boxes: [[CGRect]]) -> [String] where P.Element == UIImage {
         var out: [String] = []
         for (i, img) in pages.enumerated() where i < boxes.count && !boxes[i].isEmpty {
             for l in DocEngine.recognize(img) where boxes[i].contains(where: { covered(l.box, by: $0) > 0.5 }) {

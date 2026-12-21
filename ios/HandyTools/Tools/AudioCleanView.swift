@@ -240,8 +240,7 @@ struct AudioCleanView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-cleaned.\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name)-cleaned.\(target.ext)")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     HandyHaptics.success()

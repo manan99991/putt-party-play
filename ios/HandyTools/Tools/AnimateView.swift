@@ -349,9 +349,7 @@ struct AnimateView: View {
                 stage = ""
                 working = false
                 guard let url else { errorText = "Couldn't make the video — try again, or fewer photos."; return }
-                let named = FileManager.default.temporaryDirectory
-                    .appendingPathComponent("Tenzy \(s.style.title) \(s.format.ratio.replacingOccurrences(of: ":", with: "x")).mp4")
-                try? FileManager.default.removeItem(at: named)
+                let named = ResultFile.spot("Tenzy \(s.style.title) \(s.format.ratio.replacingOccurrences(of: ":", with: "x")).mp4")
                 let final = (try? FileManager.default.moveItem(at: url, to: named)) != nil ? named : url
                 resultURL = final
                 player.replaceCurrentItem(with: nil)

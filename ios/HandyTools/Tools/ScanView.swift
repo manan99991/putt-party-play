@@ -377,7 +377,14 @@ struct ScanView: View {
         }
     }
 
+    /// Scan keeps each page as a picture to clean and sign, so a very long PDF is turned away with the tool that fits it.
+    static let mostPages = 60
     private func importPDFs(_ urls: [URL]) {
+        let n = urls.reduce(0) { sum, u in
+            let access = u.startAccessingSecurityScopedResource(); defer { if access { u.stopAccessingSecurityScopedResource() } }
+            return sum + (PDFDocument(url: u)?.pageCount ?? 0)
+        }
+        guard n <= Self.mostPages else { errorText = "That's a long PDF. Scan takes up to 60 pages at a time. Make Searchable and Organize Pages take any length."; return }
         working = true
         Task.detached(priority: .userInitiated) {
             var imgs: [UIImage] = []

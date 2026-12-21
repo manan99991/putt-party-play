@@ -181,9 +181,7 @@ struct AudioCompressView: View {
                 working = false
                 switch outcome {
                 case .success(let made):
-                    let named = FileManager.default.temporaryDirectory
-                        .appendingPathComponent("\(name.isEmpty ? "Audio" : String(name.prefix(50))) (compressed).m4a")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name.isEmpty ? "Audio" : String(name.prefix(50))) (compressed).m4a")
                     let final = (try? FileManager.default.moveItem(at: made.url, to: named)) != nil ? named : made.url
                     resultBytes = (try? final.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
                     resultLevel = made.level

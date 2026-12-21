@@ -19,5 +19,8 @@ HandyToolsTests/JobLiveTests
 HandyToolsTests/PriceReadTests
 HandyToolsTests/BusinessBooksTests
 HandyToolsTests/ShareVideoTests
+HandyToolsTests/PDFPageTruthTests
+HandyToolsTests/PDFTablesTests
+HandyToolsTests/RedactProofTests
 HandyToolsTests/FlowMatrixTests
 HandyToolsTests/EntryPointTests

@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 /// Save or Share. On device.
 struct PDFPagesView: View {
     @State private var sourceData: Data?
-    @State private var thumbs: [UIImage] = []          // one per SOURCE page
+    @State private var thumbs = PageImages(images: [])        // one per SOURCE page
     @State private var items: [PDFPages.Item] = []
     @State private var fileName = "Document"
     @State private var resultURL: URL?
@@ -135,16 +135,16 @@ struct PDFPagesView: View {
     private func append(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let base = sourceData, let extra = try? Data(contentsOf: url), let merged = PDFPages.merge(base, extra) else {
-            errorText = "Couldn't add that PDF."; return
+        guard let base = sourceData, let extra = try? Data(contentsOf: url), PDFDocument(data: extra)?.isLocked == false,
+              let merged = PDFPages.merge(base, extra), let all = PageImages(merged, maxWidth: 240, keep: 400) else {
+            errorText = PDFDocument(data: (try? Data(contentsOf: url)) ?? Data())?.isLocked == true ? PDFOpen.problem(try? Data(contentsOf: url)) : "Couldn't add that PDF."; return
         }
-        let newThumbs = DocEngine.importPDF(url, maxWidth: 240)
-        let start = thumbs.count
+        let start = thumbs.count, added = all.count - start
         sourceData = merged
-        thumbs += newThumbs
+        thumbs = all
         items += (start..<thumbs.count).map { PDFPages.Item(index: $0) }
         fileName = fileName.hasSuffix(" + more") ? fileName : fileName + " + more"
-        note = "Added \(newThumbs.count) page\(newThumbs.count == 1 ? "" : "s") from \(url.deletingPathExtension().lastPathComponent)."
+        note = "Added \(added) page\(added == 1 ? "" : "s") from \(url.deletingPathExtension().lastPathComponent)."
         splitURLs = []
     }
 
@@ -227,9 +227,7 @@ struct PDFPagesView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { errorText = "Couldn't open that PDF."; return }
-        let imgs = DocEngine.importPDF(url, maxWidth: 240)
-        guard !imgs.isEmpty else { errorText = "That PDF has no pages Tenzy can read."; return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data, maxWidth: 240, keep: 400) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         sourceData = data; thumbs = imgs; items = PDFPages.items(pageCount: imgs.count)
         fileName = url.deletingPathExtension().lastPathComponent
         resultURL = nil; resultPreview = nil; errorText = nil
@@ -239,11 +237,11 @@ struct PDFPagesView: View {
         let a = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = false
         guard let data = DocEngine.pdf(images: [a, a, a], ocr: [nil, nil, nil], options: opts) else { return }
-        sourceData = data; thumbs = [a, a, a]; items = PDFPages.items(pageCount: 3); fileName = "Sample"
+        sourceData = data; thumbs = PageImages(images: [a, a, a]); items = PDFPages.items(pageCount: 3); fileName = "Sample"
     }
 
     private func reset() {
-        sourceData = nil; thumbs = []; items = []; resultURL = nil; resultPreview = nil; errorText = nil; splitURLs = []; note = nil
+        sourceData = nil; thumbs = PageImages(images: []); items = []; resultURL = nil; resultPreview = nil; errorText = nil; splitURLs = []; note = nil
     }
 
     private func run() {

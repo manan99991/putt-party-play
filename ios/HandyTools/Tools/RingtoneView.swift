@@ -296,8 +296,7 @@ struct RingtoneView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name).m4r")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name).m4r")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     HandyHaptics.success()

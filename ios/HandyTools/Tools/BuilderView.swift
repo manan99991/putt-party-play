@@ -255,9 +255,10 @@ struct Given: Identifiable {
         struct Entry: Identifiable { let id = UUID(); let name: String; let method: Int; let compSize: Int; let uncompSize: Int; let localOff: Int }
 
         /// Parse the central directory once: the raw bytes plus every entry. nil if it isn't a readable ZIP.
-        private static func catalog(_ url: URL) -> (bytes: [UInt8], entries: [Entry])? {
-            guard let raw = try? Data(contentsOf: url), raw.count > 22 else { return nil }
-            let d = [UInt8](raw); let n = d.count
+        private static func catalog(_ url: URL) -> (bytes: Data, entries: [Entry])? {
+            // Read where it lies (mapped), so a zip bigger than the memory still opens.
+            guard let d = try? Data(contentsOf: url, options: .alwaysMapped), d.count > 22 else { return nil }
+            let n = d.count
             func u16(_ o: Int) -> Int { Int(d[o]) | (Int(d[o + 1]) << 8) }
             func u32(_ o: Int) -> Int { Int(d[o]) | (Int(d[o + 1]) << 8) | (Int(d[o + 2]) << 16) | (Int(d[o + 3]) << 24) }
             // End of central directory (0x06054b50), scanned from the end (a trailing comment is allowed).
@@ -329,9 +330,8 @@ struct Given: Identifiable {
     static func stageZip(_ url: URL) -> URL? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { return nil }
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-zip-\(UUID().uuidString).zip")
-        return (try? data.write(to: tmp)) != nil ? tmp : nil
+        return (try? FileManager.default.copyItem(at: url, to: tmp)) != nil ? tmp : nil
     }
 
 }

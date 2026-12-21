@@ -11,7 +11,8 @@ struct PDFAnnotateView: View {
     enum Mode: Int { case highlight, draw }
 
     @State private var sourceData: Data?
-    @State private var pages: [UIImage] = []
+    @State private var pages = PageImages(images: [])
+    @State private var errorText: String?
     @State private var fileName = "Document"
     @State private var marksByPage: [Int: [DocEngine.Annotation]] = [:]
     @State private var page = 0
@@ -64,6 +65,7 @@ struct PDFAnnotateView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
+            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -231,9 +233,8 @@ struct PDFAnnotateView: View {
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { return }
-        let imgs = DocEngine.importPDF(url)
-        guard !imgs.isEmpty else { return }
+        guard let data = try? Data(contentsOf: url), let imgs = PageImages(data) else { errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
+        errorText = nil
         sourceData = data; pages = imgs; marksByPage = [:]; page = 0; result = nil
         fileName = url.deletingPathExtension().lastPathComponent
     }
@@ -242,7 +243,7 @@ struct PDFAnnotateView: View {
         let doc = SampleAssets.document()
         var opts = DocEngine.PDFOptions(); opts.searchable = false
         guard let data = DocEngine.pdf(images: [doc], ocr: [nil], options: opts) else { return }
-        sourceData = data; pages = [doc]; marksByPage = [:]; page = 0; result = nil
+        sourceData = data; pages = PageImages(images: [doc]); marksByPage = [:]; page = 0; result = nil
         fileName = "Sample"
     }
 
@@ -270,7 +271,7 @@ struct PDFAnnotateView: View {
     }
 
     /// The words under each highlight, page by page, in reading order — the summary of what you marked.
-    nonisolated static func highlightedLines(pages: [UIImage], marks: [[DocEngine.Annotation]]) -> [(page: Int, text: String)] {
+    nonisolated static func highlightedLines(pages: PageImages, marks: [[DocEngine.Annotation]]) -> [(page: Int, text: String)] {
         var out: [(Int, String)] = []
         for (i, img) in pages.enumerated() where i < marks.count {
             let rects = marks[i].compactMap { m -> CGRect? in if case .highlight(let r) = m.kind { return r } else { return nil } }

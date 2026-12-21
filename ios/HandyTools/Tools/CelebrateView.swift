@@ -1089,8 +1089,7 @@ struct CelebrateView: View {
                 saveDraft(exporting: false)
                 if Task.isCancelled { errorText = "Stopped."; player.play(); return }
                 guard let out else { errorText = "Couldn't make the video — try again."; player.play(); return }
-                let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name.isEmpty ? "Tenzy" : String(name)) video.mp4")
-                try? FileManager.default.removeItem(at: named)
+                let named = ResultFile.spot("\(name.isEmpty ? "Tenzy" : String(name)) video.mp4")
                 resultURL = (try? FileManager.default.moveItem(at: out, to: named)) != nil ? named : out
                 HandyHaptics.success()
             }

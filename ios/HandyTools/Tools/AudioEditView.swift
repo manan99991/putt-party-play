@@ -362,8 +362,7 @@ struct AudioEditView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name)-edited.\(target.ext)")
-                    try? FileManager.default.removeItem(at: named)
+                    let named = ResultFile.spot("\(name)-edited.\(target.ext)")
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultFacts = facts
                     HandyHaptics.success()
