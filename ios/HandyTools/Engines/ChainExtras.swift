@@ -40,7 +40,11 @@ enum ChainExtras {
 
         case (.pageText, .text(let t)):
             guard let link = ChainText.pageLink(in: t), let url = URL(string: link.replacingOccurrences(of: "http://", with: "https://")) else {
-                return .failure(.invalid("Read the page at a link needs a web link, and didn't find one in that text."))
+                // Best effort — never dead-end on what the person gave. No web link in the text (they pasted an email,
+                // notes, a message…), so treat the text itself as the page's words and pass it on. A "… to PDF" chain
+                // then makes the PDF of exactly this text, instead of stopping with "needs a web link" and doing nothing.
+                let words = t.trimmingCharacters(in: .whitespacesAndNewlines)
+                return words.isEmpty ? .failure(.nothingFound(b)) : .success(.text(words))
             }
             if dryRun { return .success(.text(samplePage)) }
             guard let html = await fetch(url) else {
