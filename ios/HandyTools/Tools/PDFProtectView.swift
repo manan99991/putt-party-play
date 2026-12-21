@@ -23,6 +23,9 @@ struct PDFProtectView: View {
     @State private var check: PDFSecure.Check?
     @State private var password = ""
     @State private var confirm = ""
+    @State private var revealPassword = false
+    @State private var revealConfirm = false
+    @State private var revealCurrent = false
     @State private var madePassword: String?
     @State private var lockedWith: String?
     @State private var resultURL: URL?
@@ -95,15 +98,26 @@ struct PDFProtectView: View {
     }
 
     /// A text box that reads clearly on the dark screen: a label above, the app's own field look.
-    private func field(_ title: String, _ text: Binding<String>, secure: Bool = false, id: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+    private func field(_ title: String, _ text: Binding<String>, secure: Bool = false, reveal: Binding<Bool>? = nil, id: String) -> some View {
+        let shown = reveal?.wrappedValue ?? false
+        return VStack(alignment: .leading, spacing: 4) {
             Text(L(title)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Group {
-                if secure { SecureField("", text: text, prompt: Text(L(title)).foregroundStyle(HandyColor.textSecondary)) }
-                else { TextField("", text: text, prompt: Text(L(title)).foregroundStyle(HandyColor.textSecondary)) }
+            HStack(spacing: 8) {
+                Group {
+                    if secure && !shown { SecureField("", text: text, prompt: Text(L(title)).foregroundStyle(HandyColor.textSecondary)) }
+                    else { TextField("", text: text, prompt: Text(L(title)).foregroundStyle(HandyColor.textSecondary)) }
+                }
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .foregroundStyle(HandyColor.textPrimary)
+                if let reveal {
+                    Button { reveal.wrappedValue.toggle() } label: {
+                        Image(systemName: shown ? "eye.slash.fill" : "eye.fill").font(.nunito(size: 16)).foregroundStyle(HandyColor.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L(shown ? "Hide password" : "Show password"))
+                    .accessibilityIdentifier(id + "-reveal")
+                }
             }
-            .textInputAutocapitalization(.never).autocorrectionDisabled()
-            .foregroundStyle(HandyColor.textPrimary)
             .padding(HandySpacing.s12)
             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
@@ -168,10 +182,14 @@ struct PDFProtectView: View {
 
     private var lockCard: some View {
         section("Password to open", icon: "lock.fill", on: $useLock, id: "protect-lock") {
-            field("Password", $password, secure: true, id: "protect-password")
-            field("Type it again", $confirm, secure: true, id: "protect-confirm")
-            if !confirm.isEmpty && confirm != password {
-                Text(L("The two don't match yet.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            field("Password", $password, secure: true, reveal: $revealPassword, id: "protect-password")
+            field("Type it again", $confirm, secure: true, reveal: $revealConfirm, id: "protect-confirm")
+            if !password.isEmpty && password.count < 4 {
+                Label(L("Use at least 4 characters."), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            } else if !confirm.isEmpty && confirm != password {
+                Label(L("The two don't match yet."), systemImage: "xmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            } else if !confirm.isEmpty && confirm == password {
+                Label(L("Both match."), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
             }
             Button {
                 let p = Self.strongPassword(); password = p; confirm = p; madePassword = p
@@ -229,7 +247,7 @@ struct PDFProtectView: View {
     private var unlockCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Label(L("This PDF is locked."), systemImage: "lock.fill").font(HandyFont.bodyStrong)
-            field("Its current password", $password, secure: true, id: "protect-current")
+            field("Its current password", $password, secure: true, reveal: $revealCurrent, id: "protect-current")
             Text(L("Tenzy saves a copy that opens without a password. You need the current password — this doesn't crack files."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }.cardStyle(padding: HandySpacing.s12)
@@ -355,6 +373,12 @@ struct PDFProtectView: View {
 
     private func run() {
         guard let data = sourceData else { return }
+        // Hard gate: never lock with a password the user didn't confirm exactly.
+        // The button's disabled state is not enough — this is the last line before the file is encrypted.
+        if mode == .protect && useLock {
+            guard password.count >= 4 else { errorText = "Use a password of at least 4 characters."; return }
+            guard password == confirm else { errorText = "The two passwords don't match — fix them, then try again."; return }
+        }
         working = true; errorText = nil
         let m = mode, pw = password, p = current
         let base = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")

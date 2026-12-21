@@ -56,7 +56,7 @@ final class FindPhone: ObservableObject {
 
     private init() {
         let d = UserDefaults.standard
-        claps = d.object(forKey: "find.claps") as? Bool ?? true
+        claps = d.object(forKey: "find.claps") as? Bool ?? false
         whistle = d.object(forKey: "find.whistle") as? Bool ?? true
         sensitivity = d.object(forKey: "find.sens") as? Double ?? 1
         hours = d.object(forKey: "find.hours") as? Int ?? 8
@@ -257,16 +257,16 @@ struct FindPhoneView: View {
     private let hourChoices: [(Int, String)] = [(1, "1 hour"), (4, "4 hours"), (8, "8 hours"), (0, "Until I stop it")]
 
     var body: some View {
-        ToolPage(title: "Find My Phone", subtitle: "Clap or whistle and your phone rings, even on silent") {
+        ToolPage(title: "Find My Phone", subtitle: "Whistle and your phone rings, even on silent") {
             HowTo("findphone", [
                 "Turn it on before you put the phone down.",
-                "Lost it? Clap 3 times, or whistle for a second.",
+                "Lost it? Whistle for a second and it rings.",
                 "It rings loudly, flashes and buzzes. Tap Found it.",
             ])
             if find.state == .ringing { ringingCard } else { statusCard }
             if find.micDenied {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(L("Tenzy needs the microphone to hear you clap.")).font(HandyFont.bodyStrong)
+                    Text(L("Tenzy needs the microphone to hear you whistle.")).font(HandyFont.bodyStrong)
                     Button(L("Open Settings")) { Permission.openSettings() }.secondaryButton()
                 }.cardStyle()
             }
@@ -302,7 +302,7 @@ struct FindPhoneView: View {
                     .secondaryButton().accessibilityIdentifier("findphone-off")
             } else {
                 Button { find.start() } label: { Label(L("Turn on"), systemImage: "ear.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().disabled(!find.claps && !find.whistle && !find.guarding).accessibilityIdentifier("findphone-on")
+                    .primaryButton().disabled(!find.whistle && !find.guarding).accessibilityIdentifier("findphone-on")
             }
         }
         .frame(maxWidth: .infinity).cardStyle()
@@ -320,8 +320,7 @@ struct FindPhoneView: View {
 
     private var settingsCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Toggle(isOn: $find.claps) { Label(L("Clap 3 times"), systemImage: "hands.clap.fill").font(HandyFont.bodyStrong) }
-            Toggle(isOn: $find.whistle) { Label(L("Whistle"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.whistle) { Label(L("Whistle to ring it"), systemImage: "music.note").font(HandyFont.bodyStrong) }
             Divider()
             Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong) }
             Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong) }
@@ -362,7 +361,7 @@ struct FindPhoneView: View {
         VStack(alignment: .leading, spacing: 8) {
             switch find.state {
             case .testing:
-                Label(L("Clap 3 times or whistle now…"), systemImage: "waveform").font(HandyFont.bodyStrong)
+                Label(L("Whistle now…"), systemImage: "waveform").font(HandyFont.bodyStrong)
                 Button(L("Cancel")) { find.endTest() }.textButton()
             case .heardTest:
                 Label(L("Heard you! It works from where you are."), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success)

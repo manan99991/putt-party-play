@@ -164,11 +164,11 @@ struct ReclaimView: View {
     private var results: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             let total = Reclaim.summary(outcomes(made.filter(\.keepNew)))
-            Text(made.isEmpty ? L("None of these could get smaller without a visible change, so they're left as they are.")
+            Text(made.isEmpty ? L("These are already as small as they go without lowering quality.")
                               : String(format: L("You'll get back %@."), Reclaim.human(total.reclaimed)))
                 .font(HandyFont.title).fixedSize(horizontal: false, vertical: true)
-            if skipped > 0 {
-                Text("\(skipped) \(L("left as they are — smaller copies would have looked different or saved too little."))")
+            if skipped > 0 || made.isEmpty {
+                Text(L("Videos your iPhone recorded are already compressed (HEVC), so they can't shrink further without a visible change. To make one smaller anyway, open the Video tool and use “Shrink to a size limit” — it trades a little quality for space."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach($made) { $m in

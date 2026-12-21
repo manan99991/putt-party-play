@@ -1034,11 +1034,17 @@ struct BuilderView: View {
         let pad = { (v: AnyView) in v.frame(maxWidth: .infinity, alignment: .top).padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8) }
         // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
         // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
-        return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
+        // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
+        // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
+        return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
                         minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
+        // The keyboard must NOT shrink Home: without this the search keyboard cut the available height and FitSteps
+        // re-fit the whole page to a smaller scale, so every font/tile "became small" the moment you tapped search.
+        // Ignoring the keyboard's safe area keeps Home at its size; the keyboard just overlays the lower cards.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         .id("page-top")
         // Once for Home, not once per size it is drawn at (switching sizes re-ran the load and could bring a dismissed card back).
         .onAppear { refreshClipKind() }
@@ -1075,7 +1081,7 @@ struct BuilderView: View {
             let extra = shownCards.filter { $0.kind != .car && $0.kind != .dose }
             if let r = ready.first, builtIn == nil { readyCard(r) }
             else if let c = extra.first { ForYouCards(cards: [c]) { Task { await loadForYou() } } }
-            lovedRow(k, rows: compact ? 1 : 2)
+            lovedRow(k, rows: 1)   // always 3 tiles, one row (Manan) — no 6↔3 flip, so no flicker
             if let t = TryNew.suggestion(used: Set(ToolDays.all().keys).union(HomePicks.uses.keys), day: ToolDays.day(Date())) {
                 TryNewCard(pick: t)
             }
@@ -1145,8 +1151,8 @@ struct BuilderView: View {
         }
     }
 
-    /// Most loved (the Figma design): six everyday jobs, three across, and the way to every tool. The tiles grow into
-    /// whatever room is left, so nothing sits blank under them.
+    /// Most loved: three everyday jobs in one row, and the way to every tool ("All helpers"). The tiles grow into
+    /// whatever room is left, so nothing sits blank under them. One row only, so Home never flips tile counts mid-fit.
     private func lovedRow(_ k: CGFloat = 1, rows: Int) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             HStack(alignment: .firstTextBaseline) {

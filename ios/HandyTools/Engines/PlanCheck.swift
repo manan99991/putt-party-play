@@ -239,7 +239,7 @@ enum PlanCheck {
         ("terms", "What Am I Agreeing To?", ["terms of service", "privacy policy", "updated terms", "what am i agreeing to", "fine print", "explain this agreement"], "Explains terms, privacy policies and policy-update emails in plain words: what you're agreeing to and what it means for you."),
         ("subfinder", "Subscriptions", ["subscriptions", "what am i paying for", "cancel a subscription", "recurring charges"], "Finds every subscription on your statement and what it costs a year."),
         ("fixit", "Fix It", ["warning light", "error code", "how do i fix", "remove a stain", "my plant is dying", "no internet", "laundry symbol"], "Shows what a warning light, error code, stain or sick plant means and how to fix it."),
-        ("findphone", "Find My Phone", ["find my phone", "lost my phone", "clap to find", "whistle to find", "ring my phone"], "Rings loudly when you clap or whistle, even on silent."),
+        ("findphone", "Find My Phone", ["find my phone", "lost my phone", "whistle to find", "ring my phone"], "Rings loudly when you whistle, even on silent."),
         ("light", "Flashlight+", ["flashlight", "torch", "sos light"], "Torch, SOS and emergency light."),
         ("warranty", "Warranty & Receipts", ["warranty", "warranties"], "Files receipts and warns you before a warranty ends."),
         ("pricewatch", "Price Watch", ["price drop", "price drops", "tell me when the price", "track the price", "watch the price", "when it goes on sale"],

@@ -53,11 +53,26 @@ enum SmartVideos {
         return await withCheckedContinuation { c in PHImageManager.default().requestAVAsset(forVideo: a, options: opt) { av, _, _ in c.resume(returning: av) } }
     }
 
+    /// The video track's codec four-char code ('hvc1'/'hev1' = HEVC, 'avc1' = H.264), or 0 if unknown.
+    static func videoCodec(_ asset: AVAsset) async -> FourCharCode {
+        guard let track = try? await asset.loadTracks(withMediaType: .video).first,
+              let fmts = try? await track.load(.formatDescriptions), let f = fmts.first else { return 0 }
+        return CMFormatDescriptionGetMediaSubType(f)
+    }
+    /// Already HEVC? Then an HEVC re-encode at the same quality can't make it meaningfully smaller.
+    static func isHEVC(_ fcc: FourCharCode) -> Bool {
+        fcc == FourCharCode(0x68766331) /* hvc1 */ || fcc == FourCharCode(0x68657631) /* hev1 */
+    }
+
     /// Re-save one video smaller and prove it looks the same. nil when it can't be made smaller without a visible change.
     static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, progress: ((Double) -> Void)? = nil) async -> Result? {
         guard let src = await avAsset(asset) else { note("couldn't open the video"); return nil }
         let before = found.bytes > 0 ? found.bytes : ((src as? AVURLAsset).flatMap { SizeTarget.fileSize($0.url) } ?? 0)
         guard before > 0 else { note("size unknown"); return nil }
+        // Skip videos that are ALREADY HEVC: iPhones record HEVC by default, and re-encoding HEVC→HEVC at the same
+        // quality saves next to nothing while costing a full encode (minutes). This is the big time sink — only
+        // H.264/ProRes/other sources shrink a lot in HEVC, so those are the ones worth doing.
+        if isHEVC(await videoCodec(src)) { note("already HEVC — can't shrink without quality loss, skipped"); return nil }
         // Apple's own HEVC export at the highest quality: keeps the size, frame rate and HDR, uses the hardware encoder.
         guard let s = AVAssetExportSession(asset: src, presetName: AVAssetExportPresetHEVCHighestQuality) else { note("no HEVC export here"); return nil }
         guard s.supportedFileTypes.contains(.mov) else { note("HEVC export can't write .mov: \(s.supportedFileTypes.map(\.rawValue))"); return nil }
