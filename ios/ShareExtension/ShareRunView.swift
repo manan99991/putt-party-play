@@ -13,6 +13,8 @@ struct ShareResult: Identifiable {
     var url: URL?
     var text: String?
     var note: String?
+    /// "48 MB → 9 MB"
+    var detail: String?
 }
 
 @MainActor
@@ -47,7 +49,7 @@ final class ShareModel: ObservableObject {
     /// The files this share would hand to Tenzy.
     var handOver: [URL] { !others.isEmpty ? others : (!photos.isEmpty ? photos : pdfs) }
     /// What each result is called in the list.
-    var noun: String { pdfs.isEmpty ? "Photo" : "PDF" }
+    var noun: String { !others.isEmpty ? "Video" : pdfs.isEmpty ? "Photo" : "PDF" }
     var summary: String {
         if !photos.isEmpty { return photos.count == 1 ? "1 photo" : "\(photos.count) photos" }
         if !pdfs.isEmpty { return pdfs.count == 1 ? "1 PDF" : "\(pdfs.count) PDFs" }
@@ -113,6 +115,34 @@ final class ShareModel: ObservableObject {
             if canAlert { try? await Task.sleep(for: .milliseconds(1400)); finish() }
         }
     }
+
+    /// Only videos were shared: the quick video jobs finish right here.
+    var allVideos: Bool { !others.isEmpty && others.allSatisfy(ShareVideo.isVideo) }
+
+    func run(_ job: ShareVideo.Job) {
+        ran = nil; results = []; joined = nil
+        let many = others.count
+        Task {
+            var out: [ShareResult] = []
+            for (i, u) in others.enumerated() {
+                let lead = many == 1 ? "Working…" : "Working… \(i + 1) of \(many)"
+                phase = .running(lead)
+                let made = await ShareVideo.run(job, on: u, in: dir) { f in
+                    Task { @MainActor in if case .running = self.phase { self.phase = .running("\(lead) · \(Int(f * 100))%") } }
+                }
+                switch made {
+                case .success(let v):
+                    let size: (URL) -> String = { ByteCountFormatter.string(fromByteCount: ShareVideo.bytes($0), countStyle: .file) }
+                    out.append(ShareResult(n: i + 1, url: v, detail: job == .smaller ? "\(size(u)) → \(size(v))" : nil))
+                case .failure(let why): out.append(ShareResult(n: i + 1, note: L(why.words)))
+                }
+            }
+            results = out
+            phase = .done
+        }
+    }
+    /// Back to the file page: another job, or Tenzy itself, is still one tap away.
+    func backToFiles() { results = []; phase = .files }
 
     func saveToClips() {
         guard let text else { return }
@@ -355,6 +385,13 @@ struct ShareRunView: View {
                     }
                 }
             } header: { Text(L(model.others.count == 1 ? "Your file" : "Your files")) }
+            if model.allVideos {
+                Section {
+                    ForEach(ShareVideo.Job.allCases) { j in
+                        Button { model.run(j) } label: { Label(L(j.title), systemImage: j.icon) }.accessibilityIdentifier("share-video-\(j.rawValue)")
+                    }
+                } header: { Text(L("Finish right here")) }
+            }
             Section { openInTenzyButton } footer: {
                 Text(L("Tenzy opens on it, with everything it can do for this kind of file."))
             }
@@ -441,6 +478,7 @@ struct ShareRunView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Label(model.results.count > 1 ? "\(model.noun) \(r.n) is ready" : "Ready: \(u.pathExtension.uppercased()) file", systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(.green)
+                            if let d = r.detail { Text(d).font(.footnote).monospacedDigit().foregroundStyle(.secondary) }
                             SharePreviewThumb(url: u, all: model.results.compactMap { $0.note == nil ? $0.url : nil })
                         }
                     }
@@ -468,6 +506,7 @@ struct ShareRunView: View {
                 if !model.texts.isEmpty {
                     Button { model.copyText() } label: { Label(model.copied ? "Copied" : "Copy", systemImage: "doc.on.doc") }
                 }
+                if model.allVideos { Button(L("Do something else with it")) { model.backToFiles() } }
                 Button("Done") { model.finish() }
             }
         }

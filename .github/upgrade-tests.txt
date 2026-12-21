@@ -18,3 +18,4 @@ HandyToolsTests/ToolGuideTests
 HandyToolsTests/JobLiveTests
 HandyToolsTests/PriceReadTests
 HandyToolsTests/BusinessBooksTests
+HandyToolsTests/ShareVideoTests

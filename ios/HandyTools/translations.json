@@ -1,4 +1,84 @@
 {
+ "Keep only the sound": {
+  "de": "Nur den Ton behalten",
+  "es": "Conservar solo el sonido",
+  "fr": "Garder seulement le son",
+  "hi": "सिर्फ़ आवाज़ रखें",
+  "it": "Tieni solo l'audio",
+  "ja": "音声だけ残す",
+  "pt": "Manter só o som",
+  "zh": "只保留声音"
+ },
+ "Make it smaller to send": {
+  "de": "Zum Senden verkleinern",
+  "es": "Hacerlo más pequeño para enviar",
+  "fr": "Réduire pour l'envoi",
+  "hi": "भेजने के लिए छोटा करें",
+  "it": "Rimpicciolisci per inviare",
+  "ja": "送信用に小さくする",
+  "pt": "Diminuir para enviar",
+  "zh": "压缩以便发送"
+ },
+ "This video has no sound.": {
+  "de": "Dieses Video hat keinen Ton.",
+  "es": "Este vídeo no tiene sonido.",
+  "fr": "Cette vidéo n'a pas de son.",
+  "hi": "इस वीडियो में आवाज़ नहीं है।",
+  "it": "Questo video non ha audio.",
+  "ja": "この動画には音声がありません。",
+  "pt": "Este vídeo não tem som.",
+  "zh": "此视频没有声音。"
+ },
+ "It's already as small as it gets without looking worse.": {
+  "de": "Kleiner geht es nicht, ohne schlechter auszusehen.",
+  "es": "Ya es lo más pequeño posible sin verse peor.",
+  "fr": "Elle est déjà aussi petite que possible sans perte visible.",
+  "hi": "बिना खराब दिखे यह इससे छोटा नहीं हो सकता।",
+  "it": "È già il più piccolo possibile senza peggiorare.",
+  "ja": "画質を落とさずにこれ以上小さくできません。",
+  "pt": "Já está no menor tamanho sem piorar a imagem.",
+  "zh": "在不影响画质的前提下已无法更小。"
+ },
+ "This video couldn't be read here. Open it in Tenzy instead.": {
+  "de": "Dieses Video lässt sich hier nicht lesen. Öffne es in Tenzy.",
+  "es": "No se pudo leer este vídeo aquí. Ábrelo en Tenzy.",
+  "fr": "Impossible de lire cette vidéo ici. Ouvrez-la dans Tenzy.",
+  "hi": "यह वीडियो यहाँ नहीं पढ़ा जा सका। इसे Tenzy में खोलें।",
+  "it": "Impossibile leggere il video qui. Aprilo in Tenzy.",
+  "ja": "ここではこの動画を読み込めません。Tenzyで開いてください。",
+  "pt": "Não foi possível ler este vídeo aqui. Abra no Tenzy.",
+  "zh": "此处无法读取该视频。请在 Tenzy 中打开。"
+ },
+ "Finish right here": {
+  "de": "Gleich hier erledigen",
+  "es": "Termínalo aquí mismo",
+  "fr": "Terminer ici même",
+  "hi": "यहीं पूरा करें",
+  "it": "Finisci qui",
+  "ja": "ここで完了",
+  "pt": "Concluir aqui mesmo",
+  "zh": "就在这里完成"
+ },
+ "Do something else with it": {
+  "de": "Etwas anderes damit machen",
+  "es": "Hacer otra cosa con él",
+  "fr": "En faire autre chose",
+  "hi": "इसके साथ कुछ और करें",
+  "it": "Fai altro con questo",
+  "ja": "別の操作をする",
+  "pt": "Fazer outra coisa com ele",
+  "zh": "用它做点别的"
+ },
+ "Those photos didn't load. Try again.": {
+  "de": "Die Fotos wurden nicht geladen. Versuche es erneut.",
+  "es": "Esas fotos no se cargaron. Inténtalo de nuevo.",
+  "fr": "Ces photos n'ont pas pu être chargées. Réessayez.",
+  "hi": "वे फ़ोटो लोड नहीं हुईं। फिर कोशिश करें।",
+  "it": "Le foto non si sono caricate. Riprova.",
+  "ja": "写真を読み込めませんでした。もう一度お試しください。",
+  "pt": "As fotos não carregaram. Tente de novo.",
+  "zh": "照片未能加载。请重试。"
+ },
  "Have a list already?": {
   "de": "Hast du schon eine Liste?",
   "es": "¿Ya tienes una lista?",
