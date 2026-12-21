@@ -1380,6 +1380,7 @@ struct ToolPage<Content: View>: View {
                         if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: Look.aurora ? 64 : 52) }
                     }
                     .padding(.bottom, HandySpacing.s4)
+                    if let g = ToolGuide.all[toolID] { FirstLook(id: toolID, lines: g) }
                     content()
                 }
                 .padding(.horizontal, HandySpacing.gutter)

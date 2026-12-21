@@ -15,3 +15,4 @@ HandyToolsTests/BatchRunTests
 HandyToolsTests/LegacyVideoDecoderTests
 HandyToolsTests/LegacyVideoTests
 HandyToolsTests/FileLandingTests
+HandyToolsTests/ToolGuideTests
