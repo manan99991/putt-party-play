@@ -27,7 +27,9 @@ jobs:
       - name: Select newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
       - name: Generate project
-        run: brew install xcodegen >/dev/null && xcodegen generate
+        # Newer Xcode ships the Metal toolchain as a separate component; download it if absent (as ios.yml already does),
+        # or the shader compile fails with "cannot execute tool 'metal' due to missing Metal Toolchain".
+        run: brew install xcodegen >/dev/null && { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && xcodegen generate
       - name: Compile app and tests
         run: |
           set -o pipefail
