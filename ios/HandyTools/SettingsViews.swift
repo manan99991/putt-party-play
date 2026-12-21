@@ -558,11 +558,13 @@ struct PrivacyView: View {
                 ], note: "Stored in the app's private container. Deleting the app deletes all of it. We can't see it; there is no server.")
                 Block("Never collected", check: true, [
                     "Your name, email, or any account — there isn't one",
-                    "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none",
+                    "Analytics or tracking by Tenzy of what you do inside the app, or crash reports — none (the free version's ads come from Google AdMob; see Ads below)",
                     "Your contacts, location, photos or recordings: they're used on your phone to do the job you asked for and are never sent to us",
                 ], note: nil)
-                Block("No ads", check: true, [
-                    "Tenzy shows no ads at all — free or Pro. There is no ad SDK and no advertising identifier is used.",
+                Block("Ads", check: false, [
+                    "The free version shows ads from Google AdMob — a small banner at the bottom of the screen. To serve them, AdMob may use an advertising identifier and limited device and usage data.",
+                    "Pro removes every ad: with Pro no ad is shown and the ad SDK never runs.",
+                    "Where the law requires it (EU/UK), Tenzy asks your consent before any personalized ad, and you can choose non-personalized ads instead.",
                 ], note: nil)
                 Block("Payments", check: false, ["Pro is $2.99 a month or $29.99 a year, billed by Apple. We never see your card."], note: nil)
                 Block("Permissions — each asked for by the tool that needs it", check: false, [

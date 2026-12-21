@@ -40,6 +40,6 @@ KOSTENLOS, MIT OPTIONALEM TENZY PRO
 Dreizehn Alltagshelfer sind kostenlos, darunter Scannen, Übersetzen, Was ist das?, Mein Auto finden und die Taschenlampe, und du kannst zwei eigene Helfer bauen und behalten. Tenzy Pro schaltet alles andere frei, unbegrenzt viele Helfer und alle Designs: 2,99 $ pro Monat oder 29,99 $ pro Jahr, jeweils mit 7 Tagen gratis zum Start.
 
 DATENSCHUTZ
-Kein Konto, keine Werbung, kein Tracking. Deine Dateien bleiben auf deinem Gerät. Datenschutz: https://manan99991.github.io/tenzy/privacy.html
+Kein Konto und kein Tracking. Deine Dateien bleiben auf deinem Gerät. Die kostenlose Version zeigt unten eine kleine Anzeige; Tenzy Pro entfernt die Werbung. Datenschutz: https://manan99991.github.io/tenzy/privacy.html
 Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Abo: Tenzy Pro verlängert sich je nach Abo jeden Monat oder jedes Jahr automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Verwalten oder kündigen in deinen Apple-ID-Einstellungen.
