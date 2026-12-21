@@ -14,7 +14,9 @@ import UniformTypeIdentifiers
 /// plays with it on; the saved video keeps its sound and finishes even if you leave the app.
 struct CelebrateView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case vibes, era, funny, background, scene, music, look, light, motion, texture, sparkle, words, celebrate
+        // Scene sits right after Vibes so the 11 places (billboard, mirror, beach, cinema, TV, phone, frame,
+        // jumbotron, magazine, hologram, Times Square) are the first thing seen — not buried mid-strip.
+        case vibes, scene, era, funny, background, music, look, light, motion, texture, sparkle, words, celebrate
         var id: String { rawValue }
         var title: String {
             switch self {
@@ -26,7 +28,7 @@ struct CelebrateView: View {
             case .texture: return "Texture"
             case .sparkle: return "Sparkle"
             case .background: return "Background"
-            case .scene: return "Scene"
+            case .scene: return "Scenes"
             case .funny: return "Faces"
             case .music: return "Music"
             case .words: return "Words"
