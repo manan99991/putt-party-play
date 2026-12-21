@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -56,6 +57,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -176,6 +178,7 @@ fun MediaToolScreen() {
     val boxes = remember { mutableStateListOf<Rect>() }
     var passportSel by remember { mutableIntStateOf(0) }
     var passportResult by remember { mutableStateOf<Bitmap?>(null) }
+    var passportChecks by remember { mutableStateOf<List<PassportCheck.Item>>(emptyList()) }
     var copiesSel by remember { mutableIntStateOf(6) }
     var exif by remember { mutableStateOf<MediaEngine.ExifRows?>(null) }
     var stripped by remember { mutableStateOf(false) }
@@ -431,6 +434,7 @@ fun MediaToolScreen() {
             } catch (e: Exception) { null }
             val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
             passportResult = out
+            passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img", Limits.FREE_CONVERT_PER_DAY)
             if (fg == null) info("Couldn't cut the person out cleanly, so this is a centred crop at the right ratio. Saved.")
@@ -640,6 +644,19 @@ fun MediaToolScreen() {
                 Spacer(Modifier.height(12.dp))
                 HPrimaryButton(if (working) "Cropping…" else "Crop to passport size", enabled = hasPhoto && !working && imgRoom) { cropPassport() }
                 if (passportResult != null) {
+                    if (passportChecks.isNotEmpty()) {
+                        SectionLabel(com.handytools.app.I18n.t("Quick check"))
+                        passportChecks.sortedBy { it.pass }.forEach { c ->
+                            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp).testTag("passport-check-${c.id}"), verticalAlignment = Alignment.Top) {
+                                Text(if (c.pass) "✓" else "✗", Modifier.width(24.dp), color = if (c.pass) HandyColors.Success else MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                                Column {
+                                    Text(com.handytools.app.I18n.t(c.title), style = MaterialTheme.typography.bodyMedium)
+                                    if (!c.pass) Text(com.handytools.app.I18n.t(c.fix), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                                }
+                            }
+                        }
+                        NoteText(com.handytools.app.I18n.t("A helper, not an official check."))
+                    }
                     SectionLabel("Print sheet · 4×6 in")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("4 copies", copiesSel == 4) { copiesSel = 4 }; HChip("6 copies", copiesSel == 6) { copiesSel = 6 } }
                     Spacer(Modifier.height(10.dp))

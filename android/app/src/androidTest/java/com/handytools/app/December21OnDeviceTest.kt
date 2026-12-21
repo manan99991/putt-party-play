@@ -119,4 +119,22 @@ class December21OnDeviceTest {
             RunSession.of(ctx, tool).closed()
         }
     }
+
+    @Test fun aLongScreenshotBecomesPdfPagesAndItsPhoneNumberIsHidden() {
+        val tall = Bitmap.createBitmap(720, 3200, Bitmap.Config.ARGB_8888)
+        val c = Canvas(tall); c.drawColor(Color.WHITE)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 40f }
+        c.drawText("See you at the park", 40f, 200f, p); c.drawText("Call me on 415 555 0132", 40f, 2600f, p)
+        val f = File(ctx.cacheDir, "dec21-long.pdf")
+        val pages = com.handytools.app.tools.power.StitchExtras.pdf(tall, f)
+        val read = android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use { it.pageCount }
+        assertEquals(4, pages); assertEquals(4, read)
+        val (covered, n) = runBlocking { com.handytools.app.tools.power.StitchExtras.hidePersonal(tall) }
+        val left = runBlocking { com.handytools.app.tools.pdf.PdfMarkup.ocr(Bitmap.createBitmap(covered, 0, 2400, 720, 400)) }.joinToString(" ") { it.text }
+        val kept = runBlocking { com.handytools.app.tools.pdf.PdfMarkup.ocr(Bitmap.createBitmap(covered, 0, 0, 720, 400)) }.joinToString(" ") { it.text }
+        log("hidden $n; bottom now reads '$left'; top still reads '$kept'")
+        assertTrue("something was hidden", n >= 1)
+        assertFalse("the number can't be read any more", left.contains("0132"))
+        assertTrue("ordinary words stay", kept.contains("park", ignoreCase = true))
+    }
 }

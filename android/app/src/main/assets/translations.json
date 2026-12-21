@@ -63898,5 +63898,355 @@
   "ja": "長い動画は少し時間がかかります。その間ほかのアプリを使えます。",
   "pt": "Vídeos longos demoram um pouco. Use outros apps enquanto isso.",
   "zh": "长视频需要一点时间，期间可以使用其他应用。"
+ },
+ "Use my latest screenshots": {
+  "de": "Meine neuesten Screenshots",
+  "es": "Usar mis últimas capturas",
+  "fr": "Mes dernières captures",
+  "hi": "मेरे नए स्क्रीनशॉट लें",
+  "it": "Usa i miei ultimi screenshot",
+  "ja": "最新のスクリーンショットを使う",
+  "pt": "Usar minhas últimas capturas",
+  "zh": "使用最新截图"
+ },
+ "No scrolling run found. Take two or more screenshots in a row, then try again.": {
+  "de": "Keine Scroll-Reihe gefunden. Mach zwei oder mehr Screenshots nacheinander und versuch es erneut.",
+  "es": "No hay capturas seguidas. Haz dos o más seguidas e inténtalo de nuevo.",
+  "fr": "Aucune série trouvée. Faites au moins deux captures à la suite, puis réessayez.",
+  "hi": "लगातार स्क्रीनशॉट नहीं मिले। एक के बाद एक दो या ज़्यादा लें और फिर कोशिश करें।",
+  "it": "Nessuna serie trovata. Fai due o più screenshot di fila e riprova.",
+  "ja": "連続したスクリーンショットがありません。2枚以上続けて撮ってからお試しください。",
+  "pt": "Nenhuma sequência encontrada. Tire duas ou mais capturas seguidas e tente de novo.",
+  "zh": "没找到连续截图。请连续截两张以上再试。"
+ },
+ "Allow photos to use your latest screenshots, or pick them yourself.": {
+  "de": "Erlaube Fotos, um deine neuesten Screenshots zu nutzen, oder wähle sie selbst.",
+  "es": "Permite fotos para usar tus últimas capturas, o elígelas tú.",
+  "fr": "Autorisez les photos pour utiliser vos dernières captures, ou choisissez-les.",
+  "hi": "नए स्क्रीनशॉट के लिए फ़ोटो की अनुमति दें, या खुद चुनें।",
+  "it": "Consenti le foto per usare gli ultimi screenshot, oppure sceglili tu.",
+  "ja": "写真を許可すると最新の画像を使えます。自分で選ぶこともできます。",
+  "pt": "Permita fotos para usar suas últimas capturas, ou escolha você.",
+  "zh": "请允许访问照片以使用最新截图，或自己选择。"
+ },
+ "Save as PDF": {
+  "de": "Als PDF sichern",
+  "es": "Guardar como PDF",
+  "fr": "Enregistrer en PDF",
+  "hi": "PDF के रूप में सेव करें",
+  "it": "Salva come PDF",
+  "ja": "PDFで保存",
+  "pt": "Salvar como PDF",
+  "zh": "存为 PDF"
+ },
+ "The PDF couldn't be made. Save it as a picture instead.": {
+  "de": "Das PDF ging nicht. Sichere es als Bild.",
+  "es": "No se pudo hacer el PDF. Guárdalo como imagen.",
+  "fr": "Le PDF n'a pas pu être créé. Enregistrez-le en image.",
+  "hi": "PDF नहीं बन सका। फ़ोटो के रूप में सेव करें।",
+  "it": "Impossibile creare il PDF. Salvalo come immagine.",
+  "ja": "PDFを作れませんでした。画像で保存してください。",
+  "pt": "Não deu para criar o PDF. Salve como imagem.",
+  "zh": "无法生成 PDF，请改存为图片。"
+ },
+ "Hide private details": {
+  "de": "Private Angaben verdecken",
+  "es": "Ocultar datos privados",
+  "fr": "Masquer les infos privées",
+  "hi": "निजी जानकारी छिपाएँ",
+  "it": "Nascondi dati privati",
+  "ja": "個人情報を隠す",
+  "pt": "Ocultar dados privados",
+  "zh": "隐藏私人信息"
+ },
+ "Hiding private details…": {
+  "de": "Private Angaben werden verdeckt …",
+  "es": "Ocultando datos privados…",
+  "fr": "Masquage en cours…",
+  "hi": "निजी जानकारी छिपा रहे हैं…",
+  "it": "Nascondo i dati privati…",
+  "ja": "個人情報を隠しています…",
+  "pt": "Ocultando dados privados…",
+  "zh": "正在隐藏私人信息…"
+ },
+ "That couldn't be checked. Try again.": {
+  "de": "Das ließ sich nicht prüfen. Versuch es erneut.",
+  "es": "No se pudo comprobar. Inténtalo de nuevo.",
+  "fr": "Vérification impossible. Réessayez.",
+  "hi": "जाँच नहीं हो सकी। फिर कोशिश करें।",
+  "it": "Controllo non riuscito. Riprova.",
+  "ja": "確認できませんでした。もう一度お試しください。",
+  "pt": "Não deu para verificar. Tente de novo.",
+  "zh": "无法检查，请重试。"
+ },
+ "Nothing private found. Have a look yourself too.": {
+  "de": "Nichts Privates gefunden. Schau auch selbst nach.",
+  "es": "No se encontró nada privado. Míralo tú también.",
+  "fr": "Rien de privé trouvé. Vérifiez aussi vous-même.",
+  "hi": "कुछ निजी नहीं मिला। खुद भी देख लें।",
+  "it": "Nulla di privato trovato. Dai un'occhiata anche tu.",
+  "ja": "個人情報は見つかりませんでした。ご自身でも確認してください。",
+  "pt": "Nada privado encontrado. Confira você também.",
+  "zh": "没发现私人信息，请自己也看一下。"
+ },
+ "Private details covered. Check it before you share.": {
+  "de": "Private Angaben verdeckt. Prüfe es vor dem Teilen.",
+  "es": "Datos privados tapados. Revísalo antes de compartir.",
+  "fr": "Infos privées masquées. Vérifiez avant de partager.",
+  "hi": "निजी जानकारी ढक दी गई। शेयर करने से पहले देखें।",
+  "it": "Dati privati coperti. Controlla prima di condividere.",
+  "ja": "個人情報を隠しました。共有前に確認してください。",
+  "pt": "Dados privados cobertos. Confira antes de compartilhar.",
+  "zh": "私人信息已遮盖，分享前请检查。"
+ },
+ "Write what's said on the video": {
+  "de": "Gesprochenes aufs Video schreiben",
+  "es": "Escribir lo que se dice en el vídeo",
+  "fr": "Écrire ce qui est dit sur la vidéo",
+  "hi": "वीडियो में कही बातें लिखें",
+  "it": "Scrivi sul video ciò che si dice",
+  "ja": "話した言葉を動画に表示",
+  "pt": "Escrever no vídeo o que é dito",
+  "zh": "在视频上显示说话内容"
+ },
+ "Writing the captions…": {
+  "de": "Untertitel werden geschrieben …",
+  "es": "Escribiendo los subtítulos…",
+  "fr": "Écriture des sous-titres…",
+  "hi": "कैप्शन लिख रहे हैं…",
+  "it": "Scrivo i sottotitoli…",
+  "ja": "字幕を作成中…",
+  "pt": "Escrevendo as legendas…",
+  "zh": "正在写字幕…"
+ },
+ "The captions couldn't be written, so the video is ready without them.": {
+  "de": "Untertitel gingen nicht, das Video ist ohne sie fertig.",
+  "es": "No se pudieron escribir los subtítulos; el vídeo está listo sin ellos.",
+  "fr": "Sous-titres impossibles : la vidéo est prête sans eux.",
+  "hi": "कैप्शन नहीं लिखे जा सके, वीडियो उनके बिना तैयार है।",
+  "it": "Sottotitoli non riusciti: il video è pronto senza.",
+  "ja": "字幕を作れなかったため、字幕なしで用意しました。",
+  "pt": "Não deu para escrever as legendas; o vídeo está pronto sem elas.",
+  "zh": "无法生成字幕，视频已准备好但没有字幕。"
+ },
+ "Quick check": {
+  "de": "Kurzer Check",
+  "es": "Comprobación rápida",
+  "fr": "Vérification rapide",
+  "hi": "झटपट जाँच",
+  "it": "Controllo rapido",
+  "ja": "簡単チェック",
+  "pt": "Verificação rápida",
+  "zh": "快速检查"
+ },
+ "A helper, not an official check.": {
+  "de": "Eine Hilfe, keine amtliche Prüfung.",
+  "es": "Es una ayuda, no una comprobación oficial.",
+  "fr": "Une aide, pas un contrôle officiel.",
+  "hi": "यह मदद है, आधिकारिक जाँच नहीं।",
+  "it": "Un aiuto, non un controllo ufficiale.",
+  "ja": "目安です。公式の審査ではありません。",
+  "pt": "É uma ajuda, não uma verificação oficial.",
+  "zh": "仅供参考，并非官方审核。"
+ },
+ "One face, clearly visible": {
+  "de": "Ein Gesicht, gut sichtbar",
+  "es": "Una cara, bien visible",
+  "fr": "Un visage, bien visible",
+  "hi": "एक चेहरा, साफ़ दिखता",
+  "it": "Un volto, ben visibile",
+  "ja": "顔が1つ、はっきり見える",
+  "pt": "Um rosto, bem visível",
+  "zh": "一张脸，清晰可见"
+ },
+ "Looking straight at the camera": {
+  "de": "Blick gerade in die Kamera",
+  "es": "Mirando de frente a la cámara",
+  "fr": "Regard droit vers l'appareil",
+  "hi": "सीधे कैमरे की ओर",
+  "it": "Sguardo dritto in camera",
+  "ja": "正面を向いている",
+  "pt": "Olhando de frente para a câmera",
+  "zh": "正对镜头"
+ },
+ "Eyes open": {
+  "de": "Augen offen",
+  "es": "Ojos abiertos",
+  "fr": "Yeux ouverts",
+  "hi": "आँखें खुली",
+  "it": "Occhi aperti",
+  "ja": "目が開いている",
+  "pt": "Olhos abertos",
+  "zh": "眼睛睁开"
+ },
+ "Neutral face": {
+  "de": "Neutrales Gesicht",
+  "es": "Cara neutra",
+  "fr": "Visage neutre",
+  "hi": "सामान्य चेहरा",
+  "it": "Volto neutro",
+  "ja": "自然な表情",
+  "pt": "Rosto neutro",
+  "zh": "表情自然"
+ },
+ "Sharp and in focus": {
+  "de": "Scharf",
+  "es": "Nítida y enfocada",
+  "fr": "Nette",
+  "hi": "साफ़ और फ़ोकस में",
+  "it": "Nitida e a fuoco",
+  "ja": "ピントが合っている",
+  "pt": "Nítida e em foco",
+  "zh": "清晰对焦"
+ },
+ "Enough detail to print": {
+  "de": "Genug Details zum Drucken",
+  "es": "Suficiente detalle para imprimir",
+  "fr": "Assez de détails pour l'impression",
+  "hi": "प्रिंट के लिए काफ़ी बारीकी",
+  "it": "Dettagli sufficienti per la stampa",
+  "ja": "印刷できる細かさ",
+  "pt": "Detalhe suficiente para imprimir",
+  "zh": "细节足够打印"
+ },
+ "Even light, no harsh shadows": {
+  "de": "Gleichmäßiges Licht, keine harten Schatten",
+  "es": "Luz uniforme, sin sombras duras",
+  "fr": "Lumière uniforme, sans ombres dures",
+  "hi": "एक-सी रोशनी, गहरी छाया नहीं",
+  "it": "Luce uniforme, senza ombre dure",
+  "ja": "光が均一で濃い影がない",
+  "pt": "Luz uniforme, sem sombras fortes",
+  "zh": "光线均匀，无明显阴影"
+ },
+ "Light, plain background": {
+  "de": "Heller, schlichter Hintergrund",
+  "es": "Fondo claro y liso",
+  "fr": "Fond clair et uni",
+  "hi": "हल्का, सादा बैकग्राउंड",
+  "it": "Sfondo chiaro e semplice",
+  "ja": "明るく無地の背景",
+  "pt": "Fundo claro e liso",
+  "zh": "浅色纯净背景"
+ },
+ "No face found. Face the camera with your whole head in view.": {
+  "de": "Kein Gesicht gefunden. Schau in die Kamera, der ganze Kopf im Bild.",
+  "es": "No se ve ninguna cara. Mira a la cámara con toda la cabeza visible.",
+  "fr": "Aucun visage. Regardez l'appareil, toute la tête visible.",
+  "hi": "चेहरा नहीं मिला। पूरा सिर दिखाते हुए कैमरे की ओर देखें।",
+  "it": "Nessun volto. Guarda la camera con tutta la testa visibile.",
+  "ja": "顔が見つかりません。頭全体を入れて正面を向いてください。",
+  "pt": "Nenhum rosto. Olhe para a câmera com a cabeça toda visível.",
+  "zh": "没找到人脸。请正对镜头并露出整个头部。"
+ },
+ "More than one face. Only you should be in the photo.": {
+  "de": "Mehr als ein Gesicht. Nur du solltest im Bild sein.",
+  "es": "Más de una cara. Solo debes salir tú.",
+  "fr": "Plusieurs visages. Vous devez être seul sur la photo.",
+  "hi": "एक से ज़्यादा चेहरे। फ़ोटो में सिर्फ़ आप हों।",
+  "it": "Più di un volto. Devi esserci solo tu.",
+  "ja": "顔が複数あります。1人だけで撮ってください。",
+  "pt": "Mais de um rosto. Só você deve aparecer.",
+  "zh": "不止一张脸，照片里只能有你。"
+ },
+ "Your face is turned to one side.": {
+  "de": "Dein Gesicht ist zur Seite gedreht.",
+  "es": "Tu cara está girada.",
+  "fr": "Votre visage est tourné.",
+  "hi": "चेहरा एक तरफ़ मुड़ा है।",
+  "it": "Il viso è girato di lato.",
+  "ja": "顔が横を向いています。",
+  "pt": "Seu rosto está virado.",
+  "zh": "脸转向了一侧。"
+ },
+ "Your head is tilted. Keep it level.": {
+  "de": "Dein Kopf ist geneigt. Halte ihn gerade.",
+  "es": "Tienes la cabeza inclinada. Ponla recta.",
+  "fr": "Votre tête est penchée. Redressez-la.",
+  "hi": "सिर झुका है। सीधा रखें।",
+  "it": "La testa è inclinata. Tienila dritta.",
+  "ja": "頭が傾いています。まっすぐにしてください。",
+  "pt": "Sua cabeça está inclinada. Deixe reta.",
+  "zh": "头歪了，请摆正。"
+ },
+ "Your chin is up or down. Hold the camera at eye level.": {
+  "de": "Dein Kinn ist zu hoch oder tief. Halte die Kamera auf Augenhöhe.",
+  "es": "La barbilla está alta o baja. Pon la cámara a la altura de los ojos.",
+  "fr": "Menton trop haut ou bas. Tenez l'appareil à hauteur des yeux.",
+  "hi": "ठोड़ी ऊपर या नीचे है। कैमरा आँखों की ऊँचाई पर रखें।",
+  "it": "Il mento è alto o basso. Tieni la camera all'altezza degli occhi.",
+  "ja": "あごが上下しています。カメラを目の高さに。",
+  "pt": "Queixo alto ou baixo. Segure a câmera na altura dos olhos.",
+  "zh": "下巴偏高或偏低，请将相机与眼睛齐平。"
+ },
+ "Eyes look closed. Take another with eyes open.": {
+  "de": "Die Augen wirken geschlossen. Mach noch eins mit offenen Augen.",
+  "es": "Los ojos parecen cerrados. Haz otra con los ojos abiertos.",
+  "fr": "Yeux fermés. Reprenez avec les yeux ouverts.",
+  "hi": "आँखें बंद लगती हैं। खुली आँखों से दोबारा लें।",
+  "it": "Gli occhi sembrano chiusi. Rifalla a occhi aperti.",
+  "ja": "目が閉じているようです。開けて撮り直してください。",
+  "pt": "Os olhos parecem fechados. Tire outra com eles abertos.",
+  "zh": "眼睛像是闭着，请睁眼重拍。"
+ },
+ "That's a big smile. Most countries want a neutral face.": {
+  "de": "Das ist ein breites Lächeln. Die meisten Länder wollen ein neutrales Gesicht.",
+  "es": "Es una gran sonrisa. Casi todos los países piden cara neutra.",
+  "fr": "Grand sourire. La plupart des pays veulent un visage neutre.",
+  "hi": "बड़ी मुस्कान है। ज़्यादातर देश सामान्य चेहरा चाहते हैं।",
+  "it": "È un gran sorriso. Quasi tutti i Paesi vogliono un volto neutro.",
+  "ja": "大きな笑顔です。多くの国では自然な表情が必要です。",
+  "pt": "É um sorrisão. A maioria dos países quer rosto neutro.",
+  "zh": "笑得太大，多数国家要求表情自然。"
+ },
+ "The face is blurry. Hold steady and use more light.": {
+  "de": "Das Gesicht ist unscharf. Halte still und nutze mehr Licht.",
+  "es": "La cara está borrosa. Sujeta firme y usa más luz.",
+  "fr": "Visage flou. Tenez bien et ajoutez de la lumière.",
+  "hi": "चेहरा धुंधला है। हाथ स्थिर रखें और ज़्यादा रोशनी लें।",
+  "it": "Il viso è sfocato. Tieni fermo e usa più luce.",
+  "ja": "顔がぼやけています。明るい場所で動かさずに。",
+  "pt": "O rosto está borrado. Segure firme e use mais luz.",
+  "zh": "脸部模糊，请拿稳并增加光线。"
+ },
+ "The face is small in the photo. Step closer.": {
+  "de": "Das Gesicht ist zu klein. Geh näher ran.",
+  "es": "La cara sale pequeña. Acércate.",
+  "fr": "Visage trop petit. Rapprochez-vous.",
+  "hi": "चेहरा छोटा है। पास आएँ।",
+  "it": "Il viso è piccolo. Avvicinati.",
+  "ja": "顔が小さいです。近づいてください。",
+  "pt": "O rosto está pequeno. Chegue mais perto.",
+  "zh": "脸太小，请靠近些。"
+ },
+ "Too dark. Face a window or a lamp.": {
+  "de": "Zu dunkel. Dreh dich zu einem Fenster oder einer Lampe.",
+  "es": "Muy oscura. Ponte frente a una ventana o lámpara.",
+  "fr": "Trop sombre. Placez-vous face à une fenêtre ou une lampe.",
+  "hi": "बहुत अंधेरा। खिड़की या लैंप की ओर मुँह करें।",
+  "it": "Troppo scura. Mettiti davanti a una finestra o una lampada.",
+  "ja": "暗すぎます。窓やライトの方を向いてください。",
+  "pt": "Muito escura. Fique de frente para uma janela ou lâmpada.",
+  "zh": "太暗，请面向窗户或灯。"
+ },
+ "One side of the face is in shadow.": {
+  "de": "Eine Gesichtshälfte liegt im Schatten.",
+  "es": "Un lado de la cara está en sombra.",
+  "fr": "Un côté du visage est dans l'ombre.",
+  "hi": "चेहरे का एक हिस्सा छाया में है।",
+  "it": "Un lato del viso è in ombra.",
+  "ja": "顔の片側が影になっています。",
+  "pt": "Um lado do rosto está na sombra.",
+  "zh": "脸的一侧在阴影里。"
+ },
+ "The background is dark or busy. Stand in front of a plain light wall.": {
+  "de": "Der Hintergrund ist dunkel oder unruhig. Stell dich vor eine helle Wand.",
+  "es": "El fondo es oscuro o recargado. Ponte ante una pared clara y lisa.",
+  "fr": "Fond sombre ou chargé. Placez-vous devant un mur clair et uni.",
+  "hi": "बैकग्राउंड गहरा या भरा हुआ है। सादी हल्की दीवार के सामने खड़े हों।",
+  "it": "Lo sfondo è scuro o confuso. Mettiti davanti a una parete chiara.",
+  "ja": "背景が暗いか、ごちゃついています。明るい無地の壁の前で。",
+  "pt": "O fundo é escuro ou cheio. Fique diante de uma parede clara e lisa.",
+  "zh": "背景太暗或杂乱，请站在浅色纯色墙前。"
  }
 }

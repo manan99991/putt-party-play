@@ -65,6 +65,11 @@ fun PostItScreen() {
     var installedTick by remember { mutableStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { installedTick++ }   // they may have just installed the app
 
+    // Captions of what's said, written along the bottom once and used for every app. Off unless asked for; needs the phone's own listener.
+    val canCaption = remember { com.handytools.app.tools.builder.ExtraSteps.unavailable(ctx, com.handytools.app.tools.builder.Block.VIDEO_CAPTIONS) == null }
+    var captionsOn by remember { mutableStateOf(canCaption && prefs.getBoolean("captions", false)) }
+    var captioned by remember { mutableStateOf<Uri?>(null) }
+
     val chosen = chosenIds.mapNotNull { PostIt.platform(it) }
 
     fun makeAll() {
@@ -74,9 +79,20 @@ fun PostItScreen() {
         working = true; problem = null; note = null; step = ""
         scope.launch {
             val out = HashMap(made)
+            if (captionsOn && captioned == null) {
+                step = "Writing the captions…"
+                when (val o = runCatching { com.handytools.app.tools.builder.ExtraSteps.apply(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.VIDEO_CAPTIONS),
+                    com.handytools.app.tools.builder.Payload.Clip(u), false) }.getOrNull()) {
+                    is com.handytools.app.tools.builder.Outcome.Done -> captioned = (o.value as? com.handytools.app.tools.builder.Payload.Clip)?.uri
+                    is com.handytools.app.tools.builder.Outcome.Stopped -> note = o.why
+                    else -> note = "The captions couldn't be written, so the video is ready without them."
+                }
+            }
+            val from = if (captionsOn) captioned ?: u else u
+            val ff = PostIt.facts(ctx, from) ?: f
             val todo = chosen.filter { it.id !in out }
-            for (g in PostIt.groups(todo, f.seconds, f.bytes, f.width, f.height)) {
-                val parts = runCatching { PostIt.prepare(ctx, u, g[0]) { step = it } }.getOrDefault(emptyList())
+            for (g in PostIt.groups(todo, ff.seconds, ff.bytes, ff.width, ff.height)) {
+                val parts = runCatching { PostIt.prepare(ctx, from, g[0]) { step = it } }.getOrDefault(emptyList())
                 if (parts.isNotEmpty()) g.forEach { out[it.id] = parts }
             }
             made = out
@@ -86,7 +102,7 @@ fun PostItScreen() {
         }
     }
 
-    fun use(u: Uri) { source = u; made = emptyMap(); showing = null; makeAll() }
+    fun use(u: Uri) { source = u; captioned = null; made = emptyMap(); showing = null; makeAll() }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) }
@@ -133,6 +149,17 @@ fun PostItScreen() {
             }
         }
         Spacer(Modifier.height(HandyTokens.Space8))
+
+        if (canCaption) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(I18n.t("Write what's said on the video"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                androidx.compose.material3.Switch(captionsOn, { on ->
+                    captionsOn = on; prefs.edit().putBoolean("captions", on).apply()
+                    if (source != null) { made = emptyMap(); showing = null; makeAll() }
+                }, Modifier.testTag("post-captions"), enabled = !working)
+            }
+            Spacer(Modifier.height(HandyTokens.Space8))
+        }
 
         if (source == null) {
             Text(I18n.t("Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post."),
