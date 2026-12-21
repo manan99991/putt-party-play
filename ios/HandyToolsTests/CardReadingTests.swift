@@ -32,4 +32,21 @@ final class CardReadingTests: XCTestCase {
         XCTAssertEqual(b.name, "Rajesh Kumar"); XCTAssertEqual(b.company, "BRIGHTLINE LOGISTICS PVT LTD"); XCTAssertEqual(b.title, "Senior Sales Manager")
         XCTAssertEqual(b.address, "4th Floor, Nirlon Park Mumbai 400063")
     }
+
+    /// 21 Dec, Manan's cards: social handles read as names, slogans and a template's own filler read as the company.
+    func testHandlesSlogansAndFillerAreNeverANameOrACompany() {
+        let a = DataGrab.card("sarah_designs\nSarah O'Connor\nInterior Designer\nQuality you can trust\n@sarahdesigns\nInstagram: sarah.designs\n+1 312 555 0147\nsarah.oconnor@gmail.com")
+        XCTAssertEqual(a.name, "Sarah O'Connor"); XCTAssertEqual(a.company, ""); XCTAssertEqual(a.title, "Interior Designer")
+        let b = DataGrab.card("COMPANY NAME\nYOUR SLOGAN HERE\nMarcus Webb\nSales Manager\n+1 630 555 0101\nmarcus.webb@northpeak.com")
+        XCTAssertEqual(b.name, "Marcus Webb"); XCTAssertEqual(b.company, "")
+        let c = DataGrab.card("BrightPath\nBUILDING BETTER HOMES SINCE 1998\nTom Reyes\nProject Manager\nfacebook.com/brightpathhomes\ntom@brightpath.co\nwww.brightpath.co")
+        XCTAssertEqual(c.name, "Tom Reyes"); XCTAssertEqual(c.company, "BrightPath"); XCTAssertEqual(c.website, "www.brightpath.co")
+        let d = DataGrab.card("Green Valley\nAmit Desai\nConsultant\namit.desai@outlook.com\n+91 98201 45678")
+        XCTAssertEqual(d.name, "Amit Desai", "the line that agrees with the email address is the person")
+        let e = DataGrab.card("@studio.lumen\nlumen_studio\nPhotographer\nmaria.lopez@gmail.com\n+34 912 345 678")
+        XCTAssertEqual(e.name, "Maria Lopez", "spelled by the address when no name is printed"); XCTAssertEqual(e.company, "")
+        let f = DataGrab.card("Tagline Goes Here\ninfo@somewhere.com\n+1 312 555 0147"); XCTAssertEqual(f.name, ""); XCTAssertEqual(f.company, "")
+        let g = DataGrab.card("Every Little Thing\nNina Park\nOwner\nnina@everylittlething.com"); XCTAssertEqual(g.company, "Every Little Thing", "a company whose name reads like a slogan")
+        XCTAssertEqual(g.name, "Nina Park")
+    }
 }

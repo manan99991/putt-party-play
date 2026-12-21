@@ -122,11 +122,10 @@ struct StickerMakerView: View {
             }
             .frame(maxWidth: .infinity).frame(height: 320)
 
-            Picker(L("Kind"), selection: $animated) {
+            Segments(L("Kind"), selection: $animated) {
                 Label(L("Still"), systemImage: "photo").tag(false)
                 Label(L("Animated"), systemImage: "sparkles.rectangle.stack").tag(true)
-            }
-            .pickerStyle(.segmented).accessibilityIdentifier("sticker-kind")
+            }.accessibilityIdentifier("sticker-kind")
 
             if animated { motionPicker }
 

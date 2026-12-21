@@ -154,8 +154,7 @@ struct PDFProtectView: View {
                     }
                 }
             }
-            Picker("", selection: $prot.style) { ForEach(PDFSecure.Protection.Style.allCases) { Text(L($0.title)).tag($0) } }
-                .pickerStyle(.segmented)
+            Segments("", selection: $prot.style) { ForEach(PDFSecure.Protection.Style.allCases) { Text(L($0.title)).tag($0) } }
             HStack(spacing: 12) {
                 ForEach(PDFSecure.markColors, id: \.self) { c in
                     Button { prot.color = c } label: {

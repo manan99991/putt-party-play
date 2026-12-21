@@ -31,10 +31,10 @@ struct AudioMixView: View {
     /// Videos in → choose a video out (default) or just the sound.
     @ViewBuilder private var outputChoice: some View {
         if allVideos {
-            Picker("", selection: $keepPicture) {
+            Segments("", selection: $keepPicture) {
                 Label(L("Video"), systemImage: "film").tag(true)
                 Label(L("Sound only"), systemImage: "waveform").tag(false)
-            }.pickerStyle(.segmented).accessibilityIdentifier("mix-output")
+            }.accessibilityIdentifier("mix-output")
         }
     }
 
@@ -48,10 +48,10 @@ struct AudioMixView: View {
                 if let url = resultURL { result(url) }
                 else if !speedResults.isEmpty { speedResultList }
                 else {
-                    Picker("", selection: $mode) {
+                    Segments("", selection: $mode) {
                         Text(L("Join clips")).tag(Mode.join)
                         Text(L("Change speed")).tag(Mode.speed)
-                    }.pickerStyle(.segmented)
+                    }
                     if mode == .join { joinEditor } else { speedEditor }
                     if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     if working { ToolProgressBar(value: progress, label: mode == .join ? "Joining…" : "Changing speed…") }
@@ -104,9 +104,9 @@ struct AudioMixView: View {
                 outputChoice
                 if !makeVideo {
                     Text(L("Pause between clips")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    Picker("", selection: $gap) {
+                    Segments("", selection: $gap) {
                         ForEach(gaps, id: \.self) { g in Text(g == 0 ? L("None") : "\(g.formatted()) s").tag(g) }
-                    }.pickerStyle(.segmented)
+                    }
                 }
                 let total = clips.reduce(0) { $0 + $1.seconds } + (makeVideo ? 0 : gap * Double(clips.count - 1))
                 Text("\(L("Total")) \(AudioCompressView.duration(total))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

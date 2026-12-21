@@ -73,10 +73,10 @@ struct AudioCompressView: View {
             }
             .cardStyle(padding: HandySpacing.s12)
 
-            Picker("", selection: $mode) {
+            Segments("", selection: $mode) {
                 Text(L("Pick quality")).tag(Mode.quality)
                 Text(L("Fit under a size")).tag(Mode.fit)
-            }.pickerStyle(.segmented)
+            }
 
             if mode == .quality {
                 ForEach(AudioConvert.Level.allCases) { l in levelRow(l) }

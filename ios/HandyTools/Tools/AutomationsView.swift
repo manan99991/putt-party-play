@@ -417,11 +417,11 @@ struct NewAutomationSheet: View {
                         Label(L("Back up my contacts"), systemImage: "person.crop.circle.badge.checkmark").font(HandyFont.bodyStrong)
                         Text(L("A dated copy of everyone in Files, on the schedule you pick, with a nudge when it's saved."))
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                        Picker(L("How often"), selection: $backup.frequency) {
+                        Segments(L("How often"), selection: $backup.frequency) {
                             ForEach([BackupFrequency.off, .weekly, .monthly, .quarterly] + (backup.frequency == .custom ? [.custom] : []), id: \.self) { f in
                                 Text(f == .custom ? String(format: L("Every %@ days"), String(backup.customDays ?? 0)) : L(f.title)).tag(f)
                             }
-                        }.pickerStyle(.segmented)
+                        }
                         if backup.frequency != .off {
                             Button {
                                 Task { await ContactBackupReminder.testRun(); testedBackup = true }

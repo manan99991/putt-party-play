@@ -157,11 +157,10 @@ struct ShrinkView: View {
                         }
                         Spacer(minLength: 0)
                     }
-                    Picker("", selection: $m.keepNew) {
+                    Segments("", selection: $m.keepNew) {
                         Text(L("Keep new")).tag(true)
                         Text(L("Keep original")).tag(false)
-                    }
-                    .pickerStyle(.segmented).accessibilityIdentifier("shrink-keep")
+                    }.accessibilityIdentifier("shrink-keep")
                 }
                 .padding(HandySpacing.s12)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -307,10 +306,10 @@ struct PhotoCompare: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: HandySpacing.s12) {
-                Picker("", selection: $showNew) {
+                Segments("", selection: $showNew) {
                     Text("\(L("New")) · \(Shrinker.size(made.after))").tag(true)
                     Text("\(L("Original")) · \(Shrinker.size(made.before))").tag(false)
-                }.pickerStyle(.segmented)
+                }
                 Group {
                     if showNew, let i = UIImage(contentsOfFile: made.file.path) { Image(uiImage: i).resizable().scaledToFit() }
                     else if let o = original { Image(uiImage: o).resizable().scaledToFit() }

@@ -185,11 +185,10 @@ struct ReclaimView: View {
                         }
                         Spacer(minLength: 0)
                     }
-                    Picker("", selection: $m.keepNew) {
+                    Segments("", selection: $m.keepNew) {
                         Text(L("Keep new")).tag(true)
                         Text(L("Keep original")).tag(false)
-                    }
-                    .pickerStyle(.segmented).accessibilityIdentifier("reclaim-keep")
+                    }.accessibilityIdentifier("reclaim-keep")
                 }
                 .padding(HandySpacing.s12)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

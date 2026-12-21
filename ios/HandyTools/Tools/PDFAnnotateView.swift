@@ -72,10 +72,10 @@ struct PDFAnnotateView: View {
 
     private var editor: some View {
         VStack(spacing: HandySpacing.s12) {
-            Picker("", selection: $mode) {
+            Segments("", selection: $mode) {
                 Text(L("Highlight")).tag(Mode.highlight)
                 Text(L("Draw")).tag(Mode.draw)
-            }.pickerStyle(.segmented)
+            }
             colorRow
             if pages.count > 1 { pager }
             canvas(pages[page])

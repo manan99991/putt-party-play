@@ -736,7 +736,7 @@ private struct PlanContactView: View {
     var body: some View {
         Form {
             Section {
-                Picker(L("What"), selection: $kind) { ForEach(ContactBook.PlanKind.allCases) { Text(L($0.title)).tag($0) } }.pickerStyle(.segmented)
+                Segments(L("What"), selection: $kind) { ForEach(ContactBook.PlanKind.allCases) { Text(L($0.title)).tag($0) } }
                 DatePicker(L("When"), selection: $start, in: Date()...)
                 Picker(L("Remind me"), selection: $remindBefore) {
                     Text(L("At the time")).tag(0); Text(L("10 min before")).tag(10); Text(L("30 min before")).tag(30); Text(L("1 hour before")).tag(60); Text(L("1 day before")).tag(1440)

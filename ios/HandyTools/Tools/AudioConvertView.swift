@@ -215,10 +215,9 @@ struct AudioConvertView: View {
     private var formatPicker: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Convert to")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Picker("", selection: $format) {
+            Segments("", selection: $format) {
                 ForEach(AudioConvert.Format.allCases) { Text($0.title).tag($0) }
             }
-            .pickerStyle(.segmented)
             .accessibilityIdentifier("audio-format")
             Text(L(format.detail)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }

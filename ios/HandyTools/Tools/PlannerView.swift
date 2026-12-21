@@ -30,7 +30,7 @@ struct PlannerView: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
             } else {
-                Picker("", selection: $tab) { ForEach(Tab.allCases, id: \.rawValue) { Text(L($0.title)).tag($0) } }.pickerStyle(.segmented)
+                Segments("", selection: $tab) { ForEach(Tab.allCases, id: \.rawValue) { Text(L($0.title)).tag($0) } }
                 switch tab {
                 case .today: todayList
                 case .week: weekList

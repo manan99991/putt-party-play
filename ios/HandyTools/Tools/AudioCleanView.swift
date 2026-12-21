@@ -164,10 +164,9 @@ struct AudioCleanView: View {
     private var formatPicker: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Save as")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            Picker("", selection: $format) {
+            Segments("", selection: $format) {
                 ForEach(outputFormats) { Text($0.title).tag($0) }
             }
-            .pickerStyle(.segmented)
             .accessibilityIdentifier("audioclean-format")
             .onChange(of: format) { _, _ in clearResult() }
             Text(L(format.detail)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

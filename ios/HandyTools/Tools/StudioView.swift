@@ -249,7 +249,7 @@ struct StudioView: View {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(0..<resizeOptions.count, id: \.self) { i in HChip(text: resizeOptions[i].0, selected: sizeLimitIdx == nil && resizeIdx == i) { resizeIdx = i; sizeLimitIdx = nil; reset() } }
                 }
-                Picker(L("Format"), selection: $format) { ForEach(ImageStudio.Format.allCases, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented)
+                Segments(L("Format"), selection: $format) { ForEach(ImageStudio.Format.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
                     .onChange(of: format) { _, _ in reset() }
                 Text("\(L("Now")) \(SizeTarget.format(originalBytes)). \(L("Location and camera details are left out of the copy."))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }

@@ -150,8 +150,7 @@ struct FitItView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .onChange(of: customValue) { _, _ in applyCustom() }
-                Picker(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }
-                    .pickerStyle(.segmented).frame(width: 120)
+                Segments(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.frame(width: 120)
                     .onChange(of: customUnitMB) { _, _ in applyCustom() }
             }
         }

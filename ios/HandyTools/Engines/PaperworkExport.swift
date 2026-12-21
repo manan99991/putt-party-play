@@ -90,7 +90,7 @@ struct PaperworkExportCard: View {
             Label(L("Paperwork for the year"), systemImage: "archivebox").font(HandyFont.bodyStrong)
             Text(L("One .zip for taxes, your accountant or a claim: a spreadsheet of every receipt, one of your bills and letters, and every receipt photo named by date and store."))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Picker(L("Year"), selection: $year) { ForEach(years, id: \.self) { Text(String($0)).tag($0) } }.pickerStyle(.segmented)
+            Segments(L("Year"), selection: $year) { ForEach(years, id: \.self) { Text(String($0)).tag($0) } }
                 .onChange(of: year) { _, _ in pack = nil }
             if let p = pack {
                 Label("\(p.receipts) \(L("receipts")) · \(p.letters) \(L("bills and letters")) · \(p.photos) \(L("photos"))", systemImage: "checkmark.circle.fill")

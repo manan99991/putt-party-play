@@ -226,11 +226,9 @@ struct AudioEditView: View {
             Divider()
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 Text(L("Start and end")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                Picker("", selection: $ends) { ForEach(Ends.allCases) { Text(L($0.title)).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments("", selection: $ends) { ForEach(Ends.allCases) { Text(L($0.title)).tag($0) } }
                 Text(L("Save as")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                Picker("", selection: $format) { ForEach(outputFormats) { Text($0.title).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments("", selection: $format) { ForEach(outputFormats) { Text($0.title).tag($0) } }
                     .accessibilityIdentifier("audioedit-format")
                 Text(L(format == .m4a ? "Small, plays everywhere." : "Full quality, larger file."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

@@ -24,7 +24,7 @@ struct RestView: View {
                 "Turn on the bedtime nudge once; every night it reminds you to wind down.",
                 "Night recorder: start it, put the phone by the bed, and see in the morning when it was noisy.",
             ])
-            Picker(L(""), selection: $tab) { Text(L("Sounds")).tag(0); Text(L("Night recorder")).tag(1) }.pickerStyle(.segmented)
+            Segments(L(""), selection: $tab) { Text(L("Sounds")).tag(0); Text(L("Night recorder")).tag(1) }
             if tab == 0 { soundsPanel } else { recorderPanel }
         }
         .onDisappear { if !player.playing && !recorder.armed { player.stop() } }

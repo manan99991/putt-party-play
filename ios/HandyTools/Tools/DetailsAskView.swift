@@ -53,7 +53,7 @@ struct AskDetailsSheet: View {
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     field(L("Your name (so they know who's asking)"), $myName).accessibilityIdentifier("details-myname")
                     field(L("Their name (optional)"), $to)
-                    Picker("", selection: $work) { Text(L("Personal")).tag(false); Text(L("Work")).tag(true) }.pickerStyle(.segmented)
+                    Segments("", selection: $work) { Text(L("Personal")).tag(false); Text(L("Work")).tag(true) }
                     Text(L("Ask for")).font(HandyFont.bodyStrong)
                     HandyFlow {
                         ForEach(DetailsAsk.Field.allCases, id: \.self) { f in

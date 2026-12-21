@@ -73,10 +73,9 @@ struct PDFConvertView: View {
 
     private var editor: some View {
         VStack(spacing: HandySpacing.s12) {
-            Picker("", selection: $mode) {
+            Segments("", selection: $mode) {
                 ForEach(Mode.allCases, id: \.self) { Text(L($0.title)).tag($0) }
             }
-            .pickerStyle(.segmented)
             .accessibilityIdentifier("convert-mode")
 
             if pages.count > 1 { pager }

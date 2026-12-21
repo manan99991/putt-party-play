@@ -390,9 +390,9 @@ private struct CareCard: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
 
                 step(1, "If a dose isn't marked Taken, nudge again") {
-                    Picker(L("Nudge again"), selection: $followUp) {
+                    Segments(L("Nudge again"), selection: $followUp) {
                         Text(L("Off")).tag(0); Text("15 min").tag(15); Text("30 min").tag(30); Text("1 hour").tag(60)
-                    }.pickerStyle(.segmented).accessibilityIdentifier("care-followup")
+                    }.accessibilityIdentifier("care-followup")
                     Text(L(followUp == 0 ? "Off — one alert per dose." : "A second alert comes if Taken wasn't tapped. Tapping Taken on either one stops the other."))
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }

@@ -898,14 +898,14 @@ struct BuilderView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
                         }
-                        Picker(L("What do you have?"), selection: $have) {
+                        Segments(L("What do you have?"), selection: $have) {
                             Text(L("All")).tag(ChainKind?.none)
                             Text(L("Photo")).tag(ChainKind?.some(.image))
                             Text(L("Text")).tag(ChainKind?.some(.text))
                             Text(L("Video")).tag(ChainKind?.some(.video))
                             Text(L("Sound")).tag(ChainKind?.some(.audio))
                             Text(L("PDF")).tag(ChainKind?.some(.pdf))
-                        }.pickerStyle(.segmented).accessibilityIdentifier("starter-filter")
+                        }.accessibilityIdentifier("starter-filter")
                         if have == nil {
                             bigJobsSection
                             ForEach(Array(BuilderIntro.sections().enumerated()), id: \.offset) { _, sec in
@@ -2471,12 +2471,12 @@ private struct ChainEditor: View {
                 Text(L("Write {date} where today's date should go.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             Text(L("Then")).font(HandyFont.bodyStrong)
-            Picker(L("Then"), selection: kind) {
+            Segments(L("Then"), selection: kind) {
                 Text(L("Share")).tag(ChainFinish.Kind.share)
                 Text(L("Email")).tag(ChainFinish.Kind.mail)
                 Text(L("Message")).tag(ChainFinish.Kind.message)
                 if endKind == .text { Text(L("Open")).tag(ChainFinish.Kind.open) }
-            }.pickerStyle(.segmented).accessibilityIdentifier("finish-kind")
+            }.accessibilityIdentifier("finish-kind")
             if kind.wrappedValue == .open {
                 Text(L("When the tool finishes, the link it made opens.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
@@ -2797,35 +2797,35 @@ private struct ChainEditor: View {
                 ForEach(ChainImage.sizes, id: \.value) { s in Text(s.label).tag(s.value) }
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .cleanText:
-            Picker(L("Keep as"), selection: Binding(get: { chain.steps[i].settings["shape"] ?? "lines" }, set: { chain.steps[i].settings["shape"] = $0 })) {
+            Segments(L("Keep as"), selection: Binding(get: { chain.steps[i].settings["shape"] ?? "lines" }, set: { chain.steps[i].settings["shape"] = $0 })) {
                 Text(L("Keep lines")).tag("lines"); Text(L("One paragraph")).tag("paragraph")
-            }.pickerStyle(.segmented)
+            }
         case .summarize:
             let n = Int(chain.steps[i].settings["sentences"] ?? "3") ?? 3
             Stepper("\(n) sentences", value: Binding(get: { n }, set: { chain.steps[i].settings["sentences"] = String($0) }), in: 1...8).font(HandyFont.caption)
-            Picker(L("As"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "paragraph" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            Segments(L("As"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "paragraph" }, set: { chain.steps[i].settings["format"] = $0 })) {
                 Text(L("Paragraph")).tag("paragraph"); Text(L("Bullets")).tag("bullets")
-            }.pickerStyle(.segmented)
+            }
         case .videoShrink:
-            Picker(L("Size limit"), selection: Binding(get: { ChainText.videoLimit(chain.steps[i].settings["mb"]) }, set: { chain.steps[i].settings["mb"] = String($0) })) {
+            Segments(L("Size limit"), selection: Binding(get: { ChainText.videoLimit(chain.steps[i].settings["mb"]) }, set: { chain.steps[i].settings["mb"] = String($0) })) {
                 ForEach(ChainText.videoLimits, id: \.self) { Text("\($0) MB").tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .returnBy:
-            Picker(L("Return window"), selection: Binding(get: { ChainText.returnDays(chain.steps[i].settings["days"]) }, set: { chain.steps[i].settings["days"] = String($0) })) {
+            Segments(L("Return window"), selection: Binding(get: { ChainText.returnDays(chain.steps[i].settings["days"]) }, set: { chain.steps[i].settings["days"] = String($0) })) {
                 ForEach(ChainText.returnWindows, id: \.self) { Text("\($0) days").tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .videoTrim:
-            Picker(L("Which part"), selection: Binding(get: { chain.steps[i].settings["side"] == "last" ? "last" : "first" }, set: { chain.steps[i].settings["side"] = $0 })) {
+            Segments(L("Which part"), selection: Binding(get: { chain.steps[i].settings["side"] == "last" ? "last" : "first" }, set: { chain.steps[i].settings["side"] = $0 })) {
                 Text(L("The start")).tag("first"); Text(L("The end")).tag("last")
-            }.pickerStyle(.segmented)
+            }
             let secs = Int(chain.steps[i].settings["secs"] ?? "") ?? 30
-            Picker(L("How long"), selection: Binding(get: { secs }, set: { chain.steps[i].settings["secs"] = String($0) })) {
+            Segments(L("How long"), selection: Binding(get: { secs }, set: { chain.steps[i].settings["secs"] = String($0) })) {
                 ForEach(ChainText.trimLengths.contains(secs) ? ChainText.trimLengths : (ChainText.trimLengths + [secs]).sorted(), id: \.self) { Text("\($0) sec").tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .videoRotate:
-            Picker(L("Turn"), selection: Binding(get: { chain.steps[i].settings["turn"] ?? "right" }, set: { chain.steps[i].settings["turn"] = $0 })) {
+            Segments(L("Turn"), selection: Binding(get: { chain.steps[i].settings["turn"] ?? "right" }, set: { chain.steps[i].settings["turn"] = $0 })) {
                 Text(L("Right")).tag("right"); Text(L("Left")).tag("left"); Text(L("Upside down")).tag("flip")
-            }.pickerStyle(.segmented)
+            }
         case .translate:
             Picker(L("Into"), selection: Binding(get: { ChainText.languageCode(chain.steps[i].settings["to"]) }, set: { chain.steps[i].settings["to"] = $0 })) {
                 ForEach(ChainText.languages, id: \.code) { Text($0.name).tag($0.code) }
@@ -2840,9 +2840,9 @@ private struct ChainEditor: View {
             }.pickerStyle(.menu).font(HandyFont.caption)
         case .pdfShrink:
             let limit = ChainText.pdfLimit(chain.steps[i].settings["mb"])
-            Picker(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = String($0) })) {
+            Segments(L("Size limit"), selection: Binding(get: { limit }, set: { chain.steps[i].settings["mb"] = String($0) })) {
                 ForEach(ChainText.pdfLimits.contains(limit) ? ChainText.pdfLimits : (ChainText.pdfLimits + [limit]).sorted(), id: \.self) { Text("\($0) MB").tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .pdfLock:
             SecureField(L("Password"), text: Binding(get: { chain.steps[i].settings["password"] ?? "" }, set: { chain.steps[i].settings["password"] = $0 }))
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -2855,9 +2855,9 @@ private struct ChainEditor: View {
                 .accessibilityIdentifier("lock-mark")
             TextField(L("Who is this copy for? (optional)"), text: Binding(get: { chain.steps[i].settings["for"] ?? "" }, set: { chain.steps[i].settings["for"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
-            Picker(L("Watermark"), selection: Binding(get: { chain.steps[i].settings["style"] ?? "diagonal" }, set: { chain.steps[i].settings["style"] = $0 })) {
+            Segments(L("Watermark"), selection: Binding(get: { chain.steps[i].settings["style"] ?? "diagonal" }, set: { chain.steps[i].settings["style"] = $0 })) {
                 ForEach(PDFSecure.Protection.Style.allCases) { Text(L($0.title)).tag($0.rawValue) }
-            }.pickerStyle(.segmented)
+            }
             Toggle(L("Block printing"), isOn: Binding(get: { chain.steps[i].settings["noprint"] == "1" }, set: { chain.steps[i].settings["noprint"] = $0 ? "1" : "0" }))
                 .font(HandyFont.caption).tint(HandyColor.accent)
             Toggle(L("Block copying the words"), isOn: Binding(get: { chain.steps[i].settings["nocopy"] == "1" }, set: { chain.steps[i].settings["nocopy"] = $0 ? "1" : "0" }))
@@ -2867,9 +2867,9 @@ private struct ChainEditor: View {
                 .keyboardType(.numbersAndPunctuation).autocorrectionDisabled()
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
         case .emojiFaces:
-            Picker(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(chain.steps[i].settings["emoji"]) }, set: { chain.steps[i].settings["emoji"] = $0 })) {
+            Segments(L("Emoji"), selection: Binding(get: { ChainText.faceEmoji(chain.steps[i].settings["emoji"]) }, set: { chain.steps[i].settings["emoji"] = $0 })) {
                 ForEach(ChainText.faceEmojis, id: \.self) { Text($0).tag($0) }
-            }.pickerStyle(.segmented)
+            }
         case .meme:
             TextField(L("Top line"), text: Binding(get: { chain.steps[i].settings["top"] ?? "" }, set: { chain.steps[i].settings["top"] = $0 }))
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-top")
@@ -2877,9 +2877,9 @@ private struct ChainEditor: View {
                 .font(HandyFont.caption).padding(HandySpacing.s8).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8)).accessibilityIdentifier("meme-bottom")
             Text(L("Leave them empty to type new words every time you run the tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .videoSpeed:
-            Picker(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == chain.steps[i].settings["speed"] }?.id ?? "slow" }, set: { chain.steps[i].settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { ChainText.speeds.first { $0.id == chain.steps[i].settings["speed"] }?.id ?? "slow" }, set: { chain.steps[i].settings["speed"] = $0 })) {
                 ForEach(ChainText.speeds, id: \.id) { Text($0.name).tag($0.id) }
-            }.pickerStyle(.segmented)
+            }
         case .artFilter:
             Picker(L("Style"), selection: Binding(get: { PixelArt.style(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
                 ForEach(PixelArt.styles, id: \.id) { Text($0.name).tag($0.id) }
@@ -2920,22 +2920,22 @@ private struct ChainEditor: View {
                 }
             Text(L(Boomerang.style(current).line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .convertImage:
-            Picker(L("Format"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "JPG" }, set: { chain.steps[i].settings["format"] = $0 })) {
+            Segments(L("Format"), selection: Binding(get: { chain.steps[i].settings["format"] ?? "JPG" }, set: { chain.steps[i].settings["format"] = $0 })) {
                 ForEach(ImageStudio.Format.allCases, id: \.rawValue) { Text($0.rawValue).tag($0.rawValue) }
-            }.pickerStyle(.segmented)
+            }
         case .photoPdf:
-            Picker(L("Page size"), selection: Binding(get: { chain.steps[i].settings["pagesize"] ?? "auto" }, set: { chain.steps[i].settings["pagesize"] = $0 })) {
+            Segments(L("Page size"), selection: Binding(get: { chain.steps[i].settings["pagesize"] ?? "auto" }, set: { chain.steps[i].settings["pagesize"] = $0 })) {
                 Text(L("Fit the photo")).tag("auto"); Text(L("A4")).tag("a4"); Text(L("US Letter")).tag("letter")
-            }.pickerStyle(.segmented)
+            }
             Toggle(L("Searchable text (find & copy)"), isOn: Binding(get: { chain.steps[i].settings["searchable"] != "false" }, set: { chain.steps[i].settings["searchable"] = $0 ? "true" : "false" })).font(HandyFont.caption)
         case .readAloud:
-            Picker(L("Speed"), selection: Binding(get: { chain.steps[i].settings["speed"] ?? "normal" }, set: { chain.steps[i].settings["speed"] = $0 })) {
+            Segments(L("Speed"), selection: Binding(get: { chain.steps[i].settings["speed"] ?? "normal" }, set: { chain.steps[i].settings["speed"] = $0 })) {
                 Text(L("Slow")).tag("slow"); Text(L("Normal")).tag("normal"); Text(L("Fast")).tag("fast")
-            }.pickerStyle(.segmented)
+            }
         case .makeQr:
-            Picker(L("Sturdiness"), selection: Binding(get: { chain.steps[i].settings["sturdiness"] ?? "normal" }, set: { chain.steps[i].settings["sturdiness"] = $0 })) {
+            Segments(L("Sturdiness"), selection: Binding(get: { chain.steps[i].settings["sturdiness"] ?? "normal" }, set: { chain.steps[i].settings["sturdiness"] = $0 })) {
                 Text(L("Normal")).tag("normal"); Text(L("High")).tag("high")
-            }.pickerStyle(.segmented)
+            }
             Text(L("High survives scuffs and a logo in the middle.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .passportPhoto:
             Picker(L("Country"), selection: Binding(get: { chain.steps[i].settings["country"] ?? "us" }, set: { chain.steps[i].settings["country"] = $0 })) {
@@ -4048,11 +4048,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if mergeable {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How to save them", icon: "doc.on.doc")
-                Picker("", selection: Binding(get: { merging }, set: { mergePDFs = $0 })) {
+                Segments("", selection: Binding(get: { merging }, set: { mergePDFs = $0 })) {
                     Text(L("One PDF")).tag(true)
                     Text("\(urls.count) separate PDFs").tag(false)
-                }
-                .pickerStyle(.segmented).accessibilityIdentifier("batch-merge")
+                }.accessibilityIdentifier("batch-merge")
                 if merging, let m = mergedPDF {
                     Label("\(PDFMerge.pageCount(m)) pages in one PDF · \(SizeTarget.fileSize(m).map(SizeTarget.format) ?? "")", systemImage: "doc.richtext")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

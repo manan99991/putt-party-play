@@ -147,10 +147,10 @@ struct RingtoneView: View {
 
     private var trimControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Picker(L("Kind"), selection: $textTone) {
+            Segments(L("Kind"), selection: $textTone) {
                 Text(L("Ringtone · up to 30 s")).tag(false)
                 Text(L("Text tone · up to 10 s")).tag(true)
-            }.pickerStyle(.segmented)
+            }
             .onChange(of: textTone) { _, _ in length = min(length, maxLen); if autoPicked { pickBest() }; clearResult() }
             if !levels.isEmpty {
                 waveform

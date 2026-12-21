@@ -327,6 +327,32 @@ enum DataGrab {
         return out
     }
 
+    /// Words on a card that are nobody's name and no company: a social handle, a label, a template's own filler ("Company
+    /// Name", "Your slogan here"), a slogan. 21 Dec, Manan's cards: names came out as Instagram handles, and "TAGLINE GOES
+    /// HERE" or a slogan was saved as the company.
+    enum CardNoise { case handle, label, filler, slogan }
+    static func cardNoise(_ raw: String) -> CardNoise? {
+        let t = raw.trimmingCharacters(in: .whitespaces)
+        func has(_ p: String) -> Bool { t.range(of: p, options: [.regularExpression, .caseInsensitive]) != nil }
+        let net = "(?:instagram|insta|ig|facebook|fb|twitter|tiktok|linkedin|snapchat|youtube|pinterest|behance|dribbble|whatsapp|wechat|telegram|skype|threads|github)"
+        if t.contains("@") && !t.contains(" ") || has(#"^@\s*\S+"#) || has("^\(net)\\s*[:/@|-]") || has("^\(net)\\s+\\S+$") || has("^\(net)$") { return .handle }
+        // One run-together word with an underscore, a leading slash or trailing numbers: brightpath_co, /sarahdesigns, janedoe88.
+        if !t.contains(" "), has(#"^/?[a-z0-9.]*_[a-z0-9._]*$"#) || has(#"^/[a-z0-9._-]{3,}$"#) || t.range(of: #"^[a-z.]{4,}\d{1,4}$"#, options: .regularExpression) != nil { return .handle }
+        if has(#"^(?:tel|telephone|phone|mobile|mob|cell|office|direct|fax|e-?mail|web|website|address|addr|p|t|m|f|e|w|a|scan me|scan here|follow us|find us|visit us|call us|contact|contact us|hours|open)\s*[:.]?$"#) { return .label }
+        if has(#"\blorem\b|\bipsum\b|\b(?:goes|go) here\b|^(?:insert|enter|add)\s+(?:your|company|name|logo|text)"#)
+            || has(#"^(?:your|the|my)?\s*(?:company|business|brand|studio|full|first|last|sur|sample|client|job|position|tag\s*line|slogan|motto|logo|real|website|street|city|state|address)\s*(?:name|title|tagline|slogan|logo|position|address|line\s*\d?|here|text|state|zip)?(?:\s+(?:here|surname|tagline|slogan|text))?$"#)
+                && has(#"name|title|slogan|tag\s*line|motto|logo|here|position|address|\btext\b"#)
+            || has(#"^(?:your|name)\s+(?:name|surname|here|last\s*name|company|business|logo|slogan|tagline)(?:\s+(?:here|name))?$"#) { return .filler }
+        let words = t.lowercased().split { !($0.isLetter || $0 == "'" || $0 == "’") }.map(String.init)
+        guard words.count >= 3 else { return has(#"^(?:since|est\.?|established)\s+\d{4}$"#) ? .slogan : nil }
+        if has(#"\b(?:inc|llc|llp|ltd|limited|gmbh|corp|plc)\b\.?$"#) { return nil }
+        let talk: Set<String> = ["your", "you", "we", "our", "us", "we're", "you're", "that", "is", "are", "every", "always", "where", "when", "because", "makes", "making",
+                                 "it", "it's", "just", "never", "more", "than", "since", "with"]
+        if words.contains(where: talk.contains) || t.hasSuffix("!") || t.hasSuffix("?") || t.hasSuffix(".") && words.count >= 4 { return .slogan }
+        if t.hasPrefix("\"") || t.hasPrefix("“") || t.hasPrefix("'") && t.hasSuffix("'") { return .slogan }
+        return nil
+    }
+
     static func card(_ text: String) -> Card {
         var c = Card()
         let cells = cardCells(text)
@@ -361,7 +387,19 @@ enum DataGrab {
         } else if let ci = cells.firstIndex(where: { $0.text.range(of: cityLine, options: .regularExpression) != nil }) {
             c.address = cells[ci].text; addressCells.insert(ci)
         }
-        let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 }
+        // A slogan-shaped line is still the company when it spells the company's own web or email address.
+        func bare(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
+        var hosts: [String] = c.emails.compactMap { $0.split(separator: "@").last.map(String.init) }
+        hosts.append(c.website.lowercased().replacingOccurrences(of: #"^(?:https?://)?(?:www\.)?"#, with: "", options: .regularExpression))
+        let ownNames: [String] = hosts.compactMap { $0.split(separator: ".").first.map { bare(String($0)) } }.filter { $0.count >= 4 }
+        func noise(_ t: String) -> Bool {
+            switch cardNoise(t) {
+            case nil: return false
+            case .slogan: return !ownNames.contains(bare(t))
+            default: return true
+            }
+        }
+        let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 && !noise(cells[$0].text) }
         func cell(_ i: Int) -> String { cells[i].text }
         let companyWord = #"\b(inc|llc|llp|plc|ltd|limited|gmbh|ag|sa|corp|corporation|incorporated|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|technology|consulting|robotics|systems|bank|university|college|school|academy|institute|hospital|clinic|dental|medical|health|healthcare|pharmacy|design|media|realty|properties|law|associates|& co|enterprises|holdings|industries|international|global|services|ventures|capital|foods|motors|builders|construction|restaurant|cafe|café|bakery|salon|spa|fitness|foundation|church|hotel|travel|insurance|logistics|electric|plumbing|auto|automotive|software|networks|analytics|digital|marketing|communications|productions|records|publishing|press|architects|engineering|energy|pharma|biotech|bio)\b"#
         let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
@@ -410,9 +448,24 @@ enum DataGrab {
             c.company = name
         }
         let rest = candidates.filter { $0 != ti && !companyParts.contains($0) }
-        c.name = rest.first { cell($0).range(of: personLike, options: .regularExpression) != nil }.map(cell)
-            ?? rest.first { cell($0).range(of: #"^[A-Za-z][A-Za-z'’.-]*(?: [A-Za-z][A-Za-z'’.-]*){1,3}$"#, options: .regularExpression) != nil }.map(cell)
-            ?? rest.first.map(cell) ?? ""
+        // The person: the line that agrees with their email address (sarah.oconnor@…) before any other name-shaped line.
+        let mailbox = (c.emails.first?.split(separator: "@").first).map { $0.lowercased() } ?? ""
+        let mailLetters = mailbox.filter(\.isLetter)
+        func agrees(_ i: Int) -> Bool {
+            let w = cell(i).lowercased().split(separator: " ").map { $0.filter(\.isLetter) }.filter { $0.count >= 3 }
+            return mailLetters.count >= 3 && w.contains { mailLetters.contains($0) }
+        }
+        let people = rest.filter { cell($0).range(of: personLike, options: .regularExpression) != nil }
+        let plain = #"^\p{L}[\p{L}'’.-]*(?: \p{L}[\p{L}'’.-]*){1,3}$"#
+        func ordinary(_ i: Int) -> Bool { cell(i).range(of: #"\b(?:the|of|and|to|in|for|a|an|on|at|by)\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        c.name = (people.first(where: agrees) ?? people.first ?? rest.first { cell($0).range(of: plain, options: .regularExpression) != nil && !ordinary($0) }
+                  ?? rest.first { cell($0).split(separator: " ").count == 1 && agrees($0) }).map(cell) ?? ""
+        if c.name.isEmpty {
+            // No readable name printed: first.last@ spells it, unless it's a shared mailbox.
+            let parts = mailbox.split(whereSeparator: { $0 == "." || $0 == "_" })
+            let shared: Set<String> = ["info", "hello", "contact", "sales", "support", "office", "admin", "team", "mail", "hi", "help", "billing", "service", "your", "name", "first", "last"]
+            if parts.count == 2, parts.allSatisfy({ p in p.count >= 2 && p.allSatisfy(\.isLetter) && !shared.contains(String(p)) }) { c.name = parts.map { $0.capitalized }.joined(separator: " ") }
+        }
         return c
     }
 

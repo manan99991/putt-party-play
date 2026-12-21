@@ -186,8 +186,7 @@ struct MeasureARView: View {
                 Button { ar.reset() } label: { Image(systemName: "arrow.counterclockwise").accessibilityLabel(L("Start over")).frame(width: 36, height: 36) }
                     .compactButton().disabled(ar.points.isEmpty)
             }
-            Picker(L("Units"), selection: $metric) { Text(L("ft/in")).tag(false); Text(L("m/cm")).tag(true) }
-                .pickerStyle(.segmented).frame(width: 180)
+            Segments(L("Units"), selection: $metric) { Text(L("ft/in")).tag(false); Text(L("m/cm")).tag(true) }.frame(width: 180)
                 .onChange(of: metric) { _, m in ar.metric = m; ar.redraw() }
                 .onAppear { ar.metric = metric }
             results(j)

@@ -243,7 +243,7 @@ struct VideoView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .onChange(of: customValue) { _, _ in applyCustom() }
-                Picker(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.pickerStyle(.segmented).frame(width: 120)
+                Segments(L("Unit"), selection: $customUnitMB) { Text(L("MB")).tag(true); Text(L("KB")).tag(false) }.frame(width: 120)
                     .onChange(of: customUnitMB) { _, _ in applyCustom() }
             }
             if duration > 0 {
@@ -344,10 +344,10 @@ struct VideoView: View {
                 .onChange(of: socialPlace) { _, id in
                     if let p = SocialPost.platform(id) { socialFormat = VideoFormat.spec(for: p) }
                 }
-            Picker("", selection: $socialFit) {
+            Segments("", selection: $socialFit) {
                 Text(L("Fill the frame")).tag(false)
                 Text(L("Show whole video")).tag(true)
-            }.pickerStyle(.segmented)
+            }
             note(socialFit
                  ? "Keeps the whole picture, over a soft blurred copy of itself instead of black bars. \(Int(socialFormat.size.width))×\(Int(socialFormat.size.height)), sound kept."
                  : "Crops to the centre so it fills the screen with no bars. \(Int(socialFormat.size.width))×\(Int(socialFormat.size.height)), sound kept.")

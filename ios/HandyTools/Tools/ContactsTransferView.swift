@@ -36,10 +36,10 @@ struct ContactsTransferView: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
             Section(L("3. How")) {
-                Picker(L("How"), selection: $move) {
+                Segments(L("How"), selection: $move) {
                     Text(L("Copy (keep originals)")).tag(false)
                     Text(L("Move (remove from old)")).tag(true)
-                }.pickerStyle(.segmented)
+                }
                 if move { Text(L("Move removes the originals from the first account once the copies are saved. A backup file is made first.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             }
             Section {

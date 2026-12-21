@@ -163,7 +163,7 @@ struct GPSDashboardView: View {
                 Text(GeoFormat.speedUnit(metric: metric)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textSecondary)
             }
             HStack(spacing: HandySpacing.s8) {
-                Picker(L("Units"), selection: $metric) { Text(L("mph")).tag(false); Text(L("km/h")).tag(true) }.pickerStyle(.segmented).frame(width: 150)
+                Segments(L("Units"), selection: $metric) { Text(L("mph")).tag(false); Text(L("km/h")).tag(true) }.frame(width: 150)
                 Spacer()
                 Button { hud = true } label: { Label(L("HUD"), systemImage: "car.windshield") }.compactButton()
             }

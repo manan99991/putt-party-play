@@ -6,3 +6,5 @@ HandyToolsTests/VideoFXTests
 HandyToolsTests/ComicPanelsTests
 HandyToolsTests/VoiceMemoTests
 HandyToolsTests/PickSeveralTests
+HandyToolsTests/SegmentsTests
+HandyToolsTests/CardReadingTests

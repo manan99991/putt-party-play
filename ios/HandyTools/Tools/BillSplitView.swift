@@ -109,8 +109,7 @@ struct BillSplitView: View {
                 HStack {
                     Text(L("Tip")).font(HandyFont.caption)
                     Spacer()
-                    Picker(L("Tip"), selection: $tipPercent) { ForEach([0.0, 15, 18, 20, 25], id: \.self) { Text("\(Int($0))%").tag($0) } }
-                        .pickerStyle(.segmented).frame(maxWidth: 240)
+                    Segments(L("Tip"), selection: $tipPercent) { ForEach([0.0, 15, 18, 20, 25], id: \.self) { Text("\(Int($0))%").tag($0) } }.frame(maxWidth: 240)
                 }
             }
             Divider()

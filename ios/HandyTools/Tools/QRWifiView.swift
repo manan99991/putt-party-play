@@ -110,7 +110,7 @@ struct QRWifiView: View {
             case 1:
                 field("Network name (SSID)", $ssid)
                 secureField("Password", $password)
-                Picker(L("Security"), selection: $security) { Text(L("WPA/WPA2/3")).tag(0); Text(L("WEP")).tag(1); Text(L("Open")).tag(2) }.pickerStyle(.segmented)
+                Segments(L("Security"), selection: $security) { Text(L("WPA/WPA2/3")).tag(0); Text(L("WEP")).tag(1); Text(L("Open")).tag(2) }
                 Toggle(L("Hidden network"), isOn: $hidden).tint(HandyColor.accent).font(HandyFont.body)
             case 2:
                 field("Full name", $cName); field("Phone", $cPhone); field("Email", $cEmail); field("Company (optional)", $cOrg)
@@ -122,7 +122,7 @@ struct QRWifiView: View {
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .overlay(alignment: .topLeading) { if batch.isEmpty { Text(L("One link or text per line — one QR each")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
             }
-            Picker(L("Size"), selection: $sizeIdx) { Text(L("Small")).tag(0); Text(L("Medium")).tag(1); Text(L("Large")).tag(2) }.pickerStyle(.segmented)
+            Segments(L("Size"), selection: $sizeIdx) { Text(L("Small")).tag(0); Text(L("Medium")).tag(1); Text(L("Large")).tag(2) }
             if kind != 4 { styleCard }
 
             Button { generate() } label: { Label(L(kind == 4 ? "Make all" : "Make QR code"), systemImage: "qrcode").frame(maxWidth: .infinity) }.primaryButton()
@@ -213,7 +213,7 @@ struct QRWifiView: View {
             Text(L("A printable card for the fridge or guest room — people scan it and join, no typing.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             field("Network name (SSID)", $ssid)
             secureField("Password", $password)
-            Picker(L("Security"), selection: $security) { Text(L("WPA/WPA2/3")).tag(0); Text(L("WEP")).tag(1); Text(L("Open")).tag(2) }.pickerStyle(.segmented)
+            Segments(L("Security"), selection: $security) { Text(L("WPA/WPA2/3")).tag(0); Text(L("WEP")).tag(1); Text(L("Open")).tag(2) }
             Button { cardImage = QRGen.wifiCard(ssid: ssid, password: password, security: ["WPA", "WEP", "nopass"][security]) ; if cardImage != nil { HandyHaptics.success() } } label: {
                 Label(L("Make the card"), systemImage: "wifi").frame(maxWidth: .infinity)
             }.primaryButton().disabled(ssid.isEmpty)

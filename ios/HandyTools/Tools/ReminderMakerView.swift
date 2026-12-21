@@ -157,9 +157,9 @@ struct ReminderMakerView: View {
                 }
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Text(L("When")).font(HandyFont.bodyStrong)
-                    Picker(L("How often"), selection: $how) {
+                    Segments(L("How often"), selection: $how) {
                         Text(L("Once")).tag(0); Text(L("Every day")).tag(1); Text(L("Some days")).tag(2)
-                    }.pickerStyle(.segmented).accessibilityIdentifier("reminder-how")
+                    }.accessibilityIdentifier("reminder-how")
                     DatePicker(L("Time"), selection: $time, displayedComponents: .hourAndMinute).font(HandyFont.body)
                     if how == 2 {
                         HStack(spacing: 6) { ForEach(week, id: \.self) { d in dayChip(d) } }

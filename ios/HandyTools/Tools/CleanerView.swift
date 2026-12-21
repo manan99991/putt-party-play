@@ -113,16 +113,14 @@ struct CleanerView: View {
                     }.padding(.top, HandySpacing.s8)
                 } label: { Label(L("Notify me when it's time to clean up"), systemImage: "bell.badge").font(HandyFont.bodyStrong) }
                 .tint(HandyColor.accent)
-                Picker(L(""), selection: $cat) { ForEach(Cat.allCases, id: \.rawValue) { Text($0.title).tag($0) } }
-                    .pickerStyle(.segmented)
+                Segments(L(""), selection: $cat) { ForEach(Cat.allCases, id: \.rawValue) { Text($0.title).tag($0) } }
                     .onChange(of: cat) { _, _ in refreshForCat() }
 
                 if cat == .videos {
-                    Picker(L("Source"), selection: $receivedOnly) {
+                    Segments(L("Source"), selection: $receivedOnly) {
                         Text(L("Large videos")).tag(false)
                         Text(L("Received")).tag(true)
                     }
-                    .pickerStyle(.segmented)
                     .onChange(of: receivedOnly) { _, _ in selected = []; scanLocal() }
                     Text(L("Received = saved, downloaded or forwarded to you — not recorded on this phone."))
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -247,12 +245,11 @@ struct CleanerView: View {
 
     private var shotViewPicker: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Picker(L("Show"), selection: $shotView) {
+            Segments(L("Show"), selection: $shotView) {
                 Text("\(L("All")) \(shotCount(.all))").tag(ShotView.all)
                 Text("\(L("No people")) \(peopleChecking ? "…" : "\(shotCount(.noPeople))")").tag(ShotView.noPeople)
                 Text("\(L("People")) \(peopleChecking ? "…" : "\(shotCount(.withPeople))")").tag(ShotView.withPeople)
             }
-            .pickerStyle(.segmented)
             .onChange(of: shotView) { _, _ in autoSelect() }
             .accessibilityIdentifier("shot-view")
             if peopleChecking {
@@ -388,11 +385,10 @@ struct CleanerView: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
             }
-            Picker(L("Sort"), selection: $sortBySize) {
+            Segments(L("Sort"), selection: $sortBySize) {
                 Text(L("Largest first")).tag(true)
                 Text(L("Most recent")).tag(false)
             }
-            .pickerStyle(.segmented)
             ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 if cat == .duplicates {

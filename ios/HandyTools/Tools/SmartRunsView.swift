@@ -294,9 +294,9 @@ struct SmartRunsView: View {
                         }
                     }
                 } else {
-                    Picker(L("How often"), selection: Binding(get: { p.twice }, set: { var q = p; q.twice = $0; store.set(k, q) })) {
+                    Segments(L("How often"), selection: Binding(get: { p.twice }, set: { var q = p; q.twice = $0; store.set(k, q) })) {
                         Text(L("Once a day")).tag(false); Text(L("Twice a day")).tag(true)
-                    }.pickerStyle(.segmented)
+                    }
                 }
                 DatePicker(L(p.twice ? "First time" : "Time"), selection: Binding(get: {
                     Calendar.current.date(from: DateComponents(hour: p.hour, minute: p.minute)) ?? Date()

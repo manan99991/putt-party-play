@@ -120,15 +120,15 @@ struct AnimateView: View {
             section("Where will you post it?")
             PlatformGrid(selected: $postTo, showsShape: true)
             section("Look")
-            Picker("", selection: $look) {
+            Segments("", selection: $look) {
                 ForEach(Animate.Look.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
-            Picker("", selection: $settings.framing) {
+            }
+            Segments("", selection: $settings.framing) {
                 ForEach(Animate.Framing.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
-            Picker("", selection: $settings.pace) {
+            }
+            Segments("", selection: $settings.pace) {
                 ForEach(Animate.Pace.allCases) { Text(L($0.title)).tag($0) }
-            }.pickerStyle(.segmented)
+            }
 
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { make() } label: {

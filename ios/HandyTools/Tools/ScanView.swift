@@ -658,10 +658,10 @@ struct SignaturePadSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                    Picker("", selection: $typing) {
+                    Segments("", selection: $typing) {
                         Text(L("Draw")).tag(false)
                         Text(L("Type my name")).tag(true)
-                    }.pickerStyle(.segmented)
+                    }
                     Text(L(typing ? "Type your name and pick a handwriting." : "Sign in the box with your finger. It's saved on this phone only."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     pad

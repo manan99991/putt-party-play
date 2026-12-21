@@ -180,9 +180,9 @@ struct ScrubView: View {
                 }
                 Spacer()
             }
-            Picker(L("Style"), selection: $style) {
+            Segments(L("Style"), selection: $style) {
                 ForEach(Scrubber.RedactStyle.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-            }.pickerStyle(.segmented)
+            }
             if style == .emoji {
                 HStack(spacing: HandySpacing.s8) {
                     ForEach(emojiChoices, id: \.self) { e in
