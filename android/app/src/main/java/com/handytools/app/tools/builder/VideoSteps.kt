@@ -167,4 +167,62 @@ object VideoSteps {
             if (out.length() > 0L) out.readBytes() else null
         } catch (_: Throwable) { null } finally { out.delete() }
     }
+
+    /**
+     * "Add captions" (the iPhone's videoCaptions): what is said, written along the bottom as it is said. The phone's
+     * own recogniser writes out each short stretch of the sound (CaptionPlan), then the words are burned in for that
+     * stretch. [progress] goes 0…1. Null when the video has no sound or nothing was heard; the step says which.
+     */
+    suspend fun captions(ctx: Context, uri: Uri, lang: String?, progress: (Double) -> Unit = {}): Pair<File?, String?> {
+        val sound = audio(ctx, uri) ?: return null to "Add captions didn't find any sound in that video."
+        val m4a = outFile(ctx, "m4a").also { it.writeBytes(sound) }
+        val decoded = withContext(Dispatchers.IO) { com.handytools.app.tools.power.FileTranscriber.monoPcm(m4a) }
+        m4a.delete()
+        val (pcm, rate) = decoded ?: return null to "Add captions couldn't read the sound in that video."
+        try {
+            val bytes = withContext(Dispatchers.IO) { pcm.readBytes() }
+            val samples = ShortArray(bytes.size / 2) { i -> ((bytes[2 * i].toInt() and 255) or (bytes[2 * i + 1].toInt() shl 8)).toShort() }
+            val windows = CaptionPlan.windows(samples, rate)
+            val texts = ArrayList<String?>()
+            windows.forEachIndexed { i, (a, b) ->
+                val piece = outFile(ctx, "pcm")
+                val from = (a * rate).toInt() * 2; val to = minOf(bytes.size, (b * rate).toInt() * 2)
+                withContext(Dispatchers.IO) { piece.writeBytes(bytes.copyOfRange(from, maxOf(from, to))) }
+                texts += try { com.handytools.app.tools.power.FileTranscriber.recognisePcm(ctx, piece, rate, lang) } finally { piece.delete() }
+                progress(0.6 * (i + 1) / windows.size)
+            }
+            val cues = CaptionPlan.cues(windows, texts)
+            if (cues.isEmpty()) return null to "Add captions didn't hear anyone speaking in that video."
+            val (w, h) = com.handytools.app.tools.studio.VideoEffects.size(ctx, uri, 1920)
+            val pics = withContext(Dispatchers.Default) { cues.map { captionPicture(it.text, w) } }
+            val overlay = com.handytools.app.tools.studio.TimedOverlay({ t ->
+                val i = cues.indexOfFirst { t >= it.start && t < it.end }
+                if (i < 0) null else pics[i] to 1f
+            }, { 1f }, { 0f to -0.74f })
+            val effects = listOf<androidx.media3.common.Effect>(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
+                androidx.media3.effect.OverlayEffect(com.google.common.collect.ImmutableList.of<androidx.media3.effect.TextureOverlay>(overlay)))
+            val item = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build()
+            val out = outFile(ctx, "mp4")
+            val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
+            return if (ok && out.length() > 0) out to null else { out.delete(); null to null }
+        } finally { pcm.delete() }
+    }
+
+    /** One caption: white bold words on a soft dark box, readable on any picture, centred. */
+    fun captionPicture(text: String, frameW: Int): android.graphics.Bitmap {
+        val size = frameW * 0.045f
+        val tp = android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = size; color = android.graphics.Color.WHITE; typeface = android.graphics.Typeface.DEFAULT_BOLD }
+        val maxW = (frameW * 0.86f).toInt()
+        val layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length, tp, maxW).setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).build()
+        var widest = 0f
+        for (i in 0 until layout.lineCount) widest = maxOf(widest, layout.getLineWidth(i))
+        val pad = size * 0.45f
+        val out = android.graphics.Bitmap.createBitmap((widest + pad * 2).toInt().coerceAtLeast(2), (layout.height + pad * 2).toInt().coerceAtLeast(2), android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        c.drawRoundRect(android.graphics.RectF(0f, 0f, out.width.toFloat(), out.height.toFloat()), size * 0.35f, size * 0.35f,
+            android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.argb(170, 0, 0, 0) })
+        c.translate(pad - (maxW - widest) / 2f, pad)
+        layout.draw(c)
+        return out
+    }
 }

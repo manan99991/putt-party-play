@@ -131,12 +131,13 @@ fun TranslateToolScreen() {
     var pendingWho by remember { mutableStateOf<String?>(null) }
 
     val tts = remember { mutableStateOf<TextToSpeech?>(null) }
-    val recognizer = remember { if (SpeechRecognizer.isRecognitionAvailable(ctx)) SpeechRecognizer.createSpeechRecognizer(ctx) else null }
+    val recognizer = remember { com.handytools.app.tools.PhoneSpeech.create(ctx) }
     DisposableEffect(Unit) {
         val engine = TextToSpeech(ctx) { }
         tts.value = engine
         onDispose {
             engine.stop(); engine.shutdown()
+            recognizer?.let { com.handytools.app.tools.Mic.done(it) }
             try { recognizer?.destroy() } catch (_: Exception) {}
         }
     }
@@ -274,15 +275,15 @@ fun TranslateToolScreen() {
         }
     }
 
-    fun listen(code: String, who: String, preferOffline: Boolean) {
+    fun listen(code: String, who: String) {
         val rec = recognizer
-        if (rec == null) { convStatus = "Speech recognition isn't available on this device — type it in the Text tab instead."; return }
+        if (rec == null) { convStatus = "This phone can't turn speech into words by itself, and Tenzy never sends your voice away to do it. Type it in the Text tab instead."; return }
         if (!hasRoom()) { convStatus = quotaLine; return }
         convStatus = null; pendingWho = who
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, TranslateEngine.locale(code).toLanguageTag())
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, ctx.packageName)
         }
         rec.setRecognitionListener(object : RecognitionListener {
@@ -295,29 +296,31 @@ fun TranslateToolScreen() {
             override fun onPartialResults(b: Bundle) {}
             override fun onError(err: Int) {
                 listeningLang = null
-                // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): no offline pack — retry online once.
-                if (preferOffline && (err == 12 || err == 13)) { listen(code, who, false); return }
+                com.handytools.app.tools.Mic.done(rec)
+                // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): the phone has no pack for it. Never retried online.
+                if (err == 12 || err == 13) { convStatus = "This phone can't listen in ${TranslateEngine.name(code)} by itself yet. Add its speech pack in Settings, or type it in the Text tab."; return }
                 convStatus = if (err == SpeechRecognizer.ERROR_NO_MATCH || err == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) "Didn't catch that — tap the mic and try again."
                 else "The phone can't listen in ${TranslateEngine.name(code)} right now — type it in the Text tab instead."
             }
             override fun onResults(b: Bundle) {
+                com.handytools.app.tools.Mic.done(rec)
                 listeningLang = null
                 val text = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                 if (text.isNullOrBlank()) { convStatus = "Didn't catch that — tap the mic and try again."; return }
                 finishTurn(text, who)
             }
         })
-        try { rec.startListening(intent); listeningLang = code } catch (e: Exception) { convStatus = "Couldn't start listening. Try again." }
+        try { rec.startListening(intent); listeningLang = code; com.handytools.app.tools.Mic.using(rec) { runCatching { rec.cancel() }; listeningLang = null } } catch (e: Exception) { convStatus = "Couldn't start listening. Try again." }
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micDenied = !granted
         val who = pendingWho
-        if (granted && who != null) listen(if (who == "You") from else to, who, true)
+        if (granted && who != null) listen(if (who == "You") from else to, who)
     }
     fun tapMic(who: String) {
         pendingWho = who
-        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) listen(if (who == "You") from else to, who, true)
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) listen(if (who == "You") from else to, who)
         else micPerm.launch(Manifest.permission.RECORD_AUDIO)
     }
 

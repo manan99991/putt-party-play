@@ -96,6 +96,9 @@ object SmartRuns {
         return min(start, now)..now
     }
 
+    /** What an autorun looks at when the person opens it themselves: since the last run, and never less than the last 24 hours. */
+    fun openedWindow(lastRun: Long?, now: Long): LongRange = min(window(lastRun, now).first, now - 24L * 3600_000)..now
+
     private fun dow(weekday: Int): DayOfWeek = DayOfWeek.of(((weekday.coerceIn(1, 7) + 5) % 7) + 1)   // 1 Sunday → SUNDAY
 
     /** The next time a plan comes due after [now], in the phone's zone. */
@@ -179,6 +182,18 @@ object SmartRuns {
 
     /** The bar a re-saved video must clear on every checked frame to count as "looks the same". */
     const val SAME_PICTURE_DB = 38.0
+    /** The least a deliberately smaller VIDEO may match its original on its worst checked frame (the iPhone's floor, 21 Dec). Below
+     *  [SAME_PICTURE_DB] it is a touch softer, and the page says so beside Preview and Keep; below this it's never offered. */
+    const val VIDEO_FLOOR_DB = 30.0
+
+    /** The bitrates to try for a smaller video, best looking first, aiming at about 55% then 40% of the original size. [bytes] and
+     *  [seconds] are the original's; [soundBps] is its sound, which is copied as it is. Always well under the original's own
+     *  picture bitrate, so a copy can't come out the same size. Pure. */
+    fun smallerBitrates(bytes: Long, seconds: Double, soundBps: Int = 128_000): List<Int> {
+        if (bytes <= 0 || seconds <= 0) return emptyList()
+        val total = bytes * 8.0 / seconds
+        return listOf(0.55, 0.40).map { max(150_000.0, total * it - soundBps).roundToInt() }.filter { it < total * 0.8 }.distinct()
+    }
 
     /** A smaller video is offered only when it saves real space: at least 20% and at least 10 MB. */
     fun worthIt(original: Long, smaller: Long): Boolean =

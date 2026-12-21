@@ -81,8 +81,7 @@ fun WebShortcutScreen(initialUrl: String? = null) {
         Spacer(Modifier.height(8.dp))
         HPrimaryButton("Fetch", enabled = url.isNotBlank() && !loading) { load(url) }
         HTextButton("Paste from clipboard") {
-            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val t = cm.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.trim() ?: ""
+            val t = (com.handytools.app.tools.Pasted.read(ctx) as? com.handytools.app.tools.Pasted.Words)?.text.orEmpty()
             Regex("https?://\\S+|[\\w.-]+\\.[a-z]{2,}\\S*").find(t)?.value?.let { url = it; load(it) }
         }
         Spacer(Modifier.height(20.dp))

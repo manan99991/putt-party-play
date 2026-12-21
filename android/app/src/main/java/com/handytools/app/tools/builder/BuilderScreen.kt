@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HCard
@@ -123,7 +124,7 @@ private fun defaults(b: Block): Map<String, String> = when (b) {
     Block.EMOJI_FACES -> mapOf("emoji" to TextTidy.FACE_EMOJIS[0]); Block.MEME -> mapOf("top" to "", "bottom" to "")
     Block.VIDEO_SPEED -> mapOf("speed" to "slow"); Block.VIDEO_LOOP -> mapOf("style" to "boomerang")
     Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
-    Block.POST_TO -> mapOf("platform" to "tiktok")
+    Block.POST_TO -> mapOf("platform" to "tiktok"); Block.VIDEO_CELEBRATE -> mapOf("theme" to "", "text" to "")
     else -> emptyMap()
 }
 
@@ -137,6 +138,7 @@ fun BuilderScreen() {
     var running by remember { mutableStateOf<Chain?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
     var ask by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
 
     fun saveAll() { ChainStore.save(ctx, mine.toList()); ToolReminders.sync(ctx, mine.toList()); PhotoWatch.arm(ctx) }
     fun proForSave() { note = "Free covers 2 saved tools. Go Pro for unlimited."; openPaywall?.invoke() }
@@ -205,7 +207,7 @@ fun BuilderScreen() {
     val reminded = ToolReminders.pending
     LaunchedEffect(reminded) {
         if (reminded != null) {
-            mine.firstOrNull { it.id == reminded }?.let { editing = null; runOn = ToolReminders.pendingPhoto; running = it }
+            (mine.firstOrNull { it.id == reminded } ?: ChainTemplates.all.firstOrNull { it.id == reminded })?.let { editing = null; runOn = ToolReminders.pendingPhoto; running = it }
             ToolReminders.pending = null; ToolReminders.pendingPhoto = null
         }
     }
@@ -311,8 +313,21 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it }, Modifier.fillMaxWidth(), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
-                HPrimaryButton("Build it for me", enabled = ask.isNotBlank()) { describe() }
+                OutlinedTextField(ask, { ask = it }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
+                    // A request someone sent, a link, or a screenshot of either: its words go in the box.
+                    TextButton({
+                        note = null
+                        scope.launch {
+                            when (val c = com.handytools.app.tools.Pasted.words(ctx)) {
+                                null -> note = com.handytools.app.I18n.t(com.handytools.app.tools.Pasted.EMPTY)
+                                "" -> note = com.handytools.app.I18n.t(com.handytools.app.tools.Pasted.NO_WORDS)
+                                else -> ask = TextTidy.joined(ask, c)
+                            }
+                        }
+                    }, Modifier.testTag("describe-paste")) { Text(com.handytools.app.I18n.t("Paste")) }
+                }
             }
         }
 
@@ -326,9 +341,13 @@ fun BuilderScreen() {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 BuildObjectTile("PDF", Modifier.weight(1f)) { haveFile.launch(arrayOf("application/pdf")) }
                 BuildObjectTile("File", Modifier.weight(1f)) { haveFile.launch(arrayOf("*/*")) }
+                // Words and links are offered text tools; a copied screenshot or photo is offered every photo tool, like picking it.
                 BuildObjectTile("Paste", Modifier.weight(1f)) {
-                    val c = paste(ctx)
-                    if (c.isBlank()) note = "There is nothing copied to paste. Copy some text or a link first." else { note = null; givenText = c }
+                    when (val p = com.handytools.app.tools.Pasted.read(ctx)) {
+                        is com.handytools.app.tools.Pasted.Words -> { note = null; givenText = p.text }
+                        is com.handytools.app.tools.Pasted.Picture -> { note = null; givenMime = ctx.contentResolver.getType(p.uri) ?: "image/png"; givenUri = p.uri }
+                        com.handytools.app.tools.Pasted.Nothing -> note = com.handytools.app.I18n.t(com.handytools.app.tools.Pasted.EMPTY)
+                    }
                 }
             }
         }
@@ -401,7 +420,7 @@ private fun pinToHome(ctx: Context, c: Chain): Boolean = try {
 } catch (_: Throwable) { false }
 
 private fun paste(ctx: Context): String =
-    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
+    (com.handytools.app.tools.Pasted.read(ctx) as? com.handytools.app.tools.Pasted.Words)?.text.orEmpty()
 
 @Composable
 private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: () -> Unit, onDelete: (() -> Unit)?, onDuplicate: (() -> Unit)? = null,
@@ -765,6 +784,7 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         }
+        Block.VIDEO_CELEBRATE -> CelebrateStepSettings(s.settings["theme"] ?: "", s.settings["text"] ?: "", { set("theme", it) }) { set("text", it) }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
                 TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
@@ -850,6 +870,9 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     var remakeStart by remember { mutableStateOf(0L) }
     var batch by remember { mutableStateOf<List<BatchItem>>(emptyList()) }
     var progress by remember { mutableStateOf("") }
+    // When the current run began, for the running clock under it.
+    var busySince by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(busy) { if (busy) busySince = System.currentTimeMillis() }
     // What each result of a many-at-once run is called in the list: a photo, or a file.
     var noun by remember { mutableStateOf("Photo") }
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
@@ -910,7 +933,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             // For "one PDF for everything" each page keeps its picture and the pictures are joined at the end.
             val perPage = live().let { it.copy(steps = it.stepsPerPage) }
             val pages = ArrayList<android.graphics.Bitmap>()
-            var joinable = chain.combine || chain.collage || chain.gif || chain.versus
+            var joinable = chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook
             noun = "Photo"
             picked.forEachIndexed { i, uri ->
                 progress = "Working… ${i + 1} of ${picked.size}"
@@ -919,7 +942,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 val r = if (perPage.steps.isEmpty()) Outcome.Done(Payload.Pic(bmp)) else ChainRunner.run(perPage, Payload.Pic(bmp))
                 when (r) {
                     is Outcome.Done -> {
-                        if (chain.combine || chain.collage || chain.gif || chain.versus) when (val v = r.value) {
+                        if (chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook) when (val v = r.value) {
                             is Payload.Pic -> pages.add(v.bmp)
                             is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { pages.add(it) } ?: run { joinable = false }
                             else -> joinable = false
@@ -936,6 +959,24 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     result = Payload.Pic(one); keep(Payload.Pic(one))
                     joined = withContext(Dispatchers.Default) { keepSmall(listOf(pages.first(), pages.last())) }; look = "side"
                 } else message = "Before and after needs two photos: pick the before and the after together."
+                busy = false; progress = ""
+                return@launch
+            }
+            if (chain.flipbook) {
+                // A flipbook plays the photos as a page-turning riffle video: the Animate tool's engine and page curl, shaped to the photos.
+                if (joinable && pages.size >= 2) {
+                    val small = withContext(Dispatchers.Default) { keepSmall(pages) }
+                    progress = "Turning the pages…"
+                    RunProgress.begin()
+                    val made = try {
+                        withContext(Dispatchers.Default) {
+                            com.handytools.app.tools.animate.AnimateRender.render(small, com.handytools.app.tools.animate.AnimatePlan.settingsFor(small.map { it.width to it.height },
+                                com.handytools.app.tools.animate.AnimatePlan.Style.FLIPBOOK), File(ctx.cacheDir, "animate")) { p -> RunProgress.set(p) }
+                        }
+                    } finally { RunProgress.end() }
+                    if (made != null) { result = Payload.Clip(Uri.fromFile(made)); keep(Payload.Clip(Uri.fromFile(made))); joined = small; look = "flipbook" }
+                    else message = "The flipbook couldn't be made on this phone. Try fewer photos."
+                } else message = "A flipbook needs at least two photos."
                 busy = false; progress = ""
                 return@launch
             }
@@ -981,16 +1022,19 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
-        if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus) {
+        if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus && !chain.flipbook) {
             val bmp = com.handytools.app.SafeBitmap.decode(ctx, uris[0], 4096)
             if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
         } else runBatch(uris)
     }
 
     // More ways in: what you say, one contact, a PDF (its words for a text tool, its pages for a photo tool).
-    val speak = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-        val said = res.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull().orEmpty()
-        if (said.isNotBlank()) text = TextTidy.joined(text, said)
+    // Listened to on this phone only (never the voice-typing app, which may send the sound away).
+    var beforeSpeech by remember { mutableStateOf("") }
+    val dictation = remember { com.handytools.app.ui.AskDictation(ctx) { said -> text = TextTidy.joined(beforeSpeech, said) } }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { dictation.stop() } }
+    val speak = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) { message = null; beforeSpeech = text; dictation.start() } else message = com.handytools.app.I18n.t("Tenzy needs the microphone to hear you. Allow it in Settings, or type instead.")
     }
     val contact = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         val picked = res.data?.data?.let { BuilderInputs.contact(ctx, it) }.orEmpty()
@@ -1113,15 +1157,18 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
         } else if (chain.start == Kind.TEXT) {
             com.handytools.app.ui.ChipRow {
                 TextButton({
-                    val c = paste(ctx)
-                    if (c.isBlank()) message = "There is nothing copied to paste." else text = TextTidy.joined(text, c)
-                }) { Text(com.handytools.app.I18n.t("Paste")) }
-                TextButton({
-                    try {
-                        speak.launch(android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM))
-                    } catch (_: Throwable) { message = "This phone has no voice typing set up. Type or paste instead." }
-                }) { Text(com.handytools.app.I18n.t("Speak")) }
+                    message = null
+                    scope.launch {
+                        when (val c = com.handytools.app.tools.Pasted.words(ctx)) {
+                            null -> message = com.handytools.app.I18n.t(com.handytools.app.tools.Pasted.EMPTY)
+                            "" -> message = com.handytools.app.I18n.t(com.handytools.app.tools.Pasted.NO_WORDS)
+                            else -> text = TextTidy.joined(text, c)
+                        }
+                    }
+                }, Modifier.testTag("run-paste")) { Text(com.handytools.app.I18n.t("Paste")) }
+                if (dictation.available || dictation.running) TextButton({ if (dictation.running) dictation.stop() else speak.launch(android.Manifest.permission.RECORD_AUDIO) }) {
+                    Text(com.handytools.app.I18n.t(if (dictation.running) "Stop" else "Speak"))
+                }
                 TextButton({
                     try { contact.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
                     catch (_: Throwable) { message = "This phone has no contacts app to pick from." }
@@ -1130,7 +1177,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 TextButton({ locationAsk.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }) { Text(com.handytools.app.I18n.t("Location")) }
             }
             OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().heightIn(min = 140.dp), label = { Text(com.handytools.app.I18n.t("Your text")) })
-            HPrimaryButton("Run", enabled = text.isNotBlank() && !busy) { go(Payload.Words(text)) }
+            HPrimaryButton("Run", enabled = text.isNotBlank() && !busy) { dictation.stop(); go(Payload.Words(text)) }
         } else if (chain.start == Kind.VIDEO) {
             HPrimaryButton("Choose a video", enabled = !busy) { videoPicker.launch("video/*") }
             Text(com.handytools.app.I18n.t("Long videos take a little while. Keep Tenzy open until it finishes."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -1138,9 +1185,9 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             HPrimaryButton("Choose photos", enabled = !busy) { picker.launch("image/*") }
             HSecondaryButton("Scan a document") { scan() }
             HSecondaryButton("Choose a PDF") { pdf.launch("application/pdf") }
-            Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else if (chain.flipbook) "Pick 2–20 photos. They flip like the pages of a book." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
-        if (busy) Text(progress.ifEmpty { "Working…" }, color = Handy.palette.textSecondary)
+        if (busy) RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         when (val r = result) {
             is Payload.Words -> {
@@ -1211,6 +1258,35 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 PostReadyCard(r.uri, com.handytools.app.tools.postit.PostIt.platform(chain.steps.last().settings["platform"] ?: "") ?: com.handytools.app.tools.postit.PostIt.platforms[0])
             } else {
                 val f = r.uri.path?.let { File(it) }
+                // Watch it before it leaves the app.
+                f?.takeIf { it.exists() }?.let { file -> androidx.compose.runtime.key(file.path) { com.handytools.app.tools.studio.ResultPlayer(file, "builder-video") } }
+                if (chain.flipbook && joined.size > 1) {
+                    // The same photos in any other animation (the iPhone's flipbook finish): a kind first, then its looks.
+                    Text(com.handytools.app.I18n.t("Try another animation"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    var group by remember { mutableStateOf<com.handytools.app.tools.animate.AnimatePlan.Group?>(null) }
+                    ChoiceChips(com.handytools.app.tools.animate.AnimatePlan.Group.values().map { it.name to it.title }, group?.name ?: "") { id ->
+                        group = com.handytools.app.tools.animate.AnimatePlan.Group.values().firstOrNull { it.name == id }
+                    }
+                    group?.let { g ->
+                        ChoiceChips(com.handytools.app.tools.animate.AnimatePlan.Style.values().filter { it.group == g }.map { it.id to it.title }, look) { id ->
+                            if (restyling || id == look) return@ChoiceChips
+                            val st = com.handytools.app.tools.animate.AnimatePlan.Style.of(id) ?: return@ChoiceChips
+                            restyling = true
+                            scope.launch {
+                                RunProgress.begin()
+                                val made = try {
+                                    withContext(Dispatchers.Default) {
+                                        com.handytools.app.tools.animate.AnimateRender.render(joined, com.handytools.app.tools.animate.AnimatePlan.settingsFor(joined.map { it.width to it.height }, st),
+                                            File(ctx.cacheDir, "animate")) { p -> RunProgress.set(p) }
+                                    }
+                                } finally { RunProgress.end() }
+                                if (made != null) { result = Payload.Clip(Uri.fromFile(made)); look = id } else message = "That animation couldn't be made from these photos."
+                                restyling = false
+                            }
+                        }
+                    }
+                    if (restyling) RunProgressLine("Making that look…", System.currentTimeMillis())
+                }
                 Text(com.handytools.app.I18n.t("Your video is ready") + (f?.takeIf { it.exists() }?.let { " · ${MediaEngine.human(it.length())}" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 HPrimaryButton("Save or share") { if (f != null && f.exists()) Share.file(ctx, f, "video/mp4") else message = "The video couldn't be found to share. Run the tool again." }
             }
@@ -1366,4 +1442,25 @@ object BuilderHandoff {
     var ask: String? by mutableStateOf(null)
     /** My stuff › helpers count: open straight on My tools. */
     var openMine: Boolean by mutableStateOf(false)
+}
+
+/** "Decorate it for a celebration": which one (the next one coming up, or any of them, in a menu) and the words. */
+@Composable
+private fun CelebrateStepSettings(theme: String, words: String, onTheme: (String) -> Unit, onWords: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val picked = com.handytools.app.tools.studio.CelebrateThemes.theme(theme)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.layout.Box {
+            HSecondaryButton(if (picked == null) com.handytools.app.I18n.t("The next one coming up") else picked.emoji + " " + com.handytools.app.I18n.t(picked.name)) { open = true }
+            DropdownMenu(open, { open = false }) {
+                DropdownMenuItem({ Text(com.handytools.app.I18n.t("The next one coming up")) }, { onTheme(""); open = false })
+                com.handytools.app.tools.studio.CelebrateThemes.ordered().forEach { t ->
+                    DropdownMenuItem({ Text(t.emoji + " " + com.handytools.app.I18n.t(t.name)) }, { onTheme(t.id); open = false })
+                }
+            }
+        }
+        OutlinedTextField(words, onWords, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text(com.handytools.app.I18n.t("Words on the video (empty = the greeting)")) })
+        Text(com.handytools.app.I18n.t("The words go where they won't cover a face."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    }
 }

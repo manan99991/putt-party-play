@@ -75,7 +75,6 @@ fun FindPhoneScreen() {
     val mode by FindPhoneService.mode.collectAsState()
     val reason by FindPhoneService.reason.collectAsState()
     val until by FindPhoneService.until.collectAsState()
-    var claps by remember { mutableStateOf(FindPhoneSettings.claps(ctx)) }
     var whistle by remember { mutableStateOf(FindPhoneSettings.whistle(ctx)) }
     var sens by remember { mutableStateOf(FindPhoneSettings.sensitivity(ctx).toFloat()) }
     var hours by remember { mutableStateOf(FindPhoneSettings.hours(ctx)) }
@@ -109,7 +108,7 @@ fun FindPhoneScreen() {
     fun turnOn(test: Boolean) {
         pendingTest = test
         val need = mutableListOf<String>()
-        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) need += Manifest.permission.RECORD_AUDIO
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) need += Manifest.permission.RECORD_AUDIO   // Android starts this kind of service only with it
         if (!test && Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) need += Manifest.permission.POST_NOTIFICATIONS
         if (need.isEmpty()) go(test) else askMic.launch(need.toTypedArray())
     }
@@ -144,7 +143,7 @@ fun FindPhoneScreen() {
                         until?.let { Text(t("Stops at") + " " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)), color = Handy.palette.textSecondary, fontSize = 13.sp) }
                         HSecondaryButton("Turn off") { FindPhoneService.stop(ctx) }
                     } else {
-                        HPrimaryButton("Turn on", enabled = (claps || whistle || guarding) && mode == FindPhoneService.Mode.OFF) { turnOn(false) }
+                        HPrimaryButton("Turn on", enabled = (whistle || guarding) && mode == FindPhoneService.Mode.OFF) { turnOn(false) }
                     }
                 }
             }
@@ -152,7 +151,7 @@ fun FindPhoneScreen() {
         if (micDenied) {
             Spacer(Modifier.height(10.dp))
             HCard { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(t("Tenzy needs the microphone to hear you clap."), fontWeight = FontWeight.SemiBold)
+                Text(t("Tenzy needs the microphone to hear you whistle."), fontWeight = FontWeight.SemiBold)
                 HSecondaryButton("Open Settings") {
                     ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
                 }
@@ -173,13 +172,10 @@ fun FindPhoneScreen() {
                 // How it alarms: the siren always plays on the alarm stream (heard on silent); the flashing light is optional.
                 SectionLabel(t("When it goes off"))
                 BigToggle(t("Flash the light too"), flash) { if (!busy) { flash = it; save("flash", it) } }
-                // Make a misplaced phone ring by sound — a secondary, best-effort trigger. Whistle leads (it carries);
-                // clap is demoted below it with an honest caveat, since claps are easily missed over noise or distance.
+                // Make a misplaced phone ring by whistling (clapping was removed on both phones, 20 Dec: too easily missed).
                 SectionLabel(t("Make a lost phone ring"))
-                BigToggle(t("Whistle"), whistle) { if (!busy) { whistle = it; save("whistle", it) } }
+                BigToggle(t("Whistle to ring it"), whistle) { if (!busy) { whistle = it; save("whistle", it) } }
                 NoteText(t("A one-second whistle is the surest way — it carries across a room and is hard to miss."))
-                BigToggle(t("Clap 3 times"), claps) { if (!busy) { claps = it; save("claps", it) } }
-                NoteText(t("Claps must be three firm, even claps from a fairly quiet room, so they can be missed over noise or from far away — whistling is more reliable."))
                 SliderRow(t("How far away"), t(if (sens < 0.85f) "Same room" else if (sens < 1.4f) "Next room" else "Across the house"), sens,
                     onChange = { if (!busy) sens = it }, range = 0.6f..1.8f, onFinished = { prefs.edit().putFloat("sens", sens).apply() })
                 Text(t("Keep listening for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
@@ -195,7 +191,7 @@ fun FindPhoneScreen() {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (mode) {
                     FindPhoneService.Mode.TESTING -> {
-                        Text(t("Clap 3 times or whistle now…"), fontWeight = FontWeight.SemiBold)
+                        Text(t("Whistle now…"), fontWeight = FontWeight.SemiBold)
                         HSecondaryButton("Cancel") { FindPhoneService.stop(ctx) }
                     }
                     FindPhoneService.Mode.HEARD_TEST -> {
@@ -203,8 +199,8 @@ fun FindPhoneScreen() {
                         HSecondaryButton("Done") { FindPhoneService.stop(ctx) }
                     }
                     else -> {
-                        HSecondaryButton("Test run", enabled = mode == FindPhoneService.Mode.OFF && (claps || whistle)) { turnOn(true) }
-                        NoteText(t("Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime."))
+                        HSecondaryButton("Test run", enabled = mode == FindPhoneService.Mode.OFF && whistle) { turnOn(true) }
+                        NoteText(t("Try it from where you'd usually be: whistle, and you'll hear a short chime."))
                     }
                 }
             }

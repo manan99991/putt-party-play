@@ -582,7 +582,7 @@ private fun Thumb(item: CleanItem, selected: Boolean, grouped: Boolean, modifier
         else Icon(if (item.isVideo) Icons.Outlined.Videocam else Icons.Outlined.Photo, null, Modifier.align(Alignment.Center).size(28.dp), tint = Handy.palette.textSecondary)
         if (onTap != null) {
             Box(Modifier.padding(6.dp).size(22.dp).clip(CircleShape).background(if (selected) HandyColors.Accent else Color(0x66000000)).align(Alignment.TopStart), contentAlignment = Alignment.Center) {
-                if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(14.dp), tint = Color.White)
+                if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(14.dp), tint = HandyColors.OnAccent)
             }
         }
         if (grouped && item.group >= 0) ThumbTag("G${item.group + 1}", Modifier.align(Alignment.TopEnd))

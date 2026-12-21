@@ -221,8 +221,8 @@ val TOOLS = listOf(
         about = "Paste, screenshot or link a terms page, a privacy policy or a 'we've updated our terms' email. See what it is, what you're agreeing to and what it means for you, with the sentences it found. Next time, see only what changed. Not legal advice.",
         tint = Color(0xFF4F46E5), vicon = Icons.Outlined.Gavel),
     HTool("findphone", "Find My Phone", "Guard it from theft, or ring it when it's lost", 0, 0,
-        listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
-        about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
+        listOf("find","lost","phone","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
+        about = "Whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Hearing),
     HTool("invoice", "Invoices & Quotes", "Make a PDF invoice or quote, track unpaid", 0, 0,
         listOf("invoice","bill","client","charge","quote","pdf","payment","freelance","receipt","line item"),
@@ -230,12 +230,16 @@ val TOOLS = listOf(
         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
     HTool("shrinkvideos", "Shrink Videos", "Smaller videos, same picture", 0, 0,
         listOf("shrink","compress","smaller","video","videos","storage","space","free up","gb","hevc","reduce","big","large","full"),
-        about = "Find your biggest videos, make them smaller with the same picture (checked frame by frame), keep the new copy or the original, and see the space you got back.",
+        about = "Find your biggest videos, make them about half the size (checked frame by frame), keep the new copy or the original, and see the space you got back.",
         tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.VideoLibrary),
     HTool("shrinkphotos", "Shrink Photos", "Smaller photos, same picture", 0, 0,
         listOf("shrink","compress","smaller","photo","photos","pictures","jpeg","jpg","storage","space","free up","reduce","big","large"),
         about = "Find your biggest photos, make them smaller with the same picture (checked over the whole photo), keep the new copy or the original, and see the space you got back.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.PhotoLibrary),
+    HTool("reclaim", "Free up space", "Shrink the biggest photos & videos in bulk", 0, 0,
+        listOf("free up space","free space","gigabytes","storage full","shrink","compress","bulk","batch","biggest","photos","videos","smaller"),
+        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
     HTool("storage", "Storage", "See what's filling your phone", 0, 0,
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),
         about = "A clear map of what's using your space — photos, videos, the biggest folders and largest files — so you know what to clear.",
@@ -414,6 +418,7 @@ val MORE_TOOLS = listOf(
 object ToolGate {
     val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
         "pdfsign", "vault",
+        "docs", "translate", "identify", "parked", "gpsdash", "flashlight",
         "sticker", "menu", "seeread", "measure")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
@@ -433,9 +438,6 @@ val EXTRA_TOOLS = listOf(
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Cake),
     HTool("flashlight", "Flashlight", "Torch, patterns, Morse & more", R.drawable.tool_flashlight, R.drawable.card_flashlight,
         about = "The real camera torch: tap on, pick a light pattern (steady, strobe, SOS, beacon, pulse), set the brightness, flash a Morse message, turn the whole screen into a light, or use the front camera as a mirror."),
-    HTool("reclaim", "Free up space", "Shrink the biggest photos & videos in bulk", 0, 0,
-        about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
-        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
 )
 
 /** Every tool's scaffold metadata, grid + folded-in, for PowerToolPage lookup. */

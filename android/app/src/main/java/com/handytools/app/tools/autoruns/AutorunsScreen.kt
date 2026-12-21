@@ -217,7 +217,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
             return@Column
         }
         if (ready.isNotEmpty()) {
-            Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same size picture, same frame rate, checked frame by frame.")}",
+            Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same picture size, same frame rate, checked frame by frame.")}",
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
         done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
@@ -227,7 +227,13 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(s.item.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("${HeavyVideos.human(s.item.bytes)} → ${HeavyVideos.human(s.bytes)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(I18n.t("Looks the same — 7 frames checked"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) "Looks the same — 7 frames checked" else "A touch softer — look before you keep"),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    var look by remember(s.file) { mutableStateOf(false) }
+                    HTextButton(I18n.t("Preview the new copy"), Modifier.testTag("smartvideo-preview")) { look = true }
+                    if (look) com.handytools.app.tools.reclaim.CompareSheet(com.handytools.app.tools.shrink.ShrinkEngine.Made(
+                        com.handytools.app.tools.shrink.ShrinkEngine.Item(s.item.uri, s.item.bytes, s.item.name, s.item.created, (s.item.seconds * 1000).toLong(), s.item.width, s.item.height, null, "video/mp4"),
+                        s.file, s.bytes, s.worstDb), true) { look = false }
                 }
             }
         }
@@ -600,12 +606,15 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
     val left = remember { mutableStateListOf<String>() }      // photos the person left out
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
-    LaunchedEffect(allowed) {
+    val window = remember { Autoruns.windowFor(ctx, k, System.currentTimeMillis()) }   // the same day's things if the folder is changed and it looks again
+    var folder by remember { mutableStateOf(PaperFinds.pdfFolder(ctx)) }
+    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { PaperFinds.setPdfFolder(ctx, it); found = null; done = null; progress = 0.0; folder = it } }
+    LaunchedEffect(allowed, folder) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         if (cards && !ContactsBackup.canRead(ctx)) contacts.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS))
         job = scope.launch {
             val now = System.currentTimeMillis()
-            found = PaperFinds.read(ctx, Autoruns.windowFor(ctx, k, now)) { p -> progress = p }
+            found = PaperFinds.read(ctx, window) { p -> progress = p }
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
@@ -643,6 +652,8 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
                 val sheet = PaperFinds.addToSheet(ctx, chosen)
                 done = I18n.fmt("Added to %@.", sheet.nameWithoutExtension)
             }
+            // PDFs: Android only shows an app the folder it's given, so the person says where theirs are saved, once.
+            HTextButton(I18n.t(if (folder == null) "Also read receipts saved as PDFs" else "Change the PDF folder"), Modifier.fillMaxWidth().testTag("receipts-pdf-folder")) { pickFolder.launch(null) }
         } else {
             val list = f.second
             if (list.isEmpty() && done == null) Text(I18n.t("No business cards in today's photos."), color = Handy.palette.textSecondary)

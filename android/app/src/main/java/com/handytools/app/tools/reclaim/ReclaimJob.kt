@@ -32,7 +32,12 @@ import kotlinx.coroutines.withContext
  * when they come back, and a notification tells them it's done when they weren't looking — tapping it opens the
  * Reclaim page. Never notifies while they're watching it finish. A failed file is skipped, never crashes the run.
  */
-object ReclaimJob {
+/** Shrink Videos and Shrink Photos run the same way, each with its own results and its own page to come back to. */
+object ShrinkVideosJob : ShrinkRun("shrinkvideos", "Shrink Videos", 7201)
+object ShrinkPhotosJob : ShrinkRun("shrinkphotos", "Shrink Photos", 7202)
+object ReclaimJob : ShrinkRun("reclaim", "Free up space", 7200)
+
+open class ShrinkRun(private val route: String, private val title: String, private val noteId: Int) {
     class State {
         var running by mutableStateOf(false); internal set
         var finished by mutableStateOf(false); internal set
@@ -70,18 +75,21 @@ object ReclaimJob {
             for ((i, pair) in picks.withIndex()) {
                 if (!me.isActive) break
                 s.current = i
-                val r = if (pair.second) ShrinkEngine.video(app, pair.first) { p -> s.progress = (i + p) / n }
-                        else ShrinkEngine.photo(app, pair.first)
+                // Time left moves with the work inside each video too, not only when one finishes.
+                fun moved(share: Float) {
+                    s.progress = share
+                    val el = System.currentTimeMillis() - s.startedAt
+                    if (share > 0.02f && el > 3_000) s.etaMs = (el / share * (1f - share)).toLong()
+                }
+                val r = if (pair.second) ShrinkEngine.video(app, pair.first) { p -> moved((i + p) / n) } else ShrinkEngine.photo(app, pair.first)
                 s.progress = (i + 1f) / n
-                val done = i + 1
-                val el = System.currentTimeMillis() - s.startedAt
-                s.etaMs = if (done < n) el / done * (n - done) else 0L
+                moved(s.progress)
                 withContext(Dispatchers.Main) { if (r != null) s.made.add(r to pair.second) else s.skipped++ }
             }
             withContext(Dispatchers.Main) {
                 s.running = false; s.finished = true
                 val reclaimed = Reclaim.summary(s.made.filter { it.first.keepNew }.map {
-                    Reclaim.Outcome(it.first.item.uri.toString(), it.first.item.bytes, it.first.after, it.first.worstDb)
+                    Reclaim.Outcome(it.first.item.uri.toString(), it.first.item.bytes, it.first.after, it.first.worstDb, it.second)
                 }).reclaimed
                 notifyIfAway(app, I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)))
             }
@@ -94,19 +102,19 @@ object ReclaimJob {
         i.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }.getOrDefault(true)
 
-    /** A "done" note only when they've left the app. Tapping opens the Reclaim page (route "reclaim"). */
+    /** A "done" note only when they've left the app. Tapping opens the page that ran it. */
     private fun notifyIfAway(ctx: Context, line: String) {
         if (inForeground() || !Permissions.canPostNotifications(ctx)) return
         runCatching {
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
             nm.createNotificationChannel(NotificationChannel("reclaim-done", I18n.t("Free up space"), NotificationManager.IMPORTANCE_DEFAULT))
-            val open = Intent(ctx, com.handytools.app.MainActivity::class.java).putExtra("route", "reclaim")
+            val open = Intent(ctx, com.handytools.app.MainActivity::class.java).putExtra("route", route)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-            val pi = PendingIntent.getActivity(ctx, "reclaim".hashCode(), open,
+            val pi = PendingIntent.getActivity(ctx, route.hashCode(), open,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val note = NotificationCompat.Builder(ctx, "reclaim-done").setSmallIcon(R.drawable.ic_notif)
-                .setContentTitle(I18n.t("Free up space")).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
-            nm.notify(7200, note)
+                .setContentTitle(I18n.t(title)).setContentText(line).setContentIntent(pi).setAutoCancel(true).build()
+            nm.notify(noteId, note)
         }
     }
 }

@@ -92,8 +92,8 @@ private fun Big(label: String, icon: ImageVector, active: Boolean = false, modif
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Icon(icon, null, Modifier.height(32.dp), tint = if (active) androidx.compose.ui.graphics.Color.White else HandyColors.Accent)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = if (active) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface)
+            Icon(icon, null, Modifier.height(32.dp), tint = if (active) HandyColors.OnAccent else HandyColors.Accent)
+            Text(label, style = MaterialTheme.typography.titleMedium, color = if (active) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface)
         }
     }
 }

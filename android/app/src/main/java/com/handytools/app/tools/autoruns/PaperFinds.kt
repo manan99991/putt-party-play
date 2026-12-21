@@ -33,7 +33,9 @@ object PaperFinds {
 
     /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
     suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
-        val photos = PhotoDays.find(ctx, window).filterNot { it.screenshot }
+        // Everything that reached the phone in the window: photographed, downloaded, or a screenshot of an emailed receipt. (A saved
+        // file often carries an old date of its own; what counts is when it arrived — PhotoDays asks by that.)
+        val photos = PhotoDays.find(ctx, window)
         val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         val receipts = ArrayList<Receipt>(); val cards = ArrayList<Card>()
         try {
@@ -47,26 +49,65 @@ object PaperFinds {
                 val r = CaptureClassifier.classify(text)
                 when {
                     r.kind == CaptureKind.RECEIPT && r.total.isNotBlank() -> receipts += Receipt(p.uri.toString(), r.merchant, r.total, r.purchaseMs ?: p.created)
-                    r.kind == CaptureKind.CARD && (r.phone.isNotBlank() || r.email.isNotBlank()) ->
+                    r.kind == CaptureKind.CARD && (r.phone.isNotBlank() || r.email.isNotBlank()) && com.handytools.app.tools.cards.CardReader.looksLikeCard(text) ->
                         cards += Card(p.uri.toString(), r.name, r.title, r.company, r.phone, r.email, p.created)
                 }
             }
         } finally { reader.close() }
+        receipts += receiptPdfs(ctx, window)
         receipts to dedupedCards(cards).map { it.copy(already = existing(ctx, it)) }
     }
 
-    /** The same card photographed twice (or both sides) counts once: a shared phone or email. Pure. */
+    /** Could these be the same person's name: one is missing, they match, or one holds the other ("Kim" and "Kim Lou Wan"). Pure. */
+    fun sameName(a: String, b: String): Boolean {
+        fun norm(s: String) = s.lowercase().trim().replace(Regex("\\s+"), " ")
+        val x = norm(a); val y = norm(b)
+        if (x.isEmpty() || y.isEmpty() || x == y || " $x ".contains(" $y ") || " $y ".contains(" $x ")) return true
+        // A short form with the same surname: "Sam Lee" and "Samuel Lee".
+        val p = x.split(" "); val q = y.split(" ")
+        return p.size > 1 && q.size > 1 && p.last() == q.last() && minOf(p[0].length, q[0].length) >= 3 && (p[0].startsWith(q[0]) || q[0].startsWith(p[0]))
+    }
+
+    /** The same card photographed twice (or both sides) counts once: a shared phone or email AND names that fit. Two people whose
+     *  cards show the same number (a shared office line, a template's 123-456-7890) stay two people. Pure. */
     fun dedupedCards(cards: List<Card>): List<Card> {
         val out = ArrayList<Card>()
         fun digits(s: String) = s.filter(Char::isDigit).takeLast(10)
         for (c in cards) {
-            val i = out.indexOfFirst { o -> (c.email.isNotBlank() && o.email.equals(c.email, true)) || (digits(c.phone).length >= 7 && digits(o.phone) == digits(c.phone)) }
+            val i = out.indexOfFirst { o -> sameName(o.name, c.name) && ((c.email.isNotBlank() && o.email.equals(c.email, true)) || (digits(c.phone).length >= 7 && digits(o.phone) == digits(c.phone))) }
             if (i < 0) out += c
             else { val o = out[i]; out[i] = o.copy(name = o.name.ifBlank { c.name }, title = o.title.ifBlank { c.title }, company = o.company.ifBlank { c.company },
                 phone = o.phone.ifBlank { c.phone }, email = o.email.ifBlank { c.email }) }
         }
         return out
     }
+
+    private const val PREFS = "autoruns"
+    private const val PDF_FOLDER = "receipts.pdfFolder"
+    /** The folder receipts are saved to as PDFs (the person picks it: Android shows an app no files it isn't given). Null until then. */
+    fun pdfFolder(ctx: Context): Uri? = ctx.getSharedPreferences(PREFS, 0).getString(PDF_FOLDER, null)?.let { Uri.parse(it) }
+    fun setPdfFolder(ctx: Context, tree: Uri) {
+        runCatching { ctx.contentResolver.takePersistableUriPermission(tree, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        ctx.getSharedPreferences(PREFS, 0).edit().putString(PDF_FOLDER, tree.toString()).apply()
+    }
+
+    /** Receipts saved as PDFs in that folder during [window]. */
+    private fun receiptPdfs(ctx: Context, window: LongRange): List<Receipt> = runCatching {
+        val tree = pdfFolder(ctx) ?: return@runCatching emptyList()
+        val kids = android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree))
+        val out = ArrayList<Receipt>()
+        ctx.contentResolver.query(kids, arrayOf(android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID, android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE,
+            android.provider.DocumentsContract.Document.COLUMN_LAST_MODIFIED), null, null, null)?.use { c ->
+            while (c.moveToNext() && out.size < 60) {
+                if (c.getString(1) != "application/pdf" || c.getLong(2) !in window) continue
+                val uri = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0))
+                val text = com.handytools.app.tools.builder.BuilderInputs.pdfText(ctx, uri).orEmpty()
+                val r = CaptureClassifier.classify(text)
+                if (r.kind == CaptureKind.RECEIPT && r.total.isNotBlank()) out += Receipt(uri.toString(), r.merchant, r.total, r.purchaseMs ?: c.getLong(2))
+            }
+        }
+        out
+    }.getOrDefault(emptyList())
 
     /** The name a card's person is already saved under in Contacts (same phone or email), if they are. */
     fun existing(ctx: Context, c: Card): String? {

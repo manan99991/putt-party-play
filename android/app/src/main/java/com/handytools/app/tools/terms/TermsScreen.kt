@@ -112,9 +112,14 @@ fun TermsScreen() {
         }
     }
     fun paste() {
-        val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        val s = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString()?.trim() ?: return
-        if (s.startsWith("http") && !s.contains(" ")) link = s else text = s
+        note = null
+        scope.launch {
+            when (val s = com.handytools.app.tools.Pasted.words(ctx)) {
+                null -> note = com.handytools.app.tools.Pasted.EMPTY
+                "" -> note = com.handytools.app.tools.Pasted.NO_WORDS
+                else -> if (s.startsWith("http") && !s.contains(" ")) link = s else text = s
+            }
+        }
     }
 
     PowerToolPage("terms") {

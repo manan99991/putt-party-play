@@ -5,6 +5,10 @@ name: Android on a device
 
 on:
   workflow_dispatch:
+    inputs:
+      classes:
+        description: "Test classes to run (comma-separated, without the package), or empty for the usual set"
+        default: ""
   push:
     branches: [handytools]
     paths:
@@ -52,7 +56,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
       - name: Boot an emulator and run the studio tests
-        env: { TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}" }
+        env: { TEST_PHOTOS_KEY: "${{ secrets.TEST_PHOTOS_KEY }}", PICKED: "${{ github.event.inputs.classes }}" }
         run: |
           set -o pipefail
           export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
@@ -95,12 +99,17 @@ jobs:
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
           # The partial-tools branch runs its own output checks (made-up data only).
           if [ "${{ github.ref_name }}" = "android-parity-partials" ]; then CLASSES=com.handytools.app.PartialsOnDeviceTest; fi
+          # The builder parity branch: Celebrate, the ready-made tools and the new pages.
+          if [ "${{ github.ref_name }}" = "android-parity-builder" ]; then CLASSES=com.handytools.app.BuilderParityOnDeviceTest,com.handytools.app.BuilderParityScreensTest; fi
+          # A dispatch can name the classes to run (one tool's checks while it's being worked on).
+          if [ -n "$PICKED" ]; then CLASSES=$(echo "$PICKED" | tr -d ' ' | tr ',' '\n' | grep -E '^[A-Za-z0-9_#]+$' | sed 's/^/com.handytools.app./' | paste -sd, -); fi
+          echo "running: $CLASSES"
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|IMGDECODE|BPARITY|DEC21)\|.*" | head -120 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
@@ -111,6 +120,9 @@ jobs:
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/animate.tar" && rm -f "$RUNNER_TEMP/animate.tar" || echo "the renders couldn't be pulled"
           echo "renders pulled: $(ls "$RUNNER_TEMP/animate" 2>/dev/null | wc -l)"
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
+          # Celebrate's frames (made-up clips only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files celebrate > "$RUNNER_TEMP/celebrate.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/celebrate.tar" && rm -f "$RUNNER_TEMP/celebrate.tar" || echo "no celebrate frames"
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
           grep -q "^OK (" device-tests.log || exit 1
@@ -120,6 +132,12 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/animate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-animate "$RUNNER_TEMP/animate" || true; fi
+
+      - name: Publish Celebrate's frames (made-up clips only)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/celebrate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-celebrate-${{ github.ref_name }} "$RUNNER_TEMP/celebrate" || true; fi
 
       - name: Publish the Face fun pictures (a drawn face only)
         if: always()

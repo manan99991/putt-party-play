@@ -130,7 +130,7 @@ fun DayDiaryScreen() {
         today?.let { d -> if (finished == null && recording == null && !recordNow) finished = d.mood }
     }
     LaunchedEffect(recording) { while (recording != null) { tick = System.currentTimeMillis(); delay(500) } }
-    DisposableEffect(Unit) { onDispose { runCatching { recorder?.stop() }; recorder?.release() } }
+    DisposableEffect(Unit) { onDispose { com.handytools.app.tools.Mic.done("diary"); runCatching { recorder?.stop() }; recorder?.release() } }
 
     fun done(m: DayDiary.Mood) { thanks = DayDiary.message(m); askWhy = null; finished = m }
     fun quick(m: DayDiary.Mood) {
@@ -161,6 +161,7 @@ fun DayDiaryScreen() {
         else { askWhy = m; mic.launch(Manifest.permission.RECORD_AUDIO) }
     }
     fun stopAndSave(m: DayDiary.Mood) {
+        com.handytools.app.tools.Mic.done("diary")
         val r = recorder; val f = recFile
         recorder = null; recFile = null; recording = null
         val secs = (System.currentTimeMillis() - started) / 1000.0
@@ -169,13 +170,15 @@ fun DayDiaryScreen() {
         saving = true
         scope.launch {
             // Written out in words too (on the phone only), so the diary can be read as well as heard.
-            val words = if (FileTranscriber.isSupported(ctx)) runCatching { FileTranscriber.transcribe(ctx, f, (secs * 1000).toLong(), onDeviceOnly = true) }.getOrNull()?.trim()?.ifEmpty { null } else null
+            val words = if (FileTranscriber.isSupported(ctx)) runCatching { FileTranscriber.transcribe(ctx, f, (secs * 1000).toLong()) }.getOrNull()?.trim()?.ifEmpty { null } else null
             val stored = withContext(Dispatchers.IO) { DiaryStore.storeAudio(ctx, f) }
             val d = withContext(Dispatchers.IO) { DiaryStore.log(ctx, m, note = DiaryStore.Note(java.util.UUID.randomUUID().toString(), System.currentTimeMillis(), m, stored, secs, words)) }
             saving = false
             if (d == null) error = "Couldn't save — try again." else { today = d; done(m) }
         }
     }
+    // Leaving the app stops the message and keeps it, so the microphone is never left on.
+    LaunchedEffect(recording) { recording?.let { m -> com.handytools.app.tools.Mic.using("diary") { if (recording != null) stopAndSave(m) } } }
     LaunchedEffect(recordNow) { if (recordNow) { val m = withContext(Dispatchers.IO) { DiaryStore.day(ctx, DayDiary.key(DayDiary.diaryDay(System.currentTimeMillis()))) }?.mood; if (m != null) record(m) } }
 
     val notifAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> notifOff = !ok }

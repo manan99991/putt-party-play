@@ -73,14 +73,14 @@ fun PaywallContent(onBack: () -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space16))
         Text(com.handytools.app.I18n.t("Tenzy Pro"), style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp))
         Spacer(Modifier.height(HandyTokens.Space4))
-        Text(com.handytools.app.I18n.t("Every helper and every builder step. No ads, no limits."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space24))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-            listOf("Unlock every tool", "Every Build-your-own step, unlimited saved tools", "No banner or full-screen ads", "No daily limits — build and run freely").forEach {
+            listOf("Unlock every tool", "Every Build-your-own step, unlimited saved tools", "Every theme", "No daily limits — build and run freely").forEach {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.CheckCircle, null, Modifier.size(22.dp), tint = HandyColors.Accent)
                     Spacer(Modifier.width(HandyTokens.Space12))
-                    Text(it, style = MaterialTheme.typography.bodyLarge)
+                    Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }
@@ -136,7 +136,7 @@ private fun PlanRow(title: String, price: String, caption: String, badge: String
                 if (badge != null) {
                     Spacer(Modifier.width(HandyTokens.Space8))
                     Box(Modifier.background(HandyColors.Accent, RoundedCornerShape(50)).padding(horizontal = 6.dp, vertical = 2.dp)) {
-                        Text(badge, style = MaterialTheme.typography.labelSmall, color = androidx.compose.ui.graphics.Color.White, fontWeight = FontWeight.Bold)
+                        Text(badge, style = MaterialTheme.typography.labelSmall, color = HandyColors.OnAccent, fontWeight = FontWeight.Bold)
                     }
                 }
             }

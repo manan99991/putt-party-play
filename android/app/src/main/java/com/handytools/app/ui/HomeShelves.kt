@@ -30,7 +30,7 @@ object HomeShelves {
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "measure", "codes", "menu", "cards", "scancsv", "colorvision", "instruments")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
-            listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
+            listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory", "shrinkphotos")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
         Shelf("video", "Video", "Add effects, make reels and trailers, post anywhere",
             listOf("video", "videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post", "fitit")),
@@ -48,7 +48,7 @@ object HomeShelves {
         Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, prices and your car",
             listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "pricewatch", "wallet", "parked", "gpsdash")),
         Shelf("phone", "Phone", "Contacts, find your phone, space, shrinking, network and light",
-            listOf("contacts", "accident", "findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "flashlight", "quick", "vault")),
+            listOf("contacts", "accident", "findphone", "cleanup", "reclaim", "shrinkvideos", "storage", "myphone", "network", "flashlight", "quick", "vault")),
     )
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
@@ -71,7 +71,7 @@ object HomeShelves {
         "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "planner" to "Photo to checklist", "thinking" to "Think it through", "untangle" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
-        "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
+        "cleanup" to "Free up space", "reclaim" to "Free up gigabytes", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
         "quick" to "Quick buttons", "findphone" to "Find my phone", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "collage" to "Make a collage", "meme" to "Make a meme", "faceemoji" to "Cover faces with emoji", "comicstrip" to "Make a comic", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
@@ -96,7 +96,7 @@ object HomeShelves {
     data class Loved(val route: String, val title: String, val hint: String, val color: Long)
     val mostLoved = listOf(
         Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
-        Loved("findphone", "Clap to find your phone", "Even on silent", 0xFF14B8A6),
+        Loved("findphone", "Whistle to find your phone", "Even on silent", 0xFF14B8A6),
         Loved("cleanup", "Free up space", "Duplicates, big videos", 0xFF3B82F6),
         Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
         Loved("fixit", "Fix a problem", "Photo of it → the fix", 0xFFF97316),

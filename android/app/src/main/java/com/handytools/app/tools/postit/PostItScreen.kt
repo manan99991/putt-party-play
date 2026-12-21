@@ -125,7 +125,7 @@ fun PostItScreen() {
                             Text(I18n.t(p.name), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
                         }
                         if (on) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(18.dp).clip(CircleShape).background(Handy.palette.accent), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(12.dp))
+                            Icon(Icons.Filled.Check, null, tint = com.handytools.app.ui.HandyColors.OnAccent, modifier = Modifier.size(12.dp))
                         }
                     }
                 }

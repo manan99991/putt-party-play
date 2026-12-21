@@ -387,7 +387,7 @@ private fun SoundPanel() {
         granted = ok; denied = !ok
         if (ok) start()
     }
-    DisposableEffect(Unit) { onDispose { meter.stop() } }
+    DisposableEffect(Unit) { meter.onLeft = { running = false }; onDispose { meter.stop() } }
 
     val color = when { db > 85 -> HandyColors.Danger; db > 70 -> HandyColors.Amber; else -> HandyColors.Accent }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

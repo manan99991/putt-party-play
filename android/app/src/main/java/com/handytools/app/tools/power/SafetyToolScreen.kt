@@ -210,21 +210,10 @@ fun SafetyToolScreen() {
     // on the clipboard) is read with OCR first, exactly like Scan a screenshot — pasting never does nothing.
     fun pasteAndCheck() {
         msgNote = null
-        val cm = ContextCompat.getSystemService(ctx, ClipboardManager::class.java)
-        val clip = cm?.primaryClip
-        if (clip == null || clip.itemCount == 0) {
-            msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
-            return
-        }
-        val item = clip.getItemAt(0)
-        val isImage = cm.primaryClipDescription?.hasMimeType("image/*") == true
-        val uri = item.uri
-        val txt = item.coerceToText(ctx)?.toString()?.trim()
-        when {
-            isImage && uri != null -> readAndCheck(uri)                               // a copied screenshot → OCR → check
-            !txt.isNullOrBlank() -> { message = txt; show(SafetyEngine.checkMessage(txt)) }   // a copied message → check
-            uri != null -> readAndCheck(uri)                                          // best effort: try to read whatever was copied
-            else -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+        when (val p = com.handytools.app.tools.Pasted.read(ctx)) {
+            is com.handytools.app.tools.Pasted.Picture -> readAndCheck(p.uri)                                                         // a copied screenshot → OCR → check
+            is com.handytools.app.tools.Pasted.Words -> { message = p.text; show(SafetyEngine.checkMessage(p.text)) }                  // a copied message → check
+            com.handytools.app.tools.Pasted.Nothing -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
         }
     }
     // The newest screenshot on the phone, read and checked in one tap (the iPhone's "Newest screenshot").

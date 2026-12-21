@@ -106,6 +106,12 @@ class MainActivity : ComponentActivity() {
         } catch (_: Throwable) { }
     }
 
+    /** Left the app (not just a permission question over it): anything listening or recording stops and lets the microphone go. */
+    override fun onStop() {
+        if (!isChangingConfigurations) com.handytools.app.tools.Mic.releaseAll()
+        super.onStop()
+    }
+
     override fun onPause() {
         RatingAsk.detach(this)
         com.handytools.app.tools.ShareCheck.onPause()

@@ -13,20 +13,22 @@ import kotlin.math.pow
  * Android type, so it is unit-testable on a plain JVM and the numbers the user sees ("N files, X GB reclaimed")
  * are provably correct off-device.
  *
- * Quality floor is the same 38 dB "same picture" bar ShrinkEngine uses, so a result that lost visible quality is
+ * The quality floors are ShrinkEngine's own (38 dB "same picture" for photos, 30 dB for videos), so a clearly worse copy is
  * never counted as reclaimed space and never offered to keep.
  */
 object Reclaim {
     const val SAME_PICTURE_DB = 38.0
+    /** Videos are made smaller by design, so they may be a touch softer (ShrinkEngine.video); the same floor is used here, or the total would leave them out. */
+    const val VIDEO_FLOOR_DB = 30.0
 
     /** One candidate the user could shrink. id is stable (the MediaStore uri string in the app). */
     data class Pick(val id: String, val bytes: Long, val isVideo: Boolean)
 
     /** The result of shrinking one Pick. qualityDb is the worst frame/whole-picture PSNR from ShrinkEngine. */
-    data class Outcome(val id: String, val before: Long, val after: Long, val qualityDb: Double) {
+    data class Outcome(val id: String, val before: Long, val after: Long, val qualityDb: Double, val isVideo: Boolean = false) {
         val saving: Long get() = maxOf(0L, before - after)
         /** Keep the new copy only if it actually saved space AND stayed visually the same. */
-        val worthKeeping: Boolean get() = after in 1 until before && qualityDb >= SAME_PICTURE_DB
+        val worthKeeping: Boolean get() = after in 1 until before && qualityDb >= (if (isVideo) VIDEO_FLOOR_DB else SAME_PICTURE_DB)
     }
 
     /** Totals the user sees; [reclaimed] is the headline "GB reclaimed". */

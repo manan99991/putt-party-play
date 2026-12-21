@@ -60,7 +60,7 @@ suspend fun meetingNotes(ctx: Context, uri: Uri, name: String, report: (Float) -
     val text = try {
         AudioCore.render(ctx, listOf(AudioCore.Piece(uri)), wav, AudioMath.Format.WAV, channels = 1, rate = 16_000) { report(it * 0.1f) }
         report(0.1f)
-        FileTranscriber.transcribe(ctx, wav, (info.durationSec * 1000).toLong(), onDeviceOnly = true)
+        FileTranscriber.transcribe(ctx, wav, (info.durationSec * 1000).toLong())
     } finally { wav.delete() }
     if (text.isNullOrBlank()) throw AudioCore.Failure("No speech was found in this recording. Try a clearer one, or check the phone's speech language in Settings.")
     report(0.8f)

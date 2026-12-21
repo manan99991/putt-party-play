@@ -37,7 +37,7 @@ object FileTranscriber {
 
     /** True when this device can transcribe a file (needs Android 13+ and an available recognizer). */
     fun isSupported(ctx: Context): Boolean =
-        Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isRecognitionAvailable(ctx)
+        Build.VERSION.SDK_INT >= 33 && com.handytools.app.tools.PhoneSpeech.available(ctx)
 
     /**
      * Recognition timeout for a clip of [durationMs]: ~2.5x its length, floored at 20s and capped at
@@ -49,16 +49,21 @@ object FileTranscriber {
     fun budgetMs(durationMs: Long): Long = (durationMs * 5 / 2).coerceIn(20_000L, 900_000L)
 
     /** Decodes [file] + runs recognition. Null if unsupported or nothing decoded/recognised. */
-    suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null, onDeviceOnly: Boolean = false): String? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !SpeechRecognizer.isRecognitionAvailable(ctx)) return null
-        // Smart autoruns promise nothing is sent anywhere: with no recogniser on the phone itself, they don't listen.
-        if (onDeviceOnly && !SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)) return null
+    suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null): String? {
+        // Only ever the phone's own recogniser: with none on the phone, nothing is listened to and nothing is sent.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
         val pcm = try { withContext(Dispatchers.IO) { decodeToPcm(file) } } catch (_: Exception) { null } ?: return null
         try {
             return withTimeoutOrNull(budgetMs(durationMs)) { recognise(ctx, pcm.file, pcm.sampleRate, langTag) }
         } finally {
             try { pcm.file.delete() } catch (_: Exception) {}
         }
+    }
+
+    /** Recognises one piece of plain 16-bit mono sound already on disk (a caption's stretch of a video). Null if nothing was heard or it can't run. */
+    suspend fun recognisePcm(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null, timeoutMs: Long = 30_000): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
+        return withTimeoutOrNull(timeoutMs) { recognise(ctx, pcm, sampleRate, langTag) }
     }
 
     private data class Pcm(val file: File, val sampleRate: Int)
@@ -155,11 +160,7 @@ object FileTranscriber {
         suspendCancellableCoroutine { cont ->
             val main = Handler(Looper.getMainLooper())
             main.post {
-                val recognizer = try {
-                    if (SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx))
-                        SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
-                    else SpeechRecognizer.createSpeechRecognizer(ctx)
-                } catch (_: Exception) { if (cont.isActive) cont.resume(null); return@post }
+                val recognizer = com.handytools.app.tools.PhoneSpeech.create(ctx) ?: run { if (cont.isActive) cont.resume(null); return@post }
 
                 val pfd = try { ParcelFileDescriptor.open(pcm, ParcelFileDescriptor.MODE_READ_ONLY) } catch (_: Exception) {
                     try { recognizer.destroy() } catch (_: Exception) {}

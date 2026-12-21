@@ -1,7 +1,6 @@
 package com.handytools.app.tools.pricewatch
 
 import android.Manifest
-import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -147,7 +146,8 @@ fun PriceWatchScreen() {
                 OutlinedTextField(url, { url = it }, singleLine = true, label = { Text(I18n.t("Paste the page link")) }, modifier = Modifier.fillMaxWidth().testTag("pricewatch-url"),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
                 if (url.isEmpty()) HTextButton(I18n.t("Paste")) {
-                    ctx.getSystemService(ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { t ->
+                    scope.launch {
+                        val t = com.handytools.app.tools.Pasted.words(ctx).orEmpty()
                         Regex("""https?://\S+""").find(t)?.value?.let { url = it } ?: run { note = I18n.t("There's no link on the clipboard — copy the page's link first.") }
                     }
                 }

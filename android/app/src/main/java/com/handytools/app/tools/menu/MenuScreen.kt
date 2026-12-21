@@ -103,7 +103,9 @@ object MenuSession {
                 DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
                 return@launch
             }
-            val parsed = MenuReader.parse(got)
+            // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
+            val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
+            val parsed = MenuReader.parse(got, known)
             val kept = parsed.filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
             withContext(Dispatchers.Main) {
                 reading = false

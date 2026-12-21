@@ -132,9 +132,12 @@ fun ScanCsvScreen() {
             if (text.isBlank()) {
                 HPrimaryButton("Take a photo", Modifier.testTag("tool-camera"), enabled = !busy) { camera() }
                 HSecondaryButton("Choose a photo or screenshot", Modifier.fillMaxWidth(), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                HSecondaryButton("Paste text", Modifier.fillMaxWidth().testTag("datagrab-paste")) {
-                    val clip = (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
-                    if (clip.isBlank()) error = t("There's no text to paste yet — copy some first.") else { DataGrabSession.photo = null; DataGrabSession.text = clip }
+                HSecondaryButton("Paste", Modifier.fillMaxWidth().testTag("datagrab-paste"), enabled = !busy) {
+                    when (val p = com.handytools.app.tools.Pasted.read(ctx)) {
+                        is com.handytools.app.tools.Pasted.Words -> { DataGrabSession.photo = null; DataGrabSession.text = p.text }
+                        is com.handytools.app.tools.Pasted.Picture -> usePhoto(p.uri)
+                        com.handytools.app.tools.Pasted.Nothing -> error = t(com.handytools.app.tools.Pasted.EMPTY)
+                    }
                 }
                 if (busy) WorkProgress("Reading…")
                 Text(t("Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV."), fontSize = 12.sp, color = Handy.palette.textSecondary)

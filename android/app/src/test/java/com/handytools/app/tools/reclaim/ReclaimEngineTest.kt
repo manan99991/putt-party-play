@@ -75,4 +75,13 @@ class ReclaimEngineTest {
         assertEquals("1.5 GB", Reclaim.human(1_500_000_000))
         assertEquals("512 B", Reclaim.human(512))
     }
+
+    /** 21 Dec: videos are made smaller on purpose, so a slightly softer one counts; the page used to list it and then add up nothing. */
+    @Test fun aSlightlySofterVideoCountsButAPhotoDoesNot() {
+        val video = Outcome("v", before = 3_000_000_000, after = 1_600_000_000, qualityDb = 34.0, isVideo = true)
+        val photo = Outcome("p", before = 9_000_000, after = 4_000_000, qualityDb = 34.0)
+        val bad = Outcome("b", before = 3_000_000_000, after = 900_000_000, qualityDb = 27.0, isVideo = true)
+        assertEquals(1_400_000_000L, Reclaim.summary(listOf(video, photo, bad)).reclaimed)
+        assertEquals(listOf("v"), Reclaim.originalsToTrash(listOf(video, photo, bad)))
+    }
 }

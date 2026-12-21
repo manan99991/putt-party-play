@@ -51,6 +51,12 @@ import androidx.compose.foundation.layout.Arrangement
  *  gist. Merges the old OCR + read-aloud idea into one. OCR + TTS + gist run on every phone. */
 @Composable
 fun LensScreen() {
+    PowerToolPage("lens") { LensContent() }
+}
+
+/** The reader itself (snap or paste, listen, gist), also shown inside See & Read's "Read text" so it never leaves the hub. */
+@Composable
+fun LensContent() {
     val ctx = LocalContext.current
     var text by remember { mutableStateOf(TextFieldValue("")) }
     var working by remember { mutableStateOf(false) }
@@ -106,8 +112,8 @@ fun LensScreen() {
 
     val hasText = text.text.trim().length >= 2
 
-    PowerToolPage("lens") {
-        HCard(Modifier.fillMaxWidth()) {
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth()) {
+        HCard(Modifier.fillMaxWidth().testTag("lens-text")) {
             Column(Modifier.padding(16.dp)) {
                 BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
