@@ -25,12 +25,16 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:29 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebugUnitTest
 > Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugResources
+
 > Task :app:kspDebugKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+
 > Task :app:compileDebugKotlin
 e: Daemon compilation failed: null
 java.lang.Exception
@@ -181,7 +185,7 @@ exception:                                              ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
 exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:206:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
@@ -301,10 +305,10 @@ exception:             ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
 exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:324:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:386:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
 exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:328:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:390:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
 exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:130:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -356,9 +360,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797892646735.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797894425043.json
 
-BUILD SUCCESSFUL in 6m 55s
+BUILD SUCCESSFUL in 5m 22s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -550,7 +554,7 @@ exception:                                              ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
 exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:206:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
@@ -670,10 +674,10 @@ exception:             ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
 exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:324:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:386:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
 exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:328:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:390:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
 exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:130:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -718,16 +722,16 @@ exception:                                 ^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics
 > Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797893061414.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797894747795.json
 
-BUILD SUCCESSFUL in 6m 51s
+BUILD SUCCESSFUL in 5m 14s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -766,9 +770,9 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:29 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
 > Task :app:mergeReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
@@ -776,8 +780,8 @@ Daemon will be stopped at the end of the build
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:validateSigningRelease
 > Task :app:parseReleaseIntegrityConfig
+> Task :app:validateSigningRelease
 > Task :app:processReleaseResources
 > Task :app:mergeReleaseNativeLibs
 
@@ -936,7 +940,7 @@ exception:                                              ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/autoruns/ReadyToPost.kt:65:63: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val ok = Reels.export(ctx, Composition.Builder(listOf(EditedMediaItemSequence(listOf(edited)))).build(), out, progress)
 exception:                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:206:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
@@ -1056,10 +1060,10 @@ exception:             ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/TrailerMaker.kt:247:13: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             EditedMediaItemSequence(listOf(EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(music))).build())),
 exception:             ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:324:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:386:39: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
 exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:328:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
+exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:390:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
 exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/vault/VaultScreen.kt:130:17: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -1132,9 +1136,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797893473658.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797895063176.json
 
-BUILD SUCCESSFUL in 11m 21s
+BUILD SUCCESSFUL in 8m 36s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
