@@ -1,40 +1,6 @@
-RENDER|carousel|15.5 s of video in 13.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (17.871 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-21 03:37:33.295601+0000 HandyTools[48262:178832] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:37:33.297371+0000 HandyTools[48262:178832] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 17.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (22.463 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-21 03:37:54.355239+0000 HandyTools[48262:163162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:37:54.357153+0000 HandyTools[48262:163162] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 11.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (14.640 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-21 03:38:23.652532+0000 HandyTools[48262:157042] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:38:23.936951+0000 HandyTools[48262:157042] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 23.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (36.933 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-21 03:38:50.158425+0000 HandyTools[48262:200052] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:38:50.161022+0000 HandyTools[48262:200052] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 10.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (18.312 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-21 03:39:03.260074+0000 HandyTools[48262:178554] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:39:03.263085+0000 HandyTools[48262:178554] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|fold|10.6 s of video in 12.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (14.619 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-2026-12-21 03:39:18.063495+0000 HandyTools[48262:203501] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:39:18.065336+0000 HandyTools[48262:203501] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pageTurn|14.2 s of video in 12.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (15.649 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
-2026-12-21 03:39:41.447744+0000 HandyTools[48262:200052] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 03:39:41.450234+0000 HandyTools[48262:200052] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|polaroid|12.0 s of video in 3679.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (3690.252 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' started.
-2026-12-21 04:41:05.321016+0000 HandyTools[48262:157042] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 04:41:05.331024+0000 HandyTools[48262:157042] [] (Fig) signalled err=-12900 at <>:2705
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
