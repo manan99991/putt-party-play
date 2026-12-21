@@ -55,7 +55,6 @@ struct RecordOrSampleRow: View {
     let took: (URL) -> Void
 
     @StateObject private var rec = QuickRecorder()
-    @State private var started: Date?
     @State private var problem: String?
     @State private var making = false
 
@@ -64,20 +63,17 @@ struct RecordOrSampleRow: View {
             HStack(spacing: HandySpacing.s8) {
                 Button {
                     if rec.running {
-                        started = nil
                         if let u = rec.stop() { took(u) }
                     } else {
                         problem = nil
                         rec.start { p in problem = L(MicCheck.text(p)) }
-                        started = Date()
                     }
                 } label: {
-                    TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                        let secs = started.map { Int(ctx.date.timeIntervalSince($0)) } ?? 0
-                        Label(rec.running ? "\(L("Stop")) \(secs / 60):\(String(format: "%02d", secs % 60))" : L("Record now"),
-                              systemImage: rec.running ? "stop.circle.fill" : "mic.fill")
-                            .frame(maxWidth: .infinity)
-                    }
+                    HStack(spacing: 6) {
+                        Image(systemName: rec.running ? "stop.circle.fill" : "mic.fill")
+                        Text(rec.running ? L("Stop") : L("Record now"))
+                        if rec.running { RecordingClock(since: rec.startedAt) }
+                    }.frame(maxWidth: .infinity)
                 }
                 .secondaryButton()
                 .accessibilityIdentifier("audio-record-now")

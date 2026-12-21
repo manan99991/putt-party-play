@@ -2809,10 +2809,7 @@ private struct ChainEditor: View {
             }.pickerStyle(.menu).font(HandyFont.caption)
             Text(L("The first time you use a language, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .speechText:
-            let langs: [(code: String, name: String)] = [(code: "auto", name: "Auto (phone language)")] + ChainText.languages.map { (code: $0.code, name: $0.name) }
-            Picker(L("Spoken language"), selection: Binding(get: { chain.steps[i].settings["lang"] ?? "auto" }, set: { chain.steps[i].settings["lang"] = $0 })) {
-                ForEach(langs, id: \.code) { Text($0.name).tag($0.code) }
-            }.pickerStyle(.menu).font(HandyFont.caption)
+            SpokenLanguageMenu(id: Binding(get: { chain.steps[i].settings["lang"] ?? "auto" }, set: { chain.steps[i].settings["lang"] = $0 }))
             Text(L("Set this to the language spoken in the recording. The first time, the phone may ask to download it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         case .rewrite:
             Picker(L("Make it"), selection: Binding(get: { ChainText.rewriteStyle(chain.steps[i].settings["style"]) }, set: { chain.steps[i].settings["style"] = $0 })) {
@@ -3556,7 +3553,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// A tool that starts with a recording: make one here, or pick one.
     @ViewBuilder private var audioInputs: some View {
-            Button { toggleRecording() } label: { Label(L(recorder.running ? "Stop and run" : "Record"), systemImage: recorder.running ? "stop.circle.fill" : "mic").frame(maxWidth: .infinity) }
+            Button { toggleRecording() } label: {
+                HStack(spacing: 6) {
+                    Label(L(recorder.running ? "Stop and run" : "Record"), systemImage: recorder.running ? "stop.circle.fill" : "mic")
+                    if recorder.running { RecordingClock(since: recorder.startedAt) }
+                }.frame(maxWidth: .infinity)
+            }
                 .primaryButton().accessibilityIdentifier("run-record")
             Button { pickingPDF = true } label: { Label(L("Choose a recording"), systemImage: "waveform").frame(maxWidth: .infinity) }
                 .secondaryButton().disabled(recorder.running).accessibilityIdentifier("run-audio")

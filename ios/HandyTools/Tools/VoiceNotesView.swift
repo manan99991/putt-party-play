@@ -31,6 +31,12 @@ struct VoiceNotesView: View {
                 .frame(height: 200).padding(HandySpacing.s12)
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(speech.running ? HandyColor.danger : HandyColor.border, lineWidth: speech.running ? 2 : 1))
+                if speech.running || speech.recorded > 0 {
+                    HStack(spacing: 6) {
+                        Circle().fill(speech.running ? HandyColor.danger : HandyColor.textSecondary).frame(width: 9, height: 9)
+                        RecordingClock(since: speech.startedAt, before: speech.recorded).font(HandyFont.bodyStrong)
+                    }
+                }
                 HStack(spacing: HandySpacing.s8) {
                     Button { toggle() } label: { Label(speech.running ? "Stop" : (speech.transcript.isEmpty ? "Record" : "Continue"), systemImage: speech.running ? "stop.fill" : "mic.fill").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(overQuota && !speech.running)
@@ -53,6 +59,7 @@ struct VoiceNotesView: View {
                         SummaryActions(title: L("Voice note summary"), text: digestText)
                     }.cardStyle(padding: HandySpacing.s12)
                 }
+                TranslateWords(text: speech.transcript)
                 TranscriptOrganizerView(text: speech.transcript)
                 HStack(spacing: HandySpacing.s8) {
                     Button { save() } label: { Label(L("Save note"), systemImage: "tray.and.arrow.down").frame(maxWidth: .infinity) }.primaryButton()
@@ -78,7 +85,7 @@ struct VoiceNotesView: View {
                     }
                 }
             }
-            Text(L(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This language is transcribed by Apple's servers on this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This phone can't write out that language by itself. Pick another one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onDisappear { speech.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }

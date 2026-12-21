@@ -62,6 +62,7 @@ struct TextFinishCard: View {
                 CopyButton(text: text)
                 ShareLink(item: text) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
+            if block != .translate, mapURL == nil { TranslateWords(text: text) }
             Button { voice.toggle(text) } label: {
                 Label(voice.speaking ? L("Stop") : L("Read it to me"), systemImage: voice.speaking ? "stop.fill" : "speaker.wave.2.fill").frame(maxWidth: .infinity)
             }.textButton()

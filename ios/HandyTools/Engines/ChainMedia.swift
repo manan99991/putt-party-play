@@ -16,7 +16,7 @@ import SwiftOGG   // libopus/libogg: decodes WhatsApp/Telegram Ogg-Opus voice no
 enum ChainMedia {
     /// Speech is only ever recognised on the phone. A phone (or language) without on-device recognition can't use
     /// these steps, because Tenzy never sends a recording away.
-    static let canTranscribe: Bool = (SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer())?.supportsOnDeviceRecognition == true
+    static let canTranscribe: Bool = SpeechTranscriber.isAvailable || (SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer())?.supportsOnDeviceRecognition == true
 
     static func unavailable(_ b: Block) -> String? {
         switch b {
@@ -518,10 +518,13 @@ enum Transcriber {
     }
     enum Problem: Error {
         case denied, unavailable, nothing, recognizerFailed
+        /// The language asked for isn't one this phone can write out.
+        case language(String)
         func words(for b: Block) -> String {
             switch self {
             case .denied: return "\(b.title) needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again."
             case .unavailable: return "\(b.title) isn't available on this phone right now. Speech can't be turned into text on the phone in its language."
+            case .language(let name): return "\(b.title) can't do \(name) on this phone by itself, and Tenzy never sends a recording away. Pick another spoken language."
             // On-device dictation erroring out (model still downloading, or Dictation turned off) looks just
             // like "no words" to the user — so say what's really wrong and how to fix it, and don't blame
             // their recording.
@@ -693,6 +696,8 @@ enum Transcriber {
         let status = await withCheckedContinuation { asked.wait($0) }
         guard status == .authorized else { return .failure(.denied) }
         var locale = locale
+        // A language chosen by name is that language or nothing: never someone's Vietnamese forced through English.
+        if !detect, locale != .current, !(await SpokenLanguages.canWrite(locale)) { return .failure(.language(SpokenLanguages.name(locale))) }
         if detect {
             // Which language is it? Try the first stretch in each of the person's languages and keep the one the
             // phone is surest about, instead of forcing Hindi or Spanish speech through English ("Mama mama mama").

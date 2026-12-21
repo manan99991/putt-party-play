@@ -27,6 +27,9 @@ import AVFoundation
     @Published var live = ""              // current segment, updating as you speak
     @Published var committed: [String] = []   // finished segments
     @Published var running = false
+    /// When this stretch of listening began, and how long the stretches before it ran, for the clock on screen.
+    @Published private(set) var startedAt: Date?
+    @Published private(set) var recorded: TimeInterval = 0
     @Published var errorText: String?
     @Published var onDevice = true
     // Changing the language ENDS the current session and returns to idle (Start), rather than
@@ -132,7 +135,12 @@ import AVFoundation
                 guard let r = self.recognizer, r.isAvailable else {
                     self.errorText = "Speech recognition isn't available for this language right now."; return
                 }
+                // Tenzy never sends what's said away: a language this phone can't do by itself is refused, plainly.
                 self.onDevice = r.supportsOnDeviceRecognition
+                guard r.supportsOnDeviceRecognition else {
+                    self.errorText = "This phone can't write out \(SpokenLanguages.name(self.locale)) by itself, and Tenzy never sends a recording away. Pick another language."
+                    try? session.setActive(false, options: .notifyOthersOnDeactivation); return
+                }
             }
             if !self.tapInstalled {
                 input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
@@ -151,7 +159,7 @@ import AVFoundation
                 self.endTranscriber()
                 return
             }
-            self.running = true
+            self.running = true; self.startedAt = Date()
             // A call coming in takes the microphone: stop cleanly and keep what was heard.
             self.watch = MicCheck.watchInterruptions { [weak self] in
                 guard let self, self.running else { return }
@@ -287,10 +295,11 @@ import AVFoundation
         if engine.isRunning { engine.stop() }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
         running = false
+        recorded = RecordingClock.seconds(since: startedAt, before: recorded, now: Date()); startedAt = nil
         commitLive()
         if !keepText { committed = [] }
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    func clear() { committed = []; live = "" }
+    func clear() { committed = []; live = ""; recorded = 0; if running { startedAt = Date() } }
 }

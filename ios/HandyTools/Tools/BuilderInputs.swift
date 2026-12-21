@@ -159,6 +159,8 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
 /// "Record": a quick recording made right on the run screen, for a tool that starts with a recording.
 @MainActor final class QuickRecorder: ObservableObject {
     @Published var running = false
+    /// When the microphone opened, for the clock on screen.
+    @Published private(set) var startedAt: Date?
     /// A call (or another app) took the microphone mid-recording; what was said before it is kept.
     @Published var interrupted = false
     private var recorder: AVAudioRecorder?
@@ -176,7 +178,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
                 guard self.begin() else { failed(MicCheck.diagnose()); return }
                 self.watch = MicCheck.watchInterruptions { [weak self] in
                     guard let self, self.running else { return }
-                    self.recorder?.stop(); self.running = false; self.interrupted = true
+                    self.recorder?.stop(); self.running = false; self.startedAt = nil; self.interrupted = true
                 }
             }
         }
@@ -189,14 +191,14 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-recording-\(UUID().uuidString).m4a")
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
         guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return false }
-        recorder = r; file = url; running = true
+        recorder = r; file = url; running = true; startedAt = Date()
         return true
     }
 
     /// Stops and hands back the recording.
     func stop() -> URL? {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
-        recorder?.stop(); recorder = nil; running = false
+        recorder?.stop(); recorder = nil; running = false; startedAt = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         return file
     }

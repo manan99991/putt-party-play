@@ -3,3 +3,5 @@ HandyToolsTests/EffectFidelityTests
 HandyToolsTests/Animate3DTests
 HandyToolsTests/StageFXTests
 HandyToolsTests/VideoFXTests
+HandyToolsTests/ComicPanelsTests
+HandyToolsTests/VoiceMemoTests

@@ -18,7 +18,6 @@ struct DayDiaryView: View {
     /// Today is finished (a message saved, or "That's all"): one calm card, never the Good/Bad question again
     /// (Manan, 13 Dec: "after the message is saved it should have saved everything… no point in asking me again").
     @State private var finished: DayDiary.Mood?
-    @State private var started: Date?
     @State private var saving = false
     @State private var thanks: String?
     @State private var showReview = false
@@ -31,8 +30,6 @@ struct DayDiaryView: View {
     }()
     @State private var errorText: String?
     @State private var notifOff = false
-    @State private var tick = Date()
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say why if you like. Private, locked, only on your phone.", working: saving) {
@@ -78,7 +75,6 @@ struct DayDiaryView: View {
             stopAndSave(m)
             errorText = "A call came in, so the recording stopped. What you said before it is saved."
         }
-        .onReceive(timer) { tick = $0 }
         .sheet(isPresented: $showReview) { DiaryReviewGate { DiaryCalendarView() } }
         .sheet(isPresented: $showMonth) { MonthlyReviewView() }
     }
@@ -159,13 +155,12 @@ struct DayDiaryView: View {
     }
 
     private func recordingCard(_ mood: DayDiary.Mood) -> some View {
-        let secs = Int(tick.timeIntervalSince(started ?? tick))
-        return VStack(spacing: HandySpacing.s12) {
+        VStack(spacing: HandySpacing.s12) {
             Circle().fill(mood == .good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 120, height: 120)
                 .overlay(Image(systemName: "mic.fill").font(.nunito(size: 40)).foregroundStyle(.white))
                 .overlay(Circle().stroke((mood == .good ? Color.green : Color.red).opacity(0.35), lineWidth: 10).scaleEffect(1.15))
             Text(mood == .good ? L("Recording — what made it good?") : L("Recording — what made it hard?")).font(HandyFont.bodyStrong)
-            Text(String(format: "%d:%02d", secs / 60, secs % 60)).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
+            RecordingClock(since: rec.startedAt).font(.system(size: 28, weight: .semibold, design: .rounded)).monospacedDigit()
             Button { stopAndSave(mood) } label: { Label(L("Stop and save"), systemImage: "stop.circle.fill").frame(maxWidth: .infinity) }.primaryButton()
             // The day is already saved; cancelling just drops the recording.
             Button(L("Cancel")) { _ = rec.stop(); recordingMood = nil; done(mood) }.textButton()
@@ -218,7 +213,7 @@ struct DayDiaryView: View {
 
     private func startRecording(_ mood: DayDiary.Mood) {
         errorText = nil; thanks = nil
-        recordingMood = mood; started = Date()
+        recordingMood = mood
         rec.start { p in
             recordingMood = nil
             errorText = MicCheck.text(p, denied: "Tenzy needs the microphone to record — allow it in Settings, or just tap Good or Bad.", meanwhile: "just tap Good or Bad for now")
@@ -226,8 +221,8 @@ struct DayDiaryView: View {
     }
 
     private func stopAndSave(_ mood: DayDiary.Mood) {
+        let secs = RecordingClock.seconds(since: rec.startedAt, before: 0, now: Date())
         guard let file = rec.stop() else { recordingMood = nil; done(mood); return }
-        let secs = Date().timeIntervalSince(started ?? Date())
         recordingMood = nil; saving = true
         Task {
             // Write it out in words too (on the phone), so the diary can be read as well as heard.

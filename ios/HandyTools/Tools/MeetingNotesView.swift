@@ -27,6 +27,8 @@ struct MeetingNotesView: View {
     @State private var errorText: String?
     @State private var aiNote: String?
     @State private var showFiles = false
+    /// The language spoken in the recording; "auto" is the phone's own.
+    @AppStorage("tenzy.meeting.language") private var spoken = "auto"
 
     private var hasResult: Bool { !transcript.isEmpty }
 
@@ -68,6 +70,7 @@ struct MeetingNotesView: View {
             }.primaryButton()
             PickAnyFileButton(accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
+            SpokenLanguageMenu(id: $spoken)
             if !store.isPremium { QuotaChip(name: "ai", limit: Limits.freeAiPerDay).environmentObject(store) }
         }
         .cardStyle(padding: HandySpacing.s16)
@@ -133,6 +136,7 @@ struct MeetingNotesView: View {
                 if !turns.isEmpty { turnsSection }
                 emailSection
                 transcriptSection
+                TranslateWords(text: transcript)
                 if let n = aiNote { Text(L(n)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                 ShareLink(item: fullExport) {
                     Label(L("Share all notes"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
@@ -278,7 +282,7 @@ struct MeetingNotesView: View {
         clearOutputs()
         working = true
         Task {
-            let outcome = await MeetingNotes.transcribe(local) { p in
+            let outcome = await MeetingNotes.transcribe(local, locale: spoken == "auto" ? .current : Locale(identifier: spoken)) { p in
                 Task { @MainActor in progress = p }
             }
             switch outcome {
@@ -328,6 +332,7 @@ struct MeetingNotesView: View {
         switch p {
         case .denied: return "Meeting Notes needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then pick the recording again."
         case .unavailable: return "On-device transcription isn't available for this language on this phone right now."
+        case .language(let name): return "This phone can't write out \(name) by itself, and Tenzy never sends a recording away. Pick another language."
         case .recognizerFailed: return "Couldn't run on-device dictation — your recording is fine. Turn on Dictation in Settings › General › Keyboard, let the language finish downloading, then try again."
         case .nothing: return "Didn't find any speech in that recording. If it has talking in it, make sure Dictation is on in Settings › General › Keyboard and try again."
         }

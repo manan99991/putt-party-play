@@ -53,6 +53,7 @@ enum MeetingNotes {
         Permission.speech { asked.finish($0) }
         let status = await withCheckedContinuation { asked.wait($0) }
         guard status == .authorized else { return .failure(.denied) }
+        if locale != .current, !(await SpokenLanguages.canWrite(locale)) { return .failure(.language(SpokenLanguages.name(locale))) }
         let readURL = await Transcriber.readableAudioURL(for: url)
         defer { if readURL != url { try? FileManager.default.removeItem(at: readURL) } }
         // The phone's best transcriber first — the whole recording, every word (BestSpeech).
