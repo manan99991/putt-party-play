@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HSecondaryButton

@@ -67,7 +67,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.handytools.app.BuildConfig
 import com.handytools.app.HandyApp
-import com.handytools.app.ads.BannerAd
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Brush
@@ -188,7 +187,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 color = Handy.palette.textSecondary, modifier = Modifier.fillMaxWidth().padding(vertical = HandyTokens.Space8), textAlign = TextAlign.Center)
             Spacer(Modifier.height(HandyTokens.Space8))
         }
-        BannerAd()
+        NavBarSpace()
     }
 }
 

@@ -29,7 +29,7 @@ import com.google.mlkit.nl.translate.TranslatorOptions
 import com.handytools.app.HandyApp
 import com.handytools.app.Limits
 import com.handytools.app.Usage
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.Handy
@@ -96,7 +96,7 @@ fun TranslateScreen() {
                 .fillMaxWidth().padding(4.dp))
         }
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 

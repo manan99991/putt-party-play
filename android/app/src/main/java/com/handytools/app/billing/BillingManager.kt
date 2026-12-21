@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
  *     • tenzy_pro_yearly   base plan yearly-p1y  (P1Y)  — $29.99, 7-day free trial (people already on $19.99 keep it)
  *   Set by the pipeline, not by hand: `fastlane subscriptions` (android/fastlane/Fastfile).
  *
- * Premium = ads off + everything unlimited. Entitlement is cached in [isPremium] and re-verified
+ * Premium = everything unlimited. Entitlement is cached in [isPremium] and re-verified
  * on every app start.
  */
 class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {

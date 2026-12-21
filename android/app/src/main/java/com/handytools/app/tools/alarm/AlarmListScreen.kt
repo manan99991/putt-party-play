@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.handytools.app.HandyApp
 import com.handytools.app.Permissions
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.data.Alarm
 import com.handytools.app.ui.PermissionCard
 import com.handytools.app.ui.ToolHeader
@@ -125,7 +125,7 @@ fun AlarmListScreen(onUpgrade: () -> Unit) {
             }
         }
         if (!premium) LimitNote("Free: 3 alarms. Pro: unlimited.")
-        BannerAd()
+        NavBarSpace()
     }
     editing?.let { AlarmEditor(it, onSave = ::save, onDelete = ::delete, onCancel = { editing = null }) }
 }

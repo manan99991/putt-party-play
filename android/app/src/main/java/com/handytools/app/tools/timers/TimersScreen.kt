@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
@@ -46,7 +46,7 @@ fun TimersScreen() {
         Spacer(Modifier.size(20.dp))
         if (mode == 0) Countdown() else Stopwatch()
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 

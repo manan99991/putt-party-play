@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.handytools.app.Permissions
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.tools.screenshot.ProjectionPermissionActivity
 import com.handytools.app.tools.screenshot.ScreenCaptureService
 import com.handytools.app.ui.PermissionCard
@@ -62,7 +62,7 @@ fun ScreenTextScreen() {
         HSecondaryButton("Stop") { ctx.startService(Intent(ctx, ScreenCaptureService::class.java).setAction(ScreenCaptureService.ACTION_STOP)) }
         LimitNote("Grabbed text goes to the clipboard and into your Multi-Clipboard history. Works offline.")
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 

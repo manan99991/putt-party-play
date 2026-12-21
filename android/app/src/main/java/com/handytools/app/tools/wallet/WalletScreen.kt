@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.handytools.app.Limits
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.Handy
@@ -88,7 +88,7 @@ fun WalletScreen() {
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(vertical = 8.dp))
         HPrimaryButton("Add a card", enabled = !atLimit, modifier = Modifier.fillMaxWidth()) { adding = true }
         Spacer(Modifier.size(8.dp))
-        BannerAd()
+        NavBarSpace()
     }
 
     if (adding) AddCardDialog(onDismiss = { adding = false }) { c ->

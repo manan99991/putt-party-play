@@ -40,7 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.handytools.app.Permissions
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HandyHaptics
 import com.handytools.app.ui.PermissionCard
 import com.handytools.app.ui.ToolHeader
@@ -87,7 +87,7 @@ fun ScreenshotScreen() {
             HSecondaryButton("Stop") { ctx.startService(Intent(ctx, ScreenCaptureService::class.java).setAction(ScreenCaptureService.ACTION_STOP)) }
             LimitNote("Saved to Pictures/Tenzy.")
             Spacer(Modifier.weight(1f))
-            BannerAd()
+            NavBarSpace()
         }
         // Hero: realistic 56dp red capture-button preview floating at the right edge.
         Box(

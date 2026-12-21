@@ -40,7 +40,7 @@ class HandyApp : Application() {
     }
 
     /**
-     * AdMob init + billing connection are deferred until after the first frame so cold start
+     * The billing connection is deferred until after the first frame so cold start
      * stays under 800ms. No network on the main thread before first draw.
      */
     private fun scheduleDeferredInit() {
@@ -52,7 +52,7 @@ class HandyApp : Application() {
                         deferredInitDone = true
                         // MEASURE: cold-start timing ends here (first frame drawn). CI fills in
                         // Macrobenchmark StartupTimingMetric before/after numbers.
-                        // Subscription-only: no ad SDK to initialise. Start billing.
+                        // Subscription-only: nothing else to start.
                         billing.start()
                     }
                 }

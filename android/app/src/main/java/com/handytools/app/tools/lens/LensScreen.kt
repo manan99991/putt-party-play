@@ -36,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HPrimaryButton

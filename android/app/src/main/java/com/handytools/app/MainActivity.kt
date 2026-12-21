@@ -25,7 +25,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.handytools.app.ads.Interstitials
 import com.handytools.app.tools.alarm.AlarmListScreen
 import com.handytools.app.tools.alarm.AlarmRingPreview
 import com.handytools.app.tools.clipboard.ClipboardScreen
@@ -64,7 +63,7 @@ import com.handytools.app.ui.SettingsScreen
 import com.handytools.app.ui.PaywallScreen
 
 /** Lets a tool open another tool's route (e.g. Instruments → the folded-in Flashlight). Mirrors
- *  LocalRemoveAds; null when no navigator is in scope. */
+ *  LocalOpenPaywall; null when no navigator is in scope. */
 val LocalOpenTool = androidx.compose.runtime.staticCompositionLocalOf<((String) -> Unit)?> { null }
 
 class MainActivity : ComponentActivity() {
@@ -131,7 +130,6 @@ class MainActivity : ComponentActivity() {
         // 14 Dec: every file that comes in (Open with, Share, Share of several, any type) lands on the file page.
         val arrived = com.handytools.app.tools.power.FileArrivals.from(intent)
         if (arrived.isNotEmpty()) com.handytools.app.tools.power.FileArrivals.give(arrived, intent?.type)
-        Interstitials.preload(this)
         intent.getStringExtra("tool")?.let { id ->                                   // a tapped tool reminder or "run on this new photo"
             com.handytools.app.tools.builder.ToolReminders.pendingPhoto = intent.getStringExtra("photo")?.let { android.net.Uri.parse(it) }?.takeIf { it.scheme == "content" }
             com.handytools.app.tools.builder.ToolReminders.pending = id
@@ -160,7 +158,7 @@ class MainActivity : ComponentActivity() {
             }
             HandyTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
-                    com.handytools.app.ads.LocalRemoveAds provides { nav.navigate("paywall") },
+                    com.handytools.app.ui.LocalOpenPaywall provides { nav.navigate("paywall") },
                     LocalOpenTool provides { r: String -> openTool(r) }
                 ) {
                 com.handytools.app.tools.ShareCheckDialog()

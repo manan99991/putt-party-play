@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.handytools.app.HandyApp
 import com.handytools.app.Permissions
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.BigToggle
 import com.handytools.app.ui.EmptyState
 import com.handytools.app.ui.HCard
@@ -90,6 +90,6 @@ fun ClipboardScreen() {
                 }
             }
         }
-        BannerAd()
+        NavBarSpace()
     }
 }

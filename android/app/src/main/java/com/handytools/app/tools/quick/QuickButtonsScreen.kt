@@ -1,6 +1,5 @@
 package com.handytools.app.tools.quick
 
-import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,8 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
-import com.handytools.app.ads.Interstitials
 import com.handytools.app.ui.ToolHeader
 import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.HPrimaryButton
@@ -67,7 +64,7 @@ fun QuickButtonsScreen() {
         }
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Big("Camera", Icons.Default.PhotoCamera, modifier = Modifier.weight(1f)) { QuickActions.openCamera(ctx); Interstitials.showIfReady(ctx as Activity) }
+            Big("Camera", Icons.Default.PhotoCamera, modifier = Modifier.weight(1f)) { QuickActions.openCamera(ctx) }
             Big("Video", Icons.Default.Videocam, modifier = Modifier.weight(1f)) { QuickActions.openVideo(ctx) }
         }
         Spacer(Modifier.height(12.dp))

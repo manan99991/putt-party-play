@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton

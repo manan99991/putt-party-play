@@ -4,7 +4,6 @@ import com.handytools.app.ui.HandyHaptics
 
 import androidx.compose.ui.draw.clip
 
-import android.app.Activity
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -38,8 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
-import com.handytools.app.ads.Interstitials
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.ToolHeader
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
@@ -107,7 +105,6 @@ fun WebShortcutScreen(initialUrl: String? = null) {
                 done = ok
                 if (ok) {
                     com.handytools.app.ui.HandyHaptics.success(ctx)
-                    Interstitials.showIfReady(ctx as Activity)
                 }
             }
             if (done) Text(com.handytools.app.I18n.t("Added to your home screen."), style = MaterialTheme.typography.titleMedium,
@@ -116,7 +113,7 @@ fun WebShortcutScreen(initialUrl: String? = null) {
         Spacer(Modifier.height(16.dp))
         LimitNote("Tip: share any link to Tenzy from your browser and it lands here.")
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 

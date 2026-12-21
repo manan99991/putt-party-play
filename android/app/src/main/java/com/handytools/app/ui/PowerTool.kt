@@ -47,7 +47,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.handytools.app.ads.BannerAd
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.outlined.Close
@@ -112,7 +111,7 @@ fun PowerToolPage(
                 }
                 PowerToolBody(tabs, selected, onTab, tabIcons, content)
             }
-            BannerAd()
+            NavBarSpace()
         }
         return
     }
@@ -188,7 +187,7 @@ fun PowerToolPage(
                 Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(bottom = 20.dp), content = content)
             }
         }
-        BannerAd()
+        NavBarSpace()
     }
 }
 

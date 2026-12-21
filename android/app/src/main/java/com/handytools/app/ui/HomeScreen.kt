@@ -106,7 +106,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.handytools.app.HandyApp
 import com.handytools.app.R
-import com.handytools.app.ads.BannerAd
 
 /** A power tool: claymorphic icon + dark card background from the design kit. */
 data class HTool(
@@ -595,7 +594,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 }
             }
           }
-          BannerAd()
+          NavBarSpace()
           TenzyTabBar(tab) { tab = it }
         }
     }

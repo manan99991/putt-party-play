@@ -33,7 +33,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.Limits
 import com.handytools.app.Usage
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HPrimaryButton
@@ -155,6 +155,6 @@ fun AiScreen(route: String) {
         } else {
             Spacer(Modifier.weight(1f))
         }
-        BannerAd()
+        NavBarSpace()
     }
 }
