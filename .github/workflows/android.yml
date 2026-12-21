@@ -36,7 +36,7 @@ permissions:
 # Serialize runs so they don't race on the ci-logs branch / GitHub Release.
 concurrency:
   # Parallel tool-port branches (android-tools-*, android-parity) build and screenshot side by side; anything that can ship stays in one queue.
-  group: ${{ (startsWith(github.ref_name, 'android-tools') || github.ref_name == 'android-parity' || github.ref_name == 'android-parity-partials') && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
+  group: ${{ (startsWith(github.ref_name, 'android-tools') || github.ref_name == 'android-parity' || github.ref_name == 'android-parity-partials' || startsWith(github.ref_name, 'tenzy-android')) && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
   cancel-in-progress: false
 
 jobs:
