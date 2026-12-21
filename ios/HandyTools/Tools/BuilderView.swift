@@ -4322,8 +4322,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         return true
     }
 
-    private func go(_ input: ChainPayload) {
-        if needsSignatureFirst({ go(input) }) { return }
+    /// `from`: go on where the last run of this tool stopped, keeping what its finished steps made.
+    private func go(_ input: ChainPayload, from: ChainRunner.Checkpoint? = nil) {
+        if needsSignatureFirst({ go(input, from: from) }) { return }
         markedWith = watermarkWords
         runTask?.cancel()   // one job at a time: a new one replaces the old, so what's shown is always what was picked
         busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
@@ -4343,7 +4344,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let tool = runChain
         runInput = input; runTool = tool; runSerial += 1
         let multiStep = tool.steps.count > 1
-        let name = chain.name
+        let name = chain.name, mine = runSerial
         runTask = Task {
             let (pic, original) = await Task.detached(priority: .userInitiated) { () -> (UIImage?, Data?) in
                 let pic = ToolHandoff.image(input)
@@ -4357,9 +4358,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             boardSource = wantsBoard ? pic : nil
             // Completion keeps the job alive if the user switches away and notifies them when it's done.
             let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results") {
-                await ChainRunner.runReport(tool, input: input)
+                await ChainRunner.runReport(tool, input: input, from: from)
             }
-            if Task.isCancelled { return }   // stopped: leave the screen as Stop left it
+            if Task.isCancelled {
+                // Stopped: leave the screen as Stop left it, and offer to go on when some steps were already done.
+                if mine == runSerial, !busy, rep.checkpoint != nil { report = rep; message = nil }
+                return
+            }
             let box = await Self.outbox(rep.result, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false
@@ -4405,6 +4410,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     }
                     Spacer(minLength: 0)
                 }
+            }
+            if let at = r.checkpoint, !busy, let input = runInput, runTool?.steps == chain.steps {
+                Button { go(input, from: at) } label: { Label(L("Continue from here"), systemImage: "play.fill").frame(maxWidth: .infinity) }
+                    .secondaryButton().accessibilityIdentifier("run-continue")
+                Text(L("The finished steps are kept, so only the rest is done.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         .accessibilityIdentifier("run-steplog")

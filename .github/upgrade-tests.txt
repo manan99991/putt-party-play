@@ -25,3 +25,4 @@ HandyToolsTests/RedactProofTests
 HandyToolsTests/FlowMatrixTests
 HandyToolsTests/EntryPointTests
 HandyToolsTests/BillSplitTests
+HandyToolsTests/ContinueRunTests

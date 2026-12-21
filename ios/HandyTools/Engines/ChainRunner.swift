@@ -1,6 +1,7 @@
 import UIKit
 import PDFKit
 import ImageIO
+import AVFoundation
 
 /// The same photo with its hidden data (location, camera details, XMP) taken out, copied without re-encoding so
 /// the pixels, quality and size stay as they were. The orientation is kept, so the photo isn't turned on its side.
@@ -565,16 +566,12 @@ enum ChainRunner {
     @TaskLocal static var startBytes: Int?
     private static func bytes(_ p: ChainPayload) -> Int? { if case .file(let d, _) = p { return d.count }; return nil }
 
+    /// Every way of running a tool (the app, the Share sheet, Siri, a batch) walks its steps here, so they can't differ:
+    /// until 21 Dec the Share sheet and Siri gave up on a "find…" step that found nothing, where the app went on.
     static func run(_ chain: Chain, input: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
-        if let p = chain.problem(starting: input.kind) { return .failure(.invalid(p)) }
-        var value = input
-        for step in chain.steps {
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
-            case .success(let next): value = next
-            case .failure(let f): return .failure(f)
-            }
-        }
-        return .success(value)
+        let r = await runReport(chain, input: input, dryRun: dryRun)
+        if r.completed, let out = r.result { return .success(out) }
+        return .failure(r.stopper ?? .invalid("Stopped."))
     }
 
     /// Best-effort outcome for the UI: even when a step can't finish, hand back the furthest the flow
@@ -587,28 +584,19 @@ enum ChainRunner {
     }
 
     static func runKeepingBest(_ chain: Chain, input: ChainPayload) async -> Outcome {
-        if let p = chain.problem(starting: input.kind) { return .failed(.invalid(p)) }
-        var value = input
-        var best: ChainPayload? = nil   // the furthest useful result past the raw input
-        var lastIn: ChainPayload? = nil
-        for (i, step) in chain.steps.enumerated() {
-            let isLast = i == chain.steps.count - 1
-            if isLast { lastIn = value }
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
-            case .success(let next): value = next; best = next
-            case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
-                // An optional same-type "find/extract" step (find links, find tasks, tidy… text→text) had
-                // nothing to pull out of what the step above handed it. That's not a reason to dead-end the
-                // whole flow — pass the input straight through so every remaining step still runs. Only
-                // applies when the step returns the same type it took, so the next step still gets valid
-                // input; a step that changes type (read a QR → text) can't be skipped this way. The final
-                // step, or any real processing failure, still stops a flow.
-                continue
-            case .failure(let f):
-                return best.map { .partial($0, f) } ?? .failed(f)
-            }
-        }
-        return .done(value)
+        let r = await runReport(chain, input: input)
+        if r.completed, let out = r.result { return .done(out) }
+        let why = r.stopper ?? .invalid("Stopped.")
+        return r.result.map { .partial($0, why) } ?? .failed(why)
+    }
+
+    /// Where a run stopped, with everything the finished steps made, so it can go on from there.
+    struct Checkpoint {
+        let next: Int                  // the step to run next
+        let value: ChainPayload        // what that step is given
+        let best: ChainPayload?
+        let lines: [RunReport.Line]
+        let startBytes: Int?
     }
 
     /// A per-step record of a run, so the UI can show the person exactly what went through: which steps
@@ -621,34 +609,71 @@ enum ChainRunner {
         var completed: Bool            // reached the end (some steps may have been skipped)
         var stopper: Failure?          // the failure that stopped it, if it didn't complete
         var finalInput: ChainPayload? = nil   // what the last step was given (e.g. the text a scam check judged)
+        /// Set when it stopped (a step failed, or the person tapped Stop) after at least one step was done.
+        var checkpoint: Checkpoint? = nil
     }
 
-    /// Runs the flow and records every step's outcome. Same best-effort rules as runKeepingBest — an
-    /// optional same-type find step that finds nothing is marked skipped, not failed — but it hands the
-    /// UI the whole step-by-step story so the person always knows what happened end to end.
-    static func runReport(_ chain: Chain, input: ChainPayload) async -> RunReport {
+    /// Runs the flow and records every step's outcome. An optional same-type "find/extract" step (find links, find tasks,
+    /// tidy… text→text) that finds nothing is skipped and the next steps still run; a step that changes type can't be
+    /// skipped, and the last step or a real failure stops the flow. `from`: go on where an earlier run stopped, without
+    /// doing the finished steps again. Stops between steps when the task is cancelled.
+    static func runReport(_ chain: Chain, input: ChainPayload, from: Checkpoint? = nil, dryRun: Bool = false) async -> RunReport {
         if let p = chain.problem(starting: input.kind) {
             return RunReport(lines: [], result: nil, completed: false, stopper: .invalid(p))
         }
-        var value = input
-        var best: ChainPayload? = nil
-        var lines: [RunReport.Line] = []
+        // A checkpoint from a tool that has since been changed is no use: start again.
+        let start = from.flatMap { c in c.next < chain.steps.count && c.value.kind.feeds(chain.steps[c.next].block.takes) ? c : nil }
+        var value = start?.value ?? input, best = start?.best, lines = start?.lines ?? []
+        let size = start.map(\.startBytes) ?? bytes(input)
         var lastIn: ChainPayload? = nil
-        for (i, step) in chain.steps.enumerated() {
-            let isLast = i == chain.steps.count - 1
+        func point(_ i: Int) -> Checkpoint? { i > 0 ? Checkpoint(next: i, value: value, best: best, lines: lines, startBytes: size) : nil }
+        for i in (start?.next ?? 0)..<chain.steps.count {
+            let step = chain.steps[i], isLast = i == chain.steps.count - 1
+            if Task.isCancelled { return RunReport(lines: lines, result: best, completed: false, stopper: nil, checkpoint: point(i)) }
             if isLast { lastIn = value }
-            switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
+            let given = value
+            var outcome = await $startBytes.withValue(size) { await apply(step, to: given, dryRun: dryRun) }
+            // A second way, when the first couldn't: the same step on the same thing in its plainest form.
+            if case .failure(.failed) = outcome, !Task.isCancelled, let plain = await plainForm(of: given) {
+                let again = await $startBytes.withValue(size) { await apply(step, to: plain, dryRun: dryRun) }
+                if case .success = again { outcome = again }
+            }
+            switch outcome {
             case .success(let next):
                 value = next; best = next
                 lines.append(.init(block: step.block, mark: .ran))
             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
                 lines.append(.init(block: step.block, mark: .skipped))
             case .failure(let f):
+                // Stopped by the person in the middle of a step: that step is done again from its start.
+                if Task.isCancelled { return RunReport(lines: lines, result: best, completed: false, stopper: nil, checkpoint: point(i)) }
+                let at = point(i)
                 lines.append(.init(block: step.block, mark: .stopped(f)))
-                return RunReport(lines: lines, result: best, completed: false, stopper: f)
+                return RunReport(lines: lines, result: best, completed: false, stopper: f, checkpoint: at)
             }
         }
         return RunReport(lines: lines, result: best ?? value, completed: true, stopper: nil, finalInput: lastIn)
+    }
+
+    /// The same content without whatever is unusual about its file, for a step that failed on it: a photo redrawn as plain
+    /// upright sRGB of a sensible size, a video as ordinary H.264, a PDF written out again. nil: there is nothing plainer.
+    private static func plainForm(of p: ChainPayload) async -> ChainPayload? {
+        func redraw(_ img: UIImage) -> ChainPayload? {
+            guard img.size.width > 0, img.size.height > 0 else { return nil }
+            let k = min(1, 3000 / max(img.size.width * img.scale, img.size.height * img.scale))
+            let size = CGSize(width: max(1, (img.size.width * img.scale * k).rounded()), height: max(1, (img.size.height * img.scale * k).rounded()))
+            let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.preferredRange = .standard
+            return .image(UIGraphicsImageRenderer(size: size, format: fmt).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) })
+        }
+        switch p {
+        case .image(let img): return redraw(img)
+        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return UIImage(data: d).flatMap(redraw)
+        case .file(let d, let ext) where ext.lowercased() == "pdf":
+            guard let doc = PDFDocument(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
+            return .file(again, ext: ext)
+        case .video(let u): return await VideoEngine.transcodeH264(AVURLAsset(url: u)).map { .video($0) }
+        default: return nil
+        }
     }
 
     static func apply(_ step: ChainStep, to rawInput: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {

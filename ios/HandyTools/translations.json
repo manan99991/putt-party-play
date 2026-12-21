@@ -1,4 +1,24 @@
 {
+ "Continue from here": {
+  "de": "Von hier weitermachen",
+  "es": "Continuar desde aquí",
+  "fr": "Continuer d'ici",
+  "hi": "यहाँ से जारी रखें",
+  "it": "Continua da qui",
+  "ja": "ここから続ける",
+  "pt": "Continuar daqui",
+  "zh": "从这里继续"
+ },
+ "The finished steps are kept, so only the rest is done.": {
+  "de": "Fertige Schritte bleiben, nur der Rest wird gemacht.",
+  "es": "Se conservan los pasos terminados; solo se hace el resto.",
+  "fr": "Les étapes terminées sont gardées ; seul le reste est fait.",
+  "hi": "पूरे हुए चरण रखे जाते हैं, सिर्फ़ बाकी किया जाता है।",
+  "it": "I passaggi finiti restano: si fa solo il resto.",
+  "ja": "完了した手順はそのまま、残りだけを行います。",
+  "pt": "As etapas prontas ficam; só o resto é feito.",
+  "zh": "已完成的步骤会保留，只做剩下的。"
+ },
  "Discount on the receipt": {
   "de": "Rabatt auf dem Beleg",
   "es": "Descuento del recibo",
