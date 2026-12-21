@@ -34,9 +34,12 @@ Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 - [ ] **Home flicker on tab change** (My Stuff → Home: draws 6 tiles, drops to 3).
       Root cause: FitSteps re-renders the grid at several scales before it settles.
       Also: drop the "Most loved" 6-up, show 3. NEEDS a recording to fix exactly.
-- [ ] **Multi-select everywhere** — the video button from Home picks only ONE video;
-      multi-select must work for videos, images and files from every entry point.
-- [ ] **Swipe-to-select** multiple files (drag across) does not work.
+- [ ] **Multi-select everywhere** (DECISION 20 Dec: "let the tool decide"). Home carries a
+      multi-item selection forward; the tool chosen next handles it — batch tools run on
+      each, combine tools merge, single-only tools apply to each. Core-flow change (Given
+      must hold multiple payloads; tool chooser + each tool updated), so build it verified,
+      not rushed. Entry points: Home video/photo/file buttons + every picker.
+- [ ] **Swipe-to-select** multiple files (drag across) — in-app multi grids.
 - [ ] **Scenes are buried** — all 11 scenes (billboard, mirror, beach, Times Square,
       cinema, TV, phone, frame, jumbotron, magazine, hologram) EXIST and live in the
       Scene tab, but that tab is one of 13 in a horizontal scroller, so Manan saw
