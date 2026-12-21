@@ -1,40 +1,40 @@
-2026-12-21 00:59:38.224993+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.225248+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.270992+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.271128+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.361272+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.361552+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.415791+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.415915+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.571392+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.571527+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.628503+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.628601+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.742950+0000 HandyTools[39480:106179] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-21 00:59:38.798923+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.799140+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.858459+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:38.858699+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:39.022304+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:39.022545+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:39.054428+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-2026-12-21 00:59:39.054541+0000 HandyTools[39480:106179] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.137 seconds).
+2026-12-21 03:21:20.493160+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:20.560004+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:20.928326+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:20.946917+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:20.947007+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.039942+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.040889+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.125878+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.125967+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.202295+0000 HandyTools[48262:125908] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-21 03:21:21.240326+0000 HandyTools[48262:125908] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-21 03:21:21.505294+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.512964+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.553484+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.553600+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.561350+0000 HandyTools[48262:125908] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-21 03:21:21.582590+0000 HandyTools[48262:125908] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-21 03:21:21.602505+0000 HandyTools[48262:125908] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-21 03:21:21.633055+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:21.996702+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:22.024679+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+2026-12-21 03:21:22.024855+0000 HandyTools[48262:125908] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.778 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-21 00:59:39.095.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 7.872 (7.875) seconds
-Test Suite 'Animate3DTests' started at 2026-12-21 00:59:39.095.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.033 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-21 03:21:22.061.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 13.555 (13.557) seconds
+Test Suite 'Animate3DTests' started at 2026-12-21 03:21:22.061.
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-21 00:59:46.726678+0000 HandyTools[39480:107891] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 00:59:46.776531+0000 HandyTools[39480:107891] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 80.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (87.552 seconds).
+2026-12-21 03:21:34.651102+0000 HandyTools[48262:126789] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-21 03:21:34.695755+0000 HandyTools[48262:126789] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-21 03:25:25.082512+0000 HandyTools[48262:138132] [Client] #Spi, Interrupted
+RENDER|zoomPulse|8.9 s of video in 437.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (449.530 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-21 01:01:17.895610+0000 HandyTools[39480:109553] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 01:01:17.903201+0000 HandyTools[39480:109553] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 99.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (112.542 seconds).
+2026-12-21 03:29:09.435460+0000 HandyTools[48262:151041] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-21 03:29:09.446751+0000 HandyTools[48262:151041] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 122.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (140.133 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-21 01:03:09.020107+0000 HandyTools[39480:107910] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-21 01:03:09.032903+0000 HandyTools[39480:107910] [] (Fig) signalled err=-12900 at <>:2705
