@@ -17,6 +17,11 @@ FORBIDDEN = {
     "android.permission.SYSTEM_ALERT_WINDOW": "no floating buttons ship",
     "android.permission.READ_SMS": "restricted", "android.permission.READ_CALL_LOG": "restricted",
 }
+# Every permission the release may ask for. A new one, ours or a library's, has to be justified in docs/PLAY-CONSOLE.md first.
+ALLOWED = {"android.permission." + p for p in """ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION ACCESS_NETWORK_STATE ACCESS_WIFI_STATE CAMERA CHANGE_WIFI_STATE
+    FOREGROUND_SERVICE FOREGROUND_SERVICE_MEDIA_PLAYBACK FOREGROUND_SERVICE_MICROPHONE INTERNET NFC POST_NOTIFICATIONS READ_CONTACTS READ_EXTERNAL_STORAGE
+    READ_MEDIA_IMAGES READ_MEDIA_VIDEO RECEIVE_BOOT_COMPLETED RECORD_AUDIO SET_WALLPAPER VIBRATE WRITE_CONTACTS WRITE_EXTERNAL_STORAGE""".split()} | {
+    "com.android.vending.BILLING", "com.google.android.apps.aicore.service.BIND_SERVICE", "com.tenzy.toolkit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"}
 # Foreground service types that docs/PLAY-CONSOLE.md declares. A new one needs a declaration and a video first.
 FGS = {"microphone", "mediaPlayback"}
 AD_LIBS = re.compile(r"play-services-ads|user-messaging-platform|admob|applovin|facebook\.android:audience|unity3d\.ads|ironsource|"
@@ -28,6 +33,7 @@ root = ET.parse(sorted(paths)[0]).getroot()
 perms = sorted({e.get(A + "name") for e in root.iter() if e.tag.startswith("uses-permission")})
 print("== release permissions"); [print("  ", p) for p in perms]
 bad = [f"{p}: {FORBIDDEN[p]}" for p in perms if p in FORBIDDEN]
+bad += [f"{p}: not on the list of permissions we have a reason for" for p in perms if p not in ALLOWED and p not in FORBIDDEN]
 print("== foreground services")
 for s in root.iter("service"):
     t = s.get(A + "foregroundServiceType")

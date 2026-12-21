@@ -323,7 +323,8 @@ class BuilderParityOnDeviceTest {
         val table = org.json.JSONObject(ctx.assets.open("translations.json").bufferedReader().use { it.readText() })
         for (id in ids) {
             val c: Chain = ChainTemplates.all.first { it.id == id }
-            assertTrue(id, com.handytools.app.tools.builder.BuilderIntro.starters(c.start).any { it.id == id })
+            // Offered once: the ones the iPhone retired (a full tool does them better) still run but aren't listed; every other one is.
+            assertEquals(id, id !in ChainTemplates.retired, com.handytools.app.tools.builder.BuilderIntro.starters(c.start).any { it.id == id })
             // Its name is in every language the app speaks.
             for (lang in listOf("de", "es", "fr", "hi", "it", "ja", "pt", "zh")) assertTrue("$id has no $lang name", table.optJSONObject(c.name)?.optString(lang).orEmpty().isNotBlank())
         }
