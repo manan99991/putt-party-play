@@ -1212,6 +1212,12 @@ struct PaywallView: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, HandySpacing.s8)
 
+            // Honest disclosure so Pro never over-promises the Apple-powered AI cartoon (and so the "no daily limits"
+            // line can't read as covering Apple's cap). Does not steer anyone to an outside purchase.
+            Text(L("One note: the sharpest AI cartoon uses Apple's on-device model, which Apple limits to a few a day on your device. That's Apple's limit, not Tenzy's — Pro doesn't change it. When you reach it, Tenzy's own free cartoon keeps going at no charge, and Apple's refreshes the next day."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                .padding(.top, HandySpacing.s4)
+
             Spacer()
 
             // In TestFlight / App Review (sandbox receipt) every tool is already unlocked, but the
