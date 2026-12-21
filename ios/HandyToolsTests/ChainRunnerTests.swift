@@ -1140,11 +1140,13 @@ final class NewStepRunTests: XCTestCase {
         guard case .success(.file(let d, "pdf")) = await ChainRunner.run(c, input: .text("Minutes of the meeting.")) else { return XCTFail("chain failed") }
         XCTAssertEqual(PDFDocument(data: d)?.isLocked, true)
     }
-    func testReadThePageNeedsALinkAndPreviewsWithoutTheNetwork() async {
+    func testReadThePagePreviewsWithoutTheNetworkAndNeverDeadEnds() async {
         guard case .success(.text(let sample)) = await run(.pageText, on: .text("see https://example.com/a"), dryRun: true) else { return XCTFail("a preview never fetches") }
         XCTAssertEqual(sample, ChainExtras.samplePage)
-        guard case .failure(.invalid(let why)) = await run(.pageText, on: .text("no link in here"), dryRun: true) else { return XCTFail("no link must be said plainly") }
-        XCTAssertTrue(why.contains("needs a web link"))
+        // 21 Dec (Manan pasted an email and Run "did nothing"): with no link in it, the text itself goes on to the next step.
+        guard case .success(.text(let kept)) = await run(.pageText, on: .text("  no link in here\n"), dryRun: false) else { return XCTFail("text without a link must still give a result") }
+        XCTAssertEqual(kept, "no link in here")
+        guard case .failure = await run(.pageText, on: .text(" \n "), dryRun: false) else { return XCTFail("nothing at all must say so") }
     }
     func testACodeIsReadBackWhenThePhoneCanSeeIt() async throws {
         let code = try XCTUnwrap(ChainText.qr("https://example.com/menu"))
