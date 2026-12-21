@@ -465,6 +465,9 @@ struct BuilderView: View {
     @State private var clipKind: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var ask = ""
+    /// Whether the "Say what you need…" search field has the keyboard. While it does, Home holds its size instead of
+    /// shrinking everything to fit above the keyboard (Manan: "everything changes and gets smaller when I use search").
+    @FocusState private var askFocused: Bool
     /// What the matches are worked out from: the typed words once typing pauses (10 Dec, on Manan's iPhone: ranking
     /// every tool on each key press made a fast typist's letters go missing — "next friday" came out "next frid").
     @State private var askSettled = ""
@@ -1037,7 +1040,7 @@ struct BuilderView: View {
         // Pure scale ladder — no step changes the CONTENT. Earlier the last two steps flipped Most loved from 6 tiles
         // to 3 mid-fit, which Manan saw as the Home "drawing 6 then dropping to 3" flicker on a tab change.
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.76, false), (0.7, false)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true) { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true, freeze: askFocused) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1968,6 +1971,7 @@ struct BuilderView: View {
                         .frame(height: 40).accessibilityHidden(true)
                     TextField(L("Say what you need…"), text: $ask, axis: .vertical)
                         .lineLimit(1...5).font(HandyFont.body).padding(.vertical, 9).accessibilityIdentifier("describe-field")
+                        .focused($askFocused)
                     if !empty && !askVoice.running {
                         Button { buildFromAsk() } label: {
                             Group {
@@ -4504,6 +4508,9 @@ struct FitSteps<Content: View>: View {
     /// When true and the roomiest step still leaves space at the bottom, that space is handed to the content (through
     /// `\.fitSlack`) so nothing sits blank under it (Manan, 11 Dec: "there is some space at the bottom… no blank space").
     var fill = false
+    /// While true (the search field has the keyboard), ignore the room shrinking: Home keeps its size and the keyboard
+    /// just overlays the lower cards, instead of every font/tile scaling down to fit the squeezed space.
+    var freeze = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4557,6 +4564,9 @@ struct FitSteps<Content: View>: View {
                 settle(roomNow)
             }
             .onChange(of: g.size.height, initial: true) { _, r in
+                // Search focused: the keyboard squeezed the height. Hold the current fit (keep `room` as it was) so
+                // nothing shrinks; the keyboard overlays the lower cards and the inner ScrollView handles any reach.
+                if freeze, room > 0, r < room { return }
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
                 room = r
                 if grew {
@@ -4576,6 +4586,10 @@ struct FitSteps<Content: View>: View {
                 }
             }
             .onChange(of: resetKey) { restart() }
+            .onChange(of: freeze) { _, nowFrozen in
+                // Keyboard just dismissed: the room grows back, so re-fit Home to the full height from the roomiest step.
+                if !nowFrozen { restart() }
+            }
             .onChange(of: step) { _, _ in
                 // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to
                 // move the fit on: 5 Dec, Home sat on step 2 at 731 pt in 725 and scrolled. If the height hasn't changed
