@@ -5,6 +5,27 @@ AND every open item below is fixed.** He was explicit: don't miss a single one.
 
 Branch: `ios-reconciled-20dec`. Promote to `handytools` only on his go.
 
+## Animation effects (Animate3D) — test pass 20 Dec
+- [x] **Washed-out photos** in flipbook, pageturn, whoosh AND cube — photo surfaces were
+      PBR-lit and blown out by scene lights/bloom. All photo surfaces now unlit (.constant,
+      true colour) + bloom cut. CODE-verified only (see verification gap below).
+- [ ] **Whoosh shows the photo upside down** — a UV/orientation flip in the tunnel sheet
+      (buildTunnel / sheetMaterial). NOT blind-flipped: SceneKit UV-origin convention must
+      be confirmed on a render or a wrong guess flips the correctly-oriented effects too.
+- [ ] **Cartoon/comic** — processes each photo one-by-one (4×), shows the API/"thinking"
+      bubble during processing, and shows the intermediate effect steps. Should process ALL
+      photos in one go and show ONLY the final comic — no per-image bubble, no step preview.
+      (Separate pipeline from Animate3D; build + verify carefully.)
+
+## VERIFICATION GAP (important)
+The 3D effects render with SceneKit, which needs macOS/Metal. This cloud box is Linux
+and the Mac bridge is a sandbox without a renderer — so I CANNOT render these effects to
+check the end result, which is exactly what Manan asked ("check the end result before you
+finalize"). Fixes above are correct in direction + match in-file precedent, but are not
+pixel-verified. REAL FIX: add a Mac-CI step (the tenzy-mac runner) that renders a few
+frames of each effect to PNGs and uploads them as artifacts, so every effect change is
+eyeballed before it ships. Until then, effect fixes need Manan's on-device check.
+
 ## Fixed (on branch, awaiting his on-device confirm)
 - [x] **Home flicker on tab change** — Most loved now always 3 tiles in one row and the
       fit ladder no longer flips tile counts mid-layout (that 6↔3 flip was the flicker).
