@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict/></plist>
+<plist version="1.0"><dict>
+	<!-- Google Mobile Ads (AdMob). Required or MobileAds.start() crashes on launch. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-2132194732587652~5747520112</string>
+</dict></plist>
