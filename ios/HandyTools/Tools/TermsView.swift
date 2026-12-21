@@ -166,6 +166,9 @@ struct TermsView: View {
                     if !words.isEmpty { body = given.isEmpty ? words : given + "\n\n" + words }
                 } else if given.isEmpty { busy = false; note = "Couldn't open that link. Check the connection, or open the page and share it to Tenzy."; return }
             }
+            guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                busy = false; note = "That page has no words Tenzy can read. Copy the terms and paste them here."; return
+            }
             stage = "Reading it for you…"
             let who = TermsExplainer.company(in: body)
             let previous = who.flatMap { TermsExplainer.saved($0)?.text }

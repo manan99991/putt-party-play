@@ -27,6 +27,25 @@ enum BillSplit {
         return raw
     }
 
+    /// What the receipt charged beyond its items, tax and tip: a discount (below zero) or a service charge. 21 Dec: a
+    /// discount line was dropped, so everyone together paid more than the bill. 0 when it adds up, when the receipt shows no
+    /// total, or when the gap is so big that an item was probably misread (then `gapNote` says so).
+    static func adjustment(items: [Double], tax: Double, tip: Double, total: Double?) -> Double {
+        let gap = gap(items: items, tax: tax, tip: tip, total: total)
+        return abs(gap) <= 0.4 * items.reduce(0, +) ? gap : 0
+    }
+    /// True when the items read can't be the whole bill.
+    static func looksIncomplete(items: [Double], tax: Double, tip: Double, total: Double?) -> Bool {
+        let gap = gap(items: items, tax: tax, tip: tip, total: total)
+        return gap != 0 && adjustment(items: items, tax: tax, tip: tip, total: total) == 0
+    }
+    private static func gap(items: [Double], tax: Double, tip: Double, total: Double?) -> Double {
+        guard let total, total > 0, !items.isEmpty else { return 0 }
+        let g = ((total - items.reduce(0, +) - tax - tip) * 100).rounded() / 100
+        // Some receipts print the total before a tip that is written in by hand.
+        return abs(g) < 0.02 || (tip > 0 && abs(g + tip) < 0.02) ? 0 : g
+    }
+
     /// The message to send someone: their items and what they owe.
     static func message(name: String, owes: Double, items: [String], place: String) -> String {
         let what = items.isEmpty ? "" : " (" + items.prefix(4).joined(separator: ", ") + (items.count > 4 ? "…" : "") + ")"

@@ -1,4 +1,44 @@
 {
+ "Discount on the receipt": {
+  "de": "Rabatt auf dem Beleg",
+  "es": "Descuento del recibo",
+  "fr": "Remise sur le ticket",
+  "hi": "रसीद पर छूट",
+  "it": "Sconto sullo scontrino",
+  "ja": "レシートの割引",
+  "pt": "Desconto no recibo",
+  "zh": "收据上的折扣"
+ },
+ "Other charges on the receipt": {
+  "de": "Weitere Kosten auf dem Beleg",
+  "es": "Otros cargos del recibo",
+  "fr": "Autres frais sur le ticket",
+  "hi": "रसीद पर अन्य शुल्क",
+  "it": "Altri costi sullo scontrino",
+  "ja": "レシートのその他の料金",
+  "pt": "Outras cobranças no recibo",
+  "zh": "收据上的其他费用"
+ },
+ "These items don't add up to the total on the receipt. Check that none is missing.": {
+  "de": "Diese Posten ergeben nicht die Summe auf dem Beleg. Prüfe, ob etwas fehlt.",
+  "es": "Estos artículos no suman el total del recibo. Comprueba que no falte ninguno.",
+  "fr": "Ces articles ne correspondent pas au total du ticket. Vérifiez qu'il n'en manque pas.",
+  "hi": "ये आइटम रसीद के कुल से मेल नहीं खाते। देखें कि कोई छूटा तो नहीं।",
+  "it": "Queste voci non danno il totale dello scontrino. Controlla che non ne manchi una.",
+  "ja": "品目の合計がレシートの合計と一致しません。抜けがないか確認してください。",
+  "pt": "Estes itens não somam o total do recibo. Veja se falta algum.",
+  "zh": "这些项目加起来与收据总额不符。请检查是否有遗漏。"
+ },
+ "That page has no words Tenzy can read. Copy the terms and paste them here.": {
+  "de": "Auf dieser Seite findet Tenzy keinen lesbaren Text. Kopiere die Bedingungen und füge sie hier ein.",
+  "es": "Esa página no tiene texto que Tenzy pueda leer. Copia las condiciones y pégalas aquí.",
+  "fr": "Cette page n'a pas de texte lisible par Tenzy. Copiez les conditions et collez-les ici.",
+  "hi": "उस पेज पर Tenzy को पढ़ने लायक शब्द नहीं मिले। शर्तें कॉपी करके यहाँ चिपकाएँ।",
+  "it": "In quella pagina non c'è testo leggibile. Copia i termini e incollali qui.",
+  "ja": "そのページには読み取れる文字がありません。規約をコピーしてここに貼り付けてください。",
+  "pt": "Essa página não tem texto que o Tenzy consiga ler. Copie os termos e cole aqui.",
+  "zh": "该页面没有 Tenzy 能读取的文字。请复制条款并粘贴到这里。"
+ },
  "That photo didn't open. If it's in iCloud, check your connection and try again.": {
   "de": "Das Foto ließ sich nicht öffnen. Liegt es in iCloud, prüfe die Verbindung und versuche es erneut.",
   "es": "No se pudo abrir la foto. Si está en iCloud, revisa tu conexión e inténtalo de nuevo.",

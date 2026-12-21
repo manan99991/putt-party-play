@@ -24,3 +24,4 @@ HandyToolsTests/PDFTablesTests
 HandyToolsTests/RedactProofTests
 HandyToolsTests/FlowMatrixTests
 HandyToolsTests/EntryPointTests
+HandyToolsTests/BillSplitTests

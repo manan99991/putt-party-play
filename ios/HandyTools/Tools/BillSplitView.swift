@@ -13,6 +13,7 @@ struct BillSplitView: View {
     @State private var current = 0
     @State private var tax: Double = 0
     @State private var printedTip: Double = 0
+    @State private var other: Double = 0          // a discount (below zero) or a service charge on the receipt
     @State private var tipPercent: Double = 0
     @State private var newName = ""
     @State private var note: String?
@@ -20,7 +21,7 @@ struct BillSplitView: View {
 
     private var subtotal: Double { items.reduce(0) { $0 + $1.amount } }
     private var tip: Double { printedTip > 0 ? printedTip : (subtotal * tipPercent / 100 * 100).rounded() / 100 }
-    private var shares: [Double] { BillSplit.shares(items: items.map(\.amount), who: who, people: people.count, tax: tax, tip: tip) }
+    private var shares: [Double] { BillSplit.shares(items: items.map(\.amount), who: who, people: people.count, tax: tax + other, tip: tip) }
 
     var body: some View {
         ToolPage(title: "Split the Bill", subtitle: "Snap the receipt, tap who had what, send each person their share", working: busy) {
@@ -103,6 +104,9 @@ struct BillSplitView: View {
     private var totalsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack { Text(L("Tax")); Spacer(); Text(SubFinder.money(tax)) }.font(HandyFont.caption)
+            if other != 0 {
+                HStack { Text(L(other < 0 ? "Discount on the receipt" : "Other charges on the receipt")); Spacer(); Text(SubFinder.money(other)) }.font(HandyFont.caption)
+            }
             if printedTip > 0 {
                 HStack { Text(L("Tip on the receipt")); Spacer(); Text(SubFinder.money(printedTip)) }.font(HandyFont.caption)
             } else {
@@ -152,6 +156,9 @@ struct BillSplitView: View {
             place = r.merchant
             tax = r.tax ?? 0
             printedTip = r.tip ?? 0
+            let amounts = items.map(\.amount)
+            other = BillSplit.adjustment(items: amounts, tax: tax, tip: printedTip, total: r.total)
+            if BillSplit.looksIncomplete(items: amounts, tax: tax, tip: printedTip, total: r.total) { note = "These items don't add up to the total on the receipt. Check that none is missing." }
             if items.isEmpty { note = "I couldn't find the items on this receipt. Try a flat, well-lit photo of the whole receipt." }
             busy = false
         }
