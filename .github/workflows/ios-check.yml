@@ -102,7 +102,7 @@ jobs:
           # 21 Dec: a cancelled run once lost every result, so what has finished so far is published every few minutes.
           rm -f upgrade.log upgrade.done; touch upgrade.log
           ( while [ ! -f upgrade.done ]; do sleep 180; [ -f upgrade.done ] && break
-              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running)"; grep -aE "error:|Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-" upgrade.log | tail -500; } > upgrade-live.log
+              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running)"; grep -aE "error:|Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | tail -500; } > upgrade-live.log
               bash ../.github/publish-log.sh upgrade-live upgrade-live.log >/dev/null 2>&1 || true
             done ) &
           trap 'touch upgrade.done' EXIT
@@ -116,7 +116,7 @@ jobs:
         run: |
           [ -f upgrade.log ] || exit 0
           grep -E "error: -\[" upgrade.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -30 | sed 's/^/::error::/' || true
-          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-" upgrade.log | sort -u | tail -600; } > upgrade-short.log
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
           bash ../.github/publish-log.sh upgrade-check upgrade-short.log || true
           if [ -d ~/tenzy-upgrade-renders ]; then bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
       - name: Unit tests (engine) — reuse DD, no rebuild
