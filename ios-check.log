@@ -23,35 +23,15 @@ Fetching from https://github.com/googleads/swift-package-manager-google-mobile-a
 
 Fetching from https://github.com/googleads/swift-package-manager-google-user-messaging-platform
 
-Fetching from https://github.com/tsolomko/SWCompression
-
 Fetching from https://github.com/superuser404notfound/FFmpegBuild
+
+Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/tsolomko/BitByteData
 
 Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
-
-Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
 
 Creating working copy of package ‘swift-package-manager-google-mobile-ads’
 
@@ -61,28 +41,46 @@ Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
+
+Creating working copy of package ‘swift-package-manager-google-user-messaging-platform’
+
+Checking out 3.1.0 of package ‘swift-package-manager-google-user-messaging-platform’
+
+Creating working copy of package ‘FFmpegBuild’
+
+Checking out 4.1.1 of package ‘FFmpegBuild’
+
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
 
 
 Resolved source packages:
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
   GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform @ 3.1.0
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
   FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
 
-resolved source packages: Unrar, TFLite, YbridOpus, GoogleUserMessagingPlatform, SwiftOGG, GoogleMobileAds, SWCompression, BitByteData, YbridOgg, FFmpegBuild, StbVorbis
+resolved source packages: Unrar, TFLite, StbVorbis, GoogleMobileAds, YbridOpus, GoogleUserMessagingPlatform, YbridOgg, SWCompression, BitByteData, SwiftOGG, FFmpegBuild
 == build.log (compile errors)
-error: error: cannot execute tool 'metal' due to missing Metal Toolchain; use: xcodebuild -downloadComponent MetalToolchain
-** TEST BUILD FAILED **
 == unit ( passed) + smoke ( passed) failures
 == tests (last 80; a final 'started' with no result is the one that hung)
 == unit.log raw tail (for when nothing ran)
