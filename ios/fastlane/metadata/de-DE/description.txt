@@ -1,6 +1,6 @@
 Einmal einrichten. Erledigt.
 
-Tenzy ist ein persönlicher Assistent auf deinem Handy. Sag ihm, was wichtig ist – deine Medikamente, die Rechnung bis Freitag, Mamas Geburtstag oder der Preis, auf den du wartest – und es kümmert sich ab dann darum. Jede Erinnerung hat einen Testlauf, damit du siehst, dass sie funktioniert, bevor du dich darauf verlässt. Kein Konto, nichts wird hochgeladen.
+Tenzy ist ein persönlicher Assistent auf deinem Handy. Sag ihm, was wichtig ist – deine Medikamente, die Rechnung bis Freitag, Mamas Geburtstag oder der Preis, auf den du wartest – und es kümmert sich ab dann darum. Jede Erinnerung hat einen Testlauf, damit du siehst, dass sie funktioniert, bevor du dich darauf verlässt. Kein Konto nötig.
 
 DEIN TAG, IM GRIFF
 • Tägliche Übersicht: jeden Morgen eine Notiz mit den heutigen Einnahmen, fälligen Rechnungen, Geburtstagen und dem Wetter
@@ -37,7 +37,7 @@ Auf unterstützten iPhones nutzen die Denk- und Schreibhelfer das Modell in dein
 Tenzy erinnert dich; es gibt keinen medizinischen Rat. Frag zu deinen Medikamenten immer deine Ärztin, deinen Arzt oder die Apotheke.
 
 KOSTENLOS, MIT OPTIONALEM TENZY PRO
-Dreizehn Alltagshelfer sind kostenlos, darunter Scannen, Übersetzen, Was ist das?, Mein Auto finden und die Taschenlampe, und du kannst zwei eigene Helfer bauen und behalten. Tenzy Pro schaltet alles andere frei, unbegrenzt viele Helfer und alle Designs: 2,99 $ pro Monat oder 29,99 $ pro Jahr, jeweils mit 7 Tagen gratis zum Start.
+Alltagshelfer sind kostenlos, darunter Scannen, Übersetzen, Was ist das?, Mein Auto finden und die Taschenlampe, und du kannst zwei eigene Helfer bauen und behalten. Tenzy Pro schaltet alles andere frei, unbegrenzt viele Helfer und alle Designs: 2,99 $ pro Monat oder 29,99 $ pro Jahr, jeweils mit 7 Tagen gratis zum Start.
 
 DATENSCHUTZ
 Kein Konto, keine Werbung, kein Tracking. Deine Dateien bleiben auf deinem Gerät. Datenschutz: https://manan99991.github.io/tenzy/privacy.html

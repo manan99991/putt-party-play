@@ -65,7 +65,19 @@ jobs:
           done
           cat plist-check.log
           echo "::warning title=plist::$summary"
+          # 21 Dec: the store build must carry its privacy manifests and no trace of an ad SDK (the listing, the policy and
+          # App Privacy all say "no ads, no tracking"). An ad key or a missing manifest stops the build here.
+          bad=""
+          for b in "$APP" "$APP"/PlugIns/*.appex; do
+            if [ -f "$b/PrivacyInfo.xcprivacy" ]; then echo "OK privacy manifest in $(basename "$b")" >> plist-check.log; else echo "MISS privacy manifest in $(basename "$b")" >> plist-check.log; bad="$bad manifest:$(basename "$b")"; fi
+          done
+          for k in GADApplicationIdentifier NSUserTrackingUsageDescription SKAdNetworkItems; do
+            if plutil -extract "$k" raw "$P" >/dev/null 2>&1; then echo "BAD $k is in the app" >> plist-check.log; bad="$bad $k"; fi
+          done
+          if find "$APP" -iname "*GoogleMobileAds*" -o -iname "*UserMessagingPlatform*" | grep -q .; then bad="$bad ad-sdk"; fi
+          echo "store privacy check:${bad:- clean}" >> plist-check.log
           bash .github/publish-log.sh ios-plist plist-check.log || true
+          [ -z "$bad" ] || { echo "::error::Not a store build:$bad"; exit 1; }
       # Accuracy on real photos runs in its own workflow (qa-lab.yml) so a slow or cancelled step here never skips it.
       - name: Simulator screenshots of every tool
         # Not on a TestFlight build any more: twice on 20 Nov this step hung after every test had passed and the

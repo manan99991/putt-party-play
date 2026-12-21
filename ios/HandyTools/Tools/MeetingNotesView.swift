@@ -32,11 +32,11 @@ struct MeetingNotesView: View {
 
     var body: some View {
         ToolPage(title: "Meeting Notes",
-                 subtitle: "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email, all on your phone.",
+                 subtitle: "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email.",
                  working: working) {
             HowTo("meetingnotes", [
                 "Pick a meeting recording — an audio file, or a video (its sound is used).",
-                "Tenzy transcribes it on your phone the moment you pick it; nothing is uploaded.",
+                "Tenzy transcribes it on your phone the moment you pick it; the recording is never uploaded.",
                 "Read the turns, summary, to-dos and the ready-made follow-up email, then copy or share.",
             ])
             VStack(spacing: HandySpacing.s16) {
@@ -59,7 +59,7 @@ struct MeetingNotesView: View {
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
             Image(systemName: "waveform.badge.mic").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
-            Text(L("Choose a recorded meeting, call or interview and Tenzy turns it into notes — on your phone."))
+            Text(L("Choose a recorded meeting, call or interview and Tenzy turns it into notes."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
@@ -140,7 +140,7 @@ struct MeetingNotesView: View {
             }
 
             Button(L("Choose a different recording")) { reset() }.textButton().font(HandyFont.caption)
-            Text(L("Transcribed on your phone; nothing is uploaded."))
+            Text(L("Transcribed on your phone; the recording is never uploaded."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }

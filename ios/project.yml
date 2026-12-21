@@ -23,7 +23,7 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1,2"
     SWIFT_STRICT_CONCURRENCY: minimal
-    OTHER_LDFLAGS: "-ObjC"                 # required by Google Mobile Ads
+    OTHER_LDFLAGS: "-ObjC"                 # loads Objective-C categories from static libraries (set since before any ad SDK)
 
 packages:
   SwiftOGG:
@@ -55,15 +55,6 @@ packages:
     # SWCompression's own dependency, held at 2.0.4: 2.1.0 asks for iOS 17 while SWCompression's targets say 15.
     url: https://github.com/tsolomko/BitByteData
     exactVersion: 2.0.4
-  GoogleMobileAds:
-    # Google AdMob (publisher pub-2132194732587652). Free tier only; real units in production, test units in
-    # Debug/TestFlight. The -ObjC linker flag it needs is already set in base settings.
-    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
-    from: "13.0.0"
-  UserMessagingPlatform:
-    # Google UMP — EU/UK consent form shown before any ad loads.
-    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
-    from: "3.0.0"
 
 targets:
   HandyTools:
@@ -105,9 +96,6 @@ targets:
         product: AetherLibswresample
       - package: FFmpegBuild
         product: AetherLibavfilter
-      - package: GoogleMobileAds
-      - package: UserMessagingPlatform
-        product: GoogleUserMessagingPlatform   # library product name differs from the import module (UserMessagingPlatform)
       - target: ShareExtension
       - target: StickyWidget
       - sdk: VisionKit.framework
@@ -144,62 +132,6 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
-        # Google AdMob (publisher pub-2132194732587652). Ads show on the free tier only (Pro / 7-day trial = none).
-        GADApplicationIdentifier: ca-app-pub-2132194732587652~5747520112
-        # Shown only if the ad SDK ever requests App Tracking Transparency; UMP handles EU/UK consent before any ad.
-        NSUserTrackingUsageDescription: This lets us show ads that are more relevant to you. You can keep non-personalised ads instead.
-        # Google-published SKAdNetwork identifiers (developers.google.com/admob/ios/ios14) so iOS attributes ad installs.
-        SKAdNetworkItems:
-          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
-          - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
-          - SKAdNetworkIdentifier: 2fnua5tdw4.skadnetwork
-          - SKAdNetworkIdentifier: ydx93a7ass.skadnetwork
-          - SKAdNetworkIdentifier: p78axxw29g.skadnetwork
-          - SKAdNetworkIdentifier: v72qych5uu.skadnetwork
-          - SKAdNetworkIdentifier: ludvb6z3bs.skadnetwork
-          - SKAdNetworkIdentifier: cp8zw746q7.skadnetwork
-          - SKAdNetworkIdentifier: 3sh42y64q3.skadnetwork
-          - SKAdNetworkIdentifier: c6k4g5qg8m.skadnetwork
-          - SKAdNetworkIdentifier: s39g8k73mm.skadnetwork
-          - SKAdNetworkIdentifier: wg4vff78zm.skadnetwork
-          - SKAdNetworkIdentifier: 3qy4746246.skadnetwork
-          - SKAdNetworkIdentifier: f38h382jlk.skadnetwork
-          - SKAdNetworkIdentifier: hs6bdukanm.skadnetwork
-          - SKAdNetworkIdentifier: mlmmfzh3r3.skadnetwork
-          - SKAdNetworkIdentifier: v4nxqhlyqp.skadnetwork
-          - SKAdNetworkIdentifier: wzmmz9fp6w.skadnetwork
-          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
-          - SKAdNetworkIdentifier: yclnxrl5pm.skadnetwork
-          - SKAdNetworkIdentifier: t38b2kh725.skadnetwork
-          - SKAdNetworkIdentifier: 7ug5zh24hu.skadnetwork
-          - SKAdNetworkIdentifier: gta9lk7p23.skadnetwork
-          - SKAdNetworkIdentifier: vutu7akeur.skadnetwork
-          - SKAdNetworkIdentifier: y5ghdn5j9k.skadnetwork
-          - SKAdNetworkIdentifier: v9wttpbfk9.skadnetwork
-          - SKAdNetworkIdentifier: n38lu8286q.skadnetwork
-          - SKAdNetworkIdentifier: 47vhws6wlr.skadnetwork
-          - SKAdNetworkIdentifier: kbd757ywx3.skadnetwork
-          - SKAdNetworkIdentifier: 9t245vhmpl.skadnetwork
-          - SKAdNetworkIdentifier: a2p9lx4jpn.skadnetwork
-          - SKAdNetworkIdentifier: 22mmun2rn5.skadnetwork
-          - SKAdNetworkIdentifier: 44jx6755aq.skadnetwork
-          - SKAdNetworkIdentifier: k674qkevps.skadnetwork
-          - SKAdNetworkIdentifier: 4468km3ulz.skadnetwork
-          - SKAdNetworkIdentifier: 2u9pt9hc89.skadnetwork
-          - SKAdNetworkIdentifier: 8s468mfl3y.skadnetwork
-          - SKAdNetworkIdentifier: klf5c3l5u5.skadnetwork
-          - SKAdNetworkIdentifier: ppxm28t8ap.skadnetwork
-          - SKAdNetworkIdentifier: kbmxgpxpgc.skadnetwork
-          - SKAdNetworkIdentifier: uw77j35x4d.skadnetwork
-          - SKAdNetworkIdentifier: 578prtvx9j.skadnetwork
-          - SKAdNetworkIdentifier: 4dzt52r2t5.skadnetwork
-          - SKAdNetworkIdentifier: tl55sbb4fm.skadnetwork
-          - SKAdNetworkIdentifier: c3frkrj4fj.skadnetwork
-          - SKAdNetworkIdentifier: e5fvkxwrpn.skadnetwork
-          - SKAdNetworkIdentifier: 8c4e2ghe7u.skadnetwork
-          - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
-          - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
-          - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
         UIBackgroundModes: [audio, fetch, processing, location]   # audio: Rest keeps playing with the screen off · fetch: smart alert checks · processing: the photo index finishes while charging · location: "Save my spot automatically" (Always: significant changes + visits wake Tenzy, GPS only during a drive, no location pill)
         BGTaskSchedulerPermittedIdentifiers: [com.tenzy.toolkit.smartalerts, com.tenzy.toolkit.photoindex, com.tenzy.toolkit.smartruns]
         CFBundleURLTypes:
@@ -354,12 +286,12 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         # --- Tool permissions ---
         NSCameraUsageDescription: Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded.
-        NSMicrophoneUsageDescription: Needed for the sound meter, the voice tools, the sound of videos you record in Tenzy, and to hear your claps or whistle when Find My Phone is on. Everything stays on your phone; nothing is uploaded.
+        NSMicrophoneUsageDescription: Needed for the sound meter, the voice tools, the sound of videos you record in Tenzy, and to hear your whistle when Find My Phone is on. Everything stays on your phone; nothing is uploaded.
         NSAppleMusicUsageDescription: Lets you add a song from your Music app to a video you make. Songs are read on your phone and never uploaded.
         NSLocationAlwaysAndWhenInUseUsageDescription: With Always, Tenzy saves where you parked by itself after each drive without keeping the location arrow on. iPhone wakes Tenzy only when you move a few hundred metres or arrive somewhere, and GPS runs only while you drive. It stays on your phone.
         NSLocationWhenInUseUsageDescription: Needed for the compass (true north), altitude, the GPS dashboard, saving where you parked (and, if you switch it on, saving it automatically when you stop driving), and to put where you are into a tool when you tap Location. It stays on your phone and is only shared if you send it.
         NSMotionUsageDescription: Needed for the level, barometer/altimeter and metal detector readings, and to tell when you stop driving so your parking spot saves by itself (only if you switch that on). It stays on your phone.
-        NSSpeechRecognitionUsageDescription: Needed to transcribe your voice to text. Audio is processed on your phone and never uploaded.
+        NSSpeechRecognitionUsageDescription: Needed to turn your voice into text. It runs on your phone; for a language your iPhone can't do by itself, Apple's speech service may be used.
         NSPhotoLibraryUsageDescription: Needed to read text from screenshots, view or strip photo metadata, and find large or duplicate photos and videos you choose to remove. iOS always asks you to confirm a deletion.
         NSPhotoLibraryAddUsageDescription: Needed to save cleaned photos and scanned documents.
         NSFaceIDUsageDescription: Used to unlock your Secure Vault so only you can open your private notes and photos, and so only you can stop the Phone Guard alarm.

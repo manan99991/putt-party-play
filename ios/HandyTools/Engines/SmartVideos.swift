@@ -33,16 +33,10 @@ enum SmartVideos {
         return d
     }
 
-    /// Today's videos, as the picking rules need them. Match creationDate OR modificationDate: a video saved, imported,
-    /// AirDropped or downloaded today carries its original capture date, so a creationDate-only window misses it — which
-    /// is why the test run reported "no video from the last 24 hours" on videos that were plainly added today.
+    /// The window's videos (taken or saved in it), as the picking rules need them.
     static func found(in window: DateInterval) -> [(SmartRuns.Found, PHAsset)] {
-        let o = PHFetchOptions()
-        let ws = window.start as NSDate, we = window.end as NSDate
-        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", ws, we, ws, we)
-        let r = PHAsset.fetchAssets(with: .video, options: o)
         var out: [(SmartRuns.Found, PHAsset)] = []
-        r.enumerateObjects { a, _, _ in
+        for a in WindowPhotos.fetch(.video, in: window) {
             let res = PHAssetResource.assetResources(for: a).first { $0.type == .video || $0.type == .fullSizeVideo }
             let bytes = (res?.value(forKey: "fileSize") as? NSNumber)?.intValue ?? 0
             out.append((SmartRuns.Found(id: a.localIdentifier, created: a.creationDate ?? window.end, isVideo: true, bytes: bytes,

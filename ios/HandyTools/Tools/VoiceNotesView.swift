@@ -78,7 +78,7 @@ struct VoiceNotesView: View {
                     }
                 }
             }
-            Text(L(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This language is transcribed by Apple's servers on this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(speech.onDevice ? "Transcribed on your phone; the recording is never uploaded." : "Apple's speech service transcribes this language.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onDisappear { speech.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }

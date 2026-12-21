@@ -37,6 +37,21 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   (Apple Maps), all only with the person's own setup.
 - Keep App Privacy / Data safety answers identical in substance to the privacy policy.
 
+## 2a. The no-ads store build (21 Dec 2026)
+
+- Manan: "we are keeping ads out of this build". The AdMob SDK, consent form, `GADApplicationIdentifier`, tracking string and
+  SKAdNetwork list are out of `ios/project.yml`; the finished version is commit `9aa951af`. `ios.yml` fails a build that has
+  any of them, or an app or extension without its `PrivacyInfo.xcprivacy`.
+- `PrivacyInfo.xcprivacy`: app, ShareExtension and StickyWidget each have one. Reasons used: UserDefaults CA92.1 (own) and
+  1C8F.1 (app group); file timestamps C617.1 (own files), 3B52.1 (folders the person picks), DDA9.1 (shown to them); disk
+  space 85F4.1 (shown to them). New use of one of those APIs, or one in an extension, means updating the file with it.
+- The online cartoon generator (Pollinations, an outside AI) is off: `CartoonMaker.onlineArtOn`. Turning it on needs a
+  consent screen naming it (5.1.2), the policy, listing, App Privacy answers and reviewer notes in the same submission.
+- Find My Phone is **whistle only**. Never say clap in the app, listing, notes or a permission string.
+- Age rating: no advertising, wellness topics yes, medical information infrequent (13+), set by the `Ship-Stage` step.
+- The privacy page lives in the `tenzy` website repo; `docs/privacy.html` is its master. It must say Always location is asked
+  for automatic parking before the build that asks for it goes to review.
+
 ## 3. Honesty of the listing (both stores reject misrepresentation)
 
 - Screenshots and descriptions must match the **shipped build**, not an older or aspirational one.
@@ -52,7 +67,7 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   doctor or pharmacist" (Apple 1.4.1) and the Play listing adds "not a medical device" (Play health policy).
   The Android listing states only what the Android build ships.
 - The listing must represent the **free/Pro split honestly**: thirteen tools are free (`Tool.freeIDs`: Flashlight,
-  QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, and since 25 Nov Home's "Most loved" row — Scan, What is
+  Find My Phone, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, and since 25 Nov Home's "Most loved" row — Scan, What is
   this?, Read a menu, Sign a PDF, Make a sticker — plus Find my car), plus 2 saved tools of your own with the free
   builder steps; Invoices & Quotes (Business tab) makes 3 a month free (`Tool.meteredIDs`); the rest are Tenzy Pro.
   Since 28 Nov Home's twelve also show four Pro tools (Contacts, Post a Video, Collage, File Opener), and every Pro tool

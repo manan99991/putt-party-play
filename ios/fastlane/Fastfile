@@ -412,6 +412,40 @@ platform :ios do
       }
     )
     if ENV["STAGE_ONLY"] == "true"
+      # Age rating answers for the version being prepared (21 Dec). The old ones were set when AdMob was in the app and
+      # before Medicine Reminders. Apple's definitions (App Store Connect Help > Age ratings values and definitions):
+      # Advertising = paid promotion inside the app: none. Health or wellness topics = self-care content (sleep sounds,
+      # a bedtime nudge): yes. Medical or treatment information = "may include medication guidance": infrequent
+      # (reminders and a plain-words reader of labels, no diagnosis). That rates the app 13+, which matches the privacy
+      # policy's "not for children under 13". Infrequent does NOT need the regulated-medical-device declaration.
+      # Touches only the unsubmitted version's own declaration, never the live one.
+      begin
+        app = Spaceship::ConnectAPI::App.find("com.tenzy.toolkit")
+        client = Spaceship::ConnectAPI.client.tunes_request_client
+        infos = client.get("v1/apps/#{app.id}/appInfos").body["data"]
+        live = infos.select { |i| i.dig("attributes", "state") == "READY_FOR_DISTRIBUTION" }
+        edit = infos.find { |i| i.dig("attributes", "state") == "PREPARE_FOR_SUBMISSION" }
+        decl = ->(i) { client.get("v1/appInfos/#{i['id']}/ageRatingDeclaration").body.dig("data", "id") }
+        id = edit && decl.call(edit)
+        if id && live.none? { |i| decl.call(i) == id }
+          done = nil
+          %w[INFREQUENT INFREQUENT_OR_MILD].each do |level|
+            begin
+              client.patch("v1/ageRatingDeclarations/#{id}", { data: { type: "ageRatingDeclarations", id: id, attributes: {
+                advertising: false, healthOrWellnessTopics: true, medicalOrTreatmentInformation: level } } })
+              done = level
+              break
+            rescue => e
+              UI.important("Age rating with #{level}: #{e.message[0, 200]}")
+            end
+          end
+          done ? UI.success("Age rating staged: no advertising, wellness topics, medical information #{done}") : UI.important("Age rating metadata NOT updated: upload failed")
+        else
+          UI.important("Age rating metadata NOT updated: no separate declaration on the version being prepared")
+        end
+      rescue => e
+        UI.important("Age rating metadata NOT updated: #{e.message[0, 200]}")
+      end
       # Attach the newest TestFlight build of this version, once Apple has processed it, so the only taps left are
       # adding the plans to the review and Submit (Manan, 25 Nov: "iPhone tonight").
       begin

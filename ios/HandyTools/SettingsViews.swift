@@ -568,20 +568,22 @@ struct PrivacyView: View {
                 Block("Permissions — each asked for by the tool that needs it", check: false, [
                     "Camera: scanning, QR and barcodes, Pro Camera, Identify, Color Vision.",
                     "Microphone: Voice notes, Hearing Boost, Rest, and the sound meter (which measures level only, unless you record).",
-                    "Speech recognition: turning a recording into text, done on the phone.",
+                    "Speech recognition: turning a recording into text, on your phone. For a language your iPhone can't do itself, Apple's speech service may.",
                     "Contacts: the Contacts tool, only when you open it.",
-                    "Location: compass, GPS dashboard, Where I Parked and the Wi-Fi tools — used live, never stored or sent.",
+                    "Location: compass, GPS dashboard, weather, travel times and where you parked. Parking spots stay on this phone; Apple's Weather and Maps get your location only to answer.",
+                    "Always location: only if you switch on Save my spot automatically, to notice when a drive ends.",
                     "Photos: the tools you pick media in; iOS always confirms a delete.",
                 ], note: nil)
                 if AIEngine.cloudOn {
                     Block("Apple Intelligence", check: true, [
-                        "Think, Describe it and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.",
+                        "Think, Describe it, Meeting Notes, What Am I Agreeing To? and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.",
                         "Apple's servers keep nothing, and no one, not Apple and not us, can see what you send.",
-                        "Photos, scans of IDs, recordings and transcripts are read on your phone only.",
+                        "Photos, scans, receipts, IDs and the recordings themselves are read on your phone only.",
                     ], note: nil)
                 }
                 Block("Network use", check: false, [
                     "Read-the-page downloads a web page only when you paste its link.",
+                    "Price Watch opens the pages you add, to read the number you asked about. Weather and travel times come from Apple.",
                     "Tools run on your phone with no connection, unless you ask for something that's online.",
                     "Purchases, as described above.",
                 ], note: nil)
@@ -590,7 +592,7 @@ struct PrivacyView: View {
                 Block("Open-source credits", check: false, [
                     "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
                 ], note: nil)
-                Text("Questions: \(SUPPORT_EMAIL) · Last updated November 16, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
+                Text("Questions: \(SUPPORT_EMAIL) · Last updated December 21, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
             }
             .padding(.horizontal, HandySpacing.gutter)
         }

@@ -83,11 +83,11 @@ struct ThinkingHubView: View {
     private let cols = [GridItem(.flexible(), spacing: HandySpacing.s12), GridItem(.flexible(), spacing: HandySpacing.s12)]
 
     var body: some View {
-        ToolPage(title: "Thinking tools", subtitle: "Private, on-device help that doesn't just answer — it turns the result into action on your phone.", working: false) {
+        ToolPage(title: "Thinking tools", subtitle: "Private help that doesn't just answer — it turns the result into action on your phone.", working: false) {
             HowTo("thinking", [
                 "Pick a tool, type or paste what's on your mind, and run it.",
                 "Clear My Head and My Day work on every phone; the rest use Apple Intelligence where you have it.",
-                "Nothing leaves your phone.",
+                AIEngine.cloudOn ? "Nothing is collected. Apple's private cloud may help with an answer; it keeps nothing." : "Nothing leaves your phone.",
             ])
             LazyVGrid(columns: cols, spacing: HandySpacing.s12) {
                 ForEach(ThinkingTool.allCases) { t in
