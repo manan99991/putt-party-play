@@ -125,16 +125,8 @@ enum SmartPapers {
 
     /// Reads the window's photos, finds the pages and makes one searchable PDF per document. `skip`: photos already made.
     static func gather(in window: DateInterval, skip: Set<String> = [], progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
-        let o = PHFetchOptions()
-        // Match on creationDate OR modificationDate: a receipt you downloaded/saved TODAY often carries an old embedded
-        // date (e.g. a 2019 template), so its creationDate is old but its modificationDate (when it entered Photos) is
-        // today. Without this, "today's receipts" silently missed anything saved rather than freshly photographed.
-        let s = window.start as NSDate, e = window.end as NSDate
-        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", s, e, s, e)
-        o.sortDescriptors = [NSSortDescriptor(key: "modificationDate", ascending: true)]
-        let r = PHAsset.fetchAssets(with: .image, options: o)
-        var assets: [PHAsset] = []
-        r.enumerateObjects { a, _, _ in if !skip.contains(a.localIdentifier) { assets.append(a) } }
+        // Taken OR saved in the window.
+        let assets = WindowPhotos.fetch(.image, in: window).filter { !skip.contains($0.localIdentifier) }
         trail = ["\(assets.count) photos in the window"]
         var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.25 * f, m) }
         var found: [(id: String, taken: Date, text: String)] = []

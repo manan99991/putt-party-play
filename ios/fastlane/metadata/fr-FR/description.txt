@@ -1,6 +1,6 @@
 Réglez une fois. C'est géré.
 
-Tenzy est un assistant personnel qui vit sur votre téléphone. Dites-lui ce qui compte — vos médicaments, la facture à payer vendredi, l'anniversaire de maman ou le prix que vous attendez — et il s'en occupe dès lors. Chaque rappel a un test, pour le voir fonctionner avant d'y compter. Pas de compte, rien n'est envoyé.
+Tenzy est un assistant personnel qui vit sur votre téléphone. Dites-lui ce qui compte — vos médicaments, la facture à payer vendredi, l'anniversaire de maman ou le prix que vous attendez — et il s'en occupe dès lors. Chaque rappel a un test, pour le voir fonctionner avant d'y compter. Pas de compte.
 
 VOTRE JOURNÉE, BIEN TENUE
 • Point quotidien : une note chaque matin avec les prises du jour, les factures à payer, les anniversaires et la météo
@@ -36,7 +36,7 @@ Sur les iPhone compatibles, les assistants pour réfléchir et écrire utilisent
 Tenzy vous rappelle ; il ne donne pas d'avis médical. Demandez toujours conseil à votre médecin ou pharmacien pour vos médicaments.
 
 GRATUIT, AVEC TENZY PRO EN OPTION
-Treize assistants du quotidien sont gratuits, dont Scanner, Traduire, Qu'est-ce que c'est ?, Retrouver ma voiture et la Lampe, et vous pouvez créer et garder deux assistants à vous. Tenzy Pro débloque tout le reste, des assistants illimités et tous les thèmes : 2,99 $ par mois ou 29,99 $ par an, chacun avec 7 jours d'essai gratuit pour commencer.
+Les assistants du quotidien sont gratuits, dont Scanner, Traduire, Qu'est-ce que c'est ?, Retrouver ma voiture et la Lampe, et vous pouvez créer et garder deux assistants à vous. Tenzy Pro débloque tout le reste, des assistants illimités et tous les thèmes : 2,99 $ par mois ou 29,99 $ par an, chacun avec 7 jours d'essai gratuit pour commencer.
 
 CONFIDENTIALITÉ
 Pas de compte, pas de pub, pas de pistage. Vos fichiers restent sur votre appareil. Politique de confidentialité : https://manan99991.github.io/tenzy/privacy.html

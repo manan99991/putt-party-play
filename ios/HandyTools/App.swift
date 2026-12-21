@@ -90,9 +90,6 @@ struct TenzyApp: App {
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
-                // AdMob (free tier only): first foreground kicks off UMP consent then the ad SDK, after first frame.
-                // No-op for Pro/trial and under UI tests / screenshots (AdsBootstrap.allowed guards it).
-                if p == .active, !Launch.uitest, !Launch.screenshots { AdsBootstrap.start() }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
                 if p == .active, !Launch.uitest, !Launch.sample {
@@ -278,7 +275,7 @@ struct Tool: Identifiable {
     Tool(id: "contacts",   name: "Contacts",         blurb: "Tidy contacts and birthdays",  icon: "person.2.fill",                       page: 2, asset: "tool_contacts", keywords: ["contacts","duplicate","duplicates","merge","dedupe","de-dupe","backup","back up","vcf","vcard","export","phone","address book","clean up contacts","group","groups","birthday","birthdays","emergency","favorite","csv","excel","call reminder"]),
     // ── Page 3 · Tools, sensors & accessibility ──────────────────
     Tool(id: "light",      name: "Flashlight+",      blurb: "Torch, SOS and emergency light", icon: "flashlight.on.fill",                  page: 3, asset: "tool_light", keywords: ["flashlight","torch","light","strobe","sos","morse","screen light","mirror","selfie","dark","blink"]),
-    Tool(id: "findphone",  name: "Find My Phone",    blurb: "Whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
+    Tool(id: "findphone",  name: "Find My Phone",    blurb: "Whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
     Tool(id: "fixit",      name: "Fix It",           blurb: "Snap a problem, see what it means and the fix", icon: "wrench.and.screwdriver.fill", page: 6, asset: "tool_fixit", keywords: ["fix","fix it","repair","broken","problem","warning light","dashboard light","check engine","car light","error code","washer error","dishwasher error","washing machine","router","wifi not working","no internet","stain","remove stain","plant dying","yellow leaves","laundry symbol","care label","what does this mean","how do i fix"]),
     Tool(id: "terms",      name: "What Am I Agreeing To?", blurb: "Terms, policies and update emails in plain words", icon: "doc.text.magnifyingglass", page: 9, ai: true, asset: "tool_terms", keywords: ["terms","terms of service","terms and conditions","privacy policy","policy update","updated terms","we've updated","agreement","cardholder agreement","fine print","what am i agreeing to","arbitration","explain terms","legal","contract","eula","user agreement","small print"]),
     Tool(id: "subfinder",  name: "Subscriptions",    blurb: "Find every subscription and what it costs a year", icon: "creditcard.and.123", page: 9, asset: "tool_subfinder", keywords: ["subscription","subscriptions","cancel subscription","what am i paying for","recurring charges","monthly charges","bank statement","card statement","netflix","spotify","save money","hidden charges","free trial"]),
@@ -323,7 +320,7 @@ enum SearchSynonyms {
         ["duplicate", "duplicates", "dupe", "dupes", "similar", "copy", "copies", "same", "look-alike", "lookalike"],
         ["screenshot", "screenshots", "screen", "stitch", "long", "tall", "scroll"],
         ["flashlight", "torch", "light", "lamp", "strobe", "sos", "mirror"],
-        ["lost", "find", "clap", "whistle", "misplaced", "where is my phone", "ring"],
+        ["lost", "find", "whistle", "misplaced", "where is my phone", "ring"],
         ["measure", "measurement", "ruler", "tape", "distance", "length", "area", "height", "ar"],
         ["magnify", "magnifier", "magnifying", "zoom", "enlarge", "loupe", "fine print", "read small"],
         ["speed", "speedometer", "gps", "location", "heading", "altitude", "hud", "dashboard"],
@@ -1194,7 +1191,16 @@ struct PaywallView: View {
     static let termsYear = "%@ a year. Payment is charged to your Apple ID. Renews automatically unless cancelled at least 24 hours before the period ends, in Settings › Apple ID › Subscriptions."
     static let termsMonth = "%@ a month. Payment is charged to your Apple ID. Renews automatically unless cancelled at least 24 hours before the period ends, in Settings › Apple ID › Subscriptions."
 
+    /// The whole offer on one screen; on a short phone (or with large text) it scrolls, so the price, the terms and the
+    /// Terms / Privacy links are never cut off.
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            page
+            ScrollView { page }
+        }
+    }
+
+    private var page: some View {
         VStack(spacing: HandySpacing.s16) {
             ZStack {
                 Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
@@ -1212,9 +1218,9 @@ struct PaywallView: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, HandySpacing.s8)
 
-            // Honest disclosure so Pro never over-promises the Apple-powered AI cartoon (and so the "no daily limits"
+            // Honest disclosure so Pro never over-promises the Apple-powered cartoon (and so the "no daily limits"
             // line can't read as covering Apple's cap). Does not steer anyone to an outside purchase.
-            Text(L("One note: the sharpest AI cartoon uses Apple's on-device model, which Apple limits to a few a day on your device. That's Apple's limit, not Tenzy's — Pro doesn't change it. When you reach it, Tenzy's own free cartoon keeps going at no charge, and Apple's refreshes the next day."))
+            Text(L("One note: the sharpest AI cartoon is drawn by Apple's own image model, which Apple limits to a few a day. That's Apple's limit, not Tenzy's, and Pro doesn't change it. When you reach it, the comic ink look keeps working, and Apple's comes back the next day."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 .padding(.top, HandySpacing.s4)
 
@@ -1225,6 +1231,7 @@ struct PaywallView: View {
             // reviewer can find and complete the subscription (Guidelines 2.1(b), 3.1.2).
             if store.isPremium && !AppEnv.isTestBuild {
                 Label(L("You're Pro. Thank you."), systemImage: "checkmark.circle.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success)
+                Button(L("Done")) { dismiss() }.textButton()
             } else {
                 if store.isPremium && !Launch.screenshots {
                     Text(L("Test build: every tool is already unlocked. You can still try the purchase below with a sandbox account."))
@@ -1284,7 +1291,7 @@ private struct PlanRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: HandySpacing.s8) {
                         Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                        if let badge { Text(badge).font(.nunito(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(.white) }
+                        if let badge { Text(badge).font(.nunito(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule()).foregroundStyle(HandyColor.onAccent) }
                     }
                     Text(caption).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }

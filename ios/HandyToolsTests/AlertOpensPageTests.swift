@@ -7,19 +7,31 @@ import XCTest
 final class AlertOpensPageTests: XCTestCase {
     private let pages = ["medreminder", "planner", "results", "shrinkvideos", "sensors", "rest", "daydiary", "daydiary-record", "light", "gpsdash", "fileviewer"]
 
+    override func tearDown() async throws { OpenFromAlert.open = OpenFromAlert.toScreen }
+
+    /// The app's own way of opening a page is the message every screen listens for, carrying the page.
+    func testTheScreenIsToldWhichPage() async {
+        OpenFromAlert.resetForTests(); OpenFromAlert.screenIsListening()
+        var heard: [String] = []
+        let t = NotificationCenter.default.addObserver(forName: .openTool, object: nil, queue: nil) { if let s = $0.object as? String { heard.append(s) } }
+        OpenFromAlert.go("settings")
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertEqual(heard, ["settings"])
+        NotificationCenter.default.removeObserver(t)
+    }
+
     /// Tenzy closed: the alert arrives before any screen exists, waits, then opens exactly that page once a screen listens.
     func testAlertFromClosedWaitsThenOpensItsPage() async {
         for page in pages {
             OpenFromAlert.resetForTests()
             var heard: [String] = []
-            let t = NotificationCenter.default.addObserver(forName: .openTool, object: nil, queue: nil) { if let s = $0.object as? String { heard.append(s) } }
+            OpenFromAlert.open = { heard.append($0) }
             OpenFromAlert.go(page)
             try? await Task.sleep(nanoseconds: 100_000_000)
             XCTAssertTrue(heard.isEmpty, "\(page): opened before any screen was listening")
             XCTAssertEqual(OpenFromAlert.pending, page, "\(page): the alert wasn't held for the first screen")
             OpenFromAlert.screenIsListening()
             XCTAssertEqual(heard, [page], "\(page): the first screen should be sent to its own page, once")
-            NotificationCenter.default.removeObserver(t)
         }
     }
 
@@ -28,11 +40,10 @@ final class AlertOpensPageTests: XCTestCase {
         for page in pages {
             OpenFromAlert.resetForTests(); OpenFromAlert.screenIsListening()
             var heard: [String] = []
-            let t = NotificationCenter.default.addObserver(forName: .openTool, object: nil, queue: nil) { if let s = $0.object as? String { heard.append(s) } }
+            OpenFromAlert.open = { heard.append($0) }
             OpenFromAlert.go(page)
             try? await Task.sleep(nanoseconds: 100_000_000)
             XCTAssertEqual(heard, [page], "\(page): didn't open at once")
-            NotificationCenter.default.removeObserver(t)
         }
     }
 

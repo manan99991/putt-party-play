@@ -34,6 +34,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        run: xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain || true
       - name: Generate + build for testing
         env: { DEVICE: "${{ inputs.device || 'iPhone' }}" }
         run: |

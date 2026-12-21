@@ -14,7 +14,7 @@ private final class EarBox: @unchecked Sendable {
     var paused = false
 }
 
-/// Find My Phone: while it's on, clap three times or whistle and the phone rings loudly (even on silent), flashes its
+/// Find My Phone: while it's on, whistle and the phone rings loudly (even on silent), flashes its
 /// light and buzzes until you tap "Found it". Keeps listening with the screen locked; stops on its own after the time
 /// you pick. Everything is heard on the phone; nothing is recorded or sent.
 @MainActor
@@ -56,7 +56,7 @@ final class FindPhone: ObservableObject {
 
     private init() {
         let d = UserDefaults.standard
-        claps = d.object(forKey: "find.claps") as? Bool ?? false
+        claps = false   // clap to find was taken out on 20 Dec: whistle only, whatever an older build saved
         whistle = d.object(forKey: "find.whistle") as? Bool ?? true
         sensitivity = d.object(forKey: "find.sens") as? Double ?? 1
         hours = d.object(forKey: "find.hours") as? Int ?? 8
@@ -368,8 +368,8 @@ struct FindPhoneView: View {
                 Button(L("Done")) { find.endTest() }.textButton()
             default:
                 Button { find.start(test: true) } label: { Label(L("Test run"), systemImage: "checkmark.circle").frame(maxWidth: .infinity) }
-                    .secondaryButton().disabled(find.isOn || (!find.claps && !find.whistle)).accessibilityIdentifier("findphone-test")
-                Text(L("Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime."))
+                    .secondaryButton().disabled(find.isOn || !find.whistle).accessibilityIdentifier("findphone-test")
+                Text(L("Try it from where you'd usually be: whistle, and you'll hear a short chime."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }.cardStyle()

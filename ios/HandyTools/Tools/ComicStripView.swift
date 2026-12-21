@@ -104,6 +104,9 @@ struct ComicStripView: View {
             }
             if let whyNot, !canCartoon || fellBack {
                 Text(L(whyNot)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            } else if fellBack {
+                // The phone can draw cartoons but this one didn't come (Apple's daily cap, usually): say so.
+                Text(L("Apple's cartoon drawing isn't available right now, so this is the comic ink look. Try the cartoon again tomorrow.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             if usedFreeGen {
                 Text(L("Apple's sharper cartoon is used up for today, so these are Tenzy's free ones — they match the scene more than the exact face. Apple's refreshes tomorrow. Always free, no charge."))

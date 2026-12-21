@@ -58,15 +58,8 @@ enum SmartCards {
 
     /// Today's business cards, read and checked against Contacts.
     static func gather(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
-        // Match creationDate OR modificationDate: a card you downloaded/saved today carries an old template date, so its
-        // creationDate falls outside the window even though it entered Photos today — that's why only some were found.
-        let o = PHFetchOptions()
-        let ws = window.start as NSDate, we = window.end as NSDate
-        o.predicate = NSPredicate(format: "(creationDate >= %@ AND creationDate <= %@) OR (modificationDate >= %@ AND modificationDate <= %@)", ws, we, ws, we)
-        o.sortDescriptors = [NSSortDescriptor(key: "modificationDate", ascending: true)]
-        let r = PHAsset.fetchAssets(with: .image, options: o)
-        var assets: [PHAsset] = []
-        r.enumerateObjects { a, _, _ in assets.append(a) }
+        // Taken OR saved in the window (a downloaded card keeps its old date).
+        let assets = WindowPhotos.fetch(.image, in: window)
         var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.7 * f, m) }
         var out: [Entry] = []
         for (i, a) in assets.enumerated() {

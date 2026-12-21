@@ -10699,56 +10699,6 @@
   "pt": "Diz ser uma organização conhecida",
   "zh": "自称知名机构"
  },
- "Clap 3 times": {
-  "de": "3-mal klatschen",
-  "es": "Aplaudir 3 veces",
-  "fr": "Taper 3 fois des mains",
-  "hi": "3 बार ताली",
-  "it": "Battere le mani 3 volte",
-  "ja": "3回手をたたく",
-  "pt": "Bater palmas 3 vezes",
-  "zh": "拍手3次"
- },
- "Clap 3 times or whistle now…": {
-  "de": "Jetzt 3-mal klatschen oder pfeifen …",
-  "es": "Aplaude 3 veces o silba ahora…",
-  "fr": "Tape 3 fois des mains ou siffle maintenant…",
-  "hi": "अब 3 बार ताली बजाएँ या सीटी बजाएँ…",
-  "it": "Batti le mani 3 volte o fischia ora…",
-  "ja": "今、3回手をたたくか口笛を吹いて…",
-  "pt": "Bata palmas 3 vezes ou assobie agora…",
-  "zh": "现在拍手3次或吹口哨…"
- },
- "Clap or whistle and it rings, even on silent": {
-  "de": "Klatschen oder pfeifen – es klingelt, auch lautlos",
-  "es": "Aplaude o silba y suena, incluso en silencio",
-  "fr": "Tape des mains ou siffle : il sonne, même en silencieux",
-  "hi": "ताली या सीटी बजाएँ, साइलेंट पर भी बजेगा",
-  "it": "Batti le mani o fischia e suona, anche in silenzioso",
-  "ja": "手をたたくか口笛で、マナーモードでも鳴る",
-  "pt": "Bata palmas ou assobie e ele toca, até no silencioso",
-  "zh": "拍手或吹口哨就会响，静音也响"
- },
- "Clap or whistle and your phone rings, even on silent": {
-  "de": "Klatschen oder pfeifen – dein Handy klingelt, auch lautlos",
-  "es": "Aplaude o silba y tu teléfono suena, incluso en silencio",
-  "fr": "Tape des mains ou siffle : ton téléphone sonne, même en silencieux",
-  "hi": "ताली या सीटी बजाएँ, आपका फ़ोन साइलेंट पर भी बजेगा",
-  "it": "Batti le mani o fischia e il telefono suona, anche in silenzioso",
-  "ja": "手をたたくか口笛で、マナーモードでも電話が鳴る",
-  "pt": "Bata palmas ou assobie e seu celular toca, até no silencioso",
-  "zh": "拍手或吹口哨，手机就会响，静音也响"
- },
- "Clap to find your phone": {
-  "de": "Klatschen, um dein Handy zu finden",
-  "es": "Aplaude para encontrar tu teléfono",
-  "fr": "Tape des mains pour trouver ton téléphone",
-  "hi": "ताली बजाकर फ़ोन ढूँढें",
-  "it": "Batti le mani per trovare il telefono",
-  "ja": "手をたたいて電話を探す",
-  "pt": "Bata palmas para achar o celular",
-  "zh": "拍手找手机"
- },
  "Classic": {
   "de": "Klassisch",
   "es": "Clásico",
@@ -28859,16 +28809,6 @@
   "pt": "A localização ainda está no ficheiro",
   "zh": "文件中仍有位置信息"
  },
- "Location: compass, GPS dashboard, Where I Parked and the Wi-Fi tools — used live, never stored or sent.": {
-  "de": "Standort: Kompass, GPS-Übersicht, Wo ich geparkt habe und die WLAN-Tools – live genutzt, nie gespeichert oder gesendet.",
-  "es": "Ubicación: brújula, panel GPS, Dónde aparqué y las herramientas Wi-Fi; se usa en el momento, nunca se guarda ni se envía.",
-  "fr": "Position : boussole, tableau GPS, Où je me suis garé et les outils Wi-Fi — utilisée en direct, jamais stockée ni envoyée.",
-  "hi": "लोकेशन: कम्पास, GPS डैशबोर्ड, मैंने कहाँ पार्क किया और Wi-Fi टूल्स — सिर्फ़ उसी पल इस्तेमाल, कभी सेव या भेजी नहीं जाती।",
-  "it": "Posizione: bussola, pannello GPS, Dove ho parcheggiato e strumenti Wi-Fi; usata in tempo reale, mai salvata né inviata.",
-  "ja": "位置情報：コンパス、GPSダッシュボード、駐車位置、Wi-Fiツール。その場で使うだけで保存・送信しません。",
-  "pt": "Localização: bússola, painel GPS, Onde estacionei e as ferramentas de Wi-Fi — usada na hora, nunca guardada nem enviada.",
-  "zh": "位置：指南针、GPS 面板、停车位置和 Wi-Fi 工具——即时使用，从不保存或发送。"
- },
  "Lock a PDF": {
   "de": "PDF sperren",
   "es": "Proteger un PDF",
@@ -29768,16 +29708,6 @@
   "ja": "スタイル、縁取り、印刷用シート。",
   "pt": "Estilos, contornos e uma folha para imprimir.",
   "zh": "多种风格、描边和可打印贴纸页。"
- },
- "Lost it? Clap 3 times, or whistle for a second.": {
-  "de": "Verlegt? 3-mal klatschen oder eine Sekunde pfeifen.",
-  "es": "¿Lo perdiste? Aplaude 3 veces o silba un segundo.",
-  "fr": "Perdu ? Tape 3 fois des mains ou siffle une seconde.",
-  "hi": "खो गया? 3 बार ताली या एक सेकंड सीटी बजाएँ।",
-  "it": "Perso? Batti le mani 3 volte o fischia per un secondo.",
-  "ja": "見当たらない？3回手をたたくか1秒口笛を。",
-  "pt": "Perdeu? Bata palmas 3 vezes ou assobie por um segundo.",
-  "zh": "找不到？拍手3次或吹口哨一秒。"
  },
  "Lots": {
   "de": "Viel",
@@ -40799,16 +40729,6 @@
   "pt": "Fotos com pessoas",
   "zh": "有人物的照片"
  },
- "Photos, scans of IDs, recordings and transcripts are read on your phone only.": {
-  "de": "Fotos, Ausweis-Scans, Aufnahmen und Transkripte werden nur auf deinem Telefon gelesen.",
-  "es": "Las fotos, los escaneos de documentos de identidad, las grabaciones y las transcripciones se leen solo en tu teléfono.",
-  "fr": "Les photos, les scans de pièces d'identité, les enregistrements et les transcriptions sont lus uniquement sur votre téléphone.",
-  "hi": "फ़ोटो, ID के स्कैन, रिकॉर्डिंग और ट्रांसक्रिप्ट सिर्फ़ आपके फ़ोन पर पढ़े जाते हैं।",
-  "it": "Foto, scansioni di documenti, registrazioni e trascrizioni vengono letti solo sul tuo telefono.",
-  "ja": "写真、身分証のスキャン、録音、文字起こしはスマホの中だけで読み取られます。",
-  "pt": "Fotos, digitalizações de documentos, gravações e transcrições são lidas só no seu telefone.",
-  "zh": "照片、证件扫描、录音和转写内容只在你的手机上读取。"
- },
  "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself": {
   "de": "Fotos, Videos, PDFs und Dateien, die du in einem Tool öffnest, und die Ergebnisse – bis du sie selbst sicherst oder teilst",
   "es": "Fotos, vídeos, PDF y archivos que abres en una herramienta, y los resultados, hasta que tú los guardes o compartas",
@@ -47128,16 +47048,6 @@
   "ja": "右：訪問先の言語。",
   "pt": "Direita: o idioma do lugar que você está visitando.",
   "zh": "右边：你所去地方的语言。"
- },
- "Rings loudly when you clap or whistle, even on silent.": {
-  "de": "Klingelt laut, wenn du klatschst oder pfeifst, auch lautlos.",
-  "es": "Suena fuerte cuando aplaudes o silbas, incluso en silencio.",
-  "fr": "Sonne fort quand tu tapes des mains ou siffles, même en silencieux.",
-  "hi": "ताली या सीटी पर ज़ोर से बजता है, साइलेंट पर भी।",
-  "it": "Suona forte quando batti le mani o fischi, anche in silenzioso.",
-  "ja": "手をたたくか口笛で、マナーモードでも大きく鳴ります。",
-  "pt": "Toca alto quando você bate palmas ou assobia, até no silencioso.",
-  "zh": "拍手或吹口哨时大声响铃，静音也响。"
  },
  "Ringtone": {
   "de": "Klingelton",
@@ -59019,16 +58929,6 @@
   "pt": "O Tenzy ainda não tem ferramenta para esse tipo de arquivo — salve ou compartilhe.",
   "zh": "Tenzy 暂无处理此类文件的工具——请保存或分享。"
  },
- "Tenzy heard you clap.": {
-  "de": "Tenzy hat dein Klatschen gehört.",
-  "es": "Tenzy te oyó aplaudir.",
-  "fr": "Tenzy t'a entendu taper des mains.",
-  "hi": "Tenzy ने आपकी ताली सुनी।",
-  "it": "Tenzy ti ha sentito battere le mani.",
-  "ja": "Tenzyが拍手を聞きました。",
-  "pt": "O Tenzy ouviu você bater palmas.",
-  "zh": "Tenzy 听到你拍手了。"
- },
  "Tenzy heard you whistle.": {
   "de": "Tenzy hat dein Pfeifen gehört.",
   "es": "Tenzy te oyó silbar.",
@@ -59258,16 +59158,6 @@
   "ja": "これにはカメラが必要です。設定でオンにしてから戻ってください。",
   "pt": "O Tenzy precisa da câmera para isso. Ative em Ajustes e volte.",
   "zh": "这需要相机。请在设置中打开后再回来。"
- },
- "Tenzy needs the microphone to hear you clap.": {
-  "de": "Tenzy braucht das Mikrofon, um dein Klatschen zu hören.",
-  "es": "Tenzy necesita el micrófono para oírte aplaudir.",
-  "fr": "Tenzy a besoin du micro pour t'entendre taper des mains.",
-  "hi": "ताली सुनने के लिए Tenzy को माइक चाहिए।",
-  "it": "Tenzy ha bisogno del microfono per sentirti battere le mani.",
-  "ja": "拍手を聞くにはマイクが必要です。",
-  "pt": "O Tenzy precisa do microfone para ouvir suas palmas.",
-  "zh": "Tenzy 需要麦克风才能听到你拍手。"
  },
  "Tenzy needs the microphone to record — allow it in Settings, or just tap Good or Bad.": {
   "de": "Tenzy braucht das Mikrofon – erlaube es in den Einstellungen oder tippe einfach Gut oder Schlecht.",
@@ -62669,16 +62559,6 @@
   "pt": "Pense duas vezes antes de abrir",
   "zh": "打开前请三思"
  },
- "Think, Describe it and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.": {
-  "de": "Denken, Beschreiben und die Schreibwerkzeuge können deine Worte für eine bessere Antwort an Apples Private Cloud Compute senden.",
-  "es": "Pensar, Descríbelo y las herramientas de escritura pueden enviar tus palabras a Private Cloud Compute de Apple para dar una mejor respuesta.",
-  "fr": "Réfléchir, Décrivez-le et les outils d'écriture peuvent envoyer vos mots à Private Cloud Compute d'Apple pour une meilleure réponse.",
-  "hi": "बेहतर जवाब के लिए सोचें, बताकर बनाएँ और लिखने वाले टूल आपके शब्द Apple के Private Cloud Compute को भेज सकते हैं।",
-  "it": "Pensa, Descrivilo e gli strumenti di scrittura possono inviare le tue parole a Private Cloud Compute di Apple per una risposta migliore.",
-  "ja": "「考える」「説明して作る」と文章ツールは、より良い回答のために言葉をAppleのPrivate Cloud Computeへ送ることがあります。",
-  "pt": "Pensar, Descreva e as ferramentas de escrita podem enviar suas palavras ao Private Cloud Compute da Apple para uma resposta melhor.",
-  "zh": "“思考”“描述生成”和写作工具可能会把你的文字发送到 Apple 的私有云计算,以给出更好的回答。"
- },
  "Thinking it through…": {
   "de": "Denke nach…",
   "es": "Pensándolo…",
@@ -65358,16 +65238,6 @@
   "ja": "試す",
   "pt": "Experimentar",
   "zh": "试一试"
- },
- "Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime.": {
-  "de": "Probier es von dort, wo du meist bist: 3-mal klatschen oder pfeifen, dann hörst du einen kurzen Ton.",
-  "es": "Pruébalo desde donde sueles estar: aplaude 3 veces o silba y oirás un tono corto.",
-  "fr": "Essaie d'où tu es d'habitude : tape 3 fois des mains ou siffle, tu entendras un petit son.",
-  "hi": "जहाँ आप आमतौर पर होते हैं वहाँ से आज़माएँ: 3 बार ताली या सीटी, छोटी घंटी सुनाई देगी।",
-  "it": "Provalo da dove stai di solito: batti le mani 3 volte o fischia e sentirai un breve suono.",
-  "ja": "いつもいる場所から試して：3回拍手か口笛で短い音が鳴ります。",
-  "pt": "Teste de onde você costuma ficar: bata palmas 3 vezes ou assobie e ouvirá um toque curto.",
-  "zh": "在你平常待的地方试试：拍手3次或吹口哨，会听到一声短提示音。"
  },
  "Try it on a sample receipt": {
   "de": "Mit einem Beispielbeleg ausprobieren",
@@ -80058,5 +79928,225 @@
   "ja": "スマホの中からいちばん大きい写真や動画を探し、まとめて画質を落とさずに小さくして、空き容量を取り戻します。まず一つひとつのビフォー・アフターを確認でき、元のファイルは「写真」の「最近削除した項目」に30日間残ります——完全に消えることはありません。",
   "pt": "Procure no seu telefone as maiores fotos e vídeos, reduza um lote inteiro de uma vez sem perder a imagem e recupere o espaço. Você vê primeiro cada antes e depois, e os originais vão para Eliminados recentemente em Fotos por 30 dias — nada é apagado para sempre.",
   "zh": "扫描手机里最大的照片和视频，一次缩小一整批而不损失画质，腾出空间。你会先看到每一张的前后对比，原件会放入「照片」的「最近删除」，保留 30 天——不会被永久删除。"
+ },
+ "One note: the sharpest AI cartoon is drawn by Apple's own image model, which Apple limits to a few a day. That's Apple's limit, not Tenzy's, and Pro doesn't change it. When you reach it, the comic ink look keeps working, and Apple's comes back the next day.": {
+  "de": "Ein Hinweis: Den schärfsten KI-Cartoon zeichnet Apples eigenes Bildmodell, und Apple erlaubt davon nur einige pro Tag. Das ist Apples Limit, nicht das von Tenzy, und Pro ändert es nicht. Ist es erreicht, funktioniert der Comic-Look weiter, und Apples Version ist am nächsten Tag wieder da.",
+  "es": "Una nota: la caricatura con IA más nítida la dibuja el modelo de imágenes de Apple, que Apple limita a unas pocas al día. Ese límite es de Apple, no de Tenzy, y Pro no lo cambia. Cuando lo alcances, el estilo cómic sigue funcionando y la de Apple vuelve al día siguiente.",
+  "fr": "À noter : le dessin IA le plus net est réalisé par le modèle d'images d'Apple, qu'Apple limite à quelques-uns par jour. C'est la limite d'Apple, pas celle de Tenzy, et Pro n'y change rien. Une fois atteinte, le style BD continue de fonctionner et celui d'Apple revient le lendemain.",
+  "hi": "एक बात: सबसे साफ़ AI कार्टून Apple का अपना इमेज मॉडल बनाता है, जिसे Apple रोज़ कुछ ही बार चलने देता है। यह सीमा Apple की है, Tenzy की नहीं, और Pro से नहीं बदलती। सीमा पूरी होने पर कॉमिक इंक लुक चलता रहता है, और Apple वाला अगले दिन लौट आता है।",
+  "it": "Una nota: il cartoon IA più nitido è disegnato dal modello di immagini di Apple, che Apple limita a pochi al giorno. È un limite di Apple, non di Tenzy, e Pro non lo cambia. Quando lo raggiungi, lo stile fumetto continua a funzionare e quello di Apple torna il giorno dopo.",
+  "ja": "ご注意：最も鮮明なAIカートゥーンはApple独自の画像モデルが描き、Appleが1日数回までに制限しています。これはAppleの制限で、Tenzyの制限ではなく、Proでも変わりません。上限に達してもコミック風の仕上げは使え、Apple版は翌日また使えます。",
+  "pt": "Um aviso: o desenho de IA mais nítido é feito pelo modelo de imagens da Apple, que a Apple limita a alguns por dia. O limite é da Apple, não do Tenzy, e o Pro não muda isso. Ao atingi-lo, o estilo quadrinhos continua funcionando, e o da Apple volta no dia seguinte.",
+  "zh": "提示：最清晰的 AI 卡通由 Apple 自己的图像模型绘制，Apple 每天只允许几次。这是 Apple 的限制，不是 Tenzy 的，Pro 也不会改变。达到上限后，漫画墨线风格仍可使用，Apple 的版本第二天恢复。"
+ },
+ "Try it from where you'd usually be: whistle, and you'll hear a short chime.": {
+  "de": "Probier es von dort, wo du meist bist: pfeif, dann hörst du einen kurzen Ton.",
+  "es": "Pruébalo desde donde sueles estar: silba y oirás un tono corto.",
+  "fr": "Essayez depuis l'endroit où vous êtes d'habitude : sifflez, vous entendrez un petit son.",
+  "hi": "जहाँ आप आमतौर पर होते हैं वहाँ से आज़माएँ: सीटी बजाएँ, छोटी घंटी सुनाई देगी।",
+  "it": "Provalo da dove stai di solito: fischia e sentirai un breve suono.",
+  "ja": "いつもいる場所から試して：口笛を吹くと短い音が鳴ります。",
+  "pt": "Teste de onde você costuma ficar: assobie e ouvirá um toque curto.",
+  "zh": "在你平常待的地方试试：吹口哨，会听到一声短提示音。"
+ },
+ "Whistle and it rings, even on silent": {
+  "de": "Pfeifen – es klingelt, auch lautlos",
+  "es": "Silba y suena, incluso en silencio",
+  "fr": "Sifflez et il sonne, même en silencieux",
+  "hi": "सीटी बजाएँ, साइलेंट पर भी बजेगा",
+  "it": "Fischia e suona, anche in silenzioso",
+  "ja": "口笛で鳴る、マナーモードでも",
+  "pt": "Assobie e ele toca, até no silencioso",
+  "zh": "吹口哨就会响，静音也响"
+ },
+ "Whistle and your phone rings, even on silent": {
+  "de": "Pfeifen – dein Handy klingelt, auch lautlos",
+  "es": "Silba y tu teléfono suena, incluso en silencio",
+  "fr": "Sifflez et votre téléphone sonne, même en silencieux",
+  "hi": "सीटी बजाएँ, आपका फ़ोन साइलेंट पर भी बजेगा",
+  "it": "Fischia e il telefono suona, anche in silenzioso",
+  "ja": "口笛を吹くとスマホが鳴ります。マナーモードでも",
+  "pt": "Assobie e seu celular toca, até no silencioso",
+  "zh": "吹口哨，手机就会响，静音也响"
+ },
+ "Lost it? Whistle for a second and it rings.": {
+  "de": "Verlegt? Eine Sekunde pfeifen, und es klingelt.",
+  "es": "¿Lo perdiste? Silba un segundo y sonará.",
+  "fr": "Perdu ? Sifflez une seconde et il sonne.",
+  "hi": "खो गया? एक सेकंड सीटी बजाएँ, फ़ोन बजेगा।",
+  "it": "Perso? Fischia per un secondo e suona.",
+  "ja": "見つからない？1秒口笛を吹くと鳴ります。",
+  "pt": "Perdeu? Assobie por um segundo e ele toca.",
+  "zh": "找不到？吹一秒口哨就会响。"
+ },
+ "Tenzy needs the microphone to hear you whistle.": {
+  "de": "Tenzy braucht das Mikrofon, um dein Pfeifen zu hören.",
+  "es": "Tenzy necesita el micrófono para oírte silbar.",
+  "fr": "Tenzy a besoin du micro pour vous entendre siffler.",
+  "hi": "सीटी सुनने के लिए Tenzy को माइक चाहिए।",
+  "it": "Tenzy ha bisogno del microfono per sentirti fischiare.",
+  "ja": "口笛を聞くにはマイクが必要です。",
+  "pt": "O Tenzy precisa do microfone para ouvir seu assobio.",
+  "zh": "Tenzy 需要麦克风才能听到你吹口哨。"
+ },
+ "Whistle to ring it": {
+  "de": "Pfeifen lässt es klingeln",
+  "es": "Silba para que suene",
+  "fr": "Sifflez pour le faire sonner",
+  "hi": "सीटी से बजाएँ",
+  "it": "Fischia per farlo suonare",
+  "ja": "口笛で鳴らす",
+  "pt": "Assobie para tocar",
+  "zh": "吹口哨让它响"
+ },
+ "Whistle now…": {
+  "de": "Jetzt pfeifen …",
+  "es": "Silba ahora…",
+  "fr": "Sifflez maintenant…",
+  "hi": "अब सीटी बजाएँ…",
+  "it": "Fischia ora…",
+  "ja": "口笛を吹いてください…",
+  "pt": "Assobie agora…",
+  "zh": "现在吹口哨…"
+ },
+ "Location: compass, GPS dashboard, weather, travel times and where you parked. Parking spots stay on this phone; Apple's Weather and Maps get your location only to answer.": {
+  "de": "Standort: Kompass, GPS-Dashboard, Wetter, Fahrzeiten und wo du geparkt hast. Parkplätze bleiben auf diesem Telefon; Apples Wetter und Karten bekommen deinen Standort nur für die Antwort.",
+  "es": "Ubicación: brújula, panel GPS, tiempo, trayectos y dónde aparcaste. Los sitios de aparcamiento se quedan en este teléfono; Tiempo y Mapas de Apple reciben tu ubicación solo para responder.",
+  "fr": "Position : boussole, tableau GPS, météo, temps de trajet et lieu de stationnement. Les places restent sur ce téléphone ; Météo et Plans d'Apple reçoivent votre position uniquement pour répondre.",
+  "hi": "लोकेशन: कंपास, GPS डैशबोर्ड, मौसम, सफ़र का समय और गाड़ी कहाँ खड़ी की। पार्किंग की जगह इसी फ़ोन पर रहती है; Apple के Weather और Maps को लोकेशन सिर्फ़ जवाब देने के लिए मिलती है।",
+  "it": "Posizione: bussola, pannello GPS, meteo, tempi di viaggio e dove hai parcheggiato. I parcheggi restano su questo telefono; Meteo e Mappe di Apple ricevono la posizione solo per rispondere.",
+  "ja": "位置情報：コンパス、GPSダッシュボード、天気、移動時間、駐車場所。駐車場所はこの端末に残り、Appleの天気とマップには回答のためだけに位置が送られます。",
+  "pt": "Localização: bússola, painel GPS, clima, tempo de trajeto e onde você estacionou. As vagas ficam neste telefone; o Tempo e os Mapas da Apple recebem sua localização só para responder.",
+  "zh": "位置：指南针、GPS 仪表盘、天气、行程时间和停车位置。停车位置只保存在这部手机上；Apple 天气和地图仅为给出答案而获得你的位置。"
+ },
+ "Always location: only if you switch on Save my spot automatically, to notice when a drive ends.": {
+  "de": "Standort „Immer“: nur wenn du „Parkplatz automatisch speichern“ einschaltest, um das Ende einer Fahrt zu erkennen.",
+  "es": "Ubicación «Siempre»: solo si activas guardar el sitio automáticamente, para notar cuándo termina un trayecto.",
+  "fr": "Position « Toujours » : seulement si vous activez l'enregistrement automatique de la place, pour détecter la fin d'un trajet.",
+  "hi": "हमेशा लोकेशन: सिर्फ़ तब जब आप पार्किंग अपने-आप सेव करना चालू करें, ताकि सफ़र ख़त्म होने का पता चले।",
+  "it": "Posizione «Sempre»: solo se attivi il salvataggio automatico del parcheggio, per capire quando finisce un viaggio.",
+  "ja": "位置情報「常に」：駐車場所の自動保存をオンにしたときだけ、運転の終わりを知るために使います。",
+  "pt": "Localização «Sempre»: só se você ativar salvar a vaga automaticamente, para notar quando a viagem termina.",
+  "zh": "“始终”位置：仅在你开启自动保存停车位置时使用，用来判断行程何时结束。"
+ },
+ "Speech recognition: turning a recording into text, on your phone. For a language your iPhone can't do itself, Apple's speech service may.": {
+  "de": "Spracherkennung: Aufnahmen in Text umwandeln, auf deinem Telefon. Bei Sprachen, die dein iPhone nicht selbst kann, hilft eventuell Apples Sprachdienst.",
+  "es": "Reconocimiento de voz: convierte una grabación en texto, en tu teléfono. Si tu iPhone no puede con un idioma, puede hacerlo el servicio de voz de Apple.",
+  "fr": "Reconnaissance vocale : transforme un enregistrement en texte, sur votre téléphone. Pour une langue que votre iPhone ne gère pas, le service vocal d'Apple peut s'en charger.",
+  "hi": "स्पीच रिकग्निशन: रिकॉर्डिंग को आपके फ़ोन पर ही टेक्स्ट में बदलता है। जो भाषा iPhone ख़ुद नहीं कर पाता, उसके लिए Apple की स्पीच सेवा काम आ सकती है।",
+  "it": "Riconoscimento vocale: trasforma una registrazione in testo, sul telefono. Per una lingua che l'iPhone non gestisce, può farlo il servizio vocale di Apple.",
+  "ja": "音声認識：録音を端末内で文字にします。iPhoneが対応しない言語では、Appleの音声サービスを使うことがあります。",
+  "pt": "Reconhecimento de fala: transforma uma gravação em texto, no seu telefone. Para um idioma que o iPhone não faz sozinho, o serviço de voz da Apple pode fazer.",
+  "zh": "语音识别：在手机上把录音转成文字。对于 iPhone 无法自行处理的语言，可能会使用 Apple 的语音服务。"
+ },
+ "Think, Describe it, Meeting Notes, What Am I Agreeing To? and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.": {
+  "de": "Denken, Beschreiben, Besprechungsnotizen, Vertrags-Check und die Schreibwerkzeuge können deine Worte für eine bessere Antwort an Apples Private Cloud Compute senden.",
+  "es": "Pensar, Descríbelo, Notas de reunión, el lector de condiciones y las herramientas de escritura pueden enviar tus palabras a Private Cloud Compute de Apple para dar una mejor respuesta.",
+  "fr": "Réfléchir, Décrivez-le, les notes de réunion, la lecture des conditions et les outils d'écriture peuvent envoyer vos mots à Private Cloud Compute d'Apple pour une meilleure réponse.",
+  "hi": "बेहतर जवाब के लिए सोचें, बताकर बनाएँ, मीटिंग नोट्स, शर्तें समझाने वाला टूल और लिखने वाले टूल आपके शब्द Apple के Private Cloud Compute को भेज सकते हैं।",
+  "it": "Pensa, Descrivilo, le note delle riunioni, la lettura delle condizioni e gli strumenti di scrittura possono inviare le tue parole a Private Cloud Compute di Apple per una risposta migliore.",
+  "ja": "「考える」「説明して作る」、会議メモ、規約の説明、文章ツールは、より良い回答のために言葉をAppleのPrivate Cloud Computeへ送ることがあります。",
+  "pt": "Pensar, Descreva, as notas de reunião, o leitor de termos e as ferramentas de escrita podem enviar suas palavras ao Private Cloud Compute da Apple para uma resposta melhor.",
+  "zh": "“思考”“描述生成”、会议记录、条款解读和写作工具可能会把你的文字发送到 Apple 的私有云计算，以给出更好的回答。"
+ },
+ "Photos, scans, receipts, IDs and the recordings themselves are read on your phone only.": {
+  "de": "Fotos, Scans, Belege, Ausweise und die Aufnahmen selbst werden nur auf deinem Telefon gelesen.",
+  "es": "Las fotos, los escaneos, los recibos, los documentos de identidad y las propias grabaciones se leen solo en tu teléfono.",
+  "fr": "Les photos, scans, reçus, pièces d'identité et les enregistrements eux-mêmes sont lus uniquement sur votre téléphone.",
+  "hi": "फ़ोटो, स्कैन, रसीदें, पहचान पत्र और ख़ुद रिकॉर्डिंग सिर्फ़ आपके फ़ोन पर पढ़ी जाती हैं।",
+  "it": "Foto, scansioni, ricevute, documenti e le registrazioni stesse vengono letti solo sul telefono.",
+  "ja": "写真、スキャン、レシート、身分証、録音そのものは端末内でのみ読み取られます。",
+  "pt": "Fotos, digitalizações, recibos, documentos e as próprias gravações são lidos só no seu telefone.",
+  "zh": "照片、扫描件、收据、证件和录音本身只在你的手机上读取。"
+ },
+ "Price Watch opens the pages you add, to read the number you asked about. Weather and travel times come from Apple.": {
+  "de": "Der Preiswächter öffnet die Seiten, die du hinzufügst, um den gewünschten Wert zu lesen. Wetter und Fahrzeiten kommen von Apple.",
+  "es": "El vigilante de precios abre las páginas que añades para leer el número que pediste. El tiempo y los trayectos vienen de Apple.",
+  "fr": "La veille des prix ouvre les pages que vous ajoutez pour lire le chiffre demandé. La météo et les temps de trajet viennent d'Apple.",
+  "hi": "प्राइस वॉच आपके जोड़े पेज खोलकर वही संख्या पढ़ता है जो आपने पूछी। मौसम और सफ़र का समय Apple से आता है।",
+  "it": "Il controllo prezzi apre le pagine che aggiungi per leggere il numero richiesto. Meteo e tempi di viaggio arrivano da Apple.",
+  "ja": "価格ウォッチは、追加したページを開いて指定の数字を読みます。天気と移動時間はAppleから取得します。",
+  "pt": "O monitor de preços abre as páginas que você adiciona para ler o número pedido. Clima e trajetos vêm da Apple.",
+  "zh": "价格监控会打开你添加的网页，读取你关注的数字。天气和行程时间来自 Apple。"
+ },
+ "Nothing is collected. Apple's private cloud may help with an answer; it keeps nothing.": {
+  "de": "Nichts wird erfasst. Apples private Cloud kann bei einer Antwort helfen; sie behält nichts.",
+  "es": "No se recopila nada. La nube privada de Apple puede ayudar con una respuesta; no guarda nada.",
+  "fr": "Rien n'est collecté. Le cloud privé d'Apple peut aider à répondre ; il ne garde rien.",
+  "hi": "कुछ भी इकट्ठा नहीं होता। Apple का निजी क्लाउड जवाब में मदद कर सकता है; वह कुछ नहीं रखता।",
+  "it": "Non si raccoglie nulla. Il cloud privato di Apple può aiutare con una risposta; non conserva nulla.",
+  "ja": "何も収集しません。回答にAppleのプライベートクラウドを使うことがありますが、何も残りません。",
+  "pt": "Nada é coletado. A nuvem privada da Apple pode ajudar numa resposta; ela não guarda nada.",
+  "zh": "不收集任何内容。Apple 私有云可能协助回答，但不保留任何内容。"
+ },
+ "Private help that doesn't just answer — it turns the result into action on your phone.": {
+  "de": "Private Hilfe, die nicht nur antwortet – sie macht aus dem Ergebnis eine Aktion auf deinem Handy.",
+  "es": "Ayuda privada que no solo responde: convierte el resultado en acción en tu móvil.",
+  "fr": "Une aide privée qui ne fait pas que répondre – elle transforme le résultat en action sur votre téléphone.",
+  "hi": "निजी मदद जो सिर्फ़ जवाब नहीं देती — नतीजे को आपके फ़ोन पर काम में बदल देती है।",
+  "it": "Aiuto privato che non si limita a rispondere: trasforma il risultato in un'azione sul telefono.",
+  "ja": "答えるだけでなく、結果をスマホでの操作につなげるプライベートなヘルプ。",
+  "pt": "Ajuda privada que não só responde — transforma o resultado em ação no seu telefone.",
+  "zh": "私密的助手，不只回答——还把结果变成手机上的操作。"
+ },
+ "Pick a meeting recording — get the turns, a summary, the to-dos and a follow-up email.": {
+  "de": "Wähle eine Meeting-Aufnahme – erhalte Abschnitte, Zusammenfassung, To-dos und eine Folge-E-Mail.",
+  "es": "Elige una grabación de reunión: obtén turnos, resumen, tareas y un correo de seguimiento.",
+  "fr": "Choisissez un enregistrement de réunion – tours, résumé, tâches et e-mail de suivi.",
+  "hi": "मीटिंग रिकॉर्डिंग चुनें — बारी, सारांश, टू-डू और फ़ॉलो-अप ईमेल पाएँ।",
+  "it": "Scegli la registrazione di una riunione: turni, riepilogo, cose da fare ed email di follow-up.",
+  "ja": "会議の録音を選ぶと、発言・要約・ToDo・フォローアップメールを作成。",
+  "pt": "Escolha a gravação de uma reunião — falas, resumo, tarefas e e-mail de acompanhamento.",
+  "zh": "选择会议录音——得到发言、摘要、待办和跟进邮件。"
+ },
+ "Tenzy transcribes it on your phone the moment you pick it; the recording is never uploaded.": {
+  "de": "Tenzy transkribiert sie auf deinem Telefon, sobald du sie wählst; die Aufnahme wird nie hochgeladen.",
+  "es": "Tenzy la transcribe en tu teléfono en cuanto la eliges; la grabación nunca se sube.",
+  "fr": "Tenzy la transcrit sur votre téléphone dès que vous la choisissez ; l'enregistrement n'est jamais envoyé.",
+  "hi": "चुनते ही Tenzy इसे आपके फ़ोन पर लिख देता है; रिकॉर्डिंग कभी अपलोड नहीं होती।",
+  "it": "Tenzy la trascrive sul telefono appena la scegli; la registrazione non viene mai caricata.",
+  "ja": "選んだ瞬間にTenzyが端末内で文字起こしします。録音がアップロードされることはありません。",
+  "pt": "O Tenzy transcreve no seu telefone assim que você escolhe; a gravação nunca é enviada.",
+  "zh": "选中后 Tenzy 立即在手机上转写，录音绝不会上传。"
+ },
+ "Choose a recorded meeting, call or interview and Tenzy turns it into notes.": {
+  "de": "Wähle ein aufgenommenes Meeting, Gespräch oder Interview, und Tenzy macht Notizen daraus.",
+  "es": "Elige una reunión, llamada o entrevista grabada y Tenzy la convierte en notas.",
+  "fr": "Choisissez une réunion, un appel ou un entretien enregistré et Tenzy en fait des notes.",
+  "hi": "रिकॉर्ड की गई मीटिंग, कॉल या इंटरव्यू चुनें, Tenzy उसे नोट्स में बदल देगा।",
+  "it": "Scegli una riunione, chiamata o intervista registrata e Tenzy la trasforma in note.",
+  "ja": "録音した会議・通話・インタビューを選ぶと、Tenzyがメモにします。",
+  "pt": "Escolha uma reunião, ligação ou entrevista gravada e o Tenzy transforma em notas.",
+  "zh": "选择录好的会议、通话或采访，Tenzy 把它整理成笔记。"
+ },
+ "Transcribed on your phone; the recording is never uploaded.": {
+  "de": "Auf deinem Telefon transkribiert; die Aufnahme wird nie hochgeladen.",
+  "es": "Transcrito en tu teléfono; la grabación nunca se sube.",
+  "fr": "Transcrit sur votre téléphone ; l'enregistrement n'est jamais envoyé.",
+  "hi": "आपके फ़ोन पर ट्रांसक्राइब हुआ; रिकॉर्डिंग कभी अपलोड नहीं होती।",
+  "it": "Trascritto sul telefono; la registrazione non viene mai caricata.",
+  "ja": "端末上で文字起こし。録音がアップロードされることはありません。",
+  "pt": "Transcrito no seu telefone; a gravação nunca é enviada.",
+  "zh": "在手机上转写，录音绝不会上传。"
+ },
+ "Apple's speech service transcribes this language.": {
+  "de": "Diese Sprache transkribiert Apples Sprachdienst.",
+  "es": "El servicio de voz de Apple transcribe este idioma.",
+  "fr": "Le service vocal d'Apple transcrit cette langue.",
+  "hi": "यह भाषा Apple की स्पीच सेवा लिखती है।",
+  "it": "Questa lingua viene trascritta dal servizio vocale di Apple.",
+  "ja": "この言語はAppleの音声サービスが文字起こしします。",
+  "pt": "O serviço de voz da Apple transcreve este idioma.",
+  "zh": "此语言由 Apple 的语音服务转写。"
+ },
+ "Apple's cartoon drawing isn't available right now, so this is the comic ink look. Try the cartoon again tomorrow.": {
+  "de": "Apples Cartoon-Zeichnung ist gerade nicht verfügbar, daher der Comic-Look. Versuch den Cartoon morgen noch einmal.",
+  "es": "El dibujo de Apple no está disponible ahora, así que este es el estilo cómic. Prueba la caricatura mañana.",
+  "fr": "Le dessin d'Apple n'est pas disponible pour le moment, voici donc le style BD. Réessayez le dessin demain.",
+  "hi": "Apple का कार्टून अभी उपलब्ध नहीं है, इसलिए यह कॉमिक इंक लुक है। कार्टून कल फिर आज़माएँ।",
+  "it": "Il disegno di Apple non è disponibile ora, quindi ecco lo stile fumetto. Riprova il cartoon domani.",
+  "ja": "Appleのカートゥーン描画が今は使えないため、コミック風で仕上げました。明日もう一度お試しください。",
+  "pt": "O desenho da Apple não está disponível agora, então este é o estilo quadrinhos. Tente o desenho amanhã.",
+  "zh": "Apple 的卡通绘制暂时不可用，因此这是漫画墨线风格。明天再试卡通。"
  }
 }
