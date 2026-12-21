@@ -1,5 +1,3 @@
-Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.004 seconds).
@@ -58,3 +56,5 @@ Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed
 Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
 Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (15.649 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (3690.252 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' started.
