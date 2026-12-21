@@ -110,7 +110,7 @@ fun PaywallContent(onBack: () -> Unit) {
                 billing.launchPurchase(activity, yearlyPlan = pickYearly)
             }
             Spacer(Modifier.height(HandyTokens.Space8))
-            Text(com.handytools.app.I18n.t("Auto-renews until cancelled in Google Play. Price shown in your currency at checkout."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
+            Text(com.handytools.app.I18n.t(if (trial != null) "Renews automatically until you cancel in Google Play › Subscriptions. Cancel before the trial ends and you aren't charged." else "Renews automatically until you cancel in Google Play › Subscriptions."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Spacer(Modifier.height(HandyTokens.Space8))

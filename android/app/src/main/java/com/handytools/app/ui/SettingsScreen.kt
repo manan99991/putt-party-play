@@ -169,7 +169,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
 
             // 4 — privacy and legal.
             Group {
-                Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Everything stays on your phone")) { onOpen("privacy") }
+                Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Your photos, files and words stay on your phone")) { onOpen("privacy") }
                 Divider2()
                 Row2(Icons.Outlined.Policy, 0xFF0EA5E9, t.t("Privacy Policy"), t.t("How your data is handled")) {
                     ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/privacy.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

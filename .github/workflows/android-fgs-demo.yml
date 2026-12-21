@@ -1,5 +1,5 @@
 # Records the short screen video Google Play asks for on the "Foreground service permissions" form
-# (FOREGROUND_SERVICE_MICROPHONE → Find My Phone): turn it on, the ongoing "listening" notification, three claps
+# (FOREGROUND_SERVICE_MICROPHONE → Find My Phone): turn it on, the ongoing "listening" notification, a whistle
 # played into the emulator's microphone, the phone answering "Here I am!", and turning it off from the notification.
 # Builds a debug app and runs it on an emulator. Nothing here signs, uploads or publishes to any store.
 name: Android Play demo video
@@ -39,29 +39,22 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
-      - name: A pretend microphone the claps can be played into
+      - name: A pretend microphone the whistle can be played into
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils >/dev/null
           pulseaudio --start --exit-idle-time=-1 || pulseaudio -D --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=claps
-          pactl set-default-source claps.monitor
+          pactl load-module module-null-sink sink_name=whistle
+          pactl set-default-source whistle.monitor
           pactl info | grep -i default
-          # Three sharp hand-clap-like bursts, 0.35 s apart, at 44.1 kHz.
+          # A one-second 1.8 kHz whistle at 44.1 kHz, the thing Find My Phone listens for.
           python3 - <<'PY'
-          import wave, struct, random, math
-          rate=44100; out=[]
-          def silence(s): out.extend([0]*int(rate*s))
-          silence(0.3)
-          for _ in range(3):
-              n=int(rate*0.06)
-              for i in range(n):
-                  out.append(int(30000*random.uniform(-1,1)*math.exp(-i/(rate*0.012))))
-              silence(0.35)
-          silence(0.5)
-          w=wave.open("claps.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
-          w.writeframes(b"".join(struct.pack("<h",max(-32767,min(32767,v))) for v in out)); w.close()
+          import wave, struct, math
+          rate=44100; q=[0]*int(rate*0.4)
+          tone=[int(26000*min(1,i/2000,(rate*1.2-i)/2000)*math.sin(2*math.pi*1800*i/rate)) for i in range(int(rate*1.2))]
+          w=wave.open("whistle.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+          w.writeframes(b"".join(struct.pack("<h",v) for v in q+tone+q)); w.close()
           PY
-          ls -l claps.wav
+          ls -l whistle.wav
 
       - name: Record the demo
         run: |
@@ -104,7 +97,7 @@ jobs:
           adb shell input keyevent KEYCODE_HOME; sleep 2
           adb shell cmd statusbar expand-notifications; sleep 4; shot 3-notification
           adb shell cmd statusbar collapse; sleep 2
-          for k in 1 2 3; do paplay -d claps claps.wav; sleep 3
+          for k in 1 2 3; do paplay -d whistle whistle.wav; sleep 3
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "Here I am" && { echo "heard on try $k"; break; }; done
           sleep 4; shot 4-heard
           tap "Found it" || { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 3; tap "Found it" || true; }

@@ -1,35 +1,42 @@
-Tenzy is one app for the jobs your phone usually makes you download a separate app for. No account, no sign-up, and most of it runs right on your phone.
+Make videos people replay. Find your phone with a whistle. Free up space in minutes. Check a text before you trust it. Tenzy does the jobs you'd normally download a separate app for. No account and no ads.
 
-PHOTO, VIDEO & FILES
-• Media Studio: shrink a photo or video to a size limit, remove or swap the background, redact, make an ID photo, convert HEIC, strip location data. Keeps full resolution, including 4K video
-• Converter: convert between image types, HEIC to JPG, images to PDF and back, transcode audio and video
-• GIF Maker: turn a video into a looping GIF, up to 15 seconds
-• Scrubber: blur faces and visible text, strip a photo's location and metadata
-• File Viewer: open almost any file, including PDFs, archives, databases, code and e-books
-• Pro Camera: manual ISO and shutter
-• Long Screenshot: stitch screenshots into one tall image
+VIDEO AND PHOTO
+• Funny faces that follow the face: big head, egg head, crowns, shades, puppy ears
+• Turn a clip into a silent film, an old home movie, VHS or breaking news
+• Beat Reel, Movie Trailer, photos that come alive, stickers, memes and collages
+• Shrink, trim, mute and convert videos; make a GIF; get a clip ready for each social app
+• Remove or swap a background, make an ID photo, hide faces and private details
 
-DOCUMENTS & EVERYDAY
-• Docs & Capture: scan pages to a clean PDF, pull out text, sign and fill, merge, split and compress
-• Data Grabber, Receipts and Sorted: turn a receipt, bill or table photo into rows, warranties and calendar dates
-• Invoice: make a quick invoice to send
-• Text Tools: clean and change text
-• Translate: text, camera and conversation
-• Voice: record, transcribe and trim
-• Memory: ask your screenshots anything
+FIND MY PHONE
+Turn it on, then whistle when you can't find your phone. It rings loudly, even on silent, until you tap Found it. The whistle is heard on your phone only; nothing is recorded.
 
-PHONE & TOOLBOX
-• Clean Up: find duplicate photos and big files, tidy duplicate contacts; deletions go to a recoverable trash
-• Storage and My Phone: see what's filling your phone and your device details
-• Codes and Share & Connect: scan and make QR codes, Wi-Fi codes and file transfer
-• Network: speed test, Wi-Fi and devices
-• Safety: spot scam messages and bad links
-• Instruments: level, compass, sound and light meters, altimeter, metal detector
-• Flashlight: torch, patterns, Morse, screen light
-• Hearing Boost, GPS Dashboard, Where I Parked, Rest (sleep sounds), Color Vision, Identify, See & Read, Price Check and Quick Buttons
+FREE UP SPACE
+Find duplicates, old screenshots and big videos. Shrink videos and photos, and compare before you keep the smaller copy.
 
-FREE TO DOWNLOAD, WITH OPTIONAL TENZY PRO
-Every tool is free to try with daily limits on the heavier jobs. Optional Tenzy Pro is $2.99 a month or $29.99 a year, each starting with a 7-day free trial, billed by Google Play: it removes the daily limits, unlocks every tool and the extra themes. Cancel any time in Google Play.
+PAPERS
+• Scan to PDF, sign, fill in forms, black out private details, merge and split
+• Turn a receipt, bill or table photo into rows you can use
+• Keep warranties and bills, with a reminder before they're due
+• Make a quick invoice
+
+YOUR DAY
+• Medicine reminders with a Taken button and a refill countdown
+• Plan my day, morning summary, birthdays, Price Watch
+• Merge duplicate contacts and scan business cards
+• Paste a text or email and see if it looks like a scam, and why
+
+BUILD YOUR OWN TOOL
+Say what you need, such as "shrink a photo, remove the location and email it", and Tenzy puts the steps together. Or pick a ready-made one.
+
+AND MORE
+Flashlight with SOS, Sleep Sounds, Audio Lab, measuring with the camera on phones that support it, level and compass, Translate, Color Vision, GPS dashboard, QR and Wi-Fi codes, Zip files, and a private vault. Available in nine languages.
+
+FREE, WITH OPTIONAL TENZY PRO
+Everyday tools are free, including Find My Phone, Scan, Translate, Clean Up, Where I Parked and the Flashlight. Tenzy Pro unlocks every tool, every builder step and all themes. It costs $2.99 a month or $29.99 a year (your local price is shown before you buy), each starting with a 7-day free trial for new subscribers. When the trial ends, the plan you picked starts and renews automatically until you cancel in Google Play, under Subscriptions. Cancel before the trial ends and you aren't charged.
+
+HEALTH NOTE
+Tenzy is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It only reminds you. Ask your doctor or pharmacist about your medicines.
 
 PRIVACY
-Your files stay on your phone. There is no account, no ads, no analytics and no advertising ID — Tenzy collects no data. Each permission (camera, microphone, contacts, location, photos) is asked for only by the tool that needs it. Full policy: https://manan99991.github.io/tenzy/privacy.html
+Your photos, files, recordings and words are worked on inside your phone and are never sent to us. Google's text-reading, translation and camera-measuring parts send Google technical details, such as the phone model, an installation ID and how well they ran, never your content. Each permission is asked for only by the tool that needs it.
+Privacy policy: https://manan99991.github.io/tenzy/privacy.html

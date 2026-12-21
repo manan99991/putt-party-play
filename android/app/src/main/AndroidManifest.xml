@@ -6,8 +6,6 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Normal, install-time permission: puts tool reminders back after the phone restarts. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Volume mixer: DND stream changes need notification policy access on some devices -->
-    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <!-- Quick buttons / camera tools -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- NFC: normal, install-time permission (no runtime prompt, no Play declaration/review) — lets the
@@ -23,7 +21,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- No ads: these are stripped even if a library tries to add them, so the build can't ask for the advertising ID. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
