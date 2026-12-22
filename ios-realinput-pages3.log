@@ -1,225 +1,225 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' started.
-DIAG| run-voice-robot share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-voice-robot share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-robot step 3 start: Share sheet in tree=false
 DIAG| run-voice-robot after swipe 1: Share sheet in tree=false
 DIAG| run-voice-robot after swipe 2: Share sheet in tree=false
 DIAG| run-voice-robot after swipe 3: Share sheet in tree=false
 DIAG| run-voice-robot after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-robot: ok — 1 share button(s), 66s
-DIAG| run-voice-alien share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-robot: ok — 1 share button(s), 56s
+DIAG| run-voice-alien share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-alien step 3 start: Share sheet in tree=false
 DIAG| run-voice-alien after swipe 1: Share sheet in tree=false
 DIAG| run-voice-alien after swipe 2: Share sheet in tree=false
 DIAG| run-voice-alien after swipe 3: Share sheet in tree=false
 DIAG| run-voice-alien after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-alien: ok — 1 share button(s), 71s
-DIAG| run-voice-monster share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-alien: ok — 1 share button(s), 47s
+DIAG| run-voice-monster share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-monster step 3 start: Share sheet in tree=false
 DIAG| run-voice-monster after swipe 1: Share sheet in tree=false
 DIAG| run-voice-monster after swipe 2: Share sheet in tree=false
 DIAG| run-voice-monster after swipe 3: Share sheet in tree=false
 DIAG| run-voice-monster after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-monster: ok — 1 share button(s), 91s
-DIAG| run-voice-walkie share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-monster: ok — 1 share button(s), 47s
+DIAG| run-voice-walkie share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-walkie step 3 start: Share sheet in tree=false
 DIAG| run-voice-walkie after swipe 1: Share sheet in tree=false
 DIAG| run-voice-walkie after swipe 2: Share sheet in tree=false
 DIAG| run-voice-walkie after swipe 3: Share sheet in tree=false
 DIAG| run-voice-walkie after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-walkie: ok — 1 share button(s), 87s
-DIAG| run-voice-cave share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-walkie: ok — 1 share button(s), 47s
+DIAG| run-voice-cave share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-cave step 3 start: Share sheet in tree=false
 DIAG| run-voice-cave after swipe 1: Share sheet in tree=false
 DIAG| run-voice-cave after swipe 2: Share sheet in tree=false
 DIAG| run-voice-cave after swipe 3: Share sheet in tree=false
 DIAG| run-voice-cave after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-cave: ok — 1 share button(s), 57s
-DIAG| run-voice-ghost share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-cave: ok — 1 share button(s), 45s
+DIAG| run-voice-ghost share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-ghost step 3 start: Share sheet in tree=false
 DIAG| run-voice-ghost after swipe 1: Share sheet in tree=false
 DIAG| run-voice-ghost after swipe 2: Share sheet in tree=false
 DIAG| run-voice-ghost after swipe 3: Share sheet in tree=false
 DIAG| run-voice-ghost after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-ghost: ok — 1 share button(s), 58s
-DIAG| run-voice-autotune share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-ghost: ok — 1 share button(s), 47s
+DIAG| run-voice-autotune share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-autotune step 3 start: Share sheet in tree=false
 DIAG| run-voice-autotune after swipe 1: Share sheet in tree=false
 DIAG| run-voice-autotune after swipe 2: Share sheet in tree=false
 DIAG| run-voice-autotune after swipe 3: Share sheet in tree=false
 DIAG| run-voice-autotune after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-autotune: ok — 1 share button(s), 56s
-DIAG| run-voice-announcer share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-autotune: ok — 1 share button(s), 44s
+DIAG| run-voice-announcer share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-announcer step 3 start: Share sheet in tree=false
 DIAG| run-voice-announcer after swipe 1: Share sheet in tree=false
 DIAG| run-voice-announcer after swipe 2: Share sheet in tree=false
 DIAG| run-voice-announcer after swipe 3: Share sheet in tree=false
 DIAG| run-voice-announcer after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-announcer: ok — 1 share button(s), 57s
-DIAG| run-voice-radio share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-announcer: ok — 1 share button(s), 44s
+DIAG| run-voice-radio share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-radio step 3 start: Share sheet in tree=false
 DIAG| run-voice-radio after swipe 1: Share sheet in tree=false
 DIAG| run-voice-radio after swipe 2: Share sheet in tree=false
 DIAG| run-voice-radio after swipe 3: Share sheet in tree=false
 DIAG| run-voice-radio after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-radio: ok — 1 share button(s), 55s
-DIAG| run-voice-whisper share sheet still up after ✕ at (9.0, 352.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-radio: ok — 1 share button(s), 44s
+DIAG| run-voice-whisper share sheet still up after ✕ at (9.0, 350.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-voice-whisper step 3 start: Share sheet in tree=false
 DIAG| run-voice-whisper after swipe 1: Share sheet in tree=false
 DIAG| run-voice-whisper after swipe 2: Share sheet in tree=false
 DIAG| run-voice-whisper after swipe 3: Share sheet in tree=false
 DIAG| run-voice-whisper after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-whisper: ok — 1 share button(s), 55s
+RESULTPAGE run-voice-whisper: ok — 1 share button(s), 45s
 DIAG| run-video-voice step 3 start: Share sheet in tree=false
 DIAG| run-video-voice after swipe 1: Share sheet in tree=false
 DIAG| run-video-voice after swipe 2: Share sheet in tree=false
 DIAG| run-video-voice after swipe 3: Share sheet in tree=false
 DIAG| run-video-voice after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-voice: ok — 1 share button(s), 75s
+RESULTPAGE run-video-voice: ok — 1 share button(s), 51s
 DIAG| run-before-after step 3 start: Share sheet in tree=false
 DIAG| run-before-after after swipe 1: Share sheet in tree=false
 DIAG| run-before-after after swipe 2: Share sheet in tree=false
 DIAG| run-before-after after swipe 3: Share sheet in tree=false
 DIAG| run-before-after after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-before-after: ok — 1 share button(s), 61s
-DIAG| run-photo-sell share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-before-after: ok — 1 share button(s), 44s
+DIAG| run-photo-sell share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-photo-sell step 3 start: Share sheet in tree=false
 DIAG| run-photo-sell after swipe 1: Share sheet in tree=false
 DIAG| run-photo-sell after swipe 2: Share sheet in tree=false
 DIAG| run-photo-sell after swipe 3: Share sheet in tree=false
 DIAG| run-photo-sell after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-sell: ok — 1 share button(s), 59s
+RESULTPAGE run-photo-sell: ok — 1 share button(s), 49s
 DIAG| run-letter-listen step 3 start: Share sheet in tree=false
 DIAG| run-letter-listen after swipe 1: Share sheet in tree=false
 DIAG| run-letter-listen after swipe 2: Share sheet in tree=false
 DIAG| run-letter-listen after swipe 3: Share sheet in tree=false
 DIAG| run-letter-listen after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-letter-listen: ok — 0 share button(s), 50s
+RESULTPAGE run-letter-listen: ok — 0 share button(s), 36s
 DIAG| run-lecture-summary step 3 start: Share sheet in tree=false
 DIAG| run-lecture-summary after swipe 1: Share sheet in tree=false
 DIAG| run-lecture-summary after swipe 2: Share sheet in tree=false
 DIAG| run-lecture-summary after swipe 3: Share sheet in tree=false
 DIAG| run-lecture-summary after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-lecture-summary: ok — 0 share button(s), 41s
+RESULTPAGE run-lecture-summary: ok — 0 share button(s), 33s
 DIAG| run-meeting-email step 3 start: Share sheet in tree=false
 DIAG| run-meeting-email after swipe 1: Share sheet in tree=false
 DIAG| run-meeting-email after swipe 2: Share sheet in tree=false
 DIAG| run-meeting-email after swipe 3: Share sheet in tree=false
 DIAG| run-meeting-email after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-meeting-email: ok — 0 share button(s), 39s
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' passed (1015.086 seconds).
+RESULTPAGE run-meeting-email: ok — 0 share button(s), 32s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' passed (742.070 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' started.
 DIAG| run-voice-spanish step 3 start: Share sheet in tree=false
 DIAG| run-voice-spanish after swipe 1: Share sheet in tree=false
 DIAG| run-voice-spanish after swipe 2: Share sheet in tree=false
 DIAG| run-voice-spanish after swipe 3: Share sheet in tree=false
 DIAG| run-voice-spanish after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-voice-spanish: ok — 0 share button(s), 39s
-DIAG| run-form-portal share sheet still up after ✕ at (9.0, 439.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-spanish: ok — 0 share button(s), 34s
+DIAG| run-form-portal share sheet still up after ✕ at (9.0, 467.3333333333333, 384.0, 376.3333333333333) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-form-portal step 3 start: Share sheet in tree=false
 DIAG| run-form-portal after swipe 1: Share sheet in tree=false
 DIAG| run-form-portal after swipe 2: Share sheet in tree=false
 DIAG| run-form-portal after swipe 3: Share sheet in tree=false
 DIAG| run-form-portal after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-form-portal: ok — 1 share button(s), 77s
-DIAG| run-doc-portal share sheet still up after ✕ at (9.0, 393.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-form-portal: ok — 1 share button(s), 55s
+DIAG| run-doc-portal share sheet still up after ✕ at (9.0, 454.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-doc-portal step 3 start: Share sheet in tree=false
 DIAG| run-doc-portal after swipe 1: Share sheet in tree=false
 DIAG| run-doc-portal after swipe 2: Share sheet in tree=false
 DIAG| run-doc-portal after swipe 3: Share sheet in tree=false
 DIAG| run-doc-portal after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-doc-portal: ok — 1 share button(s), 79s
-DIAG| run-id-portal share sheet still up after ✕ at (9.0, 267.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-doc-portal: ok — 1 share button(s), 52s
+DIAG| run-id-portal share sheet still up after ✕ at (9.0, 267.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-id-portal step 3 start: Share sheet in tree=false
 DIAG| run-id-portal after swipe 1: Share sheet in tree=false
 DIAG| run-id-portal after swipe 2: Share sheet in tree=false
 DIAG| run-id-portal after swipe 3: Share sheet in tree=false
 DIAG| run-id-portal after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-id-portal: ok — 1 share button(s), 62s
+RESULTPAGE run-id-portal: ok — 1 share button(s), 49s
 DIAG| run-reel-captions step 3 start: Share sheet in tree=false
 DIAG| run-reel-captions after swipe 1: Share sheet in tree=false
 DIAG| run-reel-captions after swipe 2: Share sheet in tree=false
 DIAG| run-reel-captions after swipe 3: Share sheet in tree=false
 DIAG| run-reel-captions after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-reel-captions: ok — 1 share button(s), 65s
+RESULTPAGE run-reel-captions: ok — 1 share button(s), 47s
 DIAG| run-video-minute-email step 3 start: Share sheet in tree=false
 DIAG| run-video-minute-email after swipe 1: Share sheet in tree=false
 DIAG| run-video-minute-email after swipe 2: Share sheet in tree=false
 DIAG| run-video-minute-email after swipe 3: Share sheet in tree=false
 DIAG| run-video-minute-email after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-minute-email: ok — 1 share button(s), 58s
+RESULTPAGE run-video-minute-email: ok — 1 share button(s), 47s
 DIAG| run-pdf-summary share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-pdf-summary step 3 start: Share sheet in tree=false
 DIAG| run-pdf-summary after swipe 1: Share sheet in tree=false
 DIAG| run-pdf-summary after swipe 2: Share sheet in tree=false
 DIAG| run-pdf-summary after swipe 3: Share sheet in tree=false
 DIAG| run-pdf-summary after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-pdf-summary: ok — 1 share button(s), 53s
+RESULTPAGE run-pdf-summary: ok — 1 share button(s), 44s
 DIAG| run-pdf-english share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-pdf-english step 3 start: Share sheet in tree=false
 DIAG| run-pdf-english after swipe 1: Share sheet in tree=false
 DIAG| run-pdf-english after swipe 2: Share sheet in tree=false
 DIAG| run-pdf-english after swipe 3: Share sheet in tree=false
 DIAG| run-pdf-english after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-pdf-english: ok — 1 share button(s), 49s
+RESULTPAGE run-pdf-english: ok — 1 share button(s), 45s
 DIAG| run-pdf-listen share sheet still up after ✕ at (9.0, 379.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-pdf-listen step 3 start: Share sheet in tree=false
 DIAG| run-pdf-listen after swipe 1: Share sheet in tree=false
 DIAG| run-pdf-listen after swipe 2: Share sheet in tree=false
 DIAG| run-pdf-listen after swipe 3: Share sheet in tree=false
 DIAG| run-pdf-listen after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-pdf-listen: ok — 1 share button(s), 57s
+RESULTPAGE run-pdf-listen: ok — 1 share button(s), 67s
 DIAG| run-page-listen step 3 start: Share sheet in tree=false
 DIAG| run-page-listen after swipe 1: Share sheet in tree=false
 DIAG| run-page-listen after swipe 2: Share sheet in tree=false
 DIAG| run-page-listen after swipe 3: Share sheet in tree=false
 DIAG| run-page-listen after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-page-listen: ok — 0 share button(s), 41s
+RESULTPAGE run-page-listen: ok — 0 share button(s), 36s
 DIAG| run-whiteboard-email step 3 start: Share sheet in tree=false
 DIAG| run-whiteboard-email after swipe 1: Share sheet in tree=false
 DIAG| run-whiteboard-email after swipe 2: Share sheet in tree=false
 DIAG| run-whiteboard-email after swipe 3: Share sheet in tree=false
 DIAG| run-whiteboard-email after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-whiteboard-email: ok — 0 share button(s), 43s
+RESULTPAGE run-whiteboard-email: ok — 0 share button(s), 33s
 DIAG| run-chat-scam share sheet still up after ✕ at (9.0, 383.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-chat-scam step 3 start: Share sheet in tree=false
 DIAG| run-chat-scam after swipe 1: Share sheet in tree=false
 DIAG| run-chat-scam after swipe 2: Share sheet in tree=false
 DIAG| run-chat-scam after swipe 3: Share sheet in tree=false
 DIAG| run-chat-scam after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-chat-scam: ok — 1 share button(s), 50s
+RESULTPAGE run-chat-scam: ok — 1 share button(s), 43s
 DIAG| run-rewrite-clear share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-rewrite-clear step 3 start: Share sheet in tree=false
 DIAG| run-rewrite-clear after swipe 1: Share sheet in tree=false
 DIAG| run-rewrite-clear after swipe 2: Share sheet in tree=false
 DIAG| run-rewrite-clear after swipe 3: Share sheet in tree=false
 DIAG| run-rewrite-clear after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-rewrite-clear: ok — 1 share button(s), 51s
-DIAG| run-signature-contact share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-rewrite-clear: ok — 1 share button(s), 45s
+DIAG| run-signature-contact share sheet still up after ✕ at (9.0, 391.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-signature-contact step 3 start: Share sheet in tree=false
 DIAG| run-signature-contact after swipe 1: Share sheet in tree=false
 DIAG| run-signature-contact after swipe 2: Share sheet in tree=false
 DIAG| run-signature-contact after swipe 3: Share sheet in tree=false
 DIAG| run-signature-contact after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-signature-contact: ok — 1 share button(s), 49s
+RESULTPAGE run-signature-contact: ok — 1 share button(s), 44s
 DIAG| run-photo-words share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-photo-words step 3 start: Share sheet in tree=false
 DIAG| run-photo-words after swipe 1: Share sheet in tree=false
 DIAG| run-photo-words after swipe 2: Share sheet in tree=false
 DIAG| run-photo-words after swipe 3: Share sheet in tree=false
 DIAG| run-photo-words after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-words: ok — 1 share button(s), 50s
+RESULTPAGE run-photo-words: ok — 1 share button(s), 42s
 DIAG| run-photo-listen share sheet still up after ✕ at (9.0, 379.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-photo-listen step 3 start: Share sheet in tree=false
 DIAG| run-photo-listen after swipe 1: Share sheet in tree=false
 DIAG| run-photo-listen after swipe 2: Share sheet in tree=false
 DIAG| run-photo-listen after swipe 3: Share sheet in tree=false
 DIAG| run-photo-listen after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-listen: ok — 1 share button(s), 63s
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' passed (915.428 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 1930.514 (1930.529) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 1930.514 (1930.533) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 1930.514 (1930.534) seconds
+RESULTPAGE run-photo-listen: ok — 1 share button(s), 69s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' passed (783.348 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1525.418 (1525.425) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1525.418 (1525.431) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1525.418 (1525.432) seconds
 ** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 14:48:09 (sample 5): 74% busy in: closure #5 in closure #11 in ChainRunView.runBody.getter | ChainRunView.runBatch(count:load:) | ChainRunView.runMany(count:noun:before:load:) | ChainRunView.needsSignatureFirst(_:)
-SLOW| main thread busy at 14:50:04 (sample 7): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
-SLOW| main thread busy at 15:00:01 (sample 14): 75% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 21:48:12 (sample 5): 59% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+SLOW| main thread busy at 22:06:44 (sample 14): 71% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+SLOW| main thread busy at 22:07:30 (sample 15): 63% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
