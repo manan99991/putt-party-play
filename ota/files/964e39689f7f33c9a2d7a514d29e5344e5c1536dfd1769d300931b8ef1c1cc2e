@@ -1,0 +1,332 @@
+/* native-iap — real in-app purchases for the Mini Golf Guardians APP (App Store / Google Play), injected by
+   tools/pack-app.mjs into every packed page (menu + every hole). Does NOTHING on the website.
+
+   Why a bridge: the game's store (tools/engine3d/store.js, bundled into the menu and the hole engine) buys through a
+   `Capacitor.Plugins.Purchases` object (getProducts / purchaseStoreProduct / restorePurchases). Without one, an older
+   build falls back to the website's TEST PURCHASE sheet, which would hand out paid items for free inside the app
+   (App Store 3.1.1 / 2.1 rejection). This file provides that object on top of the free, open-source
+   @capgo/native-purchases plugin (StoreKit 2 + Google Play Billing), and:
+     - shows a real-money item ONLY when the store returned that product (with the store's own localized price);
+       every other real-money button, card and sheet button is hidden, so nothing simulated or dead can ever show;
+     - sells GUARDIANS PLUS (owner 29 Nov: launch with it): two auto-renewing subscriptions in one group, pp_plus_monthly and
+       pp_plus_yearly, each with a 7-day free trial (Play: base plans "monthly" / "yearly" + a free-trial offer). The ENTITLEMENT
+       comes from the store only: getPurchases(subs) at launch and on every resume → store.js setPlusFromStore (trial / active /
+       grace / billing retry = on; expired / refunded = off). Nothing about Plus is ever read from localStorage, and this bridge never
+       grants Plus itself: the store's own answer after the purchase does. The buy screen is store.js plusSheet (localized prices,
+       trial, renewal + cancel wording, Restore, Manage subscription, Terms/Privacy);
+     - adds a "Restore Purchases" button to the shop whenever any product is on sale and the shop has none of its own.
+   With zero products set up in the stores the app is a complete coin/gem-only game: no prices anywhere.
+   Product ids + types: docs/store/iap-products.md. */
+(function () {
+  'use strict';
+  /* 8 Dec (TestFlight 500-511 "Plus prices couldn't load"): in the app the menu and every hole run in a same-origin FRAME of the
+     shell, and frame-boot.js only copies the shell's Capacitor into the frame AFTER this script ran. The bridge used to quit
+     there, so the Shop (menu frame) never had window.__mggIap → no Plus prices, and hole frames never learnt the Plus
+     entitlement. Now a frame borrows the shell's Capacitor (the same object frame-boot hands it a moment later). */
+  var C = window.Capacitor, inFrame = false;
+  try { if (!C && window.parent && window.parent !== window && window.parent.Capacitor) { C = window.parent.Capacitor; inFrame = true; } } catch (e) {}
+  try { if (!C || !C.isNativePlatform || !C.isNativePlatform()) return; } catch (e) { return; }
+  if (window.__mggIap) return;
+  C.Plugins = C.Plugins || {};
+  var PLUGIN = 'NativePurchases';
+  var hasPlugin = (C.PluginHeaders || []).some(function (h) { return h && h.name === PLUGIN; });
+  var isAndroid = false; try { isAndroid = C.getPlatform() === 'android'; } catch (e) {}
+  var direct = function (m, o) { try { return Promise.resolve(C.nativePromise(PLUGIN, m, o || {})); } catch (e) { return Promise.reject(e); } };
+  /* 22 Dec (closed-test stats: Android shop prices missing, iPhone fine): the Android plugin has ONE Play connection and every call
+     starts by closing it, so calls that overlap kill each other (prices rejected or never answered; a purchase could lose its
+     result). On Android every call of the shell AND its frames therefore waits its turn in one line. The line lives in the
+     shell (a hole frame is thrown away mid-call), purchases go first, a silent call gives up its turn, and product answers are
+     shared for 30 min so a new hole never asks Play again. */
+  function makeQueue() {
+    var line = [], running = false, kept = {};   // kept: getProducts request → { t, p }
+    var LIMIT = { purchaseProduct: 600000 }, REST = { purchaseProduct: 1000, restorePurchases: 1500 };   // these two answer before the plugin has finished with the connection
+    function next() {
+      if (running || !line.length) return; running = true;
+      var j = line.shift(), over = false;
+      var end = function (f, v) { if (over) return; over = true; clearTimeout(t); f(v); setTimeout(function () { running = false; next(); }, REST[j.m] || 0); };
+      var t = setTimeout(function () { end(j.no, new Error('timeout')); }, LIMIT[j.m] || 25000);
+      direct(j.m, j.o).then(function (v) { end(j.ok, v); }, function (e) { end(j.no, e); });
+    }
+    return function (m, o, fresh) {
+      var key = m === 'getProducts' ? JSON.stringify(o) : null, k = key && kept[key];
+      if (k && !fresh && Date.now() - k.t < 1800000) return k.p;
+      if (m === 'purchaseProduct') kept = {};   // a trial offer can be gone after a purchase
+      var p = new Promise(function (ok, no) { line[m === 'purchaseProduct' ? 'unshift' : 'push']({ m: m, o: o, ok: ok, no: no }); });
+      if (key) { var mine = kept[key] = { t: Date.now(), p: p }; p.then(function (r) { if (!r || !r.products || !r.products.length) drop(); }, drop); }
+      function drop() { if (kept[key] === mine) delete kept[key]; }
+      next(); return p;
+    };
+  }
+  var queued = null;
+  if (isAndroid) { queued = C.__mggStoreLine || makeQueue(); if (!inFrame) C.__mggStoreLine = queued; }
+  var call = function (m, o, fresh) { return queued && m !== 'manageSubscriptions' ? queued(m, o || {}, fresh) : direct(m, o); };
+  /* Android: the plugin closes the connection right after a purchase, so its own "delivered" message to Play may never leave, and
+     Play refunds a purchase nobody confirmed within 3 days (and refuses to sell the same coins again). Say it once more, in line. */
+  function confirmPurchase(id, token) { return call(CONSUMABLE.test(id) ? 'consumePurchase' : 'acknowledgePurchase', { purchaseToken: token }).catch(function () {}); }
+  function given(token) { var g = LSget('mgg_iap_given', []); if (!Array.isArray(g)) g = []; if (token) { g.push(token); LSset('mgg_iap_given', g.slice(-50)); } return g; }
+  function confirmLeftovers(r) {   // once a launch, in the first page that has the store: what an earlier start could not confirm; coins only when this phone did hand them over
+    if (!isAndroid) return;
+    r.purchases.forEach(function (t) {
+      var id = t && t.productIdentifier, token = t && t.purchaseToken; if (!id || !token || String(t.purchaseState) !== '1') return;
+      if (CONSUMABLE.test(id)) { if (given().indexOf(token) >= 0) confirmPurchase(id, token); return; }
+      if (t.isAcknowledged !== false && t.isAcknowledged !== 'false') return;
+      if (ALL_IDS.indexOf(id) >= 0) { remember(id); grantRestored([id]); }   // paid but never unlocked (a slow payment that cleared later): unlock first, then confirm
+      confirmPurchase(id, token);
+    });
+  }
+  /* why Play did not answer, for the anonymous stats (a fixed word, never the message) */
+  function why(e) { var x = String((e && (e.code || '')) + ' ' + (e && e.message)); return /timeout|timed out/i.test(x) ? 'err_timeout' : /not found/i.test(x) ? 'err_none' : /BILLING|billing/.test(x) ? 'err_billing' : 'err'; }
+
+  /* every one-time product either store build may ask for; key → candidate ids (live build first, pricing-v3 build second) */
+  var KEYS = {
+    remove_ads: ['pp_remove_ads'], starter: ['pp_starter_pack'],
+    coins_s: ['pp_coins_1000', 'pp_coins_1200'], coins_m: ['pp_coins_6000', 'pp_coins_7000'],
+    coins_l: ['pp_coins_15000', 'pp_coins_16000'], coins_xl: ['pp_coins_40000', 'pp_coins_36000'],
+    doubler: ['pp_doubler_24h'],
+    bundle_helpers: ['pp_bundle_helpers'], bundle_cosmic: ['pp_bundle_cosmic'],
+    style_ball_galaxy: ['pp_style_ball_galaxy'], style_ball_aurora: ['pp_style_ball_aurora'],
+    style_trail_rainbow: ['pp_style_trail_rainbow'], style_cele_dragon: ['pp_style_cele_dragon'], style_hat_halo: ['pp_style_hat_halo']
+  };
+  for (var w = 4; w <= 11; w++) KEYS['world_' + w] = ['pp_world_' + w];
+  /* All Worlds Pass / Ultimate (owner 29 Nov): one product per paid-world count, 8..16 (economy.js PASS_TABLE); the 8-world ones may
+     also exist under the first build's ids pp_all_worlds / pp_ultimate */
+  for (var c = 8; c <= 16; c++) { KEYS['all_worlds_' + c] = (c === 8 ? ['pp_all_worlds'] : []).concat(['pp_all_worlds_' + c]); KEYS['ultimate_' + c] = (c === 8 ? ['pp_ultimate'] : []).concat(['pp_ultimate_' + c]); }
+  /* Guardians Plus: the subscription products (one group); the shop keys plus_month / plus_year map to them */
+  var SUB_IDS = ['pp_plus_monthly', 'pp_plus_yearly'], SUB_KEY = { plus_month: 'pp_plus_monthly', plus_year: 'pp_plus_yearly' };
+  var platform = function () { try { return C.getPlatform ? C.getPlatform() : 'ios'; } catch (e) { return 'ios'; } };
+  var subs = {};   // product id → the store's product line (localized priceString, price, currencyCode, introductoryPrice, introEligibility, basePlan, offerToken)
+  var isFreeTrial = function (p) { return !!(p && p.introductoryPrice && +p.introductoryPrice.price === 0); };
+  function loadSubs(tries, fresh) {
+    if (!hasPlugin) return Promise.resolve();
+    var answered = false; setTimeout(function () { if (!answered) an('subs_load', 'timeout'); }, 15000);   // 8 Dec: tells a StoreKit hang apart from an empty answer
+    return call('getProducts', { productIdentifiers: SUB_IDS, productType: 'subs' }, fresh).then(function (r) { answered = true;
+      var out = {}, android = platform() === 'android';
+      ((r && r.products) || []).forEach(function (p) {
+        var id = android ? (p.planIdentifier || p.identifier) : p.identifier; if (SUB_IDS.indexOf(id) < 0) return;
+        var line = {}; for (var k in p) line[k] = p[k]; line.basePlan = android ? p.identifier : null;
+        var cur = out[id];
+        if (!cur || (isFreeTrial(line) && !isFreeTrial(cur))) { if (cur && !line.priceString) line.priceString = cur.priceString; out[id] = line; }   // Play: prefer the free-trial offer of the base plan (Play hides it from accounts that already had one)
+      });
+      subs = out; apply(); an('subs_load', 'n' + Object.keys(out).length + '_' + ((r && r.products) || []).length);   // 8 Dec diagnostics: how many Plus lines the store sent
+      if (!Object.keys(out).length && (tries || 0) < 3) setTimeout(function () { loadSubs((tries || 0) + 1); }, 8000 * ((tries || 0) + 1));   // 8 Dec: an empty answer is retried (StoreKit can be slow on first launch)
+    }, function (e) { answered = true; an('subs_load', isAndroid ? why(e) : 'err'); if ((tries || 0) < 3) setTimeout(function () { loadSubs((tries || 0) + 1); }, isAndroid ? [2000, 8000, 30000][tries || 0] : 8000 * ((tries || 0) + 1)); });
+  }
+  /* the store's word on Plus → store.js (waits for the page's store module) */
+  function refreshPlus(tries) {
+    if (!hasPlugin) return Promise.resolve(null);
+    var S = window.__ppStore;
+    if (!S || !S.setPlus) { if ((tries || 0) < 20) return new Promise(function (ok) { setTimeout(function () { ok(refreshPlus((tries || 0) + 1)); }, 300); }); return Promise.resolve(null); }
+    return call('getPurchases', { productType: 'subs', onlyCurrentEntitlements: true }).then(function (r) {
+      if (!r || !Array.isArray(r.purchases)) return null;
+      if (!C.__mggSubLeftovers) { C.__mggSubLeftovers = 1; confirmLeftovers(r); }
+      return S.setPlus(r.purchases, platform());
+    }, function () { return null; });   // offline / an error: the last answer of this page stays (off until the store says on)
+  }
+  /* anonymous game stats (tools/engine3d/analytics-boot.js; off when not in the page or opted out): product id + tap | ok | fail —
+     never a price, receipt or transaction id */
+  function an(id, st) { try { var A = window.__ppAn; if (A) A.ev('iap', { pid: String(id).replace(/^pp_/, ''), st: st }); } catch (e) {} }
+  function buySub(id) {
+    var p = subs[id]; if (!hasPlugin || !p) return Promise.reject(new Error('not available'));
+    if (tx) return Promise.reject(new Error('busy'));
+    var o = { productIdentifier: id, productType: 'subs', quantity: 1 };
+    if (p.basePlan) o.planIdentifier = p.basePlan; if (p.offerToken) o.offerToken = p.offerToken;
+    an(id, 'tap'); tx = call('purchaseProduct', o).then(function (t) { tx = null; an(id, 'ok'); if (isAndroid && t && t.purchaseToken) confirmPurchase(id, t.purchaseToken); return refreshPlus(); }, function (e) { tx = null; an(id, 'fail'); throw e; });
+    return tx;
+  }
+  var CONSUMABLE = /^pp_(coins_|doubler_|bundle_helpers)/;
+  var ALL_IDS = []; for (var k in KEYS) ALL_IDS = ALL_IDS.concat(KEYS[k]);
+
+  var products = {};   // id → store product (identifier, title, priceString, …)
+  var state = { loaded: false, tries: 0 };
+  var idFor = function (key, n) {          // the store product to sell for a shop key ('world' + n), or null
+    var c = KEYS[key === 'world' ? 'world_' + n : (key === 'all_worlds' || key === 'ultimate') ? key + '_' + (n || 8) : key]; if (!c) return null;
+    for (var i = 0; i < c.length; i++) if (products[c[i]]) return c[i];
+    return null;
+  };
+  var anyProduct = function () { for (var id in products) return true; for (var s2 in subs) return true; return false; };
+
+  function load() {
+    if (!hasPlugin) { state.loaded = true; apply(); return; }
+    state.tries++;
+    call('getProducts', { productIdentifiers: ALL_IDS, productType: 'inapp' }).then(function (r) {
+      products = {};
+      ((r && r.products) || []).forEach(function (p) { if (p && p.identifier && ALL_IDS.indexOf(p.identifier) >= 0) products[p.identifier] = p; });
+      state.loaded = true; apply(); an('iap_load', 'n' + Object.keys(products).length);
+    }, function (e) { an('iap_load', isAndroid ? why(e) : 'err'); state.loaded = true; apply(); if (state.tries < 4) setTimeout(load, isAndroid ? [2000, 8000, 30000][state.tries - 1] : 20000 * state.tries); });
+  }
+
+  /* ---- the object the game's store calls ---- */
+  var tx = null;   // one purchase at a time
+  var PUR = {
+    getProducts: function (o) {
+      var want = (o && o.productIdentifiers) || [], out = [];
+      want.forEach(function (id) {
+        if (products[id]) return out.push(products[id]);
+        for (var key in KEYS) if (KEYS[key].indexOf(id) >= 0) { var pm = /^(all_worlds|ultimate)_(\d+)$/.exec(key), alt = pm ? idFor(pm[1], +pm[2]) : idFor(key.indexOf('world_') === 0 ? 'world' : key, +key.slice(6)); if (alt) out.push(products[alt]); }
+      });
+      return Promise.resolve({ products: out });
+    },
+    purchaseStoreProduct: function (o) {
+      var p = o && o.product;
+      if (!hasPlugin || !p || !products[p.identifier]) return Promise.reject(new Error('not available'));
+      if (tx) return Promise.reject(new Error('busy'));
+      var id = p.identifier;
+      an(id, 'tap'); tx = call('purchaseProduct', { productIdentifier: id, productType: 'inapp', quantity: 1, isConsumable: CONSUMABLE.test(id) })
+        .then(function (t) { tx = null; an(id, 'ok'); if (!CONSUMABLE.test(id)) remember(id); if (isAndroid && t && t.purchaseToken) { if (CONSUMABLE.test(id)) given(t.purchaseToken); confirmPurchase(id, t.purchaseToken); } return { customerInfo: info(), transaction: t }; },
+              function (e) { tx = null; an(id, 'fail'); throw e; });
+      return tx;
+    },
+    restorePurchases: function () { refreshPlus(); return restoreIds().then(function (ids) { return { customerInfo: { allPurchasedProductIdentifiers: ids, entitlements: { active: {} } } }; }); }
+  };
+  /* the Capacitor object is SHARED with the shell: a frame never replaces the shell's Purchases (the shell lives as long as the app;
+     a frame is thrown away on the next hole), it only adds its own __mggIap for its own page */
+  if (!inFrame || !C.Plugins.Purchases) C.Plugins.Purchases = PUR;
+
+  var LSget = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  var LSset = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  function remember(id) { var o = LSget('mgg_iap_owned', {}); o[id] = 1; LSset('mgg_iap_owned', o); }
+  function info() { return { allPurchasedProductIdentifiers: Object.keys(LSget('mgg_iap_owned', {})), entitlements: { active: {} } }; }
+  function ownedIds(r) {
+        var ids = [];
+        ((r && r.purchases) || []).forEach(function (t) {
+          var id = t && t.productIdentifier; if (!id || CONSUMABLE.test(id) || ALL_IDS.indexOf(id) < 0) return;
+          if (t.purchaseState != null && String(t.purchaseState) !== '1' && String(t.purchaseState).toUpperCase() !== 'PURCHASED') return;   // Android: pending/refunded
+          if (ids.indexOf(id) < 0) ids.push(id);
+        });
+        return ids;
+  }
+  /* ECONOMY GUARD (29 Nov): entitlements come from the STORE, not from pp_ent. At launch the store's current purchases are read
+     (no sign-in prompt: getPurchases, not restore) and pp_ent is reconciled — a refunded world or a hand-set "all worlds" goes
+     after two launches in a row that the store does not report it (economy-guard.js reconcileEnt; the store's own call must
+     succeed — offline / an error changes nothing). */
+  function reconcileLaunch(tries) {
+    if (!hasPlugin) return;
+    var S = window.__ppStore; if (!S || !S.reconcile) { if ((tries || 0) < 20) setTimeout(function () { reconcileLaunch((tries || 0) + 1); }, 500); return; }
+    call('getPurchases', { productType: 'inapp', onlyCurrentEntitlements: true }).then(function (r) {
+      if (!r || !Array.isArray(r.purchases)) return;
+      if (!C.__mggLeftovers) { C.__mggLeftovers = 1; confirmLeftovers(r); }
+      try { var gone = S.reconcile(ownedIds(r)); if (gone && gone.length) window.dispatchEvent(new Event('pp-store')); } catch (e) {}
+    }, function () {});
+  }
+  function restoreIds() {
+    if (!hasPlugin) return Promise.resolve([]);
+    return call('restorePurchases').catch(function () {}).then(function () { return call('getPurchases', { productType: 'inapp', onlyCurrentEntitlements: true }); })
+      .then(function (r) {
+        var ids = [];
+        ((r && r.purchases) || []).forEach(function (t) {
+          var id = t && t.productIdentifier; if (!id || CONSUMABLE.test(id) || ALL_IDS.indexOf(id) < 0) return;
+          if (t.purchaseState != null && String(t.purchaseState) !== '1' && String(t.purchaseState).toUpperCase() !== 'PURCHASED') return;   // Android: pending/refunded
+          if (ids.indexOf(id) < 0) ids.push(id);
+        });
+        ids.forEach(remember); return ids;
+      });
+  }
+  /* the shop of the packed build has no restore of its own: grant what the store reports, in the game's own save format */
+  function grantRestored(ids) {
+    var e = LSget('pp_ent', null) || { worlds: {}, all: false, plus: 0, noAds: false, starter: false }, wl = LSget('pp_wallet', null), n = 0;
+    e.worlds = e.worlds || {}; e.owned = e.owned || {};
+    ids.forEach(function (id) {
+      var m = /^pp_world_(\d+)$/.exec(id);
+      if (m) { if (!e.worlds[m[1]]) n++; e.worlds[m[1]] = true; }
+      else if (id === 'pp_remove_ads') { if (!e.noAds) n++; e.noAds = true; }
+      else if (id === 'pp_starter_pack') { if (!e.starter) n++; e.starter = true; e.worlds[4] = true;   // the live build's Starter Pack included World 4
+        if (wl && wl.owned && wl.owned.ball && wl.owned.ball.indexOf('gold') < 0) wl.owned.ball.push('gold'); }
+      else if (/^pp_(all_worlds|ultimate)(_\d+)?$/.test(id)) { if (!(e.passes || {})[id] && window.__ppStore && window.__ppStore.restoreId) { window.__ppStore.restoreId(id); n++; e = LSget('pp_ent', e); e.worlds = e.worlds || {}; e.owned = e.owned || {}; } }   // the pass covers exactly its worlds (store.js)
+      e.owned[id] = 1;
+    });
+    var S = window.__ppStore;   // through the store: its sealed wallet would drop an unsigned write (economy guard)
+    if (S && S.saveEnt) { S.saveEnt(e); if (wl) S.saveWallet(wl); } else { LSset('pp_ent', e); if (wl) LSset('pp_wallet', wl); }
+    try { window.dispatchEvent(new Event('pp-store')); } catch (x) {}
+    return n;
+  }
+
+  /* ---- what the player sees ---- */
+  var PRICE = /(?:US)?[$€£¥₹]\s?\d[\d.,]*|\d[\d.,]*\s?(?:[$€£]|kr|zł)/;
+  var hide = function (el) { if (el && el.style.display !== 'none') { el.style.display = 'none'; el.setAttribute('data-mgg-hidden', '1'); } };
+  var setPrice = function (el, id) {
+    var ps = products[id] && products[id].priceString; if (!ps) return;
+    for (var i = 0; i < el.childNodes.length; i++) { var t = el.childNodes[i]; if (t.nodeType === 3 && PRICE.test(t.nodeValue)) { t.nodeValue = t.nodeValue.replace(PRICE, ps); return; } }
+  };
+  var show = function (el) { if (el && el.hasAttribute('data-mgg-hidden')) { el.style.display = ''; el.removeAttribute('data-mgg-hidden'); } };
+  var visible = function (el) { return el.style.display !== 'none' && !el.hasAttribute('data-mgg-hidden'); };
+  function toast(msg) { var t = document.createElement('div'); t.className = 'pptoast'; t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);z-index:99;background:#1f3b24;color:#fff;padding:10px 16px;border-radius:999px;font:600 15px Fredoka,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2400); }
+
+  function apply() {
+    if (!document.body) return;
+    var root = document.body;
+    /* 1) shop buttons tagged with a product key */
+    var btns = root.querySelectorAll('[data-b],[data-plus]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], key = b.getAttribute('data-b') || b.getAttribute('data-plus'), n = +(b.getAttribute('data-n') || 0);
+      var id = b.hasAttribute('data-plus') ? (subs[SUB_KEY[key]] ? SUB_KEY[key] : null) : idFor(key, n);
+      if (id && subs[id]) { show(b); continue; }   // Plus: the shop already shows the store's localized price
+      if (!id) { hide(b); continue; }
+      show(b); setPrice(b, id);
+    }
+    /* 2) a card left with no visible button (and no "owned" badge) goes too: coin packs, Starter Pack, Remove Ads, Plus */
+    var cards = root.querySelectorAll('.pps .pw, .pps .card2, .pps .plus, .pps .pu');
+    for (var j = 0; j < cards.length; j++) {
+      var c = cards[j]; if (!c.querySelector('[data-b],[data-plus]')) continue;
+      show(c);
+      var any = false, bs = c.querySelectorAll('button'); for (var q = 0; q < bs.length; q++) if (visible(bs[q])) any = true;
+      if (!any && !c.querySelector('.ppown')) hide(c);
+    }
+    /* 3) buttons in pop-up sheets that sell for money ("This world · $2.99", "Try Plus free", "All 8 worlds · $14.99") */
+    var sb = root.querySelectorAll('.pps .ppbtns button, .pps .ppc > button');
+    for (var s = 0; s < sb.length; s++) {
+      var x = sb[s], tx2 = x.textContent || '';
+      if (x.closest('.ppplus')) continue;   // the Plus buy screen: localized by store.js from the store's own products
+      if (/\bplus\b|free trial/i.test(tx2) && !/🪙/.test(tx2)) { if (subs.pp_plus_monthly || subs.pp_plus_yearly) show(x); else hide(x); continue; }
+      if (!PRICE.test(tx2) || /🪙/.test(tx2)) continue;
+      var sheet = x.closest('.ppc'), head = sheet ? sheet.textContent : '', wm = /WORLD\s+(\d+)/i.exec(head);
+      var am = /all\s+(\d*)\s*worlds/i.exec(tx2), sid = am ? idFor('all_worlds', +am[1] || 8) : /world|unlock/i.test(tx2) && wm ? idFor('world', +wm[1]) : null;
+      if (!sid) hide(x); else { show(x); setPrice(x, sid); }
+    }
+    /* 4) price lines in text ("…or unlock it now for $2.99") stay true only when that product is on sale */
+    var ps = root.querySelectorAll('.pps p.ppm');
+    for (var pi = 0; pi < ps.length; pi++) if (!ps[pi].closest('.ppplus') && PRICE.test(ps[pi].textContent)) { if (anyProduct()) show(ps[pi]); else hide(ps[pi]); }
+    /* 4b) "… — or unlock it now." under a locked world only while a world is on sale */
+    var lp = root.querySelectorAll('.pps p');
+    for (var li = 0; li < lp.length; li++) { var tn = lp[li].childNodes;
+      for (var lj = 0; lj < tn.length; lj++) if (tn[lj].nodeType === 3 && / — or unlock it now\.?/.test(tn[lj].nodeValue)) {
+        var anyWorld = false; for (var ww = 4; ww <= 11; ww++) if (idFor('world', ww)) anyWorld = true;
+        if (!anyWorld && !idFor('all_worlds')) tn[lj].nodeValue = tn[lj].nodeValue.replace(/ — or unlock it now(\.?)/, '$1'); } }
+    /* 5) the Coins tab only while coin packs are on sale (it stays while it is the open tab: its "earn coins" note) */
+    var ct = root.querySelectorAll('.pps .pptabs [data-t="coins"]');
+    for (var t = 0; t < ct.length; t++) { var has = ['coins_s', 'coins_m', 'coins_l', 'coins_xl'].some(function (kk) { return idFor(kk); });
+      if (!has && !ct[t].classList.contains('on')) hide(ct[t]); else show(ct[t]); }
+    /* 6) Restore Purchases in the shop whenever anything is on sale and the shop has no restore button of its own */
+    var shops = root.querySelectorAll('.pps .ppc');
+    for (var r = 0; r < shops.length; r++) {
+      var sh = shops[r]; if (!sh.querySelector('.pptabs') || !anyProduct() || sh.querySelector('[data-restore],.mgg-restore')) continue;
+      var rb = document.createElement('button'); rb.className = 'btn ghost mgg-restore'; rb.type = 'button'; rb.textContent = 'Restore Purchases';
+      rb.style.cssText = 'display:block;margin:14px auto 4px;min-height:44px';
+      rb.onclick = function (ev) { ev.stopPropagation(); var me = this; me.disabled = true; me.textContent = 'Restoring…';
+        restoreIds().then(function (ids) { var n2 = grantRestored(ids); toast(n2 ? 'Restored ' + n2 + ' purchase' + (n2 > 1 ? 's' : '') + ' ✓' : 'Nothing to restore — you are up to date');
+          var close = document.querySelector('.pps .ppx'); if (n2 && close) close.click(); },
+          function () { toast('Could not reach the store — try again'); })
+          .then(function () { me.disabled = false; me.textContent = 'Restore Purchases'; }); };
+      sh.appendChild(rb);
+    }
+  }
+
+  /* runs in the observer's microtask, i.e. BEFORE the browser paints the new sheet/card: a price never flashes up; only
+     batches that add elements count (score/timer text updates add text nodes and are skipped) */
+  var busy = false;
+  var mo = new MutationObserver(function (recs) {
+    if (busy) return;
+    for (var i = 0; i < recs.length; i++) { var a = recs[i].addedNodes; for (var j = 0; j < a.length; j++) if (a[j].nodeType === 1) { busy = true; try { apply(); } finally { busy = false; } return; } }
+  });
+  /* 4 Dec (freeze-watch run 3, STARTUP JS ERROR "MutationObserver.observe must be an instance of Node" on the app's start
+     page): a page can still have no <body> at DOMContentLoaded (the start page only forwards) — observe the root element */
+  var start = function () { var root = document.body || document.documentElement; if (root) mo.observe(root, { childList: true, subtree: true }); apply(); load(); loadSubs(); refreshPlus(); setTimeout(reconcileLaunch, 3000); };
+  /* Plus is re-checked every time the app comes back (a renewal, a cancel in Settings, a refund, the end of a trial) */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; refreshPlus();
+    if (isAndroid && state.loaded && !Object.keys(products).length && state.tries >= 4) { state.tries = 0; load(); loadSubs(); } });   // still no prices: try again when the player comes back
+  window.addEventListener('pageshow', function (e) { if (e && e.persisted) refreshPlus(); });
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  window.__mggIap = { products: function () { return products; }, apply: apply, restore: function () { return restoreIds().then(grantRestored); },
+    subs: function () { return subs; }, buySub: buySub, reloadSubs: function () { return loadSubs(9, true); }, refreshPlus: function () { return refreshPlus(); }, manage: function () { return call('manageSubscriptions'); } };
+})();
