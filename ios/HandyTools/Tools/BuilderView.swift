@@ -4411,7 +4411,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     Spacer(minLength: 0)
                 }
             }
-            if let at = r.checkpoint, !busy, let input = runInput, runTool?.steps == chain.steps {
+            if let at = r.checkpoint, !busy, let input = runInput, runTool?.steps == runChain.steps {
                 Button { go(input, from: at) } label: { Label(L("Continue from here"), systemImage: "play.fill").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("run-continue")
                 Text(L("The finished steps are kept, so only the rest is done.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
