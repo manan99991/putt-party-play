@@ -136,7 +136,7 @@ final class BigFileTests: XCTestCase {
             case .failure(let why)?:
                 let said = "\(why)"
                 print("UPG|big file|\(id)|said: \(said.prefix(200))")
-                XCTAssertEqual(id, "text-to-qr", "\(id): \(said.prefix(200))")   // a code can't hold a book; the others can work with one
+                XCTAssertTrue(id == "text-to-qr" && said.contains("too long for one QR code"), "\(id): \(said.prefix(200))")   // a code can't hold a book; the others can work with one
             case nil: break
             }
         }

@@ -969,7 +969,7 @@ enum ChainRunner {
         case (.makeQr, .text(let t)):
             let msg = t.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !msg.isEmpty else { return .failure(.nothingFound(b)) }
-            guard let img = ChainText.qr(msg, correction: ChainText.qrCorrection(step.settings["sturdiness"]), style: step.settings["style"]) else { return .failure(.failed(b)) }   // too long for one code
+            guard let img = ChainText.qr(msg, correction: ChainText.qrCorrection(step.settings["sturdiness"]), style: step.settings["style"]) else { return .failure(.invalid("That's too long for one QR code. Shorten it to about 1,000 letters, or make a page with the text and link to it.")) }
             return .success(.image(img))
 
         case (.describe, .image(let img)):
@@ -997,7 +997,10 @@ enum ChainRunner {
             if let code = o.barcode { lines.append("Barcode: \(code)" + (o.symbology.map { " (\($0))" } ?? "")) }
             return lines.isEmpty ? .failure(.nothingFound(b)) : .success(.text(lines.joined(separator: "\n")))
 
-        case (.photoPdf, .image(let img)):
+        case (.photoPdf, .image(let given)):
+            // 4,200 dots a side is a full page at 350 to the inch, more than a scanner gives. A bigger photo adds nothing to the
+            // page but waiting: a 50-megapixel one took over a minute and a half (22 Dec).
+            let img = max(given.size.width, given.size.height) * given.scale > 4_200 ? given.resized(maxDimension: 4_200) : given
             var opts = DocEngine.PDFOptions()
             switch step.settings["pagesize"] { case "a4": opts.pageSize = .a4; case "letter": opts.pageSize = .letter; default: break }
             if step.settings["searchable"] == "false" { opts.searchable = false }
