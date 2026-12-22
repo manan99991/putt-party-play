@@ -1,172 +1,164 @@
 == setup.log
 == build.log (compile errors)
-== unit (1291 passed) + smoke (13 passed) failures
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.729) seconds
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.732) seconds
-	 Executed 6 tests, with 10 failures (0 unexpected) in 117.356 (117.357) seconds
-	 Executed 6 tests, with 7 failures (0 unexpected) in 162.674 (162.687) seconds
+== unit (1305 passed) + smoke (12 passed) failures
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.163) seconds
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.174) seconds
+	 Executed 6 tests, with 11 failures (0 unexpected) in 172.229 (172.237) seconds
 ** TEST EXECUTE FAILED **
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:100: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("612.0") is not less than ("525.0") - photo-to-pdf: a tall photo makes a tall page
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:103: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("7000.0") is not less than ("6000.0") - photo-under-2mb: turned on its side
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:103: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("7000.0") is not less than ("6000.0") - safe-to-share: turned on its side
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:105: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("1600.0") is not less than ("1371.0") - photo-sketch: turned on its side
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:45: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(6)") - The test's own photo has to be stored turned
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:52: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertEqualWithAccuracy failed: ("1.1666666666666667") is not equal to ("0.8571428571428571") +/- ("0.01") - It has to stand up the way the photo was taken
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:54: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertGreaterThan failed: ("1") is not greater than ("180")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:54: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertLessThan failed: ("254") is not less than ("90")
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:88: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeABooksWorthOfText] : failed - short-summary was still going after 60 s
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:38: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : XCTAssertLessThan failed: ("2822") is not less than ("1800") - home: the main thread was blocked 2822 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:41: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("2729") is not less than ("1800") - category-phone: the main thread was blocked 2729 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1892") is not less than ("1800") - findphone: the main thread was blocked 1892 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1919") is not less than ("1800") - gpsdash: the main thread was blocked 1919 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2049") is not less than ("1800") - contacts: the main thread was blocked 2049 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("1858") is not less than ("1800") - shrinkvideos: the main thread was blocked 1858 ms (bar 1800 ms) — a freeze
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("14355") is not less than ("1800") - startup: the main thread was blocked 14355 ms (bar 1800 ms) during launch — a startup freeze
-<unknown>:0: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeABooksWorthOfText] : Asynchronous wait failed: Exceeded timeout of 60 seconds, with unfulfilled expectations: "short-summary".
-Test Case '-[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall]' failed (0.571 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeABooksWorthOfText]' failed (91.085 seconds).
-Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto]' failed (6.286 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (30.609 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (36.633 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (11.583 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (13.810 seconds).
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (56.129 seconds).
+** TEST EXECUTE SUCCEEDED **
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:38: error: -[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes] : XCTAssertLessThan failed: ("2182") is not less than ("1800") - home: the main thread was blocked 2182 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:41: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("1930") is not less than ("1800") - category-phone: the main thread was blocked 1930 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2412") is not less than ("1800") - findphone: the main thread was blocked 2412 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2852") is not less than ("1800") - contacts: the main thread was blocked 2852 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2943") is not less than ("1800") - vault: the main thread was blocked 2943 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3121") is not less than ("1800") - gpsdash: the main thread was blocked 3121 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2373") is not less than ("1800") - shrinkvideos: the main thread was blocked 2373 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2711") is not less than ("1800") - cleaner: the main thread was blocked 2711 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2858") is not less than ("1800") - shrinkphotos: the main thread was blocked 2858 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:53: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("2365") is not less than ("1800") - fileviewer: the main thread was blocked 2365 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("2176") is not less than ("1800") - startup: the main thread was blocked 2176 ms (bar 1800 ms) during launch — a startup freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (23.391 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (15.215 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (41.618 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' failed (11.842 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (12.188 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (67.976 seconds).
 == tests (last 80; a final 'started' with no result is the one that hung)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (84.722 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (110.846 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
-SMOKE| pdfconvert opening at 2026-12-22 13:40:32 +0000
-SMOKE| pdfpages opening at 2026-12-22 13:40:40 +0000
-SMOKE| pdfsign opening at 2026-12-22 13:40:49 +0000
-SMOKE| pdfprotect opening at 2026-12-22 13:40:57 +0000
-SMOKE| pdfsearchable opening at 2026-12-22 13:41:06 +0000
-SMOKE| pdfform opening at 2026-12-22 13:41:15 +0000
-SMOKE| zipmaker opening at 2026-12-22 13:41:23 +0000
-SMOKE| celebrate opening at 2026-12-22 13:41:31 +0000
-SMOKE| animate opening at 2026-12-22 13:41:40 +0000
-SMOKE| collage opening at 2026-12-22 13:41:48 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (85.517 seconds).
+SMOKE| pdfconvert opening at 2026-12-22 14:51:18 +0000
+SMOKE| pdfpages opening at 2026-12-22 14:51:27 +0000
+SMOKE| pdfsign opening at 2026-12-22 14:51:38 +0000
+SMOKE| pdfprotect opening at 2026-12-22 14:51:50 +0000
+SMOKE| pdfsearchable opening at 2026-12-22 14:52:00 +0000
+SMOKE| pdfform opening at 2026-12-22 14:52:13 +0000
+SMOKE| zipmaker opening at 2026-12-22 14:52:25 +0000
+SMOKE| celebrate opening at 2026-12-22 14:52:34 +0000
+SMOKE| animate opening at 2026-12-22 14:52:44 +0000
+SMOKE| collage opening at 2026-12-22 14:52:52 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (104.420 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
-SMOKE| faceemoji opening at 2026-12-22 13:41:57 +0000
-SMOKE| comicstrip opening at 2026-12-22 13:42:06 +0000
-SMOKE| sticker opening at 2026-12-22 13:42:16 +0000
-SMOKE| audioconvert opening at 2026-12-22 13:42:24 +0000
-SMOKE| audiocompress opening at 2026-12-22 13:42:32 +0000
-SMOKE| ringtone opening at 2026-12-22 13:42:41 +0000
-SMOKE| audioedit opening at 2026-12-22 13:42:49 +0000
-SMOKE| audiomix opening at 2026-12-22 13:42:57 +0000
-SMOKE| audiotags opening at 2026-12-22 13:43:06 +0000
-SMOKE| audioclean opening at 2026-12-22 13:43:15 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (86.805 seconds).
+SMOKE| faceemoji opening at 2026-12-22 14:53:03 +0000
+SMOKE| comicstrip opening at 2026-12-22 14:53:12 +0000
+SMOKE| sticker opening at 2026-12-22 14:53:23 +0000
+SMOKE| audioconvert opening at 2026-12-22 14:53:33 +0000
+SMOKE| audiocompress opening at 2026-12-22 14:53:44 +0000
+SMOKE| ringtone opening at 2026-12-22 14:53:54 +0000
+SMOKE| audioedit opening at 2026-12-22 14:54:04 +0000
+SMOKE| audiomix opening at 2026-12-22 14:54:19 +0000
+SMOKE| audiotags opening at 2026-12-22 14:54:29 +0000
+SMOKE| audioclean opening at 2026-12-22 14:54:39 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (105.222 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
-SMOKE| meetingnotes opening at 2026-12-22 13:43:24 +0000
-SMOKE| soundboard opening at 2026-12-22 13:43:33 +0000
-SMOKE| translate opening at 2026-12-22 13:43:42 +0000
-SMOKE| voicenotes opening at 2026-12-22 13:43:50 +0000
-SMOKE| shield opening at 2026-12-22 13:43:58 +0000
-SMOKE| contacts opening at 2026-12-22 13:44:07 +0000
-SMOKE| light opening at 2026-12-22 13:44:20 +0000
-SMOKE| measure opening at 2026-12-22 13:44:31 +0000
-SMOKE| gpsdash opening at 2026-12-22 13:44:39 +0000
-SMOKE| audiolab opening at 2026-12-22 13:44:49 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (93.094 seconds).
+SMOKE| meetingnotes opening at 2026-12-22 14:54:48 +0000
+SMOKE| soundboard opening at 2026-12-22 14:54:57 +0000
+SMOKE| translate opening at 2026-12-22 14:55:06 +0000
+SMOKE| voicenotes opening at 2026-12-22 14:55:17 +0000
+SMOKE| shield opening at 2026-12-22 14:55:28 +0000
+SMOKE| contacts opening at 2026-12-22 14:55:37 +0000
+SMOKE| light opening at 2026-12-22 14:55:49 +0000
+SMOKE| measure opening at 2026-12-22 14:56:02 +0000
+SMOKE| gpsdash opening at 2026-12-22 14:56:16 +0000
+SMOKE| audiolab opening at 2026-12-22 14:56:30 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (116.040 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-SMOKE| rest opening at 2026-12-22 13:44:57 +0000
-SMOKE| seeread opening at 2026-12-22 13:45:08 +0000
-SMOKE| colorvision opening at 2026-12-22 13:45:16 +0000
-SMOKE| fileviewer opening at 2026-12-22 13:45:25 +0000
-SMOKE| pricecheck opening at 2026-12-22 13:45:33 +0000
-SMOKE| vault opening at 2026-12-22 13:45:41 +0000
-SMOKE| speechnotes opening at 2026-12-22 13:45:49 +0000
-SMOKE| audiostudio opening at 2026-12-22 13:45:58 +0000
-SMOKE| post opening at 2026-12-22 13:46:06 +0000
-SMOKE| invoice opening at 2026-12-22 13:46:16 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (87.870 seconds).
+SMOKE| rest opening at 2026-12-22 14:56:44 +0000
+SMOKE| seeread opening at 2026-12-22 14:56:56 +0000
+SMOKE| colorvision opening at 2026-12-22 14:57:14 +0000
+SMOKE| fileviewer opening at 2026-12-22 14:57:27 +0000
+SMOKE| pricecheck opening at 2026-12-22 14:57:40 +0000
+SMOKE| vault opening at 2026-12-22 14:57:50 +0000
+SMOKE| speechnotes opening at 2026-12-22 14:58:01 +0000
+SMOKE| audiostudio opening at 2026-12-22 14:58:12 +0000
+SMOKE| post opening at 2026-12-22 14:58:23 +0000
+SMOKE| invoice opening at 2026-12-22 14:58:34 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (122.467 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
-SMOKE| mileage opening at 2026-12-22 13:46:25 +0000
-SMOKE| pricelist opening at 2026-12-22 13:46:34 +0000
-SMOKE| funny opening at 2026-12-22 13:46:42 +0000
-SMOKE| beatreel opening at 2026-12-22 13:46:50 +0000
-SMOKE| trailer opening at 2026-12-22 13:46:58 +0000
-SMOKE| magnify opening at 2026-12-22 13:47:06 +0000
-SMOKE| shareready opening at 2026-12-22 13:47:16 +0000
-SMOKE| lens opening at 2026-12-22 13:47:25 +0000
-SMOKE| livecaptions opening at 2026-12-22 13:47:33 +0000
-SMOKE| describe opening at 2026-12-22 13:47:41 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (84.944 seconds).
+SMOKE| mileage opening at 2026-12-22 14:58:47 +0000
+SMOKE| pricelist opening at 2026-12-22 14:58:57 +0000
+SMOKE| funny opening at 2026-12-22 14:59:09 +0000
+SMOKE| beatreel opening at 2026-12-22 14:59:20 +0000
+SMOKE| trailer opening at 2026-12-22 14:59:32 +0000
+SMOKE| magnify opening at 2026-12-22 14:59:43 +0000
+SMOKE| shareready opening at 2026-12-22 14:59:53 +0000
+SMOKE| lens opening at 2026-12-22 15:00:05 +0000
+SMOKE| livecaptions opening at 2026-12-22 15:00:18 +0000
+SMOKE| describe opening at 2026-12-22 15:00:28 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (114.821 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
-SMOKE| meme opening at 2026-12-22 13:47:50 +0000
-SMOKE| scenes opening at 2026-12-22 13:47:58 +0000
-SMOKE| findphone opening at 2026-12-22 13:48:06 +0000
-SMOKE| fixit opening at 2026-12-22 13:48:19 +0000
-SMOKE| subfinder opening at 2026-12-22 13:48:28 +0000
-SMOKE| parksign opening at 2026-12-22 13:48:37 +0000
-SMOKE| billsplit opening at 2026-12-22 13:48:45 +0000
-SMOKE| accident opening at 2026-12-22 13:48:53 +0000
-SMOKE| inventory opening at 2026-12-22 13:49:05 +0000
-SMOKE| terms opening at 2026-12-22 13:49:15 +0000
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (94.429 seconds).
+SMOKE| meme opening at 2026-12-22 15:00:41 +0000
+SMOKE| scenes opening at 2026-12-22 15:00:51 +0000
+SMOKE| findphone opening at 2026-12-22 15:01:02 +0000
+SMOKE| fixit opening at 2026-12-22 15:01:14 +0000
+SMOKE| subfinder opening at 2026-12-22 15:01:25 +0000
+SMOKE| parksign opening at 2026-12-22 15:01:35 +0000
+SMOKE| billsplit opening at 2026-12-22 15:01:44 +0000
+SMOKE| accident opening at 2026-12-22 15:01:55 +0000
+SMOKE| inventory opening at 2026-12-22 15:02:09 +0000
+SMOKE| terms opening at 2026-12-22 15:02:21 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (111.439 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.485 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (14.140 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (12.873 seconds).
-	 Executed 11 tests, with 0 failures (0 unexpected) in 815.504 (815.524) seconds
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.729) seconds
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.732) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (32.844 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1056.974 (1056.994) seconds
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.163) seconds
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.174) seconds
 == unit.log raw tail (for when nothing ran)
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Suite 'WindowPhotosTests' passed at 2026-12-22 08:37:01.412.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'WorkClockTests' started at 2026-12-22 08:37:01.412.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.009 seconds).
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
 Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-22 07:29:28.123.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'HandyToolsTests.xctest' failed at 2026-12-22 07:29:28.123.
-	 Executed 1328 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1630.339 (1630.776) seconds
-Test Suite 'All tests' failed at 2026-12-22 07:29:28.124.
-	 Executed 1328 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1630.339 (1630.777) seconds
-2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 1650.823 elapsed -- Testing started completed.
-2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 1650.823 sec, +1650.823 sec -- end
+Test Suite 'WorkClockTests' passed at 2026-12-22 08:37:01.422.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-22 08:37:01.422.
+	 Executed 1339 tests, with 34 tests skipped and 0 failures (0 unexpected) in 1547.412 (1548.045) seconds
+Test Suite 'All tests' passed at 2026-12-22 08:37:01.423.
+	 Executed 1339 tests, with 34 tests skipped and 0 failures (0 unexpected) in 1547.412 (1548.048) seconds
+2026-12-22 08:37:16.104 xcodebuild[13952:2675080] [MT] IDETestOperationsObserverDebug: 1579.704 elapsed -- Testing started completed.
+2026-12-22 08:37:16.104 xcodebuild[13952:2675080] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:37:16.104 xcodebuild[13952:2675080] [MT] IDETestOperationsObserverDebug: 1579.704 sec, +1579.704 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-Failing tests:
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testReadyMadeToolsTakeABooksWorthOfText()
-	BigFileTests.testReadyMadeToolsTakeABooksWorthOfText()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-
-** TEST EXECUTE FAILED **
+** TEST EXECUTE SUCCEEDED **
 
 Testing started
 == smoke.log raw tail
-    t =    11.59s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    11.59s Get number of matches for: Descendants matching type Any
-    t =    11.74s Terminate com.tenzy.toolkit:89611
-    t =    12.83s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (12.873 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-22 07:49:47.369.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 815.504 (815.524) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-22 07:49:47.387.
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.729) seconds
-Test Suite 'Selected tests' failed at 2026-12-22 07:49:47.387.
-	 Executed 18 tests, with 7 failures (0 unexpected) in 1152.659 (1152.732) seconds
-2026-12-22 07:50:00.118 xcodebuild[60954:2463672] [MT] IDETestOperationsObserverDebug: 1188.670 elapsed -- Testing started completed.
-2026-12-22 07:50:00.118 xcodebuild[60954:2463672] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 07:50:00.118 xcodebuild[60954:2463672] [MT] IDETestOperationsObserverDebug: 1188.670 sec, +1188.670 sec -- end
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (32.844 seconds).
+Test Suite 'ToolSmokeTests' passed at 2026-12-22 09:03:20.170.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1056.974 (1056.994) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-22 09:03:20.177.
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.163) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 09:03:20.177.
+	 Executed 18 tests, with 11 failures (0 unexpected) in 1469.121 (1469.174) seconds
+2026-12-22 09:03:34.218 xcodebuild[19439:2720646] [MT] IDETestOperationsObserverDebug: 1530.391 elapsed -- Testing started completed.
+2026-12-22 09:03:34.218 xcodebuild[19439:2720646] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:03:34.218 xcodebuild[19439:2720646] [MT] IDETestOperationsObserverDebug: 1530.391 sec, +1530.391 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
 
 Failing tests:
 	FreezeGateTests.testColdLaunchToFirstPaintNeverHangs()
+	FreezeGateTests.testFileOptionsNeverFreezes()
+	FreezeGateTests.testFreeUpSpaceNeverFreezes()
+	FreezeGateTests.testFreeUpSpaceNeverFreezes()
 	FreezeGateTests.testFreeUpSpaceNeverFreezes()
 	FreezeGateTests.testHomeNeverFreezes()
 	FreezeGateTests.testPhoneHubNeverFreezes()
+	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
 	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
 	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
 	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
