@@ -139,8 +139,8 @@ class StoreShotsTest {
 
     @Test fun s6WifiCard() {
         open { com.handytools.app.tools.power.CodesToolScreen() }
-        rule.onNodeWithText("Create").performClick()
-        rule.onNodeWithText("Wi-Fi").performScrollTo().performClick()
+        rule.onNodeWithText("Create", useUnmergedTree = true).performClick()
+        rule.onNodeWithText("Wi-Fi", useUnmergedTree = true).performScrollTo().performClick()
         rule.onAllNodes(hasSetTextAction())[0].performTextInput("Sunny Cottage")
         rule.onAllNodes(hasSetTextAction())[1].performTextInput("breakfast-at-nine")
         rule.waitUntil(20_000) { rule.onAllNodesWithTag("codes-wifi-card").fetchSemanticsNodes().isNotEmpty() }
@@ -155,8 +155,8 @@ class StoreShotsTest {
 
     @Test fun s8MakeYourOwnTool() {
         open { com.handytools.app.tools.builder.BuilderScreen() }
-        rule.onNodeWithTag("describe-field").performScrollTo().performTextInput("Take a photo, read the words, translate them to Spanish and share it")
-        rule.onNodeWithText("Build it for me").performScrollTo().performClick()
+        rule.onNodeWithTag("describe-field").performTextInput("Take a photo, read the words, translate them to Spanish and share it")
+        rule.onNodeWithText("Build it for me", useUnmergedTree = true).performClick()
         shoot("08_make_your_own_tool")
     }
 }

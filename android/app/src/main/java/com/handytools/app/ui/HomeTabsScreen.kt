@@ -844,7 +844,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(94.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {

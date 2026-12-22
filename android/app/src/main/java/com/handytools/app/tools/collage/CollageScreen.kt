@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -166,7 +167,7 @@ fun CollageScreen() {
         Box(Modifier.fillMaxWidth().heightIn(max = 380.dp), contentAlignment = Alignment.Center) {
             val shown = resultBmp ?: preview
             Box(Modifier.aspectRatio(format.w.toFloat() / format.h).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).testTag("collage-preview")) {
-                shown?.let { Image(it.asImageBitmap(), t("Collage preview"), Modifier.fillMaxWidth(), contentScale = ContentScale.Fit) }
+                shown?.let { Image(it.asImageBitmap(), t("Collage preview"), Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
             }
         }
 

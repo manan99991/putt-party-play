@@ -5,6 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -213,7 +216,7 @@ class MainActivity : ComponentActivity() {
                     composable("settings") { SettingsScreen(onOpen = { openTool(it) }) }
                     composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
                     composable("privacy") { PrivacyScreen() }
-                    composable("recentlydeleted") { com.handytools.app.tools.bin.RecentlyDeletedScreen() }
+                    composable("recentlydeleted") { UnderClock { com.handytools.app.tools.bin.RecentlyDeletedScreen() } }
                     composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("paywall") {
@@ -341,7 +344,7 @@ class MainActivity : ComponentActivity() {
                     composable("myphone") { MyPhoneScreen() }
                     composable("texttools") { TextToolsScreen() }
                     composable("thinking") { com.handytools.app.tools.thinking.ThinkingScreen() }
-                    composable("builder") { com.handytools.app.tools.builder.BuilderScreen() }
+                    composable("builder") { UnderClock { com.handytools.app.tools.builder.BuilderScreen() } }
                     // Home › Start with what you have: the picked file, then every tool for it.
                     // 14 Dec: the file page — Open first, then every tool for that kind of file — from every way a file comes in:
                     // the Home tiles ("have"), Open with and Share (one file or several, any type).
@@ -349,26 +352,26 @@ class MainActivity : ComponentActivity() {
                     // Each file of several, and each file inside a ZIP or other archive: its own page (its own place in Back).
                     val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate(com.handytools.app.tools.power.FileArrivals.page(u)) }
                     composable("have") {
-                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne) }
                     }
                     composable("fileoptions") {
-                        com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne) }
                     }
                     composable("fileone") {
-                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne) }
                     }
                     composable("filepage/{i}", arguments = listOf(androidx.navigation.navArgument("i") { type = androidx.navigation.NavType.IntType })) { entry ->
                         val u = com.handytools.app.tools.power.FileArrivals.pageAt(entry.arguments?.getInt("i") ?: -1)
-                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne)
+                        UnderClock { com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne) }
                     }
                     composable("fileopen") { com.handytools.app.tools.power.FileViewerToolScreen(initialUri = com.handytools.app.tools.power.FileArrivals.opening) }
-                    composable("fileopenall") { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) }
-                    composable("sharetool") {
+                    composable("fileopenall") { UnderClock { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) } }
+                    composable("sharetool") { UnderClock {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
                         else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
-                    }
+                    } }
                     // CI screenshot route: static ring preview, no alarm or service involved.
                     composable("ring") { AlarmRingPreview() }
                 }
@@ -464,3 +467,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+/** Room for the clock at the top and the phone's own buttons at the bottom, for pages that don't make it themselves. */
+@androidx.compose.runtime.Composable
+internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit) =
+    androidx.compose.foundation.layout.Box(Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { content() }

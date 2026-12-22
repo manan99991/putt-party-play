@@ -306,8 +306,13 @@ fun BuilderScreen() {
 
     // The start screen: one clear, non-scrolling page. Two ways in — say it, or hand it what you
     // have — then everything else (your tools, templates, the guide) is one tap away at the foot.
-    Column(Modifier.fillMaxSize().padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space16)) {
-        Text(com.handytools.app.I18n.t("Build your own"), style = MaterialTheme.typography.headlineMedium)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) { val tall = maxHeight
+    // One page on an ordinary phone; on a short one (or with the keyboard up) it scrolls rather than losing its foot.
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = tall).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space16)) {
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+            com.handytools.app.ui.BackArrow()
+            Text(com.handytools.app.I18n.t("Build your own"), style = MaterialTheme.typography.headlineMedium)
+        }
         Text(com.handytools.app.I18n.t("Make a tool that does the whole job — it runs on your phone."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
 
         HCard(Modifier.fillMaxWidth()) {
@@ -363,6 +368,7 @@ fun BuilderScreen() {
             OutlinedButton({ showTemplates = true }, Modifier.weight(1f), contentPadding = footPad) { Text(com.handytools.app.I18n.t("Templates"), maxLines = 1, style = MaterialTheme.typography.labelLarge) }
             OutlinedButton({ showGuide = true }, Modifier.weight(1f), contentPadding = footPad) { Text(com.handytools.app.I18n.t("Guide"), maxLines = 1, style = MaterialTheme.typography.labelLarge) }
         }
+    }
     }
 }
 

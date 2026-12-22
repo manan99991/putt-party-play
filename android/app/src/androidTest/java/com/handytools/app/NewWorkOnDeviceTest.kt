@@ -266,4 +266,19 @@ class NewWorkOnDeviceTest {
         val dark = com.handytools.app.ui.ThemeStore.load(ctx).tokens(false).isDark
         rule.runOnUiThread { assertEquals("light icons on a dark page", !dark, androidx.core.view.WindowCompat.getInsetsController(rule.activity.window, rule.activity.window.decorView).isAppearanceLightStatusBars) }
     }
+
+    @Test fun pagesOpenBelowTheClockWithAWayOut() {
+        val device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val bar = ctx.resources.getIdentifier("status_bar_height", "dimen", "android").let { if (it > 0) ctx.resources.getDimensionPixelSize(it) else 1 }
+        Onboarding.markSeen(ctx)
+        for (route in listOf("builder", "recentlydeleted", "planner", "video", "sorted", "settings")) {
+            ctx.startActivity(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", route).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            val back = device.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.descContains("Back").pkg(ctx.packageName)), 30_000)
+            if (route == "settings") { log("settings back button: ${back != null}"); continue }     // a tab of Home, left by the bar below
+            assertTrue("$route has a close button", back != null)
+            log("$route: close button at ${back.visibleBounds}, clock ends at $bar")
+            assertTrue("$route: the close button is below the clock", back.visibleBounds.top >= bar)
+        }
+        device.pressHome()
+    }
 }
