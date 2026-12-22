@@ -49,3 +49,5 @@ HandyToolsTests/EverydayOutputTests
 HandyToolsTests/JobKeeperTests
 HandyToolsTests/ShowOnceReadTests
 HandyToolsTests/ShowOnceRunTests
+HandyToolsTests/NextUpTests
+HandyToolsTests/NextUpFeedTests

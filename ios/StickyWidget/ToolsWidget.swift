@@ -79,6 +79,7 @@ struct TenzyWidgets: WidgetBundle {
     var body: some Widget {
         StickyWidget()
         ToolsWidget()
+        NextUpWidget()
         ParkingLiveActivity()
         JobLiveActivity()
         TenzyControls().body

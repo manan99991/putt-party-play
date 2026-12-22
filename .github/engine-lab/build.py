@@ -16,6 +16,7 @@ m = read(E + 'ParkingMeter.swift').replace('import ActivityKit\n', '')
 put('ParkingMeter', m[:m.index('/// The meter counting down on the Lock Screen')])
 b = read(E + 'DailyBrief.swift').replace('import Contacts\n', '')
 put('DailyBrief', b[:b.index('    // MARK: - Gathering (on the phone)')] + '}\n')
+put('NextUp', read('ios/Shared/NextUp.swift'))
 put('Localizer', '''import Foundation
 func L(_ english: String) -> String { Localizer.shared.translate(english) }
 /// The app's translator, reading the same file.
@@ -30,6 +31,7 @@ final class Localizer: @unchecked Sendable {
 }
 ''')
 put('Stand', '''import Foundation
+enum AppGroup { static var defaults: UserDefaults { .standard } }
 struct Chain { var id = "", name = ""; var watch: NumberWatch? }
 enum NotifyPermission { enum S { case allowed, off }; static func state() async -> S { .off } }
 enum ParkingLive { static func start(ends: Date, note: String) async {}; static func end() async {} }
@@ -54,7 +56,7 @@ open(out + '/Sources/CoreLocation/C.swift', 'w').write('''public struct CLLocati
 public final class CLLocation { let c: CLLocationCoordinate2D; public init(latitude: Double, longitude: Double) { c = .init(latitude: latitude, longitude: longitude) }
   public func distance(from o: CLLocation) -> Double { 0 } }
 ''')
-WHOLE = ('PriceWatchOutputTests', 'EverydayOutputTests')
+WHOLE = ('NextUpTests', 'PriceWatchOutputTests', 'EverydayOutputTests')
 for f in WHOLE: shutil.copy(T + f + '.swift', tst)
 shutil.copy('ios/HandyTools/translations.json', out)
 open(out + '/Package.swift', 'w').write('''// swift-tools-version:5.9

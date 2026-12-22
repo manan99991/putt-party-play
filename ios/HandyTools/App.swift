@@ -85,6 +85,8 @@ struct TenzyApp: App {
                 }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
+                // The "Next up" widget gets what's coming up when Tenzy opens and as it's left, whatever was changed in between.
+                if p != .inactive, !Launch.uitest { Task(priority: .utility) { await NextUpFeed.refresh() } }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
                 if p == .active, AutoPark.isOn || Launch.args.contains("-autoparkfake") { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
                 // A contact deleted in Tenzy that its account put back is deleted again (7 Dec), off the main thread.
