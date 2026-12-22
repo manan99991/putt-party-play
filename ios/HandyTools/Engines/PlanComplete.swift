@@ -29,7 +29,7 @@ enum PlanComplete {
 
     /// The step where it belongs, or anywhere it fits; nil when the tool can't take it at all.
     static func insert(_ s: ChainStep, into c: Chain) -> Chain? {
-        guard let first = c.steps.first?.block.takes else { return nil }
+        guard let first = c.steps.first?.takes else { return nil }
         let rank = { (b: Block) in order.firstIndex(of: b) ?? order.count }
         let best = c.steps.firstIndex { rank($0.block) > rank(s.block) } ?? c.steps.count
         for at in [best] + (0...c.steps.count).reversed().filter({ $0 != best }) {

@@ -158,7 +158,7 @@ struct VoiceNote: Identifiable, Codable {
 @MainActor final class VoiceNoteStore: ObservableObject {
     @Published var items: [VoiceNote] = VoiceNoteStore.load()
     nonisolated private static var url: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("voice-notes.json") }
-    nonisolated private static func load() -> [VoiceNote] { (try? JSONDecoder().decode([VoiceNote].self, from: Data(contentsOf: url))) ?? [] }
+    nonisolated private static func load() -> [VoiceNote] { (try? SafeList.decode([VoiceNote].self, from: Data(contentsOf: url))) ?? [] }
     private func persist() { try? JSONEncoder().encode(items).write(to: Self.url) }
     func add(_ n: VoiceNote) { items.insert(n, at: 0); persist() }
     func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n); items.removeAll { $0.id == n.id }; persist() }

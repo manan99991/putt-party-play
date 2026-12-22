@@ -869,7 +869,7 @@ enum ThinkHistory {
         return dir.appendingPathComponent("think-history.json")
     }
     static func load(from u: URL = url) -> [Saved] {
-        (try? JSONDecoder().decode([Saved].self, from: Data(contentsOf: u))) ?? []
+        (try? SafeList.decode([Saved].self, from: Data(contentsOf: u))) ?? []
     }
     static func save(id: UUID, turns: [ThinkBrain.Turn], to u: URL = url, now: Date = Date()) {
         guard !turns.isEmpty else { return }

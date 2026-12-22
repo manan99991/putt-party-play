@@ -191,7 +191,7 @@ enum SmartAlerts {
 enum AlertStore {
     private static let key = "smartalerts.rules"
     static func load() -> [SmartAlerts.Rule] {
-        guard let d = UserDefaults.standard.data(forKey: key), let r = try? JSONDecoder().decode([SmartAlerts.Rule].self, from: d) else { return [] }
+        guard let d = UserDefaults.standard.data(forKey: key), let r = try? SafeList.decode([SmartAlerts.Rule].self, from: d) else { return [] }
         return r
     }
     static func save(_ r: [SmartAlerts.Rule]) {

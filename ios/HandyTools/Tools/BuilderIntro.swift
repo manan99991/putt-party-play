@@ -20,7 +20,7 @@ enum BuilderIntro {
     /// Starters for what the person has in hand. nil shows all of them.
     static func starters(for kind: ChainKind?, in all: [Chain] = ChainTemplates.listed) -> [Chain] {
         guard let kind else { return all }
-        return all.filter { ($0.steps.first?.block.takes ?? .image) == kind }
+        return all.filter { ($0.steps.first?.takes ?? .image) == kind }
     }
 
     /// Start-to-finish jobs (several steps, or a step that ends in an email or message) lead each list,

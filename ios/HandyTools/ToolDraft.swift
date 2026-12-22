@@ -75,7 +75,7 @@ import UserNotifications
 
     private func load() {
         guard let data = UserDefaults.standard.data(forKey: key),
-              let list = try? JSONDecoder().decode([Draft].self, from: data) else { return }
+              let list = try? SafeList.decode([Draft].self, from: data) else { return }
         drafts = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
     }
 

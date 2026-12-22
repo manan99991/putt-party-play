@@ -254,10 +254,17 @@ final class MedStore: ObservableObject {
         return dir.appendingPathComponent("tenzy-meds.json")
     }
 
+    /// One medicine or dose that can't be read never takes the others with it (see SafeList).
+    static func read(_ d: Data, aside: URL? = SafeList.asideFolder) -> ([Med], [DoseLog]) {
+        if let s = try? JSONDecoder().decode(Saved.self, from: d) { return (s.meds, s.log) }
+        struct Loose: Decodable { var meds: [SafeList.Maybe<Med>]?; var log: [SafeList.Maybe<DoseLog>]? }
+        if let aside { SafeList.putAside(d, name: "Med", in: aside) }
+        let s = try? JSONDecoder().decode(Loose.self, from: d)
+        return ((s?.meds ?? []).compactMap(\.value), (s?.log ?? []).compactMap(\.value))
+    }
+
     init() {
-        if let d = try? Data(contentsOf: Self.url), let s = try? JSONDecoder().decode(Saved.self, from: d) {
-            meds = s.meds; log = s.log
-        }
+        if let d = try? Data(contentsOf: Self.url) { (meds, log) = Self.read(d) }
     }
 
     /// Screenshots and UI tests only (-sample): two made-up everyday supplements, so the store pictures show the

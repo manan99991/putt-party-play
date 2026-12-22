@@ -61,7 +61,7 @@ enum ChainPlanner {
         let r = PlanReader.read(clean)
         guard let steps = PlanReader.steps(r) else { return PlanReader.outside(clean) ? nil : first }
         if PlanReader.outside(clean), !r.said { return nil }
-        if let first, let a = first.chain.steps.first?.block.takes, let b = steps.first?.block.takes, a == b || !r.said, Set(steps.map(\.block)).isSubset(of: Set(first.chain.steps.map(\.block))) { return first }
+        if let first, let a = first.chain.steps.first?.takes, let b = steps.first?.takes, a == b || !r.said, Set(steps.map(\.block)).isSubset(of: Set(first.chain.steps.map(\.block))) { return first }
         guard var c = validated(Chain(id: UUID().uuidString, name: "", steps: steps)) else { return first }
         c.finish = PlanReader.ending(clean) ?? ending(clean)
         c.schedule = timing(clean)
@@ -183,7 +183,7 @@ enum ChainPlanner {
     static func validated(_ chain: Chain) -> Chain? {
         var c = chain
         c.steps = Array(c.steps.prefix(8))
-        guard let first = c.steps.first, c.problem(starting: first.block.takes) == nil else { return nil }
+        guard let first = c.steps.first, c.problem(starting: first.takes) == nil else { return nil }
         return c
     }
 

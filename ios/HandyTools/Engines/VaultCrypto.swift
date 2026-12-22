@@ -135,9 +135,12 @@ enum VaultCrypto {
             // there is no index yet. (Sendable-clean: no error type crosses the task boundary.)
             let url = indexURL
             let loaded: [Item]? = await Task.detached(priority: .userInitiated) {
-                guard let data = try? Data(contentsOf: url) else { return [] }   // no index yet
+                guard let data = try? Data(contentsOf: url) else {
+                    // No index yet is an empty vault; one that's there but can't be read is not, or the next save would empty it.
+                    return FileManager.default.fileExists(atPath: url.path) ? nil : []
+                }
                 guard let plain = try? VaultCrypto.open(data, with: k) else { return nil }   // corrupt
-                return (try? JSONDecoder().decode([Item].self, from: plain)) ?? []
+                return (try? SafeList.decode([Item].self, from: plain, aside: nil)) ?? []
             }.value
             if let loaded { key = k; items = loaded; unlocked = true }
             else { errorText = VaultCrypto.VaultError.corrupt.errorDescription; unlocked = false }

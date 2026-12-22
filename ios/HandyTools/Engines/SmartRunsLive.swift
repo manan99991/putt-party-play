@@ -65,25 +65,25 @@ import Photos
         if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
             plans = Dictionary(uniqueKeysWithValues: p.compactMap { k, v in SmartRuns.Kind(rawValue: k).map { ($0, v) } })
         }
-        if let d = try? Data(contentsOf: receiptsURL), let r = try? JSONDecoder().decode([SmartReceipts.Entry].self, from: d) { receipts = r }
-        if let d = try? Data(contentsOf: videosURL), let r = try? JSONDecoder().decode([SmartVideos.Result].self, from: d) {
+        if let d = try? Data(contentsOf: receiptsURL), let r = try? SafeList.decode([SmartReceipts.Entry].self, from: d) { receipts = r }
+        if let d = try? Data(contentsOf: videosURL), let r = try? SafeList.decode([SmartVideos.Result].self, from: d) {
             videos = r.filter { FileManager.default.fileExists(atPath: SmartVideos.folder.appendingPathComponent($0.file).path) }
         }
-        if let d = try? Data(contentsOf: tidyURL), let r = try? JSONDecoder().decode([SmartTidy.Group].self, from: d) { tidy = r }
-        if let d = try? Data(contentsOf: cardsURL), let r = try? JSONDecoder().decode([SmartCards.Entry].self, from: d) { cards = r }
-        if let d = try? Data(contentsOf: filmsURL), let r = try? JSONDecoder().decode([SmartWeek.Result].self, from: d) { films = r }
+        if let d = try? Data(contentsOf: tidyURL), let r = try? SafeList.decode([SmartTidy.Group].self, from: d) { tidy = r }
+        if let d = try? Data(contentsOf: cardsURL), let r = try? SafeList.decode([SmartCards.Entry].self, from: d) { cards = r }
+        if let d = try? Data(contentsOf: filmsURL), let r = try? SafeList.decode([SmartWeek.Result].self, from: d) { films = r }
         if let d = try? Data(contentsOf: contactsURL), let r = try? JSONDecoder().decode(SmartContacts.Report.self, from: d) { contacts = r }
-        if let d = try? Data(contentsOf: memosURL), let r = try? JSONDecoder().decode([SmartVoice.Entry].self, from: d) { memos = r }
-        if let d = try? Data(contentsOf: papersURL), let r = try? JSONDecoder().decode([SmartPapers.Entry].self, from: d) {
+        if let d = try? Data(contentsOf: memosURL), let r = try? SafeList.decode([SmartVoice.Entry].self, from: d) { memos = r }
+        if let d = try? Data(contentsOf: papersURL), let r = try? SafeList.decode([SmartPapers.Entry].self, from: d) {
             // Saved or left out two weeks ago: forgotten, and Tenzy's own copy of the PDF goes.
             let old = Date().addingTimeInterval(-14 * 86_400)
             for e in r where e.saved && e.taken < old && !e.file.isEmpty { try? FileManager.default.removeItem(at: SmartPapers.folder.appendingPathComponent(e.file)) }
             papers = r.filter { !($0.saved && $0.taken < old) }
         }
-        if let d = try? Data(contentsOf: collagesURL), let r = try? JSONDecoder().decode([SmartCollage.Result].self, from: d) {
+        if let d = try? Data(contentsOf: collagesURL), let r = try? SafeList.decode([SmartCollage.Result].self, from: d) {
             collages = r.filter { FileManager.default.fileExists(atPath: SmartCollage.folder.appendingPathComponent($0.file).path) }
         }
-        if let d = try? Data(contentsOf: postsURL), let r = try? JSONDecoder().decode([SmartPosts.Result].self, from: d) {
+        if let d = try? Data(contentsOf: postsURL), let r = try? SafeList.decode([SmartPosts.Result].self, from: d) {
             posts = r.filter { FileManager.default.fileExists(atPath: SmartPosts.folder.appendingPathComponent($0.file).path) }
         }
     }

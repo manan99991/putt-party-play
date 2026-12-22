@@ -119,7 +119,7 @@ final class MileageStore: ObservableObject {
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         url = base.appendingPathComponent("mileage.json")
-        if let data = try? Data(contentsOf: url), let t = try? JSONDecoder().decode([Mileage.Trip].self, from: data) { trips = t }
+        if let data = try? Data(contentsOf: url), let t = try? SafeList.decode([Mileage.Trip].self, from: data) { trips = t }
     }
     func add(_ t: Mileage.Trip) { trips.insert(t, at: 0); trips.sort { $0.date > $1.date }; save() }
     func remove(_ id: UUID) {
@@ -207,7 +207,7 @@ final class PriceListStore: ObservableObject {
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         url = base.appendingPathComponent("pricelist.json")
-        if let data = try? Data(contentsOf: url), let i = try? JSONDecoder().decode([PriceList.Item].self, from: data) { items = i }
+        if let data = try? Data(contentsOf: url), let i = try? SafeList.decode([PriceList.Item].self, from: data) { items = i }
     }
     func add(_ i: PriceList.Item) { items.append(i); save() }
     /// Something read off a photo: a known item gets the new price, anything else is added.

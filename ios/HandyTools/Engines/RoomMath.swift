@@ -53,7 +53,7 @@ enum RoomMath {
     }
 
     static func load() -> [Saved] {
-        (try? JSONDecoder().decode([Saved].self, from: Data(contentsOf: folder.appendingPathComponent("list.json")))) ?? []
+        (try? SafeList.decode([Saved].self, from: Data(contentsOf: folder.appendingPathComponent("list.json")))) ?? []
     }
     static func store(_ list: [Saved]) {
         try? JSONEncoder().encode(list).write(to: folder.appendingPathComponent("list.json"), options: .completeFileProtection)

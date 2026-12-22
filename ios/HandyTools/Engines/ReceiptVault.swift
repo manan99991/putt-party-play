@@ -219,7 +219,7 @@ enum ReceiptSearch {
         return d
     }
     nonisolated private static var dbURL: URL { dir.appendingPathComponent("index.json") }
-    nonisolated private static func load() -> [Receipt] { (try? JSONDecoder().decode([Receipt].self, from: Data(contentsOf: dbURL))) ?? [] }
+    nonisolated private static func load() -> [Receipt] { (try? SafeList.decode([Receipt].self, from: Data(contentsOf: dbURL))) ?? [] }
     private func persist() { try? JSONEncoder().encode(receipts).write(to: Self.dbURL) }
 
     private var thumbs: [UUID: UIImage] = [:]

@@ -24,7 +24,7 @@ enum HomeInventory {
     }
     static var listURL: URL { folder.appendingPathComponent("items.json") }
 
-    static func load() -> [Item] { (try? JSONDecoder().decode([Item].self, from: Data(contentsOf: listURL))) ?? [] }
+    static func load() -> [Item] { (try? SafeList.decode([Item].self, from: Data(contentsOf: listURL))) ?? [] }
     static func save(_ items: [Item]) { try? JSONEncoder().encode(items).write(to: listURL, options: [.atomic, .completeFileProtection]) }
 
     static func store(_ image: UIImage) -> String? {

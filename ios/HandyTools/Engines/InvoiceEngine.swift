@@ -195,7 +195,7 @@ final class InvoiceStore: ObservableObject {
             .appendingPathComponent("Invoices", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         url = base.appendingPathComponent("invoices.json")
-        if let data = try? Data(contentsOf: url), let d = try? JSONDecoder().decode([Invoice.Doc].self, from: data) { docs = d }
+        if let data = try? Data(contentsOf: url), let d = try? SafeList.decode([Invoice.Doc].self, from: data) { docs = d }
     }
 
     /// Who it's from, typed once and remembered.

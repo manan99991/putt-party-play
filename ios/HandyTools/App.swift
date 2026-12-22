@@ -144,10 +144,10 @@ struct TenzyApp: App {
                     NotificationCenter.default.post(name: .openTool, object: "contacts")
                     return
                 }
-                // tenzy://import?d=... from a shared tool link: save the tool, then open Build your own, where it shows as added.
+                // tenzy://import?d=... from a shared tool link: Build your own opens and shows its steps; it's added if they say so.
                 if url.scheme == "tenzy", url.host == "import" {
                     guard let tool = ToolLink.chain(from: url.absoluteString) else { return }
-                    ChainStore.save(ChainStore.load() + [tool])
+                    ToolInbox.shared.offered = tool
                     showOnboarding = false
                     NotificationCenter.default.post(name: .openTool, object: "builder")
                     return

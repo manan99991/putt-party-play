@@ -28,3 +28,7 @@ HandyToolsTests/BillSplitTests
 HandyToolsTests/ContinueRunTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/AmountTests
+HandyToolsTests/NightListenTests
+HandyToolsTests/DiarySafetyTests
+HandyToolsTests/SafeListTests
+HandyToolsTests/ToolLinkSafetyTests

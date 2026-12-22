@@ -28,7 +28,7 @@ enum OwnReminders {
     static let limit = 16
 
     static func load() -> [OwnReminder] {
-        (UserDefaults.standard.data(forKey: key)).flatMap { try? JSONDecoder().decode([OwnReminder].self, from: $0) } ?? []
+        (UserDefaults.standard.data(forKey: key)).flatMap { try? SafeList.decode([OwnReminder].self, from: $0) } ?? []
     }
     static func save(_ all: [OwnReminder]) {
         if let d = try? JSONEncoder().encode(all) { UserDefaults.standard.set(d, forKey: key) }

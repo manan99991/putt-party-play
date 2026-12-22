@@ -589,6 +589,8 @@ struct SoundEventDetector {
     private var startedAt: Double = 0
     private(set) var events: [(start: Double, end: Double, peakDB: Double)] = []
     private var peak = 0.0
+    /// The quietest level in each second of the last 20: steady noise (a fan switched on) never dips, snoring does.
+    private var floors: [(second: Int, db: Double)] = []
 
     init(baselineDB: Double = 35, riseDB: Double = 12, armSeconds: Double = 0.4, holdSeconds: Double = 8, maxSeconds: Double = 60) {
         self.baselineDB = baselineDB; self.riseDB = riseDB; self.armSeconds = armSeconds; self.holdSeconds = holdSeconds; self.maxSeconds = maxSeconds
@@ -610,11 +612,24 @@ struct SoundEventDetector {
         }
         if loud { lastLoud = t }
         peak = max(peak, db)
+        let sec = Int(t)
+        if let last = floors.last, last.second == sec { floors[floors.count - 1].db = min(last.db, db) } else { floors.append((sec, db)) }
+        floors.removeAll { $0.second < sec - 20 }
         if t - lastLoud >= holdSeconds || t - startedAt >= maxSeconds {
-            recording = false
-            events.append((startedAt, t, peak))
+            // A whole clip that never dipped is the room's new normal, not an event. 22 Dec: a fan coming on in the night was
+            // recorded minute after minute until morning.
+            if loud, let quietest = floors.map(\.db).min(), quietest > baselineDB + riseDB { baselineDB = quietest }
+            close(at: t)
             return .stop
         }
         return .none
+    }
+
+    /// End the clip being recorded now (stopped by hand, or by a call). False when there wasn't one.
+    @discardableResult mutating func close(at t: Double) -> Bool {
+        guard recording else { return false }
+        recording = false; loudSince = nil; floors = []
+        events.append((startedAt, t, peak))
+        return true
     }
 }

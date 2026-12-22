@@ -491,6 +491,7 @@ struct BuilderView: View {
     @State private var showHistory = false
     /// The tool being handed on as a link and a QR code.
     @State private var linking: Chain?
+    @ObservedObject private var inbox = ToolInbox.shared
     /// The how-it-works card, until Got it. Never shown to automated runs, which expect the plain screen.
     @AppStorage("builder.introSeen") private var introSeen = false
     /// "What do you have?": narrows the starters to ones that begin with it. nil shows all.
@@ -731,6 +732,9 @@ struct BuilderView: View {
         }
         .sheet(isPresented: $showSheets, onDismiss: { sheets = RunningList.all() }) { NavigationStack { SheetsView() } }
         .sheet(isPresented: $showHistory, onDismiss: { history = RunHistory.all() }) { NavigationStack { HistoryView() } }
+        .sheet(item: $inbox.offered) { c in
+            NavigationStack { ToolImportSheet(chain: c, room: BuilderLimits.canSave(savedCount: mine.count, isPremium: storeState.isPremium)) { mine.append(c); persist(); note = "Added \(c.name)." } }
+        }
         .sheet(item: $linking, onDismiss: returnToMine) { c in NavigationStack { ToolLinkSheet(chain: c) } }
         .sheet(item: $homing, onDismiss: returnToMine) { c in
             NavigationStack {
@@ -874,11 +878,9 @@ struct BuilderView: View {
                                 Text(L("Add a shared tool")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                                 PasteTextButton { clip in
                                     if let c = ToolLink.chain(from: clip) {
-                                        if BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) {
-                                            mine.append(c); persist(); pasteNote = nil; note = "Added \(c.name)."; showTemplates = false
-                                        } else {
-                                            pasteNote = "You've saved the \(BuilderLimits.freeSaved) tools the free plan keeps. Go Pro to add more."
-                                        }
+                                        // Its steps are shown before it's added, once this list has closed.
+                                        pasteNote = nil; showTemplates = false
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { ToolInbox.shared.offered = c }
                                     } else {
                                         pasteNote = "That's not a Tenzy tool link. Use a tool's “Copy to share” button, then tap Add a shared tool."
                                     }
@@ -1847,7 +1849,7 @@ struct BuilderView: View {
                 // A reminder only ever offers Medicine reminders (for a medicine); anything else is set by the arrow.
                 if reminder { return medicine && h.kind == .tool && h.id == "medreminder" }
                 return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
-                    : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.block.takes, kinds: named)
+                    : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.takes, kinds: named)
             }.prefix(4)
             if !hits.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -2338,7 +2340,7 @@ private struct ChainEditor: View {
     @State private var previews: [StepPreview?] = []
     @State private var inputPreview: StepPreview?
 
-    private var startKind: ChainKind { chain.steps.first?.block.takes ?? .image }
+    private var startKind: ChainKind { chain.steps.first?.takes ?? .image }
     private var endKind: ChainKind? { chain.steps.last?.block.gives }
     /// What the person said they start with, before there is a first step to tell us.
     @State private var startChoice: ChainKind?
@@ -2661,8 +2663,17 @@ private struct ChainEditor: View {
                 } label: { Image(systemName: "ellipsis").accessibilityLabel(L("More")).frame(width: 44, height: 44) }
             }
             settings(i)
+            // Read by place, checked: a step just removed must not be looked up again while its card goes away.
+            StepRuleRow(step: Binding(get: { i < chain.steps.count ? chain.steps[i] : s }, set: { if i < chain.steps.count { chain.steps[i] = $0 } }), given: givenKind(i))
             previewView(i < previews.count ? previews[i] : nil)
         }.cardStyle(padding: HandySpacing.s12)
+    }
+
+    /// The kind of thing step `i` is given, for the "only if" choices that make sense there.
+    private func givenKind(_ i: Int) -> ChainKind {
+        var k = startKind
+        for s in chain.steps.prefix(i) { k = s.gives(from: k) ?? s.block.gives }
+        return k
     }
 
     @ViewBuilder private func previewView(_ p: StepPreview?) -> some View {
@@ -2691,7 +2702,7 @@ private struct ChainEditor: View {
         let steps = chain.steps
         previews = Array(repeating: nil, count: steps.count)
         guard let first = steps.first else { return }
-        if [.video, .audio, .pdf].contains(first.block.takes) {
+        if [.video, .audio, .pdf].contains(first.takes) {
             // There is no sample video, recording or PDF to try steps on, so say what each one will do instead of showing a result.
             previews = steps.map { s in s.block.unavailable.map { StepPreview.failed($0) } ?? StepPreview.file(s.block.blurb) }
             return
@@ -2703,12 +2714,12 @@ private struct ChainEditor: View {
         case .readText, .stamp, .photoPdf: value = .image(SampleAssets.receipt())   // paperwork steps preview on a document
         case .readCode: value = ChainText.qr("https://example.com/sale?utm_source=poster").map { .image($0) } ?? .image(SampleAssets.photo())
         case .pageText: value = .text("https://example.com/article")
-        case _ where first.block.takes == .text: value = .text(Self.sampleText)
+        case _ where first.takes == .text: value = .text(Self.sampleText)
         default: value = .image(SampleAssets.person())
         }
         for (i, step) in steps.enumerated() {
             if Task.isCancelled { return }
-            if !value.kind.feeds(step.block.takes) { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); continue }
+            if step.gives(from: value.kind) == nil { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); continue }
             if let why = step.block.unavailable { previews[i] = .failed("Not available on this phone. " + why); return }
             if ChainExtras.noPreview.contains(step.block), step.block != .pageText {
                 // These need a voice, a translator or the writing model, so the sample isn't run through them.
@@ -2717,7 +2728,7 @@ private struct ChainEditor: View {
                 for j in (i + 1)..<steps.count { previews[j] = .file(steps[j].block.blurb) }
                 return
             }
-            switch await ChainRunner.apply(step, to: value, dryRun: true) {   // a preview never saves anything
+            switch await ChainRunner.perform(step, on: value, dryRun: true) {   // a preview never saves anything
             case .success(let next):
                 value = next
                 if Task.isCancelled { return }
@@ -3072,7 +3083,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var showPro = false
     @Environment(\.dismiss) private var dismiss
 
-    private var start: ChainKind { chain.steps.first?.block.takes ?? .image }
+    private var start: ChainKind { chain.steps.first?.takes ?? .image }
     private var hasMeme: Bool { chain.steps.contains { $0.block == .meme } }
     /// A QR-making result gets the long-press "what's inside this code" preview; ordinary photos don't.
     private var isQRResult: Bool { chain.steps.contains { [.makeQr, .contactQr, .wifiQr].contains($0.block) } }
@@ -4044,7 +4055,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let mergeable = PDFMerge.canMerge(urls)
         // Photos turned into PDFs usually belong in one file; PDFs that came in separately stay separate. Either way
         // the person decides, right above Share.
-        let merging = mergeable && (mergePDFs ?? !chain.steps.contains { $0.block.takes == .pdf })
+        let merging = mergeable && (mergePDFs ?? !chain.steps.contains { $0.takes == .pdf })
         if mergeable {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How to save them", icon: "doc.on.doc")
@@ -4395,7 +4406,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     switch line.mark {
                     case .ran: Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
-                    case .skipped: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
+                    case .skipped, .notNeeded: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
                     case .stopped: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber)
                     }
                     VStack(alignment: .leading, spacing: 1) {
@@ -4405,6 +4416,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         switch line.mark {
                         case .ran: EmptyView()
                         case .skipped: Text(L("Found nothing here, so it was skipped — the next steps still ran.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        case .notNeeded(let r): Text("\(L("Not needed this time:")) \(r.label).").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         case .stopped(let f): Text(ChainRunView.words(f)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         }
                     }

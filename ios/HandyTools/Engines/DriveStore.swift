@@ -25,7 +25,7 @@ enum DriveStore {
         return d.appendingPathComponent("drives.json")
     }
     static func all() -> [Drive] {
-        ((try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([Drive].self, from: $0) } ?? []).filter(isRealDrive)   // drops ones logged before 5 Dec's check
+        ((try? Data(contentsOf: url)).flatMap { try? SafeList.decode([Drive].self, from: $0) } ?? []).filter(isRealDrive)   // drops ones logged before 5 Dec's check
     }
     static func save(_ d: [Drive]) {
         if let data = try? JSONEncoder().encode(d) { try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }

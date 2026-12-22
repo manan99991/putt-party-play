@@ -31,7 +31,7 @@ import UserNotifications
             try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
             self.file = d.appendingPathComponent("planner.json")
         }
-        entries = (try? JSONDecoder().decode([Entry].self, from: Data(contentsOf: self.file))) ?? []
+        entries = (try? SafeList.decode([Entry].self, from: Data(contentsOf: self.file))) ?? []
     }
 
     private func save() { try? JSONEncoder().encode(entries).write(to: file, options: .completeFileProtection) }

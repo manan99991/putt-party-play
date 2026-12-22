@@ -27,7 +27,7 @@ enum RunHistory {
     private static var index: URL { folder.appendingPathComponent("index.json") }
 
     static func all() -> [HistoryItem] {
-        guard let d = try? Data(contentsOf: index), let items = try? JSONDecoder().decode([HistoryItem].self, from: d) else { return [] }
+        guard let d = try? Data(contentsOf: index), let items = try? SafeList.decode([HistoryItem].self, from: d) else { return [] }
         return items
     }
     private static func save(_ items: [HistoryItem]) {
@@ -175,7 +175,12 @@ struct ToolLinkSheet: View {
                     Text(L("This tool is too big to fit in a QR code. Use Copy to share instead.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     if let link { ShareLink(item: link) { Label(L("Send the link"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton() }
                 }
-                Text(L("The link never carries your email addresses, phone numbers, reminders or a PDF password.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
+                Text(L("The link holds the steps only: no names, addresses, passwords or words you typed.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
+                // The one exception, said out loud: the word a step looks for is part of what the step does.
+                let looked = chain.steps.compactMap(\.only).filter { $0.test == .says && !$0.isBlank }.map { "\u{201C}\($0.value)\u{201D}" }
+                if !looked.isEmpty {
+                    Text(String(format: L("It does hold what your “only if” looks for: %@."), ListFormatter.localizedString(byJoining: looked))).font(HandyFont.caption).foregroundStyle(HandyColor.accent).multilineTextAlignment(.center)
+                }
             }.padding(HandySpacing.gutter)
         }
         .background(Ground())

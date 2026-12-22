@@ -151,7 +151,7 @@ enum SortedLetters {
     /// The saved letters, read and decoded wherever it's called. Home's For-you load calls it off main (5 Dec: reading
     /// it on main inside DailyBrief.gather stuttered Home in PromiseTests).
     nonisolated static func readItems() -> [SortedLetters.Item] {
-        guard let d = try? Data(contentsOf: url), let v = try? JSONDecoder().decode([SortedLetters.Item].self, from: d) else { return [] }
+        guard let d = try? Data(contentsOf: url), let v = try? SafeList.decode([SortedLetters.Item].self, from: d) else { return [] }
         return v
     }
     func save(_ i: SortedLetters.Item) {

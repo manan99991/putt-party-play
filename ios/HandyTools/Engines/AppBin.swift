@@ -92,7 +92,7 @@ enum AppBin {
 
     /// Everything kept, newest first. Entries older than 30 days are removed for good on the way.
     static func all(now: Date = Date(), purging: Bool = true) -> [Entry] {
-        guard let d = try? Data(contentsOf: index), var items = try? JSONDecoder().decode([Entry].self, from: d) else { return [] }
+        guard let d = try? Data(contentsOf: index), var items = try? SafeList.decode([Entry].self, from: d) else { return [] }
         if purging {
             let cutoff = now.addingTimeInterval(-Double(days) * 86_400)
             let old = items.filter { $0.date < cutoff }

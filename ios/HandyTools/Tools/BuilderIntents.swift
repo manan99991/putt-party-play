@@ -95,7 +95,7 @@ struct RunToolOnPhotoIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let chain = try ToolIntentSupport.chain(tool.id)
-        guard chain.steps.first?.block.takes != .text else { throw ToolIntentError(message: "\(chain.name) starts with text, not a photo. Use Run a Tool on Text.") }
+        guard chain.steps.first?.takes != .text else { throw ToolIntentError(message: "\(chain.name) starts with text, not a photo. Use Run a Tool on Text.") }
         guard let image = UIImage(data: photo.data) else { throw ToolIntentError(message: "That isn't a photo Tenzy can open.") }
         return .result(value: try await ToolIntentSupport.run(chain, on: .image(image)))
     }
@@ -113,7 +113,7 @@ struct RunToolOnTextIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         let chain = try ToolIntentSupport.chain(tool.id)
-        guard chain.steps.first?.block.takes == .text else { throw ToolIntentError(message: "\(chain.name) starts with a photo, not text. Use Run a Tool on a Photo.") }
+        guard chain.steps.first?.takes == .text else { throw ToolIntentError(message: "\(chain.name) starts with a photo, not text. Use Run a Tool on a Photo.") }
         return .result(value: try await ToolIntentSupport.run(chain, on: .text(text)))
     }
 }

@@ -91,7 +91,7 @@ enum PlanCheck {
 
     static func covers(_ n: Need, _ c: Chain) -> Bool {
         let blocks = Set(c.steps.map(\.block))
-        let start = c.steps.first?.block.takes
+        let start = c.steps.first?.takes
         switch n {
         case .tasks: return blocks.contains(.actionItems)
         case .reminders: return blocks.contains(.actionItems) || blocks.contains(.calendarEvent) || blocks.contains(.returnBy) || c.schedule != nil
@@ -113,11 +113,11 @@ enum PlanCheck {
 
     /// The tool starts from a kind of thing the request never mentions (a photo, when only text was talked about).
     static func startConflict(_ ask: String, _ c: Chain) -> Bool {
-        guard let start = c.steps.first?.block.takes else { return false }
+        guard let start = c.steps.first?.takes else { return false }
         let n = Set(needs(ask))
         // The full reading found the same kind of thing to start from ("which mushroom is this" never says "photo").
         let r = PlanReader.read(PlannerWords.tidy(PlanReader.english(ask)))
-        if let steps = PlanReader.steps(r), steps.first?.block.takes == start { return false }
+        if let steps = PlanReader.steps(r), steps.first?.takes == start { return false }
         // The address book isn't a photo, a video or a file someone picks: any tool that starts from one is wrong.
         if n.contains(.contactsIn), !n.contains(.photoIn) { return true }
         switch start {

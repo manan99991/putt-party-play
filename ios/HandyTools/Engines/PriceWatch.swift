@@ -56,7 +56,7 @@ enum PageWatcher {
     private static let key = "pricewatch.pages"
 
     static func load() -> [PageWatch] {
-        (UserDefaults.standard.data(forKey: key)).flatMap { try? JSONDecoder().decode([PageWatch].self, from: $0) } ?? []
+        (UserDefaults.standard.data(forKey: key)).flatMap { try? SafeList.decode([PageWatch].self, from: $0) } ?? []
     }
     static func save(_ p: [PageWatch]) {
         if let d = try? JSONEncoder().encode(Array(p.prefix(limit))) { UserDefaults.standard.set(d, forKey: key) }

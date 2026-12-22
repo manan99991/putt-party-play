@@ -601,7 +601,7 @@ enum FixLog {
     nonisolated(unsafe) private static var cache: [AutoParkRules.Fix]?
     nonisolated(unsafe) private static var written = Date.distantPast
     private static func load() -> [AutoParkRules.Fix] {
-        guard let d = try? Data(contentsOf: url), let rows = try? JSONDecoder().decode([Row].self, from: d) else { return [] }
+        guard let d = try? Data(contentsOf: url), let rows = try? SafeList.decode([Row].self, from: d) else { return [] }
         return rows.map { AutoParkRules.Fix(lat: $0.lat, lng: $0.lng, accuracy: $0.acc, speed: $0.speed, time: Date(timeIntervalSince1970: $0.t)) }
     }
     static func all() -> [AutoParkRules.Fix] { if cache == nil { cache = load() }; return cache ?? [] }

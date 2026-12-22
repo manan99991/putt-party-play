@@ -85,7 +85,7 @@ enum DetailsAsk {
     struct Sent: Codable, Identifiable, Equatable { var id: String; var to: String; var at: Date; var answered = false }
     private static let sentKey = "details.sent"
     static func sent() -> [Sent] {
-        (UserDefaults.standard.data(forKey: sentKey).flatMap { try? JSONDecoder().decode([Sent].self, from: $0) }) ?? []
+        (UserDefaults.standard.data(forKey: sentKey).flatMap { try? SafeList.decode([Sent].self, from: $0) }) ?? []
     }
     static func noteSent(_ s: Sent) { save(([s] + sent()).prefix(50).map { $0 }) }
     static func markAnswered(_ id: String?) {

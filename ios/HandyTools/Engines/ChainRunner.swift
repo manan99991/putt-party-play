@@ -368,7 +368,7 @@ extension Chain {
     /// itself the moment it opens instead of showing a bare title and three file buttons.
     var about: String {
         if let blurb { return blurb }
-        let parts = steps.map { $0.block.does }
+        let parts = steps.map { s in s.block.does + (s.each == true ? (s.takes == .pdf ? " on every page" : " line by line") : "") + (s.only.map { " (" + $0.label + ")" } ?? "") }
         guard let first = parts.first else { return "" }
         let body: String
         if parts.count == 1 { body = first }
@@ -417,6 +417,60 @@ extension Chain {
 struct ChainStep: Codable, Equatable {
     var block: Block
     var settings: [String: String] = [:]
+    /// Only run this step when this holds. nil (every tool saved before 22 Dec): always.
+    var only: StepRule? = nil
+    /// Do it on every page of a PDF, or every line of a text, instead of once on the whole.
+    var each: Bool? = nil
+
+    /// A photo step whose result is a photo can be done to each page of a PDF; a text step to each line.
+    static func canRepeat(_ b: Block) -> Bool {
+        (b.takes == .image && [.image, .photoFile].contains(b.gives)) || (b.takes == .text && b.gives == .text)
+    }
+    private var onPages: Bool { each == true && block.takes == .image && Self.canRepeat(block) }
+    /// What this step needs to be given.
+    var takes: ChainKind { onPages ? .pdf : block.takes }
+    /// What comes out when it's given `k`; nil when it can't work with that.
+    func gives(from k: ChainKind) -> ChainKind? {
+        if onPages, k == .pdf { return .pdf }
+        return k.feeds(block.takes) ? block.gives : nil
+    }
+}
+
+/// "Only if…" on a step: what is looked at just before the step runs. Plain data, so a shared tool can hold it.
+struct StepRule: Codable, Equatable {
+    enum Test: String, Codable, CaseIterable { case says, overMB, overPages, overWords, overSeconds, tall }
+    var test: Test
+    var value: String = ""
+    /// The other way round: unless it says, only if under, only if wide.
+    var not: Bool? = nil
+
+    /// The questions that make sense for a kind of thing.
+    static func tests(for k: ChainKind) -> [Test] {
+        switch k {
+        case .text: return [.says, .overWords]
+        case .image, .photoFile: return [.overMB, .tall, .says]
+        case .pdf: return [.overPages, .overMB, .says]
+        case .video, .audio: return [.overMB, .overSeconds]
+        case .file: return [.overMB]
+        }
+    }
+    var number: Double { Double(value.replacingOccurrences(of: ",", with: ".")) ?? Self.start(test) }
+    static func start(_ t: Test) -> Double { switch t { case .overMB: return 2; case .overPages: return 1; case .overWords: return 100; case .overSeconds: return 60; default: return 0 } }
+    /// A rule that can't be judged (no word given) is as good as none.
+    var isBlank: Bool { test == .says && value.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// "only if it's over 2 MB"
+    var label: String {
+        let n = number.formatted(.number.precision(.fractionLength(0...2))), no = not == true
+        switch test {
+        case .says: return (no ? "unless it says" : "only if it says") + " \u{201C}\(value)\u{201D}"
+        case .overMB: return "only if it's \(no ? "under" : "over") \(n) MB"
+        case .overPages: return no ? "only if it has \(n) page\(number == 1 ? "" : "s") or fewer" : "only if it has more than \(n) page\(number == 1 ? "" : "s")"
+        case .overWords: return "only if it's \(no ? "under" : "over") \(n) words"
+        case .overSeconds: return "only if it's \(no ? "shorter" : "longer") than \(n) seconds"
+        case .tall: return no ? "only if it's wide" : "only if it's tall"
+        }
+    }
 }
 
 /// Where a tool's result goes when it finishes. Optional on a chain, so tools saved before this existed still load
@@ -545,13 +599,25 @@ struct Chain: Codable, Equatable, Identifiable {
     /// nil when valid, otherwise a plain-words reason. Shared by the builder UI, imports and describe-it.
     func problem(starting with: ChainKind) -> String? {
         if steps.isEmpty { return "Add at least one step." }
-        var kind = with
+        // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
+        var kinds: [ChainKind] = [with], maybe: Int?
         for (i, s) in steps.enumerated() {
-            if !kind.feeds(s.block.takes) { return "Step \(i + 1), \(s.block.title), needs \(s.block.takes.label) but gets \(kind.label)." }
-            kind = s.block.gives
+            var out: [ChainKind] = s.only == nil ? [] : kinds
+            for k in kinds {
+                guard let next = s.gives(from: k) else {
+                    if let m = maybe, k != kinds.last { return "Step \(m + 1) only runs sometimes. When it doesn't, step \(i + 1), \(s.block.title), gets \(k.label) but needs \(s.takes.label)." }
+                    return "Step \(i + 1), \(s.block.title), needs \(s.block.takes.label) but gets \(k.label)."
+                }
+                if !out.contains(next) { out.append(next) }
+            }
+            if s.only != nil { maybe = i }
+            kinds = out
         }
         return nil
     }
+
+    /// What this tool starts from.
+    var startsWith: ChainKind? { steps.first?.takes }
 }
 
 enum ChainRunner {
@@ -602,7 +668,8 @@ enum ChainRunner {
     /// A per-step record of a run, so the UI can show the person exactly what went through: which steps
     /// ran, which were skipped because there was nothing to find, and which couldn't finish and why.
     struct RunReport {
-        enum Mark: Equatable { case ran, skipped, stopped(Failure) }
+        /// `notNeeded`: its "only if" didn't hold this time.
+        enum Mark: Equatable { case ran, skipped, notNeeded(StepRule), stopped(Failure) }
         struct Line: Identifiable { let id = UUID(); let block: Block; let mark: Mark }
         var lines: [Line]
         var result: ChainPayload?      // the furthest useful payload (the final one if it completed)
@@ -632,17 +699,21 @@ enum ChainRunner {
             if Task.isCancelled { return RunReport(lines: lines, result: best, completed: false, stopper: nil, checkpoint: point(i)) }
             if isLast { lastIn = value }
             let given = value
-            var outcome = await $startBytes.withValue(size) { await apply(step, to: given, dryRun: dryRun) }
+            if let rule = step.only, !rule.isBlank, await !$startBytes.withValue(i == 0 ? size : nil, operation: { await holds(rule, given) }) {
+                lines.append(.init(block: step.block, mark: .notNeeded(rule)))
+                continue
+            }
+            var outcome = await $startBytes.withValue(size) { await perform(step, on: given, dryRun: dryRun) }
             // A second way, when the first couldn't: the same step on the same thing in its plainest form.
             if case .failure(.failed) = outcome, !Task.isCancelled, let plain = await plainForm(of: given) {
-                let again = await $startBytes.withValue(size) { await apply(step, to: plain, dryRun: dryRun) }
+                let again = await $startBytes.withValue(size) { await perform(step, on: plain, dryRun: dryRun) }
                 if case .success = again { outcome = again }
             }
             switch outcome {
             case .success(let next):
                 value = next; best = next
                 lines.append(.init(block: step.block, mark: .ran))
-            case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
+            case .failure(.nothingFound) where !isLast && (step.block.takes == step.block.gives || step.each == true):
                 lines.append(.init(block: step.block, mark: .skipped))
             case .failure(let f):
                 // Stopped by the person in the middle of a step: that step is done again from its start.
@@ -653,6 +724,109 @@ enum ChainRunner {
             }
         }
         return RunReport(lines: lines, result: best ?? value, completed: true, stopper: nil, finalInput: lastIn)
+    }
+
+    /// A step as the tool has it: once, or on every page or line.
+    static func perform(_ step: ChainStep, on input: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
+        guard step.each == true, ChainStep.canRepeat(step.block) else { return await apply(step, to: input, dryRun: dryRun) }
+        let b = step.block
+        switch input {
+        case .text(let t):
+            var out: [String] = [], did = 0, last: Failure = .nothingFound(b)
+            for line in t.components(separatedBy: .newlines) {
+                if Task.isCancelled { return .failure(.failed(b)) }
+                guard line.contains(where: { $0.isLetter || $0.isNumber }), did < 400 else { out.append(line); continue }
+                // A line the step has nothing to do on stays as it is.
+                switch await apply(step, to: .text(line), dryRun: dryRun) {
+                case .success(.text(let made)): out.append(made); did += 1
+                case .success: return .failure(.failed(b))
+                case .failure(let f): out.append(line); last = f
+                }
+            }
+            return did == 0 ? .failure(last) : .success(.text(out.joined(separator: "\n")))
+        case .file(let d, let ext) where ext.lowercased() == "pdf":
+            guard let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 else { return .failure(.failed(b)) }
+            let made = PDFDocument()
+            var did = 0
+            for i in 0..<doc.pageCount {
+                if Task.isCancelled { return .failure(.failed(b)) }
+                guard let page = doc.page(at: i) else { return .failure(.failed(b)) }
+                let shown = DocEngine.renderPage(page, maxWidth: 1700)
+                switch await apply(step, to: .image(shown), dryRun: dryRun) {
+                case .success(let r):
+                    let img: UIImage?
+                    switch r { case .image(let x): img = x; case .file(let x, _): img = UIImage(data: x); default: img = nil }
+                    // Words stay searchable where the page had them; they're read from the changed page, so what was hidden stays hidden.
+                    let words = page.string?.contains(where: \.isLetter) == true
+                    let ok = autoreleasepool { () -> Bool in
+                        guard let img else { return false }
+                        var opts = PDFOptions(); opts.searchable = words; opts.maxWidth = 1700
+                        guard let one = DocEngine.pdf(images: [img], ocr: [words ? DocEngine.recognize(img) : nil], options: opts),
+                              let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
+                        made.insert(copy, at: made.pageCount); return true
+                    }
+                    guard ok else { return .failure(.failed(b)) }
+                    did += 1
+                case .failure(.nothingFound):           // a page with nothing to change is kept exactly as it is
+                    guard let copy = page.copy() as? PDFPage else { return .failure(.failed(b)) }
+                    made.insert(copy, at: made.pageCount)
+                case .failure(let f): return .failure(f)
+                }
+            }
+            guard did > 0 else { return .failure(.nothingFound(b)) }
+            return made.dataRepresentation().map { .success(.file($0, ext: "pdf")) } ?? .failure(.failed(b))
+        default: return await apply(step, to: input, dryRun: dryRun)
+        }
+    }
+
+    /// Whether a step's "only if" is true of what it's about to be given.
+    static func holds(_ r: StepRule, _ p: ChainPayload) async -> Bool {
+        func size() -> Double? {
+            switch p {
+            case .file(let d, _): return Double(d.count)
+            case .video(let u): return ((try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize).map(Double.init)
+            case .image(let i): return (startBytes ?? i.jpegData(compressionQuality: 0.9)?.count).map(Double.init)
+            case .text(let t): return Double(t.utf8.count)
+            }
+        }
+        func picture() -> UIImage? {
+            switch p { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return UIImage(data: d); default: return nil }
+        }
+        func words() -> String {
+            switch p {
+            case .text(let t): return t
+            case .file(let d, let e) where e.lowercased() == "pdf":
+                guard let doc = PDFDocument(data: d) else { return "" }
+                if let s = doc.string, s.contains(where: \.isLetter) { return s }
+                // A scan: its first pages are read.
+                return (0..<min(3, doc.pageCount)).compactMap { doc.page(at: $0) }.map { pg in autoreleasepool { DocEngine.recognize(DocEngine.renderPage(pg, maxWidth: 1600)).map(\.text).joined(separator: "\n") } }.joined(separator: "\n")
+            default: return picture().map { DocEngine.recognize($0).map(\.text).joined(separator: "\n") } ?? ""
+            }
+        }
+        let yes: Bool
+        switch r.test {
+        case .says:
+            // The whole word or phrase, however it's written: "tax" isn't in "taxi", "Café" is "cafe".
+            let want = NSRegularExpression.escapedPattern(for: r.value.trimmingCharacters(in: .whitespaces).folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil))
+            let inside = words().folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            yes = inside.range(of: "(?<![\\p{L}\\p{N}])" + want + "(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
+                || (want.unicodeScalars.contains { $0.value > 0x2E7F } && inside.contains(r.value))      // Chinese and Japanese have no spaces
+        case .overMB: yes = (size() ?? 0) > r.number * 1_000_000
+        case .overPages:
+            if case .file(let d, let e) = p, e.lowercased() == "pdf" { yes = Double(PDFDocument(data: d)?.pageCount ?? 0) > r.number } else { yes = false }
+        case .overWords: yes = Double(words().split { $0.isWhitespace }.count) > r.number
+        case .overSeconds:
+            switch p {
+            case .video(let u): yes = ((try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0) > r.number
+            case .file(let d, let e):
+                let u = FileManager.default.temporaryDirectory.appendingPathComponent("rule-\(UUID().uuidString).\(e)")
+                defer { try? FileManager.default.removeItem(at: u) }
+                yes = (try? d.write(to: u)) != nil && ((try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0) > r.number
+            default: yes = false
+            }
+        case .tall: yes = picture().map { $0.size.height > $0.size.width } ?? false
+        }
+        return r.not == true ? !yes : yes
     }
 
     /// The same content without whatever is unusual about its file, for a step that failed on it: a photo redrawn as plain
@@ -1178,20 +1352,37 @@ enum ChainTemplates {
 extension Chain {
     static let prefix = "tenzy-tool:"
     var shareText: String {
-        // A shared tool never carries the owner's recipients (someone's email or phone number).
-        var copy = self
-        copy.finish?.to = ""
-        copy.schedule = nil        // nor their reminder times
-        for i in copy.steps.indices { copy.steps[i].settings["password"] = nil }   // nor a PDF password
+        let copy = withoutOwnWords
         return (try? JSONEncoder().encode(copy)).flatMap { String(data: $0, encoding: .utf8) }.map { Chain.prefix + $0 } ?? ""
     }
+    /// Boxes in a step where people type words of their own.
+    static let ownWordKeys = ["password", "for", "mark", "text", "list", "top", "bottom"]
+    /// The tool with nothing of its owner's in it: no recipients, reminders, alerts, password or typed words. 22 Dec: "Who is
+    /// this copy for?", watermark words, captions and the file name went along with a shared tool, often somebody's name.
+    var withoutOwnWords: Chain {
+        var c = self
+        c.finish?.to = ""; c.schedule = nil; c.watch = nil
+        if let f = c.fileName, f != "Signed form {date}", f.replacingOccurrences(of: #"\{[a-z]+\}"#, with: "", options: .regularExpression).contains(where: \.isLetter) { c.fileName = nil }
+        for i in c.steps.indices {
+            for k in Self.ownWordKeys { if let v = c.steps[i].settings[k], !["", "For verification only"].contains(v) { c.steps[i].settings[k] = nil } }
+        }
+        return c
+    }
+
     static func imported(from text: String) -> Chain? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.hasPrefix(prefix), let d = String(t.dropFirst(prefix.count)).data(using: .utf8),
               var c = try? JSONDecoder().decode(Chain.self, from: d), c.steps.count <= 12,
-              let first = c.steps.first, c.problem(starting: first.block.takes) == nil else { return nil }
+              let first = c.steps.first, c.problem(starting: first.takes) == nil,
+              // A link can be written by anyone: nothing in it may be longer than what the app's own boxes hold.
+              c.steps.allSatisfy({ $0.settings.count <= 24 && ($0.only?.value.count ?? 0) <= 60 && $0.settings.allSatisfy { $0.key.count <= 24 && $0.value.count <= 200 } }) else { return nil }
+        // Nor does a tool made by hand arrive with recipients, reminders or words already filled in.
+        c = c.withoutOwnWords
         c.id = UUID().uuidString
-        c.schedule = nil           // a pasted tool never arrives with reminders already switched on
+        c.name = String(c.name.components(separatedBy: .newlines).joined(separator: " ").prefix(60)).trimmingCharacters(in: .whitespaces)
+        if c.name.isEmpty { c.name = first.block.title }
+        // What it does is told from its real steps, never from a sentence that came with it (only Tenzy's own are kept).
+        if let b = c.blurb, !ChainTemplates.all.contains(where: { $0.blurb == b }) { c.blurb = nil }
         return c
     }
 }
@@ -1227,7 +1418,7 @@ enum ChainStore {
         let g = AppGroup.defaults
         // One-time move from the app's own defaults (where tools were kept before the share sheet could run them).
         if g.data(forKey: key) == nil, let old = UserDefaults.standard.data(forKey: key) { g.set(old, forKey: key) }
-        guard let d = g.data(forKey: key), let c = try? JSONDecoder().decode([Chain].self, from: d) else { return [] }
+        guard let d = g.data(forKey: key), let c = try? SafeList.decode([Chain].self, from: d) else { return [] }
         return c
     }
     static func save(_ chains: [Chain]) {
@@ -2356,7 +2547,7 @@ enum ToolLink {
     static let live = true
     static let page = "https://manan99991.github.io/tenzy/t.html"
 
-    /// The link for a tool. It never carries recipients, reminder times or a PDF password (see `Chain.shareText`).
+    /// The link for a tool. It carries the steps only (see `Chain.withoutOwnWords`).
     static func link(for chain: Chain) -> String? {
         let text = chain.shareText
         guard text.hasPrefix(Chain.prefix), let d = String(text.dropFirst(Chain.prefix.count)).data(using: .utf8) else { return nil }
