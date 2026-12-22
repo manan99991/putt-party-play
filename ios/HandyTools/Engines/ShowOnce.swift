@@ -72,7 +72,7 @@ enum ShowOnce {
         if converts { add(.convertImage, ["format": format(b.ext).uppercased()]) }
         else if smaller { add(.shrinkImage, ["mb": limit(b.bytes, [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10])]) }
         if turned { r.unsure = "The picture was turned. Tenzy has no step for turning a photo yet." }
-        else if r.steps.isEmpty { r.unsure = "The two pictures are the same size and kind, so what changed can't be measured. Add the step yourself below." }
+        else if r.steps.isEmpty { r.unsure = "The two pictures are the same size and kind, so what changed can't be measured. Add the step yourself in a new helper." }
     }
     /// The same shape of picture, whatever its size.
     private static func near(_ a: Facts, _ b: Facts) -> Bool {
@@ -94,7 +94,8 @@ enum ShowOnce {
         guard old > 0, new > 0 else { return }
         let short = Double(new) < Double(old) * 0.6
         if let from = a.lang, let to = b.lang, base(from) != base(to) {
-            if short, old >= 40 { add(.summarize, sentences(b.text)) }
+            // Languages take different numbers of words for the same thing, so only a clear cut counts as one.
+            if Double(new) < Double(old) * 0.45, old >= 40 { add(.summarize, sentences(b.text)) }
             add(.translate, ["to": base(to)])
             return
         }
@@ -151,7 +152,7 @@ enum ShowOnce {
         if !b.pages.isEmpty, b.pages.count < a.pages.count { add(.pdfPages, ["pages": kept(a.pages, b.pages)]) }
         let share = a.pages.isEmpty ? 1 : Double(max(1, b.pages.count)) / Double(a.pages.count)
         if a.bytes > 0, b.bytes > 0, Double(b.bytes) < Double(a.bytes) * share * 0.7, b.bytes > 0 { add(.pdfShrink, ["mb": limit(b.bytes, [0.5, 1, 2, 5, 10, 20, 25])]) }
-        if r.steps.isEmpty { r.unsure = "The two PDFs have the same pages and size, so what changed can't be measured. Add the step yourself below." }
+        if r.steps.isEmpty { r.unsure = "The two PDFs have the same pages and size, so what changed can't be measured. Add the step yourself in a new helper." }
     }
     /// "1-3, 5": which pages stayed, matched by their words, in order.
     private static func kept(_ a: [String], _ b: [String]) -> String {
@@ -183,7 +184,7 @@ enum ShowOnce {
         if a.sound, !b.sound { add(.videoMute) }
         let share = a.seconds > 0 && b.seconds > 0 ? min(1, b.seconds / a.seconds) : 1
         if a.bytes > 0, b.bytes > 0, Double(b.bytes) < Double(a.bytes) * share * 0.6 { add(.videoShrink, ["mb": limit(b.bytes, [5, 8, 10, 16, 25, 50, 100, 200])]) }
-        if r.steps.isEmpty { r.unsure = "The two videos are the same length, shape and size, so what changed can't be measured. Add the step yourself below." }
+        if r.steps.isEmpty { r.unsure = "The two videos are the same length, shape and size, so what changed can't be measured. Add the step yourself in a new helper." }
     }
     private static func ratio916(_ f: Facts) -> Bool { abs(Double(f.width) / Double(max(1, f.height)) - 0.5625) < 0.02 }
 
