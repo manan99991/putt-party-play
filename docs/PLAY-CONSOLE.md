@@ -10,7 +10,7 @@ Only the account owner can fill these in. Nothing here has been submitted.
 
 | Form | Answer |
 |---|---|
-| Privacy policy | https://manan99991.github.io/tenzy/privacy.html. **Publish the updated `docs/privacy.html` first**: the live page still says nothing is collected on Android, which doesn't match the data safety answers below. |
+| Privacy policy | https://manan99991.github.io/tenzy/privacy.html. Published on 22 December 2026 from the iPhone branch; `docs/privacy.html` here is the same page. A few lines still need fixing for Android, listed below. |
 | Ads | No, the app has no ads |
 | Advertising ID | No, the app doesn't use it |
 | App access | All parts can be reached without a sign-in. Some tools need Tenzy Pro; add a note that reviewers can start the 7-day free trial |
@@ -89,12 +89,23 @@ test isn't kept by us.
 
 0. **Build with track = production.** A manual build on any other track has Pro switched on for everyone, so an internal
    build must never be promoted to production.
-1. Publish the updated privacy page.
+1. Fix the privacy page's Android gaps (next section) and publish it again.
 2. Make new phone screenshots. The eight in `android/fastlane` show an older app.
 3. Check whether Play Console holds listings in other languages. Only English is in this repo, so an old translation
    could still mention clapping.
 4. Fill in the forms above and attach the videos.
 5. Install the release build on a real phone and run through `docs/ANDROID-PARITY.md`, "Not checked on a real phone".
+
+## Privacy page: what isn't right for Android yet
+
+- **Voice typing.** The page only names Apple's speech service. On Android some tools use the phone's own speech app,
+  usually Google's. Tenzy asks it to work offline, but it can send the sound to Google.
+- **Backup.** "Deleting the app deletes all of it" leaves out Android's own backup. If the person has it on, Android can
+  keep a copy of Tenzy's saved data in their Google account. Vault items are encrypted before they're saved.
+- **Downloads.** Translation languages and some picture features are downloaded from Google the first time. Web to Home
+  opens the page at the link you give, for its name and icon. Neither is listed.
+- **iPhone only, but not marked so:** weather from Apple Weather, travel times and arrival reminders, Face ID, Apple's
+  private cloud, and Image Playground. On Android none of these exist (the Vault uses the phone's own lock).
 
 ## Sources
 
