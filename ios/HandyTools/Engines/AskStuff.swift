@@ -156,7 +156,7 @@ enum AskStuff {
                      "week": "woche", "month": "monat", "year": "jahr", "last": "letzte letzten letzter letztes", "next": "nächste nächsten nächster nächstes", "this": "diese diesen dieser dieses", "how many": "viele", "how much": "viel", "when": "wann", "cost": "gekostet kostet", "spent": "ausgegeben", "drive": "gefahren", "buy": "gekauft"],
                     drop: "der die das den dem ein eine einen von vom im in am an auf und oder was wie ich mein meine hat habe bin ist war für mit"),
         "it": table(["receipt": "ricevuta ricevute scontrino", "invoice": "fattura fatture", "task": "attività compito", "mile": "miglia miglio", "medicine": "medicina medicine farmaco", "unpaid": "pagate pagata", "today": "oggi", "yesterday": "ieri", "tomorrow": "domani",
-                     "week": "settimana", "month": "mese", "year": "anno quest'anno", "last": "scorso scorsa", "next": "prossimo prossima", "this": "questo questa quest", "how many": "quanti quante", "how much": "quanto", "when": "quando", "cost": "costato costa", "spent": "speso", "drive": "guidato", "buy": "comprato"],
+                     "week": "settimana", "month": "mese", "year": "anno", "this year": "quest'anno", "last": "scorso scorsa", "next": "prossimo prossima", "this": "questo questa quest", "how many": "quanti quante", "how much": "quanto", "when": "quando", "cost": "costato costa", "spent": "speso", "drive": "guidato", "buy": "comprato"],
                     drop: "il lo la i gli le un una di del della dello dei delle da in a al e o che mio mia miei ho ha è stato non per con"),
         "pt": table(["receipt": "recibo", "invoice": "fatura", "task": "tarefa", "mile": "milha", "medicine": "remédio medicamento", "unpaid": "pagas paga pendente", "today": "hoje", "yesterday": "ontem", "tomorrow": "amanhã",
                      "week": "semana", "month": "mês", "year": "ano", "last": "passado passada", "next": "próximo próxima", "this": "este esta neste nesta", "how many": "quantos quantas", "how much": "quanto", "when": "quando", "cost": "custou custa", "spent": "gastei", "drive": "dirigi", "buy": "comprei"],
@@ -247,10 +247,10 @@ enum AskStuff {
         out += MedStore.shared.meds.map { Item(id: "m\($0.id)", source: .medicine, title: $0.name, detail: [$0.dose, $0.note].filter { !$0.isEmpty }.joined(separator: " · ")) }
         return out + (await Task.detached(priority: .userInitiated) { () -> [Item] in
             var o: [Item] = ReceiptStore.saved().map {
-                Item(id: "r\($0.id)", source: .receipt, title: $0.store.isEmpty ? L("Receipt") : $0.store, detail: ($0.items + [$0.note]).filter { !$0.isEmpty }.joined(separator: ", "), date: $0.purchaseDate ?? $0.addedAt, amount: $0.total, more: $0.rawText)
+                Item(id: "r\($0.id)", source: .receipt, title: $0.store.isEmpty ? L("Receipt") : $0.store, detail: ($0.items + [$0.note]).filter { !$0.isEmpty }.joined(separator: ", "), date: $0.purchaseDate ?? $0.addedAt, amount: $0.total, more: String($0.rawText.prefix(8_000)))
             }
             o += HomeInventory.load().map { Item(id: "h\($0.id)", source: .inventory, title: $0.name, detail: [L($0.room), $0.serial].filter { !$0.isEmpty }.joined(separator: " · "), date: $0.added, amount: $0.value.map { Amount.typed($0) } ?? "") }
-            o += RunHistory.all().map { Item(id: "k\($0.id)", source: .result, title: $0.tool, detail: String(($0.text ?? $0.files.joined(separator: ", ")).prefix(160)), date: $0.when, more: $0.text ?? "") }
+            o += RunHistory.all().map { Item(id: "k\($0.id)", source: .result, title: $0.tool, detail: String(($0.text ?? $0.files.joined(separator: ", ")).prefix(160)), date: $0.when, more: String(($0.text ?? "").prefix(20_000))) }
             for s in RunningList.all() {
                 let rows = RunningList.read(s.file).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
                 for (n, r) in rows.dropFirst().enumerated() {
