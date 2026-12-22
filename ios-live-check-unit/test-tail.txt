@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
-Test Suite 'WindowPhotosTests' passed at 2026-12-22 06:22:17.042.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-Test Suite 'WorkClockTests' started at 2026-12-22 06:22:17.042.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-22 06:22:17.045.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'HandyToolsTests.xctest' failed at 2026-12-22 06:22:17.045.
-	 Executed 1320 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1618.326 (1618.683) seconds
-Test Suite 'All tests' failed at 2026-12-22 06:22:17.046.
-	 Executed 1320 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1618.326 (1618.684) seconds
-2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 1641.771 elapsed -- Testing started completed.
-2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 1641.771 sec, +1641.771 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-Failing tests:
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+2026-12-22 07:10:39.391535-0600 HandyTools[40331:2392561] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|pdfconvert|pdf|damaged|PASS|0.004|Couldn't open that PDF.
+2026-12-22 07:10:43.745367-0600 HandyTools[40331:2393000] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:10:43.934276-0600 HandyTools[40331:2393000] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|pdfsearchable|pdf|good|PASS|0.187|
+2026-12-22 07:10:48.583699-0600 HandyTools[40331:2392998] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:10:53.084507-0600 HandyTools[40331:2392410] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:10:57.449956-0600 HandyTools[40331:2393715] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:10:57.683735-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|pdfsearchable|pdf|damaged|PASS|0.004|Couldn't open that PDF.
+2026-12-22 07:11:02.222194-0600 HandyTools[40331:2393714] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|pdfprotect|pdf|good|PASS|0.428|
+2026-12-22 07:11:06.783156-0600 HandyTools[40331:2393711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:11.324477-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|pdfprotect|pdf|damaged|PASS|0.004|Couldn't open that PDF.
+2026-12-22 07:11:15.741814-0600 HandyTools[40331:2393001] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:15.767701-0600 HandyTools[40331:2393001] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:16.004901-0600 HandyTools[40331:2394367] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|fitit|pdf|good|PASS|0.186|
+ENTRY|fitit|pdf|damaged|PASS|0.186|
+2026-12-22 07:11:20.609942-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|zipmaker|pdf|good|PASS|0.082|
+ENTRY|zipmaker|pdf|damaged|PASS|0.082|
+2026-12-22 07:11:25.230342-0600 HandyTools[40331:2394369] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:27.728494-0600 HandyTools[40331:2394368] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+ENTRY|scrub|image|good|PASS|0.218|
+ENTRY|scrub|image|damaged|PASS|0.043|
+2026-12-22 07:11:29.849883-0600 HandyTools[40331:2394397] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|fitit|image|good|PASS|0.186|
+2026-12-22 07:11:34.485880-0600 HandyTools[40331:2392410] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:39.040435-0600 HandyTools[40331:2394369] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:43.593414-0600 HandyTools[40331:2394367] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|fitit|image|damaged|n/a|0.000|
+ENTRY|studio|image|good|PASS|0.236|
+2026-12-22 07:11:52.938279-0600 HandyTools[40331:2395607] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:11:57.470437-0600 HandyTools[40331:2395608] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+ENTRY|studio|image|damaged|n/a|0.000|
+2026-12-22 07:12:02.007445-0600 HandyTools[40331:2395608] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:12:04.689004-0600 HandyTools[40331:2394367] [default] CSU exception: Failed to create espresso context.
+2026-12-22 07:12:06.646762-0600 HandyTools[40331:2395603] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
