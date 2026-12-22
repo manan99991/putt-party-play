@@ -1,55 +1,104 @@
-commit 886cb812da0a2cffbe05d46bac090bd98f4d6832 run 50927336801 (still running)
-2026-12-22 00:06:13.229410+0000 HandyTools[32916:91414] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-22 00:06:13.678802+0000 HandyTools[32916:91414] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
-2026-12-22 00:06:15.850626+0000 HandyTools[32916:91413] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:33:58)
+Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
+Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.016 seconds).
+Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
+Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' passed (0.001 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
 Test Case '-[HandyToolsTests.BatchRunTests testABigFileCountsForItsSize]' started.
-Test Case '-[HandyToolsTests.BatchRunTests testABigFileCountsForItsSize]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.BatchRunTests testABigFileCountsForItsSize]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.BatchRunTests testStopKeepsWhatIsFinished]' started.
-Test Case '-[HandyToolsTests.BatchRunTests testStopKeepsWhatIsFinished]' passed (0.223 seconds).
+Test Case '-[HandyToolsTests.BatchRunTests testStopKeepsWhatIsFinished]' passed (0.209 seconds).
 Test Case '-[HandyToolsTests.BatchRunTests testTwoAtATimeInOrderAndNeverBackwards]' started.
-Test Case '-[HandyToolsTests.BatchRunTests testTwoAtATimeInOrderAndNeverBackwards]' passed (0.077 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.307 (0.327) seconds
+Test Case '-[HandyToolsTests.BatchRunTests testTwoAtATimeInOrderAndNeverBackwards]' passed (0.076 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.285 (0.286) seconds
+Test Case '-[HandyToolsTests.BillSplitTests testABillThatAddsUpOrIsMisreadIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testABillThatAddsUpOrIsMisreadIsLeftAlone]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testADiscountIsSharedAndTheSharesMatchTheReceipt]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testADiscountIsSharedAndTheSharesMatchTheReceipt]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testAnItemNobodyTookIsShared]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testAnItemNobodyTookIsShared]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testNoPeopleNoShares]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testNoPeopleNoShares]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
 Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.003 seconds).
 Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.172 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.078 seconds).
 Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' passed (0.005 seconds).
 Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.003 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.196 (0.316) seconds
+Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.090 (0.091) seconds
 Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' started.
-Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.121 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.082 seconds).
 Test Case '-[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/CardReadingTests.swift:49: error: -[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany] : XCTAssertEqual failed: ("") is not equal to ("Every Little Thing") - a company whose name reads like a slogan
-Test Case '-[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany]' failed (2.487 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany]' passed (0.009 seconds).
 Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/CardReadingTests.swift:9: error: -[HandyToolsTests.CardReadingTests testNameTitleCompany] : XCTAssertEqual failed: ("") is not equal to ("Priya Raman, PhD")
-Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' failed (0.088 seconds).
-	 Executed 3 tests, with 2 failures (0 unexpected) in 2.696 (2.697) seconds
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.103 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.194 (0.195) seconds
 Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' started.
-2026-12-22 00:07:31.615064+0000 HandyTools[32916:94829] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
-Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (2.368 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (1.076 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' started.
-2026-12-22 00:07:34.652941+0000 HandyTools[32916:99286] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3ac0> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3ac0> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-22 00:07:34.664557+0000 HandyTools[32916:98747] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3b60> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3b60> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-22 00:07:34.694541+0000 HandyTools[32916:99287] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3ac0> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1078d3ac0> connection from pid 32916 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-22 00:07:34.885660+0000 HandyTools[32916:99288] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
-Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (3.208 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (1.381 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.000 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' started.
-2026-12-22 00:07:34.963462+0000 HandyTools[32916:99288] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
-Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.071 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.090 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.004 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.128 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.142 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.013 seconds).
-	 Executed 8 tests, with 0 failures (0 unexpected) in 5.823 (5.828) seconds
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.009 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 2.712 (2.714) seconds
 Test Case '-[HandyToolsTests.ComicPanelsTests testAStripIsNeverHalfCartoonHalfInk]' started.
+Test Case '-[HandyToolsTests.ComicPanelsTests testAStripIsNeverHalfCartoonHalfInk]' passed (4.230 seconds).
+Test Case '-[HandyToolsTests.ComicPanelsTests testFourPhotosBecomeFourPanelsInOrderUpright]' started.
+Test Case '-[HandyToolsTests.ComicPanelsTests testFourPhotosBecomeFourPanelsInOrderUpright]' passed (4.708 seconds).
+Test Case '-[HandyToolsTests.ComicPanelsTests testTheFourShotsDifferAndHoldTheFace]' started.
+Test Case '-[HandyToolsTests.ComicPanelsTests testTheFourShotsDifferAndHoldTheFace]' passed (0.003 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 8.941 (8.942) seconds
+Test Case '-[HandyToolsTests.ContinueRunTests testACheckpointOfAChangedToolIsNotUsed]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testACheckpointOfAChangedToolIsNotUsed]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testAnOptionalStepThatFindsNothingIsSkippedEverywhere]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testAnOptionalStepThatFindsNothingIsSkippedEverywhere]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testItGoesOnFromTheStepThatFailedWithoutRedoingTheOthers]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testItGoesOnFromTheStepThatFailedWithoutRedoingTheOthers]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testStoppingKeepsWhatIsDone]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testStoppingKeepsWhatIsDone]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.022 (0.023) seconds
+Test Case '-[HandyToolsTests.DiarySafetyTests testADayThatCannotBeOpenedIsNeverWrittenOver]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testADayThatCannotBeOpenedIsNeverWrittenOver]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testAKeyIsOnlyMadeWhenThereWasNeverOne]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testAKeyIsOnlyMadeWhenThereWasNeverOne]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testAMoveOnlyRemovesACardThatIsFullyOnTheOtherSide]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testAMoveOnlyRemovesACardThatIsFullyOnTheOtherSide]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testARecordingIsKeptFirstAndItsWordsAddedAfter]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testARecordingIsKeptFirstAndItsWordsAddedAfter]' passed (0.017 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Case '-[HandyToolsTests.EffectFidelityTests testAPageTurnsLikePaper]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testAPageTurnsLikePaper]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' passed (1.001 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 0 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0002951388888888889") is not greater than ("0.02") - flipbook, photo 1: corner 1 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 2 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 3 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("111.58823529411765") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: mirrored
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' failed (15.258 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' passed (9.206 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testTheSavedVideoKeepsThePhotosColours]' started.
