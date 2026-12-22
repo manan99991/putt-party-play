@@ -127,6 +127,7 @@ struct KeepShare: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("keep-kept")
             }
+            if !urls.isEmpty { NotRight(tool: tool) }
         }
         .task(id: urls.map(\.path).joined()) {
             if record, !urls.isEmpty, KeepFiles.firstSighting(urls) {

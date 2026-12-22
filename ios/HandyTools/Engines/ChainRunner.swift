@@ -462,13 +462,14 @@ struct StepRule: Codable, Equatable {
     /// "only if it's over 2 MB"
     var label: String {
         let n = String(format: "%g", number), no = not == true
+        func say(_ k: String) -> String { String(format: L(k), n) }
         switch test {
-        case .says: return (no ? "unless it says" : "only if it says") + " \u{201C}\(value)\u{201D}"
-        case .overMB: return "only if it's \(no ? "under" : "over") \(n) MB"
-        case .overPages: return no ? "only if it has \(n) page\(number == 1 ? "" : "s") or fewer" : "only if it has more than \(n) page\(number == 1 ? "" : "s")"
-        case .overWords: return "only if it's \(no ? "under" : "over") \(n) words"
-        case .overSeconds: return "only if it's \(no ? "shorter" : "longer") than \(n) seconds"
-        case .tall: return no ? "only if it's wide" : "only if it's tall"
+        case .says: return String(format: L(no ? "unless it says “%@”" : "only if it says “%@”"), value)
+        case .overMB: return say(no ? "only if it's under %@ MB" : "only if it's over %@ MB")
+        case .overPages: return say(no ? "only if it has %@ pages or fewer" : "only if it has more than %@ pages")
+        case .overWords: return say(no ? "only if it's under %@ words" : "only if it's over %@ words")
+        case .overSeconds: return say(no ? "only if it's shorter than %@ seconds" : "only if it's longer than %@ seconds")
+        case .tall: return L(no ? "only if it's wide" : "only if it's tall")
         }
     }
 }
@@ -831,7 +832,7 @@ enum ChainRunner {
 
     /// The same content without whatever is unusual about its file, for a step that failed on it: a photo redrawn as plain
     /// upright sRGB of a sensible size, a video as ordinary H.264, a PDF written out again. nil: there is nothing plainer.
-    private static func plainForm(of p: ChainPayload) async -> ChainPayload? {
+    static func plainForm(of p: ChainPayload) async -> ChainPayload? {
         func redraw(_ img: UIImage) -> ChainPayload? {
             guard img.size.width > 0, img.size.height > 0 else { return nil }
             let k = min(1, 3000 / max(img.size.width * img.scale, img.size.height * img.scale))

@@ -2340,6 +2340,9 @@ private struct ChainEditor: View {
     @State private var previews: [StepPreview?] = []
     @State private var inputPreview: StepPreview?
 
+    /// The person's own thing the previews run on, instead of the sample.
+    @State private var own: ChainPayload?
+    @State private var tryingOwn = false
     private var startKind: ChainKind { chain.steps.first?.takes ?? .image }
     private var endKind: ChainKind? { chain.steps.last?.block.gives }
     /// What the person said they start with, before there is a first step to tell us.
@@ -2378,7 +2381,8 @@ private struct ChainEditor: View {
                     startPicker
                 } else {
                     let k = chain.steps.isEmpty ? (startChoice ?? .image) : startKind
-                    node(icon: Self.icon(for: k), title: "You give it \(k.label)", sub: chain.steps.isEmpty ? "Now add a first step. You only see steps that work with \(k.label)." : "Preview uses a sample so you can see each step work.")
+                    node(icon: Self.icon(for: k), title: "You give it \(k.label)", sub: chain.steps.isEmpty ? "Now add a first step. You only see steps that work with \(k.label)." : own == nil ? "Preview uses a sample so you can see each step work." : "Each step below shows what it did to yours. Nothing is saved.")
+                    if !chain.steps.isEmpty { TryYours(kind: k, own: $own, busy: tryingOwn) { Task { await refreshPreviews() } }.padding(.top, HandySpacing.s8) }
                     if chain.steps.isEmpty {
                         Button(L("Start with something else")) { startChoice = nil }.font(HandyFont.caption).padding(.top, HandySpacing.s8)
                     }
@@ -2421,7 +2425,11 @@ private struct ChainEditor: View {
             ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); onSave(c) } }.disabled(!valid) }
         }
-        .task(id: chain.steps) { await refreshPreviews() }
+        .task(id: chain.steps) {
+            // Yours was picked for another kind of start: back to the sample.
+            if let o = own, let k = chain.startsWith, !o.kind.feeds(k) { own = nil }
+            await refreshPreviews()
+        }
         .sheet(isPresented: $showPro) { PaywallView().environmentObject(StoreManager.shared) }
         .sheet(isPresented: $makingReminder) {
             NavigationStack {
@@ -2698,10 +2706,38 @@ private struct ChainEditor: View {
         return nil
     }
 
+    /// Every step on the person's own photo, video, file or words, the way a real run does it, and nothing kept.
+    private func tryOwn(_ given: ChainPayload, _ steps: [ChainStep]) async {
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        if Task.isCancelled { return }
+        tryingOwn = true; defer { tryingOwn = false }
+        var value = given
+        for (i, step) in steps.enumerated() {
+            guard step.gives(from: value.kind) != nil else { previews[i] = .failed("Needs \(step.block.takes.label) from the step above."); return }
+            let now = value
+            if let rule = step.only, !rule.isBlank, await !Task.detached(priority: .userInitiated, operation: { await ChainRunner.holds(rule, now) }).value {
+                if Task.isCancelled { return }
+                previews[i] = .file("\(L("Not needed this time:")) \(rule.label)."); continue
+            }
+            let r = await Task.detached(priority: .userInitiated) { await ChainRunner.perform(step, on: now, dryRun: true) }.value
+            if Task.isCancelled { return }
+            switch r {
+            case .success(let next): value = next; previews[i] = Self.preview(next)
+            case .failure(.nothingFound) where i < steps.count - 1 && (step.block.takes == step.block.gives || step.each == true):
+                previews[i] = .file(L("Found nothing here, so it was skipped — the next steps still ran."))
+            case .failure(let f):
+                previews[i] = .failed(ChainRunView.words(f))
+                for j in (i + 1)..<steps.count { previews[j] = .file(steps[j].block.blurb) }
+                return
+            }
+        }
+    }
+
     private func refreshPreviews() async {
         let steps = chain.steps
         previews = Array(repeating: nil, count: steps.count)
         guard let first = steps.first else { return }
+        if let own { await tryOwn(own, steps); return }
         if [.video, .audio, .pdf].contains(first.takes) {
             // There is no sample video, recording or PDF to try steps on, so say what each one will do instead of showing a result.
             previews = steps.map { s in s.block.unavailable.map { StepPreview.failed($0) } ?? StepPreview.file(s.block.blurb) }
@@ -3015,6 +3051,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// The last single run's input and tool, so "Try another look" can run it again with one choice changed.
     @State private var runInput: ChainPayload?
     @State private var runTool: Chain?
+    @State private var runNotes: [String] = []        // said while it works: how long it usually takes, a low battery
     @State private var runSerial = 0
     @State private var scamChecked: String?
     /// A video waiting for you to pick its part (tools that keep a stretch: stories, reels, first minute).
@@ -3333,7 +3370,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // phone the main thread stayed busy for 30 s+.
                     LiveWorkingCard(tint: heroBlock.tint, icon: heroBlock.icon, fallback: progressValue > 0 ? progressValue : nil,
                                 label: progress.isEmpty ? chain.steps.first.map { "\($0.block.title)…" } ?? "" : progress,
-                                note: "New picks wait until this is done.") {
+                                note: runNotes.isEmpty ? "New picks wait until this is done." : runNotes.joined(separator: " ")) {
                         runTask?.cancel(); runTask = nil
                         busy = false; progress = ""; progressValue = 0; RunProgress.shared.end()
                         message = "Stopped. Nothing was changed — pick it again whenever you like."
@@ -3376,11 +3413,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // A new result is a new card: finish cards keep their own state (the look picked, the picture shown),
                     // so without this a second photo showed the first one's result (27 Nov, emoji art).
                     output(result).id(result.identity)
+                    if case .text = result { NotRight(tool: chain.name) }      // files have it beside Save and Share
                     otherLooks
                 }
                 if !batch.isEmpty { batchView }
                 sendOn
             }.padding(HandySpacing.gutter)
+            .environment(\.notRight, NotRightOffer(retry: canTryAgain ? { tryAnotherWay() } : nil, steps: chain.steps.map(\.block.title).joined(separator: ", ")))
             .animation(.easeOut(duration: HandyMotion.base), value: busy)
             // 10 Dec, Manan's iPhone: the finished video sat below a big "Choose another video" card, off screen.
             // When a result arrives, the page brings it into view.
@@ -4353,7 +4392,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             progress = "Transcribing on your phone… about as long as the recording. It never leaves your phone."
         } else { progress = "" }
         let tool = runChain
-        runInput = input; runTool = tool; runSerial += 1
+        runInput = input; runTool = tool; runSerial += 1; runNotes = []
         let multiStep = tool.steps.count > 1
         let name = chain.name, mine = runSerial
         runTask = Task {
@@ -4367,6 +4406,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             originalPhoto = original; inputPhoto = pic
             passportSource = wantsPassport ? pic : nil
             boardSource = wantsBoard ? pic : nil
+            // Room, an empty or locked file, the battery: said before the work, not after it failed.
+            let (thing, unusable) = await Task.detached(priority: .userInitiated) { await RunCheck.measure(input) }.value
+            let ready = RunCheck.check(tool, thing, phone: RunCheck.phone(), rate: from == nil ? RunCheck.rate(tool) : nil)
+            if Task.isCancelled { return }
+            if let no = unusable ?? ready.stop { busy = false; boardSource = nil; passportSource = nil; message = no; return }
+            runNotes = ready.notes
+            let began = Date()
             // Completion keeps the job alive if the user switches away and notifies them when it's done.
             let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results") {
                 await ChainRunner.runReport(tool, input: input, from: from)
@@ -4376,6 +4422,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if mine == runSerial, !busy, rep.checkpoint != nil { report = rep; message = nil }
                 return
             }
+            if rep.completed, from == nil { RunCheck.learn(tool, thing, took: Date().timeIntervalSince(began)) }
             let box = await Self.outbox(rep.result, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false
@@ -4393,6 +4440,26 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     message = ChainRunView.words(f)
                 }
             }
+        }
+    }
+
+    /// "This isn't right": the same thing given in another form. Words someone typed have only the one.
+    private var canTryAgain: Bool {
+        guard !busy, batch.isEmpty, let i = runInput else { return false }
+        if case .text = i { return false }
+        return true
+    }
+    private func tryAnotherWay() {
+        guard let input = runInput else { return }
+        let before = result, tool = runChain
+        busy = true; progress = "Trying it another way…"; progressValue = 0
+        Task {
+            guard let other = await Task.detached(priority: .userInitiated, operation: { await ChainRunner.anotherWay(input, for: tool) }).value else {
+                busy = false; result = before
+                message = "There's no other way to give this one to the tool. A clearer or closer copy usually helps most."
+                return
+            }
+            go(other)
         }
     }
 
