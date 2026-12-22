@@ -21,6 +21,9 @@ enum ChainPlanner {
         var g = guess(text)
         // Every job the sentence names, not just the first one a rule recognised; what can't be done is said.
         var cannot: [String] = []
+        if let c = g?.chain, c.steps.contains(where: { $0.only != nil || $0.each == true }) {
+            return Plan(chain: c, usedModel: false, guessed: g?.sure != true)
+        }
         if let raw = g {
             let done = PlanComplete.finish(raw.chain, ask: text)
             g = (done.chain, raw.sure); cannot = done.cannot
@@ -55,6 +58,24 @@ enum ChainPlanner {
 
     /// The tool for a sentence, and whether the sentence said enough to be sure of it.
     static func guess(_ ask: String) -> (chain: Chain, sure: Bool)? {
+        let clean = PlannerWords.tidy(PlanReader.english(ask))
+        func named(_ c: Chain) -> Chain { var n = c; n.name = ChainText.toolName(ask: ask, chain: c); return n }
+        if let said = RuleReader.condition(clean), let g = guess(said.rest) {
+            let other = said.without.contains(where: \.isLetter) ? guess(said.without)?.chain : nil
+            let sized = number(near: ["mb", "megabyte", "kb"], in: " " + said.rest + " ") != nil
+            if let c = RuleReader.put(said.rule, on: g.chain, except: other, sized: sized) { return (named(c), g.sure) }
+        }
+        if let r = clean.range(of: RuleReader.everyPage, options: .regularExpression) {
+            let photo = (clean[..<r.lowerBound] + " " + clean[r.upperBound...]).replacingOccurrences(of: #"\bpdfs?\b"#, with: "photo", options: .regularExpression)
+            if let g = plainGuess(photo.contains("photo") ? photo : photo + " photo"), g.chain.startsWith == .image, let c = RuleReader.onPages(g.chain) { return (named(c), g.sure) }
+        }
+        if let r = clean.range(of: RuleReader.everyLine, options: .regularExpression),
+           let g = plainGuess(clean[..<r.lowerBound] + " text " + clean[r.upperBound...]), let c = RuleReader.onLines(g.chain) { return (named(c), g.sure) }
+        return plainGuess(ask)
+    }
+
+    /// The tool for a sentence with no conditions in it.
+    private static func plainGuess(_ ask: String) -> (chain: Chain, sure: Bool)? {
         let clean = PlannerWords.tidy(PlanReader.english(ask))
         let first = firstGuess(ask, clean)
         // 22 Dec: every job the words name, not only the first one a rule knows. The first plan stays when it does them all.

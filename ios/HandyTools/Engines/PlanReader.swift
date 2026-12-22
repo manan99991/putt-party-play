@@ -302,3 +302,114 @@ enum PlanReader {
         ("文章", "article text"), ("文字", "text"), ("网页", "web page"), ("消息", "message"), ("短信", "message"), ("名片", "business card"), ("日历", "calendar"), ("报销", "expenses"), ("变小", "smaller"), ("缩小", "smaller"), ("压缩", "compress"), ("去掉", "remove"), ("删除", "remove"), ("去除", "remove"), ("翻译", "translate"), ("成英文", "to english"), ("成英语", "to english"), ("成中文", "to chinese"),
         ("转成文字", "transcribe"), ("总结", "summarize"), ("摘要", "summarize"), ("朗读", "read out loud"), ("人脸", "faces"), ("打码", "blur faces"), ("发邮件", "and email it"), ("用邮件", "by email"), ("静音", "mute"), ("字幕", "captions"), ("转成gif", "into a gif"), ("诈骗", "scam"), ("菜单", "menu")]
 }
+
+/// "Only if", "unless" and "on every page" in a described tool (22 Dec). The condition is taken out of the sentence, the rest
+/// is planned as before, and the condition goes on the steps its own part of the sentence asked for.
+enum RuleReader {
+    struct Said { let rest: String; let without: String; let rule: StepRule }
+
+    private static let numbers = ["one": 1.0, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10]
+    private static let more = #"over|above|bigger than|larger than|more than|longer than|exceeds?|at least"#
+    private static let less = #"under|below|smaller than|less than|fewer than|shorter than"#
+
+    /// The first condition Tenzy can judge, or nil. "Check if this is a scam" asks a question; it isn't a condition.
+    static func condition(_ clean: String) -> Said? {
+        let s = clean
+        let lead = #"(?<!check )(?<!see )(?<!tell me )(?<!know )(?<!ask )(?<!out )(?:\bbut )?(?:\bonly )?\b(if|when|whenever|unless) (?:(?:it|they|this|that|there|(?:the|my|a|an|any) \w+)(?:'s| is| are| has| have)? ?)?"#
+        let n = #"(\d+(?:\.\d+)?|one|two|three|four|five|six|ten)"#
+        let bare = #"(?:is |are |has |have |isn't |is not |not |already )*"#
+        func groups(_ p: String) -> (Range<String.Index>, [String])? {
+            guard let re = try? NSRegularExpression(pattern: p, options: .caseInsensitive), let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), let r = Range(m.range, in: s) else { return nil }
+            return (r, (1..<m.numberOfRanges).map { Range(m.range(at: $0), in: s).map { String(s[$0]) } ?? "" })
+        }
+        func value(_ w: String) -> Double { Double(w) ?? numbers[w.lowercased()] ?? 0 }
+        func text(_ v: Double) -> String { String(format: "%g", v) }
+        func flip(_ word: String, _ r: Range<String.Index>, _ base: Bool) -> Bool? {
+            let no = s[r].range(of: #"\b(?:isn't|is not|not|doesn't|does not|don't|do not)\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+            return ((word.lowercased() == "unless") != no) != base ? true : nil
+        }
+        var hit: (Range<String.Index>, StepRule)?
+        if let (r, g) = groups(lead + bare + "(\(more)|\(less)) " + n + #" ?(mb|megabytes?|megs?|kb|kilobytes?|gb)\b"#) {
+            let v = value(g[2]) * (g[3].lowercased().hasPrefix("k") ? 0.001 : g[3].lowercased() == "gb" ? 1000 : 1)
+            hit = (r, StepRule(test: .overMB, value: text(v), not: flip(g[0], r, isLess(g[1]))))
+        } else if let (r, g) = groups(lead + bare + "(\(more)|\(less)) " + n + #" pages?\b"#) {
+            hit = (r, StepRule(test: .overPages, value: text(value(g[2])), not: flip(g[0], r, isLess(g[1]))))
+        } else if let (r, g) = groups(lead + bare + "(\(more)|\(less)) " + n + #" words?\b"#) {
+            hit = (r, StepRule(test: .overWords, value: text(value(g[2])), not: flip(g[0], r, isLess(g[1]))))
+        } else if let (r, g) = groups(lead + bare + "(\(more)|\(less)) (?:a |an )?" + n + #"? ?(seconds?|secs?|minutes?|mins?|hours?)\b"#) {
+            let k = g[3].hasPrefix("m") ? 60.0 : g[3].hasPrefix("h") ? 3600 : 1
+            hit = (r, StepRule(test: .overSeconds, value: text((g[2].isEmpty ? 1 : value(g[2])) * k), not: flip(g[0], r, isLess(g[1]))))
+        } else if let (r, g) = groups(lead + bare + #"(tall|portrait|vertical|wide|landscape|horizontal)\b"#) {
+            hit = (r, StepRule(test: .tall, not: flip(g[0], r, ["wide", "landscape", "horizontal"].contains(g[1].lowercased()))))
+        } else if let (r, g) = groups(lead + #"(?:doesn't |does not |don't |do not )?(?:says?|mentions?|contains?|includes?|has|have|with|got)?(?: ?the)? ?(?:words?|phrase)? ?["\u{201C}\u{2018}']?((?<=["\u{201C}\u{2018}'])[^"\u{201D}\u{2019}']{1,40}|[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)?)["\u{201D}\u{2019}']?(?= ?(?:,|;|$|\band\b|\bthen\b|\bin it\b|\bon it\b|\bsomewhere\b))(?: (?:in|on) it\b)?"#),
+                  s[r].range(of: #"\b(?:say|says|mention|mentions|contain|contains|include|includes|word|words|phrase)\b"#, options: [.regularExpression, .caseInsensitive]) != nil {
+            let w = g[1].trimmingCharacters(in: .whitespaces)
+            guard !w.isEmpty, !["it", "the", "word", "so"].contains(w.lowercased()) else { return nil }
+            hit = (r, StepRule(test: .says, value: w, not: flip(g[0], r, false)))
+        }
+        guard let (r, rule) = hit else { return nil }
+        // The part of the sentence it belongs to: what follows it when it comes first, otherwise what it was said after.
+        let stops = #",|;|\band then\b|\bthen\b|\band\b"#
+        let before = s[..<r.lowerBound], after = s[r.upperBound...]
+        let from = lastStop(before, stops)
+        let mine: Range<String.Index>
+        if before[from...].contains(where: \.isLetter) { mine = from..<r.lowerBound }
+        else {
+            let start = after.firstIndex { !$0.isWhitespace && $0 != "," } ?? after.endIndex
+            let end = after[start...].range(of: stops, options: [.regularExpression, .caseInsensitive])?.lowerBound ?? after.endIndex
+            mine = start..<end
+        }
+        func join(_ a: Substring, _ b: Substring) -> String {
+            (a.trimmingCharacters(in: CharacterSet(charactersIn: " ,;")) + " , " + b.trimmingCharacters(in: CharacterSet(charactersIn: " ,;"))).trimmingCharacters(in: CharacterSet(charactersIn: " ,;"))
+        }
+        let rest = join(before, after)
+        let without = mine.lowerBound < r.lowerBound ? join(s[..<mine.lowerBound], after) : join(before, s[mine.upperBound...])
+        return Said(rest: rest, without: without, rule: rule)
+    }
+    private static func isLess(_ w: String) -> Bool { w.range(of: "^(?:\(less))$", options: [.regularExpression, .caseInsensitive]) != nil }
+    private static func lastStop(_ s: Substring, _ stops: String) -> String.Index {
+        var at = s.startIndex, from = s.startIndex
+        while let r = s.range(of: stops, options: [.regularExpression, .caseInsensitive], range: from..<s.endIndex) { at = r.upperBound; from = r.upperBound }
+        return at
+    }
+
+    /// `whole`: the tool for the sentence without its condition; `other`: for the sentence without that part altogether.
+    static func put(_ rule: StepRule, on whole: Chain, except other: Chain?, sized: Bool) -> Chain? {
+        guard var kind = whole.startsWith else { return nil }
+        let keep = Set((other?.steps ?? []).map(\.block))
+        var c = whole, did = false
+        for i in c.steps.indices {
+            let given = kind
+            kind = c.steps[i].gives(from: kind) ?? c.steps[i].block.gives
+            guard !keep.contains(c.steps[i].block), StepRule.tests(for: given).contains(rule.test) else { continue }
+            var t = c
+            t.steps[i].only = rule
+            // "Shrink it if it's over 2 MB" means down to 2 MB, when no other size was said.
+            if rule.test == .overMB, rule.not != true, !sized, [.shrinkImage, .videoShrink, .pdfShrink].contains(t.steps[i].block) { t.steps[i].settings["mb"] = rule.value }
+            if t.problem(starting: whole.startsWith ?? given) == nil { c = t; did = true }
+        }
+        return did ? c : nil
+    }
+
+    // MARK: Every page, every line
+
+    static let everyPage = #"\b(?:on|in|of|from|for|to)? ?(?:every|each|all(?: of)?(?: the| its| my)?) (?:single )?pages?\b(?: (?:of|in) (?:the|this|my|a) pdf)?"#
+    static let everyLine = #"\b(?:on|in|of|from|for)? ?(?:every|each) (?:single )?(?:line|sentence|item)\b|\bline by line\b"#
+
+    /// Marks a photo's steps to be done on each page of a PDF; nil when some of them can't be.
+    static func onPages(_ photo: Chain) -> Chain? {
+        var c = photo
+        c.steps.removeAll { $0.block == .photoPdf }
+        guard !c.steps.isEmpty else { return nil }
+        for i in c.steps.indices where c.steps[i].block.takes == .image {
+            guard ChainStep.canRepeat(c.steps[i].block) else { return nil }
+            c.steps[i].each = true
+        }
+        return c.steps[0].each == true && c.problem(starting: .pdf) == nil ? c : nil
+    }
+    static func onLines(_ text: Chain) -> Chain? {
+        guard text.startsWith == .text, let i = text.steps.firstIndex(where: { [.translate, .rewrite, .cleanLinks].contains($0.block) }) else { return nil }
+        var c = text; c.steps[i].each = true
+        return c
+    }
+}

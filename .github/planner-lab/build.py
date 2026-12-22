@@ -40,8 +40,10 @@ enum ChainMedia { static func unavailable(_ b: Block) -> String? { nil } }
 enum ListFormatter { static func localizedString(byJoining a: [String]) -> String { a.joined(separator: ", ") } }''')
 open(out + '/Sources/lab/Model.swift', 'w').write('import Foundation\n' + '\n\n'.join(parts))
 for f in ('ChainPlanner', 'PlanCheck', 'PlanComplete', 'PlanReader'): open(f'{out}/Sources/lab/{f}.swift', 'w').write(read(E + f + '.swift'))
+# conditions: exact steps and rules
 strip = lambda s: re.sub(r'^(@testable )?import (XCTest|HandyTools)\n', '', s, flags=re.M)
 open(out + '/Sources/lab/Requests.swift', 'w').write(strip(read('ios/HandyToolsTests/PlannerRequests.swift')))
+open(out + '/Sources/lab/RuleRequests.swift', 'w').write(strip(read('ios/HandyToolsTests/RuleRequests.swift')))
 ct = strip(read('ios/HandyToolsTests/PlannerCorpusTests.swift'))
 i = ct.index('final class PlannerCorpusTests'); ct = ct[:i] + ct[i:].replace('final class PlannerCorpusTests: XCTestCase {', 'enum Corpus {', 1)
 a = ct.index('    func testDescribeItUnderstandsEverydayRequests'); b = ct.index('    /// What a person gets from the rules alone'); c = ct.index('    /// The bars are what')
@@ -53,6 +55,7 @@ for (name, set) in [("first set", old), ("working", PlannerRequests.working)] {
     print("LAB \\(name) \\(set.count - m.count)/\\(set.count) = \\(Int(100 * Double(set.count - m.count) / Double(set.count)))%")
     m.forEach { print("LAB   \\($0)") }
 }
+for r in RuleRequests.all { let got = ChainPlanner.guess(r.ask).map { RuleRequests.told($0.chain) } ?? "nothing"; print("LAB rule \(got == r.want ? "ok  " : "MISS") \(r.ask) -> \(got)") }
 let h = PlannerRequests.heldOut, w = h.filter { Corpus.miss($0) != nil }.count
 print("LAB held out \\(h.count - w)/\\(h.count) = \\(Int(100 * Double(h.count - w) / Double(h.count)))% (its misses are never printed)")
 ''')

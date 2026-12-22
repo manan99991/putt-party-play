@@ -461,7 +461,7 @@ struct StepRule: Codable, Equatable {
 
     /// "only if it's over 2 MB"
     var label: String {
-        let n = number.formatted(.number.precision(.fractionLength(0...2))), no = not == true
+        let n = String(format: "%g", number), no = not == true
         switch test {
         case .says: return (no ? "unless it says" : "only if it says") + " \u{201C}\(value)\u{201D}"
         case .overMB: return "only if it's \(no ? "under" : "over") \(n) MB"
