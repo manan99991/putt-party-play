@@ -39,3 +39,4 @@ HandyToolsTests/CartoonWordingTests
 HandyToolsTests/PermissionTextTests
 HandyToolsTests/BigFileTests
 HandyToolsTests/FinishedAlertTests
+HandyToolsTests/KeptResultsTests
