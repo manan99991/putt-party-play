@@ -39,7 +39,7 @@ enum ToolSchedules {
                 for w in wanted {
                     let c = UNMutableNotificationContent()
                     c.title = w.tool.name
-                    c.body = "Time to run this tool. Tap to open it."
+                    c.body = L("Time to run this tool. Tap to open it.")
                     c.sound = .default
                     c.userInfo = ["tool": w.tool.id]
                     center.add(UNNotificationRequest(identifier: w.id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: w.when, repeats: true)))
@@ -52,8 +52,8 @@ enum ToolSchedules {
     /// Test run: the reminder exactly as it will arrive, in 5 seconds. Tapping it opens the tool (once it's saved).
     static func testRun(name: String, toolID: String?) async {
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + (name.isEmpty ? "Your tool" : name)
-        c.body = "Time to run this tool. Tap to open it."
+        c.title = L("Test") + " · " + (name.isEmpty ? L("My tool") : L(name))
+        c.body = L("Time to run this tool. Tap to open it.")
         c.sound = .default
         if let toolID { c.userInfo = ["tool": toolID] }
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "tool-test-\(UUID().uuidString)", content: c,
