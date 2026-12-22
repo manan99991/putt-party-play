@@ -30,7 +30,8 @@ while true; do
   pid=$(pgrep -f "HandyTools\.app/HandyTools( |$)" | head -1)
   # 22 Dec: attaching to an app that is still starting makes iOS wait for this script on every library it loads
   # (dyld blockOnSynchronousEvent), which added about a second to the launch and failed the freeze tests: in two runs the
-  # launches that went over 1.8 s were exactly the ones sampled while starting. What it saw in those seconds was thrown away
+  # launches that went over 1.8 s were exactly the ones sampled while starting. (Later the same day all launches went over
+  # without it, on a Mac out of memory, so this was at most part of the cause.) What it saw in those seconds was thrown away
   # below anyway ("cold start"), so it now waits until the app is up. A launch that hangs is still seen, 6 s in.
   if [ -n "$pid" ]; then
     age=$(ps -o etime= -p "$pid" 2>/dev/null | tr -d ' ')   # [[dd-]hh:]mm:ss
