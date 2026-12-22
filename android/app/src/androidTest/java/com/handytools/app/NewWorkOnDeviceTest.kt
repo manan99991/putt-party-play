@@ -78,6 +78,8 @@ import kotlin.math.abs
 class NewWorkOnDeviceTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
     private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
+    /** The "it's in Recently deleted" note stays up until OK is tapped, as it should: don't leave it over the next test's page. */
+    @org.junit.After fun putTheNoteAway() { com.handytools.app.tools.bin.DeletedNotice.message.value = null; KeptPages.ready = null }
     private fun log(s: String) = Log.i("NEWWORK", "NEWWORK| $s")
 
     private fun picture(hue: Float): File {
@@ -285,11 +287,12 @@ class NewWorkOnDeviceTest {
         com.handytools.app.ui.Onboarding.markSeen(ctx)
         for (route in listOf("builder", "recentlydeleted", "planner", "video", "sorted", "settings")) {
             ctx.startActivity(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", route).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
-            val back = device.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.descContains("Back").pkg(ctx.packageName)), 30_000)
-            if (route == "settings") { log("settings back button: ${back != null}"); continue }     // a tab of Home, left by the bar below
-            assertTrue("$route has a close button", back != null)
-            log("$route: close button at ${back.visibleBounds}, clock ends at $bar")
-            assertTrue("$route: the close button is below the clock", back.visibleBounds.top >= bar)
+            Thread.sleep(3_000)       // the page before it has gone
+            val top = (1..20).firstNotNullOfOrNull { runCatching { device.findObject(androidx.test.uiautomator.By.descContains("Back").pkg(ctx.packageName))?.visibleBounds }.getOrNull() ?: run { Thread.sleep(500); null } }
+            if (route == "settings") { log("settings back button: ${top != null}"); continue }     // a tab of Home, left by the bar below
+            assertTrue("$route has a close button", top != null)
+            log("$route: close button at $top, clock ends at $bar")
+            assertTrue("$route: the close button is below the clock", top!!.top >= bar)
         }
         device.pressHome()
     }

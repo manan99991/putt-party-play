@@ -153,9 +153,9 @@ class BuilderParityScreensTest {
 
     @Test fun contactsFindsFiltersAndMergesMadeUpPeople() {
         removeMadeUpContacts()
-        // Sam and Samuel with one number are one person twice. Zoe shares that number too (a home landline) and is someone else.
-        addContact("Sam", "+1 555 010 0111", null)
-        addContact("Samuel", "+1 555 010 0111", "sam@example.test")
+        // Marisel and Marisela with one number are one person twice. Zoe shares that number too (a home landline) and is someone else.
+        addContact("Marisel", "+1 555 010 0111", null)
+        addContact("Marisela", "+1 555 010 0111", "sam@example.test")
         addContact("Zoe", "+1 555 010 0111", "zoe@example.test")
         addContact("Ben", null, "ben@example.test")
         rule.setContent { HandyTheme { ContactsScreen() } }
@@ -167,11 +167,11 @@ class BuilderParityScreensTest {
         rule.waitUntil(10_000) { rule.onAllNodesWithText("4 contacts").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Ben $tag").fetchSemanticsNodes().let { assertEquals(1, it.size) }
 
-        // Sam and Samuel are one person twice: Clean up offers to merge them, and the merge leaves one.
+        // Marisel and Marisela are one person twice: Clean up offers to merge them, and the merge leaves one.
         rule.onNodeWithTag("contacts-search").performTextReplacement("")
         val before = ContactsEngine.scan(ctx).duplicateGroups.filter { g -> g.any { it.name.contains(tag) } }
-        assertEquals("one group: Sam and Samuel", listOf(setOf("Sam $tag", "Samuel $tag")), before.map { g -> g.map { it.name }.toSet() })
-        rule.onAllNodesWithText("Samuel $tag", substring = true)[0].performScrollTo().assertIsDisplayed()
+        assertEquals("one group: Marisel and Marisela", listOf(setOf("Marisel $tag", "Marisela $tag")), before.map { g -> g.map { it.name }.toSet() })
+        rule.onAllNodesWithText("Marisela $tag", substring = true)[0].performScrollTo().assertIsDisplayed()
         rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
         rule.onAllNodesWithText("Merge 2 into one")[0].performScrollTo().performClick()
         rule.onNode(hasText("Merge") and !hasText("Merge 2 into one")).performClick()
