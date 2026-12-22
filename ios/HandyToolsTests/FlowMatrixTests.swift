@@ -126,18 +126,28 @@ final class FlowMatrixTests: XCTestCase {
                 }
             } else if ext == "pdf" {
                 guard let doc = PDFDocument(data: d) else { return bad + ["the PDF doesn't open"] }
-                if !doc.isLocked, doc.pageCount < 1 { bad.append("a PDF with no pages") }
+                let wasLocked = doc.isLocked
+                if wasLocked, !doc.unlock(withPassword: setting(.pdfLock, "password") ?? "") { bad.append("its own password doesn't open it") }
+                if doc.pageCount < 1 { bad.append("a PDF with no pages") }
                 if last == .photoPdf || blocks.contains(.photoPdf), !(doc.string ?? "").uppercased().contains("AGREEMENT") { bad.append("its words can't be searched") }
-                if last == .textPdf, !(doc.string ?? "").contains("library") { bad.append("its words are missing") }
+                if last == .textPdf {
+                    // From a photo: the longest word read on it must be in the document made from it.
+                    var word = "library"
+                    if blocks.first == .readText, case .file(let p, _) = given, let img = UIImage(data: p) {
+                        word = ChainText.documentText(ChainText.readDocument(img)).split { !$0.isLetter }.max { $0.count < $1.count }.map(String.init) ?? word
+                    }
+                    if !(doc.string ?? "").lowercased().contains(word.lowercased()) { bad.append("its words are missing (looked for \(word))") }
+                }
                 if last == .pdfPages, setting(.pdfPages, "pages") == "1", doc.pageCount != 1 { bad.append("\(doc.pageCount) pages, not 1") }
-                if last == .pdfLock, setting(.pdfLock, "password")?.isEmpty == false, !doc.isLocked { bad.append("it opens without the password") }
+                if last == .pdfLock, setting(.pdfLock, "password")?.isEmpty == false, !wasLocked { bad.append("it opens without the password") }
                 if let mb = setting(.pdfShrink, "mb").flatMap(Double.init), last == .pdfShrink, Double(d.count) > mb * 1_000_000 { bad.append("\(d.count) bytes, over \(mb) MB") }
             } else if ChainPayload.isAudio(ext) {
                 let u = FileManager.default.temporaryDirectory.appendingPathComponent("flow-\(UUID().uuidString).\(ext)"); try d.write(to: u)
                 defer { try? FileManager.default.removeItem(at: u) }
                 let m = try await media(u)
                 if m.seconds < 0.5 { bad.append("the sound is \(m.seconds) s long") }
-                if last == .videoAudio, abs(m.seconds - 4) > 0.4 { bad.append("4 s of video gave \(m.seconds) s of sound") }
+                let length = min(4, setting(.videoTrim, "secs").flatMap(Double.init) ?? 4)
+                if last == .videoAudio, abs(m.seconds - length) > 0.4 { bad.append("\(length) s of video gave \(m.seconds) s of sound") }
             } else {
                 let t = String(data: d, encoding: .utf8) ?? ""
                 switch ext {

@@ -194,8 +194,11 @@ final class LegacyVideoDecoder {
     func seek(to seconds: Double) {
         guard let fc = fmt, let vc = vCtx else { return }
         let want = max(0, duration > 0 ? min(seconds, max(0, duration - 0.2)) : seconds)
-        let ts = Int64((want + startSeconds) * Double(AV_TIME_BASE))
-        guard av_seek_frame(fc, -1, ts, AVSEEK_FLAG_BACKWARD) >= 0 else { return }
+        // These files have no index: the reader stops at any piece near the moment, often after the last whole picture, and
+        // the next one can be half a second on. So it starts a little earlier (or from the top) and reads up to the moment.
+        let ts = Int64((want - 1.5 + startSeconds) * Double(AV_TIME_BASE))
+        let went = want < 1.5 ? av_seek_frame(fc, -1, 0, AVSEEK_FLAG_BYTE) : av_seek_frame(fc, -1, ts, AVSEEK_FLAG_BACKWARD)
+        guard went >= 0 else { return }
         avcodec_flush_buffers(vc)
         if let ac = aCtx { avcodec_flush_buffers(ac) }
         avfilter_graph_free(&graph); bufSrc = nil; bufSink = nil; graphTried = false

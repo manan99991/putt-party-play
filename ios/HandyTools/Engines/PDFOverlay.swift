@@ -61,8 +61,16 @@ enum PDFOverlay {
             }
             // The original page, as vectors, turned upright into the displayed box.
             ctx.saveGState()
-            page.transform(ctx, for: .mediaBox)
-            page.draw(with: .mediaBox, to: ctx)
+            if page.rotation % 360 != 0 || page.bounds(for: .mediaBox).origin != .zero, let raw = page.pageRef {
+                // 22 Dec: PDFKit turned a page stored sideways twice here, so signing or marking a scan saved it blank or
+                // upside down. The page itself is asked how it lies, once.
+                ctx.concatenate(raw.getDrawingTransform(.mediaBox, rect: box, rotate: 0, preserveAspectRatio: true))
+                ctx.drawPDFPage(raw)
+                for a in page.annotations where a.shouldDisplay { a.draw(with: .mediaBox, in: ctx) }
+            } else {
+                page.transform(ctx, for: .mediaBox)
+                page.draw(with: .mediaBox, to: ctx)
+            }
             ctx.restoreGState()
             // Whatever goes on top, in UIKit (top-left) coordinates.
             ctx.saveGState()
