@@ -341,7 +341,7 @@ enum RuleReader {
             hit = (r, StepRule(test: .overSeconds, value: text((g[2].isEmpty ? 1 : value(g[2])) * k), not: flip(g[0], r, isLess(g[1]))))
         } else if let (r, g) = groups(lead + bare + #"(tall|portrait|vertical|wide|landscape|horizontal)\b"#) {
             hit = (r, StepRule(test: .tall, not: flip(g[0], r, ["wide", "landscape", "horizontal"].contains(g[1].lowercased()))))
-        } else if let (r, g) = groups(lead + #"(?:doesn't |does not |don't |do not )?(?:says?|mentions?|contains?|includes?|has|have|with|got)?(?: ?the)? ?(?:words?|phrase)? ?["\u{201C}\u{2018}']?((?<=["\u{201C}\u{2018}'])[^"\u{201D}\u{2019}']{1,40}|[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)?)["\u{201D}\u{2019}']?(?= ?(?:,|;|$|\band\b|\bthen\b|\bin it\b|\bon it\b|\bsomewhere\b))(?: (?:in|on) it\b)?"#),
+        } else if let (r, g) = groups(lead + #"(?:doesn't |does not |don't |do not )?(?:says?|mentions?|contains?|includes?|has|have|with|got)?(?: ?the)? ?(?:words?|phrase)? ?["\x{201C}\x{2018}']?((?<=["\x{201C}\x{2018}'])[^"\x{201D}\x{2019}']{1,40}|[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)?)["\x{201D}\x{2019}']?(?= ?(?:,|;|$|\band\b|\bthen\b|\bin it\b|\bon it\b|\bsomewhere\b))(?: (?:in|on) it\b)?"#),
                   s[r].range(of: #"\b(?:say|says|mention|mentions|contain|contains|include|includes|word|words|phrase)\b"#, options: [.regularExpression, .caseInsensitive]) != nil {
             let w = g[1].trimmingCharacters(in: .whitespaces)
             guard !w.isEmpty, !["it", "the", "word", "so"].contains(w.lowercased()) else { return nil }

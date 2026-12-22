@@ -55,6 +55,7 @@ for (name, set) in [("first set", old), ("working", PlannerRequests.working)] {
     print("LAB \\(name) \\(set.count - m.count)/\\(set.count) = \\(Int(100 * Double(set.count - m.count) / Double(set.count)))%")
     m.forEach { print("LAB   \\($0)") }
 }
+for a in ["make my voice sound like a robot", "translate this pdf to spanish", "summarize my meeting recording and email it", "make my video smaller for whatsapp", "make a png from this heic", "turn this photo into a pencil sketch", "shrink a photo to 500 kb", "translate this menu into french"] { if let c = ChainPlanner.guess(a)?.chain { print("LAB name \(a) => \(c.name) \(c.steps.map { $0.block.rawValue + " " + $0.settings.sorted { $0.key < $1.key }.map { $0.key + "=" + $0.value }.joined(separator: ",") })") } }
 for r in RuleRequests.all { let got = ChainPlanner.guess(r.ask).map { RuleRequests.told($0.chain) } ?? "nothing"; print("LAB rule \(got == r.want ? "ok  " : "MISS") \(r.ask) -> \(got)") }
 let h = PlannerRequests.heldOut, w = h.filter { Corpus.miss($0) != nil }.count
 print("LAB held out \\(h.count - w)/\\(h.count) = \\(Int(100 * Double(h.count - w) / Double(h.count)))% (its misses are never printed)")
