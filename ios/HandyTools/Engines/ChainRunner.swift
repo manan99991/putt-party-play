@@ -1367,7 +1367,7 @@ extension Chain {
         c.finish?.to = ""; c.schedule = nil; c.watch = nil
         if let f = c.fileName, f != "Signed form {date}", f.replacingOccurrences(of: #"\{[a-z]+\}"#, with: "", options: .regularExpression).contains(where: \.isLetter) { c.fileName = nil }
         for i in c.steps.indices {
-            for k in Self.ownWordKeys { if let v = c.steps[i].settings[k], !["", "For verification only"].contains(v) { c.steps[i].settings[k] = nil } }
+            for k in Self.ownWordKeys { if let v = c.steps[i].settings[k], !["", "For verification only", RunningList.defaultName].contains(v) { c.steps[i].settings[k] = nil } }
         }
         return c
     }

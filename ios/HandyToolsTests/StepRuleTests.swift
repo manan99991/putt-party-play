@@ -60,10 +60,10 @@ final class StepRuleTests: XCTestCase {
     func testAPhotoStepOnEveryPageOfAPDF() async throws {
         let c = tool([ChainStep(block: .watermark, settings: ["text": "SPECIMEN"], each: true)])
         XCTAssertEqual(c.startsWith, .pdf); XCTAssertNil(c.problem(starting: .pdf))
-        let r = await ChainRunner.runReport(c, input: .file(pdf(["First page here", "Second page here", "Third page here"]), ext: "pdf"))
+        let r = await ChainRunner.runReport(c, input: .file(pdf(["Monday report", "Tuesday report", "Friday report"]), ext: "pdf"))
         guard case .file(let d, let ext)? = r.result, ext == "pdf", let out = PDFDocument(data: d) else { return XCTFail("no PDF came out") }
         XCTAssertEqual(out.pageCount, 3)
-        for (i, word) in ["First", "Second", "Third"].enumerated() {
+        for (i, word) in ["Monday", "Tuesday", "Friday"].enumerated() {
             let page = try XCTUnwrap(out.page(at: i))
             XCTAssertTrue(page.string?.contains(word) == true, "page \(i + 1) keeps its words: \(page.string ?? "none")")
             let read = DocEngine.recognize(DocEngine.renderPage(page, maxWidth: 1700)).map(\.text).joined(separator: " ")

@@ -250,8 +250,8 @@ final class Stage3D {
         scene.background.contents = UIColor(red: 0.35, green: 0.24, blue: 0.16, alpha: 1)
         scene.lightingEnvironment.contents = Stage3D.gradient(top: UIColor(white: 1, alpha: 1), bottom: UIColor(red: 0.5, green: 0.36, blue: 0.25, alpha: 1))
         scene.lightingEnvironment.intensity = 0.3
-        light(.spot, 760, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(1.3, 3.4, 2.2), look: SCNVector3(-0.1, 0, 0), shadows: true)
-        light(.omni, 130, color: UIColor(red: 1, green: 0.93, blue: 0.85, alpha: 1), at: SCNVector3(-2.2, 1.6, 0.8))
+        light(.spot, 420, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(1.3, 3.4, 2.2), look: SCNVector3(-0.1, 0, 0), shadows: true)
+        light(.omni, 80, color: UIColor(red: 1, green: 0.93, blue: 0.85, alpha: 1), at: SCNVector3(-2.2, 1.6, 0.8))   // without the film curve the brighter lamps bleached the table
         light(.ambient, 60, color: UIColor(red: 1, green: 0.9, blue: 0.8, alpha: 1), at: SCNVector3Zero)
         camera.camera?.fieldOfView = 38
         camera.camera?.wantsDepthOfField = true

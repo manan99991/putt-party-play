@@ -214,7 +214,10 @@ final class FlowMatrixTests: XCTestCase {
     }
 
     private func check(_ chain: Chain) async throws {
-        if chain.steps.contains(where: { $0.block == .speechText }) { print("MATRIX|\(chain.id)|speech permission \(SFSpeechRecognizer.authorizationStatus().rawValue) (0 not asked, 1 refused, 3 allowed)") }
+        // Listening needs a permission, and only a person can answer iPhone's question: on a build Mac it would wait there for ever.
+        if chain.steps.contains(where: { [.speechText, .videoCaptions].contains($0.block) }), SFSpeechRecognizer.authorizationStatus() == .notDetermined {
+            print("MATRIX|\(chain.id)|UNPROVEN|0.0s|needs someone to allow speech recognition"); return
+        }
         let given = try await Self.input(chain), began = Date()
         let r = await run(chain, given)
         let took = String(format: "%.1fs", Date().timeIntervalSince(began))

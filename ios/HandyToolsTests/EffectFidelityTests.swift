@@ -68,7 +68,8 @@ final class EffectFidelityTests: XCTestCase {
             var s = Animate.Settings(); s.style = style
             let n = Animate.playCount(imgs.count, settings: s), tl = Animate.timeline(count: n, settings: s)
             for k in 0..<min(4, n) {
-                let t = Double(k) * (tl.hold + tl.trans) + tl.hold * 0.85
+                // Every video opens with a third of a second of fade: the first photo is judged at the end of it.
+                let t = Double(k) * (tl.hold + tl.trans) + (k == 0 ? max(tl.hold * 0.85, min(tl.hold * 0.98, 0.345)) : tl.hold * 0.85)
                 let still = try XCTUnwrap(Animate.still(imgs, settings: s, at: t / tl.seconds, scale: 0.4)?.cgImage)
                 // The film strip shows the photos beside this one too, so only the middle of the frame is this photo.
                 let mine = style == .filmStrip ? still.cropping(to: CGRect(x: still.width * 15 / 100, y: 0, width: still.width * 70 / 100, height: still.height)) ?? still : still

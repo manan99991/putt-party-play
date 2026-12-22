@@ -94,13 +94,19 @@ enum DocEngine {
         return found.map(\.0)
     }
 
-    private static func pass(_ cg: CGImage) -> [(OCRLine, Float)] {
+    private static func pass(_ cg: CGImage, again: Bool = true) -> [(OCRLine, Float)] {
         let req = VNRecognizeTextRequest()
         req.recognitionLevel = .accurate
         req.usesLanguageCorrection = true
         req.minimumTextHeight = 0.008
         if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = true }
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        do { try VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req]) } catch {
+            // The phone's text reader can fail for a moment when much else is using it; that isn't a page with no words.
+            print("UPG| text reading failed\(again ? ", trying once more" : " twice"): \(error)")
+            guard again else { return [] }
+            Thread.sleep(forTimeInterval: 0.3)
+            return pass(cg, again: false)
+        }
         return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
             let b = obs.boundingBox
