@@ -31,7 +31,7 @@ import UserNotifications
             try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
             self.file = ListFile(d.appendingPathComponent("planner.json"))
         }
-        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
+        read(); if self.file.locked { self.file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
     private func read() {
         guard let d = file.read(), let was = try? SafeList.decode([Entry].self, from: d) else { return }
