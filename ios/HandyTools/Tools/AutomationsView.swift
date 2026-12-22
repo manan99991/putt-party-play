@@ -182,6 +182,18 @@ struct AutomationsView: View {
                 bigTile("Build a helper", "Start from one of ours or say what you need", "wand.and.stars", 0x7B5CFF, "buildhelper")
                 bigTile("Set an autorun", "Jobs Tenzy does for you each day, or a nudge at a time", "bolt.badge.clock.fill", 0xF97316, "smartruns")
             }
+            NavigationLink(value: "askstuff") {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "text.magnifyingglass").foregroundStyle(HandyColor.accent)
+                    Text(L("Ask your stuff")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                }
+                .frame(minHeight: 44).padding(.horizontal, HandySpacing.s12)
+                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("mine-askstuff")
             // Nothing deleted in Tenzy is gone for good (29 Nov, Manan): 30 days here, one tap to put back.
             NavigationLink(value: "recentlydeleted") {
                 HStack(spacing: HandySpacing.s8) {

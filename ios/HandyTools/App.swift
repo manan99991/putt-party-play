@@ -808,6 +808,7 @@ struct HomeView: View {
                 case "myreminders": ReminderMakerView().toolbarRole(.editor)   // Build a reminder (Build a tool, My stuff)
                 case "results": HistoryView().toolbarRole(.editor)   // a finished-job notification lands here
                 case "sheets": SheetsView().toolbarRole(.editor)   // My stuff › Sheets
+                case "askstuff": AskStuffView().toolbarRole(.editor)   // My stuff › Ask your stuff
                 case "recentlydeleted": RecentlyDeletedView().toolbarRole(.editor)   // My stuff › Recently deleted (30 days)
                 case "answercheck": AnswerCheckView()                // TestFlight: grade Think it through on the phone
                 case "smartruns": SmartRunsView()                     // My stuff › Set an autorun, and its notifications

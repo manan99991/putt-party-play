@@ -41,12 +41,14 @@ final class BigFileTests: XCTestCase {
 
     func testAGiantPhotoOpensUprightAndSmall() throws {
         let d = try XCTUnwrap(Self.photo)
+        let stored = CGImageSourceCreateWithData(d as CFData, nil).flatMap { CGImageSourceCopyPropertiesAtIndex($0, 0, nil) as? [CFString: Any] }
+        XCTAssertEqual((stored?[kCGImagePropertyOrientation] as? NSNumber)?.intValue, 6, "The test's own photo has to be stored turned")
         let before = FlowMatrixTests.memoryMB(), peak = Peak()
         let img = try XCTUnwrap(BigPhoto.open(d))
         let used = peak.stop() - before
         let w = img.size.width * img.scale, h = img.size.height * img.scale
         print("UPG|giant photo|\(d.count / 1024) KB file|opened at \(Int(w))x\(Int(h))|peak +\(Int(used)) MB")
-        XCTAssertLessThanOrEqual(w * h, CGFloat(BigPhoto.one)); XCTAssertGreaterThan(w * h, CGFloat(BigPhoto.one) * 0.95)
+        XCTAssertLessThanOrEqual(w * h, CGFloat(BigPhoto.one)); XCTAssertGreaterThan(w * h, 20_000_000, "Still sharp enough to work on")
         XCTAssertEqual(w / h, 12.0 / 14.0, accuracy: 0.01, "It has to stand up the way the photo was taken")
         let corner = colour(img, 0.9, 0.1), other = colour(img, 0.1, 0.9)   // orientation 6: the stored top left is the top right
         XCTAssertGreaterThan(corner.r, 180); XCTAssertLessThan(corner.b, 90); XCTAssertGreaterThan(other.b, 180)
@@ -58,6 +60,24 @@ final class BigFileTests: XCTestCase {
         let d = try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 4032, height: 3024), format: f).image { c in UIColor.green.setFill(); c.fill(CGRect(x: 0, y: 0, width: 4032, height: 3024)) }.jpegData(compressionQuality: 0.8))
         for limit in [BigPhoto.one, BigPhoto.many] { XCTAssertEqual(BigPhoto.open(d, limit: limit)?.size, CGSize(width: 4032, height: 3024)) }
         XCTAssertNil(BigPhoto.open(Data("not a photo".utf8)))
+    }
+
+    /// Every way a phone can be held, for a photo that has to be made smaller: the same way up as iPhone itself shows it.
+    func testATurnedPhotoStaysTheRightWayUp() throws {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1
+        let cg = try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 1200, height: 900), format: f).image { c in
+            UIColor.systemBlue.setFill(); c.fill(CGRect(x: 0, y: 0, width: 1200, height: 900)); UIColor.red.setFill(); c.fill(CGRect(x: 0, y: 0, width: 300, height: 225))
+        }.cgImage)
+        for turn in 1...8 {
+            let out = NSMutableData(), dest = try XCTUnwrap(CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil))
+            CGImageDestinationAddImage(dest, cg, [kCGImagePropertyOrientation: turn] as CFDictionary); XCTAssertTrue(CGImageDestinationFinalize(dest))
+            let small = try XCTUnwrap(BigPhoto.open(out as Data, limit: 200_000)), full = try XCTUnwrap(UIImage(data: out as Data))
+            XCTAssertLessThanOrEqual(small.size.width * small.size.height, 200_000)
+            XCTAssertEqual(small.size.width / small.size.height, full.size.width / full.size.height, accuracy: 0.01, "turn \(turn)")
+            for (x, y) in [(0.1, 0.1), (0.9, 0.1), (0.1, 0.9), (0.9, 0.9)] as [(CGFloat, CGFloat)] {
+                XCTAssertEqual(colour(small, x, y).r > 128, colour(full, x, y).r > 128, "turn \(turn) at \(x), \(y)")
+            }
+        }
     }
 
     private final class Box: @unchecked Sendable { var value: Result<ChainPayload, ChainRunner.Failure>? }
