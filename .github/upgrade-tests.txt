@@ -40,3 +40,4 @@ HandyToolsTests/PermissionTextTests
 HandyToolsTests/BigFileTests
 HandyToolsTests/FinishedAlertTests
 HandyToolsTests/KeptResultsTests
+HandyToolsTests/UsualChoicesTests

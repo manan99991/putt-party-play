@@ -2423,7 +2423,7 @@ private struct ChainEditor: View {
         .navigationTitle(L("Build a helper")).navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
-            ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); onSave(c) } }.disabled(!valid) }
+            ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); UsualChoices.note(c, before: ChainStore.load().first { $0.id == c.id }); onSave(c) } }.disabled(!valid) }
         }
         .task(id: chain.steps) {
             // Yours was picked for another kind of start: back to the sample.
@@ -2528,7 +2528,7 @@ private struct ChainEditor: View {
                         if b.isProStep, !store.isPremium {
                             Button { showPro = true } label: { Label("\(b.title) — Pro", systemImage: "lock.fill") }
                         } else {
-                            Button { chain.steps.append(ChainStep(block: b, settings: defaults(b))) } label: { Label(b.title, systemImage: b.icon) }
+                            Button { chain.steps.append(ChainStep(block: b, settings: UsualChoices.start(b, standard: defaults(b)))) } label: { Label(b.title, systemImage: b.icon) }
                         }
                     }
                 }
@@ -2671,6 +2671,12 @@ private struct ChainEditor: View {
                 } label: { Image(systemName: "ellipsis").accessibilityLabel(L("More")).frame(width: 44, height: 44) }
             }
             settings(i)
+            if i < chain.steps.count, UsualChoices.isUsual(chain.steps[i], standard: defaults(s.block)) {
+                HStack(spacing: HandySpacing.s8) {
+                    Text(L("Set to what you usually pick.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Button(L("Forget it")) { UsualChoices.forget(); if i < chain.steps.count { chain.steps[i].settings = defaults(s.block) } }.font(HandyFont.caption).accessibilityIdentifier("forget-usual")
+                }
+            }
             // Read by place, checked: a step just removed must not be looked up again while its card goes away.
             StepRuleRow(step: Binding(get: { i < chain.steps.count ? chain.steps[i] : s }, set: { if i < chain.steps.count { chain.steps[i] = $0 } }), given: givenKind(i))
             previewView(i < previews.count ? previews[i] : nil)
