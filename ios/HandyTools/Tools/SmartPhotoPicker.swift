@@ -266,7 +266,7 @@ struct SmartPhotoPicker: View {
             finder.stop(); dismiss()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { doneFiles(files) }
         } else {
-            finish(files.compactMap { UIImage(data: $0.0) })
+            finish(files.compactMap { BigPhoto.open($0.0) })
         }
     }
 

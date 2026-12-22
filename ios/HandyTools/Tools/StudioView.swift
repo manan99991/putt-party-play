@@ -150,7 +150,7 @@ struct StudioView: View {
         }
         .onChange(of: pickedItem) { _, item in
             Task {
-                if let d = await item?.loadData(), let img = UIImage(data: d) {
+                if let d = await item?.loadData(), let img = BigPhoto.open(d) {
                     await MainActor.run { adopt(img, bytes: d.count) }
                 }
             }
@@ -235,7 +235,7 @@ struct StudioView: View {
             }
             .onChange(of: backdropItem) { _, item in
                 Task {
-                    if let d = await item?.loadData(), let img = UIImage(data: d) {
+                    if let d = await item?.loadData(), let img = BigPhoto.open(d) {
                         await MainActor.run { cutBackdrop = img.normalizedUp(); cutMode = 2; reset(); run(.cutout) }
                     }
                 }
@@ -329,7 +329,7 @@ struct StudioView: View {
                 if let sIdx {
                     guard let d = await SizeTarget.image(src, targetBytes: SizeTarget.presets[sIdx].bytes) else { if turn == runTurn { errorText = "Couldn't get under that size without ruining it. Try a larger limit." }; return }
                     guard turn == runTurn else { return }
-                    preview = UIImage(data: d); output = .jpg(d)
+                    preview = BigPhoto.open(d); output = .jpg(d)
                     changed = ["\(SizeTarget.format(originalBytes)) → \(SizeTarget.format(d.count))"]
                 } else {
                     let dim = resizeOptions[rIdx].1

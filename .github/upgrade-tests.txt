@@ -37,3 +37,4 @@ HandyToolsTests/RunCheckTests
 HandyToolsTests/LockedPhoneTests
 HandyToolsTests/CartoonWordingTests
 HandyToolsTests/PermissionTextTests
+HandyToolsTests/BigFileTests

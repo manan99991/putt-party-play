@@ -756,7 +756,7 @@ enum ChainRunner {
                 switch await apply(step, to: .image(shown), dryRun: dryRun) {
                 case .success(let r):
                     let img: UIImage?
-                    switch r { case .image(let x): img = x; case .file(let x, _): img = UIImage(data: x); default: img = nil }
+                    switch r { case .image(let x): img = x; case .file(let x, _): img = BigPhoto.open(x); default: img = nil }
                     // Words stay searchable where the page had them; they're read from the changed page, so what was hidden stays hidden.
                     let words = page.string?.contains(where: \.isLetter) == true
                     let ok = autoreleasepool { () -> Bool in
@@ -791,7 +791,7 @@ enum ChainRunner {
             }
         }
         func picture() -> UIImage? {
-            switch p { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return UIImage(data: d); default: return nil }
+            switch p { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return BigPhoto.open(d); default: return nil }
         }
         func words() -> String {
             switch p {
@@ -844,7 +844,7 @@ enum ChainRunner {
         }
         switch p {
         case .image(let img): return redraw(img)
-        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return UIImage(data: d).flatMap(redraw)
+        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return BigPhoto.open(d).flatMap(redraw)
         case .file(let d, let ext) where ext.lowercased() == "pdf":
             guard let doc = PDFDocument(data: d), !doc.isLocked, let again = doc.dataRepresentation(), again != d else { return nil }
             return .file(again, ext: ext)
@@ -860,7 +860,7 @@ enum ChainRunner {
         var input = rawInput
         // A photo that was saved as bytes by an earlier step (shrink, convert...) is opened again for the next one.
         if b.takes == .image, case .file(let d, let ext) = rawInput, ChainPayload.isPhoto(ext) {
-            guard let img = UIImage(data: d) else { return .failure(.failed(b)) }
+            guard let img = BigPhoto.open(d) else { return .failure(.failed(b)) }
             input = .image(img)
         }
         switch (b, input) {
@@ -2262,7 +2262,7 @@ enum ChainCombine {
             switch r {
             case .file(let d, let ext) where ext.lowercased() == "pdf": pdfs.append(d)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             case .image(let i): images.append(i)
             default: return nil
@@ -2324,7 +2324,7 @@ extension ChainCombine {
             switch r {
             case .image(let i): images.append(i)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             default: return nil
             }
@@ -2345,7 +2345,7 @@ extension ChainCombine {
             switch r {
             case .image(let i): images.append(i)
             case .file(let d, let ext) where ChainPayload.isPhoto(ext):
-                guard let i = UIImage(data: d) else { return nil }
+                guard let i = BigPhoto.open(d) else { return nil }
                 images.append(i)
             default: return nil
             }

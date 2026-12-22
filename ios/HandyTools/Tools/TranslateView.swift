@@ -114,7 +114,7 @@ struct TranslateView: View {
                 let d = await item.loadData()
                 // Forget the pick, so choosing the very same photo again works instead of doing nothing.
                 await MainActor.run { photoItem = nil }
-                guard let d, let img = UIImage(data: d) else {
+                guard let d, let img = BigPhoto.open(d) else {
                     await MainActor.run { if id == jobID { busy = false; errorText = L("Couldn't open that photo. If it's in iCloud, give it a moment and pick it again.") } }
                     return
                 }

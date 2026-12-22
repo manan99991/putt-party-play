@@ -234,7 +234,7 @@ struct MenuView: View {
         guard let item else { return }
         reading = true; errorText = nil; items = []; translated = [:]; picks = []
         Task {
-            guard let d = await item.loadData(), let img = UIImage(data: d) else {
+            guard let d = await item.loadData(), let img = BigPhoto.open(d) else {
                 await MainActor.run { reading = false; errorText = "Couldn't open that photo." }; return
             }
             await MainActor.run { read(img) }

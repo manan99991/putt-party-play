@@ -182,7 +182,7 @@ struct HomeCameraView: View {
         Task {
             let (data, _) = await cam.capture(raw: false)
             busy = false
-            if let d = data, let img = UIImage(data: d) { finish(.photo(img.normalizedUp())) } else { CopyToast.shared.flash(L("The photo didn't work. Tap again.")) }
+            if let d = data, let img = BigPhoto.open(d) { finish(.photo(img.normalizedUp())) } else { CopyToast.shared.flash(L("The photo didn't work. Tap again.")) }
         }
     }
 

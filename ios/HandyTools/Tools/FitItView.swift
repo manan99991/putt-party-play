@@ -89,7 +89,7 @@ struct FitItView: View {
         .onChange(of: pickedItem) { _, item in loadPhotoItem(item) }
         .handoff("fitit") { p in
             reset(); originalID = nil
-            if case .file(let d, let e) = p, ChainPayload.isPhoto(e), let img = UIImage(data: d) { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
+            if case .file(let d, let e) = p, ChainPayload.isPhoto(e), let img = BigPhoto.open(d) { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
             else if case .file(let d, let e) = p, e.lowercased() == "pdf" { source = .pdf(d); sourceName = "PDF"; sourceBytes = d.count }
             else if case .video(let u) = p { source = .video(u); sourceName = "Video"; sourceBytes = SizeTarget.fileSize(u) ?? 0 }
             else if let img = ToolHandoff.image(p) { source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0 }
@@ -223,7 +223,7 @@ struct FitItView: View {
                         if targetBytes < 1_000_000 { targetBytes = 2_000_000 }   // a photo-size target can't fit a video
                     }
                 }
-            } else if let d = await item.loadData(), let img = UIImage(data: d) {
+            } else if let d = await item.loadData(), let img = BigPhoto.open(d) {
                 await MainActor.run { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
             }
         }

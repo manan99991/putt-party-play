@@ -82,7 +82,7 @@ final class ToolHandoff {
     nonisolated static func image(_ p: ChainPayload) -> UIImage? {
         switch p {
         case .image(let img): return img
-        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return UIImage(data: d)
+        case .file(let d, let ext) where ChainPayload.isPhoto(ext): return BigPhoto.open(d)
         default: return nil
         }
     }

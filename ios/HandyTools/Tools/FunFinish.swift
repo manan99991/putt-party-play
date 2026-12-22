@@ -131,7 +131,7 @@ struct FunFinishCard: View {
                 busy = nil
                 switch r {
                 case .success(.image(let img)): result = img; look = id
-                case .success(.file(let d, _)): if let img = UIImage(data: d) { result = img; look = id }   // a sticker comes back as a see-through PNG
+                case .success(.file(let d, _)): if let img = BigPhoto.open(d) { result = img; look = id }   // a sticker comes back as a see-through PNG
                 default: note = L("That look couldn't be made from this photo.")
                 }
             }

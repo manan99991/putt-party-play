@@ -515,7 +515,7 @@ struct CelebrateView: View {
     private func loadBackdrop(_ item: PhotosPickerItem) {
         backdropPick = nil
         Task {
-            guard let d = await item.loadData(), let img = UIImage(data: d)?.normalizedUp(),
+            guard let d = await item.loadData(), let img = BigPhoto.open(d)?.normalizedUp(),
                   let jpg = img.jpegData(compressionQuality: 0.9) else { await MainActor.run { errorText = "Couldn't open that photo — try another." }; return }
             let u = FileManager.default.temporaryDirectory.appendingPathComponent("studio-backdrop-\(UUID().uuidString.prefix(8)).jpg")
             guard (try? jpg.write(to: u)) != nil else { return }
@@ -792,7 +792,7 @@ struct CelebrateView: View {
                 await use(m.url)
                 return
             }
-            if let d = await item.loadData(), let img = UIImage(data: d) {
+            if let d = await item.loadData(), let img = BigPhoto.open(d) {
                 await MainActor.run { loading = 0.05 }
                 let v = await Celebrate.videoFromPhoto(img, progress: { f in Task { @MainActor in loading = 0.05 + 0.95 * f } })
                 await MainActor.run { loading = nil }

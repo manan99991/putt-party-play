@@ -100,7 +100,7 @@ struct BusinessCardsView: View {
         guard !items.isEmpty else { return }
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = await it.loadData(), let i = UIImage(data: d) { imgs.append(i) } }
+            for it in items { if let d = await it.loadData(), let i = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(i) } }
             await MainActor.run { picks = []; read(imgs) }
         }
     }

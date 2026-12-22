@@ -198,7 +198,7 @@ struct CollageView: View {
         Task {
             var imgs: [UIImage] = []
             for item in items.prefix(12) {
-                if let d = await item.loadData(), let img = UIImage(data: d) {
+                if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) {
                     imgs.append(img.resized(maxDimension: 1600).normalizedUp())
                 }
             }

@@ -13,7 +13,7 @@ extension UIImage {
     static func animatedGIF(data: Data) -> UIImage? {
         guard let src = CGImageSourceCreateWithData(data as CFData, nil) else { return UIImage(data: data) }
         let count = CGImageSourceGetCount(src)
-        guard count > 1 else { return UIImage(data: data) }
+        guard count > 1 else { return BigPhoto.open(data) }
         var frames: [UIImage] = []; var total = 0.0
         for i in 0..<count {
             guard let cg = CGImageSourceCreateImageAtIndex(src, i, nil) else { continue }
@@ -26,7 +26,7 @@ extension UIImage {
             total += delay
             frames.append(UIImage(cgImage: cg))
         }
-        guard !frames.isEmpty else { return UIImage(data: data) }
+        guard !frames.isEmpty else { return BigPhoto.open(data) }
         return UIImage.animatedImage(with: frames, duration: total)
     }
 }

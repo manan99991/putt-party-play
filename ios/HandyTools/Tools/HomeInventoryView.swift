@@ -82,7 +82,7 @@ struct HomeInventoryView: View {
             guard !sel.isEmpty else { return }
             Task {
                 var imgs: [UIImage] = []
-                for p in sel { if let d = await p.loadData(), let img = UIImage(data: d) { imgs.append(img) } }
+                for p in sel { if let d = await p.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(img) } }
                 picks = []
                 add(imgs)
             }

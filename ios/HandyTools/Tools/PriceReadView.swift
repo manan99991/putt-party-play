@@ -36,7 +36,7 @@ struct PriceReadCard: View {
             Task {
                 var imgs: [UIImage] = []
                 for p in now {
-                    if let d = await p.loadData(), let i = UIImage(data: d) { imgs.append(i) }
+                    if let d = await p.loadData(), let i = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(i) }
                 }
                 if imgs.isEmpty { busy = false; note = "Those photos didn't load. Try again." } else { read(imgs) }
             }

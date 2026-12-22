@@ -351,7 +351,7 @@ private struct ReceiptDetail: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .onChange(of: problemItem) { _, item in
-            Task { if let d = await item?.loadData(), let img = UIImage(data: d) { problem = img.normalizedUp(); pack = nil } }
+            Task { if let d = await item?.loadData(), let img = BigPhoto.open(d) { problem = img.normalizedUp(); pack = nil } }
         }
     }
 

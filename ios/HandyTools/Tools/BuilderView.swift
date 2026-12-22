@@ -1011,7 +1011,7 @@ struct BuilderView: View {
         let made: [(UIImage, ChainPayload)] = await Task.detached(priority: .userInitiated) {
             picked.compactMap { d, ext -> (UIImage, ChainPayload)? in
                 guard let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
-                return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(UIImage(data: d) ?? small))
+                return (small, ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(BigPhoto.open(d) ?? small))
             }
         }.value
         gettingReady = false
@@ -2792,7 +2792,7 @@ private struct ChainEditor: View {
         case .text(let t): return .text(t)
         case .image(let i): return .image(i)
         case .file(let d, let ext):
-            if ChainPayload.isPhoto(ext), let i = UIImage(data: d) { return .image(i) }
+            if ChainPayload.isPhoto(ext), let i = BigPhoto.open(d) { return .image(i) }
             if ["csv", "vcf", "ics"].contains(ext), let t = String(data: d, encoding: .utf8) { return .text(t) }
             return .file("\(ext.uppercased()) file · \(SizeTarget.format(d.count))")
         case .video(let u): return .file("Video · " + (SizeTarget.fileSize(u).map(SizeTarget.format) ?? "ready"))
@@ -3824,7 +3824,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if versus {
                 let imgs: [UIImage] = kept.compactMap { p in
                     if case .image(let i) = p { return i }
-                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return UIImage(data: d) }
+                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return BigPhoto.open(d) }
                     return nil
                 }
                 if imgs.count >= 2, let before = imgs.first, let after = imgs.last,
@@ -3854,7 +3854,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if flipbook {
                 let imgs: [UIImage] = kept.compactMap { p in
                     if case .image(let i) = p { return i }
-                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return UIImage(data: d) }
+                    if case .file(let d, let e) = p, ChainPayload.isPhoto(e) { return BigPhoto.open(d) }
                     return nil
                 }
                 // The same engine and real page curl as the Animate tool, shaped to the photos.
@@ -4031,7 +4031,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         // A meme keeps its photos so the caption can be typed before or after picking, then applied
         // (and re-applied) with the Make meme button — picking no longer runs it with empty words.
         if hasMeme {
-            let imgs = files.compactMap { UIImage(data: $0.0) }
+            let imgs = files.compactMap { BigPhoto.open($0.0) }
             memePhotos = imgs
             if imgs.isEmpty { message = "Those photos didn't load. If they're large iCloud photos, open them once in Photos, then pick again." }
             else if memeTop.isEmpty, memeBottom.isEmpty { message = "Added \(imgs.count) photo\(imgs.count == 1 ? "" : "s"). Now type a top or bottom line above, then tap Make meme." }
@@ -4041,13 +4041,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         result = nil; message = nil
         if files.count == 1, chain.gif != true, chain.versus != true, chain.flipbook != true, case let (data, ext)? = files.first {
             // Keep the photo as its own file, so its hidden details travel with it and can be reported on.
-            if let img = UIImage(data: data) { go(ChainPayload.isPhoto(ext) ? .file(data, ext: ext) : .image(img)) }
+            if let img = BigPhoto.open(data) { go(ChainPayload.isPhoto(ext) ? .file(data, ext: ext) : .image(img)) }
             else { message = "That photo didn't load. If it's a large iCloud photo, open it once in Photos to download it, then pick it again." }
         } else {
             let sizes = BeforeSizes()
             runMany(count: files.count, noun: "Photo", before: { sizes.get($0) }) { i in
                 let (d, ext) = files[i]
-                guard let img = UIImage(data: d) else { return nil }
+                guard let img = BigPhoto.open(d) else { return nil }
                 sizes.set(i, d.count)
                 return ChainPayload.isPhoto(ext) ? .file(d, ext: ext) : .image(img)
             }
@@ -4226,7 +4226,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 PhotosGIFFinishCard(photos: collagePhotos, data: d, tool: chain.name)
             } else if lext == "gif" {
                 GIFFinishCard(data: d, shareURL: tempURL(d, ext), tool: chain.name, record: false)
-            } else if chain.steps.last?.block == .sticker, let img = UIImage(data: d) {
+            } else if chain.steps.last?.block == .sticker, let img = BigPhoto.open(d) {
                 FunFinishCard(block: .sticker, original: inputPhoto, result: img, look: "")
             } else if chain.steps.last?.block == .readAloud, ChainPayload.isAudio(ext), let u = tempURL(d, ext) {
                 // Ready to listen: player with speed, how long, and the words it reads.
@@ -4244,7 +4244,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             // can check it (faces covered, the right pages) and never shares something they haven't seen.
             if lext == "gif" {
                 AnimatedGIFView(data: d).frame(maxWidth: .infinity).frame(maxHeight: 360).cardStyle(padding: HandySpacing.s8)
-            } else if ChainPayload.isPhoto(ext), originalPhoto == nil, let img = UIImage(data: d) {
+            } else if ChainPayload.isPhoto(ext), originalPhoto == nil, let img = BigPhoto.open(d) {
                 // (With the original known, the insight above shows it — with press-and-hold to compare.)
                 Image(uiImage: img).resizable().scaledToFit().frame(maxWidth: .infinity).frame(maxHeight: 360)
                     .opensFullSize(img, tool: chain.name)
@@ -4280,7 +4280,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             if let u = tempURL(d, ext) {
                 Text("\(SizeTarget.format(d.count)) · \(ext.uppercased())").font(HandyFont.caption)
                 KeepShare(u, lead: chain.keepLead, tool: chain.name, record: false)
-                if ChainPayload.isPhoto(ext), let img = UIImage(data: d) { PhotoLandingRow(data: d, image: img) }
+                if ChainPayload.isPhoto(ext), let img = BigPhoto.open(d) { PhotoLandingRow(data: d, image: img) }
             }
             }
         case .video(let u):

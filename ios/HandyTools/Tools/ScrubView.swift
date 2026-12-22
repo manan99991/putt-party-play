@@ -75,7 +75,7 @@ struct ScrubView: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Label(L("Clean copy ready — no location, no metadata, redactions permanent."), systemImage: "checkmark.shield.fill")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-                    if let img = UIImage(data: result) {
+                    if let img = BigPhoto.open(result) {
                         Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 300).frame(maxWidth: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                             .accessibilityLabel(L("The clean copy")).accessibilityIdentifier("scrub-result")
@@ -85,7 +85,7 @@ struct ScrubView: View {
             }
             if original == nil && videoInURL == nil { AlsoInThisTool(hub: "scrub") }
         }
-        .onAppear { if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { originalData = d; original = UIImage(data: d); meta = Scrubber.metadata(in: d); if let img = original { let f = Scrubber.detect(img); boxes = f.faces.map { Box(rect: $0, kind: .face, on: true) } + f.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) } } } }
+        .onAppear { if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { originalData = d; original = BigPhoto.open(d); meta = Scrubber.metadata(in: d); if let img = original { let f = Scrubber.detect(img); boxes = f.faces.map { Box(rect: $0, kind: .face, on: true) } + f.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) } } } }
         .onChange(of: pickedItem) { _, item in load(item) }
         .task(id: previewKey) { await refreshPreview() }
         .handoff("scrub") { p in
@@ -272,7 +272,7 @@ struct ScrubView: View {
 
     /// A photo's file (picked here or handed over), hidden details intact so they can be shown and stripped.
     private func adopt(_ d: Data) async {
-        guard let img = UIImage(data: d) else { await MainActor.run { errorText = "That picture couldn't be read." }; return }
+        guard let img = BigPhoto.open(d) else { await MainActor.run { errorText = "That picture couldn't be read." }; return }
         await MainActor.run {
             videoInURL = nil; result = nil; errorText = nil
             originalData = d; original = img.normalizedUp(); meta = Scrubber.metadata(in: d); detecting = true

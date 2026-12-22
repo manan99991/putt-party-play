@@ -113,7 +113,7 @@ struct ShareReadyView: View {
             for item in picked {
                 if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
                     if let m = await item.loadMovie() { out.append(.video(m.url)) }
-                } else if let d = await item.loadData(), let img = UIImage(data: d) { out.append(.image(img)) }
+                } else if let d = await item.loadData(), let img = BigPhoto.open(d) { out.append(.image(img)) }
             }
             await MainActor.run { queue.append(contentsOf: out) }
         }

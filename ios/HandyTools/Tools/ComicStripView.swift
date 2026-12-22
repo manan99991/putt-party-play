@@ -141,7 +141,7 @@ struct ComicStripView: View {
         Task {
             var raw: [UIImage] = []
             for item in items.prefix(4) {
-                if let d = await item.loadData(), let img = UIImage(data: d) { raw.append(img.resized(maxDimension: 1400).normalizedUp()) }
+                if let d = await item.loadData(), let img = BigPhoto.open(d) { raw.append(img.resized(maxDimension: 1400).normalizedUp()) }
             }
             await MainActor.run { ink(raw) }
         }

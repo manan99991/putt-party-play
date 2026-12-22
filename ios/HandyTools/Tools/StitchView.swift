@@ -163,7 +163,7 @@ struct StitchView: View {
         result = nil; errorText = nil
         Task {
             var out: [UIImage] = []
-            for item in picked { if let d = await item.loadData(), let img = UIImage(data: d) { out.append(img) } }
+            for item in picked { if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { out.append(img) } }
             await MainActor.run { shots = out }
         }
     }

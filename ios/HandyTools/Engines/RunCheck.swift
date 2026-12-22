@@ -91,7 +91,7 @@ extension ChainRunner {
     /// The same thing given once more in a different form, for "This isn't right": a photo to be read is brightened and
     /// sharpened first, anything else is rewritten in its plainest form. nil: there's no other way to give it.
     static func anotherWay(_ input: ChainPayload, for chain: Chain) async -> ChainPayload? {
-        let img: UIImage? = { switch input { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return UIImage(data: d); default: return nil } }()
+        let img: UIImage? = { switch input { case .image(let i): return i; case .file(let d, let e) where ChainPayload.isPhoto(e): return BigPhoto.open(d); default: return nil } }()
         if let img, chain.steps.contains(where: { $0.block.takes == .image && $0.block.gives == .text }) {
             return ImageStudio.enhance(img, upscale: max(img.size.width * img.scale, img.size.height * img.scale) < 1600).map { .image($0) }
         }

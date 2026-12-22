@@ -40,7 +40,7 @@ struct PlannerView: View {
             }
         }
         .onChange(of: pick) { _, item in
-            Task { if let d = await item?.loadData(), let img = UIImage(data: d) { reading = PhotoBox(image: img) } ; pick = nil }
+            Task { if let d = await item?.loadData(), let img = BigPhoto.open(d) { reading = PhotoBox(image: img) } ; pick = nil }
         }
         .sheet(item: $reading) { box in
             NavigationStack {

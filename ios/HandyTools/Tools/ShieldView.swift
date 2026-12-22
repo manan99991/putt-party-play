@@ -58,7 +58,7 @@ struct ShieldView: View {
             guard let item else { return }
             busy = true
             Task {
-                if let d = await item.loadData(), let img = UIImage(data: d) { await read(img) } else { await MainActor.run { busy = false } }
+                if let d = await item.loadData(), let img = BigPhoto.open(d) { await read(img) } else { await MainActor.run { busy = false } }
             }
         }
         // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.

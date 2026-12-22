@@ -45,7 +45,7 @@ struct AccidentKitView: View {
         }
         .onChange(of: scenePicks) { _, items in
             Task {
-                for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { report.photos.append(img) } }
+                for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { report.photos.append(img) } }
                 scenePicks = []
             }
         }

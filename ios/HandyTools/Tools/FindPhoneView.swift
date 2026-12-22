@@ -418,7 +418,7 @@ struct LostScreenSheet: View {
             }
             .navigationTitle(L("If found, call…")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
-            .onChange(of: pick) { _, it in Task { if let d = await it?.loadData() { photo = UIImage(data: d) }; saved = false } }
+            .onChange(of: pick) { _, it in Task { if let d = await it?.loadData() { photo = BigPhoto.open(d) }; saved = false } }
             .onChange(of: phone) { _, _ in saved = false }
             .onChange(of: note) { _, _ in saved = false }
         }

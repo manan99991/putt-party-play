@@ -136,7 +136,7 @@ struct TermsView: View {
     private func readShots(_ items: [PhotosPickerItem]) {
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { imgs.append(img) } }
+            for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { imgs.append(img) } }
             picks = []
             readImages(imgs)
         }
