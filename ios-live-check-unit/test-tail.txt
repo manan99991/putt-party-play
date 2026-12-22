@@ -1,40 +1,40 @@
-Test Suite 'PhotoGifTests' started at 2026-12-22 05:03:04.400.
-Test Case '-[HandyToolsTests.PhotoGifTests testAPhotoGifIsARealLoopingAnimation]' started.
-Test Case '-[HandyToolsTests.PhotoGifTests testAPhotoGifIsARealLoopingAnimation]' passed (0.001 seconds).
-Test Suite 'PhotoGifTests' passed at 2026-12-22 05:03:04.401.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'PhotoIndexPacerTests' started at 2026-12-22 05:03:04.401.
-Test Case '-[HandyToolsTests.PhotoIndexPacerTests testTheIndexIsGentleUnlessSomeoneIsWaiting]' started.
-Test Case '-[HandyToolsTests.PhotoIndexPacerTests testTheIndexIsGentleUnlessSomeoneIsWaiting]' passed (0.000 seconds).
-Test Suite 'PhotoIndexPacerTests' passed at 2026-12-22 05:03:04.402.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Test Suite 'PickSeveralTests' started at 2026-12-22 05:03:04.402.
-Test Case '-[HandyToolsTests.PickSeveralTests testMixedKindsStillGetTheOnePageForAll]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testMixedKindsStillGetTheOnePageForAll]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testPhotosForAOnePhotoToolAreAllKept]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testPhotosForAOnePhotoToolAreAllKept]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testSeveralPDFsReachTheToolThatIsOpened]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testSeveralPDFsReachTheToolThatIsOpened]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.PickSeveralTests testTheRestWaitInLineInOrder]' started.
-Test Case '-[HandyToolsTests.PickSeveralTests testTheRestWaitInLineInOrder]' passed (0.001 seconds).
-Test Suite 'PickSeveralTests' passed at 2026-12-22 05:03:04.409.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
-Test Suite 'PlanCompleteTests' started at 2026-12-22 05:03:04.409.
-Test Case '-[HandyToolsTests.PlanCompleteTests testNoJobIsDroppedFromASentenceWithSeveral]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testNoJobIsDroppedFromASentenceWithSeveral]' passed (0.069 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testNothingIsInvented]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testNothingIsInvented]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testTheWordsOwnSettingsAreUsed]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' started.
-Test Case '-[HandyToolsTests.PlanCompleteTests testWhatCantBeDoneIsSaid]' passed (0.020 seconds).
-Test Suite 'PlanCompleteTests' passed at 2026-12-22 05:03:04.543.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.132 (0.133) seconds
-Test Suite 'PlannerCorpusTests' started at 2026-12-22 05:03:04.543.
-Test Case '-[HandyToolsTests.PlannerCorpusTests testDescribeItUnderstandsEverydayRequests]' started.
-PLANNER-CORPUS 100% understood (100/100)
-Test Case '-[HandyToolsTests.PlannerCorpusTests testDescribeItUnderstandsEverydayRequests]' passed (0.258 seconds).
-Test Case '-[HandyToolsTests.PlannerCorpusTests testTheHeldOutSet]' started.
-PLANNER-HELDOUT 114/118 = 96%
-Test Case '-[HandyToolsTests.PlannerCorpusTests testTheHeldOutSet]' passed (0.960 seconds).
-Test Case '-[HandyToolsTests.PlannerCorpusTests testTheWorkingSet]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.007 seconds).
+Test Suite 'WifiTests' passed at 2026-12-22 05:07:20.358.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'WindowPhotosTests' started at 2026-12-22 05:07:20.358.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Suite 'WindowPhotosTests' passed at 2026-12-22 05:07:20.360.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WorkClockTests' started at 2026-12-22 05:07:20.360.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-22 05:07:20.362.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-22 05:07:20.362.
+	 Executed 1297 tests, with 33 tests skipped and 0 failures (0 unexpected) in 1446.836 (1447.147) seconds
+Test Suite 'All tests' passed at 2026-12-22 05:07:20.363.
+	 Executed 1297 tests, with 33 tests skipped and 0 failures (0 unexpected) in 1446.836 (1447.148) seconds
+2026-12-22 05:07:31.298 xcodebuild[64490:1965068] [MT] IDETestOperationsObserverDebug: 1464.754 elapsed -- Testing started completed.
+2026-12-22 05:07:31.298 xcodebuild[64490:1965068] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 05:07:31.298 xcodebuild[64490:1965068] [MT] IDETestOperationsObserverDebug: 1464.754 sec, +1464.754 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
