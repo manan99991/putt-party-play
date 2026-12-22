@@ -1,40 +1,40 @@
-DIAG| cards after swipe 3: Share sheet in tree=false
-    t =   554.12s Checking existence of `"ActivityListView" Other`
-DIAG| cards after the scroll rests: Share sheet in tree=false
-    t =   554.20s Find the Window (First Match)
-    t =   554.21s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   554.26s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   554.29s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   554.32s Checking existence of `Button (Element at index 0)`
-    t =   554.35s Find the Button (Element at index 0)
-    t =   554.39s Find the Window (First Match)
-    t =   554.40s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   554.42s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   554.45s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   554.48s Checking existence of `Button (Element at index 0)`
-    t =   554.50s Find the Button (Element at index 0)
-    t =   554.54s Find the "page-back" Button
-    t =   554.57s Checking existence of `"ActivityListView" Other`
-    t =   554.60s Checking existence of `"ActivityListView" Other`
-    t =   554.64s Checking existence of `"ActivityListView" Other`
-    t =   554.68s Tap "page-back" Button[0.50, 0.50]
-    t =   554.68s     Wait for com.tenzy.toolkit to idle
-    t =   554.68s     Find the "page-back" Button
-    t =   554.71s     Check for interrupting elements affecting "page-back" Button
-    t =   554.74s     Synthesize event
-    t =   554.74s         Find the "page-back" Button
-    t =   554.77s         Find the "page-back" Button
-    t =   554.80s         Find the "page-back" Button
-    t =   555.13s     Wait for com.tenzy.toolkit to idle
-    t =   556.61s Checking existence of `"Leave" Button`
-    t =   556.69s Checking existence of `"Leave" Button`
-    t =   556.73s Checking existence of `"Discard" Button`
-    t =   556.76s Checking existence of `"Discard" Button`
-    t =   556.79s Checking existence of `"Close" Button`
-    t =   556.82s Checking existence of `"Close" Button`
-    t =   556.86s Checking existence of `"Don't Save" Button`
-    t =   556.89s Checking existence of `"Don't Save" Button`
-    t =   556.93s Waiting 10.0s for "page-back" Button to not exist
-    t =   557.95s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =   557.96s         Checking existence of `"page-back" Button`
-    t =   558.00s Waiting 10.0s for Any (First Match) to exist
+    t =   570.26s     Wait for com.tenzy.toolkit to idle
+    t =   571.74s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
+    t =   571.77s Checking existence of `Button (Element at index 0)`
+    t =   571.78s Find the Button (Element at index 0)
+    t =   571.80s Find the "Export" Button
+    t =   571.82s Checking existence of `"Export" Button`
+    t =   571.82s Find the "Export" Button
+    t =   571.84s Find the "Export" Button
+    t =   571.86s Find the "Export" Button
+    t =   571.87s Tap "Export" Button[0.50, 0.50]
+    t =   571.87s     Wait for com.tenzy.toolkit to idle
+    t =   571.98s     Find the "Export" Button
+    t =   572.00s     Check for interrupting elements affecting "Export" Button
+    t =   572.02s     Synthesize event
+    t =   572.02s         Find the "Export" Button
+    t =   572.03s         Find the "Export" Button
+    t =   572.04s         Find the "Export" Button
+    t =   572.33s     Wait for com.tenzy.toolkit to idle
+    t =   572.33s Waiting 10.0s for "ActivityListView" Other to exist
+    t =   573.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   573.39s         Checking existence of `"ActivityListView" Other`
+    t =   573.43s         Capturing element debug description
+    t =   574.37s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   574.37s         Checking existence of `"ActivityListView" Other`
+    t =   574.40s         Capturing element debug description
+    t =   575.35s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   575.35s         Checking existence of `"ActivityListView" Other`
+    t =   575.39s         Capturing element debug description
+    t =   576.43s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   576.43s         Checking existence of `"ActivityListView" Other`
+    t =   576.45s         Capturing element debug description
+    t =   577.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   577.40s         Checking existence of `"ActivityListView" Other`
+    t =   577.43s         Capturing element debug description
+    t =   578.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   578.39s         Checking existence of `"ActivityListView" Other`
+    t =   578.42s         Capturing element debug description
+    t =   579.36s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =   579.36s         Checking existence of `"ActivityListView" Other`
+    t =   579.40s         Capturing element debug description
