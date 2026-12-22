@@ -47,7 +47,22 @@ final class Torch: ObservableObject {
     ]
     /// Text → dots and dashes (words separated by " / "). Unknown characters are skipped.
     static func encodeMorse(_ text: String) -> String {
-        text.uppercased().split(separator: " ").map { word in word.compactMap { morse[$0] }.joined(separator: " ") }.filter { !$0.isEmpty }.joined(separator: " / ")
+        text.folding(options: .diacriticInsensitive, locale: nil).uppercased().split(whereSeparator: \.isWhitespace).map { word in word.compactMap { morse[$0] }.joined(separator: " ") }.filter { !$0.isEmpty }.joined(separator: " / ")
+    }
+
+    /// One pass of a message as light on and light off, in units: dot 1, dash 3, 1 between them, 3 between letters, 7 between
+    /// words, and 8 before it starts again. (22 Dec: the gap between words was 9, longer than the 7 a reader expects.)
+    static func signal(_ code: String) -> [(on: Bool, units: Int)] {
+        var out: [(on: Bool, units: Int)] = []
+        for word in code.components(separatedBy: " / ") {
+            for letter in word.split(separator: " ") {
+                for mark in letter { out.append((true, mark == "-" ? 3 : 1)); out.append((false, 1)) }
+                if !out.isEmpty { out[out.count - 1].units = 3 }
+            }
+            if !out.isEmpty { out[out.count - 1].units = 7 }
+        }
+        if !out.isEmpty { out[out.count - 1].units = 8 }
+        return out
     }
 
     /// Blink a message in Morse (dot = 1 unit, dash = 3, gaps 1/3/7), repeating until stopped.
@@ -59,17 +74,10 @@ final class Torch: ObservableObject {
         task?.cancel()
         task = Task {
             while !Task.isCancelled {
-                for ch in code {
+                for step in Self.signal(code) {
                     if Task.isCancelled { return }
-                    switch ch {
-                    case ".": set(true); try? await Task.sleep(for: .milliseconds(unitMs)); set(false); try? await Task.sleep(for: .milliseconds(unitMs))
-                    case "-": set(true); try? await Task.sleep(for: .milliseconds(unitMs * 3)); set(false); try? await Task.sleep(for: .milliseconds(unitMs))
-                    case " ": try? await Task.sleep(for: .milliseconds(unitMs * 2))
-                    case "/": try? await Task.sleep(for: .milliseconds(unitMs * 4))
-                    default: break
-                    }
+                    set(step.on); try? await Task.sleep(for: .milliseconds(unitMs * step.units))
                 }
-                try? await Task.sleep(for: .milliseconds(unitMs * 7))
             }
         }
         armAutoOff()

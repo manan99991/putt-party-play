@@ -22,7 +22,7 @@ struct ToolEntity: AppEntity {
 
     init(_ c: Chain) {
         id = c.id; name = c.name
-        steps = c.steps.map(\.block.title).joined(separator: ", ")
+        steps = c.steps.map { L($0.block.title) }.joined(separator: ", ")
     }
 }
 
@@ -49,16 +49,16 @@ enum ToolIntentSupport {
     }
 
     static func chain(_ id: String) throws -> Chain {
-        guard let c = all().first(where: { $0.id == id }) else { throw ToolIntentError(message: "That tool isn't in Tenzy any more. Pick another one in this shortcut.") }
+        guard let c = all().first(where: { $0.id == id }) else { throw ToolIntentError(message: L("That tool isn't in Tenzy any more. Pick another one in this shortcut.")) }
         return c
     }
 
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let why): return why
-        case .wrongInput(let b): return "\(b.title) needs \(b.takes.label)."
-        case .nothingFound(let b): return "\(b.title) didn't find anything to work with."
-        case .failed(let b): return "\(b.title) couldn't finish."
+        case .invalid(let why): return L(why)
+        case .wrongInput(let b): return LF("%1$@ needs %2$@.", L(b.title), L(b.takes.label))
+        case .nothingFound(let b): return LF("%@ didn't find anything to work with.", L(b.title))
+        case .failed(let b): return LF("%@ couldn't finish.", L(b.title))
         }
     }
 

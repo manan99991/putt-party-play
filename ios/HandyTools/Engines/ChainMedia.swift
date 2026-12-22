@@ -47,7 +47,7 @@ enum ChainMedia {
                 if !text.isEmpty, !heard.cantDo.isEmpty {
                     text += "\n\n(" + "This phone can't write out \(heard.cantDo.joined(separator: ", ")) on the device, so those parts may be missing or spelled as English." + ")"
                 }
-                return text.isEmpty ? .failure(.invalid("\(b.title) didn't hear any words in that recording.")) : .success(.text(text))
+                return text.isEmpty ? .failure(.invalid(LF("%@ didn't hear any words in that recording.", L(b.title)))) : .success(.text(text))
             }
 
         case (.readAloud, .text(let t)):
@@ -65,7 +65,7 @@ enum ChainMedia {
             let from = NLLanguageGuess.language(of: words)
             if let from, from.hasPrefix(to) { return .success(.text(words)) }      // already in that language
             guard let out = await TranslateBridge.run(words, from: from, to: to), !out.isEmpty else {
-                return .failure(.invalid("Translate couldn't finish. Keep Tenzy open, and if the phone asks to download \(ChainText.languageName(to)), allow it once. After that it works with no connection."))
+                return .failure(.invalid(LF("Translate couldn't finish. Keep Tenzy open, and if the phone asks to download %@, allow it once. After that it works with no connection.", L(ChainText.languageName(to)))))
             }
             return .success(.text(out))
 
@@ -525,15 +525,15 @@ enum Transcriber {
         case language(String)
         func words(for b: Block) -> String {
             switch self {
-            case .damaged: return "That recording can't be played. It may be damaged, or not have finished downloading."
-            case .denied: return "\(b.title) needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again."
-            case .unavailable: return "\(b.title) isn't available on this phone right now. Speech can't be turned into text on the phone in its language."
-            case .language(let name): return "\(b.title) can't do \(name) on this phone by itself, and Tenzy never sends a recording away. Pick another spoken language."
+            case .damaged: return L("That recording can't be played. It may be damaged, or not have finished downloading.")
+            case .denied: return LF("%@ needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again.", L(b.title))
+            case .unavailable: return LF("%@ isn't available on this phone right now. Speech can't be turned into text on the phone in its language.", L(b.title))
+            case .language(let name): return LF("%1$@ can't do %2$@ on this phone by itself, and Tenzy never sends a recording away. Pick another spoken language.", L(b.title), name)
             // On-device dictation erroring out (model still downloading, or Dictation turned off) looks just
             // like "no words" to the user — so say what's really wrong and how to fix it, and don't blame
             // their recording.
-            case .recognizerFailed: return "\(b.title) couldn't run on-device dictation — your recording is fine. Turn on Dictation in Settings › General › Keyboard, let the language finish downloading, then run this again."
-            case .nothing: return "\(b.title) didn't find any speech in that recording. If it has talking in it, make sure Dictation is on in Settings › General › Keyboard and try again."
+            case .recognizerFailed: return LF("%@ couldn't run on-device dictation — your recording is fine. Turn on Dictation in Settings › General › Keyboard, let the language finish downloading, then run this again.", L(b.title))
+            case .nothing: return LF("%@ didn't find any speech in that recording. If it has talking in it, make sure Dictation is on in Settings › General › Keyboard and try again.", L(b.title))
             }
         }
     }

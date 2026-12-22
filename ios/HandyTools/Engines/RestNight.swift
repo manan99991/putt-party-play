@@ -45,7 +45,7 @@ enum RestNight {
     static var hour: Int { let h = UserDefaults.standard.object(forKey: "rest.bedtime.hour") as? Int; return h ?? 22 }
     static var minute: Int { UserDefaults.standard.integer(forKey: "rest.bedtime.minute") }
 
-    static let message = ("Time to wind down", "Tap to start your sleep sound and the night recorder.")
+    static var message: (String, String) { (L("Time to wind down"), L("Tap to start your sleep sound and the night recorder.")) }
 
     static func set(on: Bool, hour: Int, minute: Int) async {
         let d = UserDefaults.standard
@@ -62,7 +62,7 @@ enum RestNight {
 
     static func testRun() async {
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + message.0; c.body = message.1; c.sound = .default
+        c.title = AlertWords.test + message.0; c.body = message.1; c.sound = .default
         c.userInfo = ["open": "rest"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "rest-test-\(UUID().uuidString)", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))

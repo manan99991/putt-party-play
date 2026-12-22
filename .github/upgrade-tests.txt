@@ -51,3 +51,5 @@ HandyToolsTests/ShowOnceReadTests
 HandyToolsTests/ShowOnceRunTests
 HandyToolsTests/NextUpTests
 HandyToolsTests/NextUpFeedTests
+HandyToolsTests/SeeSayShootOutputTests
+HandyToolsTests/AlertWordsTests

@@ -10,17 +10,7 @@ enum TorchExtras {
     @MainActor static func morseSeconds(_ text: String, unitMs: Int) -> Double {
         let code = Torch.encodeMorse(text)
         guard !code.isEmpty else { return 0 }
-        var units = 0
-        for ch in code {
-            switch ch {
-            case ".": units += 2
-            case "-": units += 4
-            case " ": units += 2
-            case "/": units += 4
-            default: break
-            }
-        }
-        units += 7
+        let units = Torch.signal(code).reduce(0) { $0 + $1.units }
         return Double(units * unitMs) / 1000
     }
 

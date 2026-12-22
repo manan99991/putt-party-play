@@ -15,7 +15,7 @@ extension Block {
 extension Chain {
     /// nil when every step works on this phone; otherwise a sentence naming the first one that doesn't.
     var unavailable: String? {
-        for s in steps { if let why = s.block.unavailable { return "\(s.block.title) isn't available on this phone. \(why)" } }
+        for s in steps { if let why = s.block.unavailable { return LF("%@ isn't available on this phone.", L(s.block.title)) + " " + L(why) } }
         return nil
     }
 }
@@ -111,7 +111,7 @@ enum ChainExtras {
         }
     }
 
-    private static func cantOpen(_ b: Block) -> String { "\(b.title) couldn't open that PDF. It may be damaged or locked with a password." }
+    private static func cantOpen(_ b: Block) -> String { LF("%@ couldn't open that PDF. It may be damaged or locked with a password.", L(b.title)) }
 
     // MARK: codes
 

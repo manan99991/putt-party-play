@@ -273,9 +273,8 @@ enum ContactBook {
     }
 
     static func birthdayMessage(_ p: Person, on date: Date, cal: Calendar = .current) -> (title: String, body: String) {
-        let turning = p.birthday.flatMap { age($0, on: date, cal: cal) }.map { " — turning \($0)" } ?? ""
-        let reach = p.phones.first.map { " Call or text: \($0.value)." } ?? ""
-        return ("\(p.name)'s birthday is tomorrow\(turning)", "Don't forget to wish them.\(reach)")
+        let title = p.birthday.flatMap { age($0, on: date, cal: cal) }.map { LF("%1$@'s birthday is tomorrow — turning %2$d", p.name, $0) } ?? LF("%@'s birthday is tomorrow", p.name)
+        return (title, [L("Don't forget to wish them."), p.phones.first.map { LF("Call or text: %@.", $0.value) }].compactMap { $0 }.joined(separator: " "))
     }
 
     // MARK: Plans (call or visit at a time)
@@ -292,22 +291,22 @@ enum ContactBook {
     }
 
     static func planMessage(_ p: Person, kind: PlanKind, start: Date, travelMinutes: Int?, note: String, leaving: Bool) -> (title: String, body: String) {
-        let at = start.formatted(date: .omitted, time: .shortened)
+        let at = start.saidTime
         let phone = p.phones.first?.value
         let addr = p.addresses.first?.value.replacingOccurrences(of: "\n", with: ", ")
         var lines: [String] = []
         if !note.isEmpty { lines.append(note) }
         switch kind {
         case .call:
-            if let phone { lines.append("Number: \(phone)") }
-            return ("Time to call \(p.name)", lines.joined(separator: " · ").isEmpty ? "Tap to call." : lines.joined(separator: " · "))
+            if let phone { lines.append(LF("Number: %@", phone)) }
+            return (LF("Time to call %@", p.name), lines.joined(separator: " · ").isEmpty ? L("Tap to call.") : lines.joined(separator: " · "))
         case .visit, .meeting:
             if let addr { lines.append(addr) }
             if let phone { lines.append(phone) }
             if leaving, let t = travelMinutes {
-                return ("Leave now for \(p.name) — \(t) min drive", "You're due at \(at). " + lines.joined(separator: " · "))
+                return (LF("Leave now for %1$@ — %2$d min drive", p.name, t), LF("You're due at %@.", at) + " " + lines.joined(separator: " · "))
             }
-            return ("\(kind == .visit ? "Visit" : "Meeting with") \(p.name) at \(at)", lines.joined(separator: " · "))
+            return (LF(kind == .visit ? "Visit %1$@ at %2$@" : "Meeting with %1$@ at %2$@", p.name, at), lines.joined(separator: " · "))
         }
     }
 }
@@ -527,7 +526,7 @@ enum BirthdayReminders {
     static func post(_ p: ContactBook.Person, birthday: Date, at: Date?, id: String) {
         let m = ContactBook.birthdayMessage(p, on: birthday)
         let c = UNMutableNotificationContent()
-        c.title = (at == nil ? "Test · " : "") + m.title; c.body = m.body; c.sound = .default
+        c.title = (at == nil ? AlertWords.test : "") + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "contacts", "contact": p.id]
         let trigger = at.map { UNCalendarNotificationTrigger(dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: $0), repeats: false) }
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: at == nil ? "bday-test-\(UUID().uuidString)" : id, content: c, trigger: trigger))
@@ -543,7 +542,7 @@ enum ContactBackupReminder {
     static var last: Date? { UserDefaults.standard.object(forKey: "contacts.backup.last") as? Date }
     static func markDone(_ d: Date = Date()) { UserDefaults.standard.set(d, forKey: "contacts.backup.last") }
 
-    static let message = ("Time to back up your contacts", "One tap in Tenzy saves everyone to Files or iCloud Drive.")
+    static var message: (String, String) { (L("Time to back up your contacts"), L("One tap in Tenzy saves everyone to Files or iCloud Drive.")) }
 
     /// Weekly → every Sunday 7 pm; monthly → the 1st at 7 pm.
     static func trigger(every: Int) -> DateComponents? {
@@ -569,7 +568,7 @@ enum ContactBackupReminder {
 
     static func testRun() async {
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + message.0; c.body = message.1; c.sound = .default
+        c.title = AlertWords.test + message.0; c.body = message.1; c.sound = .default
         c.userInfo = ["open": "contacts"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "contacts-backup-test-\(UUID().uuidString)", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))

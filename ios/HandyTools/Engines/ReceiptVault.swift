@@ -317,14 +317,16 @@ enum WarrantyReminders {
         return at
     }
 
+    static func body(_ store: String, _ end: Date) -> String { LF("%1$@ — warranty ends %2$@. Tap to find the receipt.", store, end.saidDay) }
+
     static func schedule(_ r: Receipt) {
         guard on, let end = r.warrantyEnds, let fire = fireDate(end: end, lead: leadDays) else { return }
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
             let c = UNMutableNotificationContent()
-            c.title = "Warranty ending soon"
-            c.body = "\(r.store) — warranty ends \(end.formatted(date: .abbreviated, time: .omitted)). Tap to find the receipt."
+            c.title = L("Warranty ending soon")
+            c.body = WarrantyReminders.body(r.store, end)
             c.sound = .default
             c.userInfo = ["open": "warranty"]
             let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
@@ -340,8 +342,8 @@ enum WarrantyReminders {
     static func testRun(store: String?, ends: Date?) async {
         let end = ends ?? Calendar.current.date(byAdding: .day, value: leadDays, to: Date()) ?? Date()
         let c = UNMutableNotificationContent()
-        c.title = "Test · Warranty ending soon"
-        c.body = "\(store ?? "Your receipt") — warranty ends \(end.formatted(date: .abbreviated, time: .omitted)). Tap to find the receipt."
+        c.title = AlertWords.test + L("Warranty ending soon")
+        c.body = body(store ?? L("Your receipt"), end)
         c.sound = .default
         c.userInfo = ["open": "warranty"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "warranty-test-\(UUID().uuidString)", content: c,
@@ -355,6 +357,10 @@ enum ReturnReminders {
 
     static var on: Bool { UserDefaults.standard.object(forKey: "returns.remind") as? Bool ?? true }
 
+    static func message(_ r: Receipt, by end: Date, lastDay: Bool) -> (title: String, body: String) {
+        (L(lastDay ? "Last day to return" : "Return window closing"), LF("%1$@ — return by %2$@. Tap for the receipt.", r.store + (r.total.isEmpty ? "" : " · \(r.total)"), end.saidDay))
+    }
+
     static func schedule(_ r: Receipt) {
         guard on, let end = r.returnBy else { return }
         let center = UNUserNotificationCenter.current()
@@ -364,8 +370,7 @@ enum ReturnReminders {
                 guard let day = Calendar.current.date(byAdding: .day, value: back, to: end),
                       let fire = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: day), fire > Date() else { continue }
                 let c = UNMutableNotificationContent()
-                c.title = back == 0 ? "Last day to return" : "Return window closing"
-                c.body = "\(r.store)\(r.total.isEmpty ? "" : " · \(r.total)") — return by \(end.formatted(date: .abbreviated, time: .omitted)). Tap for the receipt."
+                let m = message(r, by: end, lastDay: back == 0); c.title = m.title; c.body = m.body
                 c.sound = .default
                 c.userInfo = ["open": "warranty"]
                 let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)

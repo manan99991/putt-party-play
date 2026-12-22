@@ -8,9 +8,13 @@ import SwiftUI
 /// — a string with no entry, a language we don't ship, a malformed file — falls back to the English text,
 /// so the UI is never blank or broken. Usage: `Text(L("Add to Reminders"))`, `Text(L(tool.name))`.
 func L(_ english: String) -> String { Localizer.shared.translate(english) }
+/// Words with names and numbers in them, in the language picked in Tenzy: "Time for %@".
+func LF(_ english: String, _ values: CVarArg...) -> String { String(format: L(english), arguments: values) }
 
 final class Localizer {
     static let shared = Localizer()
+    /// The app books its alerts again in the new language (they keep the words they were booked with). Set at launch; the Share sheet has none.
+    @MainActor static var changed: (() -> Void)?
 
     /// Where the person's own choice is kept ("" or missing = follow the phone).
     static let key = "tenzy.language"
@@ -34,9 +38,16 @@ final class Localizer {
         return String(pref.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "en").lowercased()
     }
 
+    /// The Share sheet runs outside the app: it reads the choice from the shared settings and the words from the app around it.
+    private static let inShareSheet = Bundle.main.bundlePath.hasSuffix(".appex")
+    private static var words: URL? {
+        if !inShareSheet { return Bundle.main.url(forResource: "translations", withExtension: "json") }
+        let app = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("translations.json")
+        return FileManager.default.isReadableFile(atPath: app.path) ? app : nil
+    }
     /// The person's choice in Settings ("" = the phone's language).
     static var chosen: String {
-        let c = UserDefaults.standard.string(forKey: key) ?? ""
+        let c = (inShareSheet ? UserDefaults(suiteName: "group.com.tenzy.toolkit") : .standard)?.string(forKey: key) ?? ""
         return choices.contains { $0.code == c } ? c : ""
     }
 
@@ -52,7 +63,7 @@ final class Localizer {
         current = c.isEmpty ? Self.phoneLanguage : c
     }
     private static func read() -> [String: [String: String]] {
-        guard let url = Bundle.main.url(forResource: "translations", withExtension: "json"), let data = try? Data(contentsOf: url),
+        guard let url = words, let data = try? Data(contentsOf: url),
               let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] else { return [:] }
         return obj
     }
@@ -63,6 +74,7 @@ final class Localizer {
         if !Self.overridden { UserDefaults.standard.set(Self.phoneLanguage, forKey: Self.phoneKey) }
         lock.lock(); current = c.isEmpty ? Self.phoneLanguage : c; lock.unlock()
         UserDefaults.standard.set(c, forKey: Self.key)
+        UserDefaults(suiteName: "group.com.tenzy.toolkit")?.set(c, forKey: Self.key)
         // iPhone's own buttons and prompts (Paste, permission dialogs) follow this from the next launch.
         if c.isEmpty { UserDefaults.standard.removeObject(forKey: "AppleLanguages") }
         else { UserDefaults.standard.set([c == "zh" ? "zh-Hans" : c], forKey: "AppleLanguages") }
@@ -121,6 +133,7 @@ struct LanguageMenu<Label: View>: View {
             ForEach(Localizer.choices, id: \.code) { c in
                 Button {
                     Localizer.shared.use(c.code)
+                    Localizer.changed?()
                     picked()
                 } label: {
                     if Localizer.chosen == c.code { SwiftUI.Label(c.code.isEmpty ? L(c.name) : c.name, systemImage: "checkmark") }

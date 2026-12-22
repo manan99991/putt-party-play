@@ -599,15 +599,15 @@ struct Chain: Codable, Equatable, Identifiable {
 
     /// nil when valid, otherwise a plain-words reason. Shared by the builder UI, imports and describe-it.
     func problem(starting with: ChainKind) -> String? {
-        if steps.isEmpty { return "Add at least one step." }
+        if steps.isEmpty { return L("Add at least one step.") }
         // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
         var kinds: [ChainKind] = [with], maybe: Int?
         for (i, s) in steps.enumerated() {
             var out: [ChainKind] = s.only == nil ? [] : kinds
             for k in kinds {
                 guard let next = s.gives(from: k) else {
-                    if let m = maybe, k != kinds.last { return "Step \(m + 1) only runs sometimes. When it doesn't, step \(i + 1), \(s.block.title), gets \(k.label) but needs \(s.takes.label)." }
-                    return "Step \(i + 1), \(L(s.block.title)), needs \(s.block.takes.label) but gets \(k.label)."
+                    if let m = maybe, k != kinds.last { return LF("Step %1$d only runs sometimes. When it doesn't, step %2$d, %3$@, gets %4$@ but needs %5$@.", m + 1, i + 1, L(s.block.title), L(k.label), L(s.takes.label)) }
+                    return LF("Step %1$d, %2$@, needs %3$@ but gets %4$@.", i + 1, L(s.block.title), L(s.block.takes.label), L(k.label))
                 }
                 if !out.contains(next) { out.append(next) }
             }
@@ -856,7 +856,7 @@ enum ChainRunner {
     static func apply(_ step: ChainStep, to rawInput: ChainPayload, dryRun: Bool = false) async -> Result<ChainPayload, Failure> {
         let b = step.block
         // A step this phone can't do says so plainly instead of failing halfway.
-        if let why = b.unavailable { return .failure(.invalid("\(b.title) isn't available on this phone. \(why)")) }
+        if let why = b.unavailable { return .failure(.invalid(LF("%@ isn't available on this phone.", L(b.title)) + " " + L(why))) }
         var input = rawInput
         // A photo that was saved as bytes by an earlier step (shrink, convert...) is opened again for the next one.
         if b.takes == .image, case .file(let d, let ext) = rawInput, ChainPayload.isPhoto(ext) {
@@ -1071,7 +1071,7 @@ enum ChainRunner {
             guard r.total != nil || !r.items.isEmpty || r.date != nil else { return .failure(.nothingFound(b)) }
             let days = ChainText.returnDays(step.settings["days"])
             let due = ChainText.returnDeadline(purchased: r.date, days: days)
-            guard due > Date() else { return .failure(.invalid("The \(days)-day return window for this receipt has already ended.")) }
+            guard due > Date() else { return .failure(.invalid(LF("The %d-day return window for this receipt has already ended.", days))) }
             let e = DataGrab.Event(title: ChainText.returnTitle(r.merchant), start: due, end: due.addingTimeInterval(1800), location: "")
             guard let d = DataGrab.ics(e).data(using: .utf8) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "ics"))

@@ -9,7 +9,15 @@ struct AccidentKitView: View {
     @State private var shot: Shot?
     @State private var busy = false
     @State private var note: String?
-    @State private var pdfURL: URL?
+    @State private var made: AccidentKit.Made?
+    @State private var problem: AccidentKit.Problem?
+    @State private var making = false
+    /// The photos' file names in the kept draft, one for each photo.
+    @State private var names: [String] = []
+    @State private var loaded = false
+    @State private var askNew = false
+    @State private var canBringBack = false
+    private let draft = AccidentDraft.standard
     @StateObject private var whereAmI = WhereAmI()
     @State private var scenePicks: [PhotosPickerItem] = []
     @State private var checks: Set<Int> = []
@@ -34,22 +42,39 @@ struct AccidentKitView: View {
             detailsCard
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             Button { makeReport() } label: { Label(L("Make the report"), systemImage: "doc.richtext.fill").frame(maxWidth: .infinity) }
-                .primaryButton().disabled(report.other.isEmpty && report.photos.isEmpty).accessibilityIdentifier("accident-report")
-            if let pdfURL, let data = try? Data(contentsOf: pdfURL) {
-                PDFPreview(data: data).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
-                ShareLink(item: pdfURL) { Label(L("Send the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
-            }
+                .primaryButton().disabled(report.isEmpty || making).accessibilityIdentifier("accident-report")
+            if making { ToolProgressBar(label: L("Making the report…")) }
+            if let problem { problemCard(problem) }
+            if let made { result(made) }
+            if !report.isEmpty { Button(L("Start a new report")) { askNew = true }.textButton().accessibilityIdentifier("accident-new") }
+            else if canBringBack { Button(L("Bring back the last report")) { draft.bringBack(); Task { await open() } }.textButton().accessibilityIdentifier("accident-back") }
         }
+        .confirmationDialog(L("Start a new report?"), isPresented: $askNew, titleVisibility: .visible) {
+            Button(L("Start a new report")) { draft.startOver(); report = AccidentKit.Report(); names = []; made = nil; problem = nil; note = nil; canBringBack = draft.canBringBack }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: { Text(L("This one is kept, and you can bring it back until you start another.")) }
         .sheet(item: $shot) { k in
             CameraShot { img in shot = nil; if let img { handle(img, k) } }.ignoresSafeArea()
         }
         .onChange(of: scenePicks) { _, items in
             Task {
-                for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { report.photos.append(img) } }
+                for it in items { if let d = await it.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { add(img) } }
                 scenePicks = []
             }
         }
-        .onAppear { if report.place.isEmpty { whereAmI.find { t in if let t { report.place = t } } } }
+        .task {
+            await open()
+            if report.place.isEmpty { whereAmI.find { t in if let t, report.place.isEmpty { report.place = t } } }
+        }
+        // Kept a moment after each change, and the report shown is only ever the one for what's on the page.
+        .task(id: stamp) {
+            guard loaded else { return }
+            made = nil; problem = nil
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            guard !Task.isCancelled, !report.isEmpty else { return }
+            let r = report, n = names, d = draft
+            await Task.detached(priority: .utility) { d.save(r, names: n) }.value
+        }
     }
 
     private var safetyCard: some View {
@@ -99,9 +124,15 @@ struct AccidentKitView: View {
             }
             if !report.photos.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 6)], spacing: 6) {
-                    ForEach(report.photos.indices, id: \.self) { i in
-                        Image(uiImage: report.photos[i]).resizable().scaledToFill().frame(height: 72).clipped()
+                    ForEach(Array(zip(names, report.photos)), id: \.0) { name, photo in
+                        Image(uiImage: photo).resizable().scaledToFill().frame(height: 72).clipped()
                             .clipShape(RoundedRectangle(cornerRadius: 8)).contentShape(RoundedRectangle(cornerRadius: 8))
+                            .opensFullSize(photo)
+                            .overlay(alignment: .topTrailing) {
+                                Button { if let i = names.firstIndex(of: name) { names.remove(at: i); report.photos.remove(at: i) } } label: {
+                                    Image(systemName: "xmark.circle.fill").symbolRenderingMode(.palette).foregroundStyle(.white, .black.opacity(0.6)).frame(width: 32, height: 32)
+                                }.buttonStyle(.plain).accessibilityLabel(L("Take this photo out"))
+                            }
                     }
                 }
             }
@@ -135,33 +166,74 @@ struct AccidentKitView: View {
         busy = true; note = nil
         Task {
             switch k {
-            case .scene: report.photos.append(img)
+            case .scene: add(img)
             case .licence:
                 if let raw = await AccidentKit.barcode(in: img), let d = AccidentKit.licence(fromBarcode: raw) {
                     report.other.name = d.name; report.other.licence = d.licence; report.other.state = d.state; report.other.address = d.address
                     note = "Read from the licence's barcode."
                 } else { note = "Couldn't read the barcode. Photograph the back of the licence, close and flat, or type the details." }
-                report.photos.append(img)
+                add(img)
             case .insurance:
                 let t = await AIEngine.recognizeText(img)
                 let i = AccidentKit.insurance(fromText: t)
                 if !i.insurer.isEmpty { report.other.insurer = i.insurer }
                 if !i.policy.isEmpty { report.other.policy = i.policy }
-                report.photos.append(img)
+                add(img)
             case .plate:
                 let t = await AIEngine.recognizeText(img)
                 let p = AccidentKit.plate(fromText: t)
                 if !p.isEmpty { report.other.plate = p }
-                report.photos.append(img)
+                add(img)
             }
             busy = false
         }
     }
 
+    private func add(_ img: UIImage) { report.photos.append(img); names.append(UUID().uuidString + ".jpg") }
+    private var stamp: String { [report.place, report.other.all, report.witness, report.notes, report.police, String(report.injuries), names.joined()].joined(separator: "\u{1}") }
+
+    private func open() async {
+        let d = draft
+        let kept = await Task.detached(priority: .userInitiated) { d.load() }.value
+        if let kept, report.isEmpty { report = kept.0; names = kept.1; if !kept.0.isEmpty { note = "Everything from before is still here." } }
+        canBringBack = d.canBringBack; loaded = true
+    }
+
     private func makeReport() {
-        let data = AccidentKit.pdf(report)
-        let name = "Accident report " + report.when.formatted(.iso8601.year().month().day()) + ".pdf"
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
-        do { try data.write(to: url); pdfURL = url } catch { note = "Couldn't make the report. Try again." }
+        making = true; made = nil; problem = nil
+        let r = report, n = names, d = draft
+        Task { @MainActor in
+            let out = await Task.detached(priority: .userInitiated) { () -> Result<AccidentKit.Made, AccidentKit.Problem> in d.save(r, names: n); return AccidentKit.write(r) }.value
+            making = false
+            switch out {
+            case .success(let m): made = m; HandyHaptics.success()
+            case .failure(let p): problem = p
+            }
+        }
+    }
+
+    @ViewBuilder private func result(_ m: AccidentKit.Made) -> some View {
+        if m.withoutPhotos { SayText(L("Your phone is nearly full, so this report has the facts but not the photos. Send the photos from the Photos app, or free some space and make it again.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+        else if m.leftOut > 0 { SayText(LF("%d of the photos couldn't be put in. The rest are.", m.leftOut)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+        PDFFilePreview(url: m.url).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input)).accessibilityIdentifier("accident-preview")
+        ShareLink(item: m.url) { Label(L("Send the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+    }
+    private func problemCard(_ p: AccidentKit.Problem) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L("The report isn't made yet"), systemImage: "exclamationmark.triangle.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.amber)
+            Text(L(p.words)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
+            Button { makeReport() } label: { Label(L("Try again"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }.secondaryButton()
+            ShareLink(item: AccidentKit.text(report)) { Label(L("Send the details as text"), systemImage: "text.bubble").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("accident-text")
+        }.cardStyle()
+    }
+}
+
+/// The finished PDF, read from its file.
+private struct PDFFilePreview: View {
+    let url: URL
+    @State private var data: Data?
+    var body: some View {
+        Group { if let data { PDFPreview(data: data) } else { BusySpinner().frame(maxWidth: .infinity, maxHeight: .infinity) } }
+            .task(id: url) { let u = url; data = await Task.detached { try? Data(contentsOf: u) }.value }
     }
 }

@@ -477,7 +477,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     static func notify(at: Date, test: Bool = false) {
         let c = UNMutableNotificationContent()
         let time = at.formatted(date: .omitted, time: .shortened)
-        c.title = (test ? "Test · " : "") + L("Car parked")
+        c.title = (test ? AlertWords.test : "") + L("Car parked")
         c.body = String(format: L("Saved where you parked at %@. Tap to see it and walk back."), time)
         c.sound = .default
         c.userInfo = ["open": "gpsdash"]

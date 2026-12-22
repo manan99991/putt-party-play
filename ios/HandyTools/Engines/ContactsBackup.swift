@@ -133,14 +133,13 @@ enum BackupFrequency: String, CaseIterable, Codable {
 
     private func scheduleReminder() {
         guard let days = everyDays else { return }
-        let every = everyText
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
             center.removePendingNotificationRequests(withIdentifiers: ["contacts-backup"])
             let c = UNMutableNotificationContent()
-            c.title = "Back up your contacts"; c.userInfo = ["open": "contacts"]
-            c.body = "Your contacts backup comes round \(every). Open Contacts to save a fresh copy or email it to yourself."
+            c.title = L("Back up your contacts"); c.userInfo = ["open": "contacts"]
+            c.body = L("It's time for your regular contacts backup. Open Contacts to save a fresh copy or email it to yourself.")
             c.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(days) * 86_400, repeats: false)
             center.add(UNNotificationRequest(identifier: "contacts-backup", content: c, trigger: trigger))

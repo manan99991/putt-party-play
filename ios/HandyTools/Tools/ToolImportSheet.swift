@@ -31,7 +31,7 @@ struct ToolImportSheet: View {
                                     Text("\(i + 1). \(L(s.block.title))").font(HandyFont.bodyStrong)
                                     if s.block.isProStep, !store.isPremium { ProTag() }
                                 }
-                                Text(s.block.blurb).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                                Text(L(s.block.blurb)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                                 if s.each == true { Text(L(s.takes == .pdf ? "On every page" : "Line by line")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                                 if let r = s.only { Text(r.label.prefix(1).uppercased() + r.label.dropFirst()).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                             }

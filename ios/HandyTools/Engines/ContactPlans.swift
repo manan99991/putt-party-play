@@ -13,8 +13,8 @@ enum ContactPlans {
 
     static func registerCategory() -> UNNotificationCategory {
         UNNotificationCategory(identifier: category, actions: [
-            UNNotificationAction(identifier: callAction, title: "Call", options: [.foreground]),
-            UNNotificationAction(identifier: goAction, title: "Directions", options: [.foreground]),
+            UNNotificationAction(identifier: callAction, title: L("Call"), options: [.foreground]),
+            UNNotificationAction(identifier: goAction, title: L("Directions"), options: [.foreground]),
         ], intentIdentifiers: [], options: [])
     }
 
@@ -73,7 +73,7 @@ enum ContactPlans {
                              leaving: Bool, at: Date?, id: String) {
         let m = ContactBook.planMessage(p, kind: kind, start: start, travelMinutes: travel, note: note, leaving: leaving)
         let c = UNMutableNotificationContent()
-        c.title = (at == nil || id.hasPrefix("plan-test") ? "Test · " : "") + m.title
+        c.title = (at == nil || id.hasPrefix("plan-test") ? AlertWords.test : "") + m.title
         c.body = m.body; c.sound = .default
         c.categoryIdentifier = category
         var info: [String: String] = ["open": "contacts", "contact": p.id]

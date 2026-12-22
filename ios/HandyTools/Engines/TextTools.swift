@@ -29,6 +29,11 @@ enum TextTools {
             let r = checker.rangeOfMisspelledWord(in: out as String, range: NSRange(location: offset, length: out.length - offset), startingAt: offset, wrap: false, language: language)
             if r.location == NSNotFound { break }
             let word = out.substring(with: r)
+            // Part of a link, an address or a file name isn't a word to correct.
+            let blank = CharacterSet.whitespacesAndNewlines
+            let from = out.rangeOfCharacter(from: blank, options: .backwards, range: NSRange(location: 0, length: r.location)), to = out.rangeOfCharacter(from: blank, range: NSRange(location: NSMaxRange(r), length: out.length - NSMaxRange(r)))
+            let a = from.location == NSNotFound ? 0 : NSMaxRange(from), z = to.location == NSNotFound ? out.length : to.location
+            if out.substring(with: NSRange(location: a, length: z - a)).range(of: #"[@/\\_]|\w\.\w"#, options: .regularExpression) != nil { offset = NSMaxRange(r); continue }
             if let g = checker.guesses(forWordRange: r, in: out as String, language: language)?.first, g.lowercased() != word.lowercased(), word.rangeOfCharacter(from: .decimalDigits) == nil, word.first?.isUppercase != true || g.first?.isUppercase == true {
                 out = out.replacingCharacters(in: r, with: g) as NSString
                 fixes += 1
@@ -46,11 +51,13 @@ enum TextTools {
     }
 
     static func capitalizeSentences(_ s: String) -> String {
-        var out = "", capNext = true
+        var out = "", capNext = true, stop = false
         for ch in s {
             if capNext, ch.isLetter { out.append(contentsOf: String(ch).uppercased()); capNext = false }
             else { out.append(ch) }
-            if ".!?".contains(ch) { capNext = true } else if ch.isLetter || ch.isNumber { capNext = false }
+            // A stop only ends a sentence when a space follows: example.com and 3.5 stay as they are.
+            if ".!?".contains(ch) { stop = true } else if ch.isWhitespace { if stop || ch.isNewline { capNext = true }; stop = false }
+            else if ch.isLetter || ch.isNumber { capNext = false; stop = false }
         }
         return out
     }

@@ -113,7 +113,7 @@ enum DayDiary {
     }
 
     static func message(for mood: Mood) -> String {
-        mood == .good ? "Saved. We hope tomorrow is just as beautiful." : "Saved. We hope tomorrow is kinder to you."
+        L(mood == .good ? "Saved. We hope tomorrow is just as beautiful." : "Saved. We hope tomorrow is kinder to you.")
     }
 
     // MARK: - PIN and recovery (hashes only, never the PIN itself)
@@ -165,24 +165,24 @@ enum DayDiary {
 
     static func savedCategoryDef() -> UNNotificationCategory {
         UNNotificationCategory(identifier: savedCategory,
-                               actions: [UNNotificationAction(identifier: talkAction, title: "🎙 Add a short message", options: [.foreground])],
+                               actions: [UNNotificationAction(identifier: talkAction, title: L("🎙 Add a short message"), options: [.foreground])],
                                intentIdentifiers: [], options: [])
     }
 
     static func registerCategory() -> UNNotificationCategory {
         UNNotificationCategory(identifier: category,
-                               actions: [UNNotificationAction(identifier: goodAction, title: "🟢 Good day", options: []),
-                                         UNNotificationAction(identifier: badAction, title: "🔴 Bad day", options: []),
-                                         UNNotificationAction(identifier: talkAction, title: "🎙 Tell me about it", options: [.foreground])],
+                               actions: [UNNotificationAction(identifier: goodAction, title: L("🟢 Good day"), options: []),
+                                         UNNotificationAction(identifier: badAction, title: L("🔴 Bad day"), options: []),
+                                         UNNotificationAction(identifier: talkAction, title: L("🎙 Tell me about it"), options: [.foreground])],
                                intentIdentifiers: [], options: [])
     }
 
     static func scheduleReminder(hour: Int, minute: Int) {
         let c = UNMutableNotificationContent()
-        c.title = "How was your day?"
+        c.title = L("How was your day?")
         // iOS only shows a notification's buttons when it's pressed and held (or pulled down) — so say so plainly
         // (Manan, 22 Nov: "I thought you were going to build happy/sad into the notification itself?").
-        c.body = "Press and hold for 🟢 Good day or 🔴 Bad day — no need to open the app. Only you can read it back."
+        c.body = LF("Press and hold for %1$@ or %2$@ — no need to open the app. Only you can read it back.", L("🟢 Good day"), L("🔴 Bad day"))
         c.sound = .default
         c.categoryIdentifier = category
         c.userInfo = ["open": "daydiary"]
@@ -195,8 +195,8 @@ enum DayDiary {
     /// Answered from the notification without opening the app: a quiet "saved" note back.
     static func confirm(_ mood: Mood) {
         let c = UNMutableNotificationContent()
-        c.title = mood == .good ? "Saved — a good day 🟢" : "Saved — a hard day 🔴"
-        c.body = message(for: mood) + " Press and hold to add a short message about it — or leave it there."
+        c.title = L(mood == .good ? "Saved — a good day 🟢" : "Saved — a hard day 🔴")
+        c.body = message(for: mood) + " " + L("Press and hold to add a short message about it — or leave it there.")
         c.categoryIdentifier = savedCategory
         c.userInfo = ["open": "daydiary"]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "daydiary-saved-\(UUID().uuidString)", content: c, trigger: nil))

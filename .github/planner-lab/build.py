@@ -33,6 +33,7 @@ th = re.findall(r'Theme\(id: "([a-z0-9-]+)",\s*name: "([^"]+)".*?keywords: \[([^
 parts.append('enum Celebrate { struct Theme { let id: String; let keywords: [String] }\n static let themes: [Theme] = [' + ', '.join(f'Theme(id: "{a}", keywords: ["{b}", {k}])' if k.strip() else f'Theme(id: "{a}", keywords: ["{b}"])' for a, b, k in th) + ']\n'
              ' static func match(_ t: String) -> Theme? { let s = " " + t.lowercased() + " "; return themes.first { $0.keywords.contains { s.contains(" " + $0.lowercased()) } } } }')
 parts.append('''func L(_ s: String) -> String { s }
+func LF(_ s: String, _ v: CVarArg...) -> String { String(format: s, arguments: v) }
 struct NumberWatch: Codable, Equatable { var on = true }
 enum RunningList { static let defaultName = "Expenses {month}" }
 struct StampPlan { static let standard = StampPlan(); var text = "signature:0.7,0.85,0.3" }

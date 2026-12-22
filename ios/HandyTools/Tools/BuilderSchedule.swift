@@ -52,7 +52,7 @@ enum ToolSchedules {
     /// Test run: the reminder exactly as it will arrive, in 5 seconds. Tapping it opens the tool (once it's saved).
     static func testRun(name: String, toolID: String?) async {
         let c = UNMutableNotificationContent()
-        c.title = L("Test") + " · " + (name.isEmpty ? L("My tool") : L(name))
+        c.title = AlertWords.test + (name.isEmpty ? L("My tool") : L(name))
         c.body = L("Time to run this tool. Tap to open it.")
         c.sound = .default
         if let toolID { c.userInfo = ["tool": toolID] }
@@ -81,6 +81,9 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
     static let shared = ToolNotifications()
 
     func install() {
+        Localizer.changed = { AlertWords.rebook() }
+        // A language picked before 22 Dec was never told to the Share sheet.
+        if AppGroup.defaults.string(forKey: Localizer.key) != Localizer.chosen { AppGroup.defaults.set(Localizer.chosen, forKey: Localizer.key) }
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setNotificationCategories([MedSchedule.registerCategory(), DayDiary.registerCategory(), DayDiary.savedCategoryDef(), ContactPlans.registerCategory()])
         // UI tests (-openafter <page>): the alert's tap arrives 6 s after launch, while whatever the test opened (a sheet)

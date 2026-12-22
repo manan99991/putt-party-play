@@ -510,10 +510,10 @@ private struct CareCard: View {
             guard await NotifyPermission.ensure() else { note = "Notifications are off for Tenzy — turn them on to get reminders."; notifOff = true; return }
             let now = Date()
             let fu = MedCare.followUpMessage(m, dose: now, caregiver: name)
-            let msgs: [(String, String)] = [("Test · Time for \(m.name)", [m.dose, m.note].filter { !$0.isEmpty }.joined(separator: " · ")), (fu.title, fu.body)]
+            let msgs: [(String, String)] = [(AlertWords.test + LF("Time for %@", m.name), [m.dose, m.note].filter { !$0.isEmpty }.joined(separator: " · ")), (fu.title, fu.body)]
             for (i, msg) in msgs.enumerated() {
                 let c = UNMutableNotificationContent()
-                c.title = i == 0 ? msg.0 : "Test · " + msg.0; c.body = msg.1; c.sound = .default
+                c.title = i == 0 ? msg.0 : AlertWords.test + msg.0; c.body = msg.1; c.sound = .default
                 c.categoryIdentifier = MedSchedule.category
                 c.userInfo = ["med": m.id.uuidString, "dose": now.timeIntervalSince1970]
                 let trigger = i == 0 ? nil : UNTimeIntervalNotificationTrigger(timeInterval: 6, repeats: false)

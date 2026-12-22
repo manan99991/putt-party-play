@@ -19,6 +19,7 @@ put('DailyBrief', b[:b.index('    // MARK: - Gathering (on the phone)')] + '}\n'
 put('NextUp', read('ios/Shared/NextUp.swift'))
 put('Localizer', '''import Foundation
 func L(_ english: String) -> String { Localizer.shared.translate(english) }
+func LF(_ english: String, _ v: CVarArg...) -> String { String(format: L(english), arguments: v) }
 /// The app's translator, reading the same file.
 final class Localizer: @unchecked Sendable {
     static let shared = Localizer()

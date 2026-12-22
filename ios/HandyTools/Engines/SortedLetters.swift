@@ -88,13 +88,12 @@ enum SortedLetters {
     }
 
     static func message(_ i: Item, now: Date = Date(), cal: Calendar = .current) -> (title: String, body: String) {
-        let when: String
+        var title = LF("%@ — due soon", i.title)
         if let d = i.due {
             let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: d)).day ?? 0
-            when = days <= 0 ? "today" : days == 1 ? "tomorrow" : "in \(days) days"
-        } else { when = "soon" }
-        let title = "\(i.title) — due \(when)"
-        return (title, [i.amount.map { "Amount: \($0)." }, "Tap to see the letter in Tenzy."].compactMap { $0 }.joined(separator: " "))
+            title = days <= 0 ? LF("%@ — due today", i.title) : days == 1 ? LF("%@ — due tomorrow", i.title) : LF("%1$@ — due in %2$d days", i.title, days)
+        }
+        return (title, [i.amount.map { LF("Amount: %@.", $0) }, L("Tap to see the letter in Tenzy.")].compactMap { $0 }.joined(separator: " "))
     }
 
     // MARK: reminders
@@ -132,7 +131,7 @@ enum SortedLetters {
     static func testRun(_ i: Item) async {
         let m = message(i, now: remindAt(i) ?? Date())
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + m.title; c.body = m.body; c.sound = .default
+        c.title = AlertWords.test + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "sorted"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "sorted-test-\(UUID().uuidString)", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))

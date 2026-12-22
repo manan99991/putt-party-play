@@ -125,7 +125,7 @@ final class ShareModel: ObservableObject {
         Task {
             var out: [ShareResult] = []
             for (i, u) in others.enumerated() {
-                let lead = many == 1 ? "Working…" : "Working… \(i + 1) of \(many)"
+                let lead = many == 1 ? L("Working…") : LF("Working… %1$d of %2$d", i + 1, many)
                 phase = .running(lead)
                 let made = await ShareVideo.run(job, on: u, in: dir) { f in
                     Task { @MainActor in if case .running = self.phase { self.phase = .running("\(lead) · \(Int(f * 100))%") } }
@@ -159,18 +159,18 @@ final class ShareModel: ObservableObject {
         Task {
             var out: [ShareResult] = []
             if isText {
-                phase = .running("Working…")
+                phase = .running(L("Working…"))
                 out.append(await one(chain, input: .text(text ?? ""), n: 1))
             } else if !pdfs.isEmpty {
                 for (i, u) in pdfs.enumerated() {
-                    phase = .running(pdfs.count == 1 ? "Working…" : "Working… \(i + 1) of \(pdfs.count)")
-                    guard let d = try? Data(contentsOf: u) else { out.append(ShareResult(n: i + 1, note: "Couldn't open this PDF.")); continue }
+                    phase = .running(pdfs.count == 1 ? L("Working…") : LF("Working… %1$d of %2$d", i + 1, pdfs.count))
+                    guard let d = try? Data(contentsOf: u) else { out.append(ShareResult(n: i + 1, note: L("Couldn't open this PDF."))); continue }
                     out.append(await one(chain, input: .file(d, ext: "pdf"), n: i + 1))
                 }
             } else {
                 for (i, u) in photos.enumerated() {
-                    phase = .running(photos.count == 1 ? "Working…" : "Working… \(i + 1) of \(photos.count)")
-                    guard let img = ShareModel.downsized(u) else { out.append(ShareResult(n: i + 1, note: "Couldn't open this photo.")); continue }
+                    phase = .running(photos.count == 1 ? L("Working…") : LF("Working… %1$d of %2$d", i + 1, photos.count))
+                    guard let img = ShareModel.downsized(u) else { out.append(ShareResult(n: i + 1, note: L("Couldn't open this photo."))); continue }
                     out.append(await one(chain, input: .image(img), n: i + 1))
                 }
             }
@@ -219,11 +219,11 @@ final class ShareModel: ObservableObject {
         func file(_ d: Data, _ ext: String) -> ShareResult {
             let name = (named ?? "").trimmingCharacters(in: .whitespaces).isEmpty ? "Tenzy-\(n).\(ext)" : ChainName.file(pattern: named, tool: tool, index: many ? n : nil, ext: ext)
             let u = dir.appendingPathComponent(name)
-            return (try? d.write(to: u)) != nil ? ShareResult(n: n, url: u) : ShareResult(n: n, note: "Couldn't save this result.")
+            return (try? d.write(to: u)) != nil ? ShareResult(n: n, url: u) : ShareResult(n: n, note: L("Couldn't save this result."))
         }
         switch p {
         case .text(let t): return ShareResult(n: n, text: t)
-        case .image(let i): return i.jpegData(compressionQuality: 0.92).map { file($0, "jpg") } ?? ShareResult(n: n, note: "Couldn't save this result.")
+        case .image(let i): return i.jpegData(compressionQuality: 0.92).map { file($0, "jpg") } ?? ShareResult(n: n, note: L("Couldn't save this result."))
         case .file(let d, let ext): return file(d, ext)
         case .video(let u): return ShareResult(n: n, url: u)
         }
@@ -231,11 +231,11 @@ final class ShareModel: ObservableObject {
 
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let why): return why
-        case .wrongInput(let b): return "\(b.title) can't work with this."
-        case .nothingFound(.businessCard): return "Make a contact needs a phone number or an email, and didn't find one."
-        case .nothingFound(let b): return b.takes == .text ? "\(b.title) didn't find anything in that text." : "\(b.title) didn't find anything in it."
-        case .failed(let b): return "\(b.title) couldn't finish on this one."
+        case .invalid(let why): return L(why)
+        case .wrongInput(let b): return LF("%@ can't work with this.", L(b.title))
+        case .nothingFound(.businessCard): return L("Make a contact needs a phone number or an email, and didn't find one.")
+        case .nothingFound(let b): return LF(b.takes == .text ? "%@ didn't find anything in that text." : "%@ didn't find anything in it.", L(b.title))
+        case .failed(let b): return LF("%@ couldn't finish on this one.", L(b.title))
         }
     }
 
@@ -336,7 +336,7 @@ struct ShareRunView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { model.finish() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                        Button { model.finish() } label: { Image(systemName: "xmark") }.accessibilityLabel(L("Close"))
                     }
                 }
         }
@@ -345,11 +345,11 @@ struct ShareRunView: View {
     @ViewBuilder private var content: some View {
         switch model.phase {
         case .loading:
-            ShareWorking(title: "Getting it ready…", label: "", block: nil)
+            ShareWorking(title: L("Getting it ready…"), label: "", block: nil)
         case .running(let label):
-            ShareWorking(title: model.ran?.name ?? "Working", label: label, block: model.ran?.steps.last?.block)
+            ShareWorking(title: model.ran.map { L($0.name) } ?? L("Working…"), label: label, block: model.ran?.steps.last?.block)
         case .saved:
-            Label("Saved to Clips", systemImage: "checkmark.circle.fill").font(.title3.bold()).frame(maxWidth: .infinity, maxHeight: .infinity)
+            Label(L("Saved to Clips"), systemImage: "checkmark.circle.fill").font(.title3.bold()).frame(maxWidth: .infinity, maxHeight: .infinity)
         case .nothing:
             VStack(spacing: 12) {
                 Text(L("Nothing came through from that app. Try sharing it again, or open the file from the Files app.")).multilineTextAlignment(.center)
@@ -433,14 +433,14 @@ struct ShareRunView: View {
         List {
             Section {
                 Text(model.summary).lineLimit(3).foregroundStyle(.secondary)
-            } header: { Text("You shared") }
+            } header: { Text(L("You shared")) }
             // Photos and PDFs: every tool in Tenzy for them is one tap away too.
             if !model.isText {
                 Section { openInTenzyButton } footer: { Text(L("Tenzy opens on it, with everything it can do for this kind of file.")) }
             }
             if model.isText {
                 Section {
-                    Button { model.saveToClips() } label: { Label("Save to Clips", systemImage: "doc.on.clipboard") }
+                    Button { model.saveToClips() } label: { Label(L("Save to Clips"), systemImage: "doc.on.clipboard") }
                 }
             }
             Section {
@@ -458,8 +458,8 @@ struct ShareRunView: View {
                     }
                     .accessibilityIdentifier("share-tool-\(c.id)")
                 }
-            } header: { Text("Run a tool") } footer: {
-                Text(model.isText || !model.pdfs.isEmpty ? "Make more in Tenzy, under Build your own." : "Photos are sized for sharing (up to 3000 px on the long side). Make more tools in Tenzy, under Build your own.")
+            } header: { Text(L("Run a tool")) } footer: {
+                Text(L(model.isText || !model.pdfs.isEmpty ? "Make more in Tenzy, under Build your own." : "Photos are sized for sharing (up to 3000 px on the long side). Make more tools in Tenzy, under Build your own."))
             }
         }
     }
@@ -467,7 +467,7 @@ struct ShareRunView: View {
     private var done: some View {
         List {
             Section {
-                if model.results.count > 1 { Text("\(model.okCount) of \(model.results.count) done").font(.headline) }
+                if model.results.count > 1 { Text(LF("%1$d of %2$d done", model.okCount, model.results.count)).font(.headline) }
                 ForEach(model.results) { r in
                     if let note = r.note {
                         Label(model.results.count > 1 ? "\(model.noun) \(r.n): \(note)" : note, systemImage: "exclamationmark.circle").foregroundStyle(.secondary)
@@ -476,7 +476,7 @@ struct ShareRunView: View {
                     } else if let u = r.url {
                         // See what was made before sharing it: the picture, or the PDF's first page.
                         VStack(alignment: .leading, spacing: 8) {
-                            Label(model.results.count > 1 ? "\(model.noun) \(r.n) is ready" : "Ready: \(u.pathExtension.uppercased()) file", systemImage: "checkmark.circle.fill")
+                            Label(model.results.count > 1 ? LF("%1$@ %2$d is ready", L(model.noun), r.n) : LF("Ready: %@ file", u.pathExtension.uppercased()), systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(.green)
                             if let d = r.detail { Text(d).font(.footnote).monospacedDigit().foregroundStyle(.secondary) }
                             SharePreviewThumb(url: u, all: model.results.compactMap { $0.note == nil ? $0.url : nil })
@@ -487,11 +487,11 @@ struct ShareRunView: View {
             if model.canJoin {
                 Section {
                     Picker("", selection: $model.joinPDFs) {
-                        Text("One PDF").tag(true)
-                        Text("\(model.results.compactMap(\.url).count) separate PDFs").tag(false)
+                        Text(L("One PDF")).tag(true)
+                        Text(LF("%d separate PDFs", model.results.compactMap(\.url).count)).tag(false)
                     }
                     .pickerStyle(.segmented).accessibilityIdentifier("share-merge")
-                } header: { Text("How to save them") }
+                } header: { Text(L("How to save them")) }
             }
             Section {
                 // The tool's own ending first: the email or message opens filled in, and the person taps Send.
@@ -500,14 +500,14 @@ struct ShareRunView: View {
                         .accessibilityIdentifier("share-finish")
                 }
                 if !model.files.isEmpty || !model.texts.isEmpty {
-                    Button { model.shareResults() } label: { Label(model.files.count > 1 ? "Share all \(model.files.count)" : "Share", systemImage: "square.and.arrow.up") }
+                    Button { model.shareResults() } label: { Label(model.files.count > 1 ? LF("Share all %d", model.files.count) : L("Share"), systemImage: "square.and.arrow.up") }
                         .accessibilityIdentifier("share-on")
                 }
                 if !model.texts.isEmpty {
-                    Button { model.copyText() } label: { Label(model.copied ? "Copied" : "Copy", systemImage: "doc.on.doc") }
+                    Button { model.copyText() } label: { Label(L(model.copied ? "Copied" : "Copy"), systemImage: "doc.on.doc") }
                 }
                 if model.allVideos { Button(L("Do something else with it")) { model.backToFiles() } }
-                Button("Done") { model.finish() }
+                Button(L("Done")) { model.finish() }
             }
         }
         .sheet(isPresented: $sending) {
@@ -540,7 +540,7 @@ struct ShareWorking: View {
                 TimelineView(.periodic(from: started, by: 1)) { ctx in
                     let s = Int(ctx.date.timeIntervalSince(started))
                     let clock = s >= 2 ? String(format: " · %d:%02d", s / 60, s % 60) : ""
-                    Text((label.isEmpty ? "Working…" : label) + clock).font(.footnote).monospacedDigit().foregroundStyle(.secondary)
+                    Text((label.isEmpty ? L("Working…") : label) + clock).font(.footnote).monospacedDigit().foregroundStyle(.secondary)
                 }
             }
         }
@@ -570,8 +570,8 @@ struct SharePreviewThumb: View {
                         }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text("Preview of the result"))
-                .accessibilityHint(Text("Opens it full size"))
+                .accessibilityLabel(Text(L("Preview of the result")))
+                .accessibilityHint(Text(L("Opens it full size")))
             }
         }
         .fullScreenCover(isPresented: $viewing) {
@@ -580,7 +580,7 @@ struct SharePreviewThumb: View {
                 QuickLookPages(urls: list, start: list.firstIndex(of: url) ?? 0)
                     .ignoresSafeArea(edges: .bottom)
                     .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { viewing = false } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { viewing = false } } }
             }
         }
         .task(id: url) {

@@ -5,7 +5,7 @@ import SwiftUI
 /// On-device Apple Intelligence when the phone has it; real spelling/summary engines when it doesn't.
 struct TextStudioView: View {
     @EnvironmentObject var store: StoreManager
-    private enum Action: Int, CaseIterable { case fix, rewrite, shorten, expand, bullets, summarize, reply, subject
+    enum Action: Int, CaseIterable { case fix, rewrite, shorten, expand, bullets, summarize, reply, subject
         var title: String { L(["Fix", "Rewrite", "Shorten", "Expand", "Bullets", "Summarize", "Reply", "Subject line"][rawValue]) }
         var icon: String { ["checkmark", "arrow.triangle.2.circlepath", "arrow.down.right.and.arrow.up.left", "arrow.up.left.and.arrow.down.right", "list.bullet", "text.alignleft", "arrowshape.turn.up.left", "envelope"][rawValue] }
         var needsAI: Bool { [.rewrite, .expand, .reply, .subject].contains(self) } }
@@ -123,24 +123,35 @@ struct TextStudioView: View {
                 catch {
                     // Only Apple Intelligence can do these; the phone has it, so "needs Apple Intelligence" would be wrong.
                     if a.needsAI { errorText = "Apple Intelligence couldn't do that just now. Your text is kept, so try again, or try a shorter piece."; return }
-                    note = "On-device AI was busy — used the built-in engine instead."
+                    fallback(input, a, busy: true); return
                 }
             }
             fallback(input, a)
         }
     }
 
-    private func fallback(_ input: String, _ a: Action) {
+    private func fallback(_ input: String, _ a: Action, busy: Bool = false) {
+        let made = Self.builtIn(input, a)
+        output = made?.text ?? ""
+        if let made { note = [busy ? L("Apple Intelligence was busy, so Tenzy did this one itself.") : "", made.note].filter { !$0.isEmpty }.joined(separator: " ") } else { errorText = String(format: L("%@ needs Apple Intelligence on this phone."), a.title) }
+        if !output.isEmpty { HandyHaptics.success() }
+    }
+    /// What every phone can do by itself; nil for the ones only Apple Intelligence can.
+    static func builtIn(_ input: String, _ a: Action) -> (text: String, note: String)? {
         switch a {
         case .fix:
-            let r = TextTools.fixSpelling(input, language: NLLanguageGuess.documentLanguage(input)); output = r.text; note = r.fixes == 0 ? "No misspellings found; tidied spacing and capitals." : "Fixed \(r.fixes) misspelling\(r.fixes == 1 ? "" : "s") and tidied spacing and capitals."
+            let r = TextTools.fixSpelling(input, language: NLLanguageGuess.documentLanguage(input))
+            return (r.text, r.fixes == 0 ? L("No misspellings found; tidied spacing and capitals.") : String(format: L(r.fixes == 1 ? "Fixed %d misspelling and tidied spacing and capitals." : "Fixed %d misspellings and tidied spacing and capitals."), r.fixes))
         case .shorten:
-            let n = max(1, TextTools.sentences(input).count / 2); output = TextTools.summarize(input, sentences: n).joined(separator: " "); note = "Kept the \(n) most informative sentence\(n == 1 ? "" : "s")."
-        case .bullets: output = TextTools.bullets(input)
-        case .summarize: output = TextTools.summarize(input, sentences: 3).map { "• " + $0 }.joined(separator: "\n"); note = "Key sentences, picked by what the text talks about most."
-        default: errorText = "\(a.title) needs Apple Intelligence on this phone."
+            let n = max(1, TextTools.sentences(input).count / 2), kept = TextTools.summarize(input, sentences: n)
+            // Too short to choose from: kept as it is, never an empty box.
+            return kept.isEmpty ? (input, L("It's already short.")) : (kept.joined(separator: " "), String(format: L(kept.count == 1 ? "Kept the %d most informative sentence." : "Kept the %d most informative sentences."), kept.count))
+        case .bullets: return (TextTools.bullets(input), "")
+        case .summarize:
+            let kept = TextTools.summarize(input, sentences: 3)
+            return kept.isEmpty ? (input, L("It's already short.")) : (kept.map { "• " + $0 }.joined(separator: "\n"), L("Key sentences, picked by what the text talks about most."))
+        case .rewrite, .expand, .reply, .subject: return nil
         }
-        if !output.isEmpty { HandyHaptics.success() }
     }
 
     private func instructions(_ a: Action, _ t: String) -> String {

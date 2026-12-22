@@ -15,7 +15,7 @@ struct TimeOfDay: Codable, Hashable, Comparable {
     static func < (a: TimeOfDay, b: TimeOfDay) -> Bool { (a.hour, a.minute) < (b.hour, b.minute) }
     var label: String {
         let d = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: Date()) ?? Date()
-        return d.formatted(date: .omitted, time: .shortened)
+        return d.saidTime
     }
 }
 
@@ -106,7 +106,7 @@ enum MedSchedule {
     static func plans(_ meds: [Med], now: Date = Date(), cal: Calendar = .current) -> (plans: [Plan], dropped: Int) {
         var all: [Plan] = []
         for m in meds where !m.paused && !m.name.trimmingCharacters(in: .whitespaces).isEmpty {
-            let title = "Time for \(m.name)"
+            let title = LF("Time for %@", m.name)
             let body = [m.dose, m.note].filter { !$0.isEmpty }.joined(separator: " · ")
             let openEnded = m.end == nil && cal.startOfDay(for: m.start) <= cal.startOfDay(for: now)
             if openEnded {
@@ -134,8 +134,8 @@ enum MedSchedule {
             }
             if let f = m.followUp, f > now {
                 let at = cal.date(bySettingHour: 10, minute: 0, second: 0, of: f) ?? f
-                all.append(Plan(id: "med-\(m.id.uuidString)-follow", medID: m.id, title: "\(m.name): \(m.followUpNote)",
-                                body: "The follow-up you set in Tenzy.", components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at),
+                all.append(Plan(id: "med-\(m.id.uuidString)-follow", medID: m.id, title: "\(m.name): \(L(m.followUpNote))",
+                                body: L("The follow-up you set in Tenzy."), components: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at),
                                 repeats: false, at: at))
             }
         }
@@ -174,8 +174,8 @@ enum MedSchedule {
     }
     static func refillMessage(_ m: Med) -> (title: String, body: String) {
         let left = m.supply ?? 0
-        let days = daysLeft(m).map { $0 <= 0 ? " That's less than a day." : " That's about \($0) day\($0 == 1 ? "" : "s")." } ?? ""
-        return ("Time to refill \(m.name)", "\(left) left.\(days) Order more or ask your pharmacy, then update the count in Tenzy.")
+        let days = daysLeft(m).map { $0 <= 0 ? L("That's less than a day.") : $0 == 1 ? L("That's about 1 day.") : LF("That's about %d days.", $0) }
+        return (LF("Time to refill %@", m.name), [LF("%d left.", left), days, L("Order more or ask your pharmacy, then update the count in Tenzy.")].compactMap { $0 }.joined(separator: " "))
     }
     static func postRefill(_ m: Med) {
         let msg = refillMessage(m)
@@ -188,18 +188,19 @@ enum MedSchedule {
     /// "Mon, Wed, Fri at 8:00 AM and 8:00 PM" — plain words for the schedule.
     static func summary(_ m: Med) -> String {
         let times = MedSchedule.clockTimes(m).map(\.label)
-        let timeText = times.count <= 4 ? times.joined(separator: ", ") : "\(times.count) times a day"
+        let timeText = times.count <= 4 ? times.joined(separator: ", ") : LF("%d times a day", times.count)
         var s: String
         switch m.pattern {
-        case .daily: s = "Every day at \(timeText)"
-        case .everyHours: s = "Every \(m.everyHours) h, \(timeText)"
+        case .daily: s = LF("Every day at %@", timeText)
+        case .everyHours: s = LF("Every %1$d hours: %2$@", m.everyHours, timeText)
         case .weekdays:
-            let names = [2, 3, 4, 5, 6, 7, 1].filter { m.weekdays.contains($0) }.map { Calendar.current.shortWeekdaySymbols[$0 - 1] }
-            s = "\(names.joined(separator: ", ")) at \(timeText)"
+            var week = Calendar.current; week.locale = Localizer.shared.locale
+            let names = [2, 3, 4, 5, 6, 7, 1].filter { m.weekdays.contains($0) }.map { week.shortWeekdaySymbols[$0 - 1] }
+            s = LF("%1$@ at %2$@", names.joined(separator: ", "), timeText)
         }
-        if let e = m.end { s += " · until \(e.formatted(date: .abbreviated, time: .omitted))" }
-        if let f = m.followUp { s += " · follow-up \(f.formatted(date: .abbreviated, time: .omitted))" }
-        if let left = m.supply { s += " · \(left) left" + (daysLeft(m).map { " (about \($0) d)" } ?? "") }
+        if let e = m.end { s += " · " + LF("until %@", e.saidDay) }
+        if let f = m.followUp { s += " · " + LF("follow-up %@", f.saidDay) }
+        if let left = m.supply { s += " · " + (daysLeft(m).map { LF("%1$d left (about %2$d days)", left, $0) } ?? LF("%d left", left)) }
         return s
     }
 
@@ -207,9 +208,9 @@ enum MedSchedule {
 
     static func registerCategory() -> UNNotificationCategory {
         UNNotificationCategory(identifier: category,
-                               actions: [UNNotificationAction(identifier: takenAction, title: "Taken ✓", options: []),
-                                         UNNotificationAction(identifier: snoozeAction, title: "Snooze 10 min", options: [])]
-                                    + (MedCare.caregiverName.isEmpty ? [] : [UNNotificationAction(identifier: MedCare.textAction, title: "Text \(MedCare.caregiverName)", options: [.foreground])]),
+                               actions: [UNNotificationAction(identifier: takenAction, title: L("Taken ✓"), options: []),
+                                         UNNotificationAction(identifier: snoozeAction, title: L("Snooze 10 min"), options: [])]
+                                    + (MedCare.caregiverName.isEmpty ? [] : [UNNotificationAction(identifier: MedCare.textAction, title: LF("Text %@", MedCare.caregiverName), options: [.foreground])]),
                                intentIdentifiers: [], options: [])
     }
 
@@ -373,7 +374,7 @@ final class MedStore: ObservableObject {
         for back in (0..<7).reversed() {
             guard let day = cal.date(byAdding: .day, value: -back, to: now) else { continue }
             for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now.addingTimeInterval(-3600) && !isTaken(m, at: at) {
-                out.append("\(m.name) \(at.formatted(.dateTime.weekday(.abbreviated).hour()))")
+                out.append("\(m.name) \(at.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \(at.saidTime)")
             } }
         }
         return out

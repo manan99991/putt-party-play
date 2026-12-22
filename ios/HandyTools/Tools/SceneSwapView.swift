@@ -152,11 +152,16 @@ struct SceneSwapView: View {
             errorText = "Couldn't draw that one — try another scene or a clearer photo of a face."; return
         }
         result = img
-        let name = scene?.name ?? "Scene"
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy \(name).png")
-        try? FileManager.default.removeItem(at: u)
-        resultURL = (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil   // Apple's file is temporary
+        resultURL = Self.keep(img, name: scene?.name ?? "Scene")   // Apple's file is temporary
         HandyHaptics.success()
+    }
+
+    /// The drawing as a named PNG that stays until it's saved or shared.
+    static func keep(_ img: UIImage, name: String) -> URL? {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scene-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let u = dir.appendingPathComponent("Tenzy \(name).png")
+        return (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil
     }
 
     /// The picture to Video Studio, which turns it into a moving clip with music and motion.

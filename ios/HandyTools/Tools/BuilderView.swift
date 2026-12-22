@@ -4038,7 +4038,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     static func overLimitNote(got: String, limit: Double) -> String {
         let lim = limit == limit.rounded() ? String(Int(limit)) : String(format: "%.1f", limit)
-        return "The smallest this file goes without becoming unreadable is \(got) MB — over your \(lim) MB. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it."
+        return LF("The smallest this file goes without becoming unreadable is %1$@ MB — over your %2$@ MB. Most email accepts up to 20–25 MB, and Gmail and Outlook send bigger files as a link. Check it above, then send it anyway or save it.", got, lim)
     }
 
     /// The running sheet this tool adds to, when it is one (receipts into this month's expense sheet).
@@ -4560,12 +4560,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let s): return s
-        case .wrongInput(let b): return "\(L(b.title)) can't use that — it needs \(b.needs)."
+        case .invalid(let s): return L(s)
+        case .wrongInput(let b): return LF("%1$@ can't use that — it needs %2$@.", L(b.title), L(b.needs))
         case .nothingFound(let b):
-            let tail = b.takes == .image ? " Try a clearer or closer photo." : ""
-            return "\(L(b.title)) works best with \(b.needs).\(tail)"
-        case .failed(let b): return "\(L(b.title)) couldn't finish. Give it another go."
+            let tail = b.takes == .image ? " " + L("Try a clearer or closer photo.") : ""
+            return LF("%1$@ works best with %2$@.", L(b.title), L(b.needs)) + tail
+        case .failed(let b): return LF("%@ couldn't finish. Give it another go.", L(b.title))
         }
     }
 
@@ -4573,11 +4573,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// step couldn't finish — so the person knows why they got the earlier result and how to get the full one.
     static func bestEffortNote(_ f: ChainRunner.Failure) -> String {
         switch f {
-        case .invalid(let s): return s
+        case .invalid(let s): return L(s)
         case .wrongInput, .nothingFound, .failed:
             // The step card above ("Here's how far it got") already explains why the last step
             // stopped — don't repeat that reason here, just introduce the result it still produced.
-            return "Here's what it got so far, so you still have it:"
+            return L("Here's what it got so far, so you still have it:")
         }
     }
 }
