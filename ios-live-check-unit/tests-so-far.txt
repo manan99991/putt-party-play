@@ -24,3 +24,7 @@ Test Case '-[HandyToolsTests.AlertOpensPageTests testTheScreenIsToldWhichPage]' 
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (364.111 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (65.749 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (85.409 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
