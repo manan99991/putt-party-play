@@ -1,40 +1,40 @@
-    t =  1147.53s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =  1147.59s Checking existence of `Button (Element at index 0)`
-    t =  1147.65s Find the Button (Element at index 0)
-    t =  1147.71s Find the "page-back" Button
-    t =  1147.75s Checking existence of `"ActivityListView" Other`
-    t =  1147.85s Checking existence of `"ActivityListView" Other`
-    t =  1147.96s Checking existence of `"ActivityListView" Other`
-    t =  1148.04s Tap "page-back" Button[0.50, 0.50]
-    t =  1148.04s     Wait for com.tenzy.toolkit to idle
-    t =  1148.04s     Find the "page-back" Button
-    t =  1148.09s     Check for interrupting elements affecting "page-back" Button
-    t =  1148.16s     Synthesize event
-    t =  1148.16s         Find the "page-back" Button
-    t =  1148.23s         Find the "page-back" Button
-    t =  1148.28s         Find the "page-back" Button
-    t =  1148.63s     Wait for com.tenzy.toolkit to idle
-    t =  1149.87s Checking existence of `"Leave" Button`
-    t =  1149.98s Checking existence of `"Leave" Button`
-    t =  1150.05s Checking existence of `"Discard" Button`
-    t =  1150.11s Checking existence of `"Discard" Button`
-    t =  1150.18s Checking existence of `"Close" Button`
-    t =  1150.23s Checking existence of `"Close" Button`
-    t =  1150.29s Checking existence of `"Don't Save" Button`
-    t =  1150.34s Checking existence of `"Don't Save" Button`
-    t =  1150.40s Waiting 10.0s for "page-back" Button to not exist
-    t =  1151.42s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =  1151.42s         Checking existence of `"page-back" Button`
-    t =  1151.46s Waiting 10.0s for Any (First Match) to exist
-    t =  1152.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =  1152.48s         Checking existence of `Any (First Match)`
-RESULTPAGE pricelist: ok — 0 share button(s), 62s
-    t =  1152.51s Terminate com.tenzy.toolkit:78826
-    t =  1153.83s Tear Down
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' passed (1156.805 seconds).
-Test Suite 'ResultPageTests' passed at 2026-12-14 14:10:49.397.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2343.214 (2343.259) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-14 14:10:49.406.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2343.214 (2343.268) seconds
-Test Suite 'Selected tests' passed at 2026-12-14 14:10:49.407.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2343.214 (2343.274) seconds
+    t =   560.96s Tap "page-back" Button[0.50, 0.50]
+    t =   560.96s     Wait for com.tenzy.toolkit to idle
+    t =   560.96s     Find the "page-back" Button
+    t =   560.97s     Check for interrupting elements affecting "page-back" Button
+    t =   560.98s     Synthesize event
+    t =   560.98s         Find the "page-back" Button
+    t =   561.00s         Find the "page-back" Button
+    t =   561.01s         Find the "page-back" Button
+    t =   561.30s     Wait for com.tenzy.toolkit to idle
+    t =   562.67s Checking existence of `"Leave" Button`
+    t =   562.74s Checking existence of `"Leave" Button`
+    t =   562.76s Checking existence of `"Discard" Button`
+    t =   562.78s Checking existence of `"Discard" Button`
+    t =   562.79s Checking existence of `"Close" Button`
+    t =   562.81s Checking existence of `"Close" Button`
+    t =   562.83s Checking existence of `"Don't Save" Button`
+    t =   562.84s Checking existence of `"Don't Save" Button`
+    t =   562.86s Waiting 10.0s for "page-back" Button to not exist
+    t =   563.90s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =   563.90s         Checking existence of `"page-back" Button`
+    t =   563.94s Waiting 10.0s for Any (First Match) to exist
+    t =   565.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   565.00s         Checking existence of `Any (First Match)`
+RESULTPAGE audiomix: ok — 0 share button(s), 48s
+    t =   565.02s Terminate com.tenzy.toolkit:60250
+    t =   566.08s Open com.tenzy.toolkit
+    t =   566.08s     Launch com.tenzy.toolkit
+2026-12-21 22:53:57.034 xcodebuild[58807:1273755] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 22:53:57.034 xcodebuild[58807:1273755] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   566.51s         Setting up automation session
+    t =   569.26s         Wait for com.tenzy.toolkit to idle
+    t =   571.91s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   573.92s Checking existence of `"Allow" Button`
+    t =   573.94s Checking existence of `"OK" Button`
+    t =   573.96s Checking existence of `"Allow Full Access" Button`
+    t =   573.97s Checking existence of `"Allow While Using App" Button`
+    t =   575.99s Checking existence of `"Allow" Button`
+    t =   576.03s Checking existence of `"OK" Button`
+    t =   576.05s Checking existence of `"Allow Full Access" Button`
+    t =   576.06s Checking existence of `"Allow While Using App" Button`
