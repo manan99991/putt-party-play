@@ -38,15 +38,15 @@ Loading package information...                                                  
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 22 06:34 .
-drwxr-xr-x 3 runner runner 4096 Dec 22 06:34 ..
-drwxr-xr-x 2 runner runner 4096 Dec 22 06:34 shot.avd
--rw-r--r-- 1 runner runner   81 Dec 22 06:34 shot.ini
+drwxr-xr-x 3 runner runner 4096 Dec 22 07:36 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 07:36 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 07:36 shot.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 07:36 shot.ini
 + /usr/local/lib/android/sdk/emulator/emulator -list-avds
 shot
 + export PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ EMU=2779
++ EMU=3040
 + nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front none -accel on
 ++ seq 1 90
 + for i in $(seq 1 90)
@@ -54,7 +54,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2779
++ kill -0 3040
 + '[' 1 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -62,7 +62,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2779
++ kill -0 3040
 + '[' 2 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -70,28 +70,18 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2779
++ kill -0 3040
 + '[' 3 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
-+ b=
-+ '[' '' = 1 ']'
-+ kill -0 2779
-+ '[' 4 -eq 0 ']'
-+ sleep 10
-+ for i in $(seq 1 90)
 ++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
 + b=1
 + '[' 1 = 1 ']'
 + break
 + adb shell getprop sys.boot_completed
 1
 + tail -30 emulator.log
-INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
-INFO         |   androidboot.qemu.gltransport.name=pipe
 INFO         |   androidboot.qemu.hwcodec.avcdec=2
 INFO         |   androidboot.qemu.hwcodec.hevcdec=2
 INFO         |   androidboot.qemu.hwcodec.vpxdec=2
@@ -104,22 +94,24 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f5712e01000 as it is in the protected range from 0x7f5672e00000 to 0x7f5713000000
+WARNING: cannnot unmap ptr 0x7f5b78001000 as it is in the protected range from 0x7f5ad8000000 to 0x7f5b78200000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2779/jwks/de72a80b-95e8-4008-b9d0-08c75115e58e/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2779/jwks/de72a80b-95e8-4008-b9d0-08c75115e58e for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3040/jwks/4f441dae-b6c7-4472-abb1-5ba03e19a641/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3040/jwks/4f441dae-b6c7-4472-abb1-5ba03e19a641 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2779.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3040.ini
 INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27850 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 + adb shell settings put global hide_error_dialogs 1
 + adb shell settings put global window_animation_scale 0
 + adb shell settings put global transition_animation_scale 0
@@ -158,64 +150,28 @@ Success
 com.handytools.app.StoreShotsTest:s_glBindAttribLocation: bind attrib 0 name position
 s_glBindAttribLocation: bind attrib 1 name color
 s_glBindAttribLocation: bind attrib 2 name localCoord
-.
-Error in s6WifiCard(com.handytools.app.StoreShotsTest):
-java.lang.AssertionError: Failed to inject touch input.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Create' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+........
 
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.StoreShotsTest.s6WifiCard(StoreShotsTest.kt:142)
-.
-Error in s8MakeYourOwnTool(com.handytools.app.StoreShotsTest):
-java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
-	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
-	at com.handytools.app.StoreShotsTest.s8MakeYourOwnTool(StoreShotsTest.kt:158)
-....
+Time: 68.647
 
-Time: 83.361
-There were 2 failures:
-1) s6WifiCard(com.handytools.app.StoreShotsTest)
-java.lang.AssertionError: Failed to inject touch input.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Create' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.StoreShotsTest.s6WifiCard(StoreShotsTest.kt:142)
-2) s8MakeYourOwnTool(com.handytools.app.StoreShotsTest)
-java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
-	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
-	at com.handytools.app.StoreShotsTest.s8MakeYourOwnTool(StoreShotsTest.kt:158)
-
-FAILURES!!!
-Tests run: 8,  Failures: 2
+OK (8 tests)
 
 
 + adb exec-out run-as com.tenzy.toolkit tar -c -C files storeshots
 + tar -x -f storeshots.tar
-+ cp storeshots/01_home.png storeshots/02_plan_my_day.png storeshots/03_hide_private_details.png storeshots/04_bills_and_letters.png storeshots/05_collage.png storeshots/07_face_to_face.png shots/
++ cp storeshots/01_home.png storeshots/02_plan_my_day.png storeshots/03_hide_private_details.png storeshots/04_bills_and_letters.png storeshots/05_collage.png storeshots/06_wifi_card.png storeshots/07_face_to_face.png storeshots/08_make_your_own_tool.png shots/
 + ls -la shots
-total 5384
-drwxr-xr-x 2 runner runner    4096 Dec 22 06:37 .
-drwxr-xr-x 7 runner runner    4096 Dec 22 06:37 ..
--rw------- 1 runner runner 1267721 Dec 22 06:37 01_home.png
--rw------- 1 runner runner 1240608 Dec 22 06:37 02_plan_my_day.png
--rw------- 1 runner runner  593517 Dec 22 06:37 03_hide_private_details.png
--rw------- 1 runner runner 1040439 Dec 22 06:37 04_bills_and_letters.png
--rw------- 1 runner runner  870354 Dec 22 06:37 05_collage.png
--rw------- 1 runner runner  453727 Dec 22 06:37 07_face_to_face.png
--rw-r--r-- 1 runner runner   26455 Dec 22 06:37 _run.log
+total 7020
+drwxr-xr-x 2 runner runner    4096 Dec 22 07:39 .
+drwxr-xr-x 7 runner runner    4096 Dec 22 07:39 ..
+-rw------- 1 runner runner 1259907 Dec 22 07:39 01_home.png
+-rw------- 1 runner runner 1240685 Dec 22 07:39 02_plan_my_day.png
+-rw------- 1 runner runner  593517 Dec 22 07:39 03_hide_private_details.png
+-rw------- 1 runner runner 1040439 Dec 22 07:39 04_bills_and_letters.png
+-rw------- 1 runner runner  766018 Dec 22 07:39 05_collage.png
+-rw------- 1 runner runner  473480 Dec 22 07:39 06_wifi_card.png
+-rw------- 1 runner runner  453718 Dec 22 07:39 07_face_to_face.png
+-rw------- 1 runner runner 1313223 Dec 22 07:39 08_make_your_own_tool.png
+-rw-r--r-- 1 runner runner   23622 Dec 22 07:39 _run.log
 + adb logcat -d -s AndroidRuntime:E
 + exit 0
