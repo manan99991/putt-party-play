@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.116 seconds).
-Test Suite 'AccidentKitTests' passed at 2026-12-22 01:02:57.189.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.139 (0.150) seconds
-Test Suite 'AlertOpensPageTests' started at 2026-12-22 01:02:57.189.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (1.243 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.450 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAPlanStepOpensThePlan]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAPlanStepOpensThePlan]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testTheScreenIsToldWhichPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testTheScreenIsToldWhichPage]' passed (0.788 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-22 01:03:00.696.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 3.504 (3.507) seconds
-Test Suite 'Animate3DTests' started at 2026-12-22 01:03:00.696.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-22 01:03:08.334787+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:03:08.375109+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:08:31.388222+0000 HandyTools[22277:90799] [Client] #Spi, Interrupted
-RENDER|zoomPulse|8.9 s of video in 358.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (364.111 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-22 01:09:48.080521+0000 HandyTools[22277:85111] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:09:48.087288+0000 HandyTools[22277:85111] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 20.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (65.749 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-22 01:10:56.761795+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:10:56.783370+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 40.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (85.409 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-22 02:24:22.922241+0000 HandyTools[22277:106124] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 02:24:22.934322+0000 HandyTools[22277:106124] [] (Fig) signalled err=-12900 at <>:2705
+<unknown>:0: warning: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+2026-12-22 01:00:56.261980-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.262039-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.268104-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.268163-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.273880-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.273929-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.280470-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.280521-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.286052-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.286098-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.291603-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.291676-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.297199-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.297247-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.308523-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.308570-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.314005-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.314048-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.319449-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.319494-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.390527-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.390578-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.397176-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 01:00:56.397218-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
+ENTRY|video|video|good|PASS|0.150
+2026-12-22 01:00:57.099495-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-22 01:00:57.100349-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-22 01:00:57.111880-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-22 01:00:57.233340-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-22 01:00:57.234327-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|video|video|damaged|PASS|0.131
+2026-12-22 01:00:59.508836-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-22 01:00:59.509599-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+ENTRY|post|video|good|PASS|0.166
+2026-12-22 01:01:00.382651-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-22 01:01:00.383053-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
+2026-12-22 01:01:00.384212-0600 HandyTools[68508:1435261] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+2026-12-22 01:01:00.414727-0600 HandyTools[68508:1435261] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+ENTRY|post|video|damaged|PASS|0.162
