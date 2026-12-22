@@ -32,3 +32,4 @@ HandyToolsTests/NightListenTests
 HandyToolsTests/DiarySafetyTests
 HandyToolsTests/SafeListTests
 HandyToolsTests/ToolLinkSafetyTests
+HandyToolsTests/StepRuleTests
