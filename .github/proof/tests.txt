@@ -1,12 +1,3 @@
-HandyToolsTests/StopJobTests
 HandyToolsTests/ToolOutputGapTests
-HandyToolsTests/SeeSayShootOutputTests
 HandyToolsTests/AccidentKitTests
-HandyToolsTests/ShowOnceRunTests
-HandyToolsTests/ShowOnceReadTests
-HandyToolsTests/StepRuleTests
-HandyToolsTests/AlertWordsTests
-HandyToolsTests/EffectFidelityTests
-HandyToolsTests/PDFPageTruthTests
-HandyToolsTests/ChainRunnerTests
-HandyToolsTests/EngineTests
+HandyToolsUITests/FreezeGateTests

@@ -199,7 +199,11 @@ enum AccidentKit {
                 let need = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: from, length: 0), nil, CGSize(width: 516, height: 744 - y), &fits)
                 guard fits.length > 0 else { if y > 48 { ctx.beginPage(); pages += 1; y = 48; continue }; break }
                 let h = ceil(need.height) + 2
-                whole.attributedSubstring(from: NSRange(location: from, length: fits.length)).draw(with: CGRect(x: 48, y: y, width: 516, height: h), options: [.usesLineFragmentOrigin], context: nil)
+                // Drawn by the same setter that measured it: drawn the other way the lines broke elsewhere and the last one was cut off.
+                let frame = CTFramesetterCreateFrame(setter, CFRange(location: from, length: fits.length), CGPath(rect: CGRect(x: 0, y: 0, width: 516, height: h), transform: nil), nil)
+                let shown = CTFrameGetVisibleStringRange(frame); if shown.length > 0 { fits.length = shown.length }
+                let cg = ctx.cgContext; cg.saveGState(); cg.textMatrix = .identity; cg.translateBy(x: 48, y: y + h); cg.scaleBy(x: 1, y: -1)
+                CTFrameDraw(frame, cg); cg.restoreGState()
                 y += h + 4; from += fits.length
             }
         }

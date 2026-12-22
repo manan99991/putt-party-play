@@ -217,8 +217,9 @@ struct ScrubView: View {
             if !store.isPremium { QuotaChip(name: "scrub", limit: Limits.freeScrubPerDay).environmentObject(store) }
             if overQuota { LimitReachedBanner(message: "You've scrubbed today's \(Limits.freeScrubPerDay) free files.") }
             if let out = videoOutURL {
-                Label(L("Clean video ready — faces & personal text hidden, metadata stripped."), systemImage: "checkmark.shield.fill")
-                    .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                Label(L(videoFound ? "Clean video ready — faces & personal text hidden, metadata stripped." : "No faces or personal text were found to hide. The location and other hidden details are gone. Watch it before you share it."),
+                      systemImage: videoFound ? "checkmark.shield.fill" : "exclamationmark.shield")
+                    .font(HandyFont.caption).foregroundStyle(videoFound ? HandyColor.success : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
                 KeepShare(out, lead: .share, tool: "Privacy Scrubber")
             } else {
                 Button { scrubVideo(url) } label: {
@@ -227,6 +228,7 @@ struct ScrubView: View {
                         Label(videoWorking ? "Scrubbing… \(Int(videoProgress * 100))%" : "Black out faces & personal info", systemImage: "checkmark.shield")
                     }.frame(maxWidth: .infinity)
                 }.primaryButton().disabled(overQuota || videoWorking)
+                if videoWorking { ToolProgressBar(value: videoProgress > 0 ? videoProgress : nil, label: "Looking through every moment…"); StopJob { videoTask?.cancel(); videoWorking = false } }
             }
             LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
                 Label(L("Choose a different photo or video"), systemImage: "photo.on.rectangle.angled")
@@ -286,13 +288,17 @@ struct ScrubView: View {
         }
     }
 
+    @State private var videoTask: Task<Void, Never>?
+    @State private var videoFound = true
+
     private func scrubVideo(_ url: URL) {
         guard Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) else { return }
         videoWorking = true; videoProgress = 0; errorText = nil
-        Task { @MainActor in
-            let out = await Scrubber.scrubVideo(url, progress: { f in Task { @MainActor in videoProgress = f } })
+        videoTask = Task { @MainActor in
+            let out = await Scrubber.cleaned(url, progress: { f in Task { @MainActor in videoProgress = f } })
+            if Task.isCancelled { return }
             videoWorking = false
-            if let out { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); videoOutURL = out; HandyHaptics.success() }
+            if let out { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); videoOutURL = out.url; videoFound = out.found; HandyHaptics.success() }
             else { errorText = "Couldn't scrub that video — it may be protected or in an unusual format." }
         }
     }

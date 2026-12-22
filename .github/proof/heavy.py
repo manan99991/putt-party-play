@@ -3,7 +3,7 @@ import re, sys
 try: t = open(sys.argv[1], errors='ignore').read()
 except OSError: print('no sample'); sys.exit()
 m = re.search(r'\n(\s*\d+ Thread_\d+[^\n]*com\.apple\.main-thread.*?)(?=\n\s*\d+ Thread_|\nTotal number in stack)', t, re.S)
-if not m: print('no main thread; the file starts:', ' / '.join(t.split('\n')[:40])[:1500]); sys.exit()
+if not m: print('no main thread; the file starts:', ' / '.join((t[t.find('Call graph'):] if 'Call graph' in t else t[-1500:]).split('\n')[:14])[:1700], '| length', len(t)); sys.exit()
 rows = []
 for l in m.group(1).split('\n'):
     k = re.match(r'^([\s+!:|]*)(\d+) (.*)$', l)
