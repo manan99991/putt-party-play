@@ -16,7 +16,7 @@ PERMISSIONS (processed on-device unless noted)
 - Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on.
 - Apple Music: "Add music" uses non-protected songs on the phone.
 - Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).
-- Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times, street names and places nearby (Apple Maps gets that location only to answer). Always: one opt-in feature, below.
+- Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times, street names and places nearby (Apple Maps). Always: one opt-in feature, below.
 - Speech Recognition: on-device; Apple's speech service only for a language with no on-device model.
 - Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, keeps listening on-device for a whistle (orange mic dot shown, nothing recorded) and stops after the time chosen.
 - Face ID: unlocks the Vault; stops Phone Guard.
@@ -25,8 +25,8 @@ PERMISSIONS (processed on-device unless noted)
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives; What Am I Agreeing To? opens the terms page given or linked. Address lookups go to Apple Maps.
 - Calendar: plans open the system's event editor; nothing is read.
 
-BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. Nothing is uploaded. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
+BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
 
-CARTOONS (Comic Strip, Put Me In) are drawn by Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words the user chooses go to Apple's Private Cloud Compute. We never receive them.
+CARTOONS (Comic Strip, Put Me In) are drawn by Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words go to Apple's Private Cloud Compute, never to us.
 
 AI: Apple's Foundation Models. On iOS 27, harder text requests (Think it through, Build a helper, Meeting Notes, terms explainer, writing tools) may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents and IDs always stay on the device; so do photos, except the cartoons above. Settings > "Use Apple's private cloud" turns it off.
