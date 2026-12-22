@@ -28,10 +28,10 @@ enum Completion {
     /// Runs `work` off the main thread while holding a background task so it can finish off-screen,
     /// then posts a completion notification if the app isn't frontmost when it ends.
     static func run<T>(_ tool: String, ok: @escaping (T) -> Bool = { _ in true }, body: @escaping @MainActor (T) -> String? = { _ in nil },
-                       open: String? = nil, work: () async -> T) async -> T {
+                       open: String? = nil, gpu: Bool = false, work: () async -> T) async -> T {
         prime()
         let id = await beginBG()
-        let live = await JobLive.begin(tool)
+        let live = await JobLive.begin(tool, gpu: gpu)
         let out = await work()
         await JobLive.end(live)
         let (away, line) = await MainActor.run { (UIApplication.shared.applicationState == .background, body(out)) }
@@ -84,7 +84,7 @@ private struct FinishesModifier: ViewModifier {
     func body(content: Content) -> some View {
         content.onChange(of: working) { _, now in
             if now {
-                if live == nil { live = JobLive.begin(tool) }
+                if live == nil { live = JobLive.begin(tool, gpu: JobKeeper.drawn.contains(page)) }
                 if bgId == .invalid {
                     bgId = UIApplication.shared.beginBackgroundTask(withName: "tenzy-tool") {
                         if bgId != .invalid { UIApplication.shared.endBackgroundTask(bgId); bgId = .invalid }
@@ -101,7 +101,7 @@ private struct FinishesModifier: ViewModifier {
         }
         // Page closed mid-job: nothing would be left to take it off the Lock Screen.
         .onDisappear { JobLive.end(live); live = nil }
-        .onAppear { if working, live == nil { live = JobLive.begin(tool) } }
+        .onAppear { if working, live == nil { live = JobLive.begin(tool, gpu: JobKeeper.drawn.contains(page)) } }
     }
 }
 

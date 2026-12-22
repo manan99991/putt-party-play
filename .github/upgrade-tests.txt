@@ -43,3 +43,7 @@ HandyToolsTests/KeptResultsTests
 HandyToolsTests/UsualChoicesTests
 HandyToolsTests/AskStuffTests
 HandyToolsTests/CodeReviewFixTests
+HandyToolsTests/ToolOutputGapTests
+HandyToolsTests/PriceWatchOutputTests
+HandyToolsTests/EverydayOutputTests
+HandyToolsTests/JobKeeperTests

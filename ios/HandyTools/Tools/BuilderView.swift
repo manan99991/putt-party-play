@@ -4427,7 +4427,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             runNotes = ready.notes
             let began = Date()
             // Completion keeps the job alive if the user switches away and notifies them when it's done.
-            let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results") {
+            let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results", gpu: JobKeeper.needsGPU(tool)) {
                 await ChainRunner.runReport(tool, input: input, from: from)
             }
             if Task.isCancelled {

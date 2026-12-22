@@ -262,15 +262,18 @@ enum Scrubber {
 /// Throttled per-frame redaction rects for video — detect a few times a second, reuse in between so a
 /// whole clip doesn't run Vision on every single frame.
 private final class VideoRedactor {
-    private var lastRects: [CGRect] = []
+    private var lastRects: [CGRect] = [], before: [CGRect] = []
     private var lastT = -1.0
-    private let interval = 0.3
+    /// 22 Dec: looked every 0.3 s and covered only where the face was then, so someone walking stepped out of the box. Looks
+    /// more often now, and keeps the place it was a moment before covered as well: covering too much is the right mistake here.
+    private let interval = 0.12
     func rects(for ci: CIImage, at t: Double) -> [CGRect] {
         if lastT < 0 || abs(t - lastT) >= interval {
+            before = abs(t - lastT) < 1 ? lastRects : []
             lastRects = Scrubber.detectRects(ci)
             lastT = t
         }
-        return lastRects
+        return lastRects + before
     }
 }
 

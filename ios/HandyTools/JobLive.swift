@@ -18,12 +18,13 @@ import ActivityKit
     static var running: Bool { !holders.isEmpty }
 
     /// Returns a ticket to hand back to `end`. A page and its engine may both hold one; the activity goes with the last.
-    static func begin(_ tool: String) -> UUID {
+    /// `gpu`: the job is drawn by the graphics chip, which iOS takes away in the background (see JobKeeper).
+    static func begin(_ tool: String, gpu: Bool = false) -> UUID {
         let ticket = UUID()
         holders.append(ticket)
         if loop == nil {
             told = nil
-            loop = Task { await follow(tool) }
+            loop = Task { await follow(tool, gpu: gpu) }
         }
         return ticket
     }
@@ -66,9 +67,20 @@ import ActivityKit
         return .init(fraction: whole, line: line)
     }
 
-    private static func follow(_ tool: String) async {
+    private static func follow(_ tool: String, gpu: Bool) async {
         let started = Date()
         try? await Task.sleep(for: .seconds(after))
+        guard !Task.isCancelled else { return }
+        // iOS 26: kept going after the person leaves, with iOS's own progress on the Lock Screen in place of ours.
+        let first = state(fraction: fraction(), elapsed: Date().timeIntervalSince(started))
+        if await JobKeeper.begin(title: L(tool), line: first.line, gpu: gpu) {
+            while !Task.isCancelled, JobKeeper.holding {
+                let gone = Date().timeIntervalSince(started), now = state(fraction: fraction(), elapsed: gone)
+                JobKeeper.report(title: L(tool), line: now.line, fraction: now.fraction, elapsed: gone)
+                try? await Task.sleep(for: .seconds(1))
+            }
+            if Task.isCancelled { JobKeeper.end(); return }   // finished; stopped by iOS or the person: on with our own below
+        }
         guard !Task.isCancelled, ActivityAuthorizationInfo().areActivitiesEnabled,
               UIApplication.shared.applicationState != .background else { return }
         let about = JobAttributes(title: L(tool), paused: L("Paused by iOS. Open Tenzy to finish it."), startedAt: started)
