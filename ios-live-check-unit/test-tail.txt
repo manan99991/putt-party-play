@@ -1,40 +1,40 @@
-2026-12-22 17:40:42.301578-0600 HandyTools[30438:299216] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.301751-0600 HandyTools[30438:299216] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.306361-0600 HandyTools[30438:299216] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 17:40:42.311696-0600 HandyTools[30438:299216] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 17:40:42.311817-0600 HandyTools[30438:299216] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.311938-0600 HandyTools[30438:299216] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.312118-0600 HandyTools[30438:299216] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 17:40:42.362017-0600 HandyTools[30438:299217] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 17:40:42.362192-0600 HandyTools[30438:299217] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.362375-0600 HandyTools[30438:299217] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:40:42.371173-0600 HandyTools[30438:299217] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x125f8df20 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x130c41ae0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceErrorCategory=illegalOperation, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false, NSUnderlyingError=0x146c05140 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x125195770 (not displayed)}, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed}}}}}
-ENTRY|comicstrip|image|good|PASS|0.218|
-ENTRY|comicstrip|image|damaged|n/a|0.000|
-ENTRY|scenes|image|good|PASS|0.087|
-ENTRY|scenes|image|damaged|n/a|0.000|
-2026-12-22 17:41:11.185346-0600 HandyTools[30438:299224] [default] CSU exception: Failed to create espresso context.
-2026-12-22 17:41:11.212998-0600 HandyTools[30438:299492] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 17:41:11.213145-0600 HandyTools[30438:299492] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.213286-0600 HandyTools[30438:299492] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.213510-0600 HandyTools[30438:299492] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 17:41:11.217739-0600 HandyTools[30438:299829] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 17:41:11.217893-0600 HandyTools[30438:299829] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.218013-0600 HandyTools[30438:299829] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.218201-0600 HandyTools[30438:299829] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 17:41:11.259213-0600 HandyTools[30438:299224] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 17:41:11.259354-0600 HandyTools[30438:299224] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.259502-0600 HandyTools[30438:299224] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 17:41:11.259670-0600 HandyTools[30438:299224] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x14022ca80 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSUnderlyingError=0x1402dd540 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false, AppleIntelligenceErrorCategory=illegalOperation, NSUnderlyingError=0x146b01560 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x1246c3b40 (not displayed)}}}, NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported}}}
-ENTRY|meme|image|good|PASS|0.354|
-2026-12-22 17:41:17.226803-0600 HandyTools[30438:286230] [BackgroundTask] Background Task 5 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-ENTRY|meme|image|damaged|n/a|0.000|
-ENTRY|menu|image|good|PASS|0.291|
+Test Case '-[HandyToolsTests.NewKindTests testPlannerUnderstandsTheNewKinds]' passed (0.112 seconds).
+Test Case '-[HandyToolsTests.NewKindTests testStepsChainAcrossTheNewKinds]' started.
+Test Case '-[HandyToolsTests.NewKindTests testStepsChainAcrossTheNewKinds]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' started.
+Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' passed (0.000 seconds).
+Test Suite 'NewKindTests' passed at 2026-12-22 17:51:27.415.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.124 (0.129) seconds
+Test Suite 'NewStepRunTests' started at 2026-12-22 17:51:27.415.
+Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' started.
+2026-12-22 17:51:27.469626-0600 HandyTools[30438:286230] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testReadThePagePreviewsWithoutTheNetworkAndNeverDeadEnds]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testReadThePagePreviewsWithoutTheNetworkAndNeverDeadEnds]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' started.
+Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' passed (0.013 seconds).
+Test Suite 'NewStepRunTests' passed at 2026-12-22 17:51:27.490.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.073 (0.075) seconds
+Test Suite 'NewestDrawingTests' started at 2026-12-22 17:51:27.490.
+Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' started.
+2026-12-22 17:51:27.495225-0600 HandyTools[30438:286230] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
+Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.NewestDrawingTests testArtKeepsTheShapeAndShrinksBigPhotos]' started.
