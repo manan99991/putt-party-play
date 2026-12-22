@@ -1,0 +1,190 @@
+Analysis of sampling HandyTools (pid 31482) every 10 milliseconds
+Process:         HandyTools [31482]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/4532F19D-D0BE-41A3-A9C3-E6CEE53F3CE3/data/Containers/Bundle/Application/EECB6952-6DAB-43E7-8E07-6C09191CE043/HandyTools.app/HandyTools
+Load Address:    0x104eac000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [18702]
+Target Type:     live task
+
+Date/Time:       2026-12-22 03:48:30.783 -0600
+Launch Time:     2026-12-22 03:48:28.561 -0600
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         15.9M
+Physical footprint (peak):  18.8M
+Idle exit:                  untracked
+----
+
+Call graph:
+    86 Thread_1825037   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 86 start  (in dyld) + 6992  [0x1050904e4]
+    +   86 start_sim  (in dyld_sim) + 20  [0x104f785b4]
+    +     86 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x1186f0d6c]
+    +       86 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x118688b34]
+    +         86 static App.main()  (in SwiftUI) + 148  [0x1c987a2dc]
+    +           86 runApp<A>(_:)  (in SwiftUI) + 204  [0x1ca532e60]
+    +             86 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1ca532fe4]
+    +               86 UIApplicationMain  (in UIKitCore) + 124  [0x1c55164e0]
+    +                 86 -[UIApplication _run]  (in UIKitCore) + 92  [0x1c48576c4]
+    +                   86 -[UIApplication(UIKitApplicationAccessibility) _accessibilityInit]  (in UIKitCore) + 112  [0x1c3b59c04]
+    +                     86 -[UIApplication(UIKitApplicationAccessibility) _updateApplicationAccessibility]  (in UIKitCore) + 76  [0x1c3b599e0]
+    +                       86 -[UIApplication(UIKitApplicationAccessibility) _accessibilityBundlePrincipalClass]  (in UIKitCore) + 80  [0x1c3b5986c]
+    +                         82 -[NSBundle loadAndReturnError:]  (in Foundation) + 244  [0x1c04d0a60]
+    +                         ! 82 _CFBundleLoadExecutableAndReturnError  (in CoreFoundation) + 596  [0x1c016d6fc]
+    +                         !   82 _CFBundleDlfcnLoadBundle  (in CoreFoundation) + 168  [0x1c01a2328]
+    +                         !     82 dyld4::APIs::dlopen_from(char const*, int, void*)  (in dyld_sim) + 344  [0x104f7032c]
+    +                         !       81 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld_sim) + 184  [0x104f75134]
+    +                         !       : 80 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld_sim) + 2040  [0x104f76084]
+    +                         !       : | 80 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 428  [0x104f838fc]
+    +                         !       : |   80 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld_sim) + 756  [0x104f86560]
+    +                         !       : |     80 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld_sim) + 604  [0x104f861a4]
+    +                         !       : |       80 dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 792  [0x1050aa36c]
+    +                         !       : |         80 invocation function for block in dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 2852  [0x1050adef0]
+    +                         !       : |           80 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x1050ab524]
+    +                         !       : |             80 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x1050f1c90]
+    +                         !       : |               80 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x1050f1904]
+    +                         !       : |                 80 mach_msg_overwrite  (in dyld) + 244  [0x10510b18c]
+    +                         !       : |                   80 mach_msg2_internal  (in dyld) + 76  [0x10510afe4]
+    +                         !       : |                     80 mach_msg2_trap  (in dyld) + 8  [0x10507172c]
+    +                         !       : 1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld_sim) + 664  [0x104f75b24]
+    +                         !       :   1 dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld_sim) + 320  [0x104f88608]
+    +                         !       :     1 dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld_sim) + 212  [0x104f8859c]
+    +                         !       :       1 mach_o::Header::forEachLinkedDylib(void (mach_o::Header::DylibInfo const&, bool, bool&) block_pointer) const  (in dyld_sim) + 168  [0x104fa21a0]
+    +                         !       :         1 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x104fa0954]
+    +                         !       :           1 invocation function for block in mach_o::Header::forEachLinkedDylib(void (mach_o::Header::DylibInfo const&, bool, bool&) block_pointer) const  (in dyld_sim) + 104  [0x104fa5290]
+    +                         !       :             1 invocation function for block in dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld_sim) + 252  [0x104f887c0]
+    +                         !       :               1 dyld4::JustInTimeLoader::matchesPath(dyld4::RuntimeState const&, char const*) const  (in dyld_sim) + 80  [0x104f87688]
+    +                         !       :                 1 mach_o::Header::installName() const  (in dyld_sim) + 20  [0x104fa2390]
+    +                         !       :                   1 mach_o::Header::dylibInfo() const  (in dyld_sim) + 164  [0x104fa4db4]
+    +                         !       :                     1 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x104fa0954]
+    +                         !       :                       1 invocation function for block in mach_o::Header::dylibInfo() const  (in dyld_sim) + 60  [0x104fa5110]
+    +                         !       :                         1 mach_o::Header::parse_dylib_command(mach_o::Header::LoadCommandInfo const&, mach_o::Error*) const  (in dyld_sim) + 184  [0x104fa0eb0]
+    +                         !       :                           1 mach_o::Header::stringFromOffsetInLoadCommand(mach_o::Header::LoadCommandInfo const&, unsigned int, mach_o::Error*) const  (in dyld_sim) + 216  [0x104fa4ee8]
+    +                         !       1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld_sim) + 1084  [0x104f754b8]
+    +                         !         1 dyld4::RuntimeState::notifyLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 852  [0x104f83ec0]
+    +                         !           1 map_images  (in libobjc.A.dylib) + 72  [0x1c0060d24]
+    +                         !             1 map_images_nolock  (in libobjc.A.dylib) + 2796  [0x1c007a434]
+    +                         !               1 readClass(objc_class*, bool, bool)  (in libobjc.A.dylib) + 128  [0x1c0060298]
+    +                         2 -[NSBundle loadAndReturnError:]  (in Foundation) + 336  [0x1c04d0abc]
+    +                         ! 2 _NSFrameworkPathFromLibraryPath  (in Foundation) + 328  [0x1c04d076c]
+    +                         !   2 access  (in libsystem_kernel.dylib) + 8  [0x105ffd560]
+    +                         1 -[NSBundle loadAndReturnError:]  (in Foundation) + 304  [0x1c04d0a9c]
+    +                         ! 1 dyld4::APIs::dyld_image_path_containing_address(void const*)  (in dyld_sim) + 68  [0x104f6f920]
+    +                         !   1 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x104f6f644]
+    +                         !     1 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x104f7f364]
+    +                         !       1 invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 124  [0x104f6f798]
+    +                         !         1 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 208  [0x104f875b4]
+    +                         !           1 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x104fb1768]
+    +                         !             1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 200  [0x104faf4e0]
+    +                         !               1 invocation function for block in mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 216  [0x104fb1ba0]
+    +                         1 -[NSBundle loadAndReturnError:]  (in Foundation) + 540  [0x1c04d0b88]
+    +                           1 objc_enumerateClasses  (in libobjc.A.dylib) + 220  [0x1c006570c]
+    +                             1 dyld4::APIs::dyld_image_header_containing_address(void const*)  (in dyld_sim) + 60  [0x104f6f8a0]
+    +                               1 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x104f6f644]
+    +                                 1 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x104f7f364]
+    +                                   1 invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 124  [0x104f6f798]
+    +                                     1 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 208  [0x104f875b4]
+    +                                       1 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x104fb1768]
+    +                                         1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 148  [0x104faf4ac]
+    86 Thread_1825075   DispatchQueue_23: tenzy.freezewatch  (serial)
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x10631ac28]
+    +     86 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e6d2671c]
+    +       86 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e6d26fd4]
+    +         86 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e6d1c0c8]
+    +           86 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6d1b600]
+    +             86 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6d2cfb8]
+    +               86 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e6d126a0]
+    +                 86 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x11852ce74]
+    +                   86 closure #1 in FreezeWatch.start()  (in HandyTools.debug.dylib) + 636  [0x119cbec98]
+    +                     86 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1054584d4]
+    +                       86 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e6d143bc]
+    +                         86 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e6d13d60]
+    +                           86 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x105ffcaec]
+    86 Thread_1825076: Tenzy: Home · —
+    + 86 thread_start  (in libsystem_pthread.dylib) + 8  [0x106319a34]
+    +   86 _pthread_start  (in libsystem_pthread.dylib) + 104  [0x10631e63c]
+    +     86 __NSThread__start__  (in Foundation) + 716  [0x1c05e6774]
+    +       86 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x11852ce74]
+    +         86 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x1199bbf4c]
+    +           86 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1054584d4]
+    +             86 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e6d143bc]
+    +               86 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e6d13d60]
+    +                 86 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x105ffcaec]
+    86 Thread_1825077
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825080
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825086
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825102
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825103
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825104
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    86 Thread_1825105
+    + 86 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   86 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     86 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    79 Thread_1825095
+    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x105ffe698]
+    7 Thread_1825095   DispatchQueue_19: com.apple.root.user-interactive-qos  (concurrent)
+      7 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+        7 _pthread_wqthread  (in libsystem_pthread.dylib) + 228  [0x10631abec]
+          7 _dispatch_worker_thread2  (in libdispatch.dylib) + 252  [0x1e6d25fc4]
+            7 _dispatch_root_queue_drain  (in libdispatch.dylib) + 328  [0x1e6d255ec]
+              7 _dispatch_source_invoke  (in libdispatch.dylib) + 1804  [0x1e6d2a060]
+                7 _dispatch_continuation_pop  (in libdispatch.dylib) + 776  [0x1e6d17078]
+                  7 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6d2cfb8]
+                    7 _UIApplicationEndLaunchBackgroundTask  (in UIKitCore) + 52  [0x1c428eed4]
+                      6 _UIApplicationEndBackgroundTask  (in UIKitCore) + 136  [0x1c428e680]
+                      ! 6 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfeed8c4]
+                      !   6 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfeed898]
+                      !     6 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7644  [0x1cfeef8a0]
+                      !       6 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfef14f0]
+                      !         6 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 336  [0x1cfedf058]
+                      !           6 dyld4::APIs::dyld_image_path_containing_address(void const*)  (in dyld_sim) + 68  [0x104f6f920]
+                      !             6 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x104f6f644]
+                      !               6 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 48  [0x104f7f358]
+                      !                 6 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 168  [0x10607d258]
+                      !                   6 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x106009b04]
+                      1 _UIApplicationEndBackgroundTask  (in UIKitCore) + 252  [0x1c428e6f4]
+                        1 -[_UIBackgroundTaskInfo description]  (in UIKitCore) + 88  [0x1c428ddbc]
+                          1 _objc_msgSend_uncached  (in libobjcMsgSend.dylib) + 64  [0x1c0093b20]
+                            1 objc_lookUpImpOrForward  (in libobjc.A.dylib) + 108  [0x1c0069810]
+                              1 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 168  [0x10607d258]
+                                1 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x106009b04]
+
+Total number in stack (recursive counted multiple, when >=5):
+        10       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x106319a28]
+        8       __workq_kernreturn  (in libsystem_kernel.dylib) + 0  [0x105ffe690]
+        8       _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10631ac74]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        681
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        172
+        mach_msg2_trap  (in dyld)        80
+        __ulock_wait2  (in libsystem_kernel.dylib)        7
+
+Binary images description not available
+
