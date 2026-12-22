@@ -17,7 +17,7 @@ final class ToolOutputGapTests: XCTestCase {
         c.draw(one, in: CGRect(x: 0, y: 0, width: 1, height: 1))
         return px.prefix(3).map(Int.init)
     }
-    private func near(_ a: [Int], _ b: [Int], _ by: Int = 24, _ why: String, line: UInt = #line) { XCTAssertTrue(zip(a, b).allSatisfy { abs($0 - $1) <= by }, "\(why): \(a), not \(b)", line: line) }
+    private func near(_ a: [Int], _ b: [Int], _ why: String, by: Int = 24, line: UInt = #line) { XCTAssertTrue(zip(a, b).allSatisfy { abs($0 - $1) <= by }, "\(why): \(a), not \(b)", line: line) }
     private func card(_ lines: [String], _ size: CGSize = CGSize(width: 1280, height: 720), font: CGFloat = 64) -> UIImage {
         let f = UIGraphicsImageRendererFormat.default(); f.scale = 1
         return UIGraphicsImageRenderer(size: size, format: f).image { c in
