@@ -1,4 +1,4 @@
-commit e755993bb8d5924cb40853d629a1d5b777dde407 run 51074541872 (still running, 14:00:58)
+commit e755993bb8d5924cb40853d629a1d5b777dde407 run 51074541872 (still running, 14:04:00)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.010 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -227,3 +227,53 @@ ENTRY|meetingnotes|audio|good|PASS|0.242|
 ENTRY|meetingnotes|audio|damaged|PASS|0.139|
 ENTRY|audioclean|audio|good|PASS|0.187|
 ENTRY|audioclean|audio|damaged|PASS|0.134|
+ENTRY|audioedit|audio|good|PASS|0.272|
+ENTRY|audioedit|audio|damaged|PASS|0.130|
+ENTRY|audiocompress|audio|good|PASS|0.158|
+ENTRY|audiocompress|audio|damaged|PASS|0.159|
+ENTRY|audiomix|audio|good|PASS|0.075|
+ENTRY|audiomix|audio|damaged|PASS|0.079|
+ENTRY|audiotags|audio|good|PASS|0.182|
+ENTRY|audiotags|audio|damaged|PASS|0.180|
+ENTRY|audioconvert|audio|good|PASS|0.191|
+ENTRY|audioconvert|audio|damaged|PASS|0.189|
+ENTRY|zipmaker|audio|good|PASS|0.082|
+ENTRY|zipmaker|audio|damaged|PASS|0.082|
+ENTRY|video|video|good|PASS|0.180|
+ENTRY|video|video|damaged|PASS|0.165|
+ENTRY|post|video|good|PASS|0.199|
+ENTRY|post|video|damaged|PASS|0.197|
+ENTRY|beatreel|video|good|PASS|0.167|
+ENTRY|beatreel|video|damaged|PASS|0.165|
+ENTRY|trailer|video|good|PASS|0.151|
+ENTRY|trailer|video|damaged|PASS|0.150|
+ENTRY|celebrate|video|good|PASS|0.300|
+ENTRY|celebrate|video|damaged|PASS|0.154|
+ENTRY|funny|video|good|PASS|0.323|
+ENTRY|funny|video|damaged|PASS|0.182|
+ENTRY|fitit|video|good|PASS|0.185|
+ENTRY|fitit|video|damaged|PASS|0.185|
+ENTRY|audiomix|video|good|PASS|0.025|
+ENTRY|audiomix|video|damaged|PASS|0.041|
+ENTRY|audioconvert|video|good|PASS|0.165|
+ENTRY|audioconvert|video|damaged|PASS|0.163|
+ENTRY|ringtone|video|good|PASS|0.203|
+ENTRY|ringtone|video|damaged|PASS|0.115|
+ENTRY|audioclean|video|good|PASS|0.166|
+ENTRY|audioclean|video|damaged|PASS|0.116|
+ENTRY|audioedit|video|good|PASS|0.274|
+ENTRY|audioedit|video|damaged|PASS|0.108|
+ENTRY|audiocompress|video|good|PASS|0.161|
+ENTRY|audiocompress|video|damaged|PASS|0.162|
+ENTRY|meetingnotes|video|good|PASS|0.202|
+ENTRY|meetingnotes|video|damaged|PASS|0.099|
+ENTRY|fileviewer|file|good|PASS|0.323|
+ENTRY|fileviewer|file|damaged|PASS|0.297|
+ENTRY|zipmaker|file|good|PASS|0.082|
+ENTRY|zipmaker|file|damaged|PASS|0.082|
+ENTRY|terms|text|good|PASS|0.204|
+ENTRY|terms|text|damaged|PASS|0.102|
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' passed (260.591 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' started.
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' passed (46.414 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testOpeningEveryToolAgainAndAgainLeavesNothingBehind]' started.
