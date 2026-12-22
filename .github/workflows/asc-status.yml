@@ -1,0 +1,84 @@
+# Read-only: what App Store Connect holds for Tenzy right now. Changes nothing. Result goes to branch asc-status-log.
+name: Apple status (read-only)
+on:
+  push:
+    branches: [asc-status]
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read App Store Connect, post the result
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W=$(mktemp -d); umask 077
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests >/dev/null 2>&1
+          printf '%s' "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8"
+          "$W/v/bin/python" - "$W/k.p8" > "$W/result.txt" 2>&1 <<'PY'
+          import sys, time, os, json, jwt, requests
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time())+900, "aud": "appstoreconnect-v1"}, open(sys.argv[1]).read(), algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok}; B = "https://api.appstoreconnect.apple.com"
+          def g(p, **q):
+              r = requests.get(B+p, headers=H, params=q, timeout=60)
+              try: return r.status_code, r.json()
+              except Exception: return r.status_code, {}
+          APP = "6824023361"
+          def A(x): return x.get("attributes", {})
+          s, a = g(f"/v1/apps/{APP}"); print("APP", s, json.dumps(A(a.get("data", {}))))
+          print("\n== versions")
+          s, v = g(f"/v1/apps/{APP}/appStoreVersions", limit=12)
+          for x in v.get("data", []):
+              t = A(x); print(t.get("versionString"), t.get("appVersionState"), t.get("appStoreState"), t.get("releaseType"), t.get("createdDate"))
+          for x in v.get("data", [])[:2]:
+              i = x["id"]; print("\n== version detail", A(x).get("versionString"))
+              s, b = g(f"/v1/appStoreVersions/{i}/build"); print("build", s, json.dumps(A(b.get("data") or {}))[:400])
+              s, d = g(f"/v1/appStoreVersions/{i}/appStoreReviewDetail"); t = A(d.get("data") or {})
+              print("review detail", s, {k: (bool(z) if k.startswith(("contact", "demo")) else str(z)[:5000]) for k, z in t.items()})
+              s, l = g(f"/v1/appStoreVersions/{i}/appStoreVersionLocalizations", limit=30)
+              for y in l.get("data", []):
+                  t = A(y); d = t.get("description") or ""
+                  print("loc", t.get("locale"), "desc", len(d), "clap" in d.lower(), "eula" , "stdeula" in d, "notes", len(t.get("whatsNew") or ""), "promo:", (t.get("promotionalText") or "")[:120], "| support", t.get("supportUrl"))
+                  s, ss = g(f"/v1/appStoreVersionLocalizations/{y['id']}/appScreenshotSets", limit=20, include="appScreenshots")
+                  print("   shots", [(A(z).get("screenshotDisplayType"), len(z.get("relationships", {}).get("appScreenshots", {}).get("data", []))) for z in ss.get("data", [])])
+                  s, pv = g(f"/v1/appStoreVersionLocalizations/{y['id']}/appPreviewSets", limit=20, include="appPreviews")
+                  if pv.get("data"): print("   previews", [(A(z).get("previewType"), len(z.get("relationships", {}).get("appPreviews", {}).get("data", []))) for z in pv.get("data", [])])
+          print("\n== app info")
+          s, inf = g(f"/v1/apps/{APP}/appInfos", limit=5)
+          for x in inf.get("data", []):
+              print("info", json.dumps(A(x)))
+              s, l = g(f"/v1/appInfos/{x['id']}/appInfoLocalizations", limit=30)
+              for y in l.get("data", []):
+                  t = A(y); print("  ", t.get("locale"), "|", t.get("name"), "|", t.get("subtitle"), "|", t.get("privacyPolicyUrl"))
+              s, r = g(f"/v1/appInfos/{x['id']}/ageRatingDeclaration"); print("  age", s, json.dumps(A(r.get("data") or {})))
+          print("\n== subscriptions")
+          s, gr = g(f"/v1/apps/{APP}/subscriptionGroups", limit=10)
+          for x in gr.get("data", []):
+              print("group", A(x))
+              s, l = g(f"/v1/subscriptionGroups/{x['id']}/subscriptionGroupLocalizations", limit=30); print("  group locs", [(A(y).get("locale"), A(y).get("name"), A(y).get("state")) for y in l.get("data", [])])
+              s, su = g(f"/v1/subscriptionGroups/{x['id']}/subscriptions", limit=20)
+              for y in su.get("data", []):
+                  print("  sub", json.dumps(A(y)))
+                  s, l = g(f"/v1/subscriptions/{y['id']}/subscriptionLocalizations", limit=30); print("    locs", [(A(z).get("locale"), A(z).get("name"), A(z).get("description"), A(z).get("state")) for z in l.get("data", [])])
+                  s, r = g(f"/v1/subscriptions/{y['id']}/appStoreReviewScreenshot"); print("    review shot", s, json.dumps(A(r.get("data") or {}).get("assetDeliveryState")))
+          s, ia = g(f"/v1/apps/{APP}/inAppPurchasesV2", limit=20); print("other in-app purchases", s, [(A(z).get("productId"), A(z).get("state")) for z in ia.get("data", [])])
+          print("\n== review submissions")
+          s, rs = g("/v1/reviewSubmissions", limit=15, **{"filter[app]": APP})
+          for x in rs.get("data", []):
+              print(A(x).get("state"), A(x).get("submittedDate"), x["id"])
+              s, it = g(f"/v1/reviewSubmissions/{x['id']}/items", limit=20); print("   items", [A(z).get("state") for z in it.get("data", [])])
+          print("\n== newest builds")
+          s, b = g("/v1/builds", limit=8, sort="-uploadedDate", include="preReleaseVersion", **{"filter[app]": APP})
+          pv = {z["id"]: A(z).get("version") for z in b.get("included", [])}
+          for x in b.get("data", []):
+              t = A(x); p = (x.get("relationships", {}).get("preReleaseVersion", {}).get("data") or {}).get("id")
+              print(pv.get(p), t.get("version"), t.get("processingState"), t.get("uploadedDate"), "expired", t.get("expired"), "encryption", t.get("usesNonExemptEncryption"), "min", t.get("minOsVersion"))
+          PY
+          cat "$W/result.txt"; T=$(mktemp -d); git -C "$T" init -q -b asc-status-log; cp "$W/result.txt" "$T/result.txt"
+          git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=hub-bot -c user.email=bot@example.com commit -qm "$GITHUB_SHA"
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" asc-status-log; rm -rf "$W"
