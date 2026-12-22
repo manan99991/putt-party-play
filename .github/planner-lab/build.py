@@ -53,6 +53,8 @@ for (name, set) in [("first set", old), ("working", PlannerRequests.working)] {
     print("LAB \\(name) \\(set.count - m.count)/\\(set.count) = \\(Int(100 * Double(set.count - m.count) / Double(set.count)))%")
     m.forEach { print("LAB   \\($0)") }
 }
+for a in ["write out this podcast", "write out this recording"] { let c = PlannerWords.tidy(PlanReader.english(a)), r = PlanReader.read(c)
+    print("LAB dbg", a, "|", c, "|", r.source, r.jobs.map(\\.block.rawValue), PlanReader.outside(c), ChainPlanner.guess(a)?.chain.steps.map(\\.block.rawValue) ?? [], PlanCheck.needs(a), ChainPlanner.guess(a).map { PlanCheck.startConflict(a, $0.chain) } ?? false) }
 let h = PlannerRequests.heldOut, w = h.filter { Corpus.miss($0) != nil }.count
 print("LAB held out \\(h.count - w)/\\(h.count) = \\(Int(100 * Double(h.count - w) / Double(h.count)))% (its misses are never printed)")
 ''')
