@@ -59,7 +59,8 @@ enum GeoFormat {
     /// Degrees-minutes-seconds, e.g. 37°46'29.7"N 122°25'09.8"W
     static func dms(_ c: CLLocationCoordinate2D) -> String {
         func part(_ v: Double, _ pos: String, _ neg: String) -> String {
-            let a = abs(v); let d = Int(a); let mf = (a - Double(d)) * 60; let m = Int(mf); let s = (mf - Double(m)) * 60
+            // Counted in tenths of a second, so 59.99 carries over to the next minute and never reads "60.0".
+            let tenths = Int((abs(v) * 36_000).rounded()), d = tenths / 36_000, m = tenths % 36_000 / 600, s = Double(tenths % 600) / 10
             return String(format: "%d°%02d'%04.1f\"%@", d, m, s, v >= 0 ? pos : neg)
         }
         return part(c.latitude, "N", "S") + " " + part(c.longitude, "E", "W")

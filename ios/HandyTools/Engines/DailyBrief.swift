@@ -27,21 +27,25 @@ enum DailyBrief {
 
     /// The brief in words: a title, a short body for the notification, and the full lines for the screen.
     static func compose(_ f: Facts, for day: Date, cal: Calendar = .current) -> (title: String, body: String, lines: [String]) {
+        // 22 Dec: in the person's language. The summary was English in all nine.
+        let loc = Localizer.shared.locale
         var lines: [String] = []
         if !f.doses.isEmpty {
-            let times = f.doses.sorted { $0.time < $1.time }.map { "\($0.name) \($0.time.formatted(date: .omitted, time: .shortened))" }
-            lines.append("💊 " + (f.doses.count == 1 ? "Medicine: " : "\(f.doses.count) doses: ") + times.prefix(4).joined(separator: ", ") + (times.count > 4 ? "…" : ""))
+            var at = Date.FormatStyle(date: .omitted, time: .shortened, locale: loc); at.timeZone = cal.timeZone
+            let times = f.doses.sorted { $0.time < $1.time }.map { "\($0.name) \($0.time.formatted(at))" }
+            lines.append("💊 " + (f.doses.count == 1 ? L("Medicine:") : String(format: L("%d doses:"), f.doses.count)) + " " + times.prefix(4).joined(separator: ", ") + (times.count > 4 ? "…" : ""))
         }
         for d in f.due.sorted(by: { $0.date < $1.date }).prefix(3) {
             let days = cal.dateComponents([.day], from: cal.startOfDay(for: day), to: cal.startOfDay(for: d.date)).day ?? 0
-            let when = days < 0 ? "overdue" : days == 0 ? "due today" : days == 1 ? "due tomorrow" : "due in \(days) days"
+            let when = days < 0 ? L("overdue") : days == 0 ? L("due today") : days == 1 ? L("due tomorrow") : String(format: L("due in %d days"), days)
             lines.append("📄 \(d.title)\(d.amount.map { " (\($0))" } ?? "") — \(when)")
         }
-        for b in f.birthdays.prefix(3) { lines.append("🎂 \(b.name)'s birthday \(b.today ? "is today" : "is tomorrow")") }
-        if let s = f.screenshots, let lim = f.screenshotLimit, s > lim { lines.append("🧹 \(s) screenshots — tidy up to your \(lim)") }
-        else if let g = f.freeGB, g < 5 { lines.append("🧹 Only \(g < 10 ? String(format: "%.1f", g) : String(Int(g))) GB free on your phone") }
-        let title = "Your day · " + day.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
-        let body = lines.isEmpty ? "Nothing pressing today. Tap for the weather and what to wear." : lines.prefix(4).joined(separator: "\n")
+        for b in f.birthdays.prefix(3) { lines.append("🎂 " + String(format: L(b.today ? "%@'s birthday is today" : "%@'s birthday is tomorrow"), b.name)) }
+        if let s = f.screenshots, let lim = f.screenshotLimit, s > lim { lines.append("🧹 " + String(format: L("%1$d screenshots — tidy up to your %2$d"), s, lim)) }
+        else if let g = f.freeGB, g < 5 { lines.append("🧹 " + String(format: L("Only %@ GB free on your phone"), g.formatted(.number.precision(.fractionLength(1)).locale(loc)))) }
+        var date = Date.FormatStyle(locale: loc).weekday(.wide).day().month(.abbreviated); date.timeZone = cal.timeZone
+        let title = L("Your day") + " · " + day.formatted(date)
+        let body = lines.isEmpty ? L("Nothing pressing today. Tap for the weather and what to wear.") : lines.prefix(4).joined(separator: "\n")
         return (title, body, lines)
     }
 
@@ -107,7 +111,7 @@ enum DailyBrief {
         let now = Date()
         let m = compose(await gather(for: now), for: now)
         let c = UNMutableNotificationContent()
-        c.title = "Test · " + m.title; c.body = m.body; c.sound = .default
+        c.title = L("Test") + " · " + m.title; c.body = m.body; c.sound = .default
         c.userInfo = ["open": "brief"]
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "brief-test-\(UUID().uuidString)", content: c, trigger: nil))
     }

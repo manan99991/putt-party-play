@@ -22,7 +22,7 @@ def array(src, start):
 parts = [cr[cr.index('/// What flows between blocks.'):cr.index('enum ChainRunner {')], block(cr, 'enum ChainTemplates {')]
 parts[0] = re.sub(r'enum ShareEnding \{.*?\n\}\n', '', parts[0], flags=re.S)
 t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + line(cr, 'static let faceEmojis') + '\n' + line(cr, 'static let voices') + '\n'
-for f in ('static func autoName(', 'private static func fits(', 'static func sentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
+for f in ('static func autoName(', 'private static func fits(', 'private static func sameChoices(', 'static func outdated(', 'static func sentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
 parts.append(t + '}')
 parts.append('enum ChainImage {\n' + block(cr, 'static func pixels(_ s: String)') + '\n}')
 pp = read(E + 'PassportPhoto.swift')

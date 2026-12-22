@@ -21,7 +21,7 @@ enum ToolWatch {
         let fire = NumberReader.evaluate(w, value: v, memory: &m)
         remember(m, for: chain.id)
         guard fire else { return nil }
-        let line = NumberReader.message(w, value: v, previous: before, what: w.near.isEmpty ? "The number" : w.near.capitalized)
+        let line = NumberReader.message(w, value: v, previous: before, what: w.near.isEmpty ? L("The number") : w.near.capitalized)
         if notify {
             let c = UNMutableNotificationContent()
             c.title = chain.name; c.body = line; c.sound = .default
@@ -82,7 +82,10 @@ enum PageWatcher {
             guard let re = try? NSRegularExpression(pattern: p) else { continue }
             for m in re.matches(in: html, range: NSRange(location: 0, length: ns.length)).prefix(3) {
                 let v = ns.substring(with: m.range(at: 1))
-                if let d = NumberReader.number(v), d > 0, !out.contains(v) { out.append(v) }
+                // A shop's own data uses a point for decimals however many there are ("1299.000"); a comma means it was written for people.
+                guard let d = v.contains(",") ? NumberReader.number(v) : (Double(v) ?? NumberReader.number(v)), d > 0 else { continue }
+                let plain = NumberReader.plain(d)
+                if !out.contains(plain) { out.append(plain) }
             }
             if !out.isEmpty { break }   // the first kind found is the shop's own declaration; don't mix kinds
         }
@@ -97,9 +100,11 @@ enum PageWatcher {
             s = s.replacingOccurrences(of: p, with: " ", options: .regularExpression)
         }
         s = s.replacingOccurrences(of: #"(?s)<[^>]+>"#, with: " ", options: .regularExpression)
-        for (e, r) in [("&nbsp;", " "), ("&amp;", "&"), ("&pound;", "£"), ("&euro;", "€"), ("&#36;", "$"), ("&quot;", "\""), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">")] {
+        for (e, r) in [("&nbsp;", "\u{A0}"), ("&#160;", "\u{A0}"), ("&#8239;", "\u{202F}"), ("&thinsp;", "\u{2009}"), ("&#8364;", "€"), ("&#163;", "£"), ("&#8377;", "₹"), ("&amp;", "&"), ("&pound;", "£"), ("&euro;", "€"), ("&#36;", "$"), ("&quot;", "\""), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">")] {
             s = s.replacingOccurrences(of: e, with: r)
         }
+        // "1 299,99 €" with no-break spaces is one number; they'd be ordinary spaces a line down.
+        s = s.replacingOccurrences(of: #"(?<=\d)[\x{A0}\x{202F}\x{2009}](?=\d{3}(?!\d))"#, with: "'", options: .regularExpression)
         if let first = structured.first { s = "Product price $\(first) · " + s }
         return s.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression).trimmingCharacters(in: .whitespaces)
     }
@@ -121,7 +126,7 @@ enum PageWatcher {
             if http?.statusCode == 304 { return .unchanged }
             guard let code = http?.statusCode, (200..<300).contains(code) else { return .failed("The page didn't open (error \(http?.statusCode ?? 0)).") }
             guard data.count <= maxBytes else { return .failed("That page is too big to check.") }
-            let html = String(decoding: data, as: UTF8.self)
+            let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .windowsCP1252) ?? String(decoding: data, as: UTF8.self)   // older shops: "£" and "€" were lost
             return .text(visibleText(html), etag: http?.value(forHTTPHeaderField: "ETag"))
         } catch {
             return .failed("Couldn't reach the page — no connection, or the site blocked the check.")
@@ -130,9 +135,14 @@ enum PageWatcher {
 
     /// Look at one page now. Returns the updated watch and, when it should speak up, the line to send.
     static func check(_ p: PageWatch, now: Date = Date()) async -> (PageWatch, String?) {
+        taken(await fetch(p.url, etag: p.etag), for: p, now: now)
+    }
+
+    /// What a look at the page means for the watch. Apart from the download, so it's tested with real pages.
+    static func taken(_ got: Fetch, for p: PageWatch, now: Date = Date()) -> (PageWatch, String?) {
         var p = p
         p.lastChecked = now
-        switch await fetch(p.url, etag: p.etag) {
+        switch got {
         case .unchanged:
             return (p, nil)
         case .failed(let why):
@@ -206,8 +216,8 @@ enum PageWatcher {
 
     static func post(_ p: PageWatch, _ line: String, test: Bool = false) {
         let c = UNMutableNotificationContent()
-        c.title = (test ? "Test · " : "") + "Price Watch"
-        c.body = line + " Tap to see it."
+        c.title = (test ? L("Test") + " · " : "") + L("Price Watch")
+        c.body = line + " " + L("Tap to see it.")
         c.sound = .default
         c.userInfo = ["open": "pricewatch", "url": p.url.absoluteString]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "pricewatch-\(p.id.uuidString)-\(UUID().uuidString)", content: c, trigger: nil))
