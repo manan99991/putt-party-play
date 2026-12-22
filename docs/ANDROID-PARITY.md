@@ -12,7 +12,8 @@ rechecking what changed since. It isn't a phone check. "Same" means the same job
 | | Before 21 Dec | After the first round | Now (22 Dec) |
 |---|---|---|---|
 | Same | 63 | 68 | 80 |
-| Behind | 19 | 14 | 2, both waiting for a decision (below) |
+| Left out of this release, agreed on 22 Dec | | | 2 |
+| Behind | 19 | 14 | 0 |
 | Part of it not possible on Android | 3 | 3 | 3 |
 | Missing | 0 | 0 | 0 |
 | **Total iPhone tools** | **85** | **85** | **85** |
@@ -25,7 +26,7 @@ contact's photo), `contacts` (plans for calls and visits) and `stitch` (latest s
 Several others improved without changing group: Photo Studio got the passport check, Social Video got captions, and Video
 Studio got vibes, sparkles and celebrations.
 
-## Behind: a decision is needed
+## Left out of this Android release (agreed on 22 December)
 
 | iPhone tool | Still short | Why it isn't built |
 |---|---|---|
@@ -85,6 +86,9 @@ scrub, qrwifi, sorted, memory, datagrab, translate, seeread, post, celebrate.
 | Sensible file names, and a size note for email in Zip | Done, unit-tested |
 | Find My Phone listens for a whistle only | Done |
 | Jobs finish after you leave, with a note when ready | Done for Build your own, ready-made tools, bulk shrinking, and every tool that makes a video: Video, Format Fixer, Photo Studio, Privacy Scrubber, Beat Reel, Trailer, Funny Moments, Video Studio, Animate, GIFs, Social Video and Fit It. The audio tools keep going too. Android can still stop a very long job when the phone is short of memory |
+
+Nothing on Android mentions either one: screens, notifications, translations and store text are checked by a unit test
+(`NoWeatherPromiseTest`). Plan My Day's "Stores near me" opens Maps, or the Maps web page if there's no Maps app.
 
 ## Every tool: look first, close, swipe to pick
 

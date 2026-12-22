@@ -90,11 +90,26 @@ test isn't kept by us.
 0. **Build with track = production.** A manual build on any other track has Pro switched on for everyone, so an internal
    build must never be promoted to production.
 1. Fix the privacy page's Android gaps (next section) and publish it again.
-2. Make new phone screenshots. The eight in `android/fastlane` show an older app.
+2. The eight phone screenshots in `android/fastlane` were retaken on 22 December from the app's own pages with made-up
+   content (1080x1920). Upload them with the listing.
 3. Check whether Play Console holds listings in other languages. Only English is in this repo, so an old translation
    could still mention clapping.
 4. Fill in the forms above and attach the videos.
 5. Install the release build on a real phone and run through `docs/ANDROID-PARITY.md`, "Not checked on a real phone".
+
+## Version and update
+
+- The version code is the CI run number, so it always goes up. On 22 December it was past 520. The highest seen in Play
+  Console on 12 December was 398 (1.0.19, internal). Closed testing had 82 (1.0.2).
+- **Check whether production is really live.** On 12 December the console showed production as 280 (1.0.14), **draft
+  only**. On 5 December it was described as public. Look at Production before choosing the release notes.
+- Version name is 1.0.21.
+- Updating over 82, 280 and 398 is tested in CI: run "Android on a device" with classes = `upgrade`. The old version saves
+  things with its own code, this one is installed over it, and everything has to be there with Pro still on.
+- That test uses the remembered Pro status, because the emulator has no Play. A real subscriber's update still needs one
+  check on a phone with a test purchase.
+- Loyalty cards, sticky notes and alarms saved in 1.0.2 are kept on the phone, but those three pages have had no way in
+  since the October rebuild.
 
 ## Privacy page: what isn't right for Android yet
 
