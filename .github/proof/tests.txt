@@ -1,3 +1,2 @@
-HandyToolsTests/ToolOutputGapTests
-HandyToolsTests/AccidentKitTests
-HandyToolsUITests/FreezeGateTests
+HandyToolsTests/StopJobTests
+HandyToolsTests/PDFPageTruthTests

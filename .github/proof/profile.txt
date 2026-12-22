@@ -1,2 +1,3 @@
 home
+contacts
 fileviewer
