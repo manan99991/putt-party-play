@@ -1,4 +1,6 @@
-passed: 9
-	 Executed 6 tests, with 1 failure (0 unexpected) in 127.393 (127.404) seconds
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("2558") is not less than ("1800") - startup: the main thread was blocked 2558 ms (bar 1800 ms) during launch — a startup freeze
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (14.906 seconds).
+passed: 8
+	 Executed 6 tests, with 2 failures (0 unexpected) in 125.813 (125.821) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2070") is not less than ("1800") - cleaner: the main thread was blocked 2070 ms (bar 1800 ms) — a freeze
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:53: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("2964") is not less than ("1800") - fileviewer: the main thread was blocked 2964 ms (bar 1800 ms) — a freeze
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (12.584 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (32.474 seconds).
