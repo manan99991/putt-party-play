@@ -1,4 +1,4 @@
-commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:43:05)
+commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:46:07)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.016 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -450,3 +450,32 @@ MATRIX|memo-to-notes|HANG|90.1s|
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-notes".
 MATRIX|memo-to-tasks|speech permission 0 (0 not asked, 1 refused, 3 allowed)
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
+MATRIX|memo-to-tasks|HANG|90.0s|
+MATRIX|qr-safe|PASS|0.1s|
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-tasks".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
+MATRIX|sign-to-english|UNPROVEN|0.9s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|page-to-pdf|PASS|0.0s|
+MATRIX|page-summary|PASS|0.0s|
+MATRIX|listen-later|PASS|25.2s|
+MATRIX|pdf-email|PASS|0.0s|
+MATRIX|pdf-join|PASS|0.0s|
+MATRIX|pdf-first-page|PASS|0.0s|
+MATRIX|video-story|PASS|0.3s|
+MATRIX|video-gif|PASS|0.5s|
+MATRIX|video-words|speech permission 0 (0 not asked, 1 refused, 3 allowed)
+MATRIX|video-words|HANG|90.1s|
+MATRIX|photo-collage|PASS|0.0s|
+MATRIX|where-i-am|PASS|0.0s|
+MATRIX|photos-gif|PASS|0.0s|
+MATRIX|photos-flipbook|PASS|0.0s|
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "video-words".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - video-words never finished
+MATRIX|sticker-maker|UNPROVEN|0.0s|needs subject lifting: invalid("Make a sticker couldn\'t find a person, pet or object to cut out. Try a photo where it stands clear of the background.")
+MATRIX|emoji-faces|UNPROVEN|0.0s|needs a real face: invalid("Emoji over faces didn\'t find a face in that photo. Try one where the face is clear and turned to the camera.")
+MATRIX|meme|PASS|0.0s|
+MATRIX|video-celebrate|PASS|3.0s|
+MATRIX|video-post|PASS|0.0s|
+MATRIX|video-boomerang|PASS|0.6s|
+MATRIX|video-fast|PASS|0.4s|
+MATRIX|photo-sketch|PASS|0.9s|
