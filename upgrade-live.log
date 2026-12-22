@@ -1,4 +1,4 @@
-commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:37:00)
+commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:40:02)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.016 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -178,3 +178,39 @@ ENTRY|zipmaker|audio|good|PASS|0.082|
 ENTRY|zipmaker|audio|damaged|PASS|0.082|
 ENTRY|video|video|good|PASS|0.180|
 ENTRY|video|video|damaged|PASS|0.165|
+ENTRY|post|video|good|PASS|0.199|
+ENTRY|post|video|damaged|PASS|0.197|
+ENTRY|beatreel|video|good|PASS|0.167|
+ENTRY|beatreel|video|damaged|PASS|0.165|
+ENTRY|trailer|video|good|PASS|0.151|
+ENTRY|trailer|video|damaged|PASS|0.150|
+ENTRY|celebrate|video|good|PASS|0.301|
+ENTRY|celebrate|video|damaged|PASS|0.154|
+ENTRY|funny|video|good|PASS|0.323|
+ENTRY|funny|video|damaged|PASS|0.182|
+ENTRY|fitit|video|good|PASS|0.185|
+ENTRY|fitit|video|damaged|PASS|0.185|
+ENTRY|audiomix|video|good|PASS|0.025|
+ENTRY|audiomix|video|damaged|PASS|0.041|
+ENTRY|audioconvert|video|good|PASS|0.165|
+ENTRY|audioconvert|video|damaged|PASS|0.163|
+ENTRY|ringtone|video|good|PASS|0.203|
+ENTRY|ringtone|video|damaged|PASS|0.115|
+ENTRY|audioclean|video|good|PASS|0.166|
+ENTRY|audioclean|video|damaged|PASS|0.116|
+ENTRY|audioedit|video|good|PASS|0.274|
+ENTRY|audioedit|video|damaged|PASS|0.108|
+ENTRY|audiocompress|video|good|PASS|0.161|
+ENTRY|audiocompress|video|damaged|PASS|0.162|
+ENTRY|meetingnotes|video|good|PASS|0.202|
+ENTRY|meetingnotes|video|damaged|PASS|0.099|
+ENTRY|fileviewer|file|good|PASS|0.323|
+ENTRY|fileviewer|file|damaged|PASS|0.296|
+ENTRY|zipmaker|file|good|PASS|0.082|
+ENTRY|zipmaker|file|damaged|PASS|0.082|
+ENTRY|terms|text|good|PASS|0.138|
+ENTRY|terms|text|damaged|PASS|0.102|
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' passed (255.146 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' started.
+Test Case '-[HandyToolsTests.EntryPointTests testLeavingMidJobAndComingBack]' passed (45.742 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testOpeningEveryToolAgainAndAgainLeavesNothingBehind]' started.
