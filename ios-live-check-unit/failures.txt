@@ -1,4 +1,4 @@
-passed: 457
+passed: 1291
 	 Executed 6 tests, with 10 failures (0 unexpected) in 117.356 (117.357) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:100: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("612.0") is not less than ("525.0") - photo-to-pdf: a tall photo makes a tall page
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:103: error: -[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto] : XCTAssertLessThan failed: ("7000.0") is not less than ("6000.0") - photo-under-2mb: turned on its side

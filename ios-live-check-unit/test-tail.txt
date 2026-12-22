@@ -1,40 +1,40 @@
-MATRIX|pdf-summary|PASS|0.6s|
-MATRIX|pdf-english|PASS|0.0s|
-2026-12-22 07:21:46.580636-0600 HandyTools[40331:2425092] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-22 07:21:46.581212-0600 HandyTools[40331:2364044] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-22 07:21:46.588982-0600 HandyTools[40331:2428131] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 07:21:47.101147-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:21:47.155756-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:21:47.348672-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:21:51.813564-0600 HandyTools[40331:2427764] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:21:52.013687-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:21:56.669562-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:01.077571-0600 HandyTools[40331:2427764] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:01.330746-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:05.782758-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:05.807137-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:06.002405-0600 HandyTools[40331:2429742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:10.399639-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:22:10.649781-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-DIAG| read-aloud speech: 0/16 sentences, 1s of audio in 25s
-2026-12-22 07:22:11.625325-0600 HandyTools[40331:2428130] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 07:22:11.626458-0600 HandyTools[40331:2428130] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 07:22:11.643643-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 07:22:11.643793-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 07:22:11.643915-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 07:22:11.643979-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 07:22:11.646334-0600 HandyTools[40331:2431105] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 07:22:11.646445-0600 HandyTools[40331:2431105] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 07:22:11.657055-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-2026-12-22 07:22:11.657206-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-2026-12-22 07:22:11.657408-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-2026-12-22 07:22:11.657508-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-2026-12-22 07:22:11.657819-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-2026-12-22 07:22:11.657921-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
-DIAG| read-aloud m4a: ok in 0s
-MATRIX|pdf-listen|PASS|25.1s|
-2026-12-22 07:22:11.695161-0600 HandyTools[40331:2431116] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-22 07:22:11.695420-0600 HandyTools[40331:2364044] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-22 07:22:11.696892-0600 HandyTools[40331:2428130] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Suite 'WindowPhotosTests' passed at 2026-12-22 07:29:28.121.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WorkClockTests' started at 2026-12-22 07:29:28.121.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-22 07:29:28.123.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' failed at 2026-12-22 07:29:28.123.
+	 Executed 1328 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1630.339 (1630.776) seconds
+Test Suite 'All tests' failed at 2026-12-22 07:29:28.124.
+	 Executed 1328 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1630.339 (1630.777) seconds
+2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 1650.823 elapsed -- Testing started completed.
+2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 07:29:40.347 xcodebuild[40298:2363635] [MT] IDETestOperationsObserverDebug: 1650.823 sec, +1650.823 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+Failing tests:
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testReadyMadeToolsTakeABooksWorthOfText()
+	BigFileTests.testReadyMadeToolsTakeABooksWorthOfText()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+
+** TEST EXECUTE FAILED **
+
+Testing started
