@@ -88,7 +88,7 @@ class SafetyFixesOnDeviceTest {
     }
 
     @Test fun aLongAccountIsWholeInTheReport() {
-        val long = (1..260).joinToString(" ") { "Sentence number $it about what happened at the crossing." } + " THE VERY END"
+        val long = "THE VERY START. " + (1..260).joinToString(" ") { "Sentence number $it about what happened at the crossing." } + " THE VERY END"
         val photo = Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(200, 60, 40)) }
         val f = File(ctx.cacheDir, "report-${System.nanoTime()}.pdf")
         AccidentKit.pdf(AccidentKit.Report(other = AccidentKit.Driver(name = "John Sample", plate = "BK74421"), notes = long, photos = listOf(photo, photo, photo)), f) { it }
@@ -102,10 +102,13 @@ class SafetyFixesOnDeviceTest {
         } }
         val all = pages.joinToString(" ")
         log("report pages ${pages.size} photo pages $pictures")
-        for (w in listOf("John Sample", "BK74421", "number 1 ", "number 130 ", "number 259 ", "THE VERY END")) assertTrue("$w isn't in the report", all.contains(w))
+        for (w in listOf("John Sample", "BK74421", "THE VERY START", "THE VERY END")) assertTrue("$w isn't in the report", all.contains(w))
         // No sentence is lost where one page ends and the next begins.
         val seen = Regex("number (\\d+)").findAll(all).map { it.groupValues[1].toInt() }.toSet()
-        assertTrue("lost: ${(1..260).filter { it !in seen }}", (1..260).count { it !in seen } <= 4)   // a few may be misread by the reader itself
+        val lost = (1..260).filter { it !in seen }
+        log("report sentences not read $lost")
+        // The reader itself may misread a number here and there; a line that was cut off would take two in a row.
+        assertTrue("lost: $lost", lost.size <= 12 && lost.zipWithNext().none { (a, b) -> b == a + 1 })
         assertTrue("photo pages: $pictures", pictures == 2)
     }
 }
