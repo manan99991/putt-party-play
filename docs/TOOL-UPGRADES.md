@@ -6,14 +6,12 @@ How to read it. **State** is what the tool was like when its code was read, befo
 fault was found or a small one was fixed; it is a reading, not a test, unless the CI column names a test. **Written**: the change is in the
 code. **CI**: the tests named, how many passed, and the run. **Phone**: someone looked at it on a real iPhone; nobody has yet, for anything here.
 
-**CI.** The latest complete run is 51074541872 (commit e755993b). It compiled; the changed tools' tests passed (208 run, 2 skipped, none failed); the full
-unit run passed (1,339 run, 34 skipped, none failed); all 12 page tests passed. **The run as a whole is not green: all 6 freeze tests failed**, with the app held
-for 1.9 to 3.1 s while starting (limit 1.8 s).
+**CI.** The last complete run is still 51074541872 (commit e755993b): 1,339 unit tests passed, 34 skipped, 12 page tests passed, the 6 freeze tests failed.
+A newer full check is owed: 51180226588 stopped at a compile fault, since fixed. Until it has run, everything below that names a newer run was proved by
+narrow runs of the named tests on the restarted build Mac: 51182045801, 51187381286 and 51190247405. What failed in the first was fixed and passed in the later ones.
 
-What is known about that. The build Mac was short of memory (11 to 13% free, about 6 to 7 GB swapped out; Apple's on-device model service held 8.3 GB). The build of
-10:25 the same day, which had passed 5 of 6, was run again beside the newest one: it failed all 6 too, both times (Freeze lab 51093055334 and 51097500071).
-So those figures can't judge the app until the Mac has been restarted. One long hold was the app's own: Home read its lists from disk while it was being drawn,
-and one start waited 14 s. That is fixed, and has not been measured on a healthy Mac.
+**The freeze tests were the Mac.** With memory free, all 6 passed twice. Longest hold: 0.7 to 1.1 s with the test driving the app (limit 1.8 s),
+0.4 to 0.6 s when the app is simply opened. A real phone has not been measured.
 
 ## Whole-app changes
 
@@ -30,7 +28,7 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | Long jobs on the Lock Screen and in the Dynamic Island, with time left; says when iOS paused it | every tool page, ready-made tools, shrink batches | JobLiveTests | yes | JobLiveTests: passed 5 (51074541872) | to check: yes |
 | First-visit explainer: what it does, what it can't | 35 tools | ToolGuideTests | yes | ToolGuideTests: passed 2 (51074541872) | no |
 | Videos made smaller, silent or sound-only inside the Share sheet | Share sheet | ShareVideoTests | yes | ShareVideoTests: passed 4 (51074541872) | to check: memory limit, real share |
-| Opening the app: background picture, location, translations, shared folder, contacts, alerts, Siri names and Home's own lists no longer hold the first screen | every start | FreezeGateTests | yes | FreezeGateTests: not run yet | to check: yes |
+| Opening the app: background picture, location, translations, shared folder, contacts, alerts, Siri names and Home's own lists no longer hold the first screen; only the language in use is loaded | every start | FreezeGateTests | yes | FreezeGateTests: passed 6 (51182045801) and again (51190247405) on the restarted Mac | to check: yes |
 | A refused permission is explained in the person's language, with a button to Settings | every tool with a message | PermissionTextTests | yes | PermissionTextTests: passed 3 (51074541872) | no |
 | A photo too big for the phone's memory opens at a size that fits (50 megapixels; 12 in the Share sheet) | every photo picker, ready-made tools, Share sheet | BigFileTests | yes | BigFileTests: passed 6 (51074541872) | to check: Share sheet |
 | One finished alert for each job, back to the page with the result, and "Finished" when nobody knows if it worked | every tool page. Before: 11 tools sent two, 8 opened an unrelated list and lost the open result | FinishedAlertTests | yes | FinishedAlertTests: passed 2 (51074541872) | to check: tap it |
@@ -41,23 +39,27 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | Location texts say when Apple Maps is asked | permission texts, Privacy, Set up, parking, Plan My Day | CodeReviewFixTests (permission texts) | yes | CodeReviewFixTests: passed 10 (51074541872) | no |
 | Lists are read off the main thread | Home, My stuff, Sheets, Results | KeptResultsTests (a check on the code) | yes | KeptResultsTests: passed 8 (51074541872) | to check: yes |
 | Own tools that decide: "if", "unless", "on every page", "line by line" said in Spanish, French, German, Italian, Portuguese, Hindi, Japanese and Chinese, as well as English; step names, rules and the tool’s own name in those languages | Describe it, the step editor, results, Share sheet | StepRuleTests (new requests in RuleRequests) | yes | requests: passed on Linux (51112606058); the rest: compiled (51134604615), not run | to check: yes |
-| Show it once: a before and an after become the steps; Tenzy runs them on the "before" and says if the result matches | Build | ShowOnceReadTests, ShowOnceRunTests, ShowOnceTests (screen) | yes | Reading: passed on Linux (51112606058); on real files: compiled (51134604615), not run | to check: yes |
-| "Next up" widget: what Tenzy will remind you of next, counting down; medicines are never named on it | Home Screen, Lock Screen | NextUpTests, NextUpFeedTests | yes | NextUpTests: passed on Linux (51113707641); feed: compiled (51134604615), not run | to check: yes |
-| Long jobs go on in the background with iOS 26’s own continued job (picture and video effects still pause) | every tool page | JobKeeperTests | yes | compiled (51134604615), not run | to check: yes |
+| Show it once: a before and an after become the steps; Tenzy runs them on the "before" and says if the result matches | Build | ShowOnceReadTests, ShowOnceRunTests, ShowOnceTests (screen) | yes | Reading: passed on Linux (51112606058); on real files: passed 7 (51182045801, 51187381286); screen: passed 2 (51182045801) | to check: yes |
+| "Next up" widget: what Tenzy will remind you of next, counting down; medicines are never named on it | Home Screen, Lock Screen | NextUpTests, NextUpFeedTests | yes | NextUpTests: passed on Linux (51113707641); feed: passed 1 (51182045801) | to check: yes |
+| Long jobs go on in the background with iOS 26’s own continued job (picture and video effects still pause) | every tool page | JobKeeperTests | yes | JobKeeperTests: passed 3 (51182045801) | to check: yes |
 | Meter and Morning Summary alerts in the person’s language; coordinates never read 60.0 seconds | GPS Dashboard, Morning Summary | EverydayOutputTests | yes | passed on Linux (51104544747) | to check: no |
-| Faces stay covered between looks in a video | Privacy Scrubber | ToolOutputGapTests | yes | compiled (51134604615), not run | to check: no |
+| Faces stay covered between looks in a video | Privacy Scrubber | ToolOutputGapTests | yes | passed (51190247405) | to check: no |
 | Privacy text matches the published page (22 Dec) | Settings, store text, reviewer notes | none (wording) | yes | n/a | to check: no |
+| Every alert, reminder, message to a caregiver, step description and step error in the app's nine languages; alerts already booked change with the language. The Share sheet too: it was English for everyone | whole app, Share sheet | AlertWordsTests, StepRuleTests | yes | AlertWordsTests: passed 3 (51187381286); StepRuleTests: passed 10 (51187381286) | to check: a native speaker for the medicine texts |
+| Stop on long jobs, and the work really ends | Meeting Notes, Make Searchable, PDF Convert, Protect, Zip, Fit It, Format Fix, Privacy Scrubber video, Animate styles, video speed, Post It | StopJobTests (searchable PDF, pages to pictures, protect, zip) | yes | StopJobTests: passed 4 (51187381286); the other buttons: compiled only | to check: yes |
+| The time left under a progress bar in the app's language | every progress bar | AlertWordsTests does not cover it | yes | compiled only | no |
+| Real photos for the mirror, beach, cinema, TV, phone, frame, jumbotron and magazine scenes | Celebrate, Video Studio, ready-made tools | EffectFidelityTests | yes | EffectFidelityTests: passed 6 (51187381286) | to check: how they look |
 
 ## Tools
 
 | Tool | State | What was found | What changed | Test | Written | CI | Phone |
 |---|---|---|---|---|---|---|---|
 | Photo Studio (`studio`) | weak | An older job could finish on a newer photo; quick taps ran two jobs and used two free turns. | The newest tap wins; the picker waits while it works. | StudioTests, ToolOutputQualityTests | yes | passed in the full run (51074541872) | no |
-| Pro Camera (`procam`) | works | Read. Says when a shot, a save or a clip fails. Its controls need a phone to judge. | nothing needed so far | no output test of its own found | - | no | no |
+| Pro Camera (`procam`) | broken in part | Every long exposure was saved blown out to white: adding the frames also added how solid they were. | Frames are blended; the light trail and the background are right. Looks checked on a real portrait. | SeeSayShootOutputTests | yes | passed (51187381286); "the Pro finish keeps the face" skipped there | needs a phone: lens, exposure, focus, saving, the face check |
 | Video (`video`) | failing | A second video picked while the first was loading could be paired with the first one's "original", which is the one offered for deletion. "1,500" KB was read as 1.5. | The original is only named with the video on screen; numbers read right. | AmountTests (numbers) | yes | AmountTests: passed 2 (51074541872) | no |
 | Format Fixer (`formatfix`) | works | Working code read. | nothing needed so far | FormatCoverageTests | - | passed in the full run (51074541872) | no |
 | Fit Under a Limit (`fitit`) | works | A locked PDF gave no reason. | Says so. | NeverBiggerTests, ToolOutputQualityTests | yes | passed in the full run (51074541872) | no |
-| Privacy Scrubber (`scrub`) | works | Loading read. A picture that can't be read did nothing. | Says so. | older tests only | yes | no | no |
+| Privacy Scrubber (`scrub`) | broken in part | In a video, a phone number missed at one look stood readable until the next look; the test's first frame showed it. "Faces and text hidden" was said even when nothing was found. | The whole clip is looked at first, and each find is covered a third of a second before and after as well. Says when nothing was found. Live progress and Stop. | ToolOutputGapTests | yes | passed (51190247405) | needs a phone: faces in a moving video (the simulator can't find faces) |
 | Identify (`identify`) | works | A slower answer could land on a newer photo. | Dropped. | IdentifyRealTests | yes | passed in the full run (51074541872) | no |
 | Long Screenshot (`stitch`) | works | Read. A free turn is only used when it works; says why when the shots don't line up. Holds up to 12 shots in memory. | nothing needed so far | older tests only | - | no | no |
 | QR & Wi‑Fi (`qrwifi`) | works | Photo scan read. A photo that wouldn't load did nothing. | Explained (shared loader). | PDFPageTruthTests (loader) | yes | PDFPageTruthTests: passed 8 (51074541872) | no |
@@ -71,7 +73,7 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | Receipts & Bills (`sorted`) | works | Working code read. One unreadable saved letter hid the rest. | Saved lists read entry by entry. | SafeListTests | yes | SafeListTests: passed 3 (51074541872) | no |
 | Search My Photos (`memory`) | works | Read. Asks before building its index; answers only when a value was asked for. | nothing needed so far | PhotoFinderScoreTests, PhotoIndexPacerTests | - | passed in the full run (51074541872) | no |
 | Warranty & Receipts (`warranty`) | works | Working code read. | nothing needed so far | SmartReceiptsTests | - | passed in the full run (51074541872) | no |
-| Text Studio (`textstudio`) | weak | When Apple Intelligence was busy it said the phone didn't have it. | The true reason, and the text is kept. | no output test of its own found | yes | no | no |
+| Text Studio (`textstudio`) | weak | "Fix" broke web and email addresses, gave an empty box for a very short text, and took odd guesses ("shoud" became "shout"). Said Apple Intelligence was missing when it was busy. | All four fixed; the text is always kept. | SeeSayShootOutputTests, EngineTests | yes | passed (51187381286) | needs a phone: Apple Intelligence rewrites |
 | Think it through (`thinking`) | works | Working code read. | nothing needed so far | ThinkNumbersTests | - | passed in the full run (51074541872) | no |
 | Medicine Reminders (`medreminder`) | failing | Tapping "Taken" on the Lock Screen could open an empty list, stop the reminders, and erase every medicine at the next save. One unreadable saved medicine made the whole list look empty, and the next save erased it. | Never saved over while locked, and the dose is kept until it opens. Read one by one; the old file is put aside. | LockedPhoneTests, SafeListTests | yes | LockedPhoneTests: passed 3 (51074541872); SafeListTests: passed 3 (51074541872) | no |
 | Price Watch (`pricewatch`) | works | Showed every price in dollars, whatever the page used. | The number as it is on the page. 22 Dec: reads ₹1,29,999, 1 299,99 € and €1.299 right, never crashes on a huge number, and its alert is in the person’s language. | PriceWatchOutputTests | yes | passed on Linux (51104544747); Mac not yet | no |
@@ -98,7 +100,7 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | Collage (`collage`) | works | Photos that didn't load were left out in silence. | Counted and said. | SmartCollageTests | yes | passed in the full run (51074541872) | no |
 | Face Emoji (`faceemoji`) | weak | Faces found on the last photo could be put on a new one. | Dropped. | FaceFunTests | yes | passed in the full run (51074541872) | no |
 | Meme Maker (`meme`) | weak | Jokes written for the last photo replaced the words on a new one, and words typed meanwhile were lost. | Both kept apart. | MemeWriterTests | yes | passed in the full run (51074541872) | no |
-| Put Me In… (`scenes`) | works | Read. Apple's own drawing sheet; needs a phone with Apple Intelligence. | nothing needed so far | no output test of its own found | - | no | no |
+| Put Me In… (`scenes`) | works | A second drawing with the same name replaced the first. | Each is kept. | SeeSayShootOutputTests | yes | passed (51182045801) | needs a phone: Apple's own drawing |
 | Comic Strip (`comicstrip`) | failing | Opened Apple's drawing window once per panel; one photo gave the same picture four times. | One batch, one look, four real shots. | ComicPanelsTests | yes | ComicPanelsTests: passed 3 (51074541872) | to check: Apple's drawing |
 | Sticker Maker (`sticker`) | works | Read in part (making, saving, moving stickers). | nothing needed so far | CutoutStudioTests, StickerMotionTests | - | passed in the full run (51074541872) | no |
 | Audio Convert (`audioconvert`) | works | Read. Making a new file replaced one being sent. | Same fix. No Stop button on a long job: still missing. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 8 (51074541872) | no |
@@ -110,25 +112,25 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | Audio Cleanup (`audioclean`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 8 (51074541872) | no |
 | Meeting Notes (`meetingnotes`) | weak | Always the phone's own language. | Pick the spoken language; translate. | VoiceMemoTests | yes | VoiceMemoTests: passed 3 (51074541872) | to check: a real non-English recording |
 | Change a Voice (`soundboard`) | works | Working code read. | nothing needed so far | VoiceFXTests | - | passed in the full run (51074541872) | no |
-| Translate (`translate`) | works | Read. Already keeps the text, times out and offers to try again. | nothing needed so far | no output test of its own found | - | no | no |
+| Translate (`translate`) | works | Read. How lines on a photo and long texts are put together is now tested. | nothing needed | SeeSayShootOutputTests | yes | passed (51182045801) | needs a phone: the translation itself, live camera |
 | Voice → Notes (`voicenotes`) | failing | No clock while recording; offered languages the phone can't do. | One clock across pauses; the phone's own languages; translate the words. | VoiceMemoTests | yes | VoiceMemoTests: passed 3 (51074541872) | to check: microphone, other languages |
 | Scam Check (`shield`) | works | Working code read. | nothing needed so far | ScamCorpusTests | - | ScamCorpusTests: passed 1 (51074541872) | no |
 | Contacts (`contacts`) | failing | Moving contacts to another account went ahead when its safety copy had failed, and removed a card whose second number was nowhere else. | No copy, no move; a card is only removed when everything on it is on the other one. | DiarySafetyTests | yes | DiarySafetyTests: passed 4 (51074541872) | no |
-| Flashlight+ (`light`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
+| Flashlight+ (`light`) | broken in part | Morse left too long a gap between words, and dropped letters with accents. | Right gap; é is sent as E. | SeeSayShootOutputTests, EngineTests | yes | passed (51182045801) | needs a phone: the light |
 | Find My Phone (`findphone`) | works | Read. Comes back after a call. | nothing needed so far | PhoneFinderTests | - | passed in the full run (51074541872) | no |
 | Fix It (`fixit`) | works | A slower answer could land on a newer photo. | Dropped. | FixItTests | yes | passed in the full run (51074541872) | no |
 | What Am I Agreeing To? (`terms`) | works | An empty page gave no reason. | Says so. | TermsExplainerTests | yes | passed in the full run (51074541872) | no |
 | Subscriptions (`subfinder`) | works | A subscription renewing within days got no reminder. | Reminds sooner. | SubFinderTests | yes | SubFinderTests: passed 6 (51074541872) | no |
 | Can I Park Here? (`parksign`) | works | A slower answer could land on a newer photo. | Dropped. | ParkSignTests | yes | passed in the full run (51074541872) | no |
 | Split the Bill (`billsplit`) | weak | Discounts and service charges were left out of the shares. | Shared out; an incomplete read is said. | BillSplitTests | yes | BillSplitTests: passed 6 (51074541872) | no |
-| Car Accident Kit (`accident`) | works | Working code read. A PDF that can't be written is only partly explained. | not fixed yet | AccidentKitTests | - | passed in the full run (51074541872) | no |
+| Car Accident Kit (`accident`) | broken in part | A report that couldn't be written wasn't explained. A long account ran off the page, and the last line of a page could be cut off. The licence reader gave up where the newest reader can't start. | Tries smaller photos, then none, and says which; Try again, Send as text; everything typed is kept. Long accounts go on to more pages, drawn exactly as measured. The older barcode reader as a second try. | AccidentKitTests, ToolOutputGapTests | yes | passed 11 (51190247405); licence passed (51187381286) | needs a phone: camera, a real licence |
 | Home Inventory (`inventory`) | weak | Values like 1,200 were read as 1.20. | Read right; a PDF that can't be written says so. | AmountTests | yes | AmountTests: passed 2 (51074541872) | no |
 | Measure (`measure`) | works | The photo button did nothing when the picture failed. | Says so; the measurement stays. | MeasureTests | yes | passed in the full run (51074541872) | no |
 | GPS Dashboard (`gpsdash`) | works | Working code read. Needs a phone outdoors to judge. | nothing needed so far | EverydayOutputTests | - | passed on Linux (51104544747); Mac not yet | no |
 | Audio Lab (`audiolab`) | works | Working code read. | nothing needed so far | TuneGuideTests | - | passed in the full run (51074541872) | no |
 | Sleep Sounds (`rest`) | failing | A call or an alarm ended the night listening for good while it still said "Listening"; so did the sleep sound ending. A fan coming on was recorded all night (about 11 MB a minute). The clip being recorded in the morning was lost. | Carries on after a call and says when; steady noise becomes the room's normal; last clip kept; clips a tenth of the size. | NightListenTests | yes | NightListenTests: passed 5 (51074541872) | no |
-| See & Read (`seeread`) | works | Read: it shows one of Lens, Scene Describer or Magnifier, whose code was read too. | nothing needed so far | no output test of its own found | - | no | no |
-| Color Vision (`colorvision`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
+| See & Read (`seeread`) | works | Faint print read back after each magnifier look; a sign read aloud. | nothing needed | SeeSayShootOutputTests | yes | passed (51187381286); "a person is described" skipped: the simulator can't start that model | needs a phone: people, live camera |
+| Color Vision (`colorvision`) | broken in part | "See it as they do" and the "Which type am I?" check used rough numbers. The check's colour pairs were ones a colour-blind person can still tell apart, so it could say "typical" to someone who isn't. | Published models of colour-blind sight; the pairs now vanish for the eye they are meant for. The colour fix itself was good and is unchanged. | SeeSayShootOutputTests, EngineTests | yes | passed (51187381286) | needs a colour-blind person to try the check |
 | File Opener (`fileviewer`) | weak | A whole zip was read into memory to list it; old videos had no pause or scrub. | Read where it lies; player rewritten with pause, scrub and time. | LegacyVideoDecoderTests, LegacyVideoTests | yes | LegacyVideoDecoderTests: passed 6 (51074541872); LegacyVideoTests: passed 3 (51074541872) | to check: sound of a real .vob |
 | Price Check (`pricecheck`) | works | Working code read. | nothing needed so far | PriceMathSplitTests | - | passed in the full run (51074541872) | no |
 | Vault (`vault`) | weak | An index that was there but couldn't be read looked like an empty vault, and the next save would have made it one. | Stays locked and says so; entries read one by one. | SafeListTests (reader only) | yes | SafeListTests: passed 3 (51074541872) | no |
@@ -367,8 +369,8 @@ empty one. See its CI state above. Flows that need speech, translation, Apple In
 
 ## Still to do, in order
 
-1. Restart the build Mac, run the check again, and see whether the 6 freeze tests pass.
-2. The gaps in "Ways in": very long videos, own cameras and recorders.
-3. Long jobs going on in the background the iOS 26 way. Needs `BGTaskSchedulerPermittedIdentifiers` and a background mode in ios/project.yml, which belongs to the release branch.
-4. Not started: "show it once", live widgets, photo versions of the mirror, beach, cinema, TV, phone, frame, jumbotron and magazine scenes.
-5. Small and known: a report PDF that can't be written in Accident Kit is only partly explained; conditions are only understood in English when described.
+1. The full check once more on the newest commit.
+2. The strength pass over all 85 tools, weakest first.
+3. A Stop button on the remaining long jobs (Soundboard, Long Screenshot, Sign, Scan).
+4. The gaps in "Ways in": very long videos, own cameras and recorders.
+5. On a real iPhone: everything marked "needs a phone" or "to check".
