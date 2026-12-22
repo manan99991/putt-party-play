@@ -2522,7 +2522,7 @@ enum RunningList {
         // A sheet that is there but can't be read right now reads as empty, and writing then would replace every row it holds.
         let u = folder.appendingPathComponent(fileName)
         if FileManager.default.fileExists(atPath: u.path), (try? String(contentsOf: u, encoding: .utf8)) == nil { return false }
-        (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
+        return (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
     }
     static func delete(_ fileName: String) { try? FileManager.default.removeItem(at: folder.appendingPathComponent(fileName)) }
 
