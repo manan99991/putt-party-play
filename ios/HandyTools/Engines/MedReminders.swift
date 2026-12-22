@@ -255,7 +255,7 @@ final class MedStore: ObservableObject {
     }
 
     /// One medicine or dose that can't be read never takes the others with it (see SafeList).
-    static func read(_ d: Data, aside: URL? = SafeList.asideFolder) -> ([Med], [DoseLog]) {
+    nonisolated static func read(_ d: Data, aside: URL? = SafeList.asideFolder) -> ([Med], [DoseLog]) {
         if let s = try? JSONDecoder().decode(Saved.self, from: d) { return (s.meds, s.log) }
         struct Loose: Decodable { var meds: [SafeList.Maybe<Med>]?; var log: [SafeList.Maybe<DoseLog>]? }
         if let aside { SafeList.putAside(d, name: "Med", in: aside) }

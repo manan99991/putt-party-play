@@ -761,7 +761,7 @@ enum ChainRunner {
                     let words = page.string?.contains(where: \.isLetter) == true
                     let ok = autoreleasepool { () -> Bool in
                         guard let img else { return false }
-                        var opts = PDFOptions(); opts.searchable = words; opts.maxWidth = 1700
+                        var opts = DocEngine.PDFOptions(); opts.searchable = words; opts.maxWidth = 1700
                         guard let one = DocEngine.pdf(images: [img], ocr: [words ? DocEngine.recognize(img) : nil], options: opts),
                               let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
                         made.insert(copy, at: made.pageCount); return true
@@ -822,7 +822,9 @@ enum ChainRunner {
             case .file(let d, let e):
                 let u = FileManager.default.temporaryDirectory.appendingPathComponent("rule-\(UUID().uuidString).\(e)")
                 defer { try? FileManager.default.removeItem(at: u) }
-                yes = (try? d.write(to: u)) != nil && ((try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0) > r.number
+                try? d.write(to: u)      // one that can't be written has no length, so the answer is no
+                let long = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
+                yes = long > r.number
             default: yes = false
             }
         case .tall: yes = picture().map { $0.size.height > $0.size.width } ?? false
