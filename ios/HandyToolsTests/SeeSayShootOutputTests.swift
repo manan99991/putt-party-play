@@ -43,6 +43,7 @@ final class SeeSayShootOutputTests: XCTestCase {
     }
     /// The Pro finish keeps the person: the same number of faces, and more detail rather than less.
     func testTheProFinishKeepsTheFace() throws {
+        try FaceFocusProbe.works(VNDetectFaceRectanglesRequest(), on: SampleAssets.person())
         let photo = try person(), out = SceneSense.apply(.pro, to: photo, scene: .portrait)
         func faces(_ i: CIImage) throws -> Int { FaceFocusProbe.count(UIImage(cgImage: try XCTUnwrap(ctx.createCGImage(i, from: i.extent)))) }
         let before = try faces(photo); XCTAssertGreaterThanOrEqual(before, 1, "the sample has a face"); XCTAssertEqual(try faces(out), before)
@@ -136,10 +137,13 @@ final class SeeSayShootOutputTests: XCTestCase {
             XCTAssertTrue(read.lowercased().contains("tablet with food"), "\(look) lost the words: \(read)")
         }
     }
-    func testAPersonIsDescribedAndASignIsRead() throws {
+    func testASignIsRead() {
+        XCTAssertTrue(SceneDescriber.compose(SceneDescriber.perceive(page(["PLATFORM 4", "Mind the gap"], font: 120))).contains("PLATFORM 4"))
+    }
+    func testAPersonIsDescribed() throws {
+        let ask = VNDetectHumanRectanglesRequest(); ask.upperBodyOnly = true; try FaceFocusProbe.works(ask, on: SampleAssets.person())
         let p = SceneDescriber.perceive(SampleAssets.person()), said = SceneDescriber.compose(p)
         XCTAssertGreaterThanOrEqual(p.people, 1, said); XCTAssertTrue(said.contains("person in view") || said.contains("people in view"), said)
-        XCTAssertTrue(SceneDescriber.compose(SceneDescriber.perceive(page(["PLATFORM 4", "Mind the gap"], font: 120))).contains("PLATFORM 4"))
     }
 
     // MARK: Color Vision
@@ -186,5 +190,9 @@ private enum FaceFocusProbe {
     static func count(_ i: UIImage) -> Int {
         guard let cg = i.cgImage else { return 0 }
         let r = VNDetectFaceRectanglesRequest(); try? VNImageRequestHandler(cgImage: cg).perform([r]); return r.results?.count ?? 0
+    }
+    /// Whether this machine can look for people at all (the simulator can't always start the models). A phone always can.
+    static func works(_ r: VNRequest, on i: UIImage) throws {
+        do { try VNImageRequestHandler(cgImage: XCTUnwrap(i.cgImage)).perform([r]) } catch { throw XCTSkip("this machine can't start \(type(of: r)): \(error.localizedDescription)") }
     }
 }

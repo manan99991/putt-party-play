@@ -58,16 +58,16 @@ struct ToolProgressBar: View {
         let elapsed = max(0, now.timeIntervalSince(startedAt))
         if let v = value, v > 0.02 {
             let pct = Int((min(max(v, 0), 1)) * 100)
-            if v >= 0.999 { return "Finishing up…" }
+            if v >= 0.999 { return L("Finishing up…") }
             if elapsed > 2 {   // wait for a little signal before estimating, so the number doesn't jump around
                 let remaining = elapsed * (1 - v) / v
-                return remaining < 3 ? "Almost done · \(pct)%" : "About \(clock(remaining)) left · \(pct)%"
+                return remaining < 3 ? "\(L("Almost done")) · \(pct)%" : "\(LF("About %@ left", clock(remaining))) · \(pct)%"
             }
             return "\(pct)%"
         }
         // Not measurable: a running clock, so a long wait never looks frozen (10 Dec, on Manan's iPhone "Think it
         // through" sat on a bare spinner for a minute).
-        return elapsed >= 3 ? "Working… \(clock(elapsed))" : "Working…"
+        return elapsed >= 3 ? "\(L("Working…")) \(clock(elapsed))" : L("Working…")
     }
     private func clock(_ s: TimeInterval) -> String {
         let t = Int(s.rounded())
@@ -367,10 +367,17 @@ struct EstimatedProgressBar: View {
     }
     static func status(elapsed: Double, expected: Double) -> String {
         let left = expected - elapsed
-        if left > 1.5 { return "\(L("About")) \(Int(left.rounded()))s \(L("left"))" }
+        if left > 1.5 { return LF("About %@ left", "\(Int(left.rounded())) s") }
         if left > -2 { return L("Almost done…") }
         return "\(L("Taking a little longer than usual")) · \(Int(elapsed.rounded()))s"
     }
+}
+
+/// Heavy work off the main thread that really ends when the job around it is stopped (a detached task on its own never
+/// hears that): loops inside `work` see `Task.isCancelled`.
+func offMain<T: Sendable>(_ work: @escaping @Sendable () async -> T) async -> T {
+    let t = Task.detached(priority: .userInitiated) { await work() }
+    return await withTaskCancellationHandler { await t.value } onCancel: { t.cancel() }
 }
 
 /// Under the bar of a job that can take a while. Nothing picked is lost by it.

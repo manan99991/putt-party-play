@@ -98,6 +98,7 @@ jobs:
               sleep 3
             done
           done 2>&1 | tee profile-out.txt || true
+          python3 ../.github/proof/note.py profile-out.txt profile || true
       - uses: actions/upload-artifact@v4
         if: always() && env.SIM_UDID != ''
         with: { name: "mini-profile-${{ github.run_attempt }}", path: ios/profile-out.txt, retention-days: 7, if-no-files-found: ignore }

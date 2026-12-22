@@ -15,12 +15,12 @@ enum PDFSearchable {
     /// or is password-locked.
     static func make(_ data: Data, maxWidth: CGFloat = 2000,
                      progress: ((Double) -> Void)? = nil) async -> (data: Data, words: Int)? {
-        await Task.detached(priority: .userInitiated) { () -> (data: Data, words: Int)? in
+        await offMain { () -> (data: Data, words: Int)? in
             var words = 0
             guard let out = DocEngine.rebuilt(data, maxWidth: maxWidth, searchable: true,
                                               read: { words += $0.reduce(0) { $0 + $1.text.split(separator: " ").count } }, progress: progress) else { return nil }
             return (out, words)
-        }.value
+        }
     }
 
     /// One page as a sharp, upright image for OCR.

@@ -36,13 +36,15 @@ final class ToolOutputGapTests: XCTestCase {
     // MARK: Privacy Scrubber, video
 
     func testAScrubbedVideoHidesTheNumberInEveryPartAndKeepsTheRest() async throws {
-        let clip = await BeatReel.clip(from: card(["Garden party on Sunday", "Call 312 555 0199"]))
+        let clip = await BeatReel.clip(from: card(["      Garden party on Sunday", "      Call 312 555 0199"], font: 50))   // clear of the edges: the clip slowly moves in
         let made = try XCTUnwrap(clip), seconds = try await AVURLAsset(url: made).load(.duration).seconds
         let shown = try await frames(made, [0.1])
         XCTAssertTrue(digits(words(shown[0])).contains("3125550199"), "The test's own video has to show the number")
         let scrubbed = await Scrubber.scrubVideo(made), out = try XCTUnwrap(scrubbed), asset = AVURLAsset(url: out)
         let after = try await asset.load(.duration).seconds; XCTAssertEqual(after, seconds, accuracy: 0.2)
-        for (i, f) in try await frames(out, [0, seconds * 0.3, seconds * 0.6, seconds - 0.2]).enumerated() {
+        let times = [0.1, seconds * 0.3, seconds * 0.6, seconds - 0.2], source = try await frames(made, times)
+        for (i, f) in try await frames(out, times).enumerated() {
+            XCTAssertTrue(words(source[i]).lowercased().contains("garden"), "the test's own frame \(i) has to show it")
             let w = words(f); XCTAssertFalse(digits(w).contains("5550199"), "frame \(i): \(w)"); XCTAssertTrue(w.lowercased().contains("garden"), "frame \(i) lost what wasn't private: \(w)")
         }
         let meta = try await asset.load(.metadata); XCTAssertTrue(meta.isEmpty, "\(meta.compactMap(\.identifier))")

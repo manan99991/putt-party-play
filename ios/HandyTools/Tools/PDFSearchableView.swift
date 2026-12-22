@@ -16,6 +16,7 @@ struct PDFSearchableView: View {
     @State private var foundText = ""
     @State private var words = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var errorText: String?
     @State private var showFiles = false
 
@@ -73,7 +74,7 @@ struct PDFSearchableView: View {
             Button { run() } label: {
                 Label(L("Make it searchable"), systemImage: "text.magnifyingglass").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
-            if working { ToolProgressBar(value: progress, label: "Reading page \(min(pageCount, Int(progress * Double(pageCount)) + 1)) of \(pageCount)…") }
+            if working { ToolProgressBar(value: progress, label: "Reading page \(min(pageCount, Int(progress * Double(pageCount)) + 1)) of \(pageCount)…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
     }
@@ -122,13 +123,17 @@ struct PDFSearchableView: View {
         sourceData = nil; preview = nil; pageCount = 0; resultURL = nil; foundText = ""; errorText = nil; progress = 0
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; HandyHaptics.light() }
+
     private func run() {
         guard let data = sourceData else { return }
         working = true; errorText = nil; progress = 0
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task {
+        runTask = Task {
             let made = await PDFSearchable.make(data) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
+                if Task.isCancelled { return }
                 working = false
                 guard let made else { errorText = "Couldn't read that PDF — try again."; return }
                 let url = FileManager.default.temporaryDirectory

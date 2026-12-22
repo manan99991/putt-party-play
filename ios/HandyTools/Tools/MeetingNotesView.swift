@@ -12,6 +12,7 @@ struct MeetingNotesView: View {
     @State private var sourceURL: URL?
     @State private var fileName = "Meeting"
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var progress: Double = 0
     @State private var transcript = ""
     @State private var summary: [String] = []
@@ -92,6 +93,7 @@ struct MeetingNotesView: View {
 
             if working {
                 ToolProgressBar(value: progress, label: phase)
+                StopJob { stop() }
             }
 
             if let e = errorText {
@@ -280,10 +282,11 @@ struct MeetingNotesView: View {
         fileName = url.deletingPathExtension().lastPathComponent
         clearOutputs()
         working = true
-        Task {
+        runTask = Task {
             let outcome = await MeetingNotes.transcribe(local, locale: spoken == "auto" ? .current : Locale(identifier: spoken)) { p in
                 Task { @MainActor in progress = p }
             }
+            if Task.isCancelled { return }
             switch outcome {
             case .failure(let problem):
                 await MainActor.run { working = false; errorText = message(for: problem) }
@@ -292,6 +295,9 @@ struct MeetingNotesView: View {
             }
         }
     }
+
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; clearOutputs(); HandyHaptics.light() }
 
     @MainActor private func derive(from text: String, words: [MeetingNotes.Timed]) async {
         transcript = text
@@ -307,6 +313,7 @@ struct MeetingNotesView: View {
             }
             if result != nil { _ = Usage.use("ai", limit: Limits.freeAiPerDay) }
         }
+        if Task.isCancelled { return }
         let d = result ?? MeetingDigest.builtIn(text)
         digest = d
         summary = d.points

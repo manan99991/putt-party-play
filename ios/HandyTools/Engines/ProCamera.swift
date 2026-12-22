@@ -414,9 +414,10 @@ import UniformTypeIdentifiers
             let small = ci.transformed(by: CGAffineTransform(scaleX: 0.5, y: 0.5))
             let n = Double(accCount)
             var next = small
+            // 22 Dec: the two weighted halves were ADDED, and adding pictures adds how solid they are as well (1 + 1 + …), so
+            // every long exposure was saved blown out to white. A blend between the two keeps it at 1.
             if let acc = accumulator {
-                let a = ProImage.scale(acc, by: n / (n + 1)), b = ProImage.scale(small, by: 1 / (n + 1))
-                let f = CIFilter.additionCompositing(); f.inputImage = a; f.backgroundImage = b
+                let f = CIFilter.dissolveTransition(); f.inputImage = acc; f.targetImage = small; f.time = Float(1 / (n + 1))
                 next = f.outputImage?.cropped(to: small.extent) ?? small
             }
             // Flatten into our own buffer right now so the camera's frame buffer is released immediately.

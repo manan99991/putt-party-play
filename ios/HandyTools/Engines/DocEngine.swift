@@ -316,7 +316,7 @@ enum DocEngine {
                 return true
             }
             // A page that couldn't be made must not be dropped without a word: the person would send a short document.
-            guard ok else { return nil }
+            guard ok, !Task.isCancelled else { return nil }
             progress?(Double(i + 1) / Double(doc.pageCount))
         }
         return out.dataRepresentation()
@@ -324,15 +324,17 @@ enum DocEngine {
 
     /// Pull the text out of a PDF for the PDF → text converter: the embedded text layer when the PDF
     /// has one (fast and exact), otherwise OCR each rendered page so even a scanned PDF yields text.
-    static func pdfText(_ data: Data) -> String {
+    static func pdfText(_ data: Data, progress: ((Double) -> Void)? = nil) -> String {
         guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return "" }
         if let s = doc.string?.trimmingCharacters(in: .whitespacesAndNewlines), s.count > 2 { return s }
         var out: [String] = []
         for i in 0..<doc.pageCount {
+            if Task.isCancelled { return "" }
             guard let page = doc.page(at: i) else { continue }
             let img = renderPage(page, maxWidth: 1600)
             let t = text(recognize(img))
             if !t.isEmpty { out.append(t) }
+            progress?(Double(i + 1) / Double(doc.pageCount))
         }
         return out.joined(separator: "\n\n")
     }
@@ -351,13 +353,19 @@ enum DocEngine {
     /// Image sizes by what the pictures are for. Width in pixels of a US Letter / A4 page.
     static let imageSizes: [(label: String, width: CGFloat)] = [("Small, for email", 1000), ("Sharp, for sharing", 1600), ("For printing (300 dpi)", 2550)]
 
-    static func pdfToImages(_ data: Data, png: Bool = false, maxWidth: CGFloat = 1600, quality: CGFloat = 0.9, only: [Int]? = nil) -> [Data] {
+    static func pdfToImages(_ data: Data, png: Bool = false, maxWidth: CGFloat = 1600, quality: CGFloat = 0.9, only: [Int]? = nil, progress: ((Double) -> Void)? = nil) -> [Data] {
         guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return [] }
         var out: [Data] = []
-        for i in (only ?? Array(0..<doc.pageCount)) where i >= 0 && i < doc.pageCount {
-            guard let page = doc.page(at: i) else { continue }
-            let img = renderPage(page, maxWidth: maxWidth, maxScale: 4.5)
-            if let d = png ? img.pngData() : img.jpegData(compressionQuality: quality) { out.append(d) }
+        let wanted = (only ?? Array(0..<doc.pageCount)).filter { $0 >= 0 && $0 < doc.pageCount }
+        for (n, i) in wanted.enumerated() {
+            if Task.isCancelled { return [] }
+            // One page's bitmap at a time: at 300 dpi a long document otherwise filled the memory.
+            autoreleasepool {
+                guard let page = doc.page(at: i) else { return }
+                let img = renderPage(page, maxWidth: maxWidth, maxScale: 4.5)
+                if let d = png ? img.pngData() : img.jpegData(compressionQuality: quality) { out.append(d) }
+            }
+            progress?(Double(n + 1) / Double(wanted.count))
         }
         return out
     }

@@ -106,6 +106,7 @@ extension VideoJoin {
         var lums: [[UInt8]] = []
         var t = 0.0
         while t < d {
+            if Task.isCancelled { return nil }
             if let (img, _) = try? await gen.image(at: CMTime(seconds: t, preferredTimescale: 600)) { lums.append(gray(img)) } else { lums.append([]) }
             t += step
         }

@@ -40,12 +40,14 @@ struct AnimateFinishCard: View {
                     HandyFlow(spacing: 8) { ForEach(styles) { chip($0) } }
                 }
             }
-            if busy != nil { ToolProgressBar(value: prog.fraction ?? 0, label: "Making the \(L(busy?.title ?? "")) video…") }
+            if busy != nil { ToolProgressBar(value: prog.fraction ?? 0, label: "Making the \(L(busy?.title ?? "")) video…"); StopJob { runTask?.cancel(); busy = nil; RunProgress.shared.end() } }
             if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("animate-finish")
     }
+
+    @State private var runTask: Task<Void, Never>?
 
     private func chip(_ s: Animate.Style) -> some View {
         Button { change(s) } label: {
@@ -66,11 +68,12 @@ struct AnimateFinishCard: View {
         busy = s; problem = nil
         RunProgress.shared.begin()
         let imgs = photos, settings = Animate.settings(for: photos, style: s)
-        Task {
-            let out = await Task.detached(priority: .userInitiated) {
+        runTask = Task {
+            let out = await offMain {
                 await Animate.render(imgs, settings: settings) { p in Task { @MainActor in RunProgress.shared.set(p) } }
-            }.value
+            }
             await MainActor.run {
+                if Task.isCancelled { return }
                 RunProgress.shared.end(); busy = nil
                 if let out { url = out; style = s; HandyHaptics.success() } else { problem = "That style couldn't be made from these photos." }
             }

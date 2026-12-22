@@ -32,6 +32,8 @@ struct PDFProtectView: View {
     @State private var resultPreview: UIImage?
     @State private var resultNote = ""
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
+    @State private var progress = 0.0
     @State private var errorText: String?
     @State private var showFiles = false
     @State private var shownMark: String?
@@ -92,7 +94,7 @@ struct PDFProtectView: View {
             Button { run() } label: {
                 Label(actionTitle, systemImage: mode == .unlock ? "lock.open.fill" : "checkmark.shield.fill").frame(maxWidth: .infinity)
             }.primaryButton().disabled(!ready || working).accessibilityIdentifier("protect-run")
-            if working { ToolProgressBar(label: "Protecting every page…") }
+            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: "Protecting every page…"); StopJob { stop() } }
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }
@@ -370,6 +372,9 @@ struct PDFProtectView: View {
         password = ""; confirm = ""; resultURL = nil; resultPreview = nil; errorText = nil
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; HandyHaptics.light() }
+
     private func run() {
         guard let data = sourceData else { return }
         // Hard gate: never lock with a password the user didn't confirm exactly.
@@ -378,20 +383,21 @@ struct PDFProtectView: View {
             guard password.count >= 4 else { errorText = "Use a password of at least 4 characters."; return }
             guard password == confirm else { errorText = "The two passwords don't match — fix them, then try again."; return }
         }
-        working = true; errorText = nil
+        working = true; errorText = nil; progress = 0
         let m = mode, pw = password, p = current
         let base = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         let suffix = m == .unlock ? "unlocked" : "protected"
-        Task { @MainActor in
-            let out: URL? = await Task.detached(priority: .userInitiated) {
-                let made = m == .unlock ? PDFSecure.unlock(data, password: pw) : PDFSecure.apply(data, p)
-                guard let d = made else { return nil }
+        runTask = Task { @MainActor in
+            let out: URL? = await offMain {
+                let made = m == .unlock ? PDFSecure.unlock(data, password: pw) : PDFSecure.apply(data, p) { f in Task { @MainActor in progress = f } }
+                guard let d = made, !Task.isCancelled else { return nil }
                 let url = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(base.isEmpty ? "Document" : String(base.prefix(50))) (\(suffix)).pdf")
                 try? FileManager.default.removeItem(at: url)
                 guard (try? d.write(to: url)) != nil else { return nil }
                 return url
-            }.value
+            }
+            if Task.isCancelled { return }
             working = false
             // Check the REAL output by reopening it.
             guard let url = out, let d = try? Data(contentsOf: url), let doc = PDFDocument(data: d) else {

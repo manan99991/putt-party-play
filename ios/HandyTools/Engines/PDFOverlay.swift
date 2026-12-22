@@ -49,6 +49,7 @@ enum PDFOverlay {
         var firstBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         guard let ctx = CGContext(consumer: consumer, mediaBox: &firstBox, info.isEmpty ? nil : info as CFDictionary) else { return nil }
         for i in 0..<doc.pageCount {
+            if Task.isCancelled { return nil }   // Stop was tapped
             guard let page = doc.page(at: i) else { continue }
             let size = displaySize(page)
             var box = CGRect(origin: .zero, size: size)
@@ -194,7 +195,7 @@ enum PDFSecure {
     }
 
     /// Apply a whole Protection in one pass. nil for an unreadable or locked file.
-    static func apply(_ data: Data, _ p: Protection, day: Date = Date()) -> Data? {
+    static func apply(_ data: Data, _ p: Protection, day: Date = Date(), progress: ((Double) -> Void)? = nil) -> Data? {
         guard let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
         let n = doc.pageCount
         var info: [String: Any] = [kCGPDFContextCreator as String: "Tenzy"]
@@ -208,6 +209,7 @@ enum PDFSecure {
         }
         return PDFOverlay.rewrite(data, info: info, flatten: p.burnIn && p.hasWatermark) { i, size, _ in
             if p.hasWatermark { drawMark(p, page: i, of: n, size: size, day: day) }
+            progress?(Double(i + 1) / Double(max(1, n)))
         }
     }
 

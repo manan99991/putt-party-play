@@ -98,7 +98,7 @@ enum SizeTarget {
     // MARK: PDF — re-render pages at a descending (scale, quality) ladder until it fits. Output is flattened.
 
     static func pdf(_ data: Data, targetBytes: Int) async -> Data? {
-        await Task.detached(priority: .userInitiated) { pdfSync(data, targetBytes: targetBytes) }.value
+        await offMain { pdfSync(data, targetBytes: targetBytes) }
     }
 
     static func pdfSync(_ data: Data, targetBytes: Int) -> Data? {
@@ -107,6 +107,7 @@ enum SizeTarget {
         // Pixels per point, JPEG quality. Ends around 36 dpi / q 0.3 — still readable text on screen.
         let ladder: [(CGFloat, CGFloat)] = [(2.0, 0.8), (1.6, 0.7), (1.3, 0.6), (1.0, 0.55), (0.8, 0.5), (0.65, 0.45), (0.5, 0.4), (0.4, 0.35), (0.33, 0.3)]
         for (scale, q) in ladder {
+            if Task.isCancelled { return nil }
             if let out = rerender(doc, scale: scale, quality: q), out.count <= targetBytes { return out }
         }
         return nil
@@ -117,7 +118,7 @@ enum SizeTarget {
         let renderer = UIGraphicsPDFRenderer(bounds: first.bounds(for: .mediaBox))
         return renderer.pdfData { ctx in
             for i in 0..<doc.pageCount {
-                guard let page = doc.page(at: i) else { continue }
+                guard !Task.isCancelled, let page = doc.page(at: i) else { continue }
                 let bounds = page.bounds(for: .mediaBox)
                 ctx.beginPage(withBounds: bounds, pageInfo: [:])
                 let px = CGSize(width: max(1, bounds.width * scale), height: max(1, bounds.height * scale))
@@ -191,6 +192,7 @@ enum SizeTarget {
         var pass = 0
         var best: URL?; var bestSize = Int.max
         for s in shrink {
+            if Task.isCancelled { break }
             let cap = max(192, min(bitrateCeiling(videoBps), longest * s))   // never below ~192px
             let k = pass; pass += 1
             // One bar across passes: the first pass is most of the work; a later pass moves the rest of the way.
@@ -214,7 +216,7 @@ enum SizeTarget {
     private static func presetFit(_ asset: AVAsset, longest: CGFloat, targetBytes: Int, seconds: Double, minSide: CGFloat = 0) async -> URL? {
         let presets: [(String, CGFloat)] = [(AVAssetExportPreset1920x1080, 1920), (AVAssetExportPreset1280x720, 1280),
                                              (AVAssetExportPreset960x540, 960), (AVAssetExportPreset640x480, 640)]
-        for (name, side) in presets where side <= max(640, longest) && side >= min(minSide, 1920) {
+        for (name, side) in presets where !Task.isCancelled && side <= max(640, longest) && side >= min(minSide, 1920) {
             guard let s = AVAssetExportSession(asset: asset, presetName: name), s.supportedFileTypes.contains(.mp4) else { continue }
             s.outputFileType = .mp4
             let est: Int64 = await withCheckedContinuation { c in s.estimateOutputFileLength { len, _ in c.resume(returning: len) } }

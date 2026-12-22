@@ -122,6 +122,7 @@ enum ZipWriter {
 
     private static func pieces(_ h: FileHandle, _ use: (Data) throws -> Void) throws {
         while try autoreleasepool(invoking: { () throws -> Bool in
+            if Task.isCancelled { throw CancellationError() }
             guard let d = try h.read(upToCount: 1 << 20), !d.isEmpty else { return false }
             try use(d); return true
         }) {}

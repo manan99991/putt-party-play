@@ -19,6 +19,8 @@ struct PDFConvertView: View {
     @State private var textURL: URL?
     @State private var extractedText = ""
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
+    @State private var progress = 0.0
     @State private var errorText: String?
     @State private var showFiles = false
     @State private var allPages = true
@@ -103,7 +105,7 @@ struct PDFConvertView: View {
                 }.primaryButton().disabled(working)
             }
 
-            if working { ToolProgressBar(label: mode == .images ? "Rendering pages…" : "Reading the text…") }
+            if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: mode == .images ? "Rendering pages…" : "Reading the text…"); StopJob { stop() } }
 
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
@@ -228,14 +230,18 @@ struct PDFConvertView: View {
         imageURLs = []; extractedText = ""; textURL = nil; errorText = nil; savedNote = nil
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; HandyHaptics.light() }
+
     private func run() {
         guard let data = sourceData else { return }
-        working = true; errorText = nil
+        working = true; errorText = nil; progress = 0
         let png = asPNG, name = safeName(fileName), m = mode, w = width
         let picked = DocEngine.pageIndexes(all: allPages, current: page, from: fromPage, to: toPage, count: pages.count)
-        Task.detached(priority: .userInitiated) {
+        let tell: @Sendable (Double) -> Void = { p in Task { @MainActor in progress = p } }
+        runTask = Task.detached(priority: .userInitiated) {
             if m == .images {
-                let datas = DocEngine.pdfToImages(data, png: png, maxWidth: w, only: picked)
+                let datas = DocEngine.pdfToImages(data, png: png, maxWidth: w, only: picked, progress: tell)
                 var urls: [URL] = []
                 let home = ResultFile.spot("pages").deletingLastPathComponent()
                 for (i, d) in datas.enumerated() {
@@ -244,12 +250,13 @@ struct PDFConvertView: View {
                 }
                 let out = urls
                 await MainActor.run {
+                    if Task.isCancelled { return }
                     working = false
                     if out.isEmpty { errorText = "Couldn't render the pages." }
                     else { imageURLs = out; HandyHaptics.success() }
                 }
             } else {
-                let text = DocEngine.pdfText(data)
+                let text = DocEngine.pdfText(data, progress: tell)
                 var url: URL?
                 if !text.isEmpty {
                     let u = ResultFile.spot("\(name).txt")
@@ -257,6 +264,7 @@ struct PDFConvertView: View {
                 }
                 let outText = text, outURL = url
                 await MainActor.run {
+                    if Task.isCancelled { return }
                     working = false
                     if outText.isEmpty { errorText = "No readable text found in this PDF." }
                     else { extractedText = outText; textURL = outURL; HandyHaptics.success() }

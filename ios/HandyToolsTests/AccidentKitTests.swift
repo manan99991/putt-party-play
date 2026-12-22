@@ -47,7 +47,8 @@ final class AccidentKitTests: XCTestCase {
         var r = AccidentKit.Report(); r.other.name = "John Sample"; r.other.plate = "BK74421"; r.other.policy = "4012-55"; r.witness = "Mia 555 0101"; r.place = "Oak St and 3rd"; r.notes = notes
         r.photos = (0..<photos).map { _ in SampleAssets.photo() }; return r
     }
-    private func words(_ u: URL) -> String { PDFDocument(url: u)?.string ?? "" }
+    /// What the report says, with line ends as spaces (a phrase may be split over two lines).
+    private func words(_ u: URL) -> String { (PDFDocument(url: u)?.string ?? "").split(whereSeparator: \.isWhitespace).joined(separator: " ") }
 
     func testALongAccountIsWholeAndEveryPhotoIsIn() throws {
         let long = (1...260).map { "Sentence number \($0) about what happened at the crossing." }.joined(separator: " ") + " THE VERY END"

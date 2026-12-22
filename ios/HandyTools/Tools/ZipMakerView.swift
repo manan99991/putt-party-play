@@ -14,6 +14,7 @@ struct ZipMakerView: View {
     @State private var loadingPhotos = false
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var resultBytes = 0
     @State private var resultCount = 0
@@ -96,7 +97,7 @@ struct ZipMakerView: View {
                 Button { run() } label: {
                     Label(L("Make zip"), systemImage: "doc.zipper").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || loadingPhotos)
-                if working { ToolProgressBar(value: progress, label: "Packing…") }
+                if working { ToolProgressBar(value: progress, label: "Packing…"); StopJob { stop() } }
                 Button(L("Clear all")) { entries = []; errorText = nil }.textButton().font(HandyFont.caption)
                     .frame(maxWidth: .infinity)
             } else if let e = errorText {
@@ -174,6 +175,9 @@ struct ZipMakerView: View {
         }
     }
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; HandyHaptics.light() }
+
     private func run() {
         guard !entries.isEmpty else { return }
         working = true; errorText = nil; progress = 0
@@ -182,11 +186,12 @@ struct ZipMakerView: View {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let name = clean.isEmpty ? "Files" : String(clean.prefix(60))
         let shrink = shrinkPhotos, strip = stripPlaces
-        Task { @MainActor in
-            let out: Result<URL, ZipWriter.Failure> = await Task.detached(priority: .userInitiated) {
+        runTask = Task { @MainActor in
+            let out: Result<URL, ZipWriter.Failure> = await offMain {
                 var files: [(name: String, url: URL)] = [], made: [URL] = []
                 defer { made.forEach { try? FileManager.default.removeItem(at: $0) } }
                 for e in list {
+                    if Task.isCancelled { return .failure(.cannotWrite) }
                     let fileName = e.name.trimmingCharacters(in: .whitespaces).isEmpty ? "File" : e.name
                     // Photos: smaller and/or without location, when asked. Anything unreadable stays as it was.
                     let smaller: URL? = autoreleasepool {
@@ -201,7 +206,8 @@ struct ZipMakerView: View {
                     try? FileManager.default.removeItem(at: url); return .failure(f)
                 }
                 return .success(url)
-            }.value
+            }
+            if Task.isCancelled { if case .success(let u) = out { try? FileManager.default.removeItem(at: u) }; return }
             working = false
             switch out {
             case .failure(let f): errorText = f.message

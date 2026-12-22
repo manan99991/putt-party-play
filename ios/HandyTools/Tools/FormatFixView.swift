@@ -18,6 +18,7 @@ struct FormatFixView: View {
     @State private var videoOut: VideoOut = .mp4
     @State private var outputs: [URL] = []
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var progress = ""
     @State private var progressValue = 0.0
     @State private var skippedNote: String?
@@ -96,7 +97,7 @@ struct FormatFixView: View {
                 Button { convert() } label: {
                     Text(working ? (progressValue > 0 ? "Converting… \(Int(progressValue * 100))%" : "Converting…") : "Convert \(loaded.count)").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota)
-                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: progress) }
+                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: progress); StopJob { stop() } }
             }
 
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
@@ -201,14 +202,18 @@ struct FormatFixView: View {
 
     // MARK: convert
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progressValue = 0; progress = ""; HandyHaptics.light() }
+
     private func convert() {
         guard Usage.hasRoom("formatfix", limit: Limits.freeConvertPerDay) else { return }
         working = true; progressValue = 0; outputs = []; errorText = nil; skippedNote = nil
         let batch = loaded, ifmt = imageOut, vfmt = videoOut
-        Task {
+        runTask = Task {
             var urls: [URL] = []
             let total = Double(batch.count)
             for (i, entry) in batch.enumerated() {
+                if Task.isCancelled { return }
                 let base = Double(i)
                 await MainActor.run { progress = batch.count == 1 ? "Converting your file…" : "Converting \(i + 1) of \(batch.count)…" }
                 switch entry.kind {
@@ -231,6 +236,7 @@ struct FormatFixView: View {
             }
             let done = urls
             await MainActor.run {
+                if Task.isCancelled { return }
                 outputs = done; working = false; progress = ""
                 if done.isEmpty { errorText = "Nothing could be converted. Try a different batch or format." }
                 else {

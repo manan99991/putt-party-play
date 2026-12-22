@@ -423,7 +423,7 @@ struct SpeedFinishCard: View {
                               systemImage: "sparkles").frame(maxWidth: .infinity)
                     }.secondaryButton().disabled(busy != nil).accessibilityIdentifier("speed-moment")
                 }
-                if busy != nil { ToolProgressBar(value: prog.fraction, label: "Changing the speed…") }
+                if busy != nil { ToolProgressBar(value: prog.fraction, label: "Changing the speed…"); StopJob { speedTask?.cancel(); busy = nil; bar = nil; RunProgress.shared.end() } }
             }
             if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
@@ -431,15 +431,18 @@ struct SpeedFinishCard: View {
 
     @State private var moment: ClosedRange<Double>?
 
+    @State private var speedTask: Task<Void, Never>?
+
     private func slowMoment() {
         guard let s = source else { return }
         busy = -1; problem = nil
-        Task {
+        speedTask = Task {
             let m = await VideoJoin.busiestMoment(s)
+            if Task.isCancelled { return }
             guard let m else { await MainActor.run { busy = nil; problem = "Nothing stands out as moving in this clip — the whole clip is slowed instead." }; return }
             await MainActor.run { moment = m }
             let out = await VideoJoin.ramp(s, moment: m, rate: rate < 1 ? rate : 0.25)
-            await MainActor.run { busy = nil; if let out { url = out } else { problem = "That couldn't be made from this video." } }
+            await MainActor.run { if Task.isCancelled { return }; busy = nil; if let out { url = out } else { problem = "That couldn't be made from this video." } }
         }
     }
 
@@ -447,9 +450,10 @@ struct SpeedFinishCard: View {
         guard r != rate, let s = source else { return }
         if r == 1 { url = s; rate = 1; bar = nil; return }   // the video as recorded
         busy = r; problem = nil
-        Task {
+        speedTask = Task {
             let out = await ChainMedia.respeed(s, rate: r)
             await MainActor.run {
+                if Task.isCancelled { return }
                 busy = nil; bar = nil
                 if let out { url = out; rate = r } else { problem = "That speed couldn't be made from this video." }
             }

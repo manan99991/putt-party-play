@@ -61,6 +61,7 @@ enum MeetingNotes {
         if let best = await BestSpeech.transcribe(readURL, locale: locale, progress: progress) {
             return .success((best.text, best.words.map { Timed(text: $0.text, start: $0.start, end: $0.end) }))
         }
+        if Task.isCancelled { return .failure(.nothing) }
         guard let recognizer = (SFSpeechRecognizer(locale: locale).flatMap { $0.supportsOnDeviceRecognition ? $0 : nil })
                 ?? SFSpeechRecognizer(locale: Locale.current) ?? SFSpeechRecognizer(),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return .failure(.unavailable) }
@@ -75,6 +76,7 @@ enum MeetingNotes {
         var timed: [Timed] = []
         let recogError = Transcriber.Flag()
         while file.framePosition < total {
+            if Task.isCancelled { return .failure(.nothing) }
             // The window's start time in the whole recording — each window's recogniser timestamps are relative
             // to the window, so they're offset by this to land on the meeting's real timeline.
             let windowStart = Double(file.framePosition) / fmt.sampleRate

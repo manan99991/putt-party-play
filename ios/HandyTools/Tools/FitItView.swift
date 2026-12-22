@@ -24,6 +24,7 @@ struct FitItView: View {
     @State private var output: Output?
     @State private var outputBytes = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
     @State private var errorText: String?
     @State private var fitNote: String?   // "smallest we could do" when a video can't reach the target
@@ -72,7 +73,7 @@ struct FitItView: View {
                 Button { run() } label: {
                     Text(working ? (progressValue > 0 ? "Fitting… \(Int(progressValue * 100))%" : "Fitting…") : "Fit under \(SizeTarget.format(targetBytes))").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota || targetBytes <= 0)
-                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…") }
+                if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: "Working…"); StopJob { stop() } }
 
                 HStack {
                     LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
@@ -246,26 +247,32 @@ struct FitItView: View {
 
     // MARK: run
 
+    /// Stop: the page is free at once and what was picked stays; the stopped job's result is nobody's.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progressValue = 0; HandyHaptics.light() }
+
     private func run() {
         guard let source else { return }
         guard Usage.hasRoom("fitit", limit: Limits.freeFitPerDay) else { return }   // gate only — charge on success
         working = true; progressValue = 0; errorText = nil; fitNote = nil; fitInfo = nil; output = nil
         let target = targetBytes
-        Task { @MainActor in
-            defer { working = false }
+        runTask = Task { @MainActor in
+            defer { if !Task.isCancelled { working = false } }
             switch source {
             case .image(let img):
                 let box = UncheckedImage(img)
-                guard let f = await Task.detached(priority: .userInitiated, operation: { SizeTarget.imageFit(box.image, targetBytes: target) }).value else { errorText = "Couldn't get this photo under \(SizeTarget.format(target)) without ruining it. Try a slightly larger limit."; return }
+                guard let f = await offMain({ SizeTarget.imageFit(box.image, targetBytes: target) }) else { if Task.isCancelled { return };  errorText = "Couldn't get this photo under \(SizeTarget.format(target)) without ruining it. Try a slightly larger limit."; return }
+                if Task.isCancelled { return }
                 output = .data(f.data, ext: "jpg"); outputBytes = f.data.count
                 let full = Int(img.size.width * img.scale) == f.width || Int(img.size.height * img.scale) == f.height
                 fitInfo = "\(full ? L("Full size kept") : L("Resized to fit")) · \(f.width) × \(f.height) · \(Int(f.quality * 100))% \(L("quality"))"
             case .pdf(let data):
-                guard let d = await SizeTarget.pdf(data, targetBytes: target) else { errorText = "Couldn't get this PDF under \(SizeTarget.format(target)). Try a larger limit or fewer pages."; return }
+                guard let d = await SizeTarget.pdf(data, targetBytes: target) else { if Task.isCancelled { return };  errorText = "Couldn't get this PDF under \(SizeTarget.format(target)). Try a larger limit or fewer pages."; return }
+                if Task.isCancelled { return }
                 output = .data(d, ext: "pdf"); outputBytes = d.count
             case .video(let url):
                 // Best-effort: always hand back the smallest we can make, and say so if it's still over.
-                guard let r = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { f in Task { @MainActor in progressValue = f } }) else { errorText = "Couldn't process this video — it may be DRM-protected or damaged."; return }
+                guard let r = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { f in Task { @MainActor in progressValue = f } }) else { if Task.isCancelled { return };  errorText = "Couldn't process this video — it may be DRM-protected or damaged."; return }
+                if Task.isCancelled { return }
                 output = .file(r.url); outputBytes = SizeTarget.fileSize(r.url) ?? 0
                 if !r.fits { fitNote = "Smallest without wrecking it. To get under \(SizeTarget.format(target)), trim it shorter first." }
             }

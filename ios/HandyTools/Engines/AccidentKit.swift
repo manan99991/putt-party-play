@@ -59,10 +59,14 @@ enum AccidentKit {
         nonisolated(unsafe) let cgSafe = cg
         return await withCheckedContinuation { cont in
             DispatchQueue.global(qos: .userInitiated).async {
-                let req = VNDetectBarcodesRequest()
-                req.symbologies = [.pdf417]
-                try? VNImageRequestHandler(cgImage: cgSafe, options: [:]).perform([req])
-                cont.resume(returning: req.results?.compactMap(\.payloadStringValue).first)
+                // The older reader too, as the QR tools do: where the newest one can't start, it said "nothing there".
+                for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
+                    let req = VNDetectBarcodesRequest()
+                    req.revision = revision; req.symbologies = [.pdf417]
+                    try? VNImageRequestHandler(cgImage: cgSafe, options: [:]).perform([req])
+                    if let v = req.results?.compactMap(\.payloadStringValue).first(where: { !$0.isEmpty }) { return cont.resume(returning: v) }
+                }
+                cont.resume(returning: nil)
             }
         }
     }

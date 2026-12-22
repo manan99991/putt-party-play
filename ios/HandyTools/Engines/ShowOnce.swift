@@ -194,7 +194,12 @@ enum ShowOnce {
     static func agrees(_ made: Facts, _ want: Facts, from: Facts) -> Bool {
         let photo: Set<ChainKind> = [.image, .photoFile]
         guard made.kind == want.kind || (photo.contains(made.kind) && photo.contains(want.kind)) else { return false }
-        let doing = Set(read(from, want).steps.map(\.block)), left = Set(read(made, want).steps.map(\.block))
+        let steps = read(from, want).steps, doing = Set(steps.map(\.block))
+        var left = Set(read(made, want).steps.map(\.block))
+        // "Under 0.5 MB" is done once it is under 0.5 MB, however small the example happened to be.
+        for s in steps where [.shrinkImage, .pdfShrink, .videoShrink].contains(s.block) {
+            if let mb = Double(s.settings["mb"] ?? ""), made.bytes > 0, Double(made.bytes) <= mb * 1_000_000 { left.remove(s.block) }
+        }
         // A rewrite or a summary is never word for word the same; the rest should be done.
         return left.intersection(doing).subtracting([.rewrite, .summarize, .readText, .cleanText]).isEmpty
     }

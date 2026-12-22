@@ -29,7 +29,7 @@ final class AlertWordsTests: XCTestCase {
         out += [(MedCare.missedNote("Zofrax", due: due, to: "Jay"), ["Jay", "Zofrax", time]), (MedCare.missedNote("Zofrax", due: nil, to: ""), ["Zofrax"])]
         for (d, n) in [(0, ""), (1, ""), (5, "5")] {
             let i = SortedLetters.message(SortedLetters.Item(kind: "Bill", title: "ACME-1", amount: "$48.10", due: Calendar.current.date(byAdding: .day, value: d, to: Date()), summary: "", remindDays: 1))
-            out += [(i.title, ["ACME-1", n]), (i.body, ["$48.10"])]
+            out += [(i.title, n.isEmpty ? ["ACME-1"] : ["ACME-1", n]), (i.body, ["$48.10"])]
         }
         for k in SmartAlerts.Kind.allCases { let a = SmartAlerts.message(k, value: 212, limit: 150); out += [(a.title, ["212"]), (a.body, ["150"])] }
         let end = at(12, 0).addingTimeInterval(40 * 86_400)

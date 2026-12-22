@@ -1612,6 +1612,11 @@ enum ChainText {
         ("pl", "Polish"), ("id", "Indonesian"), ("vi", "Vietnamese"), ("th", "Thai"), ("uk", "Ukrainian"),
     ]
     static func languageName(_ code: String?) -> String { languages.first { $0.code == code }?.name ?? "English" }
+    /// The language's name in the language the app is in: "Español", "西班牙语". From the phone, so none is missing.
+    static func ownLanguageName(_ code: String) -> String {
+        let n = Locale(identifier: Localizer.shared.language).localizedString(forIdentifier: code) ?? languageName(code)
+        return n.prefix(1).uppercased() + n.dropFirst()
+    }
     static func languageCode(_ setting: String?) -> String { languages.contains { $0.code == setting } ? (setting ?? "en") : "en" }
 
     // MARK: rewriting
@@ -1730,7 +1735,7 @@ enum ChainText {
         guard !into.isEmpty else { return false }
         let said = languages.filter { n.range(of: "\\b(?:into|in|to) \(NSRegularExpression.escapedPattern(for: $0.name))\\b", options: [.regularExpression, .caseInsensitive]) != nil }
         // The same in the app's other languages, where the name says "Traducir (Español)".
-        let own = languages.filter { L($0.name) != $0.name && n.localizedCaseInsensitiveContains("(\(L($0.name))") }
+        let own = languages.filter { l in [l.name, L(l.name), ownLanguageName(l.code)].contains { n.localizedCaseInsensitiveContains("(\($0)") } }
         if !own.isEmpty { return !own.contains { into.contains($0.code) } }
         return !said.isEmpty && !said.contains { into.contains($0.code) }
     }
@@ -1764,7 +1769,7 @@ enum ChainText {
         var parts: [String] = chain.steps.map { st in
             var t = L(st.block.title), more: [String] = []
             if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { more.append("\(mb) MB") }
-            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { more.append(L(l.name)) }
+            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { more.append(ownLanguageName(l.code)) }
             if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { more.append(L(v.name)) }
             if st.each == true { more.append(L(st.takes == .pdf ? "every page" : "line by line")) }
             if let r = st.only, !r.isBlank { more.append(r.label) }
