@@ -83,7 +83,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
     func install() {
         Localizer.changed = { AlertWords.rebook() }
         // A language picked before 22 Dec was never told to the Share sheet.
-        if AppGroup.defaults.string(forKey: Localizer.key) != Localizer.chosen { AppGroup.defaults.set(Localizer.chosen, forKey: Localizer.key) }
+        Task.detached(priority: .utility) { if AppGroup.defaults.string(forKey: Localizer.key) != Localizer.chosen { AppGroup.defaults.set(Localizer.chosen, forKey: Localizer.key) } }
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setNotificationCategories([MedSchedule.registerCategory(), DayDiary.registerCategory(), DayDiary.savedCategoryDef(), ContactPlans.registerCategory()])
         // UI tests (-openafter <page>): the alert's tap arrives 6 s after launch, while whatever the test opened (a sheet)

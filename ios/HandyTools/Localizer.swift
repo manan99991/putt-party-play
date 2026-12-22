@@ -56,16 +56,30 @@ final class Localizer {
     private var current: String
     private let lock = NSLock()
     /// Read only when the app isn't in English: 4 MB of text to go through on the way to the first screen (22 Dec).
-    private var table: [String: [String: String]]?
+    private var table: (lang: String, words: [String: String])?
 
     private init() {
         let c = Self.chosen
         current = c.isEmpty ? Self.phoneLanguage : c
     }
-    private static func read() -> [String: [String: String]] {
-        guard let url = words, let data = try? Data(contentsOf: url),
-              let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] else { return [:] }
-        return obj
+    /// One language's words. The file holds all eight (5 MB, a fifth of a second to go through on the way to the first screen), so the
+    /// one in use is kept on its own after the first time, and that takes a few milliseconds.
+    private static func read(_ lang: String) -> [String: String] {
+        guard let url = words else { return [:] }
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        let build = "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") ?? "0")-\(size)"
+        let kept = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("words-\(lang).plist")
+        if let kept, let d = try? Data(contentsOf: kept, options: .mappedIfSafe), let p = (try? PropertyListSerialization.propertyList(from: d, format: nil)) as? [String: Any],
+           p["build"] as? String == build, let w = p["words"] as? [String: String], !w.isEmpty { return w }
+        guard let data = try? Data(contentsOf: url), let all = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] else { return [:] }
+        let w = all.compactMapValues { $0[lang].flatMap { $0.isEmpty ? nil : $0 } }
+        if let kept { DispatchQueue.global(qos: .utility).async { try? PropertyListSerialization.data(fromPropertyList: ["build": build, "words": w] as [String: Any], format: .binary, options: 0).write(to: kept, options: .atomic) } }
+        return w
+    }
+    /// The words of the language in use; read once, and again after a change. Call with the lock held.
+    private func words(_ lang: String) -> [String: String] {
+        if let t = table, t.lang == lang { return t.words }
+        let w = Self.read(lang); table = (lang, w); return w
     }
 
     /// Switch language now ("" = follow the phone). The app's root redraws itself from the saved choice.
@@ -99,10 +113,10 @@ final class Localizer {
     func isTranslation(_ shown: String, where rule: (String) -> Bool) -> Bool {
         lock.lock(); defer { lock.unlock() }
         guard current != "en" else { return rule(shown) }
-        if table == nil { table = Self.read() }
+        let table = words(current)
         if picked?.language != current {
             var all = Set<String>()
-            for (english, said) in table ?? [:] where english.contains("ettings") && rule(english) { if let t = said[current] { all.insert(t) } }
+            for (english, said) in table where english.contains("ettings") && rule(english) { all.insert(said) }
             picked = (current, all)
         }
         return picked?.sentences.contains(shown) == true
@@ -114,11 +128,10 @@ final class Localizer {
         lock.lock()
         let lang = current
         guard lang != "en" else { lock.unlock(); return english }
-        if table == nil { table = Self.read() }
-        let table = table ?? [:]
+        let table = words(lang)
         lock.unlock()
         // An empty entry counts as missing, so a gap in the file shows English, never a blank label.
-        guard let t = table[english]?[lang], !t.isEmpty else { return english }
+        guard let t = table[english] else { return english }
         return t
     }
 }

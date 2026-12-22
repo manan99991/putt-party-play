@@ -1,0 +1,6 @@
+home
+category-phone
+contacts
+cleaner
+fileviewer
+vault

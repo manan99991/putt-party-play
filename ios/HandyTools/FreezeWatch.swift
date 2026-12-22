@@ -20,6 +20,7 @@ final class FreezeWatch: @unchecked Sendable {
     private let lock = NSLock()
     private var _maxStallMs = 0
     private var started = false
+    private let startedAt = Int(ProcessInfo.processInfo.systemUptime * 1000)
 
     /// The longest the main thread was ever busy this session, in milliseconds.
     var maxStallMs: Int { lock.lock(); defer { lock.unlock() }; return _maxStallMs }
@@ -40,6 +41,7 @@ final class FreezeWatch: @unchecked Sendable {
                 DispatchQueue.main.async {
                     let ms = Int((CFAbsoluteTimeGetCurrent() - dispatchedAt) * 1000)
                     self.record(ms)
+                    if ms >= 150 { print("FREEZE| main thread busy \(ms) ms, \(Int(ProcessInfo.processInfo.systemUptime * 1000) - self.startedAt) ms after the start") }   // for the launch profile
                     sem.signal()
                 }
                 sem.wait()                              // wait until the main thread serviced it
