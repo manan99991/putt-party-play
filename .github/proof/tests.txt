@@ -1,3 +1,4 @@
+HandyToolsUITests/FreezeGateTests
 HandyToolsTests/ToolOutputGapTests
 HandyToolsTests/SeeSayShootOutputTests
 HandyToolsTests/AccidentKitTests
@@ -7,7 +8,6 @@ HandyToolsTests/JobKeeperTests
 HandyToolsTests/StepRuleTests
 HandyToolsTests/AlertWordsTests
 HandyToolsTests/NextUpFeedTests
-HandyToolsUITests/FreezeGateTests
 HandyToolsTests/ShowOnceReadTests
 HandyToolsTests/NextUpTests
 HandyToolsTests/PriceWatchOutputTests
@@ -18,3 +18,5 @@ HandyToolsTests/CodeReviewFixTests
 HandyToolsTests/MedCareMessageTests
 HandyToolsTests/PermissionTextTests
 HandyToolsTests/VaultExpiryTests
+HandyToolsTests/EffectFidelityTests
+HandyToolsTests/StageFXTests

@@ -72,7 +72,7 @@ jobs:
         with: { name: "proof-5-${{ github.run_attempt }}", path: ios/proof-5.txt, retention-days: 7, if-no-files-found: ignore }
       # Where the first seconds go: the app opened by itself (no test driving it), its main thread looked at from the first moment.
       - name: Launch profile
-        if: always() && hashFiles('.github/proof/profile.txt') != ''
+        if: always() && env.SIM_UDID != '' && hashFiles('.github/proof/profile.txt') != ''
         timeout-minutes: 25
         run: |
           APP=$(ls -d DD/Build/Products/*simulator/HandyTools.app | head -1); xcrun simctl install "$SIM_UDID" "$APP" || true
@@ -82,7 +82,7 @@ jobs:
             # Once untouched, for the true numbers; once watched, for where they come from.
             for how in plain watched; do
               rm -f p.txt out.txt
-              [ $how = watched ] && { sample HandyTools 6 2 -wait -mayDie -file p.txt >/dev/null 2>&1 & S=$!; sleep 1; }
+              [ $how = watched ] && { perl -e 'alarm 30; exec @ARGV' sample HandyTools 6 2 -wait -mayDie -file p.txt >/dev/null 2>&1 & S=$!; sleep 1; }
               ( xcrun simctl launch --console-pty --terminate-running-process "$SIM_UDID" com.tenzy.toolkit -route "$route" -uitest $extra > out.txt 2>&1 & echo $! > pid ); sleep 9
               xcrun simctl terminate "$SIM_UDID" com.tenzy.toolkit >/dev/null 2>&1 || true; kill "$(cat pid)" 2>/dev/null || true
               grep -a "FREEZE|" out.txt | sed "s/^/PROOF PROFILE $route $how: /" || true

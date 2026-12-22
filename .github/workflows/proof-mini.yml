@@ -1,0 +1,103 @@
+name: Proof on the mini
+# A handful of named tests on the Mac mini, one run at a time and only when it has memory to spare: what .github/proof/tests.txt lists, and nothing else.
+# Runs only when .github/proof changes on the upgrades branch. The full check (ios-check.yml) stays the judge of a release.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/proof-mini/**']
+permissions: { contents: read }
+concurrency: { group: ios-proof-mini, cancel-in-progress: false }
+jobs:
+  proof:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 180
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Room to work?
+        run: |
+          free=$(memory_pressure | tail -1 | grep -oE '[0-9]+' | tail -1); echo "PROOF mac: $free% memory free, up $(uptime)"; sysctl vm.swapusage
+          [ "$free" -ge 30 ] || { echo "PROOF mac: not enough memory free, nothing was run"; exit 1; }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: xcodebuild -downloadComponent MetalToolchain || true
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+      - name: Build
+        run: |
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sort -u | head -60 | sed 's/^/PROOF compile /' || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+      - name: Let the simulator settle
+        run: |
+          bash ../.github/tools/settle.sh 420 | sed 's/^/PROOF mac: /'
+      # In parts, each kept as soon as it is done: the first proof run lost its Mac after 45 minutes, and every result with it.
+      - name: Tests 1
+        if: always() && env.SIM_UDID != ''
+        timeout-minutes: 30
+        run: bash ../.github/proof/part.sh 1 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-1-${{ github.run_attempt }}", path: ios/proof-1.txt, retention-days: 7, if-no-files-found: ignore }
+      - name: Tests 2
+        if: always() && env.SIM_UDID != ''
+        timeout-minutes: 30
+        run: bash ../.github/proof/part.sh 2 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-2-${{ github.run_attempt }}", path: ios/proof-2.txt, retention-days: 7, if-no-files-found: ignore }
+      - name: Tests 3
+        if: always() && env.SIM_UDID != ''
+        timeout-minutes: 30
+        run: bash ../.github/proof/part.sh 3 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-3-${{ github.run_attempt }}", path: ios/proof-3.txt, retention-days: 7, if-no-files-found: ignore }
+      - name: Tests 4
+        if: always() && env.SIM_UDID != ''
+        timeout-minutes: 30
+        run: bash ../.github/proof/part.sh 4 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-4-${{ github.run_attempt }}", path: ios/proof-4.txt, retention-days: 7, if-no-files-found: ignore }
+      - name: Tests 5
+        if: always() && env.SIM_UDID != ''
+        timeout-minutes: 30
+        run: bash ../.github/proof/part.sh 5 5
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-5-${{ github.run_attempt }}", path: ios/proof-5.txt, retention-days: 7, if-no-files-found: ignore }
+      # Where the first seconds go: the app opened by itself (no test driving it), its main thread looked at from the first moment.
+      - name: Launch profile
+        if: always() && env.SIM_UDID != '' && hashFiles('.github/proof/profile.txt') != ''
+        timeout-minutes: 25
+        run: |
+          APP=$(ls -d DD/Build/Products/*simulator/HandyTools.app | head -1); xcrun simctl install "$SIM_UDID" "$APP" || true
+          sleep 60; echo "PROOF PROFILE $(uptime) cpus $(sysctl -n hw.ncpu)"
+          grep -v '^\s*$' ../.github/proof/profile.txt | while read -r route extra; do
+            xcrun simctl terminate "$SIM_UDID" com.tenzy.toolkit >/dev/null 2>&1 || true; sleep 3
+            # Once untouched, for the true numbers; once watched, for where they come from.
+            for how in plain watched; do
+              rm -f p.txt out.txt
+              [ $how = watched ] && { perl -e 'alarm 30; exec @ARGV' sample HandyTools 6 2 -wait -mayDie -file p.txt >/dev/null 2>&1 & S=$!; sleep 1; }
+              ( xcrun simctl launch --console-pty --terminate-running-process "$SIM_UDID" com.tenzy.toolkit -route "$route" -uitest $extra > out.txt 2>&1 & echo $! > pid ); sleep 9
+              xcrun simctl terminate "$SIM_UDID" com.tenzy.toolkit >/dev/null 2>&1 || true; kill "$(cat pid)" 2>/dev/null || true
+              grep -a "FREEZE|" out.txt | sed "s/^/PROOF PROFILE $route $how: /" || true
+              [ $how = watched ] && { wait $S 2>/dev/null; python3 ../.github/proof/heavy.py p.txt | sed "s/^/PROOF PROFILE $route: /"; }
+              sleep 3
+            done
+          done 2>&1 | tee profile-out.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SIM_UDID != ''
+        with: { name: "mini-profile-${{ github.run_attempt }}", path: ios/profile-out.txt, retention-days: 7, if-no-files-found: ignore }

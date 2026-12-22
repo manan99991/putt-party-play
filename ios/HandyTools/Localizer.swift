@@ -14,7 +14,7 @@ func LF(_ english: String, _ values: CVarArg...) -> String { String(format: L(en
 final class Localizer {
     static let shared = Localizer()
     /// The app books its alerts again in the new language (they keep the words they were booked with). Set at launch; the Share sheet has none.
-    @MainActor static var changed: (() -> Void)?
+    nonisolated(unsafe) static var changed: (@MainActor () -> Void)?
 
     /// Where the person's own choice is kept ("" or missing = follow the phone).
     static let key = "tenzy.language"
