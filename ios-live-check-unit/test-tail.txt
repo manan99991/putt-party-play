@@ -1,40 +1,40 @@
-2026-12-22 03:15:59.934382-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.934444-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.945040-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.945095-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.955334-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.955376-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.966405-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.966464-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.979380-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.979433-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.993323-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:15:59.993383-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.009916-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.009977-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.026113-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.026174-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.042562-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.042621-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.059803-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.059862-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.078383-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.078432-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.085064-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 03:16:00.085118-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
-MATRIX|video-gif|PASS|0.6s|
-MATRIX|video-words|speech permission 0 (0 not asked, 1 refused, 3 allowed)
-2026-12-22 03:16:00.191643-0600 HandyTools[4085:1710687] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 03:16:00.192131-0600 HandyTools[4085:1710687] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 03:16:00.634153-0600 HandyTools[4085:1710674] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 03:16:00.634252-0600 HandyTools[4085:1710674] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 03:16:00.639399-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 03:16:00.639434-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 03:16:00.639470-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 03:16:00.639492-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 03:16:00.640403-0600 HandyTools[4085:1710658] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 03:16:00.640449-0600 HandyTools[4085:1710658] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 03:16:02.792058-0600 HandyTools[4085:1710674] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:16:07.428117-0600 HandyTools[4085:1709415] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:16:12.045204-0600 HandyTools[4085:1710686] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:16:21.266228-0600 HandyTools[4085:1709415] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 03:26:24.152924-0600 HandyTools[4085:1734804] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-22 03:26:24.156103-0600 HandyTools[4085:1734804] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 03:26:24.789206-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 03:26:24.789420-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:24.789552-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:24.789821-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
+2026-12-22 03:26:24.795815-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 03:26:24.796046-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:24.796203-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:24.796504-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+)}
+2026-12-22 03:26:24.833482-0600 HandyTools[4085:1734673] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
+2026-12-22 03:26:24.946889-0600 HandyTools[4085:1734673] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-22 03:26:24.947201-0600 HandyTools[4085:1734673] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+2026-12-22 03:26:24.950597-0600 HandyTools[4085:1734430] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 03:26:25.495998-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 03:26:25.496107-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:25.496207-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:25.496398-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+)}
+2026-12-22 03:26:25.499652-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 03:26:25.499721-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:25.499791-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 03:26:25.499947-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+)}
+2026-12-22 03:26:25.526966-0600 HandyTools[4085:1734432] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
+2026-12-22 03:26:25.619088-0600 HandyTools[4085:1734432] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
+2026-12-22 03:26:25.619371-0600 HandyTools[4085:1734432] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+MATRIX|receipt-to-row|repeat|750,750,750,751,751,751MB
+MATRIX|tidy-text|repeat|751,751,751,751,751,751MB
+MATRIX|text-to-qr|repeat|751,751,751,751,751,751MB
+MATRIX|pdf-join|repeat|751,751,751,751,751,751MB
+2026-12-22 03:26:25.676703-0600 HandyTools[4085:1734673] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 03:26:26.560517-0600 HandyTools[4085:1734673] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 03:26:27.439658-0600 HandyTools[4085:1734674] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
