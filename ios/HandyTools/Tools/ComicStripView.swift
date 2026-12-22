@@ -22,7 +22,7 @@ struct ComicStripView: View {
     @State private var sheetPanel: Int?
     @State private var showSheet = false
     @State private var whyNot: String?
-    private var usesSheet: Bool { if #available(iOS 27, *) { return true }; return false }
+    private var usesSheet: Bool { CartoonMaker.usesAppleWindow }
     /// One photo → a funny four-panel story starring that person (on by default).
     @State private var storyMode = true
     @State private var story: ComicStory.Story?
@@ -39,7 +39,7 @@ struct ComicStripView: View {
     private var formats: [VideoFormat.Spec] { VideoFormat.presets.filter { ["square", "portrait", "story"].contains($0.id) } }
 
     var body: some View {
-        ToolPage(title: "Comic Strip", subtitle: "Turn photos into cartoon characters with speech bubbles.", working: inking || working) {
+        ToolPage(title: "Comic Strip", subtitle: "Turn photos into a comic with speech bubbles.", working: inking || working) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if panels.isEmpty { pickCard } else { editor }
             }
@@ -61,7 +61,7 @@ struct ComicStripView: View {
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
             Text("💥").font(.nunito(size: 52))
-            Text(L("Pick 1 to 4 photos. Tenzy turns the people into cartoon characters and you add what everyone's saying."))
+            Text(L("Pick 1 to 4 photos. They become a comic, and you add what everyone's saying."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: 4, picked: { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
@@ -103,12 +103,13 @@ struct ComicStripView: View {
                 }.secondaryButton().accessibilityIdentifier("comic-draw-apple")
                 Text(L("Optional. Your comic is finished; this redraws one panel in Apple's own window."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                if let place = CartoonMaker.whereDrawn() { Text(L(place)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("drawn-where") }
             }
             if let whyNot, !canCartoon || fellBack {
                 Text(L(whyNot)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             } else if fellBack {
                 // The phone can draw cartoons but this one didn't come (Apple's daily cap, usually): say so.
-                Text(L("Apple's cartoon drawing isn't available right now, so this is the comic ink look. Try the cartoon again tomorrow.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                Text(L(CartoonMaker.didNotCome)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }

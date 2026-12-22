@@ -35,3 +35,4 @@ HandyToolsTests/ToolLinkSafetyTests
 HandyToolsTests/StepRuleTests
 HandyToolsTests/RunCheckTests
 HandyToolsTests/LockedPhoneTests
+HandyToolsTests/CartoonWordingTests

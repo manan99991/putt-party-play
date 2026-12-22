@@ -3,7 +3,7 @@ import ImagePlayground
 
 /// Put Me In… (Manan, 4 Dec: emoji art was "useless" — "put a person in a plane, on a toilet, in jail, running from a
 /// bull, romantic, scary, standing in fire"). Pick a photo of someone and a situation; Apple's on-device image model draws
-/// that person as a cartoon in it — the same face, hair and outfit, a brand-new picture, nothing uploaded. Another
+/// that person as a cartoon in it — the same face, hair and outfit, a brand-new picture, drawn by Apple (on its servers since iOS 27). Another
 /// version, another look, or "Make it move" hands it to Video Studio for a moving clip.
 struct SceneSwapView: View {
     struct Situation: Identifiable, Hashable { let id: String; let emoji: String; let name: String; let prompt: String }
@@ -64,6 +64,7 @@ struct SceneSwapView: View {
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).cardStyle(padding: HandySpacing.s12)
                 }
                 photoRow
+                if notReady == nil, let place = CartoonMaker.whereDrawn() { Text(L(place)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("drawn-where") }
                 if photo != nil {
                     ForEach(Self.groups) { g in
                         Text(L(g.title)).font(HandyFont.bodyStrong).padding(.top, 2)

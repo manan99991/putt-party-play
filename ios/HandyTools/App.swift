@@ -1223,7 +1223,7 @@ struct PaywallView: View {
 
             // Honest disclosure so Pro never over-promises the Apple-powered cartoon (and so the "no daily limits"
             // line can't read as covering Apple's cap). Does not steer anyone to an outside purchase.
-            Text(L("One note: the sharpest AI cartoon is drawn by Apple's own image model, which Apple limits to a few a day. That's Apple's limit, not Tenzy's, and Pro doesn't change it. When you reach it, the comic ink look keeps working, and Apple's comes back the next day."))
+            Text(L(CartoonMaker.proNote()))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 .padding(.top, HandySpacing.s4)
 
