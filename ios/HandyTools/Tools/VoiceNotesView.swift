@@ -85,7 +85,7 @@ struct VoiceNotesView: View {
                     }
                 }
             }
-            Text(L(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This phone can't write out that language by itself. Pick another one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(speech.onDevice ? "Transcribed on your phone; the recording is never uploaded." : "This phone can't write out that language by itself. Pick another one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onDisappear { speech.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }

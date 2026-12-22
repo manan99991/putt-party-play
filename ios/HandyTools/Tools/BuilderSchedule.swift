@@ -293,10 +293,14 @@ struct ScheduleCard: View {
 enum OpenFromAlert {
     private(set) static var pending: String?
     private static var ready = false
+    /// Sends the page to the screen that shows it. Tests listen here instead, so checking the routing doesn't really open
+    /// eleven pages (camera, GPS, sleep sounds, sensors…) inside the test app: on a Mac with no sound hardware that hung.
+    static let toScreen: (String) -> Void = { NotificationCenter.default.post(name: .openTool, object: $0) }
+    static var open: (String) -> Void = toScreen
 
     nonisolated static func go(_ page: String) {
         Task { @MainActor in
-            if ready { NotificationCenter.default.post(name: .openTool, object: page) } else { pending = page }
+            if ready { open(page) } else { pending = page }
         }
     }
 
@@ -318,6 +322,6 @@ enum OpenFromAlert {
     /// The first screen calls this once it's listening; it opens a page that arrived before it.
     static func screenIsListening() {
         ready = true
-        if let p = pending { pending = nil; NotificationCenter.default.post(name: .openTool, object: p) }
+        if let p = pending { pending = nil; open(p) }
     }
 }

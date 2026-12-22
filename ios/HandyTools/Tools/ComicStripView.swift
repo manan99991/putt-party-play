@@ -106,6 +106,9 @@ struct ComicStripView: View {
             }
             if let whyNot, !canCartoon || fellBack {
                 Text(L(whyNot)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            } else if fellBack {
+                // The phone can draw cartoons but this one didn't come (Apple's daily cap, usually): say so.
+                Text(L("Apple's cartoon drawing isn't available right now, so this is the comic ink look. Try the cartoon again tomorrow.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }

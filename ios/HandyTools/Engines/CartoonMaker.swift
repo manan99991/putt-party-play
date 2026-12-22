@@ -56,11 +56,19 @@ enum CartoonMaker {
         return nil
     }
 
-    /// Tenzy's own FREE generator (Pollinations FLUX — no key, no cost, no per-user cap). It's text-to-image, so it
+    /// OFF for the App Store build (21 Dec). The free generator sends the scene's words to Pollinations, an outside AI
+    /// service: nobody has vetted what it keeps or what pictures it can return, and it would make "nothing leaves your
+    /// phone" and the "Data Not Collected" label untrue. While this is false nothing here contacts it and the comic ink
+    /// look is the fallback. Turning it on needs a consent screen naming the service (guideline 5.1.2), the privacy
+    /// policy, the listing, the App Privacy answers and the reviewer notes changed in the same submission.
+    static let onlineArtOn = false
+
+    /// The FREE online generator (Pollinations FLUX — no key, no cost, no per-user cap). It's text-to-image, so it
     /// draws the described SCENE as a cartoon, not the person's exact face. Used when Apple's version is capped, off,
     /// or gone (iOS 27). nil on any failure, so the caller can fall to the inked look — the tool never dead-ends.
     /// Only the text prompt leaves the phone (never the photo); disclose this in the privacy note.
     static func drawFree(hint: String, look: Look, size: CGSize = CGSize(width: 1024, height: 1024)) async -> UIImage? {
+        guard onlineArtOn else { return nil }
         let base = look == .illustration ? "soft digital illustration" : "bold cartoon illustration, clean outlines"
         let scene = hint.trimmingCharacters(in: .whitespacesAndNewlines)
         let prompt = "\(base), \(scene.isEmpty ? "a friendly original cartoon character" : scene), vibrant colours, white background, no text, no watermark"
@@ -78,7 +86,7 @@ enum CartoonMaker {
     }
 
     /// The hybrid every caller should use: Apple first (free, keeps the real likeness, Apple's own daily cap), then
-    /// Tenzy's free generator (free, best-effort likeness), else nil so the caller uses the inked look. `fromFree`
+    /// the free online generator only when `onlineArtOn`, else nil so the caller uses the inked look. `fromFree`
     /// tells the UI which made it, so it can say "Apple's sharper version is used up for today — this is Tenzy's free one."
     static func drawBestEffort(_ photo: UIImage, look: Look, hint: String = "") async -> (image: UIImage, fromFree: Bool)? {
         guard look != .ink else { return nil }

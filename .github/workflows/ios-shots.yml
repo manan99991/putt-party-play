@@ -14,7 +14,7 @@ on:
         required: false
         default: ""
       device:
-        description: "iPhone (default), iPhoneMax (6.9-inch store size) or iPad (13-inch store size)"
+        description: "iPhone (default), iPhoneMax (6.9-inch store size), iPad (13-inch store size) or store (both store sizes, dark, on the Mac mini)"
         required: false
         default: "iPhone"
 
@@ -26,7 +26,55 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 21 Dec: the App Store set. On GitHub's Macs two runs took their whole hour and saved no picture at all; the Mac mini
+  # opens each page in seconds. One build, both store sizes, dark only (the slides use dark), each capped on its own.
+  store:
+    if: "${{ inputs.device == 'store' }}"
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 75
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Build for testing
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; }
+          bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath DD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee build.log | grep -E "error:|\*\*" || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Photograph each store page
+        timeout-minutes: 40
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          ROUTES="${{ inputs.routes }}"; [ -n "$ROUTES" ] || ROUTES="$(grep -v '^#' .shots-routes | tr '\n' ' ' | xargs)"
+          for WANT in "Pro Max" "iPad Pro 13"; do
+            UDID=$(xcrun simctl list devices available -j | WANT="$WANT" python3 -c '
+          import json,os,sys
+          d=json.load(sys.stdin)["devices"]; c=[x for k,v in d.items() if "iOS" in k for x in v if os.environ["WANT"] in x["name"]]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17"), x["name"])); print(c[0]["udid"] if c else "")')
+            [ -n "$UDID" ] || { echo "::error::no simulator named $WANT"; continue; }
+            D=iPhoneMax; [ "$WANT" = "Pro Max" ] || D=iPad
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+            xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b || true
+            for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+            xcrun simctl ui "$UDID" appearance dark
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+            mkdir -p "shots-$D"
+            TEST_RUNNER_SHOTS_DIR="$PWD/shots-$D" TEST_RUNNER_SHOTS_MODE=dark TEST_RUNNER_SHOTS_ROUTES="$ROUTES" \
+              perl -e 'alarm shift; exec @ARGV' 1000 xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+              -destination "id=$UDID" -only-testing:HandyToolsUITests/ScreenshotTests > "shots-$D/run.txt" 2>&1 || true
+            grep -E "error:|Test Case|TEST" "shots-$D/run.txt" | tail -8; tail -c 20000 "shots-$D/run.txt" > t && mv t "shots-$D/run.txt"
+            ls "shots-$D"; xcrun simctl shutdown "$UDID" 2>/dev/null || true
+            (cd .. && bash .github/publish-log.sh "ios-shots-$D" "ios/shots-$D")
+          done
+
   shots:
+    if: "${{ inputs.device != 'store' }}"
     runs-on: xcode-27
     defaults:
       run: { working-directory: ios }
@@ -34,6 +82,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        run: xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain || true
       - name: Generate + build for testing
         env: { DEVICE: "${{ inputs.device || 'iPhone' }}" }
         run: |

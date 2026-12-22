@@ -525,7 +525,7 @@ struct HowTo: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
                         HStack(alignment: .top, spacing: HandySpacing.s8) {
-                            Text("\(i + 1)").font(HandyFont.micro).monospacedDigit().foregroundStyle(.white)
+                            Text("\(i + 1)").font(HandyFont.micro).monospacedDigit().foregroundStyle(HandyColor.onAccent)
                                 .frame(width: 18, height: 18).background(HandyColor.accent, in: Circle())
                             Text(L(s)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         }

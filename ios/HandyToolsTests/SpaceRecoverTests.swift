@@ -72,4 +72,12 @@ final class SpaceRecoverTests: XCTestCase {
         XCTAssertEqual(Reclaim.human(1_500_000_000), "1.5 GB")
         XCTAssertEqual(Reclaim.human(512), "512 B")
     }
+
+    /// 21 Dec: a shrunk video is offered from 30 dB, so it has to be counted from 30 dB too (photos stay at 38).
+    func testAnOfferedVideoIsCounted() {
+        let video = Reclaim.Outcome(id: "v", before: 90_000_000, after: 50_000_000, qualityDb: 33, isVideo: true)
+        let photo = Reclaim.Outcome(id: "p", before: 9_000_000, after: 5_000_000, qualityDb: 33)
+        let bad = Reclaim.Outcome(id: "b", before: 90_000_000, after: 50_000_000, qualityDb: 29, isVideo: true)
+        XCTAssertEqual(Reclaim.summary([video, photo, bad]), Reclaim.Summary(count: 1, before: 90_000_000, after: 50_000_000))
+    }
 }

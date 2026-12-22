@@ -10,7 +10,7 @@ import UserNotifications
 struct InstrumentsView: View {
     private enum Kind: Int, CaseIterable { case level, compass, sound, light, altitude, magnet, ruler
         var title: String { L(["Level", "Compass", "Sound", "Light", "Altitude", "Metal", "Ruler"][rawValue]) }
-        var icon: String { ["level", "location.north.circle", "waveform", "sun.max", "mountain.2", "magnet", "ruler"][rawValue] } }
+        var icon: String { ["level", "location.north.circle", "waveform", "sun.max", "mountain.2", "sensor.tag.radiowaves.forward", "ruler"][rawValue] } }
 
     /// What people actually come here to do; each opens the right gauge with a purpose, a verdict and alerts.
     private enum Job: Int, CaseIterable, Identifiable {
@@ -18,7 +18,7 @@ struct InstrumentsView: View {
         var id: Int { rawValue }
         var title: String { L(["Hang something straight", "Is it too loud?", "Light for a plant or desk", "Find a stud or pipe", "Which way is it?", "Small ruler"][rawValue]) }
         var line: String { L(["Pictures, shelves, a wobbly table — beeps when it's level", "Safe listening time, warnings and a noise log", "Which plants will thrive in this spot", "Buzzes over screws, nails and pipes before you drill", "Sun direction, Qibla, and how high you are", "Measure something small on the screen"][rawValue]) }
-        var icon: String { ["level", "ear.badge.waveform", "leaf", "magnet", "location.north.circle", "ruler"][rawValue] }
+        var icon: String { ["level", "ear.badge.waveform", "leaf", "sensor.tag.radiowaves.forward", "location.north.circle", "ruler"][rawValue] }
         var gauge: Kind { [.level, .sound, .light, .magnet, .compass, .ruler][rawValue] }
     }
     @State private var job: Job?
