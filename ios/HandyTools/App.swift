@@ -858,7 +858,14 @@ struct HomeView: View {
             .onReceive(NotificationCenter.default.publisher(for: .openTool)) { n in
                 // Opened from inside the app (a helper, a list): go one step deeper so Back returns there.
                 // Opened from outside (a notification, a widget, a cold start): start fresh at that tool.
-                guard let id = n.object as? String else { return }
+                guard let named = n.object as? String else { return }
+                // A finished job's alert goes back to the page that did it, exactly as it was left: the result, or a sheet
+                // showing it, exists nowhere else yet.
+                let id = OpenFromAlert.page(named)
+                if let back = OpenFromAlert.back(to: named, in: path) {
+                    if back.count < path.count { OpenFromAlert.closeEverythingOnTop(); path = back }
+                    return
+                }
                 HomePicks.noteUse(id)   // Home's twelve learn what this person really opens
                 // Settings is a tab now: going there (after a language change, say) lands on the tab, not a copy of it.
                 if id == "settings" { path = []; tab = .settings; return }
@@ -1415,7 +1422,7 @@ struct ToolPage<Content: View>: View {
         .background { ToolPageArt(id: toolID) }
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { Diagnostics.shared.currentTool = title }
-        .finishes(working, tool: title)
+        .finishes(working, tool: (toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title, page: toolID)
         .pickLine(busy: working)
         // Every tool, one rule: while it is working, the top of the page says so and shows how far along it is (a real
         // fraction when the tool reports one, a moving bar when it can't know), so a busy tool never looks frozen.

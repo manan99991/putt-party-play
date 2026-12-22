@@ -41,7 +41,6 @@ struct SoundboardView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
-        .finishes(working, tool: "Soundboard")
     }
 
     // MARK: - Pick

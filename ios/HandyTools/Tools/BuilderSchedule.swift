@@ -159,7 +159,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             completionHandler(); return
         }
         if let tool = content.userInfo["open"] as? String {
-            OpenFromAlert.go(tool)
+            OpenFromAlert.go(content.userInfo["finished"] as? Bool == true ? OpenFromAlert.finished(tool) : tool)
             completionHandler(); return
         }
         if let id = response.notification.request.content.userInfo["tool"] as? String {
@@ -302,6 +302,16 @@ enum OpenFromAlert {
         Task { @MainActor in
             if ready { open(page) } else { pending = page }
         }
+    }
+
+    nonisolated private static let finishedMark = "finished:"
+    /// What a finished job's alert asks for: that page, kept as it is when it's still open.
+    nonisolated static func finished(_ page: String) -> String { finishedMark + page }
+    nonisolated static func page(_ named: String) -> String { named.hasPrefix(finishedMark) ? String(named.dropFirst(finishedMark.count)) : named }
+    /// The open pages down to the one that finished, or nil when it isn't open (or this isn't about a finished job).
+    nonisolated static func back(to named: String, in path: [String]) -> [String]? {
+        guard named.hasPrefix(finishedMark), let i = path.lastIndex(of: page(named)) else { return nil }
+        return Array(path[...i])
     }
 
     /// Closes every sheet and full-screen panel that is open on top of the app, so the page an alert names is the one

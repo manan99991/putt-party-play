@@ -56,7 +56,6 @@ struct AudioConvertView: View {
             if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) }
         }
         .onChange(of: format) { _, _ in clearResult() }
-        .finishes(working, tool: "Audio Convert")
         .handoff("audioconvert") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 

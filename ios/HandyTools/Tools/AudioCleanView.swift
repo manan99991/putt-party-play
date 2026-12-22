@@ -42,7 +42,6 @@ struct AudioCleanView: View {
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioclean") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
-        .finishes(working, tool: "Audio Cleanup")
     }
 
     // MARK: - Pick

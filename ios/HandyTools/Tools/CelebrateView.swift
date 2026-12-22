@@ -174,7 +174,6 @@ struct CelebrateView: View {
         .onDisappear { player.pause(); previewTask?.cancel(); thumbTask?.cancel(); flipTask?.cancel() }
         .handoff("celebrate") { p in adopt(p) }
         .onAppear { restoreDraft(); if Launch.sample, source == nil, !restored { sample() } }
-        .finishes(working, tool: "Video Studio")
     }
 
     // MARK: - Pick

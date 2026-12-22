@@ -44,7 +44,6 @@ struct AudioTagsView: View {
                 await MainActor.run { if let jpeg { tags.artwork = jpeg; resultURL = nil } }
             }
         }
-        .finishes(working, tool: "Name My Audio")
     }
 
     // MARK: Pick

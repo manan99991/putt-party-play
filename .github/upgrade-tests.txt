@@ -38,3 +38,4 @@ HandyToolsTests/LockedPhoneTests
 HandyToolsTests/CartoonWordingTests
 HandyToolsTests/PermissionTextTests
 HandyToolsTests/BigFileTests
+HandyToolsTests/FinishedAlertTests

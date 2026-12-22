@@ -70,7 +70,6 @@ struct AnimateView: View {
         }
         .sheet(isPresented: $pickingMusic) { MusicPickerSheet { song in useSong(song) } }
         .onDisappear { player.pause(); musicPlayer.pause(); previewTask?.cancel() }
-        .finishes(working, tool: "Animate")
     }
 
     // MARK: - Pick

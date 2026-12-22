@@ -52,7 +52,6 @@ struct AudioEditView: View {
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioedit") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
-        .finishes(working, tool: "Trim & Fade")
         .onDisappear { player.stop() }
     }
 

@@ -52,7 +52,6 @@ struct MeetingNotesView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
-        .finishes(working, tool: "Meeting Notes")
         .handoff("meetingnotes") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 

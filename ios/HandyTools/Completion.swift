@@ -54,15 +54,16 @@ enum Completion {
 
     /// Posts "<tool> is done" (or a needs-you nudge) so the user knows a job finished while away.
     /// The body says what came out (or why it didn't), and tapping it opens where the result is — never just the app.
-    static func notifyDone(_ tool: String, ok: Bool = true, body: String? = nil, open: String? = nil) {
+    /// `ok` nil: the page knows how it went, this doesn't (22 Dec: a job that failed while the person was away said "Done").
+    static func notifyDone(_ tool: String, ok: Bool? = true, body: String? = nil, open: String? = nil) {
         let c = UNMutableNotificationContent()
-        c.title = L(ok ? "Done" : "Couldn't finish") + " — " + L(tool)
-        c.body = body ?? L(ok ? "Tap to see your result." : "Tap to see what happened and try again.")
+        c.title = L(ok.map { $0 ? "Done" : "Couldn't finish" } ?? "Finished") + " — " + L(tool)
+        c.body = body ?? L(ok.map { $0 ? "Tap to see your result." : "Tap to see what happened and try again." } ?? "Tap to see how it came out.")
         c.sound = .default
         c.threadIdentifier = "results"
         // Never just "open the app": no page given → the tool's own page → the list of results.
         let page = open ?? TOOLS.first { $0.name == tool || $0.id == tool }?.id ?? "results"
-        c.userInfo = ["open": page]
+        c.userInfo = ["open": page, "finished": true]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "done-\(UUID().uuidString)", content: c, trigger: nil))
     }
 }
@@ -73,6 +74,9 @@ enum Completion {
 private struct FinishesModifier: ViewModifier {
     let working: Bool
     let tool: String
+    /// The page this tool is shown as. By its name alone eight tools ("Redact PDF", "Sign PDF"…) weren't found, and their alert
+    /// opened the list of results instead, closing the page that held the finished file (22 Dec).
+    var page: String
     @Environment(\.scenePhase) private var phase
     @State private var bgId: UIBackgroundTaskIdentifier = .invalid
     @State private var live: UUID?
@@ -92,7 +96,7 @@ private struct FinishesModifier: ViewModifier {
                 // Tapping it opens this tool, where the result is waiting.
                 // Only when the app is really away. iOS marks it "inactive" while its own sheets are up (the Delete-photos
                 // confirmation, a share sheet), and then the person is right here (2 Dec: six "Done — Cleaner" alerts while deleting).
-                if UIApplication.shared.applicationState == .background { Completion.notifyDone(tool, open: TOOLS.first { $0.name == tool || $0.id == tool }?.id) }
+                if UIApplication.shared.applicationState == .background { Completion.notifyDone(tool, ok: nil, open: page.isEmpty ? nil : page) }
             }
         }
         // Page closed mid-job: nothing would be left to take it off the Lock Screen.
@@ -103,5 +107,6 @@ private struct FinishesModifier: ViewModifier {
 
 extension View {
     /// Keeps a tool's in-flight work alive in the background and tells the user when it finishes.
-    func finishes(_ working: Bool, tool: String) -> some View { modifier(FinishesModifier(working: working, tool: tool)) }
+    /// ToolPage does this for every tool that passes it `working`; a tool that adds its own too sends every alert twice.
+    func finishes(_ working: Bool, tool: String, page: String = "") -> some View { modifier(FinishesModifier(working: working, tool: tool, page: page)) }
 }

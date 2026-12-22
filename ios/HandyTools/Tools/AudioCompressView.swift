@@ -39,7 +39,6 @@ struct AudioCompressView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie]) { load($0) }
-        .finishes(working, tool: "Compress Audio")
         .handoff("audiocompress") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
