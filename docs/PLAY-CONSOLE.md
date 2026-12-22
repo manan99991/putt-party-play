@@ -108,8 +108,8 @@ test isn't kept by us.
   things with its own code, this one is installed over it, and everything has to be there with Pro still on.
 - That test uses the remembered Pro status, because the emulator has no Play. A real subscriber's update still needs one
   check on a phone with a test purchase.
-- Loyalty cards, sticky notes and alarms saved in 1.0.2 are kept on the phone, but those three pages have had no way in
-  since the October rebuild.
+- Clipboard history, notes and alarms saved in 1.0.2 stay on the phone, but those pages have had no way in since the
+  October rebuild. Loyalty cards still open from Keep my cards.
 
 ## Privacy page: what isn't right for Android yet
 
