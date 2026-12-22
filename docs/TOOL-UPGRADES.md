@@ -40,12 +40,12 @@ and one start waited 14 s. That is fixed, and has not been measured on a healthy
 | "If you're unwell" only for people who say they are | Plan My Day | CodeReviewFixTests | yes | CodeReviewFixTests: passed 10 (51074541872) | no |
 | Location texts say when Apple Maps is asked | permission texts, Privacy, Set up, parking, Plan My Day | CodeReviewFixTests (permission texts) | yes | CodeReviewFixTests: passed 10 (51074541872) | no |
 | Lists are read off the main thread | Home, My stuff, Sheets, Results | KeptResultsTests (a check on the code) | yes | KeptResultsTests: passed 8 (51074541872) | to check: yes |
-| Own tools that decide: "if", "unless", "on every page", "line by line" said in Spanish, French, German, Italian, Portuguese, Hindi, Japanese and Chinese, as well as English; step names, rules and the tool’s own name in those languages | Describe it, the step editor, results, Share sheet | StepRuleTests (new requests in RuleRequests) | yes | requests: passed on Linux (51112606058); the rest: not run | to check: yes |
-| Show it once: a before and an after become the steps; Tenzy runs them on the "before" and says if the result matches | Build | ShowOnceReadTests, ShowOnceRunTests | yes | Reading: passed on Linux (51112606058); on real files: not run | to check: yes |
-| "Next up" widget: what Tenzy will remind you of next, counting down; medicines are never named on it | Home Screen, Lock Screen | NextUpTests, NextUpFeedTests | yes | NextUpTests: passed on Linux (51113707641); feed: not run | to check: yes |
-| Long jobs go on in the background with iOS 26’s own continued job (picture and video effects still pause) | every tool page | JobKeeperTests | yes | not run | to check: yes |
+| Own tools that decide: "if", "unless", "on every page", "line by line" said in Spanish, French, German, Italian, Portuguese, Hindi, Japanese and Chinese, as well as English; step names, rules and the tool’s own name in those languages | Describe it, the step editor, results, Share sheet | StepRuleTests (new requests in RuleRequests) | yes | requests: passed on Linux (51112606058); the rest: compiled (51134604615), not run | to check: yes |
+| Show it once: a before and an after become the steps; Tenzy runs them on the "before" and says if the result matches | Build | ShowOnceReadTests, ShowOnceRunTests, ShowOnceTests (screen) | yes | Reading: passed on Linux (51112606058); on real files: compiled (51134604615), not run | to check: yes |
+| "Next up" widget: what Tenzy will remind you of next, counting down; medicines are never named on it | Home Screen, Lock Screen | NextUpTests, NextUpFeedTests | yes | NextUpTests: passed on Linux (51113707641); feed: compiled (51134604615), not run | to check: yes |
+| Long jobs go on in the background with iOS 26’s own continued job (picture and video effects still pause) | every tool page | JobKeeperTests | yes | compiled (51134604615), not run | to check: yes |
 | Meter and Morning Summary alerts in the person’s language; coordinates never read 60.0 seconds | GPS Dashboard, Morning Summary | EverydayOutputTests | yes | passed on Linux (51104544747) | to check: no |
-| Faces stay covered between looks in a video | Privacy Scrubber | ToolOutputGapTests | yes | not run | to check: no |
+| Faces stay covered between looks in a video | Privacy Scrubber | ToolOutputGapTests | yes | compiled (51134604615), not run | to check: no |
 | Privacy text matches the published page (22 Dec) | Settings, store text, reviewer notes | none (wording) | yes | n/a | to check: no |
 
 ## Tools
