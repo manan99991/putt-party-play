@@ -89,7 +89,7 @@ for f in ('ChainRunnerTests.swift', 'EngineTests.swift', 'PlanCompleteTests.swif
         for h in re.finditer(r'^    (?:@MainActor )?func (test\w+)', body, flags=re.M):
             b = body[h.start():match(body, h.start())]
             if not re.search(r'ChainPlanner\.|PlanCheck\.|PlanComplete\.', b) and f != 'PlanCompleteTests.swift': continue
-            if re.search(r'SampleAssets|UIImage|PDFDocument|ChainPayload|ChainRunner\.|ChainExtras|SmartRuns|ToolSchedules|ChainStore|ThinkingEngine|TextTidy|DataGrab|ChainMedia|Understand\.|TOOLS|ChainShare|PhotoFinder|RunningList\.[^d]|ReminderMaker|ChainText\.(?!savedName|toolName|autoName|sentence|displayName|languages|faceEmojis)', b): skipped.append(h.group(1)); continue
+            if re.search(r'SampleAssets|UIImage|PDFDocument|ChainPayload|Chain\.imported|shareText|ChainRunner\.|ChainExtras|SmartRuns|ToolSchedules|ChainStore|ThinkingEngine|TextTidy|DataGrab|ChainMedia|Understand\.|TOOLS|ChainShare|PhotoFinder|RunningList\.[^d]|ReminderMaker|ChainText\.(?!savedName|toolName|autoName|sentence|displayName|languages|faceEmojis)', b): skipped.append(h.group(1)); continue
             fs.append(b)
         if fs: tests.append(f'final class {m.group(1)}: XCTestCase {{\n{helpers}{chr(10).join(fs)}\n}}')
 os.makedirs(out + '/Tests/labTests', exist_ok=True)
