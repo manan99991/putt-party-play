@@ -1,6 +1,5 @@
 # Records the short screen video Google Play asks for on the "Foreground service permissions" form
-# (FOREGROUND_SERVICE_MICROPHONE → Find My Phone): turn it on, the ongoing "listening" notification, a whistle
-# played into the emulator's microphone, the phone answering "Here I am!", and turning it off from the notification.
+# (media playback → Sleep Sounds; microphone → Find My Phone and the night recorder).
 # Builds a debug app and runs it on an emulator. Nothing here signs, uploads or publishes to any store.
 name: Android Play demo video
 
@@ -90,31 +89,38 @@ jobs:
             [ -n "$xy" ] && { adb shell input tap $xy; echo "tapped $1"; } || { echo "not found: $1"; return 1; }
           }
 
-          adb shell screenrecord --bit-rate 6000000 --time-limit 170 /sdcard/demo.mp4 &
-          REC=$!; sleep 2
-          adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 5; shot 1-open
-          tap "Turn on"; sleep 5; shot 2-listening
-          adb shell input keyevent KEYCODE_HOME; sleep 2
-          adb shell cmd statusbar expand-notifications; sleep 4; shot 3-notification
-          adb shell cmd statusbar collapse; sleep 2
-          HEARD=no
-          for k in 1 2 3; do paplay -d whistle whistle.wav; sleep 3
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "Here I am" && { echo "heard on try $k"; HEARD=yes; break; }; done
-          sleep 4; shot 4-heard
-          tap "Found it" || { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 3; tap "Found it" || true; }
-          sleep 4; shot 5-found
-          adb shell input keyevent KEYCODE_HOME; sleep 2
-          adb shell cmd statusbar expand-notifications; sleep 3
-          tap "Turn off" || tap "TURN OFF" || true
-          sleep 3; shot 6-turned-off-from-notification
-          adb shell cmd statusbar collapse; sleep 1
-          adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 4; shot 7-off
-          adb shell pkill -INT screenrecord || true; wait $REC || true; sleep 3
-          adb pull /sdcard/demo.mp4 "$OUT/Tenzy-Find-My-Phone-demo.mp4"
+          find_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "$1"; }
+          need() { find_ui "$1" && echo "seen: $1" || { echo "::error::not on screen: $1"; FAIL=1; }; }
+          film() { adb shell screenrecord --bit-rate 6000000 --time-limit 170 /sdcard/$1.mp4 & REC=$!; sleep 2; }
+          cut_() { adb shell pkill -INT screenrecord || true; wait $REC || true; sleep 3; adb pull /sdcard/$1.mp4 "$OUT/$1.mp4"; }
+          go() { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route $1 >/dev/null; sleep 6; }
+          stop_from_notification() { adb shell cmd statusbar expand-notifications; sleep 4; shot "$1"; tap "$2" || tap "$(echo "$2" | tr a-z A-Z)" || FAIL=1; sleep 3; adb shell cmd statusbar collapse; sleep 2; }
+          FAIL=0
+
+          # 1. Media playback: a sound the person starts, still going with the screen locked, stopped from its notification.
+          go rest; film sleep-sounds; sleep 2; shot s1-open
+          tap "Rain" || { adb shell input swipe 540 1700 540 900 400; sleep 2; tap "Rain" || FAIL=1; }
+          sleep 4; shot s2-playing; need "Now playing\|NOW PLAYING\|Pause"
+          adb shell input keyevent KEYCODE_SLEEP; sleep 6
+          adb shell dumpsys activity services com.tenzy.toolkit | grep -q "RestService" && echo "still playing while locked" || { echo "::error::stopped when locked"; FAIL=1; }
+          adb shell input keyevent KEYCODE_WAKEUP; sleep 3; shot s3-woken; adb shell wm dismiss-keyguard || true; sleep 2
+          stop_from_notification s4-notification "Stop"
+          go rest; shot s5-stopped; cut_ sleep-sounds
+
+          # 2. Microphone: Find My Phone, then the night recorder. Each is started by a tap and shows a notification with a way to stop it.
+          # The whistle itself can't be heard by an emulator, so this video doesn't claim to show the phone answering.
+          go findphone; film microphone; sleep 2; shot m1-open
+          tap "Turn on" || FAIL=1; sleep 5; shot m2-listening; adb shell input keyevent KEYCODE_HOME; sleep 2
+          stop_from_notification m3-notification "Turn off"
+          go findphone; shot m4-off; need "Turn on"
+          go rest; for k in 1 2 3 4 5 6; do find_ui "Start listening" && break; adb shell input swipe 540 1800 540 700 400; sleep 2; done
+          tap "Start listening" || FAIL=1; sleep 6; shot m5-recorder; need "Stop for tonight"
+          adb shell cmd statusbar expand-notifications; sleep 4; shot m6-recorder-notification; adb shell cmd statusbar collapse; sleep 2
+          tap "Stop for tonight" || FAIL=1; sleep 3; shot m7-stopped; cut_ microphone
+
           ls -l "$OUT"
-          adb logcat -d -v brief 2>/dev/null | grep -iE "findphone|AudioRecord|FATAL" | tail -30 || true
-          # The 12 and 21 Dec runs were green although the phone never answered (the pretend microphone didn't reach the app).
-          [ "$HEARD" = yes ] || { echo "::error::The phone never answered the whistle in this recording, so it isn't a usable demo video."; exit 1; }
+          adb logcat -d -v brief 2>/dev/null | grep -iE "FATAL|RestService|FindPhone" | tail -20 || true
+          [ "$FAIL" = 0 ] || { echo "::error::Something in the recording didn't go as shown on the form."; exit 1; }
 
       - name: Publish the video and stills
         if: always()
