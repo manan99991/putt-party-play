@@ -191,9 +191,10 @@ fun ScrubberToolScreen() {
         videoWorking = true; videoProgress = 0f; videoStatus = null; videoOut = null
         page.long {
             val out = File(ctx.cacheDir, "Scrubbed-${System.currentTimeMillis()}.mp4")
-            val why = ScrubberEngine.scrubVideo(ctx, src, out, hideFaces, hideText) { videoProgress = it }.why
+            val r = ScrubberEngine.scrubVideo(ctx, src, out, hideFaces, hideText) { videoProgress = it }
+            val why = r.why
             videoWorking = false; videoProgress = null
-            if (why == null) { videoOut = out; videoStatus = "Watch it through before you share it." }
+            if (why == null) { videoOut = out; videoStatus = if (r.found || (!hideFaces && !hideText)) "Watch it through before you share it." else "No faces or words were found to hide. The location and other hidden details are gone. Watch it before you share it." }
             else videoStatus = "Couldn't process this clip ($why). Try a shorter video."
         }
     }
@@ -344,7 +345,7 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                com.handytools.app.I18n.t("Heavy job — best for short clips. The detector samples frames and burns fixed boxes over the faces and text it finds, then re-encodes the clip so all metadata (including location) is dropped. One thing to know: the boxes don't track movement, so if a face or plate moves across the frame, size the box to cover its whole path — or redact a photo for pixel-exact control."),
+                com.handytools.app.I18n.t("Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it."),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (videoWorking) {

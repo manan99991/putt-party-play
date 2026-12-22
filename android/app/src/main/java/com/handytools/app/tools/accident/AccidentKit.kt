@@ -96,21 +96,34 @@ object AccidentKit {
         val injuries: Boolean = false, val police: String = "", val photos: List<Bitmap> = emptyList(),
     )
 
-    /** The insurer's report: the facts on page one, the photos after, two to a page. `tr` translates fixed words. */
+    /** The insurer's report: the facts first, on as many pages as they need, the photos after, two to a page. `tr` translates fixed words. */
     fun pdf(r: Report, out: File, tr: (String) -> String) {
         val doc = PdfDocument()
         var pageNo = 1
         var page = doc.startPage(PdfDocument.PageInfo.Builder(612, 792, pageNo++).create())
-        val c = page.canvas
         var y = 48f
+        val end = 744f
         fun text(s: String, size: Float, bold: Boolean = false, grey: Boolean = false) {
             val p = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 textSize = size; color = if (grey) Color.DKGRAY else Color.BLACK
                 typeface = Typeface.create(Typeface.DEFAULT, if (bold) Typeface.BOLD else Typeface.NORMAL)
             }
             val l = StaticLayout.Builder.obtain(s, 0, s.length, p, 516).setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
-            c.save(); c.translate(48f, y); l.draw(c); c.restore()
-            y += l.height + 6f
+            // Line by line onto the next page when this one is full (22 Dec: a long account ran off page one and was lost).
+            var from = 0
+            while (from < l.lineCount) {
+                var to = from
+                while (to < l.lineCount && y + l.getLineBottom(to) - l.getLineTop(from) <= end) to++
+                if (to == from) {
+                    if (y > 48f) { doc.finishPage(page); page = doc.startPage(PdfDocument.PageInfo.Builder(612, 792, pageNo++).create()); y = 48f; continue }
+                    to = from + 1
+                }
+                val top = l.getLineTop(from).toFloat(); val bottom = l.getLineBottom(to - 1).toFloat()
+                val c = page.canvas
+                c.save(); c.translate(48f, y - top); c.clipRect(-4f, top, 520f, bottom); l.draw(c); c.restore()
+                y += bottom - top; from = to
+            }
+            y += 6f
         }
         text(tr("Accident report"), 24f, bold = true)
         val whenText = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.SHORT).format(Date(r.whenMillis))
