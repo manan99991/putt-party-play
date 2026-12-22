@@ -1,40 +1,40 @@
-2026-12-22 07:10:39.391535-0600 HandyTools[40331:2392561] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfconvert|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 07:10:43.745367-0600 HandyTools[40331:2393000] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:10:43.934276-0600 HandyTools[40331:2393000] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfsearchable|pdf|good|PASS|0.187|
-2026-12-22 07:10:48.583699-0600 HandyTools[40331:2392998] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:10:53.084507-0600 HandyTools[40331:2392410] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:10:57.449956-0600 HandyTools[40331:2393715] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:10:57.683735-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfsearchable|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 07:11:02.222194-0600 HandyTools[40331:2393714] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfprotect|pdf|good|PASS|0.428|
-2026-12-22 07:11:06.783156-0600 HandyTools[40331:2393711] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:11.324477-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfprotect|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 07:11:15.741814-0600 HandyTools[40331:2393001] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:15.767701-0600 HandyTools[40331:2393001] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:16.004901-0600 HandyTools[40331:2394367] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|fitit|pdf|good|PASS|0.186|
-ENTRY|fitit|pdf|damaged|PASS|0.186|
-2026-12-22 07:11:20.609942-0600 HandyTools[40331:2392401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|zipmaker|pdf|good|PASS|0.082|
-ENTRY|zipmaker|pdf|damaged|PASS|0.082|
-2026-12-22 07:11:25.230342-0600 HandyTools[40331:2394369] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:27.728494-0600 HandyTools[40331:2394368] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-ENTRY|scrub|image|good|PASS|0.218|
-ENTRY|scrub|image|damaged|PASS|0.043|
-2026-12-22 07:11:29.849883-0600 HandyTools[40331:2394397] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|fitit|image|good|PASS|0.186|
-2026-12-22 07:11:34.485880-0600 HandyTools[40331:2392410] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:39.040435-0600 HandyTools[40331:2394369] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:43.593414-0600 HandyTools[40331:2394367] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|fitit|image|damaged|n/a|0.000|
-ENTRY|studio|image|good|PASS|0.236|
-2026-12-22 07:11:52.938279-0600 HandyTools[40331:2395607] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:11:57.470437-0600 HandyTools[40331:2395608] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|studio|image|damaged|n/a|0.000|
-2026-12-22 07:12:02.007445-0600 HandyTools[40331:2395608] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 07:12:04.689004-0600 HandyTools[40331:2394367] [default] CSU exception: Failed to create espresso context.
-2026-12-22 07:12:06.646762-0600 HandyTools[40331:2395603] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+MATRIX|pdf-summary|PASS|0.6s|
+MATRIX|pdf-english|PASS|0.0s|
+2026-12-22 07:21:46.580636-0600 HandyTools[40331:2425092] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-22 07:21:46.581212-0600 HandyTools[40331:2364044] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-22 07:21:46.588982-0600 HandyTools[40331:2428131] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 07:21:47.101147-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:21:47.155756-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:21:47.348672-0600 HandyTools[40331:2428131] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:21:51.813564-0600 HandyTools[40331:2427764] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:21:52.013687-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:21:56.669562-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:01.077571-0600 HandyTools[40331:2427764] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:01.330746-0600 HandyTools[40331:2429737] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:05.782758-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:05.807137-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:06.002405-0600 HandyTools[40331:2429742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:10.399639-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 07:22:10.649781-0600 HandyTools[40331:2428130] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+DIAG| read-aloud speech: 0/16 sentences, 1s of audio in 25s
+2026-12-22 07:22:11.625325-0600 HandyTools[40331:2428130] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 07:22:11.626458-0600 HandyTools[40331:2428130] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 07:22:11.643643-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 07:22:11.643793-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 07:22:11.643915-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 07:22:11.643979-0600 HandyTools[40331:2428130] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 07:22:11.646334-0600 HandyTools[40331:2431105] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 07:22:11.646445-0600 HandyTools[40331:2431105] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 07:22:11.657055-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+2026-12-22 07:22:11.657206-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+2026-12-22 07:22:11.657408-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+2026-12-22 07:22:11.657508-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+2026-12-22 07:22:11.657819-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+2026-12-22 07:22:11.657921-0600 HandyTools[40331:2429742] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+MATRIX|pdf-listen|PASS|25.1s|
+2026-12-22 07:22:11.695161-0600 HandyTools[40331:2431116] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-22 07:22:11.695420-0600 HandyTools[40331:2364044] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-22 07:22:11.696892-0600 HandyTools[40331:2428130] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
