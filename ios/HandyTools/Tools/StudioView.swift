@@ -108,7 +108,7 @@ struct StudioView: View {
                             }.primaryButton().disabled(working || overQuota).accessibilityIdentifier("studio-run")
                         }
                         if working { ToolProgressBar(label: "Working on your photo…") }
-                        if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                        if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                         if let output { landing(output) }
                     }
                 } else {

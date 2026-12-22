@@ -85,7 +85,7 @@ struct VaultView: View {
             } label: {
                 HStack { if unlocking { BusySpinner().tint(.white) }; Label(L("Unlock"), systemImage: "faceid") }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(unlocking)
-            if let e = vault.errorText { Text(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
+            if let e = vault.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }.frame(maxWidth: .infinity)
     }
 

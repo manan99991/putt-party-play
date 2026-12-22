@@ -110,7 +110,7 @@ private struct TableReader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text("\(max(0, rows.count - 1)) \(L("rows")) · \(rows.map(\.count).max() ?? 0) \(L("columns"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            if let note { Text(L(note)).font(HandyFont.micro).foregroundStyle(HandyColor.amber) }
+            if let note { SayText(note).font(HandyFont.micro).foregroundStyle(HandyColor.amber) }
             DataGrid(rows: rows).frame(height: 460)
             if !rows.isEmpty {
                 // Built when the Share sheet asks for it — not re-zipped and re-written on every redraw.

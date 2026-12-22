@@ -234,7 +234,7 @@ struct PassportStudio: View {
             }
             .modifier(Prominent(on: !m.retake)).disabled(saved == true)
             .accessibilityIdentifier("passport-save")
-            if saved == false { Text(L("Tenzy needs permission to add to Photos. You can allow it in Settings › Tenzy › Photos.")).font(HandyFont.micro).foregroundStyle(HandyColor.danger) }
+            if saved == false { SayText("Tenzy needs permission to add to Photos. You can allow it in Settings › Tenzy › Photos.").font(HandyFont.micro).foregroundStyle(HandyColor.danger) }
             if let d = PassportPhoto.file(m) {
                 ShareLink(item: JPEGFile(data: d), preview: SharePreview(L(m.spec.name))) {
                     Label("\(L(m.spec.printable ? "Share the file" : "Share the file to upload")) · \(Int(m.spec.px.width))×\(Int(m.spec.px.height)) · \(SizeTarget.format(d.count))", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)

@@ -564,7 +564,7 @@ private struct GroupPickerView: View {
                     }
                 } header: { Text(L("Add to a group")) } footer: { Text(L("A group belongs to one account (iCloud, Gmail…). People saved in another account can't join it — that's iPhone's rule.")) }
             }
-            if let problem { Text(L(problem)).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).foregroundStyle(HandyColor.danger) }
         }
         .navigationTitle("\(ids.count) \(L("selected"))").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } } }

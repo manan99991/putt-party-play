@@ -84,7 +84,7 @@ struct AnimateView: View {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if loading { ToolProgressBar(label: "Getting your photos…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -130,7 +130,7 @@ struct AnimateView: View {
                 ForEach(Animate.Pace.allCases) { Text(L($0.title)).tag($0) }
             }
 
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { make() } label: {
                 Label(L("Make video"), systemImage: "film.stack").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
@@ -164,7 +164,7 @@ struct AnimateView: View {
                 }.secondaryButton().accessibilityIdentifier("animate-add-music")
                 Text(L("Pick a song from your phone — the photos change on its beat.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .cardStyle(padding: HandySpacing.s12)
     }
@@ -242,7 +242,7 @@ struct AnimateView: View {
                               another: { choosingPlace = true })
                     .id("\(url.lastPathComponent)-\(postTo)")
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
             if let g = gifURL {
                 ShareLink(item: g) {
                     Label(L("Save or share GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)

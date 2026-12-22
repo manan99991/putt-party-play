@@ -55,7 +55,7 @@ struct PDFRedactView: View {
                 Label(L("Choose a PDF"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             PickAnyFileButton(accepts: [.pdf]) { load($0) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger).multilineTextAlignment(.center) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }

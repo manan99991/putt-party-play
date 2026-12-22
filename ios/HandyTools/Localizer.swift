@@ -83,6 +83,21 @@ final class Localizer {
         return c.isEmpty ? L("Phone language") : (choices.first { $0.code == c }?.name ?? "English")
     }
 
+    /// True when `shown`, already in the app's language, is one of the app's own sentences that `rule` picks out in English.
+    func isTranslation(_ shown: String, where rule: (String) -> Bool) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard current != "en" else { return rule(shown) }
+        if table == nil { table = Self.read() }
+        if picked?.language != current {
+            var all = Set<String>()
+            for (english, said) in table ?? [:] where english.contains("ettings") && rule(english) { if let t = said[current] { all.insert(t) } }
+            picked = (current, all)
+        }
+        return picked?.sentences.contains(shown) == true
+    }
+    /// Only one rule uses it today (SayText.aboutPermission), so one kept set is enough.
+    private var picked: (language: String, sentences: Set<String>)?
+
     func translate(_ english: String) -> String {
         lock.lock()
         let lang = current

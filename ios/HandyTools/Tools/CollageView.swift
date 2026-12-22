@@ -59,7 +59,7 @@ struct CollageView: View {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if loading { ToolProgressBar(label: "Getting your photos…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -147,7 +147,7 @@ struct CollageView: View {
                     .accessibilityAddTraits(bgIndex == i ? .isSelected : [])
                 }
             }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let url = resultURL {
                 KeepShare(url, tool: "Collage")
             } else {

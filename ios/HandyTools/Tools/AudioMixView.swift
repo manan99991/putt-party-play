@@ -54,7 +54,7 @@ struct AudioMixView: View {
                         Text(L("Change speed")).tag(Mode.speed)
                     }
                     if mode == .join { joinEditor } else { speedEditor }
-                    if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     if working { ToolProgressBar(value: progress, label: mode == .join ? "Joining…" : "Changing speed…") ; StopJob { stop() } }
                 }
             }

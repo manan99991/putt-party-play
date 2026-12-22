@@ -110,7 +110,7 @@ struct KeepShare: View {
                 .accessibilityIdentifier("keep-saved")
             }
             if let note {
-                Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             // The concepts' strip: where the result is kept, so leaving the page never feels like losing it.
             if record, !urls.isEmpty, Look.aurora {

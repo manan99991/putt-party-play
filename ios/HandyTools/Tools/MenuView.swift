@@ -100,7 +100,7 @@ struct MenuView: View {
             // A restaurant's PDF menu from its website (13 Dec).
             PictureIn(title: "Choose menu photos", id: "menu", maxCount: 6, pickToo: false, cameraToo: false) { if !$0.isEmpty { read(pages: $0) } }
             if reading { ToolProgressBar(label: "Reading every line of the menu — small print takes a few seconds…", showsTime: false) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -137,7 +137,7 @@ struct MenuView: View {
                 }.cardStyle(padding: HandySpacing.s12)
             }
             if !diets.isEmpty { Toggle(L("Only show what fits my diet"), isOn: $onlyFits).font(HandyFont.caption).tint(HandyColor.accent) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             Text("\(dishCount) \(L(dishCount == 1 ? "dish" : "dishes"))\(menuCurrency.map { " · \(L("prices in")) \($0)" } ?? "")")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

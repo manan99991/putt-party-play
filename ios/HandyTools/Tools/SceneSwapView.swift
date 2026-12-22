@@ -86,7 +86,7 @@ struct SceneSwapView: View {
                     }.secondaryButton().disabled(working)
                 }
                 if working { ToolProgressBar(label: "Drawing your scene…", showsTime: true) }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let r = result { resultCard(r) }
             }
             .padding(.horizontal, HandySpacing.gutter)

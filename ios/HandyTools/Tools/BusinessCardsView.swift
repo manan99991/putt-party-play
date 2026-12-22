@@ -37,7 +37,7 @@ struct BusinessCardsView: View {
                 }
                 ForEach(notCards, id: \.self) { t in notACard(t) }
                 if let n = note { Label(L(n), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(Color.green) }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)

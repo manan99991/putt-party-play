@@ -69,7 +69,7 @@ struct BeatReelView: View {
                     }
                 }
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .handoffAll("beatreel") { ps in let us: [URL] = ps.compactMap { if case .video(let u) = $0 { return u }; return nil }; Task { await add(us) } }
         .task {

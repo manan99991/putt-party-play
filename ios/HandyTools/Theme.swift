@@ -432,7 +432,31 @@ struct EmptyState: View {
 struct LimitNote: View {
     let text: String
     init(_ text: String) { self.text = text }
-    var body: some View { Text(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+    var body: some View { SayText(text).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+}
+
+/// A message from a tool, in the person's language. When it says a permission is off, the button that opens Tenzy's page in
+/// Settings comes with it, so nobody has to go and find it (22 Dec: most tools only named the place).
+struct SayText: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    /// About something Tenzy isn't allowed to use. Settings of the iPhone itself (Dictation, voices, Apple Intelligence,
+    /// Background App Refresh, subscriptions) are elsewhere, and the button would lead to the wrong page.
+    static func aboutPermission(_ english: String) -> Bool {
+        let t = english.lowercased()
+        guard t.contains("settings") else { return false }
+        if ["general", "accessibility", "apple intelligence", "voice in", "background app refresh", "subscriptions", "accounts"].contains(where: t.contains) { return false }
+        return ["allow", "access is off", "off for tenzy", "permission", "location is off", "microphone is off", "needs the camera", "needs photos access"].contains(where: t.contains)
+    }
+    static func opensSettings(_ shown: String) -> Bool { aboutPermission(shown) || (shown.count > 12 && Localizer.shared.isTranslation(shown, where: aboutPermission)) }
+    var body: some View {
+        if Self.opensSettings(text) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L(text)).fixedSize(horizontal: false, vertical: true)
+                Button { Permission.openSettings() } label: { Label(L("Open Settings"), systemImage: "gearshape") }.textButton()
+            }
+        } else { Text(L(text)) }
+    }
 }
 
 /// Lays its children out left-to-right and WRAPS to a new line when the next one wouldn't fit,

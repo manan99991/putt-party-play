@@ -57,7 +57,7 @@ struct TranslateWords: View {
                     ShareLink(item: made) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 }
             }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
         }
         .task(id: text) {
             made = nil; problem = nil

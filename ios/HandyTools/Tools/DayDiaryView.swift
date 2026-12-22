@@ -45,7 +45,7 @@ struct DayDiaryView: View {
                     Text("\(L("Today so far:")) \(d.mood == .good ? L("a good day") : L("a hard day"))\(d.notes.isEmpty ? "" : " · \(d.notes.count) \(L("voice note(s)"))")")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
                 Button { showReview = true } label: {
                     Label(L("Review my days"), systemImage: "calendar").frame(maxWidth: .infinity)
@@ -294,7 +294,7 @@ struct DiaryReviewGate<Destination: View>: View {
             SecureField(L("PIN"), text: $pin).keyboardType(.numberPad).textContentType(.oneTimeCode)
                 .multilineTextAlignment(.center).font(.nunito(size: 28, weight: .semibold)).textFieldStyle(.handy).frame(maxWidth: 220)
                 .onChange(of: pin) { _, v in if v.count >= 4, store.check(pin: v) { open() } }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button(L("Unlock")) { store.check(pin: pin) ? open() : (errorText = "That's not it — try again.") }.primaryButton().disabled(pin.count < 4)
             if store.useFaceID { Button { faceID() } label: { Label(L("Use Face ID"), systemImage: "faceid") }.textButton() }
             Button(L("Forgot your PIN?")) { recovering = true; errorText = nil }.textButton().font(HandyFont.caption)
@@ -314,7 +314,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 TextField(L("Your answer"), text: $answer).autocorrectionDisabled()
                 Text(L("If you forget the PIN, this answer lets you set a new one. Pick something you'll always remember and others don't know. Capitals don't matter.")).font(HandyFont.micro)
             } header: { Text(L("If you forget it")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Lock my diary")) { create() }.disabled(pin.isEmpty || answer.trimmingCharacters(in: .whitespaces).count < 2)
         }
     }
@@ -325,7 +325,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 Text(L(store.question ?? "")).font(HandyFont.bodyStrong)
                 TextField(L("Your answer"), text: $answer).autocorrectionDisabled()
             } header: { Text(L("Answer your recovery question")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Check")) {
                 if store.check(answer: answer) { resetting = true; recovering = false; pin = ""; pin2 = ""; errorText = nil }
                 else { errorText = "That answer doesn't match. Capitals and spaces don't matter — try again." }
@@ -340,7 +340,7 @@ struct DiaryReviewGate<Destination: View>: View {
                 SecureField(L("New PIN (4–8 numbers)"), text: $pin).keyboardType(.numberPad)
                 SecureField(L("Type it again"), text: $pin2).keyboardType(.numberPad)
             } header: { Text(L("Set a new PIN")) }
-            if let e = errorText { Text(L(e)).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).foregroundStyle(HandyColor.danger) }
             Button(L("Save new PIN")) {
                 if let p = DayDiary.pinProblem(pin) { errorText = p; return }
                 guard pin == pin2 else { errorText = "The two PINs don't match."; return }

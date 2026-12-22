@@ -24,7 +24,7 @@ struct SubFinderView: View {
             PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
             if subs == nil && !busy { example }
             if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let subs, !busy {
                 if subs.isEmpty {
                     Text(L("No subscriptions found in these screenshots. Try a statement page with a month of card payments.")).font(HandyFont.body)

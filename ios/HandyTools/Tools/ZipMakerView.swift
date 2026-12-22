@@ -92,7 +92,7 @@ struct ZipMakerView: View {
                 }
                 Text(L("Zip name")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 TextField(L("Zip name"), text: $archiveName).textFieldStyle(.handy)
-                if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Button { run() } label: {
                     Label(L("Make zip"), systemImage: "doc.zipper").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || loadingPhotos)

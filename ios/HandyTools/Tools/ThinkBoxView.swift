@@ -98,7 +98,7 @@ struct ThinkBoxView: View {
                 }
             if speech.running { Text(L("Listening… say it the way you'd tell a friend.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
-            if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText ?? speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("How much detail in the steps")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
@@ -253,7 +253,7 @@ struct ThinkBoxView: View {
                     }
                     if latest {
                         Button { addSteps(a.steps) } label: { Label(L("Add these to Reminders"), systemImage: "checklist").frame(maxWidth: .infinity) }.secondaryButton()
-                        if let added { Text(L(added)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                        if let added { SayText(added).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
             }

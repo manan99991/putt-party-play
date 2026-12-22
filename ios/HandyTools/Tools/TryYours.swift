@@ -23,7 +23,7 @@ struct TryYours: View {
             }
             if let loading { ToolProgressBar(value: loading > 0 ? loading : nil, label: "Getting it ready…") }
             else if busy { ToolProgressBar(label: "Trying each step on yours…", showsTime: true) }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
         }
         .onChange(of: pick) { _, item in if let item { pick = nil; load(item) } }
         .fileImporter(isPresented: $files, allowedContentTypes: kind == .pdf ? [.pdf] : [.audio]) { r in

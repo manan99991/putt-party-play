@@ -54,7 +54,7 @@ struct WatchCard: View {
                         note = L("Test sent — it arrives in 5 seconds. That's what you'll see when it crosses."); note = await NotifyCheck.report()
                     }
                 } label: { Label(L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }.secondaryButton()
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
             }
         }
         .cardStyle()
@@ -121,7 +121,7 @@ struct PriceWatchView: View {
             }
             Text(L(p.watch.condition == .changes ? "Tells you when it changes" : "Tells you when it \(p.watch.condition.label) \(NumberReader.plain(p.watch.value))"))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            if let problem = p.problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let problem = p.problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             else if let t = p.lastChecked { Text("\(L("Checked")) \(t.formatted(.relative(presentation: .named)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             HStack {
                 Button { openURL(p.url) } label: { Label(L("Open page"), systemImage: "safari") }.compactButton()

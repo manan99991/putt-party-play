@@ -201,7 +201,7 @@ struct CelebrateView: View {
                     .secondaryButton().accessibilityIdentifier("tool-camera")
             }
             if let f = loading { ToolProgressBar(value: f, label: "Getting it ready…") }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -232,7 +232,7 @@ struct CelebrateView: View {
             }
             .transition(.opacity)
 
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { make() } label: {
                 Label(L("Make my video"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working).accessibilityIdentifier("celebrate-make")

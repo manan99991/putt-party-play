@@ -106,7 +106,7 @@ struct UntangleView: View {
                 }
             if speech.running { Text(L("Listening… say everything you need to do, and how you feel.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
-            if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText ?? speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { speech.stop(); focused = false; build() } label: {
                 Label(plan == nil ? L("Make my plan") : L("Re-plan"), systemImage: "sparkles").frame(maxWidth: .infinity)
             }.primaryButton().disabled(trimmed.isEmpty)
@@ -265,7 +265,7 @@ struct UntangleView: View {
                     .secondaryButton().accessibilityIdentifier("untangle-share-card")
                 ShareLink(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
             }
-            if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             Text(L("Made on your phone. What you type or say never leaves it — only your rough location is used for maps.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: Binding(get: { cardImage != nil }, set: { if !$0 { cardImage = nil } })) {

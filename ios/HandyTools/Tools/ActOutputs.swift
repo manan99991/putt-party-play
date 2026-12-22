@@ -183,7 +183,7 @@ struct EventsBatchResult: View {
                 Label(addedAll ? L("All added to your calendar") : "\(L("Add all")) \(events.count) \(L("to Calendar"))", systemImage: addedAll ? "checkmark.circle.fill" : "calendar.badge.plus")
                     .frame(maxWidth: .infinity)
             }.primaryButton().disabled(addedAll).accessibilityIdentifier("events-add-all")
-            if let error { Text(L(error)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let error { SayText(error).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             ForEach(Array(events.enumerated()), id: \.offset) { _, e in EventCard(event: e, added: addedAll) }
         }
     }
@@ -338,7 +338,7 @@ struct RemindersResult: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
 
-            if let status { Text(L(status)).font(HandyFont.caption).foregroundStyle(status.hasPrefix("Couldn't") ? HandyColor.amber : HandyColor.success) }
+            if let status { SayText(status).font(HandyFont.caption).foregroundStyle(status.hasPrefix("Couldn't") ? HandyColor.amber : HandyColor.success) }
 
             Button { add() } label: {
                 HStack { if busy { BusySpinner().tint(.white) }; Label(L("Add to Reminders"), systemImage: "checklist") }.frame(maxWidth: .infinity)

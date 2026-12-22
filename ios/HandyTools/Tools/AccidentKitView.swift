@@ -32,7 +32,7 @@ struct AccidentKitView: View {
             otherCard
             photosCard
             detailsCard
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             Button { makeReport() } label: { Label(L("Make the report"), systemImage: "doc.richtext.fill").frame(maxWidth: .infinity) }
                 .primaryButton().disabled(report.other.isEmpty && report.photos.isEmpty).accessibilityIdentifier("accident-report")
             if let pdfURL, let data = try? Data(contentsOf: pdfURL) {

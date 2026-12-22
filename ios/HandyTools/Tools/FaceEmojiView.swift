@@ -68,7 +68,7 @@ struct FaceEmojiView: View {
             SmartPhotoButton(kind: .people, picked: { if let i = $0.first { use(i) } }) {
                 Label(L("Choose a photo"), systemImage: "photo").frame(maxWidth: .infinity)
             }.primaryButton()
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -141,7 +141,7 @@ struct FaceEmojiView: View {
                     .buttonStyle(.bordered).font(HandyFont.caption)
                 Toggle(L("Add by tapping"), isOn: $addMode).toggleStyle(.button).font(HandyFont.caption)
             }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let url = resultURL {
                 KeepShare(url, tool: "Emoji faces")
             } else {

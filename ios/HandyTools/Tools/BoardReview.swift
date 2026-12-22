@@ -214,7 +214,7 @@ struct BoardReview: View {
             }.secondaryButton()
             if let status {
                 HStack {
-                    Text(L(status)).font(HandyFont.caption).foregroundStyle(bad ? HandyColor.amber : HandyColor.success).fixedSize(horizontal: false, vertical: true)
+                    SayText(status).font(HandyFont.caption).foregroundStyle(bad ? HandyColor.amber : HandyColor.success).fixedSize(horizontal: false, vertical: true)
                     if !bad { Button(L("Open Planner")) { showPlanner = true }.textButton() }
                 }
             }

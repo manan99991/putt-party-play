@@ -105,7 +105,7 @@ struct FunnyMomentView: View {
                 }
                 Button(L("Choose another video")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .onChange(of: pick) { _, item in
             guard let item else { return }

@@ -77,7 +77,7 @@ struct PDFPagesView: View {
                 }
             }
             quickActions
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.success).frame(maxWidth: .infinity, alignment: .leading) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.success).frame(maxWidth: .infinity, alignment: .leading) }
             VStack(spacing: HandySpacing.s8) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { pos, item in row(pos, item) }
             }

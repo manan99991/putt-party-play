@@ -137,7 +137,7 @@ struct MeetingNotesView: View {
                 emailSection
                 transcriptSection
                 TranslateWords(text: transcript)
-                if let n = aiNote { Text(L(n)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                if let n = aiNote { SayText(n).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                 ShareLink(item: fullExport) {
                     Label(L("Share all notes"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.primaryButton()

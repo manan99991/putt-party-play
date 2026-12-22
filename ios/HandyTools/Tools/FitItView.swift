@@ -81,7 +81,7 @@ struct FitItView: View {
                 }
             }
 
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             if output != nil { resultCard }
             if source == nil { AlsoInThisTool(hub: "fitit") }

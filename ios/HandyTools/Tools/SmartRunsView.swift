@@ -907,7 +907,7 @@ struct SmartInvoicesReview: View {
                     Spacer()
                 }
                 Text(L("Overdue invoices")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
                 let list = store.overdue
                 if list.isEmpty {
                     EmptyState(icon: "checkmark.seal", line: "Nothing overdue", sub: "Invoices show up here the day after their pay-by date.")
@@ -1383,7 +1383,7 @@ struct SmartWeekReview: View {
                 Text(L("Your week's film")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("The best moments of the week, day by day — the whole of every photo, the liveliest seconds of your clips."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 if store.films.isEmpty {
                     EmptyState(icon: "film.stack", line: "Nothing waiting", sub: "Your week's film shows up here after its next run.")
                 }

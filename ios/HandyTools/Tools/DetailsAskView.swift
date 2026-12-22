@@ -119,7 +119,7 @@ struct ReceivedDetailsCard: View {
                 if reply.birthdayComponents != nil { Toggle(L("Remind me the day before their birthday"), isOn: $remind).font(HandyFont.body) }
                 Button { save() } label: { Label(L(existing == nil ? "Save as a new contact" : "Save to their contact"), systemImage: "person.badge.plus").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("details-save")
-                if failed { Text(L("Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if failed { SayText("Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Button(L("Not now")) { onDone() }.textButton().frame(maxWidth: .infinity)
             }
         }

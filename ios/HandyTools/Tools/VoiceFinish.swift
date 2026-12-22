@@ -58,7 +58,7 @@ struct VoiceFinishCard: View {
                         }
                     }
             }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let u = resultURL {
                 if video != nil {
                     ShareLink(item: u) { Label(L("Just the sound (WAV)"), systemImage: "waveform").frame(maxWidth: .infinity) }.textButton()

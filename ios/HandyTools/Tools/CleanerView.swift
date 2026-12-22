@@ -133,7 +133,7 @@ struct CleanerView: View {
                     if cat == .screenshots && shotView == .all && !items.isEmpty { keepNewestCard }
                     content
                 }
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             }
         }
         .onAppear {

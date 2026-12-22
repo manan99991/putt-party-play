@@ -76,12 +76,12 @@ struct TextStudioView: View {
                 Button { run() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(working ? "Working…" : label, systemImage: action.icon) }.frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (overQuota && action.needsAI))
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             if !output.isEmpty {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Text(output).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
-                    if !note.isEmpty { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                    if !note.isEmpty { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     HStack(spacing: HandySpacing.s8) {
                         Button { Copier.copy(output); ClipStore.add(output) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
                         ShareLink(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()

@@ -1095,7 +1095,7 @@ struct BuilderView: View {
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
             gettingReadyRow
             // The Figma design (Manan, 12 Dec: "looks perfect"), the same on iPhone and Android: Today for you (the car
@@ -1689,7 +1689,7 @@ struct BuilderView: View {
                 if let qa = quickAnswer { quickAnswerCard(qa) }
                 if let b = builtIn { builtInCard(b) }
                 if let r = setReminder { reminderCard(r) }
-                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How a helper works", icon: "lightbulb.fill")
@@ -3325,7 +3325,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         }
                     }
                     if speech.running { Text(speech.live.isEmpty ? "Listening… tap Stop when you're done." : speech.live).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
-                    if let e = speech.errorText { Text(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if let e = speech.errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     // Capped so a long paste or a whole file scrolls *inside* this box instead of
                     // stretching down the page — the Run button and everything after it stay reachable.
                     // The system editor paints its own opaque black; hidden here so the box sits on the card's

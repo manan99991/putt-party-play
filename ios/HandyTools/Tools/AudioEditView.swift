@@ -163,7 +163,7 @@ struct AudioEditView: View {
             if let note = autoNote {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles").foregroundStyle(HandyColor.accent)
-                    Text(L(note)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    SayText(note).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 4)
                     Button(L("Undo")) { start = 0; end = total; autoNote = nil }.textButton().font(HandyFont.micro)

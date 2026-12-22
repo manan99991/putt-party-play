@@ -54,7 +54,7 @@ struct ClipsPicker: View {
                 }.secondaryButton().accessibilityIdentifier("tool-record")
             }
             if let f = loading { ToolProgressBar(value: f, label: "Getting them ready…") }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .onChange(of: picks) { _, items in
             guard !items.isEmpty else { return }

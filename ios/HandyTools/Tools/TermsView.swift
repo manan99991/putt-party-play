@@ -44,7 +44,7 @@ struct TermsView: View {
                 PictureIn(title: "Screenshots", id: "terms", maxCount: 10, pickToo: false) { readImages($0) }.disabled(busy)
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L(stage)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
             if let r = result, !busy { cards(r) }
             Text(L("This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

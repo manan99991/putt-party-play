@@ -67,7 +67,7 @@ struct ComicStripView: View {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             if inking { ToolProgressBar(value: drawn, label: drawing.isEmpty ? "Drawing your comic…" : drawing) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
@@ -120,7 +120,7 @@ struct ComicStripView: View {
                           text: Binding(get: { words[i] }, set: { words[i] = String($0.prefix(90)) }))
                     .textFieldStyle(.handy)
             }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let url = resultURL {
                 KeepShare(url, tool: "Comic strip")
             } else {

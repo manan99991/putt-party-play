@@ -41,7 +41,7 @@ struct AnimateFinishCard: View {
                 }
             }
             if busy != nil { ToolProgressBar(value: prog.fraction ?? 0, label: "Making the \(L(busy?.title ?? "")) video…") }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("animate-finish")

@@ -78,7 +78,7 @@ struct ScanView: View {
                 case .export: exportControls
                 }
             }
-            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if pages.isEmpty { AlsoInThisTool(hub: "scan") }
         }
         .onAppear { if Launch.sample, pages.isEmpty { append([SampleAssets.document(), SampleAssets.receipt()]) } }
@@ -707,7 +707,7 @@ struct SignaturePadSheet: View {
                                 .accessibilityIdentifier("signature-looks-good")
                         }
                     }
-                    if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+                    if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
                     Button { save() } label: { Text(L(inked ? "Save signature" : "Sign in the box first")).frame(maxWidth: .infinity) }
                         .primaryButton().disabled(!inked).padding(.top, HandySpacing.s4)
                 }

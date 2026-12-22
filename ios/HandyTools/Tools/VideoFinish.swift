@@ -88,7 +88,7 @@ struct VideoFinishCard: View {
             } else {
                 BusySpinner().frame(maxWidth: .infinity)
             }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
             KeepShare(url, lead: lead, tool: tool, original: original, originalBytes: originalBytes, record: record)
             // Straight on to TikTok, Reels, Shorts… made the right shape, length and size first.
             if offersPost { Button { posting = true } label: {
@@ -243,7 +243,7 @@ struct PhotosGIFFinishCard: View {
                 }
             }
             .accessibilityIdentifier("gif-looks")
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
     }
 
@@ -292,7 +292,7 @@ struct BoomerangFinishCard: View {
                 }
             .accessibilityIdentifier("boomerang-styles")
             Text(L(Boomerang.style(style).line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
     }
 
@@ -425,7 +425,7 @@ struct SpeedFinishCard: View {
                 }
                 if busy != nil { ToolProgressBar(value: prog.fraction, label: "Changing the speed…") }
             }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
     }
 

@@ -52,7 +52,7 @@ struct ContactsTransferView: View {
                     .disabled(to == nil || busy)
                 if to == nil { Text(L("Pick where they should go in step 2 first.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             }
-            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let o = outcome { Section(L("Done")) { result(o) } }
         }
         .navigationTitle(L("Move contacts")).navigationBarTitleDisplayMode(.inline)

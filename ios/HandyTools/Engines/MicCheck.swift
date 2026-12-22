@@ -39,11 +39,11 @@ enum MicCheck {
     /// The message to show. `denied` is the tool's own words for a refused permission; `meanwhile` is what the
     /// person can do instead right now (e.g. "tap Good or Bad for now").
     static func text(_ p: Problem, denied: String = "Tenzy needs the microphone. Allow it in Settings › Tenzy › Microphone.", meanwhile: String? = nil) -> String {
-        let tail = meanwhile.map { " Or \($0)." } ?? ""
+        let tail = meanwhile.map { " " + L("Or \($0).") } ?? ""
         switch p {
         case .denied: return denied
-        case .onCall: return "You're on a call, so your iPhone keeps the microphone for it. Try again when the call ends." + tail
-        case .busy: return "Another app is using the microphone right now (a call, a voice memo or a video). Close it, then try again." + tail
+        case .onCall: return L("You're on a call, so your iPhone keeps the microphone for it. Try again when the call ends.") + tail
+        case .busy: return L("Another app is using the microphone right now (a call, a voice memo or a video). Close it, then try again.") + tail
         }
     }
 

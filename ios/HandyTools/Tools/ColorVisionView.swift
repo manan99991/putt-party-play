@@ -79,7 +79,7 @@ struct ColorVisionView: View {
                 if source == nil {
                     VStack(spacing: 6) {
                         Image(systemName: "camera.fill").font(.nunito(size: 28))
-                        Text(L(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo")).font(HandyFont.caption).multilineTextAlignment(.center)
+                        SayText(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo").font(HandyFont.caption).multilineTextAlignment(.center)
                     }.foregroundStyle(.white.opacity(0.8)).padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 HStack(spacing: HandySpacing.s8) {

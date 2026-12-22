@@ -404,7 +404,7 @@ struct LostScreenSheet: View {
                         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous)).shadow(radius: 6)
                     Button { save() } label: { Label(L(saved ? "Saved to Photos" : "Save to Photos"), systemImage: saved ? "checkmark" : "square.and.arrow.down").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(phone.filter(\.isNumber).count < 6 || saved)
-                    if failed { Text(L("Tenzy couldn't save to Photos. Allow it in Settings › Tenzy › Photos.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if failed { SayText("Tenzy couldn't save to Photos. Allow it in Settings › Tenzy › Photos.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     if saved {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(L("Now set it as your Lock Screen:")).font(HandyFont.bodyStrong)

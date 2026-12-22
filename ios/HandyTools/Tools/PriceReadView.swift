@@ -24,7 +24,7 @@ struct PriceReadCard: View {
             }
             .disabled(busy)
             if busy { ToolProgressBar(label: "Reading the prices…") }
-            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+            if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
         }
         .cardStyle()
         .fullScreenCover(isPresented: $camera) {

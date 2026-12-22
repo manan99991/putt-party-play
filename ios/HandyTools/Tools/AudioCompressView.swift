@@ -54,7 +54,7 @@ struct AudioCompressView: View {
             PickAnyFileButton(accepts: [.audio, .movie]) { load($0) }
             FromVideosButton { if let u = $0.first { load(u) } }
             RecordOrSampleRow { load($0) }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -100,7 +100,7 @@ struct AudioCompressView: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
 
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let e = errorText { SayText(e).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { run() } label: {
                 Label(L("Compress"), systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)

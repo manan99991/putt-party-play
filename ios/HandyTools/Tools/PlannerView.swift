@@ -126,7 +126,7 @@ struct PlannerView: View {
                         Label(L("To Calendar"), systemImage: "calendar.badge.plus") }.compactButton()
                 }
             }
-            if let sendStatus { Text(sendStatus).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            if let sendStatus { SayText(sendStatus).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
         }
     }
 
