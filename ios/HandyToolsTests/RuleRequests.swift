@@ -68,6 +68,15 @@ enum RuleRequests {
         ("把PDF每一页上的人脸模糊", "hideSensitive*"),
         ("把文字逐行翻译成英语", "translate*"),
         // No condition in these either.
+        ("make my photo smaller, unless it's under 500 kb", "shrinkImage[overMB 0.5]"),
+        ("enlève le son de la vidéo si elle dure plus de 1 minute", "videoMute[overSeconds 60]"),
+        ("togli l'audio dal video se dura più di 30 secondi", "videoMute[overSeconds 30]"),
+        ("verkleinere mein Foto, wenn es größer als 2 MB ist, und schick es per E-Mail", "shrinkImage[overMB 2] mail"),
+        ("quita la ubicación de mi foto, y si pesa más de 5 MB redúcela", "stripLocation shrinkImage[overMB 5]"),
+        ("supprime la localisation de ma photo, et si elle dépasse 5 Mo réduis-la", "stripLocation shrinkImage[overMB 5]"),
+        ("फोटो छोटा करो अगर वह 2 MB से बड़ी हो", "shrinkImage[overMB 2]"),
+        ("把照片的位置去掉，如果超过5MB就缩小", "stripLocation shrinkImage[overMB 5]"),
+        ("写真の位置情報を消して、5MB以上なら小さくして", "stripLocation shrinkImage[overMB 5]"),
         ("prüfe, ob diese Nachricht Betrug ist", "scamCheck"),
         ("dime si este mensaje es una estafa", "scamCheck"),
         // These hold "if" or "when" and no condition: nothing may change.
