@@ -266,6 +266,7 @@ struct MenuView: View {
                     return
                 }
                 items = kept
+                if pages.count > 6 { errorText = String(format: L("The first 6 of %d pages are here. Read the rest as a second menu."), pages.count) }
                 menuCurrency = MenuReader.currency(in: lines)
                 if let c = menuCurrency { rateText = UserDefaults.standard.string(forKey: "menu.rate.\(c).\(homeCurrency)") ?? "" }
                 // A menu in a script the person can't read is translated straight away.

@@ -30,6 +30,7 @@ struct AudioEditView: View {
     @State private var format: AudioConvert.Format = .m4a
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var resultFacts: [String] = []
     @State private var errorText: String?
@@ -98,7 +99,7 @@ struct AudioEditView: View {
                     }
                     .primaryButton().disabled(working)
                     .accessibilityIdentifier("audioedit-make")
-                    if working { ToolProgressBar(value: progress, label: "Making your clip…") }
+                    if working { ToolProgressBar(value: progress, label: "Making your clip…") ; StopJob { stop() } }
                 }
             }
         }
@@ -277,6 +278,9 @@ struct AudioEditView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -354,11 +358,12 @@ struct AudioEditView: View {
         if !p.isEmpty { facts.append("\(p.count) \(L(p.count == 1 ? "pause cut" : "pauses cut"))") }
         if abs(gainDB) >= 1 { facts.append(String(format: "%+d dB", Int(gainDB.rounded()))) }
         if ends != .cut { facts.append(ends.title) }
-        Task {
+        runTask = Task {
             let outcome = await AudioEdit.edit(src, options: opts, format: target, analysis: a) { v in
                 Task { @MainActor in progress = v }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):

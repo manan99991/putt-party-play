@@ -11,6 +11,7 @@ struct HomeInventoryView: View {
     @State private var busy = false
     @State private var editing: HomeInventory.Item?
     @State private var pdfURL: URL?
+    @State private var exportFailed = false
 
     private var t: (rooms: [(room: String, count: Int, value: Double)], total: Double) { HomeInventory.totals(items) }
 
@@ -62,6 +63,7 @@ struct HomeInventoryView: View {
             }
             if !items.isEmpty {
                 Button { export() } label: { Label(L("Make the insurance PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
+                if exportFailed { Text(L("The PDF couldn't be saved. The phone may be full.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let pdfURL, let d = try? Data(contentsOf: pdfURL) {
                     PDFPreview(data: d).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
                     ShareLink(item: pdfURL) { Label(L("Share or save the PDF"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
@@ -101,8 +103,7 @@ struct HomeInventoryView: View {
 
     private func export() {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("Home inventory " + Date().formatted(.iso8601.year().month().day()) + ".pdf")
-        try? HomeInventory.pdf(items).write(to: url)
-        pdfURL = url
+        do { try HomeInventory.pdf(items).write(to: url); pdfURL = url; exportFailed = false } catch { pdfURL = nil; exportFailed = true }
     }
 }
 

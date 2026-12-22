@@ -17,6 +17,7 @@ struct AudioCompressView: View {
     @State private var targetMB: Double = 10
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var resultBytes = 0
     @State private var resultLevel: AudioConvert.Level = .balanced
@@ -103,7 +104,7 @@ struct AudioCompressView: View {
             Button { run() } label: {
                 Label(L("Compress"), systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity)
             }.primaryButton().disabled(working)
-            if working { ToolProgressBar(value: progress, label: "Compressing…") }
+            if working { ToolProgressBar(value: progress, label: "Compressing…") ; StopJob { stop() } }
             Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
                 .frame(maxWidth: .infinity)
         }
@@ -148,6 +149,9 @@ struct AudioCompressView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -175,9 +179,10 @@ struct AudioCompressView: View {
         working = true; errorText = nil; progress = 0
         let pick = chosen.level
         let name = fileName.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
-        Task {
+        runTask = Task {
             let outcome = await AudioConvert.compress(src, level: pick) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let made):

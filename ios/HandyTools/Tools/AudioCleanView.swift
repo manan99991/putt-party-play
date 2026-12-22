@@ -18,6 +18,7 @@ struct AudioCleanView: View {
     @State private var format: AudioConvert.Format = .m4a
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var errorText: String?
     @State private var showFiles = false
@@ -103,6 +104,7 @@ struct AudioCleanView: View {
 
             if working {
                 ToolProgressBar(value: progress, label: "Cleaning up your audio…")
+                StopJob { stop() }
             }
 
             Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
@@ -195,6 +197,9 @@ struct AudioCleanView: View {
 
     // MARK: - Actions
 
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
+
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -233,11 +238,12 @@ struct AudioCleanView: View {
         let opts = AudioClean.Options(highPass: highPass, reduceNoise: reduceNoise,
                                       normalize: normalize, strength: strength)
         let target = format, name = safeName(fileName)
-        Task {
+        runTask = Task {
             let outcome = await AudioClean.clean(src, options: opts, format: target) { p in
                 Task { @MainActor in progress = p }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):

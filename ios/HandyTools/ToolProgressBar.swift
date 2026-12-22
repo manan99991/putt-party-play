@@ -372,3 +372,9 @@ struct EstimatedProgressBar: View {
         return "\(L("Taking a little longer than usual")) · \(Int(elapsed.rounded()))s"
     }
 }
+
+/// Under the bar of a job that can take a while. Nothing picked is lost by it.
+struct StopJob: View {
+    let act: () -> Void
+    var body: some View { Button(L("Stop"), action: act).textButton().frame(maxWidth: .infinity).accessibilityIdentifier("job-stop") }
+}

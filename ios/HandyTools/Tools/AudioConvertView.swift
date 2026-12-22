@@ -14,6 +14,7 @@ struct AudioConvertView: View {
     @State private var format: AudioConvert.Format = .m4a
     @State private var progress: Double = 0
     @State private var working = false
+    @State private var runTask: Task<Void, Never>?
     @State private var resultURL: URL?
     @State private var errorText: String?
     @State private var showFiles = false
@@ -121,6 +122,7 @@ struct AudioConvertView: View {
 
             if working {
                 ToolProgressBar(value: progress, label: "Converting to \(format.ext.uppercased())…")
+                StopJob { stop() }
             }
 
             Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
@@ -161,11 +163,14 @@ struct AudioConvertView: View {
                 Button { runBatch() } label: { Label("\(L("Convert all to")) \(format.ext.uppercased())", systemImage: "arrow.right.circle").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working).accessibilityIdentifier("audio-convert-all")
             }
-            if working { ToolProgressBar(value: progress, label: "\(L("Converting")) \(min(batchDone.count + batchFailed + 1, batch.count)) / \(batch.count)…") }
+            if working { ToolProgressBar(value: progress, label: "\(L("Converting")) \(min(batchDone.count + batchFailed + 1, batch.count)) / \(batch.count)…") ; StopJob { stop() } }
             Button(L("Choose different files")) { batch = []; batchDone = []; batchFailed = 0 }.textButton().font(HandyFont.caption)
         }
         .cardStyle(padding: HandySpacing.s12)
     }
+
+    /// Stop: the page is free at once, what was picked stays, and whatever the stopped job still hands back is ignored.
+    private func stop() { runTask?.cancel(); runTask = nil; working = false; progress = 0; errorText = nil; HandyHaptics.light() }
 
     private func loadBatch(_ urls: [URL]) {
         var out: [URL] = []
@@ -193,12 +198,14 @@ struct AudioConvertView: View {
         working = true; batchDone = []; batchFailed = 0; progress = 0
         let outDir = FileManager.default.temporaryDirectory.appendingPathComponent("converted-\(UUID().uuidString.prefix(6))", isDirectory: true)
         try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-        Task {
+        runTask = Task {
             for (i, src) in list.enumerated() {
+                if Task.isCancelled { return }
                 let outcome = await AudioConvert.convert(src, to: target) { p in
                     Task { @MainActor in progress = (Double(i) + p) / Double(list.count) }
                 }
                 await MainActor.run {
+                    if Task.isCancelled { return }
                     switch outcome {
                     case .success(let tmp):
                         var named = outDir.appendingPathComponent("\(safeName(src.deletingPathExtension().lastPathComponent)).\(target.ext)")
@@ -209,7 +216,7 @@ struct AudioConvertView: View {
                     }
                 }
             }
-            await MainActor.run { working = false; progress = 1; if !batchDone.isEmpty { HandyHaptics.success() } }
+            await MainActor.run { if Task.isCancelled { return }; working = false; progress = 1; if !batchDone.isEmpty { HandyHaptics.success() } }
         }
     }
 
@@ -288,11 +295,12 @@ struct AudioConvertView: View {
         guard let src = sourceURL else { return }
         working = true; errorText = nil; progress = 0
         let target = format, name = safeName(fileName)
-        Task {
+        runTask = Task {
             let outcome = await AudioConvert.convert(src, to: target) { p in
                 Task { @MainActor in progress = p }
             }
             await MainActor.run {
+                if Task.isCancelled { return }      // stopped: this result is nobody's
                 working = false
                 switch outcome {
                 case .success(let tmp):
