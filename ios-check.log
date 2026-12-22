@@ -1,104 +1,192 @@
 == setup.log
-[32m==>[0m [1mDownloading bottle manifests[0m
-✔︎ Bottle Manifest xcodegen (2.49.1)
-[32m==>[0m [1mFetching downloads for: [32mxcodegen[39m[0m
-✔︎ Bottle xcodegen (2.49.1)
-[34m==>[0m [1mPouring xcodegen--2.49.1.arm64_golden_gate.bottle.tar.gz[0m
-🍺  /opt/homebrew/Cellar/xcodegen/2.49.1: 38 files, 10MB
-slice ios-arm64_x86_64-simulator: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
-slice ios-arm64: builtin_ops.h c_api_experimental.h c_api_opaque.h c_api_types.h c_api.h common.h operator.h profiler.h telemetry_setting.h TensorFlowLiteC.h types.h xnnpack_delegate.h 
-TensorFlowLiteC ready
-⚙️  Generating plists...
-⚙️  Generating project...
-⚙️  Writing project...
-Created project at /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools.xcodeproj
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
-
-Resolve Package Graph
-
-Fetching from https://github.com/element-hq/swift-ogg
-
-Fetching from https://github.com/superuser404notfound/FFmpegBuild
-
-Fetching from https://github.com/tsolomko/SWCompression
-
-Fetching from https://github.com/tsolomko/BitByteData
-
-Fetching from https://github.com/vector-im/opus-swift
-
-Fetching from https://github.com/vector-im/ogg-swift.git
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘FFmpegBuild’
-
-Checking out 4.1.1 of package ‘FFmpegBuild’
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
-
-Resolved source packages:
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 4.1.1
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-
-resolved source packages: SWCompression, YbridOgg, SwiftOGG, YbridOpus, Unrar, TFLite, StbVorbis, FFmpegBuild, BitByteData
 == build.log (compile errors)
-** TEST BUILD SUCCEEDED **
-== unit (0 passed) + smoke ( passed) failures
+== unit (1253 passed) + smoke (14 passed) failures
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.102) seconds
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.104) seconds
+	 Executed 4 tests, with 1 failure (0 unexpected) in 0.047 (0.048) seconds
+	 Executed 4 tests, with 14 failures (0 unexpected) in 865.790 (865.791) seconds
+	 Executed 6 tests, with 7 failures (0 unexpected) in 143.540 (143.549) seconds
+	 Executed 6 tests, with 7 failures (0 unexpected) in 23.757 (23.759) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 9.868 (9.870) seconds
+** TEST EXECUTE FAILED **
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 0 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 2 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 3 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0002951388888888889") is not greater than ("0.02") - flipbook, photo 1: corner 1 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("111.58823529411765") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - meeting-email never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - reel-captions never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - video-words never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - voice-spanish never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/StepRuleTests.swift:68: error: -[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF] : XCTAssertTrue failed - page 3 keeps its words: 2 Thid page hereSPECIMEN • 22 Dec 2026
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolLinkSafetyTests.swift:35: error: -[HandyToolsTests.ToolLinkSafetyTests testEveryReadyMadeToolTravelsWhole] : XCTAssertEqual failed: ("[HandyTools.ChainStep(block: HandyTools.Block.readText, settings: [:], only: nil, each: nil), HandyTools.ChainStep(block: HandyTools.Block.expenseRow, settings: [:], only: nil, each: nil), HandyTools.ChainStep(block: HandyTools.Block.addToList, settings: [:], only: nil, each: nil)]") is not equal to ("[HandyTools.ChainStep(block: HandyTools.Block.readText, settings: [:], only: nil, each: nil), HandyTools.ChainStep(block: HandyTools.Block.expenseRow, settings: [:], only: nil, each: nil), HandyTools.ChainStep(block: HandyTools.Block.addToList, settings: ["list": "Expenses {month}"], only: nil, each: nil)]") - receipt-run
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:41: error: -[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes] : XCTAssertLessThan failed: ("2244") is not less than ("1800") - category-phone: the main thread was blocked 2244 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("1927") is not less than ("1800") - vault: the main thread was blocked 1927 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2059") is not less than ("1800") - contacts: the main thread was blocked 2059 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:44: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("3186") is not less than ("1800") - findphone: the main thread was blocked 3186 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2712") is not less than ("1800") - shrinkphotos: the main thread was blocked 2712 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:49: error: -[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes] : XCTAssertLessThan failed: ("2799") is not less than ("1800") - cleaner: the main thread was blocked 2799 ms (bar 1800 ms) — a freeze
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("2526") is not less than ("1800") - startup: the main thread was blocked 2526 ms (bar 1800 ms) during launch — a startup freeze
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "meeting-email".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-notes".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-tasks".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "reel-captions".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "video-words".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "voice-spanish".
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' failed (12.096 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' failed (795.538 seconds).
+Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' failed (3.782 seconds).
+Test Case '-[HandyToolsTests.ToolLinkSafetyTests testEveryReadyMadeToolTravelsWhole]' failed (0.007 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (15.948 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' failed (37.382 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' failed (11.826 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (56.042 seconds).
 == tests (last 80; a final 'started' with no result is the one that hung)
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (89.849 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
+SMOKE| pdfconvert opening at 2026-12-22 09:42:47 +0000
+SMOKE| pdfpages opening at 2026-12-22 09:42:56 +0000
+SMOKE| pdfsign opening at 2026-12-22 09:43:04 +0000
+SMOKE| pdfprotect opening at 2026-12-22 09:43:13 +0000
+SMOKE| pdfsearchable opening at 2026-12-22 09:43:22 +0000
+SMOKE| pdfform opening at 2026-12-22 09:43:31 +0000
+SMOKE| zipmaker opening at 2026-12-22 09:43:40 +0000
+SMOKE| celebrate opening at 2026-12-22 09:43:49 +0000
+SMOKE| animate opening at 2026-12-22 09:43:58 +0000
+SMOKE| collage opening at 2026-12-22 09:44:06 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (88.042 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
+SMOKE| faceemoji opening at 2026-12-22 09:44:15 +0000
+SMOKE| comicstrip opening at 2026-12-22 09:44:24 +0000
+SMOKE| sticker opening at 2026-12-22 09:44:32 +0000
+SMOKE| audioconvert opening at 2026-12-22 09:44:41 +0000
+SMOKE| audiocompress opening at 2026-12-22 09:44:50 +0000
+SMOKE| ringtone opening at 2026-12-22 09:44:58 +0000
+SMOKE| audioedit opening at 2026-12-22 09:45:07 +0000
+SMOKE| audiomix opening at 2026-12-22 09:45:16 +0000
+SMOKE| audiotags opening at 2026-12-22 09:45:24 +0000
+SMOKE| audioclean opening at 2026-12-22 09:45:33 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (86.872 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
+SMOKE| meetingnotes opening at 2026-12-22 09:45:42 +0000
+SMOKE| soundboard opening at 2026-12-22 09:45:51 +0000
+SMOKE| translate opening at 2026-12-22 09:45:59 +0000
+SMOKE| voicenotes opening at 2026-12-22 09:46:08 +0000
+SMOKE| shield opening at 2026-12-22 09:46:17 +0000
+SMOKE| contacts opening at 2026-12-22 09:46:25 +0000
+SMOKE| light opening at 2026-12-22 09:46:36 +0000
+SMOKE| measure opening at 2026-12-22 09:46:47 +0000
+SMOKE| gpsdash opening at 2026-12-22 09:46:56 +0000
+SMOKE| audiolab opening at 2026-12-22 09:47:07 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (93.843 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
+SMOKE| rest opening at 2026-12-22 09:47:16 +0000
+SMOKE| seeread opening at 2026-12-22 09:47:27 +0000
+SMOKE| colorvision opening at 2026-12-22 09:47:36 +0000
+SMOKE| fileviewer opening at 2026-12-22 09:47:45 +0000
+SMOKE| pricecheck opening at 2026-12-22 09:47:53 +0000
+SMOKE| vault opening at 2026-12-22 09:48:02 +0000
+SMOKE| speechnotes opening at 2026-12-22 09:48:11 +0000
+SMOKE| audiostudio opening at 2026-12-22 09:48:19 +0000
+SMOKE| post opening at 2026-12-22 09:48:28 +0000
+SMOKE| invoice opening at 2026-12-22 09:48:38 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (91.534 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
+SMOKE| mileage opening at 2026-12-22 09:48:47 +0000
+SMOKE| pricelist opening at 2026-12-22 09:48:56 +0000
+SMOKE| funny opening at 2026-12-22 09:49:05 +0000
+SMOKE| beatreel opening at 2026-12-22 09:49:13 +0000
+SMOKE| trailer opening at 2026-12-22 09:49:22 +0000
+SMOKE| magnify opening at 2026-12-22 09:49:30 +0000
+SMOKE| shareready opening at 2026-12-22 09:49:39 +0000
+SMOKE| lens opening at 2026-12-22 09:49:47 +0000
+SMOKE| livecaptions opening at 2026-12-22 09:49:56 +0000
+SMOKE| describe opening at 2026-12-22 09:50:05 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (86.374 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
+SMOKE| meme opening at 2026-12-22 09:50:14 +0000
+SMOKE| scenes opening at 2026-12-22 09:50:22 +0000
+SMOKE| findphone opening at 2026-12-22 09:50:31 +0000
+SMOKE| fixit opening at 2026-12-22 09:50:40 +0000
+SMOKE| subfinder opening at 2026-12-22 09:50:50 +0000
+SMOKE| parksign opening at 2026-12-22 09:51:00 +0000
+SMOKE| billsplit opening at 2026-12-22 09:51:08 +0000
+SMOKE| accident opening at 2026-12-22 09:51:17 +0000
+SMOKE| inventory opening at 2026-12-22 09:51:29 +0000
+SMOKE| terms opening at 2026-12-22 09:51:38 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (92.831 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.447 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.628 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 840.959 (840.971) seconds
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.102) seconds
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.104) seconds
 == unit.log raw tail (for when nothing ran)
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
 
-xcodebuild: error: Unable to find a device matching the provided destination specifier:
-		{ id:67A19394-84B0-410F-B0E3-A58B4380B622 }
+Failing tests:
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	StepRuleTests.testAPhotoStepOnEveryPageOfAPDF()
+	ToolLinkSafetyTests.testEveryReadyMadeToolTravelsWhole()
 
-	The requested device could not be found because no available devices matched the request.
+** TEST EXECUTE FAILED **
 
-	Destinations compatible with the "HandyTools" scheme:
-		{ platform:macOS, arch:arm64e, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:x86_64, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:Mac Catalyst, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:DriverKit, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:DriverKit, id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64e, variant:Designed for [iPad,iPhone], id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:b1fcba5b1c1e0ea660a5ae138c6e6db6707d183f, name:My Mac }
-		{ platform:DriverKit, name:Any DriverKit Host }
-		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
-		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
-		{ platform:macOS, name:Any Mac }
-		{ platform:macOS, variant:Mac Catalyst, name:Any Mac }
-		{ platform:tvOS, id:dvtdevice-DVTiOSDevicePlaceholder-appletvos:placeholder, name:Any tvOS Device }
-		{ platform:tvOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-appletvsimulator:placeholder, name:Any tvOS Simulator Device }
-		{ platform:visionOS, id:dvtdevice-DVTiOSDevicePlaceholder-xros:placeholder, name:Any visionOS Device }
-		{ platform:visionOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-xrsimulator:placeholder, name:Any visionOS Simulator Device }
-		{ platform:watchOS, id:dvtdevice-DVTiOSDevicePlaceholder-watchos:placeholder, name:Any watchOS Device }
-		{ platform:watchOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-watchsimulator:placeholder, name:Any watchOS Simulator Device }
+Testing started
 == smoke.log raw tail
+    t =    12.17s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    12.17s Get number of matches for: Descendants matching type Any
+    t =    12.46s Terminate com.tenzy.toolkit:32733
+    t =    13.55s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (13.628 seconds).
+Test Suite 'ToolSmokeTests' passed at 2026-12-22 03:52:10.126.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 840.959 (840.971) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-22 03:52:10.130.
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.102) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 03:52:10.130.
+	 Executed 18 tests, with 7 failures (0 unexpected) in 1173.068 (1173.104) seconds
+2026-12-22 03:52:24.991 xcodebuild[19195:1755096] [MT] IDETestOperationsObserverDebug: 1210.221 elapsed -- Testing started completed.
+2026-12-22 03:52:24.991 xcodebuild[19195:1755096] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:52:24.991 xcodebuild[19195:1755096] [MT] IDETestOperationsObserverDebug: 1210.221 sec, +1210.221 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
+
+Failing tests:
+	FreezeGateTests.testColdLaunchToFirstPaintNeverHangs()
+	FreezeGateTests.testFreeUpSpaceNeverFreezes()
+	FreezeGateTests.testFreeUpSpaceNeverFreezes()
+	FreezeGateTests.testPhoneHubNeverFreezes()
+	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
+	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
+	FreezeGateTests.testPhoneShelfToolsNeverFreeze()
+
+** TEST EXECUTE FAILED **
+
+Testing started
