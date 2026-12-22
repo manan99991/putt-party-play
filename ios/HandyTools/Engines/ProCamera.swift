@@ -407,20 +407,17 @@ import UniformTypeIdentifiers
         return CIImage(cvPixelBuffer: buf, options: [.colorSpace: space])
     }
 
-    nonisolated func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        if output is AVCaptureAudioDataOutput { recorder?.appendAudio(sampleBuffer); return }
-        guard let pb = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        if let r = recorder { r.appendVideo(pb, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer)) }
-        let ci = CIImage(cvPixelBuffer: pb)
-        nonisolated(unsafe) let frame = ci
+    /// One more frame into a long exposure, when one is running.
+    nonisolated func average(_ ci: CIImage) {
         if accTarget > 0, accCount < accTarget {
             // running mean: acc = acc·(n/(n+1)) + frame·(1/(n+1)); rendered small to keep it real-time
             let small = ci.transformed(by: CGAffineTransform(scaleX: 0.5, y: 0.5))
             let n = Double(accCount)
             var next = small
+            // 22 Dec: the two weighted halves were ADDED, and adding pictures adds how solid they are as well (1 + 1 + …), so
+            // every long exposure was saved blown out to white. A blend between the two keeps it at 1.
             if let acc = accumulator {
-                let a = ProImage.scale(acc, by: n / (n + 1)), b = ProImage.scale(small, by: 1 / (n + 1))
-                let f = CIFilter.additionCompositing(); f.inputImage = a; f.backgroundImage = b
+                let f = CIFilter.dissolveTransition(); f.inputImage = acc; f.targetImage = small; f.time = Float(1 / (n + 1))
                 next = f.outputImage?.cropped(to: small.extent) ?? small
             }
             // Flatten into our own buffer right now so the camera's frame buffer is released immediately.
@@ -432,6 +429,15 @@ import UniformTypeIdentifiers
                 if done { self.accTarget = 0; self.accumulating = false }   // ends the exposure → the view saves it
             }
         }
+    }
+
+    nonisolated func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        if output is AVCaptureAudioDataOutput { recorder?.appendAudio(sampleBuffer); return }
+        guard let pb = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        if let r = recorder { r.appendVideo(pb, at: CMSampleBufferGetPresentationTimeStamp(sampleBuffer)) }
+        let ci = CIImage(cvPixelBuffer: pb)
+        nonisolated(unsafe) let frame = ci
+        average(ci)
         Task { @MainActor in self.latest = frame }
     }
 }

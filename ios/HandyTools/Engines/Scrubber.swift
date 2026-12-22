@@ -215,28 +215,67 @@ enum Scrubber {
     /// with no metadata. Detection is throttled (a few times a second, reused in between) so it stays
     /// feasible on a phone; blocks are padded to cover motion between detections. Returns nil if the
     /// device can't process the video (caller surfaces an error — quota is never spent on nil).
-    static func scrubVideo(_ url: URL, progress: ((Double) -> Void)? = nil) async -> URL? {
+    static func scrubVideo(_ url: URL, progress: ((Double) -> Void)? = nil) async -> URL? { await cleaned(url, progress: progress)?.url }
+
+    /// The clean video, and whether anything personal was found to cover.
+    /// 22 Dec: it looked and covered in one go, so a number that was missed at one look (the first one, in the test) stood
+    /// readable until the next. Now the whole clip is looked at first, and what is seen at any moment is covered a little
+    /// before and after it too: one missed look can't show anything.
+    static func cleaned(_ url: URL, progress: ((Double) -> Void)? = nil) async -> (url: URL, found: Bool)? {
         let asset = AVURLAsset(url: url)
-        guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false else { return nil }
-        let redactor = VideoRedactor()
+        guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false,
+              let seconds = try? await asset.load(.duration).seconds, seconds > 0 else { return nil }
+        guard let seen = await looks(asset, seconds: seconds, progress: { progress?($0 * 0.6) }) else { return nil }
+        let live = VideoRedactor()
         let comp = AVMutableVideoComposition(asset: asset) { request in
-            let src = request.sourceImage
+            let src = request.sourceImage, t = request.compositionTime.seconds
             let ext = src.extent
             var out = src
-            for r in redactor.rects(for: src, at: request.compositionTime.seconds) {
-                let rc = CGRect(x: r.minX * ext.width, y: (1 - r.maxY) * ext.height, width: r.width * ext.width, height: r.height * ext.height)
+            // A stretch that couldn't be looked at ahead is looked at now, frame by frame.
+            for r in seen.rects(around: t) ?? live.rects(for: src, at: t) {
+                let rc = CGRect(x: ext.minX + r.minX * ext.width, y: ext.minY + (1 - r.maxY) * ext.height, width: r.width * ext.width, height: r.height * ext.height)
                     .insetBy(dx: -ext.width * 0.012, dy: -ext.height * 0.012).intersection(ext)
                 if !rc.isNull, !rc.isEmpty { out = CIImage(color: .black).cropped(to: rc).composited(over: out) }
             }
             request.finish(with: out, context: nil)
         }
-        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
+        guard !Task.isCancelled, let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let outURL = VideoEngine.tempURL("mp4")
         session.outputURL = outURL; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []
-        let poll = Task { while !Task.isCancelled { progress?(Double(session.progress)); try? await Task.sleep(nanoseconds: 300_000_000) } }
-        await session.export()
+        let poll = Task { while !Task.isCancelled { progress?(0.6 + 0.4 * Double(session.progress)); try? await Task.sleep(nanoseconds: 300_000_000) } }
+        await withTaskCancellationHandler { await session.export() } onCancel: { session.cancelExport() }
         poll.cancel()
-        return session.status == .completed ? outURL : nil
+        guard session.status == .completed, !Task.isCancelled else { try? FileManager.default.removeItem(at: outURL); return nil }
+        return (outURL, seen.looks.contains { !$0.rects.isEmpty } || live.found)
+    }
+
+    /// What was personal, and where, at each moment that was looked at.
+    struct Seen: Sendable {
+        var looks: [(t: Double, rects: [CGRect])]
+        /// Everything seen from a third of a second before to a third of a second after. nil: nobody looked around then.
+        func rects(around t: Double) -> [CGRect]? {
+            let near = looks.filter { abs($0.t - t) <= 0.34 }
+            return near.isEmpty ? nil : near.flatMap(\.rects)
+        }
+    }
+    static let every = 0.12
+
+    private static func looks(_ asset: AVAsset, seconds: Double, progress: (Double) -> Void) async -> Seen? {
+        let gen = AVAssetImageGenerator(asset: asset)
+        gen.appliesPreferredTrackTransform = true
+        gen.maximumSize = CGSize(width: 1920, height: 1920)
+        gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = CMTime(seconds: 0.04, preferredTimescale: 600)
+        let times = stride(from: 0, to: seconds, by: every).map { CMTime(seconds: $0, preferredTimescale: 600) }
+        var seen = Seen(looks: []), n = 0
+        for await r in gen.images(for: times) {
+            if Task.isCancelled { gen.cancelAllCGImageGeneration(); return nil }
+            if case .success(let want, let image, let real) = r {
+                let found = autoreleasepool { detectRects(CIImage(cgImage: image)) }
+                seen.looks.append((min(want.seconds, real.seconds), found))
+            }
+            n += 1; progress(Double(n) / Double(times.count))
+        }
+        return seen
     }
 
     /// Small static map with a pin — the "oh, it knows where I live" moment that makes people strip it.
@@ -261,14 +300,18 @@ enum Scrubber {
 /// Throttled per-frame redaction rects for video — detect a few times a second, reuse in between so a
 /// whole clip doesn't run Vision on every single frame.
 private final class VideoRedactor {
-    private var lastRects: [CGRect] = []
+    private var lastRects: [CGRect] = [], before: [CGRect] = []
     private var lastT = -1.0
-    private let interval = 0.3
+    private(set) var found = false
+    /// 22 Dec: looked every 0.3 s and covered only where the face was then, so someone walking stepped out of the box. Looks
+    /// more often now, and keeps the place it was a moment before covered as well: covering too much is the right mistake here.
+    private let interval = 0.12
     func rects(for ci: CIImage, at t: Double) -> [CGRect] {
         if lastT < 0 || abs(t - lastT) >= interval {
-            lastRects = Scrubber.detectRects(ci)
+            before = abs(t - lastT) < 1 ? lastRects : []
+            lastRects = Scrubber.detectRects(ci); if !lastRects.isEmpty { found = true }
             lastT = t
         }
-        return lastRects
+        return lastRects + before
     }
 }

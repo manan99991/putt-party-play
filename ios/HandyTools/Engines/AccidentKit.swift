@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import CoreText
 import Vision
 
 /// Car Accident Kit (11 Dec): the calm checklist for the minutes after a crash, the other driver's details read
@@ -110,17 +111,30 @@ enum AccidentKit {
         var photos: [UIImage] = []
     }
 
-    /// A one-file report for the insurer: the facts on page one, the photos after, two to a page.
+    /// A one-file report for the insurer: the facts first, on as many pages as they need, the photos after, two to a page.
     static func pdf(_ r: Report) -> Data {
         let page = CGRect(x: 0, y: 0, width: 612, height: 792)
         return UIGraphicsPDFRenderer(bounds: page).pdfData { ctx in
             ctx.beginPage()
             var y: CGFloat = 48
             func text(_ s: String, _ size: CGFloat, _ w: UIFont.Weight = .regular, color: UIColor = .black) {
-                let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: w), .foregroundColor: color]
-                let h = (s as NSString).boundingRect(with: CGSize(width: 516, height: 800), options: .usesLineFragmentOrigin, attributes: a, context: nil).height
-                (s as NSString).draw(in: CGRect(x: 48, y: y, width: 516, height: h + 2), withAttributes: a)
-                y += h + 6
+                let style = NSMutableParagraphStyle(); style.lineBreakMode = .byWordWrapping
+                let whole = NSAttributedString(string: s, attributes: [.font: UIFont.systemFont(ofSize: size, weight: w), .foregroundColor: color, .paragraphStyle: style])
+                let setter = CTFramesetterCreateWithAttributedString(whole); var from = 0
+                // What doesn't fit goes on to the next page (22 Dec: a long account ran off the bottom of page one and was lost).
+                while from < whole.length {
+                    if 744 - y < size * 1.6 { ctx.beginPage(); y = 48 }
+                    var fits = CFRange()
+                    let need = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(location: from, length: 0), nil, CGSize(width: 516, height: 744 - y), &fits)
+                    guard fits.length > 0 else { if y > 48 { ctx.beginPage(); y = 48; continue }; break }
+                    let h = ceil(need.height) + 2
+                    // Drawn by the same setter that measured it, so no line is cut off at the end of a page.
+                    let frame = CTFramesetterCreateFrame(setter, CFRange(location: from, length: fits.length), CGPath(rect: CGRect(x: 0, y: 0, width: 516, height: h), transform: nil), nil)
+                    let shown = CTFrameGetVisibleStringRange(frame); if shown.length > 0 { fits.length = shown.length }
+                    let cg = ctx.cgContext; cg.saveGState(); cg.textMatrix = .identity; cg.translateBy(x: 48, y: y + h); cg.scaleBy(x: 1, y: -1)
+                    CTFrameDraw(frame, cg); cg.restoreGState()
+                    y += h + 4; from += fits.length
+                }
             }
             text(L("Accident report"), 24, .bold)
             text(r.when.formatted(date: .complete, time: .shortened) + (r.place.isEmpty ? "" : " · " + r.place), 11, color: .darkGray)
