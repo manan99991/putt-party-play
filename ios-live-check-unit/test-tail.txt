@@ -1,40 +1,40 @@
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:05:29.897025-0600 HandyTools[4085:1683208] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
-ENTRY|comicstrip|image|good|PASS|0.222|
-2026-12-22 03:05:30.129101-0600 HandyTools[4085:1683801] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:05:30.129411-0600 HandyTools[4085:1683801] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:05:32.382966-0600 HandyTools[4085:1683801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:05:36.902301-0600 HandyTools[4085:1683208] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|comicstrip|image|damaged|n/a|0.000|
-2026-12-22 03:05:41.461305-0600 HandyTools[4085:1683208] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|scenes|image|good|PASS|0.087|
-2026-12-22 03:05:46.106394-0600 HandyTools[4085:1684497] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:05:50.621236-0600 HandyTools[4085:1685127] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|scenes|image|damaged|n/a|0.000|
-2026-12-22 03:05:54.963631-0600 HandyTools[4085:1685558] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:05:55.162925-0600 HandyTools[4085:1685558] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:05:58.085532-0600 HandyTools[4085:1684497] [default] CSU exception: Failed to create espresso context.
-2026-12-22 03:05:58.112585-0600 HandyTools[4085:1685556] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:05:58.112731-0600 HandyTools[4085:1685556] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:05:58.112884-0600 HandyTools[4085:1685556] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:05:58.113087-0600 HandyTools[4085:1685556] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:05:58.116993-0600 HandyTools[4085:1684497] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:05:58.117114-0600 HandyTools[4085:1684497] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:05:58.117225-0600 HandyTools[4085:1684497] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:05:58.117472-0600 HandyTools[4085:1684497] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:05:58.248149-0600 HandyTools[4085:1685560] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
-2026-12-22 03:05:58.356856-0600 HandyTools[4085:1685556] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:05:58.357365-0600 HandyTools[4085:1685556] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-ENTRY|meme|image|good|PASS|0.184|
-2026-12-22 03:05:59.718445-0600 HandyTools[4085:1685125] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 03:06:04.369145-0600 HandyTools[4085:1659118] [BackgroundTask] Background Task 5 ("tenzy-tool"), was created over 30 seconds ago. In applications running in the background, this creates a risk of termination. Remember to call UIApplication.endBackgroundTask(_:) for your task in a timely manner to avoid this.
-2026-12-22 03:06:08.810176-0600 HandyTools[4085:1685125] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|meme|image|damaged|n/a|0.000|
-2026-12-22 03:06:13.368486-0600 HandyTools[4085:1686108] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|menu|image|good|PASS|0.291|
-2026-12-22 03:06:17.899547-0600 HandyTools[4085:1686109] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 03:15:59.934382-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.934444-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.945040-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.945095-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.955334-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.955376-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.966405-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.966464-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.979380-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.979433-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.993323-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:15:59.993383-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.009916-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.009977-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.026113-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.026174-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.042562-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.042621-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.059803-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.059862-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.078383-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.078432-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.085064-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 03:16:00.085118-0600 HandyTools[4085:1710674] [] (Fig) signalled err=-12900 at <>:1250
+MATRIX|video-gif|PASS|0.6s|
+MATRIX|video-words|speech permission 0 (0 not asked, 1 refused, 3 allowed)
+2026-12-22 03:16:00.191643-0600 HandyTools[4085:1710687] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 03:16:00.192131-0600 HandyTools[4085:1710687] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 03:16:00.634153-0600 HandyTools[4085:1710674] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 03:16:00.634252-0600 HandyTools[4085:1710674] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 03:16:00.639399-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 03:16:00.639434-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 03:16:00.639470-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 03:16:00.639492-0600 HandyTools[4085:1710674] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 03:16:00.640403-0600 HandyTools[4085:1710658] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 03:16:00.640449-0600 HandyTools[4085:1710658] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 03:16:02.792058-0600 HandyTools[4085:1710674] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 03:16:07.428117-0600 HandyTools[4085:1709415] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 03:16:12.045204-0600 HandyTools[4085:1710686] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 03:16:21.266228-0600 HandyTools[4085:1709415] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

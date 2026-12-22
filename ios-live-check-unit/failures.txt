@@ -1,4 +1,4 @@
-passed: 378
+passed: 439
 	 Executed 6 tests, with 7 failures (0 unexpected) in 23.757 (23.759) seconds
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 0 isn't there in its own colour
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 2 isn't there in its own colour
@@ -7,4 +7,8 @@ passed: 378
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: upside down
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("111.58823529411765") is not less than ("0.0") - flipbook, photo 1: upside down
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-notes".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-tasks".
 Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' failed (12.096 seconds).
