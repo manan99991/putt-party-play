@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.UnderstandTests testMixedAlphabetMisreadsAreDropped]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' passed (0.000 seconds).
-Test Suite 'UnderstandTests' passed at 2026-12-22 01:31:07.030.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.023 (0.024) seconds
-Test Suite 'UntangleFixedTimeTests' started at 2026-12-22 01:31:07.030.
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testATimeIsNotAListColon]' started.
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testATimeIsNotAListColon]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testReadsTimes]' started.
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testReadsTimes]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testTheDentistIsAtTwo]' started.
-Test Case '-[HandyToolsTests.UntangleFixedTimeTests testTheDentistIsAtTwo]' passed (0.016 seconds).
-Test Suite 'UntangleFixedTimeTests' passed at 2026-12-22 01:31:07.056.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
-Test Suite 'UpsideDownPageTests' started at 2026-12-22 01:31:07.056.
-Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' started.
-Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' passed (0.082 seconds).
-Test Suite 'UpsideDownPageTests' passed at 2026-12-22 01:31:07.138.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.082 (0.082) seconds
-Test Suite 'VaultExpiryTests' started at 2026-12-22 01:31:07.138.
-Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.000 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-22 01:31:07.143.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-22 01:31:07.143.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-22 01:31:07.150513-0600 HandyTools[68508:1476752] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:31:07.151029-0600 HandyTools[68508:1476752] [] (Fig) signalled err=-12900 at <>:2705
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	LegacyVideoDecoderTests.testAJumpLandsWhereItWasAsked()
+	LegacyVideoDecoderTests.testAJumpLandsWhereItWasAsked()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	VideoFXTests.testEveryVibeIsDistinctAndNamed()
+
+** TEST EXECUTE FAILED **
+
+Testing started

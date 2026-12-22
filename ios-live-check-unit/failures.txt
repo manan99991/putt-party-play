@@ -1,7 +1,8 @@
-passed: 1167
+passed: 1213
 	 Executed 4 tests, with 39 failures (0 unexpected) in 1339.353 (1339.355) seconds
 	 Executed 6 tests, with 15 failures (0 unexpected) in 22.435 (22.437) seconds
 	 Executed 6 tests, with 2 failures (0 unexpected) in 1.271 (1.273) seconds
+	 Executed 7 tests, with 1 failure (0 unexpected) in 0.832 (0.834) seconds
 	 Executed 8 tests, with 3 failures (0 unexpected) in 4.875 (4.877) seconds
 [0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.0") +/- ("0.25")
 [0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.2016") +/- ("0.25")
@@ -53,6 +54,7 @@ passed: 1167
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "green", "blue", "yellow"]") is not equal to ("["black", "yellow", "red", "green"]") - turned 180
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "red", "white"]") is not equal to ("["black", "blue", "yellow", "red"]") - turned 270
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "white", "white"]") is not equal to ("["black", "red", "green", "blue"]") - turned 90
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFXTests.swift:120: error: -[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed] : XCTAssertEqual failed: ("10") is not equal to ("11")
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "memo-to-notes".
@@ -72,3 +74,4 @@ Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticF
 Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' failed (40.661 seconds).
 Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked]' failed (0.018 seconds).
 Test Case '-[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage]' failed (0.040 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' failed (0.020 seconds).
