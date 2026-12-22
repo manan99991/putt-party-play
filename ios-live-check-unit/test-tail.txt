@@ -1,40 +1,40 @@
-<unknown>:0: warning: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-2026-12-22 01:00:56.261980-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.262039-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.268104-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.268163-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.273880-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.273929-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.280470-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.280521-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.286052-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.286098-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.291603-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.291676-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.297199-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.297247-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.308523-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.308570-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.314005-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.314048-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.319449-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.319494-0600 HandyTools[68508:1435128] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.390527-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.390578-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.397176-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-22 01:00:56.397218-0600 HandyTools[68508:1435127] [] (Fig) signalled err=-12900 at <>:1250
-ENTRY|video|video|good|PASS|0.150
-2026-12-22 01:00:57.099495-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-22 01:00:57.100349-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-22 01:00:57.111880-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-22 01:00:57.233340-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-22 01:00:57.234327-0600 HandyTools[68508:1435115] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|video|video|damaged|PASS|0.131
-2026-12-22 01:00:59.508836-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-22 01:00:59.509599-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-ENTRY|post|video|good|PASS|0.166
-2026-12-22 01:01:00.382651-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "tiktok://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-22 01:01:00.383053-0600 HandyTools[68508:1421397] -canOpenURL: failed for URL: "snssdk1233://" - error: "The operation couldn’t be completed. (OSStatus error -10814.)"
-2026-12-22 01:01:00.384212-0600 HandyTools[68508:1435261] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-2026-12-22 01:01:00.414727-0600 HandyTools[68508:1435261] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-ENTRY|post|video|damaged|PASS|0.162
+2026-12-22 01:07:16.763266-0600 HandyTools[68508:1440823] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
+2026-12-22 01:07:16.763561-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|voice-radio|damaged|OK
+2026-12-22 01:07:16.764205-0600 HandyTools[68508:1439490] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
+2026-12-22 01:07:16.764437-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
+2026-12-22 01:07:16.764496-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
+2026-12-22 01:07:16.764552-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|voice-radio|empty|OK
+2026-12-22 01:07:16.765215-0600 HandyTools[68508:1439490] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
+2026-12-22 01:07:16.765487-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|voice-whisper|damaged|OK
+2026-12-22 01:07:16.766092-0600 HandyTools[68508:1441198] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
+2026-12-22 01:07:16.766316-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
+2026-12-22 01:07:16.766376-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
+2026-12-22 01:07:16.766428-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|voice-whisper|empty|OK
+2026-12-22 01:07:16.767273-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
+MATRIX|video-voice|damaged|OK
+MATRIX|before-after|damaged|OK
+MATRIX|before-after|empty|OK
+MATRIX|photo-sell|damaged|OK
+MATRIX|photo-sell|empty|OK
+MATRIX|letter-listen|damaged|OK
+MATRIX|letter-listen|empty|OK
+MATRIX|lecture-summary|damaged|HANG
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a damaged file
+MATRIX|lecture-summary|empty|HANG
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a empty file
+MATRIX|meeting-email|damaged|HANG
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a damaged file
+2026-12-22 01:09:49.035160-0600 HandyTools[68508:1442430] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+MATRIX|meeting-email|empty|HANG
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a empty file
+MATRIX|voice-spanish|damaged|HANG
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "voice-spanish".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a damaged file
