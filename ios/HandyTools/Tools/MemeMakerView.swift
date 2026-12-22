@@ -85,6 +85,7 @@ struct MemeMakerView: View {
 
     private func take(_ img: UIImage) {
         photo = img.resized(maxDimension: 1400).normalizedUp(); ideas = []
+        writing = false   // jokes still being written are for the last photo
         if top.isEmpty && bottom.isEmpty { top = "WHEN SOMEONE SAYS"; bottom = "\u{201C}QUICK QUESTION\u{201D}" }
         rerender()
         write()   // jokes written straight away, so the first look is already funny
@@ -93,12 +94,14 @@ struct MemeMakerView: View {
     private func write() {
         guard !writing else { return }
         writing = true
-        let p = photo
+        let p = photo, wasTop = top, wasBottom = bottom
         Task {
             let got = await MemeWriter.suggest(for: p)
             await MainActor.run {
+                guard photo === p else { return }     // a newer photo is up
                 writing = false; ideas = got
-                if let first = got.first { top = first.top; bottom = first.bottom }
+                // Words typed while the ideas were being written stay; the ideas are there to tap.
+                if let first = got.first, top == wasTop, bottom == wasBottom { top = first.top; bottom = first.bottom }
             }
         }
     }

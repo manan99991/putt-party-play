@@ -162,7 +162,7 @@ struct AudioCompressView: View {
         resultURL = nil; errorText = nil; progress = 0; seconds = 0
         Task {
             let d = (try? await AVURLAsset(url: local).load(.duration))?.seconds ?? 0
-            await MainActor.run { seconds = d.isFinite ? d : 0 }
+            await MainActor.run { if sourceURL == local { seconds = d.isFinite ? d : 0 } }
         }
     }
 

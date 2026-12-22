@@ -184,6 +184,7 @@ struct AudioConvertView: View {
             }
         }
         batch = out; batchDone = []; batchFailed = 0; sourceURL = nil; clearResult()
+        if out.count < urls.count { errorText = String(format: L("%d of %d files are here. Up to 50 at a time, and some may not have opened."), out.count, urls.count) }
         if out.contains(where: { $0.pathExtension.lowercased() == "mp3" }) { format = .m4a }
     }
 
@@ -266,7 +267,7 @@ struct AudioConvertView: View {
         fileName = took.name
         sourceBytes = ((try? FileManager.default.attributesOfItem(atPath: local.path)[.size]) as? NSNumber)?.intValue ?? 0
         seconds = 0
-        Task { if let d = try? await AVURLAsset(url: local).load(.duration) { seconds = d.seconds.isFinite ? d.seconds : 0 } }
+        Task { if let d = try? await AVURLAsset(url: local).load(.duration), sourceURL == local { seconds = d.seconds.isFinite ? d.seconds : 0 } }
         sourceIsMP3 = url.pathExtension.lowercased() == "mp3"
         sourceIsVideo = ["mov", "mp4", "m4v"].contains(local.pathExtension.lowercased()) || ["mov", "mp4", "m4v"].contains(url.pathExtension.lowercased())
         if sourceIsVideo, fileName.hasPrefix("Tenzy-") || fileName.hasPrefix("Shared") { fileName = L("Video sound") }

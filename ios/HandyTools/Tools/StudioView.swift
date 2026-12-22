@@ -29,6 +29,7 @@ struct StudioView: View {
 
     @State private var pickedItem: PhotosPickerItem?
     @State private var original: UIImage?
+    @State private var runTurn = 0
     @State private var originalBytes = 0
     @State private var job: Job?
     @State private var preview: UIImage?
@@ -132,7 +133,7 @@ struct StudioView: View {
                     LinePhotosPicker(selection: $pickedItem, matching: .images) { Label(L("Another photo"), systemImage: "photo.on.rectangle.angled") }.textButton()
                     Spacer()
                     CameraButton(took: tookPhoto) { Label(L("Take a new one"), systemImage: "camera") }.textButton()
-                }
+                }.disabled(working)   // a job still running is for the photo that's here
             }
         }
         .onAppear { if Launch.sample, original == nil { original = SampleAssets.photo(); originalBytes = original?.jpegData(compressionQuality: 0.95)?.count ?? 0 } }
@@ -275,51 +276,59 @@ struct StudioView: View {
     private func run(_ j: Job) {
         guard let src = original, j != .passport else { return }
         guard Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) else { return }
+        runTurn += 1; let turn = runTurn     // the newest tap wins; an older job that ends later changes nothing
         working = true; errorText = nil; output = nil; changed = []
         let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, lk = fixLook, bg = backgrounds[bgIdx].1, cm = cutMode, backdrop = cutBackdrop, cs = cutShadow
         let rIdx = resizeIdx, sIdx = sizeLimitIdx, fmt = format
         Task { @MainActor in
-            defer { working = false }
+            defer { if turn == runTurn { working = false } }
             switch j {
             case .listing:
                 guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value,
                       let img = await Task.detached(priority: .userInitiated) { ImageStudio.listing(cut, market: market, shadow: sh) }.value
-                else { errorText = "Couldn't find the product. Try a photo with the item clearly in front."; return }
+                else { if turn == runTurn { errorText = "Couldn't find the product. Try a photo with the item clearly in front." }; return }
+                guard turn == runTurn else { return }
                 preview = img
                 changed = ["Background removed and replaced with pure white", "Centred and filling \(Int(market.fill * 100))% of a square", "\(Int(market.side)) × \(Int(market.side)) px for \(market.name)"] + (sh ? ["Soft shadow so it sits on the surface"] : [])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
+                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
             case .profile:
                 guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.profile(src, background: pbg) }.value
-                else { errorText = "No face found. Try a photo where your face is clear and facing the camera."; return }
+                else { if turn == runTurn { errorText = "No face found. Try a photo where your face is clear and facing the camera." }; return }
+                guard turn == runTurn else { return }
                 preview = img
                 changed = ["Face centred with room above the head", "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack"] + (pbg == .blur ? ["Background softly blurred"] : pbg == .plain ? ["Background replaced with a plain colour"] : [])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
+                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
             case .fix:
                 guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.enhance(src, upscale: up, look: lk) }.value
-                else { errorText = "Couldn't fix this photo. Try another image."; return }
+                else { if turn == runTurn { errorText = "Couldn't fix this photo. Try another image." }; return }
+                guard turn == runTurn else { return }
                 preview = img
                 let c = await Task.detached(priority: .userInitiated) { ImageStudio.changes(from: src, to: img) }.value
                 changed = (c.isEmpty ? ["Light clean-up — this photo was already well exposed"] : c + ["Shadows opened up, noise smoothed, detail sharpened"]) + (lk == .natural ? [] : ["\(lk.title) look"])
-                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.95) }.value { output = .jpg(d) }
+                if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.95) }.value, turn == runTurn { output = .jpg(d) }
             case .cutout:
-                guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value else { errorText = "Couldn't find a clear subject. Try a photo with a distinct foreground."; return }
+                guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value else { if turn == runTurn { errorText = "Couldn't find a clear subject. Try a photo with a distinct foreground." }; return }
                 if cm != 0, let back = cm == 2 ? backdrop : src {
                     let img = await Task.detached(priority: .userInitiated) {
                         ImageStudio.composite(cut, onImage: cm == 1 ? ImageStudio.blurred(back.resized(maxDimension: 1600), radius: 28) : back, shadow: cs)
                     }.value
+                    guard turn == runTurn else { return }
                     preview = img; changed = [cm == 1 ? "The scene softly blurred behind the subject" : "Placed on your own photo"] + (cs ? ["Soft shadow so it sits in the scene"] : [])
-                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
+                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
                 } else if let bg {
                     let img = await Task.detached(priority: .userInitiated) { ImageStudio.composite(cut, on: bg) }.value
+                    guard turn == runTurn else { return }
                     preview = img; changed = ["Background replaced"]
-                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
+                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value, turn == runTurn { output = .jpg(d) }
                 } else {
+                    guard turn == runTurn else { return }
                     preview = cut; changed = ["Background removed — see-through"]
-                    if let d = await Task.detached(priority: .userInitiated) { cut.pngData() }.value { output = .png(d) }
+                    if let d = await Task.detached(priority: .userInitiated) { cut.pngData() }.value, turn == runTurn { output = .png(d) }
                 }
             case .smaller:
                 if let sIdx {
-                    guard let d = await SizeTarget.image(src, targetBytes: SizeTarget.presets[sIdx].bytes) else { errorText = "Couldn't get under that size without ruining it. Try a larger limit."; return }
+                    guard let d = await SizeTarget.image(src, targetBytes: SizeTarget.presets[sIdx].bytes) else { if turn == runTurn { errorText = "Couldn't get under that size without ruining it. Try a larger limit." }; return }
+                    guard turn == runTurn else { return }
                     preview = UIImage(data: d); output = .jpg(d)
                     changed = ["\(SizeTarget.format(originalBytes)) → \(SizeTarget.format(d.count))"]
                 } else {
@@ -328,14 +337,15 @@ struct StudioView: View {
                         let img = src.resized(maxDimension: dim)
                         return (img, ImageStudio.encode(img, as: fmt, quality: 0.9))
                     }.value
-                    guard let d = r.1 else { errorText = "This phone can't write \(fmt.rawValue)."; return }
+                    guard let d = r.1 else { if turn == runTurn { errorText = "This phone can't write \(fmt.rawValue)." }; return }
+                    guard turn == runTurn else { return }
                     preview = r.0
                     switch fmt { case .jpg: output = .jpg(d); case .png: output = .png(d); case .heic: output = .heic(d) }
                     changed = ["Longest side \(Int(dim)) px, \(fmt.rawValue)", "\(SizeTarget.format(originalBytes)) → \(SizeTarget.format(d.count))"]
                 }
             case .passport: return
             }
-            if output != nil { _ = Usage.use("studio", limit: Limits.freeStudioPerDay); HandyHaptics.success() }
+            if turn == runTurn, output != nil { _ = Usage.use("studio", limit: Limits.freeStudioPerDay); HandyHaptics.success() }
         }
     }
 }

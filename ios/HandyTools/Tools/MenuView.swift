@@ -25,7 +25,7 @@ struct MenuView: View {
 
     private var diets: Set<MenuReader.Diet> { Set(dietsRaw.split(separator: ",").compactMap { MenuReader.Diet(rawValue: String($0)) }) }
     private var homeCurrency: String { Locale.current.currency?.identifier ?? "USD" }
-    private var rate: Double? { Double(rateText.replacingOccurrences(of: ",", with: ".")).flatMap { $0 > 0 ? $0 : nil } }
+    private var rate: Double? { Amount.parse(rateText).flatMap { $0 > 0 ? $0 : nil } }
 
     var body: some View {
         ToolPage(title: "Menu Assistant", subtitle: "Snap a menu — dishes, prices in your money, what's in each, what fits your diet.",

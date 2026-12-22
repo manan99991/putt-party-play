@@ -206,6 +206,8 @@ struct CollageView: View {
                 loading = false
                 guard !imgs.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
                 photos = imgs
+                let missed = min(items.count, 12) - imgs.count
+                if missed > 0 { errorText = String(format: L("%d of those photos couldn't be opened. The rest are here."), missed) }
                 layout = imgs.count >= 5 ? .mosaic : (imgs.count == 3 ? .hero : .grid)
                 refresh()
             }

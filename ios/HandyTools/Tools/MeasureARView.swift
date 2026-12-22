@@ -451,9 +451,10 @@ struct MeasureARView: View {
             let base = await ar.snapshot()
             let composed = base.map { label($0, with: text) }
             defer { capturing = false }
-            guard let composed else { return }
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("Measurement-\(UUID().uuidString.prefix(4)).png")
-            if let d = composed.pngData() { try? d.write(to: url) }
+            guard let composed, let d = composed.pngData(), (try? d.write(to: url)) != nil else {
+                ar.warning = "The photo didn't work. The measurement is still here, so tap the photo button again."; return
+            }
             photo = MeasurePhoto(url: url, image: composed)
         }
     }

@@ -22,6 +22,7 @@ struct VideoView: View {
     @State private var sourceBytes = 0
     /// The Photos item the video came from, so a shrunk copy can replace it ("Save and delete the big original").
     @State private var originalID: String?
+    @State private var loadTurn = 0          // the newest video picked; an older one still loading is dropped
     @State private var duration: Double = 0
     @State private var thumb: UIImage?
     @State private var mode: Mode = .shrink
@@ -438,16 +439,22 @@ struct VideoView: View {
 
     private func loadVideo(_ item: PhotosPickerItem?) {
         guard let item else { return }
-        originalID = item.itemIdentifier
+        // The library's own copy is only named once THIS video is the one on screen: "Replace the original" must never
+        // point at a different video (22 Dec: picking a second one while the first was still coming mixed them up).
+        let id = item.itemIdentifier
+        loadTurn += 1; let turn = loadTurn
+        let was = (source, originalID)
+        source = nil; originalID = nil
         bus.clear(jobKey); result = nil; errorText = nil; resultNote = nil; player?.pause(); player = nil
         Task {
-            guard let movie = await MovieImport.load(item, progress: { f in loadNote = "Getting the video ready — \(Int(f * 100))%" }) else {
-                await MainActor.run { loadNote = nil; errorText = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." }; return
+            guard let movie = await MovieImport.load(item, progress: { f in if turn == loadTurn { loadNote = "Getting the video ready — \(Int(f * 100))%" } }) else {
+                await MainActor.run { guard turn == loadTurn else { return }; loadNote = nil; (source, originalID) = was; errorText = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." }; return
             }
-            await MainActor.run { loadNote = nil }
             let d = await VideoEngine.duration(movie.url)
             let t = await VideoEngine.thumbnail(movie.url, at: min(0.5, d / 2))
             await MainActor.run {
+                guard turn == loadTurn else { return }
+                loadNote = nil; originalID = id
                 source = movie.url; sourceBytes = SizeTarget.fileSize(movie.url) ?? 0; duration = d; thumb = t
                 trimStart = 0; trimEnd = d; gifFrom = 0; gifLength = min(3, max(0.5, d))
                 if targetBytes >= sourceBytes { targetBytes = videoPresets.first(where: { $0.bytes < sourceBytes })?.bytes ?? max(1_000_000, sourceBytes / 2) }
@@ -458,6 +465,7 @@ struct VideoView: View {
 
     /// Load a video from a file (hand-off), the same way a picked one loads.
     private func open(_ url: URL) {
+        loadTurn += 1; loadNote = nil
         bus.clear(jobKey); result = nil; errorText = nil; resultNote = nil; player?.pause(); player = nil
         Task {
             let d = await VideoEngine.duration(url)
@@ -527,8 +535,7 @@ struct VideoView: View {
     }
 
     private func applyCustom() {
-        let cleaned = customValue.replacingOccurrences(of: ",", with: ".")
-        guard let v = Double(cleaned), v > 0 else { return }
+        guard let v = Amount.parse(customValue), v > 0 else { return }
         targetBytes = Int(v * (customUnitMB ? 1_000_000 : 1_000))
         errorText = nil
     }

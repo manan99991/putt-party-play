@@ -212,6 +212,7 @@ struct FaceEmojiView: View {
                 return Scrubber.thoroughFaces(cg).map { $0.insetBy(dx: -$0.width * 0.08, dy: -$0.height * 0.1) }
             }.value
             await MainActor.run {
+                guard photo === img else { return }   // a newer photo is being searched
                 finding = false
                 covers = found.map { FaceCover(rect: $0, emoji: current) }
                 addMode = found.isEmpty

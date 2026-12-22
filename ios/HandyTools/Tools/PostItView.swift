@@ -13,6 +13,7 @@ struct PostItView: View {
     @State private var source: URL?
     @State private var pick: PhotosPickerItem?
     @State private var loading: Double?
+    @State private var loadProblem: String?
     @AppStorage("post.platforms") private var chosenIDs = "tiktok"
     @AppStorage("post.captions") private var captions = true
     @State private var making = false
@@ -56,15 +57,16 @@ struct PostItView: View {
                 Label(L("Record one now"), systemImage: "video").frame(maxWidth: .infinity)
             }.secondaryButton().accessibilityIdentifier("tool-record")
             if let f = loading { ToolProgressBar(value: f, label: "Getting it ready…") }
+            if let loadProblem { Text(L(loadProblem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
 
     private func load(_ item: PhotosPickerItem) {
-        pick = nil; loading = 0
+        pick = nil; loading = 0; loadProblem = nil
         Task {
             let m = await MovieImport.load(item, progress: { f in Task { @MainActor in loading = f } })
-            await MainActor.run { loading = nil; if let m { use(m.url) } }
+            await MainActor.run { loading = nil; if let m { use(m.url) } else { loadProblem = "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again." } }
         }
     }
 

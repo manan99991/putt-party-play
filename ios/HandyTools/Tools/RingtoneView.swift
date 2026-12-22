@@ -266,13 +266,14 @@ struct RingtoneView: View {
         Task {
             let d = (try? await AVURLAsset(url: local).load(.duration))?.seconds ?? 0
             await MainActor.run {
+                guard sourceURL == local else { return }
                 total = max(0, d)
                 if total > 0 { length = min(AudioConvert.maxRingtoneSeconds, total) }
                 if total <= 0 { errorText = "That file has no audio Tenzy can read." }
             }
             // The waveform, and the best part picked for you — you can move it.
             if let lv = await RingtoneSmart.levels(local) {
-                await MainActor.run { levels = lv; if total > 0 { pickBest() } }
+                await MainActor.run { if sourceURL == local { levels = lv; if total > 0 { pickBest() } } }
             }
         }
     }

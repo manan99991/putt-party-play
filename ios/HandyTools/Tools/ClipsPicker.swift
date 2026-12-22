@@ -70,7 +70,10 @@ struct ClipsPicker: View {
                     await MainActor.run { loading = Double(i + 1) / Double(items.count) }
                 }
                 await add(urls)
-                await MainActor.run { loading = nil; if urls.isEmpty { errorText = "Those didn't load — try others." } }
+                await MainActor.run { loading = nil; 
+                    if urls.isEmpty { errorText = "Those didn't load — try others." }
+                    else if urls.count < items.count { errorText = String(format: L("%d of those didn't load. The rest are here."), items.count - urls.count) }
+                }
             }
         }
     }

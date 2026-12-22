@@ -167,7 +167,7 @@ struct PriceWatchView: View {
                                 Task { await testNow() }
                             } label: {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text("$" + NumberReader.plain(c.value)).font(HandyFont.bodyStrong.monospacedDigit())
+                                    Text(NumberReader.plain(c.value)).font(HandyFont.bodyStrong.monospacedDigit())
                                     if !c.words.isEmpty { Text(c.words).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
                                 }
                                 .padding(.horizontal, 10).padding(.vertical, 6)
@@ -214,7 +214,7 @@ struct PriceWatchView: View {
             var m = WatchMemory()
             let past = watch.condition != .changes && NumberReader.evaluate(watch, value: v, memory: &m)
             let near = watch.near.trimmingCharacters(in: .whitespaces)
-            found = "\(L("Found")) $\(NumberReader.plain(v))\(near.isEmpty ? "" : " " + L("next to") + " “\(near)”"). " + (watch.condition == .changes ? L("You'll hear when it changes.")
+            found = "\(L("Found")) \(NumberReader.plain(v))\(near.isEmpty ? "" : " " + L("next to") + " “\(near)”"). " + (watch.condition == .changes ? L("You'll hear when it changes.")
                     : (past ? L("It's already past your number — you'd get an alert on the first check.") : L("Not past your number yet — you'll get one alert when it is.")))
             if valueText.isEmpty, watch.condition == .below { valueText = NumberReader.plain((v * 0.9).rounded()) }
         } else {

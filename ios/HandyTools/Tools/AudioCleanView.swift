@@ -210,6 +210,7 @@ struct AudioCleanView: View {
         Task {
             let d = (try? await AVURLAsset(url: local).load(.duration))?.seconds ?? 0
             await MainActor.run {
+                guard sourceURL == local else { return }
                 total = max(0, d)
                 if total <= 0 { errorText = "That file has no audio Tenzy can read." }
             }
