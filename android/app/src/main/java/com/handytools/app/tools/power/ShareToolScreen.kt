@@ -508,7 +508,7 @@ private fun ShareCameraScanner(onResult: (String, Boolean) -> Unit) {
             val future = ProcessCameraProvider.getInstance(context)
             val scanner = BarcodeScanning.getClient()
             val exec = Executors.newSingleThreadExecutor()
-            future.addListener({
+            future.addListener(com.handytools.app.ui.cameraSafely(context) {
                 val provider = future.get()
                 holder[0] = provider
                 val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }

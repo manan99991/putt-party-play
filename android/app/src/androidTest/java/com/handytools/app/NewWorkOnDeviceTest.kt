@@ -253,4 +253,17 @@ class NewWorkOnDeviceTest {
         rule.onNodeWithTag("lens-pdf").performScrollTo().performClick()
         rule.waitUntil(60_000) { rule.onAllNodesWithText("Sunday", substring = true).fetchSemanticsNodes().isNotEmpty() }
     }
+
+    @Test fun aCameraThatWontStartNeverClosesTheApp() {
+        rule.runOnUiThread { com.handytools.app.ui.cameraSafely(rule.activity) { throw java.util.concurrent.ExecutionException(IllegalStateException("no camera")) }.run() }
+        rule.waitForIdle()
+        assertFalse("the page is still open", rule.activity.isFinishing)
+    }
+
+    @Test fun theClockIsReadableOnTheDarkThemeWhateverThePhoneIsSetTo() {
+        rule.setContent { HandyTheme { androidx.compose.material3.Text("page") } }
+        rule.waitForIdle()
+        val dark = com.handytools.app.ui.ThemeStore.load(ctx).tokens(false).isDark
+        rule.runOnUiThread { assertEquals("light icons on a dark page", !dark, androidx.core.view.WindowCompat.getInsetsController(rule.activity.window, rule.activity.window.decorView).isAppearanceLightStatusBars) }
+    }
 }

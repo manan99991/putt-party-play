@@ -103,7 +103,7 @@ class StoreShotsTest {
     @Test fun s1Home() { open { com.handytools.app.ui.HomeScreen(onOpen = {}) }; Thread.sleep(3_000); shoot("01_home") }
 
     @Test fun s2PlanMyDay() {
-        UntangleSession.plan = null; UntangleSession.input = "Shower\ngroceries: milk, eggs, bread\nemail the school\npick up the parcel\ncook dinner"
+        UntangleSession.plan = null; UntangleSession.input = "Shower\ngroceries: milk, eggs, bread\nemail the school\npick up the parcel\nwater the plants"
         UntangleSession.startIn = 0; UntangleSession.energy = null; UntangleSession.detail = DayPlan.Detail.BALANCED
         open { com.handytools.app.tools.untangle.UntangleScreen() }
         rule.onNodeWithTag("untangle-make").performScrollTo().performClick(); rule.waitForIdle()

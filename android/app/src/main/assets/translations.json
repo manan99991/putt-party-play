@@ -67868,5 +67868,15 @@
   "ja": "理解する",
   "pt": "Entender",
   "zh": "理解内容"
+ },
+ "The camera couldn't start. Close other apps that use it and try again.": {
+  "de": "Die Kamera startet nicht. Schließe andere Apps, die sie nutzen, und versuche es erneut.",
+  "es": "La cámara no se inició. Cierra otras apps que la usen e inténtalo de nuevo.",
+  "fr": "La caméra n'a pas démarré. Fermez les autres applications qui l'utilisent et réessayez.",
+  "hi": "कैमरा शुरू नहीं हुआ। इसे इस्तेमाल कर रहे दूसरे ऐप बंद करके फिर कोशिश करें।",
+  "it": "La fotocamera non si avvia. Chiudi le altre app che la usano e riprova.",
+  "ja": "カメラを起動できません。使用中の他のアプリを閉じてお試しください。",
+  "pt": "A câmera não iniciou. Feche outros apps que a usam e tente de novo.",
+  "zh": "相机无法启动，请关闭占用它的其他应用后重试。"
  }
 }

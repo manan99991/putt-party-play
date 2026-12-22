@@ -128,7 +128,7 @@ private fun ScanTab() {
                     val future = ProcessCameraProvider.getInstance(context)
                     val scanner = BarcodeScanning.getClient()
                     val exec = Executors.newSingleThreadExecutor()
-                    future.addListener({
+                    future.addListener(com.handytools.app.ui.cameraSafely(context) {
                         val provider = future.get()
                         val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }
                         val analysis = ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()

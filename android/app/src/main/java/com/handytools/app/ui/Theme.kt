@@ -337,6 +337,14 @@ fun HandyTheme(content: @Composable () -> Unit) {
     HandyColors.AccentPressed = t.accentPressed
     HandyColors.OnAccent = t.onAccent
 
+    // The clock and battery at the top must be readable on this theme, whatever the phone's own light or dark setting is.
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.SideEffect {
+        com.handytools.app.tools.hostActivity(view.context)?.window?.let { w ->
+            androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightStatusBars = !t.isDark; isAppearanceLightNavigationBars = !t.isDark }
+        }
+    }
+
     val palette = HandyPalette(
         accent = t.accent, accentPressed = t.accentPressed, accentSoft = t.accentSoft,
         warningSoft = if (t.isDark) HandyColors.WarningSoftDark else HandyColors.WarningSoftLight,

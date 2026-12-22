@@ -326,7 +326,7 @@ private fun MirrorView() {
 
     fun bind() {
         val future = ProcessCameraProvider.getInstance(ctx)
-        future.addListener({
+        future.addListener(com.handytools.app.ui.cameraSafely(ctx) {
             val p = future.get()
             provider = p
             val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }

@@ -299,7 +299,7 @@ fun ProCameraToolScreen() {
 
     fun bind() {
         val future = ProcessCameraProvider.getInstance(ctx)
-        future.addListener({
+        future.addListener(com.handytools.app.ui.cameraSafely(ctx) {
             runCatching {
                 val p = future.get()
                 val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }

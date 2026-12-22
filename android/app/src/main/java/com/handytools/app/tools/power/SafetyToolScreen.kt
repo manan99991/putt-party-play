@@ -448,7 +448,7 @@ private fun QrScanner(onCode: (String) -> Unit) {
             val scanner = BarcodeScanning.getClient()
             val exec = Executors.newSingleThreadExecutor()
             holder.exec = exec
-            future.addListener({
+            future.addListener(com.handytools.app.ui.cameraSafely(context) {
                 val provider = future.get()
                 holder.provider = provider
                 val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }
