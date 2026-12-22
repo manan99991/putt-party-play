@@ -1,4 +1,5 @@
 import XCTest
+import Speech
 import AVFoundation
 import ImageIO
 import PDFKit
@@ -149,7 +150,13 @@ final class FlowMatrixTests: XCTestCase {
                 default: bad.append("NO CHECK for a .\(ext) result: add one here")
                 }
             }
-        case .video(let u):
+        case .video(let raw):
+            // Posting hands the video to Post it's card, which makes the file that's really posted: that file is judged.
+            var u = raw
+            if last == .postTo {
+                guard let app = SocialPost.platforms.first(where: { $0.id == setting(.postTo, "platform") }), let ready = await SocialPost.prepare(raw, for: app).first else { return ["nothing ready to post"] }
+                u = ready
+            }
             let m = try await media(u)
             if m.pictures != 1 { bad.append("no picture in the video") }
             let speed = blocks.contains(.videoSpeed), trim = setting(.videoTrim, "secs").flatMap(Double.init)
@@ -196,6 +203,7 @@ final class FlowMatrixTests: XCTestCase {
     }
 
     private func check(_ chain: Chain) async throws {
+        if chain.steps.contains(where: { $0.block == .speechText }) { print("MATRIX|\(chain.id)|speech permission \(SFSpeechRecognizer.authorizationStatus().rawValue) (0 not asked, 1 refused, 3 allowed)") }
         let given = try await Self.input(chain), began = Date()
         let r = await run(chain, given)
         let took = String(format: "%.1fs", Date().timeIntervalSince(began))

@@ -26,11 +26,15 @@ enum BestSpeech {
         let transcriber = SpeechTranscriber(locale: lang, transcriptionOptions: [], reportingOptions: [],
                                             attributeOptions: [.audioTimeRange, .transcriptionConfidence])
         // The language model is downloaded once (in the background, by the system) the first time it's needed.
-        do {
-            if let req = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
-                try await req.downloadAndInstall()
-            }
-        } catch { return nil }
+        // 22 Dec: with no connection that download never answers and the tool worked for ever. It gets three quarters of a
+        // minute; after that the older recogniser does this recording, and the download goes on for the next one.
+        let ready = await Deadline.run(45) { () -> Bool in
+            do {
+                if let req = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) { try await req.downloadAndInstall() }
+                return true
+            } catch { return false }
+        }
+        guard ready == true else { return nil }
         guard let file = try? AVAudioFile(forReading: url) else { return nil }
         let total = Double(file.length) / max(1, file.processingFormat.sampleRate)
         let analyzer = SpeechAnalyzer(modules: [transcriber])
@@ -57,12 +61,16 @@ enum BestSpeech {
             } catch {}
             return Heard(text: text.trimmingCharacters(in: .whitespacesAndNewlines), words: words, sure: sureN > 0 ? sureSum / sureN : 0.5)
         }
-        do {
-            try await analyzer.start(inputAudioFile: file, finishAfterFile: true)
-        } catch {
-            collect.cancel(); return nil
+        // It works faster than the recording plays, so twice its length with no end means it isn't going to answer.
+        let done = await Deadline.run(max(60, total * 2)) { () -> Heard? in
+            do { try await analyzer.start(inputAudioFile: file, finishAfterFile: true) } catch { return nil }
+            return await collect.value
         }
-        let heard = await collect.value
+        guard let answer = done, let heard = answer else {
+            collect.cancel()
+            Task { await analyzer.cancelAndFinishNow() }
+            return nil
+        }
         progress(1)
         return heard.text.isEmpty ? nil : heard
     }
