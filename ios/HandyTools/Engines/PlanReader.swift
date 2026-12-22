@@ -242,48 +242,47 @@ enum PlanReader {
         let han = t.unicodeScalars.contains { (0x4E00...0x9FFF).contains(Int($0.value)) }, kana = t.unicodeScalars.contains { (0x3040...0x30FF).contains(Int($0.value)) }
         let deva = t.unicodeScalars.contains { (0x0900...0x097F).contains(Int($0.value)) }
         if kana || han || deva {
-            var out = t
-            for (a, b) in (deva ? hi : kana ? ja : zh).sorted(by: { $0.0.count > $1.0.count }) { out = out.replacingOccurrences(of: a, with: " \(b) ") }
+            let code = deva ? "hi" : kana ? "ja" : "zh", table = (deva ? hi : kana ? ja : zh).sorted(by: { $0.0.count > $1.0.count })
+            func swap(_ s: String) -> String { table.reduce(s) { $0.replacingOccurrences(of: $1.0, with: " \($1.1) ") } }
+            let out = swap(RuleWords.english(t, code, words: swap))
             return out.split(separator: " ").joined(separator: " ")
         }
         let words = Set(t.split { !$0.isLetter && $0 != "'" }.map(String.init))
         guard let best = latin.max(by: { words.intersection($0.marks).count < words.intersection($1.marks).count }), words.intersection(best.marks).count >= 1 else { return ask }
         let plain: Set<String> = ["the", "my", "this", "and", "it", "to", "a", "of", "for", "with", "please", "make", "from"]
         guard words.intersection(plain).subtracting(best.marks).count < max(2, words.intersection(best.marks).count + 1) else { return ask }
-        var out = t
-        for (a, b) in best.words.sorted(by: { $0.0.count > $1.0.count }) {
-            out = out.replacingOccurrences(of: "(?<![\\p{L}'])" + a + "(?![\\p{L}])", with: b, options: .regularExpression)
-        }
-        return out.split(separator: " ").joined(separator: " ")
+        let table = best.words.sorted(by: { $0.0.count > $1.0.count })
+        func swap(_ s: String) -> String { table.reduce(s) { $0.replacingOccurrences(of: "(?<![\\p{L}'])" + "(?:" + $1.0 + ")(?![\\p{L}])", with: $1.1, options: .regularExpression) } }
+        return swap(RuleWords.english(t, best.lang, words: swap)).split(separator: " ").joined(separator: " ")
     }
 
-    private struct Tongue { let marks: Set<String>; let words: [(String, String)] }
+    private struct Tongue { let lang: String; let marks: Set<String>; let words: [(String, String)] }
     private static let latin: [Tongue] = [
-        Tongue(marks: ["el", "la", "los", "las", "mis", "mi", "esta", "este", "estas", "una", "un", "haz", "pon", "quita", "quiero", "por", "hacer", "convierte", "traduce", "resume", "envía", "envíalo", "y", "más"],
+        Tongue(lang: "es", marks: ["cuando", "cada", "pesa", "más", "menos", "si", "salvo", "página", "línea", "el", "la", "los", "las", "mis", "mi", "esta", "este", "estas", "una", "un", "haz", "pon", "quita", "quiero", "por", "hacer", "convierte", "traduce", "resume", "envía", "envíalo", "y", "más"],
                words: [("fotos?", "photo"), ("im[aá]genes|imagen", "image"), ("v[ií]deos?", "video"), ("capturas? de pantalla|captura", "screenshot"), ("recibos?|tickets?", "receipt"), ("grabaci[oó]n(?:es)?", "recording"),
                        ("nota de voz|mensaje de voz|notas de voz", "voice memo"), ("fondo", "background"), ("ubicaci[oó]n", "location"), ("contraseña", "password"), ("men[uú]", "menu"), ("p[aá]gina web", "web page"), ("art[ií]culo", "article"),
                        ("texto", "text"), ("mensaje", "message"), ("tarjeta de visita", "business card"), ("cartel", "poster"), ("calendario", "calendar"), ("gastos", "expenses"), ("hoja de c[aá]lculo", "spreadsheet"), ("tareas", "tasks"),
                        ("m[aá]s pequeñ[oa]s?|reduc\\w+|reduce|comprim\\w+|achica\\w*", "smaller"), ("quita\\w*|elimina\\w*|borra\\w*", "remove"), ("traduc\\w+", "translate"), ("transcri\\w+", "transcribe"), ("resum\\w+", "summarize"),
                        ("conv[ie]+rt\\w+|transforma\\w*|pasa\\w*", "turn"), ("env[ií]\\w+|manda\\w*", "send it"), ("por correo(?: electr[oó]nico)?|por e-?mail", "by email"), ("al ingl[eé]s|en ingl[eé]s", "to english"), ("al español", "to spanish"), ("al franc[eé]s", "to french"),
                        ("en voz alta", "out loud"), ("caras?|rostros?", "faces"), ("difumina\\w*|oculta\\w*|tapa\\w*", "blur"), ("sin sonido|silencia\\w*", "mute"), ("subt[ií]tulos", "captions"), ("en pdf|a pdf", "into a pdf"), ("en gif", "into a gif"), ("tres frases", "three sentences"), ("estafa", "scam"), ("firma\\w*", "sign this")]),
-        Tongue(marks: ["le", "la", "les", "mes", "mon", "ma", "ce", "cette", "ces", "une", "un", "du", "des", "sur", "en", "réduis", "supprime", "traduis", "transcris", "mets", "et", "l'arrière", "veux"],
+        Tongue(lang: "fr", marks: ["quand", "lorsque", "chaque", "plus", "moins", "si", "elle", "sauf", "ligne", "le", "la", "les", "mes", "mon", "ma", "ce", "cette", "ces", "une", "un", "du", "des", "sur", "en", "réduis", "supprime", "traduis", "transcris", "mets", "et", "l'arrière", "veux"],
                words: [("photos?", "photo"), ("images?", "image"), ("vid[eé]os?", "video"), ("captures? d'[eé]cran", "screenshot"), ("tickets?(?: de caisse)?|re[cç]us?", "receipt"), ("enregistrements?", "recording"), ("message vocal|messages vocaux|note vocale|m[eé]mo vocal", "voice memo"),
                        ("(?:l')?arri[eè]re-plan|(?:le )?fond", "background"), ("localisation|position", "location"), ("mot de passe", "password"), ("page web", "web page"), ("(?:l')?article", "article"), ("texte", "text"), ("carte de visite", "business card"), ("affiche", "poster"), ("calendrier|agenda", "calendar"),
                        ("d[eé]penses", "expenses"), ("tableur|feuille de calcul", "spreadsheet"), ("t[aâ]ches", "tasks"), ("r[eé]duis?\\w*|r[eé]duire|compresse\\w*|plus petite?s?", "smaller"), ("supprime\\w*|enl[eè]ve\\w*|retire\\w*|efface\\w*", "remove"), ("tradui\\w+", "translate"), ("transcri\\w+", "transcribe"),
                        ("r[eé]sume\\w*", "summarize"), ("transforme\\w*|convertis\\w*|convertir", "turn"), ("envoie\\w*|envoyer", "send it"), ("par (?:e-?mail|courriel|mail)", "by email"), ("en anglais", "to english"), ("en français", "to french"), ("en espagnol", "to spanish"),
                        ("[aà] voix haute", "out loud"), ("visages?", "faces"), ("floute\\w*|cache\\w*|masque\\w*", "blur"), ("sans (?:le )?son|coupe le son", "mute"), ("sous-titres", "captions"), ("en pdf", "into a pdf"), ("en gif", "into a gif"), ("trois phrases", "three sentences"), ("arnaque", "scam"), ("signe\\w*", "sign this"), ("document", "letter")]),
-        Tongue(marks: ["das", "der", "die", "den", "dem", "diese", "diesen", "dieses", "dieser", "mein", "meine", "ein", "eine", "mach", "und", "aus", "ins", "zusammen", "umwandeln", "verkleinern", "übersetze", "bitte", "per", "transkribiere", "entfernen"],
+        Tongue(lang: "de", marks: ["wenn", "falls", "jeder", "jede", "es", "sie", "mehr", "ist", "zeile", "seite", "das", "der", "die", "den", "dem", "diese", "diesen", "dieses", "dieser", "mein", "meine", "ein", "eine", "mach", "und", "aus", "ins", "zusammen", "umwandeln", "verkleinern", "übersetze", "bitte", "per", "transkribiere", "entfernen"],
                words: [("fotos?|bild(?:er)?", "photo"), ("videos?", "video"), ("bildschirmfotos?", "screenshot"), ("belege?|quittung(?:en)?|kassenbons?", "receipt"), ("aufnahmen?", "recording"), ("sprachnachricht(?:en)?|sprachnotiz(?:en)?|sprachmemo", "voice memo"), ("hintergrund", "background"),
                        ("standort", "location"), ("passwort", "password"), ("webseite", "web page"), ("artikel", "article"), ("text", "text"), ("nachricht", "message"), ("visitenkarte", "business card"), ("plakat", "poster"), ("kalender", "calendar"), ("ausgaben", "expenses"), ("tabelle", "spreadsheet"), ("aufgaben", "tasks"),
                        ("verkleiner\\w*|kleiner|komprimier\\w*", "smaller"), ("entfern\\w*|l[oö]sch\\w*|weg", "remove"), ("[uü]bersetz\\w*", "translate"), ("transkribier\\w*|abtippen|tippe .{0,12}ab", "transcribe"), ("fasse|zusammenfass\\w*|zusammen", "summarize"), ("umwandeln|verwandel\\w*|wandle", "turn"),
                        ("senden|schick\\w*|sende", "send it"), ("per e-?mail", "by email"), ("ins englische|auf englisch", "to english"), ("ins deutsche", "to german"), ("ins spanische", "to spanish"), ("laut vor\\w*|vorlesen", "out loud"), ("gesichter|gesicht", "faces"), ("verpixel\\w*|verdeck\\w*|unkenntlich", "blur"),
                        ("stumm\\w*|ohne ton", "mute"), ("untertitel", "captions"), ("in (?:ein )?pdf|als pdf", "into a pdf"), ("in (?:ein )?gif|als gif", "into a gif"), ("drei s[aä]tze\\w*", "three sentences"), ("betrug", "scam"), ("unterschreib\\w*", "sign this")]),
-        Tongue(marks: ["il", "lo", "la", "questa", "questo", "queste", "questi", "mia", "mio", "dalla", "dal", "una", "un", "togli", "traduci", "riassumi", "trascrivi", "comprimi", "rimpicciolisci", "e", "metti"],
+        Tongue(lang: "it", marks: ["quando", "ogni", "se", "più", "meno", "supera", "pagina", "riga", "il", "lo", "la", "questa", "questo", "queste", "questi", "mia", "mio", "dalla", "dal", "una", "un", "togli", "traduci", "riassumi", "trascrivi", "comprimi", "rimpicciolisci", "e", "metti"],
                words: [("foto", "photo"), ("immagin[ei]", "image"), ("video", "video"), ("scontrin[oi]|ricevut[ae]", "receipt"), ("registrazion[ei]", "recording"), ("nota vocale|messaggio vocale|note vocali", "voice memo"), ("sfondo", "background"), ("posizione", "location"), ("password", "password"),
                        ("pagina web", "web page"), ("articolo", "article"), ("testo", "text"), ("messaggio", "message"), ("biglietto da visita", "business card"), ("locandina|manifesto", "poster"), ("calendario", "calendar"), ("spese", "expenses"), ("foglio di calcolo", "spreadsheet"), ("attivit[aà]", "tasks"),
                        ("rimpicciolisc\\w*|comprim\\w*|riduci\\w*|pi[uù] piccol[oaie]", "smaller"), ("togli\\w*|rimuov\\w*|elimina\\w*|cancella\\w*", "remove"), ("traduc\\w*|traduci", "translate"), ("trascriv\\w*", "transcribe"), ("riassum\\w*", "summarize"), ("trasforma\\w*|converti\\w*", "turn"),
                        ("invia\\w*|manda\\w*", "send it"), ("per e-?mail|via e-?mail", "by email"), ("in inglese", "to english"), ("in italiano", "to italian"), ("ad alta voce", "out loud"), ("volt[oi]|facc[ei]a?", "faces"), ("sfoca\\w*|nascondi\\w*", "blur"), ("senza audio|muto", "mute"), ("sottotitoli", "captions"), ("in pdf", "into a pdf"), ("in gif", "into a gif"), ("tre frasi", "three sentences"), ("truffa", "scam")]),
-        Tongue(marks: ["o", "os", "as", "esta", "este", "desta", "deste", "nesta", "neste", "meu", "minha", "uma", "um", "coloque", "remova", "traduza", "transcreva", "transforme", "diminua", "e", "para", "áudio"],
+        Tongue(lang: "pt", marks: ["quando", "cada", "se", "mais", "menos", "maior", "página", "linha", "o", "os", "as", "esta", "este", "desta", "deste", "nesta", "neste", "meu", "minha", "uma", "um", "coloque", "remova", "traduza", "transcreva", "transforme", "diminua", "e", "para", "áudio"],
                words: [("fotos?", "photo"), ("imagem|imagens", "image"), ("v[ií]deos?", "video"), ("captura de tela", "screenshot"), ("recibos?|notas? fisca(?:l|is)", "receipt"), ("grava[cç][aã]o|grava[cç][oõ]es|[aá]udio", "recording"), ("mensagem de voz|nota de voz", "voice memo"), ("fundo", "background"),
                        ("localiza[cç][aã]o", "location"), ("senha", "password"), ("p[aá]gina da web|site", "web page"), ("artigo", "article"), ("texto", "text"), ("mensagem", "message"), ("cart[aã]o de visita", "business card"), ("cartaz", "poster"), ("calend[aá]rio|agenda", "calendar"), ("despesas", "expenses"), ("planilha", "spreadsheet"), ("tarefas", "tasks"),
                        ("diminu\\w*|reduz\\w*|comprim\\w*|menor", "smaller"), ("remov\\w*|tir[ea]\\w*|apag\\w*", "remove"), ("traduz\\w*", "translate"), ("transcrev\\w*", "transcribe"), ("resum\\w*", "summarize"), ("transform\\w*|convert\\w*", "turn"), ("envi\\w*|mand\\w*", "send it"), ("por e-?mail", "by email"),
@@ -341,11 +340,11 @@ enum RuleReader {
             hit = (r, StepRule(test: .overSeconds, value: text((g[2].isEmpty ? 1 : value(g[2])) * k), not: flip(g[0], r, isLess(g[1]))))
         } else if let (r, g) = groups(lead + bare + #"(tall|portrait|vertical|wide|landscape|horizontal)\b"#) {
             hit = (r, StepRule(test: .tall, not: flip(g[0], r, ["wide", "landscape", "horizontal"].contains(g[1].lowercased()))))
-        } else if let (r, g) = groups(lead + #"(?:doesn't |does not |don't |do not )?(?:says?|mentions?|contains?|includes?|has|have|with|got)?(?: ?the)? ?(?:words?|phrase)? ?["\x{201C}\x{2018}']?((?<=["\x{201C}\x{2018}'])[^"\x{201D}\x{2019}']{1,40}|[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)?)["\x{201D}\x{2019}']?(?= ?(?:,|;|$|\band\b|\bthen\b|\bin it\b|\bon it\b|\bsomewhere\b))(?: (?:in|on) it\b)?"#),
+        } else if let (r, g) = groups(lead + #"(?:doesn't |does not |don't |do not )?(?:says?|mentions?|contains?|includes?|has|have|with|got)?(?: ?the)? ?(?:words?|phrase)? ?["\x{201C}\x{2018}']?((?<=["\x{201C}\x{2018}'])[^"\x{201D}\x{2019}']{1,300}|[\p{L}\p{N}]+(?: [\p{L}\p{N}]+)?)["\x{201D}\x{2019}']?(?= ?(?:,|;|$|\band\b|\bthen\b|\bin it\b|\bon it\b|\bsomewhere\b))(?: (?:in|on) it\b)?"#),
                   s[r].range(of: #"\b(?:say|says|mention|mentions|contain|contains|include|includes|word|words|phrase)\b"#, options: [.regularExpression, .caseInsensitive]) != nil {
             let w = g[1].trimmingCharacters(in: .whitespaces)
             guard !w.isEmpty, !["it", "the", "word", "so"].contains(w.lowercased()) else { return nil }
-            hit = (r, StepRule(test: .says, value: w, not: flip(g[0], r, false)))
+            hit = (r, StepRule(test: .says, value: RuleWords.open(w), not: flip(g[0], r, false)))
         }
         guard let (r, rule) = hit else { return nil }
         // The part of the sentence it belongs to: what follows it when it comes first, otherwise what it was said after.
@@ -362,7 +361,16 @@ enum RuleReader {
         func join(_ a: Substring, _ b: Substring) -> String {
             (a.trimmingCharacters(in: CharacterSet(charactersIn: " ,;")) + " , " + b.trimmingCharacters(in: CharacterSet(charactersIn: " ,;"))).trimmingCharacters(in: CharacterSet(charactersIn: " ,;"))
         }
-        let rest = join(before, after)
+        // "If the PDF is over 10 MB, shrink it": what the condition was about is what the job is for.
+        var tail = after
+        if let t = s[r].range(of: #"\b(?:photo|picture|image|screenshot|video|recording|pdf|text|message|article|receipt)s?\b"#, options: [.regularExpression, .caseInsensitive]), rule.test != .says || t.lowerBound < (s[r].range(of: #"\b(?:say|says|mention|mentions|contain|contains|include|includes)\b"#, options: .regularExpression)?.lowerBound ?? r.upperBound) {
+            let noun = String(s[t])
+            if (before + " " + after).range(of: "\\b(?:photo|picture|image|screenshot|video|recording|pdf|text|message|article|receipt)s?\\b", options: [.regularExpression, .caseInsensitive]) == nil {
+                if let it = after.range(of: #"\b(?:it|them)\b"#, options: .regularExpression) { tail = Substring(after[..<it.lowerBound] + "the " + noun + after[it.upperBound...]) }
+                else { tail = Substring(after + " the " + noun) }
+            }
+        }
+        let rest = join(before, tail)
         let without = mine.lowerBound < r.lowerBound ? join(s[..<mine.lowerBound], after) : join(before, s[mine.upperBound...])
         return Said(rest: rest, without: without, rule: rule)
     }

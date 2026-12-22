@@ -39,7 +39,7 @@ struct StampPlan { static let standard = StampPlan(); var text = "signature:0.7,
 enum ChainMedia { static func unavailable(_ b: Block) -> String? { nil } }
 enum ListFormatter { static func localizedString(byJoining a: [String]) -> String { a.joined(separator: ", ") } }''')
 open(out + '/Sources/lab/Model.swift', 'w').write('import Foundation\n' + '\n\n'.join(parts))
-for f in ('ChainPlanner', 'PlanCheck', 'PlanComplete', 'PlanReader'): open(f'{out}/Sources/lab/{f}.swift', 'w').write(read(E + f + '.swift'))
+for f in ('ChainPlanner', 'PlanCheck', 'PlanComplete', 'PlanReader', 'RuleWords'): open(f'{out}/Sources/lab/{f}.swift', 'w').write(read(E + f + '.swift'))
 # conditions: exact steps and rules
 strip = lambda s: re.sub(r'^(@testable )?import (XCTest|HandyTools)\n', '', s, flags=re.M)
 open(out + '/Sources/lab/Requests.swift', 'w').write(strip(read('ios/HandyToolsTests/PlannerRequests.swift')))
