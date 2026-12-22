@@ -133,7 +133,7 @@ targets:
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
         UIBackgroundModes: [audio, fetch, processing, location]   # audio: Rest keeps playing with the screen off · fetch: smart alert checks · processing: the photo index finishes while charging · location: "Save my spot automatically" (Always: significant changes + visits wake Tenzy, GPS only during a drive, no location pill)
-        BGTaskSchedulerPermittedIdentifiers: [com.tenzy.toolkit.smartalerts, com.tenzy.toolkit.photoindex, com.tenzy.toolkit.smartruns]
+        BGTaskSchedulerPermittedIdentifiers: [com.tenzy.toolkit.smartalerts, com.tenzy.toolkit.photoindex, com.tenzy.toolkit.smartruns, com.tenzy.toolkit.job]   # job: a job the person started goes on after they leave (JobKeeper, iOS 26)
         CFBundleURLTypes:
           - CFBundleURLName: com.tenzy.toolkit
             CFBundleURLSchemes: [tenzy]
