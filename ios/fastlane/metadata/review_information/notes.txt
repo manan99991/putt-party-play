@@ -27,6 +27,6 @@ PERMISSIONS (processed on-device unless noted)
 
 BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
 
-CARTOONS (Comic Strip, Put Me In) are drawn by Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words go to Apple's Private Cloud Compute, never to us.
+CARTOONS (Comic Strip, Put Me In): Apple's Image Playground, only when the user starts it. iOS 26: on the phone. iOS 27: in Apple's own window, where the photo and words go to Apple's Private Cloud Compute, never to us.
 
-AI: Apple's Foundation Models. On iOS 27, harder text requests (Think it through, Build a helper, Meeting Notes, terms explainer, writing tools) may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents and IDs always stay on the device; so do photos, except the cartoons above. Settings > "Use Apple's private cloud" turns it off.
+AI: Foundation Models. On iOS 27, harder text requests (Think it through, Build a helper, Meeting Notes, terms explainer, writing tools) may use Apple's Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents and IDs always stay on the device; so do photos, except the cartoons above. Settings > "Use Apple's private cloud" turns it off.

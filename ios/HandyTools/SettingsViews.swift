@@ -546,7 +546,7 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
                 VStack(alignment: .leading, spacing: HandySpacing.s4) {
                     Text(L("Privacy")).font(HandyFont.display).padding(.top, HandySpacing.s24)
-                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: what you keep in Tenzy stays on this iPhone. Apple's Maps and Weather are asked only when you need a place, a travel time or a forecast.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: what you do in Tenzy stays on this iPhone, apart from the few lookups listed under Network use.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 }
                 Block("Stays on your phone", check: true, [
                     "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself",
@@ -555,7 +555,7 @@ struct PrivacyView: View {
                     "What Memory indexes from your photos — the index is built and kept on this iPhone",
                     "Vault items — encrypted with a key only your Face ID or passcode can release",
                     "Your saved tools, clips, notes and settings",
-                ], note: "Stored in the app's private container. Deleting the app deletes all of it. We can't see it; there is no server.")
+                ], note: "Deleting the app deletes it from your phone. If iCloud Backup is on, a copy can be in your own Apple account. We can't see any of it.")
                 Block("Never collected", check: true, [
                     "Your name, email, or any account — there isn't one",
                     "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none",
@@ -578,12 +578,19 @@ struct PrivacyView: View {
                     Block("Apple Intelligence", check: true, [
                         "Think, Describe it, Meeting Notes, What Am I Agreeing To? and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.",
                         "Apple's servers keep nothing, and no one, not Apple and not us, can see what you send.",
-                        "Photos, scans, receipts, IDs and the recordings themselves are read on your phone only.",
+                        "Receipts, scans, papers, IDs and the recordings themselves are read on your phone only. So are your photos, apart from the cartoon pictures below.",
                     ], note: nil)
                 }
+                Block("Cartoon pictures", check: false, [
+                    "Cartoon characters in Comic Strip and the pictures in Put Me In are drawn by Apple's Image Playground, only when you start it, under Apple's privacy policy.",
+                    "On iOS 26 that happens on your phone. On iOS 27 it happens in Apple's own window, and the photo and words you use there go to Apple's Private Cloud Compute servers. Tenzy never receives them.",
+                ], note: nil)
                 Block("Network use", check: false, [
                     "Read-the-page downloads a web page only when you paste its link.",
                     "Price Watch opens the pages you add, to read the number you asked about. Weather and travel times come from Apple.",
+                    "Addresses: the Location step, plans with a contact, a drive's start and end, and shops near you ask Apple Maps, which gets that one location or address to answer.",
+                    "What Am I Agreeing To? opens the terms page you give it, or the one linked from an email you share, to read it.",
+                    "Ask for details: the request and the answers travel only inside the links you send each other. Our page reads them on the phone and stores nothing.",
                     "Tools run on your phone with no connection, unless you ask for something that's online.",
                     "Purchases, as described above.",
                 ], note: nil)
@@ -592,7 +599,7 @@ struct PrivacyView: View {
                 Block("Open-source credits", check: false, [
                     "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
                 ], note: nil)
-                Text("Questions: \(SUPPORT_EMAIL) · Last updated December 21, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
+                Text("Questions: \(SUPPORT_EMAIL) · Last updated December 22, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
             }
             .padding(.horizontal, HandySpacing.gutter)
         }
