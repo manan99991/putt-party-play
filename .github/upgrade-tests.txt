@@ -47,5 +47,5 @@ HandyToolsTests/ToolOutputGapTests
 HandyToolsTests/PriceWatchOutputTests
 HandyToolsTests/EverydayOutputTests
 HandyToolsTests/JobKeeperTests
-ShowOnceReadTests
-ShowOnceRunTests
+HandyToolsTests/ShowOnceReadTests
+HandyToolsTests/ShowOnceRunTests
