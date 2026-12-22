@@ -7,6 +7,7 @@ import Vision
 enum ComicPanels {
     struct Strip { let panels: [UIImage]; let cartoon: Bool }
 
+    private static let queue = DispatchQueue(label: "tenzy.comic", qos: .userInitiated)
     typealias Artist = (UIImage, String) async -> UIImage?
 
     /// The panels in the photos' order, or nil if one couldn't be drawn. `artist` is Apple's drawing (nil for comic ink);
@@ -23,17 +24,15 @@ enum ComicPanels {
             }
             if made.count == photos.count { progress(1); return Strip(panels: made, cartoon: true) }
         }
-        // Two at a time: it's processor work, and more would only make the phone hot.
+        // One after another on a queue of its own. 22 Dec: two at once on Swift's shared threads could freeze for good: finding
+        // the faces blocks its thread while other threads do the work, and there are only as many as the phone has cores.
         var out = [UIImage?](repeating: nil, count: photos.count)
-        await withTaskGroup(of: (Int, UIImage?).self) { group in
-            var next = 0, done = 0.0
-            func add() {
-                guard next < photos.count, !Task.isCancelled else { return }
-                let i = next, p = photos[i]; next += 1
-                group.addTask(priority: .userInitiated) { (i, ChainFun.art(p.normalizedUp(), style: "comic", long: 1100)) }
+        for (i, p) in photos.enumerated() {
+            guard !Task.isCancelled else { return nil }
+            out[i] = await withCheckedContinuation { done in
+                queue.async { let img = autoreleasepool { ChainFun.art(p.normalizedUp(), style: "comic", long: 1100) }; done.resume(returning: img) }
             }
-            add(); add()
-            for await (i, img) in group { out[i] = img; done += 1; progress(from + (1 - from) * done / n); add() }
+            progress(from + (1 - from) * Double(i + 1) / n)
         }
         let all = out.compactMap { $0 }
         return all.count == photos.count ? Strip(panels: all, cartoon: false) : nil

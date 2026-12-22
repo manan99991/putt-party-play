@@ -19,7 +19,7 @@ actor PeopleScan {
         for chunk in stride(from: 0, to: todo.count, by: 4).map({ Array(todo[$0..<min($0 + 4, todo.count)]) }) {
             if Task.isCancelled { return }
             let results = await withTaskGroup(of: (String, Bool).self) { group -> [(String, Bool)] in
-                for a in chunk { group.addTask { (a.localIdentifier, Self.hasPeople(a)) } }
+                for a in chunk { group.addTask { (a.localIdentifier, await OffPool.run { Self.hasPeople(a) }) } }
                 var out: [(String, Bool)] = []
                 for await r in group { out.append(r) }
                 return out

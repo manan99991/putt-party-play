@@ -32,6 +32,15 @@ enum Deadline {
     }
 }
 
+/// Work that blocks its thread while others do the job (Apple's Vision, PhotoKit's synchronous reads), kept off Swift's few
+/// shared threads: several of those at once there can leave none to finish on, and the app waits for good.
+enum OffPool {
+    private static let queue = DispatchQueue(label: "tenzy.offpool", qos: .userInitiated, attributes: .concurrent)
+    static func run<T>(_ work: @escaping () -> T) async -> T {
+        await withCheckedContinuation { done in queue.async { let r = autoreleasepool { work() }; done.resume(returning: r) } }
+    }
+}
+
 extension PhotosPickerItem {
     static let photoFailed = "That photo didn't open. If it's in iCloud, check your connection and try again."
     static let videoFailed = "That video didn't open. If it's in iCloud, check your connection and try again."

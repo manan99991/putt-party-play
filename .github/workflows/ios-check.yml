@@ -93,17 +93,30 @@ jobs:
       # Nothing is skipped: the full unit run still follows.
       - name: The changed tools' own tests, first
         if: hashFiles('.github/upgrade-tests.txt') != ''
-        timeout-minutes: 40
+        timeout-minutes: 75
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set -o pipefail
           rm -rf ~/tenzy-upgrade-renders
           ONLY=$(grep -v '^\s*#' ../.github/upgrade-tests.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
           # 21 Dec: a cancelled run once lost every result, so what has finished so far is published every few minutes.
-          rm -f upgrade.log upgrade.done; touch upgrade.log
-          ( while [ ! -f upgrade.done ]; do sleep 180; [ -f upgrade.done ] && break
-              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running)"; grep -aE "error:|Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | tail -500; } > upgrade-live.log
-              bash ../.github/publish-log.sh upgrade-live upgrade-live.log >/dev/null 2>&1 || true
+          rm -f upgrade.log upgrade.done upgrade-stuck.txt; touch upgrade.log
+          # A test that says nothing for 8 minutes is stuck: where it is stuck is kept, the app is closed, and XCTest goes on
+          # with the next test instead of losing them all.
+          ( last=0; quiet=0; n=0
+            while [ ! -f upgrade.done ]; do sleep 60; [ -f upgrade.done ] && break
+              size=$(wc -c < upgrade.log); if [ "$size" = "$last" ]; then quiet=$((quiet+1)); else quiet=0; last=$size; fi
+              if [ $quiet -ge 8 ]; then
+                pid=$(pgrep -f "HandyTools\.app/HandyTools( |$)" | head -1)
+                if [ -n "$pid" ]; then
+                  echo "UPG| STUCK: $(grep -a "Test Case.*started" upgrade.log | tail -1)" >> upgrade-stuck.txt
+                  sample "$pid" 2 -mayDie -file /tmp/stuck.txt >/dev/null 2>&1; grep -aE "HandyTools\)|Thread_" /tmp/stuck.txt | head -60 >> upgrade-stuck.txt
+                  kill -9 "$pid"
+                fi; quiet=0
+              fi
+              n=$((n+1)); [ $((n % 3)) = 0 ] || continue
+              { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID (still running, $(date -u +%T))"; cat upgrade-stuck.txt 2>/dev/null; grep -aE "error: -|Test Case .*(started|passed|failed|skipped)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | tail -1500; } > upgrade-live.log
+              perl -e 'alarm 150; exec @ARGV' bash ../.github/publish-log.sh upgrade-live upgrade-live.log >/dev/null 2>&1 || echo "live publish failed at $(date -u +%T)" >> upgrade-stuck.txt
             done ) &
           trap 'touch upgrade.done' EXIT
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY \
@@ -116,9 +129,9 @@ jobs:
         run: |
           [ -f upgrade.log ] || exit 0
           grep -E "error: -\[" upgrade.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -30 | sed 's/^/::error::/' || true
-          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
-          bash ../.github/publish-log.sh upgrade-check upgrade-short.log || true
-          if [ -d ~/tenzy-upgrade-renders ]; then bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
+          { echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; cat upgrade-stuck.txt 2>/dev/null; grep -aE "error: -|Test Case .*(passed|failed)|Executed .* test|TEST EXECUTE|UPG\||PLANNER-|MATRIX\||ENTRY\|" upgrade.log | sort -u | tail -1500; } > upgrade-short.log
+          perl -e 'alarm 200; exec @ARGV' bash ../.github/publish-log.sh upgrade-check upgrade-short.log || true
+          if [ -d ~/tenzy-upgrade-renders ]; then perl -e 'alarm 300; exec @ARGV' bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
       - name: Unit tests (engine) — reuse DD, no rebuild
         timeout-minutes: 45
         run: |

@@ -258,7 +258,7 @@ enum PhotoFinder {
     static func read(_ a: PHAsset) async -> Seen? {
         guard let img = await image(a, side: 720), let cg = img.cgImage else { return nil }
         let shot = a.mediaSubtypes.contains(.photoScreenshot)
-        let quick = await Task.detached(priority: .userInitiated) { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
+        let quick = await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
             let cls = VNClassifyImageRequest()
             let lines = VNDetectTextRectanglesRequest()      // where writing is, in any script — cheap
             let face = VNDetectFaceRectanglesRequest()
@@ -280,7 +280,7 @@ enum PhotoFinder {
                 text = (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             }
             return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25)
-        }.value
+        }
         // A page packed with small writing (a menu board, a full menu, a statement) is unreadable at 720 px: read it
         // again sharper, so what's on it is actually known (23 Nov: menu boards weren't found).
         var text = quick.text
