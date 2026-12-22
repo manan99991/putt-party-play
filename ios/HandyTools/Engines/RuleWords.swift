@@ -129,6 +129,8 @@ enum RuleWords {
                 return m
             }
         }
+        t = sub(t, "[，、；]", " , ")
+        t = sub(t, "(?<![\\p{L}])(?:y|e|et|und|और)\\s+(?=(?:if|unless) )", "and ")
         return t
     }
     // MARK: keeping a word out of the way
