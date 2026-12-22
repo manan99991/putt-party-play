@@ -33,7 +33,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,7 +40,6 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,13 +64,9 @@ import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.effect.Presentation
-import androidx.media3.transformer.Composition
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
-import androidx.media3.transformer.ExportException
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import com.google.android.gms.common.moduleinstall.ModuleInstall
@@ -98,7 +92,6 @@ import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.PreviewBox
 import com.handytools.app.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -122,7 +115,7 @@ private val VIDEO_TARGETS = listOf(
     Triple("480p", 480, 0L),
 )
 private val VID_480P_INDEX = VIDEO_TARGETS.indexOfFirst { it.second == 480 }
-private val BG_MODES = listOf("Transparent", "White", "Blur", "Colour")
+private val BG_MODES = listOf("Transparent", "White", "Blur", "Colour", "Your photo")
 private val BG_COLOURS = listOf(0xFF1F5EFF, 0xFFE53935, 0xFF2E7D32, 0xFFFFC107, 0xFF8E24AA, 0xFF111111)
 private data class PassportSpec(val label: String, val w: Int, val h: Int, val dims: String)
 private val PASSPORT = listOf(
@@ -134,61 +127,61 @@ private val PASSPORT = listOf(
 private val CONVERSIONS = listOf("HEIC → JPG", "PNG → JPG", "MOV → MP4", "Video → GIF", "Video → Audio")
 private val SENSITIVE = Regex("""(\d[\d ().\-]{3,}\d)|([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})""")
 
-private data class SavedOut(val file: File, val mime: String, val where: String)
+/** Something made and ready to keep: shown first, saved or shared only when the person says so. */
+private data class Ready(val file: File, val mime: String, val kind: MediaEngine.Kind)
 
 /** Media Studio — shrink, remove bg, redact, passport, strip location, convert. All on the phone. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 fun MediaToolScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("media")
+    val scope = page.scope
 
-    var tab by remember { mutableIntStateOf(0) }
-    var photo by remember { mutableStateOf<MediaEngine.LoadedImage?>(null) }
-    var photoUri by remember { mutableStateOf<Uri?>(null) }
-    var video by remember { mutableStateOf<Uri?>(null) }
-    var videoBytes by remember { mutableLongStateOf(0L) }
-    var videoDims by remember { mutableStateOf<String?>(null) }
-    var result by remember { mutableStateOf<Bitmap?>(null) }
-    var resultTransparent by remember { mutableStateOf(false) }
-    var resultBytes by remember { mutableLongStateOf(0L) }
-    var resultDims by remember { mutableStateOf<String?>(null) }
-    var working by remember { mutableStateOf(false) }
-    var progress by remember { mutableStateOf<Float?>(null) }
-    var status by remember { mutableStateOf<String?>(null) }
-    var statusIsError by remember { mutableStateOf(false) }
-    var saved by remember { mutableStateOf<SavedOut?>(null) }
-    var transformer by remember { mutableStateOf<Transformer?>(null) }
+    var tab by page.keep("tab") { mutableIntStateOf(0) }
+    var photo by page.keep("photo") { mutableStateOf<MediaEngine.LoadedImage?>(null) }
+    var photoUri by page.keep("photoUri") { mutableStateOf<Uri?>(null) }
+    var video by page.keep("video") { mutableStateOf<Uri?>(null) }
+    var videoBytes by page.keep("videoBytes") { mutableLongStateOf(0L) }
+    var videoDims by page.keep("videoDims") { mutableStateOf<String?>(null) }
+    var result by page.keep("result") { mutableStateOf<Bitmap?>(null) }
+    var resultTransparent by page.keep("resultTransparent") { mutableStateOf(false) }
+    var resultBytes by page.keep("resultBytes") { mutableLongStateOf(0L) }
+    var resultDims by page.keep("resultDims") { mutableStateOf<String?>(null) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var progress by page.keep("progress") { mutableStateOf<Float?>(null) }
+    var status by page.keep("status") { mutableStateOf<String?>(null) }
+    var statusIsError by page.keep("statusIsError") { mutableStateOf(false) }
+    val ready = page.keep("ready") { mutableStateListOf<Ready>() }
+    var kept by page.keep("kept") { mutableStateOf<String?>(null) }
 
     // Batch queue: pick several videos, shrink them one after another with the same target.
-    val queue = remember { mutableStateListOf<Uri>() }
-    var batchRun by remember { mutableStateOf(false) }
-    var batchIdx by remember { mutableIntStateOf(1) }
-    var batchTotal by remember { mutableIntStateOf(1) }
-    val nextHook = remember { arrayOfNulls<() -> Unit>(1) }
-    var shrinkSel by remember { mutableIntStateOf(1) }
-    var vidSel by remember { mutableIntStateOf(2) }
-    var bgSel by remember { mutableIntStateOf(0) }
-    var bgColour by remember { mutableIntStateOf(0) }
-    var modelMissing by remember { mutableStateOf(false) }
+    val queue = page.keep("queue") { mutableStateListOf<Uri>() }
+    var batchRun by page.keep("batchRun") { mutableStateOf(false) }
+    var batchIdx by page.keep("batchIdx") { mutableIntStateOf(1) }
+    var batchTotal by page.keep("batchTotal") { mutableIntStateOf(1) }
+    var shrinkSel by page.keep("shrinkSel") { mutableIntStateOf(1) }
+    var vidSel by page.keep("vidSel") { mutableIntStateOf(2) }
+    var bgSel by page.keep("bgSel") { mutableIntStateOf(0) }
+    var backdrop by page.keep("backdrop") { mutableStateOf<Bitmap?>(null) }
+    var bgColour by page.keep("bgColour") { mutableIntStateOf(0) }
+    var modelMissing by page.keep("modelMissing") { mutableStateOf(false) }
 
-    // Cancel and release the video transcoder if the user leaves the tool, so it can't leak or fire its
-    // completion onto a dead scope. (Full survive-and-resume needs a ViewModel — tracked separately.)
-    DisposableEffect(Unit) { onDispose { transformer?.cancel() } }
-    val boxes = remember { mutableStateListOf<Rect>() }
-    var passportSel by remember { mutableIntStateOf(0) }
-    var passportResult by remember { mutableStateOf<Bitmap?>(null) }
-    var passportChecks by remember { mutableStateOf<List<PassportCheck.Item>>(emptyList()) }
-    var copiesSel by remember { mutableIntStateOf(6) }
-    var exif by remember { mutableStateOf<MediaEngine.ExifRows?>(null) }
-    var stripped by remember { mutableStateOf(false) }
-    var convSel by remember { mutableIntStateOf(0) }
+    val boxes = page.keep("boxes") { mutableStateListOf<Rect>() }
+    var passportSel by page.keep("passportSel") { mutableIntStateOf(0) }
+    var passportResult by page.keep("passportResult") { mutableStateOf<Bitmap?>(null) }
+    var passportChecks by page.keep("passportChecks") { mutableStateOf<List<PassportCheck.Item>>(emptyList()) }
+    var copiesSel by page.keep("copiesSel") { mutableIntStateOf(6) }
+    var exif by page.keep("exif") { mutableStateOf<MediaEngine.ExifRows?>(null) }
+    var stripped by page.keep("stripped") { mutableStateOf(false) }
+    var convSel by page.keep("convSel") { mutableIntStateOf(0) }
 
     val imgRoom = Usage.hasRoom(ctx, "media_img", Limits.FREE_CONVERT_PER_DAY)
     val vidRoom = Usage.hasRoom(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
     val bgRoom = Usage.hasRoom(ctx, "bgremove", Limits.FREE_BG_REMOVE_PER_DAY)
 
-    fun clearResult() { result = null; resultBytes = 0L; resultDims = null; resultTransparent = false; saved = null; status = null; statusIsError = false; passportResult = null }
+    fun clearResult() { result = null; resultBytes = 0L; resultDims = null; resultTransparent = false; ready.clear(); kept = null; status = null; statusIsError = false; passportResult = null }
 
     fun info(msg: String) { status = msg; statusIsError = false }
     fun fail(msg: String) { status = msg; statusIsError = true; HandyHaptics.light(ctx) }
@@ -224,69 +217,78 @@ fun MediaToolScreen() {
         }
     }
 
-    /** Common tail for every photo export: cache copy, gallery save, stats, quota (only now), share hook. */
+    val backdropPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
+        if (u != null) scope.launch { backdrop = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, u, 3000) }; bgSel = 4; result = null }
+    }
+
+    /** Common tail for every photo made: shown on the page with Save and Share, counted only now it worked. */
     suspend fun finishImage(bytes: ByteArray, name: String, mime: String, preview: Bitmap, dims: String, transparent: Boolean, usage: String, limit: Int) {
-        val out = withContext(Dispatchers.IO) {
-            val f = MediaEngine.cacheFile(ctx, name, bytes)
-            val uri = MediaEngine.saveToGallery(ctx, name, mime, MediaEngine.Kind.IMAGE, bytes = bytes)
-            f to uri
-        }
+        val f = withContext(Dispatchers.IO) { MediaEngine.cacheFile(ctx, name, bytes) }
         working = false
         result = preview; resultTransparent = transparent; resultBytes = bytes.size.toLong(); resultDims = dims
-        saved = SavedOut(out.first, mime, if (out.second != null) "Saved to Pictures/Tenzy" else "Couldn't save to Pictures on this phone — use Share")
+        ready.clear(); ready += Ready(f, mime, MediaEngine.Kind.IMAGE); kept = null
         Usage.use(ctx, usage, limit)
         info("Done · ${MediaEngine.human(bytes.size.toLong())}")
         HandyHaptics.success(ctx)
     }
 
-    /** One Transformer runner for shrink, remux and audio fallback. Progress polled on the main thread. */
-    fun runVideo(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit) {
+    /** One export for shrink, remux and audio. True when it worked; [onFail] says why not. */
+    suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit): Boolean {
         val out = File(ctx.cacheDir, outName)
-        working = true; progress = 0f; status = null; statusIsError = false; saved = null
-        val t = configure(Transformer.Builder(ctx)).addListener(object : Transformer.Listener {
-            override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                transformer = null
-                scope.launch {
-                    val uri = withContext(Dispatchers.IO) { MediaEngine.saveToGallery(ctx, outName, mime, kind, file = out) }
-                    working = false; progress = null
-                    resultBytes = out.length(); resultDims = withContext(Dispatchers.IO) { if (kind == MediaEngine.Kind.VIDEO) MediaEngine.videoDims(ctx, Uri.fromFile(out)) else "audio" }
-                    val folder = if (kind == MediaEngine.Kind.VIDEO) "Movies/Tenzy" else "Music/Tenzy"
-                    saved = SavedOut(out, mime, if (uri != null) "Saved to $folder" else "Couldn't save to $folder on this phone — use Share")
-                    Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
-                    info("Done · ${MediaEngine.human(out.length())}")
-                    HandyHaptics.success(ctx)
-                    if (batchRun && kind == MediaEngine.Kind.VIDEO) {
-                        if (queue.isNotEmpty() && Usage.hasRoom(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)) nextHook[0]?.invoke()
-                        else {
-                            batchRun = false
-                            info(if (queue.isEmpty()) "All $batchTotal videos shrunk · saved to Movies/Tenzy" else "Shrunk $batchIdx of $batchTotal — today's free video limit is used up. Pro has no limit.")
-                        }
-                    }
+        working = true; progress = 0f; status = null; statusIsError = false; kept = null
+        val why = VideoJob.run({ progress = it }) { l -> configure(Transformer.Builder(ctx)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        working = false; progress = null
+        if (why != null) { onFail(why); return false }
+        resultBytes = out.length(); resultDims = withContext(Dispatchers.IO) { if (kind == MediaEngine.Kind.VIDEO) MediaEngine.videoDims(ctx, Uri.fromFile(out)) else "audio" }
+        ready += Ready(out, mime, kind)
+        Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
+        info("Done · ${MediaEngine.human(out.length())}")
+        HandyHaptics.success(ctx)
+        return true
+    }
+    fun runVideo(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit) {
+        ready.clear()
+        page.long { export(edited, configure, outName, mime, kind, onFail) }
+    }
+
+    suspend fun shrinkOne(v: Uri): Boolean {
+        val target = VIDEO_TARGETS[vidSel]
+        val targetH = target.second
+        val budget = target.third
+        // Only downscale when a cap is set AND the source is genuinely taller — never upscale, and
+        // keep full resolution (incl. 4K) when "Keep 4K / original" (targetH 0) is chosen.
+        val srcH = MediaEngine.videoHeightPx(ctx, v)
+        val videoEffects: List<Effect> =
+            if (targetH > 0 && (srcH == 0 || srcH > targetH)) listOf(Presentation.createForHeight(targetH)) else emptyList()
+        val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setEffects(Effects(emptyList(), videoEffects)).build()
+        // For a file-size target, aim the encoder at a bitrate that lands under the budget:
+        // bits = budget × 8, kept to ~88% so the container + audio track still fit, divided by the
+        // clip's length in seconds. Clamp so a very short clip doesn't balloon and a long one stays
+        // watchable. A resolution-only target (budget 0) keeps the encoder's own quality.
+        val configure: (Transformer.Builder) -> Transformer.Builder = { b ->
+            b.setVideoMimeType(MimeTypes.VIDEO_H264)
+            if (budget > 0L) {
+                val durMs = MediaEngine.videoDurationMs(ctx, v)
+                if (durMs > 0L) {
+                    val bits = (budget.toDouble() * 8.0 * 0.88) / (durMs / 1000.0)
+                    val bps = bits.toInt().coerceIn(200_000, 12_000_000)
+                    b.setEncoderFactory(
+                        DefaultEncoderFactory.Builder(ctx)
+                            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bps).build())
+                            .build()
+                    )
                 }
             }
-            override fun onError(composition: Composition, exportResult: ExportResult, exception: ExportException) {
-                batchRun = false
-                transformer = null; working = false; progress = null
-                onFail(exception.message?.take(90) ?: "the phone's video codec refused it")
-            }
-        }).build()
-        transformer = t
-        try { t.start(edited, out.absolutePath) } catch (e: Exception) {
-            transformer = null; working = false; progress = null; onFail(e.message?.take(90) ?: "couldn't start"); return
+            b
         }
-        scope.launch {
-            val holder = ProgressHolder()
-            while (transformer === t) {
-                delay(300)
-                if (transformer === t && t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress = holder.progress / 100f
-            }
-        }
+        val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
+        return export(edited, configure, "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail("Couldn't shrink this video ($why).") }
     }
 
     fun shrink() {
         val p = photo
         if (p != null) {
-            working = true; status = null; saved = null
+            working = true; status = null; ready.clear(); kept = null
             scope.launch {
                 val enc = withContext(Dispatchers.IO) {
                     if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]) else MediaEngine.shrinkToBytes(p.bitmap, SHRINK_KB[shrinkSel] * 1024)
@@ -294,60 +296,33 @@ fun MediaToolScreen() {
                 val preview = withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeByteArray(enc.bytes, 0, enc.bytes.size) } ?: p.bitmap
                 val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1024
                 finishImage(enc.bytes, "${MediaEngine.baseName(p.name)}-small.jpg", "image/jpeg", preview, "${enc.width}×${enc.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-                if (!hit) info("Got it to ${MediaEngine.human(enc.bytes.size.toLong())} — as small as it goes without wrecking it. Saved anyway.")
+                if (!hit) info("Got it to ${MediaEngine.human(enc.bytes.size.toLong())} — as small as it goes without wrecking it.")
             }
             return
         }
-        val v = video
-        if (v != null) {
-            val target = VIDEO_TARGETS[vidSel]
-            val targetH = target.second
-            val budget = target.third
-            // Only downscale when a cap is set AND the source is genuinely taller — never upscale, and
-            // keep full resolution (incl. 4K) when "Keep 4K / original" (targetH 0) is chosen.
-            val srcH = MediaEngine.videoHeightPx(ctx, v)
-            val videoEffects: List<Effect> =
-                if (targetH > 0 && (srcH == 0 || srcH > targetH)) listOf(Presentation.createForHeight(targetH)) else emptyList()
-            val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setEffects(Effects(emptyList(), videoEffects)).build()
-            // For a file-size target, aim the encoder at a bitrate that lands under the budget:
-            // bits = budget × 8, kept to ~88% so the container + audio track still fit, divided by the
-            // clip's length in seconds. Clamp so a very short clip doesn't balloon and a long one stays
-            // watchable. A resolution-only target (budget 0) keeps the encoder's own quality.
-            val configure: (Transformer.Builder) -> Transformer.Builder = { b ->
-                b.setVideoMimeType(MimeTypes.VIDEO_H264)
-                if (budget > 0L) {
-                    val durMs = MediaEngine.videoDurationMs(ctx, v)
-                    if (durMs > 0L) {
-                        val bits = (budget.toDouble() * 8.0 * 0.88) / (durMs / 1000.0)
-                        val bps = bits.toInt().coerceIn(200_000, 12_000_000)
-                        b.setEncoderFactory(
-                            DefaultEncoderFactory.Builder(ctx)
-                                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bps).build())
-                                .build()
-                        )
-                    }
+        val first = video ?: return
+        ready.clear(); kept = null
+        page.long {
+            var v = first; var made = 0
+            while (true) {
+                val ok = shrinkOne(v)
+                if (ok) made++
+                if (!batchRun) break
+                val next = queue.firstOrNull()
+                if (next == null || !Usage.hasRoom(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)) {
+                    batchRun = false
+                    if (next != null) info("Shrunk $made of $batchTotal — today's free video limit is used up. Pro has no limit.")
+                    else if (made == batchTotal) info("All $batchTotal videos shrunk") else info("Shrunk $made of $batchTotal. The others couldn't be made smaller.")
+                    break
                 }
-                b
+                queue.removeAt(0); batchIdx += 1; v = next; video = next; videoBytes = MediaEngine.sizeOf(ctx, next)
             }
-            val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
-            runVideo(edited, configure, "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why ->
-                fail("Couldn't shrink this video ($why).")
-            }
-        }
-    }
-
-    nextHook[0] = {
-        if (queue.isNotEmpty()) {
-            val nx = queue.removeAt(0)
-            batchIdx += 1
-            loadVideo(nx)
-            shrink()
         }
     }
 
     fun removeBackground() {
         val p = photo ?: return
-        working = true; status = null; saved = null; modelMissing = false
+        working = true; status = null; ready.clear(); kept = null; modelMissing = false
         scope.launch {
             val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
             // Ensure the on-device cut-out model (a Play-services optional module) is present —
@@ -384,10 +359,11 @@ fun MediaToolScreen() {
                     0 -> fg
                     1 -> MediaEngine.onColor(fg, android.graphics.Color.WHITE)
                     2 -> MediaEngine.onBlur(p.bitmap, fg)
+                    4 -> backdrop?.let { MediaEngine.onPhoto(fg, it) } ?: fg
                     else -> MediaEngine.onColor(fg, BG_COLOURS[bgColour].toInt())
                 }
             }
-            val transparent = bgSel == 0
+            val transparent = bgSel == 0 || (bgSel == 4 && backdrop == null)
             val bytes = withContext(Dispatchers.IO) { if (transparent) MediaEngine.png(composed) else MediaEngine.jpeg(composed, 92) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-cutout.${if (transparent) "png" else "jpg"}", if (transparent) "image/png" else "image/jpeg",
                 composed, "${composed.width}×${composed.height}", transparent, "bgremove", Limits.FREE_BG_REMOVE_PER_DAY)
@@ -409,7 +385,7 @@ fun MediaToolScreen() {
             }
             working = false
             if (found == null) fail("Couldn't read text in this photo — drag boxes by hand instead.")
-            else { boxes.addAll(found); info(if (found.isEmpty()) "No numbers or emails spotted — drag to black out anything else." else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more or Save") }
+            else { boxes.addAll(found); info(if (found.isEmpty()) "No numbers or emails spotted — drag to black out anything else." else "Boxed ${found.size} number${if (found.size == 1) "" else "s"}/emails · drag more, or tap Black it out") }
         }
     }
 
@@ -426,7 +402,7 @@ fun MediaToolScreen() {
     fun cropPassport() {
         val p = photo ?: return
         val spec = PASSPORT[passportSel]
-        working = true; status = null; saved = null
+        working = true; status = null; ready.clear(); kept = null
         scope.launch {
             val fg: Bitmap? = try {
                 val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
@@ -437,7 +413,7 @@ fun MediaToolScreen() {
             passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-            if (fg == null) info("Couldn't cut the person out cleanly, so this is a centred crop at the right ratio. Saved.")
+            if (fg == null) info("Couldn't cut the person out cleanly, so this is a centred crop at the right ratio.")
         }
     }
 
@@ -480,35 +456,33 @@ fun MediaToolScreen() {
             }
             3 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
-                working = true; status = null; saved = null
-                scope.launch {
+                working = true; status = null; ready.clear(); kept = null
+                page.long {
                     val out = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, v, 320) }
-                    if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@launch }
-                    val uri = withContext(Dispatchers.IO) { MediaEngine.saveToGallery(ctx, out.first.name, "image/gif", MediaEngine.Kind.IMAGE, file = out.first) }
+                    if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
                     working = false
                     result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height} · first 4 s"
-                    saved = SavedOut(out.first, "image/gif", if (uri != null) "Saved to Pictures/Tenzy" else "Couldn't save to Pictures on this phone — use Share")
+                    ready += Ready(out.first, "image/gif", MediaEngine.Kind.IMAGE)
                     Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
                     info("GIF ready · ${MediaEngine.human(out.first.length())}"); HandyHaptics.success(ctx)
                 }
             }
             else -> {
                 if (v == null) { fail("Pick a video for this one."); return }
-                working = true; status = null; saved = null
-                scope.launch {
+                working = true; status = null; ready.clear(); kept = null
+                page.long {
                     val out = File(ctx.cacheDir, "Tenzy-audio-${System.currentTimeMillis()}.m4a")
                     val ok = withContext(Dispatchers.IO) { runCatching { MediaEngine.extractAudio(ctx, v, out) }.isSuccess && out.length() > 0 }
                     if (ok) {
-                        val uri = withContext(Dispatchers.IO) { MediaEngine.saveToGallery(ctx, out.name, "audio/mp4", MediaEngine.Kind.AUDIO, file = out) }
                         working = false
                         resultBytes = out.length(); resultDims = "audio only"
-                        saved = SavedOut(out, "audio/mp4", if (uri != null) "Saved to Music/Tenzy" else "Couldn't save to Music on this phone — use Share")
+                        ready += Ready(out, "audio/mp4", MediaEngine.Kind.AUDIO)
                         Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
                         info("Done · ${MediaEngine.human(out.length())}"); HandyHaptics.success(ctx)
                     } else {
                         // Not AAC (e.g. WebM/Opus) — re-encode the sound to AAC with the transcoder instead.
                         val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).setRemoveVideo(true).build()
-                        runVideo(edited, { it.setAudioMimeType(MimeTypes.AUDIO_AAC) }, "Tenzy-audio-${System.currentTimeMillis()}.m4a", "audio/mp4", MediaEngine.Kind.AUDIO) { why -> fail("Couldn't pull the audio out ($why).") }
+                        export(edited, { it.setAudioMimeType(MimeTypes.AUDIO_AAC) }, "Tenzy-audio-${System.currentTimeMillis()}.m4a", "audio/mp4", MediaEngine.Kind.AUDIO) { why -> fail("Couldn't pull the audio out ($why).") }
                     }
                 }
             }
@@ -600,7 +574,12 @@ fun MediaToolScreen() {
             1 -> {
                 Spacer(Modifier.height(10.dp))
                 Pill("Runs natively · subject segmentation on the phone")
-                ChipRowScroll { BG_MODES.forEachIndexed { i, l -> HChip(l, bgSel == i) { bgSel = i } } }
+                ChipRowScroll { BG_MODES.forEachIndexed { i, l -> HChip(l, bgSel == i) {
+                    if (i == 4) backdropPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) else bgSel = i } } }
+                if (bgSel == 4) backdrop?.let { b ->
+                    Spacer(Modifier.height(10.dp))
+                    Image(b.asImageBitmap(), com.handytools.app.I18n.t("Your background"), Modifier.size(84.dp).clip(RoundedCornerShape(12.dp)), contentScale = ContentScale.Crop)
+                }
                 if (bgSel == 3) {
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -633,7 +612,7 @@ fun MediaToolScreen() {
                 Spacer(Modifier.height(12.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HSecondaryButton("Undo", Modifier.weight(1f), enabled = boxes.isNotEmpty() && !working) { boxes.removeAt(boxes.size - 1); result = null }
-                    HPrimaryButton(if (working) "Saving…" else "Save redacted", Modifier.weight(1.4f), enabled = hasPhoto && boxes.isNotEmpty() && !working && imgRoom) { saveRedacted() }
+                    HPrimaryButton(if (working) "Saving…" else "Black it out", Modifier.weight(1.4f), enabled = hasPhoto && boxes.isNotEmpty() && !working && imgRoom) { saveRedacted() }
                 }
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Redact works on photos — choose a photo above."))
             }
@@ -660,7 +639,7 @@ fun MediaToolScreen() {
                     SectionLabel("Print sheet · 4×6 in")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("4 copies", copiesSel == 4) { copiesSel = 4 }; HChip("6 copies", copiesSel == 6) { copiesSel = 6 } }
                     Spacer(Modifier.height(10.dp))
-                    HSecondaryButton(if (working) "Building…" else "Save print sheet", enabled = !working && imgRoom) { printSheet() }
+                    HSecondaryButton(if (working) "Building…" else "Make print sheet", enabled = !working && imgRoom) { printSheet() }
                 }
                 NoteText(com.handytools.app.I18n.t("Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Passport photos come from photos — choose a photo above."))
@@ -677,7 +656,7 @@ fun MediaToolScreen() {
                 }
                 QuotaNote(imgRoom, "photos")
                 Spacer(Modifier.height(12.dp))
-                HPrimaryButton(if (working) "Saving…" else if (stripped) "Stripped ✓ — saved" else "Strip metadata & save", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
+                HPrimaryButton(if (working) "Saving…" else if (stripped) "Stripped ✓" else "Strip metadata", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
                 NoteText(com.handytools.app.I18n.t("Re-encodes the image so nothing hidden travels with it."))
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("This reads photo metadata — choose a photo above. Shrinking a video re-encodes it from scratch."))
             }
@@ -708,14 +687,29 @@ fun MediaToolScreen() {
         status?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = if (statusIsError) HandyColors.Danger else Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
         }
-        saved?.let { s ->
+        if (ready.isNotEmpty() && !working) {
             Spacer(Modifier.height(12.dp))
-            HCard(Modifier.fillMaxWidth()) {
+            HCard(Modifier.fillMaxWidth().testTag("media-ready")) {
                 Column(Modifier.padding(14.dp)) {
-                    Text(s.where, style = MaterialTheme.typography.titleMedium)
-                    Text("${s.file.name} · ${MediaEngine.human(s.file.length())}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    Spacer(Modifier.height(10.dp))
-                    HSecondaryButton("Share") { Share.file(ctx, s.file, s.mime) }
+                    // Watch or hear it before keeping it; a photo is already shown at the top of the page.
+                    ready.forEach { o ->
+                        when (o.kind) {
+                            MediaEngine.Kind.VIDEO -> key(o.file.path) { com.handytools.app.tools.studio.ResultPlayer(o.file, "media-video") }
+                            MediaEngine.Kind.AUDIO -> com.handytools.app.tools.audio.PlayRow(o.file)
+                            else -> {}
+                        }
+                        Text("${o.file.name} · ${MediaEngine.human(o.file.length())}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 6.dp))
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        HPrimaryButton(if (ready.size > 1) "Save all" else "Save", Modifier.weight(1f).testTag("media-save"), enabled = kept == null) {
+                            scope.launch {
+                                val n = withContext(Dispatchers.IO) { ready.count { MediaEngine.saveToGallery(ctx, it.file.name, it.mime, it.kind, file = it.file) != null } }
+                                kept = if (n == ready.size) "Saved to your phone." else "Couldn't save it here. Use Share instead."
+                            }
+                        }
+                        HSecondaryButton("Share", Modifier.weight(1f)) { if (ready.size == 1) Share.file(ctx, ready[0].file, ready[0].mime) else Share.files(ctx, ready.map { it.file }, ready[0].mime) }
+                    }
+                    kept?.let { NoteText(com.handytools.app.I18n.t(it)) }
                 }
             }
         }

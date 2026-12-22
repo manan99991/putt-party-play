@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -43,19 +42,21 @@ import java.io.File
 @Composable
 fun BeatReelScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val pieces = remember { mutableStateListOf<ClipPiece>() }
-    var style by remember { mutableStateOf("upbeat") }
-    var length by remember { mutableStateOf<Double?>(null) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("beatreel")
+    val scope = page.scope
+    val pieces = page.keep("pieces") { mutableStateListOf<ClipPiece>() }
+    var style by page.keep("style") { mutableStateOf("upbeat") }
+    var length by page.keep("length") { mutableStateOf<Double?>(null) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
 
     fun make() {
         error = null; progress = 0.0
         val uris = pieces.map { it.uri }
-        working = scope.launch {
+        working = page.long {
             val out = Reels.make(ctx, uris, style, length) { p -> progress = p }
             working = null
             if (out == null) error = "Couldn't make the reel — try other clips." else result = out

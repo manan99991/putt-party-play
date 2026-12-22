@@ -185,7 +185,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("Originals deleted.") else I18n.t("The originals were kept.")
+        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's bin for 30 days.") else I18n.t("The originals were kept.")
     }
 
     LaunchedEffect(allowed) {
@@ -249,11 +249,11 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         if (savedUris.isNotEmpty() && Build.VERSION.SDK_INT >= 30) {
             HSecondaryButton("${I18n.t("Delete the")} ${ready.size} ${I18n.t(if (ready.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(ready.sumOf { it.saving })}",
                 Modifier.fillMaxWidth().testTag("smartvideos-delete")) {
-                runCatching { MediaStore.createDeleteRequest(ctx.contentResolver, ready.map { it.item.uri }) }.getOrNull()?.let { pi ->
+                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, ready.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }
-            Text(I18n.t("Your phone asks before anything is deleted."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -586,7 +586,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
                 else { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.deleteLegacy(ctx, uris); done = I18n.t("Deleted."); groups = g.filterNot { it.id in picked }; picked.clear(); sure = false }
             }
             if (sure) Text(I18n.t("This phone has no bin: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            Text(I18n.t("Your phone asks before anything is deleted."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }

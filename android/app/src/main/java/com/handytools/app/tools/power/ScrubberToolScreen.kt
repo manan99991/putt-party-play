@@ -32,13 +32,11 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.mutableStateListOf
@@ -61,12 +59,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.BitmapOverlay
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.TextureOverlay
-import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
-import androidx.media3.transformer.ExportException
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import com.google.common.collect.ImmutableList
 import com.handytools.app.tools.Share
@@ -82,7 +76,6 @@ import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.PreviewBox
 import com.handytools.app.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -101,39 +94,46 @@ private class Shot(val uri: Uri, val bitmap: Bitmap, val faces: List<Rect>, val 
 @Composable
 fun ScrubberToolScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("scrubber")
+    val scope = page.scope
 
-    val shots = remember { mutableStateListOf<Shot>() }
-    val manual = remember { mutableStateMapOf<Uri, SnapshotStateList<Rect>>() }
-    var current by remember { mutableIntStateOf(0) }
+    val shots = page.keep("shots") { mutableStateListOf<Shot>() }
+    val manual = page.keep("manual") { mutableStateMapOf<Uri, SnapshotStateList<Rect>>() }
+    var current by page.keep("current") { mutableIntStateOf(0) }
 
-    var hideFaces by remember { mutableStateOf(true) }
-    var hideText by remember { mutableStateOf(true) }
-    var stripMeta by remember { mutableStateOf(true) }
-    var style by remember { mutableStateOf(ScrubberEngine.HideStyle.PIXELATE) }
+    var hideFaces by page.keep("hideFaces") { mutableStateOf(true) }
+    var hideText by page.keep("hideText") { mutableStateOf(true) }
+    var stripMeta by page.keep("stripMeta") { mutableStateOf(true) }
+    var style by page.keep("style") { mutableStateOf(ScrubberEngine.HideStyle.PIXELATE) }
 
-    var loading by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf<String?>(null) }
+    var loading by page.keep("loading") { mutableStateOf(false) }
+    var status by page.keep("status") { mutableStateOf<String?>(null) }
 
     // Preview of the currently selected shot, re-scrubbed whenever a toggle, style or brush changes.
-    var preview by remember { mutableStateOf<Bitmap?>(null) }
-    var manualRev by remember { mutableIntStateOf(0) }
+    var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
+    var manualRev by page.keep("manualRev") { mutableIntStateOf(0) }
 
     // --- video state (best-effort path) ---
-    var videoUri by remember { mutableStateOf<Uri?>(null) }
-    var videoWorking by remember { mutableStateOf(false) }
-    var videoProgress by remember { mutableStateOf<Float?>(null) }
-    var videoStatus by remember { mutableStateOf<String?>(null) }
-    var transformer by remember { mutableStateOf<Transformer?>(null) }
-    DisposableEffect(Unit) { onDispose { try { transformer?.cancel() } catch (_: Exception) {} } }
+    var videoUri by page.keep("videoUri") { mutableStateOf<Uri?>(null) }
+    var videoWorking by page.keep("videoWorking") { mutableStateOf(false) }
+    var videoProgress by page.keep("videoProgress") { mutableStateOf<Float?>(null) }
+    var videoStatus by page.keep("videoStatus") { mutableStateOf<String?>(null) }
+    var videoOut by page.keep("videoOut") { mutableStateOf<File?>(null) }
+    // Found things the person tapped to show again, by photo and place in the list ("f0" a face, "t3" some words).
+    val shownAgain = page.keep("shownAgain") { mutableStateListOf<Pair<Uri, String>>() }
 
     fun rectsFor(shot: Shot): List<Rect> {
         val out = ArrayList<Rect>()
-        if (hideFaces) out.addAll(shot.faces)
-        if (hideText) out.addAll(shot.text)
+        if (hideFaces) shot.faces.forEachIndexed { i, b -> if (shot.uri to "f$i" !in shownAgain) out.add(b) }
+        if (hideText) shot.text.forEachIndexed { i, b -> if (shot.uri to "t$i" !in shownAgain) out.add(b) }
         manual[shot.uri]?.let { out.addAll(it) }
         return out
     }
+
+    /** Everything found on [shot] that the switches cover, with its id. */
+    fun found(shot: Shot): List<Pair<String, Rect>> =
+        (if (hideFaces) shot.faces.mapIndexed { i, b -> "f$i" to b } else emptyList()) + (if (hideText) shot.text.mapIndexed { i, b -> "t$i" to b } else emptyList())
 
     fun usePhotos(picked: List<Uri>?) {
         if (picked.isNullOrEmpty()) return
@@ -150,7 +150,7 @@ fun ScrubberToolScreen() {
             }
             loading = false
             if (loaded.isEmpty()) { status = "Couldn't open those images — try a different photo."; return@launch }
-            shots.clear(); manual.clear(); shots.addAll(loaded); current = 0
+            shots.clear(); manual.clear(); shownAgain.clear(); shots.addAll(loaded); current = 0
         }
     }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> usePhotos(picked) }
@@ -161,7 +161,7 @@ fun ScrubberToolScreen() {
         if (picked == null) return@rememberLauncherForActivityResult
         if (LegacyVideo.sendIfOld(ctx, picked, openRoute)) return@rememberLauncherForActivityResult
         shots.clear(); manual.clear(); preview = null
-        videoUri = picked; videoStatus = null; videoProgress = null
+        videoUri = picked; videoStatus = null; videoProgress = null; videoOut = null
     }
 
     val saveImage = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/jpeg")) { uri ->
@@ -196,8 +196,8 @@ fun ScrubberToolScreen() {
 
     fun scrubVideo() {
         val src = videoUri ?: return
-        videoWorking = true; videoProgress = 0f; videoStatus = null
-        scope.launch {
+        videoWorking = true; videoProgress = 0f; videoStatus = null; videoOut = null
+        page.long {
             val info = withContext(Dispatchers.IO) { ScrubberEngine.videoInfo(ctx, src) }
             val rects = withContext(Dispatchers.IO) { ScrubberEngine.detectVideoBoxes(ctx, src, hideFaces, hideText) }
             val overlayBmp = if (info != null) ScrubberEngine.overlayBitmap(info.width, info.height, rects) else null
@@ -207,35 +207,11 @@ fun ScrubberToolScreen() {
                 videoEffects.add(OverlayEffect(ImmutableList.of(overlay)))
             }
             val out = File(ctx.cacheDir, "Scrubbed-${System.currentTimeMillis()}.mp4")
-            val edited = EditedMediaItem.Builder(MediaItem.fromUri(src))
-                .setEffects(Effects(emptyList(), videoEffects)).build()
-            val t = Transformer.Builder(ctx)
-                .addListener(object : Transformer.Listener {
-                    override fun onCompleted(composition: Composition, result: ExportResult) {
-                        transformer = null; videoWorking = false; videoProgress = null
-                        videoStatus = "Done — clean copy with metadata stripped."
-                        Share.file(ctx, out, "video/mp4")
-                    }
-                    override fun onError(composition: Composition, result: ExportResult, exception: ExportException) {
-                        transformer = null; videoWorking = false; videoProgress = null
-                        videoStatus = "Couldn't process this clip (${exception.message?.take(70) ?: "codec refused it"}). Try a shorter video."
-                    }
-                }).build()
-            transformer = t
-            try {
-                t.start(edited, out.absolutePath)
-            } catch (e: Exception) {
-                transformer = null; videoWorking = false; videoProgress = null
-                videoStatus = "Couldn't start — ${e.message?.take(70) ?: "this device refused it"}."
-                return@launch
-            }
-            val holder = ProgressHolder()
-            while (transformer === t) {
-                delay(300)
-                if (transformer === t && t.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) {
-                    videoProgress = holder.progress / 100f
-                }
-            }
+            val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), videoEffects)).build()
+            val why = VideoJob.run({ videoProgress = it }) { l -> Transformer.Builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+            videoWorking = false; videoProgress = null
+            if (why == null) { videoOut = out; videoStatus = "Watch it through before you share it." }
+            else videoStatus = "Couldn't process this clip ($why). Try a shorter video."
         }
     }
 
@@ -308,7 +284,17 @@ fun ScrubberToolScreen() {
                 var dragPx by remember(shot.uri) { mutableStateOf(0) }
                 Box(
                     Modifier.fillMaxWidth().aspectRatio(shown.width.toFloat() / shown.height)
-                        .clip(RoundedCornerShape(16.dp)).background(HandyColors.SurfaceDark)
+                        .clip(RoundedCornerShape(16.dp)).background(HandyColors.SurfaceDark).testTag("scrub-photo")
+                        // Tap something found to show it again, tap it again to hide it.
+                        .pointerInput(shot.uri, hideFaces, hideText) {
+                            androidx.compose.foundation.gestures.detectTapGestures { at ->
+                                val x = (at.x * scale).toInt(); val y = (at.y * scale).toInt()
+                                val hit = found(shot).filter { it.second.contains(x, y) }.minByOrNull { it.second.width().toLong() * it.second.height() } ?: return@detectTapGestures
+                                val id = shot.uri to hit.first
+                                if (!shownAgain.remove(id)) shownAgain.add(id)
+                                manualRev++
+                            }
+                        }
                         .pointerInput(shot.uri) {
                             detectDragGestures(
                                 onDragEnd = { manualRev++ },
@@ -326,6 +312,12 @@ fun ScrubberToolScreen() {
                     // (the real pixelation is baked into the preview on drag end).
                     Canvas(Modifier.matchParentSize()) {
                         @Suppress("UNUSED_EXPRESSION") dragPx // read so the canvas redraws mid-drag
+                        // Green round what's hidden, grey round what they chose to show.
+                        for ((id, r) in found(shot)) {
+                            val off = shot.uri to id in shownAgain
+                            drawRect(if (off) androidx.compose.ui.graphics.Color.Gray else HandyColors.Accent, topLeft = Offset(r.left / scale, r.top / scale),
+                                size = Size(r.width() / scale, r.height() / scale), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+                        }
                         for (r in list) {
                             drawRect(
                                 HandyColors.Accent.copy(alpha = 0.28f),
@@ -338,7 +330,7 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · drag on the photo to hide more.",
+                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · tap one to show it, drag to hide more.",
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (list.isNotEmpty()) {
@@ -380,6 +372,20 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space12))
             HPrimaryButton(if (videoWorking) "Scrubbing video…" else "Scrub video", enabled = !videoWorking, icon = Icons.Outlined.Movie) { scrubVideo() }
+            videoOut?.let { f ->
+                Spacer(Modifier.height(HandyTokens.Space12))
+                com.handytools.app.tools.studio.ResultPlayer(f, "scrub-video")
+                Spacer(Modifier.height(HandyTokens.Space8))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                    HPrimaryButton("Save", Modifier.weight(1f), icon = Icons.Outlined.Save) {
+                        scope.launch {
+                            val ok = withContext(Dispatchers.IO) { MediaEngine.saveToGallery(ctx, f.name, "video/mp4", MediaEngine.Kind.VIDEO, file = f) != null }
+                            videoStatus = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+                        }
+                    }
+                    HSecondaryButton("Share", Modifier.weight(1f)) { Share.file(ctx, f, "video/mp4") }
+                }
+            }
             videoStatus?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         }
     }

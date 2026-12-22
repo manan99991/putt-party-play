@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -60,19 +59,21 @@ private val FROMS = listOf(From("From start", 0), From("From middle", 1), From("
 @Composable
 fun GifMakerScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var sizeSel by remember { mutableStateOf(SIZES[1]) }
-    var lenSel by remember { mutableStateOf(LENGTHS[0]) }
-    var smoothSel by remember { mutableStateOf(SMOOTHS[1]) }
-    var fromSel by remember { mutableStateOf(FROMS[0]) }
-    var busy by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf<String?>(null) }
-    var gif by remember { mutableStateOf<File?>(null) }
-    var preview by remember { mutableStateOf<Bitmap?>(null) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("gifmaker")
+    val scope = page.scope
+    var sizeSel by page.keep("sizeSel") { mutableStateOf(SIZES[1]) }
+    var lenSel by page.keep("lenSel") { mutableStateOf(LENGTHS[0]) }
+    var smoothSel by page.keep("smoothSel") { mutableStateOf(SMOOTHS[1]) }
+    var fromSel by page.keep("fromSel") { mutableStateOf(FROMS[0]) }
+    var busy by page.keep("busy") { mutableStateOf(false) }
+    var status by page.keep("status") { mutableStateOf<String?>(null) }
+    var gif by page.keep("gif") { mutableStateOf<File?>(null) }
+    var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
 
     fun build(uri: Uri) {
         busy = true; status = null; gif = null; preview = null
-        scope.launch {
+        page.long {
             val out = withContext(Dispatchers.IO) {
                 val mmr = MediaMetadataRetriever()
                 try {

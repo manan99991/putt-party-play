@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,20 +39,22 @@ import java.io.File
 @Composable
 fun TrailerScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val pieces = remember { mutableStateListOf<ClipPiece>() }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("trailer")
+    val scope = page.scope
+    val pieces = page.keep("pieces") { mutableStateListOf<ClipPiece>() }
     val defaults = remember { TrailerMaker.defaultLines() }
-    var title by remember { mutableStateOf("") }
-    val lines = remember { mutableStateListOf(*defaults.toTypedArray()) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var title by page.keep("title") { mutableStateOf("") }
+    val lines = page.keep("lines") { mutableStateListOf(*defaults.toTypedArray()) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
 
     fun make() {
         error = null; progress = 0.0
         val uris = pieces.map { it.uri }; val name = title; val said = lines.toList()
-        working = scope.launch {
+        working = page.long {
             val out = TrailerMaker.make(ctx, uris, name, said) { p -> progress = p }
             working = null
             if (out == null) error = "Couldn't make the trailer — try other clips." else result = out

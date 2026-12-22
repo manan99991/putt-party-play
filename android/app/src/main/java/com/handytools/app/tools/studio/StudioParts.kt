@@ -129,8 +129,24 @@ fun ClipPicker(pieces: SnapshotStateList<ClipPiece>, prefix: String, enabled: Bo
 /** A finished video playing in place, looping, tall. */
 @Composable
 fun ResultPlayer(file: File, tag: String) {
-    AndroidView(
-        factory = { c -> VideoView(c).apply { setVideoPath(file.absolutePath); setOnPreparedListener { it.isLooping = true; start() } } },
-        modifier = Modifier.fillMaxWidth().aspectRatio(9f / 16f).heightIn(max = 520.dp).clip(RoundedCornerShape(14.dp)).testTag(tag),
-    )
+    // In the video's own shape; a tap pauses it and plays it again.
+    val shape = remember(file.path) {
+        runCatching {
+            MediaMetadataRetriever().run {
+                setDataSource(file.absolutePath)
+                val w = extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)!!.toFloat(); val h = extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)!!.toFloat()
+                val turned = (extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0) % 180 != 0
+                release(); if (turned) h / w else w / h
+            }
+        }.getOrDefault(9f / 16f).coerceIn(0.4f, 2.6f)
+    }
+    androidx.compose.runtime.key(file.path) {
+        AndroidView(
+            factory = { c -> VideoView(c).apply {
+                setVideoPath(file.absolutePath); setOnPreparedListener { it.isLooping = true; start() }
+                setOnClickListener { if (isPlaying) pause() else start() }
+            } },
+            modifier = Modifier.heightIn(max = 520.dp).aspectRatio(shape, matchHeightConstraintsFirst = shape < 0.8f).clip(RoundedCornerShape(14.dp)).testTag(tag),
+        )
+    }
 }

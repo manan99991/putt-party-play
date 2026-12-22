@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -55,18 +54,20 @@ import java.io.File
 @Composable
 fun VideoEffectsScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var source by remember { mutableStateOf<Uri?>(null) }
-    var recipe by remember { mutableStateOf(VideoEffects.Recipe()) }
-    var tab by remember { mutableStateOf("vibes") }
-    var preview by remember { mutableStateOf<Pair<VideoEffects.Recipe, File>?>(null) }
-    var saved by remember { mutableStateOf<File?>(null) }
-    var tall by remember { mutableStateOf<File?>(null) }
-    var keptAt by remember { mutableStateOf<Uri?>(null) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var songName by remember { mutableStateOf<String?>(null) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("videofx")
+    val scope = page.scope
+    var source by page.keep("source") { mutableStateOf<Uri?>(null) }
+    var recipe by page.keep("recipe") { mutableStateOf(VideoEffects.Recipe()) }
+    var tab by page.keep("tab") { mutableStateOf("vibes") }
+    var preview by page.keep("preview") { mutableStateOf<Pair<VideoEffects.Recipe, File>?>(null) }
+    var saved by page.keep("saved") { mutableStateOf<File?>(null) }
+    var tall by page.keep("tall") { mutableStateOf<File?>(null) }
+    var keptAt by page.keep("keptAt") { mutableStateOf<Uri?>(null) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
+    var songName by page.keep("songName") { mutableStateOf<String?>(null) }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) { source = u; preview = null; saved = null } } }
@@ -86,7 +87,7 @@ fun VideoEffectsScreen() {
         val u = source ?: return
         error = null; progress = 0.0
         val r = recipe
-        working = scope.launch {
+        working = page.long {
             val out = VideoEffects.make(ctx, u, r, preview = !full, progress = { p -> progress = p })
             working = null
             VideoEffects.lastSoundProblem?.let { error = it }
@@ -128,7 +129,7 @@ fun VideoEffectsScreen() {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton(I18n.t("Make it tall for TikTok, Reels, Shorts"), Modifier.fillMaxWidth().testTag("fx-tall"), enabled = working == null) {
                     error = null; progress = 0.0
-                    working = scope.launch {
+                    working = page.long {
                         val out = ReadyToPost.make(ctx, Uri.fromFile(done), look = "none") { p -> progress = p }
                         working = null
                         if (out == null) error = "Couldn't make it tall — share it as it is." else { tall = out; keptAt = null }

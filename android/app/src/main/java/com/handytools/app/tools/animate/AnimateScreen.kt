@@ -40,23 +40,25 @@ import java.io.File
 @Composable
 fun AnimateScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var photos by remember { mutableStateOf<List<Bitmap>>(emptyList()) }
-    var settings by remember { mutableStateOf(Settings()) }
-    var preview by remember { mutableStateOf<Bitmap?>(null) }
-    var progress by remember { mutableStateOf<Double?>(null) }
-    var video by remember { mutableStateOf<File?>(null) }
-    var status by remember { mutableStateOf<String?>(null) }
-    var cancel by remember { mutableStateOf(false) }
-    var gif by remember { mutableStateOf<File?>(null) }
-    var makingGif by remember { mutableStateOf(false) }
-    var flipbook by remember { mutableStateOf<File?>(null) }
-    var flipPreview by remember { mutableStateOf<Bitmap?>(null) }
-    var makingFlip by remember { mutableStateOf(false) }
-    var song by remember { mutableStateOf<BeatSync.Song?>(null) }
-    var songName by remember { mutableStateOf<String?>(null) }
-    var analyzingMusic by remember { mutableStateOf(false) }
-    var syncBeat by remember { mutableStateOf(true) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("animate")
+    val scope = page.scope
+    var photos by page.keep("photos") { mutableStateOf<List<Bitmap>>(emptyList()) }
+    var settings by page.keep("settings") { mutableStateOf(Settings()) }
+    var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
+    var progress by page.keep("progress") { mutableStateOf<Double?>(null) }
+    var video by page.keep("video") { mutableStateOf<File?>(null) }
+    var status by page.keep("status") { mutableStateOf<String?>(null) }
+    var cancel by page.keep("cancel") { mutableStateOf(false) }
+    var gif by page.keep("gif") { mutableStateOf<File?>(null) }
+    var makingGif by page.keep("makingGif") { mutableStateOf(false) }
+    var flipbook by page.keep("flipbook") { mutableStateOf<File?>(null) }
+    var flipPreview by page.keep("flipPreview") { mutableStateOf<Bitmap?>(null) }
+    var makingFlip by page.keep("makingFlip") { mutableStateOf(false) }
+    var song by page.keep("song") { mutableStateOf<BeatSync.Song?>(null) }
+    var songName by page.keep("songName") { mutableStateOf<String?>(null) }
+    var analyzingMusic by page.keep("analyzingMusic") { mutableStateOf(false) }
+    var syncBeat by page.keep("syncBeat") { mutableStateOf(true) }
 
     val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -89,12 +91,12 @@ fun AnimateScreen() {
 
     fun make() {
         video = null; gif = null; flipbook = null; flipPreview = null; status = null; cancel = false; progress = 0.0
-        scope.launch {
+        page.long {
             val dir = File(ctx.cacheDir, "animate")
             val silent = withContext(Dispatchers.Default) {
                 AnimateRender.render(photos, settings, dir, cancelled = { cancel }) { p -> progress = p }
             }
-            if (silent == null) { progress = null; status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."; return@launch }
+            if (silent == null) { progress = null; status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."; return@long }
             val s = song
             if (s != null) {
                 progress = null; status = "Adding your music…"
@@ -213,7 +215,7 @@ fun AnimateScreen() {
             } else {
                 HSecondaryButton(I18n.t(if (makingGif) "Making GIF…" else "Also make a GIF (for chats)"), Modifier.testTag("animate-gif"), enabled = !makingGif) {
                     makingGif = true
-                    scope.launch {
+                    page.long {
                         gif = withContext(Dispatchers.IO) { AnimateRender.gif(f, File(ctx.cacheDir, "animate")) }
                         makingGif = false
                         if (gif == null) status = "Couldn't make the GIF. The video is still ready to share."
@@ -232,7 +234,7 @@ fun AnimateScreen() {
             } else {
                 HSecondaryButton(I18n.t(if (makingFlip) "Making the flipbook…" else "Print it as a paper flipbook"), Modifier.testTag("animate-flip"), enabled = !makingFlip) {
                     makingFlip = true
-                    scope.launch {
+                    page.long {
                         val outFile = File(ctx.cacheDir, "animate/Tenzy flipbook to print.pdf")
                         val ok = withContext(Dispatchers.Default) { AnimateRender.flipbookPdf(photos, settings, outFile) }
                         val prev = if (ok) withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.init(ctx); com.handytools.app.tools.pdf.PdfCore.render(outFile, 0, 900) } else null

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -373,6 +374,10 @@ class MainActivity : ComponentActivity() {
                     }
                     // CI screenshot route: static ring preview, no alarm or service involved.
                     composable("ring") { AlarmRingPreview() }
+                }
+                // A video or other long job that finished while they were on another page.
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
+                    com.handytools.app.tools.ReadyLine { r -> nav.navigate(r) { launchSingleTop = true } }
                 }
                 // After any delete: where it went and that it can come back (overlays every screen).
                 com.handytools.app.tools.bin.DeletedNoticeHost()

@@ -190,6 +190,18 @@ internal object MediaEngine {
 
     // ------------------------------------------------------------------ compositing
 
+    /** The cut-out standing on the person's own photo, which fills the frame. */
+    fun onPhoto(fg: Bitmap, back: Bitmap): Bitmap {
+        val out = Bitmap.createBitmap(fg.width, fg.height, Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(out)
+        val k = maxOf(fg.width / back.width.toFloat(), fg.height / back.height.toFloat())
+        val w = back.width * k; val h = back.height * k
+        val at = android.graphics.RectF((fg.width - w) / 2, (fg.height - h) / 2, (fg.width + w) / 2, (fg.height + h) / 2)
+        c.drawBitmap(back, null, at, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+        c.drawBitmap(fg, 0f, 0f, null)
+        return out
+    }
+
     fun onColor(fg: Bitmap, color: Int): Bitmap {
         val out = Bitmap.createBitmap(fg.width, fg.height, Bitmap.Config.ARGB_8888)
         val c = Canvas(out)

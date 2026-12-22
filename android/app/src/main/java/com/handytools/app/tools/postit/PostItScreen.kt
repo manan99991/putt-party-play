@@ -51,24 +51,26 @@ import java.io.File
 @Composable
 fun PostItScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("post")
+    val scope = page.scope
     val prefs = remember { ctx.getSharedPreferences("post", Context.MODE_PRIVATE) }
-    var chosenIds by remember { mutableStateOf(PostIt.chosen(prefs.getString("platforms", "tiktok") ?: "tiktok").map { it.id }) }
-    var source by remember { mutableStateOf<Uri?>(null) }
-    var made by remember { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
-    var showing by rememberSaveable { mutableStateOf<String?>(null) }
-    var working by remember { mutableStateOf(false) }
-    var step by remember { mutableStateOf("") }
-    var problem by remember { mutableStateOf<String?>(null) }
-    var caption by rememberSaveable { mutableStateOf("") }
-    var note by remember { mutableStateOf<String?>(null) }
-    var installedTick by remember { mutableStateOf(0) }
+    var chosenIds by page.keep("chosenIds") { mutableStateOf(PostIt.chosen(prefs.getString("platforms", "tiktok") ?: "tiktok").map { it.id }) }
+    var source by page.keep("source") { mutableStateOf<Uri?>(null) }
+    var made by page.keep("made") { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
+    var showing by page.keep("showing") { mutableStateOf<String?>(null) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var step by page.keep("step") { mutableStateOf("") }
+    var problem by page.keep("problem") { mutableStateOf<String?>(null) }
+    var caption by page.keep("caption") { mutableStateOf("") }
+    var note by page.keep("note") { mutableStateOf<String?>(null) }
+    var installedTick by page.keep("installedTick") { mutableStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { installedTick++ }   // they may have just installed the app
 
     // Captions of what's said, written along the bottom once and used for every app. Off unless asked for; needs the phone's own listener.
     val canCaption = remember { com.handytools.app.tools.builder.ExtraSteps.unavailable(ctx, com.handytools.app.tools.builder.Block.VIDEO_CAPTIONS) == null }
-    var captionsOn by remember { mutableStateOf(canCaption && prefs.getBoolean("captions", false)) }
-    var captioned by remember { mutableStateOf<Uri?>(null) }
+    var captionsOn by page.keep("captionsOn") { mutableStateOf(canCaption && prefs.getBoolean("captions", false)) }
+    var captioned by page.keep("captioned") { mutableStateOf<Uri?>(null) }
 
     val chosen = chosenIds.mapNotNull { PostIt.platform(it) }
 
@@ -77,7 +79,7 @@ fun PostItScreen() {
         if (working) return
         val f = PostIt.facts(ctx, u) ?: run { problem = "That video couldn't be read — try another."; return }
         working = true; problem = null; note = null; step = ""
-        scope.launch {
+        page.long {
             val out = HashMap(made)
             if (captionsOn && captioned == null) {
                 step = "Writing the captions…"

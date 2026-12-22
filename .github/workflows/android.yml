@@ -134,16 +134,20 @@ jobs:
           # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
           cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.21-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
-          bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
-          bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
+          # This repo is public, so only the main line hands its builds out. Branch and test builds stay with their own run.
+          if [ "${{ github.ref_name }}" = handytools ]; then
+            bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
+            bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
+          fi
 
       - name: Hand the debug APK to the screenshot job
         if: success()
         uses: actions/upload-artifact@v4
         with: { name: debug-apk, path: out/HandyTools-debug.apk, retention-days: 3 }
 
+      # Anyone can open this download, so a branch or test build must never replace it (they have Pro switched on for everyone).
       - name: GitHub Release with the APK (direct download link for phones)
-        if: success()
+        if: ${{ success() && github.ref_name == 'handytools' }}
         continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
