@@ -1003,8 +1003,14 @@ enum ChainRunner {
             if step.settings["searchable"] == "false" { opts.searchable = false }
             // A photo of a page becomes the page: corners found and flattened, paper whitened, ink darkened —
             // like a scanner, not a snapshot of a desk. "Keep as photographed" turns it off.
-            let page = step.settings["flatten"] == "false" ? img : PageFlatten.scan(img).image
-            guard let d = DocEngine.pdf(images: [page], ocr: [opts.searchable ? DocEngine.recognize(page) : nil], options: opts) else { return .failure(.failed(b)) }
+            var page = step.settings["flatten"] == "false" ? img : PageFlatten.scan(img).image
+            var lines = opts.searchable ? DocEngine.recognize(page) : nil
+            // Cleaning up must never cost the words: when the cleaned page has none and the photo does, the photo is the page.
+            if step.settings["flatten"] != "false", lines?.isEmpty == true {
+                let own = DocEngine.recognize(img)
+                if own.count > 1 { page = img.normalizedUp(); lines = own }
+            }
+            guard let d = DocEngine.pdf(images: [page], ocr: [lines], options: opts) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "pdf"))
 
         case (.chatLink, .text(let t)):

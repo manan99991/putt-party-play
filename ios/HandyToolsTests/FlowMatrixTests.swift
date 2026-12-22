@@ -129,7 +129,14 @@ final class FlowMatrixTests: XCTestCase {
                 let wasLocked = doc.isLocked
                 if wasLocked, !doc.unlock(withPassword: setting(.pdfLock, "password") ?? "") { bad.append("its own password doesn't open it") }
                 if doc.pageCount < 1 { bad.append("a PDF with no pages") }
-                if last == .photoPdf || blocks.contains(.photoPdf), !(doc.string ?? "").uppercased().contains("AGREEMENT") { bad.append("its words can't be searched") }
+                if last == .photoPdf || blocks.contains(.photoPdf), !(doc.string ?? "").uppercased().contains("AGREEMENT") {
+                    bad.append("its words can't be searched; it says \u{201C}\((doc.string ?? "nothing").prefix(120))\u{201D}")
+                    // What each part saw, so the cause can be named and not guessed at.
+                    if case .file(let g, _) = given, let photo = UIImage(data: g) {
+                        let page = PageFlatten.scan(photo).image
+                        print("UPG|\(chain.id)|photo \(photo.size)|page \(page.size)|lines in the photo \(DocEngine.recognize(photo).count), in the page \(DocEngine.recognize(page).count): \(DocEngine.recognize(page).prefix(3).map(\.text))")
+                    }
+                }
                 if last == .textPdf {
                     // From a photo: the longest word read on it must be in the document made from it.
                     var word = "library"

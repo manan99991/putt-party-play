@@ -82,6 +82,9 @@ enum DocEngine {
         let long = max(cg.width, cg.height)
         if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) { cg = up }
         var found = pass(cg)
+        // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
+        // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
+        if found.isEmpty { found = pass(cg, guessLanguage: false); if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
         let sure = found.isEmpty ? 0 : found.map(\.1).reduce(0, +) / Float(found.count)
         if found.count < 12 || sure < 0.75 {
             var extra: [(OCRLine, Float)] = []
@@ -94,18 +97,18 @@ enum DocEngine {
         return found.map(\.0)
     }
 
-    private static func pass(_ cg: CGImage, again: Bool = true) -> [(OCRLine, Float)] {
+    private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true) -> [(OCRLine, Float)] {
         let req = VNRecognizeTextRequest()
         req.recognitionLevel = .accurate
         req.usesLanguageCorrection = true
         req.minimumTextHeight = 0.008
-        if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = true }
+        if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = guessLanguage }
         do { try VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req]) } catch {
             // The phone's text reader can fail for a moment when much else is using it; that isn't a page with no words.
             print("UPG| text reading failed\(again ? ", trying once more" : " twice"): \(error)")
             guard again else { return [] }
             Thread.sleep(forTimeInterval: 0.3)
-            return pass(cg, again: false)
+            return pass(cg, again: false, guessLanguage: guessLanguage)
         }
         return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
