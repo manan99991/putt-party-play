@@ -1,0 +1,10 @@
+HandyToolsTests/ToolOutputGapTests
+HandyToolsTests/JobKeeperTests
+HandyToolsTests/StepRuleTests
+HandyToolsTests/ShowOnceReadTests
+HandyToolsTests/ShowOnceRunTests
+HandyToolsTests/NextUpTests
+HandyToolsTests/NextUpFeedTests
+HandyToolsTests/PriceWatchOutputTests
+HandyToolsTests/EverydayOutputTests
+HandyToolsUITests/ShowOnceTests
