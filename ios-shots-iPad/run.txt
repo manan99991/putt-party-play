@@ -1,227 +1,147 @@
 Command line invocation:
     /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=EDA16D22-4485-45C7-9AAF-0C9D3DF330CD "-only-testing:HandyToolsUITests/ScreenshotTests"
 
-2026-12-21 18:11:04.341318-0600 HandyToolsUITests-Runner[87251:614674] [Default] Running tests...
-2026-12-21 18:11:04.378562-0600 HandyToolsUITests-Runner[87251:614674] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
-objc[87251]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10953c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1081d8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-objc[87251]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x108218438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-21 18:26:56.172109-0600 HandyToolsUITests-Runner[97831:681976] [Default] Running tests...
+2026-12-21 18:26:56.231223-0600 HandyToolsUITests-Runner[97831:681976] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[97831]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107c28310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x103b68398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[97831]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.2KBKOD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x10667c438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-21 18:11:11.206.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-21 18:11:11.207.
-Test Suite 'ScreenshotTests' started at 2026-12-21 18:11:11.208.
+Test Suite 'Selected tests' started at 2026-12-21 18:27:02.572.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-21 18:27:02.573.
+Test Suite 'ScreenshotTests' started at 2026-12-21 18:27:02.573.
 Test Case '-[HandyToolsUITests.ScreenshotTests testScreenshotEachRoute]' started.
-    t =     0.01s Start Test at 2026-12-21 18:11:11.215
-    t =     0.23s Set Up
-    t =     0.24s Open com.tenzy.toolkit
-    t =     0.24s     Launch com.tenzy.toolkit
-2026-12-21 18:11:11.689 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:11:11.689 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.58s         Setting up automation session
-    t =     5.61s         Wait for com.tenzy.toolkit to idle
+    t =     0.01s Start Test at 2026-12-21 18:27:02.580
+    t =     0.25s Set Up
+    t =     0.32s Open com.tenzy.toolkit
+    t =     0.32s     Launch com.tenzy.toolkit
+2026-12-21 18:27:03.151 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:27:03.151 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.38s         Setting up automation session
+    t =     6.16s         Wait for com.tenzy.toolkit to idle
 <unknown>:0: warning: -[HandyToolsUITests.ScreenshotTests testScreenshotEachRoute] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
-    t =     9.18s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    10.19s Checking existence of `"Allow" Button`
-    t =    10.41s Checking existence of `"OK" Button`
-    t =    10.42s Checking existence of `"Allow Full Access" Button`
-    t =    10.43s Checking existence of `"Allow While Using App" Button`
-    t =    16.45s Checking existence of `"Allow" Button`
-    t =    16.47s Checking existence of `"OK" Button`
-    t =    16.48s Checking existence of `"Allow Full Access" Button`
-    t =    16.50s Checking existence of `"Allow While Using App" Button`
-    t =    16.77s Terminate com.tenzy.toolkit:87293
-    t =    17.78s Open com.tenzy.toolkit
-    t =    17.78s     Launch com.tenzy.toolkit
-2026-12-21 18:11:29.004 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:11:29.004 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    18.22s         Setting up automation session
-    t =    21.21s         Wait for com.tenzy.toolkit to idle
-    t =    25.03s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    26.04s Checking existence of `"Allow" Button`
-    t =    26.07s Checking existence of `"OK" Button`
-    t =    26.08s Checking existence of `"Allow Full Access" Button`
-    t =    26.10s Checking existence of `"Allow While Using App" Button`
-    t =    32.12s Checking existence of `"Allow" Button`
-    t =    32.13s Checking existence of `"OK" Button`
-    t =    32.15s Checking existence of `"Allow Full Access" Button`
-    t =    32.17s Checking existence of `"Allow While Using App" Button`
-    t =    32.46s Terminate com.tenzy.toolkit:87315
-    t =    33.55s Open com.tenzy.toolkit
-    t =    33.55s     Launch com.tenzy.toolkit
-2026-12-21 18:11:44.766 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:11:44.766 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    33.77s         Setting up automation session
-    t =    36.19s         Wait for com.tenzy.toolkit to idle
-    t =    39.36s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    40.37s Checking existence of `"Allow" Button`
-    t =    40.40s Checking existence of `"OK" Button`
-    t =    40.42s Checking existence of `"Allow Full Access" Button`
-    t =    40.44s Checking existence of `"Allow While Using App" Button`
-    t =    46.46s Checking existence of `"Allow" Button`
-    t =    46.47s Checking existence of `"OK" Button`
-    t =    46.48s Checking existence of `"Allow Full Access" Button`
-    t =    46.50s Checking existence of `"Allow While Using App" Button`
-    t =    46.71s Terminate com.tenzy.toolkit:87339
-    t =    47.80s Open com.tenzy.toolkit
-    t =    47.80s     Launch com.tenzy.toolkit
-2026-12-21 18:11:59.008 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:11:59.008 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    48.02s         Setting up automation session
-    t =    50.27s         Wait for com.tenzy.toolkit to idle
-    t =    53.05s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    54.06s Checking existence of `"Allow" Button`
-    t =    54.12s Tap "Allow" Button
-    t =    54.12s     Wait for com.apple.springboard to idle
-    t =    54.12s     Find the "Allow" Button
-    t =    54.13s     Check for interrupting elements affecting "Allow" Button
-    t =    54.18s     Synthesize event
-    t =    54.63s     Wait for com.apple.springboard to idle
-    t =    60.92s Checking existence of `"Allow" Button`
-    t =    60.96s Checking existence of `"OK" Button`
-    t =    60.97s Checking existence of `"Allow Full Access" Button`
-    t =    60.99s Checking existence of `"Allow While Using App" Button`
-    t =    61.24s Terminate com.tenzy.toolkit:87358
-    t =    62.30s Open com.tenzy.toolkit
-    t =    62.30s     Launch com.tenzy.toolkit
-2026-12-21 18:12:13.506 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:12:13.506 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    62.51s         Setting up automation session
-    t =    64.61s         Wait for com.tenzy.toolkit to idle
-    t =    67.45s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    68.46s Checking existence of `"Allow" Button`
-    t =    68.50s Checking existence of `"OK" Button`
-    t =    68.51s Checking existence of `"Allow Full Access" Button`
-    t =    68.53s Checking existence of `"Allow While Using App" Button`
-    t =    74.55s Checking existence of `"Allow" Button`
-    t =    74.58s Checking existence of `"OK" Button`
-    t =    74.60s Checking existence of `"Allow Full Access" Button`
-    t =    74.61s Checking existence of `"Allow While Using App" Button`
-    t =    74.83s Terminate com.tenzy.toolkit:87369
-    t =    75.92s Open com.tenzy.toolkit
-    t =    75.92s     Launch com.tenzy.toolkit
-2026-12-21 18:12:27.134 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:12:27.134 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    76.14s         Setting up automation session
-    t =    78.23s         Wait for com.tenzy.toolkit to idle
-    t =    81.02s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    82.04s Checking existence of `"Allow" Button`
-    t =    82.07s Checking existence of `"OK" Button`
-    t =    82.09s Checking existence of `"Allow Full Access" Button`
-    t =    82.10s Checking existence of `"Allow While Using App" Button`
-    t =    88.12s Checking existence of `"Allow" Button`
-    t =    88.16s Checking existence of `"OK" Button`
-    t =    88.17s Checking existence of `"Allow Full Access" Button`
-    t =    88.19s Checking existence of `"Allow While Using App" Button`
-    t =    88.40s Terminate com.tenzy.toolkit:87379
-    t =    89.49s Open com.tenzy.toolkit
-    t =    89.49s     Launch com.tenzy.toolkit
-2026-12-21 18:12:40.705 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:12:40.705 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    89.71s         Setting up automation session
-    t =    91.77s         Wait for com.tenzy.toolkit to idle
-    t =    94.49s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    95.50s Checking existence of `"Allow" Button`
-    t =    95.53s Checking existence of `"OK" Button`
-    t =    95.55s Checking existence of `"Allow Full Access" Button`
-    t =    95.56s Checking existence of `"Allow While Using App" Button`
-    t =   101.58s Checking existence of `"Allow" Button`
-    t =   101.59s Checking existence of `"OK" Button`
-    t =   101.61s Checking existence of `"Allow Full Access" Button`
-    t =   101.62s Checking existence of `"Allow While Using App" Button`
-    t =   101.83s Terminate com.tenzy.toolkit:87387
-    t =   102.92s Open com.tenzy.toolkit
-    t =   102.92s     Launch com.tenzy.toolkit
-2026-12-21 18:12:54.128 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:12:54.128 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   103.13s         Setting up automation session
-    t =   105.21s         Wait for com.tenzy.toolkit to idle
-    t =   107.83s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   108.84s Checking existence of `"Allow" Button`
-    t =   108.87s Checking existence of `"OK" Button`
-    t =   108.89s Checking existence of `"Allow Full Access" Button`
-    t =   108.90s Checking existence of `"Allow While Using App" Button`
-    t =   114.93s Checking existence of `"Allow" Button`
-    t =   114.95s Checking existence of `"OK" Button`
-    t =   114.96s Checking existence of `"Allow Full Access" Button`
-    t =   114.97s Checking existence of `"Allow While Using App" Button`
-    t =   115.20s Terminate com.tenzy.toolkit:87418
-    t =   116.30s Open com.tenzy.toolkit
-    t =   116.30s     Launch com.tenzy.toolkit
-2026-12-21 18:13:07.511 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:13:07.511 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   116.52s         Setting up automation session
-    t =   118.62s         Wait for com.tenzy.toolkit to idle
-    t =   121.14s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   122.15s Checking existence of `"Allow" Button`
-    t =   122.19s Checking existence of `"OK" Button`
-    t =   122.21s Checking existence of `"Allow Full Access" Button`
-    t =   122.22s Checking existence of `"Allow While Using App" Button`
-    t =   128.24s Checking existence of `"Allow" Button`
-    t =   128.28s Checking existence of `"OK" Button`
-    t =   128.29s Checking existence of `"Allow Full Access" Button`
-    t =   128.31s Checking existence of `"Allow While Using App" Button`
-    t =   128.49s Terminate com.tenzy.toolkit:87437
-    t =   129.59s Open com.tenzy.toolkit
-    t =   129.59s     Launch com.tenzy.toolkit
-2026-12-21 18:13:20.796 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:13:20.796 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   129.80s         Setting up automation session
-    t =   131.86s         Wait for com.tenzy.toolkit to idle
-    t =   134.43s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   135.44s Checking existence of `"Allow" Button`
-    t =   135.47s Checking existence of `"OK" Button`
-    t =   135.49s Checking existence of `"Allow Full Access" Button`
-    t =   135.51s Checking existence of `"Allow While Using App" Button`
-    t =   141.53s Checking existence of `"Allow" Button`
-    t =   141.56s Checking existence of `"OK" Button`
-    t =   141.58s Checking existence of `"Allow Full Access" Button`
-    t =   141.59s Checking existence of `"Allow While Using App" Button`
-    t =   141.84s Terminate com.tenzy.toolkit:87456
-    t =   142.93s Open com.tenzy.toolkit
-    t =   142.93s     Launch com.tenzy.toolkit
-2026-12-21 18:13:34.141 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:13:34.141 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   143.14s         Setting up automation session
-    t =   145.20s         Wait for com.tenzy.toolkit to idle
-    t =   147.52s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   148.53s Checking existence of `"Allow" Button`
-    t =   148.56s Checking existence of `"OK" Button`
-    t =   148.58s Checking existence of `"Allow Full Access" Button`
-    t =   148.59s Checking existence of `"Allow While Using App" Button`
-    t =   154.61s Checking existence of `"Allow" Button`
-    t =   154.65s Checking existence of `"OK" Button`
-    t =   154.66s Checking existence of `"Allow Full Access" Button`
-    t =   154.68s Checking existence of `"Allow While Using App" Button`
-    t =   154.88s Terminate com.tenzy.toolkit:87462
-    t =   155.97s Open com.tenzy.toolkit
-    t =   155.97s     Launch com.tenzy.toolkit
-2026-12-21 18:13:47.185 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-21 18:13:47.185 xcodebuild[87208:614035] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   156.19s         Setting up automation session
-    t =   158.23s         Wait for com.tenzy.toolkit to idle
-    t =   160.72s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   161.73s Checking existence of `"Allow" Button`
-    t =   161.77s Checking existence of `"OK" Button`
-    t =   161.78s Checking existence of `"Allow Full Access" Button`
-    t =   161.80s Checking existence of `"Allow While Using App" Button`
-    t =   167.82s Checking existence of `"Allow" Button`
-    t =   167.84s Checking existence of `"OK" Button`
-    t =   167.86s Checking existence of `"Allow Full Access" Button`
-    t =   167.87s Checking existence of `"Allow While Using App" Button`
-    t =   168.11s Terminate com.tenzy.toolkit:87469
-    t =   169.20s Tear Down
-Test Case '-[HandyToolsUITests.ScreenshotTests testScreenshotEachRoute]' passed (169.643 seconds).
-Test Suite 'ScreenshotTests' passed at 2026-12-21 18:14:00.858.
-	 Executed 1 test, with 0 failures (0 unexpected) in 169.643 (169.651) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-21 18:14:00.859.
-	 Executed 1 test, with 0 failures (0 unexpected) in 169.643 (169.652) seconds
-Test Suite 'Selected tests' passed at 2026-12-21 18:14:00.859.
-	 Executed 1 test, with 0 failures (0 unexpected) in 169.643 (169.653) seconds
-2026-12-21 18:14:12.223 xcodebuild[87208:614035] [MT] IDETestOperationsObserverDebug: 196.835 elapsed -- Testing started completed.
-2026-12-21 18:14:12.223 xcodebuild[87208:614035] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-21 18:14:12.223 xcodebuild[87208:614035] [MT] IDETestOperationsObserverDebug: 196.835 sec, +196.835 sec -- end
+    t =     9.05s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    10.06s Checking existence of `"Allow" Button`
+    t =    10.18s Checking existence of `"OK" Button`
+    t =    10.20s Checking existence of `"Allow Full Access" Button`
+    t =    10.21s Checking existence of `"Allow While Using App" Button`
+    t =    16.23s Checking existence of `"Allow" Button`
+    t =    16.26s Checking existence of `"OK" Button`
+    t =    16.28s Checking existence of `"Allow Full Access" Button`
+    t =    16.29s Checking existence of `"Allow While Using App" Button`
+    t =    16.58s Terminate com.tenzy.toolkit:97885
+    t =    17.59s Open com.tenzy.toolkit
+    t =    17.59s     Launch com.tenzy.toolkit
+2026-12-21 18:27:20.180 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:27:20.180 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    18.03s         Setting up automation session
+    t =    20.91s         Wait for com.tenzy.toolkit to idle
+    t =    24.11s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    25.11s Checking existence of `"Allow" Button`
+    t =    25.13s Checking existence of `"OK" Button`
+    t =    25.14s Checking existence of `"Allow Full Access" Button`
+    t =    25.16s Checking existence of `"Allow While Using App" Button`
+    t =    31.18s Checking existence of `"Allow" Button`
+    t =    31.20s Checking existence of `"OK" Button`
+    t =    31.21s Checking existence of `"Allow Full Access" Button`
+    t =    31.23s Checking existence of `"Allow While Using App" Button`
+    t =    31.50s Terminate com.tenzy.toolkit:97909
+    t =    32.50s Open com.tenzy.toolkit
+    t =    32.50s     Launch com.tenzy.toolkit
+2026-12-21 18:27:35.078 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:27:35.078 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.72s         Setting up automation session
+    t =    35.24s         Wait for com.tenzy.toolkit to idle
+    t =    38.25s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    39.26s Checking existence of `"Allow" Button`
+    t =    39.29s Checking existence of `"OK" Button`
+    t =    39.31s Checking existence of `"Allow Full Access" Button`
+    t =    39.33s Checking existence of `"Allow While Using App" Button`
+    t =    45.35s Checking existence of `"Allow" Button`
+    t =    45.36s Checking existence of `"OK" Button`
+    t =    45.37s Checking existence of `"Allow Full Access" Button`
+    t =    45.38s Checking existence of `"Allow While Using App" Button`
+    t =    45.58s Terminate com.tenzy.toolkit:97926
+    t =    46.59s Open com.tenzy.toolkit
+    t =    46.59s     Launch com.tenzy.toolkit
+2026-12-21 18:27:49.160 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:27:49.160 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    47.00s         Setting up automation session
+    t =    49.20s         Wait for com.tenzy.toolkit to idle
+    t =    52.36s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    53.37s Checking existence of `"Allow" Button`
+    t =    53.38s Checking existence of `"OK" Button`
+    t =    53.40s Checking existence of `"Allow Full Access" Button`
+    t =    53.41s Checking existence of `"Allow While Using App" Button`
+    t =    59.43s Checking existence of `"Allow" Button`
+    t =    59.46s Checking existence of `"OK" Button`
+    t =    59.48s Checking existence of `"Allow Full Access" Button`
+    t =    59.50s Checking existence of `"Allow While Using App" Button`
+    t =    59.72s Terminate com.tenzy.toolkit:97945
+    t =    60.81s Open com.tenzy.toolkit
+    t =    60.81s     Launch com.tenzy.toolkit
+2026-12-21 18:28:03.386 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:28:03.386 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    61.29s         Setting up automation session
+    t =    63.40s         Wait for com.tenzy.toolkit to idle
+    t =    66.20s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    67.21s Checking existence of `"Allow" Button`
+    t =    67.25s Checking existence of `"OK" Button`
+    t =    67.26s Checking existence of `"Allow Full Access" Button`
+    t =    67.28s Checking existence of `"Allow While Using App" Button`
+    t =    73.30s Checking existence of `"Allow" Button`
+    t =    73.33s Checking existence of `"OK" Button`
+    t =    73.35s Checking existence of `"Allow Full Access" Button`
+    t =    73.36s Checking existence of `"Allow While Using App" Button`
+    t =    73.57s Terminate com.tenzy.toolkit:97960
+    t =    74.67s Open com.tenzy.toolkit
+    t =    74.67s     Launch com.tenzy.toolkit
+2026-12-21 18:28:17.247 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:28:17.247 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    74.89s         Setting up automation session
+    t =    76.99s         Wait for com.tenzy.toolkit to idle
+    t =    79.69s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    80.70s Checking existence of `"Allow" Button`
+    t =    80.78s Tap "Allow" Button
+    t =    80.78s     Wait for com.apple.springboard to idle
+    t =    80.78s     Find the "Allow" Button
+    t =    80.79s     Check for interrupting elements affecting "Allow" Button
+    t =    80.84s     Synthesize event
+    t =    81.28s     Wait for com.apple.springboard to idle
+    t =    87.57s Checking existence of `"Allow" Button`
+    t =    87.60s Checking existence of `"OK" Button`
+    t =    87.62s Checking existence of `"Allow Full Access" Button`
+    t =    87.63s Checking existence of `"Allow While Using App" Button`
+    t =    87.88s Terminate com.tenzy.toolkit:97979
+    t =    88.98s Open com.tenzy.toolkit
+    t =    88.98s     Launch com.tenzy.toolkit
+2026-12-21 18:28:31.557 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-21 18:28:31.557 xcodebuild[97797:681252] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    89.20s         Setting up automation session
+    t =    91.32s         Wait for com.tenzy.toolkit to idle
+    t =    94.06s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    95.07s Checking existence of `"Allow" Button`
+    t =    95.10s Checking existence of `"OK" Button`
+    t =    95.12s Checking existence of `"Allow Full Access" Button`
+    t =    95.13s Checking existence of `"Allow While Using App" Button`
+    t =   101.16s Checking existence of `"Allow" Button`
+    t =   101.17s Checking existence of `"OK" Button`
+    t =   101.18s Checking existence of `"Allow Full Access" Button`
+    t =   101.19s Checking existence of `"Allow While Using App" Button`
+    t =   101.40s Terminate com.tenzy.toolkit:97993
+    t =   102.50s Tear Down
+Test Case '-[HandyToolsUITests.ScreenshotTests testScreenshotEachRoute]' passed (102.783 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-21 18:28:45.363.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.783 (102.790) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-21 18:28:45.363.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.783 (102.791) seconds
+Test Suite 'Selected tests' passed at 2026-12-21 18:28:45.364.
+	 Executed 1 test, with 0 failures (0 unexpected) in 102.783 (102.792) seconds
+2026-12-21 18:28:57.278 xcodebuild[97797:681252] [MT] IDETestOperationsObserverDebug: 130.680 elapsed -- Testing started completed.
+2026-12-21 18:28:57.279 xcodebuild[97797:681252] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 18:28:57.279 xcodebuild[97797:681252] [MT] IDETestOperationsObserverDebug: 130.680 sec, +130.680 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-bcainnozmsxziigosvllvtstsfbz/Logs/Test/Test-HandyTools-2026.12.21_18-10-55--0600.xcresult
+	/Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-ammdcwmnajysutgylcfgvyuphpdm/Logs/Test/Test-HandyTools-2026.12.21_18-26-46--0600.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 
