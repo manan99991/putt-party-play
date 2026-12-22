@@ -22,7 +22,7 @@ def array(src, start):
 parts = [cr[cr.index('/// What flows between blocks.'):cr.index('enum ChainRunner {')], block(cr, 'enum ChainTemplates {')]
 parts[0] = re.sub(r'enum ShareEnding \{.*?\n\}\n', '', parts[0], flags=re.S)
 t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + line(cr, 'static let faceEmojis') + '\n'
-for f in ('static func autoName(', 'static func sentence(', 'static func displayName(', 'static func toolName('): t += block(cr, f) + '\n'
+for f in ('static func autoName(', 'static func sentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
 parts.append(t + '}')
 parts.append('enum ChainImage {\n' + block(cr, 'static func pixels(_ s: String)') + '\n}')
 pp = read(E + 'PassportPhoto.swift')
@@ -84,12 +84,12 @@ for f in ('ChainRunnerTests.swift', 'EngineTests.swift', 'PlanCompleteTests.swif
     src = read(T + f)
     for m in re.finditer(r'^(?:@MainActor )?(?:final )?class (\w+): XCTestCase', src, flags=re.M):
         body = src[m.start():match(src, m.start())]
-        helpers = ''.join(body[h.start():match(body, h.start())] + '\n' for h in re.finditer(r'^    private (?:static )?func \w+', body, flags=re.M) if re.search(r'ChainPlanner|PlanCheck|PlanComplete|Block|Chain', body[h.start():match(body, h.start())]) and not re.search(r'UIImage|SampleAssets|Data\(|URL', body[h.start():match(body, h.start())]))
+        helpers = ''.join(body[h.start():match(body, h.start())] + '\n' for h in re.finditer(r'^    private (?:static )?func \w+', body, flags=re.M) if re.search(r'ChainPlanner|PlanCheck|PlanComplete|Block|Chain', body[h.start():match(body, h.start())]) and not re.search(r'UIImage|SampleAssets|Data\(|URL|ChainPayload', body[h.start():match(body, h.start())]))
         fs = []
         for h in re.finditer(r'^    (?:@MainActor )?func (test\w+)', body, flags=re.M):
             b = body[h.start():match(body, h.start())]
             if not re.search(r'ChainPlanner\.|PlanCheck\.|PlanComplete\.', b) and f != 'PlanCompleteTests.swift': continue
-            if re.search(r'SampleAssets|UIImage|ChainRunner\.|ChainExtras|SmartRuns|ToolSchedules|ChainStore|ThinkingEngine|TextTidy|DataGrab|ChainMedia|Understand|TOOLS|ChainShare|PhotoFinder|RunningList\.[^d]|ReminderMaker|ChainText\.(?!toolName|autoName|sentence|displayName|languages|faceEmojis)', b): skipped.append(h.group(1)); continue
+            if re.search(r'SampleAssets|UIImage|PDFDocument|ChainPayload|ChainRunner\.|ChainExtras|SmartRuns|ToolSchedules|ChainStore|ThinkingEngine|TextTidy|DataGrab|ChainMedia|Understand\.|TOOLS|ChainShare|PhotoFinder|RunningList\.[^d]|ReminderMaker|ChainText\.(?!savedName|toolName|autoName|sentence|displayName|languages|faceEmojis)', b): skipped.append(h.group(1)); continue
             fs.append(b)
         if fs: tests.append(f'final class {m.group(1)}: XCTestCase {{\n{helpers}{chr(10).join(fs)}\n}}')
 os.makedirs(out + '/Tests/labTests', exist_ok=True)
