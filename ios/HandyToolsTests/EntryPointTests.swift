@@ -31,6 +31,15 @@ import AVFoundation
         }
         return px
     }
+    /// The words on the page, read the way a person would: a one-line message is too small a change to judge by its dots.
+    private func words() -> [String] {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 2; f.opaque = true
+        let shot = UIGraphicsImageRenderer(size: window.bounds.size, format: f).image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
+        return [CGRect(x: 0, y: 0, width: 786, height: 1500), CGRect(x: 0, y: 1500, width: 786, height: 1500)].flatMap { r -> [String] in
+            guard let cg = shot.cgImage?.cropping(to: r) else { return [] }
+            return DocEngine.recognize(UIImage(cgImage: cg)).map(\.text)
+        }
+    }
     private func changed(_ a: [UInt8], _ b: [UInt8]) -> Double { Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 14 }.count) / Double(a.count) }
 
     private func files() async throws -> [(kind: ChainKind, good: ChainPayload, bad: ChainPayload)] {
@@ -50,7 +59,7 @@ import AVFoundation
         continueAfterFailure = true
         for (kind, good, bad) in try await files() {
             for tool in ToolHandoff.tools(for: kind) {
-                open(tool); try await Task.sleep(for: .milliseconds(1100)); let blank = look(); await close()
+                open(tool); try await Task.sleep(for: .milliseconds(1100)); let blank = look(), said = Set(words()); await close()
                 for (name, p) in [("good", good), ("damaged", bad)] {
                     PickLine.shared.clear()
                     ToolHandoff.shared.put(p, for: tool)
@@ -58,11 +67,14 @@ import AVFoundation
                     var moved = 0.0
                     for _ in 0..<14 { try await Task.sleep(for: .milliseconds(500)); moved = max(moved, changed(blank, look())); if moved > 0.02 { break } }
                     let taken = !ToolHandoff.shared.waiting(tool)
+                    // A damaged file must be answered in words: something readable that wasn't on the page before.
+                    let reply = name == "damaged" && moved <= 0.02 ? words().filter { !said.contains($0) && $0.split(separator: " ").count >= 3 }.joined(separator: " / ") : ""
+                    let shown = moved > 0.02 || !reply.isEmpty || (name == "good" && moved > 0.005)
                     // A picture that can't be opened never leaves the picker as a photo, so a photo tool isn't given one.
                     let fair = name == "good" || kind != .image
-                    print("ENTRY|\(tool)|\(kind.rawValue)|\(name)|\(taken && moved > 0.005 ? "PASS" : fair ? "FAIL" : "n/a")|\(String(format: "%.3f", moved))")
+                    print("ENTRY|\(tool)|\(kind.rawValue)|\(name)|\(taken && shown ? "PASS" : fair ? "FAIL" : "n/a")|\(String(format: "%.3f", moved))|\(reply)")
                     XCTAssertTrue(taken, "\(tool) never took the \(kind.rawValue) it was handed")
-                    if fair { XCTAssertGreaterThan(moved, 0.005, "\(tool) showed nothing for a \(name) \(kind.rawValue)") }
+                    if fair { XCTAssertTrue(shown, "\(tool) showed nothing for a \(name) \(kind.rawValue)") }
                     await close()
                     _ = ToolHandoff.shared.takeAll(tool)
                 }

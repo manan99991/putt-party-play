@@ -49,6 +49,7 @@ enum MeetingNotes {
     static func transcribe(_ url: URL,
                            locale: Locale = .current,
                            progress: @escaping (Double) -> Void) async -> Result<(text: String, words: [Timed]), Transcriber.Problem> {
+        guard await Transcriber.opens(url) else { return .failure(.damaged) }
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
         let status = await withCheckedContinuation { asked.wait($0) }

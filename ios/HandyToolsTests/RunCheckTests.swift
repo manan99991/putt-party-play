@@ -30,6 +30,13 @@ final class RunCheckTests: XCTestCase {
         no = await RunCheck.measure(.file(locked, ext: "pdf")).1; XCTAssertTrue(no?.contains("password") == true, no ?? "nil")
         no = await RunCheck.measure(.file(Data(), ext: "m4a")).1; XCTAssertNotNil(no)
         no = await RunCheck.measure(.text("  \n")).1; XCTAssertNotNil(no)
+        let junk = Data((0..<4000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
+        no = await RunCheck.measure(.file(junk, ext: "jpg")).1; XCTAssertNotNil(no)
+        let film = FileManager.default.temporaryDirectory.appendingPathComponent("junk-\(UUID().uuidString).mov"); try junk.write(to: film)
+        no = await RunCheck.measure(.video(film)).1; XCTAssertNotNil(no)
+        no = await RunCheck.measure(.file(try XCTUnwrap(SampleAssets.photo().jpegData(compressionQuality: 0.8)), ext: "jpg")).1; XCTAssertNil(no)
+        let real = await SampleAssets.movie(seconds: 2, withSound: true)
+        no = await RunCheck.measure(.video(try XCTUnwrap(real))).1; XCTAssertNil(no)
     }
     /// The second try really is a different way in: a dim photo of words is brightened, and the words come out.
     func testAnotherWayReadsADimPhoto() async throws {

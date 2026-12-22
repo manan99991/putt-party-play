@@ -1,6 +1,7 @@
 import UIKit
 import AVFoundation
 import PDFKit
+import ImageIO
 
 /// Before an own tool starts: is there room for it, can the file be opened, will the battery last, how long does it take here?
 /// Only what is certain stops a run; the rest is said and the run goes on. Pure where it can be, so it's tested without a phone.
@@ -71,11 +72,16 @@ enum RunCheck {
         case .video(let u):
             let s = (try? await AVURLAsset(url: u).load(.duration))?.seconds
             let b = (try? u.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
-            return (Thing(kind: .video, bytes: b, seconds: s.flatMap { $0.isFinite ? $0 : nil }), b == 0 ? L("That video is empty or didn't finish downloading.") : nil)
+            let plays = ((try? await AVURLAsset(url: u).loadTracks(withMediaType: .video)) ?? []).isEmpty == false
+            return (Thing(kind: .video, bytes: b, seconds: s.flatMap { $0.isFinite ? $0 : nil }),
+                    b == 0 ? L("That video is empty or didn't finish downloading.") : plays ? nil : L("That video can't be played. It may be damaged, or not have finished downloading."))
         case .file(let d, _):
             if d.isEmpty { return (Thing(kind: p.kind, bytes: 0), L("That file is empty. It may not have finished downloading.")) }
             if p.kind == .pdf, let doc = PDFDocument(data: d), !doc.isLocked, doc.pageCount > 0 { return (Thing(kind: .pdf, bytes: d.count), nil) }
             if p.kind == .pdf { return (Thing(kind: .pdf, bytes: d.count), L(PDFOpen.problem(d))) }
+            if p.kind == .photoFile, CGImageSourceCreateWithData(d as CFData, nil).flatMap({ CGImageSourceCreateThumbnailAtIndex($0, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 64] as CFDictionary) }) == nil {
+                return (Thing(kind: p.kind, bytes: d.count), L("That photo can't be opened. It may be damaged, or not have finished downloading."))
+            }
             return (Thing(kind: p.kind, bytes: d.count), nil)
         }
     }

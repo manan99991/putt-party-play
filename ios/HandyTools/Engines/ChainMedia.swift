@@ -127,6 +127,7 @@ enum ChainMedia {
         case (.postTo, .video(let url)):
             // The video goes on as it is: the finish is Post it's own card, which makes it ready for the platform
             // (shape, length or story pieces, size) and opens the app — exactly as the Post it tool does.
+            guard await VideoFacts.read(url) != nil else { return .failure(.failed(b)) }      // a damaged video isn't "ready to post"
             return .success(.video(url))
 
         case (.videoLoop, .video(let url)):
@@ -518,10 +519,13 @@ enum Transcriber {
     }
     enum Problem: Error {
         case denied, unavailable, nothing, recognizerFailed
+        /// The file itself can't be played: damaged, empty, or not finished downloading.
+        case damaged
         /// The language asked for isn't one this phone can write out.
         case language(String)
         func words(for b: Block) -> String {
             switch self {
+            case .damaged: return "That recording can't be played. It may be damaged, or not have finished downloading."
             case .denied: return "\(b.title) needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then run this again."
             case .unavailable: return "\(b.title) isn't available on this phone right now. Speech can't be turned into text on the phone in its language."
             case .language(let name): return "\(b.title) can't do \(name) on this phone by itself, and Tenzy never sends a recording away. Pick another spoken language."
@@ -593,6 +597,16 @@ enum Transcriber {
         #else
         return VorbisAudio.toM4A(src)
         #endif
+    }
+
+    /// Whether there is a recording in the file at all. Asked before anything else: 22 Dec, a damaged or empty file was
+    /// handed to the recogniser, which never answered, so the tool worked for ever.
+    static func opens(_ url: URL) async -> Bool {
+        guard ((try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) > 0 else { return false }
+        if oggOpusExts.contains(url.pathExtension.lowercased()) || needsTranscode(url.pathExtension) { return true }     // judged once it's decoded
+        let a = AVURLAsset(url: url)
+        guard let tracks = try? await a.loadTracks(withMediaType: .audio), !tracks.isEmpty, let d = try? await a.load(.duration) else { return false }
+        return d.seconds > 0.05 || !d.seconds.isFinite
     }
 
     static func readableAudioURL(for url: URL) async -> URL {
@@ -689,6 +703,7 @@ enum Transcriber {
     }
 
     static func listen(to url: URL, locale: Locale = .current, detect: Bool = false) async -> Result<Heard, Problem> {
+        guard await opens(url) else { return .failure(.damaged) }
         var cantDo: [String] = []
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()

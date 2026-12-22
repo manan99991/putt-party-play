@@ -70,7 +70,11 @@ final class EffectFidelityTests: XCTestCase {
             for k in 0..<min(4, n) {
                 let t = Double(k) * (tl.hold + tl.trans) + tl.hold * 0.85
                 let still = try XCTUnwrap(Animate.still(imgs, settings: s, at: t / tl.seconds, scale: 0.4)?.cgImage)
-                assertUpright(still, within: 22, "\(style.rawValue), photo \(k + 1)")
+                // The film strip shows the photos beside this one too, so only the middle of the frame is this photo.
+                let mine = style == .filmStrip ? still.cropping(to: CGRect(x: still.width * 15 / 100, y: 0, width: still.width * 70 / 100, height: still.height)) ?? still : still
+                let before = testRun?.failureCount ?? 0
+                assertUpright(mine, within: 22, "\(style.rawValue), photo \(k + 1)")
+                if (testRun?.failureCount ?? 0) > before { save(UIImage(cgImage: still), "WRONG-\(style.rawValue)-\(k + 1)") }     // seen, not guessed at
             }
         }
     }

@@ -330,6 +330,7 @@ struct MeetingNotesView: View {
 
     private func message(for p: Transcriber.Problem) -> String {
         switch p {
+        case .damaged: return "That recording can't be played. It may be damaged, or not have finished downloading."
         case .denied: return "Meeting Notes needs permission to recognise speech. Allow Speech Recognition for Tenzy in Settings, then pick the recording again."
         case .unavailable: return "On-device transcription isn't available for this language on this phone right now."
         case .language(let name): return "This phone can't write out \(name) by itself, and Tenzy never sends a recording away. Pick another language."
