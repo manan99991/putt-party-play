@@ -1,4 +1,4 @@
-commit 5eb3d85a031b3405e8836bab330bb11482872ba2 run 51060341646 (still running, 12:57:16)
+commit 5eb3d85a031b3405e8836bab330bb11482872ba2 run 51060341646 (still running, 13:00:18)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.015 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -509,3 +509,97 @@ MATRIX|qr-safe|PASS|0.0s|
 MATRIX|sign-to-english|UNPROVEN|0.9s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
 MATRIX|page-to-pdf|PASS|0.0s|
 MATRIX|page-summary|PASS|0.0s|
+MATRIX|listen-later|PASS|25.3s|
+MATRIX|pdf-email|PASS|0.0s|
+MATRIX|pdf-join|PASS|0.0s|
+MATRIX|pdf-first-page|PASS|0.0s|
+MATRIX|video-story|PASS|0.4s|
+MATRIX|video-gif|PASS|0.5s|
+MATRIX|video-words|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|photo-collage|PASS|0.0s|
+MATRIX|where-i-am|PASS|0.0s|
+MATRIX|photos-gif|PASS|0.0s|
+MATRIX|photos-flipbook|PASS|0.0s|
+MATRIX|sticker-maker|UNPROVEN|0.0s|needs subject lifting: invalid("Make a sticker couldn\'t find a person, pet or object to cut out. Try a photo where it stands clear of the background.")
+MATRIX|emoji-faces|UNPROVEN|0.0s|needs a real face: invalid("Emoji over faces didn\'t find a face in that photo. Try one where the face is clear and turned to the camera.")
+MATRIX|meme|PASS|0.0s|
+MATRIX|video-celebrate|PASS|2.4s|
+MATRIX|video-post|PASS|0.0s|
+MATRIX|video-boomerang|PASS|0.6s|
+MATRIX|video-fast|PASS|0.4s|
+MATRIX|photo-sketch|PASS|1.0s|
+MATRIX|photo-comic|PASS|17.6s|
+MATRIX|voice-chipmunk|PASS|0.1s|
+MATRIX|voice-deep|PASS|0.1s|
+MATRIX|voice-helium|PASS|0.1s|
+MATRIX|voice-giant|PASS|0.1s|
+MATRIX|voice-robot|PASS|0.1s|
+MATRIX|voice-alien|PASS|0.1s|
+MATRIX|voice-monster|PASS|0.1s|
+MATRIX|voice-walkie|PASS|0.1s|
+MATRIX|voice-cave|PASS|0.1s|
+MATRIX|voice-ghost|PASS|0.1s|
+MATRIX|voice-autotune|PASS|0.2s|
+MATRIX|voice-announcer|PASS|0.1s|
+MATRIX|voice-radio|PASS|0.1s|
+MATRIX|voice-whisper|PASS|0.6s|
+MATRIX|video-voice|PASS|0.1s|
+MATRIX|before-after|PASS|0.0s|
+MATRIX|photo-sell|PASS|0.1s|
+MATRIX|letter-listen|UNPROVEN|0.6s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|lecture-summary|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|meeting-email|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|voice-spanish|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|form-portal|UNPROVEN|1.2s|needs a saved signature: invalid("Sign and stamp needs your signature first. In Tenzy, open this tool and tap Draw my signature — it\'s kept for next time.")
+MATRIX|doc-portal|PASS|1.6s|
+MATRIX|id-portal|PASS|0.1s|
+MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
+MATRIX|video-minute-email|PASS|0.0s|
+MATRIX|pdf-summary|PASS|0.4s|
+MATRIX|pdf-english|PASS|0.0s|
+MATRIX|pdf-listen|PASS|25.2s|
+MATRIX|page-listen|PASS|25.1s|
+MATRIX|whiteboard-email|PASS|1.0s|
+MATRIX|photo-words|PASS|0.5s|
+MATRIX|photo-listen|PASS|25.8s|
+MATRIX|chat-scam|PASS|0.5s|
+MATRIX|rewrite-clear|UNPROVEN|0.3s|needs Apple Intelligence: failed(HandyTools.Block.rewrite)
+MATRIX|signature-contact|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' passed (159.880 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
+MATRIX|step-convertImage|PASS|0.0s|
+MATRIX|step-describe|PASS|0.2s|
+MATRIX|step-videoRotate|PASS|0.7s|
+MATRIX|step-pdfLock|PASS|0.0s|
+MATRIX|step-emojiMosaic|PASS|0.1s|
+MATRIX|enhance+shrinkImage|PASS|0.1s|
+MATRIX|hideSensitive+shrinkImage|PASS|0.6s|
+MATRIX|watermark+photoPdf|PASS|1.1s|
+MATRIX|stripLocation+convertImage|PASS|0.0s|
+MATRIX|resizePhoto+convertImage|PASS|0.0s|
+MATRIX|enhance+watermark|PASS|0.0s|
+MATRIX|photoPdf+pdfLock|PASS|1.3s|
+MATRIX|photoPdf+pdfText|PASS|1.5s|
+MATRIX|readText+cleanText|PASS|0.7s|
+MATRIX|readText+textPdf|PASS|0.6s|
+MATRIX|readText+summarize|PASS|0.5s|
+MATRIX|readText+makeQr|PASS|0.5s|
+MATRIX|cleanText+textPdf|PASS|0.0s|
+MATRIX|cleanText+summarize|PASS|0.0s|
+MATRIX|cleanLinks+makeQr|PASS|0.0s|
+MATRIX|summarize+readAloud|PASS|25.1s|
+MATRIX|textPdf+pdfLock|PASS|0.0s|
+MATRIX|pdfPages+pdfShrink|PASS|0.0s|
+MATRIX|pdfText+cleanText|PASS|0.0s|
+MATRIX|videoTrim+videoGif|PASS|0.3s|
+MATRIX|videoTrim+videoMute|PASS|0.0s|
+MATRIX|videoMute+videoShrink|PASS|0.4s|
+MATRIX|videoVertical+videoShrink|PASS|0.3s|
+MATRIX|videoRotate+videoShrink|PASS|1.3s|
+MATRIX|videoStill+shrinkImage|PASS|0.1s|
+MATRIX|videoSpeed+videoShrink|PASS|1.5s|
+MATRIX|videoAudio+voiceChange|PASS|0.0s|
+MATRIX|videoTrim+videoAudio|PASS|0.0s|
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (42.723 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
+MATRIX|photo-under-2mb|repeat|688,688,688,688,688,688MB
