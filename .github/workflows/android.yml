@@ -36,7 +36,7 @@ permissions:
 # Serialize runs so they don't race on the ci-logs branch / GitHub Release.
 concurrency:
   # Parallel tool-port branches (android-tools-*, android-parity) build and screenshot side by side; anything that can ship stays in one queue.
-  group: ${{ (startsWith(github.ref_name, 'android-tools') || github.ref_name == 'android-parity' || github.ref_name == 'android-parity-partials') && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
+  group: ${{ (startsWith(github.ref_name, 'android-tools') || github.ref_name == 'android-parity' || github.ref_name == 'android-parity-partials' || startsWith(github.ref_name, 'tenzy-android')) && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
   cancel-in-progress: false
 
 jobs:
@@ -102,10 +102,27 @@ jobs:
           else
             echo "no upload.jks — KEYSTORE_B64 secret is empty" | tee -a build.log
           fi
-          echo "=== bundleRelease (INTERNAL_UNLOCK=$INTERNAL_UNLOCK, liveAds=true) ===" | tee -a build.log
-          # Production AAB serves real AdMob units, never Google's test ads (test ads in production
-          # breach AdMob policy). Real ads fill once the AdMob account finishes verifying.
-          gradle --no-daemon bundleRelease -PinternalUnlock=$INTERNAL_UNLOCK -PliveAds=true --stacktrace --warning-mode none 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
+          echo "=== bundleRelease (INTERNAL_UNLOCK=$INTERNAL_UNLOCK) ===" | tee -a build.log
+          gradle --no-daemon bundleRelease -PinternalUnlock=$INTERNAL_UNLOCK --stacktrace --warning-mode none 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
+
+      # The listing and Data safety form say "no ads, no advertising ID": prove it on the merged release manifest (every
+      # library's permissions included) and on the release dependency list, so an ad SDK can't slip back in unnoticed.
+      - name: No ads, no advertising ID, and only declared permissions
+        if: success()
+        run: |
+          gradle --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps.txt
+          python3 qa/manifest_check.py 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
+
+      # A push, or a dispatch for production, must have Pro locked in the bundle people get; an internal dispatch has it open.
+      - name: Pro is locked in anything the public can get
+        if: success()
+        run: |
+          f=$(find app/build/generated -path '*release*' -name BuildConfig.java | head -1); test -n "$f"
+          grep -E 'INTERNAL_UNLOCK|VERSION_CODE|DEBUG' "$f" | tee -a build.log
+          if [ "${{ github.event_name }}" = push ] || [ "${{ github.event.inputs.track }}" = production ]; then
+            grep -qE 'INTERNAL_UNLOCK = false' "$f" || { echo "Pro is switched on for everyone in a public build"; exit 1; }
+            echo "public build: Pro is locked" | tee -a build.log
+          fi
 
       - name: Publish build log
         if: always()
@@ -128,16 +145,25 @@ jobs:
           # tool unlocked), installs by direct download with no Play/track/declaration (applicationId com.tenzy.toolkit).
           cp android/app/build/outputs/apk/debug/app-debug.apk out/tenzy-1.0.21-unlocked.apk
           cp android/app/build/outputs/bundle/release/app-release.aab out/HandyTools-release-unsigned.aab
-          bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
-          bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
+          # This repo is public, so only the main line hands its builds out. Branch and test builds stay with their own run.
+          if [ "${{ github.ref_name }}" = handytools ]; then
+            bash .github/publish-log.sh android-apk out/HandyTools-debug.apk
+            bash .github/publish-log.sh android-aab out/HandyTools-release-unsigned.aab
+          fi
+
+      # The store pictures are taken by driving the app's own pages (StoreShotsTest), so that job needs the test app too.
+      - name: Build the store-picture test app
+        if: ${{ success() && github.event.inputs.shots == 'yes' }}
+        run: gradle --no-daemon assembleDebugAndroidTest -PinternalUnlock=$INTERNAL_UNLOCK --warning-mode none && cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk ../out/HandyTools-tests.apk
 
       - name: Hand the debug APK to the screenshot job
         if: success()
         uses: actions/upload-artifact@v4
-        with: { name: debug-apk, path: out/HandyTools-debug.apk, retention-days: 3 }
+        with: { name: debug-apk, path: out/HandyTools-*.apk, retention-days: 3 }
 
+      # Anyone can open this download, so a branch or test build must never replace it (they have Pro switched on for everyone).
       - name: GitHub Release with the APK (direct download link for phones)
-        if: success()
+        if: ${{ success() && github.ref_name == 'handytools' }}
         continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
@@ -189,7 +215,7 @@ jobs:
       # Route the upload log out via the GitHub Release (the one retrieval channel that works here),
       # so the real supply error is readable even when the CI log branch is stuck.
       - name: Publish Play upload log (diagnosis)
-        if: always()
+        if: ${{ always() && github.ref_name == 'handytools' }}
         continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
@@ -268,7 +294,7 @@ jobs:
             echo no | $AVDM create avd -n shot -k "system-images;android-34;google_apis;x86_64" -d pixel_7 --force
             ls -la $ANDROID_AVD_HOME; $SDK/emulator/emulator -list-avds
             export PATH=$SDK/emulator:$SDK/platform-tools:$PATH
-            nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -accel on > emulator.log 2>&1 &
+            nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front none -accel on > emulator.log 2>&1 &
             EMU=$!
             for i in $(seq 1 90); do
               b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'); [ "$b" = "1" ] && break
@@ -287,6 +313,20 @@ jobs:
             adb install -r HandyTools.apk
             adb logcat -c
             sleep 3
+            # Play Store pictures (made-up content, 1080x1920, a tidy status bar). A tenzy-android branch takes only these.
+            case "$GITHUB_REF_NAME" in tenzy-android*)
+              adb shell wm size 1080x1920; adb shell wm density 400
+              adb shell cmd uimode night no
+              adb install -r -g HandyTools.apk; adb install -r -g apk/HandyTools-tests.apk
+              adb shell settings put global sysui_demo_allowed 1
+              demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
+              demo enter; demo clock -e hhmm 0930; demo battery -e level 100 -e plugged false
+              demo network -e wifi show -e level 4 -e fully true -e mobile hide; demo notifications -e visible false
+              adb shell am instrument -w -e class com.handytools.app.StoreShotsTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner
+              adb exec-out run-as com.tenzy.toolkit tar -c -C files storeshots > storeshots.tar && tar -x -f storeshots.tar && cp storeshots/*.png shots/
+              ls -la shots; adb logcat -d -s AndroidRuntime:E > shots/_crashes.log 2>&1 || true
+              exit 0;;
+            esac
             # Pages ported from the iPhone on android-tools-a (14 Dec).
             TOOLS_A="pdfsign pdfform pdfredact pdfannotate pdfsearchable fitit vault scenes daydiary pricewatch mileage pricelist"
             # The audio tools ported on android-tools-b (14 Dec), with debug-only loaded / finished / self-test pages. Dark only, to keep the job in time.
@@ -312,4 +352,4 @@ jobs:
         if: always()
         working-directory: src
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash .github/publish-log.sh ${{ startsWith(github.ref_name, 'android-tools') && format('android-shots-{0}', github.ref_name) || 'android-shots' }} ../shots
+        run: bash .github/publish-log.sh ${{ (startsWith(github.ref_name, 'android-tools') || startsWith(github.ref_name, 'tenzy-android')) && format('android-shots-{0}', github.ref_name) || 'android-shots' }} ../shots
