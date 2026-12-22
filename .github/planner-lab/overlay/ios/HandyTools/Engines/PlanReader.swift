@@ -12,7 +12,7 @@ enum PlanReader {
     // MARK: What they start from
 
     /// Requests that can only be about a picture, whether or not they say so.
-    private static let aboutAPicture = #"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|insect|animal|fish)\b|\b(?:name|identify) (?:this|that)\b|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b|\b(?:blur|hide|cover|pixel\w*) (?:the |my |all |every\w* )?.{0,12}\b(?:faces?|plates?)\b|\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b|\b(?:my|a|the) signature\b(?! .{0,12}contact)|\bbackground (?:gone|removed|off)\b|\b(?:remove|erase) (?:the |its )?background\b"#
+    private static let aboutAPicture = #"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|insect|animal|fish)\b|\b(?:name|identify) (?:this|that)\b|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b|\b(?:blur|hide|cover|pixel\w*) (?:the |my |all |every\w* )?.{0,12}\b(?:faces?|plates?)\b|\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b|\b(?:my|a|the) signature\b(?! .{0,12}contact)|\bbackground (?:gone|removed|off)\b|\b(?:remove|erase) (?:the |its )?background\b|\b(?:strip|remove|delete|take out|take off|without) (?:the |my )?(?:location|gps)\b"#
 
     static func read(_ clean: String) -> Reading {
         let s = " " + clean.lowercased() + " "
@@ -84,9 +84,9 @@ enum PlanReader {
             if like(#"\bbackground\b"#), like(#"\b(?:remov\w*|eras\w*|delet\w*|lose|drop|gone|white|transparent|without|rid of|cut|take|clear|no|clean)\b"#), !like(#"\b(?:man|woman|person|people|guy|stranger)\b"#) || like(#"\bisolate\b"#) { add(.cutout) }
             if like(#"\bcut ?out\b|\bisolate\b|\bout of the background\b"#) { add(.cutout) }
             if like(#"\benhance|\bbright(?:en|er|ens)\b|\bsharp(?:en|er)\b|\bblurry\b|\b(?:really|too|very|came out) dark\b|\bdull\b|\b(?:look|looks|looking) (?:better|nicer|great|good)\b|\bcolou?rs? .{0,10}(?:nicer|better|pop)\b|\b(?:fix|improve|better) .{0,10}(?:colou?rs?|light\w*|quality)\b"#) { add(.enhance) }
-            if like(#"\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b"#) { add(.hideSensitive) }
+            if like(#"\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b"#) { if like(#"\b(?:emojis?|smile?ys?|smileys?)\b"#) { add(.emojiFaces, ["emoji": ChainText.faceEmojis[0]]) } else { add(.hideSensitive) } }
             if like(#"\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b"#), !like(#"\bmap\b"#) { add(.stripLocation) }
-            if like(#"\bpassport\b|\bvisa\b|\b(?:2 ?x ?2|2 by 2) ?in(?:ch)?"#), like(#"\b(?:photos?|pictures?|size|image)\b"#) { add(.passportPhoto, ["country": "us"]) }
+            if like(#"\b(?:passport|visa) .{0,10}\b(?:photos?|pictures?|size|image)\b|\b(?:photos?|pictures?|image) for .{0,14}\b(?:passport|visa)\b(?! (?:upload|application|form|site|portal))|\b(?:2 ?x ?2|2 by 2) ?in(?:ch)?"#) { add(.passportPhoto, ["country": "us"]) }
             if like(#"\bwatermark|\bcopyright\b|\b(?:write|put|print) .{2,40}\bacross\b"#) { add(.watermark, ["text": "Sample"]) }
             if like(#"\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b"#) { add(.resizePhoto) }
             if like(#"\bstickers?\b"#) { add(.sticker) }
@@ -106,8 +106,8 @@ enum PlanReader {
         let receipt = like(#"\breceipts?\b|\b(?:lunch|fuel|petrol|gas|taxi) (?:receipt|bill)s?\b"#)
         if receipt || like(#"\bpurchase\b"#), like(#"\breturn(?:s|ed)? (?:window|deadline|date|by|this|it|period)\b|\b(?:take|bring|send) (?:this|it|them) back\b|\blast day\b|\breturn deadline\b"#) { add(.returnBy, ["days": "30"]) }
         else if receipt, !pdfOut {
-            if like(#"\bexpens\w*|\b(?:spread ?)?sheets?\b|\bexcel\b|\bcsv\b|\blog\b|\bledger\b|\brows?\b|\btrack\b|\bbook ?keep\w*"#) { add(.expenseRow); add(.addToList, ["list": RunningList.defaultName]) }
-            else if like(#"\btotals?\b|\bhow much\b|\bspen[dt]\b|\btax\b|\bamounts?\b|\bitems\b|\bstore\b|\bshop name\b"#) { add(.pullReceipt) }
+            if like(#"\bexpenses\b|\bexpense (?:sheet|log|list|report)|\b(?:spread ?)?sheets?\b|\bexcel\b|\bcsv\b|\blog\b|\bledger\b|\brows\b|\ba row in\b|\btrack\b|\bbook ?keep\w*"#) { add(.expenseRow); add(.addToList, ["list": RunningList.defaultName]) }
+            else if like(#"\btotals?\b|\bhow much\b|\bspen[dt]\b|\btax\b|\bamounts?\b|\bitems\b|\bstore\b|\bshop name\b|\bexpense\b"#) { add(.pullReceipt) }
         }
         if like(#"\bcheap(?:er|est)\b|\b(?:best|better) (?:value|deal|buy|price)\b|\bper (?:kilo|kg|100 ?g|unit|litre|ounce)\b|\bcompare .{0,12}prices?\b"#), !like(#"\bflights?\b|\bhotels?\b"#) { add(.priceCompare); if !said || source == .text { source = .photo } }
         if like(#"\b(?:business|visiting|name) cards?\b|\b(?:signature|card) .{0,30}contacts?\b|\bcontact .{0,14}(?:from|out of)\b|\b(?:add|save) the person\b|\bcard to my (?:phone|contacts)\b"#), !qr { add(.businessCard) }
