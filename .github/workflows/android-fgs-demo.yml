@@ -94,7 +94,7 @@ jobs:
           film() { adb shell screenrecord --bit-rate 6000000 --time-limit 170 /sdcard/$1.mp4 & REC=$!; sleep 2; }
           cut_() { adb shell pkill -INT screenrecord || true; wait $REC || true; sleep 3; adb pull /sdcard/$1.mp4 "$OUT/$1.mp4"; }
           go() { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route $1 >/dev/null; sleep 6; }
-          stop_from_notification() { adb shell cmd statusbar expand-notifications; sleep 4; shot "$1"; tap "$2" || tap "$(echo "$2" | tr a-z A-Z)" || FAIL=1; sleep 3; adb shell cmd statusbar collapse; sleep 2; }
+          stop_from_notification() { adb shell cmd statusbar expand-notifications; sleep 3; find_ui "text=\"$2\"" || tap "Expand" || true; sleep 2; shot "$1"; tap "$2" || tap "$(echo "$2" | tr a-z A-Z)" || FAIL=1; sleep 3; adb shell cmd statusbar collapse; sleep 2; }
           FAIL=0
 
           # 1. Media playback: a sound the person starts, still going with the screen locked, stopped from its notification.
@@ -113,7 +113,7 @@ jobs:
           tap "Turn on" || FAIL=1; sleep 5; shot m2-listening; adb shell input keyevent KEYCODE_HOME; sleep 2
           stop_from_notification m3-notification "Turn off"
           go findphone; shot m4-off; need "Turn on"
-          go rest; for k in 1 2 3 4 5 6; do find_ui "Start listening" && break; adb shell input swipe 540 1800 540 700 400; sleep 2; done
+          go rest; tap "Night recorder" || FAIL=1; sleep 3; for k in 1 2 3; do find_ui "Start listening" && break; adb shell input swipe 540 1800 540 900 400; sleep 2; done
           tap "Start listening" || FAIL=1; sleep 6; shot m5-recorder; need "Stop for tonight"
           adb shell cmd statusbar expand-notifications; sleep 4; shot m6-recorder-notification; adb shell cmd statusbar collapse; sleep 2
           tap "Stop for tonight" || FAIL=1; sleep 3; shot m7-stopped; cut_ microphone
