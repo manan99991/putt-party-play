@@ -42,7 +42,7 @@ object VideoSteps {
                     override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { if (cont.isActive) cont.resume(false) }
                 }
                 try {
-                    val b = Transformer.Builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener)
+                    val b = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener)
                     if (bitrate != null) b.setEncoderFactory(
                         DefaultEncoderFactory.Builder(ctx).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
                     val t = b.build()

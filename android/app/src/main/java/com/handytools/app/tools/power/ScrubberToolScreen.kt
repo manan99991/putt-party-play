@@ -209,7 +209,7 @@ fun ScrubberToolScreen() {
             }
             val out = File(ctx.cacheDir, "Scrubbed-${System.currentTimeMillis()}.mp4")
             val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), videoEffects)).build()
-            val why = VideoJob.run({ videoProgress = it }) { l -> Transformer.Builder(ctx).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+            val why = VideoJob.run({ videoProgress = it }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
             videoWorking = false; videoProgress = null
             if (why == null) { videoOut = out; videoStatus = "Watch it through before you share it." }
             else videoStatus = "Couldn't process this clip ($why). Try a shorter video."

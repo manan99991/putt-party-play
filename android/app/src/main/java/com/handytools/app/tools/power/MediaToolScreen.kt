@@ -236,7 +236,7 @@ fun MediaToolScreen() {
     suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit): Boolean {
         val out = File(ctx.cacheDir, outName)
         working = true; progress = 0f; status = null; statusIsError = false; kept = null
-        val why = VideoJob.run({ progress = it }) { l -> configure(Transformer.Builder(ctx)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        val why = VideoJob.run({ progress = it }) { l -> configure(Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         working = false; progress = null
         if (why != null) { onFail(why); return false }
         resultBytes = out.length(); resultDims = withContext(Dispatchers.IO) { if (kind == MediaEngine.Kind.VIDEO) MediaEngine.videoDims(ctx, Uri.fromFile(out)) else "audio" }

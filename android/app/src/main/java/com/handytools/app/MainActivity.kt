@@ -16,6 +16,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
@@ -142,6 +144,7 @@ class MainActivity : ComponentActivity() {
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
         // A notification or shortcut for a Pro tool, tapped with the app closed, meets the same wall as one tapped with it open;
         // and an old shortcut to a page that's gone opens Home.
+        if (savedInstanceState == null) com.handytools.app.tools.bin.DeletedNotice.message.value = null      // left from before the app was closed
         val direct = routeExtra?.takeIf { it !in GONE && !com.handytools.app.ui.ToolGate.locked(it) }
         if (savedInstanceState == null && routeExtra != null && direct == null && routeExtra !in GONE) pendingRoute = routeExtra
         val startRoute = direct ?: if (routeExtra != null) "home" else if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
@@ -371,6 +374,13 @@ class MainActivity : ComponentActivity() {
                 // What a tool made, seen before it's saved or shared.
                 com.handytools.app.tools.LookFirstHost()
                 // After any delete: where it went and that it can come back (overlays every screen).
+                // It belongs to the page the delete was on: going to another page puts it away, so it never covers someone else's work.
+                val here by nav.currentBackStackEntryAsState()
+                val shownOn = remember { arrayOfNulls<String>(1) }
+                LaunchedEffect(here?.id) {
+                    if (shownOn[0] != null && here != null && shownOn[0] != here?.id) com.handytools.app.tools.bin.DeletedNotice.message.value = null
+                    shownOn[0] = here?.id ?: shownOn[0]
+                }
                 com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).
                 com.handytools.app.ui.CrashReportPrompt()

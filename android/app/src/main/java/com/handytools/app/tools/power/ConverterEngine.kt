@@ -180,7 +180,7 @@ object ConverterEngine {
     @UnstableApi
     fun startAudioExport(ctx: Context, uri: Uri, out: File, listener: Transformer.Listener, bitrate: Int = 0): Transformer {
         val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setRemoveVideo(true).build()
-        val b = Transformer.Builder(ctx).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener)
+        val b = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener)
         // 0 = the encoder's own default; otherwise ask for a specific AAC bitrate (bits per second).
         if (bitrate > 0) b.setEncoderFactory(
             androidx.media3.transformer.DefaultEncoderFactory.Builder(ctx)
@@ -201,7 +201,7 @@ object ConverterEngine {
         val effects = if (height != null && height > 0) Effects(emptyList(), listOf(Presentation.createForHeight(height)))
         else Effects(emptyList(), emptyList())
         val edited = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(effects).setRemoveAudio(removeAudio).build()
-        val transformer = Transformer.Builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener).build()
+        val transformer = Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(listener).build()
         transformer.start(edited, out.absolutePath)
         return transformer
     }

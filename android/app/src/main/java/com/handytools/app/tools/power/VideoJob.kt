@@ -18,6 +18,10 @@ import kotlin.coroutines.resume
 /** One video or sound export, run to its end. Stopping the job that waits for it stops the export too. */
 @OptIn(UnstableApi::class)
 object VideoJob {
+    /** How long an export may go without finishing a frame before it counts as stuck. The library's own limit is 10 seconds,
+     *  which a slow or busy phone can pass on a heavy effect while still working. */
+    const val PATIENCE_MS = 60_000L
+
     /** [start] builds and starts the export with the listener it's given. Null when it worked, otherwise why it didn't. */
     suspend fun run(progress: (Float) -> Unit, start: (Transformer.Listener) -> Transformer): String? = withContext(Dispatchers.Main) {
         coroutineScope {
