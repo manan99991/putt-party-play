@@ -23,18 +23,26 @@ import UserNotifications
     }
 
     @Published private(set) var entries: [Entry] = []
-    private let file: URL
+    private let file: ListFile
 
     init(file: URL? = nil) {
-        if let file { self.file = file } else {
+        if let file { self.file = ListFile(file) } else {
             let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Planner", isDirectory: true)
             try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
-            self.file = d.appendingPathComponent("planner.json")
+            self.file = ListFile(d.appendingPathComponent("planner.json"))
         }
-        entries = (try? SafeList.decode([Entry].self, from: Data(contentsOf: self.file))) ?? []
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
-
-    private func save() { try? JSONEncoder().encode(entries).write(to: file, options: .completeFileProtection) }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Entry].self, from: d) else { return }
+        entries = ListFile.joined(was, entries)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
+    private func save() {
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(entries))
+    }
 
     // MARK: adding
 
@@ -65,7 +73,9 @@ import UserNotifications
     }
 
     func toggle(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i].done.toggle(); save() } }
-    func remove(_ e: Entry) { entries.removeAll { $0.id == e.id }; save() }
+    func remove(_ e: Entry) { AppBin.keep(.plan, title: e.text, item: e); entries.removeAll { $0.id == e.id }; save() }
+    /// Back from Recently deleted.
+    func restore(_ e: Entry) { if !entries.contains(where: { $0.id == e.id }) { entries.append(e); save() } }
     func update(_ e: Entry) { if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = e; save() } }
 
     // MARK: views of it

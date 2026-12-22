@@ -188,15 +188,21 @@ enum Invoice {
 final class InvoiceStore: ObservableObject {
     static let shared = InvoiceStore()
     @Published private(set) var docs: [Invoice.Doc] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Invoices", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("invoices.json")
-        if let data = try? Data(contentsOf: url), let d = try? SafeList.decode([Invoice.Doc].self, from: data) { docs = d }
+        file = ListFile(base.appendingPathComponent("invoices.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Invoice.Doc].self, from: d) else { return }
+        docs = ListFile.joined(was, docs)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
 
     /// Who it's from, typed once and remembered.
     static let fromKey = "invoice.from", currencyKey = "invoice.currency", taxKey = "invoice.tax"
@@ -230,9 +236,8 @@ final class InvoiceStore: ObservableObject {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(docs) {
-            try? data.write(to: url, options: [.atomic, .completeFileProtection])
-        }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(docs))
     }
 
     /// Writes the PDF to a temporary file named for sending.

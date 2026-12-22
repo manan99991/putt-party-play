@@ -10,7 +10,7 @@ enum AppBin {
     static let days = 30
 
     enum Kind: String, Codable, CaseIterable {
-        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip
+        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan
 
         var label: String {
             switch self {
@@ -27,6 +27,7 @@ enum AppBin {
             case .measure: return "Measurement"
             case .medicine: return "Medicine"
             case .clip: return "Video clip"
+            case .plan: return "Planner item"
             }
         }
         var symbol: String {
@@ -44,6 +45,7 @@ enum AppBin {
             case .measure: return "ruler.fill"
             case .medicine: return "pills.fill"
             case .clip: return "video.fill"
+            case .plan: return "checklist"
             }
         }
     }
@@ -164,6 +166,9 @@ enum AppBin {
         case .medicine:
             guard let m = item(e, as: Med.self) else { return false }
             MedStore.shared.save(m); ok = true
+        case .plan:
+            guard let p = item(e, as: PlannerStore.Entry.self) else { return false }
+            PlannerStore.shared.restore(p); ok = true
         case .clip:
             // A clip had no list of its own: it comes back as a kept result (My stuff › Results), ready to save or share.
             let files = e.files.keys.sorted().map { folder(e).appendingPathComponent($0) }.filter { FileManager.default.fileExists(atPath: $0.path) }

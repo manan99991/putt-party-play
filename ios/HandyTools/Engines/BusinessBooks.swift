@@ -112,15 +112,22 @@ enum Mileage {
 final class MileageStore: ObservableObject {
     static let shared = MileageStore()
     @Published private(set) var trips: [Mileage.Trip] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("mileage.json")
-        if let data = try? Data(contentsOf: url), let t = try? SafeList.decode([Mileage.Trip].self, from: data) { trips = t }
+        file = ListFile(base.appendingPathComponent("mileage.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([Mileage.Trip].self, from: d) else { return }
+        trips = ListFile.joined(was, trips)
+        trips.sort { $0.date > $1.date }
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
     func add(_ t: Mileage.Trip) { trips.insert(t, at: 0); trips.sort { $0.date > $1.date }; save() }
     func remove(_ id: UUID) {
         if let t = trips.first(where: { $0.id == id }) { AppBin.keep(.trip, title: t.binTitle, item: t) }
@@ -128,7 +135,8 @@ final class MileageStore: ObservableObject {
     }
     func restore(_ t: Mileage.Trip) { if !trips.contains(where: { $0.id == t.id }) { add(t) } }
     private func save() {
-        if let data = try? JSONEncoder().encode(trips) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(trips))
     }
     /// The year's log as a spreadsheet file, named for sending.
     func file(year: Int) -> URL? {
@@ -200,15 +208,21 @@ enum PriceList {
 final class PriceListStore: ObservableObject {
     static let shared = PriceListStore()
     @Published private(set) var items: [PriceList.Item] = []
-    private let url: URL
+    private let file: ListFile
 
     init(folder: URL? = nil) {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Business", isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
-        url = base.appendingPathComponent("pricelist.json")
-        if let data = try? Data(contentsOf: url), let i = try? SafeList.decode([PriceList.Item].self, from: data) { items = i }
+        file = ListFile(base.appendingPathComponent("pricelist.json"))
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
     }
+    private func read() {
+        guard let d = file.read(), let was = try? SafeList.decode([PriceList.Item].self, from: d) else { return }
+        items = ListFile.joined(was, items)
+    }
+    /// The phone is unlocked: the list as it really is, with anything added meanwhile.
+    private func catchUp() { if file.locked { read(); save() } }
     func add(_ i: PriceList.Item) { items.append(i); save() }
     /// Something read off a photo: a known item gets the new price, anything else is added.
     func take(_ f: PriceRead.Found) {
@@ -225,7 +239,8 @@ final class PriceListStore: ObservableObject {
     func restore(_ i: PriceList.Item) { if !items.contains(where: { $0.id == i.id }) { add(i) } }
     func move(from: IndexSet, to: Int) { items.move(fromOffsets: from, toOffset: to); save() }
     private func save() {
-        if let data = try? JSONEncoder().encode(items) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(items))
     }
     func file(from: String, currency: String, note: String) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Business", isDirectory: true)

@@ -263,8 +263,27 @@ final class MedStore: ObservableObject {
         return ((s?.meds ?? []).compactMap(\.value), (s?.log ?? []).compactMap(\.value))
     }
 
-    init() {
-        if let d = try? Data(contentsOf: Self.url) { (meds, log) = Self.read(d) }
+    private let file: ListFile
+    private static let waitingKey = "meds.takenWhileLocked"
+
+    init(file url: URL? = nil) {
+        file = ListFile(url ?? Self.url, whileLocked: true)
+        read(); if file.locked { file.whenUnlocked { [weak self] in self?.catchUp() } }
+    }
+    private func read() {
+        guard let d = file.read() else { return }
+        let was = Self.read(d)
+        meds = ListFile.joined(was.0, meds); log = ListFile.joined(was.1, log)
+    }
+    /// The phone is unlocked: the list as it really is, and the doses ticked off on the Lock Screen meanwhile.
+    func catchUp() {
+        guard file.locked else { return }
+        read()
+        guard !file.locked else { return }
+        let waiting = UserDefaults.standard.dictionary(forKey: Self.waitingKey) as? [String: Double] ?? [:]
+        UserDefaults.standard.removeObject(forKey: Self.waitingKey)
+        for (id, at) in waiting { if let id = UUID(uuidString: String(id.prefix(36))) { takenFromAlert(medID: id, now: Date(timeIntervalSince1970: at)) } }
+        persist(); reschedule()
     }
 
     /// Screenshots and UI tests only (-sample): two made-up everyday supplements, so the store pictures show the
@@ -317,6 +336,12 @@ final class MedStore: ObservableObject {
 
     /// From a notification's "Taken" button: log the dose nearest to now.
     func takenFromAlert(medID: UUID, now: Date = Date()) {
+        if file.locked {
+            var waiting = UserDefaults.standard.dictionary(forKey: Self.waitingKey) as? [String: Double] ?? [:]
+            waiting["\(medID.uuidString) \(Int(now.timeIntervalSince1970))"] = now.timeIntervalSince1970
+            UserDefaults.standard.set(waiting, forKey: Self.waitingKey)
+            return
+        }
         guard let m = meds.first(where: { $0.id == medID }) else { return }
         let nearest = MedSchedule.doses(m, on: now).min { abs($0.timeIntervalSince(now)) < abs($1.timeIntervalSince(now)) } ?? now
         setTaken(m, at: nearest, true)
@@ -334,6 +359,7 @@ final class MedStore: ObservableObject {
     }
 
     func reschedule() {
+        if file.locked { return }      // a list that can't be read yet isn't an empty one: its reminders stay
         let r = MedSchedule.plans(meds)
         droppedAlerts = r.dropped
         MedSchedule.apply(r.plans)
@@ -357,6 +383,7 @@ final class MedStore: ObservableObject {
     func add(_ list: [Med]) { meds += list; persist(); reschedule() }
 
     private func persist() {
-        try? JSONEncoder().encode(Saved(meds: meds, log: log)).write(to: Self.url, options: .completeFileProtection)
+        if file.locked { read() }
+        file.write(try? JSONEncoder().encode(Saved(meds: meds, log: log)))
     }
 }
