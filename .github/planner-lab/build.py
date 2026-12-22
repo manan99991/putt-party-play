@@ -21,8 +21,8 @@ def array(src, start):
     i = src.index(start); return src[i:src.index('\n    ]', i) + 6]
 parts = [cr[cr.index('/// What flows between blocks.'):cr.index('enum ChainRunner {')], block(cr, 'enum ChainTemplates {')]
 parts[0] = re.sub(r'enum ShareEnding \{.*?\n\}\n', '', parts[0], flags=re.S)
-t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + line(cr, 'static let faceEmojis') + '\n'
-for f in ('static func autoName(', 'static func sentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
+t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + line(cr, 'static let faceEmojis') + '\n' + line(cr, 'static let voices') + '\n'
+for f in ('static func autoName(', 'private static func fits(', 'static func sentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
 parts.append(t + '}')
 parts.append('enum ChainImage {\n' + block(cr, 'static func pixels(_ s: String)') + '\n}')
 pp = read(E + 'PassportPhoto.swift')
@@ -55,7 +55,7 @@ for (name, set) in [("first set", old), ("working", PlannerRequests.working)] {
     print("LAB \\(name) \\(set.count - m.count)/\\(set.count) = \\(Int(100 * Double(set.count - m.count) / Double(set.count)))%")
     m.forEach { print("LAB   \\($0)") }
 }
-for a in ["make my voice sound like a robot", "translate this pdf to spanish", "summarize my meeting recording and email it", "make my video smaller for whatsapp", "make a png from this heic", "turn this photo into a pencil sketch", "shrink a photo to 500 kb", "translate this menu into french"] { if let c = ChainPlanner.guess(a)?.chain { print("LAB name \(a) => \(c.name) \(c.steps.map { $0.block.rawValue + " " + $0.settings.sorted { $0.key < $1.key }.map { $0.key + "=" + $0.value }.joined(separator: ",") })") } }
+for a in ["make my voice sound like a robot", "translate this pdf to spanish", "summarize my meeting recording and email it", "make my video smaller for whatsapp", "make a png from this heic", "turn this photo into a pencil sketch", "shrink a photo to 500 kb", "translate this menu into french", "shrink my photo if it's over 2 MB and email it", "blur the faces on every page of this pdf"] { if let c = ChainPlanner.guess(a)?.chain { print("LAB name \(a) => \(c.name) \(c.steps.map { $0.block.rawValue + " " + $0.settings.sorted { $0.key < $1.key }.map { $0.key + "=" + $0.value }.joined(separator: ",") })") } }
 for r in RuleRequests.all { let got = ChainPlanner.guess(r.ask).map { RuleRequests.told($0.chain) } ?? "nothing"; print("LAB rule \(got == r.want ? "ok  " : "MISS") \(r.ask) -> \(got)") }
 let h = PlannerRequests.heldOut, w = h.filter { Corpus.miss($0) != nil }.count
 print("LAB held out \\(h.count - w)/\\(h.count) = \\(Int(100 * Double(h.count - w) / Double(h.count)))% (its misses are never printed)")

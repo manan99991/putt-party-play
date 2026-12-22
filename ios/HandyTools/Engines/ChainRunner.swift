@@ -1686,8 +1686,21 @@ enum ChainText {
     static func autoName(_ chain: Chain) -> String {
         let blocks = chain.steps.map(\.block)
         if blocks.isEmpty { return "My tool" }
-        if let t = ChainTemplates.all.first(where: { $0.steps.map(\.block) == blocks }) { return t.name }
+        // 22 Dec: the starter's name was taken whatever the choices in it, so a robot voice was called "…like a chipmunk" and a
+        // PDF going into Spanish "Translate a PDF into English".
+        if let t = ChainTemplates.all.first(where: { fits($0, chain) }) { return t.name }
         return sentence(chain)
+    }
+    /// The starter does the same steps with the same choices (one left unset counts as the same) and ends the same way.
+    private static func fits(_ t: Chain, _ c: Chain) -> Bool {
+        guard t.steps.map(\.block) == c.steps.map(\.block), !c.steps.contains(where: { $0.only != nil || $0.each == true }) else { return false }
+        if let end = t.finish?.kind, end != .share, end != c.finish?.kind { return false }
+        return zip(t.steps, c.steps).allSatisfy { a, b in
+            ["voice", "to", "mb", "style", "speed", "sentences", "format", "size", "country", "days", "platform"].allSatisfy { k in
+                guard let x = a.settings[k], let y = b.settings[k], !x.isEmpty, !y.isEmpty else { return true }
+                return x == y || (Double(x) != nil && Double(x) == Double(y))
+            }
+        }
     }
 
     /// A tool's name as a plain sentence from its steps: "Strip location, convert format and make a PDF —
@@ -1696,6 +1709,10 @@ enum ChainText {
         let parts: [String] = chain.steps.enumerated().map { i, st in
             var t = st.block.title
             if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(mb) MB" }
+            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { t += " into \(l.name)" }
+            if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { t += " to \(v.name.lowercased())" }
+            if st.each == true { t += st.takes == .pdf ? " on every page" : " line by line" }
+            if let r = st.only, !r.isBlank { t += " " + r.label.replacingOccurrences(of: "only if", with: "if") }
             return i == 0 ? t : t.prefix(1).lowercased() + t.dropFirst()
         }
         guard let last = parts.last else { return "My tool" }
