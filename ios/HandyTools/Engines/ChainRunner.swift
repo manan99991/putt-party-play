@@ -2528,9 +2528,12 @@ enum RunningList {
         return out
     }
 
+    /// Asked of iPhone once and kept: the answer never changes, and asking can take seconds (14 s on the build Mac, 22 Dec, with
+    /// Home waiting for it). Views read the sheets with `load()`, off the main thread.
+    private static let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)
+        ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    static func load() async -> [Sheet] { await Task.detached(priority: .userInitiated) { all() }.value }
     private static var folder: URL {
-        let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)
-            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let dir = base.appendingPathComponent("Lists", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir

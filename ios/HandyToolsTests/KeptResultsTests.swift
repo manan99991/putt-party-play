@@ -86,4 +86,16 @@ final class KeptResultsTests: XCTestCase {
         XCTAssertFalse(RunningList.write(name, "Item,Price\nInk,9.00"))
         XCTAssertEqual(try Data(contentsOf: RunningList.url(name)), bad)
     }
+
+    /// A lint on the checkout: a view that reads its lists as its first value reads them on the main thread while it's being
+    /// drawn. Home did, and one launch on the build Mac waited 14 seconds for it.
+    func testNoViewReadsTheListsWhileItIsBeingMade() throws {
+        let tools = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("HandyTools/Tools")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: tools.path), "source tree not present on this test runner")
+        for f in try FileManager.default.contentsOfDirectory(at: tools, includingPropertiesForKeys: nil) where f.pathExtension == "swift" {
+            for line in try String(contentsOf: f, encoding: .utf8).components(separatedBy: .newlines) where line.contains("@State") {
+                XCTAssertNil(line.range(of: #"= *(RunningList|RunHistory|ContactsBin|AppBin)\.(all|bins)\("#, options: .regularExpression), "\(f.lastPathComponent): \(line)")
+            }
+        }
+    }
 }

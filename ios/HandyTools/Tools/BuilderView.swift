@@ -485,9 +485,11 @@ struct BuilderView: View {
     /// system call, on every redraw of Home. It is now worked out once per language, off the main thread, and kept.
     @State private var canDictate = false
     @State private var planning = false
-    @State private var sheets: [RunningList.Sheet] = RunningList.all()
+    /// Filled by loadLists() once Home is up. Read here while the view was being made, they held the whole launch (22 Dec).
+    @State private var sheets: [RunningList.Sheet] = []
     @State private var showSheets = false
-    @State private var history = RunHistory.all()
+    @State private var history: [HistoryItem] = []
+    private func loadLists() async { sheets = await RunningList.load(); history = await RunHistory.load() }
     @State private var showHistory = false
     /// The tool being handed on as a link and a QR code.
     @State private var linking: Chain?
@@ -734,8 +736,8 @@ struct BuilderView: View {
                 }
             }
         }
-        .sheet(isPresented: $showSheets, onDismiss: { sheets = RunningList.all() }) { NavigationStack { SheetsView() } }
-        .sheet(isPresented: $showHistory, onDismiss: { history = RunHistory.all() }) { NavigationStack { HistoryView() } }
+        .sheet(isPresented: $showSheets, onDismiss: { Task { await loadLists() } }) { NavigationStack { SheetsView() } }
+        .sheet(isPresented: $showHistory, onDismiss: { Task { await loadLists() } }) { NavigationStack { HistoryView() } }
         .sheet(item: $inbox.offered) { c in
             NavigationStack { ToolImportSheet(chain: c, room: BuilderLimits.canSave(savedCount: mine.count, isPremium: storeState.isPremium)) { mine.append(c); persist(); note = "Added \(c.name)." } }
         }
@@ -932,8 +934,8 @@ struct BuilderView: View {
             }
         }
         .onChange(of: renaming?.id) { _, now in if now == nil { returnToMine() } }   // Rename from My tools → back to the list
-        .onChange(of: running?.id) { _, now in if now == nil { sheets = RunningList.all(); history = RunHistory.all() } }   // a run may have added to a sheet, and to the recent results
-        .onChange(of: given?.id) { _, now in if now == nil { history = RunHistory.all() } }
+        .onChange(of: running?.id) { _, now in if now == nil { Task { await loadLists() } } }   // a run may have added to a sheet, and to the recent results
+        .onChange(of: given?.id) { _, now in if now == nil { Task { await loadLists() } } }
         .onAppear {
             openReminded()
             // Store screenshots: open the Templates or My tools sheet straight away.
@@ -1082,6 +1084,7 @@ struct BuilderView: View {
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou(); await loadReady() } } }
         .task { await loadForYou() }
+        .task { await loadLists() }
         .task { await loadReady() }
         .task(id: askVoice.locale.identifier) {
             let id = askVoice.locale.identifier

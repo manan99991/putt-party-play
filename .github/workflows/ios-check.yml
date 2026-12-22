@@ -164,7 +164,9 @@ jobs:
         timeout-minutes: 90
         run: |
           set -o pipefail
+          bash ../.github/tools/hangwatch-stop.sh   # samplers an earlier run left behind
           HW_LOG=unit.log HW_PART=check-unit GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-unit.log 2>&1 &
+          HW=$!; trap 'kill $HW 2>/dev/null || true' EXIT
           # No per-test -*-execution-time-allowance flags here: xcodebuild rejects them alongside -xctestrun (ran 0 tests).
           # ios.yml's proven test-without-building omits them too — the step timeout-minutes + hangwatch bound a hang instead.
           rm -rf TestResults-unit.xcresult
@@ -186,7 +188,9 @@ jobs:
           xcrun simctl shutdown "$SIM_UDID" 2>/dev/null || true; xcrun simctl erase "$SIM_UDID" || true
           xcrun simctl boot "$SIM_UDID" || true; xcrun simctl bootstatus "$SIM_UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          bash ../.github/tools/hangwatch-stop.sh   # samplers an earlier run left behind
           HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
+          HW=$!; trap 'kill $HW 2>/dev/null || true' EXIT
           rm -rf TestResults-smoke.xcresult
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
             -destination "id=$SIM_UDID" -resultBundlePath TestResults-smoke.xcresult \

@@ -3,7 +3,8 @@ import SwiftUI
 /// The sheets your tools add to (for example "Expenses 2026-11"). See what is in each one, send it as a spreadsheet
 /// file, rename it, undo the last entry, or delete it. Sheets stay on this phone.
 struct SheetsView: View {
-    @State private var sheets: [RunningList.Sheet] = RunningList.all()
+    @State private var sheets: [RunningList.Sheet] = []
+    @State private var loaded = false
     @State private var open: RunningList.Sheet?
     @State private var renaming: RunningList.Sheet?
     @State private var newName = ""
@@ -19,7 +20,7 @@ struct SheetsView: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 periodPicker
                 if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
-                if sheets.isEmpty {
+                if sheets.isEmpty, loaded {
                     Text(L("No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()
                 }
@@ -35,6 +36,7 @@ struct SheetsView: View {
                 }
             }.padding(HandySpacing.gutter)
         }
+        .task { sheets = await RunningList.load(); loaded = true }
         .background(HandyColor.bg)
         .navigationTitle(L("My sheets")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
@@ -58,7 +60,7 @@ struct SheetsView: View {
         } message: { Text(L("It goes to Recently deleted for 30 days.")) }
     }
 
-    private func reload() { sheets = RunningList.all() }
+    private func reload() { Task { sheets = await RunningList.load() } }
 
     /// Weekly, every two weeks, monthly (the default), quarterly or yearly: when a fresh sheet starts.
     private var periodPicker: some View {

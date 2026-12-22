@@ -30,6 +30,8 @@ enum RunHistory {
     private static let lock = NSRecursiveLock()
     private static var index: URL { folder.appendingPathComponent("index.json") }
 
+    /// For views: the list can hold long texts, so it's read off the main thread.
+    static func load() async -> [HistoryItem] { await Task.detached(priority: .userInitiated) { all() }.value }
     static func all() -> [HistoryItem] {
         guard let d = try? Data(contentsOf: index), let items = try? SafeList.decode([HistoryItem].self, from: d) else { return [] }
         return items
@@ -108,7 +110,8 @@ enum RunHistory {
 
 /// Recent results: open one again to share or copy it, remove one, or clear them all.
 struct HistoryView: View {
-    @State private var items = RunHistory.all()
+    @State private var items: [HistoryItem] = []
+    @State private var loaded = false
     @State private var clearing = false
     /// The result opened in Quick Look (tap its picture).
     @State private var preview: URL?
@@ -121,13 +124,14 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 Text("The last \(RunHistory.limit) things your tools made. They stay on this phone until you clear them.")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                if items.isEmpty {
+                if items.isEmpty, loaded {
                     Text(L("Nothing yet. Run a tool and its result appears here.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()
                 }
                 ForEach(items) { item in card(item) }
             }.padding(HandySpacing.gutter)
         }
         .background(Ground())
+        .task { items = await RunHistory.load(); loaded = true }
         .quickLookPreview($preview)
         .sheet(item: $reading) { item in
             NavigationStack {

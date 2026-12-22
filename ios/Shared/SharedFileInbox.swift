@@ -9,8 +9,9 @@ import UserNotifications
 enum SharedFileInbox {
     /// The inbox folder: the app group's when there is one. A build without the group (UI tests on an unsigned simulator
     /// build) uses the app's own folder, so the same hand-off is still exercised end to end.
+    private static let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)
     static var folder: URL? {
-        if let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id) {
+        if let group {
             let f = group.appendingPathComponent("FileInbox", isDirectory: true)
             if (try? FileManager.default.createDirectory(at: f, withIntermediateDirectories: true)) != nil { return f }
         }
