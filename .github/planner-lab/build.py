@@ -21,7 +21,7 @@ def array(src, start):
     i = src.index(start); return src[i:src.index('\n    ]', i) + 6]
 parts = [cr[cr.index('/// What flows between blocks.'):cr.index('enum ChainRunner {')], block(cr, 'enum ChainTemplates {')]
 parts[0] = re.sub(r'enum ShareEnding \{.*?\n\}\n', '', parts[0], flags=re.S)
-t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + line(cr, 'static let faceEmojis') + '\n' + line(cr, 'static let voices') + '\n'
+t = 'enum ChainText {\n' + array(cr, 'static let languages: [(code') + '\n' + line(cr, 'static func languageCode(') + '\n' + 'static func ownLanguageName(_ code: String) -> String { L(languages.first { $0.code == code }?.name ?? code) }\n' + line(cr, 'static let faceEmojis') + '\n' + line(cr, 'static let voices') + '\n'
 for f in ('static func autoName(', 'private static func fits(', 'private static func sameChoices(', 'static func outdated(', 'static func sentence(', 'private static func ownSentence(', 'static func displayName(', 'static func toolName(', 'static func savedName('): t += block(cr, f) + '\n'
 parts.append(t + '}')
 parts.append('enum ChainImage {\n' + block(cr, 'static func pixels(_ s: String)') + '\n}')
