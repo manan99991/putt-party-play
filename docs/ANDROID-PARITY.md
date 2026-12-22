@@ -92,6 +92,10 @@ Nothing on Android mentions either one: screens, notifications, translations and
 
 ## Every tool: look first, close, swipe to pick
 
+- **Way in:** every tool is on Home's shelves, in the business section, or one tap from its parent page. Six pages from the
+  earliest versions (clipboard, screen capture, screen text, notification history, alarms, timers) couldn't work any more and
+  are gone. The web page shortcut is now in Quick buttons.
+- **Pro:** a locked tool is locked from the grid, search, alerts and shortcuts, with the app open or closed.
 - **Close:** every page that Home, All tools or Settings opens has a way back at the top.
 - **Look first:** what a tool makes is shown before it's saved or shared. On 22 December that was added for scans, signed
   and split PDFs, PDF to pictures, joined screenshots as PDF, receipts as PDF or CSV, the mileage CSV, See & Read's sound
