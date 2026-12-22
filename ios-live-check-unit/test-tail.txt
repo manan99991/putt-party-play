@@ -1,6 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.3-arm64-x86_64.xctestrun -destination id=67A19394-84B0-410F-B0E3-A58B4380B622 "-only-testing:HandyToolsTests" -resultBundlePath TestResults-unit.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
+Test Suite 'All tests' started at 2026-12-22 01:02:57.036.
+Test Suite 'HandyToolsTests.xctest' started at 2026-12-22 01:02:57.038.
+Test Suite 'AccidentKitTests' started at 2026-12-22 01:02:57.039.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.116 seconds).
+Test Suite 'AccidentKitTests' passed at 2026-12-22 01:02:57.189.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.139 (0.150) seconds
+Test Suite 'AlertOpensPageTests' started at 2026-12-22 01:02:57.189.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (1.243 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.450 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAPlanStepOpensThePlan]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAPlanStepOpensThePlan]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.022 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testTheScreenIsToldWhichPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testTheScreenIsToldWhichPage]' passed (0.788 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-22 01:03:00.696.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 3.504 (3.507) seconds
+Test Suite 'Animate3DTests' started at 2026-12-22 01:03:00.696.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-22 01:03:08.334787+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:03:08.375109+0000 HandyTools[22277:70227] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:08:31.388222+0000 HandyTools[22277:90799] [Client] #Spi, Interrupted
+RENDER|zoomPulse|8.9 s of video in 358.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (364.111 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-22 01:09:48.080521+0000 HandyTools[22277:85111] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:09:48.087288+0000 HandyTools[22277:85111] [] (Fig) signalled err=-12900 at <>:2705
