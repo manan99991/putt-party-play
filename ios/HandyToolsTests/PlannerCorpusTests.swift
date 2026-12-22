@@ -135,7 +135,7 @@ final class PlannerCorpusTests: XCTestCase {
         let rate = Double(Self.cases.count - misses.count) / Double(Self.cases.count)
         print("PLANNER-CORPUS \(Int(rate * 100))% understood (\(Self.cases.count - misses.count)/\(Self.cases.count))")
         misses.forEach { print("PLANNER-CORPUS \($0)") }
-        XCTAssertGreaterThanOrEqual(rate, 0.5, "Describe it understood only \(Int(rate * 100))% of everyday requests")
+        XCTAssertGreaterThanOrEqual(rate, 0.95, "Describe it understood only \(Int(rate * 100))% of everyday requests")
     }
 
     // MARK: 21 Dec: the bigger set (PlannerRequests), through everything the phone does without a language model
@@ -159,7 +159,7 @@ final class PlannerCorpusTests: XCTestCase {
     }
 
     /// The bars are what was last honestly reached, never lowered: raise them when the scores go up.
-    static let workingBar = 0.5, heldOutBar = 0.5
+    static let workingBar = 0.95, heldOutBar = 0.95
 
     func testTheWorkingSet() {
         let all = PlannerRequests.working, misses = all.compactMap(Self.miss)
