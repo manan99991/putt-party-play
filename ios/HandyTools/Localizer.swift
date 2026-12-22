@@ -44,18 +44,17 @@ final class Localizer {
     var language: String { lock.lock(); defer { lock.unlock() }; return current }
     private var current: String
     private let lock = NSLock()
-    private let table: [String: [String: String]]
+    /// Read only when the app isn't in English: 4 MB of text to go through on the way to the first screen (22 Dec).
+    private var table: [String: [String: String]]?
 
     private init() {
         let c = Self.chosen
         current = c.isEmpty ? Self.phoneLanguage : c
-        if let url = Bundle.main.url(forResource: "translations", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] {
-            table = obj
-        } else {
-            table = [:]
-        }
+    }
+    private static func read() -> [String: [String: String]] {
+        guard let url = Bundle.main.url(forResource: "translations", withExtension: "json"), let data = try? Data(contentsOf: url),
+              let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: [String: String]] else { return [:] }
+        return obj
     }
 
     /// Switch language now ("" = follow the phone). The app's root redraws itself from the saved choice.
@@ -85,8 +84,12 @@ final class Localizer {
     }
 
     func translate(_ english: String) -> String {
-        let lang = language
-        guard lang != "en" else { return english }
+        lock.lock()
+        let lang = current
+        guard lang != "en" else { lock.unlock(); return english }
+        if table == nil { table = Self.read() }
+        let table = table ?? [:]
+        lock.unlock()
         // An empty entry counts as missing, so a gap in the file shows English, never a blank label.
         guard let t = table[english]?[lang], !t.isEmpty else { return english }
         return t

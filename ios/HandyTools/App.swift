@@ -29,7 +29,8 @@ struct TenzyApp: App {
         MemoryIndex.registerBackground()      // the photo index finishes overnight while the phone charges
         SmartRunWorker.registerBackground()   // smart autoruns: today's receipts and the rest, done ahead of their time
         ScreenshotDemo.seed()                 // store screenshots only (-screenshots -demo)
-        MainActor.assumeIsolated { AutoPark.shared.resume() }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
+        // 22 Dec: making it asks the location service and waits for the answer, so only for people who use it.
+        if AutoPark.isOn { MainActor.assumeIsolated { AutoPark.shared.resume() } }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
         // 7 Dec: the first contacts permission check sets up the system's permission cache and can block for seconds
         // (the hang watch caught Home stuck there). Do that first check now, off the main thread, so later ones are quick.
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
@@ -75,11 +76,17 @@ struct TenzyApp: App {
             }
             .onChange(of: phase) { _, p in
                 // Files shared to Tenzy from the Share sheet wait in the app group: open them on their page now.
-                if p == .active, SharedFileInbox.hasWaiting { showOnboarding = false; FileLanding.checkSharedInbox() }
+                // Looked up off the main thread: finding the shared folder waits on the system (22 Dec, seen holding the launch).
+                if p == .active {
+                    Task {
+                        guard await Task.detached(priority: .userInitiated, operation: { SharedFileInbox.hasWaiting }).value else { return }
+                        showOnboarding = false; FileLanding.checkSharedInbox()
+                    }
+                }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
-                if p == .active { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
+                if p == .active, AutoPark.isOn || Launch.args.contains("-autoparkfake") { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
                 // A contact deleted in Tenzy that its account put back is deleted again (7 Dec), off the main thread.
                 if p == .active, !ContactDelete.pending.isEmpty {
                     Task.detached(priority: .utility) {
