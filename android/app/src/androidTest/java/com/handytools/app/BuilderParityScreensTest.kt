@@ -153,34 +153,37 @@ class BuilderParityScreensTest {
 
     @Test fun contactsFindsFiltersAndMergesMadeUpPeople() {
         removeMadeUpContacts()
-        // Different first names, the same number: a duplicate by number (same-name entries Android joins by itself).
-        addContact("Ada", "+1 555 010 0111", null)
+        // Sam and Samuel with one number are one person twice. Zoe shares that number too (a home landline) and is someone else.
+        addContact("Sam", "+1 555 010 0111", null)
+        addContact("Samuel", "+1 555 010 0111", "sam@example.test")
         addContact("Zoe", "+1 555 010 0111", "zoe@example.test")
         addContact("Ben", null, "ben@example.test")
         rule.setContent { HandyTheme { ContactsScreen() } }
         rule.waitUntil(20_000) { rule.onAllNodesWithTag("contacts-search").fetchSemanticsNodes().isNotEmpty() }
         rule.waitUntil(20_000) { rule.onAllNodesWithText("in all", substring = true).fetchSemanticsNodes().isNotEmpty() }
 
-        // Search: all three made-up people.
+        // Search: all four made-up people.
         rule.onNodeWithTag("contacts-search").performTextInput(tag)
-        rule.waitUntil(10_000) { rule.onAllNodesWithText("3 contacts").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("4 contacts").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Ben $tag").fetchSemanticsNodes().let { assertEquals(1, it.size) }
 
-        // The two Adas are one person twice: Clean up offers to merge them, and the merge leaves one.
+        // Sam and Samuel are one person twice: Clean up offers to merge them, and the merge leaves one.
         rule.onNodeWithTag("contacts-search").performTextReplacement("")
-        val before = ContactsEngine.scan(ctx).duplicateGroups.count { g -> g.any { it.name.contains(tag) } }
-        assertEquals("Ada and Zoe share a number, so they show as duplicates", 1, before)
-        rule.onNodeWithText("Ada $tag", substring = true).performScrollTo().assertIsDisplayed()
+        val before = ContactsEngine.scan(ctx).duplicateGroups.filter { g -> g.any { it.name.contains(tag) } }
+        assertEquals("one group: Sam and Samuel", listOf(setOf("Sam $tag", "Samuel $tag")), before.map { g -> g.map { it.name }.toSet() })
+        rule.onAllNodesWithText("Samuel $tag", substring = true)[0].performScrollTo().assertIsDisplayed()
         rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
         rule.onAllNodesWithText("Merge 2 into one")[0].performScrollTo().performClick()
         rule.onNode(hasText("Merge") and !hasText("Merge 2 into one")).performClick()
         rule.waitUntil(20_000) { ContactsEngine.scan(ctx).duplicateGroups.none { g -> g.any { it.name.contains(tag) } } }
+        val zoes = ctx.contentResolver.query(ContactsContract.Contacts.CONTENT_URI, null, "${ContactsContract.Contacts.DISPLAY_NAME_PRIMARY} = ?", arrayOf("Zoe $tag"), null)!!.use { it.count }
+        assertEquals("Zoe is still her own contact", 1, zoes)
         log("contacts merge ok")
 
-        // "No email" finds the Ada with only a number? After the merge Ada has both, so only nobody of ours; "No phone" finds Ben.
+        // After the merge Sam has both a number and an email, so only nobody of ours; "No phone" finds Ben.
         rule.onNodeWithTag("finder-no_phone").performScrollTo().performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Ben $tag", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        assertTrue(rule.onAllNodesWithText("Ada $tag", substring = true).fetchSemanticsNodes().isEmpty())
+        assertTrue(rule.onAllNodesWithText("Zoe $tag", substring = true).fetchSemanticsNodes().isEmpty())
         rule.onNodeWithTag("results-back").performClick()
 
         // Plan a call with Ben: the alert is booked for the time shown, and a Test run sends it now.

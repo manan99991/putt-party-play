@@ -163,7 +163,19 @@ class NewWorkOnDeviceTest {
 
     @Test fun neonLinesAndTheNewPlacesChangeThePicture() {
         val src = clip(40f); val before = frame(src, 1_500_000)
-        for (r in listOf(VideoEffects.Recipe(light = "edges"), VideoEffects.Recipe(background = "ai_tokyo"), VideoEffects.Recipe(background = "ai_beach"))) {
+        // The lines sit on outlines only, so they're looked for where there are some: white squares on grey.
+        val squares = Bitmap.createBitmap(720, 1280, Bitmap.Config.ARGB_8888).also { b -> val c = Canvas(b); c.drawColor(Color.rgb(60, 60, 60)); val p = Paint().apply { color = Color.rgb(170, 170, 170) }
+            for (y in 0 until 6) for (x in 0 until 3) c.drawRect(60f + x * 220, 60f + y * 200, 200f + x * 220, 200f + y * 200, p) }
+        val plain = runBlocking { Reels.photoClip(ctx, Uri.fromFile(save(squares))) }!!
+        val lined = runBlocking { VideoEffects.make(ctx, Uri.fromFile(plain), VideoEffects.Recipe(light = "edges"), preview = true) } ?: throw AssertionError("neon edges weren't made")
+        val a = Bitmap.createScaledBitmap(frame(plain, 1_500_000), 360, 640, true); val b = Bitmap.createScaledBitmap(frame(lined, 1_500_000), 360, 640, true)
+        var lit = 0; var glow = 0
+        for (y in 0 until 640) for (x in 0 until 360) { val p = a.getPixel(x, y); val q = b.getPixel(x, y); val d = Color.blue(q) - Color.blue(p); if (d > 60) { lit++; if (abs(Color.red(q) - Color.green(q)) > 40) glow++ } }
+        log("neon edges: $lit of ${360 * 640} dots lit, $glow of them coloured")
+        assertTrue("the outlines light up ($lit)", lit > 360 * 640 / 50)
+        assertTrue("in colour ($glow of $lit)", glow > lit / 3)
+        assertEquals(seconds(plain), seconds(lined), 0.35)
+        for (r in listOf(VideoEffects.Recipe(background = "ai_tokyo"), VideoEffects.Recipe(background = "ai_beach"))) {
             val out = runBlocking { VideoEffects.make(ctx, Uri.fromFile(src), r, preview = true) } ?: throw AssertionError("${r.light} ${r.background} wasn't made")
             val d = apart(before, frame(out, 1_500_000)); log("${r.light}/${r.background}: changed by $d")
             assertTrue("${r.light} ${r.background} should show ($d)", d > 8)

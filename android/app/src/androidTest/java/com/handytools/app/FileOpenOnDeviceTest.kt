@@ -132,7 +132,8 @@ class FileOpenOnDeviceTest {
         zip!!.click()
         assertFilePage("one of two, the ZIP", listOf("Open with another app"))
         openAndCheck("the ZIP on its own", "bundle.zip")
-        assertNotNull("the ZIP's files aren't shown", device.wait(Until.findObject(By.textContains("notes.txt")), 20_000))
+        val inside = device.wait(Until.findObject(By.textContains("notes.txt")), 20_000)
+        assertNotNull("the ZIP's files aren't shown; on screen: " + device.findObjects(By.textContains("")).take(40).joinToString(" / ") { it.text ?: "" }, inside)
     }
 
     @Test fun openWithAFileAddressAndNoTypeLandsOnTheFilePage() {
