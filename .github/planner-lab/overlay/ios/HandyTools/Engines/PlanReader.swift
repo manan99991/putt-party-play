@@ -11,21 +11,25 @@ enum PlanReader {
 
     // MARK: What they start from
 
+    /// Requests that can only be about a picture, whether or not they say so.
+    private static let aboutAPicture = #"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|insect|animal|fish)\b|\b(?:name|identify) (?:this|that)\b|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b|\b(?:blur|hide|cover|pixel\w*) (?:the |my |all |every\w* )?.{0,12}\b(?:faces?|plates?)\b|\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b|\b(?:my|a|the) signature\b(?! .{0,12}contact)|\bbackground (?:gone|removed|off)\b|\b(?:remove|erase) (?:the |its )?background\b"#
+
     static func read(_ clean: String) -> Reading {
         let s = " " + clean.lowercased() + " "
         func like(_ p: String) -> Bool { s.range(of: p, options: .regularExpression) != nil }
         let pdfOut = like(#"\b(?:to|into|as|in|make|makes|get|one|a clean|save) (?:a |an |one |it a )?(?:single )?pdfs?\b(?! (?:to|into|smaller|small))|\bpdf (?:out )?of\b|\bpdf document\b"#)
         let pdfIn = like(#"\bpdfs?\b"#) && (!pdfOut || like(#"\b(?:this|these|the|my|two|from a|of a|split|merge|join|compress|encrypt|lock) pdfs?\b(?! (?:of|from))|\bpdf (?:to|into) "#))
         var source = Source.text, said = true
-        let video = like(#"\b(?:videos?|clips?|movies?|footage|film)\b"#)
-        let audio = like(#"\b(?:recordings?|voice ?mails?|voice (?:memos?|messages?|notes?)|audio (?:file|recording|note)s?|podcasts?|lecture audio|(?:my|this|the) audio|interview)\b|\btranscri|\bspeech to text\b"#)
+        let video = like(#"\b(?:videos?|clips?|movies?|footage|film|live photos?)\b"#)
+        let audio = like(#"\b(?:recordings?|voice ?mails?|voice (?:memos?|messages?|notes?)|audio (?:file|recording|note)s?|podcasts?|lecture audio|(?:my|this|the) audio|interview)\b|\btranscri|\bspeech to text\b"#) && !like(#"\binto an? audio\b"#)
         let web = like(#"\b(?:web ?pages?|web ?sites?|articles?|blog ?posts?|pages? at)\b"#)
-        let photo = like(#"\b(?:photos?|pictures?|images?|screenshots?|selfies?|snaps?|photograph|scans?|scanned|camera|receipts?|posters?|flyers?|whiteboards?|notice ?board|labels?|menus?|hand ?writ\w*|hand ?writing|letters?|leaflets?|drawings?|(?:business|visiting|name|id) cards?|(?:my|this|the) (?:sign|id|card|licen[cs]e|document|contract|lease|form|shelf|recipe)|sign says|licen[cs]es?|shelf|barcode|bar code|heic|jpe?gs?|pngs?|ocr|invite|invitation|newsletter|pic|pics|passport|visa)\b"#)
+        let photo = like(#"\b(?:photos?|pictures?|images?|screenshots?|selfies?|snaps?|photograph|scans?|scanned|camera|receipts?|posters?|flyers?|whiteboards?|notice ?board|labels?|menus?|hand ?writ\w*|hand ?writing|letters?|leaflets?|drawings?|(?:business|visiting|name|id) cards?|(?:my|this|the) (?:sign|id|card|licen[cs]e|document|contract|lease|form|shelf|recipe)|sign says|licen[cs]es?|shelf|barcode|bar code|heic|jpe?gs?|pngs?|ocr|invite|invitation|newsletter|invoices?|pic|pics|passport|visa)\b"#)
         if pdfIn, !video { source = .pdf }
         else if video { source = .video }
         else if audio { source = .audio }
         else if photo { source = .photo }
         else if web { source = .web }
+        else if like(Self.aboutAPicture) { source = .photo }   // "which mushroom is this", "blur the faces", "300 by 300": nobody says "photo"
         else { source = .text; said = like(#"\b(?:text|message|notes?|words|paragraph|essay|emails?|links?|urls?|list|typed|pasted?)\b"#) }
         // A web page's or an article's picture is still a page; a photo OF an article is a photo.
         if source == .photo, web, !like(#"\b(?:photo|picture|image|screenshot|scan)\w*\b"#) { source = .web }
@@ -50,8 +54,8 @@ enum PlanReader {
         case .video:
             let speech = like(#"\btranscri|\b(?:write|type) .{0,12}what .{0,12}sa(?:id|y)|\bwhat(?:'?s| is| was) said\b|\bsummar"#)
             let soundOnly = like(#"\bmp3\b|\b(?:just|only|keep) .{0,14}(?:sound|audio|music)\b|\b(?:extract|get|pull|save|grab|rip) .{0,10}(?:sound|audio|music)\b|\b(?:sound|audio|music) (?:only|from)\b"#)
-            if speech { add(.videoAudio); add(.speechText) } else if soundOnly { add(.videoAudio) }
-            else if like(#"\bmute|\bsilent\b|\b(?:no|without|remove|kill|take|strip|drop|lose|delete) .{0,14}(?:sound|audio|noise)\b"#) { add(.videoMute) }
+            let quiet = like(#"\bmute|\bsilent\b|\b(?:no|without|remove|kill|take|strip|drop|lose|delete) .{0,14}(?:sound|audio|noise)\b"#) && !like(#"\bmp3\b|\b(?:just|only)\b"#)
+            if speech { add(.videoAudio); add(.speechText) } else if quiet { add(.videoMute) } else if soundOnly { add(.videoAudio) }
             if like(#"\bstill\b|\bframe\b|\bthumbnail\b|\b(?:photo|picture|image)s? (?:out of|from|of) (?:a|my|this|the) (?:video|clip|movie)"#) { add(.videoStill) }
             if like(#"\btrim|\b(?:first|last) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part)\b|\bchop\b|\bcut .{0,12}(?:the|to|down)\b|\b(?:shorter)\b"#) { add(.videoTrim, PlanComplete.trim(s)) }
             if like(#"\bgifs?\b"#) { add(.videoGif) }
@@ -89,8 +93,9 @@ enum PlanReader {
             if like(#"\bsketch|\bpencil\b|\bcartoon|\bcomic\b|\bpop art\b|\bblack and white\b"#) { add(.artFilter, ["style": like("cartoon|comic") ? "comic" : like("pop art") ? "pop" : like("black and white") ? "noir" : "sketch"]) }
             if like(#"\bheics?\b|\bjpe?gs?\b|\bpngs?\b"#), !pdfOut { add(.convertImage, ["format": like(#"(?:to|into|as|too|a|want|need|save|get) (?:a )?pngs?\b"#) ? "PNG" : "JPG"]) }
             if like(#"\bsign (?:this|the|my|a|it)\b|\bsignature\b|\bstamp\b"#), !like(#"\bcontact\b"#) { add(.stamp, ["marks": StampPlan.standard.text]) }
-            if like(#"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|car|insect|animal|fish)\b|\b(?:name|identify) (?:this|the|that)\b|\bwhat(?:'?s| is) (?:this|that) (?!.{0,12}\bsay)"#) { add(.identify) }
+            if like(#"\b(?:what|which) (?:kind|type|sort|breed|species|plant|flower|bug|bird|tree|mushroom|dog|cat|car|insect|animal|fish)\b|\b(?:name|identify) (?:this|the|that)\b|\bwhat(?:'?s| is) (?:this|that) (?!.{0,12}\bsay)|\bis (?:this|that|it) (?:an? )?(?:poison\w*|edible|toxic)\b"#) { add(.identify) }
             if like(#"\bdescribe\b|\bwhat(?:'?s| is) in (?:this|the|my)\b|\bexplain .{0,10}(?:picture|photo|image)\b"#) { add(.describe) }
+            if like(#"\block\b|\bpassword\b|\bencrypt"#), !wifi { add(.photoPdf); add(.pdfLock, ["password": ""]) }
             if small || mb != nil || kb != nil, !pdfOut {
                 add(.shrinkImage, ["mb": kb.map { String(format: "%.2f", max(0.01, Double($0) / 1000)) } ?? mb.map(String.init) ?? "2"])
             }

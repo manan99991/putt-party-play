@@ -147,11 +147,11 @@ enum PlanComplete {
     private static let notYet: [(label: String, pattern: String)] = [
         ("adding music", #"\b(?:add|put|with) (?:some |my |a )?(?:background )?(?:music|song)\b"#),
         ("cropping", #"\bcrop\b"#),
-        ("joining videos", #"\b(?:join|merge|combine|stitch) (?:my |the |these |two |three |several )?(?:videos|clips)\b"#),
+        ("joining videos", #"\b(?:join|merge|combine|stitch) (?:\w+ ){0,3}(?:videos|clips)\b"#),
         ("removing a person or an object", #"\b(?:remove|erase|delete|take out) (?:the |a |that |this )?(?:person|people|man|woman|object|stranger|photobomb\w*|wire|pole)"#),
         ("swapping or changing a face", #"\b(?:face ?swap|swap (?:the |our |my )?faces?|make me (?:look )?(?:older|younger)|add a (?:beard|moustache|mustache|hat))\b"#),
         ("filling in a form", #"\bfill (?:in|out) (?:a |the |my |this )?(?:form|application)\b"#),
-        ("printing", #"\bprint (?:it|them|this|the)\b"#),
+        ("printing", #"\bprint (?:out )?(?:it|them|this|the|my|these|\d+)\b(?!.{0,24}\bacross\b)"#),
         ("making a phone call", #"\b(?:call|phone|ring) (?:my|the|him|her|them)\b"#),
         ("posting by itself", #"\b(?:automatically|auto) ?-?(?:post|upload|publish)"#),
         ("saving to a cloud service", #"\b(?:upload|save|send|copy) (?:it |them |this )?(?:in|on|to) (?:my )?(?:dropbox|google drive|onedrive|notion|slack)\b"#),

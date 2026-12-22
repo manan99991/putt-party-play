@@ -61,8 +61,7 @@ enum ChainPlanner {
         let r = PlanReader.read(clean)
         guard let steps = PlanReader.steps(r) else { return PlanReader.outside(clean) ? nil : first }
         if PlanReader.outside(clean), !r.said { return nil }
-        let asked = Set(r.jobs.map(\.block)).intersection(steps.map(\.block))
-        if let first, asked.isSubset(of: Set(first.chain.steps.map(\.block))) { return first }
+        if let first, Set(steps.map(\.block)).isSubset(of: Set(first.chain.steps.map(\.block))) { return first }
         guard var c = validated(Chain(id: UUID().uuidString, name: "", steps: steps)) else { return first }
         c.finish = PlanReader.ending(clean) ?? ending(clean)
         c.schedule = timing(clean)
@@ -569,7 +568,7 @@ enum PlannerWords {
     """).split(separator: " ").map(String.init))
 
     /// Ordinary words that sit one letter away from a word above and must never be "corrected" into it.
-    static let real: Set<String> = Set("carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print".split(separator: " ").map(String.init))
+    static let real: Set<String> = Set("carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print write writes wrote written podcast novel story stories songs words works working walking talking looking looks being never either rather better letter bigger wrong round around found sounds hands under other either there house mouse horse plant plants light lights right night early daily badly really quite quiet white black green brown grandma wife husband brother sister mother father boss landlord teacher lunch dinner month months hundred thousand twice third seven eight ebay amazon".split(separator: " ").map(String.init))
 
     /// Words too general to tell one starter from another.
     static let plain: Set<String> = Set("photo photos picture pictures image images text video videos into from with that this your mine make turn want need have please some them then just only also file files thing something anything notes words page pages link links code list sheet".split(separator: " ").map(String.init))

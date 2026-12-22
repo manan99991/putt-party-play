@@ -116,10 +116,8 @@ enum PlanCheck {
         guard let start = c.steps.first?.block.takes else { return false }
         let n = Set(needs(ask))
         // The full reading found the same kind of thing to start from ("which mushroom is this" never says "photo").
-        if !n.contains(.contactsIn) {
-            let r = PlanReader.read(PlannerWords.tidy(PlanReader.english(ask)))
-            if let steps = PlanReader.steps(r), steps.first?.block.takes == start { return false }
-        }
+        let r = PlanReader.read(PlannerWords.tidy(PlanReader.english(ask)))
+        if let steps = PlanReader.steps(r), steps.first?.block.takes == start { return false }
         // The address book isn't a photo, a video or a file someone picks: any tool that starts from one is wrong.
         if n.contains(.contactsIn), !n.contains(.photoIn) { return true }
         switch start {
