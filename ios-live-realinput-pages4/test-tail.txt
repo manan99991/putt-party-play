@@ -1,40 +1,40 @@
-    t =   570.26s     Wait for com.tenzy.toolkit to idle
-    t =   571.74s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =   571.77s Checking existence of `Button (Element at index 0)`
-    t =   571.78s Find the Button (Element at index 0)
-    t =   571.80s Find the "Export" Button
-    t =   571.82s Checking existence of `"Export" Button`
-    t =   571.82s Find the "Export" Button
-    t =   571.84s Find the "Export" Button
-    t =   571.86s Find the "Export" Button
-    t =   571.87s Tap "Export" Button[0.50, 0.50]
-    t =   571.87s     Wait for com.tenzy.toolkit to idle
-    t =   571.98s     Find the "Export" Button
-    t =   572.00s     Check for interrupting elements affecting "Export" Button
-    t =   572.02s     Synthesize event
-    t =   572.02s         Find the "Export" Button
-    t =   572.03s         Find the "Export" Button
-    t =   572.04s         Find the "Export" Button
-    t =   572.33s     Wait for com.tenzy.toolkit to idle
-    t =   572.33s Waiting 10.0s for "ActivityListView" Other to exist
-    t =   573.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   573.39s         Checking existence of `"ActivityListView" Other`
-    t =   573.43s         Capturing element debug description
-    t =   574.37s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   574.37s         Checking existence of `"ActivityListView" Other`
-    t =   574.40s         Capturing element debug description
-    t =   575.35s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   575.35s         Checking existence of `"ActivityListView" Other`
-    t =   575.39s         Capturing element debug description
-    t =   576.43s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   576.43s         Checking existence of `"ActivityListView" Other`
-    t =   576.45s         Capturing element debug description
-    t =   577.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   577.40s         Checking existence of `"ActivityListView" Other`
-    t =   577.43s         Capturing element debug description
-    t =   578.39s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   578.39s         Checking existence of `"ActivityListView" Other`
-    t =   578.42s         Capturing element debug description
-    t =   579.36s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   579.36s         Checking existence of `"ActivityListView" Other`
-    t =   579.40s         Capturing element debug description
+    t =   238.42s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   240.43s Checking existence of `"Allow" Button`
+    t =   240.48s Checking existence of `"OK" Button`
+    t =   240.50s Checking existence of `"Allow Full Access" Button`
+    t =   240.51s Checking existence of `"Allow While Using App" Button`
+    t =   242.53s Checking existence of `"Allow" Button`
+    t =   242.57s Checking existence of `"OK" Button`
+    t =   242.59s Checking existence of `"Allow Full Access" Button`
+    t =   242.60s Checking existence of `"Allow While Using App" Button`
+    t =   244.63s Checking existence of `"Allow" Button`
+    t =   244.66s Checking existence of `"OK" Button`
+    t =   244.68s Checking existence of `"Allow Full Access" Button`
+    t =   244.69s Checking existence of `"Allow While Using App" Button`
+    t =   246.72s Checking existence of `"Allow" Button`
+    t =   246.75s Checking existence of `"OK" Button`
+    t =   246.77s Checking existence of `"Allow Full Access" Button`
+    t =   246.79s Checking existence of `"Allow While Using App" Button`
+    t =   248.81s Checking existence of `"Allow" Button`
+    t =   248.82s Checking existence of `"OK" Button`
+    t =   248.84s Checking existence of `"Allow Full Access" Button`
+    t =   248.86s Checking existence of `"Allow While Using App" Button`
+    t =   250.88s Checking existence of `"Allow" Button`
+    t =   250.92s Checking existence of `"OK" Button`
+    t =   250.94s Checking existence of `"Allow Full Access" Button`
+    t =   250.95s Checking existence of `"Allow While Using App" Button`
+    t =   252.98s Checking existence of `"Allow" Button`
+    t =   253.01s Checking existence of `"OK" Button`
+    t =   253.03s Checking existence of `"Allow Full Access" Button`
+    t =   253.04s Checking existence of `"Allow While Using App" Button`
+    t =   256.07s Find the Target Application 'com.tenzy.toolkit'
+    t =   256.28s Added attachment named 'brief — result'
+    t =   256.28s Get all elements bound by index for: Descendants matching type Button
+    t =   256.30s Checking existence of `Button (Element at index 0)`
+    t =   256.31s Find the Button (Element at index 0)
+    t =   256.32s Find the "page-back" Button
+    t =   256.37s Find the "page-back" Button
+    t =   256.38s Checking existence of `Button (Element at index 1)`
+    t =   256.39s Find the Button (Element at index 1)
+    t =   256.40s Checking existence of `Button (Element at index 2)`
+    t =   256.41s Find the Button (Element at index 2)
