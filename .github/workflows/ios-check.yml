@@ -67,6 +67,32 @@ jobs:
           grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST BUILD SUCCEEDED" build.log
           ls DD/Build/Products/*.xctestrun
+      - name: Pack the build for the test job
+        run: tar -C DD/Build -czf testbuild.tgz Products && ls -lh testbuild.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: checkbuild, path: ios/testbuild.tgz, retention-days: 1, compression-level: 0 }
+      - name: Publish the compile log
+        if: failure()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          grep -hE "error:" build.log setup.log 2>/dev/null | sort -u | head -200 > compile-errors.txt; bash ../.github/publish-small.sh ios-check-compile compile-errors.txt || true
+
+  # 22 Dec: GitHub's Macs compile this in 12 minutes but starve once a simulator runs on them (listing a few files took over two
+  # minutes; three tests ran in 75), so the tests run on Manan's Mac mini, as the release's do. It takes one job at a time.
+  test:
+    needs: [build]
+    runs-on: ${{ (github.ref_name == 'tenzy-upgrades-21dec' || inputs.runner == 'mac') && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    timeout-minutes: 300
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { name: checkbuild, path: ios }
+      - name: Unpack the build
+        run: rm -rf DD && mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && rm testbuild.tgz && ls DD/Build/Products/*.xctestrun && df -h / | tail -1
       - name: Boot a clean simulator (once, reused by both test runs)
         run: |
           set -o pipefail
@@ -134,7 +160,8 @@ jobs:
           cat upgrade-short.log | cut -c1-600   # and in the job's own log
           if [ -d ~/tenzy-upgrade-renders ]; then perl -e 'alarm 300; exec @ARGV' bash ../.github/publish-log.sh upgrade-renders ~/tenzy-upgrade-renders || true; rm -rf ~/tenzy-upgrade-renders; fi
       - name: Unit tests (engine) — reuse DD, no rebuild
-        timeout-minutes: 45
+        if: ${{ !cancelled() }}   # after a failing changed-tools step too: one run should show everything
+        timeout-minutes: 90
         run: |
           set -o pipefail
           HW_LOG=unit.log HW_PART=check-unit GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-unit.log 2>&1 &
@@ -151,6 +178,7 @@ jobs:
             exit 1
           fi
       - name: UI smoke + freeze gates (every tool) — reuse DD, no rebuild
+        if: ${{ !cancelled() }}
         timeout-minutes: 60
         run: |
           set -o pipefail
