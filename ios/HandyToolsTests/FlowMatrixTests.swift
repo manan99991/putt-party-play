@@ -134,7 +134,8 @@ final class FlowMatrixTests: XCTestCase {
                     // From a photo: the longest word read on it must be in the document made from it.
                     var word = "library"
                     if blocks.first == .readText, case .file(let p, _) = given, let img = UIImage(data: p) {
-                        word = ChainText.documentText(ChainText.readDocument(img)).split { !$0.isLetter }.max { $0.count < $1.count }.map(String.init) ?? word
+                        let read: [String] = ChainText.documentText(ChainText.readDocument(img)).components(separatedBy: CharacterSet.letters.inverted)
+                        word = read.max(by: { $0.count < $1.count }) ?? word
                     }
                     if !(doc.string ?? "").lowercased().contains(word.lowercased()) { bad.append("its words are missing (looked for \(word))") }
                 }
