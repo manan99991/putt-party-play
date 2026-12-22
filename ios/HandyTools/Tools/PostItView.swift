@@ -124,6 +124,7 @@ struct SocialReadyCard: View {
                 } else {
                     Label("\(L("Getting it ready for")) \(names)", systemImage: "sparkles").font(HandyFont.bodyStrong)
                     ToolProgressBar(value: prog.fraction, label: step.isEmpty ? "Getting it ready…" : step)
+                    if let another { StopJob { another() } }   // leaving the card ends its work
                 }
             } else { ready }
         }

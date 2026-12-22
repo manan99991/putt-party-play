@@ -241,3 +241,11 @@ enum SizeTarget {
         (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? nil
     }
 }
+
+// Kept in this file because the share sheet compiles it too.
+/// Heavy work off the main thread that really ends when the job around it is stopped (a detached task on its own never
+/// hears that): loops inside `work` see `Task.isCancelled`.
+func offMain<T: Sendable>(_ work: @escaping @Sendable () async -> T) async -> T {
+    let t = Task.detached(priority: .userInitiated) { await work() }
+    return await withTaskCancellationHandler { await t.value } onCancel: { t.cancel() }
+}
