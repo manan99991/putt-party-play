@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -72,6 +73,27 @@ fun PostItScreen() {
     var captionsOn by page.keep("captionsOn") { mutableStateOf(canCaption && prefs.getBoolean("captions", false)) }
     var captioned by page.keep("captioned") { mutableStateOf<Uri?>(null) }
 
+    // The cover: which picture along the video it opens on (null: as filmed). [plain] keeps each version without one.
+    var cover by page.keep("cover") { mutableStateOf<Int?>(null) }
+    var frames by page.keep("frames") { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
+    var plain by page.keep("plain") { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
+    fun setCover(i: Int?) {
+        if (working || i == cover) return
+        if (i == null) { made = plain; cover = null; return }
+        working = true; step = "Putting the cover on…"; problem = null
+        page.long {
+            val done = HashMap<File, File?>()                       // versions shared by several apps are made once
+            val next = HashMap<String, List<File>>()
+            for ((id, parts) in plain) {
+                val first = parts.first()
+                if (first !in done) done[first] = PostIt.withCover(ctx, first, i)
+                next[id] = listOf(done[first] ?: first) + parts.drop(1)
+            }
+            working = false
+            if (done.values.all { it == null }) problem = "The cover couldn't be put on. The video is still ready to post." else { made = next; cover = i }
+        }
+    }
+
     val chosen = chosenIds.mapNotNull { PostIt.platform(it) }
 
     fun makeAll() {
@@ -80,7 +102,7 @@ fun PostItScreen() {
         val f = PostIt.facts(ctx, u) ?: run { problem = "That video couldn't be read — try another."; return }
         working = true; problem = null; note = null; step = ""
         page.long {
-            val out = HashMap(made)
+            val out = HashMap(plain)
             if (captionsOn && captioned == null) {
                 step = "Writing the captions…"
                 when (val o = runCatching { com.handytools.app.tools.builder.ExtraSteps.apply(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.VIDEO_CAPTIONS),
@@ -97,14 +119,15 @@ fun PostItScreen() {
                 val parts = runCatching { PostIt.prepare(ctx, from, g[0]) { step = it } }.getOrDefault(emptyList())
                 if (parts.isNotEmpty()) g.forEach { out[it.id] = parts }
             }
-            made = out
+            made = out; plain = out; cover = null
+            out.values.firstOrNull()?.firstOrNull()?.let { frames = PostIt.frames(it) }
             working = false
             if (chosen.none { it.id in out }) problem = "That couldn't be made from this video — try another."
             if (showing == null || showing !in out) showing = chosen.firstOrNull { it.id in out }?.id
         }
     }
 
-    fun use(u: Uri) { source = u; captioned = null; made = emptyMap(); showing = null; makeAll() }
+    fun use(u: Uri) { source = u; captioned = null; made = emptyMap(); plain = emptyMap(); cover = null; frames = emptyList(); showing = null; makeAll() }
 
     val openRoute = com.handytools.app.LocalOpenTool.current
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null && !com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) }
@@ -157,7 +180,7 @@ fun PostItScreen() {
                 Text(I18n.t("Write what's said on the video"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 androidx.compose.material3.Switch(captionsOn, { on ->
                     captionsOn = on; prefs.edit().putBoolean("captions", on).apply()
-                    if (source != null) { made = emptyMap(); showing = null; makeAll() }
+                    if (source != null) { made = emptyMap(); plain = emptyMap(); showing = null; makeAll() }
                 }, Modifier.testTag("post-captions"), enabled = !working)
             }
             Spacer(Modifier.height(HandyTokens.Space8))
@@ -202,6 +225,21 @@ fun PostItScreen() {
             Spacer(Modifier.height(HandyTokens.Space8))
             key(parts[0].path) { ResultPlayer(parts[0], "post-preview") }
             Spacer(Modifier.height(HandyTokens.Space12))
+            if (frames.isNotEmpty()) {
+                Text(I18n.t("Cover"), style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val edge = { on: Boolean -> BorderStroke(if (on) 3.dp else 1.dp, if (on) HandyColors.Accent else HandyColors.Accent.copy(alpha = 0.25f)) }
+                    Box(Modifier.weight(1f).height(72.dp).clip(RoundedCornerShape(8.dp)).border(edge(cover == null), RoundedCornerShape(8.dp)).clickable(enabled = !working) { setCover(null) }.testTag("post-cover-none"), contentAlignment = Alignment.Center) {
+                        Text(I18n.t("As filmed"), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                    }
+                    frames.forEachIndexed { i, b ->
+                        androidx.compose.foundation.Image(androidx.compose.runtime.remember(b) { b.asImageBitmap() }, "${I18n.t("Cover")} ${i + 1}", Modifier.weight(1f).height(72.dp).clip(RoundedCornerShape(8.dp))
+                            .border(edge(cover == i), RoundedCornerShape(8.dp)).clickable(enabled = !working) { setCover(i) }.testTag("post-cover-$i"), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    }
+                }
+                Spacer(Modifier.height(HandyTokens.Space12))
+            }
             OutlinedTextField(caption, { caption = it }, Modifier.fillMaxWidth().testTag("post-caption"), minLines = 1, maxLines = 4,
                 label = { Text(I18n.t("Caption (copied for you)")) }, placeholder = { Text(I18n.t("Say something about it…")) })
             if (p.tags.isNotEmpty()) Text("${I18n.t("Adds")} ${p.tags.joinToString(" ")}", style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)

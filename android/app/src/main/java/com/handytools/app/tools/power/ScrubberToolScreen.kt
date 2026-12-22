@@ -9,6 +9,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -287,7 +288,7 @@ fun ScrubberToolScreen() {
                         .clip(RoundedCornerShape(16.dp)).background(HandyColors.SurfaceDark).testTag("scrub-photo")
                         // Tap something found to show it again, tap it again to hide it.
                         .pointerInput(shot.uri, hideFaces, hideText) {
-                            androidx.compose.foundation.gestures.detectTapGestures { at ->
+                            detectTapGestures { at ->
                                 val x = (at.x * scale).toInt(); val y = (at.y * scale).toInt()
                                 val hit = found(shot).filter { it.second.contains(x, y) }.minByOrNull { it.second.width().toLong() * it.second.height() } ?: return@detectTapGestures
                                 val id = shot.uri to hit.first

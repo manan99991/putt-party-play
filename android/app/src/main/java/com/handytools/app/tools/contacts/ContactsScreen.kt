@@ -214,7 +214,9 @@ fun ContactsScreen() {
             if (r != null) {
                 Text("${r.total} " + t("contacts") + " · ${r.duplicateCount} " + t(if (r.duplicateCount == 1) "duplicate" else "duplicates"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (r.duplicateGroups.isEmpty()) Text(t("No duplicates found."), fontSize = 13.sp, color = Handy.palette.textSecondary)
-                if (r.duplicateGroups.size > 1) HSecondaryButton(t("Merge all") + " ${r.duplicateGroups.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = r.duplicateGroups }
+                val sure = r.duplicateGroups.filter { ContactsEngine.sure(it) }
+                if (sure.size > 1) HSecondaryButton(t("Merge all") + " ${sure.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = sure }
+                if (sure.size < r.duplicateGroups.size) Text(t("Same name but different numbers: check those one by one."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 r.duplicateGroups.take(20).forEach { g ->
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -177,6 +177,35 @@ object PostIt {
         return out
     }
 
+    // MARK: - The cover
+
+    /** Pictures along the video to choose a cover from, at the video's own size when [full]. */
+    suspend fun frames(video: File, count: Int = 6): List<android.graphics.Bitmap> = com.handytools.app.tools.power.BestPart.strip(com.handytools.app.HandyApp.instance, Uri.fromFile(video), count)
+
+    /** The video opening on the picture at place [at] of [count] along it: apps show that first picture before it plays. The sound and length stay. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    suspend fun withCover(ctx: Context, video: File, at: Int, count: Int = 6, progress: (Double) -> Unit = {}): File? {
+        val uri = Uri.fromFile(video)
+        val (w, h) = com.handytools.app.tools.studio.VideoEffects.size(ctx, uri, 1920)
+        val pic = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val r = android.media.MediaMetadataRetriever()
+            try {
+                r.setDataSource(ctx, uri)
+                val dur = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                r.getFrameAtTime(dur * 1000 * (2 * at + 1) / (2 * count), android.media.MediaMetadataRetriever.OPTION_CLOSEST)?.let { android.graphics.Bitmap.createScaledBitmap(it, w, h, true).copy(android.graphics.Bitmap.Config.ARGB_8888, false) }
+            } catch (_: Throwable) { null } finally { runCatching { r.release() } }
+        } ?: return null
+        val overlay = com.handytools.app.tools.studio.TimedOverlay({ t -> if (t < COVER_SECONDS) pic to 1f else null })
+        val effects = listOf<androidx.media3.common.Effect>(
+            androidx.media3.effect.Presentation.createForWidthAndHeight(w, h, androidx.media3.effect.Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP),
+            androidx.media3.effect.OverlayEffect(com.google.common.collect.ImmutableList.of<androidx.media3.effect.TextureOverlay>(overlay)))
+        val item = androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(uri)).setEffects(androidx.media3.transformer.Effects(emptyList(), effects)).build()
+        val out = File(File(ctx.cacheDir, "post").also { it.mkdirs() }, "cover-$at-${System.currentTimeMillis()}.mp4")
+        val ok = com.handytools.app.tools.studio.Reels.export(ctx, androidx.media3.transformer.Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out, progress)
+        return if (ok && out.length() > 0) out else { out.delete(); null }
+    }
+    const val COVER_SECONDS = 0.12
+
     // MARK: - Sending it
 
     fun installed(ctx: Context, p: Platform): Boolean = ctx.packageManager.getLaunchIntentForPackage(p.pkg) != null

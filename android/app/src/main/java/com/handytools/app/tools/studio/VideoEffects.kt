@@ -61,7 +61,7 @@ object VideoEffects {
     )
     val lights = listOf(
         Choice("none", "None", "⚪️"), Choice("glow", "Glow", "✨"), Choice("leak", "Light leaks", "🔥"), Choice("sun", "Golden sun", "☀️"),
-        Choice("flare", "Flare sweep", "💫"), Choice("vignette", "Vignette", "🔦"),
+        Choice("flare", "Flare sweep", "💫"), Choice("edges", "Neon edges", "⚡️"), Choice("vignette", "Vignette", "🔦"),
     )
     val motions = listOf(
         Choice("none", "Still", "⚪️"), Choice("zoom", "Slow zoom", "🔍"), Choice("pulse", "Beat punch", "🥁"),
@@ -72,7 +72,7 @@ object VideoEffects {
     /** What goes behind the person (the iPhone's list): the person stays, the rest is swapped. */
     val backgrounds = listOf(
         Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Colour pop", "🎨"), Choice("studio", "Studio", "🤍"),
-        Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
+        Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("ai_tokyo", "Tokyo nights", "🏙️"), Choice("ai_beach", "Beach day", "🏖️"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
     )
     /** Every face and body effect (FaceFun), with "Off" first. */
     val funnies: List<Choice> = listOf(Choice("none", "Off", "⚪️")) + FaceFun.effects.map { Choice(it.id, it.name, it.emoji) }
@@ -339,6 +339,7 @@ object VideoEffects {
         if (speed > 1.01) video += SpeedChangeEffect(speed.toFloat())
         video += look(r.look)
         video += TimeMachine.colour(r.era, r.amount)
+        if (r.light == "edges") video += NeonEdges(r.amount)
         if (r.texture == "vhs") video += HslAdjustment.Builder().adjustSaturation(-12f).build()
         if (r.motion != "none") video += MatrixTransformation { us ->
             val (s, dx, dy) = motion(r.motion, us / 1e6, duration, beats)

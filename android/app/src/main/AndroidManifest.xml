@@ -148,6 +148,10 @@
 
         <!-- Tool reminders ("run my receipt tool on Fridays at 6"): shows the reminder, and re-arms after a restart. -->
         <receiver
+            android:name=".tools.sorted.LetterReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".tools.builder.OwnReminderReceiver"
             android:exported="false" />
 
@@ -248,6 +252,12 @@
         <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
         <service
             android:name=".tools.pricewatch.PriceWatchJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Search My Photos: reads new photos while the phone charges and isn't in use. -->
+        <service
+            android:name=".tools.memory.MemoryNightJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 

@@ -19,6 +19,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,8 +70,10 @@ fun VideoEffectsScreen() {
     var error by page.keep("error") { mutableStateOf<String?>(null) }
     var songName by page.keep("songName") { mutableStateOf<String?>(null) }
 
+    var arrived by remember { mutableStateOf<Uri?>(null) }
+    fun picked(u: Uri) { arrived = u }
     val openRoute = com.handytools.app.LocalOpenTool.current
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) { source = u; preview = null; saved = null } } }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) picked(u) } }
     val record = rememberCamera(video = true) { source = it; preview = null; saved = null }
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { u -> recipe = recipe.copy(background = "photo", backdrop = u.toString()) }
@@ -83,11 +86,14 @@ fun VideoEffectsScreen() {
         }
     }
 
+    // True while the finished video is being made (a preview can be dropped at any time, the finished one only with Stop).
+    var saving by page.keep("saving") { mutableStateOf(false) }
     fun run(full: Boolean) {
         val u = source ?: return
         error = null; progress = 0.0
         val r = recipe
-        working = page.long {
+        saving = full
+        val work: suspend kotlinx.coroutines.CoroutineScope.() -> Unit = {
             val out = VideoEffects.make(ctx, u, r, preview = !full, progress = { p -> progress = p })
             working = null
             VideoEffects.lastSoundProblem?.let { error = it }
@@ -96,8 +102,26 @@ fun VideoEffectsScreen() {
                 full -> { saved = out; tall = null; keptAt = null }
                 else -> preview = r to out
             }
+            saving = false
         }
+        working = if (full) page.long(work) else scope.launch(block = work)
     }
+    // Every change shows itself: the first seconds are made again a moment after the last tap.
+    LaunchedEffect(source, recipe, saved) {
+        if (source == null || saved != null || saving || recipe.isPlain || preview?.first == recipe) return@LaunchedEffect
+        kotlinx.coroutines.delay(900)
+        working?.cancel(); working = null
+        run(false)
+    }
+    /** A photo becomes a short moving clip first, then everything works on it as on a video. */
+    fun use(u: Uri) {
+        preview = null; saved = null
+        if (!(ctx.contentResolver.getType(u) ?: "").startsWith("image/")) { source = u; return }
+        error = null
+        scope.launch { val c = Reels.photoClip(ctx, u); if (c == null) error = "That photo couldn't be opened. Try another." else source = Uri.fromFile(c) }
+    }
+
+    LaunchedEffect(arrived) { arrived?.let { arrived = null; use(it) } }
 
     PowerToolPage("videofx") {
         val u = source
@@ -105,7 +129,7 @@ fun VideoEffectsScreen() {
             Text(I18n.t("Funny faces, a new background, music, looks and words — then save it or post it anywhere."),
                 style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+            HPrimaryButton(I18n.t("Choose a video or photo"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
             Spacer(Modifier.height(HandyTokens.Space8))
             HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("tool-record")) { record() }
             return@PowerToolPage
@@ -303,13 +327,13 @@ fun VideoEffectsScreen() {
         Spacer(Modifier.height(HandyTokens.Space16))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HSecondaryButton(I18n.t("Preview"), Modifier.weight(1f).testTag("fx-preview-make"), enabled = working == null && !recipe.isPlain && preview?.first != recipe) { run(false) }
-            HPrimaryButton(I18n.t("Save the video"), Modifier.weight(1f).testTag("fx-save"), enabled = working == null && !recipe.isPlain) { run(true) }
+            HPrimaryButton(I18n.t("Save the video"), Modifier.weight(1f).testTag("fx-save"), enabled = !saving && !recipe.isPlain) { working?.cancel(); run(true) }
         }
         if (working != null) {
             Spacer(Modifier.height(HandyTokens.Space8))
             LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            Text(I18n.t("Putting the effects on…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+            Text(I18n.t(if (saving) "Making your video…" else "Making a quick preview…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null; saving = false }
         }
         HTextButton(I18n.t("Choose another video"), Modifier.fillMaxWidth()) { source = null; preview = null }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

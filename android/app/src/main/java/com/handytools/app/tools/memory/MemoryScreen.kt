@@ -75,6 +75,13 @@ fun MemoryScreen() {
     var results by remember { mutableStateOf<List<MemHit>>(emptyList()) }
     var searched by remember { mutableStateOf(false) }
     var viewing by remember { mutableStateOf<MemEntry?>(null) }
+    var answer by remember { mutableStateOf<MemoryAnswer.Found?>(null) }
+    fun look() {
+        if (query.text.isBlank()) return
+        searched = true; answer = null; results = MemoryEngine.search(query.text, entries)
+        val q = query.text; val hits = results
+        scope.launch { MemoryAnswer.answer(q, hits)?.let { if (query.text == q) answer = it } }
+    }
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { authorized = granted() }
 
@@ -93,6 +100,7 @@ fun MemoryScreen() {
 
     LaunchedEffect(authorized) {
         if (authorized) {
+            MemoryNight.schedule(ctx)      // new photos are read by themselves while the phone charges
             pending = withContext(Dispatchers.IO) { MemoryEngine.pending(ctx) }
             if (pending > 0 && !indexing) reindex()   // keep the index fresh, gently (it backs off on its own)
         }
@@ -124,7 +132,7 @@ fun MemoryScreen() {
                     }
                     Spacer(Modifier.size(10.dp))
                     HCompactButton("Search") {
-                        if (query.text.isNotBlank()) { searched = true; results = MemoryEngine.search(query.text, entries) }
+                        look()
                     }
                 }
             }
@@ -151,6 +159,15 @@ fun MemoryScreen() {
                 if (searched && results.isEmpty() && !indexing)
                     Text(com.handytools.app.I18n.t("Nothing matched that. Try a simple word for what's in the photo, or read more photos below."),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                answer?.let { a ->
+                    HCard(Modifier.fillMaxWidth().clickable { viewing = a.from }.testTag("memory-answer")) {
+                        Column(Modifier.padding(16.dp)) {
+                            Text(a.line, style = MaterialTheme.typography.titleLarge)
+                            Text(com.handytools.app.I18n.fmt("From your photo of %@", MemoryAnswer.day(a.from)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        }
+                    }
+                    Spacer(Modifier.size(8.dp))
+                }
                 results.forEach { hit ->
                     val e = hit.entry
                     HCard(Modifier.fillMaxWidth().clickable { viewing = e }.testTag("memory-result")) {

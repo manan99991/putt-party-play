@@ -57,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -129,6 +130,7 @@ fun TranslateToolScreen() {
     var convStatus by remember { mutableStateOf<String?>(null) }
     var micDenied by remember { mutableStateOf(false) }
     var pendingWho by remember { mutableStateOf<String?>(null) }
+    var faceToFace by remember { mutableStateOf(false) }
 
     val tts = remember { mutableStateOf<TextToSpeech?>(null) }
     val recognizer = remember { com.handytools.app.tools.PhoneSpeech.create(ctx) }
@@ -326,6 +328,8 @@ fun TranslateToolScreen() {
 
     val settingsIntent = remember { Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName)) }
     val packName = TranslateEngine.name(if (to == "en") from else to)
+    if (faceToFace) FaceToFace(from, to, forMe = log.lastOrNull { it.who == "Them" }?.translated, forThem = log.lastOrNull { it.who == "You" }?.translated,
+        speaking = if (listeningLang != null) pendingWho else null, problem = convStatus, onTalk = { tapMic(it) }) { faceToFace = false }
 
     PowerToolPage(route = "translate", tabs = listOf("Text", "Camera", "Conversation"), selected = tab, onTab = { tab = it }) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -458,6 +462,9 @@ fun TranslateToolScreen() {
                     HPrimaryButton(TranslateEngine.name(from), modifier = Modifier.weight(1f), enabled = listeningLang == null, icon = Icons.Outlined.Mic) { tapMic("You") }
                     HSecondaryButton(TranslateEngine.name(to), modifier = Modifier.weight(1f), enabled = listeningLang == null) { tapMic("Them") }
                 }
+                Spacer(Modifier.height(8.dp))
+                HSecondaryButton(com.handytools.app.I18n.t("Face to face"), Modifier.fillMaxWidth().testTag("translate-face")) { faceToFace = true }
+                Text(com.handytools.app.I18n.t("Lay the phone between you. Each side reads its own half."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
                 convStatus?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 ttsNote?.let { Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                 if (log.isNotEmpty()) {

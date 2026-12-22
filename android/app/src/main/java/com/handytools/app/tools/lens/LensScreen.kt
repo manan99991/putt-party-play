@@ -43,6 +43,7 @@ import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.NoteText
 import com.handytools.app.ui.PowerToolPage
+import kotlinx.coroutines.launch
 import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
@@ -82,11 +83,48 @@ fun LensContent() {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }
 
-    fun speak() {
+    // Read a sentence at a time, so it can skip on, go back and say how long is left.
+    val sentences = remember(text.text) { LensEngine.sentences(text.text) }
+    var at by remember(text.text) { mutableStateOf(0) }
+    fun listenTo(engine: TextToSpeech) = engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+        override fun onStart(id: String?) { id?.removePrefix("s")?.toIntOrNull()?.let { n -> ContextCompat.getMainExecutor(ctx).execute { at = n } } }
+        override fun onDone(id: String?) { if (id == "s${sentences.size - 1}") ContextCompat.getMainExecutor(ctx).execute { speaking = false; at = 0 } }
+        @Deprecated("Deprecated in Java") override fun onError(id: String?) { ContextCompat.getMainExecutor(ctx).execute { speaking = false } }
+    })
+    fun readFrom(n: Int) {
         val engine = tts.value ?: return
-        engine.setLanguage(Locale.getDefault())
-        if (speaking) { engine.stop(); speaking = false }
-        else { engine.speak(text.text, TextToSpeech.QUEUE_FLUSH, null, "lens"); speaking = true }
+        if (sentences.isEmpty()) return
+        engine.setLanguage(Locale.getDefault()); listenTo(engine)
+        at = n.coerceIn(sentences.indices); speaking = true
+        sentences.drop(at).forEachIndexed { i, s -> engine.speak(s, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "s${at + i}") }
+    }
+    fun speak() { if (speaking) { tts.value?.stop(); speaking = false } else readFrom(at) }
+
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun take(words: String?, none: String) { working = false; if (words.isNullOrBlank()) error = none else { error = null; gist = ""; text = TextFieldValue(words.trim()) } }
+    /** A link becomes the page's own words; anything else goes in as it is. */
+    fun usePasted() {
+        working = true; error = null
+        scope.launch {
+            val w = com.handytools.app.tools.Pasted.words(ctx)
+            if (w.isNullOrBlank()) { working = false; error = if (w == null) com.handytools.app.tools.Pasted.EMPTY else com.handytools.app.tools.Pasted.NO_WORDS; return@launch }
+            if (com.handytools.app.tools.builder.TextTidy.pageLink(w) == null || w.trim().contains(Regex("\\s"))) { take(w, ""); return@launch }
+            when (val o = com.handytools.app.tools.builder.ExtraSteps.apply(com.handytools.app.tools.builder.Step(com.handytools.app.tools.builder.Block.PAGE_TEXT), com.handytools.app.tools.builder.Payload.Words(w), false)) {
+                is com.handytools.app.tools.builder.Outcome.Done -> take((o.value as? com.handytools.app.tools.builder.Payload.Words)?.text, "No words found on that page.")
+                is com.handytools.app.tools.builder.Outcome.Stopped -> { working = false; error = o.why }
+                null -> { working = false; error = "That page couldn't be opened." }
+            }
+        }
+    }
+    val pdf = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { u ->
+        if (u != null) { working = true; error = null; scope.launch {
+            val w = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                com.handytools.app.tools.builder.BuilderInputs.pdfText(ctx, u)?.takeIf { it.isNotBlank() }
+                    // A scan has pictures instead of words, so its pages are read.
+                    ?: com.handytools.app.tools.builder.BuilderInputs.pdfPages(ctx, u, 20).map { com.handytools.app.tools.Pasted.wordsIn(ctx, it) }.filter { it.isNotBlank() }.joinToString("\n\n")
+            }
+            take(w, "No words found in that PDF.")
+        } }
     }
 
     var savingAudio by remember { mutableStateOf(false) }
@@ -118,7 +156,7 @@ fun LensContent() {
                 BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                     decorationBox = { inner ->
-                        if (text.text.isBlank()) Text(com.handytools.app.I18n.t("Paste text, or snap a photo below…"), color = Handy.palette.textSecondary)
+                        if (text.text.isBlank()) Text(com.handytools.app.I18n.t("Type, paste a page link, or use a button below…"), color = Handy.palette.textSecondary)
                         inner()
                     })
             }
@@ -130,13 +168,24 @@ fun LensContent() {
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }
         }
+        Spacer(Modifier.size(8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HSecondaryButton(com.handytools.app.I18n.t("Paste or link"), Modifier.weight(1f).testTag("lens-paste")) { usePasted() }
+            HSecondaryButton("PDF", Modifier.weight(1f).testTag("lens-pdf")) { pdf.launch("application/pdf") }
+        }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading the text…"), color = Handy.palette.textSecondary) }
         error?.let { Spacer(Modifier.size(12.dp)); Text(it, color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
 
         if (hasText) {
             Spacer(Modifier.size(12.dp))
-            Row(Modifier.fillMaxWidth()) {
-                HPrimaryButton(if (speaking) "Stop" else "Listen", modifier = Modifier.fillMaxWidth()) { speak() }
+            if (speaking) Text(sentences.getOrElse(at) { "" }, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp).testTag("lens-now"))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (speaking) HSecondaryButton(com.handytools.app.I18n.t("Back"), Modifier.weight(1f).testTag("lens-back"), enabled = at > 0) { readFrom(at - 1) }
+                HPrimaryButton(if (speaking) "Stop" else "Listen", modifier = Modifier.weight(1f)) { speak() }
+                if (speaking) HSecondaryButton(com.handytools.app.I18n.t("Skip"), Modifier.weight(1f).testTag("lens-skip"), enabled = at < sentences.size - 1) { readFrom(at + 1) }
+            }
+            if (sentences.isNotEmpty()) LensEngine.secondsLeft(sentences, at).let { s ->
+                Text("${at + 1} / ${sentences.size} · ${s / 60}:${"%02d".format(s % 60)} " + com.handytools.app.I18n.t("left"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
             }
             Spacer(Modifier.size(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -156,6 +205,15 @@ fun LensContent() {
                 }
             }
         }
-        NoteText(com.handytools.app.I18n.t("Plain-English rewriting needs on-device Gemini Nano (Pixel 9, Galaxy S24+). Listen and Gist work on every phone."))
+        // The phone's own AI, only where it has one: the same text in everyday words.
+        var smart by remember { mutableStateOf(false) }
+        androidx.compose.runtime.LaunchedEffect(Unit) { smart = com.handytools.app.tools.ai.OnDeviceAI.isAvailable() }
+        if (smart && hasText) HSecondaryButton(com.handytools.app.I18n.t("In plain words"), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("lens-plain")) {
+            working = true
+            scope.launch {
+                val said = com.handytools.app.tools.ai.OnDeviceAI.ask("Rewrite this in short everyday words. Keep every number, dose, date and warning exactly.", text.text.take(6000), 40_000)
+                working = false; if (said.isNullOrBlank()) error = "That couldn't be put simply. Gist still works." else gist = said.trim()
+            }
+        }
     }
 }

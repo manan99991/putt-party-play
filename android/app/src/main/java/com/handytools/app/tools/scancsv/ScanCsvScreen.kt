@@ -25,6 +25,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -149,6 +150,21 @@ fun ScanCsvScreen() {
                     DataGrab.Kind.CARD -> CardPart(text)
                     DataGrab.Kind.EVENT -> EventPart(text)
                     else -> TablePart(text)
+                }
+                // The phone's own AI, only where it has one: lines the reader jumbled put back into neat rows. Numbers are checked, never changed.
+                var smart by remember { mutableStateOf(false) }
+                var tidy by remember(text) { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) { smart = com.handytools.app.tools.ai.OnDeviceAI.isAvailable() }
+                if (smart && kind == DataGrab.Kind.TABLE) {
+                    HSecondaryButton(if (busy) "Tidying…" else "Tidy the rows", Modifier.fillMaxWidth().testTag("datagrab-tidy"), enabled = !busy) {
+                        busy = true
+                        scope.launch {
+                            val said = com.handytools.app.tools.ai.OnDeviceAI.ask("This text was read from a photo of a table and may be jumbled. Return only the table, one row per line, cells separated by a tab. Keep every word and number exactly.", text.take(5000), 40_000)?.trim()
+                            busy = false
+                            if (said != null && DataGrab.faithful(text, said)) { DataGrabSession.text = said } else tidy = "It couldn't be tidied without changing something, so it's left as it was read."
+                        }
+                    }
+                    tidy?.let { Text(t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
                 }
                 TextButton({ showText = !showText }) { Text(t("Text that was read") + if (showText) " ▲" else " ▼", color = HandyColors.Accent) }
                 if (showText) Text(text, fontSize = 12.sp, color = Handy.palette.textSecondary)
