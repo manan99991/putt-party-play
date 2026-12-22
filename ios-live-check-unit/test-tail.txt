@@ -1,40 +1,40 @@
-2026-12-22 01:07:16.763266-0600 HandyTools[68508:1440823] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
-2026-12-22 01:07:16.763561-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-MATRIX|voice-radio|damaged|OK
-2026-12-22 01:07:16.764205-0600 HandyTools[68508:1439490] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
-2026-12-22 01:07:16.764437-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
-2026-12-22 01:07:16.764496-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
-2026-12-22 01:07:16.764552-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-MATRIX|voice-radio|empty|OK
-2026-12-22 01:07:16.765215-0600 HandyTools[68508:1439490] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 1954115647
-2026-12-22 01:07:16.765487-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-MATRIX|voice-whisper|damaged|OK
-2026-12-22 01:07:16.766092-0600 HandyTools[68508:1441198] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
-2026-12-22 01:07:16.766316-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
-2026-12-22 01:07:16.766376-0600 HandyTools[68508:1442422] [] (Fig) signalled err=-12893 at <>:436
-2026-12-22 01:07:16.766428-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-MATRIX|voice-whisper|empty|OK
-2026-12-22 01:07:16.767273-0600 HandyTools[68508:1442422] [] <<< FFR_Common >>> signalled err=-12848 at <>:4132
-MATRIX|video-voice|damaged|OK
-MATRIX|before-after|damaged|OK
-MATRIX|before-after|empty|OK
-MATRIX|photo-sell|damaged|OK
-MATRIX|photo-sell|empty|OK
-MATRIX|letter-listen|damaged|OK
-MATRIX|letter-listen|empty|OK
-MATRIX|lecture-summary|damaged|HANG
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a damaged file
-MATRIX|lecture-summary|empty|HANG
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a empty file
-MATRIX|meeting-email|damaged|HANG
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a damaged file
-2026-12-22 01:09:49.035160-0600 HandyTools[68508:1442430] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-MATRIX|meeting-email|empty|HANG
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a empty file
-MATRIX|voice-spanish|damaged|HANG
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "voice-spanish".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a damaged file
+2026-12-22 01:16:56.254051-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:56.254100-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|voice-ghost|PASS|0.1s|
+2026-12-22 01:16:56.392775-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:56.392823-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|voice-autotune|PASS|0.2s|
+2026-12-22 01:16:56.572948-0600 HandyTools[68508:1455186] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:56.572996-0600 HandyTools[68508:1455186] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|voice-announcer|PASS|0.1s|
+2026-12-22 01:16:56.715496-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:56.715544-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|voice-radio|PASS|0.1s|
+2026-12-22 01:16:56.825855-0600 HandyTools[68508:1452943] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:56.825893-0600 HandyTools[68508:1452943] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|voice-whisper|PASS|0.6s|
+2026-12-22 01:16:57.428087-0600 HandyTools[68508:1455167] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:16:57.428495-0600 HandyTools[68508:1455167] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:16:57.823469-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:57.823517-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:57.828458-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 01:16:57.828492-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 01:16:57.828526-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 01:16:57.828547-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 01:16:57.829515-0600 HandyTools[68508:1455953] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:57.829557-0600 HandyTools[68508:1455953] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:57.852112-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 01:16:57.852166-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|video-voice|PASS|0.1s|
+2026-12-22 01:16:57.935418-0600 HandyTools[68508:1455173] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|before-after|PASS|0.0s|
+2026-12-22 01:16:57.949818-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 01:16:57.966457-0600 HandyTools[68508:1455173] [default] CSU exception: Failed to create espresso context.
+2026-12-22 01:16:57.968804-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|photo-sell|PASS|0.1s|
+2026-12-22 01:16:58.025858-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|letter-listen|UNPROVEN|0.5s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|lecture-summary|HANG|90.1s|
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
+2026-12-22 01:19:15.599525-0600 HandyTools[68508:1455296] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
