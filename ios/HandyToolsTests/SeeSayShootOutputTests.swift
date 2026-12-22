@@ -49,7 +49,7 @@ final class SeeSayShootOutputTests: XCTestCase {
     }
     /// Light trails: a dot that moves over eight frames leaves a line, and the still background stays as bright as it was.
     @MainActor func testALongExposureAddsUpEveryFrame() throws {
-        let cam = ProCamera(); let box = CGRect(x: 0, y: 0, width: 320, height: 160)
+        let cam = ProCameraController(); let box = CGRect(x: 0, y: 0, width: 320, height: 160)
         func frame(_ i: Int) -> CIImage {
             let back = CIImage(color: CIColor(red: 0.5, green: 0.5, blue: 0.5)).cropped(to: box)
             return CIImage(color: CIColor(red: 1, green: 1, blue: 1)).cropped(to: CGRect(x: i * 40, y: 60, width: 40, height: 40)).composited(over: back)
