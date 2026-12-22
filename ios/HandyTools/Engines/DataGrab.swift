@@ -402,7 +402,7 @@ enum DataGrab {
         let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 && !noise(cells[$0].text) }
         func cell(_ i: Int) -> String { cells[i].text }
         let companyWord = #"\b(inc|llc|llp|plc|ltd|limited|gmbh|ag|sa|corp|corporation|incorporated|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|technology|consulting|robotics|systems|bank|university|college|school|academy|institute|hospital|clinic|dental|medical|health|healthcare|pharmacy|design|media|realty|properties|law|associates|& co|enterprises|holdings|industries|international|global|services|ventures|capital|foods|motors|builders|construction|restaurant|cafe|café|bakery|salon|spa|fitness|foundation|church|hotel|travel|insurance|logistics|electric|plumbing|auto|automotive|software|networks|analytics|digital|marketing|communications|productions|records|publishing|press|architects|engineering|energy|pharma|biotech|bio)\b"#
-        let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
+        let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?i:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
         // The company's name usually matches its email address: sarah@brightpath.co → "BrightPath"; tom@blueoceanrealty.com
         // → "BLUE OCEAN" + "REALTY" printed on two lines.
         let generic: Set<String> = ["gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail"]
@@ -418,7 +418,9 @@ enum DataGrab {
                     joined += squash(cell(idx))
                     // A person's own name is never the company, even on a personal domain (jane@janedoe.com).
                     let looksLikeAPerson = cell(idx).range(of: personLike, options: .regularExpression) != nil && cell(idx).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) == nil
-                    if looksLikeAPerson && len == 1 { continue }
+                    // …unless someone else is named on the card: "Every Little Thing" over "Nina Park" at everylittlething.com.
+                    let someoneElse = candidates.contains { $0 != idx && cell($0).range(of: personLike, options: .regularExpression) != nil && cell($0).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) == nil }
+                    if looksLikeAPerson && len == 1 && !(joined == domain && someoneElse) { continue }
                     if joined == domain || (len == 1 && domain.count >= 5 && joined.hasPrefix(domain)) {
                         domainCompany = Array(candidates[start..<(start + len)]); break search
                     }
@@ -459,7 +461,7 @@ enum DataGrab {
         let plain = #"^\p{L}[\p{L}'’.-]*(?: \p{L}[\p{L}'’.-]*){1,3}$"#
         func ordinary(_ i: Int) -> Bool { cell(i).range(of: #"\b(?:the|of|and|to|in|for|a|an|on|at|by)\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
         c.name = (people.first(where: agrees) ?? people.first ?? rest.first { cell($0).range(of: plain, options: .regularExpression) != nil && !ordinary($0) }
-                  ?? rest.first { cell($0).split(separator: " ").count == 1 && agrees($0) }).map(cell) ?? ""
+                  ?? rest.first { cell($0).split(separator: " ").count <= 5 && agrees($0) }).map(cell) ?? ""
         if c.name.isEmpty {
             // No readable name printed: first.last@ spells it, unless it's a shared mailbox.
             let parts = mailbox.split(whereSeparator: { $0 == "." || $0 == "_" })
