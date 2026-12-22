@@ -87,7 +87,7 @@ enum SmartVideos {
         // A reduced-bitrate copy is by design a touch softer; reject only a clearly degraded one (the person still sees
         // the before/after and keeps it only if happy), instead of the strict same-picture bar that blocked all shrinking.
         let worst = await worstMatch(src, AVURLAsset(url: out), seconds: found.seconds)
-        guard worst >= 30.0 else { note("looked too different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
+        guard worst >= Reclaim.videoFloorDB else { note("looked too different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
         note("made smaller: \(before) → \(after) bytes, worst frame \(String(format: "%.1f", worst)) dB")
         return Result(id: asset.localIdentifier, file: out.lastPathComponent, before: before, after: after, seconds: found.seconds,
                       worstDB: worst, created: asset.creationDate)

@@ -7,10 +7,12 @@ import Foundation
 /// touches Photos, UIKit or any device API, so the totals the person sees ("N files, X GB reclaimed") are
 /// unit-tested off-device and provably correct.
 ///
-/// The 38 dB "same picture" bar is the one `Shrinker`/`SmartRuns.samePictureDB` already uses, so a copy that lost
-/// visible quality is never counted as reclaimed space and never offered to keep.
+/// The quality bars are the ones `Shrinker` and `SmartVideos` use to offer a copy at all (photos 38 dB, videos 30 dB), so
+/// everything the person is offered is counted, and nothing below the bar is.
 enum Reclaim {
     static let samePictureDB = 38.0
+    /// A video at a lower bitrate is a touch softer by design; under this it is clearly degraded and never offered.
+    static let videoFloorDB = 30.0
 
     /// One candidate the person could shrink. `id` is the stable Photos local identifier in the app.
     struct Pick: Equatable {
@@ -25,9 +27,10 @@ enum Reclaim {
         let before: Int
         let after: Int
         let qualityDb: Double
+        var isVideo = false
         var saving: Int { max(0, before - after) }
         /// Keep the new copy only if it actually saved space AND stayed visually the same.
-        var worthKeeping: Bool { after > 0 && after < before && qualityDb >= Reclaim.samePictureDB }
+        var worthKeeping: Bool { after > 0 && after < before && qualityDb >= (isVideo ? Reclaim.videoFloorDB : Reclaim.samePictureDB) }
     }
 
     /// Totals the person sees; `reclaimed` is the headline "GB reclaimed".

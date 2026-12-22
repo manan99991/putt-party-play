@@ -5,7 +5,7 @@ import XCTest
 /// simulated lock screen and is flaky there; this proves the same routing in milliseconds.
 @MainActor
 final class AlertOpensPageTests: XCTestCase {
-    private let pages = ["medreminder", "planner", "results", "shrinkvideos", "sensors", "rest", "daydiary", "daydiary-record", "light", "gpsdash", "fileviewer"]
+    private let pages = ["medreminder", "planner", "results", "shrinkvideos", "sensors", "rest", "daydiary", "daydiary-record", "light", "gpsdash", "fileviewer", UntangleCheckIns.page]
 
     override func tearDown() async throws { OpenFromAlert.open = OpenFromAlert.toScreen }
 
@@ -46,6 +46,9 @@ final class AlertOpensPageTests: XCTestCase {
             XCTAssertEqual(heard, [page], "\(page): didn't open at once")
         }
     }
+
+    /// A Plan My Day step alert opens the plan, not Think it through.
+    func testAPlanStepOpensThePlan() { XCTAssertEqual(UntangleCheckIns.page, "untangle") }
 
     /// Every page an alert can name must be a page Tenzy really has.
     func testEveryAlertNamesARealPage() throws {

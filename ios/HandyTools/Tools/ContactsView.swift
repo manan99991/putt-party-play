@@ -139,11 +139,13 @@ struct ContactsView: View {
         }
 
         // Merge every duplicate group in one go — each group collapses to a single contact.
-        if r.duplicateGroups.count > 1 {
-            Button { pendingMergeAll = r.duplicateGroups } label: {
+        // Only the ones that are certainly one person; the rest are listed below to merge one by one.
+        let sure = r.duplicateGroups.filter(ContactsEngine.sure)
+        if sure.count > 1 {
+            Button { pendingMergeAll = sure } label: {
                 HStack {
                     if busy { BusySpinner().tint(.white) }
-                    Label(mergeProgress ?? "Merge all \(r.duplicateGroups.count) duplicate groups", systemImage: "arrow.triangle.merge")
+                    Label(mergeProgress ?? "Merge all \(sure.count) duplicate groups", systemImage: "arrow.triangle.merge")
                 }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(busy)
         }
