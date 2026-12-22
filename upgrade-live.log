@@ -1,4 +1,4 @@
-commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:46:07)
+commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:49:09)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.016 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -479,3 +479,27 @@ MATRIX|video-post|PASS|0.0s|
 MATRIX|video-boomerang|PASS|0.6s|
 MATRIX|video-fast|PASS|0.4s|
 MATRIX|photo-sketch|PASS|0.9s|
+MATRIX|photo-comic|PASS|16.8s|
+MATRIX|voice-chipmunk|PASS|0.1s|
+MATRIX|voice-deep|PASS|0.1s|
+MATRIX|voice-helium|PASS|0.1s|
+MATRIX|voice-giant|PASS|0.1s|
+MATRIX|voice-robot|PASS|0.1s|
+MATRIX|voice-alien|PASS|0.1s|
+MATRIX|voice-monster|PASS|0.1s|
+MATRIX|voice-walkie|PASS|0.1s|
+MATRIX|voice-cave|PASS|0.1s|
+MATRIX|voice-ghost|PASS|0.1s|
+MATRIX|voice-autotune|PASS|0.2s|
+MATRIX|voice-announcer|PASS|0.1s|
+MATRIX|voice-radio|PASS|0.1s|
+MATRIX|voice-whisper|PASS|0.6s|
+MATRIX|video-voice|PASS|0.1s|
+MATRIX|before-after|PASS|0.0s|
+MATRIX|photo-sell|PASS|0.1s|
+MATRIX|letter-listen|UNPROVEN|0.6s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
+MATRIX|lecture-summary|speech permission 0 (0 not asked, 1 refused, 3 allowed)
+MATRIX|lecture-summary|HANG|90.0s|
+MATRIX|meeting-email|speech permission 0 (0 not asked, 1 refused, 3 allowed)
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
