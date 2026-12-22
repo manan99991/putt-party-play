@@ -593,6 +593,11 @@ class BuilderLogicTest {
         assertEquals("Enhance + Add a watermark", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.ENHANCE), Step(Block.WATERMARK)))))
         assertEquals("Make a calendar event", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.CALENDAR_EVENT)))))
         assertEquals("My tool", ChainPlanner.autoName(Chain("x", "", emptyList())))
+        // The name follows the settings: a Spanish translator is never called English.
+        assertEquals("Translate a sign or menu into Spanish", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.READ_TEXT), Step(Block.TRANSLATE, mapOf("to" to "es"))))))
+        val said = ChainPlanner.guess("Take a photo, read the words, translate them to Spanish and share it")!!.first
+        assertEquals("es", said.steps.first { it.block == Block.TRANSLATE }.settings["to"])
+        assertFalse(said.name, said.name.contains("English"))
         assertEquals("Read a foreign letter out loud in English", ChainPlanner.savedName(c))
         assertEquals("Menu helper", ChainPlanner.savedName(c.copy(name = "  Menu helper ")))
     }

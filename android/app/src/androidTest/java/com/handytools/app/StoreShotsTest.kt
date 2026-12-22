@@ -154,9 +154,10 @@ class StoreShotsTest {
     }
 
     @Test fun s8MakeYourOwnTool() {
-        open { com.handytools.app.tools.builder.BuilderScreen() }
+        open { UnderClock { com.handytools.app.tools.builder.BuilderScreen() } }
         rule.onNodeWithTag("describe-field").performTextInput("Take a photo, read the words, translate them to Spanish and share it")
         rule.onNodeWithText("Build it for me", useUnmergedTree = true).performClick()
+        Thread.sleep(6_000)
         shoot("08_make_your_own_tool")
     }
 }

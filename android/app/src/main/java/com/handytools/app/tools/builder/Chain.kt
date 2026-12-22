@@ -582,7 +582,13 @@ object ChainPlanner {
     fun autoName(chain: Chain): String {
         val blocks = chain.steps.map { it.block }
         if (blocks.isEmpty()) return "My tool"
-        ChainTemplates.all.firstOrNull { t -> t.steps.map { it.block } == blocks }?.let { return it.name }
+        // A ready-made tool's name only when the settings say the same too: "…into English" must never sit on a tool set to Spanish.
+        val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks }
+        fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }
+        alike.firstOrNull { differ(it).isEmpty() }?.let { return it.name }
+        fun language(c: Chain) = c.steps.firstNotNullOfOrNull { it.settings["to"] }?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.ENGLISH) }.orEmpty()
+        alike.firstOrNull { t -> differ(t) == listOf("to") && language(t).isNotEmpty() && t.name.contains(language(t)) && language(chain).isNotEmpty() }
+            ?.let { return it.name.replace(language(it), language(chain)) }
         return when (blocks.size) { 1 -> blocks[0].title; 2 -> blocks[0].title + " + " + blocks[1].title; else -> blocks[0].title + " + ${blocks.size - 1} more" }
     }
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */
