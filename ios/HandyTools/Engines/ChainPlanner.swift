@@ -24,9 +24,11 @@ enum ChainPlanner {
         if let c = g?.chain, c.steps.contains(where: { $0.only != nil || $0.each == true }) {
             return Plan(chain: c, usedModel: false, guessed: g?.sure != true)
         }
+        // A condition that fits none of the steps is said, never dropped in silence.
+        if RuleReader.condition(PlannerWords.tidy(PlanReader.english(text))) != nil { cannot.append("only doing it when that's true (this tool always does it)") }
         if let raw = g {
             let done = PlanComplete.finish(raw.chain, ask: text)
-            g = (done.chain, raw.sure); cannot = done.cannot
+            g = (done.chain, raw.sure); cannot += done.cannot
             if !done.added.isEmpty { g?.chain.name = ChainText.toolName(ask: text, chain: done.chain) }
         }
         // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
