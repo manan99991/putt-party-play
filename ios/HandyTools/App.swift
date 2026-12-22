@@ -1198,6 +1198,8 @@ struct PaywallView: View {
             page
             ScrollView { page }
         }
+        // iPad opened it as a short card with the renewal terms and the Terms / Privacy links below the fold.
+        .presentationSizing(.page)
     }
 
     private var page: some View {
