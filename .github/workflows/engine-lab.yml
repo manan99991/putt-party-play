@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "ios/HandyTools\nios/HandyToolsTests\n.github", fetch-depth: 1 }
+        with: { sparse-checkout: "ios/HandyTools\nios/Shared\nios/HandyToolsTests\n.github", fetch-depth: 1 }
       - run: apt-get update -qq && apt-get install -y -qq python3 >/dev/null
       - run: |
           set +e
