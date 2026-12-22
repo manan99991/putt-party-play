@@ -1,4 +1,34 @@
 {
+ "renews tomorrow": {
+  "de": "verlängert sich morgen",
+  "es": "se renueva mañana",
+  "fr": "se renouvelle demain",
+  "hi": "कल नवीनीकृत होगा",
+  "it": "si rinnova domani",
+  "ja": "は明日更新されます",
+  "pt": "renova amanhã",
+  "zh": "明天续订"
+ },
+ "renews today": {
+  "de": "verlängert sich heute",
+  "es": "se renueva hoy",
+  "fr": "se renouvelle aujourd'hui",
+  "hi": "आज नवीनीकृत होगा",
+  "it": "si rinnova oggi",
+  "ja": "は今日更新されます",
+  "pt": "renova hoje",
+  "zh": "今天续订"
+ },
+ "This one renews today, so there's no time left for a reminder. Cancel it now if you don't need it.": {
+  "de": "Verlängert sich heute, für eine Erinnerung ist es zu spät. Kündige jetzt, wenn du es nicht brauchst.",
+  "es": "Se renueva hoy, así que no queda tiempo para un aviso. Cancélala ahora si no la necesitas.",
+  "fr": "Il se renouvelle aujourd'hui, trop tard pour un rappel. Annulez-le maintenant si vous n'en avez pas besoin.",
+  "hi": "यह आज नवीनीकृत होगा, इसलिए याद दिलाने का समय नहीं बचा। ज़रूरत न हो तो अभी रद्द करें।",
+  "it": "Si rinnova oggi, non c'è tempo per un promemoria. Annullalo ora se non ti serve.",
+  "ja": "今日更新されるため、リマインダーは間に合いません。不要なら今すぐ解約してください。",
+  "pt": "Renova hoje, não dá tempo de lembrar. Cancele agora se não precisar.",
+  "zh": "今天就会续订，来不及提醒了。如果不需要，请现在取消。"
+ },
  "Continue from here": {
   "de": "Von hier weitermachen",
   "es": "Continuar desde aquí",

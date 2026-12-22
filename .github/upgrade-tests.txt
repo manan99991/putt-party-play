@@ -26,3 +26,4 @@ HandyToolsTests/FlowMatrixTests
 HandyToolsTests/EntryPointTests
 HandyToolsTests/BillSplitTests
 HandyToolsTests/ContinueRunTests
+HandyToolsTests/SubFinderTests

@@ -233,7 +233,7 @@ struct FitItView: View {
         reset(); originalID = nil
         let ok = url.startAccessingSecurityScopedResource()
         defer { if ok { url.stopAccessingSecurityScopedResource() } }
-        guard let d = try? Data(contentsOf: url) else { errorText = "Couldn't read that PDF."; return }
+        guard let d = try? Data(contentsOf: url), PageImages(d) != nil else { source = nil; errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
         source = .pdf(d); sourceName = url.lastPathComponent; sourceBytes = d.count
     }
 

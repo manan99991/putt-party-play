@@ -127,9 +127,10 @@ struct SubFinderView: View {
             let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
             guard ok else { note = "Notifications are off for Tenzy. Turn them on in Settings to get the reminder."; return }
             let cal = Calendar.current
-            guard let day = cal.date(byAdding: .day, value: -2, to: next), let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > Date() else { return }
+            guard let when = SubFinder.reminder(before: next) else { note = "This one renews today, so there's no time left for a reminder. Cancel it now if you don't need it."; return }
+            let at = when.at
             let c = UNMutableNotificationContent()
-            c.title = s.name + " " + L("renews in 2 days")
+            c.title = s.name + " " + L(when.days == 2 ? "renews in 2 days" : when.days == 1 ? "renews tomorrow" : "renews today")
             c.body = SubFinder.money(s.amount) + ". " + L("Tap to see how to cancel if you don't need it.")
             c.sound = .default; c.userInfo = ["open": "subfinder"]
             try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "subfinder-\(s.name)", content: c,

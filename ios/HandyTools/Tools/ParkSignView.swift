@@ -152,6 +152,7 @@ struct ParkSignView: View {
         image = img; busy = true; answer = nil
         Task {
             let t = await AIEngine.recognizeText(img)
+            guard image === img else { return }
             text = t
             answer = ParkSign.answer(t)
             busy = false

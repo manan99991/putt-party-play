@@ -165,6 +165,7 @@ struct FixItView: View {
         let hint = kind
         Task {
             let r = await FixIt.read(img, hint: hint)
+            guard image === img else { return }
             read = r
             if r.kind != nil { kind = r.kind }
             if r.picked.count == 1 { open = r.picked[0] }

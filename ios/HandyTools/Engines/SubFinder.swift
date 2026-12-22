@@ -172,6 +172,17 @@ enum SubFinder {
         return c.url!
     }
 
+    /// When to remind someone about a renewal: 9 in the morning two days before, or the next chance there still is (the day
+    /// before, that morning, or in an hour). nil once the day is over. 22 Dec: anything renewing within two days got no
+    /// reminder and no word about it.
+    static func reminder(before next: Date, now: Date = Date(), cal: Calendar = .current) -> (at: Date, days: Int)? {
+        for days in [2, 1, 0] {
+            if let day = cal.date(byAdding: .day, value: -days, to: next), let at = cal.date(bySettingHour: 9, minute: 0, second: 0, of: day), at > now { return (at, days) }
+        }
+        let soon = now.addingTimeInterval(3600)
+        return cal.isDate(soon, inSameDayAs: next) ? (soon, 0) : nil
+    }
+
     static func money(_ v: Double) -> String {
         let f = NumberFormatter(); f.numberStyle = .currency; f.locale = .current; f.maximumFractionDigits = 2
         return f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)

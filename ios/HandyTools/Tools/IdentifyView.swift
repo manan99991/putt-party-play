@@ -101,7 +101,7 @@ struct IdentifyView: View {
         image = img; outcome = nil; busy = true; lookUp = nil
         Task {
             let result = await Identifier.identify(img)
-            await MainActor.run { outcome = result; busy = false }
+            await MainActor.run { guard image === img else { return }; outcome = result; busy = false }   // a newer photo's answer is on its way
         }
         Task { @MainActor in
             guard ImageAnalyzer.isSupported, !Launch.uitest else { return }

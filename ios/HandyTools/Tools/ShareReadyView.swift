@@ -135,18 +135,17 @@ struct ShareReadyView: View {
         Task { @MainActor in
             var urls: [URL] = []
             for (i, item) in items.enumerated() {
-                let tmp = FileManager.default.temporaryDirectory
                 let n = items.count
                 switch item {
                 case .image(let img):
                     progress = n == 1 ? "Fitting your photo…" : "Fitting photo \(i + 1) of \(n)…"
                     if let d = await SizeTarget.image(img, targetBytes: r.imageBytes) {
-                        let u = tmp.appendingPathComponent("Tenzy-\(i + 1).jpg"); try? d.write(to: u); urls.append(u)
+                        let u = ResultFile.spot("Tenzy-\(i + 1).jpg"); try? d.write(to: u); urls.append(u)
                     } else { skipped.append("photo \(i + 1)") }
                 case .pdf(let d, let name):
                     progress = n == 1 ? "Shrinking the PDF…" : "Shrinking PDF \(i + 1) of \(n)…"
                     if let out = await SizeTarget.pdf(d, targetBytes: r.pdfBytes) {
-                        let u = tmp.appendingPathComponent("\(name)-ready.pdf"); try? out.write(to: u); urls.append(u)
+                        let u = ResultFile.spot("\(name)-ready.pdf"); try? out.write(to: u); urls.append(u)
                     } else { skipped.append(name) }
                 case .video(let src):
                     // A video can't satisfy an image-only destination (ID / govt photo). Say so plainly
