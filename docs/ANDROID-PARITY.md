@@ -9,13 +9,13 @@ rechecking what changed since. It isn't a phone check. "Same" means the same job
 
 ## Count
 
-| | Before 21 Dec | Now |
-|---|---|---|
-| Same | 63 | 68 |
-| Behind | 19 | 14 |
-| Part of it not possible on Android | 3 | 3 |
-| Missing | 0 | 0 |
-| **Total iPhone tools** | **85** | **85** |
+| | Before 21 Dec | After the first round | Now (22 Dec) |
+|---|---|---|---|
+| Same | 63 | 68 | 80 |
+| Behind | 19 | 14 | 2, both waiting for a decision (below) |
+| Part of it not possible on Android | 3 | 3 | 3 |
+| Missing | 0 | 0 | 0 |
+| **Total iPhone tools** | **85** | **85** | **85** |
 
 Ready-made tools: before, 34 of the iPhone's were missing. Now none are. Android lists 74, the iPhone 72; the two extra
 are Emoji mosaic and Slow motion.
@@ -25,24 +25,29 @@ contact's photo), `contacts` (plans for calls and visits) and `stitch` (latest s
 Several others improved without changing group: Photo Studio got the passport check, Social Video got captions, and Video
 Studio got vibes, sparkles and celebrations.
 
-## Behind
+## Behind: a decision is needed
 
-| iPhone tool | On Android | Still short |
+| iPhone tool | Still short | Why it isn't built |
 |---|---|---|
-| `studio` Photo Studio | `media` | No cut-out placed on your own photo |
-| `video` Video | `video` | Trim uses a slider, not a filmstrip. No "best part" finder, no "save and delete the original" |
-| `formatfix` Format Fixer | `converter` | Photos and videos can't be mixed in one batch |
-| `scrub` Privacy Scrubber | `scrubber` | Found boxes switch on and off as a group, not one by one |
-| `qrwifi` QR & Wi-Fi | `codes` | No many-at-once codes, no printable Wi-Fi card |
-| `sorted` Receipts & Bills | `sorted` | No fixing of fields before saving, no My letters list |
-| `memory` Search My Photos | `memory` | No one-line written answer; indexing carries on only when the app is next opened |
-| `brief` Morning Summary | `brief` | No weather (the iPhone uses Apple's weather service) |
-| `untangle` Plan My Day | `untangle` | No list of nearby shops with travel times; opens Maps instead |
-| `datagrab` Data Grabber | `scancsv` | No AI tidy-up of messy text |
-| `translate` Translate | `translate` | Two-way conversation layout differs |
-| `seeread` See & Read | `seeread`, `lens` | Reader takes no link or PDF, and has no skip by sentence |
-| `post` Social Video | `post` | No cover-picture chooser |
-| `celebrate` Video Studio | `videofx` | No Neon edges light, no moving Tokyo or beach backgrounds, can't start from a photo, and the preview is a short clip you ask for rather than live. Vibes, sparkles, celebrations and tags were added on 21 Dec |
+| `untangle` Plan My Day | No list of nearby shops with travel times; it opens Maps instead | Apple gives this to iPhone apps free. On Android it needs a paid Google service, or sending the person's location to another company |
+| `brief` Morning Summary | No weather | Android has no built-in weather service, so the person's rough location would go to a weather company |
+
+## Closed on 22 December
+
+| iPhone tool | On Android | Added |
+|---|---|---|
+| `studio` Photo Studio | `media` | Cut-out placed on your own photo. Results are shown before they're saved |
+| `video` Video | `video` | Filmstrip for trimming, best part finder, preview before saving, "Save and bin the original" (the phone's own bin, 30 days) |
+| `formatfix` Format Fixer | `converter` | Photos and videos in one batch |
+| `scrub` Privacy Scrubber | `scrubber` | Tap one covered box to show or hide just that one |
+| `qrwifi` QR & Wi-Fi | `codes` | Many codes on a printable sheet, a Wi-Fi card for guests, and every code read back before you use it |
+| `sorted` Receipts & Bills | `sorted` | Fix the details before keeping, reminders with a test, My letters |
+| `memory` Search My Photos | `memory` | A one-line answer with the photo it came from, and indexing overnight while charging |
+| `datagrab` Data Grabber | `scancsv` | "Tidy the rows" on phones that have their own AI. Changed numbers are refused |
+| `translate` Translate | `translate` | Face to face: each person reads their own half |
+| `seeread` See & Read | `seeread`, `lens` | Links, PDFs (scanned ones too), back and skip by sentence, time left |
+| `post` Social Video | `post` | Cover-picture chooser |
+| `celebrate` Video Studio | `videofx` | Neon edges, Tokyo and beach backgrounds, start from a photo, preview that updates by itself |
 
 ## Not possible on Android, or only on some phones
 
@@ -63,7 +68,8 @@ medreminder, pricewatch, planner, daydiary, menu, cards, pdfannotate, pdfconvert
 pdfsearchable, pdfform, zipmaker, funny, beatreel, trailer, animate, collage, faceemoji, meme, scenes, sticker,
 audioconvert, audiocompress, ringtone, audioedit, audiomix, audiotags, audioclean, meetingnotes, soundboard, voicenotes,
 shield, contacts, light, findphone, fixit, terms, subfinder, parksign, billsplit, accident, inventory, gpsdash, audiolab,
-rest, colorvision, fileviewer, pricecheck, vault, invoice, mileage, pricelist, speechnotes, audiostudio.
+rest, colorvision, fileviewer, pricecheck, vault, invoice, mileage, pricelist, speechnotes, audiostudio, and since 22 December studio, video, formatfix,
+scrub, qrwifi, sorted, memory, datagrab, translate, seeread, post, celebrate.
 
 ## The iPhone's December fixes
 
@@ -78,7 +84,20 @@ rest, colorvision, fileviewer, pricecheck, vault, invoice, mileage, pricelist, s
 | Microphone let go when you leave | Done, unit-tested by scanning the code |
 | Sensible file names, and a size note for email in Zip | Done, unit-tested |
 | Find My Phone listens for a whistle only | Done |
-| Jobs finish after you leave, with a note when ready | Done for Build your own, ready-made tools and bulk shrinking. The other video tools now keep going when you switch apps, but **stop if you leave their page** and don't send a note |
+| Jobs finish after you leave, with a note when ready | Done for Build your own, ready-made tools, bulk shrinking, and every tool that makes a video: Video, Format Fixer, Photo Studio, Privacy Scrubber, Beat Reel, Trailer, Funny Moments, Video Studio, Animate, GIFs, Social Video and Fit It. The audio tools keep going too. Android can still stop a very long job when the phone is short of memory |
+
+## Every tool: look first, close, swipe to pick
+
+- **Close:** every page that Home, All tools or Settings opens has a way back at the top.
+- **Look first:** what a tool makes is shown before it's saved or shared. On 22 December that was added for scans, signed
+  and split PDFs, PDF to pictures, joined screenshots as PDF, receipts as PDF or CSV, the mileage CSV, See & Read's sound
+  file, a batch of converted files, and PDFs, sounds and pictures from Build your own.
+- **Swipe to pick:** hold one and slide over the others in Clean up, Free up space, Shrink, Contacts, Tidy up, files inside
+  an archive, and the lines read from a photo in Checklists.
+- Contacts, "Merge all": people who only share a number (a home landline) aren't joined. Same name with different numbers
+  is shown to check one by one.
+
+This was checked by reading each page's code. The pages the on-device tests open are listed in `androidTest`.
 
 ## Not checked on a real phone
 
