@@ -1,133 +1,148 @@
 # What to enter in Play Console for the Android release
 
-Checked against Google's own help pages on 21 December 2026. The build enforces the parts it can:
-`android/qa/manifest_check.py` fails the build if an ad library, the advertising ID, background location, exact alarms,
-full-screen alerts or an undeclared background service appears.
+Final answers, checked against Google's help pages (21 and 22 December 2026) and against the code. The build enforces what
+it can: `android/qa/manifest_check.py` fails it if an ad library, the advertising ID, background location, exact alarms,
+full-screen alerts or an undeclared background service appears. Nothing here has been submitted.
 
-Only the account owner can fill these in. Nothing here has been submitted.
+**OWNER** marks what only the account owner can do. Text in quote blocks is ready to copy.
 
-## App content
+## App content forms
 
 | Form | Answer |
 |---|---|
-| Privacy policy | https://manan99991.github.io/tenzy/privacy.html. Published on 22 December 2026 from the iPhone branch; `docs/privacy.html` here is the same page. A few lines still need fixing for Android, listed below. |
-| Ads | No, the app has no ads |
-| Advertising ID | No, the app doesn't use it |
-| App access | All parts can be reached without a sign-in. Some tools need Tenzy Pro; add a note that reviewers can start the 7-day free trial |
-| Target audience | 13 and over. Not aimed at children |
-| News, government, financial features | None. Invoices, bill splitting and price checks don't lend, move or hold money |
-| Content rating | Utility. No violence, sexual content, gambling, chat between users or public sharing |
-| Health apps | Yes: **Medication and treatment management** (medicine reminders) and **Mental and behavioral health** (mood notes, Think it through). The listing carries the "not a medical device" wording |
+| Privacy policy | `https://manan99991.github.io/tenzy/privacy.html`. **OWNER: publish the corrected `docs/privacy.html` from this branch first** |
+| Ads | No, my app does not contain ads |
+| Advertising ID | No |
+| App access | All or some functionality is restricted. Instructions below |
+| Target audience | 13-15, 16-17 and 18 and over. Not designed to appeal to children |
+| News app | No |
+| Government app | No |
+| Financial features | My app doesn't provide any financial features |
+| Health apps | Medication and treatment management; Mental and behavioral health |
+| Content rating | Category: Utility, productivity, communication or other. No to every question about violence, fear, sex, gambling, language, drugs, user chat, sharing location with other users, and buying digital goods from other users. Yes to in-app purchases |
+
+App access, instructions for the reviewer:
+
+> No account or sign-in is needed. Everyday tools are free. The others need Tenzy Pro: open any tool with a lock and tap the
+> free trial button (7 days, monthly or yearly plan). A licence tester account can start it without being charged.
+
+**OWNER:** the content rating certificate and the target audience form need the account owner to submit them.
 
 ## Foreground services
 
-Each type needs a description, what the person loses if it is stopped or delayed, and a link to a short video of them
-starting it.
+**Microphone.** Task: Other.
 
-**Microphone** (background audio access)
-- What: Find My Phone listens for a whistle after the person taps Turn on. The Sleep Sounds night recorder listens for
-  snoring and talking after the person taps to start it.
-- If it stops: the phone can't be found by whistling, or the night recording has a gap.
-- What the person sees: a notification the whole time, with a button to turn it off.
-- Privacy: Find My Phone checks the sound on the phone and records nothing. Night recordings stay on the phone.
-- Video: **record both on a real phone.** The "Android Play demo video" workflow shows turning it on, the notification and
-  turning it off, but the emulator's pretend microphone never reaches the app, so the phone never rings in it.
+> Find My Phone: the person taps Turn on, and the phone then listens for a whistle so it can ring when it is lost. The night
+> recorder in Sleep Sounds: the person taps to start it, and it listens for snoring and talking until they stop it. Both show
+> a notification the whole time with a button to turn them off. Sound for Find My Phone is checked on the phone and never
+> recorded. Night recordings stay on the phone.
 
-**Media playback**
-- What: Sleep Sounds keeps playing with the screen locked, started by the person.
-- If it stops: the sound cuts out while they fall asleep.
-- Video: open Sleep Sounds, tap a sound, lock the phone, stop it from the notification.
+If the task is stopped or delayed:
 
-No other service type is used. Shrinking and Build your own finish in the background with an ordinary scheduled job,
-which needs no declaration.
+> The phone can't be found by whistling, or the night recording has a gap.
+
+**Media playback.**
+
+> Sleep Sounds plays sounds the person starts, and keeps playing with the screen locked while they fall asleep. It is stopped
+> from the notification or the app.
+
+If the task is stopped or delayed:
+
+> The sound cuts out while the person is falling asleep.
+
+**OWNER: one short video for each, recorded on a real phone.**
+1. Open Find My Phone, tap Turn on, show the notification, whistle, tap Found it, turn it off.
+2. Open Sleep Sounds, start the night recorder, show the notification, stop it.
+3. Open Sleep Sounds, tap a sound, lock the phone, stop it from the notification.
+
+No other service type is used. Long jobs finish as ordinary scheduled jobs, which need no declaration.
 
 ## Photo and video permissions
 
-Declare **core feature needs broad access**:
-- Clean Up, Free up gigabytes, Shrink and Storage compare the whole library to find duplicates and the biggest files.
-- Search My Photos looks through all photos for words and things.
-- Autoruns look for today's receipts, papers and cards.
-- The photo picker isn't enough because the person doesn't know in advance which files are duplicates or biggest.
-- Tools that work on chosen pictures use the picker and don't ask for the permission.
+Core purpose: broad access is needed. For both photos and videos:
 
-This is the declaration most likely to be questioned. If Google refuses it, those tools would have to work on picked
-photos only.
+> Clean Up, Free up gigabytes, Shrink and Storage compare the whole library to find duplicates and the largest files, and
+> show how much space each takes. Search My Photos finds a photo by the words or things in it. Autoruns the person switches on
+> find today's receipts, papers and cards. The photo picker can't do this, because the person doesn't know which files are
+> duplicates or largest until the whole library has been looked at. Tools that work on chosen pictures use the picker. Nothing
+> is uploaded.
+
+This is the declaration most likely to be questioned. If Google refuses it, those tools would have to work on picked files.
 
 ## Location and contacts
 
-- Location: only while the app is open. Background location isn't requested, so the background location form doesn't apply.
-- Contacts: read and write, for the Contacts tool, Business Cards, birthdays and the weekly copy.
-- Coming: from 27 January 2027 Google limits broad contacts access where its picker would do. Recheck before any update
-  sent after that date.
+- Location is used only while the app is open. Background location isn't requested, so its form doesn't apply.
+- Contacts are read and written by the Contacts tool, Business Cards, birthdays and the weekly copy.
+- From 27 January 2027 Google limits broad contacts access where its picker would do. Recheck before any update after that.
 
 ## Data safety
 
-Data that Google's built-in parts send off the phone counts as collected, so "No data collected" would be wrong.
+- Does your app collect or share any of the required user data types? **Yes**
+- Is all of the user data collected by your app encrypted in transit? **Yes**
+- Which account creation methods does your app support? **My app does not allow users to create an account**
+- Do you provide a way for users to request that their data is deleted? **No** (we hold none)
 
-- Does the app collect or share user data? **Yes, collects.** Shares: **No**.
-- Encrypted in transit: **Yes**.
-- Way to ask for deletion: there is no account and we hold no data. Answer **No**.
+| Data type | Collected | Shared | Processed ephemerally | Required or optional | Purposes |
+|---|---|---|---|---|---|
+| Location: Approximate location | Yes | No | Yes | Optional | App functionality |
+| Location: Precise location | Yes | No | Yes | Optional | App functionality |
+| Personal info: Address | Yes | No | Yes | Optional | App functionality |
+| Personal info: User IDs | Yes | No | No | Optional | App functionality, Analytics |
+| App activity: App interactions | Yes | No | No | Required | Analytics |
+| App info and performance: Diagnostics | Yes | No | No | Required | App functionality, Analytics |
+| App info and performance: Other app performance data | Yes | No | No | Required | App functionality, Analytics |
+| Device or other IDs | Yes | No | No | Required | App functionality, Analytics |
 
-| Data type | Why it's there | Purpose | Required or optional |
-|---|---|---|---|
-| Device or other IDs | ML Kit (reading text, faces, objects, translation) and ARCore | App functionality, analytics | Required |
-| App info and performance: diagnostics, other performance data | ML Kit and ARCore | App functionality, analytics | Required |
-| App activity: app interactions | ML Kit and ARCore count which of their features were used | Analytics | Required |
-| Personal info: user IDs | ARCore, only when signed in to Google and only in Measure | App functionality, analytics | Optional |
+Every other type: **not collected**.
 
-Not collected: location, contacts, photos, videos, files, audio, messages, health, money and browsing data. They are
-worked on inside the phone. The IP address a website or Cloudflare sees when the person opens a link or runs the speed
-test isn't kept by us.
+Why:
+- IDs, diagnostics and interactions come from Google's ML Kit (reading text, faces, objects, translation) and ARCore.
+  User IDs come from ARCore, only in Measure and only when signed in to Google.
+- Location and address are there because Android's address lookup goes to Google: the Location step in Build your own, the
+  place on Pro Camera photos, and the drive time to a contact. Google counts anything sent off the phone, so this is the
+  careful answer. That Google keeps it only for the lookup is our reading, not something it states for this app.
+- Photos, videos, files, audio, contacts lists, health, messages and money are worked on inside the phone.
+- The IP address a website or Cloudflare sees isn't kept by us.
 
 ## Subscription
 
-- Tenzy Pro: $2.99 a month and $29.99 a year, each with a 7-day free trial for new subscribers.
-- The trial must exist as an offer on both plans in Play Console, or the app won't show it. **Not checked from here.**
+- Tenzy Pro: `tenzy_pro_month` at $2.99 a month and `tenzy_pro_yearly` at $29.99 a year.
+- **OWNER: check that both plans are active and that each has the 7-day free trial offer for new subscribers.** Without the
+  offer the app shows no trial, and the listing would be wrong.
 - The buying screen shows the trial length, the price after it, that it renews, how to cancel, and a Not now button.
 
-## Before pressing release
+## Store listing
 
-0. **Build with track = production.** A manual build on any other track has Pro switched on for everyone, so an internal
-   build must never be promoted to production.
-1. Fix the privacy page's Android gaps (next section) and publish it again.
-2. The eight phone screenshots in `android/fastlane` were retaken on 22 December from the app's own pages with made-up
-   content (1080x1920). Upload them with the listing.
-3. Check whether Play Console holds listings in other languages. Only English is in this repo, so an old translation
-   could still mention clapping.
-4. Fill in the forms above and attach the videos.
-5. Install the release build on a real phone and run through `docs/ANDROID-PARITY.md`, "Not checked on a real phone".
+Text and pictures are in `android/fastlane/metadata/android/en-US`. The eight phone pictures were retaken on 22 December
+from the app's own pages with made-up content, 1080x1920.
+
+**OWNER: check whether Play Console has listings in other languages.** Only English is in this repo, so an old translation
+could still mention clapping.
 
 ## Version and update
 
-- The version code is the CI run number, so it always goes up. On 22 December it was past 520. The highest seen in Play
-  Console on 12 December was 398 (1.0.19, internal). Closed testing had 82 (1.0.2).
-- **Check whether production is really live.** On 12 December the console showed production as 280 (1.0.14), **draft
-  only**. On 5 December it was described as public. Look at Production before choosing the release notes.
-- Version name is 1.0.21.
-- Updating over 82, 280 and 398 is tested in CI: run "Android on a device" with classes = `upgrade`. The old version saves
-  things with its own code, this one is installed over it, and everything has to be there with Pro still on.
-- That test uses the remembered Pro status, because the emulator has no Play. A real subscriber's update still needs one
-  check on a phone with a test purchase.
-- Clipboard history, notes and alarms saved in 1.0.2 stay on the phone, but those pages have had no way in since the
-  October rebuild. Loyalty cards still open from Keep my cards.
+- Version name 1.0.21. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
+- Seen in Play Console on 12 December: internal 398 (1.0.19), closed testing 82 (1.0.2), production 280 (1.0.14) as a
+  **draft only**. On 5 December production was described as public. **OWNER: look at Production to settle which.**
+- Updating over 82, 280 and 398 is tested in CI ("Android on a device", classes = `upgrade`): each old version saves things
+  with its own code, this one is installed over it, and everything must still be there with Pro on. The same test checks
+  that a phone without Pro meets the lock.
+- **OWNER: one update on a real phone with a test subscription.** The emulator has no Play Store, so CI proves the
+  remembered Pro status, not a live one.
+- Clipboard, screen capture, screen text, notification history, alarms and timers were removed. They had no way in even in
+  1.0.2, and what they needed was taken out of the app in the autumn. The web page shortcut is now under Quick buttons.
 
-## Privacy page: what isn't right for Android yet
+## Order for release day
 
-- **Voice typing.** The page only names Apple's speech service. On Android some tools use the phone's own speech app,
-  usually Google's. Tenzy asks it to work offline, but it can send the sound to Google.
-- **Backup.** "Deleting the app deletes all of it" leaves out Android's own backup. If the person has it on, Android can
-  keep a copy of Tenzy's saved data in their Google account. Vault items are encrypted before they're saved.
-- **Downloads.** Translation languages and some picture features are downloaded from Google the first time. Web to Home
-  opens the page at the link you give, for its name and icon. Neither is listed.
-- **iPhone only, but not marked so:** weather from Apple Weather, travel times and arrival reminders, Face ID, Apple's
-  private cloud, and Image Playground. On Android none of these exist (the Vault uses the phone's own lock).
+1. **OWNER:** publish the corrected privacy page.
+2. **OWNER:** fill in the forms above and attach the three videos.
+3. Build with **track = production**. A manual build on any other track has Pro switched on for everyone, so an internal
+   build must never be promoted to production. CI now fails a production or pushed build if Pro isn't locked.
+4. **OWNER:** install it on a real phone and run through `docs/ANDROID-PARITY.md`, "Not checked on a real phone".
+5. **OWNER:** press release.
 
 ## Sources
 
-- Target Android version: support.google.com/googleplay/android-developer/answer/11926878
-- Foreground services: answer/13392821
-- Photos and videos: answer/14115180
-- Health apps: answer/14738291 and answer/16679511
-- Subscriptions: answer/9900533
-- Data safety: answer/10787469
-- ML Kit disclosures: developers.google.com/ml-kit/android-data-disclosure
+support.google.com/googleplay/android-developer/answer/ followed by: 11926878 (target version), 13392821 (foreground
+services), 14115180 (photos and videos), 14738291 and 16679511 (health), 9900533 (subscriptions), 10787469 (data safety).
+ML Kit: developers.google.com/ml-kit/android-data-disclosure

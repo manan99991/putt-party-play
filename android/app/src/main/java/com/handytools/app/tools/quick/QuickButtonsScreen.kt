@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddLink
 import androidx.compose.material.icons.filled.Cameraswitch
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.PhotoCamera
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.handytools.app.ui.ToolHeader
 import com.handytools.app.ui.PowerToolPage
@@ -53,6 +55,7 @@ import com.handytools.app.ui.HandyTokens
 @Composable
 fun QuickButtonsScreen() {
     val ctx = LocalContext.current
+    val openTool = com.handytools.app.LocalOpenTool.current
     var torch by remember { mutableStateOf(QuickActions.torchOn) }
     val maxLevel = remember { QuickActions.flashlightMaxLevel(ctx) }
     var level by remember { mutableFloatStateOf(maxLevel.toFloat()) }
@@ -70,7 +73,7 @@ fun QuickButtonsScreen() {
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Big("Selfie", Icons.Default.Cameraswitch, modifier = Modifier.weight(1f)) { QuickActions.openSelfie(ctx) }
-            Spacer(Modifier.weight(1f))
+            Big(com.handytools.app.I18n.t("Web page"), Icons.Default.AddLink, modifier = Modifier.weight(1f).testTag("quick-web")) { openTool?.invoke("shortcut") }
         }
         if (maxLevel > 1) {
             Spacer(Modifier.height(12.dp))

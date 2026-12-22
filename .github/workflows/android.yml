@@ -113,6 +113,17 @@ jobs:
           gradle --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps.txt
           python3 qa/manifest_check.py 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
+      # A push, or a dispatch for production, must have Pro locked in the bundle people get; an internal dispatch has it open.
+      - name: Pro is locked in anything the public can get
+        if: success()
+        run: |
+          f=$(find app/build/generated -path '*release*' -name BuildConfig.java | head -1); test -n "$f"
+          grep -E 'INTERNAL_UNLOCK|VERSION_CODE|DEBUG' "$f" | tee -a build.log
+          if [ "${{ github.event_name }}" = push ] || [ "${{ github.event.inputs.track }}" = production ]; then
+            grep -qE 'INTERNAL_UNLOCK = false' "$f" || { echo "Pro is switched on for everyone in a public build"; exit 1; }
+            echo "public build: Pro is locked" | tee -a build.log
+          fi
+
       - name: Publish build log
         if: always()
         continue-on-error: true
@@ -204,7 +215,7 @@ jobs:
       # Route the upload log out via the GitHub Release (the one retrieval channel that works here),
       # so the real supply error is readable even when the CI log branch is stuck.
       - name: Publish Play upload log (diagnosis)
-        if: always()
+        if: ${{ always() && github.ref_name == 'handytools' }}
         continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:

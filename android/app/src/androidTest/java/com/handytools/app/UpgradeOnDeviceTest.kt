@@ -60,6 +60,16 @@ class UpgradeOnDeviceTest {
             InvoiceStore.load(ctx).single().let { assertEquals("INV-0042", it.number); assertEquals(100.0, it.total, 0.001) }
             VoiceNotes.load(ctx).single().let { assertEquals("upgrade words", it.transcript); assertTrue("its sound file came too", it.file.length() > 0) }
         }
+        // The same phone without Pro: the tool is locked however it's opened, app closed or already open.
+        PremiumCache.write(ctx, false); HandyApp.instance.billing.setPreviewPremium(false)
+        assertTrue("locked without Pro", ToolGate.locked("media"))
+        for (flags in listOf(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) {
+            ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "media").addFlags(flags))
+            assertTrue("the Pro page shows, not the tool", device.wait(Until.hasObject(By.text("Not now").pkg(ctx.packageName)), 30_000))
+        }
+        // An icon or alert for a page that's gone opens Home.
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "clipboard").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        assertTrue("Home opens instead", device.wait(Until.hasObject(By.text("What do you need?").pkg(ctx.packageName)), 30_000))
         Log.i("NEWWORK", "NEWWORK| upgraded from $from to ${BuildConfig.VERSION_CODE}: everything kept, Pro on")
     }
 }

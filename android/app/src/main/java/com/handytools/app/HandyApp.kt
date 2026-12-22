@@ -8,7 +8,6 @@ import android.os.Bundle
 import androidx.core.view.doOnPreDraw
 import com.handytools.app.billing.BillingManager
 import com.handytools.app.data.AppDb
-import com.handytools.app.tools.alarm.AlarmScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

@@ -38,5 +38,5 @@ HEALTH NOTE
 Tenzy is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It only reminds you. Ask your doctor or pharmacist about your medicines.
 
 PRIVACY
-Your photos, files, recordings and words are worked on inside your phone and are never sent to us. Google's text-reading, translation and camera-measuring parts send Google technical details, such as the phone model, an installation ID and how well they ran, never your content. Each permission is asked for only by the tool that needs it.
+Your photos, files, recordings and words are worked on inside your phone and are never sent to us. Google's text-reading, translation and camera-measuring parts send Google technical details, such as the phone model, an installation ID and how well they ran, never your content. If you ask for a street address or a drive time, Google's map service on your phone looks up that one place. Each permission is asked for only by the tool that needs it.
 Privacy policy: https://manan99991.github.io/tenzy/privacy.html

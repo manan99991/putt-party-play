@@ -29,9 +29,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.handytools.app.tools.alarm.AlarmListScreen
-import com.handytools.app.tools.alarm.AlarmRingPreview
-import com.handytools.app.tools.clipboard.ClipboardScreen
 import com.handytools.app.tools.scancsv.ScanCsvScreen
 import com.handytools.app.tools.invoice.QuickInvoiceScreen
 import com.handytools.app.tools.receipts.ReceiptKeeperScreen
@@ -45,12 +42,8 @@ import com.handytools.app.tools.storage.StorageScreen
 import com.handytools.app.tools.myphone.MyPhoneScreen
 import com.handytools.app.tools.texttools.TextToolsScreen
 import com.handytools.app.tools.translate.TranslateScreen
-import com.handytools.app.tools.timers.TimersScreen
 import com.handytools.app.tools.wallet.WalletScreen
-import com.handytools.app.tools.notifhistory.NotifHistoryScreen
-import com.handytools.app.tools.ocr.ScreenTextScreen
 import com.handytools.app.tools.quick.QuickButtonsScreen
-import com.handytools.app.tools.screenshot.ScreenshotScreen
 import com.handytools.app.tools.shortcut.WebShortcutScreen
 import com.handytools.app.ui.HandyTheme
 import com.handytools.app.ui.HomeScreen
@@ -147,7 +140,11 @@ class MainActivity : ComponentActivity() {
         // Pro-preview unlock exists ONLY for the CI screenshot capture and is compiled out of
         // release builds, so a crafted intent can never grant entitlement on a shipped app.
         if (routeExtra == "homepro" && com.handytools.app.BuildConfig.DEBUG) HandyApp.instance.billing.setPreviewPremium(true)
-        val startRoute = routeExtra ?: if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
+        // A notification or shortcut for a Pro tool, tapped with the app closed, meets the same wall as one tapped with it open;
+        // and an old shortcut to a page that's gone opens Home.
+        val direct = routeExtra?.takeIf { it !in GONE && !com.handytools.app.ui.ToolGate.locked(it) }
+        if (savedInstanceState == null && routeExtra != null && direct == null && routeExtra !in GONE) pendingRoute = routeExtra
+        val startRoute = direct ?: if (routeExtra != null) "home" else if (arrived.isNotEmpty()) "fileoptions" else if (sharedText != null) "sharetool" else if (!Onboarding.seen(this)) "onboarding" else "home"
 
         setContent {
             // The nav controller is created OUTSIDE HandyTheme so it survives a theme switch: HandyTheme
@@ -172,7 +169,7 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(pendingRoute) {
                     pendingRoute?.let { r ->
                         if (com.handytools.app.ui.ToolGate.locked(r)) nav.navigate("lock/$r")
-                        else nav.navigate(r) { launchSingleTop = true }
+                        else if (r !in GONE) nav.navigate(r) { launchSingleTop = true }
                         pendingRoute = null
                     }
                 }
@@ -200,7 +197,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     composable("home") { HomeScreen(onOpen = { openTool(it) }) }
                     // CI screenshot route: home in Pro state (no ad strip) for the store split slide.
-                    composable("homepro") { HomeScreen(onOpen = { openTool(it) }) }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("homepro") { HomeScreen(onOpen = { openTool(it) }) }
                     composable(
                         "lock/{route}",
                         arguments = listOf(androidx.navigation.navArgument("route") { type = androidx.navigation.NavType.StringType })
@@ -217,20 +214,15 @@ class MainActivity : ComponentActivity() {
                     composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
                     composable("privacy") { PrivacyScreen() }
                     composable("recentlydeleted") { UnderClock { com.handytools.app.tools.bin.RecentlyDeletedScreen() } }
-                    composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
-                    composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("paywall") {
                         // Sheet over the home grid; dismissing pops back.
                         HomeScreen(onOpen = { openTool(it) })
                         PaywallScreen(onBack = { if (!nav.popBackStack()) nav.navigate("home") })
                     }
-                    composable("clipboard") { ClipboardScreen() }
-                    composable("screenshot") { ScreenshotScreen() }
                     composable("quick") { QuickButtonsScreen() }
                     composable("shortcut") { WebShortcutScreen(initialUrl = sharedUrl) }
-                    composable("alarm") { AlarmListScreen(onUpgrade = { nav.navigate("paywall") }) }
-                    composable("ocr") { ScreenTextScreen() }
-                    composable("notifs") { NotifHistoryScreen() }
                     composable("scancsv") { ScanCsvScreen() }
                     composable("invoice") { QuickInvoiceScreen(onUpgrade = { nav.navigate("paywall") }) }
                     composable("receipts") { ReceiptKeeperScreen() }
@@ -309,7 +301,6 @@ class MainActivity : ComponentActivity() {
                     composable("video") { com.handytools.app.tools.power.VideoHubScreen(initialUri = sharedFileUri) }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
-                    composable("timer") { TimersScreen() }
                     composable("wallet") { WalletScreen() }
                     composable("medreminder") { com.handytools.app.tools.meds.MedRemindersScreen() }
                     composable("pdfpages") { com.handytools.app.tools.pdf.PdfPagesScreen() }
@@ -372,8 +363,6 @@ class MainActivity : ComponentActivity() {
                         else com.handytools.app.tools.builder.ShareToToolScreen(uri = null, text = sharedText, otherWay = if (sharedUrl != null) "Make a home-screen shortcut for this link" else "Go to Tenzy",
                             onOpenInstead = { nav.navigate(if (sharedUrl != null) "shortcut" else "home") })
                     } }
-                    // CI screenshot route: static ring preview, no alarm or service involved.
-                    composable("ring") { AlarmRingPreview() }
                 }
                 // A video or other long job that finished while they were on another page.
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
@@ -472,3 +461,6 @@ class MainActivity : ComponentActivity() {
 @androidx.compose.runtime.Composable
 internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit) =
     androidx.compose.foundation.layout.Box(Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { content() }
+
+/** Pages earlier versions had. Google keeps what they needed (exact alarms, drawing over apps, reading notifications) for other kinds of app. */
+private val GONE = setOf("clipboard", "screenshot", "alarm", "ocr", "notifs", "timer", "ring")
