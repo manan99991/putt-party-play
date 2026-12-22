@@ -244,7 +244,7 @@ fun VaultScreen() {
             }
             if (secure) HPrimaryButton("Unlock", modifier = Modifier.testTag("vault-unlock")) { unlock() }
             else HPrimaryButton("Set a screen lock") { runCatching { ctx.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-            toast?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+            toast?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
             ExampleCard("Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.") {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     ExampleRow(Icons.Outlined.FlightTakeoff, "Passport", I18n.t("Expires") + " 12 Mar 2031")
@@ -308,7 +308,7 @@ fun VaultScreen() {
                 }
             }
         }
-        toast?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+        toast?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
         if (items.isEmpty()) Text(I18n.t("Nothing here yet. Add a note, a secret, a photo straight from the camera, or a file."),
             fontSize = 14.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 16.dp))
         items.forEach { item ->

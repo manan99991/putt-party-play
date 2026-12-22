@@ -159,7 +159,7 @@ fun PriceWatchScreen() {
                 OutlinedTextField(watch.near, { watch = watch.copy(near = it) }, singleLine = true, label = { Text(I18n.t("Words next to it (optional), e.g. Price, Sale")) }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 HSecondaryButton(if (testing) "Checking…" else "Check now", enabled = !testing && pageUrl != null, modifier = Modifier.testTag("pricewatch-test")) { testNow() }
-                found?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 6.dp)) }
+                found?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 6.dp)) }
                 if (choices.size > 1) {
                     Text(I18n.t("Not the right price? Tap the one to watch:"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 6.dp))
                     ChipRow {
@@ -204,7 +204,7 @@ fun PriceWatchScreen() {
                 }
             }
         }
-        note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
         Text(I18n.t("Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere."),
             fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
     }

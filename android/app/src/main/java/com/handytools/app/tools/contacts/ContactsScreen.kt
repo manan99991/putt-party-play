@@ -249,7 +249,7 @@ fun ContactsScreen() {
 
             Text(t("Back up"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             BackupCard(people.size)
-            note?.let { Text(it, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
             Text(t("Everything runs on your phone; nothing is uploaded. Deleted contacts are kept in Recently deleted for 30 days."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         }
     }
@@ -632,7 +632,7 @@ private fun Birthdays(people: List<Person>) {
                     Text(t("Open notification settings"), color = HandyColors.Accent)
                 }
             }
-            note?.let { Text(it, fontSize = 12.sp, color = HandyColors.Accent) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = HandyColors.Accent) }
         }
     }
 }
@@ -674,7 +674,7 @@ private fun BackupCard(total: Int) {
                     }
                 }
             }
-            note?.let { Text(it, fontSize = 12.sp, color = HandyColors.Accent) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = HandyColors.Accent) }
         }
     }
 }
@@ -714,7 +714,7 @@ private fun GroupDialog(people: List<Person>, groups: Map<String, String>, onClo
                     groups.forEach { (id, title) -> HSecondaryButton(title, Modifier.fillMaxWidth(), enabled = !busy) { finish(id, title) } }
                     Text(t("A group belongs to one account (Google, the phone…). People saved in another account can't join it."), fontSize = 11.sp, color = Handy.palette.textSecondary)
                 }
-                problem?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
+                problem?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
                 if (busy) WorkProgress("Adding them…")
             }
         },

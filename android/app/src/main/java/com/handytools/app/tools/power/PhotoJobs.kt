@@ -213,7 +213,7 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
         }
         if (photo == null) Text(t("Choose a photo above to start."), color = Handy.palette.textSecondary)
         if (working) WorkProgress("Working on your photo…")
-        error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+        error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         val o = out
         if (o != null && photo != null && !working) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

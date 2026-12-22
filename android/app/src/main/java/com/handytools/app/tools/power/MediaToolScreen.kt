@@ -573,7 +573,7 @@ fun MediaToolScreen() {
             }
             1 -> {
                 Spacer(Modifier.height(10.dp))
-                Pill("Runs natively · subject segmentation on the phone")
+                Pill("Works on your phone")
                 ChipRowScroll { BG_MODES.forEachIndexed { i, l -> HChip(l, bgSel == i) {
                     if (i == 4) backdropPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) else bgSel = i } } }
                 if (bgSel == 4) backdrop?.let { b ->
@@ -679,13 +679,13 @@ fun MediaToolScreen() {
                 HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working && room && (if (needsVideo) hasVideo else hasPhoto)) { convert() }
                 if (needsVideo && !hasVideo && hasPhoto) NoteText(com.handytools.app.I18n.t("That one needs a video — tap Video above."))
                 if (!needsVideo && !hasPhoto && hasVideo) NoteText(com.handytools.app.I18n.t("That one needs a photo — tap Choose photo above."))
-                Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) { Pill("Runs natively") }
+                Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) { Pill("Works on your phone") }
                 NoteText(if (convSel == 4) "Pulls the soundtrack out losslessly as M4A (phones can't write MP3 natively; M4A plays everywhere)." else "HEIC and video conversion use the phone's own codecs. Nothing is uploaded.")
             }
         }
 
         status?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = if (statusIsError) HandyColors.Danger else Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
+            Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = if (statusIsError) HandyColors.Danger else Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
         }
         if (ready.isNotEmpty() && !working) {
             Spacer(Modifier.height(12.dp))

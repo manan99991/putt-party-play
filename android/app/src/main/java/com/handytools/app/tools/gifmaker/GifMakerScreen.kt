@@ -161,7 +161,7 @@ fun GifMakerScreen() {
         }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton(com.handytools.app.I18n.t("Record one now"), Modifier.testTag("tool-record"), enabled = !busy) { camera() }
-        status?.let { Spacer(Modifier.size(10.dp)); Text(it, color = Handy.palette.textSecondary, fontSize = 13.sp) }
+        status?.let { Spacer(Modifier.size(10.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
 
         preview?.let { bmp ->
             Spacer(Modifier.size(16.dp))

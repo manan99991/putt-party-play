@@ -179,7 +179,7 @@ private fun ScanTab() {
 @Composable
 private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
     val ctx = LocalContext.current
-    SectionLabel("Result · " + kindLabel(d.kind))
+    SectionLabel(com.handytools.app.I18n.t("Result") + " · " + com.handytools.app.I18n.t(kindLabel(d.kind)))
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             when (d.kind) {

@@ -265,7 +265,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 HSecondaryButton(I18n.t("Free up more")) { s.reset(); scan() }
             }
         }
-        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         if (stage == "start" || stage == "done") footer()
     }
     looking?.let { CompareSheet(it, lookingVideo) { looking = null } }

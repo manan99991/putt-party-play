@@ -249,7 +249,7 @@ fun SafetyToolScreen() {
                     if (!hasPhotos(ctx)) askPhotos.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                     else checkNewest()
                 }
-                msgNote?.let { Text(it, color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                msgNote?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
             }
             1 -> {
                 OutlinedTextField(value = link, onValueChange = { link = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(com.handytools.app.I18n.t("Paste a link…")) })
@@ -388,7 +388,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Text(com.handytools.app.I18n.t("✅"), fontSize = 15.sp, modifier = Modifier.padding(end = 10.dp))
                 Column {
                     Text(com.handytools.app.I18n.t("What to do"), fontWeight = FontWeight.SemiBold)
-                    c.advice.forEach { Text(it, color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)) }
+                    c.advice.forEach { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)) }
                 }
             }
             if (aiBusy || aiText.isNotEmpty()) {

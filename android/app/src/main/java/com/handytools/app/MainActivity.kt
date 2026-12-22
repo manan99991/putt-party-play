@@ -113,14 +113,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         RatingAsk.detach(this)
-        com.handytools.app.tools.ShareCheck.onPause()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         RatingAsk.attach(this)
-        com.handytools.app.tools.ShareCheck.onResume()
         // Never over a CI screenshot or QA route: those runs must show the app's own screens.
         if (intent?.getStringExtra("route") == null) checkForUpdate()
     }
@@ -166,7 +164,6 @@ class MainActivity : ComponentActivity() {
                     com.handytools.app.ui.LocalOpenPaywall provides { nav.navigate("paywall") },
                     LocalOpenTool provides { r: String -> openTool(r) }
                 ) {
-                com.handytools.app.tools.ShareCheckDialog()
                 // A warm deep link (route delivered via onNewIntent) navigates here. launchSingleTop
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
@@ -379,6 +376,8 @@ class MainActivity : ComponentActivity() {
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
                     com.handytools.app.tools.ReadyLine { r -> nav.navigate(r) { launchSingleTop = true } }
                 }
+                // What a tool made, seen before it's saved or shared.
+                com.handytools.app.tools.LookFirstHost()
                 // After any delete: where it went and that it can come back (overlays every screen).
                 com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).

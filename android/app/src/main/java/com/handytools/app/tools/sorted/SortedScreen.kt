@@ -113,7 +113,7 @@ fun SortedScreen() {
             }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading it…"), color = Handy.palette.textSecondary) }
-        error?.let { Spacer(Modifier.size(12.dp)); Text(it, color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
+        error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
 
         val p = parsed; val d = draft
         if (p != null && d != null) {

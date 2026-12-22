@@ -429,7 +429,7 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
                 if (ok) HandyHaptics.success(ctx)
             }
             HSecondaryButton("Share") { Share.files(ctx, result.files, if (result.files.map { mimeFor(it) }.toSet().size == 1) mimeFor(result.files[0]) else "audio/*") }
-            saved?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            saved?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
             Text(t(again), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent,
                 modifier = Modifier.clickable { onAgain() }.padding(vertical = 6.dp))
         }

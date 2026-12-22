@@ -289,7 +289,7 @@ private fun LostScreenEditor(onClose: () -> Unit) {
                 t("Done. Lock your phone to see it.")
             }.getOrElse { t("Tenzy couldn't set the lock screen on this phone.") }
         }
-        done?.let { Spacer(Modifier.height(8.dp)); Text(it, fontWeight = FontWeight.SemiBold) }
+        done?.let { Spacer(Modifier.height(8.dp)); Text(com.handytools.app.I18n.t(it), fontWeight = FontWeight.SemiBold) }
         Spacer(Modifier.height(8.dp))
         HSecondaryButton("Close") { onClose() }
     }

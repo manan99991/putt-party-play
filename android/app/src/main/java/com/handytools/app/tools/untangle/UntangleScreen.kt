@@ -243,7 +243,7 @@ fun UntangleScreen() {
             }
             if (voice.running) Text(t("Listening… say everything you need to do, and how you feel."), fontSize = 12.sp, color = HandyColors.Accent)
             if (reading) WorkProgress("Reading your screenshot…")
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
             s.think?.let { words ->
                 val openTool = com.handytools.app.LocalOpenTool.current
                 HCard(Modifier.fillMaxWidth().testTag("untangle-think")) {

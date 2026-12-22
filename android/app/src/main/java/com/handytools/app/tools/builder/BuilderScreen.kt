@@ -352,7 +352,7 @@ fun BuilderScreen() {
             }
         }
 
-        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null } }
 
         Spacer(Modifier.weight(1f))
@@ -507,7 +507,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         OutlinedTextField(chain.name, { chain = chain.copy(name = it) }, Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name your tool")) }, singleLine = true)
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
             Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        hint?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
+        hint?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
         Text(if (chain.steps.isEmpty()) "You give it a photo, text, a video, a recording or a PDF. The first step decides which." else "You give it ${chain.start.label}", style = MaterialTheme.typography.titleSmall)
         chain.steps.forEachIndexed { i, s ->
             HCard(Modifier.fillMaxWidth()) {
@@ -1148,7 +1148,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(chain.name, chain.steps.joinToString("  ›  ") { it.block.title })
-        ExtraSteps.unavailable(ctx, chain)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        ExtraSteps.unavailable(ctx, chain)?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         if (memeStep != null) {
             OutlinedTextField(memeTop, { memeTop = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Top line")) })
             OutlinedTextField(memeBottom, { memeBottom = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Bottom line")) })
@@ -1193,7 +1193,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else if (chain.flipbook) "Pick 2–20 photos. They flip like the pages of a book." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         if (busy) RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
-        message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        message?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         when (val r = result) {
             is Payload.Words -> {
                 Text(r.text, style = MaterialTheme.typography.bodyMedium)
@@ -1311,6 +1311,12 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     }
                     if (restyling) Text(com.handytools.app.I18n.t("Making that look…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                if (!r.ext.equals("gif", ignoreCase = true)) {
+                    // The PDF, sound, sheet or picture itself, not just its size.
+                    var peek by remember(r) { mutableStateOf<File?>(null) }
+                    LaunchedEffect(r) { peek = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = r.ext)).also { it.writeBytes(r.bytes) } }.getOrNull() } }
+                    peek?.let { f -> Column(Modifier.testTag("run-preview")) { com.handytools.app.tools.power.FilePreview(com.handytools.app.tools.Share.address(ctx, f)) } }
+                }
                 Text("${r.bytes.size / 1024} KB · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
                 HPrimaryButton("Save or share") {
                     val f = File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = r.ext)).also { it.writeBytes(r.bytes) }
@@ -1396,7 +1402,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             val files = ok.mapNotNull { it.file }
             if (files.isNotEmpty()) {
                 val mime = files.map { it.extension }.distinct().singleOrNull()?.let { mimeFor(it) } ?: "*/*"
-                HPrimaryButton("Save or share all (${files.size})") { Share.files(ctx, files, mime) }
+                HPrimaryButton("Save or share all (${files.size})") { com.handytools.app.tools.LookFirst.show(files, mime) }
             }
             val texts = ok.mapNotNull { b -> b.text?.let { "$noun ${b.n}\n$it" } }
             if (texts.isNotEmpty()) HSecondaryButton("Copy all text") {

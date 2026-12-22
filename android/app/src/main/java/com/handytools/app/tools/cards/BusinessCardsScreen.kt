@@ -232,7 +232,7 @@ fun BusinessCardsScreen() {
             }
             notCards.toList().forEach { txt -> NotACard(txt) { notCards.remove(txt) } }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = Color(0xFF16A34A)) }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         }
     }
 }

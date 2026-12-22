@@ -316,7 +316,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
 }
 
-@Composable private fun note(s: String) = Text(s, color = Handy.palette.textSecondary, fontSize = 12.sp)
+@Composable private fun note(s: String) = Text(com.handytools.app.I18n.t(s), color = Handy.palette.textSecondary, fontSize = 12.sp)
 
 private fun canRun(mode: VMode, start: Float, end: Float, durMs: Long): Boolean = when (mode) {
     VMode.TRIM -> end - start >= 0.5f && (start > 0.05f || end < durMs / 1000f - 0.05f)

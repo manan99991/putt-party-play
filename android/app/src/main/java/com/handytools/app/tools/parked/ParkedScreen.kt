@@ -174,7 +174,7 @@ fun ParkedScreen() {
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     if (note.isNotBlank()) {
-                        Text(note, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
+                        Text(com.handytools.app.I18n.t(note), color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
                     }
                     // An old pin may be from before the last drive (29 Nov, Manan: a 5-day-old pin while the car was home).
                     val at = prefs.getLong("at", 0L)

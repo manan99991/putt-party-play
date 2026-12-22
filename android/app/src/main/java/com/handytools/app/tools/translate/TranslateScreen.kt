@@ -89,7 +89,7 @@ fun TranslateScreen() {
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
         Spacer(Modifier.size(12.dp))
         HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && !overQuota && input.isNotBlank(), modifier = Modifier.fillMaxWidth()) { translate() }
-        error?.let { Text(it, color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+        error?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
         if (output.isNotEmpty()) {
             Spacer(Modifier.size(12.dp))
             Text(output, style = MaterialTheme.typography.bodyLarge, modifier = Modifier

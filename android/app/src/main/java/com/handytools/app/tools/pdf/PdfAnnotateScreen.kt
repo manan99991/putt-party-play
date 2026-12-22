@@ -119,7 +119,7 @@ fun PdfAnnotateScreen() {
                         src = f; count = n; page = 0; marks.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Highlights and pen marks written into the page — every PDF app shows them.") { AnnotateExample() }
             }
             else -> {
@@ -163,7 +163,7 @@ fun PdfAnnotateScreen() {
                     Spacer(Modifier.weight(1f))
                     Text(countLine(total, "1 mark", "marks"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935)) }
                 Spacer(Modifier.height(10.dp))
                 if (working) WorkProgress("Writing your marks into the PDF…")
                 HPrimaryButton(if (working) "Working…" else "Apply & preview", enabled = total > 0 && !working, modifier = Modifier.testTag("annotate-go")) {

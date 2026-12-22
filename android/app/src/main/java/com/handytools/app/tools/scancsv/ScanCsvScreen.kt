@@ -173,7 +173,7 @@ fun ScanCsvScreen() {
                     TextButton({ DataGrabSession.text = ""; error = null }, Modifier.testTag("datagrab-restart")) { Text(t("Start over"), color = HandyColors.Accent) }
                 }
             }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         }
     }
 }

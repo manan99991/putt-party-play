@@ -269,7 +269,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
             Text(t(text), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.testTag("measure-step"))
         }
         MeasureFlow.readout(job, p, ar.aim, closed, metric)?.let {
-            Text(it, Modifier.align(Alignment.BottomCenter).padding(12.dp).background(Color(0x99000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 6.dp),
+            Text(com.handytools.app.I18n.t(it), Modifier.align(Alignment.BottomCenter).padding(12.dp).background(Color(0x99000000), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 6.dp),
                 fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }
     }

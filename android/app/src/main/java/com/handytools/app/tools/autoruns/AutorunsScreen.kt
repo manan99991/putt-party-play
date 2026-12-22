@@ -50,6 +50,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.handytools.app.ui.dragSelectArea
+import com.handytools.app.ui.dragSelectRow
 import com.handytools.app.I18n
 import com.handytools.app.Permissions
 import com.handytools.app.ui.BackArrow
@@ -220,7 +222,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
             Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same picture size, same frame rate, checked frame by frame.")}",
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy today — every video is already a sensible size."), color = Handy.palette.textSecondary)
         ready.forEach { s ->
             HCard(Modifier.fillMaxWidth().testTag("smartvideo-row")) {
@@ -562,10 +564,12 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
             return@Column
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         if (g.isEmpty() && done == null) Text(I18n.t("Nothing to tidy — no old screenshots, copies or look-alikes."), color = Handy.palette.textSecondary)
-        g.forEach { grp ->
-            HCard(Modifier.fillMaxWidth().testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
+        // Hold one and slide over the others to pick them together.
+        val drag = com.handytools.app.ui.rememberDragSelect({ it in picked }) { id, on -> if (on) { if (id !in picked) picked.add(id) } else picked.remove(id); sure = false }
+        Column(Modifier.dragSelectArea(drag), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) { g.forEach { grp ->
+            HCard(Modifier.fillMaxWidth().dragSelectRow(drag, grp.id).testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -574,7 +578,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
                     androidx.compose.material3.Checkbox(grp.id in picked, { on -> if (on) picked.add(grp.id) else picked.remove(grp.id); sure = false })
                 }
             }
-        }
+        } }
         val chosen = g.filter { it.id in picked }
         if (chosen.isNotEmpty()) {
             val uris = chosen.flatMap { it.remove }
@@ -629,7 +633,7 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
             LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
             return@Column
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         val day = java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault())
         if (!cards) {
             val list = f.first

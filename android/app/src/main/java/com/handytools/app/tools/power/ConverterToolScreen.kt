@@ -410,7 +410,7 @@ fun ConverterToolScreen() {
         // ---- error ----
         error?.let {
             Spacer(Modifier.height(HandyTokens.Space12))
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
+            Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Danger)
         }
 
         // ---- result ----
@@ -424,7 +424,7 @@ fun ConverterToolScreen() {
                         Spacer(Modifier.width(HandyTokens.Space12))
                         Column(Modifier.weight(1f)) {
                             Text(com.handytools.app.I18n.t("Converted"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            resultSummary?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+                            resultSummary?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
                         }
                     }
                     // Preview the actual output before saving/sharing — a thumbnail of the first result.
@@ -442,6 +442,7 @@ fun ConverterToolScreen() {
                     HSecondaryButton(if (out.size == 1) "Share" else "Share all ${out.size}") {
                         if (out.size == 1) Share.file(ctx, out.first(), resultMime) else Share.files(ctx, out, resultMime)
                     }
+                    if (out.size > 1) com.handytools.app.ui.HTextButton("See them all") { com.handytools.app.tools.LookFirst.show(out, resultMime) }
                     if (out.size > 1) NoteText(com.handytools.app.I18n.t("“Save all” writes every file to a folder you pick; Share hands them all over at once."))
                     savedNote?.let { NoteText(it) }
                 }

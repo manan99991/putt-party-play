@@ -144,7 +144,7 @@ fun PdfConvertScreen() {
                             else I18n.fmt("%@ rows × %@ columns — numbers kept as numbers.", "${rows.size}", "${rows.maxOf { it.size }}")
                     }
                 }
-                tableNote?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("convert-table-note")) }
+                tableNote?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("convert-table-note")) }
                 if (tableRows.size >= 2) {
                     Spacer(Modifier.size(8.dp))
                     HSecondaryButton("Open in Excel or Sheets") {
@@ -161,7 +161,7 @@ fun PdfConvertScreen() {
                 ResultCard(images.first(), if (png) "image/png" else "image/jpeg", remember(images) { android.graphics.BitmapFactory.decodeFile(images.first().path) },
                     "${images.size} " + I18n.t("photos, one per page")) { images = emptyList(); src = null }
                 Spacer(Modifier.size(8.dp))
-                if (images.size > 1) HSecondaryButton("Share all ${images.size} photos") { Share.files(ctx, images, if (png) "image/png" else "image/jpeg") }
+                if (images.size > 1) HSecondaryButton("Share all ${images.size} photos") { com.handytools.app.tools.LookFirst.show(images, if (png) "image/png" else "image/jpeg") }
             }
             else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("$name.pdf · ${PdfCore.pageCount(s)} " + I18n.t("pages"), color = MaterialTheme.colorScheme.onBackground)
@@ -185,7 +185,7 @@ fun PdfConvertScreen() {
                     Text(I18n.t("PNG (lossless, larger)"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
                     androidx.compose.material3.Switch(png, { png = it })
                 }
-                progress?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary) }
+                progress?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary) }
                 HPrimaryButton("Turn into photos", enabled = progress == null, modifier = Modifier.testTag("pdf-to-images")) {
                     scope.launch {
                         val only = PdfConvert.pages(PdfCore.pageCount(s), all, from, to)

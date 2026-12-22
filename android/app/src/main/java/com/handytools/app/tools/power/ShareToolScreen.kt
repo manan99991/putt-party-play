@@ -267,7 +267,7 @@ private fun ShareSendPanel(st: ShareSendState) {
         Spacer(Modifier.height(10.dp))
         HSecondaryButton("Send another way (share sheet)") { shareSheet(ctx, uri, st.mime) }
     }
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
     if (st.phase in 1..4) {
         NoteText(com.handytools.app.I18n.t("Both phones must be on the SAME Wi-Fi. On an iPhone, Safari may warn the link “isn't private/secure” — that's normal for a direct phone-to-phone link, not an error: tap “Show IP Address” if offered, then “Continue”, then “Download file”. Nothing is uploaded."))
     }
@@ -336,7 +336,7 @@ private fun ShareQrPanel(st: ShareQrState) {
         st.status = if (st.bitmap == null) "That's too long for one QR code — shorten it a little." else null
         HandyHaptics.light(ctx)
     }
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
     st.bitmap?.let { bmp ->
         Spacer(Modifier.height(14.dp))
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -413,7 +413,7 @@ private fun ShareScanPanel(st: ShareScanState) {
             }
         }
     }
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Amber, modifier = Modifier.padding(top = 10.dp)) }
 
     st.decoded?.let { d -> Spacer(Modifier.height(14.dp)); ShareScanResult(d) }
     NoteText(com.handytools.app.I18n.t("Codes are read on the phone. Links get checked against Tenzy's scam rules before you open them."))
@@ -460,7 +460,7 @@ private fun ShareScanResult(d: QrDecoded) {
                                 ShareEngine.copy(ctx, "Wi-Fi password", creds.password); Toast.makeText(ctx, com.handytools.app.I18n.t("Password copied"), Toast.LENGTH_SHORT).show()
                             }
                         }
-                        joinStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
+                        joinStatus?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
                     }
                 }
                 QrKind.CONTACT -> {
@@ -548,7 +548,7 @@ private fun ShareWifiPanel(st: ShareWifiState, onShareQr: (String) -> Unit) {
     val locPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> locGranted = ok; refresh() }
     LaunchedEffect(Unit) { refresh() }
 
-    Pill("Runs natively · reads the current network")
+    Pill("Works on your phone")
     val info = st.info
     if (info == null) {
         PreviewBox(minHeight = 120.dp) { Text(com.handytools.app.I18n.t("Reading your connection…"), color = Handy.palette.textSecondary) }

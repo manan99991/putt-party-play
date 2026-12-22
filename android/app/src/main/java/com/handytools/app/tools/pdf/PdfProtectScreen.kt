@@ -253,7 +253,7 @@ fun PdfProtectScreen() {
                     Text(if (plan.isEmpty()) t("Turn something on above.") else plan.joinToString(" · ") { t(it) }, Modifier.testTag("protect-summary"),
                         fontSize = 12.sp, color = if (plan.isEmpty()) Color(0xFFF5A623) else MaterialTheme.colorScheme.onSurface)
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Danger) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Danger) }
                 val ready = if (locked) pw.isNotEmpty() else PdfSecureRules.ready(current, useLock, pw, pw2)
                 if (working) WorkProgress("Protecting every page…", progress.first, progress.second)
                 else HPrimaryButton(if (locked) "Remove password" else "Protect PDF", Modifier.testTag("protect-run"), enabled = ready) {

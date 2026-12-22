@@ -185,12 +185,12 @@ fun TextStudioScreen() {
                 color = Handy.palette.textSecondary, modifier = Modifier.testTag("textstudio-rules-note"))
             if (working) WorkProgress("Working on your text…")
             else HPrimaryButton(TextWork.label(action, tone).let { t(it) }, Modifier.fillMaxWidth().testTag("textstudio-run"), enabled = text.isNotBlank()) { run() }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
 
             if (output.isNotEmpty()) HCard(Modifier.fillMaxWidth().testTag("textstudio-output")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(output, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.testTag("textstudio-output-text"))
-                    if (note.isNotEmpty()) Text(note, fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    if (note.isNotEmpty()) Text(com.handytools.app.I18n.t(note), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Copy", Modifier.weight(1f)) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Text", output)) }
                         HSecondaryButton("Share", Modifier.weight(1f)) { Share.text(ctx, output) }

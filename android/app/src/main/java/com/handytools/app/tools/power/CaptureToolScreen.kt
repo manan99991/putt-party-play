@@ -216,7 +216,7 @@ fun ColumnScope.CapturePanel() {
             val f = withContext(Dispatchers.IO) {
                 runCatching { CaptureImages.toPdf(bmp, File(ctx.cacheDir, (result?.let { CaptureClassifier.fileStem(it) } ?: "capture") + ".pdf")) }.getOrNull()
             }
-            if (f == null) toast(ctx, "Couldn't make the PDF — try again.") else Share.file(ctx, f, "application/pdf")
+            if (f == null) toast(ctx, "Couldn't make the PDF — try again.") else com.handytools.app.tools.LookFirst.show(f, "application/pdf")
         }
     }
 
@@ -269,7 +269,7 @@ fun ColumnScope.CapturePanel() {
 
         if (busy) Text(com.handytools.app.I18n.t("Reading the text…"), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12))
         status?.let { Spacer(Modifier.height(HandyTokens.Space12)); Pill(it, HandyColors.Amber) }
-        quotaNote?.let { Spacer(Modifier.height(HandyTokens.Space12)); Text(it, style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent) }
+        quotaNote?.let { Spacer(Modifier.height(HandyTokens.Space12)); Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent) }
 
         val r = result
         if (r != null) {
@@ -364,7 +364,7 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
             ActionButton("📊 Export items to spreadsheet (CSV)", false) {
                 val f = File(ctx.cacheDir, CaptureClassifier.fileStem(r) + ".csv")
                 runCatching { f.writeText(CaptureClassifier.csv(r)) }
-                    .onSuccess { Share.file(ctx, f, "text/csv") }
+                    .onSuccess { com.handytools.app.tools.LookFirst.show(f, "text/csv") }
                     .onFailure { toast(ctx, "Couldn't write the CSV — try again.") }
             }
             ActionButton(readLabel, false, onSpeak)
@@ -462,7 +462,7 @@ private fun InlineTranslate(text: String) {
             }
             .addOnFailureListener { error = "Couldn't download the $otherName pack (needs a connection once). Text copied for any translator."; working = false; translator.close(); copy(ctx, text) }
     }
-    error?.let { Text(it, color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = HandyTokens.Space8)) }
+    error?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = HandyTokens.Space8)) }
     if (output.isNotEmpty()) {
         Spacer(Modifier.height(HandyTokens.Space8))
         HCard(Modifier.fillMaxWidth()) {

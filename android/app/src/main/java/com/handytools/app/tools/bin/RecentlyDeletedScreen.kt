@@ -39,7 +39,7 @@ fun RecentlyDeletedScreen() {
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)
     ) {
         ToolHeader(I18n.t("Recently deleted"), I18n.t("Deleted things stay here for 30 days. Put one back with a tap; after 30 days it's removed for good."))
-        note?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall) }
         if (entries.isEmpty()) Text(I18n.t("Nothing deleted in the last 30 days."), color = Handy.palette.textSecondary)
         entries.forEach { e ->
             HCard(Modifier.fillMaxWidth()) {

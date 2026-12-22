@@ -408,14 +408,14 @@ fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boole
 /** Text: no chrome, accent label, 44dp. */
 @Composable
 fun HTextButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = modifier.height(44.dp).semantics { contentDescription = text }) { Text(text, style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
+    TextButton(onClick = onClick, modifier = modifier.height(44.dp).semantics { contentDescription = text }) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent) }
 }
 
 /** Compact primary used inside cards (40dp). */
 @Composable
 fun HCompactButton(text: String, onClick: () -> Unit) {
     Button(onClick = onClick, modifier = Modifier.height(HandyTokens.CompactButtonHeight).semantics { contentDescription = text },
-        contentPadding = ButtonDefaults.ButtonWithIconContentPadding) { Text(text, style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp)) }
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp)) }
 }
 
 /** Level-1 card: surface + hairline. */
@@ -484,9 +484,9 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
                 Icon(Icons.Outlined.Shield, null, Modifier.size(24.dp), tint = HandyColors.Amber)
                 Spacer(Modifier.width(HandyTokens.Space12))
                 Column {
-                    Text(title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp))
+                    Text(com.handytools.app.I18n.t(title), style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp))
                     Spacer(Modifier.height(HandyTokens.Space4))
-                    Text(why, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp))
+                    Text(com.handytools.app.I18n.t(why), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp))
                     if (privacy != null) {
                         Spacer(Modifier.height(HandyTokens.Space4))
                         Text(privacy, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -552,7 +552,7 @@ fun BigToggle(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
             Modifier.fillMaxWidth().height(56.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(label, style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(label), style = MaterialTheme.typography.bodyLarge)
             Switch(checked = on, onCheckedChange = { v -> HandyHaptics.light(ctx); onToggle(v) },
                 modifier = Modifier.semantics { contentDescription = label },
                 colors = SwitchDefaults.colors(checkedTrackColor = HandyColors.Accent, checkedThumbColor = Color.White))
@@ -623,7 +623,7 @@ fun EmptyState(icon: ImageVector, line: String, sub: String? = null) {
             Icon(icon, null, Modifier.size(28.dp), tint = HandyColors.Accent)
         }
         Spacer(Modifier.height(HandyTokens.Space16))
-        Text(line, style = MaterialTheme.typography.bodyLarge)
-        if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space4))
+        Text(com.handytools.app.I18n.t(line), style = MaterialTheme.typography.bodyLarge)
+        if (sub != null) Text(com.handytools.app.I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space4))
     }
 }

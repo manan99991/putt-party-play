@@ -107,7 +107,7 @@ internal fun DocMergePanel(st: DocMergeState) {
             val total = out.sumOf { it.length() }
             st.status = "Done · ${out.size} file${if (out.size > 1) "s" else ""} · ${DocEngine.prettySize(total)}"
             HandyHaptics.success(ctx)
-            Share.files(ctx, out, mime)
+            com.handytools.app.tools.LookFirst.show(out, mime)
         }
     }
 
@@ -193,7 +193,7 @@ internal fun DocMergePanel(st: DocMergeState) {
     }
     if (!hasRoom) Text("You've done today's ${Limits.FREE_PDF_OPS_PER_DAY} free PDF jobs. Go Pro for unlimited.",
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
     NoteText(com.handytools.app.I18n.t("Reorder with the arrows. Everything is rebuilt page by page on the phone; PDF → images shares up to 20 pages as JPEGs."))
 }
 

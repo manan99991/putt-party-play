@@ -141,7 +141,7 @@ fun StitchToolScreen() {
         val bmp = result ?: return
         scope.launch {
             val f = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, "Tenzy-long-${System.currentTimeMillis()}.pdf").also { StitchExtras.pdf(bmp, it) } }.getOrNull() }
-            if (f != null) Share.file(ctx, f, "application/pdf") else error = "The PDF couldn't be made. Save it as a picture instead."
+            if (f != null) com.handytools.app.tools.LookFirst.show(f, "application/pdf") else error = "The PDF couldn't be made. Save it as a picture instead."
         }
     }
 

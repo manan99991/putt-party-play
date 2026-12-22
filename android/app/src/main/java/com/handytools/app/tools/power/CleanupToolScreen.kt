@@ -384,7 +384,7 @@ private fun SpaceTab(
         )
         if (scanning) { LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()); Spacer(Modifier.height(12.dp)) }
         HPrimaryButton(if (scanning) "Scanning…" else if (scan != null) "Rescan" else "Scan photos & videos", enabled = granted && !scanning) { onScan() }
-        status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }
+        status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }
         if (scan != null) {
             Spacer(Modifier.height(8.dp))
             if (reclaim >= 1_000_000_000L) {
@@ -658,7 +658,7 @@ private fun ContactsTab(
     val noNumber = report.incomplete.count { it.hasName && !it.hasNumber }
     val empties = report.incomplete.count { !it.hasName && !it.hasNumber }
     SectionLabel("${groups.size} likely duplicate${if (groups.size == 1) "" else "s"} · $noName with no name · $noNumber with no number")
-    note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(bottom = 6.dp)) }
+    note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(bottom = 6.dp)) }
     if (groups.isEmpty() && empties == 0) EmptyState(Icons.Outlined.Contacts, "Contacts are tidy. ✓", "${report.total} contacts, no duplicates found.")
     groups.forEach { g ->
         val key = g.map { it.contactId }.sorted().joinToString(",")
@@ -698,7 +698,7 @@ private fun TrashTab(items: List<CleanItem>, modern: Boolean, status: String?, o
     }
     SectionLabel("${items.size} items · ${CleanupEngine.human(items.sumOf { it.size })} · " + if (modern) "auto-deleted after 30 days" else "kept until you delete forever")
     ThumbGridReadOnly(items.take(GRID_CAP))
-    status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 8.dp)) }
+    status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 8.dp)) }
     Spacer(Modifier.height(12.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HSecondaryButton("Restore all", Modifier.weight(1f)) { onRestore() }

@@ -138,7 +138,7 @@ fun LensContent() {
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String?) {}
             override fun onDone(id: String?) {
-                if (id == "lens-save") ContextCompat.getMainExecutor(ctx).execute { savingAudio = false; Share.file(ctx, f, "audio/x-wav") }
+                if (id == "lens-save") ContextCompat.getMainExecutor(ctx).execute { savingAudio = false; com.handytools.app.tools.LookFirst.show(f, "audio/x-wav") }
             }
             override fun onError(id: String?) { ContextCompat.getMainExecutor(ctx).execute { savingAudio = false; error = "Couldn't save the audio on this phone." } }
         })
@@ -174,7 +174,7 @@ fun LensContent() {
             HSecondaryButton("PDF", Modifier.weight(1f).testTag("lens-pdf")) { pdf.launch("application/pdf") }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading the text…"), color = Handy.palette.textSecondary) }
-        error?.let { Spacer(Modifier.size(12.dp)); Text(it, color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
+        error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
 
         if (hasText) {
             Spacer(Modifier.size(12.dp))

@@ -138,7 +138,7 @@ private fun ComparePanel() {
             HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         if (busy) WorkProgress("Reading prices…")
-        note?.let { Text(it, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
         rows.forEachIndexed { i, row ->
             val r = ranked.firstOrNull { it.entry.id == row.id }
             HCard(Modifier.fillMaxWidth()) {

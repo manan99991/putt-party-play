@@ -10,6 +10,9 @@ object Share {
     private fun uri(ctx: Context, file: File) =
         FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file)
 
+    /** The address other pages and apps can open [file] at. */
+    fun address(ctx: Context, file: File): android.net.Uri = uri(ctx, file)
+
     fun file(ctx: Context, file: File, mime: String) {
         com.handytools.app.RatingAsk.keptSomething(ctx)
         val i = Intent(Intent.ACTION_SEND).setType(mime)

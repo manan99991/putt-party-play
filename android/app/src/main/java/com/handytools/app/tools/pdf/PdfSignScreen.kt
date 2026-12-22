@@ -117,7 +117,7 @@ fun PdfSignScreen() {
                         src = f; count = n; page = 0; stamps.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Your signature and the date, placed on the line — the page stays sharp.") { SignExample() }
             }
             else -> {
@@ -211,7 +211,7 @@ fun PdfSignScreen() {
                         }
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
                 Spacer(Modifier.height(12.dp))
                 if (working) WorkProgress("Signing your PDF…")
                 HPrimaryButton(if (working) "Working…" else "Sign & preview", enabled = total > 0 && !working, modifier = Modifier.testTag("sign-go")) {

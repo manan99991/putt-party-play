@@ -358,7 +358,7 @@ fun TranslateToolScreen() {
                 HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && input.isNotBlank() && from != to) { translateText() }
                 if (working) HSecondaryButton("Cancel", modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { cancelText() }
                 if (from == to) { Text(com.handytools.app.I18n.t("Pick two different languages to translate."), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
-                textError?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                textError?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 if (output.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
@@ -368,7 +368,7 @@ fun TranslateToolScreen() {
                             Text(output, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
                         }
                     }
-                    ttsNote?.let { Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                    ttsNote?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Speak", modifier = Modifier.weight(1f)) { speak(output, to) }
@@ -406,7 +406,7 @@ fun TranslateToolScreen() {
                         library.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     }
                 }
-                camStatus?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                camStatus?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 if (camLines.isNotEmpty()) {
                     SectionLabel("Translated lines")
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -438,7 +438,7 @@ fun TranslateToolScreen() {
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Pill("Runs natively")
+                Pill("Works on your phone")
                 Text(com.handytools.app.I18n.t("Text is recognised and the translation is drawn over it in place, on the phone. Reads Latin-alphabet text (Spanish, French, German, Italian, Portuguese…)."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
@@ -465,8 +465,8 @@ fun TranslateToolScreen() {
                 Spacer(Modifier.height(8.dp))
                 HSecondaryButton(com.handytools.app.I18n.t("Face to face"), Modifier.fillMaxWidth().testTag("translate-face")) { faceToFace = true }
                 Text(com.handytools.app.I18n.t("Lay the phone between you. Each side reads its own half."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
-                convStatus?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
-                ttsNote?.let { Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                convStatus?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                ttsNote?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                 if (log.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

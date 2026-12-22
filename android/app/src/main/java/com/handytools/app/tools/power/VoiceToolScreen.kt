@@ -458,7 +458,7 @@ fun VoiceToolScreen() {
             }
             HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch("audio/*") }
         }
-        status?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+        status?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
 
         val take = current
         if (take != null && !recording) {
@@ -479,7 +479,7 @@ fun VoiceToolScreen() {
                         if (transcript.isEmpty()) Text(transcriptNote ?: "(no speech recognised)", color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else {
                             Text(transcript, style = MaterialTheme.typography.bodyMedium)
-                            transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
+                            transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
                         }
                     }
                 }

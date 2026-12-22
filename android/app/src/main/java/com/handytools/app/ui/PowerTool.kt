@@ -277,7 +277,7 @@ fun toolTint(route: String): Color = when (route) {
 @Composable
 fun SectionLabel(text: String) {
     Text(
-        text.uppercase(), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary,
+        com.handytools.app.I18n.t(text).uppercase(), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary,
         modifier = Modifier.padding(top = 12.dp, bottom = 6.dp, start = 2.dp)
     )
 }
@@ -285,14 +285,14 @@ fun SectionLabel(text: String) {
 /** Muted explanatory footnote, like the prototype's .note */
 @Composable
 fun NoteText(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
+    Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 12.dp))
 }
 
-/** "Runs natively" / status pill, like the prototype's .tag */
+/** "Works on your phone" / status pill, like the prototype's .tag */
 @Composable
 fun Pill(text: String, tint: Color = HandyColors.Accent) {
     Text(
-        text, style = MaterialTheme.typography.labelSmall, color = tint,
+        com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelSmall, color = tint,
         modifier = Modifier.padding(bottom = 8.dp).clip(RoundedCornerShape(50)).background(tint.copy(alpha = 0.16f)).padding(horizontal = 9.dp, vertical = 3.dp)
     )
 }
