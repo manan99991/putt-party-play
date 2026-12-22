@@ -1370,7 +1370,7 @@ struct BuilderView: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("All helpers")).font(.nunito(size: 32, weight: .bold)).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
-                Text(String(format: L("%d helpers, all on your phone"), Set(homeTabs.flatMap(\.tools)).count))
+                Text(L("Every tool, by what it works on"))
                     .font(.nunito(size: 15)).foregroundStyle(HandyColor.textSecondary)
             }
             HStack(spacing: 8) {
