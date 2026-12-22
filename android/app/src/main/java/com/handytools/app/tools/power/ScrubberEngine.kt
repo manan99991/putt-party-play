@@ -10,12 +10,23 @@ import android.graphics.Rect
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
+import androidx.media3.common.Effect
+import androidx.media3.common.MediaItem
+import androidx.media3.effect.BitmapOverlay
+import androidx.media3.effect.OverlayEffect
+import androidx.media3.effect.TextureOverlay
+import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.Effects
+import androidx.media3.transformer.Transformer
+import com.google.common.collect.ImmutableList
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -278,6 +289,21 @@ internal object ScrubberEngine {
             try { r.release() } catch (_: Exception) {}
         }
         return out
+    }
+
+    /** The clean video in a file: [why] is null when it worked, [found] says whether anything was there to hide. */
+    data class Scrubbed(val why: String?, val found: Boolean)
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    suspend fun scrubVideo(ctx: Context, src: Uri, out: File, faces: Boolean, text: Boolean, progress: (Float) -> Unit = {}): Scrubbed {
+        val info = withContext(Dispatchers.IO) { videoInfo(ctx, src) }
+        val rects = withContext(Dispatchers.IO) { detectVideoBoxes(ctx, src, faces, text) }
+        val bmp = if (info != null) overlayBitmap(info.width, info.height, rects) else null
+        val effects = ArrayList<Effect>()
+        if (bmp != null) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(BitmapOverlay.createStaticBitmapOverlay(bmp))))
+        val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
+        val why = VideoJob.run(progress) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        return Scrubbed(why, rects.isNotEmpty())
     }
 
     private fun scaleRect(r: Rect, sx: Float, sy: Float) = Rect(
