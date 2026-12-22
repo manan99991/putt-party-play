@@ -270,7 +270,7 @@ class NewWorkOnDeviceTest {
     @Test fun pagesOpenBelowTheClockWithAWayOut() {
         val device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         val bar = ctx.resources.getIdentifier("status_bar_height", "dimen", "android").let { if (it > 0) ctx.resources.getDimensionPixelSize(it) else 1 }
-        Onboarding.markSeen(ctx)
+        com.handytools.app.ui.Onboarding.markSeen(ctx)
         for (route in listOf("builder", "recentlydeleted", "planner", "video", "sorted", "settings")) {
             ctx.startActivity(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", route).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
             val back = device.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.descContains("Back").pkg(ctx.packageName)), 30_000)
