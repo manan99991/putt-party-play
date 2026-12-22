@@ -159,7 +159,7 @@ fun ParkSignScreen() {
                     Spacer(Modifier.size(12.dp))
                     Column {
                         Text(headline, color = color, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-                        detail?.let { Text(it) }
+                        detail?.let { Text(com.handytools.app.I18n.t(it)) }
                     }
                 }
                 if (a.rules.isNotEmpty()) {

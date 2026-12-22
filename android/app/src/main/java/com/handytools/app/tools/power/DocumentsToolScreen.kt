@@ -337,7 +337,7 @@ internal fun DocScanPanel(st: DocScanState) {
                 st.status = if (fits) "PDF exported · ${DocEngine.prettySize(file.length())} (under ${DocEngine.prettySize(st.sizeLimitBytes)})"
                     else "Smallest we could make it · ${DocEngine.prettySize(file.length())}. To get under ${DocEngine.prettySize(st.sizeLimitBytes)}, split it or use fewer pages."
                 HandyHaptics.success(ctx)
-                Share.file(ctx, file, "application/pdf")
+                com.handytools.app.tools.LookFirst.show(file, "application/pdf")
                 return@launch
             }
             val file = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdf(ctx, st.pages.toList(), st.filter, st.watermark.ifBlank { null }) }
@@ -357,20 +357,20 @@ internal fun DocScanPanel(st: DocScanState) {
                     Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
                     st.status = "Split into ${files.size} PDF${if (files.size > 1) "s" else ""}"
                     HandyHaptics.success(ctx)
-                    Share.files(ctx, files, "application/pdf")
+                    com.handytools.app.tools.LookFirst.show(files, "application/pdf")
                 } else st.status = "Couldn't split the PDF. Try a different range."
             } else {
                 st.working = false
                 Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES)
                 st.status = "PDF exported · ${DocEngine.prettySize(file.length())}"
                 HandyHaptics.success(ctx)
-                Share.file(ctx, file, "application/pdf")
+                com.handytools.app.tools.LookFirst.show(file, "application/pdf")
             }
         }
     }
     if (!hasRoom) Text("You've used today's ${Limits.FREE_SCAN_PAGES} free exports. Go Pro for unlimited.",
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
 
     // Reminder from a scanned bill: read the due date off the page and set a one-shot reminder.
     if (st.pages.isNotEmpty()) {
@@ -403,7 +403,7 @@ internal fun DocScanPanel(st: DocScanState) {
                         BillReminder.post(ctx, title, body, test = true)
                     }
                 }
-                st.billStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.testTag("scan-bill-status")) }
+                st.billStatus?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.testTag("scan-bill-status")) }
             }
         }
     }
@@ -628,13 +628,13 @@ internal fun DocSignPanel(st: DocSignState) {
                 Usage.use(ctx, "sign", Limits.FREE_SIGN_PER_DAY)
                 st.status = "Signed PDF exported · ${DocEngine.prettySize(file.length())}"
                 HandyHaptics.success(ctx)
-                Share.file(ctx, file, "application/pdf")
+                com.handytools.app.tools.LookFirst.show(file, "application/pdf")
             } else st.status = "Couldn't save the PDF. Please try again."
         }
     }
     if (!hasRoom) Text("You've used today's ${Limits.FREE_SIGN_PER_DAY} free signed exports. Go Pro for unlimited.",
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
-    st.status?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
+    st.status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp)) }
     NoteText(com.handytools.app.I18n.t("The signed copy is flattened on the phone and never uploaded. Tap a placed item and drag to move it."))
 }
 

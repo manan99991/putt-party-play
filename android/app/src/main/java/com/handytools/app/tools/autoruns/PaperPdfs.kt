@@ -139,7 +139,7 @@ object PaperPdfs {
 
     /** Today's pages as PDFs. [progress] runs 0…1. */
     suspend fun make(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): List<Doc> = withContext(Dispatchers.Default) {
-        val photos = PhotoDays.find(ctx, window).filterNot { it.screenshot }
+        val photos = PhotoDays.find(ctx, window).filterNot { it.screenshot }   // by when they reached the phone, so a scan saved today counts whatever date it carries
         val reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         val read = LinkedHashMap<String, Pair<Uri, Text>>()
         val pages = ArrayList<Page>()

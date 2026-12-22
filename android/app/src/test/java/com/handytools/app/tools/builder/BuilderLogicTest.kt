@@ -304,10 +304,21 @@ class BuilderLogicTest {
         assertTrue(video.isNotEmpty() && video.all { it.start == Kind.VIDEO })
         val sound = BuilderIntro.starters(Kind.AUDIO); val pdf = BuilderIntro.starters(Kind.PDF)
         assertTrue(sound.isNotEmpty() && pdf.isNotEmpty())
-        assertEquals(ChainTemplates.all.size, photo.size + text.size + video.size + sound.size + pdf.size)
-        assertEquals(ChainTemplates.all, BuilderIntro.starters(null))
+        assertEquals(ChainTemplates.listed.size, photo.size + text.size + video.size + sound.size + pdf.size)
+        assertEquals(ChainTemplates.listed, BuilderIntro.starters(null))
         assertNotNull(ChainTemplates.all.firstOrNull { it.id == BuilderIntro.DEMO_ID })
         assertEquals(3, BuilderIntro.PAGES.size)
+    }
+    /** Ready-made tools that repeat a full tool are never listed (as on the iPhone), but old links to them still run. */
+    @Test fun repeatedReadyMadeToolsAreHiddenButStillRun() {
+        val ids = ChainTemplates.all.map { it.id }.toSet()
+        assertTrue("every hidden one exists", ids.containsAll(ChainTemplates.retired))
+        assertEquals(74, ChainTemplates.listed.size)
+        assertTrue(ChainTemplates.listed.none { it.id in ChainTemplates.retired })
+        assertTrue("no two listed tools share a name", ChainTemplates.listed.map { it.name.lowercase() }.let { it.size == it.toSet().size })
+        val offers = ChainOffers.forKind(Kind.IMAGE, emptyList(), null)
+        assertTrue("nor offered when sharing a photo", offers.none { it.id in ChainTemplates.retired })
+        assertNotNull(ChainTemplates.all.firstOrNull { it.id == "sign-and-send" })
     }
     @Test fun wifiDetailsAndCode() {
         assertEquals("CafeGuest" to "latte1234", TextTidy.wifi("Welcome!\nNetwork: CafeGuest\nPassword: latte1234\nEnjoy"))
@@ -372,13 +383,12 @@ class BuilderLogicTest {
             "hideSensitive", "passportPhoto", "cleanText", "pullDetails", "makeTable", "scamCheck", "cleanLinks", "priceCompare", "makeQr", "describe", "identify", "photoPdf",
             "watermark", "resizePhoto", "stamp", "expenseRow", "addToList", "chatLink", "contactQr", "wifiQr", "returnBy", "videoShrink", "videoStill", "videoMute", "videoAudio",
             "videoTrim", "videoGif", "videoRotate", "videoVertical", "videoCaptions", "speechText", "readAloud", "translate", "rewrite", "readCode", "pageText", "textPdf",
-            "pdfShrink", "pdfLock", "pdfPages", "pdfText", "sticker", "emojiFaces", "meme", "emojiMosaic", "videoSpeed", "videoLoop", "artFilter", "voiceChange", "postTo")
-        // Still to port: "videoCelebrate" (it needs the iPhone's Celebrate engine).
+            "pdfShrink", "pdfLock", "pdfPages", "pdfText", "sticker", "emojiFaces", "meme", "emojiMosaic", "videoSpeed", "videoLoop", "artFilter", "voiceChange", "postTo", "videoCelebrate")
         assertEquals(emptyList<String>(), ios.filter { Block.byId(it) == null })
         assertEquals("both phones have exactly the same steps", ios.size, Block.values().size)
     }
     @Test fun videoStepsOnlyFitAVideo() {
-        val v = listOf(Block.VIDEO_SHRINK, Block.VIDEO_STILL, Block.VIDEO_MUTE, Block.VIDEO_AUDIO, Block.VIDEO_TRIM, Block.VIDEO_GIF, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS, Block.VIDEO_SPEED, Block.VIDEO_LOOP, Block.POST_TO)
+        val v = listOf(Block.VIDEO_SHRINK, Block.VIDEO_STILL, Block.VIDEO_MUTE, Block.VIDEO_AUDIO, Block.VIDEO_TRIM, Block.VIDEO_GIF, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS, Block.VIDEO_SPEED, Block.VIDEO_LOOP, Block.POST_TO, Block.VIDEO_CELEBRATE)
         assertTrue(v.all { it.takes == Kind.VIDEO })
         assertEquals(v.toSet(), BlockGoals.starting(Kind.VIDEO).toSet())
         assertFalse(Block.VIDEO_SHRINK in BlockGoals.starting(Kind.IMAGE)); assertFalse(Block.VIDEO_STILL in BlockGoals.starting(Kind.TEXT))
@@ -484,9 +494,12 @@ class BuilderLogicTest {
         // An older phone, or one with no speech recogniser, can't write out a recording; a newer one can.
         assertNotNull(TextTidy.unavailable(Block.SPEECH_TEXT, 30, true)); assertNotNull(TextTidy.unavailable(Block.SPEECH_TEXT, 34, false))
         assertNull(TextTidy.unavailable(Block.SPEECH_TEXT, 33, true))
-        assertNotNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 35, true)); assertNotNull(TextTidy.unavailable(Block.REWRITE, 35, true))
+        assertNotNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 30, true)); assertNotNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 35, false))
+        assertNull(TextTidy.unavailable(Block.VIDEO_CAPTIONS, 33, true))
+        // Rewrite works on every phone: the phone's AI where it has one, Tenzy's rules everywhere else.
+        assertNull(TextTidy.unavailable(Block.REWRITE, 26, false))
         // Everything else is always there, whatever the phone.
-        val gated = setOf(Block.SPEECH_TEXT, Block.VIDEO_CAPTIONS, Block.REWRITE)
+        val gated = setOf(Block.SPEECH_TEXT, Block.VIDEO_CAPTIONS)
         for (b in Block.values()) if (b !in gated) assertNull(b.id, TextTidy.unavailable(b, 26, false))
     }
     @Test fun newStartersAreSetUpAsDescribed() {
@@ -494,7 +507,7 @@ class BuilderLogicTest {
         assertTrue(ChainTemplates.all.first { it.id == "pdf-join" }.combine)
         assertEquals(listOf(Block.VIDEO_AUDIO, Block.SPEECH_TEXT), ChainTemplates.all.first { it.id == "video-words" }.steps.map { it.block })
         assertFalse(chain(Block.CLEAN_TEXT).collage)
-        assertEquals(64, ChainTemplates.all.size); assertEquals(64, ChainTemplates.all.map { it.id }.toSet().size)
+        assertEquals(98, ChainTemplates.all.size); assertEquals(98, ChainTemplates.all.map { it.id }.toSet().size)
     }
     @Test fun describeItUnderstandsTheNewKinds() {
         fun blocks(ask: String) = ChainPlanner.plan(ask)?.steps?.map { it.block } ?: emptyList()
@@ -573,13 +586,19 @@ class BuilderLogicTest {
     }
     @Test fun toolsGetNamesPeopleCanRead() {
         assertEquals("Shrink video for whatsapp", ChainPlanner.plan("shrink video for whatsapp")?.name)
-        assertEquals("Privacy share shield", ChainPlanner.plan("I want to post a photo online stripping all the personal data")?.name)
+        assertEquals("Hide, strip and shrink a photo to share", ChainPlanner.plan("I want to post a photo online stripping all the personal data")?.name)
         val c = Chain("x", "My tool", listOf(Step(Block.READ_TEXT), Step(Block.TRANSLATE), Step(Block.READ_ALOUD)))
-        assertEquals("Read text + 2 more", ChainPlanner.autoName(c))
+        // Exactly the steps of a ready-made tool (as on the iPhone): it gets that tool's sentence.
+        assertEquals("Read a foreign letter out loud in English", ChainPlanner.autoName(c))
         assertEquals("Enhance + Add a watermark", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.ENHANCE), Step(Block.WATERMARK)))))
         assertEquals("Make a calendar event", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.CALENDAR_EVENT)))))
         assertEquals("My tool", ChainPlanner.autoName(Chain("x", "", emptyList())))
-        assertEquals("Read text + 2 more", ChainPlanner.savedName(c))
+        // The name follows the settings: a Spanish translator is never called English.
+        assertEquals("Translate a sign or menu into Spanish", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.READ_TEXT), Step(Block.TRANSLATE, mapOf("to" to "es"))))))
+        val said = ChainPlanner.guess("Take a photo, read the words, translate them to Spanish and share it")!!.first
+        assertEquals("es", said.steps.first { it.block == Block.TRANSLATE }.settings["to"])
+        assertFalse(said.name, said.name.contains("English"))
+        assertEquals("Read a foreign letter out loud in English", ChainPlanner.savedName(c))
         assertEquals("Menu helper", ChainPlanner.savedName(c.copy(name = "  Menu helper ")))
     }
     @Test fun androidDescribeItKnowsThePhotoJobsTheIphoneDoes() {
@@ -716,7 +735,7 @@ class BuilderLogicTest {
         val t = ChainTemplates.all.first { it.id == "photos-gif" }
         assertTrue(t.gif); assertFalse(t.collage)
         assertFalse(chain(Block.CLEAN_TEXT).gif)       // (copy and paste uses org.json, which plain unit tests can't run; the iOS twin covers the round trip)
-        assertEquals("Photo to a sticker", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.STICKER)))))
+        assertEquals("Turn a photo into a sticker", ChainPlanner.autoName(Chain("x", "", listOf(Step(Block.STICKER)))))
     }
 
     @Test fun picturesAreRedrawnInEachStyle() {
@@ -796,5 +815,52 @@ class BuilderLogicTest {
         assertTrue(plan("post this photo on instagram")?.none { it.first == Block.POST_TO } ?: true)
         assertEquals("Make it easy to send", Block.POST_TO.goal)
         assertNotNull(ChainTemplates.all.firstOrNull { it.id == "video-post" })
+    }
+
+    @Test fun everyIphoneReadyMadeToolIsOnAndroidWithTheSameSteps() {
+        // The iPhone's ready-made tools that were missing (14 Dec audit), with their steps and settings exactly as there.
+        fun steps(id: String) = ChainTemplates.all.first { it.id == id }.steps.map { s -> s.block.id + (if (s.settings.isEmpty()) "" else s.settings.toSortedMap().toString()) }
+        val voices = listOf("alien", "announcer", "autotune", "cave", "ghost", "giant", "helium", "monster", "radio", "robot", "walkie", "whisper")
+        for (v in voices) {
+            assertEquals(v, listOf("voiceChange{voice=$v}"), steps("voice-$v"))
+            assertTrue("$v is a real voice", TextTidy.VOICES.any { it.first == v })
+        }
+        assertEquals(listOf("speechText", "translate{to=es}", "readAloud"), steps("voice-spanish"))
+        assertEquals(listOf("readText", "scamCheck"), steps("chat-scam"))
+        assertEquals(listOf("photoPdf", "pdfShrink{mb=1}"), steps("doc-portal")); assertTrue(ChainTemplates.all.first { it.id == "doc-portal" }.combine)
+        assertEquals(listOf("stamp{marks=${StampPlan.STANDARD}}", "photoPdf", "pdfShrink{mb=1}"), steps("form-portal")); assertTrue(ChainTemplates.all.first { it.id == "form-portal" }.combine)
+        assertEquals(listOf("watermark{flatten=yes, text=For verification only}", "stripLocation", "shrinkImage{mb=0.5}"), steps("id-portal"))
+        assertEquals(listOf("speechText", "summarize{sentences=5}"), steps("lecture-summary"))
+        assertEquals(listOf("readText", "translate{to=en}", "readAloud"), steps("letter-listen"))
+        assertEquals(listOf("speechText", "actionItems"), steps("meeting-email")); assertEquals("mail", ChainTemplates.all.first { it.id == "meeting-email" }.finish?.kind)
+        assertEquals(listOf("pageText", "translate{to=en}", "readAloud"), steps("page-listen"))
+        assertEquals(listOf("pdfText", "translate{to=en}"), steps("pdf-english"))
+        assertEquals(listOf("pdfText", "readAloud"), steps("pdf-listen"))
+        assertEquals(listOf("pdfText", "summarize{sentences=5}"), steps("pdf-summary"))
+        assertEquals(listOf("readText", "readAloud"), steps("photo-listen"))
+        assertEquals(listOf("cutout", "enhance", "resizePhoto{size=1080x1080}", "stripLocation"), steps("photo-sell"))
+        assertEquals(listOf("readText"), steps("photo-words"))
+        assertTrue(ChainTemplates.all.first { it.id == "photos-flipbook" }.flipbook)
+        assertEquals(listOf("videoTrim{secs=60, side=first}", "videoVertical", "videoCaptions"), steps("reel-captions"))
+        assertEquals(listOf("cleanText", "rewrite"), steps("rewrite-clear"))
+        assertEquals(listOf("cleanText", "businessCard"), steps("signature-contact"))
+        assertEquals(listOf("videoCelebrate{text=, theme=}"), steps("video-celebrate"))
+        assertEquals(listOf("videoTrim{secs=60, side=first}", "videoShrink{mb=25}"), steps("video-minute-email")); assertEquals("mail", ChainTemplates.all.first { it.id == "video-minute-email" }.finish?.kind)
+        assertEquals(listOf("readText", "actionItems"), steps("whiteboard-email")); assertEquals("mail", ChainTemplates.all.first { it.id == "whiteboard-email" }.finish?.kind)
+        // The iPhone's names, word for word.
+        assertEquals("Make a voice sound like a walkie-talkie", ChainTemplates.all.first { it.id == "voice-walkie" }.name)
+        assertEquals("Watermark my ID and shrink it for upload", ChainTemplates.all.first { it.id == "id-portal" }.name)
+        assertEquals("Turn an email signature into a contact", ChainTemplates.all.first { it.id == "signature-contact" }.name)
+        // Every one of them fits together from what it starts with.
+        for (c in ChainTemplates.all) assertNull(c.id, c.problem())
+    }
+    @Test fun aCelebrationVideoIsPlannedFromWhatYouSay() {
+        fun plan(ask: String) = ChainPlanner.plan(ask)?.steps?.map { it.block to it.settings["theme"] }
+        assertEquals(listOf(Block.VIDEO_CELEBRATE to "christmas"), plan("make a christmas video"))
+        assertEquals(listOf(Block.VIDEO_CELEBRATE to "diwali"), plan("add diyas and fireworks to my clip for diwali"))
+        assertEquals(listOf(Block.VIDEO_CELEBRATE to ""), plan("decorate my video"))
+        assertEquals(listOf(Block.VIDEO_CELEBRATE to "congrats"), plan("decorate this video for a celebration"))
+        assertEquals("Just for fun", Block.VIDEO_CELEBRATE.goal)
+        assertEquals("Try another celebration", TextTidy.resultLooks(listOf(Block.VIDEO_CELEBRATE)).single().title)
     }
 }

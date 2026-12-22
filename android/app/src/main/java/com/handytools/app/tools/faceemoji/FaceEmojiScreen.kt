@@ -115,7 +115,7 @@ fun FaceEmojiScreen() {
                         style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("faceemoji-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     if (finding) NoteText(t("Finding faces…"))
-                    note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage
@@ -172,7 +172,7 @@ fun FaceEmojiScreen() {
             OutlinedButton({ focused = null; covers = covers.map { if (it.emoji != null) it.copy(emoji = current) else it }; result = null }) { Text(t("Same emoji on all")) }
             FilterChip(addMode, { addMode = !addMode }, label = { Text(t("Add by tapping")) }, modifier = Modifier.testTag("faceemoji-add"))
         }
-        note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         val r = result
         if (r != null) {
             Text(t("Your photo is ready"), style = MaterialTheme.typography.titleSmall, color = HandyColors.Success)

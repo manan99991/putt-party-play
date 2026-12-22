@@ -9,7 +9,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
-import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.text.StaticLayout
@@ -57,7 +56,7 @@ object ExtraSteps {
 
     @Volatile private var speechKnown: Boolean? = null
     private fun speech(ctx: Context): Boolean =
-        speechKnown ?: runCatching { SpeechRecognizer.isRecognitionAvailable(ctx) }.getOrDefault(false).also { speechKnown = it }
+        speechKnown ?: com.handytools.app.tools.PhoneSpeech.available(ctx).also { speechKnown = it }
 
     /** Null when this phone can run the step; otherwise one plain sentence saying why not. */
     fun unavailable(ctx: Context, b: Block): String? = TextTidy.unavailable(b, Build.VERSION.SDK_INT, speech(ctx))
@@ -94,7 +93,9 @@ object ExtraSteps {
                 b == Block.PAGE_TEXT && input is Payload.Words -> {
                     val link = TextTidy.pageLink(input.text)
                     when {
-                        link == null -> stop("Read the page at a link needs a web link, and didn't find one in that text.")
+                        // No link in it (an email, notes, a message): the words given are the page's words, so "… to PDF" still
+                        // makes the PDF of exactly this text instead of stopping (the iPhone's 21 Dec fix).
+                        link == null -> if (input.text.isBlank()) stop("Read the page at a link didn't find anything in that text.") else Outcome.Done(Payload.Words(input.text.trim()))
                         dryRun -> Outcome.Done(Payload.Words(SAMPLE_PAGE))
                         else -> {
                             val html = withContext(Dispatchers.IO) { fetch(link) }
@@ -105,6 +106,17 @@ object ExtraSteps {
                                 else -> Outcome.Done(Payload.Words(words))
                             }
                         }
+                    }
+                }
+
+                // Rewrite: the phone's own AI where it has one (Gemini Nano); Tenzy's built-in rules everywhere else, never a dead end.
+                b == Block.REWRITE && input is Payload.Words -> {
+                    if (input.text.isBlank()) stop("Rewrite it didn't find anything in that text.") else {
+                        val tone = when (TextTidy.rewriteStyle(step.settings["style"])) { "short" -> "short"; "friendly" -> "Friendlier"; "formal" -> "More formal"; else -> "Clearer" }
+                        val ai = if (dryRun) null else com.handytools.app.tools.ai.OnDeviceAI.ask(
+                            if (tone == "short") com.handytools.app.tools.textstudio.TextWork.instructions(com.handytools.app.tools.textstudio.TextWork.Action.SHORTEN, tone, "")
+                            else com.handytools.app.tools.textstudio.TextWork.instructions(com.handytools.app.tools.textstudio.TextWork.Action.REWRITE, tone, ""), input.text, 30_000)?.trim()
+                        Outcome.Done(Payload.Words(ai?.takeIf { it.isNotEmpty() } ?: com.handytools.app.tools.textstudio.TextRules.rewrite(input.text, tone)))
                     }
                 }
 
@@ -222,6 +234,14 @@ object ExtraSteps {
                 }
                 b == Block.VIDEO_ROTATE && input is Payload.Clip ->
                     VideoSteps.rotate(ctx, input.uri, TextTidy.turnDegrees(step.settings["turn"]))?.let { clip(it) } ?: fail()
+                // Burned-in captions: the phone's own recogniser writes out each stretch of the sound, shown as it is said.
+                b == Block.VIDEO_CAPTIONS && input is Payload.Clip -> {
+                    RunProgress.begin()
+                    val (made, why) = try {
+                        VideoSteps.captions(ctx, input.uri, (step.settings["lang"] ?: "auto").let { if (it == "auto" || it.isBlank()) null else it }) { p -> RunProgress.set(p) }
+                    } finally { RunProgress.end() }
+                    if (made != null) clip(made) else if (why != null) stop(why) else fail()
+                }
                 b == Block.VIDEO_VERTICAL && input is Payload.Clip ->
                     VideoSteps.vertical(ctx, input.uri, blurredEdges = step.settings["fit"] == "blur")?.let { clip(it) } ?: fail()
                 b == Block.VIDEO_GIF && input is Payload.Clip -> {

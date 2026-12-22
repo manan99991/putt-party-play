@@ -59,6 +59,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
+import androidx.compose.ui.platform.testTag
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HCard
@@ -127,7 +128,7 @@ private fun ScanTab() {
                     val future = ProcessCameraProvider.getInstance(context)
                     val scanner = BarcodeScanning.getClient()
                     val exec = Executors.newSingleThreadExecutor()
-                    future.addListener({
+                    future.addListener(com.handytools.app.ui.cameraSafely(context) {
                         val provider = future.get()
                         val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }
                         val analysis = ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
@@ -178,7 +179,7 @@ private fun ScanTab() {
 @Composable
 private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
     val ctx = LocalContext.current
-    SectionLabel("Result · " + kindLabel(d.kind))
+    SectionLabel(com.handytools.app.I18n.t("Result") + " · " + com.handytools.app.I18n.t(kindLabel(d.kind)))
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             when (d.kind) {
@@ -301,7 +302,7 @@ private fun NfcSection() {
 
 /* ------------------------------------------------------------------ CREATE ------------------------------------------------------------------ */
 
-private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location") }
+private enum class MakeType(val label: String) { TEXT("Text"), URL("Link"), WIFI("Wi-Fi"), PHONE("Phone"), SMS("SMS"), EMAIL("Email"), CONTACT("Contact"), GEO("Location"), MANY("Many at once") }
 
 @Composable
 private fun CreateTab() {
@@ -313,6 +314,7 @@ private fun CreateTab() {
     var b by remember { mutableStateOf("") } // wifi password / email subject / contact phone
     var c by remember { mutableStateOf("") } // email body / contact email
     var secWpa by remember { mutableStateOf(true) }
+    var style by remember { mutableStateOf("classic") }
 
     Spacer(Modifier.height(HandyTokens.Space12))
     SectionLabel("What to encode")
@@ -333,6 +335,10 @@ private fun CreateTab() {
                 HChip("WPA/WPA2", secWpa) { secWpa = true }
                 HChip("WEP", !secWpa) { secWpa = false }
             }
+        }
+        MakeType.MANY -> {
+            OutlinedTextField(a, { a = it }, Modifier.fillMaxWidth().testTag("codes-many"), minLines = 4, label = { Text(com.handytools.app.I18n.t("One per line")) })
+            NoteText(com.handytools.app.I18n.t("One link or text per line. Put a name and a comma before a link to print it under the code."))
         }
         MakeType.PHONE -> OutField(a, { a = it }, "Phone number")
         MakeType.SMS -> {
@@ -364,6 +370,7 @@ private fun CreateTab() {
     val payload = remember(type, a, b, c, secWpa) {
         when (type) {
             MakeType.TEXT, MakeType.URL -> a.trim()
+            MakeType.MANY -> ""
             MakeType.WIFI -> if (a.isBlank()) "" else CodesEngine.wifiPayload(a.trim(), b, if (secWpa) "WPA" else "WEP", false)
             MakeType.PHONE -> if (a.isBlank()) "" else CodesEngine.telPayload(a)
             MakeType.SMS -> if (a.isBlank()) "" else CodesEngine.smsPayload(a, b)
@@ -372,13 +379,21 @@ private fun CreateTab() {
             MakeType.GEO -> if (a.isBlank() || b.isBlank()) "" else CodesEngine.geoPayload(a.trim(), b.trim())
         }
     }
-    val bmp = remember(payload) { if (payload.isBlank()) null else CodesEngine.qr(payload) }
+    Spacer(Modifier.height(HandyTokens.Space12))
+    SectionLabel("Look")
+    ChipRow { com.handytools.app.tools.builder.TextTidy.QR_STYLES.forEach { (id, name) -> HChip(com.handytools.app.I18n.t(name), style == id) { style = id } } }
+    if (type == MakeType.MANY) { ManyCodes(a, style); return }
+    val scan = com.handytools.app.I18n.t("Scan me")
+    val bmp = remember(payload, style) { if (payload.isBlank()) null else CodesEngine.qrStyled(payload, style, scanMe = scan) }
+    // Read back like a phone camera would, so a code that wouldn't scan is never handed over silently.
+    var reads by remember(payload, style) { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(bmp) { val b0 = bmp; if (b0 != null) reads = CodeSheet.reads(b0, payload) }
 
     Spacer(Modifier.height(HandyTokens.Space16))
     PreviewBox(minHeight = 260.dp) {
         if (bmp != null) {
             Box(Modifier.background(Color.White).padding(12.dp)) {
-                Image(bmp.asImageBitmap(), "QR code", Modifier.size(220.dp))
+                Image(bmp.asImageBitmap(), "QR code", Modifier.size(220.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
             }
         } else {
             Text(com.handytools.app.I18n.t("Fill in the field above to build a QR code."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(24.dp))
@@ -386,6 +401,9 @@ private fun CreateTab() {
     }
 
     Spacer(Modifier.height(HandyTokens.Space12))
+    reads?.let { Text(com.handytools.app.I18n.t(if (it) "Tested: a phone camera reads it" else "It didn't read back. Use fewer words or another look."),
+        style = MaterialTheme.typography.bodySmall, color = if (it) HandyColors.Success else HandyColors.Danger, modifier = Modifier.testTag("codes-tested")) }
+    Spacer(Modifier.height(HandyTokens.Space8))
     HPrimaryButton("Save to gallery", enabled = bmp != null, icon = Icons.Outlined.Save) {
         val b2 = bmp ?: return@HPrimaryButton
         val ok = CodesEngine.savePngToGallery(ctx, b2, "Tenzy_QR_${System.currentTimeMillis()}.png")
@@ -397,7 +415,48 @@ private fun CreateTab() {
         val f = CodesEngine.cachePng(ctx, b2, "tenzy-qr")
         if (f != null) Share.file(ctx, f, "image/png") else toast(ctx, "Couldn't prepare the image")
     }
+    if (type == MakeType.WIFI && payload.isNotBlank()) WifiCard(a.trim(), b, payload)
     NoteText(com.handytools.app.I18n.t("The code is generated on your phone. Wi-Fi codes carry the password in plain text — share them only with people you'd give the password to."))
+}
+
+/** A card for guests: the network, the password and a code that joins it. Shown first, then saved or shared. */
+@Composable
+private fun WifiCard(network: String, password: String, payload: String) {
+    val ctx = LocalContext.current
+    val t = { s: String -> com.handytools.app.I18n.t(s) }
+    val card = remember(network, password, payload) { CodeSheet.wifiCard(network, password, payload, t("Scan to join our Wi-Fi"), t("Network"), t("Password")) } ?: return
+    Spacer(Modifier.height(HandyTokens.Space16))
+    SectionLabel("Card for guests")
+    Image(card.asImageBitmap(), t("Card for guests"), Modifier.fillMaxWidth().aspectRatio(card.width / card.height.toFloat()).clip(RoundedCornerShape(16.dp)).testTag("codes-wifi-card"))
+    Spacer(Modifier.height(HandyTokens.Space8))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        HPrimaryButton("Save", Modifier.weight(1f)) { toast(ctx, t(if (CodesEngine.savePngToGallery(ctx, card, "Wi-Fi card ${System.currentTimeMillis()}.png")) "Saved to Pictures/Tenzy" else "Couldn't save. Use Share instead.")) }
+        HSecondaryButton("Share", Modifier.weight(1f)) { CodesEngine.cachePng(ctx, card, "wifi-card")?.let { Share.file(ctx, it, "image/png") } }
+    }
+}
+
+/** A code for each line, on pages ready to print. */
+@Composable
+private fun ManyCodes(raw: String, style: String) {
+    val ctx = LocalContext.current
+    val t = { s: String -> com.handytools.app.I18n.t(s) }
+    val codes = remember(raw) { CodeSheet.lines(raw) }
+    var made by remember(raw, style) { mutableStateOf<Pair<java.io.File, android.graphics.Bitmap?>?>(null) }
+    LaunchedEffect(raw, style) {
+        if (codes.isEmpty()) return@LaunchedEffect
+        kotlinx.coroutines.delay(400)
+        made = withContext(Dispatchers.IO) {
+            val f = java.io.File(ctx.cacheDir, "QR codes.pdf"); CodeSheet.pdf(codes, style, f)
+            com.handytools.app.tools.pdf.PdfCore.init(ctx); f to com.handytools.app.tools.pdf.PdfCore.render(f, 0, 900)
+        }
+    }
+    val m = made
+    if (codes.isNotEmpty()) Text(com.handytools.app.I18n.fmt("%1\$d codes on %2\$d pages", codes.size, CodeSheet.pages(codes.size)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 8.dp).testTag("codes-count"))
+    if (m != null) {
+        m.second?.let { Image(it.asImageBitmap(), t("Preview"), Modifier.fillMaxWidth().aspectRatio(595f / 842f).clip(RoundedCornerShape(12.dp)).testTag("codes-sheet")) }
+        Spacer(Modifier.height(HandyTokens.Space8))
+        HPrimaryButton("Save or print", Modifier.fillMaxWidth()) { Share.file(ctx, m.first, "application/pdf") }
+    }
 }
 
 /* ------------------------------------------------------------------ small shared bits ------------------------------------------------------------------ */

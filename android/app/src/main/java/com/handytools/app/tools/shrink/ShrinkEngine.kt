@@ -11,30 +11,16 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.exifinterface.media.ExifInterface
-import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
-import androidx.media3.transformer.Composition
-import androidx.media3.transformer.DefaultEncoderFactory
-import androidx.media3.transformer.EditedMediaItem
-import androidx.media3.transformer.ExportException
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.ProgressHolder
-import androidx.media3.transformer.Transformer
-import androidx.media3.transformer.VideoEncoderSettings
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
-import kotlin.coroutines.resume
 import kotlin.math.log10
 
 /**
- * Shrink Photos / Shrink Videos on Android (29 Nov, the iPhone batch): smaller copies that look the same, checked —
- * videos at seven frames, photos over the whole picture — and offered only when they save real space. Kept copies go
+ * Shrink Photos / Shrink Videos on Android (29 Nov, the iPhone batch): smaller copies, checked — photos over the whole
+ * picture (they must look the same), videos at seven frames (at worst a touch softer, and the page says which) — and
+ * offered only when they save real space. Kept copies go
  * into the same album with the original's date; the originals go to the phone's bin (30 days) through Android's own
  * confirmation.
  */
@@ -79,39 +65,31 @@ object ShrinkEngine {
 
     private fun outDir(ctx: Context) = File(ctx.cacheDir, "shrink").also { it.mkdirs() }
 
-    /** HEVC at about 60% of the original bitrate, same size and frame rate, then checked frame by frame. */
+    /** Whether a finished copy looks the same as its original, or only close (a video made smaller by design). Pure. */
+    fun looksTheSame(db: Double) = db >= SAME_PICTURE_DB
+
+    /**
+     * A genuinely smaller copy of a video at the same picture size and frame rate: aimed at about 55% of the original, and at 40%
+     * when the first try saved too little (hard-to-compress footage overshoots). Checked at seven frames; one that is clearly
+     * worse is never offered. Null when no try is both smaller and good. The same for Shrink Videos, Free up space and the autorun.
+     */
     suspend fun video(ctx: Context, it: Item, progress: (Float) -> Unit): Made? {
-        val out = File(outDir(ctx), "tenzy-${System.currentTimeMillis()}.mp4")
-        val srcBitrate = if (it.durationMs > 0) (it.bytes * 8_000 / it.durationMs).toInt() else 0
-        val bitrate = if (srcBitrate > 0) (srcBitrate * 0.6).toInt().coerceAtLeast(2_000_000) else null
-        val ok = withContext(Dispatchers.Main) {
-            withTimeoutOrNull(60 * 60_000L) {
-                coroutineScope {
-                    var t: Transformer? = null
-                    val ticker = launch { val h = ProgressHolder(); while (true) { delay(500); t?.let { tr -> if (tr.getProgress(h) == Transformer.PROGRESS_STATE_AVAILABLE) progress(h.progress / 100f) } } }
-                    val r = suspendCancellableCoroutine<Boolean> { cont ->
-                        val listener = object : Transformer.Listener {
-                            override fun onCompleted(composition: Composition, exportResult: ExportResult) { if (cont.isActive) cont.resume(true) }
-                            override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { if (cont.isActive) cont.resume(false) }
-                        }
-                        try {
-                            val b = Transformer.Builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H265).addListener(listener)
-                            if (bitrate != null) b.setEncoderFactory(DefaultEncoderFactory.Builder(ctx)
-                                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
-                            t = b.build()
-                            cont.invokeOnCancellation { runCatching { t?.cancel() } }
-                            t!!.start(EditedMediaItem.Builder(MediaItem.fromUri(it.uri)).build(), out.absolutePath)
-                        } catch (_: Throwable) { if (cont.isActive) cont.resume(false) }
-                    }
-                    ticker.cancel(); r
-                }
-            } ?: false
+        val hevc = runCatching { androidx.media3.transformer.EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H265).isNotEmpty() }.getOrDefault(false)
+        val tries = com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)
+        for ((n, bitrate) in tries.withIndex()) {
+            val from = if (n == 0) 0f else 0.9f; val span = if (n == 0) 0.9f else 0.09f
+            val made = com.handytools.app.tools.autoruns.HeavyVideos.encode(ctx, it.uri, bitrate, if (hevc) MimeTypes.VIDEO_H265 else MimeTypes.VIDEO_H264,
+                { p -> progress(from + span * p.toFloat()) }) ?: continue
+            val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
+            if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
+            val after = out.length()
+            if (!videoWorthIt(it.bytes, after)) { out.delete(); continue }
+            val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) }
+            if (db < com.handytools.app.tools.autoruns.SmartRuns.VIDEO_FLOOR_DB) { out.delete(); return null }     // smaller still would only look worse
+            progress(1f)
+            return Made(it, out, after, db)
         }
-        val after = out.length()
-        if (!ok || !videoWorthIt(it.bytes, after)) { out.delete(); return null }
-        val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) }
-        if (db < SAME_PICTURE_DB) { out.delete(); return null }
-        return Made(it, out, after, db)
+        return null
     }
 
     /** JPEG again at quality 85 with every EXIF detail copied, checked over the whole picture. */

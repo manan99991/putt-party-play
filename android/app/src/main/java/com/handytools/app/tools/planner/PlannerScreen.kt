@@ -48,6 +48,8 @@ import androidx.core.app.NotificationCompat
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.handytools.app.ui.dragSelectArea
+import com.handytools.app.ui.dragSelectRow
 import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.MainActivity
@@ -216,7 +218,7 @@ fun PlannerScreen() {
                 HPrimaryButton("Read a photo", Modifier.weight(1f).testTag("planner-photo")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 HSecondaryButton("Take one", Modifier.weight(1f).testTag("tool-camera")) { camera() }
             }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = HandyColors.Accent) }
             if (s.entries.isEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
@@ -336,19 +338,27 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
     var value by remember { mutableStateOf("") }
     AlertDialog(onDismissRequest = onClose, title = { Text(t("From your photo")) },
         text = {
-            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            // Hold a line and slide over the others to tick or untick them together.
+            val drag = com.handytools.app.ui.rememberDragSelect(
+                { id -> val i = id.drop(1).toInt(); if (id[0] == 't') b.tasks.getOrNull(i)?.include == true else b.events.getOrNull(i)?.include == true },
+                { id, on ->
+                    val i = id.drop(1).toInt()
+                    b = if (id[0] == 't') b.copy(tasks = b.tasks.mapIndexed { n, x -> if (n == i) x.copy(include = on) else x })
+                    else b.copy(events = b.events.mapIndexed { n, x -> if (n == i) x.copy(include = on) else x })
+                })
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).dragSelectArea(drag).testTag("board-lines"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 b.notes.forEach { Text(t(it), fontSize = 11.sp, color = Handy.palette.textSecondary) }
                 var last = "\u0000"
                 b.tasks.forEachIndexed { i, task ->
                     if (task.section != last) { last = task.section; if (task.section.isNotEmpty()) Text(task.section, fontWeight = FontWeight.SemiBold) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.dragSelectRow(drag, "t$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(task.include, { v -> b = b.copy(tasks = b.tasks.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
                         Text((if (task.done) "✓ " else "") + task.text, Modifier.weight(1f).clickable { editing = "task" to i; value = task.text })
                     }
                 }
                 if (b.events.isNotEmpty()) Text(t("Events"), fontWeight = FontWeight.SemiBold)
                 b.events.forEachIndexed { i, e ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.dragSelectRow(drag, "e$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(e.include, { v -> b = b.copy(events = b.events.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
                         Text(e.title + (e.date?.let { " · " + DateTimeFormatter.ofPattern("EEE d MMM HH:mm").format(it) } ?: ""), Modifier.weight(1f).clickable { editing = "event" to i; value = e.title })
                     }

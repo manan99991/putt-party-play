@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -212,7 +214,9 @@ fun ContactsScreen() {
             if (r != null) {
                 Text("${r.total} " + t("contacts") + " · ${r.duplicateCount} " + t(if (r.duplicateCount == 1) "duplicate" else "duplicates"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 if (r.duplicateGroups.isEmpty()) Text(t("No duplicates found."), fontSize = 13.sp, color = Handy.palette.textSecondary)
-                if (r.duplicateGroups.size > 1) HSecondaryButton(t("Merge all") + " ${r.duplicateGroups.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = r.duplicateGroups }
+                val sure = r.duplicateGroups.filter { ContactsEngine.sure(it) }
+                if (sure.size > 1) HSecondaryButton(t("Merge all") + " ${sure.size} " + t("duplicate groups"), Modifier.fillMaxWidth().testTag("contacts-merge-all"), enabled = !busy) { pendingMerge = sure }
+                if (sure.size < r.duplicateGroups.size) Text(t("Same name but different numbers: check those one by one."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 r.duplicateGroups.take(20).forEach { g ->
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -245,7 +249,7 @@ fun ContactsScreen() {
 
             Text(t("Back up"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             BackupCard(people.size)
-            note?.let { Text(it, fontSize = 12.sp, color = Handy.palette.textSecondary) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Handy.palette.textSecondary) }
             Text(t("Everything runs on your phone; nothing is uploaded. Deleted contacts are kept in Recently deleted for 30 days."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         }
     }
@@ -338,6 +342,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
     var editing by remember { mutableStateOf<ContactBook.BulkField?>(null) }
     var editValue by remember { mutableStateOf("") }
     var confirmDelete by remember { mutableStateOf(false) }
+    var grouping by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf<String?>(null) }
     val drag = remember(start, filters, people) { com.handytools.app.ui.DragSelect({ id -> id in picked }) { id, on -> picked = if (on) picked + id else picked - id } }
     val heading = when {
@@ -407,6 +412,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
                         }
                     }
                 }
+                Tile("Group", "👥", Modifier.weight(1f), chosen.isNotEmpty()) { grouping = true }
                 Tile("Delete", "🗑", Modifier.weight(1f), chosen.isNotEmpty(), danger = true) { confirmDelete = true }
             }
             working?.let { WorkProgress(it) }
@@ -451,6 +457,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
             }) { Text(t("Change") + " ${chosen.size}") } },
             dismissButton = { TextButton({ editing = null }) { Text(t("Cancel")) } })
     }
+    if (grouping) GroupDialog(chosen, groups, onClose = { grouping = false }) { msg -> grouping = false; note = msg; onChanged() }
     if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false },
         title = { Text(t("Delete") + " ${chosen.size} " + t("contacts?")) },
         text = { Text(t("They're removed from your phone and every account they're saved in. A copy is kept in Recently deleted for 30 days, so you can put them back.")) },
@@ -507,9 +514,43 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
     val ctx = LocalContext.current
     fun go(i: Intent) = runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     fun copy(s: String) { ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Contact", s)) }
+    val scope = rememberCoroutineScope()
+    var photo by remember(p.id) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var hasPhoto by remember(p.id) { mutableStateOf(p.hasPhoto) }
+    var photoNote by remember(p.id) { mutableStateOf<String?>(null) }
+    var planning by remember(p.id) { mutableStateOf(false) }
+    LaunchedEffect(p.id, hasPhoto) { photo = if (hasPhoto) kotlinx.coroutines.withContext(Dispatchers.IO) { ContactPlans.photo(ctx, p) } else null }
+    fun setPhoto(b: android.graphics.Bitmap?) {
+        scope.launch {
+            val ok = kotlinx.coroutines.withContext(Dispatchers.IO) { ContactPlans.setPhoto(ctx, p, b) }
+            if (ok) { hasPhoto = b != null; photo = b; photoNote = t(if (b == null) "Photo removed." else "Photo saved to the contact.") }
+            else photoNote = t("This contact's account doesn't allow photo changes.")
+        }
+    }
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
+        if (u != null) scope.launch { kotlinx.coroutines.withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, u, 1600) }?.let { setPhoto(it) } }
+    }
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { b -> if (b != null) setPhoto(b) }
+    if (planning) { PlanDialog(p) { msg -> planning = false; if (msg != null) photoNote = msg }; return }
     AlertDialog(onDismissRequest = onClose, title = { Text(p.name) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // The photo: see it, change it (photos or camera) or take it off.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val img = photo
+                    if (img != null) androidx.compose.foundation.Image(img.asImageBitmap(), null, Modifier.size(56.dp).clip(CircleShape).testTag("contact-photo"),
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    else Box(Modifier.size(56.dp).clip(CircleShape).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) { Text(p.initials, fontWeight = FontWeight.Bold) }
+                    Column {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            HChip(t(if (hasPhoto) "Change photo" else "Add photo"), false) { pickPhoto.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                            HChip(t("Camera"), false) { runCatching { takePhoto.launch(null) } }
+                        }
+                        if (hasPhoto) TextButton({ setPhoto(null) }, Modifier.testTag("contact-photo-remove")) { Text(t("Remove photo"), color = HandyColors.Accent, fontSize = 12.sp) }
+                    }
+                }
+                photoNote?.let { Text("✓ $it", fontSize = 12.sp, color = Color(0xFF16A34A)) }
+                HPrimaryButton(t("Plan a call or visit"), Modifier.fillMaxWidth().testTag("plan-contact")) { planning = true }
                 if (p.company.isNotEmpty() || p.title.isNotEmpty()) Text(listOf(p.title, p.company).filter { it.isNotEmpty() }.joinToString(" · "), color = Handy.palette.textSecondary)
                 p.phones.forEach { ph ->
                     Text(t(ph.label) + ": " + ph.value, color = MaterialTheme.colorScheme.onSurface)
@@ -591,7 +632,7 @@ private fun Birthdays(people: List<Person>) {
                     Text(t("Open notification settings"), color = HandyColors.Accent)
                 }
             }
-            note?.let { Text(it, fontSize = 12.sp, color = HandyColors.Accent) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = HandyColors.Accent) }
         }
     }
 }
@@ -633,7 +674,150 @@ private fun BackupCard(total: Int) {
                     }
                 }
             }
-            note?.let { Text(it, fontSize = 12.sp, color = HandyColors.Accent) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = HandyColors.Accent) }
         }
     }
+}
+
+
+/** Add the ticked people to a group, or make a new group for them (the iPhone's GroupPickerView). */
+@Composable
+private fun GroupDialog(people: List<Person>, groups: Map<String, String>, onClose: () -> Unit, onDone: (String) -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var name by remember { mutableStateOf("") }
+    var problem by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    fun finish(gid: String, title: String) {
+        busy = true
+        scope.launch {
+            val failed = kotlinx.coroutines.withContext(Dispatchers.IO) { ContactPlans.addToGroup(ctx, people, gid) }
+            busy = false
+            val added = people.size - failed
+            onDone("$added " + t("added to") + " $title" + (if (failed > 0) " · $failed " + t("are saved in another account, so they can't join it") else ""))
+        }
+    }
+    AlertDialog(onDismissRequest = onClose, title = { Text(t("Group") + " ${people.size}") },
+        text = {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth().testTag("group-new-name"), singleLine = true,
+                    label = { Text(t("New group name (e.g. Soccer parents)")) })
+                HPrimaryButton(t("Make the group and add them"), Modifier.fillMaxWidth().testTag("group-make"), enabled = name.isNotBlank() && !busy) {
+                    val n = name.trim()
+                    scope.launch {
+                        val gid = kotlinx.coroutines.withContext(Dispatchers.IO) { ContactPlans.makeGroup(ctx, n, people) }
+                        if (gid == null) problem = t("This account doesn't allow new groups. Try a Google contact.") else finish(gid, n)
+                    }
+                }
+                if (groups.isNotEmpty()) {
+                    Text(t("Add to a group"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    groups.forEach { (id, title) -> HSecondaryButton(title, Modifier.fillMaxWidth(), enabled = !busy) { finish(id, title) } }
+                    Text(t("A group belongs to one account (Google, the phone…). People saved in another account can't join it."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                }
+                problem?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
+                if (busy) WorkProgress("Adding them…")
+            }
+        },
+        confirmButton = {}, dismissButton = { TextButton(onClose) { Text(t("Close")) } })
+}
+
+/**
+ * "Call my doctor at 8 tomorrow" (the iPhone's PlanContactView): what, when, how early to be reminded and a note; for a
+ * visit, the drive from here and a "leave now" alert. Set it up books the alerts (asking for notifications first),
+ * offers the calendar's own new-event screen, then a Test run shows the exact alerts.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlanDialog(p: Person, onClose: (String?) -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var kind by remember { mutableStateOf(ContactBook.PlanKind.CALL) }
+    var start by remember { mutableStateOf(java.time.LocalDateTime.now().plusHours(1).withSecond(0).withNano(0)) }
+    var before by remember { mutableStateOf(0) }
+    var note by remember { mutableStateOf("") }
+    var travel by remember { mutableStateOf<Int?>(null) }
+    var finding by remember { mutableStateOf(false) }
+    var noFix by remember { mutableStateOf(false) }
+    var calendar by remember { mutableStateOf(true) }
+    var setup by remember { mutableStateOf<ContactPlans.Setup?>(null) }
+    var notifOff by remember { mutableStateOf(false) }
+    val address = p.addresses.firstOrNull()?.value?.replace("\n", ", ")
+    val clock = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM, h:mm a")
+    val hm = java.time.format.DateTimeFormatter.ofPattern("h:mm a")
+    fun findTravel() {
+        val a = address ?: return
+        finding = true; noFix = false
+        scope.launch {
+            travel = kotlinx.coroutines.withContext(Dispatchers.IO) { ContactPlans.driveMinutes(ctx, a) }
+            noFix = travel == null; finding = false
+        }
+    }
+    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { findTravel() }
+    fun book() {
+        setup = ContactPlans.schedule(ctx, p, kind, start, before, note, if (kind == ContactBook.PlanKind.CALL) null else travel)
+        if (calendar) runCatching { ctx.startActivity(ContactPlans.calendarIntent(p, kind, start, note)) }
+    }
+    val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> notifOff = !ok; if (ok) book() }
+    AlertDialog(onDismissRequest = { onClose(null) }, title = { Text(t("Plan with") + " " + p.given.ifEmpty { p.name }) },
+        text = {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ContactBook.PlanKind.values().forEach { k -> HChip(t(k.title), kind == k) {
+                        kind = k; if (k != ContactBook.PlanKind.CALL && travel == null && address != null) askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                    } }
+                }
+                HSecondaryButton(t("When") + ": " + clock.format(start), Modifier.fillMaxWidth().testTag("plan-when")) {
+                    android.app.DatePickerDialog(ctx, { _, y, m, d ->
+                        android.app.TimePickerDialog(ctx, { _, h, min -> start = java.time.LocalDateTime.of(y, m + 1, d, h, min) }, start.hour, start.minute, false).show()
+                    }, start.year, start.monthValue - 1, start.dayOfMonth).apply { datePicker.minDate = System.currentTimeMillis() - 1000 }.show()
+                }
+                Text(t("Remind me"), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(0 to "At the time", 10 to "10 min before", 30 to "30 min before", 60 to "1 hour before", 1440 to "1 day before").forEach { (m, label) ->
+                        HChip(t(label), before == m) { before = m }
+                    }
+                }
+                OutlinedTextField(note, { note = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(t("Note (e.g. ask about test results)")) })
+                Text(t("The alert shows their number and address, with Call and Directions buttons right on it."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                if (kind != ContactBook.PlanKind.CALL) {
+                    Text(t("Getting there"), fontWeight = FontWeight.SemiBold)
+                    if (address == null) Text(t("No address saved for this contact. Add one with Edit everything in Contacts to get a \"leave now\" alert and directions."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    else {
+                        Text(address, fontSize = 12.sp)
+                        val tr = travel
+                        when {
+                            finding -> WorkProgress("Working out the drive…")
+                            tr != null -> {
+                                Text(t("About") + " $tr " + t("min drive from here (an estimate) — you'll get a \"leave now\" alert"), fontSize = 12.sp, modifier = Modifier.testTag("plan-drive"))
+                                ContactBook.leaveBy(start, tr)?.let { Text(t("Leave by") + " " + hm.format(it), fontWeight = FontWeight.SemiBold) }
+                            }
+                            else -> {
+                                TextButton({ askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }) { Text(t("Work out the drive time"), color = HandyColors.Accent) }
+                                if (noFix) Text(t("Tenzy couldn't time the drive (location is off or the address wasn't found). You'll still get the reminder."), fontSize = 11.sp, color = Handy.palette.textSecondary)
+                            }
+                        }
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Switch(calendar, { calendar = it }, Modifier.testTag("plan-calendar"))
+                    Text("  " + t("Also add it to my calendar"), fontSize = 13.sp)
+                }
+                HPrimaryButton(t("Set it up"), Modifier.fillMaxWidth().testTag("plan-setup")) {
+                    if (Permissions.canPostNotifications(ctx)) { notifOff = false; book() }
+                    else if (Build.VERSION.SDK_INT >= 33) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS) else notifOff = true
+                }
+                if (notifOff) TextButton({ runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
+                    Text(t("Notifications are off for Tenzy. Turn them on to get this alert."), color = HandyColors.Accent, fontSize = 12.sp)
+                }
+                setup?.let { su ->
+                    Text("🔔 " + t("Reminder:") + " " + clock.format(su.reminderAt), fontSize = 12.sp, modifier = Modifier.testTag("plan-reminder"))
+                    su.leaveAt?.let { Text("🚗 " + t("Leave now alert:") + " " + hm.format(it), fontSize = 12.sp) }
+                    HSecondaryButton(t("Test run — send me these alerts now"), Modifier.fillMaxWidth().testTag("plan-test")) {
+                        ContactPlans.testRun(ctx, p, kind, start, note, if (kind == ContactBook.PlanKind.CALL) null else travel)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton({ onClose(setup?.let { t("Set") + ": " + t(kind.title).lowercase() + " " + p.name + " " + clock.format(start) + "." }) }) { Text(t("Done")) } },
+        dismissButton = {})
 }

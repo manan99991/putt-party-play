@@ -57,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -129,14 +130,16 @@ fun TranslateToolScreen() {
     var convStatus by remember { mutableStateOf<String?>(null) }
     var micDenied by remember { mutableStateOf(false) }
     var pendingWho by remember { mutableStateOf<String?>(null) }
+    var faceToFace by remember { mutableStateOf(false) }
 
     val tts = remember { mutableStateOf<TextToSpeech?>(null) }
-    val recognizer = remember { if (SpeechRecognizer.isRecognitionAvailable(ctx)) SpeechRecognizer.createSpeechRecognizer(ctx) else null }
+    val recognizer = remember { com.handytools.app.tools.PhoneSpeech.create(ctx) }
     DisposableEffect(Unit) {
         val engine = TextToSpeech(ctx) { }
         tts.value = engine
         onDispose {
             engine.stop(); engine.shutdown()
+            recognizer?.let { com.handytools.app.tools.Mic.done(it) }
             try { recognizer?.destroy() } catch (_: Exception) {}
         }
     }
@@ -274,15 +277,15 @@ fun TranslateToolScreen() {
         }
     }
 
-    fun listen(code: String, who: String, preferOffline: Boolean) {
+    fun listen(code: String, who: String) {
         val rec = recognizer
-        if (rec == null) { convStatus = "Speech recognition isn't available on this device — type it in the Text tab instead."; return }
+        if (rec == null) { convStatus = "This phone can't turn speech into words by itself, and Tenzy never sends your voice away to do it. Type it in the Text tab instead."; return }
         if (!hasRoom()) { convStatus = quotaLine; return }
         convStatus = null; pendingWho = who
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, TranslateEngine.locale(code).toLanguageTag())
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, ctx.packageName)
         }
         rec.setRecognitionListener(object : RecognitionListener {
@@ -295,34 +298,38 @@ fun TranslateToolScreen() {
             override fun onPartialResults(b: Bundle) {}
             override fun onError(err: Int) {
                 listeningLang = null
-                // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): no offline pack — retry online once.
-                if (preferOffline && (err == 12 || err == 13)) { listen(code, who, false); return }
+                com.handytools.app.tools.Mic.done(rec)
+                // 12 = ERROR_LANGUAGE_NOT_SUPPORTED, 13 = ERROR_LANGUAGE_UNAVAILABLE (API 31+): the phone has no pack for it. Never retried online.
+                if (err == 12 || err == 13) { convStatus = "This phone can't listen in ${TranslateEngine.name(code)} by itself yet. Add its speech pack in Settings, or type it in the Text tab."; return }
                 convStatus = if (err == SpeechRecognizer.ERROR_NO_MATCH || err == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) "Didn't catch that — tap the mic and try again."
                 else "The phone can't listen in ${TranslateEngine.name(code)} right now — type it in the Text tab instead."
             }
             override fun onResults(b: Bundle) {
+                com.handytools.app.tools.Mic.done(rec)
                 listeningLang = null
                 val text = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                 if (text.isNullOrBlank()) { convStatus = "Didn't catch that — tap the mic and try again."; return }
                 finishTurn(text, who)
             }
         })
-        try { rec.startListening(intent); listeningLang = code } catch (e: Exception) { convStatus = "Couldn't start listening. Try again." }
+        try { rec.startListening(intent); listeningLang = code; com.handytools.app.tools.Mic.using(rec) { runCatching { rec.cancel() }; listeningLang = null } } catch (e: Exception) { convStatus = "Couldn't start listening. Try again." }
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micDenied = !granted
         val who = pendingWho
-        if (granted && who != null) listen(if (who == "You") from else to, who, true)
+        if (granted && who != null) listen(if (who == "You") from else to, who)
     }
     fun tapMic(who: String) {
         pendingWho = who
-        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) listen(if (who == "You") from else to, who, true)
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) listen(if (who == "You") from else to, who)
         else micPerm.launch(Manifest.permission.RECORD_AUDIO)
     }
 
     val settingsIntent = remember { Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName)) }
     val packName = TranslateEngine.name(if (to == "en") from else to)
+    if (faceToFace) FaceToFace(from, to, forMe = log.lastOrNull { it.who == "Them" }?.translated, forThem = log.lastOrNull { it.who == "You" }?.translated,
+        speaking = if (listeningLang != null) pendingWho else null, problem = convStatus, onTalk = { tapMic(it) }) { faceToFace = false }
 
     PowerToolPage(route = "translate", tabs = listOf("Text", "Camera", "Conversation"), selected = tab, onTab = { tab = it }) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -351,7 +358,7 @@ fun TranslateToolScreen() {
                 HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && input.isNotBlank() && from != to) { translateText() }
                 if (working) HSecondaryButton("Cancel", modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { cancelText() }
                 if (from == to) { Text(com.handytools.app.I18n.t("Pick two different languages to translate."), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
-                textError?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                textError?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 if (output.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
@@ -361,7 +368,7 @@ fun TranslateToolScreen() {
                             Text(output, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal))
                         }
                     }
-                    ttsNote?.let { Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                    ttsNote?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HSecondaryButton("Speak", modifier = Modifier.weight(1f)) { speak(output, to) }
@@ -399,7 +406,7 @@ fun TranslateToolScreen() {
                         library.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     }
                 }
-                camStatus?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                camStatus?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 if (camLines.isNotEmpty()) {
                     SectionLabel("Translated lines")
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -431,7 +438,7 @@ fun TranslateToolScreen() {
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Pill("Runs natively")
+                Pill("Works on your phone")
                 Text(com.handytools.app.I18n.t("Text is recognised and the translation is drawn over it in place, on the phone. Reads Latin-alphabet text (Spanish, French, German, Italian, Portuguese…)."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
@@ -455,8 +462,11 @@ fun TranslateToolScreen() {
                     HPrimaryButton(TranslateEngine.name(from), modifier = Modifier.weight(1f), enabled = listeningLang == null, icon = Icons.Outlined.Mic) { tapMic("You") }
                     HSecondaryButton(TranslateEngine.name(to), modifier = Modifier.weight(1f), enabled = listeningLang == null) { tapMic("Them") }
                 }
-                convStatus?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
-                ttsNote?.let { Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                Spacer(Modifier.height(8.dp))
+                HSecondaryButton(com.handytools.app.I18n.t("Face to face"), Modifier.fillMaxWidth().testTag("translate-face")) { faceToFace = true }
+                Text(com.handytools.app.I18n.t("Lay the phone between you. Each side reads its own half."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                convStatus?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+                ttsNote?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                 if (log.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

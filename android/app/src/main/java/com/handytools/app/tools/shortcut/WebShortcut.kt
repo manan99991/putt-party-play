@@ -36,7 +36,6 @@ object WebShortcut {
             .findAll(html).map { it.groupValues[1] }.sortedByDescending { it.contains("apple-touch") }.firstOrNull()
         val iconUrl = iconHref?.let { runCatching { URL(URL(url), it).toString() }.getOrNull() } ?: "https://$host/favicon.ico"
         val icon = runCatching { fetch(iconUrl, 2_000_000) }.getOrNull()?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
-            ?: runCatching { fetch("https://www.google.com/s2/favicons?sz=128&domain=$host", 500_000) }.getOrNull()?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
 
         PagePreview(url, name.take(30), icon)
     }

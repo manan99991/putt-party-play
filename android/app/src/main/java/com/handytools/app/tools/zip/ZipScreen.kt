@@ -77,8 +77,12 @@ object Zipper {
     /** "IMG_0042.HEIC" → "IMG_0042.jpg" once it's re-saved as a JPEG. Pure. */
     fun jpegName(name: String) = name.substringBeforeLast('.', name).ifBlank { "Photo" } + ".jpg"
 
-    /** Plain words about the size against the email limit. Pure. */
-    fun emailNote(bytes: Long): String? = if (bytes > EMAIL_LIMIT) "Over 25 MB — too big for most email. Turn on Make photos smaller, or send it through a link (Drive, Dropbox)." else null
+    /** Plain words about the size against the email limit. "Make photos smaller" is only suggested when there are photos to shrink. Pure. */
+    fun emailNote(bytes: Long, hasPhotos: Boolean = false): String? = when {
+        bytes <= EMAIL_LIMIT -> null
+        hasPhotos -> "Over 25 MB — too big for most email. Turn on Make photos smaller, or send it through a link (Drive, Dropbox)."
+        else -> "Over 25 MB — too big for most email. Send it through a link (Drive, Dropbox)."
+    }
 
     fun size(bytes: Long): String = when {
         bytes >= 1_000_000 -> String.format(java.util.Locale.US, "%.1f MB", bytes / 1_000_000.0)
@@ -88,7 +92,7 @@ object Zipper {
 
     fun name(ctx: Context, uri: Uri): String = runCatching {
         ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
-    }.getOrNull() ?: "file"
+    }.getOrNull()?.let { com.handytools.app.tools.FileNames.clean(it) }?.ifBlank { null } ?: "file"
 
     fun bytes(ctx: Context, uri: Uri): Long = runCatching {
         ctx.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst()) c.getLong(0) else 0L }
@@ -151,8 +155,9 @@ fun ZipScreen() {
                     Modifier.testTag("zip-result"), color = Color(0xFF34B37E))
                 Text(if (r.length() < total) I18n.t("Packed") + " ${Zipper.size(total)} → ${Zipper.size(r.length())}"
                     else I18n.t("Photos and videos are already compressed, so the zip is about the same size — it's one tidy file to send."), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                Text(Zipper.emailNote(r.length())?.let { I18n.t(it) } ?: I18n.t("Small enough to email."), fontSize = 12.sp,
-                    color = if (Zipper.emailNote(r.length()) != null) Color(0xFFF5A623) else Handy.palette.textSecondary)
+                val tooBig = Zipper.emailNote(r.length(), hasPhotos = photoCount > 0 && !shrink)
+                Text(tooBig?.let { I18n.t(it) } ?: I18n.t("Small enough to email."), fontSize = 12.sp,
+                    color = if (tooBig != null) Color(0xFFF5A623) else Handy.palette.textSecondary)
                 ResultCard(r, "application/zip", null, I18n.t("One file, ready to send.")) { result = null; items.clear() }
                 TextButton({ result = null; progress = 0f }) { Text(I18n.t("Back to the files"), color = HandyColors.Accent) }
             }
@@ -187,9 +192,9 @@ fun ZipScreen() {
                         Text(I18n.t("Applies to the photos in this zip only. Your originals don't change. Photos are saved as JPEG so they open everywhere."), fontSize = 11.sp, color = Handy.palette.textSecondary)
                     }
                 }
-                if (!shrink) Zipper.emailNote(total)?.let { Text("✉ " + I18n.t(it), fontSize = 11.sp, color = Color(0xFFF5A623)) }
+                if (!shrink) Zipper.emailNote(total, hasPhotos = photoCount > 0)?.let { Text("✉ " + I18n.t(it), fontSize = 11.sp, color = Color(0xFFF5A623)) }
                 OutlinedTextField(zipName, { zipName = it }, Modifier.fillMaxWidth().testTag("zip-name"), singleLine = true, label = { Text(I18n.t("Zip name")) })
-                error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+                error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
                 if (working) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
                 HPrimaryButton(if (working) "Packing…" else "Make zip", enabled = !working, modifier = Modifier.testTag("zip-make")) {
                     working = true; error = null; progress = 0f

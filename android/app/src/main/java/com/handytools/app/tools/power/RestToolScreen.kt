@@ -230,7 +230,7 @@ private fun MixCard() {
                     }
                 }
             }
-            note?.let { Text(it, fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f)) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f)) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(t("Volume"), fontSize = 13.sp, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.width(64.dp))
                 Slider(value = volume, onValueChange = { RestAudio.setVolume(ctx, it) }, modifier = Modifier.weight(1f).semantics { contentDescription = t("Volume") },
@@ -388,7 +388,7 @@ private fun RecorderPanel() {
                     if (armed) NightRecorder.stop()
                     else if (!NightRecorder.start(ctx)) askMic.launch(Manifest.permission.RECORD_AUDIO)
                 }
-                recError?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("rest-rec-error")) }
+                recError?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("rest-rec-error")) }
                 if (denied) TextButton({ runCatching { ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + ctx.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }) {
                     Text(t("Microphone access is off. Allow it in Settings to record."), color = HandyColors.Accent)
                 }

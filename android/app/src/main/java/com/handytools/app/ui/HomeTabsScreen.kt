@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -223,7 +224,7 @@ private val ART = mapOf(
     "converter" to "formatfix", "voice" to "voicenotes", "rest" to "rest", "translate" to "translate", "lens" to "seeread", "texttools" to "textstudio",
     "thinking" to "thinking", "medreminder" to "medreminder", "brief" to "brief", "sorted" to "sorted", "receipts" to "receipt", "pricecheck" to "pricecheck",
     "parked" to "gpsdash", "gpsdash" to "gpsdash", "memory" to "memory", "shrinkvideos" to "shrinkvideos", "shrinkphotos" to "shrinkphotos", "flashlight" to "light",
-    "invoice" to "invoice", "cleanupspace" to "cleaner",
+    "invoice" to "invoice", "cleanupspace" to "cleaner", "reclaim" to "shrinkvideos",
     "audioedit" to "audioedit", "ringtone" to "ringtone", "audiomix" to "audiomix", "audioclean" to "audioclean", "audiocompress" to "audiocompress",
     "audioconvert" to "audioconvert", "audiotags" to "audiotags", "soundboard" to "soundboard", "meetingnotes" to "meetingnotes",
     "audiostudio" to "audiostudio", "speechnotes" to "speechnotes",
@@ -307,6 +308,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "flashlight" -> Icons.Outlined.FlashlightOn
     "quick" -> Icons.Outlined.TouchApp
     "invoice" -> Icons.Outlined.RequestQuote
+    "reclaim" -> Icons.Outlined.CleaningServices
     "alarm" -> Icons.Outlined.Alarm
     "timer" -> Icons.Outlined.Timer
     else -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
@@ -378,7 +380,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
+        lateinit var voice: AskDictation
         fun build() {
+            voice.stop()                                       // asked: done talking, so the microphone is let go
             val said = query.trim()
             if (said.isEmpty()) return
             ReminderWords.parse(said)?.let { r ->
@@ -386,7 +390,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             }
             onBuild(said)
         }
-        val voice = remember { AskDictation(ctx) { words -> query = words } }
+        voice = remember { AskDictation(ctx) { words -> query = words } }
         DisposableEffect(Unit) { onDispose { voice.stop() } }
         val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) { query = ""; voice.start() } }
         // The ask box (the design): one rounded box holding the words, a lime mic and a violet camera, and a hint line.
@@ -426,7 +430,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space8)) }
 
         if (query.isNotBlank()) {
-            val results = searchTools(query)
+            val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
             val remind = ReminderWords.parse(query) != null
             // First, the whole sentence: set it as a reminder, or build a tool that does it.
             Row(
@@ -444,8 +448,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             if (results.isEmpty()) {
                 Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12))
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
-                    items(results, key = { it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+                // The keyboard is open here: the list ends above it, so the last match can be reached.
+                LazyColumn(Modifier.fillMaxSize().imePadding()) {
+                    items(results, key = { it.key }) { h -> HitRow(h, onOpen) }
                 }
             }
             return@Column
@@ -519,7 +524,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 }
             }
             val premium by com.handytools.app.HandyApp.instance.billing.isPremium.collectAsState()
-            HomeShelves.mostLoved.chunked(3).forEach { row ->
+            // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
+            HomeShelves.mostLoved.take(3).chunked(3).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }
@@ -599,11 +605,11 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(HandyTokens.Space12))
         val shelf = tabs.firstOrNull { it.id == open }
-        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (query.isNotBlank()) {
-                val found = searchTools(query)
+                val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
                 if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
-                items(found, key = { "q-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+                items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }
             } else if (shelf != null) {
                 item(key = "h-" + shelf.id) {
                     Text(I18n.t(shelf.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
@@ -742,6 +748,28 @@ private fun ForYouCard(c: ForYouAndroid.Card, onAct: () -> Unit, onNotNow: () ->
     }
 }
 
+/** One search match: a tool opens itself; a ready-made job opens ready to run. */
+@Composable
+private fun HitRow(h: HomeSearch.Hit, onOpen: (String) -> Unit) = when (h) {
+    is HomeSearch.Hit.Tool -> ResultRow(h.tool) { onOpen(h.tool.route) }
+    is HomeSearch.Hit.Flow -> Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
+            com.handytools.app.tools.builder.ToolReminders.pending = h.chain.id; onOpen("builder")
+        }.padding(vertical = 10.dp).testTag("flow-${h.chain.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(HandyColors.Accent), contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.AutoAwesome, null, tint = HandyColors.OnAccent, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(I18n.t(h.chain.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(h.chain.steps.joinToString("  ›  ") { I18n.t(it.block.title) }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        }
+        Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
+    }
+}
+
 @Composable
 private fun ResultRow(t: HTool, onClick: () -> Unit) {
     Row(
@@ -816,7 +844,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(94.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {

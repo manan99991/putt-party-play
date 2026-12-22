@@ -189,7 +189,7 @@ fun BusinessCardsScreen() {
             withContext(Dispatchers.IO) {
                 for (e in list) {
                     if (CardContacts.existing(ctx, e.card) != null) { skipped++; continue }
-                    if (CardContacts.insert(ctx, e.card, CardReader.metNote(where))) { added++; FollowUp.set(ctx, e.card, where, days) }
+                    if (CardContacts.insert(ctx, e.card, CardReader.metNote(where), e.front)) { added++; FollowUp.set(ctx, e.card, where, days) }
                 }
             }
             note = t("Saved") + " $added " + t("to Contacts") + (if (skipped > 0) " · $skipped " + t("already there") else "")
@@ -232,7 +232,7 @@ fun BusinessCardsScreen() {
             }
             notCards.toList().forEach { txt -> NotACard(txt) { notCards.remove(txt) } }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = Color(0xFF16A34A)) }
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         }
     }
 }
@@ -289,7 +289,7 @@ private fun CardEditor(e: CardEntry, place: String, followUp: Int, onRemove: () 
                     FollowUp.set(ctx, e.card, place, followUp)
                     if (dup != null) { onSaved(dup + " " + t("is already in your Contacts — nothing duplicated.")); return@launch }
                     // The phone's own contact screen: check once more, then Save keeps it.
-                    runCatching { add.launch(CardContacts.insertIntent(e.card, CardReader.metNote(place))) }
+                    runCatching { add.launch(CardContacts.insertIntent(e.card, CardReader.metNote(place), e.front)) }
                         .onFailure { onSaved(t("Couldn't open Contacts. Use Share contact instead.")) }
                 }
             }
@@ -331,7 +331,14 @@ object CardContacts {
     }
 
     /** The phone's own "new contact" screen, filled in, so the person checks it and taps Save (no permission needed). */
-    fun insertIntent(c: CardReader.Card, note: String): Intent {
+    /** The card's picture as the contact's photo (the iPhone's: 600 px, a light JPEG), so the person is recognised later. */
+    fun photoBytes(front: Bitmap?): ByteArray? = front?.let { b ->
+        val k = minOf(1f, 600f / maxOf(b.width, b.height))
+        val s = if (k < 1f) Bitmap.createScaledBitmap(b, maxOf(1, (b.width * k).toInt()), maxOf(1, (b.height * k).toInt()), true) else b
+        java.io.ByteArrayOutputStream().also { s.compress(Bitmap.CompressFormat.JPEG, 70, it) }.toByteArray()
+    }
+
+    fun insertIntent(c: CardReader.Card, note: String, front: Bitmap? = null): Intent {
         val i = Intent(ContactsContract.Intents.Insert.ACTION).setType(ContactsContract.RawContacts.CONTENT_TYPE)
         i.putExtra(ContactsContract.Intents.Insert.NAME, c.name)
         if (c.company.isNotEmpty()) i.putExtra(ContactsContract.Intents.Insert.COMPANY, c.company)
@@ -351,12 +358,14 @@ object CardContacts {
             put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE)
             put(ContactsContract.CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS, c.address)
             put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_WORK) })
+        photoBytes(front)?.let { bytes -> data.add(ContentValues().apply {
+            put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Photo.CONTENT_ITEM_TYPE); put(ContactsContract.CommonDataKinds.Photo.PHOTO, bytes) }) }
         i.putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data)
         return i
     }
 
     /** Saves straight into the phone's contacts (for Save all). True when it worked. */
-    fun insert(ctx: Context, c: CardReader.Card, note: String): Boolean {
+    fun insert(ctx: Context, c: CardReader.Card, note: String, front: Bitmap? = null): Boolean {
         val ops = arrayListOf(ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI)
             .withValue(ContactsContract.RawContacts.ACCOUNT_TYPE, null).withValue(ContactsContract.RawContacts.ACCOUNT_NAME, null).build())
         fun data(mime: String, vararg kv: Pair<String, Any>) {
@@ -375,6 +384,7 @@ object CardContacts {
         if (c.website.isNotBlank()) data(ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Website.URL to c.website)
         if (c.address.isNotBlank()) data(ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS to c.address)
         if (note.isNotBlank()) data(ContactsContract.CommonDataKinds.Note.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Note.NOTE to note)
+        photoBytes(front)?.let { data(ContactsContract.CommonDataKinds.Photo.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.Photo.PHOTO to it) }
         return runCatching { ctx.contentResolver.applyBatch(ContactsContract.AUTHORITY, ops) }.isSuccess
     }
 }

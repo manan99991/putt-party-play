@@ -42,7 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HPrimaryButton
@@ -74,7 +73,7 @@ fun HearingBoostScreen() {
 
     DisposableEffect(Unit) {
         engine.onLevel = { level = it }
-        onDispose { engine.stop() }
+        onDispose { engine.stop(); com.handytools.app.tools.Mic.done(engine) }
     }
     // Keep the live gain in sync with the slider.
     engine.gain = gain
@@ -106,8 +105,8 @@ fun HearingBoostScreen() {
 
             Spacer(Modifier.size(16.dp))
             HPrimaryButton(if (running) "Stop" else "Start listening") {
-                if (running) { engine.stop(); running = false }
-                else { running = engine.start() }
+                if (running) { engine.stop(); running = false; com.handytools.app.tools.Mic.done(engine) }
+                else { running = engine.start(); if (running) com.handytools.app.tools.Mic.using(engine) { engine.stop(); running = false } }
             }
             if (running) {
                 Spacer(Modifier.size(8.dp))

@@ -132,7 +132,7 @@ fun BillSplitScreen() {
             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.size(8.dp))
             Text(t("Reading the receipt…"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         }
-        note?.let { Text(it, color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
         if (items.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
             HCard { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

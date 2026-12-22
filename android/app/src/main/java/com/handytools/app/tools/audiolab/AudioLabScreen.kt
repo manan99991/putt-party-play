@@ -140,10 +140,11 @@ class MicTuner(private val onPitch: (Pair<Double, Double>?) -> Unit) {
             }
             runCatching { rec.stop() }; runCatching { rec.release() }
         }.apply { name = "audiolab-tuner"; start() }
+        com.handytools.app.tools.Mic.using(this) { stop() }
         return true
     }
 
-    fun stop() { run = false }
+    fun stop() { run = false; com.handytools.app.tools.Mic.done(this) }
 }
 
 /**
@@ -184,6 +185,15 @@ fun AudioLabScreen() {
     fun stopAll() { job?.cancel(); job = null; tone.stop(); tuner.stop(); ejecting = false }
     LaunchedEffect(Unit) { startTuner() }
     DisposableEffect(Unit) { onDispose { job?.cancel(); tone.stop(); tuner.stop() } }
+    // Leaving the app lets the microphone go; coming back to an open tuner starts it again.
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_START && kind == 0 && !denied &&
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) tuner.start(ctx)
+        }
+        owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
+    }
 
     fun playFor(f: Double, pan: Float, ms: Long) {
         job?.cancel(); tone.synth.hz = f; tone.synth.wave = ToneSynth.Wave.SINE; tone.synth.gain = 0.5f; tone.synth.pan = pan; freq = f

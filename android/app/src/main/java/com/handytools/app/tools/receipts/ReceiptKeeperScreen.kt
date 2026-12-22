@@ -151,7 +151,7 @@ fun ReceiptKeeperScreen() {
                     }
                 }
                 if (busy) WorkProgress("Reading the receipt…")
-                error?.let { Text(it, fontSize = 13.sp, color = Danger) }
+                error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Danger) }
                 AlertsCard()
                 if (receipts.isEmpty() && !busy) {
                     HCard(Modifier.fillMaxWidth()) {

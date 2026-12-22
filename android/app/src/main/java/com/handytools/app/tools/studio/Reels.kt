@@ -196,19 +196,36 @@ object Reels {
     }
 
     /** Runs one export to the end, reporting 0…1 as it goes. False if the phone refuses it or it takes over 20 minutes. */
-    suspend fun export(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean = withContext(Dispatchers.Main) {
+    suspend fun export(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Boolean =
+        com.handytools.app.tools.KeepGoing.during(ctx) {
+            // A phone has only a few video decoders. If another app (or the video made a moment ago) still holds one, the first
+            // try fails at once: wait a little and make it again, instead of telling the person it couldn't be made.
+            var made = exportNow(ctx, composition, out, progress)
+            if (made == AGAIN) { out.delete(); kotlinx.coroutines.delay(1_500); progress(0.0); made = exportNow(ctx, composition, out, progress) }
+            made == MADE
+        }
+    private const val MADE = 1
+    private const val FAILED = 0
+    private const val AGAIN = 2
+
+    private suspend fun exportNow(ctx: Context, composition: Composition, out: File, progress: (Double) -> Unit): Int = withContext(Dispatchers.Main) {
         withTimeoutOrNull(20 * 60_000L) {
-            suspendCancellableCoroutine<Boolean> { cont ->
+            suspendCancellableCoroutine<Int> { cont ->
                 val ticker = Handler(Looper.getMainLooper())
                 val listener = object : Transformer.Listener {
-                    override fun onCompleted(composition: Composition, exportResult: ExportResult) { ticker.removeCallbacksAndMessages(null); if (cont.isActive) cont.resume(true) }
-                    override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { ticker.removeCallbacksAndMessages(null); if (cont.isActive) cont.resume(false) }
+                    override fun onCompleted(composition: Composition, exportResult: ExportResult) { ticker.removeCallbacksAndMessages(null); if (cont.isActive) cont.resume(MADE) }
+                    override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
+                        ticker.removeCallbacksAndMessages(null)
+                        android.util.Log.w("Tenzy", "STUDIO| export failed: ${exportException.errorCodeName} ${exportException.cause?.javaClass?.simpleName}: ${exportException.cause?.message?.take(160)}")
+                        // 3xxx and 4xxx: a decoder or encoder; 5xxx: drawing the frames. Worth one more go; anything else isn't.
+                        if (cont.isActive) cont.resume(if (exportException.errorCode in 3000..5999) AGAIN else FAILED)
+                    }
                 }
                 val t = try {
-                    Transformer.Builder(ctx).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build()
-                } catch (_: Throwable) { cont.resume(false); return@suspendCancellableCoroutine }
+                    Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(listener).build()
+                } catch (_: Throwable) { cont.resume(FAILED); return@suspendCancellableCoroutine }
                 cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
-                try { t.start(composition, out.absolutePath) } catch (_: Throwable) { if (cont.isActive) cont.resume(false); return@suspendCancellableCoroutine }
+                try { t.start(composition, out.absolutePath) } catch (_: Throwable) { if (cont.isActive) cont.resume(FAILED); return@suspendCancellableCoroutine }
                 val holder = ProgressHolder()
                 ticker.post(object : Runnable {
                     override fun run() {
@@ -218,6 +235,6 @@ object Reels {
                     }
                 })
             }
-        } ?: false
+        } ?: FAILED
     }
 }

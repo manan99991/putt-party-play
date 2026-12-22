@@ -94,7 +94,7 @@ object AudioNamer {
             withContext(Dispatchers.Default) {
                 AudioCore.render(ctx, listOf(AudioCore.Piece(uri, 0.0, 90.0)), clip, AudioMath.Format.WAV, channels = 1, rate = 16_000)
             }
-            FileTranscriber.transcribe(ctx, clip, 90_000, onDeviceOnly = true)?.trim() ?: ""
+            FileTranscriber.transcribe(ctx, clip, 90_000)?.trim() ?: ""
         } catch (_: Exception) { "" } finally { clip.delete() }
     }
 

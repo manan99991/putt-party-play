@@ -111,7 +111,7 @@ fun MemeScreen() {
                     Text("😂", fontSize = 52.sp)
                     Text(t("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("meme-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                    note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage

@@ -11,6 +11,12 @@ import kotlin.math.abs
  * and a printed total checked. Pure, unit-tested off the phone.
  */
 object DataGrab {
+    /** A tidied version is only used when every number in it was in the original, and none went missing. */
+    fun faithful(original: String, tidied: String): Boolean {
+        fun nums(s: String) = Regex("\\d+(?:[.,]\\d+)*").findAll(s).map { it.value.filter(Char::isDigit) }.sorted().toList()
+        return tidied.isNotBlank() && nums(original) == nums(tidied)
+    }
+
     enum class Kind(val title: String) { RECEIPT("Receipt"), CARD("Card"), EVENT("Event"), TABLE("Table"), TEXT("Text") }
 
     const val MONEY = """(?:[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"""

@@ -46,7 +46,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HandyHaptics
@@ -175,7 +174,7 @@ fun ParkedScreen() {
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     if (note.isNotBlank()) {
-                        Text(note, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
+                        Text(com.handytools.app.I18n.t(note), color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
                     }
                     // An old pin may be from before the last drive (29 Nov, Manan: a 5-day-old pin while the car was home).
                     val at = prefs.getLong("at", 0L)

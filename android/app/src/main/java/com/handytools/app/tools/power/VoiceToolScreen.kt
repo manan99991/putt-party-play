@@ -109,7 +109,7 @@ private class LiveSession(private val ctx: Context) {
         private set
     var onPartial: (String) -> Unit = {}
     var onFinal: (String) -> Unit = {}
-    val canTranscribe: Boolean = SpeechRecognizer.isRecognitionAvailable(ctx)
+    val canTranscribe: Boolean = com.handytools.app.tools.PhoneSpeech.available(ctx)
 
     fun start(out: File): Boolean {
         val r = try { VoiceAudio.newRecorder(ctx, out).apply { prepare(); start() } } catch (e: Exception) { return false }
@@ -121,7 +121,7 @@ private class LiveSession(private val ctx: Context) {
     fun amplitude(): Float = try { (recorder?.maxAmplitude ?: 0).coerceAtLeast(0) / 32767f } catch (e: Exception) { 0f }
 
     private fun startRecognizer() {
-        val rec = try { SpeechRecognizer.createSpeechRecognizer(ctx) } catch (e: Exception) { return }
+        val rec = com.handytools.app.tools.PhoneSpeech.create(ctx) ?: return
         val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
@@ -216,7 +216,7 @@ fun VoiceToolScreen() {
 
     DisposableEffect(Unit) {
         onDispose {
-            session.release()
+            com.handytools.app.tools.Mic.done(session); session.release()
             try { player.release() } catch (_: Exception) {}
         }
     }
@@ -280,6 +280,7 @@ fun VoiceToolScreen() {
     }
 
     fun endTake() {
+        com.handytools.app.tools.Mic.done(session)
         val dur = session.stop()
         recording = false
         val f = session.file
@@ -314,6 +315,8 @@ fun VoiceToolScreen() {
         }
     }
 
+    // Leaving Tenzy ends the take and keeps it: Android gives a hidden app silence, so carrying on would only record nothing.
+    LaunchedEffect(recording) { if (recording) com.handytools.app.tools.Mic.using(session) { if (recording) { endTake(); status = "Recording stopped when you left Tenzy. Everything up to then is kept." } } }
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micDenied = !granted
         if (granted) beginTake()
@@ -455,7 +458,7 @@ fun VoiceToolScreen() {
             }
             HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch("audio/*") }
         }
-        status?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+        status?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
 
         val take = current
         if (take != null && !recording) {
@@ -476,7 +479,7 @@ fun VoiceToolScreen() {
                         if (transcript.isEmpty()) Text(transcriptNote ?: "(no speech recognised)", color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else {
                             Text(transcript, style = MaterialTheme.typography.bodyMedium)
-                            transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
+                            transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
                         }
                     }
                 }

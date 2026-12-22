@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,18 +54,20 @@ import java.io.File
 @Composable
 fun FunnyScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var source by remember { mutableStateOf<Uri?>(null) }
-    var duration by remember { mutableStateOf(0.0) }
-    var found by remember { mutableStateOf<Double?>(null) }
-    var moment by remember { mutableStateOf<Double?>(null) }
-    var kind by remember { mutableStateOf("scratch") }
-    var words by remember { mutableStateOf(FunnyPlan.kind("scratch").words) }
-    var loading by remember { mutableStateOf(false) }
-    var working by remember { mutableStateOf<Job?>(null) }
-    var progress by remember { mutableStateOf(0.0) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("funny")
+    val scope = page.scope
+    var source by page.keep("source") { mutableStateOf<Uri?>(null) }
+    var duration by page.keep("duration") { mutableStateOf(0.0) }
+    var found by page.keep("found") { mutableStateOf<Double?>(null) }
+    var moment by page.keep("moment") { mutableStateOf<Double?>(null) }
+    var kind by page.keep("kind") { mutableStateOf("scratch") }
+    var words by page.keep("words") { mutableStateOf(FunnyPlan.kind("scratch").words) }
+    var loading by page.keep("loading") { mutableStateOf(false) }
+    var working by page.keep("working") { mutableStateOf<Job?>(null) }
+    var progress by page.keep("progress") { mutableStateOf(0.0) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    var error by page.keep("error") { mutableStateOf<String?>(null) }
     val k = FunnyPlan.kind(kind)
 
     fun use(u: Uri) {
@@ -86,7 +87,7 @@ fun FunnyScreen() {
         val u = source ?: return
         error = null; progress = 0.0
         val at = if (kind == "rimshot") null else (moment ?: found)
-        working = scope.launch {
+        working = page.long {
             val out = FunnyMaker.make(ctx, u, kind, at, words) { p -> progress = p }
             working = null
             if (out == null) error = "Couldn't make it — try another moment or video." else result = out

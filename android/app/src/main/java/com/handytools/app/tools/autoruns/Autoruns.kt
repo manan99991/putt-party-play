@@ -130,7 +130,7 @@ object Autoruns {
                 if (n < 8) null else I18n.fmt("%d photos this week — tap to make them into one short film.", n)
             }
             // Receipts and cards need each photo read, so the quick look only counts today's photos; the reading happens when it's opened.
-            SmartRuns.Kind.RECEIPTS, SmartRuns.Kind.BUSINESS_CARDS, SmartRuns.Kind.PAPER_PDFS -> PhotoDays.find(ctx, window).count { !it.screenshot }.let { n ->
+            SmartRuns.Kind.RECEIPTS, SmartRuns.Kind.BUSINESS_CARDS, SmartRuns.Kind.PAPER_PDFS -> PhotoDays.find(ctx, window).count { k != SmartRuns.Kind.PAPER_PDFS || !it.screenshot }.let { n ->
                 if (n == 0) null else I18n.fmt("%d photos from today — tap to find the receipts and business cards in them.", n)
             }
             SmartRuns.Kind.VOICE_NOTES -> VoiceNotes.memos(ctx, window).size.let { n ->
@@ -160,11 +160,12 @@ object Autoruns {
     /** The week's film looks at the last seven days. */
     fun weekWindow(now: Long): LongRange = (now - 7L * 24 * 3600_000)..now
 
-    /** The window the next opened run looks at: the one its notification found, else since the last run. */
+    /** The window the next opened run looks at: the one its notification found, else since the last run — and always at least the
+     *  last 24 hours, so opening it a second time still finds today's things instead of saying there are none. */
     fun windowFor(ctx: Context, k: SmartRuns.Kind, now: Long = System.currentTimeMillis()): LongRange {
         val p = prefs(ctx)
         val from = p.getLong("ready.from." + k.id, 0L); val to = p.getLong("ready.to." + k.id, 0L)
-        return if (from in 1 until to) from..to else SmartRuns.window(lastRun(ctx, k), now)
+        return if (from in 1 until to) from..to else SmartRuns.openedWindow(lastRun(ctx, k), now)
     }
 
     fun clearReady(ctx: Context, k: SmartRuns.Kind) { prefs(ctx).edit().remove("ready.from." + k.id).remove("ready.to." + k.id).apply() }

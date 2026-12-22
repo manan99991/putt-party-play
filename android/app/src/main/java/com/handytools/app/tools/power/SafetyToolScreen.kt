@@ -210,21 +210,10 @@ fun SafetyToolScreen() {
     // on the clipboard) is read with OCR first, exactly like Scan a screenshot — pasting never does nothing.
     fun pasteAndCheck() {
         msgNote = null
-        val cm = ContextCompat.getSystemService(ctx, ClipboardManager::class.java)
-        val clip = cm?.primaryClip
-        if (clip == null || clip.itemCount == 0) {
-            msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
-            return
-        }
-        val item = clip.getItemAt(0)
-        val isImage = cm.primaryClipDescription?.hasMimeType("image/*") == true
-        val uri = item.uri
-        val txt = item.coerceToText(ctx)?.toString()?.trim()
-        when {
-            isImage && uri != null -> readAndCheck(uri)                               // a copied screenshot → OCR → check
-            !txt.isNullOrBlank() -> { message = txt; show(SafetyEngine.checkMessage(txt)) }   // a copied message → check
-            uri != null -> readAndCheck(uri)                                          // best effort: try to read whatever was copied
-            else -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
+        when (val p = com.handytools.app.tools.Pasted.read(ctx)) {
+            is com.handytools.app.tools.Pasted.Picture -> readAndCheck(p.uri)                                                         // a copied screenshot → OCR → check
+            is com.handytools.app.tools.Pasted.Words -> { message = p.text; show(SafetyEngine.checkMessage(p.text)) }                  // a copied message → check
+            com.handytools.app.tools.Pasted.Nothing -> msgNote = com.handytools.app.I18n.t("Nothing to paste yet — copy a message or a screenshot first.")
         }
     }
     // The newest screenshot on the phone, read and checked in one tap (the iPhone's "Newest screenshot").
@@ -260,7 +249,7 @@ fun SafetyToolScreen() {
                     if (!hasPhotos(ctx)) askPhotos.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                     else checkNewest()
                 }
-                msgNote?.let { Text(it, color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                msgNote?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
             }
             1 -> {
                 OutlinedTextField(value = link, onValueChange = { link = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(com.handytools.app.I18n.t("Paste a link…")) })
@@ -399,7 +388,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Text(com.handytools.app.I18n.t("✅"), fontSize = 15.sp, modifier = Modifier.padding(end = 10.dp))
                 Column {
                     Text(com.handytools.app.I18n.t("What to do"), fontWeight = FontWeight.SemiBold)
-                    c.advice.forEach { Text(it, color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)) }
+                    c.advice.forEach { Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)) }
                 }
             }
             if (aiBusy || aiText.isNotEmpty()) {
@@ -459,7 +448,7 @@ private fun QrScanner(onCode: (String) -> Unit) {
             val scanner = BarcodeScanning.getClient()
             val exec = Executors.newSingleThreadExecutor()
             holder.exec = exec
-            future.addListener({
+            future.addListener(com.handytools.app.ui.cameraSafely(context) {
                 val provider = future.get()
                 holder.provider = provider
                 val preview = Preview.Builder().build().also { it.surfaceProvider = pv.surfaceProvider }

@@ -412,21 +412,29 @@ object MenuReader {
 
     fun folded(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
 
-    /** Menu words the camera misread, put right — only one-letter slips, only toward Tenzy's own menu words. */
-    fun fixWords(s: String): String {
+    /**
+     * Menu words the camera misread, put right ("Steskhouse Baked Potate" → "Steakhouse Baked Potato", "Masaal" →
+     * "Masala"), only toward Tenzy's own menu words and only when exactly one is that close. With [known] (the words
+     * the phone's own dictionary says are real, the iPhone's UITextChecker check) it fixes two-letter slips toward
+     * every menu word and never touches a real word; without a dictionary, only one-letter slips to the menu vocabulary.
+     */
+    fun fixWords(s: String, known: Set<String>? = null): String {
         if (cjkShare(s) >= 0.3) return s
-        val targets = MenuWords.vocabulary.toSet()
+        val dictionary = known != null
+        val targets = if (dictionary) MenuWords.all else MenuWords.vocabulary.toSet()
         return s.split(" ").joinToString(" ") { w ->
             val core = w.trim { !it.isLetter() }
             val low = core.lowercase()
             if (low.length < 4 || !core.all { it.isLetter() } || targets.contains(low) || MenuWords.all.contains(low)) return@joinToString w
+            if (known != null && low in known) return@joinToString w
+            val limit = if (dictionary) (if (low.length <= 4) 1 else 2) else 1
             val plain = folded(low)
             var bestD = Int.MAX_VALUE; var bestW: String? = null; var tie = false
             for (k in targets) {
                 val kf = folded(k)
-                if (abs(kf.length - plain.length) > 1) continue
+                if (abs(kf.length - plain.length) > limit) continue
                 val d = editDistance(kf, plain)
-                if (d > 1 || !(kf.firstOrNull() == plain.firstOrNull() || d == 1)) continue
+                if (d > limit || !(kf.firstOrNull() == plain.firstOrNull() || d == 1)) continue
                 val bw = bestW
                 if (bw != null) { if (d < bestD) { bestD = d; bestW = k; tie = false } else if (d == bestD && folded(bw) != kf) tie = true }
                 else { bestD = d; bestW = k }
@@ -452,13 +460,17 @@ object MenuReader {
 
     private fun capitalized(s: String) = s.lowercase().split(" ").joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
 
-    fun parse(input: List<String>): List<Item> {
+    /** The words in [input] a dictionary should check: four letters or more and not a menu word Tenzy knows. */
+    fun checkable(input: List<String>): List<String> = input.flatMap { it.split(Regex("[^\\p{L}]+")) }.map { it.lowercase() }
+        .filter { it.length >= 4 && it !in MenuWords.all }.distinct()
+
+    fun parse(input: List<String>, known: Set<String>? = null): List<Item> {
         val items = ArrayList<Item>()
         var section = ""
         var heading: Pair<String, String>? = null
         var headingRun = false
         val strict = strictPrices(input)
-        val rawLines = input.flatMap { splitDishes(fixWords(it.trim()), strict) }
+        val rawLines = input.flatMap { splitDishes(fixWords(it.trim(), known), strict) }
         for (raw in rawLines) {
             val line = cleanName(raw.trim())
             if (!(line.length >= 2 || (line.length == 1 && isCJK(line[0]))) || isJunk(line)) continue

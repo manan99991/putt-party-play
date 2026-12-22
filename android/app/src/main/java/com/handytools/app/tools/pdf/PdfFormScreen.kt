@@ -123,7 +123,7 @@ fun PdfFormScreen() {
                         name = PdfCore.name(ctx, uri); src = f; note = null
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Every box of the form as a simple row — your name, address and today's date filled in one tap.") { FormExample() }
             }
             fields.isEmpty() -> {
@@ -168,7 +168,7 @@ fun PdfFormScreen() {
                         }
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 val multiPage = fields.any { it.page > 0 }
                 fields.forEach { f -> FieldRow(f, values[f.id] ?: f.value, multiPage) { values[f.id] = it } }
                 Spacer(Modifier.height(12.dp))

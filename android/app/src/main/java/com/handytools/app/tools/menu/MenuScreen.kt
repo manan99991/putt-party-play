@@ -103,7 +103,9 @@ object MenuSession {
                 DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
                 return@launch
             }
-            val parsed = MenuReader.parse(got)
+            // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
+            val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
+            val parsed = MenuReader.parse(got, known)
             val kept = parsed.filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
             withContext(Dispatchers.Main) {
                 reading = false
@@ -281,7 +283,7 @@ fun MenuScreen() {
                             }
                             TextButton({ pdf.launch(arrayOf("application/pdf")) }, Modifier.testTag("menu-pdf")) { Text(t("Open a PDF menu"), color = HandyColors.Accent) }
                         }
-                        s.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                        s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     }
                 }
                 return@Column
@@ -309,7 +311,7 @@ fun MenuScreen() {
                 }
             }
             if (diets.isNotEmpty()) BigToggle(t("Only show what fits my diet"), onlyFits) { onlyFits = it }
-            s.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
 
             val dishCount = s.items.count { !it.note }
             Text("$dishCount " + t(if (dishCount == 1) "dish" else "dishes") + (cur?.let { " · " + t("prices in") + " " + it } ?: ""), fontSize = 12.sp, color = Handy.palette.textSecondary)
@@ -358,7 +360,7 @@ private fun DishRow(item: Item, diets: Set<Diet>, rate: Double?, home: String, t
                     }.getOrDefault(String.format(Locale.getDefault(), "%.2f %s", p * rate, home)), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
-            if (!foreign) s.translated[item.id]?.let { Text(it, fontSize = 12.sp, color = HandyColors.Accent) }
+            if (!foreign) s.translated[item.id]?.let { Text(com.handytools.app.I18n.t(it), fontSize = 12.sp, color = HandyColors.Accent) }
             if (item.detail.isNotEmpty()) Text(item.detail, fontSize = 12.sp, color = Handy.palette.textSecondary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (diets.isNotEmpty()) when (verdict) {

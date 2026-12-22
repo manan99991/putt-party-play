@@ -99,7 +99,7 @@ fun PdfRedactScreen() {
                         src = f; count = n; page = 0; boxes.clear(); name = PdfCore.name(ctx, uri); note = null
                     }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Card and account numbers blacked out for good — then checked that they're really gone.") { RedactExample() }
             }
             else -> {
@@ -155,7 +155,7 @@ fun PdfRedactScreen() {
                     }
                 }
                 if (finding) WorkProgress("Reading each page…", findDone, count)
-                note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
                 Spacer(Modifier.height(12.dp))
                 if (working) WorkProgress("Burning in the redactions…")
                 HPrimaryButton(if (working) "Working…" else "Redact & preview", enabled = total > 0 && !working, modifier = Modifier.testTag("redact-go")) {

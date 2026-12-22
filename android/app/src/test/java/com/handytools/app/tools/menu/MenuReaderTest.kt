@@ -251,6 +251,12 @@ class MenuReaderTest {
         assertEquals("Paneer Tikka Masala", MenuReader.fixWords("Paneer Tikka Masala"))
         assertEquals("Pollo al ajillo", MenuReader.fixWords("Pollo al ajillo"))
         assertEquals("香辣鱼", MenuReader.fixWords("香辣鱼"))
+        // With the phone's dictionary (the iPhone's checker): two-letter slips toward every menu word, real words untouched.
+        assertEquals("Chicken Tikka Masala", MenuReader.fixWords("Chicken Tikka Masaal", known = emptySet()))
+        assertEquals("Steakhouse Baked Potato", MenuReader.fixWords("Steskhouse Baked Potate", known = emptySet()))
+        assertEquals("Chicken Tikka Masaal", MenuReader.fixWords("Chicken Tikka Masaal"))          // no dictionary: one letter only
+        assertEquals("Pasty", MenuReader.fixWords("Pasty", known = setOf("pasty")))                // a real word stays
+        assertEquals(listOf("masaal"), MenuReader.checkable(listOf("Chicken Tikka Masaal 12.99")))
     }
 
     @Test fun sectionsAndNotesOnABoard() {

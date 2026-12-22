@@ -174,7 +174,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                     justSet = r; said = ""; note = null; refresh++
                 }
             }
-            note?.let { Text(it, color = Color.White, style = MaterialTheme.typography.bodySmall) }
+            note?.let { Text(com.handytools.app.I18n.t(it), color = Color.White, style = MaterialTheme.typography.bodySmall) }
         }
         justSet?.let { r -> ReminderSetCard(r) { justSet = null; refresh++ } }
 

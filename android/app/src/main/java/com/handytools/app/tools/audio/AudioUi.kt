@@ -125,21 +125,25 @@ class Recorder(private val ctx: Context) {
     var level by mutableFloatStateOf(0f); private set
     private var rec: MediaRecorder? = null
     private var file: File? = null
+    /** The recording as it was when the person left the app: kept, and handed on as if they had tapped Stop. */
+    var onLeft: (File) -> Unit = {}
     fun start(): Boolean {
         val f = File(File(ctx.cacheDir, "audio-in").apply { mkdirs() }, "rec-${System.currentTimeMillis()}.m4a")
         val r = runCatching { VoiceAudio.newRecorder(ctx, f).apply { prepare(); start() } }.getOrNull() ?: return false
         rec = r; file = f; startedAt = System.currentTimeMillis(); recording = true
+        com.handytools.app.tools.Mic.using(this) { val kept = stop(); if (kept != null) onLeft(kept) }
         return true
     }
     fun poll() { level = runCatching { (rec?.maxAmplitude ?: 0) / 32767f }.getOrDefault(0f) }
     fun stop(): File? {
+        com.handytools.app.tools.Mic.done(this)
         val r = rec ?: return null
         rec = null; recording = false
         val ok = runCatching { r.stop() }.isSuccess
         runCatching { r.release() }
         return file?.takeIf { ok && it.length() > 0 }
     }
-    fun cancel() { runCatching { rec?.stop() }; runCatching { rec?.release() }; rec = null; recording = false; file?.delete() }
+    fun cancel() { com.handytools.app.tools.Mic.done(this); runCatching { rec?.stop() }; runCatching { rec?.release() }; rec = null; recording = false; file?.delete() }
 }
 
 /**
@@ -154,6 +158,7 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     var error by remember { mutableStateOf<String?>(null) }
     val recorder = remember { Recorder(ctx) }
     DisposableEffect(Unit) { onDispose { if (recorder.recording) recorder.cancel() } }
+    recorder.onLeft = { f -> onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
     LaunchedEffect(recorder.recording) { while (recorder.recording) { recorder.poll(); delay(80) } }
     val pick = rememberSoundPicker(multiple) { uris ->
         busy = true; error = null
@@ -424,7 +429,7 @@ fun ResultCard(result: AudioJobs.Result, again: String, saveLabel: String? = nul
                 if (ok) HandyHaptics.success(ctx)
             }
             HSecondaryButton("Share") { Share.files(ctx, result.files, if (result.files.map { mimeFor(it) }.toSet().size == 1) mimeFor(result.files[0]) else "audio/*") }
-            saved?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            saved?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
             Text(t(again), style = MaterialTheme.typography.labelLarge, color = HandyColors.Accent,
                 modifier = Modifier.clickable { onAgain() }.padding(vertical = 6.dp))
         }

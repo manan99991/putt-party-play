@@ -127,7 +127,7 @@ fun ComicScreen() {
                         style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("comic-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     if (inking) NoteText(t("Drawing your panels…"))
-                    note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
             }
             return@PowerToolPage
@@ -152,7 +152,7 @@ fun ComicScreen() {
             OutlinedTextField(words[i], { words[i] = it.take(90); result = null }, Modifier.fillMaxWidth().testTag("comic-words-$i"),
                 label = { Text("${t("Panel")} ${i + 1} — ${t("what are they saying?")}") })
         }
-        note?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         val r = result
         if (r != null) {
             Text(t("Your comic is ready"), style = MaterialTheme.typography.titleSmall, color = HandyColors.Success)

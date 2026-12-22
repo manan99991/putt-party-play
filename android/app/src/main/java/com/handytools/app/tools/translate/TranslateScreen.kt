@@ -29,7 +29,7 @@ import com.google.mlkit.nl.translate.TranslatorOptions
 import com.handytools.app.HandyApp
 import com.handytools.app.Limits
 import com.handytools.app.Usage
-import com.handytools.app.ads.BannerAd
+import com.handytools.app.ui.NavBarSpace
 import com.handytools.app.ui.HChip
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.Handy
@@ -89,14 +89,14 @@ fun TranslateScreen() {
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
         Spacer(Modifier.size(12.dp))
         HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && !overQuota && input.isNotBlank(), modifier = Modifier.fillMaxWidth()) { translate() }
-        error?.let { Text(it, color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
+        error?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
         if (output.isNotEmpty()) {
             Spacer(Modifier.size(12.dp))
             Text(output, style = MaterialTheme.typography.bodyLarge, modifier = Modifier
                 .fillMaxWidth().padding(4.dp))
         }
         Spacer(Modifier.weight(1f))
-        BannerAd()
+        NavBarSpace()
     }
 }
 

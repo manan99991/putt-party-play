@@ -198,7 +198,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
                 MorningSummary.post(ctx, test = true); note = I18n.t("Test sent — check your notifications. That's what each morning looks like.")
             }
         }
-        note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
         Text(I18n.t("It's built from what's already in Tenzy — Medicine Reminders, Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
 

@@ -394,7 +394,7 @@ object AudioCore {
         ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) c.getString(0)?.substringBeforeLast('.') else null
         }
-    }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Audio"
+    }.getOrNull()?.let { com.handytools.app.tools.FileNames.clean(it) }?.takeIf { it.isNotBlank() } ?: "Audio"
 
     fun sizeOf(ctx: Context, uri: Uri): Long = runCatching {
         if (uri.scheme == "file") return@runCatching File(uri.path!!).length()

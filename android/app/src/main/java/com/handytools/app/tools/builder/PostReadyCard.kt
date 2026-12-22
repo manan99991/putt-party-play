@@ -59,6 +59,8 @@ fun PostReadyCard(source: Uri, p: PostIt.Platform) {
             failed -> Text(t("That video couldn't be made ready — try another, or use Post it."), color = MaterialTheme.colorScheme.error)
             made == null -> WorkProgress(step.ifEmpty { "Getting it ready…" }, startedAt = started)
             else -> {
+                // Watch it before it leaves the app (the first part, when it was cut into several).
+                com.handytools.app.tools.studio.ResultPlayer(made[0], "post-preview")
                 if (made.size > 1) Text("${made.size} " + t("parts, in order"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 OutlinedTextField(caption, { caption = it }, Modifier.testTag("post-caption"), label = { Text(t("Caption (optional)")) })
                 HPrimaryButton(if (PostIt.installed(ctx, p)) t("Open") + " " + p.name else t("Get") + " " + p.name, Modifier.testTag("post-open")) {

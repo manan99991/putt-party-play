@@ -119,7 +119,7 @@ object AppBin {
     }
 
     fun label(kind: String): String = when (kind) {
-        "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"
+        "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"; "letter" -> "Letter"
         "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; else -> "Item"
     }
 

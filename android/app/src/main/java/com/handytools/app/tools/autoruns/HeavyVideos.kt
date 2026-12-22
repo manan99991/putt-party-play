@@ -132,7 +132,7 @@ object HeavyVideos {
                             .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate)
                                 .apply { if (constant) setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR) }.build())
                             .setEnableFallback(true).build()
-                        Transformer.Builder(ctx).setVideoMimeType(mime).setEncoderFactory(enc).addListener(listener).build()
+                        Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).setVideoMimeType(mime).setEncoderFactory(enc).addListener(listener).build()
                     } catch (_: Throwable) { cont.resume(false); return@suspendCancellableCoroutine }
                     cont.invokeOnCancellation { ticker.removeCallbacksAndMessages(null); runCatching { t.cancel() } }
                     try { t.start(EditedMediaItem.Builder(MediaItem.fromUri(uri)).build(), out.absolutePath) }
@@ -177,15 +177,13 @@ object HeavyVideos {
         } catch (_: Exception) { 0.0 } finally { runCatching { a.release() }; runCatching { b.release() } }
     }
 
-    /** A smaller copy of [item] that looks the same and saves real space, or null (the reason in [why]). */
+    /** A smaller copy of [item] that saves real space, made and checked exactly as Shrink Videos does; null with the reason in [why]. */
     suspend fun prepare(ctx: Context, item: Item, progress: (Double) -> Unit, why: (String) -> Unit = {}): Smaller? {
-        val file = resave(ctx, item.uri, item.width, item.height) { p -> progress(p * 0.9) } ?: run { why("This phone couldn't re-save it."); return null }
-        val size = file.length()
-        if (!SmartRuns.worthIt(item.bytes, size)) { file.delete(); why("It's already about as small as it can be."); return null }
-        val worst = worstMatch(ctx, item.uri, file, item.seconds)
+        val made = com.handytools.app.tools.shrink.ShrinkEngine.video(ctx, com.handytools.app.tools.shrink.ShrinkEngine.Item(item.uri, item.bytes, item.name, item.created,
+            (item.seconds * 1000).toLong(), item.width, item.height, null, "video/mp4")) { p -> progress(p.toDouble()) }
         progress(1.0)
-        if (worst < SmartRuns.SAME_PICTURE_DB) { file.delete(); why("Smaller, it wouldn't look the same."); return null }
-        return Smaller(item, file, size, worst)
+        if (made == null) { why("It couldn't get smaller without looking worse."); return null }
+        return Smaller(item, made.file, made.after, made.worstDb)
     }
 
     /** Saves the smaller copy beside the original in the phone's videos, with the original's date. The saved copy's uri. */

@@ -458,6 +458,9 @@ object TextTidy {
             Block.REWRITE -> out += LookGroup(i, "style", "Try another tone", REWRITE_STYLES, "clear")
             Block.SUMMARIZE -> { out += LookGroup(i, "sentences", "How long", SUMMARY_LENGTHS, "3"); out += LookGroup(i, "format", "Layout", SUMMARY_FORMATS, "text") }
             Block.READ_ALOUD -> out += LookGroup(i, "speed", "Speed", READ_SPEEDS, "normal")
+            // The celebrations nearest in the calendar first, as the iPhone's menu orders them.
+            Block.VIDEO_CELEBRATE -> out += LookGroup(i, "theme", "Try another celebration",
+                com.handytools.app.tools.studio.CelebrateThemes.ordered().take(8).map { it.id to "${it.emoji} ${it.name}" }, "")
             else -> {}
         }
         val resize = blocks.indexOf(Block.RESIZE_PHOTO)
@@ -634,8 +637,7 @@ object TextTidy {
      */
     fun unavailable(block: Block, sdk: Int, speech: Boolean): String? = when (block) {
         Block.SPEECH_TEXT -> if (sdk >= 33 && speech) null else "It can't turn a recording into text by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a recording away to do it."
-        Block.VIDEO_CAPTIONS -> "Burned-in captions are on iPhone for now. On Android, use Keep only the sound and then Write out what is said to get the words."
-        Block.REWRITE -> "Rewriting needs a writing model on the phone, and this one doesn't have one."
+        Block.VIDEO_CAPTIONS -> if (sdk >= 33 && speech) null else "It can't write captions by itself (that needs Android 13 or newer with speech recognition), and Tenzy never sends a video away to do it."
         else -> null
     }
 }

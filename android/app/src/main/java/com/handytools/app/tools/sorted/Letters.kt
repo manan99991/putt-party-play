@@ -1,0 +1,110 @@
+package com.handytools.app.tools.sorted
+
+import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import com.handytools.app.I18n
+import com.handytools.app.MainActivity
+import com.handytools.app.Permissions
+import com.handytools.app.R
+import com.handytools.app.tools.bin.AppBin
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.YearMonth
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
+
+/** A letter or bill the person kept, with the details they checked (the iPhone's SortedLetters.Item). */
+data class Letter(
+    val id: String = java.util.UUID.randomUUID().toString(), val kind: String, val title: String, val amount: String? = null, val due: LocalDate? = null,
+    val summary: String = "", /** Days before; null none, 0 on the day. */ val remindDays: Int? = null, val hour: Int = 9, val alsoOnDay: Boolean = true,
+    val done: Boolean = false, val added: Long = System.currentTimeMillis())
+
+/** What to do with kept letters. Plain Kotlin, unit-tested. */
+object Letters {
+    val choices: List<Pair<Int?, String>> = listOf(null to "No reminder", 0 to "On the day", 1 to "Day before", 3 to "3 days before", 7 to "A week before")
+
+    /** When its reminders come, soonest first; none once it's done or the moment has passed. */
+    fun remindAt(l: Letter, now: LocalDateTime): List<LocalDateTime> {
+        val due = l.due ?: return emptyList(); val days = l.remindDays ?: return emptyList()
+        if (l.done) return emptyList()
+        val out = listOf(due.minusDays(days.toLong()).atTime(l.hour, 0)) + if (days > 0 && l.alsoOnDay) listOf(due.atTime(l.hour, 0)) else emptyList()
+        return out.filter { it.isAfter(now) }
+    }
+
+    /** Open ones by date (no date last), then the finished ones. */
+    fun ordered(all: List<Letter>): List<Letter> = all.sortedWith(compareBy<Letter>({ it.done }, { it.due == null }, { it.due }, { -it.added }))
+
+    /** What's still due, month by month: how many, and what they add up to. */
+    fun months(all: List<Letter>): List<Triple<YearMonth, Int, Double>> = all.filter { !it.done && it.due != null }.groupBy { YearMonth.from(it.due) }.toSortedMap()
+        .map { (m, l) -> Triple(m, l.size, l.sumOf { money(it.amount) }) }
+    fun money(a: String?): Double = a.orEmpty().filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
+    fun overdue(l: Letter, today: LocalDate): Boolean = !l.done && l.due != null && l.due.isBefore(today)
+
+    /** "City Water: due tomorrow". */
+    fun words(l: Letter, on: LocalDate, t: (String) -> String = { it }): String {
+        val days = l.due?.let { ChronoUnit.DAYS.between(on, it) } ?: return l.title
+        val whenDue = if (days <= 0) t("due today") else if (days == 1L) t("due tomorrow") else t("due in %d days").replace("%d", "$days")
+        return "${l.title}: $whenDue" + (l.amount?.let { " · $it" } ?: "")
+    }
+
+    /** "Account 55-2910", "Ref: AB12345" → the number itself. */
+    fun reference(text: String): String? = Regex("\\b(?:account|acct|reference|ref|invoice|policy|member|customer|case|claim)\\s*(?:no\\.?|number|num|#|id)?\\s*[:#]?\\s*([A-Z0-9][A-Z0-9\\-/]{3,24})", RegexOption.IGNORE_CASE)
+        .findAll(text).map { it.groupValues[1] }.firstOrNull { v -> v.any(Char::isDigit) }
+    fun emails(text: String): List<String> = Regex("[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", RegexOption.IGNORE_CASE).findAll(text).map { it.value.lowercase() }.distinct().take(3).toList()
+    fun phones(text: String): List<String> = Regex("(?<![\\w/-])\\+?\\(?\\d{2,4}\\)?[ .-]?\\d{3}[ .-]?\\d{3,4}(?:[ .-]?\\d{1,4})?(?![\\w/-])").findAll(text).map { it.value.trim() }
+        .filter { v -> v.count(Char::isDigit) in 9..14 && v.any { it in " .-()+" } }.distinctBy { it.filter(Char::isDigit) }.take(3).toList()
+
+    fun json(l: Letter): JSONObject = JSONObject().put("id", l.id).put("kind", l.kind).put("title", l.title).put("amount", l.amount ?: "").put("due", l.due?.toString() ?: "")
+        .put("summary", l.summary).put("remind", l.remindDays ?: -1).put("hour", l.hour).put("onDay", l.alsoOnDay).put("done", l.done).put("added", l.added)
+    fun from(o: JSONObject): Letter = Letter(o.getString("id"), o.optString("kind"), o.optString("title"), o.optString("amount").ifEmpty { null },
+        o.optString("due").ifEmpty { null }?.let { LocalDate.parse(it) }, o.optString("summary"), o.optInt("remind", -1).takeIf { it >= 0 }, o.optInt("hour", 9),
+        o.optBoolean("onDay", true), o.optBoolean("done"), o.optLong("added"))
+}
+
+/** The kept letters on this phone, and their reminders (ordinary alarms, so no special permission; they can be a few minutes late). */
+object LetterStore {
+    private fun file(ctx: Context) = File(ctx.filesDir, "letters.json")
+    @Synchronized fun load(ctx: Context): List<Letter> = runCatching { val a = JSONArray(file(ctx).readText()); (0 until a.length()).mapNotNull { i -> runCatching { Letters.from(a.getJSONObject(i)) }.getOrNull() } }.getOrDefault(emptyList())
+    private fun write(ctx: Context, all: List<Letter>) { file(ctx).writeText(JSONArray().also { a -> all.forEach { a.put(Letters.json(it)) } }.toString()) }
+    @Synchronized fun save(ctx: Context, l: Letter) { val all = load(ctx); write(ctx, if (all.any { it.id == l.id }) all.map { if (it.id == l.id) l else it } else all + l); arm(ctx, l) }
+    /** To Recently deleted, where it can be put back for 30 days. */
+    @Synchronized fun delete(ctx: Context, l: Letter) { AppBin.keep(ctx, "letter", l.title, file(ctx), "id", l.id); arm(ctx, l.copy(done = true)); write(ctx, load(ctx).filter { it.id != l.id }) }
+    fun sync(ctx: Context) = load(ctx).forEach { arm(ctx, it) }
+
+    private fun pending(ctx: Context, id: String, second: Boolean) = PendingIntent.getBroadcast(ctx, (id + second).hashCode(),
+        Intent(ctx, LetterReceiver::class.java).setAction("letter.$id.$second").putExtra("id", id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    private fun arm(ctx: Context, l: Letter) {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        am.cancel(pending(ctx, l.id, false)); am.cancel(pending(ctx, l.id, true))
+        Letters.remindAt(l, LocalDateTime.now()).forEachIndexed { i, at -> runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), pending(ctx, l.id, i == 1)) } }
+    }
+
+    /** The reminder exactly as it will look. [test] sends it now. */
+    fun post(ctx: Context, l: Letter, test: Boolean = false): Boolean {
+        if (!Permissions.canPostNotifications(ctx)) return false
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return false
+        nm.createNotificationChannel(NotificationChannel("letters", I18n.t("Bills and letters"), NotificationManager.IMPORTANCE_DEFAULT))
+        val on = if (test) Letters.remindAt(l, LocalDateTime.now()).firstOrNull()?.toLocalDate() ?: LocalDate.now() else LocalDate.now()
+        val go = PendingIntent.getActivity(ctx, l.id.hashCode(), Intent(ctx, MainActivity::class.java).putExtra("route", "sorted")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = NotificationCompat.Builder(ctx, "letters").setSmallIcon(R.drawable.ic_notif).setContentTitle((if (test) I18n.t("Test") + " · " else "") + Letters.words(l, on, I18n::t))
+            .setContentText(I18n.t("Tap to see the letter.")).setContentIntent(go).setAutoCancel(true).build()
+        return runCatching { nm.notify(l.id.hashCode(), n) }.isSuccess
+    }
+}
+
+class LetterReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        val l = LetterStore.load(ctx).firstOrNull { it.id == intent.getStringExtra("id") } ?: return
+        if (!l.done) LetterStore.post(ctx, l)
+    }
+}

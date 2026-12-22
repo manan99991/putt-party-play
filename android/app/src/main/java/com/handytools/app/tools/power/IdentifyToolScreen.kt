@@ -108,7 +108,7 @@ fun IdentifyToolScreen() {
         }
         Spacer(Modifier.height(8.dp))
         HSecondaryButton(com.handytools.app.I18n.t("Take a photo"), Modifier.testTag("tool-camera"), enabled = !working) { camera() }
-        error?.let { Spacer(Modifier.height(12.dp)); Text(it, color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
+        error?.let { Spacer(Modifier.height(12.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
 
         result?.let { r ->
             if (r.labels.isNotEmpty()) {

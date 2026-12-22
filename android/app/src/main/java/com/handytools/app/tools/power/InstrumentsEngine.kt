@@ -112,6 +112,8 @@ internal fun instrHasSensor(ctx: Context, type: Int): Boolean =
  * main thread ~15 times a second. Nothing is recorded or kept.
  */
 internal class InstrSoundMeter(private val onLevel: (Int) -> Unit) {
+    /** Told when it was stopped because the person left the app. */
+    var onLeft: () -> Unit = {}
     @Volatile private var running = false
     private var thread: Thread? = null
     private val main = Handler(Looper.getMainLooper())
@@ -145,10 +147,12 @@ internal class InstrSoundMeter(private val onLevel: (Int) -> Unit) {
                 record.release()
             }
         }.also { it.start() }
+        com.handytools.app.tools.Mic.using(this) { stop(); onLeft() }
         return true
     }
 
     fun stop() {
+        com.handytools.app.tools.Mic.done(this)
         running = false
         thread?.join(300)
         thread = null

@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
  *     • tenzy_pro_yearly   base plan yearly-p1y  (P1Y)  — $29.99, 7-day free trial (people already on $19.99 keep it)
  *   Set by the pipeline, not by hand: `fastlane subscriptions` (android/fastlane/Fastfile).
  *
- * Premium = ads off + everything unlimited. Entitlement is cached in [isPremium] and re-verified
+ * Premium = everything unlimited. Entitlement is cached in [isPremium] and re-verified
  * on every app start.
  */
 class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
@@ -134,7 +134,7 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
             p.products.any { it in PRODUCT_IDS } && p.purchaseState == Purchase.PurchaseState.PURCHASED
         }
         res.purchasesList.forEach { ackIfNeeded(it) }
-        setPremium(active)
+        setPremium(proAfterCheck(res.billingResult.responseCode == BillingClient.BillingResponseCode.OK, active, PremiumCache.read(ctx)))
     }
 
     /** Launch the purchase flow for the chosen plan (yearly unless the person picked monthly). */
@@ -189,6 +189,9 @@ object PremiumCache {
     fun read(ctx: Context) = ctx.getSharedPreferences(PREF, 0).getBoolean("active", false)
     fun write(ctx: Context, v: Boolean) = ctx.getSharedPreferences(PREF, 0).edit().putBoolean("active", v).apply()
 }
+
+/** Pro after asking Play. Only a real answer changes it: with no signal, or Play busy, someone who pays keeps what they had. Pure, unit-tested. */
+fun proAfterCheck(answered: Boolean, owns: Boolean, before: Boolean): Boolean = if (answered) owns else before
 
 /** Days in a Play billing period like "P7D", "P1W" or "P1M" (a month counts as 30). Pure, unit-tested. */
 fun trialDays(period: String): Int? {

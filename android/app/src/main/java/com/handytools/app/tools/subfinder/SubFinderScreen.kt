@@ -108,7 +108,7 @@ fun SubFinderScreen() {
             Text(t("Reading your statement…"), color = Handy.palette.textSecondary, fontSize = 13.sp)
             LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         }
-        note?.let { Text(it, color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Danger, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp)) }
         val list = subs
         if (list != null && !busy) {
             Spacer(Modifier.height(12.dp))

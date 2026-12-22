@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,13 +33,14 @@ import androidx.compose.ui.unit.dp
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.handytools.app.ads.BannerAd
 import com.handytools.app.tools.Share
+import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.PowerToolPage
+import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -51,17 +53,32 @@ import androidx.compose.foundation.layout.Arrangement
 @Composable
 fun SortedScreen() {
     val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     var text by remember { mutableStateOf(TextFieldValue("")) }
     var working by remember { mutableStateOf(false) }
     var parsed by remember { mutableStateOf<Parsed?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    // What was read, open to correction before it's kept.
+    var draft by remember { mutableStateOf<Letter?>(null) }
+    var letters by remember { mutableStateOf(LetterStore.load(ctx)) }
+    var note by remember { mutableStateOf<String?>(null) }
+    val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (!ok) note = "Notifications are off for Tenzy, so reminders can't reach you. Turn them on in Settings." }
+    fun wantNotify() { if (android.os.Build.VERSION.SDK_INT >= 33 && !com.handytools.app.Permissions.canPostNotifications(ctx)) askNotify.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+    fun makeSense() {
+        val p = SortedEngine.parse(text.text); parsed = p; note = null
+        val due = p.due?.toInstant()?.atZone(java.time.ZoneId.systemDefault())?.toLocalDate()
+        draft = Letter(kind = p.kind, title = p.title, amount = p.amount, due = due, summary = p.summary, remindDays = if (due != null) 1 else null)
+    }
+
+    // A letter put back from Recently deleted gets its reminder again.
+    androidx.compose.runtime.LaunchedEffect(Unit) { LetterStore.sync(ctx) }
 
     fun usePhoto(uri: Uri?) {
         if (uri == null) return
         val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return
         working = true; parsed = null; error = null
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
-            .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." }
+            .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." else makeSense() }
             .addOnFailureListener { working = false; error = "Couldn't read that document. Try another photo." }
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> usePhoto(uri) }
@@ -84,30 +101,65 @@ fun SortedScreen() {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }
+            HSecondaryButton("Paste", Modifier.weight(1f).testTag("sorted-paste")) {
+                scope.launch { when (val w = com.handytools.app.tools.Pasted.words(ctx)) { null -> note = com.handytools.app.tools.Pasted.EMPTY; "" -> note = com.handytools.app.tools.Pasted.NO_WORDS; else -> { text = TextFieldValue(w); makeSense() } } }
+            }
         }
 
         if (text.text.trim().length >= 4) {
             Spacer(Modifier.size(8.dp))
             HPrimaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) {
-                parsed = SortedEngine.parse(text.text)
+                makeSense()
             }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading it…"), color = Handy.palette.textSecondary) }
-        error?.let { Spacer(Modifier.size(12.dp)); Text(it, color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
+        error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }
 
-        val p = parsed
-        if (p != null) {
+        val p = parsed; val d = draft
+        if (p != null && d != null) {
             Spacer(Modifier.size(12.dp))
             Column(Modifier.fillMaxWidth()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
-                        Text(p.kind.uppercase(), style = MaterialTheme.typography.labelSmall, color = com.handytools.app.ui.HandyColors.Accent)
+                        Text(com.handytools.app.I18n.t(d.kind).uppercase(), style = MaterialTheme.typography.labelSmall, color = com.handytools.app.ui.HandyColors.Accent)
+                        Text(com.handytools.app.I18n.t("Check it and fix anything"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        Spacer(Modifier.size(8.dp))
+                        OutlinedTextField(d.title, { draft = d.copy(title = it) }, Modifier.fillMaxWidth().testTag("letter-title"), singleLine = true, label = { Text(com.handytools.app.I18n.t("What it is")) })
                         Spacer(Modifier.size(6.dp))
-                        Text(p.title, style = MaterialTheme.typography.titleMedium)
-                        Spacer(Modifier.size(6.dp))
-                        Text(p.summary, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-                        if (p.amount != null) { Spacer(Modifier.size(8.dp)); Text("Amount: ${p.amount}", style = MaterialTheme.typography.bodyLarge) }
-                        if (p.due != null) { Spacer(Modifier.size(4.dp)); Text("Date: ${DateFormat.getDateInstance(DateFormat.FULL).format(p.due)}", style = MaterialTheme.typography.bodyLarge) }
+                        OutlinedTextField(d.amount.orEmpty(), { draft = d.copy(amount = it.ifBlank { null }) }, Modifier.fillMaxWidth().testTag("letter-amount"), singleLine = true, label = { Text(com.handytools.app.I18n.t("Amount")) })
+                        Spacer(Modifier.size(8.dp))
+                        ChipRow {
+                            com.handytools.app.ui.HChip((d.due ?: java.time.LocalDate.now().plusDays(7)).let { day -> if (d.due == null) com.handytools.app.I18n.t("Add a date") else day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)) }, d.due != null) {
+                                val day = d.due ?: java.time.LocalDate.now().plusDays(7)
+                                android.app.DatePickerDialog(ctx, { _, y, m, dd -> draft = draft?.copy(due = java.time.LocalDate.of(y, m + 1, dd), remindDays = draft?.remindDays ?: 1) }, day.year, day.monthValue - 1, day.dayOfMonth).show()
+                            }
+                            if (d.due != null) com.handytools.app.ui.HChip(com.handytools.app.I18n.t("No date"), false) { draft = d.copy(due = null, remindDays = null) }
+                        }
+                        if (d.due != null) {
+                            Spacer(Modifier.size(8.dp))
+                            Text(com.handytools.app.I18n.t("Remind me"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Spacer(Modifier.size(6.dp))
+                            ChipRow { Letters.choices.forEach { (days, label) -> com.handytools.app.ui.HChip(com.handytools.app.I18n.t(label), d.remindDays == days) { draft = d.copy(remindDays = days); if (days != null) wantNotify() } } }
+                            if (d.remindDays != null) {
+                                Spacer(Modifier.size(8.dp))
+                                ChipRow { listOf(7, 9, 12, 18).forEach { h -> com.handytools.app.ui.HChip(java.time.LocalTime.of(h, 0).format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)), d.hour == h) { draft = d.copy(hour = h) } } }
+                                if (d.remindDays > 0) com.handytools.app.ui.BigToggle(com.handytools.app.I18n.t("And again on the day"), d.alsoOnDay) { draft = d.copy(alsoOnDay = it) }
+                                if (Letters.remindAt(d, java.time.LocalDateTime.now()).isEmpty()) Text(com.handytools.app.I18n.t("That moment has passed. Pick a later one."), style = MaterialTheme.typography.bodySmall, color = com.handytools.app.ui.HandyColors.Danger)
+                                else HSecondaryButton("Test run", Modifier.testTag("letter-test")) { wantNotify(); note = if (LetterStore.post(ctx, d, test = true)) "Test sent. Pull down to see it." else "Notifications are off for Tenzy, so reminders can't reach you. Turn them on in Settings." }
+                            }
+                        }
+                        // Call, email or copy what the letter printed.
+                        val phones = Letters.phones(text.text); val mails = Letters.emails(text.text); val ref = Letters.reference(text.text)
+                        if (phones.isNotEmpty() || mails.isNotEmpty() || ref != null) {
+                            Spacer(Modifier.size(10.dp))
+                            Text(com.handytools.app.I18n.t("From the letter"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Spacer(Modifier.size(6.dp))
+                            ChipRow {
+                                phones.forEach { n -> com.handytools.app.ui.HChip("☎ $n", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + n.filter { it.isDigit() || it == '+' }))) } } }
+                                mails.forEach { m -> com.handytools.app.ui.HChip("✉ $m", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$m"))) } } }
+                                ref?.let { com.handytools.app.ui.HChip("${com.handytools.app.I18n.t("Copy")} $it", false) { com.handytools.app.tools.power.CodesEngine.copy(ctx, "Reference", it); note = "Copied" } }
+                            }
+                        }
                         SortedEngine.payCaution(text.text)?.let { caution ->
                             Spacer(Modifier.size(8.dp))
                             Text(com.handytools.app.I18n.t(caution), style = MaterialTheme.typography.bodySmall, color = com.handytools.app.ui.HandyColors.Danger)
@@ -115,10 +167,15 @@ fun SortedScreen() {
                     }
                 }
                 Spacer(Modifier.size(8.dp))
-                if (p.due != null) {
-                    HPrimaryButton("Add to Calendar", modifier = Modifier.fillMaxWidth()) {
-                        val start = Calendar.getInstance().apply { time = p.due; set(Calendar.HOUR_OF_DAY, 9); set(Calendar.MINUTE, 0) }
-                        val title = if (p.amount != null) "${p.title} — ${p.amount}" else p.title
+                HPrimaryButton("Keep it in My letters", modifier = Modifier.fillMaxWidth().testTag("letter-keep")) {
+                    LetterStore.save(ctx, d); letters = LetterStore.load(ctx); draft = null; parsed = null; text = TextFieldValue("")
+                    note = if (Letters.remindAt(d, java.time.LocalDateTime.now()).isNotEmpty()) "Kept, with your reminder set." else "Kept in My letters."
+                }
+                Spacer(Modifier.size(8.dp))
+                if (d.due != null) {
+                    HSecondaryButton("Add to Calendar", modifier = Modifier.fillMaxWidth()) {
+                        val start = Calendar.getInstance().apply { set(d.due.year, d.due.monthValue - 1, d.due.dayOfMonth, 9, 0) }
+                        val title = if (d.amount != null) "${d.title} — ${d.amount}" else d.title
                         val intent = Intent(Intent.ACTION_INSERT)
                             .setData(CalendarContract.Events.CONTENT_URI)
                             .putExtra(CalendarContract.Events.TITLE, title)
@@ -129,10 +186,38 @@ fun SortedScreen() {
                     }
                     Spacer(Modifier.size(8.dp))
                 }
-                HSecondaryButton("Copy / Share", modifier = Modifier.fillMaxWidth()) { Share.text(ctx, p.shareText()) }
+                HSecondaryButton("Copy / Share", modifier = Modifier.fillMaxWidth()) { Share.text(ctx, Parsed(d.kind, d.title, d.amount, d.due?.let { Date.from(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()) }, d.summary).shareText()) }
                 Text(com.handytools.app.I18n.t("A reading aid, not official advice — always check the original for the exact terms and deadline."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
             }
+        }
+        note?.let { Spacer(Modifier.size(10.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
+
+        if (letters.isNotEmpty()) {
+            Spacer(Modifier.size(20.dp))
+            Text(com.handytools.app.I18n.t("My letters"), style = MaterialTheme.typography.titleLarge)
+            Letters.months(letters).forEach { (m, n, sum) ->
+                Text(m.atDay(1).format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy")) + " · $n " + com.handytools.app.I18n.t("due") + if (sum > 0) " · %.2f".format(sum) else "",
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp))
+            }
+            val today = java.time.LocalDate.now()
+            Letters.ordered(letters).forEach { l ->
+                Spacer(Modifier.size(8.dp))
+                HCard(Modifier.fillMaxWidth().testTag("letter-row")) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        androidx.compose.material3.Checkbox(l.done, { LetterStore.save(ctx, l.copy(done = it)); letters = LetterStore.load(ctx) })
+                        Column(Modifier.weight(1f)) {
+                            Text(l.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            val late = Letters.overdue(l, today)
+                            Text(listOfNotNull(l.amount, l.due?.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)), if (late) com.handytools.app.I18n.t("overdue") else null).joinToString(" · "),
+                                style = MaterialTheme.typography.bodySmall, color = if (late) com.handytools.app.ui.HandyColors.Danger else Handy.palette.textSecondary)
+                        }
+                        com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Open")) { draft = l; parsed = Parsed(l.kind, l.title, l.amount, null, l.summary); note = null }
+                        com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Delete")) { LetterStore.delete(ctx, l); letters = LetterStore.load(ctx) }
+                    }
+                }
+            }
+            Text(com.handytools.app.I18n.t("Kept on this phone. Tick one when it's done and its reminder stops."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp))
         }
     }
 }

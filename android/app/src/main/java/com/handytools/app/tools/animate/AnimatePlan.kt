@@ -64,6 +64,20 @@ object AnimatePlan {
         val beatPeriod: Double? = null,
     )
 
+    /**
+     * Settings shaped to the photos (the iPhone's Animate.settings(for:style:)): the format nearest the first photo's
+     * shape, and the whole photo shown when it is far from that shape. [sizes] are the photos' width and height.
+     */
+    fun settingsFor(sizes: List<Pair<Int, Int>>, style: Style): Settings {
+        val first = sizes.firstOrNull() ?: return Settings(style = style)
+        if (first.first <= 0 || first.second <= 0) return Settings(style = style)
+        val r = first.second.toDouble() / first.first
+        val id = if (r > 1.5) "reels" else if (r > 1.12) "portrait" else if (r > 0.85) "square" else "youtube"
+        val f = format(id)
+        val target = f.height.toDouble() / f.width
+        return Settings(style = style, format = f, framing = if (kotlin.math.abs(r - target) / target < 0.2) Framing.FILL else Framing.FIT)
+    }
+
     fun suggestedStyle(count: Int): Style = when {
         count <= 1 -> Style.KEN_BURNS
         count == 2 -> Style.SLIDE

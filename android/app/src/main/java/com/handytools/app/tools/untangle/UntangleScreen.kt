@@ -6,7 +6,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -103,6 +102,8 @@ object UntangleSession {
     var startIn by mutableStateOf(0)
     var nudges by mutableStateOf(false)
     var note by mutableStateOf<String?>(null)
+    /** What was typed reads as a worry, a decision or a question: offered to Think it through instead of a plan. */
+    var think by mutableStateOf<String?>(null)
 }
 
 /** A notification as each step starts ("Time for: Shower"), rebuilt whenever the plan re-times (the iPhone's UntangleCheckIns). */
@@ -177,13 +178,18 @@ fun UntangleScreen() {
     LaunchedEffect(Unit) { if (s.plan == null && DayPlan.isLate(LocalDateTime.now())) s.startIn = DayPlan.TOMORROW }
 
     val voice = remember { AskDictation(ctx) { words -> s.input = words } }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { voice.stop() } }
     val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) voice.start() else error = t("Microphone access is off. Turn it on in Settings › Apps › Tenzy.") }
     val notifAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> notifOff = !ok }
 
-    fun build() {
+    fun build(anyway: Boolean = false) {
         error = null
         val text = s.input.trim()
         if (text.isEmpty()) return
+        // "life, overwhelming, money, debts" is not six 20-minute tasks (the iPhone's rule): a worry, a decision, a
+        // question or a message goes to Think it through, which answers it.
+        s.think = null
+        if (!anyway && ThinkKind.forThinking(ThinkKind.kind(text) { com.handytools.app.tools.builder.ThinkingPlaces.isPlaces(it) })) { s.plan = null; s.think = text; return }
         val start = DayPlan.startDate(s.startIn, LocalDateTime.now())
         var p = DayPlan.make(text, s.detail, s.energy, start)
         if (p.steps.isEmpty()) { error = t("Tell me at least one thing you need to do — even a small one."); return }
@@ -224,14 +230,31 @@ fun UntangleScreen() {
                 }
                 HChip("Screenshot", false) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 HChip("Paste", false) {
-                    val clip = ctx.getSystemService(ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
-                    if (clip.isNotBlank()) s.input = if (s.input.isEmpty()) clip else s.input + "\n" + clip
+                    error = null
+                    scope.launch {
+                        when (val clip = com.handytools.app.tools.Pasted.words(ctx)) {
+                            null -> error = t(com.handytools.app.tools.Pasted.EMPTY)
+                            "" -> error = t(com.handytools.app.tools.Pasted.NO_WORDS)
+                            else -> s.input = if (s.input.isEmpty()) clip else s.input + "\n" + clip
+                        }
+                    }
                 }
                 if (s.input.isNotEmpty()) HChip("Clear", false) { s.input = ""; s.plan = null; UntangleCheckIns.cancelAll(ctx); s.nudges = false }
             }
             if (voice.running) Text(t("Listening… say everything you need to do, and how you feel."), fontSize = 12.sp, color = HandyColors.Accent)
             if (reading) WorkProgress("Reading your screenshot…")
-            error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+            s.think?.let { words ->
+                val openTool = com.handytools.app.LocalOpenTool.current
+                HCard(Modifier.fillMaxWidth().testTag("untangle-think")) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(t("This reads like a worry, a decision or a question, not a to-do list."), fontWeight = FontWeight.SemiBold)
+                        Text(t("Think it through answers it with you: options, what matters, a next step."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                        HPrimaryButton(t("Think it through"), Modifier.fillMaxWidth().testTag("untangle-think-go")) { ThinkSeed.text = words; openTool?.invoke("thinking") }
+                        TextButton({ build(anyway = true) }, Modifier.testTag("untangle-plan-anyway")) { Text(t("Plan it as a to-do list anyway"), color = HandyColors.Accent) }
+                    }
+                }
+            }
             if (s.plan == null) HPrimaryButton("Make my plan", Modifier.testTag("untangle-make"), enabled = s.input.isNotBlank()) { voice.stop(); build() }
             else HSecondaryButton("Re-plan", Modifier.testTag("untangle-replan"), enabled = s.input.isNotBlank()) { voice.stop(); build() }
 
@@ -346,7 +369,7 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     val trip = if (st.tripMinutes > 0) " (${t("incl.")} ${st.tripMinutes} ${t("min travel")})" else ""
                     Text("${tf.format(st.start)} · ${DayPlan.duration(st.totalMinutes)}$trip", fontSize = 11.sp, color = Handy.palette.textSecondary)
                 }
-                if (current) Text(t("Now"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                if (current) Text(t("Now"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = HandyColors.OnAccent,
                     modifier = Modifier.background(HandyColors.Accent, CircleShape).padding(horizontal = 8.dp, vertical = 3.dp))
             }
             if (open && !st.isRest && st.status != DayPlan.Status.SKIPPED) {

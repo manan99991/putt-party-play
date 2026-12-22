@@ -177,19 +177,21 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
             1 -> PhotoJobs.profile(p, bg)
             else -> withContext(Dispatchers.Default) { PhotoJobs.enhance(p, look, upscale) }
         }
-        working = false
         if (r == null) {
+            working = false
             error = t(when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
                 1 -> "Couldn't find a face. Try a photo where your face is clear and facing the camera."; else -> "Couldn't fix that photo. Try another." })
             out = null; onShow(null); return
         }
-        out = r; onShow(r)
-        changed = when (job) {
+        // What changed is worked out before the result shows, off the main thread, so its card is never empty.
+        val said = withContext(Dispatchers.Default) { when (job) {
             0 -> listOf(I18n.fmt("On pure white, %1\$d × %2\$d px for %3\$@", r.width, r.height, PhotoJobsMath.markets[market].name), t("Product centred and filling the frame")) + if (shadow) listOf(t("Soft shadow under it")) else emptyList()
             1 -> listOf(t("Face centred for the round crop"), "1080 × 1080 px")
             else -> PhotoJobsMath.changes(PhotoJobs.pixels(p), p.width, PhotoJobs.pixels(r), r.width).map { s -> s.replace(Regex("^(\\d+)% (brighter|darker|more contrast)$")) { I18n.fmt("%d%% " + it.groupValues[2], it.groupValues[1].toInt()) } }
                 .ifEmpty { listOf(t("Already well exposed — colour and sharpness tidied")) }
-        }
+        } }
+        working = false
+        changed = said; out = r; onShow(r)
         HandyHaptics.success(ctx)
     }
     // Re-run when an option changes, so the preview always shows the current choice.
@@ -211,7 +213,7 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
         }
         if (photo == null) Text(t("Choose a photo above to start."), color = Handy.palette.textSecondary)
         if (working) WorkProgress("Working on your photo…")
-        error?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
+        error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         val o = out
         if (o != null && photo != null && !working) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

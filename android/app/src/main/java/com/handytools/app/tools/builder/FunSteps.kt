@@ -82,6 +82,18 @@ object FunSteps {
             b == Block.VIDEO_SPEED && input is Payload.Clip ->
                 VideoSteps.speed(ctx, input.uri, TextTidy.speedRate(step.settings["speed"]))?.let { Outcome.Done(Payload.Clip(Uri.fromFile(it))) } ?: fail()
 
+            // The same decorations and words as the iPhone's Celebrate; an empty choice means the next festival coming up.
+            b == Block.VIDEO_CELEBRATE && input is Payload.Clip -> {
+                if (dryRun) Outcome.Done(input) else {
+                    RunProgress.begin()
+                    val made: java.io.File? = try {
+                        com.handytools.app.tools.studio.CelebrateVideo.forStep(ctx, input.uri, step.settings["theme"], step.settings["text"], step.settings["words"] != "0",
+                            { com.handytools.app.I18n.t(it) }) { p -> RunProgress.set(p) }
+                    } finally { RunProgress.end() }
+                    if (made != null) Outcome.Done(Payload.Clip(Uri.fromFile(made))) else fail()
+                }
+            }
+
             // The video goes on as it is: the finish is Post it's own card, which makes it ready for the platform and opens the app.
             b == Block.POST_TO && input is Payload.Clip -> Outcome.Done(input)
 

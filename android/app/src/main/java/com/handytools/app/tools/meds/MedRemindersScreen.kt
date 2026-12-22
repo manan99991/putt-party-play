@@ -213,7 +213,7 @@ private fun Caregiver(meds: List<Med>, log: List<DoseLog>, is24: Boolean, onImpo
         if (found == null) note = I18n.t("Copy their whole message first, then tap Paste.")
         else { onImport(found); note = I18n.t("Added") + ": " + found.joinToString(", ") { it.name } }
     }
-    note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
+    note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
 }
 
 @Composable
@@ -273,7 +273,7 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             HPrimaryButton(if (labelBusy) I18n.t("Reading the label…") else I18n.t("Scan the label"), Modifier.weight(1f).testTag("med-scan-label"), enabled = !labelBusy) { labelCamera() }
             HSecondaryButton(I18n.t("From Photos"), Modifier.weight(1f), enabled = !labelBusy) { labelPicker.launch("image/*") }
         }
-        labelNote?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary) }
+        labelNote?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary) }
         OutlinedTextField(m.name, { m = m.copy(name = it) }, modifier = Modifier.fillMaxWidth().testTag("med-name"), singleLine = true,
             label = { Text(I18n.t("Medicine name")) })
         OutlinedTextField(m.dose, { m = m.copy(dose = it) }, modifier = Modifier.fillMaxWidth(), singleLine = true,

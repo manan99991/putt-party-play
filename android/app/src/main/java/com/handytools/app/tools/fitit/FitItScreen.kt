@@ -27,7 +27,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,23 +71,25 @@ private enum class FitKind { PHOTO, VIDEO, PDF }
 @Composable
 fun FitItScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var kind by remember { mutableStateOf<FitKind?>(null) }
-    var uri by remember { mutableStateOf<Uri?>(null) }
-    var pdf by remember { mutableStateOf<File?>(null) }
-    var srcName by remember { mutableStateOf("") }
-    var srcBytes by remember { mutableLongStateOf(0L) }
-    var target by remember { mutableLongStateOf(2_000_000L) }
-    var custom by remember { mutableStateOf("") }
-    var mb by remember { mutableStateOf(true) }
-    var working by remember { mutableStateOf(false) }
-    var progress by remember { mutableFloatStateOf(0f) }
-    var started by remember { mutableLongStateOf(0L) }
-    var note by remember { mutableStateOf<String?>(null) }
-    var outFile by remember { mutableStateOf<File?>(null) }
-    var outPreview by remember { mutableStateOf<Bitmap?>(null) }
-    var info by remember { mutableStateOf<String?>(null) }
-    var fits by remember { mutableStateOf(true) }
+    // Kept by the app, so a job carries on when this page is closed.
+    val page = com.handytools.app.tools.rememberKeptPage("fitit")
+    val scope = page.scope
+    var kind by page.keep("kind") { mutableStateOf<FitKind?>(null) }
+    var uri by page.keep("uri") { mutableStateOf<Uri?>(null) }
+    var pdf by page.keep("pdf") { mutableStateOf<File?>(null) }
+    var srcName by page.keep("srcName") { mutableStateOf("") }
+    var srcBytes by page.keep("srcBytes") { mutableLongStateOf(0L) }
+    var target by page.keep("target") { mutableLongStateOf(2_000_000L) }
+    var custom by page.keep("custom") { mutableStateOf("") }
+    var mb by page.keep("mb") { mutableStateOf(true) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var progress by page.keep("progress") { mutableFloatStateOf(0f) }
+    var started by page.keep("started") { mutableLongStateOf(0L) }
+    var note by page.keep("note") { mutableStateOf<String?>(null) }
+    var outFile by page.keep("outFile") { mutableStateOf<File?>(null) }
+    var outPreview by page.keep("outPreview") { mutableStateOf<Bitmap?>(null) }
+    var info by page.keep("info") { mutableStateOf<String?>(null) }
+    var fits by page.keep("fits") { mutableStateOf(true) }
 
     fun reset() { outFile = null; outPreview = null; info = null; note = null; fits = true }
     fun take(u: Uri, k: FitKind) {
@@ -124,7 +125,7 @@ fun FitItScreen() {
             }
             Spacer(Modifier.height(8.dp))
             HPrimaryButton("Choose a PDF", modifier = Modifier.testTag("fitit-pdf")) { pickPdf.launch(arrayOf("application/pdf")) }
-            note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+            note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
             Text(I18n.t("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."),
                 fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp))
             ExampleCard("A 4.8 MB phone photo for a 240 KB visa form: full size kept, 236 KB, still sharp.") {
@@ -159,14 +160,14 @@ fun FitItScreen() {
                 HChip("KB", !mb) { mb = false; FitPlan.custom(custom, false)?.let { target = it } }
             }
         }
-        note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
         Spacer(Modifier.height(12.dp))
         if (working) WorkProgress(if (k == FitKind.VIDEO) "Fitting your video…" else "Fitting…", if (k == FitKind.VIDEO) (progress * 100).toInt() else 0, if (k == FitKind.VIDEO) 100 else 0, started)
         val out = outFile
         if (out == null) HPrimaryButton(if (working) "Working…" else I18n.t("Fit under") + " " + FitPlan.format(target), enabled = !working && target > 0, modifier = Modifier.testTag("fitit-go")) {
             working = true; progress = 0f; started = System.currentTimeMillis(); reset()
             val t = target; val u = uri
-            scope.launch {
+            page.long {
                 when (k) {
                     FitKind.PHOTO -> {
                         val img = withContext(Dispatchers.IO) { u?.let { MediaEngine.loadImage(ctx, it, 6000) } }
@@ -193,7 +194,6 @@ fun FitItScreen() {
                         else {
                             fits = r.fits; outFile = r.file
                             if (!r.fits) info = I18n.f("Smallest without wrecking it. To get under %@, trim it shorter first.", FitPlan.format(t))
-                            DoneNotice.finished(ctx, "fitit", "Fit Under a Limit", "Your video is ready. Tap to see it.")
                         }
                     }
                 }
@@ -204,7 +204,7 @@ fun FitItScreen() {
             Text((if (fits) I18n.t("Fits") else I18n.t("Smallest")) + " — " + FitPlan.format(bytes), fontWeight = FontWeight.Bold, fontSize = 18.sp,
                 color = if (fits) Color(0xFF22C55E) else MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("fitit-result"))
             Text(I18n.t("Down from") + " " + FitPlan.format(srcBytes) + " · " + FitPlan.saved(srcBytes, bytes) + "% " + I18n.t("smaller"), fontSize = 13.sp, color = Handy.palette.textSecondary)
-            info?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary) }
+            info?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Handy.palette.textSecondary) }
             Spacer(Modifier.height(8.dp))
             if (k == FitKind.VIDEO) ResultPlayer(out, "fitit-player")
             else outPreview?.let { b -> Image(remember(b) { b.asImageBitmap() }, I18n.t("Preview"), contentScale = ContentScale.Fit,

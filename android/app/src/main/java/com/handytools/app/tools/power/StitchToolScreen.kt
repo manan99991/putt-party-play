@@ -86,6 +86,19 @@ fun StitchToolScreen() {
         thumbs = thumbs + loaded.toMap()
     }
 
+    val latest = {
+        scope.launch {
+            val run = StitchExtras.latestRun(ctx)
+            if (run.size < 2) error = "No scrolling run found. Take two or more screenshots in a row, then try again."
+            else { sources = run; result = null; seams = emptyList(); error = null }
+        }
+        Unit
+    }
+    val photoPerm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE
+    val askPhotos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) latest() else error = "Allow photos to use your latest screenshots, or pick them yourself."
+    }
+
     fun move(i: Int, d: Int) {
         val j = i + d
         if (i !in sources.indices || j !in sources.indices) return
@@ -124,6 +137,25 @@ fun StitchToolScreen() {
         }
     }
 
+    fun savePdf() {
+        val bmp = result ?: return
+        scope.launch {
+            val f = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, "Tenzy-long-${System.currentTimeMillis()}.pdf").also { StitchExtras.pdf(bmp, it) } }.getOrNull() }
+            if (f != null) com.handytools.app.tools.LookFirst.show(f, "application/pdf") else error = "The PDF couldn't be made. Save it as a picture instead."
+        }
+    }
+
+    fun hidePrivate() {
+        val bmp = result ?: return
+        working = true; error = null
+        scope.launch {
+            val (covered, n) = runCatching { StitchExtras.hidePersonal(bmp) }.getOrDefault(bmp to -1)
+            working = false
+            result = covered
+            error = if (n < 0) "That couldn't be checked. Try again." else if (n == 0) "Nothing private found. Have a look yourself too." else "Private details covered. Check it before you share."
+        }
+    }
+
     PowerToolPage("stitch") {
         val r = result
         PreviewBox(minHeight = 220.dp) {
@@ -148,6 +180,13 @@ fun StitchToolScreen() {
         Spacer(Modifier.height(12.dp))
         HSecondaryButton(if (sources.isEmpty()) I18n.t("Pick screenshots") else I18n.t("Pick different screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) {
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+
+        if (sources.isEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton(I18n.t("Use my latest screenshots"), Modifier.fillMaxWidth().testTag("stitch-latest"), enabled = !working) {
+                if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, photoPerm) == android.content.pm.PackageManager.PERMISSION_GRANTED) latest() else askPhotos.launch(photoPerm)
+            }
         }
 
         // Reorder / drop before stitching — Tenzy still auto-orders, but you have the final say.
@@ -195,6 +234,10 @@ fun StitchToolScreen() {
             )
             Spacer(Modifier.height(6.dp))
             HPrimaryButton(I18n.t("Save & share"), Modifier.fillMaxWidth().testTag("stitch-save")) { save() }
+            Spacer(Modifier.height(4.dp))
+            HSecondaryButton(I18n.t("Save as PDF"), Modifier.fillMaxWidth().testTag("stitch-pdf"), enabled = !working) { savePdf() }
+            Spacer(Modifier.height(4.dp))
+            HSecondaryButton(I18n.t(if (working) "Hiding private details…" else "Hide private details"), Modifier.fillMaxWidth().testTag("stitch-hide"), enabled = !working) { hidePrivate() }
             Spacer(Modifier.height(4.dp))
             HSecondaryButton(I18n.t("Start over"), Modifier.fillMaxWidth()) { sources = emptyList(); thumbs = emptyMap(); result = null; seams = emptyList(); error = null }
         }

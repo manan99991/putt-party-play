@@ -114,7 +114,7 @@ fun MileageScreen() {
                         SheetRow(listOf(I18n.t("Total"), "", "", String.format(Locale.US, "%.1f", yr.total)), true)
                     }
                     Spacer(Modifier.height(8.dp))
-                    HPrimaryButton("Send spreadsheet", modifier = Modifier.testTag("mileage-send")) { MileageStore.csvFile(ctx, year)?.let { Share.file(ctx, it, "text/csv") } }
+                    HPrimaryButton("Send spreadsheet", modifier = Modifier.testTag("mileage-send")) { MileageStore.csvFile(ctx, year)?.let { com.handytools.app.tools.LookFirst.show(it, "text/csv") } }
                     Text(I18n.t("Opens in Excel, Google Sheets or Numbers. Each drive is a row, with the rate and estimate beside it."), fontSize = 11.sp, color = Handy.palette.textSecondary)
                 }
             }

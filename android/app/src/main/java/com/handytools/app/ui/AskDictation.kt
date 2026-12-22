@@ -24,11 +24,11 @@ class AskDictation(private val ctx: Context, private val onText: (String) -> Uni
     private var rec: SpeechRecognizer? = null
     private val main = Handler(Looper.getMainLooper())
 
-    val available: Boolean get() = Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
+    val available: Boolean get() = com.handytools.app.tools.PhoneSpeech.available(ctx)
 
     fun start() {
         if (Build.VERSION.SDK_INT < 31 || running) return
-        val r = runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx) }.getOrNull() ?: return
+        val r = com.handytools.app.tools.PhoneSpeech.create(ctx) ?: return
         r.setRecognitionListener(object : RecognitionListener {
             private fun words(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.takeIf { it.isNotBlank() }
             override fun onPartialResults(b: Bundle?) { words(b)?.let(onText) }
@@ -46,10 +46,12 @@ class AskDictation(private val ctx: Context, private val onText: (String) -> Uni
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         rec = r; running = true
+        com.handytools.app.tools.Mic.using(this) { stop() }
         runCatching { r.startListening(intent) }.onFailure { stop() }
     }
 
     fun stop() {
+        com.handytools.app.tools.Mic.done(this)
         val r = rec ?: run { running = false; return }
         rec = null; running = false
         runCatching { r.stopListening() }; runCatching { r.destroy() }

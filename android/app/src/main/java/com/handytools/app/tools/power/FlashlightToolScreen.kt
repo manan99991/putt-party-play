@@ -326,13 +326,13 @@ private fun MirrorView() {
 
     fun bind() {
         val future = ProcessCameraProvider.getInstance(ctx)
-        future.addListener({
+        future.addListener(com.handytools.app.ui.cameraSafely(ctx) {
             val p = future.get()
             provider = p
             val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
             p.unbindAll()
             val cam = runCatching { p.bindToLifecycle(lifecycle, CameraSelector.DEFAULT_FRONT_CAMERA, preview) }.getOrNull()
-            if (cam == null) { Toast.makeText(ctx, com.handytools.app.I18n.t("No front camera on this phone"), Toast.LENGTH_SHORT).show(); return@addListener }
+            if (cam == null) { Toast.makeText(ctx, com.handytools.app.I18n.t("No front camera on this phone"), Toast.LENGTH_SHORT).show(); return@cameraSafely }
             camera = cam
             maxZoom = (cam.cameraInfo.zoomState.value?.maxZoomRatio ?: 3f).coerceAtLeast(1.01f)
             cam.cameraControl.setZoomRatio(zoom.coerceIn(1f, maxZoom))

@@ -236,7 +236,7 @@ internal fun MetalPanel() {
     val color = when { hot -> HandyColors.Danger; delta > threshold / 2 -> HandyColors.Amber; else -> HandyColors.Accent }
 
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Pill(if (present) "Runs natively · magnetometer" else "No magnetometer", if (present) HandyColors.Accent else HandyColors.Amber)
+        Pill(if (present) "Works on your phone" else "No magnetometer", if (present) HandyColors.Accent else HandyColors.Amber)
         InstrBigReadout(if (present && samples > 0) "${mag.roundToInt()} µT" else "—", color)
         InstrSubLine(
             when {
@@ -385,7 +385,7 @@ internal fun MagnifierPanel() {
 
     fun bind() {
         val future = ProcessCameraProvider.getInstance(ctx)
-        future.addListener({
+        future.addListener(com.handytools.app.ui.cameraSafely(ctx) {
             val p = future.get()
             provider = p
             val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }

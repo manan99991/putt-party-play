@@ -50,6 +50,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.handytools.app.ui.dragSelectArea
+import com.handytools.app.ui.dragSelectRow
 import com.handytools.app.I18n
 import com.handytools.app.Permissions
 import com.handytools.app.ui.BackArrow
@@ -185,7 +187,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val delete = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("Originals deleted.") else I18n.t("The originals were kept.")
+        done = if (res.resultCode == android.app.Activity.RESULT_OK) I18n.t("The originals are in the phone's bin for 30 days.") else I18n.t("The originals were kept.")
     }
 
     LaunchedEffect(allowed) {
@@ -217,17 +219,23 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
             return@Column
         }
         if (ready.isNotEmpty()) {
-            Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same size picture, same frame rate, checked frame by frame.")}",
+            Text("${I18n.t("Saves")} ${HeavyVideos.human(ready.sumOf { it.saving })} — ${I18n.t("same picture size, same frame rate, checked frame by frame.")}",
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("smartvideos-total"))
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         if (ready.isEmpty() && left.isEmpty()) Text(I18n.t("Nothing heavy today — every video is already a sensible size."), color = Handy.palette.textSecondary)
         ready.forEach { s ->
             HCard(Modifier.fillMaxWidth().testTag("smartvideo-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(s.item.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("${HeavyVideos.human(s.item.bytes)} → ${HeavyVideos.human(s.bytes)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(I18n.t("Looks the same — 7 frames checked"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) "Looks the same — 7 frames checked" else "A touch softer — look before you keep"),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    var look by remember(s.file) { mutableStateOf(false) }
+                    HTextButton(I18n.t("Preview the new copy"), Modifier.testTag("smartvideo-preview")) { look = true }
+                    if (look) com.handytools.app.tools.reclaim.CompareSheet(com.handytools.app.tools.shrink.ShrinkEngine.Made(
+                        com.handytools.app.tools.shrink.ShrinkEngine.Item(s.item.uri, s.item.bytes, s.item.name, s.item.created, (s.item.seconds * 1000).toLong(), s.item.width, s.item.height, null, "video/mp4"),
+                        s.file, s.bytes, s.worstDb), true) { look = false }
                 }
             }
         }
@@ -243,11 +251,11 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
         if (savedUris.isNotEmpty() && Build.VERSION.SDK_INT >= 30) {
             HSecondaryButton("${I18n.t("Delete the")} ${ready.size} ${I18n.t(if (ready.size == 1) "original" else "originals")} · ${I18n.t("frees")} ${HeavyVideos.human(ready.sumOf { it.saving })}",
                 Modifier.fillMaxWidth().testTag("smartvideos-delete")) {
-                runCatching { MediaStore.createDeleteRequest(ctx.contentResolver, ready.map { it.item.uri }) }.getOrNull()?.let { pi ->
+                runCatching { MediaStore.createTrashRequest(ctx.contentResolver, ready.map { it.item.uri }, true) }.getOrNull()?.let { pi ->
                     delete.launch(IntentSenderRequest.Builder(pi.intentSender).build())
                 }
             }
-            Text(I18n.t("Your phone asks before anything is deleted."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -556,10 +564,12 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
             return@Column
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         if (g.isEmpty() && done == null) Text(I18n.t("Nothing to tidy — no old screenshots, copies or look-alikes."), color = Handy.palette.textSecondary)
-        g.forEach { grp ->
-            HCard(Modifier.fillMaxWidth().testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
+        // Hold one and slide over the others to pick them together.
+        val drag = com.handytools.app.ui.rememberDragSelect({ it in picked }) { id, on -> if (on) { if (id !in picked) picked.add(id) } else picked.remove(id); sure = false }
+        Column(Modifier.dragSelectArea(drag), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) { g.forEach { grp ->
+            HCard(Modifier.fillMaxWidth().dragSelectRow(drag, grp.id).testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -568,7 +578,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
                     androidx.compose.material3.Checkbox(grp.id in picked, { on -> if (on) picked.add(grp.id) else picked.remove(grp.id); sure = false })
                 }
             }
-        }
+        } }
         val chosen = g.filter { it.id in picked }
         if (chosen.isNotEmpty()) {
             val uris = chosen.flatMap { it.remove }
@@ -580,7 +590,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
                 else { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.deleteLegacy(ctx, uris); done = I18n.t("Deleted."); groups = g.filterNot { it.id in picked }; picked.clear(); sure = false }
             }
             if (sure) Text(I18n.t("This phone has no bin: tap again to delete them for good."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            Text(I18n.t("Your phone asks before anything is deleted."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            Text(I18n.t("Your phone asks first. Originals stay in its bin for 30 days."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.height(HandyTokens.Space24))
     }
@@ -600,12 +610,15 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
     val left = remember { mutableStateListOf<String>() }      // photos the person left out
     var done by remember { mutableStateOf<String?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
-    LaunchedEffect(allowed) {
+    val window = remember { Autoruns.windowFor(ctx, k, System.currentTimeMillis()) }   // the same day's things if the folder is changed and it looks again
+    var folder by remember { mutableStateOf(PaperFinds.pdfFolder(ctx)) }
+    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> tree?.let { PaperFinds.setPdfFolder(ctx, it); found = null; done = null; progress = 0.0; folder = it } }
+    LaunchedEffect(allowed, folder) {
         if (!allowed) { ask.launch(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE); return@LaunchedEffect }
         if (cards && !ContactsBackup.canRead(ctx)) contacts.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS))
         job = scope.launch {
             val now = System.currentTimeMillis()
-            found = PaperFinds.read(ctx, Autoruns.windowFor(ctx, k, now)) { p -> progress = p }
+            found = PaperFinds.read(ctx, window) { p -> progress = p }
             Autoruns.markRun(ctx, k, now); Autoruns.clearReady(ctx, k)
         }
     }
@@ -620,7 +633,7 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
             LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
             return@Column
         }
-        done?.let { Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+        done?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
         val day = java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault())
         if (!cards) {
             val list = f.first
@@ -643,6 +656,8 @@ private fun PaperRun(k: SmartRuns.Kind, onClose: () -> Unit) {
                 val sheet = PaperFinds.addToSheet(ctx, chosen)
                 done = I18n.fmt("Added to %@.", sheet.nameWithoutExtension)
             }
+            // PDFs: Android only shows an app the folder it's given, so the person says where theirs are saved, once.
+            HTextButton(I18n.t(if (folder == null) "Also read receipts saved as PDFs" else "Change the PDF folder"), Modifier.fillMaxWidth().testTag("receipts-pdf-folder")) { pickFolder.launch(null) }
         } else {
             val list = f.second
             if (list.isEmpty() && done == null) Text(I18n.t("No business cards in today's photos."), color = Handy.palette.textSecondary)

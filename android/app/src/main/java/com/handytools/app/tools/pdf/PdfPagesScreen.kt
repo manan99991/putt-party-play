@@ -143,7 +143,7 @@ fun PdfPagesScreen() {
                     HSecondaryButton("Reverse the order", modifier = Modifier.weight(1f)) { items = items.reversed() }
                     HSecondaryButton("Turn all", modifier = Modifier.weight(1f)) { items = PdfPages.turnAll(items) }
                 }
-                note?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 items.forEachIndexed { i, p ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         val b = thumbs[p.source to p.page]
@@ -178,7 +178,7 @@ fun PdfPagesScreen() {
                     scope.launch {
                         val files = withContext(Dispatchers.IO) { PdfPages.split(ctx, sources, items, name) }
                         working = false
-                        if (files.isNotEmpty()) Share.files(ctx, files, "application/pdf")
+                        if (files.isNotEmpty()) com.handytools.app.tools.LookFirst.show(files, "application/pdf")
                     }
                 }
             }

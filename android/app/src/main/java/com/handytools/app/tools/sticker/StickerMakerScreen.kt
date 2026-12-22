@@ -274,7 +274,10 @@ fun StickerMakerScreen() {
         }
         val emo = List(made.size) { StickerLogic.emojis(style.caption, s.labels) }
         val name = t("Tenzy stickers") + " " + java.text.SimpleDateFormat("d MMM", java.util.Locale.getDefault()).format(java.util.Date())
-        val id = withContext(Dispatchers.IO) { WhatsAppPacks.write(ctx, name, made, emo) }
+        // Animated: every sticker moves the way the preview does, in a pack of animated stickers (as on the iPhone).
+        val id = if (animated) withContext(Dispatchers.Default) {
+            WhatsAppPacks.writeAnimated(ctx, name, made.map { StickerMotion.frames(it, motion, 512) }, emo)
+        } else withContext(Dispatchers.IO) { WhatsAppPacks.write(ctx, name, made, emo) }
         if (id == null) { message = t("Couldn't make the sticker pack. Try again, or use Share."); return@work }
         if (plan.size > subjects.size) message = t("WhatsApp needs at least 3 stickers in a pack, so this sticker is in two more styles too.")
         runCatching { wa.launch(WhatsAppPacks.addIntent(ctx, id, name, pkg)) }.onFailure { message = t("WhatsApp didn't open. Use Share to send the sticker instead.") }
@@ -293,8 +296,8 @@ fun StickerMakerScreen() {
                             HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("sticker-pick")) { pick() }
                             HSecondaryButton("Take a photo", Modifier.fillMaxWidth().testTag("tool-camera")) { camera() }
                         }
-                        s.note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-                        s.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                        s.note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+                        s.error?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     }
                 }
                 return@Column
@@ -465,9 +468,9 @@ fun StickerMakerScreen() {
                     "Or tap Copy, then paste it in the chat.",
                     "Saved to the gallery, it plays there too, ready to send any time."))
             }
-            waResult?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-            message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-            s.note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            waResult?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            message?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+            s.note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
             TextButton({ s.reset(); preview = null; resetActions(); pick() }, Modifier.fillMaxWidth().testTag("sticker-more")) {
                 Text(t("Make more"), color = HandyColors.Accent)
             }

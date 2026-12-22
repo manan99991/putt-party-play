@@ -115,7 +115,7 @@ fun ScenesScreen() {
             else HSecondaryButton("Different photo", Modifier.weight(1f)) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             HSecondaryButton("Camera", Modifier.width(110.dp).testTag("tool-camera")) { camera() }
         }
-        note?.let { Text(it, fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
         if (working) WorkProgress(if (person == null) "Cutting out the person…" else "Drawing your scene…")
         val r = result
         if (r != null) {

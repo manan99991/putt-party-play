@@ -61,7 +61,7 @@ object VideoEffects {
     )
     val lights = listOf(
         Choice("none", "None", "⚪️"), Choice("glow", "Glow", "✨"), Choice("leak", "Light leaks", "🔥"), Choice("sun", "Golden sun", "☀️"),
-        Choice("flare", "Flare sweep", "💫"), Choice("vignette", "Vignette", "🔦"),
+        Choice("flare", "Flare sweep", "💫"), Choice("edges", "Neon edges", "⚡️"), Choice("vignette", "Vignette", "🔦"),
     )
     val motions = listOf(
         Choice("none", "Still", "⚪️"), Choice("zoom", "Slow zoom", "🔍"), Choice("pulse", "Beat punch", "🥁"),
@@ -72,7 +72,7 @@ object VideoEffects {
     /** What goes behind the person (the iPhone's list): the person stays, the rest is swapped. */
     val backgrounds = listOf(
         Choice("none", "As filmed", "⚪️"), Choice("blur", "Portrait blur", "🌫️"), Choice("colorpop", "Colour pop", "🎨"), Choice("studio", "Studio", "🤍"),
-        Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
+        Choice("sunset", "Sunset", "🌇"), Choice("night", "Night city", "🌃"), Choice("ai_tokyo", "Tokyo nights", "🏙️"), Choice("ai_beach", "Beach day", "🏖️"), Choice("pastel", "Pastel", "🩵"), Choice("photo", "Your photo", "🖼️"),
     )
     /** Every face and body effect (FaceFun), with "Off" first. */
     val funnies: List<Choice> = listOf(Choice("none", "Off", "⚪️")) + FaceFun.effects.map { Choice(it.id, it.name, it.emoji) }
@@ -88,9 +88,70 @@ object VideoEffects {
                       /** Time Machine (TimeMachine.kt): the era, and the person's words for it (title card, WANTED name, ticker, name). */
                       val era: String = "none", val eraText: String = "",
                       /** Put me in a scene/place (StageFX.kt): a scene the whole finished clip is placed into ("billboard", "mirror", …). */
-                      val stage: String = "none") {
+                      val stage: String = "none",
+                      /** What drifts over the picture: a sparkle's id, or "fest:<celebration id>" for a festival's decorations. */
+                      val sparkle: String = "none") {
         val isPlain: Boolean get() = look == "none" && light == "none" && motion == "none" && texture == "none" && words.isBlank() &&
-            background == "none" && funny == "none" && music == "original" && era == "none" && stage == "none"
+            background == "none" && funny == "none" && music == "original" && era == "none" && stage == "none" && sparkle == "none"
+    }
+
+    val sparkles = listOf(
+        Choice("none", "None", "⚪️"), Choice("sparkles", "Sparkles", "✨"), Choice("confetti", "Confetti", "🎊"), Choice("hearts", "Hearts", "💖"),
+        Choice("stars", "Starry", "⭐️"), Choice("snow", "Snow", "❄️"), Choice("bubbles", "Bubbles", "🫧"), Choice("fireworks", "Fireworks", "🎆"),
+        Choice("petals", "Petals", "🌸"),
+    )
+
+    /** A whole recipe in one tap (the iPhone's Vibes). */
+    data class Vibe(val id: String, val name: String, val emoji: String, val recipe: Recipe)
+    val vibes = listOf(
+        Vibe("cinematic", "Cinematic", "🎬", Recipe(look = "cinema", light = "vignette", motion = "zoom", texture = "bars")),
+        Vibe("golden", "Golden hour", "🌅", Recipe(look = "golden", light = "leak", motion = "drift", texture = "grain")),
+        Vibe("party", "Party", "🪩", Recipe(look = "neon", light = "flare", motion = "pulse", sparkle = "confetti")),
+        Vibe("dreamy", "Dreamy", "☁️", Recipe(look = "dream", light = "glow", motion = "zoom", sparkle = "sparkles")),
+        Vibe("love", "Love", "💖", Recipe(look = "dream", light = "leak", motion = "drift", sparkle = "hearts")),
+        Vibe("retro", "Retro VHS", "📼", Recipe(look = "retro", motion = "shake", texture = "vhs")),
+        Vibe("noir", "Noir", "🖤", Recipe(look = "noir", light = "vignette", motion = "zoom", texture = "grain")),
+        Vibe("epic", "Epic", "⚡️", Recipe(look = "vivid", light = "flare", motion = "pulse", texture = "bars")),
+        Vibe("night", "Night sky", "🌙", Recipe(look = "moon", light = "glow", motion = "drift", sparkle = "stars")),
+        Vibe("billboard", "On a billboard", "📺", Recipe(light = "glow", stage = "billboard")),
+        Vibe("original", "Original", "⚪️", Recipe()),
+    )
+    /** [v] put on [r]: the look, light, motion, texture, sparkle and scene change; faces, music, words and the rest stay. */
+    fun withVibe(r: Recipe, v: Vibe): Recipe = r.copy(look = v.recipe.look, light = v.recipe.light, motion = v.recipe.motion,
+        texture = v.recipe.texture, sparkle = v.recipe.sparkle, stage = v.recipe.stage)
+    /** The vibe a recipe matches, if any. */
+    fun vibeOf(r: Recipe): Vibe? = vibes.firstOrNull { withVibe(r, it) == r }
+
+    /** The decorations a sparkle draws (a festival's, for "fest:<id>"). */
+    fun sparkleTheme(id: String): CelebrateThemes.Theme? {
+        if (id.startsWith("fest:")) return CelebrateThemes.themes.firstOrNull { it.id == id.removePrefix("fest:") }
+        val layers: List<CelebrateThemes.Layer> = when (id) {
+            "sparkles" -> listOf(CelebrateThemes.Layer.Sparkles(listOf(0xFFFFFF, 0xFFE082, 0xFFD54A)))
+            "confetti" -> listOf(CelebrateThemes.Layer.Confetti(CelebrateThemes.rainbow))
+            "hearts" -> listOf(CelebrateThemes.Layer.Rise(listOf("💖", "❤️", "💕")), CelebrateThemes.Layer.Sparkles(listOf(0xF8BBD0, 0xFFFFFF)))
+            "stars" -> listOf(CelebrateThemes.Layer.Stars, CelebrateThemes.Layer.Sparkles(listOf(0xFFFFFF, 0xB3E5FC)))
+            "snow" -> listOf(CelebrateThemes.Layer.Snow)
+            "bubbles" -> listOf(CelebrateThemes.Layer.Bubbles)
+            "fireworks" -> listOf(CelebrateThemes.Layer.Fireworks(CelebrateThemes.rainbow))
+            "petals" -> listOf(CelebrateThemes.Layer.Fall(listOf("🌸", "🌺", "🌸")))
+            else -> return null
+        }
+        return CelebrateThemes.Theme("fx-$id", id, "", "", emptyList(), emptyList(), emptyList(), layers)
+    }
+
+    /** What's on the video now, each with the recipe it would leave behind if taken off. */
+    fun applied(r: Recipe): List<Pair<Choice, Recipe>> {
+        val out = ArrayList<Pair<Choice, Recipe>>()
+        fun add(from: List<Choice>, now: String, without: Recipe) { if (now != "none") from.firstOrNull { it.id == now }?.let { out += it to without } }
+        add(stages, r.stage, r.copy(stage = "none"))
+        TimeMachine.era(r.era)?.let { out += Choice(it.id, it.name, it.emoji) to r.copy(era = "none") }
+        add(funnies, r.funny, r.copy(funny = "none"))
+        add(backgrounds, r.background, r.copy(background = "none", backdrop = null))
+        add(looks, r.look, r.copy(look = "none")); add(lights, r.light, r.copy(light = "none"))
+        add(motions, r.motion, r.copy(motion = "none")); add(textures, r.texture, r.copy(texture = "none"))
+        if (r.sparkle.startsWith("fest:")) sparkleTheme(r.sparkle)?.let { out += Choice(r.sparkle, it.name, it.emoji) to r.copy(sparkle = "none") }
+        else add(sparkles, r.sparkle, r.copy(sparkle = "none"))
+        return out
     }
 
     // MARK: pure timings (the iPhone's)
@@ -278,6 +339,7 @@ object VideoEffects {
         if (speed > 1.01) video += SpeedChangeEffect(speed.toFloat())
         video += look(r.look)
         video += TimeMachine.colour(r.era, r.amount)
+        if (r.light == "edges") video += NeonEdges(r.amount)
         if (r.texture == "vhs") video += HslAdjustment.Builder().adjustSaturation(-12f).build()
         if (r.motion != "none") video += MatrixTransformation { us ->
             val (s, dx, dy) = motion(r.motion, us / 1e6, duration, beats)
@@ -292,6 +354,7 @@ object VideoEffects {
             "vhs" -> layers += BitmapOverlay.createStaticBitmapOverlay(scanLines(w, h))
             "bars" -> layers += BitmapOverlay.createStaticBitmapOverlay(bars(w, h))
         }
+        sparkleTheme(r.sparkle)?.let { layers += CelebrateVideo.DecorOverlay(it, w, h, 0.4 + r.amount) }
         val era = if (r.era != "none") withContext(Dispatchers.Default) { TimeMachine.layers(ctx, uri, r.era, r.eraText, r.amount, w, h, shown) } else null
         era?.let { layers += it.film }
         val words = r.words.trim()

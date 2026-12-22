@@ -64,6 +64,7 @@ object AudioJobs {
         s.result = null; s.error = null; s.progress = 0f; s.label = label
         s.startedAt = System.currentTimeMillis(); s.running = true
         var lastTick = 0L
+        com.handytools.app.tools.KeepGoing.begin(app, "audio-$tool")
         s.job = scope.launch {
             val me = this
             val cancelled = { !me.isActive }
@@ -84,7 +85,7 @@ object AudioJobs {
                     notifyIfAway(app, route, title, I18n.t("Didn't finish. Open it to see why."))
                 }
             }
-        }
+        }.also { it.invokeOnCompletion { com.handytools.app.tools.KeepGoing.end("audio-$tool") } }
     }
 
     private fun inForeground(): Boolean = runCatching {
