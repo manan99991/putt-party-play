@@ -32149,16 +32149,6 @@
   "pt": "O que paga todos os meses e como cancelar",
   "zh": "每月付了什么、怎么取消"
  },
- "Your day in one note: doses, bills, weather": {
-  "de": "Dein Tag in einer Notiz: Medikamente, Rechnungen, Wetter",
-  "es": "Tu día en una nota: dosis, facturas, tiempo",
-  "fr": "Votre journée en une note : prises, factures, météo",
-  "hi": "एक नोट में आपका दिन: दवा, बिल, मौसम",
-  "it": "La tua giornata in una nota: dosi, bollette, meteo",
-  "ja": "1日をひとまとめ：服薬・請求・天気",
-  "pt": "O seu dia numa nota: doses, contas, tempo",
-  "zh": "一条笔记看全天：服药、账单、天气"
- },
  "Make Tenzy yours": {
   "de": "Mach Tenzy zu deinem",
   "es": "Haz Tenzy a tu manera",
@@ -67878,5 +67868,15 @@
   "ja": "カメラを起動できません。使用中の他のアプリを閉じてお試しください。",
   "pt": "A câmera não iniciou. Feche outros apps que a usam e tente de novo.",
   "zh": "相机无法启动，请关闭占用它的其他应用后重试。"
+ },
+ "Your day in one note: doses, bills, birthdays": {
+  "de": "Dein Tag in einer Notiz: Medikamente, Rechnungen, Geburtstage",
+  "es": "Tu día en una nota: dosis, facturas, cumpleaños",
+  "fr": "Votre journée en une note : prises, factures, anniversaires",
+  "hi": "एक नोट में आपका दिन: दवा, बिल, जन्मदिन",
+  "it": "La tua giornata in una nota: dosi, bollette, compleanni",
+  "ja": "1日をひとまとめ：服薬・請求・誕生日",
+  "pt": "O seu dia numa nota: doses, contas, aniversários",
+  "zh": "一条笔记看全天：服药、账单、生日"
  }
 }

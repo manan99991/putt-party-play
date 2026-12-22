@@ -281,4 +281,24 @@ class NewWorkOnDeviceTest {
         }
         device.pressHome()
     }
+
+    @Test fun planMyDaysShopButtonOpensMapsOrTheMapsPage() {
+        val sent = ArrayList<android.content.Intent>(); var hasMaps = true
+        val listening = object : android.content.ContextWrapper(rule.activity) {
+            override fun startActivity(intent: android.content.Intent) {
+                if (!hasMaps && intent.data?.scheme == "geo") throw android.content.ActivityNotFoundException()
+                sent += intent
+            }
+        }
+        com.handytools.app.tools.untangle.UntangleSession.run { plan = null; input = "groceries: milk, eggs, bread"; startIn = 0; energy = null; detail = com.handytools.app.tools.untangle.DayPlan.Detail.BALANCED }
+        rule.setContent { HandyTheme { CompositionLocalProvider(androidx.compose.ui.platform.LocalContext provides listening) { com.handytools.app.tools.untangle.UntangleScreen() } } }
+        rule.onNodeWithTag("untangle-make").performScrollTo().performClick(); rule.waitForIdle()
+        if (rule.onAllNodesWithText("Stores near me", substring = true).fetchSemanticsNodes().isEmpty()) rule.onAllNodesWithText("Groceries", substring = true).onFirst().performScrollTo().performClick()
+        rule.onNodeWithText("Stores near me", substring = true).performScrollTo().performClick(); rule.waitForIdle()
+        assertEquals("geo:0,0?q=grocery%20store", sent.single().data.toString())
+        hasMaps = false; sent.clear()
+        rule.onNodeWithText("Stores near me", substring = true).performScrollTo().performClick(); rule.waitForIdle()
+        assertEquals("https://www.google.com/maps/search/grocery%20store", sent.single().data.toString())
+        com.handytools.app.tools.untangle.UntangleSession.plan = null
+    }
 }

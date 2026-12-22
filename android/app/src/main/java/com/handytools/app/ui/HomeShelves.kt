@@ -109,7 +109,7 @@ object HomeShelves {
     val tryNext = listOf(
         Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"),
         Suggest("subfinder", "Find your subscriptions", "What you pay for each month, and how to cancel", "fy_bill"),
-        Suggest("brief", "Morning summary", "Your day in one note: doses, bills, weather", "brief"),
+        Suggest("brief", "Morning summary", "Your day in one note: doses, bills, birthdays", "brief"),
         Suggest("scrubber", "Hide faces and location", "Before you post a photo anywhere", "scrub"),
         Suggest("docs", "Scan a document", "Paper to a clean, searchable PDF", "scan"),
         Suggest("translate", "Translate anything", "Point at a sign or menu, read it in yours", "translate"),
