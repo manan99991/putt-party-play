@@ -224,16 +224,18 @@ struct DayDiaryView: View {
         let secs = RecordingClock.seconds(since: rec.startedAt, before: 0, now: Date())
         guard let file = rec.stop() else { recordingMood = nil; done(mood); return }
         recordingMood = nil; saving = true
-        Task {
-            // Write it out in words too (on the phone), so the diary can be read as well as heard.
-            let words = await Self.words(file)
-            let stored = DiaryStore.shared.storeAudio(file)
-            let note = DayDiary.Note(at: Date(), mood: mood, audio: stored, seconds: secs, transcript: words)
-            await MainActor.run {
-                saving = false
-                guard let d = DiaryStore.shared.log(mood, note: note) else { errorText = "Couldn't save — try again."; return }
-                today = d; done(mood)
+        Task { @MainActor in
+            // Kept first, written out in words after: closing the app during a long one used to lose the recording.
+            defer { saving = false }
+            let note = DayDiary.Note(at: Date(), mood: mood, audio: DiaryStore.shared.storeAudio(file, keepOriginal: true), seconds: secs)
+            guard note.audio != nil, let d = DiaryStore.shared.log(mood, note: note) else {
+                errorText = "The recording couldn't be saved. The phone may be full."; return
             }
+            today = d
+            // In words too (on the phone), so the diary can be read as well as heard.
+            if let words = await Self.words(file), let more = DiaryStore.shared.addWords(words, to: note.id, in: d.key) { today = more }
+            try? FileManager.default.removeItem(at: file)
+            done(mood)
         }
     }
 

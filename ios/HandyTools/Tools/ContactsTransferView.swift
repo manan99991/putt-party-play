@@ -13,6 +13,7 @@ struct ContactsTransferView: View {
     @State private var busy = false
     @State private var progress = 0.0
     @State private var outcome: ContactsTransfer.Outcome?
+    @State private var problem: String?
     @State private var backup: URL?
     @State private var confirmMove = false
     @State private var pickFile = false
@@ -51,6 +52,7 @@ struct ContactsTransferView: View {
                     .disabled(to == nil || busy)
                 if to == nil { Text(L("Pick where they should go in step 2 first.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
             }
+            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let o = outcome { Section(L("Done")) { result(o) } }
         }
         .navigationTitle(L("Move contacts")).navigationBarTitleDisplayMode(.inline)
@@ -94,16 +96,21 @@ struct ContactsTransferView: View {
         if o.alreadyThere > 0 { Text("\(o.alreadyThere) already there, so skipped").font(HandyFont.caption) }
         if o.failed > 0 { Text("\(o.failed) couldn't be added (the account may be read-only). They were left where they are.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         if o.removed > 0 { Text("\(o.removed) removed from the old account").font(HandyFont.caption) }
+        if o.kept > 0 { Text(String(format: L("%d stayed in the old account: they hold a number or email the other card doesn't have."), o.kept)).font(HandyFont.caption) }
         if let backup { ShareLink(item: backup) { Label(L("Save the backup file"), systemImage: "square.and.arrow.up") } }
     }
 
     private func run() {
         guard let f = from, let t = to else { return }
-        busy = true; outcome = nil; progress = 0
+        busy = true; outcome = nil; progress = 0; problem = nil
         let mv = move
         Task.detached {
             // A move saves a backup of everything first, so nothing is ever only in the removed copy.
             let b = mv ? (try? ContactsEngine.exportVCard()) : nil
+            if mv, b == nil {
+                await MainActor.run { busy = false; problem = "The safety copy couldn't be saved, so nothing was moved. Free some space, then try again." }
+                return
+            }
             let o = ContactsTransfer.transfer(from: f, to: t, move: mv) { p in Task { @MainActor in progress = p } }
             await MainActor.run { backup = b; outcome = o; busy = false; onChanged(); accounts = ContactsTransfer.accounts() }
         }

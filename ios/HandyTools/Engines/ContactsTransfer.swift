@@ -15,7 +15,7 @@ struct ContactAccount: Identifiable, Hashable {
 /// Copy is the default and never touches the originals. Move removes them only after the copy is saved.
 enum ContactsTransfer {
     struct Item: Equatable { let id: String; let name: String; let numbers: [String]; let emails: [String] }
-    struct Outcome: Equatable { var copied = 0; var alreadyThere = 0; var failed = 0; var removed = 0 }
+    struct Outcome: Equatable { var copied = 0; var alreadyThere = 0; var failed = 0; var removed = 0; var kept = 0 }
 
     // MARK: pure matching (unit-tested)
 
@@ -31,6 +31,12 @@ enum ContactsTransfer {
         if na.isEmpty || nb.isEmpty { return shared }
         if na != nb { return false }
         return shared || (an.isEmpty && ae.isEmpty && bn.isEmpty && be.isEmpty)
+    }
+
+    /// Everything on `a` is on `b` too. An original is only taken away when this is true, so a second number or an old
+    /// email that lives on one card only is never lost by a move.
+    static func covered(_ a: Item, by b: Item) -> Bool {
+        Set(a.numbers.map(digits)).isSubset(of: b.numbers.map(digits)) && Set(a.emails.map { $0.lowercased() }).isSubset(of: b.emails.map { $0.lowercased() })
     }
 
     static func plan(source: [Item], existing: [Item]) -> (copy: [Item], present: [Item]) {
@@ -97,7 +103,9 @@ enum ContactsTransfer {
         }
         if move {
             // Remove an original only if its copy is saved or it was already in the target.
-            let safe = Set(savedIds + p.present.map(\.id))
+            let now = existing + p.copy.filter { savedIds.contains($0.id) }
+            let safe = Set(savedIds + p.present.filter { s in now.contains { same(s, $0) && covered(s, by: $0) } }.map(\.id))
+            out.kept = p.present.count(where: { !safe.contains($0.id) })
             let del = CNSaveRequest()
             for id in safe { if let c = byId[id], let m = c.mutableCopy() as? CNMutableContact { del.delete(m) } }
             if (try? store.execute(del)) != nil { out.removed = safe.count }

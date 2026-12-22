@@ -228,20 +228,39 @@ final class DiaryStore {
     /// The data key, made once and kept: in the Keychain, or — only if the Keychain refuses (it can on some
     /// test hosts) — in a protected file beside the diary, so a key is never silently replaced (which would
     /// make every earlier day unreadable).
-    private lazy var key: SymmetricKey = {
-        if let d = keychainGet("datakey"), d.count == 32 { return SymmetricKey(data: d) }
+    /// 22 Dec: "not there" and "locked right now" were treated alike. A diary reminder answered after a restart, before the
+    /// phone's first unlock, deleted the real key and stored a new one. A key is now made only when there has never been one,
+    /// and one that can't be read yet means "not now", never "start again".
+    private var kept: SymmetricKey?
+    private func key() -> SymmetricKey? {
+        if let kept { return kept }
         let fileKey = folder.appendingPathComponent(".key")
-        if let d = try? Data(contentsOf: fileKey), d.count == 32 { return SymmetricKey(data: d) }
-        let k = SymmetricKey(size: .bits256)
-        let raw = k.withUnsafeBytes { Data($0) }
-        if !keychainSet("datakey", raw) {
-            try? raw.write(to: fileKey, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        let found = Self.decide(keychain: keychainRead("datakey"), file: try? Data(contentsOf: fileKey), fileThere: fm.fileExists(atPath: fileKey.path))
+        switch found {
+        case .use(let d): kept = SymmetricKey(data: d)
+        case .wait: return nil
+        case .make:
+            let k = SymmetricKey(size: .bits256)
+            let raw = k.withUnsafeBytes { Data($0) }
+            guard keychainSet("datakey", raw)
+                    || (try? raw.write(to: fileKey, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
+            kept = k
         }
-        return k
-    }()
+        return kept
+    }
 
-    private func seal(_ d: Data) -> Data? { try? AES.GCM.seal(d, using: key).combined }
-    private func open(_ d: Data) -> Data? { (try? AES.GCM.SealedBox(combined: d)).flatMap { try? AES.GCM.open($0, using: key) } }
+    enum KeyRead: Equatable { case found(Data), none, locked }
+    enum KeyChoice: Equatable { case use(Data), make, wait }
+    /// Which key to use. Never `.make` while one exists that only can't be read yet. (A new phone set up without the old key
+    /// starts a new one; the old days stay on it untouched.)
+    static func decide(keychain: KeyRead, file: Data?, fileThere: Bool) -> KeyChoice {
+        if case .found(let d) = keychain, d.count == 32 { return .use(d) }
+        if let file, file.count == 32 { return .use(file) }
+        return keychain == .none && !fileThere ? .make : .wait
+    }
+
+    private func seal(_ d: Data) -> Data? { key().flatMap { k in try? AES.GCM.seal(d, using: k).combined } }
+    private func open(_ d: Data) -> Data? { key().flatMap { k in (try? AES.GCM.SealedBox(combined: d)).flatMap { try? AES.GCM.open($0, using: k) } } }
 
     // MARK: days
 
@@ -271,7 +290,10 @@ final class DiaryStore {
     @discardableResult
     func log(_ mood: DayDiary.Mood, at date: Date = Date(), note: DayDiary.Note? = nil) -> DayDiary.Day? {
         let k = DayDiary.key(DayDiary.diaryDay(date))
-        var d = day(k) ?? DayDiary.Day(key: k, mood: mood, updated: date)
+        let had = day(k)
+        // A day that's there but can't be opened right now is never written over: its notes would be gone.
+        if had == nil, fm.fileExists(atPath: url(k).path) { return nil }
+        var d = had ?? DayDiary.Day(key: k, mood: mood, updated: date)
         d.mood = mood; d.updated = date
         if let note { d.notes.append(note) }
         guard let json = try? JSONEncoder().encode(d), let sealed = seal(json) else { return nil }
@@ -279,12 +301,21 @@ final class DiaryStore {
         return d
     }
 
+    /// The words of a recording, added once they've been written out. The recording itself is already kept.
+    func addWords(_ words: String, to note: UUID, in key: String) -> DayDiary.Day? {
+        guard var d = day(key), let i = d.notes.firstIndex(where: { $0.id == note }) else { return nil }
+        d.notes[i].transcript = words
+        guard let json = try? JSONEncoder().encode(d), let sealed = seal(json),
+              (try? sealed.write(to: url(key), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
+        return d
+    }
+
     /// Keep a recording: encrypted copy in the diary folder; returns its stored name.
-    func storeAudio(_ src: URL) -> String? {
+    func storeAudio(_ src: URL, keepOriginal: Bool = false) -> String? {
         guard let data = try? Data(contentsOf: src), let sealed = seal(data) else { return nil }
         let name = UUID().uuidString + ".voice"
         do { try sealed.write(to: folder.appendingPathComponent(name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } catch { return nil }
-        try? fm.removeItem(at: src)
+        if !keepOriginal { try? fm.removeItem(at: src) }
         return name
     }
 
@@ -335,6 +366,18 @@ final class DiaryStore {
     }
 
     // MARK: keychain
+
+    private func keychainRead(_ account: String) -> KeyRead {
+        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                                kSecAttrAccount as String: account, kSecReturnData as String: true]
+        var out: CFTypeRef?
+        switch SecItemCopyMatching(q as CFDictionary, &out) {
+        case errSecSuccess: return (out as? Data).map(KeyRead.found) ?? .locked
+        case errSecItemNotFound: return .none
+        case errSecMissingEntitlement: return .none      // a test host without a Keychain: the file key is used
+        default: return .locked
+        }
+    }
 
     private func keychainGet(_ account: String) -> Data? {
         let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
