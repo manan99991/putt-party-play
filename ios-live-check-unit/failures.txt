@@ -1,5 +1,10 @@
-passed: 431
+passed: 1167
+	 Executed 4 tests, with 39 failures (0 unexpected) in 1339.353 (1339.355) seconds
 	 Executed 6 tests, with 15 failures (0 unexpected) in 22.435 (22.437) seconds
+	 Executed 6 tests, with 2 failures (0 unexpected) in 1.271 (1.273) seconds
+	 Executed 8 tests, with 3 failures (0 unexpected) in 4.875 (4.877) seconds
+[0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.0") +/- ("0.25")
+[0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.2016") +/- ("0.25")
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 0 isn't there in its own colour
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 2 isn't there in its own colour
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 3 isn't there in its own colour
@@ -24,10 +29,16 @@ passed: 431
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004656488549618321") is not greater than ("0.005") - pdfform showed nothing for a damaged pdf
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004671755725190839") is not greater than ("0.005") - pdfannotate showed nothing for a damaged pdf
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : XCTAssertTrue failed - video-post: wrong shape: (1280.0, 720.0)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - photoPdf+pdfLock: its words can't be searched
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - readText+textPdf: its words are missing
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - videoTrim+videoAudio: 4 s of video gave 2.0 s of sound
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - meeting-email never finished
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - reel-captions never finished
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - video-words never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - voice-spanish never finished
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:262: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - video-post made a video out of a damaged file
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a damaged file
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a empty file
@@ -39,15 +50,25 @@ passed: 431
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - memo-to-tasks never finished on a empty file
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a damaged file
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "green", "blue", "yellow"]") is not equal to ("["black", "yellow", "red", "green"]") - turned 180
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "red", "white"]") is not equal to ("["black", "blue", "yellow", "red"]") - turned 270
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "white", "white"]") is not equal to ("["black", "red", "green", "blue"]") - turned 90
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "lecture-summary".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "meeting-email".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "memo-to-notes".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "memo-to-tasks".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : Asynchronous wait failed: Exceeded timeout of 40 seconds, with unfulfilled expectations: "voice-spanish".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "meeting-email".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-notes".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-tasks".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "reel-captions".
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "video-words".
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "voice-spanish".
 Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' failed (11.475 seconds).
 Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' failed (376.692 seconds).
 Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' failed (400.359 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' failed (873.553 seconds).
+Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' failed (40.661 seconds).
+Test Case '-[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked]' failed (0.018 seconds).
+Test Case '-[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage]' failed (0.040 seconds).

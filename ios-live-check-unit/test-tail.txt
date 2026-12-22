@@ -1,40 +1,40 @@
-2026-12-22 01:16:56.254051-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:56.254100-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|voice-ghost|PASS|0.1s|
-2026-12-22 01:16:56.392775-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:56.392823-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|voice-autotune|PASS|0.2s|
-2026-12-22 01:16:56.572948-0600 HandyTools[68508:1455186] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:56.572996-0600 HandyTools[68508:1455186] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|voice-announcer|PASS|0.1s|
-2026-12-22 01:16:56.715496-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:56.715544-0600 HandyTools[68508:1455173] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|voice-radio|PASS|0.1s|
-2026-12-22 01:16:56.825855-0600 HandyTools[68508:1452943] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:56.825893-0600 HandyTools[68508:1452943] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|voice-whisper|PASS|0.6s|
-2026-12-22 01:16:57.428087-0600 HandyTools[68508:1455167] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:16:57.428495-0600 HandyTools[68508:1455167] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 01:16:57.823469-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:57.823517-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:57.828458-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 01:16:57.828492-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 01:16:57.828526-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 01:16:57.828547-0600 HandyTools[68508:1455296] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 01:16:57.829515-0600 HandyTools[68508:1455953] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:57.829557-0600 HandyTools[68508:1455953] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:57.852112-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 01:16:57.852166-0600 HandyTools[68508:1455296] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|video-voice|PASS|0.1s|
-2026-12-22 01:16:57.935418-0600 HandyTools[68508:1455173] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|before-after|PASS|0.0s|
-2026-12-22 01:16:57.949818-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 01:16:57.966457-0600 HandyTools[68508:1455173] [default] CSU exception: Failed to create espresso context.
-2026-12-22 01:16:57.968804-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|photo-sell|PASS|0.1s|
-2026-12-22 01:16:58.025858-0600 HandyTools[68508:1455989] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|letter-listen|UNPROVEN|0.5s|needs translation pack: invalid("Translate couldn\'t finish. Keep Tenzy open, and if the phone asks to download English, allow it once. After that it works with no connection.")
-MATRIX|lecture-summary|HANG|90.1s|
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
-2026-12-22 01:19:15.599525-0600 HandyTools[68508:1455296] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.UnderstandTests testMixedAlphabetMisreadsAreDropped]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' passed (0.000 seconds).
+Test Suite 'UnderstandTests' passed at 2026-12-22 01:31:07.030.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.023 (0.024) seconds
+Test Suite 'UntangleFixedTimeTests' started at 2026-12-22 01:31:07.030.
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testATimeIsNotAListColon]' started.
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testATimeIsNotAListColon]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testReadsTimes]' started.
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testReadsTimes]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testTheDentistIsAtTwo]' started.
+Test Case '-[HandyToolsTests.UntangleFixedTimeTests testTheDentistIsAtTwo]' passed (0.016 seconds).
+Test Suite 'UntangleFixedTimeTests' passed at 2026-12-22 01:31:07.056.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.026 (0.026) seconds
+Test Suite 'UpsideDownPageTests' started at 2026-12-22 01:31:07.056.
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' started.
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' passed (0.082 seconds).
+Test Suite 'UpsideDownPageTests' passed at 2026-12-22 01:31:07.138.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.082 (0.082) seconds
+Test Suite 'VaultExpiryTests' started at 2026-12-22 01:31:07.138.
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.000 seconds).
+Test Suite 'VaultExpiryTests' passed at 2026-12-22 01:31:07.143.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'VideoFXPlaybackTests' started at 2026-12-22 01:31:07.143.
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-22 01:31:07.150513-0600 HandyTools[68508:1476752] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 01:31:07.151029-0600 HandyTools[68508:1476752] [] (Fig) signalled err=-12900 at <>:2705
