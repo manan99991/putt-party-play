@@ -111,6 +111,8 @@ import UserNotifications
 /// whenever the plan re-times so it never nags about a step that's done or skipped.
 enum UntangleCheckIns {
     static let prefix = "untangle-"
+    /// The page a step's alert opens: the plan itself. It opened "thinking" (Think it through), which knows nothing of it.
+    static let page = "untangle"
 
     static func schedule(_ plan: UntanglePlan.Plan, now: Date = Date()) {
         let center = UNUserNotificationCenter.current()
@@ -121,7 +123,7 @@ enum UntangleCheckIns {
                 c.title = "\(L("Time for")): \(s.title)"
                 c.body = "\(s.totalMinutes) \(L("min")) · \(L("Open Untangle to tick it off or get more time."))"
                 c.sound = .default
-                c.userInfo = ["open": "thinking"]
+                c.userInfo = ["open": page]
                 let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: s.start)
                 center.add(UNNotificationRequest(identifier: prefix + s.id.uuidString, content: c,
                                                  trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))

@@ -259,7 +259,7 @@ struct ReclaimView: View {
     }
 
     private func outcomes(_ ms: [Shrinker.Made]) -> [Reclaim.Outcome] {
-        ms.map { Reclaim.Outcome(id: $0.id, before: $0.before, after: $0.after, qualityDb: $0.worstDB) }
+        ms.map { Reclaim.Outcome(id: $0.id, before: $0.before, after: $0.after, qualityDb: $0.worstDB, isVideo: $0.file.pathExtension.lowercased() == "mp4") }
     }
 
     private func isBiggest(_ n: Int) -> Bool {

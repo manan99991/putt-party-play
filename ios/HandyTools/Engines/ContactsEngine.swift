@@ -56,6 +56,15 @@ enum ContactsEngine {
          CNContactEmailAddressesKey as CNKeyDescriptor]
     }
 
+    /// Everything else a merge carries over.
+    private static var mergeKeys: [CNKeyDescriptor] {
+        let keys: [String] = [CNContactMiddleNameKey, CNContactNamePrefixKey, CNContactNameSuffixKey, CNContactNicknameKey,
+                              CNContactJobTitleKey, CNContactDepartmentNameKey, CNContactBirthdayKey, CNContactImageDataKey,
+                              CNContactPostalAddressesKey, CNContactUrlAddressesKey, CNContactDatesKey, CNContactRelationsKey,
+                              CNContactSocialProfilesKey, CNContactInstantMessageAddressesKey]
+        return keys.map { $0 as CNKeyDescriptor }
+    }
+
     static func authorized() -> Bool { CNContactStore.authorizationStatus(for: .contacts) == .authorized }
 
     static func requestAccess() async -> Bool {
@@ -74,28 +83,76 @@ enum ContactsEngine {
                                    emails: c.emailAddresses.map { $0.value as String }))
         }
 
-        var groups: [[ContactRec]] = []
+        return ContactsReport.categorize(total: recs.count, recs: recs, groups: groups(recs), sources: sources(store: store))
+    }
+
+    /// Who is the same person twice: cards with the same name, then cards that share a phone number AND whose names agree.
+    /// A shared number alone is not enough: a couple, a family or an office share one landline, and joining them would
+    /// turn two people into one (21 Dec). Pure, so it's unit-tested.
+    static func groups(_ recs: [ContactRec]) -> [[ContactRec]] {
+        var out: [[ContactRec]] = []
         var seen = Set<String>()
-
-        // Group by normalized display name.
-        let byName = Dictionary(grouping: recs.filter { !$0.normName().isEmpty }) { $0.normName() }
-        for g in byName.values where g.count > 1 { groups.append(g); g.forEach { seen.insert($0.id) } }
-
-        // Then group the rest by a shared normalized phone number.
-        var byNum: [String: [ContactRec]] = [:]
-        for r in recs where !seen.contains(r.id) {
-            for n in r.normNumbers() { byNum[n, default: []].append(r) }
+        var nameOrder: [String] = [], byName: [String: [ContactRec]] = [:]
+        for r in recs {
+            let n = r.normName()
+            if n.isEmpty { continue }
+            if byName[n] == nil { nameOrder.append(n) }
+            byName[n, default: []].append(r)
         }
-        for bucket in byNum.values {
-            var uniq: [ContactRec] = []
-            var ids = Set<String>()
-            for r in bucket where ids.insert(r.id).inserted { uniq.append(r) }
-            if uniq.count > 1 && uniq.allSatisfy({ !seen.contains($0.id) }) {
-                groups.append(uniq); uniq.forEach { seen.insert($0.id) }
+        for n in nameOrder {
+            guard let g = byName[n], g.count > 1 else { continue }
+            out.append(g); g.forEach { seen.insert($0.id) }
+        }
+        var numOrder: [String] = [], byNum: [String: [ContactRec]] = [:]
+        for r in recs where !seen.contains(r.id) {
+            for n in Set(r.normNumbers()).sorted() {
+                if byNum[n] == nil { numOrder.append(n) }
+                byNum[n, default: []].append(r)
             }
         }
+        for n in numOrder {
+            // Fullest names first, so "John" is weighed against every John and Jane already here.
+            let bucket = (byNum[n] ?? []).filter { !seen.contains($0.id) }.sorted { nameWords($0.name).count > nameWords($1.name).count }
+            var people: [[ContactRec]] = []
+            for r in bucket {
+                let fits = people.indices.filter { k in people[k].allSatisfy { namesAgree($0.name, r.name) } }
+                // Fits two people on this number ("Smith", or no name at all): nobody can say which, so leave it alone.
+                if fits.count == 1 { people[fits[0]].append(r) } else if fits.isEmpty { people.append([r]) }
+            }
+            for g in people where g.count > 1 { out.append(g); g.forEach { seen.insert($0.id) } }
+        }
+        return out
+    }
 
-        return ContactsReport.categorize(total: recs.count, recs: recs, groups: groups, sources: sources(store: store))
+    /// The words of a name, plain: "José García-López" → jose, garcia, lopez.
+    static func nameWords(_ name: String) -> [String] {
+        name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+    }
+
+    /// Could these two names be one person? The shorter has to be found whole in the longer, where an initial stands for a
+    /// name ("J Smith", "John", "John Smith" agree; "Jane Smith" and "John Smith" don't). No name agrees with any.
+    static func namesAgree(_ a: String, _ b: String) -> Bool {
+        let x = nameWords(a), y = nameWords(b)
+        let short = x.count <= y.count ? x : y
+        var left = x.count <= y.count ? y : x
+        for w in short {
+            guard let k = left.firstIndex(where: { $0 == w || (w.count == 1 && $0.hasPrefix(w)) || ($0.count == 1 && w.hasPrefix($0)) }) else { return false }
+            left.remove(at: k)
+        }
+        return true
+    }
+
+    /// Safe to join without looking: the cards share a number or an email, or carry the same full name, or one adds
+    /// nothing. Two cards that only say "John", with different numbers, are shown but left for the person to decide.
+    static func sure(_ group: [ContactRec]) -> Bool {
+        guard let first = group.first else { return false }
+        if nameWords(first.name).count >= 2 { return true }
+        let full = group.filter { !$0.numbers.isEmpty || !$0.emails.isEmpty }
+        func marks(_ r: ContactRec) -> Set<String> { Set(r.normNumbers()).union(r.emails.map { $0.lowercased() }) }
+        guard let base = full.first else { return true }
+        let shared = marks(base)
+        return full.dropFirst().allSatisfy { !marks($0).isDisjoint(with: shared) }
     }
 
     /// Where contacts live (iCloud / an account / On My iPhone), as counts for the tidy-up summary.
@@ -139,7 +196,7 @@ enum ContactsEngine {
         try ContactsBin.keep(ids: group.map(\.id))   // the originals are kept for 30 days before they go
         guard group.count > 1 else { return }
         let store = CNContactStore()
-        let members = group.compactMap { try? store.unifiedContact(withIdentifier: $0.id, keysToFetch: fetchKeys) }
+        let members = group.compactMap { try? store.unifiedContact(withIdentifier: $0.id, keysToFetch: fetchKeys + mergeKeys) }
         guard members.count > 1 else { return }
 
         let merged = CNMutableContact()
@@ -152,6 +209,22 @@ enum ContactsEngine {
         for m in members {
             for p in m.phoneNumbers where nums.insert(p.value.stringValue).inserted { merged.phoneNumbers.append(p) }
             for e in m.emailAddresses where mails.insert(e.value as String).inserted { merged.emailAddresses.append(e) }
+        }
+
+        // The rest of the card, from the first duplicate that has it: a merge used to keep only the name, numbers and emails.
+        merged.middleName = named.middleName; merged.namePrefix = named.namePrefix; merged.nameSuffix = named.nameSuffix
+        merged.nickname = members.first { !$0.nickname.isEmpty }?.nickname ?? ""
+        merged.jobTitle = members.first { !$0.jobTitle.isEmpty }?.jobTitle ?? ""
+        merged.departmentName = members.first { !$0.departmentName.isEmpty }?.departmentName ?? ""
+        merged.birthday = members.compactMap(\.birthday).first
+        merged.imageData = members.compactMap(\.imageData).first
+        for m in members {
+            for p in m.postalAddresses where !merged.postalAddresses.contains(where: { $0.value == p.value }) { merged.postalAddresses.append(p) }
+            for u in m.urlAddresses where !merged.urlAddresses.contains(where: { $0.value == u.value }) { merged.urlAddresses.append(u) }
+            for d in m.dates where !merged.dates.contains(where: { $0.value == d.value }) { merged.dates.append(d) }
+            for r in m.contactRelations where !merged.contactRelations.contains(where: { $0.value == r.value }) { merged.contactRelations.append(r) }
+            for q in m.socialProfiles where !merged.socialProfiles.contains(where: { $0.value == q.value }) { merged.socialProfiles.append(q) }
+            for q in m.instantMessageAddresses where !merged.instantMessageAddresses.contains(where: { $0.value == q.value }) { merged.instantMessageAddresses.append(q) }
         }
 
         // Every linked card of each duplicate (iCloud + Gmail + …), found before the merged one exists — deleting only
