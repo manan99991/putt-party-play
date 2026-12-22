@@ -38,23 +38,23 @@ Loading package information...                                                  
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 22 00:59 .
-drwxr-xr-x 3 runner runner 4096 Dec 22 00:59 ..
-drwxr-xr-x 2 runner runner 4096 Dec 22 00:59 shot.avd
--rw-r--r-- 1 runner runner   81 Dec 22 00:59 shot.ini
+drwxr-xr-x 3 runner runner 4096 Dec 22 06:34 .
+drwxr-xr-x 3 runner runner 4096 Dec 22 06:34 ..
+drwxr-xr-x 2 runner runner 4096 Dec 22 06:34 shot.avd
+-rw-r--r-- 1 runner runner   81 Dec 22 06:34 shot.ini
 + /usr/local/lib/android/sdk/emulator/emulator -list-avds
 shot
 + export PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ EMU=2563
-+ nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
++ EMU=2779
++ nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front none -accel on
 ++ seq 1 90
 + for i in $(seq 1 90)
 ++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2563
++ kill -0 2779
 + '[' 1 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -62,7 +62,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2563
++ kill -0 2779
 + '[' 2 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -70,18 +70,28 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2563
++ kill -0 2779
 + '[' 3 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
-++ tr -d '\r'
 ++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ b=
++ '[' '' = 1 ']'
++ kill -0 2779
++ '[' 4 -eq 0 ']'
++ sleep 10
++ for i in $(seq 1 90)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
 + b=1
 + '[' 1 = 1 ']'
 + break
 + adb shell getprop sys.boot_completed
 1
 + tail -30 emulator.log
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
 INFO         |   androidboot.qemu.hwcodec.avcdec=2
 INFO         |   androidboot.qemu.hwcodec.hevcdec=2
 INFO         |   androidboot.qemu.hwcodec.vpxdec=2
@@ -94,14 +104,14 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f7d6ec01000 as it is in the protected range from 0x7f7ccec00000 to 0x7f7d6ee00000
+WARNING: cannnot unmap ptr 0x7f5712e01000 as it is in the protected range from 0x7f5672e00000 to 0x7f5713000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2563/jwks/73afc29a-bc5e-4e68-9898-870d02be7d69/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2563/jwks/73afc29a-bc5e-4e68-9898-870d02be7d69 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2779/jwks/de72a80b-95e8-4008-b9d0-08c75115e58e/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2779/jwks/de72a80b-95e8-4008-b9d0-08c75115e58e for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2563.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2779.ini
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -110,8 +120,6 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 29989 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 + adb shell settings put global hide_error_dialogs 1
 + adb shell settings put global window_animation_scale 0
 + adb shell settings put global transition_animation_scale 0
@@ -163,48 +171,51 @@ However, the unmerged tree contains '1' node that matches. Are you missing `useU
 	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
 	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
 	at com.handytools.app.StoreShotsTest.s6WifiCard(StoreShotsTest.kt:142)
+.
+Error in s8MakeYourOwnTool(com.handytools.app.StoreShotsTest):
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+	at com.handytools.app.StoreShotsTest.s8MakeYourOwnTool(StoreShotsTest.kt:158)
+....
 
-Process crashed while executing s5Collage(com.handytools.app.StoreShotsTest):
-java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:562)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
-Caused by: java.lang.reflect.InvocationTargetException
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-	... 1 more
-Caused by: java.util.concurrent.ExecutionException: androidx.camera.core.InitializationException: androidx.camera.core.CameraUnavailableException: Device reporting less cameras than anticipated. On real devices: Retrying initialization might resolve temporary camera errors. On emulators: Ensure virtual camera configuration matches supported camera features as reported by PackageManager#hasSystemFeature. Available cameras: 0
-	at androidx.concurrent.futures.AbstractResolvableFuture.getDoneValue(AbstractResolvableFuture.java:518)
-	at androidx.concurrent.futures.AbstractResolvableFuture.get(AbstractResolvableFuture.java:475)
-	at androidx.concurrent.futures.CallbackToFutureAdapter$SafeFuture.get(CallbackToFutureAdapter.java:199)
-	at androidx.camera.core.impl.utils.futures.FutureChain.get(FutureChain.java:155)
-	at androidx.camera.core.impl.utils.futures.ChainingListenableFuture.get(ChainingListenableFuture.java:105)
-	at com.handytools.app.tools.power.CodesToolScreenKt.ScanTab$lambda$37$lambda$36$lambda$35$lambda$34(CodesToolScreen.kt:132)
-	at com.handytools.app.tools.power.CodesToolScreenKt.$r8$lambda$4piOjrKN1AbvsFLiiq93kO0rNDw(Unknown Source:0)
-	at com.handytools.app.tools.power.CodesToolScreenKt$$ExternalSyntheticLambda42.run(D8$$SyntheticClass:0)
-	at android.os.Handler.handleCallback(Handler.java:958)
-	at android.os.Handler.dispatchMessage(Handler.java:99)
-	at android.os.Looper.loopOnce(Looper.java:205)
-	at android.os.Looper.loop(Looper.java:294)
-	at android.app.ActivityThread.main(ActivityThread.java:8177)
-	... 3 more
-Caused by: androidx.camera.core.InitializationException: androidx.camera.core.CameraUnavailableException: Device reporting less cameras than anticipated. On real devices: Retrying initialization might resolve temporary camera errors. On emulators: Ensure virtual camera configuration matches supported camera features as reported by PackageManager#hasSystemFeature. Available cameras: 0
-	at androidx.camera.core.CameraX.lambda$initAndRetryRecursively$2$androidx-camera-core-CameraX(CameraX.java:433)
-	at androidx.camera.core.CameraX$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
-	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-	at java.lang.Thread.run(Thread.java:1012)
-Caused by: androidx.camera.core.CameraUnavailableException: Device reporting less cameras than anticipated. On real devices: Retrying initialization might resolve temporary camera errors. On emulators: Ensure virtual camera configuration matches supported camera features as reported by PackageManager#hasSystemFeature. Available cameras: 0
-	... 5 more
-INSTRUMENTATION_RESULT: shortMsg=Process crashed.
-INSTRUMENTATION_CODE: 0
+Time: 83.361
+There were 2 failures:
+1) s6WifiCard(com.handytools.app.StoreShotsTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Create' (ignoreCase: false))
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.StoreShotsTest.s6WifiCard(StoreShotsTest.kt:142)
+2) s8MakeYourOwnTool(com.handytools.app.StoreShotsTest)
+java.lang.AssertionError: Semantic Node has no parent layout with a Scroll SemanticsAction
+	at androidx.compose.ui.test.ActionsKt.scrollToNode(Actions.kt:92)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:77)
+	at com.handytools.app.StoreShotsTest.s8MakeYourOwnTool(StoreShotsTest.kt:158)
+
+FAILURES!!!
+Tests run: 8,  Failures: 2
+
+
 + adb exec-out run-as com.tenzy.toolkit tar -c -C files storeshots
 + tar -x -f storeshots.tar
-+ cp storeshots/02_plan_my_day.png shots/
++ cp storeshots/01_home.png storeshots/02_plan_my_day.png storeshots/03_hide_private_details.png storeshots/04_bills_and_letters.png storeshots/05_collage.png storeshots/07_face_to_face.png shots/
 + ls -la shots
-total 1232
-drwxr-xr-x 2 runner runner    4096 Dec 22 01:00 .
-drwxr-xr-x 7 runner runner    4096 Dec 22 01:00 ..
--rw------- 1 runner runner 1224470 Dec 22 01:00 02_plan_my_day.png
--rw-r--r-- 1 runner runner   27618 Dec 22 01:00 _run.log
+total 5384
+drwxr-xr-x 2 runner runner    4096 Dec 22 06:37 .
+drwxr-xr-x 7 runner runner    4096 Dec 22 06:37 ..
+-rw------- 1 runner runner 1267721 Dec 22 06:37 01_home.png
+-rw------- 1 runner runner 1240608 Dec 22 06:37 02_plan_my_day.png
+-rw------- 1 runner runner  593517 Dec 22 06:37 03_hide_private_details.png
+-rw------- 1 runner runner 1040439 Dec 22 06:37 04_bills_and_letters.png
+-rw------- 1 runner runner  870354 Dec 22 06:37 05_collage.png
+-rw------- 1 runner runner  453727 Dec 22 06:37 07_face_to_face.png
+-rw-r--r-- 1 runner runner   26455 Dec 22 06:37 _run.log
 + adb logcat -d -s AndroidRuntime:E
 + exit 0
