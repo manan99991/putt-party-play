@@ -228,7 +228,7 @@ struct LensView: View {
     private func loadWeb() {
         var s = urlText.trimmingCharacters(in: .whitespaces)
         if !s.lowercased().hasPrefix("http") { s = "https://" + s }
-        guard let u = URL(string: s) else { return }
+        guard let u = URL(string: s), u.host?.contains(".") == true else { errorText = "That isn't a web address. Copy it from the top of your browser."; return }
         busy = true; errorText = nil
         Task { let t = await ReadSource.fromWeb(u); await MainActor.run { busy = false; if t.count < 80 { errorText = "That page didn't give up readable text. Try pasting the article instead." } else { setText(t); urlText = "" } } }
     }

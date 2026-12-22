@@ -169,7 +169,7 @@ struct HomeCameraView: View {
                 Task {
                     let u = await cam.stopRecording()
                     busy = false
-                    if let u { finish(.video(u)) }
+                    if let u { finish(.video(u)) } else { CopyToast.shared.flash(L("Nothing was filmed. Try again.")) }
                 }
             } else {
                 cam.startRecording()
@@ -182,7 +182,7 @@ struct HomeCameraView: View {
         Task {
             let (data, _) = await cam.capture(raw: false)
             busy = false
-            if let d = data, let img = UIImage(data: d) { finish(.photo(img.normalizedUp())) }
+            if let d = data, let img = UIImage(data: d) { finish(.photo(img.normalizedUp())) } else { CopyToast.shared.flash(L("The photo didn't work. Tap again.")) }
         }
     }
 

@@ -39,8 +39,13 @@ import ActivityKit
 
     /// Anything left from a run that iOS or a crash ended: there is no job behind it any more.
     static func clearLeftovers() async {
+        // Not while the app is opening: asking the system for its activities holds the thread that asks, and on the main one
+        // that added to the time before Home could be touched (22 Dec, 2.1 s on the build Mac).
+        try? await Task.sleep(for: .seconds(4))
         guard !running else { return }
-        for a in Activity<JobAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+        await Task.detached(priority: .utility) {
+            for a in Activity<JobAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+        }.value
     }
 
     private static func fraction() -> Double? {
