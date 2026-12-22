@@ -1,6 +1,206 @@
 == setup.log
 == build.log (compile errors)
-== unit ( passed) + smoke ( passed) failures
+== unit (1213 passed) + smoke (17 passed) failures
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.441) seconds
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.442) seconds
+	 Executed 4 tests, with 39 failures (0 unexpected) in 1339.353 (1339.355) seconds
+	 Executed 6 tests, with 1 failure (0 unexpected) in 122.737 (122.773) seconds
+	 Executed 6 tests, with 15 failures (0 unexpected) in 22.435 (22.437) seconds
+	 Executed 6 tests, with 2 failures (0 unexpected) in 1.271 (1.273) seconds
+	 Executed 7 tests, with 1 failure (0 unexpected) in 0.832 (0.834) seconds
+	 Executed 8 tests, with 3 failures (0 unexpected) in 4.875 (4.877) seconds
+[0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.0") +/- ("0.25")
+[0m/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/LegacyVideoDecoderTests.swift:109: error: -[HandyToolsTests.LegacyVideoDecoderTests testAJumpLandsWhereItWasAsked] : XCTAssertEqualWithAccuracy failed: ("0.48") is not equal to ("0.2016") +/- ("0.25")
+** TEST EXECUTE FAILED **
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 0 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 2 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0") is not greater than ("0.02") - flipbook, photo 1: corner 3 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:51: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertGreaterThan failed: ("0.0002951388888888889") is not greater than ("0.02") - flipbook, photo 1: corner 1 isn't there in its own colour
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:52: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("111.58823529411765") is not less than ("0.0") - flipbook, photo 1: upside down
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("0.0") is not less than ("0.0") - flipbook, photo 1: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("96.9044558697515") is not less than ("81.71222733640184") - filmStrip, photo 1: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("96.94001290045152") is not less than ("81.77005988023951") - filmStrip, photo 2: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("96.94615384615385") is not less than ("81.69005613472333") - filmStrip, photo 3: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("96.94964028776978") is not less than ("82.47054778821912") - filmStrip, photo 4: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("97.17131389945078") is not less than ("81.65212981744422") - filmStrip, photo 4: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("97.19036452781923") is not less than ("82.23702696578292") - filmStrip, photo 1: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("97.20839580209895") is not less than ("82.10171402796571") - filmStrip, photo 2: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EffectFidelityTests.swift:53: error: -[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours] : XCTAssertLessThan failed: ("97.22621834432859") is not less than ("82.33560399636694") - filmStrip, photo 3: mirrored
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004091603053435115") is not greater than ("0.005") - pdfsearchable showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.0041068702290076335") is not greater than ("0.005") - pdfconvert showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004213740458015267") is not greater than ("0.005") - pdfpages showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.00433587786259542") is not greater than ("0.005") - pdfprotect showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004351145038167939") is not greater than ("0.005") - pdfredact showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.0045190839694656485") is not greater than ("0.005") - pdfsign showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004656488549618321") is not greater than ("0.005") - pdfform showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EntryPointTests.swift:65: error: -[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor] : XCTAssertGreaterThan failed: ("0.004671755725190839") is not greater than ("0.005") - pdfannotate showed nothing for a damaged pdf
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : XCTAssertTrue failed - video-post: wrong shape: (1280.0, 720.0)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - photoPdf+pdfLock: its words can't be searched
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - readText+textPdf: its words are missing
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:207: error: -[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs] : XCTAssertTrue failed - videoTrim+videoAudio: 4 s of video gave 2.0 s of sound
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - meeting-email never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - reel-captions never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - video-words never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:212: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - voice-spanish never finished
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:262: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - video-post made a video out of a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - lecture-summary never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - meeting-email never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - memo-to-notes never finished on a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - memo-to-notes never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - memo-to-tasks never finished on a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - memo-to-tasks never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a damaged file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:264: error: -[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile] : failed - voice-spanish never finished on a empty file
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "green", "blue", "yellow"]") is not equal to ("["black", "yellow", "red", "green"]") - turned 180
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "red", "white"]") is not equal to ("["black", "blue", "yellow", "red"]") - turned 270
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PDFPageTruthTests.swift:75: error: -[HandyToolsTests.PDFPageTruthTests testAStampLandsWhereItWasPutOnATurnedPage] : XCTAssertEqual failed: ("["black", "white", "white", "white"]") is not equal to ("["black", "red", "green", "blue"]") - turned 90
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFXTests.swift:120: error: -[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed] : XCTAssertEqual failed: ("10") is not equal to ("11")
 == tests (last 80; a final 'started' with no result is the one that hung)
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (82.392 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
+SMOKE| pdfconvert opening at 2026-12-22 07:41:10 +0000
+SMOKE| pdfpages opening at 2026-12-22 07:41:18 +0000
+SMOKE| pdfsign opening at 2026-12-22 07:41:27 +0000
+SMOKE| pdfprotect opening at 2026-12-22 07:41:35 +0000
+SMOKE| pdfsearchable opening at 2026-12-22 07:41:43 +0000
+SMOKE| pdfform opening at 2026-12-22 07:41:51 +0000
+SMOKE| zipmaker opening at 2026-12-22 07:42:00 +0000
+SMOKE| celebrate opening at 2026-12-22 07:42:08 +0000
+SMOKE| animate opening at 2026-12-22 07:42:16 +0000
+SMOKE| collage opening at 2026-12-22 07:42:24 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (82.319 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
+SMOKE| faceemoji opening at 2026-12-22 07:42:33 +0000
+SMOKE| comicstrip opening at 2026-12-22 07:42:41 +0000
+SMOKE| sticker opening at 2026-12-22 07:42:49 +0000
+SMOKE| audioconvert opening at 2026-12-22 07:42:57 +0000
+SMOKE| audiocompress opening at 2026-12-22 07:43:05 +0000
+SMOKE| ringtone opening at 2026-12-22 07:43:13 +0000
+SMOKE| audioedit opening at 2026-12-22 07:43:22 +0000
+SMOKE| audiomix opening at 2026-12-22 07:43:30 +0000
+SMOKE| audiotags opening at 2026-12-22 07:43:38 +0000
+SMOKE| audioclean opening at 2026-12-22 07:43:46 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (82.184 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
+SMOKE| meetingnotes opening at 2026-12-22 07:43:55 +0000
+SMOKE| soundboard opening at 2026-12-22 07:44:03 +0000
+SMOKE| translate opening at 2026-12-22 07:44:11 +0000
+SMOKE| voicenotes opening at 2026-12-22 07:44:20 +0000
+SMOKE| shield opening at 2026-12-22 07:44:28 +0000
+SMOKE| contacts opening at 2026-12-22 07:44:36 +0000
+SMOKE| light opening at 2026-12-22 07:44:46 +0000
+SMOKE| measure opening at 2026-12-22 07:44:56 +0000
+SMOKE| gpsdash opening at 2026-12-22 07:45:04 +0000
+SMOKE| audiolab opening at 2026-12-22 07:45:14 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (87.297 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
+SMOKE| rest opening at 2026-12-22 07:45:22 +0000
+SMOKE| seeread opening at 2026-12-22 07:45:32 +0000
+SMOKE| colorvision opening at 2026-12-22 07:45:40 +0000
+SMOKE| fileviewer opening at 2026-12-22 07:45:49 +0000
+SMOKE| pricecheck opening at 2026-12-22 07:45:57 +0000
+SMOKE| vault opening at 2026-12-22 07:46:05 +0000
+SMOKE| speechnotes opening at 2026-12-22 07:46:13 +0000
+SMOKE| audiostudio opening at 2026-12-22 07:46:21 +0000
+SMOKE| post opening at 2026-12-22 07:46:29 +0000
+SMOKE| invoice opening at 2026-12-22 07:46:38 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (84.647 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
+SMOKE| mileage opening at 2026-12-22 07:46:47 +0000
+SMOKE| pricelist opening at 2026-12-22 07:46:55 +0000
+SMOKE| funny opening at 2026-12-22 07:47:03 +0000
+SMOKE| beatreel opening at 2026-12-22 07:47:11 +0000
+SMOKE| trailer opening at 2026-12-22 07:47:19 +0000
+SMOKE| magnify opening at 2026-12-22 07:47:28 +0000
+SMOKE| shareready opening at 2026-12-22 07:47:36 +0000
+SMOKE| lens opening at 2026-12-22 07:47:44 +0000
+SMOKE| livecaptions opening at 2026-12-22 07:47:52 +0000
+SMOKE| describe opening at 2026-12-22 07:48:00 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (82.388 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
+SMOKE| meme opening at 2026-12-22 07:48:09 +0000
+SMOKE| scenes opening at 2026-12-22 07:48:17 +0000
+SMOKE| findphone opening at 2026-12-22 07:48:25 +0000
+SMOKE| fixit opening at 2026-12-22 07:48:34 +0000
+SMOKE| subfinder opening at 2026-12-22 07:48:42 +0000
+SMOKE| parksign opening at 2026-12-22 07:48:51 +0000
+SMOKE| billsplit opening at 2026-12-22 07:48:59 +0000
+SMOKE| accident opening at 2026-12-22 07:49:07 +0000
+SMOKE| inventory opening at 2026-12-22 07:49:19 +0000
+SMOKE| terms opening at 2026-12-22 07:49:27 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (86.900 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (9.041 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (12.357 seconds).
+	 Executed 11 tests, with 0 failures (0 unexpected) in 774.825 (774.833) seconds
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.441) seconds
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.442) seconds
 == unit.log raw tail (for when nothing ran)
+	FlowMatrixTests.testEveryFlowSaysSoOnADamagedOrEmptyFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	FlowMatrixTests.testEveryStepAndTheCommonPairs()
+	LegacyVideoDecoderTests.testAJumpLandsWhereItWasAsked()
+	LegacyVideoDecoderTests.testAJumpLandsWhereItWasAsked()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	PDFPageTruthTests.testAStampLandsWhereItWasPutOnATurnedPage()
+	VideoFXTests.testEveryVibeIsDistinctAndNamed()
+
+** TEST EXECUTE FAILED **
+
+Testing started
 == smoke.log raw tail
+    t =     5.94s Open com.tenzy.toolkit
+    t =     5.94s     Launch com.tenzy.toolkit
+2026-12-22 01:49:51.523 xcodebuild[74400:1481513] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-22 01:49:51.523 xcodebuild[74400:1481513] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.15s         Setting up automation session
+    t =     8.21s         Wait for com.tenzy.toolkit to idle
+    t =    10.99s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    10.99s Get number of matches for: Descendants matching type Any
+    t =    11.28s Terminate com.tenzy.toolkit:79603
+    t =    12.32s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (12.357 seconds).
+Test Suite 'ToolSmokeTests' passed at 2026-12-22 01:49:57.939.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 774.825 (774.833) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-22 01:49:57.940.
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.441) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 01:49:57.940.
+	 Executed 18 tests, with 1 failure (0 unexpected) in 1060.394 (1060.442) seconds
+2026-12-22 01:50:09.641 xcodebuild[74400:1481513] [MT] IDETestOperationsObserverDebug: 1091.360 elapsed -- Testing started completed.
+2026-12-22 01:50:09.641 xcodebuild[74400:1481513] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 01:50:09.641 xcodebuild[74400:1481513] [MT] IDETestOperationsObserverDebug: 1091.360 sec, +1091.360 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-smoke.xcresult
+
+Failing tests:
+	FreezeGateTests.testColdLaunchToFirstPaintNeverHangs()
+
+** TEST EXECUTE FAILED **
+
+Testing started
