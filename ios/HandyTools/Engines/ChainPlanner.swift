@@ -61,7 +61,8 @@ enum ChainPlanner {
         let clean = PlannerWords.tidy(PlanReader.english(ask))
         func named(_ c: Chain) -> Chain { var n = c; n.name = ChainText.toolName(ask: ask, chain: c); return n }
         if let said = RuleReader.condition(clean), let g = guess(said.rest) {
-            let other = said.without.contains(where: \.isLetter) ? guess(said.without)?.chain : nil
+            // Only what the rest surely asks for counts: "email it" alone is guessed into a tool of its own.
+            let other = said.without.contains(where: \.isLetter) ? guess(said.without).flatMap { $0.sure ? $0.chain : nil } : nil
             let sized = number(near: ["mb", "megabyte", "kb"], in: " " + said.rest + " ") != nil
             if let c = RuleReader.put(said.rule, on: g.chain, except: other, sized: sized) { return (named(c), g.sure) }
         }
