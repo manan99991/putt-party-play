@@ -70,9 +70,9 @@ struct PriceListView: View {
                 }
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
-                .onTapGesture { editing = i; name = i.name; price = String(format: "%g", i.price); unit = i.unit }
+                .onTapGesture { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit }
                 .contextMenu {
-                    Button { editing = i; name = i.name; price = String(format: "%g", i.price); unit = i.unit } label: { Label(L("Change"), systemImage: "pencil") }
+                    Button { editing = i; name = i.name; price = Amount.typed(i.price); unit = i.unit } label: { Label(L("Change"), systemImage: "pencil") }
                     Button(role: .destructive) { list.remove(i.id) } label: { Label(L("Delete"), systemImage: "trash") }
                 }
                 .accessibilityElement(children: .combine)
@@ -111,9 +111,7 @@ struct PriceListView: View {
     }
 
     private func number(_ s: String) -> Double {
-        let t = s.filter { "0123456789.,".contains($0) }
-        if t.contains(".") { return Double(t.replacingOccurrences(of: ",", with: "")) ?? 0 }
-        return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
+        Amount.parse(s) ?? 0
     }
     private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && number(price) > 0 }
 

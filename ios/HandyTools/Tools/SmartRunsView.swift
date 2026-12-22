@@ -630,7 +630,7 @@ private struct ReceiptEntryCard: View {
     private func save() {
         var e = entry
         e.merchant = shop.trimmingCharacters(in: .whitespaces)
-        e.total = Double(total.replacingOccurrences(of: ",", with: "."))
+        e.total = Amount.parse(total)
         store.update(e)
     }
 }
@@ -670,7 +670,7 @@ struct SmartDrivesReview: View {
                     let logged = list.filter { (purpose[$0.id] ?? nil) != nil }.count
                     Button {
                         let picks = Dictionary(uniqueKeysWithValues: list.map { d in
-                            (d.id, (purpose: purpose[d.id] ?? nil, miles: Double((miles[d.id] ?? "").replacingOccurrences(of: ",", with: ".")) ?? d.miles, why: why[d.id] ?? ""))
+                            (d.id, (purpose: purpose[d.id] ?? nil, miles: Amount.parse(miles[d.id] ?? "") ?? d.miles, why: why[d.id] ?? ""))
                         })
                         let n = store.logDrives(picks, places: places)
                         done = n == 0 ? L("Done. Nothing was logged — all personal.") : "\(n) \(L(n == 1 ? "drive logged in your mileage." : "drives logged in your mileage."))"

@@ -123,8 +123,8 @@ struct PriceReadReview: View {
         case .changed(let was): return String(format: L("Was %@"), Invoice.money(was, currency: currency))
         }
     }
-    static func plain(_ v: Double) -> String { v == v.rounded() ? String(format: "%.0f", v) : String(format: "%.2f", v) }
-    private func value(_ r: Row) -> Double { PriceRead.value(r.price.filter { "0123456789.,".contains($0) }) ?? 0 }
+    static func plain(_ v: Double) -> String { Amount.typed(v) }
+    private func value(_ r: Row) -> Double { Amount.parse(r.price) ?? 0 }
     private func found(_ r: Row) -> PriceRead.Found { PriceRead.Found(id: r.id, name: r.name, price: value(r), unit: r.unit) }
 
     private func add() {

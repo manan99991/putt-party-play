@@ -259,15 +259,13 @@ struct InvoiceView: View {
     // MARK: Logic
 
     private func number(_ s: String) -> Double {
-        let t = s.filter { "0123456789.,".contains($0) }
-        if t.contains(".") { return Double(t.replacingOccurrences(of: ",", with: "")) ?? 0 }
-        return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
+        Amount.parse(s) ?? 0
     }
     private func amount(_ l: Draft) -> Double { Invoice.round2(number(l.qty) * number(l.price)) }
 
     /// A price-list item fills the first empty line, or a new one.
     private func addFromList(_ i: PriceList.Item) {
-        let d = Draft(what: i.label, qty: "1", price: String(format: "%g", i.price))
+        let d = Draft(what: i.label, qty: "1", price: Amount.typed(i.price))
         if let k = lines.firstIndex(where: { $0.what.trimmingCharacters(in: .whitespaces).isEmpty && $0.price.isEmpty }) { lines[k] = d }
         else { lines.append(d) }
     }
@@ -299,7 +297,7 @@ struct InvoiceView: View {
                 return (url, Self.firstPage(url))
             }.value
             making = false
-            guard let (url, page) = made else { return }
+            guard let (url, page) = made else { CopyToast.shared.notice(L("The PDF couldn't be made. Free some space on your phone and try again."), icon: "exclamationmark.triangle.fill"); return }
             book.add(d)
             HandyHaptics.success()
             readyPage = page

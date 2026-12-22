@@ -139,7 +139,7 @@ struct ReceiptResult: View {
                 TextField("0.00", text: $totalText).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                     .font(HandyFont.cardTitle).monospacedDigit().frame(maxWidth: 120)
                     .padding(.horizontal, 4).background(unsure("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-                    .onChange(of: totalText) { _, v in r.total = Double(v.replacingOccurrences(of: ",", with: ".")) }
+                    .onChange(of: totalText) { _, v in r.total = Amount.parse(v) }
                     .accessibilityIdentifier("receipt-total")
             }
             Text(L("Tap the shop or the total to fix them before you file it.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

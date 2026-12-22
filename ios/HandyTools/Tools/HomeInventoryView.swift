@@ -128,7 +128,7 @@ private struct ItemEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { done(original) } }
                 ToolbarItem(placement: .confirmationAction) { Button(L("Save")) {
-                    item.value = Double(valueText.filter { $0.isNumber || $0 == "." || $0 == "," }.replacingOccurrences(of: ",", with: "."))
+                    item.value = Amount.parse(valueText)
                     done(item)
                 } }
             }

@@ -174,7 +174,7 @@ enum Invoice {
 
     /// 2 not 2.0; 1.5 stays 1.5.
     static func qty(_ v: Double) -> String {
-        v == v.rounded() ? String(Int(v)) : String(format: "%g", v)
+        v == v.rounded() ? String(Int(v)) : Amount.typed(v, locale: Locale(identifier: "en_US_POSIX"))
     }
 
     /// The file name people see when they send it: "Invoice INV-0003.pdf".

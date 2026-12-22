@@ -111,7 +111,7 @@ struct MileageView: View {
                 HandyFlow(spacing: 6) {
                     ForEach(usual) { t in
                         HChip(text: "\(t.to.isEmpty ? t.why : t.to) · \(String(format: "%g", t.miles)) mi", selected: false) {
-                            from = t.from; to = t.to; why = t.why; miles = String(format: "%g", t.miles); roundTrip = t.roundTrip; purpose = t.purpose
+                            from = t.from; to = t.to; why = t.why; miles = Amount.typed(t.miles); roundTrip = t.roundTrip; purpose = t.purpose
                         }
                     }
                 }
@@ -236,9 +236,7 @@ struct MileageView: View {
     // MARK: Logic
 
     private func number(_ s: String) -> Double {
-        let t = s.filter { "0123456789.,".contains($0) }
-        if t.contains(".") { return Double(t.replacingOccurrences(of: ",", with: "")) ?? 0 }
-        return Double(t.replacingOccurrences(of: ",", with: ".")) ?? 0
+        Amount.parse(s) ?? 0
     }
 
     private func filled(_ s: String) -> Bool { s.trimmingCharacters(in: .whitespaces).count > 1 }
@@ -251,7 +249,7 @@ struct MileageView: View {
             finding = false
             guard a == from, b == to else { return }   // changed meanwhile: the answer is for another drive
             if let r {
-                miles = String(format: "%g", r.miles)
+                miles = Amount.typed(r.miles)
                 routeNote = String(format: L("One way, %@ to %@. Not right? Add the town."), r.from, r.to)
                 HandyHaptics.success()
             } else { routeNote = L("Couldn't find a road between those two. Add the town, or type the miles.") }
