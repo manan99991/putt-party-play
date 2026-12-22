@@ -1,40 +1,40 @@
-2026-12-22 06:03:21.086642-0600 HandyTools[467:2176159] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfannotate|pdf|damaged|PASS|0.005|Couldn't open that PDF.
-2026-12-22 06:03:25.461022-0600 HandyTools[467:2176778] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:03:25.676079-0600 HandyTools[467:2176266] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfredact|pdf|good|PASS|0.245|
-2026-12-22 06:03:30.195605-0600 HandyTools[467:2175767] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:03:34.720547-0600 HandyTools[467:2176159] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfredact|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 06:03:39.241524-0600 HandyTools[467:2176782] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfpages|pdf|good|PASS|0.155|
-2026-12-22 06:03:43.824895-0600 HandyTools[467:2177432] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:03:48.363258-0600 HandyTools[467:2176778] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:03:52.914456-0600 HandyTools[467:2177892] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfpages|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|pdfconvert|pdf|good|PASS|0.260|
-2026-12-22 06:03:57.433998-0600 HandyTools[467:2177433] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfconvert|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 06:04:11.073864-0600 HandyTools[467:2177432] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfsearchable|pdf|good|PASS|0.187|
-2026-12-22 06:04:15.597805-0600 HandyTools[467:2178313] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:04:20.114413-0600 HandyTools[467:2176162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfsearchable|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 06:04:24.609755-0600 HandyTools[467:2178830] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfprotect|pdf|good|PASS|0.428|
-2026-12-22 06:04:29.161177-0600 HandyTools[467:2178835] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:04:38.271668-0600 HandyTools[467:2178829] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfprotect|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-2026-12-22 06:04:42.855079-0600 HandyTools[467:2178835] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|fitit|pdf|good|PASS|0.186|
-ENTRY|fitit|pdf|damaged|PASS|0.186|
-2026-12-22 06:04:47.449033-0600 HandyTools[467:2178829] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|zipmaker|pdf|good|PASS|0.082|
-ENTRY|zipmaker|pdf|damaged|PASS|0.082|
-2026-12-22 06:04:52.048818-0600 HandyTools[467:2178835] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-22 06:04:53.024990-0600 HandyTools[467:2179386] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-ENTRY|scrub|image|good|PASS|0.218|
-ENTRY|scrub|image|damaged|PASS|0.043|
-2026-12-22 06:04:56.727268-0600 HandyTools[467:2179576] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|fitit|image|good|PASS|0.186|
-2026-12-22 06:05:01.312206-0600 HandyTools[467:2179245] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-22 06:14:57.320459-0600 HandyTools[467:2200607] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|doc-portal|PASS|1.5s|
+2026-12-22 06:14:57.343660-0600 HandyTools[467:2200607] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-22 06:14:57.476234-0600 HandyTools[467:2198999] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|id-portal|PASS|0.2s|
+MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
+2026-12-22 06:14:57.509069-0600 HandyTools[467:2200607] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 06:14:57.509583-0600 HandyTools[467:2200607] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 06:14:57.990041-0600 HandyTools[467:2200610] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 06:14:57.990090-0600 HandyTools[467:2200610] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 06:14:57.995616-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 06:14:57.995648-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 06:14:57.995680-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-22 06:14:57.995698-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-22 06:14:57.996562-0600 HandyTools[467:2200521] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-22 06:14:57.996597-0600 HandyTools[467:2200521] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+MATRIX|video-minute-email|PASS|0.0s|
+2026-12-22 06:14:58.069907-0600 HandyTools[467:2200618] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 06:14:58.070132-0600 HandyTools[467:2200618] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.070383-0600 HandyTools[467:2200618] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.072990-0600 HandyTools[467:2200618] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
+2026-12-22 06:14:58.078392-0600 HandyTools[467:2200610] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 06:14:58.078493-0600 HandyTools[467:2200610] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.078663-0600 HandyTools[467:2200610] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.078845-0600 HandyTools[467:2200610] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
+2026-12-22 06:14:58.125124-0600 HandyTools[467:2198937] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 06:14:58.125252-0600 HandyTools[467:2198937] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.125419-0600 HandyTools[467:2198937] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 06:14:58.132601-0600 HandyTools[467:2198937] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e314d80 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12acfbde0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceErrorCategory=illegalOperation, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x149bd31e0 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x13fb314a0 (not displayed)}, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false}}}}}
+MATRIX|pdf-summary|PASS|0.1s|
+MATRIX|pdf-english|PASS|0.0s|
+2026-12-22 06:14:58.173758-0600 HandyTools[467:2198907] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-22 06:14:58.174254-0600 HandyTools[467:2158350] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-22 06:14:58.179284-0600 HandyTools[467:2199488] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 06:15:01.550258-0600 HandyTools[467:2198907] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
