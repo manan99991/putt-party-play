@@ -1,4 +1,4 @@
-passed: 450
+passed: 1284
 	 Executed 5 tests, with 10 failures (0 unexpected) in 146.865 (146.871) seconds
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:50: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertEqualWithAccuracy failed: ("1.1666666666666667") is not equal to ("0.8571428571428571") +/- ("0.01") - It has to stand up the way the photo was taken
 /Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/BigFileTests.swift:52: error: -[HandyToolsTests.BigFileTests testAGiantPhotoOpensUprightAndSmall] : XCTAssertGreaterThan failed: ("1") is not greater than ("180")

@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.FileReadersTests testDVDVideoSaysNotYetKindly]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testOddPicturesCodeJSONAndOfficeVariants]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testOddPicturesCodeJSONAndOfficeVariants]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testTablesInEverySeparator]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testTablesInEverySeparator]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testAutoTranscriptionTriesEachOfThePersonsLanguages]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testAutoTranscriptionTriesEachOfThePersonsLanguages]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' passed (0.657 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' passed (0.344 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' passed (0.786 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoListIsEveryVideoJobNamedAsOne]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoListIsEveryVideoJobNamedAsOne]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoPromiseReadsWhatEachToolPromised]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoPromiseReadsWhatEachToolPromised]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoShrinkReportsProgressThatOnlyMovesForward]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoShrinkReportsProgressThatOnlyMovesForward]' passed (0.685 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testNoToolSendsItsAlertTwice]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testNoToolSendsItsAlertTwice]' passed (0.083 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertGoesBackToTheOpenPageWithItsResult]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertGoesBackToTheOpenPageWithItsResult]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertNamesTheToolThatFinished]' started.
-Test Case '-[HandyToolsTests.FinishedAlertTests testTheAlertNamesTheToolThatFinished]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' started.
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' started.
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' started.
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' started.
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' started.
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' started.
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' passed (0.098 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' started.
-2026-12-22 06:13:41.560974-0600 HandyTools[467:2197018] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12aefc120 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSUnderlyingError=0x108aa6e40 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x14b5d7270 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x13fa35050 (not displayed)}, AppleIntelligenceRetryAfterDate=, AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, AppleIntelligenceRequestFeedbackKey=false}}, NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported}}}
-2026-12-22 06:13:54.461727-0600 HandyTools[467:2197229] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e306100 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSUnderlyingError=0x12ae2f660 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false, NSUnderlyingError=0x14b7ff960 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x17e29cd20 (not displayed)}, AppleIntelligenceRetryAfterDate=}}, NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported}}}
-2026-12-22 06:13:57.113528-0600 HandyTools[467:2195094] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e305380 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e36cd20 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, AppleIntelligenceRequestFeedbackKey=false, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, NSUnderlyingError=0x14d075590 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x17e29f6f0 (not displayed)}}}}}}
-2026-12-22 06:14:58.132601-0600 HandyTools[467:2198937] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e314d80 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12acfbde0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceErrorCategory=illegalOperation, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x149bd31e0 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x13fb314a0 (not displayed)}, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false}}}}}
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (0.484 seconds).
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (1.683 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.267 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.265 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.684 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' skipped (0.104 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).

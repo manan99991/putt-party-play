@@ -1,40 +1,40 @@
-2026-12-22 06:14:57.320459-0600 HandyTools[467:2200607] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|doc-portal|PASS|1.5s|
-2026-12-22 06:14:57.343660-0600 HandyTools[467:2200607] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 06:14:57.476234-0600 HandyTools[467:2198999] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|id-portal|PASS|0.2s|
-MATRIX|reel-captions|UNPROVEN|0.0s|needs someone to allow speech recognition
-2026-12-22 06:14:57.509069-0600 HandyTools[467:2200607] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 06:14:57.509583-0600 HandyTools[467:2200607] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 06:14:57.990041-0600 HandyTools[467:2200610] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 06:14:57.990090-0600 HandyTools[467:2200610] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 06:14:57.995616-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 06:14:57.995648-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 06:14:57.995680-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-22 06:14:57.995698-0600 HandyTools[467:2200610] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-22 06:14:57.996562-0600 HandyTools[467:2200521] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-22 06:14:57.996597-0600 HandyTools[467:2200521] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-MATRIX|video-minute-email|PASS|0.0s|
-2026-12-22 06:14:58.069907-0600 HandyTools[467:2200618] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 06:14:58.070132-0600 HandyTools[467:2200618] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.070383-0600 HandyTools[467:2200618] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.072990-0600 HandyTools[467:2200618] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 06:14:58.078392-0600 HandyTools[467:2200610] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 06:14:58.078493-0600 HandyTools[467:2200610] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.078663-0600 HandyTools[467:2200610] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.078845-0600 HandyTools[467:2200610] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 06:14:58.125124-0600 HandyTools[467:2198937] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 06:14:58.125252-0600 HandyTools[467:2198937] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.125419-0600 HandyTools[467:2198937] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 06:14:58.132601-0600 HandyTools[467:2198937] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13e314d80 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12acfbde0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceErrorCategory=illegalOperation, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x149bd31e0 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x13fb314a0 (not displayed)}, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, AppleIntelligenceRequestFeedbackKey=false}}}}}
-MATRIX|pdf-summary|PASS|0.1s|
-MATRIX|pdf-english|PASS|0.0s|
-2026-12-22 06:14:58.173758-0600 HandyTools[467:2198907] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
-2026-12-22 06:14:58.174254-0600 HandyTools[467:2158350] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
-2026-12-22 06:14:58.179284-0600 HandyTools[467:2199488] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 06:15:01.550258-0600 HandyTools[467:2198907] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Suite 'WindowPhotosTests' passed at 2026-12-22 06:22:17.042.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'WorkClockTests' started at 2026-12-22 06:22:17.042.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-22 06:22:17.045.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'HandyToolsTests.xctest' failed at 2026-12-22 06:22:17.045.
+	 Executed 1320 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1618.326 (1618.683) seconds
+Test Suite 'All tests' failed at 2026-12-22 06:22:17.046.
+	 Executed 1320 tests, with 34 tests skipped and 10 failures (0 unexpected) in 1618.326 (1618.684) seconds
+2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 1641.771 elapsed -- Testing started completed.
+2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 06:22:27.873 xcodebuild[341:2157313] [MT] IDETestOperationsObserverDebug: 1641.771 sec, +1641.771 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+Failing tests:
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testAGiantPhotoOpensUprightAndSmall()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+	BigFileTests.testReadyMadeToolsTakeAGiantPhoto()
+
+** TEST EXECUTE FAILED **
+
+Testing started
