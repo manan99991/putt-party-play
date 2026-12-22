@@ -63,7 +63,7 @@ struct SetupView: View {
                             Task { @MainActor in await refresh() }
                         }
                     }
-                    SetupRow(icon: "location", title: "Location (while using)", why: "True-north compass, altitude, the GPS dashboard and where you parked. Never stored or sent.", unlocks: "Compass & GPS", granted: location) {
+                    SetupRow(icon: "location", title: "Location (while using)", why: "True-north compass, altitude, the GPS dashboard and where you parked. Tenzy keeps it on your phone; Apple's Maps and Weather get it only to answer.", unlocks: "Compass & GPS", granted: location) {
                         loc.request()
                     }
                     SetupRow(icon: "photo.badge.plus", title: "Save to Photos", why: "Lets Pro Camera and long exposures save into your library. Picking photos never needs this.", unlocks: "Pro Camera", granted: photos) {
@@ -268,7 +268,7 @@ struct SettingsView: View {
 
                     // 3 — privacy, the phone, purchases.
                     group {
-                        row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
+                        row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "What you keep stays on your phone")) { showPrivacy = true }
                         divider
                         row(icon: "hand.raised.fill", hex: 0x0EA5E9, title: L("Privacy Policy"), sub: L("How your data is handled")) {
                             UIApplication.shared.open(URL(string: "https://manan99991.github.io/tenzy/privacy.html")!)
@@ -546,7 +546,7 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
                 VStack(alignment: .leading, spacing: HandySpacing.s4) {
                     Text(L("Privacy")).font(HandyFont.display).padding(.top, HandySpacing.s24)
-                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: everything you do in Tenzy stays on this iPhone.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: what you keep in Tenzy stays on this iPhone. Apple's Maps and Weather are asked only when you need a place, a travel time or a forecast.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 }
                 Block("Stays on your phone", check: true, [
                     "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself",
@@ -570,7 +570,7 @@ struct PrivacyView: View {
                     "Microphone: Voice notes, Hearing Boost, Rest, and the sound meter (which measures level only, unless you record).",
                     "Speech recognition: turning a recording into text, on your phone. For a language your iPhone can't do itself, Apple's speech service may.",
                     "Contacts: the Contacts tool, only when you open it.",
-                    "Location: compass, GPS dashboard, weather, travel times and where you parked. Parking spots stay on this phone; Apple's Weather and Maps get your location only to answer.",
+                    "Location: compass, GPS dashboard, weather, travel times, street names and places nearby, and where you parked. Parking spots stay on this phone; Apple's Weather and Maps get your location, or an address you use, only to answer.",
                     "Always location: only if you switch on Save my spot automatically, to notice when a drive ends.",
                     "Photos: the tools you pick media in; iOS always confirms a delete.",
                 ], note: nil)

@@ -266,7 +266,7 @@ struct UntangleView: View {
                 ShareLink(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            Text(L("Made on your phone. What you type or say never leaves it — only your rough location is used for maps.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(L("To find places nearby, Apple Maps gets your location and what to look for. Tenzy keeps the plan on your phone.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .sheet(isPresented: Binding(get: { cardImage != nil }, set: { if !$0 { cardImage = nil } })) {
             if let img = cardImage {

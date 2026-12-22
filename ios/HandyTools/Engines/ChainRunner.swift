@@ -956,7 +956,7 @@ enum ChainRunner {
 
         case (.scamCheck, .text(let t)):
             guard !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failure(.nothingFound(b)) }
-            return .success(.text(ChainText.scamReport(ScamAnalyzer.analyze(t))))
+            return .success(.text(ChainText.scamReport(ScamAnalyzer.analyze(String(t.prefix(100_000))))))
 
         case (.cleanLinks, .text(let t)):
             guard let out = ChainText.cleanLinks(in: t) else { return .failure(.nothingFound(b)) }
@@ -1707,12 +1707,29 @@ enum ChainText {
     private static func fits(_ t: Chain, _ c: Chain) -> Bool {
         guard t.steps.map(\.block) == c.steps.map(\.block), !c.steps.contains(where: { $0.only != nil || $0.each == true }) else { return false }
         if let end = t.finish?.kind, end != .share, end != c.finish?.kind { return false }
-        return zip(t.steps, c.steps).allSatisfy { a, b in
+        return sameChoices(t, c)
+    }
+    private static func sameChoices(_ t: Chain, _ c: Chain) -> Bool {
+        zip(t.steps, c.steps).allSatisfy { a, b in
             ["voice", "to", "mb", "style", "speed", "sentences", "format", "size", "country", "days", "platform"].allSatisfy { k in
+                if k == "to", a.block == .translate { return languageCode(a.settings[k]) == languageCode(b.settings[k]) }   // left unset, it's English
                 guard let x = a.settings[k], let y = b.settings[k], !x.isEmpty, !y.isEmpty else { return true }
                 return x == y || (Double(x) != nil && Double(x) == Double(y))
             }
         }
+    }
+
+    /// A name that was true once and isn't now: a starter's own name after its choices were changed ("Translate a PDF into English"
+    /// set to Spanish), or any name with "into <language>" that no step translates into. 22 Dec: the starter's name is copied
+    /// into the tool, so it looked typed and was kept.
+    static func outdated(_ name: String, _ c: Chain) -> Bool {
+        let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let t = ChainTemplates.all.first(where: { $0.name.caseInsensitiveCompare(n) == .orderedSame }),
+           t.steps.map(\.block) == c.steps.map(\.block), !sameChoices(t, c) { return true }
+        let into = Set(c.steps.filter { $0.block == .translate }.map { languageCode($0.settings["to"]) })
+        guard !into.isEmpty else { return false }
+        let said = languages.filter { n.range(of: "\\b(?:into|in|to) \(NSRegularExpression.escapedPattern(for: $0.name))\\b", options: [.regularExpression, .caseInsensitive]) != nil }
+        return !said.isEmpty && !said.contains { into.contains($0.code) }
     }
 
     /// A tool's name as a plain sentence from its steps: "Strip location, convert format and make a PDF —
@@ -1744,7 +1761,7 @@ enum ChainText {
         let n = chain.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let l = n.lowercased()
         let rawAsk = ["i want", "i need", "i'd like", "can you", "could you", "please", "make me", "help me", "want to"].contains { l.hasPrefix($0) } || n.count > 42
-        return n.isEmpty || n == "My tool" || rawAsk ? autoName(chain) : n
+        return n.isEmpty || n == "My tool" || rawAsk || outdated(n, chain) ? autoName(chain) : n
     }
     /// The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise `autoName`.
     static func toolName(ask: String, chain: Chain) -> String {
@@ -1756,7 +1773,7 @@ enum ChainText {
     /// What a tool is saved as: the name typed, or `autoName` when it was left empty or as "My tool".
     static func savedName(_ chain: Chain) -> String {
         let n = chain.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return n.isEmpty || n == "My tool" ? autoName(chain) : n
+        return n.isEmpty || n == "My tool" || outdated(n, chain) ? autoName(chain) : n
     }
 
     // MARK: collage

@@ -98,20 +98,38 @@ enum UntanglePlan {
 
     // MARK: - Reading the dump
 
-    private static let unwellWords = ["not feeling well", "not well", "sick", "unwell", "ill", "fever", "cold", "flu", "headache",
+    private static let unwellWords = ["not feeling well", "not well", "sick", "unwell", "ill", "fever", "a cold", "have cold", "caught cold", "flu", "headache",
                                       "migraine", "cough", "sore throat", "nausea", "throwing up", "stomach", "pain", "hurts", "under the weather"]
     private static let lowWords = ["tired", "exhausted", "no energy", "drained", "lazy", "can't be bothered", "unmotivated",
                                    "overwhelmed", "low", "burnt out", "burned out", "sleepy", "don't feel like"]
     private static let bedWords = ["get out of bed", "can't get up", "cant get up", "in bed", "stay in bed", "still in bed", "get up"]
     private static let rushWords = ["asap", "hurry", "rush", "only have", "short on time", "quick", "in an hour", "before work"]
 
+    /// Is the person themselves unwell? Only then does the plan slow down and say so. 22 Dec: "buy cold drinks", "book a flu shot",
+    /// "my mom is sick" and "not sick any more" all counted as being ill.
+    static func isUnwell(_ text: String) -> Bool {
+        let plain = text.lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
+        return plain.components(separatedBy: CharacterSet(charactersIn: "\n.,;!?")).flatMap { $0.components(separatedBy: " and ") }.contains { part in
+            var c = part
+            for p in [#"\bflu (?:shot|jab|vaccine|vaccination)s?\b"#, #"\bsick (?:of|leave|note|days?|pay)\b"#, #"\bpain (?:au|aux)\b"#, #"\ba cold (?=[a-z])(?!and\b|but\b|so\b|since\b|today\b|again\b|that\b|which\b|for\b|from\b|because\b|coming\b)"#,
+                      #"\b(?:not|no longer|never|isn't|aren't|without|no) (?:feeling |really |a |any )?(?:sick|ill|unwell|fever|headache|pain|flu)\b"#,
+                      #"^\s*ill (?=[a-z])"#] {   // "ill go to the shop" is "I'll" typed fast
+                c = c.replacingOccurrences(of: p, with: " ", options: .regularExpression)
+            }
+            guard has(c, unwellWords) else { return false }
+            let me = has(c, ["i", "i'm", "im", "i've", "ive", "me", "myself"])
+            return me || !has(c, ["mom", "mum", "mother", "dad", "father", "son", "daughter", "kid", "kids", "child", "children", "baby", "wife", "husband", "partner", "brother", "sister", "grandma", "grandpa",
+                                  "friend", "neighbor", "neighbour", "boss", "colleague", "dog", "cat", "he", "she", "they", "he's", "she's", "they're", "his", "her", "their"])
+        }
+    }
+
     /// Words that are a state, not a task — they shape the plan but don't become a step.
     static func isStateLine(_ s: String) -> Bool {
-        let states = unwellWords + lowWords + bedWords + ["feeling", "i feel", "feel awful", "feel terrible", "feel rough", "feel bad", "feel like crap", "mood", "awful", "terrible"]
+        let states = lowWords + bedWords + ["feeling", "i feel", "feel awful", "feel terrible", "feel rough", "feel bad", "feel like crap", "mood", "awful", "terrible"]
         let taskVerbs = ["buy", "get", "pick up", "call", "book", "clean", "finish", "send", "pay", "shower", "cook", "go to", "take", "make", "do"]
         let l = s.lowercased()
         if has(l, bedWords) && l.split(separator: " ").count <= 7 { return true }   // "can't get out of bed" is a state
-        return has(l, states) && !has(l, taskVerbs) && l.split(separator: " ").count <= 9
+        return (has(l, states) || isUnwell(l)) && !has(l, taskVerbs) && l.split(separator: " ").count <= 9
     }
 
     /// Whole-word / whole-phrase match, so "low" doesn't fire on "follow" and "ill" not on "pillow".
@@ -124,7 +142,7 @@ enum UntanglePlan {
 
     static func situation(of text: String) -> Situation {
         var s = Situation()
-        s.unwell = has(text, unwellWords)
+        s.unwell = isUnwell(text)
         s.lowEnergy = has(text, lowWords)
         s.stuckInBed = has(text, bedWords)
         s.shortOnTime = has(text, rushWords)
@@ -181,7 +199,7 @@ enum UntanglePlan {
         var steps: [Step] = lines.map { line in
             let k = kind(of: line)
             var s = Step(title: tidy(line), kind: k, minutes: minutes(for: k, detail: detail, energy: energy),
-                         why: "", feel: feel(for: k), substeps: substeps(for: k), items: items(in: line))
+                         why: "", feel: feel(for: k), substeps: substeps(for: k, unwell: sit.unwell), items: items(in: line))
             if k.needsTrip { s.tripMinutes = tripMinutes * 2 }
             s.fixedAt = clock(in: line, after: start)
             return s
@@ -379,11 +397,11 @@ enum UntanglePlan {
         }
     }
 
-    static func substeps(for k: Kind) -> [String] {
+    static func substeps(for k: Kind, unwell: Bool) -> [String] {
         switch k {
-        case .hygiene: return ["Warm water, not hot, if you're unwell", "Clean, comfy clothes after", "Drink a glass of water"]
-        case .groceries: return ["Check the fridge and write the list first", "Go to the nearest store — the map below shows them", "Easy foods if you're unwell: soup, fruit, crackers, tea"]
-        case .pharmacy: return ["Ask the pharmacist what suits your symptoms", "Check what you already have at home first"]
+        case .hygiene: return (unwell ? ["Warm water, not hot, if you're unwell"] : []) + ["Clean, comfy clothes after", "Drink a glass of water"]
+        case .groceries: return ["Check the fridge and write the list first", "Go to the nearest store — the map below shows them"] + (unwell ? ["Easy foods if you're unwell: soup, fruit, crackers, tea"] : [])
+        case .pharmacy: return [unwell ? "Ask the pharmacist what suits your symptoms" : "Ask the pharmacist anything you're unsure about", "Check what you already have at home first"]
         case .work: return ["Pick the ONE thing that matters most today", "Phone face-down, start a focus timer", "Stop at a natural break and note where you left off"]
         case .chores: return ["Set a timer — stop when it rings", "Start with the spot you see most"]
         case .food: return ["Keep it simple", "Water with it"]

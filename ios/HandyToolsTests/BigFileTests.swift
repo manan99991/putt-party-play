@@ -18,7 +18,7 @@ final class BigFileTests: XCTestCase {
         guard let cg = c.makeImage() else { return nil }
         let out = NSMutableData()
         guard let d = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImage(d, cg, [kCGImageDestinationLossyCompressionQuality: 0.8, kCGImagePropertyOrientation: 6] as CFDictionary)
+        CGImageDestinationAddImage(d, cg, [kCGImageDestinationLossyCompressionQuality: 0.8, kCGImagePropertyOrientation: 6] as [CFString: Any] as CFDictionary)
         return CGImageDestinationFinalize(d) ? out as Data : nil
     }()
 

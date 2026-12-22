@@ -20,7 +20,7 @@ struct ParkingWhyAlways: View {
             Text(L("Find your car without lifting a finger")).font(HandyFont.title)
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 row("location.fill", L("Why “Always”"), L("Your spot has to be saved the moment you park, even when Tenzy is closed. That only works with location set to Always."))
-                row("lock.shield.fill", L("It stays on your phone"), L("Your location is never uploaded, sold or shared. Tenzy has no servers that could see it."))
+                row("lock.shield.fill", L("It stays on your phone"), L("Your parking spot is kept on this phone and never sold. Tenzy has no servers that could see it."))
                 row("battery.100", L("Light on battery"), L("iPhone wakes Tenzy only when you start or stop driving. GPS isn't running in between."))
                 row("hand.tap.fill", L("What to tap"), L("Choose “Allow While Using App”. When iPhone asks again, choose “Change to Always Allow”."))
             }

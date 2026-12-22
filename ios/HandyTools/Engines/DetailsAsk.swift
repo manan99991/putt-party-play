@@ -98,15 +98,18 @@ enum DetailsAsk {
 
     static func digits(_ s: String) -> String { String(s.filter(\.isNumber).suffix(10)) }
 
-    /// An existing contact that's clearly this person: same phone (last 10 digits) or same email, else the same full name.
+    /// An existing contact that's clearly this person: same phone (last 10 digits) or same email and a name that agrees, else the
+    /// same full name. 22 Dec: the phone alone was enough, so a wife's answer with the home number went onto her husband's card.
     static func match(_ r: Reply, in people: [ContactBook.Person]) -> ContactBook.Person? {
-        if let p = r.phone, digits(p).count >= 7, let m = people.first(where: { $0.phones.contains { digits($0.value) == digits(p) } }) { return m }
-        if let e = r.email?.lowercased(), let m = people.first(where: { $0.emails.contains { $0.value.lowercased() == e } }) { return m }
+        if let p = r.phone, digits(p).count >= 7, let m = people.first(where: { agrees(r, $0) && $0.phones.contains { digits($0.value) == digits(p) } }) { return m }
+        if let e = r.email?.lowercased(), let m = people.first(where: { agrees(r, $0) && $0.emails.contains { $0.value.lowercased() == e } }) { return m }
         if let n = r.name?.lowercased(), n.contains(" ") {
             return people.first { ($0.given + " " + $0.family).lowercased().trimmingCharacters(in: .whitespaces) == n }
         }
         return nil
     }
+
+    private static func agrees(_ r: Reply, _ p: ContactBook.Person) -> Bool { ContactsEngine.namesAgree(r.name ?? "", p.given + " " + p.family) }
 
     /// Writes the reply into Contacts: updates `existing` (adds what's missing, never removes) or makes a new card.
     /// Returns the contact's identifier.

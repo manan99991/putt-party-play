@@ -39,7 +39,7 @@ enum SmartCards {
                 guard overlap else { return false }
                 let on = norm(o.name)
                 // Same person: one side has no name, the names match, or one contains the other (e.g. "Kim" vs "Kim Lou Wan").
-                return en.isEmpty || on.isEmpty || en == on || en.contains(on) || on.contains(en)
+                return en.isEmpty || on.isEmpty || en == on || ContactsEngine.namesAgree(e.name, o.name)
             }) {
                 out[i] = Entry(id: out[i].id, taken: out[i].taken, card: CardKit.merge(out[i].card, e.card))
             } else { out.append(e) }

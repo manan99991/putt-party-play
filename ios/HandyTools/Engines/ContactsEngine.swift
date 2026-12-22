@@ -143,14 +143,16 @@ enum ContactsEngine {
         return true
     }
 
-    /// Safe to join without looking: the cards share a number or an email, or carry the same full name, or one adds
-    /// nothing. Two cards that only say "John", with different numbers, are shown but left for the person to decide.
+    /// Safe to join without looking: every card carries the same full name, or the same short name with a shared number or
+    /// email, or the names differ a little and an email is shared. A shared number never settles names that differ: "J Smith"
+    /// and "Jane Smith" on one landline may be two people. Those are shown, for the person to join one by one.
     static func sure(_ group: [ContactRec]) -> Bool {
         guard let first = group.first else { return false }
-        if nameWords(first.name).count >= 2 { return true }
+        let name = nameWords(first.name).sorted(), oneName = group.allSatisfy { nameWords($0.name).sorted() == name }
+        if oneName, name.count >= 2 { return true }
         let full = group.filter { !$0.numbers.isEmpty || !$0.emails.isEmpty }
-        func marks(_ r: ContactRec) -> Set<String> { Set(r.normNumbers()).union(r.emails.map { $0.lowercased() }) }
-        guard let base = full.first else { return true }
+        func marks(_ r: ContactRec) -> Set<String> { Set(r.emails.map { $0.lowercased() }).union(oneName ? r.normNumbers() : []) }
+        guard let base = full.first else { return oneName }
         let shared = marks(base)
         return full.dropFirst().allSatisfy { !marks($0).isDisjoint(with: shared) }
     }

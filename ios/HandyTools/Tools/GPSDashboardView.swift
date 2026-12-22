@@ -291,7 +291,7 @@ struct GPSDashboardView: View {
                 }
             } else {
                 Button { park() } label: { Label(L("Park here — remember this spot"), systemImage: "mappin.and.ellipse").frame(maxWidth: .infinity) }.primaryButton().disabled(!ParkFix.fresh(gps.fixTime, now: Date()))
-                Text(!ParkFix.fresh(gps.fixTime, now: Date()) ? "Finding where you are now — step outside for a clearer signal." : "Saves the spot on your phone. Nothing is uploaded.")
+                Text(!ParkFix.fresh(gps.fixTime, now: Date()) ? "Finding where you are now — step outside for a clearer signal." : L("Saves the spot on your phone."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         }.cardStyle()
@@ -457,7 +457,7 @@ struct GPSDashboardView: View {
                 if let autoTest {
                     Text(autoTest).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).accessibilityIdentifier("gps-autopark-result")
                 }
-                Text(L(auto.authorization == .authorizedAlways ? "Works quietly: no location arrow on screen, GPS only while you drive. Nothing leaves your phone." : "Allow location \u{201C}Always\u{201D} so it saves by itself without the location arrow showing. Until then, it picks up your last drive when you open Tenzy."))
+                Text(L(auto.authorization == .authorizedAlways ? "Works quietly: no location arrow on screen, GPS only while you drive. The spot stays on your phone." : "Allow location \u{201C}Always\u{201D} so it saves by itself without the location arrow showing. Until then, it picks up your last drive when you open Tenzy."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 if autoOn && auto.authorization == .authorizedWhenInUse {
                     // iPhone only shows its Always prompt once; after that, Settings is the way.
