@@ -62,3 +62,40 @@ open(out + '/Package.swift', 'w').write('''// swift-tools-version:5.9
 import PackageDescription
 let package = Package(name: "lab", targets: [.executableTarget(name: "lab")])
 ''')
+
+# The app's older planner tests, lifted the same way: each test function that asks the planner something and needs nothing else.
+def match(src, i):
+    d = 0; k = src.index('{', i); s = False
+    while True:
+        c = src[k]
+        if s:
+            if c == '\\': k += 1
+            elif c == '"': s = False
+        elif c == '"': s = True
+        elif src.startswith('//', k): k = src.index('\n', k); continue
+        elif c == '{': d += 1
+        elif c == '}':
+            d -= 1
+            if d == 0: return k + 1
+        k += 1
+tests, skipped = [], []
+T = 'ios/HandyToolsTests/'
+for f in ('ChainRunnerTests.swift', 'EngineTests.swift', 'PlanCompleteTests.swift'):
+    src = read(T + f)
+    for m in re.finditer(r'^(?:@MainActor )?(?:final )?class (\w+): XCTestCase', src, flags=re.M):
+        body = src[m.start():match(src, m.start())]
+        helpers = ''.join(body[h.start():match(body, h.start())] + '\n' for h in re.finditer(r'^    private (?:static )?func \w+', body, flags=re.M) if re.search(r'ChainPlanner|PlanCheck|PlanComplete|Block|Chain', body[h.start():match(body, h.start())]) and not re.search(r'UIImage|SampleAssets|Data\(|URL', body[h.start():match(body, h.start())]))
+        fs = []
+        for h in re.finditer(r'^    (?:@MainActor )?func (test\w+)', body, flags=re.M):
+            b = body[h.start():match(body, h.start())]
+            if not re.search(r'ChainPlanner\.|PlanCheck\.|PlanComplete\.', b) and f != 'PlanCompleteTests.swift': continue
+            if re.search(r'SampleAssets|UIImage|ChainRunner\.|ChainExtras|SmartRuns|ToolSchedules|ChainStore|ThinkingEngine|TextTidy|DataGrab|ChainMedia|Understand|TOOLS|ChainShare|PhotoFinder|RunningList\.[^d]|ReminderMaker|ChainText\.(?!toolName|autoName|sentence|displayName|languages|faceEmojis)', b): skipped.append(h.group(1)); continue
+            fs.append(b)
+        if fs: tests.append(f'final class {m.group(1)}: XCTestCase {{\n{helpers}{chr(10).join(fs)}\n}}')
+os.makedirs(out + '/Tests/labTests', exist_ok=True)
+open(out + '/Tests/labTests/Old.swift', 'w').write('import XCTest\n@testable import lab\n\n' + '\n\n'.join(tests))
+open(out + '/Package.swift', 'w').write('''// swift-tools-version:5.9
+import PackageDescription
+let package = Package(name: "lab", targets: [.executableTarget(name: "lab"), .testTarget(name: "labTests", dependencies: ["lab"])])
+''')
+print('LAB old tests lifted:', sum(t.count('func test') for t in tests), 'skipped (need the app):', ', '.join(skipped))
