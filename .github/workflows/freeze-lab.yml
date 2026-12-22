@@ -22,7 +22,10 @@ jobs:
         run: |
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           for b in new old; do tar -C $b -xzf $b/testbuild.tgz; rm $b/testbuild.tgz; done
-          UDID=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | grep -oE "[0-9A-F-]{36}" | head -1); echo "sim $UDID"
+          set +e
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]; c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])'); echo "LAB| sim $UDID"
+          xcrun simctl list devices | grep -i booted | sed 's/^/LAB| booted: /'
+          echo "LAB| up $(uptime)"; ps -Ao rss,etime,comm -m | sed -n 2,16p | awk '{printf "LAB|   %d MB %s %s\n",$1/1024,$2,$3" "$4}'
           load() { echo "LAB| $1 | $(uptime | sed 's/.*averages*: //') | $(pmset -g therm 2>/dev/null | grep -i speed_limit | tr -s ' ' | tr '\n' ' ')"; ps -Ao pcpu,etime,comm -r | sed -n 2,9p | sed 's/^/LAB|   /'; }
           echo "LAB| samplers: $(pgrep -f 'tools/hangwatch' | wc -l) $(ps -Ao pid,ppid,etime,command | grep '[h]angwatch' | cut -c1-120 | tr '\n' ';')"
           sysctl -n hw.ncpu hw.memsize; memory_pressure 2>/dev/null | tail -1; sysctl vm.swapusage
