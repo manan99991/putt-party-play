@@ -7,10 +7,9 @@ final class ShowOnceTests: XCTestCase {
     }
     private func open(_ before: String, _ after: String) -> XCUIApplication {
         let app = XCUIApplication.tenzy()
-        app.launchArguments = ["-route", "home", "-uitest", "-oncebefore", before, "-onceafter", after]
+        app.launchArguments = ["-route", "build", "-uitest", "-oncebefore", before, "-onceafter", after]
         app.launch()
         let any = app.descendants(matching: .any)
-        XCTAssertTrue(any["tab-build"].firstMatch.waitForExistence(timeout: 30), "no Build tab"); any["tab-build"].firstMatch.tap()
         XCTAssertTrue(any["build-show-once"].firstMatch.waitForExistence(timeout: 15), "Show it once isn't on the Build page"); any["build-show-once"].firstMatch.tap()
         return app
     }
