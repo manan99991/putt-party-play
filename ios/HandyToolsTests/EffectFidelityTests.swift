@@ -135,8 +135,13 @@ final class EffectFidelityTests: XCTestCase {
                 let placed = ci.transformed(by: CGAffineTransform(scaleX: r.width / ci.extent.width, y: r.height / ci.extent.height)
                     .concatenating(CGAffineTransform(translationX: r.minX, y: r.minY)))
                 let open = pixels(try XCTUnwrap(VideoFX.context.createCGImage(placed, from: rect)))
+                // A magazine's own name and barcode are printed over the picture on purpose; everything beside them is still checked.
+                func laid(_ k: CIColor) throws -> [UInt8]? { try BillboardFX.printed(p, on: size).map { pixels(try XCTUnwrap(VideoFX.context.createCGImage($0.composited(over: CIImage(color: k).cropped(to: rect)), from: rect))).px } }
+                let black = try laid(.black), paper = try laid(.white)
+                func isPrint(_ i: Int) -> Bool { guard let black, let paper else { return false }; return (0..<3).contains { black[i + $0] > 8 || paper[i + $0] < 247 } }
+                XCTAssertLessThan(Double(stride(from: 0, to: open.px.count, by: 4).filter(isPrint).count) / Double(open.w * open.h), 0.16, "\(what): the print covers the picture")
                 var inside = 0, dark = 0
-                for i in stride(from: 0, to: open.px.count, by: 4) where open.px[i] > 250 {
+                for i in stride(from: 0, to: open.px.count, by: 4) where open.px[i] > 250 && !isPrint(i) {
                     inside += 1; if white.px[i] < 235 || white.px[i + 1] < 235 || white.px[i + 2] < 235 { dark += 1 }
                 }
                 XCTAssertGreaterThan(Double(inside) / Double(open.w * open.h), 0.12, "\(what): the screen is tiny")

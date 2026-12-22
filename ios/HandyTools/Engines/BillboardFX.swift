@@ -1,8 +1,8 @@
 import CoreImage
 import UIKit
 
-/// On a billboard — the finished clip playing on a real advertising screen: New York, a desert highway, a Tokyo crossing
-/// or a bus stop. Each place is a bundled photo with its screen cut out exactly (a mask, so curved screens work too), one
+/// The finished clip in a real place: a billboard in New York or Tokyo, a highway, a bus stop, a mirror, a beach screen, a cinema, a
+/// TV, a phone in a hand, a picture frame, a stadium screen or a magazine. Each place is a bundled photo with its screen cut out exactly (a mask, so curved screens work too), one
 /// photo for tall videos and one for wide. The clip is laid behind the photo in the screen's own perspective and a little
 /// larger than the opening, so it always meets the frame: there is no edge for a black line to show at. The clip's own
 /// colours then light the street. Drawn on the phone; nothing downloaded.
@@ -27,6 +27,41 @@ enum BillboardFX {
         "billboard-busstop": [
             plate("billboard-busstop-tall", 864, 1536, (0.2344, 0.2431), (0.7717, 0.2498), (0.7753, 0.7962), (0.2297, 0.8050)),
             plate("billboard-busstop-wide", 1536, 864, (0.1972, 0.2386), (0.8266, 0.2398), (0.8293, 0.7882), (0.1945, 0.7882)),
+        ],
+        "mirror": [
+            plate("scene-mirror-tall", 864, 1536, (0.2480, 0.0696), (0.7342, 0.0851), (0.7740, 0.8987), (0.2808, 0.9257)),
+            plate("scene-mirror-wide", 1536, 864, (0.0848, 0.0810), (0.8825, 0.2236), (0.8946, 0.7939), (0.0821, 0.8658)),
+            plate("scene-mirror-square", 1280, 1280, (0.1704, 0.1086), (0.8211, 0.1102), (0.8219, 0.8258), (0.1688, 0.8242)),
+        ],
+        "beach": [
+            plate("scene-beach-tall", 864, 1536, (0.2038, 0.2025), (0.7951, 0.2025), (0.7998, 0.7246), (0.2002, 0.7246)),
+            plate("scene-beach-wide", 1536, 864, (0.2475, 0.2326), (0.7630, 0.2338), (0.7637, 0.7349), (0.2448, 0.7302)),
+        ],
+        "cinema": [
+            plate("scene-cinema-tall", 864, 1536, (0.0626, 0.0664), (0.9382, 0.0671), (0.9418, 0.7214), (0.0556, 0.7207)),
+            plate("scene-cinema-wide", 1536, 864, (0.1250, 0.0323), (0.8743, 0.0370), (0.8763, 0.7131), (0.1243, 0.7155)),
+            plate("scene-cinema-square", 1280, 1280, (0.1180, 0.1491), (0.8820, 0.1523), (0.8859, 0.7203), (0.1124, 0.7195)),
+        ],
+        "tv": [
+            plate("scene-tv-tall", 864, 1536, (0.2281, 0.1791), (0.7847, 0.1811), (0.7859, 0.7754), (0.2234, 0.7740)),
+            plate("scene-tv-wide", 1536, 864, (0.2318, 0.1586), (0.7791, 0.1586), (0.7832, 0.7130), (0.2318, 0.7130)),
+        ],
+        "phone": [
+            plate("scene-phone-tall", 864, 1536, (0.2207, 0.1589), (0.7670, 0.1611), (0.7730, 0.8132), (0.2098, 0.8132)),
+            plate("scene-phone-wide", 1536, 864, (0.2839, 0.3900), (0.6777, 0.2859), (0.7279, 0.6435), (0.3405, 0.7917)),
+        ],
+        "frame": [
+            plate("scene-frame-tall", 864, 1536, (0.2073, 0.1995), (0.7917, 0.2008), (0.7964, 0.7005), (0.2026, 0.7005)),
+            plate("scene-frame-wide", 1536, 864, (0.2487, 0.1640), (0.7630, 0.1663), (0.7637, 0.7292), (0.2467, 0.7292)),
+        ],
+        "jumbotron": [
+            plate("scene-jumbotron-tall", 864, 1536, (0.1995, 0.1799), (0.6757, 0.1011), (0.6851, 0.7685), (0.1795, 0.7868)),
+            plate("scene-jumbotron-wide", 1536, 864, (0.2255, 0.1425), (0.7841, 0.1460), (0.7888, 0.7488), (0.2208, 0.7488)),
+        ],
+        "magazine": [
+            plate("scene-magazine-tall", 864, 1536, (0.0881, 0.2313), (0.9266, 0.2300), (0.9337, 0.8704), (0.0811, 0.8704)),
+            plate("scene-magazine-wide", 1536, 864, (0.1375, 0.1016), (0.8248, 0.1051), (0.8262, 0.9065), (0.1341, 0.9006)),
+            plate("scene-magazine-square", 1280, 1280, (0.1586, 0.1391), (0.8335, 0.1391), (0.8383, 0.8675), (0.1555, 0.8691)),
         ],
     ]
     private static func plate(_ a: String, _ w: CGFloat, _ h: CGFloat, _ c: (Double, Double)...) -> Plate {
@@ -86,7 +121,28 @@ enum BillboardFX {
                 "inputBVector": CIVector(x: 0, y: 0, z: 0.32, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 1),
             ])
         let lit = VideoFX.screen(light, over: front.scene).cropped(to: rect)
-        return fitted.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: lit, kCIInputMaskImageKey: front.opening]).cropped(to: rect)
+        // A cover has its name on it, printed over the picture.
+        let whole = id == "magazine" ? (printed(p, on: size).map { $0.composited(over: fitted).cropped(to: rect) } ?? fitted) : fitted
+        return whole.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: lit, kCIInputMaskImageKey: front.opening]).cropped(to: rect)
+    }
+
+    private static let title: CIImage? = {
+        let size = CGSize(width: 900, height: 1240), f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false
+        let img = UIGraphicsImageRenderer(size: size, format: f).image { c in
+            let shade = NSShadow(); shade.shadowColor = UIColor.black.withAlphaComponent(0.45); shade.shadowBlurRadius = 10
+            let name = UIFont(name: "Didot-Bold", size: 176) ?? .systemFont(ofSize: 160, weight: .black)
+            ("WEEKEND" as NSString).draw(in: CGRect(x: 40, y: 34, width: 840, height: 220), withAttributes: [.font: name, .foregroundColor: UIColor.white, .kern: -4, .shadow: shade])
+            let box = CGRect(x: 716, y: 1092, width: 140, height: 96); UIColor.white.setFill(); c.fill(box); UIColor.black.setFill()
+            var x = box.minX + 12; for (i, w) in [3, 5, 2, 7, 3, 2, 6, 3, 5, 2, 3, 7, 2, 4].enumerated() where x < box.maxX - 12 { c.fill(CGRect(x: x, y: box.minY + 10, width: CGFloat(w), height: 76)); x += CGFloat(w) + (i % 3 == 0 ? 6 : 4) }
+        }
+        return CIImage(image: img)
+    }()
+    /// What is printed over the clip on a magazine's cover (nothing on the open pages), laid on it in its own perspective.
+    static func printed(_ p: Plate, on size: CGSize) -> CIImage? {
+        guard p.asset.hasPrefix("scene-magazine"), !p.asset.hasSuffix("-wide") else { return nil }
+        let q = corners(p, on: size)
+        return title?.applyingFilter("CIPerspectiveTransform", parameters: ["inputTopLeft": CIVector(cgPoint: q[0]), "inputTopRight": CIVector(cgPoint: q[1]), "inputBottomRight": CIVector(cgPoint: q[2]), "inputBottomLeft": CIVector(cgPoint: q[3])])
+            .cropped(to: CGRect(origin: .zero, size: size))
     }
 
     /// The photo and its opening, drawn once per place and size.
