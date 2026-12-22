@@ -1,2 +1,4 @@
-     |         |- error: missing return in static method expected to return 'Bool'
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:2525:9: error: missing return in static method expected to return 'Bool'
+    |                                          `- error: call to main actor-isolated static method 'rebook()' in a synchronous nonisolated context [#ActorIsolatedCall]
+    |                   `- error: main actor-isolated static property 'changed' can not be mutated from a nonisolated context
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSchedule.swift:84:19: error: main actor-isolated static property 'changed' can not be mutated from a nonisolated context
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderSchedule.swift:84:42: error: call to main actor-isolated static method 'rebook()' in a synchronous nonisolated context [#ActorIsolatedCall]
