@@ -6,25 +6,31 @@ How to read it. **State** is what the tool was like when its code was read, befo
 fault was found or a small one was fixed; it is a reading, not a test, unless the CI column names a test. **Written**: the change is in the
 code. **CI**: the tests named, how many passed, and the run. **Phone**: someone looked at it on a real iPhone; nobody has yet, for anything here.
 
-**CI.** No complete run has been green yet. The latest complete one is 51008516698 (commit edb037a7): 1,294 unit tests ran, 37 were skipped and 4 failed
-(flipbook colours, the ready-made flows, text on every page of a PDF, one shared-tool name). All 11 page tests passed; 4 of the 6 freeze tests failed: the
-app held still for 1.9 to 3.2 s while starting, limit 1.8 s. Fixes for all of these are written; the run that decides is 51033666212 (commit 9d857469).
+**CI.** No complete run has been green yet. The latest complete one is 51033666212 (commit 9d857469): the full unit run passed (1,264 tests, none failed);
+the changed tools' run had one failure (Scan pages into one PDF came out without searchable words, though the same tool passed in the full run minutes
+later, so it comes and goes); all 11 page tests and 5 of the 6 freeze tests passed; opening the app held still for 2.6 s, limit 1.8 s. Work after that
+commit is marked "not run yet".
 
 ## Whole-app changes
 
 | Change | Reaches | Test | Written | CI | Phone |
 |---|---|---|---|---|---|
-| Several items from every picker; the rest wait in line ("2 of 5") | 30+ pickers, Home, file page, ready-made tools | PickSeveralTests | yes | PickSeveralTests: passed 12 (51008516698) | to check: swipe |
-| Readable segmented control | 68 places (not the Share sheet) | SegmentsTests | yes | SegmentsTests: passed 3 (51008516698) | no |
-| One standard video colour | 12 effect and export paths | EffectFidelityTests | yes | EffectFidelityTests: failing in 51008516698 | to check: HDR clip |
-| One recording clock | 4 record buttons | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51008516698) | to check: microphone |
-| Describe it builds every job named, in order, and says what it can't do | Home box, Build your own | PlanCompleteTests, PlannerCorpusTests | yes | PlanCompleteTests: passed 12 (51008516698); PlannerCorpusTests: passed 9 (51008516698) | no |
-| A photo or video that won't load is explained | every photo and video picker | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| PDF pages shown and saved the way readers show them, one at a time | Redact, Annotate, Sign, Convert, Organize, Make Searchable, Read aloud, PDF flows | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Finished files never replace each other | audio tools, Animate, Video Studio, PDF Convert, Zip | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Long jobs on the Lock Screen and in the Dynamic Island, with time left; says when iOS paused it | every tool page, ready-made tools, shrink batches | JobLiveTests | yes | JobLiveTests: passed 14 (51008516698) | to check: yes |
-| First-visit explainer: what it does, what it can't | 35 tools | ToolGuideTests | yes | ToolGuideTests: passed 6 (51008516698) | no |
-| Videos made smaller, silent or sound-only inside the Share sheet | Share sheet | ShareVideoTests | yes | ShareVideoTests: passed 12 (51008516698) | to check: memory limit, real share |
+| Several items from every picker; the rest wait in line ("2 of 5") | 30+ pickers, Home, file page, ready-made tools | PickSeveralTests | yes | PickSeveralTests: passed 12 (51033666212) | to check: swipe |
+| Readable segmented control | 68 places (not the Share sheet) | SegmentsTests | yes | SegmentsTests: passed 3 (51033666212) | no |
+| One standard video colour | 12 effect and export paths | EffectFidelityTests | yes | EffectFidelityTests: passed 18 (51033666212) | to check: HDR clip |
+| One recording clock | 4 record buttons | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51033666212) | to check: microphone |
+| Describe it builds every job named, in order, and says what it can't do | Home box, Build your own | PlanCompleteTests, PlannerCorpusTests | yes | PlanCompleteTests: passed 12 (51033666212); PlannerCorpusTests: passed 9 (51033666212) | no |
+| A photo or video that won't load is explained | every photo and video picker | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| PDF pages shown and saved the way readers show them, one at a time | Redact, Annotate, Sign, Convert, Organize, Make Searchable, Read aloud, PDF flows | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Finished files never replace each other | audio tools, Animate, Video Studio, PDF Convert, Zip | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Long jobs on the Lock Screen and in the Dynamic Island, with time left; says when iOS paused it | every tool page, ready-made tools, shrink batches | JobLiveTests | yes | JobLiveTests: passed 14 (51033666212) | to check: yes |
+| First-visit explainer: what it does, what it can't | 35 tools | ToolGuideTests | yes | ToolGuideTests: passed 6 (51033666212) | no |
+| Videos made smaller, silent or sound-only inside the Share sheet | Share sheet | ShareVideoTests | yes | ShareVideoTests: passed 12 (51033666212) | to check: memory limit, real share |
+| Opening the app: background picture, location, translations, shared folder, contacts, alerts and Siri names no longer hold the first screen | every start | FreezeGateTests | yes | failing in 51033666212 (2.6 s; before: 2.5 s and four of six failing); last part not run yet | to check: yes |
+| A refused permission is explained in the person's language, with a button to Settings | every tool with a message | PermissionTextTests | yes | PermissionTextTests: not run yet | no |
+| A photo too big for the phone's memory opens at a size that fits (50 megapixels; 12 in the Share sheet) | every photo picker, ready-made tools, Share sheet | BigFileTests | yes | BigFileTests: not run yet | to check: Share sheet |
+| One finished alert for each job, back to the page with the result, and "Finished" when nobody knows if it worked | every tool page. Before: 11 tools sent two, 8 opened an unrelated list and lost the open result | FinishedAlertTests | yes | FinishedAlertTests: not run yet | to check: tap it |
+| Results in My stuff: none dropped, cut or lost; texts open in full; a sheet that can't be read is never replaced | My stuff, expense sheets | KeptResultsTests | yes | KeptResultsTests: not run yet | no |
 
 ## Tools
 
@@ -32,88 +38,88 @@ app held still for 1.9 to 3.2 s while starting, limit 1.8 s. Fixes for all of th
 |---|---|---|---|---|---|---|---|
 | Photo Studio (`studio`) | weak | An older job could finish on a newer photo; quick taps ran two jobs and used two free turns. | The newest tap wins; the picker waits while it works. | no output test of its own found | yes | no | no |
 | Pro Camera (`procam`) | works | Read. Says when a shot, a save or a clip fails. Its controls need a phone to judge. | nothing needed so far | no output test of its own found | - | no | no |
-| Video (`video`) | failing | A second video picked while the first was loading could be paired with the first one's "original", which is the one offered for deletion. "1,500" KB was read as 1.5. | The original is only named with the video on screen; numbers read right. | AmountTests (numbers) | yes | AmountTests: passed 6 (51008516698) | no |
+| Video (`video`) | failing | A second video picked while the first was loading could be paired with the first one's "original", which is the one offered for deletion. "1,500" KB was read as 1.5. | The original is only named with the video on screen; numbers read right. | AmountTests (numbers) | yes | AmountTests: passed 6 (51033666212) | no |
 | Format Fixer (`formatfix`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
 | Fit Under a Limit (`fitit`) | works | A locked PDF gave no reason. | Says so. | no output test of its own found | yes | no | no |
 | Privacy Scrubber (`scrub`) | works | Loading read. A picture that can't be read did nothing. | Says so. | older tests only | yes | no | no |
 | Identify (`identify`) | works | A slower answer could land on a newer photo. | Dropped. | no output test of its own found | yes | no | no |
 | Long Screenshot (`stitch`) | works | Read. A free turn is only used when it works; says why when the shots don't line up. Holds up to 12 shots in memory. | nothing needed so far | older tests only | - | no | no |
-| QR & Wi‑Fi (`qrwifi`) | works | Photo scan read. A photo that wouldn't load did nothing. | Explained (shared loader). | PDFPageTruthTests (loader) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Cleaner (`cleaner`) | weak | Controls read: the picked choice was unreadable. | Own segmented control. | SegmentsTests | yes | SegmentsTests: passed 3 (51008516698) | no |
-| Shrink Videos (`shrinkvideos`) | weak | One video at a time on big batches; its text promised more than it did. | Two at a time, progress by size; Lock Screen progress; true wording. | BatchRunTests | yes | BatchRunTests: passed 9 (51008516698) | to check: speed, heat |
-| Shrink Photos (`shrinkphotos`) | works | Run read; shares Shrink Videos' page. | Two at a time. | BatchRunTests | yes | BatchRunTests: passed 9 (51008516698) | no |
-| Free up space (`reclaim`) | weak | Controls and run read: picked choice unreadable; one video at a time. | Segments; two at a time; Lock Screen progress. | SegmentsTests, BatchRunTests | yes | SegmentsTests: passed 3 (51008516698); BatchRunTests: passed 9 (51008516698) | to check: speed, heat |
+| QR & Wi‑Fi (`qrwifi`) | works | Photo scan read. A photo that wouldn't load did nothing. | Explained (shared loader). | PDFPageTruthTests (loader) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Cleaner (`cleaner`) | weak | Controls read: the picked choice was unreadable. | Own segmented control. | SegmentsTests | yes | SegmentsTests: passed 3 (51033666212) | no |
+| Shrink Videos (`shrinkvideos`) | weak | One video at a time on big batches; its text promised more than it did. | Two at a time, progress by size; Lock Screen progress; true wording. | BatchRunTests | yes | BatchRunTests: passed 9 (51033666212) | to check: speed, heat |
+| Shrink Photos (`shrinkphotos`) | works | Run read; shares Shrink Videos' page. | Two at a time. | BatchRunTests | yes | BatchRunTests: passed 9 (51033666212) | no |
+| Free up space (`reclaim`) | weak | Controls and run read: picked choice unreadable; one video at a time. | Segments; two at a time; Lock Screen progress. | SegmentsTests, BatchRunTests | yes | SegmentsTests: passed 3 (51033666212); BatchRunTests: passed 9 (51033666212) | to check: speed, heat |
 | Scan (`scan`) | works | Import read only: a very long PDF would fill the memory. | 60 pages at most, and names the tools that take any length. | older tests only | yes | no | no |
 | Data Grabber (`datagrab`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Redact (`pdfredact`) | failing | A locked or damaged PDF did nothing at all. Pages stored turned (most scanners) were cut off. A 100-page PDF filled the memory. | One right page renderer; pages one at a time; says why. A page that can't be made stops the job instead of going missing. | PDFPageTruthTests, RedactProofTests | yes | PDFPageTruthTests: passed 24 (51008516698); RedactProofTests: passed 3 (51008516698) | no |
-| Receipts & Bills (`sorted`) | works | Working code read. One unreadable saved letter hid the rest. | Saved lists read entry by entry. | SafeListTests | yes | SafeListTests: passed 9 (51008516698) | no |
+| Redact (`pdfredact`) | failing | A locked or damaged PDF did nothing at all. Pages stored turned (most scanners) were cut off. A 100-page PDF filled the memory. | One right page renderer; pages one at a time; says why. A page that can't be made stops the job instead of going missing. | PDFPageTruthTests, RedactProofTests | yes | PDFPageTruthTests: passed 24 (51033666212); RedactProofTests: passed 3 (51033666212) | no |
+| Receipts & Bills (`sorted`) | works | Working code read. One unreadable saved letter hid the rest. | Saved lists read entry by entry. | SafeListTests | yes | SafeListTests: passed 9 (51033666212) | no |
 | Search My Photos (`memory`) | works | Read. Asks before building its index; answers only when a value was asked for. | nothing needed so far | no output test of its own found | - | no | no |
 | Warranty & Receipts (`warranty`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
 | Text Studio (`textstudio`) | weak | When Apple Intelligence was busy it said the phone didn't have it. | The true reason, and the text is kept. | no output test of its own found | yes | no | no |
 | Think it through (`thinking`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Medicine Reminders (`medreminder`) | failing | Tapping "Taken" on the Lock Screen could open an empty list, stop the reminders, and erase every medicine at the next save. One unreadable saved medicine made the whole list look empty, and the next save erased it. | Never saved over while locked, and the dose is kept until it opens. Read one by one; the old file is put aside. | LockedPhoneTests, SafeListTests | yes | LockedPhoneTests: passed 9 (51008516698); SafeListTests: passed 9 (51008516698) | no |
+| Medicine Reminders (`medreminder`) | failing | Tapping "Taken" on the Lock Screen could open an empty list, stop the reminders, and erase every medicine at the next save. One unreadable saved medicine made the whole list look empty, and the next save erased it. | Never saved over while locked, and the dose is kept until it opens. Read one by one; the old file is put aside. | LockedPhoneTests, SafeListTests | yes | LockedPhoneTests: passed 9 (51033666212); SafeListTests: passed 9 (51033666212) | no |
 | Price Watch (`pricewatch`) | works | Showed every price in dollars, whatever the page used. | The number as it is on the page. | no output test of its own found | yes | no | no |
-| Photo to Checklist (`planner`) | failing | Opened while the phone was locked, the list looked empty and the next save erased it. Deleting an item was final. | Never saved over while locked; deleted items go to Recently deleted. | LockedPhoneTests | yes | LockedPhoneTests: passed 9 (51008516698) | no |
+| Photo to Checklist (`planner`) | failing | Opened while the phone was locked, the list looked empty and the next save erased it. Deleting an item was final. | Never saved over while locked; deleted items go to Recently deleted. | LockedPhoneTests | yes | LockedPhoneTests: passed 9 (51033666212) | no |
 | Morning Summary (`brief`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Mood Diary (`daydiary`) | failing | Answering the reminder after a restart, before the first unlock, replaced the diary's key: every earlier day would be unreadable for good. A day that couldn't be opened was written over. A recording was lost if the app closed while it was written out. | The key is only made when there never was one; a day is never written over; the recording is kept first. One recording clock. | DiarySafetyTests, VoiceMemoTests | yes | DiarySafetyTests: passed 12 (51008516698); VoiceMemoTests: passed 9 (51008516698) | to check: microphone |
+| Mood Diary (`daydiary`) | failing | Answering the reminder after a restart, before the first unlock, replaced the diary's key: every earlier day would be unreadable for good. A day that couldn't be opened was written over. A recording was lost if the app closed while it was written out. | The key is only made when there never was one; a day is never written over; the recording is kept first. One recording clock. | DiarySafetyTests, VoiceMemoTests | yes | DiarySafetyTests: passed 12 (51033666212); VoiceMemoTests: passed 9 (51033666212) | to check: microphone |
 | Plan My Day (`untangle`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Menu Assistant (`menu`) | works | Exchange rate "1,234" was read as 1.234. Reads 6 pages at most and doesn't say so. | Rate read right; the page limit is said. | AmountTests (numbers) | yes | AmountTests: passed 6 (51008516698) | no |
-| Business Cards (`cards`) | weak | Handles, slogans and template filler taken as the name. | The name that agrees with the email wins. | CardReadingTests | yes | CardReadingTests: passed 9 (51008516698) | no |
-| Annotate (`pdfannotate`) | failing | Same three faults as Redact. | Same fix. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Convert (`pdfconvert`) | failing | Turned pages cut off; every page held at full size; a locked PDF said nothing. | Same fix; results no longer overwrite each other. | PDFPageTruthTests, PDFTablesTests | yes | PDFPageTruthTests: passed 24 (51008516698); PDFTablesTests: passed 3 (51008516698) | no |
-| Organize Pages (`pdfpages`) | weak | All page pictures made on the main thread before anything showed; a locked PDF added as a second file was not explained. | Pages drawn when needed; says why. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Sign (`pdfsign`) | failing | On a turned page the signature landed somewhere else than on screen; long PDFs filled the memory. | Same renderer on screen and in the file. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Protect (`pdfprotect`) | works | Loading and saving read. Unlocks a locked file; output reopened to check. | nothing needed so far | PDFPageTruthTests (locking) | - | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Make Searchable (`pdfsearchable`) | weak | Held every page of a long scan in memory: the very job it is for. | Page by page. | PDFPageTruthTests (engine) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
+| Menu Assistant (`menu`) | works | Exchange rate "1,234" was read as 1.234. Reads 6 pages at most and doesn't say so. | Rate read right; the page limit is said. | AmountTests (numbers) | yes | AmountTests: passed 6 (51033666212) | no |
+| Business Cards (`cards`) | weak | Handles, slogans and template filler taken as the name. | The name that agrees with the email wins. | CardReadingTests | yes | CardReadingTests: passed 9 (51033666212) | no |
+| Annotate (`pdfannotate`) | failing | Same three faults as Redact. | Same fix. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Convert (`pdfconvert`) | failing | Turned pages cut off; every page held at full size; a locked PDF said nothing. | Same fix; results no longer overwrite each other. | PDFPageTruthTests, PDFTablesTests | yes | PDFPageTruthTests: passed 24 (51033666212); PDFTablesTests: passed 3 (51033666212) | no |
+| Organize Pages (`pdfpages`) | weak | All page pictures made on the main thread before anything showed; a locked PDF added as a second file was not explained. | Pages drawn when needed; says why. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Sign (`pdfsign`) | failing | On a turned page the signature landed somewhere else than on screen; long PDFs filled the memory. | Same renderer on screen and in the file. | PDFPageTruthTests | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Protect (`pdfprotect`) | works | Loading and saving read. Unlocks a locked file; output reopened to check. | nothing needed so far | PDFPageTruthTests (locking) | - | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Make Searchable (`pdfsearchable`) | weak | Held every page of a long scan in memory: the very job it is for. | Page by page. | PDFPageTruthTests (engine) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
 | Fill a Form (`pdfform`) | works | Loading and saving read. Locked and damaged files are explained; output reopened to check. | nothing needed so far | older tests only | - | no | no |
-| Make a Zip (`zipmaker`) | weak | Every file held in memory twice: a long video would close the app. | Written piece by piece; checked by reading it back. | PDFPageTruthTests (zip) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Video Studio (`celebrate`) | weak | One billboard photo, cut off on wide video; HDR clips written as ordinary colour. | 4 photo billboards, tall and wide, fitted to the frame; wind on snow, petals and embers. Other scenes are still drawings. | EffectFidelityTests, StageFXTests | yes | EffectFidelityTests: failing in 51008516698; StageFXTests: passed 9 (51008516698) | to check: HDR clip |
-| Social Video (`post`) | weak | A video that didn't load said nothing. | Says why. Damaged videos are refused. | FlowMatrixTests | yes | FlowMatrixTests: failing in 51008516698 | no |
+| Make a Zip (`zipmaker`) | weak | Every file held in memory twice: a long video would close the app. | Written piece by piece; checked by reading it back. | PDFPageTruthTests (zip) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Video Studio (`celebrate`) | weak | One billboard photo, cut off on wide video; HDR clips written as ordinary colour. | 4 photo billboards, tall and wide, fitted to the frame; wind on snow, petals and embers. Other scenes are still drawings. | EffectFidelityTests, StageFXTests | yes | EffectFidelityTests: passed 18 (51033666212); StageFXTests: passed 9 (51033666212) | to check: HDR clip |
+| Social Video (`post`) | weak | A video that didn't load said nothing. | Says why. Damaged videos are refused. | FlowMatrixTests | yes | FlowMatrixTests: failing in 51033666212 | no |
 | Funny Moments (`funny`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Beat Reel (`beatreel`) | works | Clips that didn't load were left out in silence. | Counted and said. | BeatReelTests | yes | BeatReelTests: passed 3 (51008516698) | no |
-| Movie Trailer (`trailer`) | works | Clips that didn't load were left out in silence. | Counted and said. | TrailerTests | yes | TrailerTests: passed 6 (51008516698) | no |
-| Animate (`animate`) | failing | Every 2nd photo upside down in Whoosh; white came out grey in all 25 styles; pages stopped dead, dust rose. | Engine colours, camera, page physics, wind. | EffectFidelityTests | yes | EffectFidelityTests: failing in 51008516698 | to check: motion feel |
+| Beat Reel (`beatreel`) | works | Clips that didn't load were left out in silence. | Counted and said. | BeatReelTests | yes | BeatReelTests: passed 3 (51033666212) | no |
+| Movie Trailer (`trailer`) | works | Clips that didn't load were left out in silence. | Counted and said. | TrailerTests | yes | TrailerTests: passed 6 (51033666212) | no |
+| Animate (`animate`) | failing | Every 2nd photo upside down in Whoosh; white came out grey in all 25 styles; pages stopped dead, dust rose. | Engine colours, camera, page physics, wind. | EffectFidelityTests | yes | EffectFidelityTests: passed 18 (51033666212) | to check: motion feel |
 | Collage (`collage`) | works | Photos that didn't load were left out in silence. | Counted and said. | no output test of its own found | yes | no | no |
 | Face Emoji (`faceemoji`) | weak | Faces found on the last photo could be put on a new one. | Dropped. | no output test of its own found | yes | no | no |
 | Meme Maker (`meme`) | weak | Jokes written for the last photo replaced the words on a new one, and words typed meanwhile were lost. | Both kept apart. | no output test of its own found | yes | no | no |
 | Put Me In… (`scenes`) | works | Read. Apple's own drawing sheet; needs a phone with Apple Intelligence. | nothing needed so far | no output test of its own found | - | no | no |
-| Comic Strip (`comicstrip`) | failing | Opened Apple's drawing window once per panel; one photo gave the same picture four times. | One batch, one look, four real shots. | ComicPanelsTests | yes | ComicPanelsTests: passed 9 (51008516698) | to check: Apple's drawing |
+| Comic Strip (`comicstrip`) | failing | Opened Apple's drawing window once per panel; one photo gave the same picture four times. | One batch, one look, four real shots. | ComicPanelsTests | yes | ComicPanelsTests: passed 9 (51033666212) | to check: Apple's drawing |
 | Sticker Maker (`sticker`) | works | Read in part (making, saving, moving stickers). | nothing needed so far | no output test of its own found | - | no | no |
-| Audio Convert (`audioconvert`) | works | Read. Making a new file replaced one being sent. | Same fix. No Stop button on a long job: still missing. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Compress Audio (`audiocompress`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Ringtone (`ringtone`) | works | Saving read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Trim & Fade (`audioedit`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Join & Speed (`audiomix`) | failing | Two files with the same name: the second result replaced the first. | Each result in its own folder. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Name My Audio (`audiotags`) | works | Saving read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Audio Cleanup (`audioclean`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51008516698) | no |
-| Meeting Notes (`meetingnotes`) | weak | Always the phone's own language. | Pick the spoken language; translate. | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51008516698) | to check: a real non-English recording |
+| Audio Convert (`audioconvert`) | works | Read. Making a new file replaced one being sent. | Same fix. No Stop button on a long job: still missing. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Compress Audio (`audiocompress`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Ringtone (`ringtone`) | works | Saving read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Trim & Fade (`audioedit`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Join & Speed (`audiomix`) | failing | Two files with the same name: the second result replaced the first. | Each result in its own folder. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Name My Audio (`audiotags`) | works | Saving read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Audio Cleanup (`audioclean`) | works | Read. Same. | Same. | PDFPageTruthTests (names) | yes | PDFPageTruthTests: passed 24 (51033666212) | no |
+| Meeting Notes (`meetingnotes`) | weak | Always the phone's own language. | Pick the spoken language; translate. | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51033666212) | to check: a real non-English recording |
 | Change a Voice (`soundboard`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
 | Translate (`translate`) | works | Read. Already keeps the text, times out and offers to try again. | nothing needed so far | no output test of its own found | - | no | no |
-| Voice → Notes (`voicenotes`) | failing | No clock while recording; offered languages the phone can't do. | One clock across pauses; the phone's own languages; translate the words. | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51008516698) | to check: microphone, other languages |
-| Scam Check (`shield`) | works | Working code read. | nothing needed so far | ScamCorpusTests | - | ScamCorpusTests: passed 1 (51008516698) | no |
-| Contacts (`contacts`) | failing | Moving contacts to another account went ahead when its safety copy had failed, and removed a card whose second number was nowhere else. | No copy, no move; a card is only removed when everything on it is on the other one. | DiarySafetyTests | yes | DiarySafetyTests: passed 12 (51008516698) | no |
+| Voice → Notes (`voicenotes`) | failing | No clock while recording; offered languages the phone can't do. | One clock across pauses; the phone's own languages; translate the words. | VoiceMemoTests | yes | VoiceMemoTests: passed 9 (51033666212) | to check: microphone, other languages |
+| Scam Check (`shield`) | works | Working code read. | nothing needed so far | ScamCorpusTests | - | ScamCorpusTests: passed 1 (51033666212) | no |
+| Contacts (`contacts`) | failing | Moving contacts to another account went ahead when its safety copy had failed, and removed a card whose second number was nowhere else. | No copy, no move; a card is only removed when everything on it is on the other one. | DiarySafetyTests | yes | DiarySafetyTests: passed 12 (51033666212) | no |
 | Flashlight+ (`light`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
 | Find My Phone (`findphone`) | works | Read. Comes back after a call. | nothing needed so far | no output test of its own found | - | no | no |
 | Fix It (`fixit`) | works | A slower answer could land on a newer photo. | Dropped. | no output test of its own found | yes | no | no |
 | What Am I Agreeing To? (`terms`) | works | An empty page gave no reason. | Says so. | no output test of its own found | yes | no | no |
-| Subscriptions (`subfinder`) | works | A subscription renewing within days got no reminder. | Reminds sooner. | SubFinderTests | yes | SubFinderTests: passed 18 (51008516698) | no |
+| Subscriptions (`subfinder`) | works | A subscription renewing within days got no reminder. | Reminds sooner. | SubFinderTests | yes | SubFinderTests: passed 18 (51033666212) | no |
 | Can I Park Here? (`parksign`) | works | A slower answer could land on a newer photo. | Dropped. | no output test of its own found | yes | no | no |
-| Split the Bill (`billsplit`) | weak | Discounts and service charges were left out of the shares. | Shared out; an incomplete read is said. | BillSplitTests | yes | BillSplitTests: passed 18 (51008516698) | no |
+| Split the Bill (`billsplit`) | weak | Discounts and service charges were left out of the shares. | Shared out; an incomplete read is said. | BillSplitTests | yes | BillSplitTests: passed 18 (51033666212) | no |
 | Car Accident Kit (`accident`) | works | Working code read. A PDF that can't be written is only partly explained. | not fixed yet | no output test of its own found | - | no | no |
-| Home Inventory (`inventory`) | weak | Values like 1,200 were read as 1.20. | Read right; a PDF that can't be written says so. | AmountTests | yes | AmountTests: passed 6 (51008516698) | no |
+| Home Inventory (`inventory`) | weak | Values like 1,200 were read as 1.20. | Read right; a PDF that can't be written says so. | AmountTests | yes | AmountTests: passed 6 (51033666212) | no |
 | Measure (`measure`) | works | The photo button did nothing when the picture failed. | Says so; the measurement stays. | no output test of its own found | yes | no | no |
 | GPS Dashboard (`gpsdash`) | works | Working code read. Needs a phone outdoors to judge. | nothing needed so far | no output test of its own found | - | no | no |
 | Audio Lab (`audiolab`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Sleep Sounds (`rest`) | failing | A call or an alarm ended the night listening for good while it still said "Listening"; so did the sleep sound ending. A fan coming on was recorded all night (about 11 MB a minute). The clip being recorded in the morning was lost. | Carries on after a call and says when; steady noise becomes the room's normal; last clip kept; clips a tenth of the size. | NightListenTests | yes | NightListenTests: passed 15 (51008516698) | no |
+| Sleep Sounds (`rest`) | failing | A call or an alarm ended the night listening for good while it still said "Listening"; so did the sleep sound ending. A fan coming on was recorded all night (about 11 MB a minute). The clip being recorded in the morning was lost. | Carries on after a call and says when; steady noise becomes the room's normal; last clip kept; clips a tenth of the size. | NightListenTests | yes | NightListenTests: passed 15 (51033666212) | no |
 | See & Read (`seeread`) | works | Read: it shows one of Lens, Scene Describer or Magnifier, whose code was read too. | nothing needed so far | no output test of its own found | - | no | no |
 | Color Vision (`colorvision`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| File Opener (`fileviewer`) | weak | A whole zip was read into memory to list it; old videos had no pause or scrub. | Read where it lies; player rewritten with pause, scrub and time. | LegacyVideoDecoderTests, LegacyVideoTests | yes | LegacyVideoDecoderTests: passed 18 (51008516698); LegacyVideoTests: passed 9 (51008516698) | to check: sound of a real .vob |
+| File Opener (`fileviewer`) | weak | A whole zip was read into memory to list it; old videos had no pause or scrub. | Read where it lies; player rewritten with pause, scrub and time. | LegacyVideoDecoderTests, LegacyVideoTests | yes | LegacyVideoDecoderTests: passed 18 (51033666212); LegacyVideoTests: passed 9 (51033666212) | to check: sound of a real .vob |
 | Price Check (`pricecheck`) | works | Working code read. | nothing needed so far | no output test of its own found | - | no | no |
-| Vault (`vault`) | weak | An index that was there but couldn't be read looked like an empty vault, and the next save would have made it one. | Stays locked and says so; entries read one by one. | SafeListTests (reader only) | yes | SafeListTests: passed 9 (51008516698) | no |
-| Invoices & Quotes (`invoice`) | failing | Same locked-phone loss as Medicine Reminders. 1,200 was read as 1.20 and prices lost digits. A failed PDF said nothing. | Read right everywhere; says so. | LockedPhoneTests, AmountTests, InvoiceTests | yes | LockedPhoneTests: passed 9 (51008516698); AmountTests: passed 6 (51008516698); InvoiceTests: passed 8 (51008516698) | no |
-| Business Miles (`mileage`) | weak | Read. Everything typed by hand, miles too. | Works out the road miles between two places; offers the drives the phone noticed. | PriceReadTests, BusinessBooksTests | yes | PriceReadTests: passed 18 (51008516698); BusinessBooksTests: passed 15 (51008516698) | to check: a real route |
-| Price List (`pricelist`) | weak | Read. Everything typed by hand. | Reads a photo of a list, menu or price board, to check before adding. | PriceReadTests | yes | PriceReadTests: passed 18 (51008516698) | to check: a real menu photo |
-| Notes from Speech (`speechnotes`) | works | A page that leads to Meeting Notes and Voice → Notes. | see those two | VoiceMemoTests | - | VoiceMemoTests: passed 9 (51008516698) | no |
+| Vault (`vault`) | weak | An index that was there but couldn't be read looked like an empty vault, and the next save would have made it one. | Stays locked and says so; entries read one by one. | SafeListTests (reader only) | yes | SafeListTests: passed 9 (51033666212) | no |
+| Invoices & Quotes (`invoice`) | failing | Same locked-phone loss as Medicine Reminders. 1,200 was read as 1.20 and prices lost digits. A failed PDF said nothing. | Read right everywhere; says so. | LockedPhoneTests, AmountTests, InvoiceTests | yes | LockedPhoneTests: passed 9 (51033666212); AmountTests: passed 6 (51033666212); InvoiceTests: passed 8 (51033666212) | no |
+| Business Miles (`mileage`) | weak | Read. Everything typed by hand, miles too. | Works out the road miles between two places; offers the drives the phone noticed. | PriceReadTests, BusinessBooksTests | yes | PriceReadTests: passed 18 (51033666212); BusinessBooksTests: passed 15 (51033666212) | to check: a real route |
+| Price List (`pricelist`) | weak | Read. Everything typed by hand. | Reads a photo of a list, menu or price board, to check before adding. | PriceReadTests | yes | PriceReadTests: passed 18 (51033666212) | to check: a real menu photo |
+| Notes from Speech (`speechnotes`) | works | A page that leads to Meeting Notes and Voice → Notes. | see those two | VoiceMemoTests | - | VoiceMemoTests: passed 9 (51033666212) | no |
 | Audio Editor (`audiostudio`) | works | A page that leads to the audio tools. | see those | no output test of its own found | - | no | no |
 
 All 85 have been read, a few only in part (Pro Camera, Sticker Maker, GPS Dashboard, Scan and the ones that say so). What needs a camera, a microphone, GPS or Apple Intelligence can't be judged from code.
@@ -124,9 +130,10 @@ Ways that work the same for every tool, so they are not repeated in each row:
 
 - **Opens from its tile, search or a link**: ToolSmokeTests opens every tool in the list and scrolls it. It proves the page opens, not that the job works.
 - **Siri, Shortcuts, Control Center, widget link**: all open a tool by its id. EntryPointTests.testEveryToolIdOpensFromOutside sends every id through (written, not passed). Speaking to Siri: gap.
-- **Tapping a notification**: AlertOpensPageTests and ReminderRealTests cover the routing. A finished-job alert for each tool: gap.
-- **Opening a finished item again from My stuff**: gap for every tool.
-- **Denied permission** and **a very large file**: gap, apart from the long PDF and the big zip in PDFPageTruthTests.
+- **Tapping a notification**: AlertOpensPageTests and ReminderRealTests cover the routing; FinishedAlertTests covers the finished-job alert for every tool id (written, not run yet). A real tap on a real alert: needs a phone.
+- **Opening a finished item again from My stuff**: KeptResultsTests keeps and reopens a photo, PDF, sound, video, sheet and text (written, not run yet).
+- **Denied permission**: every tool's refusal message was read; all now carry the way to Settings (PermissionTextTests, written, not run yet). Actually refusing one: needs a phone.
+- **A very large file**: a 168-megapixel photo, a 300-page PDF and a million characters through 12 ready-made tools (BigFileTests, written, not run yet). Very long videos: gap.
 - **Several runs in a row**: FlowMatrixTests (11 flows, 6 times) and EntryPointTests (every page opened three times), written, not passed. Leftover camera or microphone use: gap, needs a phone.
 
 "written" below means EntryPointTests hands that kind of file, good and damaged, to the tool's real page and checks that the page took it
@@ -330,20 +337,21 @@ empty one. See its CI state above. Flows that need speech, translation, Apple In
 
 | Part | What it does now | Test | CI |
 |---|---|---|---|
-| Describe it | Rules alone, scored on Linux: 100 of 100 first requests, 235 of 235 working, 114 of 118 held out (96%). Both sets were written by the same author as the rules, the held-out misses were never looked at, and the score checks the steps and the ending, not every setting. | PlannerCorpusTests | PlannerCorpusTests: passed 9 (51008516698) |
-| Only if, unless, on every page, line by line | Per step, in the editor and when described. Older saved tools open unchanged. | StepRuleTests | StepRuleTests: failing in 51008516698 |
-| Second try, and Continue from here | A step that fails is tried once more on a plain copy; a stopped run goes on from its last finished step. The same in the app, the Share sheet and Siri. | ContinueRunTests | ContinueRunTests: passed 12 (51008516698) |
-| Checked before it runs | Room, an empty, damaged or locked file, a low battery; the usual time once it has been measured on this phone. | RunCheckTests | RunCheckTests: passed 18 (51008516698) |
+| Describe it | Rules alone, scored on Linux: 100 of 100 first requests, 235 of 235 working, 114 of 118 held out (96%). Both sets were written by the same author as the rules, the held-out misses were never looked at, and the score checks the steps and the ending, not every setting. | PlannerCorpusTests | PlannerCorpusTests: passed 9 (51033666212) |
+| Only if, unless, on every page, line by line | Per step, in the editor and when described. Older saved tools open unchanged. | StepRuleTests | StepRuleTests: passed 27 (51033666212) |
+| Second try, and Continue from here | A step that fails is tried once more on a plain copy; a stopped run goes on from its last finished step. The same in the app, the Share sheet and Siri. | ContinueRunTests | ContinueRunTests: passed 12 (51033666212) |
+| Checked before it runs | Room, an empty, damaged or locked file, a low battery; the usual time once it has been measured on this phone. | RunCheckTests | RunCheckTests: passed 18 (51033666212) |
 | Try it on your own | Every step on your photo, video, file or words in the editor; nothing is kept. | none: the page needs a phone or a UI test | no |
-| This isn't right | Under every result: another way for own tools, or an email to the maker without the file. | RunCheckTests | RunCheckTests: passed 18 (51008516698) |
-| Shared by link | Steps only; checked and shown before it's added. The word an "only if" looks for does travel, and the sender is told. | ToolLinkSafetyTests | ToolLinkSafetyTests: failing in 51008516698 |
-| Names | A tool's name matches the choices in it. | StepRuleTests | StepRuleTests: failing in 51008516698 |
-| Saved lists | One entry that can't be read never empties the list. | SafeListTests | SafeListTests: passed 9 (51008516698) |
+| This isn't right | Under every result: another way for own tools, or an email to the maker without the file. | RunCheckTests | RunCheckTests: passed 18 (51033666212) |
+| Shared by link | Steps only; checked and shown before it's added. The word an "only if" looks for does travel, and the sender is told. | ToolLinkSafetyTests | ToolLinkSafetyTests: passed 12 (51033666212) |
+| Names | A tool's name matches the choices in it. | StepRuleTests | StepRuleTests: passed 27 (51033666212) |
+| Saved lists | One entry that can't be read never empties the list. | SafeListTests | SafeListTests: passed 9 (51033666212) |
+| Learns your usual choices | A new step starts at what you picked at least twice lately. Choices from lists only, never words, names or passwords; one tap forgets them. | UsualChoicesTests | UsualChoicesTests: not run yet |
 
 ## Still to do, in order
 
-1. A green run with everything above; look at the flipbook's first page (its colours were missing in the test).
-2. The gaps in "Ways in": refused permissions, very large files, own cameras and recorders, reopening from My stuff, a finished-job alert per tool.
+1. A green run with everything above.
+2. The gaps in "Ways in": very long videos, own cameras and recorders.
 3. Long jobs going on in the background the iOS 26 way. Needs `BGTaskSchedulerPermittedIdentifiers` and a background mode in ios/project.yml, which belongs to the release branch.
-4. Not started: "show it once", tools that learn the usual choices, "ask your stuff", live widgets, photo versions of the mirror, beach, cinema, TV, phone, frame, jumbotron and magazine scenes.
+4. Not started: "show it once", "ask your stuff", live widgets, photo versions of the mirror, beach, cinema, TV, phone, frame, jumbotron and magazine scenes.
 5. Small and known: a report PDF that can't be written in Accident Kit is only partly explained; conditions are only understood in English when described.
