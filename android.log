@@ -172,9 +172,6 @@ If it does not look related to your configuration, please file an issue with log
 exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
 exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/alarm/AlarmRingService.kt:107:14: warning: 'fun vibrate(p0: VibrationEffect!, p1: AudioAttributes!): Unit' is deprecated. Deprecated in Java.
-exception:         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 400), 0),
-exception:              ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
 exception:                                              ^^^^^^^^^^^^^^^^^^^
@@ -184,12 +181,6 @@ exception:                                                               ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:         overridePendingTransition(0, 0)
-exception:         ^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:48:13: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:             overridePendingTransition(0, 0)
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
 exception:                                     ^^
@@ -268,9 +259,6 @@ exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/screenshot/ScreenCaptureService.kt:72:44: warning: 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-exception:                 val data: Intent? = intent.getParcelableExtra("data")
-exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
@@ -359,9 +347,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797927141565.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797931340291.json
 
-BUILD SUCCESSFUL in 4m 5s
+BUILD SUCCESSFUL in 6m 29s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -392,8 +380,12 @@ Daemon will be stopped at the end of the build
 > Task :app:compressDebugAssets
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
+
 > Task :app:kspDebugKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
 
@@ -544,9 +536,6 @@ If it does not look related to your configuration, please file an issue with log
 exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
 exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/alarm/AlarmRingService.kt:107:14: warning: 'fun vibrate(p0: VibrationEffect!, p1: AudioAttributes!): Unit' is deprecated. Deprecated in Java.
-exception:         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 400), 0),
-exception:              ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
 exception:                                              ^^^^^^^^^^^^^^^^^^^
@@ -556,12 +545,6 @@ exception:                                                               ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:         overridePendingTransition(0, 0)
-exception:         ^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:48:13: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:             overridePendingTransition(0, 0)
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
 exception:                                     ^^
@@ -640,9 +623,6 @@ exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/screenshot/ScreenCaptureService.kt:72:44: warning: 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-exception:                 val data: Intent? = intent.getParcelableExtra("data")
-exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
@@ -731,9 +711,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797927386850.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797931729617.json
 
-BUILD SUCCESSFUL in 3m 54s
+BUILD SUCCESSFUL in 6m 46s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -757,9 +737,9 @@ Daemon will be stopped at the end of the build
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:parseReleaseLocalResources
 
 > Task :app:processReleaseMainManifest
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/main/AndroidManifest.xml:26:5-99 Warning:
@@ -772,20 +752,20 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:29 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
-> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:validateSigningRelease
 > Task :app:parseReleaseIntegrityConfig
-> Task :app:processReleaseResources
+> Task :app:validateSigningRelease
 > Task :app:mergeReleaseNativeLibs
+> Task :app:processReleaseResources
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
@@ -933,9 +913,6 @@ If it does not look related to your configuration, please file an issue with log
 exception: app/src/main/java/com/handytools/app/tools/OverlayBubble.kt:139:84: warning: 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 exception:     ).apply { gravity = Gravity.BOTTOM; softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE }
 exception:                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/alarm/AlarmRingService.kt:107:14: warning: 'fun vibrate(p0: VibrationEffect!, p1: AudioAttributes!): Unit' is deprecated. Deprecated in Java.
-exception:         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 400), 0),
-exception:              ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/audiolab/AudioLabScreen.kt:189:46: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
 exception:                                              ^^^^^^^^^^^^^^^^^^^
@@ -945,12 +922,6 @@ exception:                                                               ^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/builder/VideoSteps.kt:209:127: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             val ok = com.handytools.app.tools.studio.Reels.export(ctx, Composition.Builder(listOf(androidx.media3.transformer.EditedMediaItemSequence(listOf(item)))).build(), out) { p -> progress(0.6 + 0.4 * p) }
 exception:                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:25:9: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:         overridePendingTransition(0, 0)
-exception:         ^^^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/clipboard/SaveClipActivity.kt:48:13: warning: 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-exception:             overridePendingTransition(0, 0)
-exception:             ^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/contacts/ContactStore.kt:78:37: warning: 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 exception:                     CommonDataKinds.Im.CONTENT_ITEM_TYPE -> if (d1.isNotBlank()) b.socials.add(Labeled(c.getString(7)?.takeIf { it.isNotBlank() } ?: "Chat", d1.trim()))
 exception:                                     ^^
@@ -1029,9 +1000,6 @@ exception: ^^^^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ShareToolScreen.kt:501:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/screenshot/ScreenCaptureService.kt:72:44: warning: 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-exception:                 val data: Intent? = intent.getParcelableExtra("data")
-exception:                                            ^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/seeread/SeeReadScreen.kt:135:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
@@ -1141,9 +1109,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797927622514.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797932136313.json
 
-BUILD SUCCESSFUL in 6m 35s
+BUILD SUCCESSFUL in 10m 51s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1176,3 +1144,6 @@ BUILD SUCCESSFUL in 6m 35s
    com.handytools.app.tools.findphone.FindPhoneService microphone
 == target SDK 36
 OK: no ads, no advertising ID, nothing undeclared
+  public static final boolean DEBUG = false;
+  public static final int VERSION_CODE = 526;
+  public static final boolean INTERNAL_UNLOCK = true;
