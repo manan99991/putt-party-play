@@ -13,6 +13,9 @@ narrow runs of the named tests on the restarted build Mac: 51182045801, 51187381
 **The freeze tests were the Mac.** With memory free, all 6 passed twice. Longest hold: 0.7 to 1.1 s with the test driving the app (limit 1.8 s),
 0.4 to 0.6 s when the app is simply opened. A real phone has not been measured.
 
+Where those 0.4 to 0.6 s go (the main thread watched every 2 ms on Home, Contacts and File options, run 51192714041): loading the simulator's own frameworks
+and Swift looking up types. The app's own longest piece is about 50 ms, laying out Home. No file, contact, photo or network work was seen on the main thread there.
+
 ## Whole-app changes
 
 | Change | Reaches | Test | Written | CI | Phone |
