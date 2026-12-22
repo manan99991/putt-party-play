@@ -28,7 +28,7 @@ struct ToolImportSheet: View {
                             BlockBadge(block: s.block)
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: HandySpacing.s8) {
-                                    Text("\(i + 1). \(s.block.title)").font(HandyFont.bodyStrong)
+                                    Text("\(i + 1). \(L(s.block.title))").font(HandyFont.bodyStrong)
                                     if s.block.isProStep, !store.isPremium { ProTag() }
                                 }
                                 Text(s.block.blurb).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

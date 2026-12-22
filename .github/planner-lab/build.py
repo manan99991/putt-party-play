@@ -39,7 +39,7 @@ struct StampPlan { static let standard = StampPlan(); var text = "signature:0.7,
 enum ChainMedia { static func unavailable(_ b: Block) -> String? { nil } }
 enum ListFormatter { static func localizedString(byJoining a: [String]) -> String { a.joined(separator: ", ") } }''')
 open(out + '/Sources/lab/Model.swift', 'w').write('import Foundation\n' + '\n\n'.join(parts))
-for f in ('ChainPlanner', 'PlanCheck', 'PlanComplete', 'PlanReader', 'RuleWords'): open(f'{out}/Sources/lab/{f}.swift', 'w').write(read(E + f + '.swift'))
+for f in ('ChainPlanner', 'PlanCheck', 'PlanComplete', 'PlanReader', 'RuleWords', 'ShowOnce'): open(f'{out}/Sources/lab/{f}.swift', 'w').write(read(E + f + '.swift'))
 # conditions: exact steps and rules
 strip = lambda s: re.sub(r'^(@testable )?import (XCTest|HandyTools)\n', '', s, flags=re.M)
 open(out + '/Sources/lab/Requests.swift', 'w').write(strip(read('ios/HandyToolsTests/PlannerRequests.swift')))
@@ -95,6 +95,7 @@ for f in ('ChainRunnerTests.swift', 'EngineTests.swift', 'PlanCompleteTests.swif
             fs.append(b)
         if fs: tests.append(f'final class {m.group(1)}: XCTestCase {{\n{helpers}{chr(10).join(fs)}\n}}')
 os.makedirs(out + '/Tests/labTests', exist_ok=True)
+open(out + '/Tests/labTests/ShowOnce.swift', 'w').write(read(T + 'ShowOnceReadTests.swift').replace('@testable import HandyTools', '@testable import lab'))
 open(out + '/Tests/labTests/Old.swift', 'w').write('import XCTest\n@testable import lab\n\n' + '\n\n'.join(tests))
 open(out + '/Package.swift', 'w').write('''// swift-tools-version:5.9
 import PackageDescription

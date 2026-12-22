@@ -607,7 +607,7 @@ struct Chain: Codable, Equatable, Identifiable {
             for k in kinds {
                 guard let next = s.gives(from: k) else {
                     if let m = maybe, k != kinds.last { return "Step \(m + 1) only runs sometimes. When it doesn't, step \(i + 1), \(s.block.title), gets \(k.label) but needs \(s.takes.label)." }
-                    return "Step \(i + 1), \(s.block.title), needs \(s.block.takes.label) but gets \(k.label)."
+                    return "Step \(i + 1), \(L(s.block.title)), needs \(s.block.takes.label) but gets \(k.label)."
                 }
                 if !out.contains(next) { out.append(next) }
             }
@@ -1729,12 +1729,16 @@ enum ChainText {
         let into = Set(c.steps.filter { $0.block == .translate }.map { languageCode($0.settings["to"]) })
         guard !into.isEmpty else { return false }
         let said = languages.filter { n.range(of: "\\b(?:into|in|to) \(NSRegularExpression.escapedPattern(for: $0.name))\\b", options: [.regularExpression, .caseInsensitive]) != nil }
+        // The same in the app's other languages, where the name says "Traducir (Español)".
+        let own = languages.filter { L($0.name) != $0.name && n.localizedCaseInsensitiveContains("(\(L($0.name))") }
+        if !own.isEmpty { return !own.contains { into.contains($0.code) } }
         return !said.isEmpty && !said.contains { into.contains($0.code) }
     }
 
     /// A tool's name as a plain sentence from its steps: "Strip location, convert format and make a PDF —
     /// then email it". Sizes are named ("Shrink the PDF under 5 MB").
     static func sentence(_ chain: Chain) -> String {
+        if L("Tidy text") != "Tidy text" { return ownSentence(chain) }
         let parts: [String] = chain.steps.enumerated().map { i, st in
             var t = st.block.title
             if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { t += " under \(mb) MB" }
@@ -1753,6 +1757,28 @@ enum ChainText {
         default: break
         }
         return body
+    }
+
+    /// The same in the app's other languages, as steps with arrows: joining them with "and" would need each language's grammar.
+    private static func ownSentence(_ chain: Chain) -> String {
+        var parts: [String] = chain.steps.map { st in
+            var t = L(st.block.title), more: [String] = []
+            if let mb = st.settings["mb"], !mb.isEmpty, [.pdfShrink, .shrinkImage, .videoShrink].contains(st.block) { more.append("\(mb) MB") }
+            if st.block == .translate, let l = languages.first(where: { $0.code == languageCode(st.settings["to"]) }) { more.append(L(l.name)) }
+            if st.block == .voiceChange, let v = voices.first(where: { $0.id == st.settings["voice"] }) { more.append(L(v.name)) }
+            if st.each == true { more.append(L(st.takes == .pdf ? "every page" : "line by line")) }
+            if let r = st.only, !r.isBlank { more.append(r.label) }
+            if !more.isEmpty { t += " (" + more.joined(separator: ", ") + ")" }
+            return t
+        }
+        guard !parts.isEmpty else { return L("My tool") }
+        if parts.count > 4 { parts = [parts[0], "+\(parts.count - 1)"] }
+        switch chain.finish?.kind {
+        case .mail?: parts.append(L("Email it"))
+        case .message?: parts.append(L("Text it"))
+        default: break
+        }
+        return parts.joined(separator: " → ")
     }
 
     /// The name shown in lists: a name the person typed, unless it's empty, "My tool", or the raw request

@@ -450,8 +450,8 @@ struct ShareRunView: View {
                         HStack(spacing: 12) {
                             if let b = c.steps.last?.block { BlockBadge(block: b, size: 40) }
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(c.name).font(.body.weight(.semibold)).foregroundStyle(.primary)
-                                Text(c.steps.map(\.block.title).joined(separator: " → ")).font(.footnote).foregroundStyle(.secondary)
+                                Text(L(c.name)).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                Text(c.steps.map { L($0.block.title) }.joined(separator: " → ")).font(.footnote).foregroundStyle(.secondary)
                             }
                         }
                         .padding(.vertical, 2)

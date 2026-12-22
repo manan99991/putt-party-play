@@ -108,4 +108,27 @@ final class StepRuleTests: XCTestCase {
         XCTAssertEqual(ChainText.autoName(tool([ChainStep(block: .voiceChange, settings: ["voice": "robot"])])).lowercased().contains("robot"), true)
         XCTAssertEqual(ChainText.autoName(tool([ChainStep(block: .hideSensitive, each: true)])), "Hide faces and numbers on every page")
     }
+
+    /// Every step, every "only if" and the tool's own name in each of the app's languages; nothing left in English or half filled in.
+    func testStepsRulesAndNamesAreInEveryLanguage() {
+        let before = Localizer.chosen; defer { Localizer.shared.use(before) }
+        Localizer.shared.use("en")
+        let rules = [ChainKind.text, .image, .pdf, .video].flatMap { StepRule.tests(for: $0) }.flatMap { [StepRule(test: $0, value: "7"), StepRule(test: $0, value: "7", not: true)] }
+        let english = rules.map(\.label)
+        for code in ["es", "fr", "de", "it", "pt", "hi", "ja", "zh"] {
+            Localizer.shared.use(code)
+            for b in Block.allCases { XCTAssertTrue(L(b.title) != b.title || b.title == "Sticker", "\(code): \(b.title)") }
+            for (r, e) in zip(rules, english) {
+                XCTAssertNotEqual(r.label, e, code); XCTAssertFalse(r.label.contains("%"), "\(code): \(r.label)")
+                if r.test != .tall { XCTAssertTrue(r.label.contains("7"), "\(code): \(r.label)") }
+            }
+            let t = tool([ChainStep(block: .pdfText), ChainStep(block: .translate, settings: ["to": "es"], only: rules.first { $0.test == .says })])
+            let name = ChainText.autoName(t)
+            XCTAssertFalse(name.contains("Read the PDF") || name.contains("only if"), "\(code): \(name)")
+            var other = t; other.steps[1].settings["to"] = "fr"
+            XCTAssertFalse(ChainText.outdated(name, t)); XCTAssertTrue(ChainText.outdated(name, other), "\(code): \(name) no longer says what it does")
+        }
+        Localizer.shared.use("es")
+        XCTAssertEqual(ChainText.autoName(tool([ChainStep(block: .hideSensitive, each: true)])), "Ocultar caras y números (cada página)")
+    }
 }

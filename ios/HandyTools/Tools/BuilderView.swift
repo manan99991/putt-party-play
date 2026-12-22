@@ -535,6 +535,10 @@ struct BuilderView: View {
     /// "close this page" and comes back once that thing is done.
     @State private var backToMine = false
     @State private var showTemplates = false
+    /// "Show it once": the page, and what it worked out, opened in the editor once the page has closed.
+    @State private var showingOnce = false
+    @State private var onceSteps: Chain?
+    @State private var editExample: ChainPayload?
     /// The Home category tab last picked, remembered between visits.
     @AppStorage("tenzy.homeTab") private var homeTab = "camera"
     @AppStorage(HomeShelves.businessKey) private var businessOn = false
@@ -604,9 +608,16 @@ struct BuilderView: View {
         }
         // 11 Dec: Settings › How Tenzy works › Show me one opened this page only for the demo; closing the demo left a
         // Home-looking page inside Settings with no tab bar. The page goes away with the demo.
-        .sheet(item: $editing, onDismiss: { returnToMine(); if showDemo { dismissPage() } }) { c in
+        .sheet(isPresented: $showingOnce, onDismiss: { if let c = onceSteps { onceSteps = nil; editing = c } }) {
             NavigationStack {
-                ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk) { saved in
+                ShowOnceView { c, before, unsure in
+                    editGood = []; editGaps = []; editAsk = ""; editHint = unsure.map { L($0) }; editExample = before; onceSteps = c
+                }
+            }
+        }
+        .sheet(item: $editing, onDismiss: { editExample = nil; returnToMine(); if showDemo { dismissPage() } }) { c in
+            NavigationStack {
+                ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk, example: editExample) { saved in
                     if let i = mine.firstIndex(where: { $0.id == saved.id }) { mine[i] = saved; persist(); editing = nil; editHint = nil }
                     else if BuilderLimits.canSave(savedCount: mine.count, isPremium: StoreManager.shared.isPremium) { mine.append(saved); persist(); editing = nil; editHint = nil }
                     else { proForSave() }   // keep the editor open so the built tool isn't lost; Save works again after upgrading
@@ -814,7 +825,7 @@ struct BuilderView: View {
                                             .font(.nunito(size: 24)).foregroundStyle(pickedTools.contains(c.id) ? HandyColor.accent : HandyColor.textSecondary)
                                         if let f = c.steps.first { BlockBadge(block: f.block) }
                                         VStack(alignment: .leading, spacing: 2) {
-                                            Text(ChainText.displayName(c)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(2).multilineTextAlignment(.leading)
+                                            Text(L(ChainText.displayName(c))).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(2).multilineTextAlignment(.leading)
                                             if let when = c.schedule {
                                                 Label(when.label(uses24h: ToolSchedules.uses24h), systemImage: "bell").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                                             }
@@ -1690,6 +1701,17 @@ struct BuilderView: View {
                     buildTile("My helpers", mine.isEmpty ? "The ones you make land here" : "\(mine.count) \(L("saved"))", "tray.full.fill", 0x0EA5E9)
                 }.buttonStyle(.plain).accessibilityIdentifier("build-mine")
             }
+            Button { showingOnce = true } label: {
+                HStack(spacing: HandySpacing.s12) {
+                    Image(systemName: "arrow.left.arrow.right.square.fill").font(.nunito(size: 26, weight: .bold)).foregroundStyle(HandyColor.accent).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Show it once")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                        Text(L("Give a before and an after. Tenzy works out the steps.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                }.cardStyle(padding: HandySpacing.s12).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityIdentifier("build-show-once")
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "Or just say it", icon: "sparkles")
                 hero
@@ -2291,7 +2313,7 @@ struct BuilderView: View {
         HStack(spacing: HandySpacing.s12) {
             if let f = c.steps.first { BlockBadge(block: f.block) }
             VStack(alignment: .leading, spacing: 2) {
-                Text(ChainText.displayName(c)).font(HandyFont.bodyStrong).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                Text(L(ChainText.displayName(c))).font(HandyFont.bodyStrong).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 Text(c.about).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
                 if let when = c.schedule {
                     Label(when.label(uses24h: ToolSchedules.uses24h), systemImage: "bell").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
@@ -2340,6 +2362,8 @@ private struct ChainEditor: View {
     var good: [String] = []
     var gaps: [String] = []
     var ask: String = ""
+    /// The person's own thing to try the steps on from the start (what "Show it once" was given).
+    var example: ChainPayload? = nil
     var onSave: (Chain) -> Void
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var store = StoreManager.shared
@@ -2432,6 +2456,7 @@ private struct ChainEditor: View {
             ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } }
             ToolbarItem(placement: .confirmationAction) { Button(L("Save")) { if !store.isPremium && chain.needsPro { showPro = true } else { var c = chain; c.name = ChainText.savedName(c); UsualChoices.note(c, before: ChainStore.load().first { $0.id == c.id }); onSave(c) } }.disabled(!valid) }
         }
+        .onAppear { if own == nil, let example, let k = chain.startsWith, example.kind.feeds(k) { own = example } }
         .task(id: chain.steps) {
             // Yours was picked for another kind of start: back to the sample.
             if let o = own, let k = chain.startsWith, !o.kind.feeds(k) { own = nil }
@@ -2533,16 +2558,16 @@ private struct ChainEditor: View {
                 Section(g.goal) {
                     ForEach(g.blocks) { b in
                         if b.isProStep, !store.isPremium {
-                            Button { showPro = true } label: { Label("\(b.title) — Pro", systemImage: "lock.fill") }
+                            Button { showPro = true } label: { Label("\(L(b.title)) — Pro", systemImage: "lock.fill") }
                         } else {
-                            Button { chain.steps.append(ChainStep(block: b, settings: UsualChoices.start(b, standard: defaults(b)))) } label: { Label(b.title, systemImage: b.icon) }
+                            Button { chain.steps.append(ChainStep(block: b, settings: UsualChoices.start(b, standard: defaults(b)))) } label: { Label(L(b.title), systemImage: b.icon) }
                         }
                     }
                 }
             }
             if !missing.isEmpty {
                 Section(L("Not on this phone")) {
-                    ForEach(missing) { b in Button {} label: { Label(b.title, systemImage: b.icon) }.disabled(true) }
+                    ForEach(missing) { b in Button {} label: { Label(L(b.title), systemImage: b.icon) }.disabled(true) }
                 }
             }
         } label: {
@@ -2665,7 +2690,7 @@ private struct ChainEditor: View {
                 BlockBadge(block: s.block)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: HandySpacing.s8) {
-                        Text("\(i + 1). \(s.block.title)").font(HandyFont.bodyStrong)
+                        Text("\(i + 1). \(L(s.block.title))").font(HandyFont.bodyStrong)
                         if s.block.isProStep, !store.isPremium { ProTag() }
                     }
                     Text(s.block.blurb).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -3200,7 +3225,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     private var hero: some View {
         ToolHero(title: chain.name, subtitle: chain.about, tint: heroBlock.tint,
-                 steps: chain.steps.map { ($0.block.icon, $0.block.title) },
+                 steps: chain.steps.map { ($0.block.icon, L($0.block.title)) },
                  hint: chain.wants.map { "Works best with \($0)." }) {
             BlockBadge(block: heroBlock, size: 52)
         }
@@ -3382,7 +3407,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // 0.3 s tick of ANY export (an autorun shrinking a video, too) redrew the whole Build page, and on a slow
                     // phone the main thread stayed busy for 30 s+.
                     LiveWorkingCard(tint: heroBlock.tint, icon: heroBlock.icon, fallback: progressValue > 0 ? progressValue : nil,
-                                label: progress.isEmpty ? chain.steps.first.map { "\($0.block.title)…" } ?? "" : progress,
+                                label: progress.isEmpty ? chain.steps.first.map { "\(L($0.block.title))…" } ?? "" : progress,
                                 note: runNotes.isEmpty ? "New picks wait until this is done." : runNotes.joined(separator: " ")) {
                         runTask?.cancel(); runTask = nil
                         busy = false; progress = ""; progressValue = 0; RunProgress.shared.end()
@@ -4491,7 +4516,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         // "Keep only the sound — keeps only the sound" said the same thing twice: show the line once.
-                        Text(line.block.does.lowercased().split(separator: " ").dropFirst() == line.block.title.lowercased().split(separator: " ").dropFirst() ? line.block.title : "\(line.block.title) — \(line.block.does)")
+                        Text(L(line.block.title) != line.block.title ? L(line.block.title) : line.block.does.lowercased().split(separator: " ").dropFirst() == line.block.title.lowercased().split(separator: " ").dropFirst() ? line.block.title : "\(line.block.title) — \(line.block.does)")
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         switch line.mark {
                         case .ran: EmptyView()
@@ -4536,11 +4561,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     static func words(_ f: ChainRunner.Failure) -> String {
         switch f {
         case .invalid(let s): return s
-        case .wrongInput(let b): return "\(b.title) can't use that — it needs \(b.needs)."
+        case .wrongInput(let b): return "\(L(b.title)) can't use that — it needs \(b.needs)."
         case .nothingFound(let b):
             let tail = b.takes == .image ? " Try a clearer or closer photo." : ""
-            return "\(b.title) works best with \(b.needs).\(tail)"
-        case .failed(let b): return "\(b.title) couldn't finish. Give it another go."
+            return "\(L(b.title)) works best with \(b.needs).\(tail)"
+        case .failed(let b): return "\(L(b.title)) couldn't finish. Give it another go."
         }
     }
 
