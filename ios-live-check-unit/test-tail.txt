@@ -1,40 +1,40 @@
-2026-12-22 03:26:24.152924-0600 HandyTools[4085:1734804] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:24.156103-0600 HandyTools[4085:1734804] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 03:26:24.789206-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:26:24.789420-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:24.789552-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:24.789821-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-), NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)}
-2026-12-22 03:26:24.795815-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:26:24.796046-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:24.796203-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:24.796504-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:26:24.833482-0600 HandyTools[4085:1734673] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
-2026-12-22 03:26:24.946889-0600 HandyTools[4085:1734673] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:24.947201-0600 HandyTools[4085:1734673] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:24.950597-0600 HandyTools[4085:1734430] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 03:26:25.495998-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:26:25.496107-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:25.496207-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:25.496398-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:26:25.499652-0600 HandyTools[4085:1734430] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
-2026-12-22 03:26:25.499721-0600 HandyTools[4085:1734430] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:25.499791-0600 HandyTools[4085:1734430] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-22 03:26:25.499947-0600 HandyTools[4085:1734430] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
-    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
-)}
-2026-12-22 03:26:25.526966-0600 HandyTools[4085:1734432] [IPC] Passing along InferenceError::hostFailed::InferenceError::inferenceFailed::Encountered an unknown special token: com.apple.fm.language.safety_guardrail. in response to ExecuteRequest
-2026-12-22 03:26:25.619088-0600 HandyTools[4085:1734432] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:25.619371-0600 HandyTools[4085:1734432] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-MATRIX|receipt-to-row|repeat|750,750,750,751,751,751MB
-MATRIX|tidy-text|repeat|751,751,751,751,751,751MB
-MATRIX|text-to-qr|repeat|751,751,751,751,751,751MB
-MATRIX|pdf-join|repeat|751,751,751,751,751,751MB
-2026-12-22 03:26:25.676703-0600 HandyTools[4085:1734673] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 03:26:26.560517-0600 HandyTools[4085:1734673] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-22 03:26:27.439658-0600 HandyTools[4085:1734674] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'HandyToolsTests.xctest' failed at 2026-12-22 03:31:33.606.
+	 Executed 1294 tests, with 37 tests skipped and 23 failures (0 unexpected) in 2105.630 (2106.009) seconds
+Test Suite 'All tests' failed at 2026-12-22 03:31:33.607.
+	 Executed 1294 tests, with 37 tests skipped and 23 failures (0 unexpected) in 2105.630 (2106.010) seconds
+2026-12-22 03:31:46.102 xcodebuild[4058:1658725] [MT] IDETestOperationsObserverDebug: 2126.688 elapsed -- Testing started completed.
+2026-12-22 03:31:46.102 xcodebuild[4058:1658725] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 03:31:46.102 xcodebuild[4058:1658725] [MT] IDETestOperationsObserverDebug: 2126.688 sec, +2126.688 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+Failing tests:
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	EffectFidelityTests.testEveryStyleShowsEveryPhotoUprightInItsOwnColours()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	FlowMatrixTests.testEveryReadyMadeFlowOnARealisticFile()
+	StepRuleTests.testAPhotoStepOnEveryPageOfAPDF()
+	ToolLinkSafetyTests.testEveryReadyMadeToolTravelsWhole()
+
+** TEST EXECUTE FAILED **
+
+Testing started

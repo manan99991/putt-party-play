@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoShrinkReportsProgressThatOnlyMovesForward]' passed (0.532 seconds).
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' started.
-Test Case '-[HandyToolsTests.FixItTests testADisplayCodeFindsItsFix]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' started.
-Test Case '-[HandyToolsTests.FixItTests testDangerousCarLightsSayStop]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' started.
-Test Case '-[HandyToolsTests.FixItTests testDisplayMixUpsStillMatch]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' started.
-Test Case '-[HandyToolsTests.FixItTests testEveryAnswerSaysWhatToDo]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' started.
-Test Case '-[HandyToolsTests.FixItTests testOrdinaryWordsAreNotCodes]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheBrandOnScreenWins]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' started.
-Test Case '-[HandyToolsTests.FixItTests testTheSearchLinkCarriesTheQuestion]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' started.
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryFlowSaysSoOnADamagedOrEmptyFile]' passed (0.155 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' started.
-2026-12-22 03:12:11.488646-0600 HandyTools[4085:1700665] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:12:11.489131-0600 HandyTools[4085:1700665] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:12:25.528055-0600 HandyTools[4085:1701570] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:12:25.528389-0600 HandyTools[4085:1701570] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:12:28.687923-0600 HandyTools[4085:1701568] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:12:28.688223-0600 HandyTools[4085:1701568] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-notes".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-notes never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "memo-to-tasks".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - memo-to-tasks never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "video-words".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - video-words never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "meeting-email".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - meeting-email never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "voice-spanish".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - voice-spanish never finished
-<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "reel-captions".
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - reel-captions never finished
-2026-12-22 03:24:07.440208-0600 HandyTools[4085:1716314] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:24:07.440518-0600 HandyTools[4085:1716314] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:25:26.021345-0600 HandyTools[4085:1731949] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:25:26.021626-0600 HandyTools[4085:1731949] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile]' failed (795.538 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' started.
-2026-12-22 03:25:26.338290-0600 HandyTools[4085:1733129] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:25:26.338599-0600 HandyTools[4085:1733129] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-Test Case '-[HandyToolsTests.FlowMatrixTests testEveryStepAndTheCommonPairs]' passed (42.984 seconds).
-Test Case '-[HandyToolsTests.FlowMatrixTests testRunningFlowsAgainAndAgainStaysStable]' started.
-2026-12-22 03:26:21.984929-0600 HandyTools[4085:1734433] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:21.985222-0600 HandyTools[4085:1734433] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:22.662407-0600 HandyTools[4085:1734433] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:22.662827-0600 HandyTools[4085:1734433] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:23.347292-0600 HandyTools[4085:1734431] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:23.347591-0600 HandyTools[4085:1734431] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:24.152655-0600 HandyTools[4085:1734804] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:24.152924-0600 HandyTools[4085:1734804] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:24.946889-0600 HandyTools[4085:1734673] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:24.947201-0600 HandyTools[4085:1734673] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
-2026-12-22 03:26:25.619088-0600 HandyTools[4085:1734432] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog} in response to ExecuteRequest
-2026-12-22 03:26:25.619371-0600 HandyTools[4085:1734432] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.modelcatalog}
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (0.441 seconds).
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
+Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (1.647 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.069 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.296 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.410 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.649 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' skipped (0.113 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTranslationNeverOffersTheLanguageItsAlreadyIn]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
