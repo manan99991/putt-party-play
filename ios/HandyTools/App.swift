@@ -95,8 +95,8 @@ struct TenzyApp: App {
                     }
                 }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
-                if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
-                if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
+                if p == .active, !Launch.uitest { Task { await Launch.settled(); await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
+                if p == .active, !Launch.uitest { Task { @MainActor in await Launch.settled(); await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
                 // The photo index (Search My Photos, the smart photo picker) builds quietly: a little after Tenzy
                 // opens, gently, and only the photos it hasn't read yet. Leaving the app saves where it got to.
                 if p == .active, !Launch.uitest, !Launch.sample {
@@ -120,7 +120,8 @@ struct TenzyApp: App {
                 RatingAsk.noteLaunch()
                 Task { await JobLive.clearLeftovers() }
                 FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
-                TenzyShortcuts.updateAppShortcutParameters()   // Siri learns every tool name, in the chosen language
+                if Launch.shownAt == nil { Launch.shownAt = Date() }
+                Task { await Launch.settled(); TenzyShortcuts.updateAppShortcutParameters() }   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
                 // A file opened in Tenzy from the Share sheet / "Open in…" (Files, Downloads, Mail, Safari…):
@@ -607,6 +608,15 @@ enum AppEnv {
 }
 
 enum Launch {
+    /// When the first screen appeared. Work nobody is waiting for starts a moment after it (22 Dec: the morning summary and
+    /// the "For you" cards read the contacts while the first screen was being drawn, and both queued for the same system
+    /// lock: 2.5 s on the build Mac before Home could be touched).
+    @MainActor static var shownAt: Date?
+    @MainActor static func settled() async {
+        for _ in 0..<100 where shownAt == nil { try? await Task.sleep(for: .milliseconds(100)) }
+        let left = 1.2 - Date().timeIntervalSince(shownAt ?? .distantPast)
+        if left > 0 { try? await Task.sleep(for: .seconds(left)) }
+    }
     static var args: [String] { ProcessInfo.processInfo.arguments }
     static var route: String? { args.firstIndex(of: "-route").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } }
     static var screenshots: Bool { args.contains("-screenshots") }

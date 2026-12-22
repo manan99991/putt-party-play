@@ -559,7 +559,11 @@ struct BuilderView: View {
         let r = await ReadyForYou.scan()
         withAnimation(.easeOut(duration: HandyMotion.fast)) { ready = r }
     }
+    @State private var gathering = false
     private func loadForYou() async {
+        guard !gathering else { return }   // the page appearing and the app becoming active both ask, together
+        gathering = true; defer { gathering = false }
+        await Launch.settled()
         let f = await ForYou.gather()
         let c = ForYou.cards(f, hidden: ForYou.hidden, off: ForYou.off)
         withAnimation(.easeOut(duration: HandyMotion.fast)) { forYou = c; facts = f }
