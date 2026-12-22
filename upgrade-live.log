@@ -1,4 +1,4 @@
-commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:49:09)
+commit edb037a75bf09cf8bd58aec693da2ec63322753d run 51008516698 (still running, 08:52:10)
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' started.
 Test Case '-[HandyToolsTests.AmountTests testAPriceSurvivesTheBox]' passed (0.016 seconds).
 Test Case '-[HandyToolsTests.AmountTests testTypedAmounts]' started.
@@ -503,3 +503,13 @@ MATRIX|lecture-summary|HANG|90.0s|
 MATRIX|meeting-email|speech permission 0 (0 not asked, 1 refused, 3 allowed)
 <unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "lecture-summary".
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - lecture-summary never finished
+MATRIX|meeting-email|HANG|90.0s|
+MATRIX|voice-spanish|speech permission 0 (0 not asked, 1 refused, 3 allowed)
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "meeting-email".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - meeting-email never finished
+MATRIX|voice-spanish|HANG|90.0s|
+<unknown>:0: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : Asynchronous wait failed: Exceeded timeout of 90 seconds, with unfulfilled expectations: "voice-spanish".
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FlowMatrixTests.swift:231: error: -[HandyToolsTests.FlowMatrixTests testEveryReadyMadeFlowOnARealisticFile] : failed - voice-spanish never finished
+MATRIX|form-portal|UNPROVEN|1.2s|needs a saved signature: invalid("Sign and stamp needs your signature first. In Tenzy, open this tool and tap Draw my signature — it\'s kept for next time.")
+MATRIX|doc-portal|PASS|1.4s|
+MATRIX|id-portal|PASS|0.1s|
