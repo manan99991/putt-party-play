@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
+import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.SafeBitmap
 import com.handytools.app.tools.Share
