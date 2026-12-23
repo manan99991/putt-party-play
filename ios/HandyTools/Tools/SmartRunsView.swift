@@ -602,9 +602,14 @@ private struct UnreadRow: View {
     }
 }
 
-private struct ReceiptEntryCard: View {
+struct ReceiptEntryCard: View {
     let entry: SmartReceipts.Entry
+    /// The receipt itself, small, so each card can be checked against its photo.
+    var picture: UIImage? = nil
+    /// Where an edit goes: the autorun's list, unless the page keeps its own.
+    var change: ((SmartReceipts.Entry) -> Void)? = nil
     let skip: () -> Void
+    private func keep(_ e: SmartReceipts.Entry) { if let change { change(e) } else { store.update(e) } }
     @ObservedObject private var store = SmartRunStore.shared
     @State private var shop = ""
     @State private var total = ""
@@ -621,6 +626,7 @@ private struct ReceiptEntryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack {
+                if let picture { Image(uiImage: picture).resizable().scaledToFill().frame(width: 44, height: 56).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous)).accessibilityHidden(true) }
                 Label(L(entry.from.hasPrefix("PDF") ? "PDF" : entry.from), systemImage: entry.from.hasPrefix("PDF") ? "doc.richtext" : "photo")
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 if entry.from.hasPrefix("PDF: ") { Text(String(entry.from.dropFirst(5))).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
@@ -656,7 +662,7 @@ private struct ReceiptEntryCard: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
             }
             if entry.keep != nil {
-                Toggle(isOn: Binding(get: { entry.keep == true }, set: { var e = entry; e.keep = $0; store.update(e) })) {
+                Toggle(isOn: Binding(get: { entry.keep == true }, set: { var e = entry; e.keep = $0; keep(e) })) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(L("Also keep it in Warranty")).font(HandyFont.caption.weight(.semibold))
                         Text(keepLine).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -665,7 +671,7 @@ private struct ReceiptEntryCard: View {
             }
             if let b = entry.block {
                 Label(L(b), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
-                Toggle(isOn: Binding(get: { entry.confirmed }, set: { var e = entry; e.confirmed = $0; store.update(e) })) {
+                Toggle(isOn: Binding(get: { entry.confirmed }, set: { var e = entry; e.confirmed = $0; keep(e) })) {
                     Text(L("I've checked it against the receipt, add it as shown")).font(HandyFont.caption)
                 }.tint(HandyColor.amber)
             }
@@ -693,7 +699,7 @@ private struct ReceiptEntryCard: View {
         var e = entry
         e.merchant = shop.trimmingCharacters(in: .whitespaces)
         e.total = Amount.parse(total); e.tax = tax.trimmingCharacters(in: .whitespaces).isEmpty ? nil : Amount.parse(tax)
-        if e != entry { store.update(e) }
+        if e != entry { keep(e) }
     }
 }
 

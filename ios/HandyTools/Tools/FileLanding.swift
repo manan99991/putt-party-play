@@ -16,7 +16,24 @@ import AppIntents
 enum FileLanding {
     /// Copies a picked or opened file into Tenzy's own folder (it may only be readable for a moment), name kept.
     /// A file already inside Tenzy (iOS's Inbox copy, a staged copy) is used where it is.
+    /// One whose name says nothing about it (".img", ".bin", no ending) gets the ending of what it really is (FileSniff).
     nonisolated static func stage(_ url: URL) -> URL? {
+        guard let u = brought(url) else { return nil }
+        let was = u.pathExtension.lowercased()
+        guard FileSniff.vague.contains(was) || FileKind.of(ext: was) == .other && UTType(filenameExtension: was)?.isDeclared != true, let real = FileSniff.ext(of: u) else { return u }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("landed-\(UUID().uuidString.prefix(8))", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let stem = FileSniff.vague.contains(was) ? u.deletingPathExtension().lastPathComponent : u.lastPathComponent
+        let named = dir.appendingPathComponent((stem.isEmpty ? "File" : stem) + "." + real)
+        return (try? FileManager.default.copyItem(at: u, to: named)) != nil ? named : u
+    }
+    /// A picture as every photo tool takes it: the file itself when it's a JPEG, PNG or HEIC (hidden details kept), anything else opened.
+    /// What it is comes from the file, not its name.
+    nonisolated static func photo(_ u: URL) -> (small: UIImage, item: ChainPayload)? {
+        guard let real = FileSniff.pictureExt(u), let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
+        return (small, ChainPayload.isPhoto(real) ? .file(d, ext: real) : .image(BigPhoto.open(d) ?? small))
+    }
+    nonisolated private static func brought(_ url: URL) -> URL? {
         let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path
         if url.standardizedFileURL.path.hasPrefix(home), fm.isReadableFile(atPath: url.path) { return url }
@@ -35,14 +52,11 @@ enum FileLanding {
         let staged = urls.compactMap { stage($0) }
         if staged.count > 1 {
             // Several photos and nothing else: the photo page that already handles many (collage, one PDF, GIF…).
-            if staged.allSatisfy({ FileKind.of(ext: $0.pathExtension) == .image && ChainPayload.isPhoto($0.pathExtension) }),
-               let first = try? Data(contentsOf: staged[0]) {
-                let rest = staged.dropFirst().compactMap { u -> (UIImage, ChainPayload)? in
-                    guard let d = try? Data(contentsOf: u), let small = UIImage.downsampled(d, maxDimension: 2048) else { return nil }
-                    return (small, .file(d, ext: u.pathExtension.lowercased()))
-                }
-                var g = Given(payload: .file(first, ext: staged[0].pathExtension.lowercased()), label: "\(staged.count) photos",
-                              more: rest.map(\.0), moreFiles: rest.map(\.1))
+            // 23 Dec: any kind of picture counts (WebP, GIF, TIFF, BMP, AVIF…). One WebP among four receipts used to turn the whole page
+            // into a bare list of files.
+            if staged.allSatisfy({ FileSniff.pictureExt($0) != nil }), case let photos = staged.compactMap({ u in autoreleasepool { photo(u) } }), photos.count == staged.count {
+                let rest = photos.dropFirst()
+                var g = Given(payload: photos[0].item, label: "\(staged.count) photos", more: rest.map(\.small), moreFiles: rest.map(\.item))
                 g.files = staged
                 return g
             }

@@ -1,0 +1,53 @@
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+
+/// What a file really is, read from the file itself. A name can be wrong or say nothing: another app hands over ".img", ".bin" or no
+/// ending at all, and a "photo.jpg" can be a WebP (23 Dec: four receipts, one of them WebP, opened as a bare list of files).
+enum FileSniff {
+    /// Endings that say nothing about what's inside.
+    static let vague: Set<String> = ["", "img", "image", "bin", "dat", "data", "tmp", "file", "download", "part"]
+
+    /// A picture iPhone can open, whatever it's called: JPEG, PNG, HEIC, WebP, GIF, TIFF, BMP, AVIF, camera RAW.
+    static func pictureExt(_ url: URL) -> String? {
+        CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary).flatMap(pictureExt)
+    }
+    static func pictureExt(_ data: Data) -> String? {
+        CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary).flatMap(pictureExt)
+    }
+    private static func pictureExt(_ s: CGImageSource) -> String? {
+        guard CGImageSourceGetCount(s) > 0, let id = CGImageSourceGetType(s) as String?, let t = UTType(id), t.conforms(to: .image),
+              CGImageSourceCopyPropertiesAtIndex(s, 0, nil) != nil else { return nil }
+        let e = t.preferredFilenameExtension?.lowercased() ?? "img"
+        return e == "jpeg" ? "jpg" : e
+    }
+
+    /// The ending this file should have, from its first bytes. nil when they aren't known.
+    static func ext(of url: URL) -> String? {
+        if let p = pictureExt(url) { return p }
+        guard let h = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? h.close() }
+        guard let d = try? h.read(upToCount: 64), d.count >= 12 else { return nil }
+        return ext(head: [UInt8](d))
+    }
+    static func ext(head b: [UInt8]) -> String? {
+        func word(_ from: Int, _ n: Int) -> String { b.count >= from + n ? String(decoding: b[from..<(from + n)], as: UTF8.self) : "" }
+        if word(0, 4) == "%PDF" { return "pdf" }
+        if word(4, 4) == "ftyp" {
+            let brand = word(8, 4)
+            if brand.hasPrefix("M4A") || brand.hasPrefix("M4B") { return "m4a" }
+            if brand.hasPrefix("3g") { return "3gp" }
+            return brand == "qt  " ? "mov" : "mp4"
+        }
+        if word(0, 4) == "RIFF" { return word(8, 4) == "WAVE" ? "wav" : word(8, 4) == "AVI " ? "avi" : nil }
+        if word(0, 4) == "FORM", word(8, 3) == "AIF" { return "aiff" }
+        if word(0, 4) == "OggS" { return "ogg" }
+        if word(0, 4) == "fLaC" { return "flac" }
+        if word(0, 4) == "caff" { return "caf" }
+        if word(0, 5) == "#!AMR" { return "amr" }
+        if word(0, 3) == "ID3" { return "mp3" }
+        if b.starts(with: [0x1A, 0x45, 0xDF, 0xA3]) { return String(decoding: b, as: UTF8.self).contains("webm") ? "webm" : "mkv" }
+        if b.count > 1, b[0] == 0xFF { if [0xF1, 0xF9].contains(b[1]) { return "aac" }; if [0xFB, 0xF3, 0xF2, 0xFA].contains(b[1]) { return "mp3" } }
+        return nil
+    }
+}

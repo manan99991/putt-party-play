@@ -60,6 +60,15 @@ enum SharedFileInbox {
         return c
     }
 
+    /// "Read 4 receipts" was tapped in the Share sheet: Tenzy opens on their list, not on the choices. Good for an hour, and once.
+    static func wantReceipts() { AppGroup.defaults.set(Date().timeIntervalSince1970, forKey: "share.receipts") }
+    static func takeWantsReceipts(now: Date = Date()) -> Bool {
+        let t = AppGroup.defaults.double(forKey: "share.receipts")
+        guard t > 0 else { return false }
+        AppGroup.defaults.removeObject(forKey: "share.receipts")
+        return now.timeIntervalSince1970 - t < 3600
+    }
+
     /// True when a batch is waiting.
     static var hasWaiting: Bool { !batches().isEmpty }
 

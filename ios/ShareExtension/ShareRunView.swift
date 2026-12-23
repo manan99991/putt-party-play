@@ -67,7 +67,10 @@ final class ShareModel: ObservableObject {
                 && (p.hasItemConformingToTypeIdentifier(UTType.data.identifier) || p.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier))
                 && !p.hasItemConformingToTypeIdentifier(UTType.plainText.identifier)
         }
-        if providers.contains(where: isOther) {
+        // Photos and PDFs together go the same way, every one of them (23 Dec: the PDFs were left behind without a word).
+        let pictures = providers.contains { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+        let papers = providers.contains { $0.hasItemConformingToTypeIdentifier(UTType.pdf.identifier) && !$0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+        if providers.contains(where: isOther) || (pictures && papers) {
             for p in providers where p.hasItemConformingToTypeIdentifier(UTType.data.identifier) || p.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
                 n += 1
                 if let u = await ShareModel.copyAny(p, to: dir, n: n) { others.append(u) }
@@ -97,13 +100,34 @@ final class ShareModel: ObservableObject {
         if isText && (text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { phase = .nothing; return }
         tools = ChainStore.offers(for: isText ? .text : pdfs.isEmpty ? .image : .pdf, mine: ChainStore.load(), last: ChainStore.lastShared)
         phase = .pick
+        if photos.count > 1 { lookForReceipts() }
+    }
+
+    /// Several photos: how many are receipts. Read one at a time, so a share of many stays within what iPhone allows a share sheet.
+    @Published private(set) var receipts = 0
+    @Published private(set) var looking = false
+    private func lookForReceipts() {
+        looking = true
+        let all = photos
+        Task { [weak self] in
+            for u in all {
+                let yes = await Deadline.wait(for: .vision, 10) { await OffPool.run { () -> Bool in
+                    guard let s = CGImageSourceCreateWithURL(u as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+                          let cg = CGImageSourceCreateThumbnailAtIndex(s, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1800] as CFDictionary) else { return false }
+                    return DataGrab.looksLikeReceipt(ChainText.documentText(UIImage(cgImage: cg)))
+                } } ?? false
+                if yes { self?.receipts += 1 }
+            }
+            self?.looking = false
+        }
     }
 
     /// "Open in Tenzy": the files go into the app group, then Tenzy is brought forward the one way Apple supports from a
     /// share sheet — an alert to tap. Tenzy opens straight on the file page. With alerts off for Tenzy, the file still
     /// waits and opens the moment Tenzy is opened.
-    func openInTenzy() {
+    func openInTenzy(receipts: Bool = false) {
         let n = SharedFileInbox.put(handOver)
+        if receipts, n > 0 { SharedFileInbox.wantReceipts() }
         guard n > 0 else { phase = .handedOff(alerted: false); return }
         Task {
             let center = UNUserNotificationCenter.current()
@@ -443,6 +467,20 @@ struct ShareRunView: View {
             Section {
                 Text(model.summary).lineLimit(3).foregroundStyle(.secondary)
             } header: { Text(L("You shared")) }
+            if model.receipts > 0 {
+                Section {
+                    Button { model.openInTenzy(receipts: true) } label: {
+                        Label { VStack(alignment: .leading, spacing: 2) {
+                            Text(model.receipts == 1 ? L("Read 1 receipt") : LF("Read %d receipts", model.receipts)).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                            Text(L("Check them, then add to your expense sheet or send as Excel")).font(.footnote).foregroundStyle(.secondary)
+                        } } icon: { Image(systemName: "receipt").foregroundStyle(.green) }
+                    }.accessibilityIdentifier("share-receipts")
+                } footer: {
+                    if model.looking { Text(L("Still looking…")) } else if model.receipts < model.photos.count { Text(LF("%1$d of %2$d photos are receipts", model.receipts, model.photos.count)) }
+                }
+            } else if model.looking {
+                Section { HStack(spacing: 10) { ProgressView(); Text(L("Looking for receipts…")).foregroundStyle(.secondary) } }
+            }
             // Photos and PDFs: every tool in Tenzy for them is one tap away too.
             if !model.isText {
                 Section { openInTenzyButton } footer: { Text(L("Tenzy opens on it, with everything it can do for this kind of file.")) }

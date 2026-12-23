@@ -16,13 +16,17 @@ struct GuideView: View {
     /// The lists below are worked out once per Guide, not on every redraw (5 Dec: GuideView.body was caught busy on
     /// main in PromiseTests; it re-sorted every flow and tool each time anything on the page changed).
     @StateObject private var memo = GuideMemo()
+    /// Several photos: which are receipts, and what each says. Started as the page opens, so the first row can say how many there are.
+    @StateObject private var receipts = ManyReceipts()
+    private var isPhotos: Bool { isPhoto && given.count > 1 }
 
-    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String) }
+    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String), receipts, sheets }
 
     /// Several different files handed over at once (a share, a drop): one page for all of them.
     private var isMany: Bool { given.files.count > 1 && given.count == 1 && !given.alike }
     /// The file page for one of several, opened on its own.
     @State private var each: Given?
+    @State private var fileThumbs: [URL: UIImage] = [:]
 
     private var kind: ChainKind { given.payload.kind == .photoFile ? .image : given.payload.kind }
     private var isPhoto: Bool { kind == .image }
@@ -48,7 +52,8 @@ struct GuideView: View {
     private var goals: [(goal: String, options: [Guide.Option])] { memo.goals ?? memo.keep(goals: workOutGoals()) }
     private func workOutGoals() -> [(goal: String, options: [Guide.Option])] {
         let all = Guide.sort(kind: kind, count: given.count, tools: tools, chains: chains, voices: kind == .audio)
-        guard all.count > 6 else { return all }
+        // Several photos: every job stands on the page, none behind "Something else".
+        guard all.count > 6, given.count == 1 else { return all }
         let keep = Array(all.prefix(5))
         let rest = all.dropFirst(5).flatMap(\.options)
         return keep + [(goal: "more", options: Array(rest))]
@@ -95,6 +100,10 @@ struct GuideView: View {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
             guard isPhoto else { return }
+            if isPhotos {
+                receipts.start(given.all)
+                if SharedFileInbox.takeWantsReceipts() { path = [.receipts] }       // "Read 4 receipts" was tapped in the Share sheet
+            }
             // The photo is decoded and shrunk off main; only the small copies come back.
             let payload = given.payload, more = given.more
             let all = await Task.detached(priority: .userInitiated) { (ToolHandoff.image(payload).map { [$0] } ?? []) + more }.value
@@ -116,15 +125,16 @@ struct GuideView: View {
     private var start: some View {
         // Tenzy's guess goes to the top of the list, so the likely job is the first row.
         let ordered = goals.sorted { a, b in a.goal == guess?.goal && b.goal != guess?.goal }
-        let shown = showAllGoals || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
+        let shown = showAllGoals || isPhotos || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
+                if isPhotos, !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
                 if isMany { manyRows }
                 else if Self.skip.contains("suggest") { EmptyView() }
-                else if let s = suggested, let g = guess { suggestion(s, why: g.why, goal: g.goal) }
+                else if let s = suggested, let g = guess, receipts.count == 0 || g.goal != "together" { suggestion(s, why: g.why, goal: g.goal) }
                 else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
                 if !Self.skip.contains("grid"), !isMany {
                     VStack(spacing: HandySpacing.s12) {
@@ -251,6 +261,8 @@ struct GuideView: View {
                 if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload, initialRest: given.rest) }
             }
         case .voices: VoicePickerView(payload: given.payload)
+        case .receipts: ManyReceiptsView(model: receipts) { path.append(.sheets) }
+        case .sheets: SheetsView()
         case .open: OpenedFileView(urls: FileLanding.openURLs(given))
         case .converted(let id):
             // An old video: the tool works on the MP4 copy, made first (progress and time left), then the tool opens.
@@ -313,6 +325,25 @@ struct GuideView: View {
         .accessibilityIdentifier("file-open")
     }
 
+    /// "Read 4 receipts", first on the page the moment one is seen; until then it says it's looking.
+    @ViewBuilder private var receiptsRow: some View {
+        if receipts.count > 0 {
+            let n = receipts.count, some = n < given.count && !receipts.reading
+            Button { Diagnostics.shared.crumb("Guide: receipts"); path.append(.receipts) } label: {
+                ActionRow(icon: "receipt", tint: Color(hex: 0x10B981), preview: receipts.entries.first.flatMap { receipts.thumbs[$0.id] },
+                          title: n == 1 ? L("Read 1 receipt") : String(format: L("Read %d receipts"), n),
+                          line: L("Check them, then add to your expense sheet or send as Excel"),
+                          best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos are receipts"), n, given.count) : L("These are receipts"))
+            }.buttonStyle(.plain).accessibilityIdentifier("receipts-read")
+        } else if receipts.reading {
+            ToolProgressBar(value: receipts.progress, label: L("Looking for receipts…"), showsTime: false).accessibilityIdentifier("receipts-looking")
+        } else if receipts.unread > 0 {
+            Button { receipts.tryAgain() } label: {
+                ActionRow(icon: "arrow.clockwise", tint: HandyColor.amber, title: L("Try reading them again"), line: receipts.unread == 1 ? L("1 photo couldn't be read just now.") : String(format: L("%d photos couldn't be read just now."), receipts.unread))
+            }.buttonStyle(.plain).accessibilityIdentifier("receipts-again")
+        }
+    }
+
     /// Several different files: what fits them all (send them all, zip them), then each one with its own page.
     @ViewBuilder private var manyRows: some View {
         VStack(spacing: HandySpacing.s12) {
@@ -327,6 +358,14 @@ struct GuideView: View {
                     ActionRow(icon: "doc.zipper", tint: Color(hex: 0x64748B), title: L("Zip them together"), line: L("One small file to send"))
                 }.buttonStyle(.plain).accessibilityIdentifier("file-zip-all")
             }
+            // Two or more of one kind among them: that kind's full page, holding all of them.
+            ForEach(ManyFiles.groups(given.files), id: \.kind) { group in
+                Button {
+                    Task { each = await Task.detached(priority: .userInitiated) { FileLanding.given(for: group.files) }.value }
+                } label: {
+                    ActionRow(icon: group.kind.icon, tint: HandyColor.accent, preview: group.files.first.flatMap { fileThumbs[$0] }, title: String(format: L(group.words), group.files.count), line: L("Everything Tenzy can do with them together"))
+                }.buttonStyle(.plain).accessibilityIdentifier("file-group-\(group.kind.rawValue)")
+            }
             Text(L("Each file")).font(HandyFont.bodyStrong).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
             ForEach(Array(given.files.enumerated()), id: \.offset) { i, u in
                 Button {
@@ -335,9 +374,13 @@ struct GuideView: View {
                         each = g
                     }
                 } label: {
-                    ActionRow(icon: FileKind.of(ext: u.pathExtension).icon, tint: Color(hex: 0x6366F1), title: u.lastPathComponent, line: L("Open it and everything for it"))
+                    ActionRow(icon: FileKind.of(ext: u.pathExtension).icon, tint: Color(hex: 0x6366F1), preview: fileThumbs[u], title: u.lastPathComponent, line: L("Open it and everything for it"))
                 }.buttonStyle(.plain).accessibilityIdentifier("file-each-\(i)")
             }
+        }
+        .task {
+            // A small picture of each, so they're known by sight and not by name.
+            for u in given.files where fileThumbs[u] == nil { if let t = await ManyFiles.thumb(u) { fileThumbs[u] = t } }
         }
         .sheet(item: $each) { g in GuideView(given: g, mine: mine) }
     }

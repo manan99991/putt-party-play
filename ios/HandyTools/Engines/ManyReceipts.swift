@@ -1,0 +1,135 @@
+import SwiftUI
+import ImageIO
+import Vision
+
+/// Several photos handed over at once: which of them are receipts, each read in full, ready to be looked over and put in the expense
+/// sheet or an Excel file. Everything on the phone. Used by the file page wherever the photos came from (Home, Files, Open in, the Share
+/// sheet, Build your own).
+@MainActor final class ManyReceipts: ObservableObject {
+    enum Found: Equatable { case waiting, receipt, twice, other, unread }
+    @Published private(set) var found: [Found] = []
+    @Published private(set) var entries: [SmartReceipts.Entry] = []
+    @Published private(set) var thumbs: [String: UIImage] = [:]
+    @Published private(set) var progress = 0.0
+    @Published private(set) var words = ""
+    @Published private(set) var reading = false
+    /// Photos seen to be receipts, counted before each is read in full.
+    @Published private(set) var seen = 0
+    /// Goes up when a better reading replaces the first one, so its card shows the new values.
+    @Published private(set) var better: [String: Int] = [:]
+    private(set) var given: [ChainPayload] = []
+    private var job: Task<Void, Never>?
+    /// What the rules read first, so a better reading that comes later never writes over something the person has typed.
+    private var touched = Set<String>()
+
+    var count: Int { max(seen, entries.count) }
+    var left: Int { found.filter { $0 == .waiting }.count }
+    var ready: [SmartReceipts.Entry] { entries.filter(\.ready) }
+    var unread: Int { found.filter { $0 == .unread }.count }
+    var others: Int { found.filter { $0 == .other }.count }
+    var twice: Int { found.filter { $0 == .twice }.count }
+
+    /// Starts once; the page can be left and opened again without reading anything twice.
+    func start(_ all: [ChainPayload]) {
+        guard given.isEmpty, all.count > 1 else { return }
+        given = all; found = all.map { _ in .waiting }
+        read(Array(all.indices))
+    }
+    func tryAgain() {
+        let which = found.indices.filter { found[$0] == .unread || found[$0] == .waiting }
+        guard !reading, !which.isEmpty else { return }
+        for i in which { found[i] = .waiting }
+        read(which)
+    }
+    func stop() { job?.cancel(); job = nil; reading = false }
+
+    private func read(_ which: [Int]) {
+        reading = true; progress = 0.01
+        let all = given
+        job = Task { [weak self] in
+            let bar = LiveBar(total: Double(which.count)) { v, w in Task { @MainActor in guard let self, self.reading else { return }; self.progress = v; self.words = w } }
+            var done = 0
+            for i in which {
+                if Task.isCancelled { break }
+                done += 1
+                bar.say(String(format: L("Reading photo %1$d of %2$d"), done, which.count)); bar.begin("\(i)", limit: 6)
+                let r = await Self.one(all[i], i) { early, thumb in await MainActor.run { self?.take(early, thumb, i) } }
+                if Task.isCancelled { break }
+                switch r {
+                case .receipt(let e, let t): self?.take(e, t, i)
+                case .other: self?.found[i] = .other
+                case .unread: self?.found[i] = .unread
+                }
+                bar.end("\(i)")
+            }
+            bar.finish()
+            guard let self, !Task.isCancelled else { return }
+            self.reading = false; self.progress = 1
+            print("DIAG| many receipts: \(self.entries.count) of \(all.count), other \(self.others), unread \(self.unread), twice \(self.twice)")
+        }
+    }
+
+    private func take(_ e: SmartReceipts.Entry, _ thumb: UIImage?, _ i: Int) {
+        if let at = entries.firstIndex(where: { $0.id == e.id }) { if !touched.contains(e.id), entries[at] != e { entries[at] = e; better[e.id, default: 0] += 1 } }
+        else if entries.contains(where: { SmartReceipts.same($0, e) }) { found[i] = .twice; return }
+        else { entries.append(e); seen += 1 }
+        found[i] = .receipt
+        if let thumb { thumbs[e.id] = thumb }
+    }
+
+    func change(_ e: SmartReceipts.Entry) {
+        guard let i = entries.firstIndex(where: { $0.id == e.id }) else { return }
+        var e = e; e.recheck(); touched.insert(e.id); entries[i] = e
+    }
+    @discardableResult func drop(_ id: String) -> (SmartReceipts.Entry, Int)? {
+        guard let i = entries.firstIndex(where: { $0.id == id }) else { return nil }
+        seen = max(0, seen - 1)
+        return (entries.remove(at: i), i)
+    }
+    func putBack(_ e: SmartReceipts.Entry, at i: Int) { entries.insert(e, at: min(i, entries.count)); seen += 1 }
+
+    /// The rows of the Excel file, the header first: the same columns the expense sheet has.
+    nonisolated static func table(_ entries: [SmartReceipts.Entry]) -> [[String]] {
+        SmartReceipts.rows(entries, header: nil).components(separatedBy: "\n").map(RunningList.fields)
+    }
+    nonisolated static func excel(_ entries: [SmartReceipts.Entry]) -> URL? {
+        guard !entries.isEmpty else { return nil }
+        let name = "Receipts " + Date().formatted(.iso8601.year().month().day())
+        return XLSXFile(rows: table(entries), sheetName: "Receipts", fileName: name).shareFile()
+    }
+
+    // MARK: one photo
+
+    enum One { case receipt(SmartReceipts.Entry, UIImage?), other, unread }
+    /// One photo read in full. `early` gets what the plain rules read, before Apple Intelligence has had its look.
+    nonisolated static func one(_ p: ChainPayload, _ i: Int, early: @escaping @Sendable (SmartReceipts.Entry, UIImage?) async -> Void = { _, _ in }) async -> One {
+        guard let img = await OffPool.run({ ToolHandoff.image(p) }) else { return .unread }
+        guard let text = await Deadline.wait(for: .vision, 20, { await OffPool.run { ChainText.documentText(img) } }) else { return .unread }
+        if text.isEmpty {
+            // No words at all: a photo without writing, or a reader that didn't answer? Only the first may be called "not a receipt".
+            let answered = await OffPool.run { img.cgImage.map { VNImageRequestHandler(cgImage: $0).surely(VNDetectTextRectanglesRequest()) } ?? false }
+            return answered ? .other : .unread
+        }
+        guard DataGrab.looksLikeReceipt(text) else { return .other }
+        let small = await OffPool.run { (img.resized(maxDimension: 240), ExpenseCheck.look(of: img)) }
+        let when = taken(p) ?? Date()
+        func entry(_ r: DataGrab.Receipt) -> SmartReceipts.Entry {
+            var e = SmartReceipts.Entry(id: "given-\(i)", from: "Photo", taken: when, receipt: r)
+            e.looks = small.1
+            return e
+        }
+        let plain = ReceiptAI.plain(text)
+        if plain.total != nil, AIEngine.isAvailable { await early(entry(plain), small.0) }
+        let r = await ReceiptAI.read(text)
+        guard r.total != nil || !r.lines.isEmpty else { return .other }
+        return .receipt(entry(r), small.0)
+    }
+
+    /// The day the photo was taken, from the photo itself.
+    nonisolated static func taken(_ p: ChainPayload) -> Date? {
+        guard case .file(let d, _) = p, let s = CGImageSourceCreateWithData(d as CFData, nil), let all = CGImageSourceCopyPropertiesAtIndex(s, 0, nil) as? [CFString: Any],
+              let exif = all[kCGImagePropertyExifDictionary] as? [CFString: Any], let t = exif[kCGImagePropertyExifDateTimeOriginal] as? String else { return nil }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy:MM:dd HH:mm:ss"
+        return f.date(from: t)
+    }
+}
