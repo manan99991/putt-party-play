@@ -196,7 +196,7 @@ class ReceiptsAndSharingOnDeviceTest {
         val sent = File(ctx.cacheDir, "sent").walkTopDown().filter { it.isFile }.toList(); assertTrue(sent.joinToString { it.name }, sent.isNotEmpty() && sent.all { it.name == "Expenses 2026-12.xlsx" })
         val back = com.handytools.app.tools.builder.BuilderInputs.richDocumentText(ctx, Uri.fromFile(sent.last()), sent.last().name).orEmpty(); assertTrue(back, back.contains("Merchant") && back.contains("Hotel") && back.contains("100.45"))
         // The rows that repeat a receipt come out, and go back in.
-        rule.onNodeWithText("Expenses 2026-12").performScrollTo().performClick(); rule.waitForIdle()
+        rule.onNodeWithText("Expenses 2026-12", useUnmergedTree = true).performScrollTo().performClick(); rule.waitForIdle()
         assertEquals("2 rows look like receipts that are already in this sheet.", text("sheet-repeats"))
         rule.onNodeWithTag("sheet-remove-repeats").performScrollTo().performClick(); rule.waitForIdle()
         assertEquals(listOf("Date,Merchant,Total,Tax,Currency", "2026-12-20,Hotel,100.45,58.50,"), f.readLines())
