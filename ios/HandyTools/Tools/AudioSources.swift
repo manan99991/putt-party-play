@@ -21,9 +21,9 @@ struct FromVideosButton: View {
         }.frame(maxWidth: .infinity)
         Group {
             if primary {
-                PhotosPicker(selection: $items, maxSelectionCount: 20, matching: .videos) { label }.primaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 50, matching: .videos) { label }.primaryButton()
             } else {
-                PhotosPicker(selection: $items, maxSelectionCount: 20, matching: .videos) { label }.secondaryButton()
+                PhotosPicker(selection: $items, maxSelectionCount: 50, matching: .videos) { label }.secondaryButton()
             }
         }
         .disabled(loading)

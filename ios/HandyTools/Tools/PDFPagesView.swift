@@ -6,19 +6,19 @@ import UniformTypeIdentifiers
 /// re-rendered, so text stays sharp and selectable. The result is rendered back and previewed before you
 /// Save or Share. On device.
 struct PDFPagesView: View {
-    @State private var sourceData: Data?
-    @State private var thumbs = PageImages(images: [])        // one per SOURCE page
-    @State private var items: [PDFPages.Item] = []
-    @State private var fileName = "Document"
-    @State private var resultURL: URL?
-    @State private var resultPreview: UIImage?
-    @State private var resultPages = 0
-    @State private var working = false
-    @State private var errorText: String?
+    @Kept("PDFPagesView.sourceData") private var sourceData: Data?
+    @Kept("PDFPagesView.thumbs") private var thumbs = PageImages(images: [])        // one per SOURCE page
+    @Kept("PDFPagesView.items") private var items: [PDFPages.Item] = []
+    @Kept("PDFPagesView.fileName") private var fileName = "Document"
+    @Kept("PDFPagesView.resultURL") private var resultURL: URL?
+    @Kept("PDFPagesView.resultPreview") private var resultPreview: UIImage?
+    @Kept("PDFPagesView.resultPages") private var resultPages = 0
+    @Kept("PDFPagesView.working") private var working = false
+    @Kept("PDFPagesView.errorText") private var errorText: String?
     @State private var showFiles = false
     @State private var adding = false
-    @State private var splitURLs: [URL] = []
-    @State private var note: String?
+    @Kept("PDFPagesView.splitURLs") private var splitURLs: [URL] = []
+    @Kept("PDFPagesView.note") private var note: String?
 
     var body: some View {
         ToolPage(title: "Organize Pages",
@@ -37,6 +37,7 @@ struct PDFPagesView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFPagesView", page: "pdfpages", title: "Organize Pages", has: !thumbs.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { url in
             if adding { append(url) } else { load(url) }
             adding = false

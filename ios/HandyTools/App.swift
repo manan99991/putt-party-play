@@ -1357,7 +1357,7 @@ struct CrashBanner: View {
             Button(action: onDismiss) { Image(systemName: "xmark").foregroundStyle(.white.opacity(0.9)) }.buttonStyle(.plain)
         }
         .padding(HandySpacing.s12)
-        .background(HandyColor.danger, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
+        .background(HandyColor.dangerFill, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
         .padding(.horizontal, HandySpacing.gutter)
         .padding(.top, HandySpacing.s8)
         .shadow(color: .black.opacity(0.2), radius: 8, y: 2)

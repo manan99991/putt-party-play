@@ -112,7 +112,7 @@ final class PageCutTests: XCTestCase {
                 for (i, w) in words.enumerated() { (w as NSString).draw(at: CGPoint(x: 90, y: 90 + i * 125), withAttributes: [.font: UIFont.systemFont(ofSize: i % 2 == 0 ? 46 : 30, weight: .medium), .foregroundColor: ink]) }
             }
             let made = ChainImage.watermark(card, text: "For verification only 23 Dec 2026")
-            if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] { try? made.jpegData(compressionQuality: 0.85)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent("marked-\(name).jpg")) }
+            if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] { try? made.jpegData(compressionQuality: 0.85)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent("marked-\(name.replacingOccurrences(of: " ", with: "-")).jpg")) }
             let t = DocEngine.recognize(made).map(\.text).joined(separator: " ").uppercased()
             for w in ["SAMPLE PERSON", "D123 4567 8901", "04 MAR 1990", "11 JUN 2031", "41 PIER ROAD"] { XCTAssertTrue(t.contains(w), "\(name): \(w) can't be read: \(t)") }
             let a = try XCTUnwrap(GrayPixels.read(XCTUnwrap(card.cgImage), w: 200, h: 126)), b = try XCTUnwrap(GrayPixels.read(XCTUnwrap(made.cgImage), w: 200, h: 126))
@@ -127,8 +127,9 @@ final class PageCutTests: XCTestCase {
         PageFlatten.wrongOutline = quad(0.2, 0.125, 0.79, 0.55)
         let step = ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"])
         guard case .success(.image(let made)) = await ChainRunner.apply(step, to: .image(photo.photo)) else { return XCTFail("no copy") }
-        // Whether it's then kept whole or cut out by its light sheet on the dark desk, every line of the page is in what gets marked. (Read
-        // before the mark goes on: the mark's own words lie over some lines, as they should.)
+        if let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] { try? made.jpegData(compressionQuality: 0.85)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent("marked-receipt.jpg")) }
+        // Whether it's then kept whole or cut out by its light sheet on the dark desk, every line of the page is in what gets marked, and
+        // can still be read on the finished copy.
         let base = PageFlatten.cropToPage(photo.photo) ?? photo.photo
         XCTAssertEqual(missing(["MAPLE GARDEN", "14.00", "31.12", "THANK YOU"], in: base), [], "a part of the page was taken for all of it")
         XCTAssertEqual(missing(["MAPLE GARDEN", "14.00", "8.50", "6.25", "28.75", "2.37", "31.12", "THANK YOU"], in: made), [], "the mark hides something on the finished copy")

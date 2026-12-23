@@ -56,7 +56,7 @@ struct StampEditor: View {
 
     private func chip(_ s: StampPlan.Spot, in size: CGSize) -> some View {
         Text(s.mark.short)
-            .font(HandyFont.micro).foregroundStyle(.white).lineLimit(1)
+            .font(HandyFont.micro).foregroundStyle(HandyColor.onAccent).lineLimit(1)
             .frame(width: max(60, s.w * size.width), height: 30)
             .background(HandyColor.accent.opacity(0.9), in: RoundedRectangle(cornerRadius: 6))
             .accessibilityLabel("\(s.mark.short), drag to place")

@@ -48,6 +48,7 @@ struct ManyReceiptsView: View {
             }
             .padding(HandySpacing.gutter)
         }
+        .scrollDismissesKeyboard(.immediately)
         .background(Ground())
         .navigationTitle(L("Receipts")).navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $excel) { ReceiptsExcelView(entries: ready) }
@@ -77,7 +78,7 @@ struct ManyReceiptsView: View {
         let these = toAdd, r = SmartReceipts.add(these)
         guard r.added + r.already > 0 else { problem = L("The sheet couldn't be saved. Try again."); return }
         problem = nil; these.forEach { addedIDs.insert($0.id) }
-        done = "\(r.added) \(L(r.added == 1 ? "receipt added to" : "receipts added to")) \u{201C}\(r.sheet)\u{201D}" + (r.already > 0 ? ". \(r.already) \(L("were already in it.")) " : ".")
+        done = SmartReceipts.said(r)
         HandyHaptics.success()
     }
 }

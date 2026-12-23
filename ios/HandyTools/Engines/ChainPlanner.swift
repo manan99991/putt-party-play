@@ -15,9 +15,19 @@ enum ChainPlanner {
 
     /// The rules go first: they are the same on every phone and understand misspelt and half-finished requests. Only
     /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
-    static func plan(_ ask: String) async -> Plan? {
+    static func plan(_ ask: String) async -> Plan? { await draft(ask).map { named($0, ask: ask) } }
+
+    /// The asked-for words are only a tool's name when the tool does all of them. A guess, or a tool that leaves something out, is called
+    /// what it does: "Sign a pdf and email it" was once on a tool that only shrank the PDF.
+    static func named(_ p: Plan, ask: String) -> Plan {
+        guard p.guessed || !p.cannotDo.isEmpty || !PlanCheck.missing(ask, p.chain).isEmpty else { return p }
+        var c = p.chain; c.name = ChainText.autoName(c)
+        return Plan(chain: c, usedModel: p.usedModel, guessed: p.guessed, cannotDo: p.cannotDo)
+    }
+
+    private static func draft(_ ask: String) async -> Plan? {
         let text = ask.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return nil }
+        guard !text.isEmpty, !PlanComplete.hopeless(" " + PlannerWords.tidy(PlanReader.english(text)) + " ") else { return nil }
         var g = guess(text)
         // Every job the sentence names, not just the first one a rule recognised; what can't be done is said.
         var cannot: [String] = []

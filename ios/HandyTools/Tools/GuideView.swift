@@ -112,6 +112,8 @@ struct GuideView: View {
             let file: Data? = { if case .file(let d, _) = given.payload { return d } else { return nil } }()
             let c = await Guide.clues(first, count: given.count, file: file)
             clues = c
+            // One photo with two receipts on it: offered as two, like two photos would be.
+            if !isPhotos, c.text.lowercased().components(separatedBy: "total").count > 2, DataGrab.looksLikeReceipt(c.text) { receipts.start([given.payload], single: true) }
             if let s = suggested { previews.make([s], kind: kind) }
         }
     }
@@ -130,7 +132,7 @@ struct GuideView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
-                if isPhotos, !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
+                if isPhotos || receipts.count > 1, !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
                 if isMany { manyRows }
                 else if Self.skip.contains("suggest") { EmptyView() }

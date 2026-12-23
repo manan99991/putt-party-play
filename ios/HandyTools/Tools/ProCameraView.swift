@@ -365,7 +365,7 @@ struct ProCameraView: View {
                 Text(bestLabel).font(.nunito(size: 17, weight: .semibold))
             }
             .frame(maxWidth: .infinity, minHeight: 56)
-            .foregroundStyle(.white)
+            .foregroundStyle(HandyColor.onAccent)
             .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain).disabled(shooting || cam.saving || cam.accumulating || cam.latest == nil)

@@ -146,7 +146,7 @@ struct AnimateView: View {
                 HStack(spacing: 8) { BusySpinner(); Text(L("Finding the beat and the best part…")).font(HandyFont.caption) }
             } else if let m = music {
                 HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "music.note").font(.nunito(size: 18, weight: .bold)).foregroundStyle(.white)
+                    Image(systemName: "music.note").font(.nunito(size: 18, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                         .frame(width: 40, height: 40).background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(m.song.title).font(HandyFont.bodyStrong).lineLimit(1)

@@ -114,8 +114,12 @@ struct BusinessCardsView: View {
             for (i, img) in imgs.enumerated() {
                 // Read row by row, so a two-column card's sides stay apart ("Name    Company") and stacked lines line up.
                 let box = UncheckedImage(img)
-                let t = await Task.detached(priority: .userInitiated) { ChainText.documentText(DocEngine.recognize(box.image.normalizedUp())) }.value
-                texts.append((img, t))
+                // Several cards laid out in one photo are several people. (Front and back of one card: each photo is one side.)
+                let each = await Task.detached(priority: .userInitiated) { () -> [(UncheckedImage, String)] in
+                    if pair { return [(box, ChainText.documentText(DocEngine.recognize(box.image.normalizedUp())))] }
+                    return PaperSplit.read(box.image, of: .card).map { (UncheckedImage($0.picture), $0.text) }
+                }.value
+                texts += each.map { ($0.0.image, $0.1) }
                 await MainActor.run { progress = Double(i + 1) / Double(imgs.count) }
             }
             var found: [CardKit.Entry] = [], other: [String] = []

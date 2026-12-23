@@ -34,6 +34,7 @@ struct PictureIn: View {
                     Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }
                 .primaryButton().accessibilityIdentifier(id + "-pick")
+                PickUpTo(maxCount)
             }
             HStack(spacing: 10) {
                 if cameraToo {

@@ -15,28 +15,28 @@ struct AudioEditView: View {
         var seconds: (Double, Double) { self == .cut ? (0, 0) : self == .soft ? (0.4, 1.2) : (2, 4) }
     }
 
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var total: Double = 0
-    @State private var start: Double = 0
-    @State private var end: Double = 0
-    @State private var analysis: AudioEdit.Analysis?
-    @State private var bars: [Float] = []
-    @State private var reading: Double = 0
-    @State private var autoNote: String?
-    @State private var cutPauses = false
-    @State private var evenVolume = false
-    @State private var ends: Ends = .soft
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var cutOut = false            // the chosen part goes, the rest stays
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var resultURL: URL?
-    @State private var resultFacts: [String] = []
-    @State private var errorText: String?
+    @Kept("AudioEditView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioEditView.fileName") private var fileName = "Audio"
+    @Kept("AudioEditView.total") private var total: Double = 0
+    @Kept("AudioEditView.start") private var start: Double = 0
+    @Kept("AudioEditView.end") private var end: Double = 0
+    @Kept("AudioEditView.analysis") private var analysis: AudioEdit.Analysis?
+    @Kept("AudioEditView.bars") private var bars: [Float] = []
+    @Kept("AudioEditView.reading") private var reading: Double = 0
+    @Kept("AudioEditView.autoNote") private var autoNote: String?
+    @Kept("AudioEditView.cutPauses") private var cutPauses = false
+    @Kept("AudioEditView.evenVolume") private var evenVolume = false
+    @Kept("AudioEditView.ends") private var ends: Ends = .soft
+    @Kept("AudioEditView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioEditView.cutOut") private var cutOut = false            // the chosen part goes, the rest stays
+    @Kept("AudioEditView.progress") private var progress: Double = 0
+    @Kept("AudioEditView.working") private var working = false
+    @Kept("AudioEditView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioEditView.resultURL") private var resultURL: URL?
+    @Kept("AudioEditView.resultFacts") private var resultFacts: [String] = []
+    @Kept("AudioEditView.errorText") private var errorText: String?
     @State private var showFiles = false
-    @State private var job: Task<Void, Never>?
+    @Kept("AudioEditView.job") private var job: Task<Void, Never>?
     @StateObject private var player = SlicePlayer()
 
     private let outputFormats: [AudioConvert.Format] = [.m4a, .wav]
@@ -51,6 +51,7 @@ struct AudioEditView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("AudioEditView", page: "audioedit", title: "Trim & Fade", has: sourceURL != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioedit") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
         .onDisappear { player.stop() }
@@ -167,7 +168,7 @@ struct AudioEditView: View {
                 Spacer(minLength: 0)
                 Button { listen() } label: {
                     Image(systemName: player.now == nil ? "play.fill" : "stop.fill")
-                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
+                        .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                         .frame(width: 48, height: 48).background(HandyColor.accent, in: Circle())
                 }
                 .accessibilityLabel(L(player.now == nil ? (cutOut ? "Play the part you're cutting out" : "Play the part you're keeping") : "Stop"))

@@ -884,13 +884,24 @@ enum ChainRunner {
         case (.readText, .image(let img)):
             // Read the document, not the screen around it: a receipt in a screenshot is cut out of the browser or
             // app first, and the phone's status bar ("9:32", battery) is never read as part of it.
-            let ocr = ChainText.readDocument(img)
-            let text = ChainText.documentText(ocr)
+            let (page, ocr) = ChainText.readPage(img)
+            var text = ChainText.documentText(ocr)
+            // Two receipts, or several business cards, in one photo: each read on its own, so nobody's number lands on somebody else.
+            for kind in [PaperSplit.Of.receipt, .card] {
+                let each = PaperSplit.pieces(page, ocr: ocr, of: kind)
+                if each.count > 1 { text = each.map { ChainText.documentText(DocEngine.recognize($0)) }.filter { !$0.isEmpty }.joined(separator: PaperSplit.gap); break }
+            }
             // Remember how big each piece was printed, so a poster's biggest words can become its title.
             DataGrab.rememberHeights(text, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
             return text.isEmpty ? .failure(.nothingFound(b)) : .success(.text(text))
 
         case (.pullReceipt, .text(let t)):
+            let papers = PaperSplit.texts(t)
+            if papers.count > 1 {
+                var out: [String] = []
+                for p in papers { let r = await ReceiptAI.read(p); if r.total != nil || !r.items.isEmpty { out.append(DataGrab.receiptCSV(r)) } }
+                return out.isEmpty ? .failure(.nothingFound(b)) : .success(.text(out.joined(separator: "\n\n")))
+            }
             let r = await ReceiptAI.read(t)
             guard r.total != nil || !r.items.isEmpty else { return .failure(.nothingFound(b)) }
             let csv = DataGrab.receiptCSV(r)
@@ -940,6 +951,8 @@ enum ChainRunner {
             return .success(.file(data, ext: fmt.rawValue.lowercased()))
 
         case (.businessCard, .text(let t)):
+            let papers = PaperSplit.texts(t).map(DataGrab.card).filter { !$0.phones.isEmpty || !$0.emails.isEmpty }
+            if papers.count > 1 { return .success(.file(Data(papers.map(DataGrab.vcard).joined(separator: "\n").utf8), ext: "vcf")) }
             let c = DataGrab.card(t)
             // A contact with only a name can't be saved or sent by most apps (WhatsApp, Messages), so it needs a way to reach the person.
             guard !c.phones.isEmpty || !c.emails.isEmpty, let d = DataGrab.vcard(c).data(using: .utf8) else { return .failure(.nothingFound(b)) }
@@ -1051,6 +1064,16 @@ enum ChainRunner {
             return .success(.image(img))
 
         case (.expenseRow, .text(let t)):
+            let papers = PaperSplit.texts(t).filter(DataGrab.looksLikeReceipt)
+            if papers.count > 1 {
+                var rows: [String] = []
+                for p in papers {
+                    var r = await ReceiptAI.read(p); guard let paid = r.total else { continue }
+                    if ExpenseCheck.taxImpossible(r.tax, total: paid) { r.tax = nil }
+                    let two = DataGrab.expenseRow(r).components(separatedBy: "\n"); rows += rows.isEmpty ? two : Array(two.dropFirst())
+                }
+                if !rows.isEmpty { return .success(.text(rows.joined(separator: "\n"))) }
+            }
             let r = await ReceiptAI.read(t)
             // Only a receipt becomes an expense: a total AND what a receipt looks like (several amounts, a total or
             // tax or payment line). A whiteboard, an app screen or a parcel note is never written into the sheet.
@@ -1488,12 +1511,14 @@ enum ChainStore {
 enum ChainText {
     /// The phone's own status bar in a screenshot — the clock, signal, battery — at the very top of the picture.
     /// The words of the document in a photo or screenshot — cut to the page first when one sits inside it.
-    static func readDocument(_ img: UIImage) -> [DocEngine.OCRLine] {
+    static func readDocument(_ img: UIImage) -> [DocEngine.OCRLine] { readPage(img).ocr }
+    /// The picture that was read (cut to its page when there is one) with its lines, placed on that picture.
+    static func readPage(_ img: UIImage) -> (page: UIImage, ocr: [DocEngine.OCRLine]) {
         let page = PageFlatten.cropToPage(img)
         // Only a phone screenshot has a status bar. On a photo of a page the top line is often a table's header —
         // "Role", "Team" — and dropping short words up there lost it (27 Nov).
         let screenShaped = page == nil && looksLikeScreenshot(img)
-        return DocEngine.recognize(page ?? img).filter { !screenShaped || !isStatusBar($0) }
+        return (page ?? img, DocEngine.recognize(page ?? img).filter { !screenShaped || !isStatusBar($0) })
     }
 
     /// A full-screen phone or iPad capture. iPhones are tall (about 2.17:1, which a camera never makes); iPads are 4:3
@@ -2300,20 +2325,23 @@ enum ChainImage {
         }
     }
 
-    /// Repeats the line diagonally across the whole picture, so it can't be cropped away, without hiding anything on it. 23 Dec: it was
-    /// half-white with a black edge and lay over the printing; "31.12" couldn't be read under it, and a bank couldn't have either. Now it
-    /// tints the paper and leaves ink as dark as it was (on a dark picture it lightens instead, and light words stay light).
+    /// Repeats the line diagonally across the whole picture, so it can't be cropped away, without hiding anything on it. It tints the paper and
+    /// leaves ink as dark as it was (on a dark picture it lightens instead), and it goes faint behind the printing, the way a banknote's
+    /// mark does: strong between the lines, a hint across them. (23 Dec: at one strength everywhere "31.12" couldn't be read under it.)
     static func watermark(_ img: UIImage, text: String) -> UIImage {
         let size = CGSize(width: img.size.width * img.scale, height: img.size.height * img.scale)
         let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
+        let up = img.normalizedUp().cgImage
         // How light the picture is, in small squares, so each word suits what it lies on.
-        let grid = 24, light = img.normalizedUp().cgImage.flatMap { GrayPixels.read($0, w: grid, h: grid) } ?? [UInt8](repeating: 255, count: grid * grid)
+        let grid = 24, light = up.flatMap { GrayPixels.read($0, w: grid, h: grid) } ?? [UInt8](repeating: 255, count: grid * grid)
+        let fontSize = max(14, min(size.width, size.height) / 20)
+        let quiet = up.flatMap { printing(on: $0, size: size, cell: fontSize / 4) }
         return UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
             img.draw(in: CGRect(origin: .zero, size: size))
-            let fontSize = max(14, min(size.width, size.height) / 20)
-            func line(_ c: UIColor) -> NSAttributedString { NSAttributedString(string: text, attributes: [.font: UIFont.boldSystemFont(ofSize: fontSize), .foregroundColor: c]) }
-            let onLight = line(UIColor(red: 0.58, green: 0.66, blue: 0.82, alpha: 1)), onDark = line(UIColor(red: 0.26, green: 0.31, blue: 0.42, alpha: 1))
+            func line(_ c: UIColor) -> NSAttributedString { NSAttributedString(string: text, attributes: [.font: UIFont.systemFont(ofSize: fontSize, weight: .medium), .foregroundColor: c]) }
+            let onLight = line(UIColor(red: 0.62, green: 0.70, blue: 0.86, alpha: 1)), onDark = line(UIColor(red: 0.24, green: 0.29, blue: 0.40, alpha: 1))
             let ts = onLight.size(), cg = ctx.cgContext, turn = -CGFloat.pi / 6
+            if let quiet { cg.clip(to: CGRect(origin: .zero, size: size), mask: quiet) }
             cg.translateBy(x: size.width / 2, y: size.height / 2)
             cg.rotate(by: turn)
             let reach = hypot(size.width, size.height) / 2
@@ -2330,10 +2358,33 @@ enum ChainImage {
                     (dark ? onDark : onLight).draw(at: CGPoint(x: x, y: y))
                     x += ts.width + fontSize * 2
                 }
-                y += ts.height * 3; row += 1
+                y += ts.height * 2.4; row += 1
             }
             cg.setBlendMode(.normal)
         }
+    }
+
+    /// Where there is printing, as a soft mask for the mark: 1 on bare paper, low on the words and just round them. A picture that is busy
+    /// nearly everywhere (a photo, a patterned card) gets an even, lighter mark.
+    private static func printing(on cg: CGImage, size: CGSize, cell: CGFloat) -> CGImage? {
+        let w = max(8, min(160, Int(size.width / cell))), h = max(8, min(240, Int(size.height / cell))), k = 4
+        guard let px = GrayPixels.read(cg, w: w * k, h: h * k) else { return nil }
+        var ink = [Bool](repeating: false, count: w * h)
+        for y in 0..<h { for x in 0..<w {
+            var lo = 255, hi = 0
+            for j in 0..<k { for i in 0..<k { let v = Int(px[(y * k + j) * w * k + x * k + i]); lo = min(lo, v); hi = max(hi, v) } }
+            ink[y * w + x] = hi - lo > 45
+        } }
+        let busy = Double(ink.filter { $0 }.count) / Double(ink.count)
+        var out = [UInt8](repeating: 255, count: w * h)
+        for y in 0..<h { for x in 0..<w {
+            var near = false
+            for j in -1...1 where !near { for i in -3...3 where !near { let a = x + i, b = y + j; if a >= 0, a < w, b >= 0, b < h, ink[b * w + a] { near = true } } }
+            // Bottom row first: UIKit's pictures are drawn upside down compared with a mask.
+            out[(h - 1 - y) * w + x] = busy > 0.45 ? 140 : near ? 36 : 255
+        } }
+        guard let d = CGDataProvider(data: Data(out) as CFData) else { return nil }
+        return CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: w, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: d, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 }
 

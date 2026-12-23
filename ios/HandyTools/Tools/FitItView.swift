@@ -13,23 +13,23 @@ struct FitItView: View {
 
     @State private var pickedItem: PhotosPickerItem?
     @State private var showFiles = false
-    @State private var source: Source?
-    @State private var sourceName = ""
-    @State private var sourceBytes = 0
+    @Kept("FitItView.source") private var source: Source?
+    @Kept("FitItView.sourceName") private var sourceName = ""
+    @Kept("FitItView.sourceBytes") private var sourceBytes = 0
     /// The Photos item the source came from, so the small copy can replace it ("Save and delete the big original").
-    @State private var originalID: String?
-    @State private var targetBytes = 2_000_000
-    @State private var customValue = ""
-    @State private var customUnitMB = true
-    @State private var output: Output?
-    @State private var outputBytes = 0
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
-    @State private var errorText: String?
-    @State private var keepsText = false
-    @State private var fitNote: String?   // "smallest we could do" when a video can't reach the target
-    @State private var fitInfo: String?   // "Full size kept · 4032 × 3024 · 88% quality"
+    @Kept("FitItView.originalID") private var originalID: String?
+    @Kept("FitItView.targetBytes") private var targetBytes = 2_000_000
+    @Kept("FitItView.customValue") private var customValue = ""
+    @Kept("FitItView.customUnitMB") private var customUnitMB = true
+    @Kept("FitItView.output") private var output: Output?
+    @Kept("FitItView.outputBytes") private var outputBytes = 0
+    @Kept("FitItView.working") private var working = false
+    @Kept("FitItView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("FitItView.progressValue") private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
+    @Kept("FitItView.errorText") private var errorText: String?
+    @Kept("FitItView.keepsText") private var keepsText = false
+    @Kept("FitItView.fitNote") private var fitNote: String?   // "smallest we could do" when a video can't reach the target
+    @Kept("FitItView.fitInfo") private var fitInfo: String?   // "Full size kept · 4032 × 3024 · 88% quality"
 
     private var overQuota: Bool { !Usage.hasRoom("fitit", limit: Limits.freeFitPerDay) }
 
@@ -88,6 +88,7 @@ struct FitItView: View {
             if output != nil { resultCard }
             if source == nil { AlsoInThisTool(hub: "fitit") }
         }
+        .keepsWork("FitItView", page: "fitit", title: "Fit Under a Limit", has: source != nil)
         .onChange(of: pickedItem) { _, item in loadPhotoItem(item) }
         .handoff("fitit") { p in
             reset(); originalID = nil

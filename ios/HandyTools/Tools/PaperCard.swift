@@ -8,6 +8,11 @@ struct PaperCard: View {
     let read: Paper.Read
     let photo: UIImage?
     @State private var zoom = false
+    @State private var papers: [PaperPart] = []
+    @State private var paper = 0
+    /// The words being shown: the picked one of several papers in the photo, or all of it.
+    private var words: String { papers.indices.contains(paper) ? papers[paper].text : read.text }
+    private var picture: UIImage? { papers.indices.contains(paper) ? papers[paper].picture : photo }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -29,7 +34,12 @@ struct PaperCard: View {
             }
             .cardStyle(padding: HandySpacing.s16)
 
+            PaperChips(papers: papers, kind: read.kind == .card ? .card : .receipt, at: $paper)
             reader
+        }
+        .task {
+            guard read.kind == .receipt || read.kind == .card, papers.isEmpty, let photo else { return }
+            papers = await OffPool.run { PaperPart.several(in: photo) }
         }
         .sheet(isPresented: $zoom) { if let photo { ZoomPhoto(image: photo) } }
     }
@@ -54,13 +64,13 @@ struct PaperCard: View {
         case .schedule, .calendar, .lists:
             if let photo { BoardReview(photo: photo) } else { textBox }
         case .receipt:
-            ReceiptResult(receipt: DataGrab.receipt(read.text), photo: photo, refineFrom: read.text)
+            ReceiptResult(receipt: DataGrab.receipt(words), photo: picture, refineFrom: words).id(paper + papers.count)
         case .poster:
             let e = DataGrab.event(read.text)
             EventCard(event: ICSParse.Event(title: e.title, start: e.start, end: e.end, location: e.location, notes: e.notes, url: e.url.isEmpty ? nil : e.url), primary: true)
             textBox
         case .card, .bill:
-            PullDetailsResult(text: read.text)
+            PullDetailsResult(text: words).id(paper + papers.count)
             textBox
         case .label:
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -91,10 +101,43 @@ struct PaperCard: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(L("Everything it says")).font(HandyFont.bodyStrong)
             ScrollView {
-                Text(read.text).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                Text(words).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
             }.frame(maxHeight: 220).scrollBounceBehavior(.basedOnSize)
-            CopyButton(text: read.text)
+            CopyButton(text: words)
         }
         .cardStyle(padding: HandySpacing.s12)
+    }
+}
+
+/// One of several papers found in one photo.
+struct PaperPart: @unchecked Sendable {
+    let picture: UIImage, text: String
+    /// Empty when the photo holds one paper.
+    static func several(in img: UIImage) -> [PaperPart] {
+        let (page, ocr) = ChainText.readPage(img)
+        for kind in [PaperSplit.Of.receipt, .card] {
+            let p = PaperSplit.pieces(page, ocr: ocr, of: kind)
+            if p.count > 1 { return p.map { PaperPart(picture: $0, text: ChainText.documentText(DocEngine.recognize($0))) }.filter { !$0.text.isEmpty } }
+        }
+        return []
+    }
+}
+
+/// "Receipt 1 · Receipt 2" above the reading, when a photo held more than one.
+struct PaperChips: View {
+    let papers: [PaperPart]
+    let kind: DataGrab.Kind
+    @Binding var at: Int
+    var body: some View {
+        if papers.count > 1 {
+            VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                Text(String(format: L(kind == .card ? "%d business cards in this photo" : "%d receipts in this photo"), papers.count)).font(HandyFont.bodyStrong)
+                HandyFlow(spacing: HandySpacing.s8) {
+                    ForEach(papers.indices, id: \.self) { i in
+                        HChip(text: String(format: L(kind == .card ? "Card %d" : "Receipt %d"), i + 1), selected: at == i) { at = i }.accessibilityIdentifier("paper-\(i + 1)")
+                    }
+                }
+            }
+        }
     }
 }

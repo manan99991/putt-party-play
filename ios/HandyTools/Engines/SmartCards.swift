@@ -67,11 +67,12 @@ enum SmartCards {
             progress?(0.7 + 0.3 * Double(i) / Double(max(1, assets.count)), L("Reading the cards"))
             guard let seen = cache[a.localIdentifier], !seen.screenshot, PhotoFinder.score(seen, for: .card) >= PhotoFinder.threshold,
                   let img = await PhotoFinder.image(a, side: 2400, patience: patience) else { continue }
-            let text = await Deadline.wait(for: .vision, 20) { await OffPool.run { ChainText.documentText(img) } } ?? seen.text
-            guard CardKit.looksLikeCard(text) else { continue }
-            let c = DataGrab.card(text)
-            guard !c.emails.isEmpty || !c.phones.isEmpty else { continue }
-            out.append(Entry(id: a.localIdentifier, taken: a.creationDate ?? window.end, card: c))
+            let texts = await Deadline.wait(for: .vision, 25) { await OffPool.run { PaperSplit.read(img, of: .card).map(\.text) } } ?? [seen.text]
+            for (n, text) in texts.enumerated() where CardKit.looksLikeCard(text) {
+                let c = DataGrab.card(text)
+                guard !c.emails.isEmpty || !c.phones.isEmpty else { continue }
+                out.append(Entry(id: n == 0 ? a.localIdentifier : "\(a.localIdentifier)#\(n + 1)", taken: a.creationDate ?? window.end, card: c))
+            }
         }
         var list = deduped(out)
         if CNContactStore.authorizationStatus(for: .contacts) == .authorized {

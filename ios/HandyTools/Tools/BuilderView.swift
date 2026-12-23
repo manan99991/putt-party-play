@@ -1630,7 +1630,7 @@ struct BuilderView: View {
     private var makeYourOwnBox: some View {
         Button { NotificationCenter.default.post(name: .openTool, object: "buildhelper", userInfo: ["from": "allhelpers"]) } label: {
             HStack(spacing: HandySpacing.s12) {
-                Image(systemName: "wand.and.stars").font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "wand.and.stars").font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 44, height: 44).background(HandyColor.accent.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
@@ -1747,7 +1747,7 @@ struct BuilderView: View {
     private func howStep(_ n: Int, _ title: String, _ line: String, _ icon: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
-                Text("\(n)").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(.white)
+                Text("\(n)").font(.nunito(size: 12, weight: .heavy)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 20, height: 20).background(HandyColor.accent, in: Circle())
                 Image(systemName: icon).font(.nunito(size: 12, weight: .bold)).foregroundStyle(HandyColor.accent)
             }
@@ -2052,7 +2052,7 @@ struct BuilderView: View {
                                 if planning { ProgressView().tint(.white) }
                                 else { Image(systemName: "arrow.up").font(.nunito(size: 17, weight: .bold)) }
                             }
-                            .foregroundStyle(.white)
+                            .foregroundStyle(HandyColor.onAccent)
                             .frame(width: 40, height: 40)
                             .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
@@ -2065,7 +2065,7 @@ struct BuilderView: View {
                             Image(systemName: askVoice.running ? "stop.fill" : "mic.fill").font(.nunito(size: 17, weight: .semibold))
                                 .foregroundStyle(askVoice.running ? Color.white : HandyColor.accent)
                                 .frame(width: 40, height: 40)
-                                .background(askVoice.running ? HandyColor.danger : HandyColor.accentSoft,
+                                .background(askVoice.running ? HandyColor.dangerFill : HandyColor.accentSoft,
                                             in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -2211,7 +2211,8 @@ struct BuilderView: View {
 
     private func builtInCard(_ b: PlanCheck.BuiltIn) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("Tenzy already has a tool for this"), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
+            Label(L(b.cannot ?? "Tenzy already has a tool for this"), systemImage: b.cannot == nil ? "checkmark.seal.fill" : "info.circle.fill")
+                .font(HandyFont.bodyStrong).foregroundStyle(b.cannot == nil ? HandyColor.accent : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
             Text(L(b.name)).font(HandyFont.cardTitle)
             Text(L(b.why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             Button {

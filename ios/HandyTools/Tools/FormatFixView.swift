@@ -13,17 +13,17 @@ import UIKit
 struct FormatFixView: View {
     @EnvironmentObject var store: StoreManager
     @State private var items: [PhotosPickerItem] = []
-    @State private var loaded: [FormatFix.Entry] = []
-    @State private var loading = false
+    @Kept("FormatFixView.loaded") private var loaded: [FormatFix.Entry] = []
+    @Kept("FormatFixView.loading") private var loading = false
     @State private var showFiles = false
-    @State private var look = FormatFix.Look()
-    @State private var outputs: [URL] = []
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var progress = ""
-    @State private var progressValue = 0.0
-    @State private var skippedNote: String?
-    @State private var errorText: String?
+    @Kept("FormatFixView.look") private var look = FormatFix.Look()
+    @Kept("FormatFixView.outputs") private var outputs: [URL] = []
+    @Kept("FormatFixView.working") private var working = false
+    @Kept("FormatFixView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("FormatFixView.progress") private var progress = ""
+    @Kept("FormatFixView.progressValue") private var progressValue = 0.0
+    @Kept("FormatFixView.skippedNote") private var skippedNote: String?
+    @Kept("FormatFixView.errorText") private var errorText: String?
     @State private var playing: PlayerItem?
 
     private typealias ImageOut = FormatFix.ImageOut
@@ -48,6 +48,7 @@ struct FormatFixView: View {
             .secondaryButton()
             .onAppear { if Launch.sample, loaded.isEmpty, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { take([(d, "jpg", "Photo")]) } }
             .onChange(of: items) { _, new in load(new) }
+            PickUpTo(maxPick)
 
             Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder").frame(maxWidth: .infinity) }
                 .secondaryButton().accessibilityIdentifier("formatfix-files")
@@ -94,6 +95,7 @@ struct FormatFixView: View {
                 KeepShare(outputs.map(KeepItem.file), tool: "Format Fixer")
             }
         }
+        .keepsWork("FormatFixView", page: "formatfix", title: "Format Fixer", has: !loaded.isEmpty)
         .toolFilesMany(isPresented: $showFiles, accepts: [.image, .movie]) { urls in adopt(urls) }
         .handoffAll("formatfix") { got in
             take(got.compactMap { p in

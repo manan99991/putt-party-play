@@ -13,24 +13,24 @@ struct ScrubView: View {
         enum Kind { case face, text, manual } }
 
     @State private var pickedItem: PhotosPickerItem?
-    @State private var original: UIImage?
-    @State private var originalData: Data?
-    @State private var meta = Scrubber.Metadata()
-    @State private var mapImage: UIImage?
-    @State private var boxes: [Box] = []
-    @State private var detecting = false
+    @Kept("ScrubView.original") private var original: UIImage?
+    @Kept("ScrubView.originalData") private var originalData: Data?
+    @Kept("ScrubView.meta") private var meta = Scrubber.Metadata()
+    @Kept("ScrubView.mapImage") private var mapImage: UIImage?
+    @Kept("ScrubView.boxes") private var boxes: [Box] = []
+    @Kept("ScrubView.detecting") private var detecting = false
     @State private var drawing: CGRect?
-    @State private var result: Data?
-    @State private var working = false
-    @State private var errorText: String?
-    @State private var videoInURL: URL?
-    @State private var videoOutURL: URL?
-    @State private var videoWorking = false
-    @State private var videoProgress = 0.0
-    @State private var style: Scrubber.RedactStyle = .block
-    @State private var emoji = "😎"
+    @Kept("ScrubView.result") private var result: Data?
+    @Kept("ScrubView.working") private var working = false
+    @Kept("ScrubView.errorText") private var errorText: String?
+    @Kept("ScrubView.videoInURL") private var videoInURL: URL?
+    @Kept("ScrubView.videoOutURL") private var videoOutURL: URL?
+    @Kept("ScrubView.videoWorking") private var videoWorking = false
+    @Kept("ScrubView.videoProgress") private var videoProgress = 0.0
+    @Kept("ScrubView.style") private var style: Scrubber.RedactStyle = .block
+    @Kept("ScrubView.emoji") private var emoji = "😎"
     /// The photo as the clean copy will look (style, emoji and boxes applied), so what you pick is what you see.
-    @State private var shown: UIImage?
+    @Kept("ScrubView.shown") private var shown: UIImage?
     private let emojiChoices = ["😎", "🙂", "🐵", "⭐️", "❤️", "🌸"]
 
     private var overQuota: Bool { !Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) }
@@ -85,6 +85,7 @@ struct ScrubView: View {
             }
             if original == nil && videoInURL == nil { AlsoInThisTool(hub: "scrub") }
         }
+        .keepsWork("ScrubView", page: "scrub", title: "Privacy Scrubber", has: original != nil || videoInURL != nil)
         .onAppear { if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { originalData = d; original = BigPhoto.open(d); meta = Scrubber.metadata(in: d); if let img = original { let f = Scrubber.detect(img); boxes = f.faces.map { Box(rect: $0, kind: .face, on: true) } + f.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) } } } }
         .onChange(of: pickedItem) { _, item in load(item) }
         .task(id: previewKey) { await refreshPreview() }
@@ -288,8 +289,8 @@ struct ScrubView: View {
         }
     }
 
-    @State private var videoTask: Task<Void, Never>?
-    @State private var videoFound = true
+    @Kept("ScrubView.videoTask") private var videoTask: Task<Void, Never>?
+    @Kept("ScrubView.videoFound") private var videoFound = true
 
     private func scrubVideo(_ url: URL) {
         guard Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) else { return }
@@ -303,7 +304,7 @@ struct ScrubView: View {
         }
     }
 
-    @State private var covered = 0
+    @Kept("ScrubView.covered") private var covered = 0
 
     private func make() {
         guard let original else { return }

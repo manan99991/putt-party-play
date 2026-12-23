@@ -334,7 +334,7 @@ struct StickerMakerView: View {
 
     private func step(_ n: Int, _ text: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: HandySpacing.s8) {
-            Text("\(n)").font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)
+            Text("\(n)").font(HandyFont.caption.weight(.bold)).foregroundStyle(HandyColor.onAccent)
                 .frame(width: 22, height: 22).background(HandyColor.accent, in: Circle())
             Text(L(text)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
         }

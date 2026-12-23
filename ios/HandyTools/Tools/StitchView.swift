@@ -9,21 +9,21 @@ import PDFKit
 struct StitchView: View {
     @EnvironmentObject var store: StoreManager
     @State private var items: [PhotosPickerItem] = []
-    @State private var shots: [UIImage] = []
-    @State private var result: UIImage?
-    @State private var resultPNG: Data?        // encoded once off-main, not on every body render
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var errorText: String?
-    @State private var finding = false
-    @State private var resultPDF: Data?
-    @State private var savedNote: String?
-    @State private var seams: [CGFloat] = []          // where each join is, in pixels from the top
-    @State private var hiddenCount: Int?
-    @State private var loose: [Int] = []              // joins where the two shots share nothing
-    @State private var ordered = false                // the person set the order: it's kept
-    @State private var pages = 0
-    @State private var hiding = false
+    @Kept("StitchView.shots") private var shots: [UIImage] = []
+    @Kept("StitchView.result") private var result: UIImage?
+    @Kept("StitchView.resultPNG") private var resultPNG: Data?        // encoded once off-main, not on every body render
+    @Kept("StitchView.working") private var working = false
+    @Kept("StitchView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("StitchView.errorText") private var errorText: String?
+    @Kept("StitchView.finding") private var finding = false
+    @Kept("StitchView.resultPDF") private var resultPDF: Data?
+    @Kept("StitchView.savedNote") private var savedNote: String?
+    @Kept("StitchView.seams") private var seams: [CGFloat] = []          // where each join is, in pixels from the top
+    @Kept("StitchView.hiddenCount") private var hiddenCount: Int?
+    @Kept("StitchView.loose") private var loose: [Int] = []              // joins where the two shots share nothing
+    @Kept("StitchView.ordered") private var ordered = false                // the person set the order: it's kept
+    @Kept("StitchView.pages") private var pages = 0
+    @Kept("StitchView.hiding") private var hiding = false
 
     private var overQuota: Bool { !Usage.hasRoom("stitch", limit: Limits.freeStitchPerDay) }
 
@@ -44,6 +44,7 @@ struct StitchView: View {
             .secondaryButton()
             .onAppear { if Launch.sample, shots.isEmpty { shots = SampleAssets.screenshots() } }
             .onChange(of: items) { _, new in load(new) }
+            PickUpTo(StitchExtras.most)
 
             if shots.isEmpty && result == nil {
                 Text(L("Tip: overlap each screenshot a little with the previous one so the join is seamless."))
@@ -145,6 +146,7 @@ struct StitchView: View {
                 Button(L("Start over")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; shots = []; items = []; seams = []; loose = []; ordered = false; hiddenCount = nil }.textButton()
             }
         }
+        .keepsWork("StitchView", page: "stitch", title: "Long Screenshot", has: !shots.isEmpty)
     }
 
     /// One tap: the screenshots from your latest scroll (taken within a minute and a half of each other).

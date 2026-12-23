@@ -114,11 +114,11 @@ struct QuickSortView: View {
             if let c = sort.current { Text(PhotoCleaner.format(c.bytes)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: 16) {
                 Button { decide(keep: false) } label: { Image(systemName: "trash.fill").font(.title2).frame(width: 64, height: 64) }
-                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.danger)).accessibilityLabel(L("Delete")).disabled(image == nil).opacity(image == nil ? 0.35 : 1)
+                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.dangerFill)).accessibilityLabel(L("Delete")).disabled(image == nil).opacity(image == nil ? 0.35 : 1)
                 Button { withAnimation { sort.undo() }; load() } label: { Image(systemName: "arrow.uturn.backward").font(.title3).frame(width: 52, height: 52) }
                     .buttonStyle(.plain).background(Circle().fill(HandyColor.accent.opacity(0.12))).accessibilityLabel(L("Undo"))
                 Button { decide(keep: true) } label: { Image(systemName: "heart.fill").font(.title2).frame(width: 64, height: 64) }
-                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.success)).accessibilityLabel(L("Keep"))
+                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.successFill)).accessibilityLabel(L("Keep"))
             }
         }
     }

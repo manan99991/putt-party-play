@@ -1,0 +1,42 @@
+import XCTest
+
+/// Back never throws work away: the boxes drawn in Redact, and a job still going or just finished, are there when the tool is opened again.
+final class KeptWorkUITests: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
+    private func open(_ tool: String) -> XCUIApplication {
+        let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", tool, "-uitest", "-sample"]; app.launch(); return app
+    }
+    private func leaveAndComeBack(_ app: XCUIApplication, _ tool: String, wait secs: UInt32 = 1) {
+        app.buttons["page-back"].firstMatch.tap()
+        XCTAssertTrue(app.textFields["describe-field"].firstMatch.waitForExistence(timeout: 10) || app.textViews["describe-field"].firstMatch.exists, "Home didn't come back")
+        sleep(secs)
+        app.open(URL(string: "tenzy://tool/\(tool)")!)
+    }
+
+    func testRedactBoxesAreStillThereAfterBack() {
+        let app = open("pdfredact")
+        let page = app.descendants(matching: .any)["redact-page"].firstMatch; XCTAssertTrue(page.waitForExistence(timeout: 20))
+        page.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.3)).press(forDuration: 0.15, thenDragTo: page.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.4)))
+        XCTAssertTrue(app.staticTexts["1 region"].waitForExistence(timeout: 5), "no box was drawn")
+        leaveAndComeBack(app, "pdfredact")
+        XCTAssertTrue(app.staticTexts["1 region"].waitForExistence(timeout: 10), "the box drawn before Back is gone")
+        let over = app.buttons["kept-start-over"]; XCTAssertTrue(over.waitForExistence(timeout: 5), "nothing says this is earlier work"); over.tap()
+        XCTAssertFalse(app.staticTexts["1 region"].waitForExistence(timeout: 2), "Start over kept the box")
+    }
+    func testAPDFTurnedIntoPhotosIsThereAfterBack() {
+        let app = open("pdfconvert")
+        let go = app.buttons["convert-run"].firstMatch; XCTAssertTrue(go.waitForExistence(timeout: 20))
+        for _ in 0..<5 where !go.isHittable { app.swipeUp() }
+        go.tap()
+        leaveAndComeBack(app, "pdfconvert", wait: 4)
+        XCTAssertTrue(app.descendants(matching: .any)["convert-result"].firstMatch.waitForExistence(timeout: 30), "the result is gone after Back")
+    }
+    func testAPhotoFixedIsThereAfterBack() {
+        let app = open("studio")
+        let go = app.buttons["studio-job-2"].firstMatch; XCTAssertTrue(go.waitForExistence(timeout: 20))
+        for _ in 0..<5 where !go.isHittable { app.swipeUp() }
+        go.tap()
+        leaveAndComeBack(app, "studio", wait: 6)
+        XCTAssertTrue(app.descendants(matching: .any)["studio-result"].firstMatch.waitForExistence(timeout: 30), "the finished photo is gone after Back")
+    }
+}

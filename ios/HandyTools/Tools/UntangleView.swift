@@ -179,7 +179,7 @@ struct UntangleView: View {
                         Text(timeLine(s)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                     Spacer()
-                    if current { Text(L("Now")).font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(.horizontal, 8).padding(.vertical, 3).background(HandyColor.accent, in: Capsule()) }
+                    if current { Text(L("Now")).font(HandyFont.micro.weight(.bold)).foregroundStyle(HandyColor.onAccent).padding(.horizontal, 8).padding(.vertical, 3).background(HandyColor.accent, in: Capsule()) }
                 }
             }.buttonStyle(.plain)
 

@@ -552,7 +552,7 @@ struct SmartReceiptsReview: View {
                 if ready > 0 {
                     Button {
                         let r = store.addReady()
-                        done = "\(r.added) \(L(r.added == 1 ? "receipt added to" : "receipts added to")) \u{201C}\(r.sheet)\u{201D}" + (r.already > 0 ? ". \(r.already) \(L("were already in it.")) " : ".")
+                        done = SmartReceipts.said(r)
                         HandyHaptics.success()
                     } label: { Text("\(L("Add")) \(ready) \(L("to my sheet"))").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("smartreceipts-add")

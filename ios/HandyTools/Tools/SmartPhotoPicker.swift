@@ -110,7 +110,7 @@ struct SmartPhotoPicker: View {
                 Text(L(kind.title)).font(HandyFont.bodyStrong)
                 // What it's looking for, in plain words, then how to pick.
                 Text(L(kind.lookingFor)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
-                Text(maxCount > 1 ? L("Tap photos, or swipe a finger across them to pick several at once.")
+                Text(maxCount > 1 ? L("Tap photos, or swipe a finger across them to pick several at once.") + " " + String(format: L("You can pick up to %d at a time."), maxCount)
                      : L("Tap one to use it. Not here? All photos is at the bottom."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
@@ -195,6 +195,7 @@ struct SmartPhotoPicker: View {
         return Button {
             if maxCount == 1 { use([a.localIdentifier]); return }
             if on { picked.removeAll { $0 == a.localIdentifier } } else if picked.count < maxCount { picked.append(a.localIdentifier) }
+            else { CopyToast.shared.notice(String(format: L("You can pick up to %d at a time."), maxCount), icon: "info.circle") }
         } label: {
             PhotoThumb(asset: a, loaded: Launch.uitest ? { sz in thumbSizes[a.localIdentifier] = sz } : nil)
                 .overlay(alignment: .topTrailing) {

@@ -8,28 +8,28 @@ import UniformTypeIdentifiers
 /// player before you ever Save or Share, and it lands straight in the share sheet. MP3 can be read but
 /// not written on an iPhone, so the tool says so and steers you to M4A instead of failing silently.
 struct AudioConvertView: View {
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var sourceIsMP3 = false
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var resultURL: URL?
-    @State private var errorText: String?
+    @Kept("AudioConvertView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioConvertView.fileName") private var fileName = "Audio"
+    @Kept("AudioConvertView.sourceIsMP3") private var sourceIsMP3 = false
+    @Kept("AudioConvertView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioConvertView.progress") private var progress: Double = 0
+    @Kept("AudioConvertView.working") private var working = false
+    @Kept("AudioConvertView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioConvertView.resultURL") private var resultURL: URL?
+    @Kept("AudioConvertView.errorText") private var errorText: String?
     @State private var showFiles = false
-    @State private var purpose: String?
-    @State private var seconds: Double = 0
-    @State private var sourceBytes: Int = 0
-    @State private var resultBytes: Int = 0
+    @Kept("AudioConvertView.purpose") private var purpose: String?
+    @Kept("AudioConvertView.seconds") private var seconds: Double = 0
+    @Kept("AudioConvertView.sourceBytes") private var sourceBytes: Int = 0
+    @Kept("AudioConvertView.resultBytes") private var resultBytes: Int = 0
     /// The source is a video: its size isn't compared with the sound's (54 MB → 14 KB "100% smaller" said nothing).
-    @State private var sourceIsVideo = false
+    @Kept("AudioConvertView.sourceIsVideo") private var sourceIsVideo = false
     /// The result has no sound in it (11 Dec: a screen recording made with the sound off gave a 14 KB silent file).
-    @State private var silent = false
+    @Kept("AudioConvertView.silent") private var silent = false
     // Several files at once: converted one after another, then shared together.
-    @State private var batch: [URL] = []
-    @State private var batchDone: [URL] = []
-    @State private var batchFailed = 0
+    @Kept("AudioConvertView.batch") private var batch: [URL] = []
+    @Kept("AudioConvertView.batchDone") private var batchDone: [URL] = []
+    @Kept("AudioConvertView.batchFailed") private var batchFailed = 0
 
     var body: some View {
         ToolPage(title: "Audio Convert",
@@ -55,6 +55,7 @@ struct AudioConvertView: View {
         .toolFilesMany(isPresented: $showFiles, accepts: [.audio, .movie]) { urls in
             if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) }
         }
+        .keepsWork("AudioConvertView", page: "audioconvert", title: "Audio Convert", has: sourceURL != nil || !batch.isEmpty)
         .onChange(of: format) { _, _ in clearResult() }
         .handoff("audioconvert") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }

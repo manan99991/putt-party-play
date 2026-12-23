@@ -237,7 +237,7 @@ enum SmartReceipts {
             guard PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { return }
             // Shown at once as the rules read it; made better in place if Apple Intelligence has something to add.
             let early: @Sendable (Entry) -> Void = { e in if box.add(e) { found(e) } }
-            if let e = await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads, early: early), box.settle(e) { found(e) }
+            for e in await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads, early: early) where box.settle(e) { found(e) }
         }
         reads.keep(looked.cache.filter { known[$0.key] != $0.value })
         reads.save()
@@ -266,15 +266,29 @@ enum SmartReceipts {
 
     /// One photo that looks like a receipt, read in full. Every part has a deadline and something to fall back on: the small copy when the
     /// sharp one doesn't come, the quick reading when the careful one doesn't, the rules when Apple Intelligence doesn't.
-    static func read(_ p: SweepPhoto, seen: PhotoFinder.Seen, cloud: Bool, wait: Double, reads: ReadCache, early: @Sendable (Entry) -> Void = { _ in }) async -> Entry? {
-        if let known = reads.get(p.id, p.modified) { return known.entry }
+    static func read(_ p: SweepPhoto, seen: PhotoFinder.Seen, cloud: Bool, wait: Double, reads: ReadCache, early: @Sendable (Entry) -> Void = { _ in }) async -> [Entry] {
+        if let known = reads.get(p.id, p.modified) { return (known.entry.map { [$0] } ?? []) + (known.more ?? []) }
         var big: UIImage?, sharp = true
         if case .image(let i) = await p.load(3000, false, 4) { big = i }
         else if case .image(let i) = await p.load(3000, true, wait) { big = i }
         else if case .image(let i) = await p.load(720, cloud, 4) { big = i; sharp = false }
         var text = seen.text
-        if let big, let t = await Deadline.wait(for: .vision, 12, { await OffPool.run { ChainText.documentText(big) } }), !t.isEmpty { text = t } else { sharp = false }
-        guard DataGrab.looksLikeReceipt(text) else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
+        if let big, let papers = await Deadline.wait(for: .vision, 15, { await OffPool.run { PaperSplit.read(big, of: .receipt).map { (UncheckedImage($0.picture), $0.text) } } }), let first = papers.first, !first.1.isEmpty {
+            // Two receipts in one photo are two entries, each with its own picture.
+            if papers.count > 1 {
+                var all: [Entry] = []
+                for (n, x) in papers.enumerated() where DataGrab.looksLikeReceipt(x.1) {
+                    let r = await ReceiptAI.read(x.1); guard r.total != nil else { continue }
+                    var e = Entry(id: n == 0 ? p.id : "\(p.id)#\(n + 1)", from: p.screenshot ? "Screenshot" : "Photo", taken: p.taken ?? p.saved ?? Date(), receipt: r)
+                    let pic = x.0; e.saved = p.saved; e.looks = await OffPool.run { ExpenseCheck.look(of: pic.image) }; e.readKeeping(x.1)
+                    if !sharp, !e.unsure.contains("total") { e.unsure.append("total") }
+                    all.append(e)
+                }
+                if all.count > 1 { if sharp { reads.put(p.id, p.modified, all[0], more: Array(all.dropFirst())) }; return all }
+                text = papers.map(\.1).joined(separator: "\n")
+            } else { text = first.1 }
+        } else { sharp = false }
+        guard DataGrab.looksLikeReceipt(text) else { if sharp { reads.put(p.id, p.modified, nil) }; return [] }
         let look: UInt64?
         if let big { look = await OffPool.run { ExpenseCheck.look(of: big) } } else { look = nil }
         let isSharp = sharp, words = text
@@ -288,22 +302,22 @@ enum SmartReceipts {
         let plain = ReceiptAI.plain(text)
         if plain.total != nil, AIEngine.isAvailable || Deadline.hanging.contains(.intelligence) { early(entry(plain)) }
         let r = await ReceiptAI.read(text)
-        guard r.total != nil || !r.lines.isEmpty else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
+        guard r.total != nil || !r.lines.isEmpty else { if sharp { reads.put(p.id, p.modified, nil) }; return [] }
         let e = entry(r)
         if sharp { reads.put(p.id, p.modified, e) }
-        return e
+        return [e]
     }
 
     /// Full readings kept, so a second run is instant. A photo edited since is read again.
     final class ReadCache: @unchecked Sendable {
-        static let shared = ReadCache(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("receipt-reads-v2.json"))
-        struct Read: Codable { var modified: Double; var entry: Entry? }
+        static let shared = ReadCache(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("receipt-reads-v3.json"))
+        struct Read: Codable { var modified: Double; var entry: Entry?; var more: [Entry]? = nil }
         private struct Kept: Codable { var reads: [String: Read] = [:]; var looks: [String: PhotoFinder.Seen] = [:] }
         private let url: URL?, lock = NSLock(); private var all: Kept?
         init(_ url: URL?) { self.url = url }
         private func loaded() -> Kept { if let all { return all }; let d = url.flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode(Kept.self, from: $0) } ?? Kept(); all = d; return d }
         func get(_ id: String, _ modified: Double) -> Read? { lock.lock(); defer { lock.unlock() }; return loaded().reads[id].flatMap { $0.modified == modified ? $0 : nil } }
-        func put(_ id: String, _ modified: Double, _ e: Entry?) { lock.lock(); _ = loaded(); all?.reads[id] = Read(modified: modified, entry: e); lock.unlock() }
+        func put(_ id: String, _ modified: Double, _ e: Entry?, more: [Entry]? = nil) { lock.lock(); _ = loaded(); all?.reads[id] = Read(modified: modified, entry: e, more: more); lock.unlock() }
         func looks() -> [String: PhotoFinder.Seen] { lock.lock(); defer { lock.unlock() }; return loaded().looks }
         func keep(_ new: [String: PhotoFinder.Seen]) { guard !new.isEmpty else { return }; lock.lock(); _ = loaded(); all?.looks.merge(new) { _, n in n }; lock.unlock() }
         func save() { lock.lock(); let a = all; lock.unlock(); if let url, let a, let d = try? JSONEncoder().encode(a) { try? d.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
@@ -376,8 +390,11 @@ enum SmartReceipts {
             let size = page.bounds(for: .mediaBox).size, k = 2000 / max(size.width, size.height, 1)
             return page.thumbnail(of: CGSize(width: size.width * k, height: size.height * k), for: .mediaBox)
         }
-        guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [e.id], options: nil).firstObject else { return nil }
-        return await PhotoFinder.image(a, side: 2400)
+        let id = e.id.components(separatedBy: "#")
+        guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [id[0]], options: nil).firstObject, let img = await PhotoFinder.image(a, side: 2400) else { return nil }
+        // One of two receipts in one photo keeps its own part of it.
+        let n = id.count > 1 ? (Int(id[1]) ?? 1) - 1 : 0, papers = await OffPool.run { PaperSplit.read(img, of: .receipt).map { UncheckedImage($0.picture) } }
+        return papers.count > 1 && papers.indices.contains(n) ? papers[n].image : img
     }
 
     /// Files the kept ones in Warranty, with their return window and warranty reminders. Returns how many.
@@ -393,6 +410,12 @@ enum SmartReceipts {
             n += 1
         }
         return n
+    }
+
+    /// What happened, in one line: nothing is "0 receipts added".
+    static func said(_ r: (sheet: String, added: Int, already: Int)) -> String {
+        if r.added == 0 { return r.already == 1 ? String(format: L("It was already in “%@”."), r.sheet) : String(format: L("All %1$d were already in “%2$@”."), r.already, r.sheet) }
+        return "\(r.added) \(L(r.added == 1 ? "receipt added to" : "receipts added to")) \u{201C}\(r.sheet)\u{201D}" + (r.already > 0 ? ". \(r.already) \(L("were already in it."))" : ".")
     }
 
     /// Adds the ready entries the person kept to the period's expense sheet. Returns the sheet's name, how many were

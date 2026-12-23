@@ -42,6 +42,7 @@ struct TermsView: View {
                 }
                 // A paper letter or a PDF of the terms works too (13 Dec: every reading tool takes the camera and Files).
                 PictureIn(title: "Screenshots", id: "terms", maxCount: 10, pickToo: false) { readImages($0) }.disabled(busy)
+                PickUpTo(10)
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L(stage)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }

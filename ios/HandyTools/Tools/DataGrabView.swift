@@ -18,6 +18,9 @@ struct DataGrabView: View {
     @State private var aiText = ""
     @State private var aiBusy = false
     @State private var tableHeader = true
+    /// Two receipts, or several business cards, in one photo: each is its own, one tap apart.
+    @State private var papers: [PaperPart] = []
+    @State private var paper = 0
 
     var body: some View {
         ToolPage(title: "Data Grabber", subtitle: "Receipt → rows, business card → contact, flyer → calendar event, printed table → CSV.", working: busy) {
@@ -38,6 +41,7 @@ struct DataGrabView: View {
                     ForEach([DataGrab.Kind.receipt, .card, .event, .table], id: \.rawValue) { k in HChip(text: k.rawValue, selected: kind == k) { kind = k; run(detect: false) } }
                 }
                 if kind != autoKind && autoKind != .text { Text("Detected as \(autoKind.rawValue.lowercased()) — you switched to \(kind.rawValue.lowercased()).").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                PaperChips(papers: papers, kind: kind, at: $paper).onChange(of: paper) { _, i in if papers.indices.contains(i) { photo = papers[i].picture; text = papers[i].text; run(detect: false) } }
                 switch kind {
                 case .receipt: receiptView
                 case .card: cardView
@@ -53,7 +57,7 @@ struct DataGrabView: View {
                     }
                 }
                 DisclosureGroup("Text that was read") { Text(text).font(HandyFont.caption).textSelection(.enabled).foregroundStyle(HandyColor.textSecondary) }.font(HandyFont.caption)
-                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = "" } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
+                HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = ""; papers = [] } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
             }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
@@ -81,7 +85,12 @@ struct DataGrabView: View {
                     DataGrab.rememberHeights(t, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
                     return t
                 }.value
-                await MainActor.run { busy = false; if s.isEmpty { errorText = "No text found in that image." } else { text = s; run() } }
+                let each = await OffPool.run { PaperPart.several(in: box.image) }
+                await MainActor.run {
+                    busy = false; paper = 0; papers = each
+                    if let first = each.first { photo = first.picture; text = first.text; run() }
+                    else if s.isEmpty { errorText = "No text found in that image." } else { text = s; run() }
+                }
             }
     }
 

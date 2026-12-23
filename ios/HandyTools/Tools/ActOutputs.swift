@@ -132,7 +132,7 @@ struct EventCard: View {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
                 VStack(spacing: 0) {
                     Text(event.start.map { $0.formatted(.dateTime.month(.abbreviated)) }?.uppercased() ?? "—").font(.nunito(size: 11, weight: .bold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).padding(.vertical, 2).background(HandyColor.danger)
+                        .frame(maxWidth: .infinity).padding(.vertical, 2).background(HandyColor.dangerFill)
                     Text(event.start.map { $0.formatted(.dateTime.day()) } ?? "?").font(.nunito(size: 22, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                         .frame(maxWidth: .infinity).padding(.vertical, 2)
                 }
@@ -259,7 +259,10 @@ struct ContactResult: View {
     let shareURL: URL?
     @State private var showAdd = false
 
-    private var contact: CNContact? { (try? CNContactVCardSerialization.contacts(with: vcf))?.first }
+    /// Everyone in the file: a photo of several business cards gives several people.
+    private var people: [CNContact] { (try? CNContactVCardSerialization.contacts(with: vcf)) ?? [] }
+    @State private var adding = 0
+    private var contact: CNContact? { let p = people; return p.indices.contains(adding) ? p[adding] : p.first }
 
     private func lines(_ c: CNContact) -> [(String, String)] {
         var out: [(String, String)] = []
@@ -271,8 +274,10 @@ struct ContactResult: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            if let c = contact {
-                let name = CNContactFormatter.string(from: c, style: .fullName) ?? ""
+            let all = people
+            if all.count > 1 { Text(String(format: L("%d people"), all.count)).font(HandyFont.bodyStrong) }
+            ForEach(all.indices, id: \.self) { i in
+                let c = all[i], name = CNContactFormatter.string(from: c, style: .fullName) ?? ""
                 VStack(alignment: .leading, spacing: 6) {
                     Text(name.isEmpty ? "New contact" : name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     ForEach(Array(lines(c).enumerated()), id: \.offset) { _, row in
@@ -280,7 +285,7 @@ struct ContactResult: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
 
-                Button { showAdd = true } label: { Label(L("Save to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
+                Button { adding = i; showAdd = true } label: { Label(L("Save to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("contact-save-\(i)")
             }
             if let u = shareURL { ShareButton(item: u) { Label(L("Save or share the file"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton() }
         }

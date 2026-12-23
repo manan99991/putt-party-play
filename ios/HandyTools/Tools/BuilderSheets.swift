@@ -93,7 +93,7 @@ struct SheetsView: View {
                         HStack(spacing: 6) {
                             Text(s.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                             if current {
-                                Text(L("Now")).font(.nunito(size: 10, weight: .bold)).foregroundStyle(.white)
+                                Text(L("Now")).font(.nunito(size: 10, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                                     .padding(.horizontal, 6).padding(.vertical, 2).background(HandyColor.accent, in: Capsule())
                                     .accessibilityIdentifier("sheet-now")
                             }

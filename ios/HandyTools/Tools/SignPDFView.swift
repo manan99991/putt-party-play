@@ -6,23 +6,23 @@ import UniformTypeIdentifiers
 /// place, size it, and save. The original pages stay as vectors (sharp, text still selectable); the
 /// signed result is reopened and previewed before you Save or Share. On device.
 struct SignPDFView: View {
-    @State private var sourceData: Data?
-    @State private var pages = PageImages(images: [])
-    @State private var fileName = "Document"
-    @State private var page = 0
-    @State private var stamps: [Int: [DocEngine.Stamp]] = [:]
-    @State private var selected: UUID?
+    @Kept("SignPDFView.sourceData") private var sourceData: Data?
+    @Kept("SignPDFView.pages") private var pages = PageImages(images: [])
+    @Kept("SignPDFView.fileName") private var fileName = "Document"
+    @Kept("SignPDFView.page") private var page = 0
+    @Kept("SignPDFView.stamps") private var stamps: [Int: [DocEngine.Stamp]] = [:]
+    @Kept("SignPDFView.selected") private var selected: UUID?
     @State private var signature: UIImage? = DocEngine.savedSignature
-    @State private var typed = ""
-    @State private var resultURL: URL?
-    @State private var resultPreview: UIImage?
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var errorText: String?
+    @Kept("SignPDFView.typed") private var typed = ""
+    @Kept("SignPDFView.resultURL") private var resultURL: URL?
+    @Kept("SignPDFView.resultPreview") private var resultPreview: UIImage?
+    @Kept("SignPDFView.working") private var working = false
+    @Kept("SignPDFView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("SignPDFView.errorText") private var errorText: String?
     @State private var showFiles = false
     @State private var showPad = false
-    @State private var finding = false
-    @State private var spotNote: String?
+    @Kept("SignPDFView.finding") private var finding = false
+    @Kept("SignPDFView.spotNote") private var spotNote: String?
 
     private var here: [DocEngine.Stamp] { stamps[page] ?? [] }
     private var total: Int { stamps.values.reduce(0) { $0 + $1.count } }
@@ -39,6 +39,7 @@ struct SignPDFView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("SignPDFView", page: "pdfsign", title: "Sign", has: !pages.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .sheet(isPresented: $showPad) { SignaturePadSheet { img in signature = img } }
         .onAppear {

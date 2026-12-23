@@ -30,8 +30,8 @@ import Vision
     var twice: Int { found.filter { $0 == .twice }.count }
 
     /// Starts once; the page can be left and opened again without reading anything twice.
-    func start(_ all: [ChainPayload]) {
-        guard given.isEmpty, all.count > 1 else { return }
+    func start(_ all: [ChainPayload], single: Bool = false) {
+        guard given.isEmpty, all.count > (single ? 0 : 1) else { return }
         given = all; found = all.map { _ in .waiting }
         read(Array(all.indices))
     }
@@ -53,12 +53,14 @@ import Vision
                 if Task.isCancelled { break }
                 done += 1
                 bar.say(String(format: L("Reading photo %1$d of %2$d"), done, which.count)); bar.begin("\(i)", limit: 6)
-                let r = await Self.one(all[i], i) { [weak self] early, thumb in await MainActor.run { self?.take(early, thumb, i) } }
+                let each = await Self.photo(all[i], i) { [weak self] early, thumb in await MainActor.run { self?.take(early, thumb, i) } }
                 if Task.isCancelled { break }
-                switch r {
-                case .receipt(let e, let t): self?.take(e, t, i)
-                case .other: self?.found[i] = .other
-                case .unread: self?.found[i] = .unread
+                for r in each {
+                    switch r {
+                    case .receipt(let e, let t): self?.take(e, t, i)
+                    case .other: if self?.found[i] == .waiting { self?.found[i] = .other }
+                    case .unread: if self?.found[i] != .receipt { self?.found[i] = .unread }
+                    }
                 }
                 bar.end("\(i)")
             }
@@ -71,7 +73,7 @@ import Vision
 
     private func take(_ e: SmartReceipts.Entry, _ thumb: UIImage?, _ i: Int) {
         if let at = entries.firstIndex(where: { $0.id == e.id }) { if !touched.contains(e.id), entries[at] != e { entries[at] = e; better[e.id, default: 0] += 1 } }
-        else if entries.contains(where: { SmartReceipts.same($0, e) }) { found[i] = .twice; return }
+        else if entries.contains(where: { SmartReceipts.same($0, e) }) { if found[i] != .receipt { found[i] = .twice }; return }
         else { entries.append(e); seen += 1 }
         found[i] = .receipt
         if let thumb { thumbs[e.id] = thumb }
@@ -102,9 +104,16 @@ import Vision
 
     enum One { case receipt(SmartReceipts.Entry, UIImage?), other, unread }
     /// One photo read in full. `early` gets what the plain rules read, before Apple Intelligence has had its look.
-    nonisolated static func one(_ p: ChainPayload, _ i: Int, early: @escaping @Sendable (SmartReceipts.Entry, UIImage?) async -> Void = { _, _ in }) async -> One {
-        guard let img = await OffPool.run({ ToolHandoff.image(p) }) else { return .unread }
-        guard let text = await Deadline.wait(for: .vision, 20, { await OffPool.run { ChainText.documentText(img) } }) else { return .unread }
+    nonisolated static func one(_ p: ChainPayload, _ i: Int) async -> One { await photo(p, i).first ?? .unread }
+    /// Everything on one photo: usually one receipt, two or more when they lie beside each other.
+    nonisolated static func photo(_ p: ChainPayload, _ i: Int, early: @escaping @Sendable (SmartReceipts.Entry, UIImage?) async -> Void = { _, _ in }) async -> [One] {
+        guard let img = await OffPool.run({ ToolHandoff.image(p) }) else { return [.unread] }
+        guard let papers = await Deadline.wait(for: .vision, 25, { await OffPool.run { PaperSplit.read(img, of: .receipt).map { (UncheckedImage($0.picture), $0.text) } } }) else { return [.unread] }
+        var out: [One] = []
+        for (n, x) in papers.enumerated() { out.append(await paper(x.0.image, x.1, p, n == 0 ? "given-\(i)" : "given-\(i)-\(n + 1)", early: early)) }
+        return out.isEmpty ? [.unread] : out
+    }
+    nonisolated private static func paper(_ img: UIImage, _ text: String, _ p: ChainPayload, _ id: String, early: @escaping @Sendable (SmartReceipts.Entry, UIImage?) async -> Void) async -> One {
         if text.isEmpty {
             // No words at all: a photo without writing, or a reader that didn't answer? Only the first may be called "not a receipt".
             let answered = await OffPool.run { img.cgImage.map { VNImageRequestHandler(cgImage: $0).surely(VNDetectTextRectanglesRequest()) } ?? false }
@@ -114,7 +123,7 @@ import Vision
         let small = await OffPool.run { (img.resized(maxDimension: 240), ExpenseCheck.look(of: img)) }
         let known = taken(p), when = known ?? Date()
         func entry(_ r: DataGrab.Receipt) -> SmartReceipts.Entry {
-            var e = SmartReceipts.Entry(id: "given-\(i)", from: "Photo", taken: when, receipt: r)
+            var e = SmartReceipts.Entry(id: id, from: "Photo", taken: when, receipt: r)
             e.looks = small.1; e.dated = known != nil
             return e
         }

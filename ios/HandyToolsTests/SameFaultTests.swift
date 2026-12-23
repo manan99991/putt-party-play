@@ -185,27 +185,49 @@ import AVFoundation
 
     // MARK: Describe it, the tester's forty jobs
 
+    /// The tool of Tenzy's it opens, the steps it builds, or a plain no. Never the asked-for name on something else.
     func testNothingIsBuiltUnderANameItDoesntEarn() async {
-        let jobs: [(String, [Block])] = [
-            ("put my receipts into one PDF", [.photoPdf]), ("make a spreadsheet from these receipts", [.expenseRow]), ("combine two PDFs into one", [.pdfPages]), ("sign a pdf and email it", [.stamp]),
-            ("translate this PDF to Spanish", [.pdfText, .translate]), ("summarize a long PDF in 5 lines", [.pdfText, .summarize]), ("shrink my recording so I can email it", []), ("trim the silence out of a recording", []),
-            ("turn a song into a ringtone", []), ("voice memo into words and to-dos", [.speechText, .actionItems]), ("trim my video to 10 seconds and add captions", [.videoTrim, .videoCaptions]), ("video into an mp3", [.videoAudio]),
-            ("video under 16 MB for WhatsApp", [.videoShrink]), ("photo black and white and shrink it", [.artFilter, .shrinkImage]), ("crop my photo square for instagram", [.resizePhoto]), ("remove the background, png", [.cutout]),
-            ("watermark saying Sold", [.watermark]), ("hide faces and location", [.hideSensitive, .stripLocation]), ("600x600 under 50 KB", [.resizePhoto, .shrinkImage]), ("photos into a slideshow video with music", []),
-            ("collage from holiday photos", []), ("scan a business card", [.businessCard]), ("read a menu and translate", [.readText, .translate]), ("poster into a calendar event", [.calendarEvent]), ("QR code for my wifi", [.wifiQr]),
-            ("is this text a scam", [.scamCheck]), ("rewrite my email more formal", [.rewrite]), ("read this article aloud", [.readAloud]), ("rename my photos by date", []), ("split a bill between 4 friends", []),
-            ("zip my photos and email them", []), ("total of each receipt into my expense sheet", [.expenseRow]), ("rotate a pdf", []), ("add page numbers to a pdf", []), ("convert heic to jpg", [.convertImage]),
-            ("a funny sticker of my dog", [.sticker]), ("compare prices of two cereals", [.priceCompare]), ("black out names in a pdf", []), ("order me a pizza", []),
+        enum Want { case tool(String), steps([Block]), no }
+        let jobs: [(String, Want)] = [
+            ("put my receipts into one PDF", .steps([.photoPdf])), ("make a spreadsheet from these receipts", .steps([.expenseRow])), ("combine two PDFs into one", .steps([.pdfPages])), ("sign a pdf and email it", .tool("pdfsign")),
+            ("translate this PDF to Spanish", .steps([.pdfText, .translate])), ("summarize a long PDF in 5 lines", .steps([.pdfText, .summarize])), ("shrink my recording so I can email it", .tool("audiocompress")), ("trim the silence out of a recording", .tool("audioedit")),
+            ("turn a song into a ringtone", .tool("ringtone")), ("voice memo into words and to-dos", .steps([.speechText, .actionItems])), ("trim my video to 10 seconds and add captions", .steps([.videoTrim, .videoCaptions])), ("video into an mp3", .steps([.videoAudio])),
+            ("video under 16 MB for WhatsApp", .steps([.videoShrink])), ("photo black and white and shrink it", .steps([.artFilter, .shrinkImage])), ("crop my photo square for instagram", .steps([.resizePhoto])), ("remove the background, png", .steps([.cutout, .convertImage])),
+            ("watermark my photo saying Sold", .steps([.watermark])), ("hide faces and location", .steps([.hideSensitive, .stripLocation])), ("600x600 under 50 KB", .steps([.resizePhoto, .shrinkImage])), ("turn my photos into a slideshow video with music", .tool("animate")),
+            ("collage from holiday photos", .steps([.stripLocation])), ("scan a business card", .steps([.businessCard])), ("read a menu and translate", .steps([.readText, .translate])), ("poster into a calendar event", .steps([.calendarEvent])), ("QR code for my wifi", .steps([.wifiQr])),
+            ("is this text a scam", .steps([.scamCheck])), ("rewrite my email more formal", .steps([.rewrite])), ("read this article aloud", .steps([.readAloud])), ("rename my photos by date", .no), ("split a bill between 4 friends", .tool("billsplit")),
+            ("zip my photos and email them", .tool("zipmaker")), ("total of each receipt into my expense sheet", .steps([.expenseRow])), ("rotate a pdf", .tool("pdfpages")), ("add page numbers to a pdf", .no), ("convert heic to jpg", .steps([.convertImage])),
+            ("a funny sticker of my dog", .steps([.sticker])), ("compare prices of two cereals", .tool("pricecheck")), ("black out names in a pdf", .tool("pdfredact")), ("order me a pizza", .no), ("sign the lease", .tool("pdfsign")), ("rename my recordings", .tool("audiotags")),
         ]
-        var bad = 0
-        for (ask, needs) in jobs {
-            let p = await ChainPlanner.plan(ask), steps = p?.chain.steps.map(\.block) ?? []
-            let has = needs.allSatisfy(steps.contains) && !needs.isEmpty
-            let said = p == nil || !(p?.cannotDo.isEmpty ?? true) || p?.guessed == true
-            print("AUDIT| job: \(ask) → \(p == nil ? "nothing built" : steps.map(\.rawValue).joined(separator: ", ")) | \(has ? "right" : said ? "said it can't" : "WRONG") \(p?.cannotDo ?? []) named \(p?.chain.name ?? "-")")
-            if !has, !said { bad += 1; XCTFail("\(ask) → \(steps.map(\.rawValue)), and nothing said") }
+        var bad: [String] = []
+        for (ask, want) in jobs {
+            let b = PlanCheck.builtIn(ask), p = await ChainPlanner.plan(ask), steps = p?.chain.steps.map(\.block) ?? []
+            let right: Bool
+            switch want {
+            case .tool(let id): right = b?.id == id && b?.cannot == nil && b?.offerBuild == false
+            case .steps(let n): right = b == nil && n.allSatisfy(steps.contains)
+            case .no: right = p == nil && (b == nil || b?.cannot != nil)
+            }
+            print("AUDIT| job: \(ask) → \(b.map { "opens \($0.id) \($0.cannot ?? "")" } ?? (p == nil ? "nothing built" : steps.map(\.rawValue).joined(separator: ", "))) | \(right ? "right" : "WRONG") \(p?.cannotDo ?? []) named \(p?.chain.name ?? "-")")
+            if !right { bad.append(ask) }
         }
-        print("AUDIT| jobs wrong without a word: \(bad) of \(jobs.count)")
+        XCTAssertEqual(bad, [])
+        XCTAssertEqual(PlanCheck.builtIn("add page numbers to a pdf")?.name, "Organize Pages")
+        XCTAssertNotNil(PlanCheck.cantBuild("rename my photos by date"))
+        let mp3 = await ChainPlanner.plan("video into an mp3"); XCTAssertTrue(mp3?.cannotDo.contains { $0.contains("M4A") } ?? false)
         let sold = await ChainPlanner.plan("watermark saying Sold"); XCTAssertEqual(sold?.chain.steps.first { $0.block == .watermark }?.settings["text"]?.lowercased(), "sold")
+    }
+    /// All the everyday requests ("PlannerRequests" and the corpus): a tool that lacks a step, or that was a guess, isn't called what was asked.
+    func testNoToolCarriesAnAskedNameItDoesntEarn() async {
+        var bad: [String] = [], opened = 0
+        let all = PlannerRequests.working + PlannerRequests.heldOut
+        for c in all {
+            if PlanCheck.builtIn(c.ask) != nil { opened += 1; continue }
+            guard let p = await ChainPlanner.plan(c.ask) else { continue }
+            let have = Set(p.chain.steps.map(\.block)), lacks = c.cannot || c.needs.contains { g in !g.contains { have.contains($0) } }
+            if lacks || p.guessed || !p.cannotDo.isEmpty, p.chain.name.lowercased() == c.ask.lowercased() { bad.append("\(c.ask) → \(p.chain.steps.map(\.block.rawValue))") }
+            if c.cannot, p.cannotDo.isEmpty { bad.append("nothing said: \(c.ask) → \(p.chain.steps.map(\.block.rawValue))") }
+        }
+        print("AUDIT| everyday requests \(all.count), opened a tool \(opened), wrongly named \(bad.count)"); XCTAssertEqual(bad, [])
     }
 }

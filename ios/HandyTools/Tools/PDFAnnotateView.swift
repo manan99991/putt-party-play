@@ -10,20 +10,20 @@ import UniformTypeIdentifiers
 struct PDFAnnotateView: View {
     enum Mode: Int { case highlight, draw }
 
-    @State private var sourceData: Data?
-    @State private var pages = PageImages(images: [])
-    @State private var errorText: String?
-    @State private var fileName = "Document"
-    @State private var marksByPage: [Int: [DocEngine.Annotation]] = [:]
-    @State private var page = 0
-    @State private var mode: Mode = .highlight
-    @State private var color: Color = .yellow
+    @Kept("PDFAnnotateView.sourceData") private var sourceData: Data?
+    @Kept("PDFAnnotateView.pages") private var pages = PageImages(images: [])
+    @Kept("PDFAnnotateView.errorText") private var errorText: String?
+    @Kept("PDFAnnotateView.fileName") private var fileName = "Document"
+    @Kept("PDFAnnotateView.marksByPage") private var marksByPage: [Int: [DocEngine.Annotation]] = [:]
+    @Kept("PDFAnnotateView.page") private var page = 0
+    @Kept("PDFAnnotateView.mode") private var mode: Mode = .highlight
+    @Kept("PDFAnnotateView.color") private var color: Color = .yellow
     @State private var drawingRect: CGRect?        // live highlight sweep
     @State private var drawingPts: [CGPoint] = []   // live freehand stroke (normalized)
-    @State private var result: Data?
-    @State private var working = false
+    @Kept("PDFAnnotateView.result") private var result: Data?
+    @Kept("PDFAnnotateView.working") private var working = false
     @State private var showFiles = false
-    @State private var highlights: [(page: Int, text: String)] = []
+    @Kept("PDFAnnotateView.highlights") private var highlights: [(page: Int, text: String)] = []
 
     private let palette: [(String, Color)] = [
         ("Yellow", .yellow), ("Green", .green), ("Pink", .pink), ("Blue", .blue), ("Red", .red), ("Black", .black)
@@ -49,6 +49,7 @@ struct PDFAnnotateView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFAnnotateView", page: "pdfannotate", title: "Annotate", has: !pages.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onAppear { if Launch.sample, pages.isEmpty { loadSample() } }
         .handoff("pdfannotate") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }

@@ -9,27 +9,27 @@ struct PDFConvertView: View {
     enum Mode: String, CaseIterable, Hashable { case images, text
         var title: String { self == .images ? "Images" : "Text" } }
 
-    @State private var sourceData: Data?
-    @State private var pages = PageImages(images: [])
-    @State private var fileName = "Document"
-    @State private var mode: Mode = .images
-    @State private var asPNG = false
-    @State private var page = 0
-    @State private var imageURLs: [URL] = []
-    @State private var textURL: URL?
-    @State private var extractedText = ""
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var progress = 0.0
-    @State private var errorText: String?
+    @Kept("PDFConvertView.sourceData") private var sourceData: Data?
+    @Kept("PDFConvertView.pages") private var pages = PageImages(images: [])
+    @Kept("PDFConvertView.fileName") private var fileName = "Document"
+    @Kept("PDFConvertView.mode") private var mode: Mode = .images
+    @Kept("PDFConvertView.asPNG") private var asPNG = false
+    @Kept("PDFConvertView.page") private var page = 0
+    @Kept("PDFConvertView.imageURLs") private var imageURLs: [URL] = []
+    @Kept("PDFConvertView.textURL") private var textURL: URL?
+    @Kept("PDFConvertView.extractedText") private var extractedText = ""
+    @Kept("PDFConvertView.working") private var working = false
+    @Kept("PDFConvertView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("PDFConvertView.progress") private var progress = 0.0
+    @Kept("PDFConvertView.errorText") private var errorText: String?
     @State private var showFiles = false
-    @State private var allPages = true
-    @State private var fromPage = 1
-    @State private var toPage = 1
-    @State private var width: CGFloat = 1600
-    @State private var savedNote: String?
-    @State private var tableRows: [[String]] = []
-    @State private var tableNote: String?
+    @Kept("PDFConvertView.allPages") private var allPages = true
+    @Kept("PDFConvertView.fromPage") private var fromPage = 1
+    @Kept("PDFConvertView.toPage") private var toPage = 1
+    @Kept("PDFConvertView.width") private var width: CGFloat = 1600
+    @Kept("PDFConvertView.savedNote") private var savedNote: String?
+    @Kept("PDFConvertView.tableRows") private var tableRows: [[String]] = []
+    @Kept("PDFConvertView.tableNote") private var tableNote: String?
 
     var body: some View {
         ToolPage(title: "Convert PDF",
@@ -50,6 +50,7 @@ struct PDFConvertView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFConvertView", page: "pdfconvert", title: "Convert", has: !pages.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onChange(of: mode) { _, _ in clearResults() }
         .onAppear { if Launch.sample, pages.isEmpty { loadSample() } }
@@ -95,14 +96,14 @@ struct PDFConvertView: View {
             }
 
             if mode == .images && !imageURLs.isEmpty {
-                resultImages
+                resultImages.accessibilityElement(children: .contain).accessibilityIdentifier("convert-result")
             } else if mode == .text && !extractedText.isEmpty {
                 resultText
             } else {
                 Button { run() } label: {
                     Label(mode == .images ? L("Convert to images") : L("Extract text"),
                           systemImage: "arrow.right.doc.on.clipboard").frame(maxWidth: .infinity)
-                }.primaryButton().disabled(working)
+                }.primaryButton().disabled(working).accessibilityIdentifier("convert-run")
             }
 
             if working { ToolProgressBar(value: progress > 0 ? progress : nil, label: mode == .images ? "Rendering pages…" : "Reading the text…"); StopJob { stop() } }

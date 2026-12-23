@@ -23,6 +23,7 @@ struct PriceReadCard: View {
                 }.secondaryButton().accessibilityIdentifier("price-photos")
             }
             .disabled(busy)
+            PickUpTo(10)
             if busy { ToolProgressBar(label: "Reading the prices…") }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
         }

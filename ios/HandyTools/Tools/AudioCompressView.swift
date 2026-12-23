@@ -8,20 +8,20 @@ import UniformTypeIdentifiers
 struct AudioCompressView: View {
     enum Mode: Hashable { case quality, fit }
 
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var sourceBytes = 0
-    @State private var seconds: Double = 0
-    @State private var mode: Mode = .quality
-    @State private var level: AudioConvert.Level = .balanced
-    @State private var targetMB: Double = 10
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var resultURL: URL?
-    @State private var resultBytes = 0
-    @State private var resultLevel: AudioConvert.Level = .balanced
-    @State private var errorText: String?
+    @Kept("AudioCompressView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioCompressView.fileName") private var fileName = "Audio"
+    @Kept("AudioCompressView.sourceBytes") private var sourceBytes = 0
+    @Kept("AudioCompressView.seconds") private var seconds: Double = 0
+    @Kept("AudioCompressView.mode") private var mode: Mode = .quality
+    @Kept("AudioCompressView.level") private var level: AudioConvert.Level = .balanced
+    @Kept("AudioCompressView.targetMB") private var targetMB: Double = 10
+    @Kept("AudioCompressView.progress") private var progress: Double = 0
+    @Kept("AudioCompressView.working") private var working = false
+    @Kept("AudioCompressView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioCompressView.resultURL") private var resultURL: URL?
+    @Kept("AudioCompressView.resultBytes") private var resultBytes = 0
+    @Kept("AudioCompressView.resultLevel") private var resultLevel: AudioConvert.Level = .balanced
+    @Kept("AudioCompressView.errorText") private var errorText: String?
     @State private var showFiles = false
 
     private let targets: [Double] = [1, 5, 10, 20, 25]
@@ -38,6 +38,7 @@ struct AudioCompressView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("AudioCompressView", page: "audiocompress", title: "Compress Audio", has: sourceURL != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie]) { load($0) }
         .handoff("audiocompress") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }

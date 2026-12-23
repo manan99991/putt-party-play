@@ -68,12 +68,21 @@ struct LinePhotosPicker<Content: View>: View {
     @ViewBuilder let label: () -> Content
     @State private var items: [PhotosPickerItem] = []
     var body: some View {
-        PhotosPicker(selection: $items, maxSelectionCount: 20, selectionBehavior: .ordered, matching: matching, photoLibrary: .shared()) { label() }
+        PhotosPicker(selection: $items, maxSelectionCount: 100, selectionBehavior: .ordered, matching: matching, photoLibrary: .shared()) { label() }
             .onChange(of: items) { _, picked in
                 guard !picked.isEmpty else { return }
                 items = []
                 let to = $selection
                 PickLine.open(picked) { to.wrappedValue = $0 }
             }
+    }
+}
+
+/// How many can be picked, said beside the button and not found out in the picker.
+struct PickUpTo: View {
+    let n: Int
+    init(_ n: Int) { self.n = n }
+    var body: some View {
+        if n > 1 { Text(String(format: L("You can pick up to %d at a time."), n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
     }
 }

@@ -6,19 +6,19 @@ import UniformTypeIdentifiers
 /// no selectable layer under a black box, which is how "redacted" PDFs leak. You preview the flattened
 /// result — the same solid blocks that go into the file — before you ever Save or Share. On device.
 struct PDFRedactView: View {
-    @State private var sourceData: Data?
-    @State private var pages = PageImages(images: [])
-    @State private var errorText: String?
-    @State private var fileName = "Document"
-    @State private var boxesByPage: [Int: [CGRect]] = [:]   // normalized top-left rects, per page index
-    @State private var page = 0
+    @Kept("PDFRedactView.sourceData") private var sourceData: Data?
+    @Kept("PDFRedactView.pages") private var pages = PageImages(images: [])
+    @Kept("PDFRedactView.errorText") private var errorText: String?
+    @Kept("PDFRedactView.fileName") private var fileName = "Document"
+    @Kept("PDFRedactView.boxesByPage") private var boxesByPage: [Int: [CGRect]] = [:]   // normalized top-left rects, per page index
+    @Kept("PDFRedactView.page") private var page = 0
     @State private var drawing: CGRect?
-    @State private var result: Data?
-    @State private var working = false
+    @Kept("PDFRedactView.result") private var result: Data?
+    @Kept("PDFRedactView.working") private var working = false
     @State private var showFiles = false
-    @State private var finding = false
-    @State private var foundNote: String?
-    @State private var proof: RedactFinder.Proof?
+    @Kept("PDFRedactView.finding") private var finding = false
+    @Kept("PDFRedactView.foundNote") private var foundNote: String?
+    @Kept("PDFRedactView.proof") private var proof: RedactFinder.Proof?
 
     private var boxCount: Int { boxesByPage.values.reduce(0) { $0 + $1.count } }
     private var thisPageBoxes: [CGRect] { boxesByPage[page] ?? [] }
@@ -39,6 +39,7 @@ struct PDFRedactView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFRedactView", page: "pdfredact", title: "Redact", has: !pages.isEmpty)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onAppear { if Launch.sample, pages.isEmpty { loadSample() } }
         .handoff("pdfredact") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
@@ -65,7 +66,7 @@ struct PDFRedactView: View {
     private var editor: some View {
         VStack(spacing: HandySpacing.s12) {
             if pages.count > 1 { pager }
-            canvas(pages[page])
+            canvas(pages[page]).accessibilityElement(children: .contain).accessibilityIdentifier("redact-page")
             Text(L("Drag on the page to black out a region. Tap a box to remove it."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             HStack {

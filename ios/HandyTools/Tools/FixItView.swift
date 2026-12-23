@@ -142,7 +142,7 @@ struct FixItView: View {
                 Text(L("What to do")).font(HandyFont.bodyStrong)
                 ForEach(Array(a.steps.enumerated()), id: \.offset) { i, s in
                     HStack(alignment: .top, spacing: 8) {
-                        Text("\(i + 1)").font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)
+                        Text("\(i + 1)").font(HandyFont.caption.weight(.bold)).foregroundStyle(HandyColor.onAccent)
                             .frame(width: 22, height: 22).background(Circle().fill(HandyColor.accent))
                         Text(L(s)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
                     }

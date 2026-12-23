@@ -8,9 +8,14 @@ import SwiftUI
 /// already reads `HandyColor.*`, so switching the theme re-skins the whole app with no call-site
 /// changes. Status colours (danger/success/amber) and the sticky-note/warning tints stay constant.
 enum HandyColor {
-    static let danger = Color(hex: 0xE53935)
-    static let success = Color(hex: 0x2E7D32)
-    static let amber = Color(hex: 0xB26A00)
+    // Made for a light page, these three were dark green, dark orange and deep red on the dark blue one (23 Dec, "receipts added" could
+    // hardly be read): each has a light twin for a dark look.
+    static var danger: Color { twin(0xE53935, 0xFF8A80) }
+    static var success: Color { twin(0x2E7D32, 0x7BE495) }
+    static var amber: Color { twin(0xB26A00, 0xFFC46B) }
+    private static func twin(_ light: UInt32, _ dark: UInt32) -> Color { ActiveTheme.shared.theme.isDark ? Color(hex: dark) : .adaptive(light: light, dark: dark) }
+    /// Behind white words.
+    static let dangerFill = Color(hex: 0xE53935), successFill = Color(hex: 0x2E7D32)
     static let warningSoft = Color.adaptive(light: 0xFFF4E5, dark: 0x2A2214)
     static let sticky = Color.adaptive(light: 0xFFF6B3, dark: 0x3A3418)
 

@@ -8,19 +8,19 @@ import UniformTypeIdentifiers
 /// Share, and it lands straight in the share sheet. Everything runs on the phone; nothing is uploaded.
 /// Honest about its reach: this is DSP tidy-up, not a studio denoiser.
 struct AudioCleanView: View {
-    @State private var sourceURL: URL?
-    @State private var fileName = "Audio"
-    @State private var total: Double = 0
-    @State private var highPass = true
-    @State private var reduceNoise = true
-    @State private var normalize = true
-    @State private var strength: Double = 0.6
-    @State private var format: AudioConvert.Format = .m4a
-    @State private var progress: Double = 0
-    @State private var working = false
-    @State private var runTask: Task<Void, Never>?
-    @State private var resultURL: URL?
-    @State private var errorText: String?
+    @Kept("AudioCleanView.sourceURL") private var sourceURL: URL?
+    @Kept("AudioCleanView.fileName") private var fileName = "Audio"
+    @Kept("AudioCleanView.total") private var total: Double = 0
+    @Kept("AudioCleanView.highPass") private var highPass = true
+    @Kept("AudioCleanView.reduceNoise") private var reduceNoise = true
+    @Kept("AudioCleanView.normalize") private var normalize = true
+    @Kept("AudioCleanView.strength") private var strength: Double = 0.6
+    @Kept("AudioCleanView.format") private var format: AudioConvert.Format = .m4a
+    @Kept("AudioCleanView.progress") private var progress: Double = 0
+    @Kept("AudioCleanView.working") private var working = false
+    @Kept("AudioCleanView.runTask") private var runTask: Task<Void, Never>?
+    @Kept("AudioCleanView.resultURL") private var resultURL: URL?
+    @Kept("AudioCleanView.errorText") private var errorText: String?
     @State private var showFiles = false
 
     /// Only M4A and WAV here — "send it anywhere" and "uncompressed" — without a wall of containers.
@@ -40,6 +40,7 @@ struct AudioCleanView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("AudioCleanView", page: "audioclean", title: "Audio Cleanup", has: sourceURL != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.audio, .movie, .mpeg4Movie]) { load($0) }
         .handoff("audioclean") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }

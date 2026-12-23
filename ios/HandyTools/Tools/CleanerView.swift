@@ -102,7 +102,7 @@ struct CleanerView: View {
                 cleanupHero
                 Button { quickSort = true } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: "hand.draw.fill").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(.white)
+                        Image(systemName: "hand.draw.fill").font(.nunito(size: 24, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                             .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L("Quick Sort: swipe to tidy")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)

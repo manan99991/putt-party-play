@@ -53,6 +53,7 @@ struct ClipsPicker: View {
                     Label(L("Record"), systemImage: "video").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("tool-record")
             }
+            PickUpTo(12)
             if let f = loading { ToolProgressBar(value: f, label: "Getting them ready…") }
             if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }

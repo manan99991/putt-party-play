@@ -194,7 +194,7 @@ struct TranslateView: View {
             Image(systemName: icon).font(.nunito(size: 17, weight: .semibold))
             Text(L(title)).font(.nunito(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(HandyColor.onAccent)
         .frame(maxWidth: .infinity, minHeight: 52)
         .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
@@ -239,7 +239,7 @@ struct TranslateView: View {
             VStack(spacing: 4) { Image(systemName: active ? "stop.fill" : "mic.fill").font(.nunito(size: 22)); Text(active ? "Tap when done" : "\(label) speaks").font(HandyFont.caption) }
                 .frame(maxWidth: .infinity, minHeight: 72)
                 .foregroundStyle(active ? .white : HandyColor.textPrimary)
-                .background(active ? HandyColor.danger : HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                .background(active ? HandyColor.dangerFill : HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(active ? Color.clear : HandyColor.border, lineWidth: 1))
         }.buttonStyle(.plain).disabled((overQuota || sameLang) && !active)
     }
@@ -578,7 +578,7 @@ struct FaceToFaceView: View {
                 Label(speaking ? "■" : native(lang), systemImage: speaking ? "stop.fill" : "mic.fill")
                     .font(.nunito(size: 20, weight: .semibold)).frame(maxWidth: .infinity, minHeight: 56)
                     .foregroundStyle(speaking ? .white : HandyColor.onAccent)
-                    .background(speaking ? HandyColor.danger : HandyColor.accent, in: Capsule())
+                    .background(speaking ? HandyColor.dangerFill : HandyColor.accent, in: Capsule())
             }
             .buttonStyle(.plain).padding(.horizontal, 24).padding(.bottom, 18)
             .disabled(busy && !speaking)

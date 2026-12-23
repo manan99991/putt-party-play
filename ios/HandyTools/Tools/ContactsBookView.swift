@@ -610,7 +610,7 @@ struct ContactDetailView: View {
                         let on = tags.contains(t)
                         Button { if on { tags.remove(t) } else { tags.insert(t) }; saveTags() } label: {
                             Label(L(t.title), systemImage: t.icon).font(HandyFont.caption).frame(maxWidth: .infinity).padding(.vertical, 8)
-                                .background(on ? (t == .emergency ? HandyColor.danger : HandyColor.accent) : HandyColor.surface, in: Capsule())
+                                .background(on ? (t == .emergency ? HandyColor.dangerFill : HandyColor.accent) : HandyColor.surface, in: Capsule())
                                 .foregroundStyle(on ? (t == .emergency ? Color.white : HandyColor.onAccent) : HandyColor.textPrimary)
                         }.buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("tag-\(t.rawValue)")
                     }

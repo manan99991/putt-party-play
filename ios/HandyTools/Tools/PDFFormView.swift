@@ -6,23 +6,23 @@ import UniformTypeIdentifiers
 /// dropdowns) as simple rows to fill. The filled file is reopened and previewed before Save or Share,
 /// and stays a working form. A PDF with no fields is pointed to Sign → "Add text" instead of a dead end.
 struct PDFFormView: View {
-    @State private var sourceData: Data?
-    @State private var fileName = "Form"
-    @State private var fields: [PDFForm.Field] = []
-    @State private var values: [String: String] = [:]
-    @State private var preview: UIImage?
-    @State private var resultURL: URL?
-    @State private var resultPreview: UIImage?
-    @State private var filledCount = 0
-    @State private var working = false
+    @Kept("PDFFormView.sourceData") private var sourceData: Data?
+    @Kept("PDFFormView.fileName") private var fileName = "Form"
+    @Kept("PDFFormView.fields") private var fields: [PDFForm.Field] = []
+    @Kept("PDFFormView.values") private var values: [String: String] = [:]
+    @Kept("PDFFormView.preview") private var preview: UIImage?
+    @Kept("PDFFormView.resultURL") private var resultURL: URL?
+    @Kept("PDFFormView.resultPreview") private var resultPreview: UIImage?
+    @Kept("PDFFormView.filledCount") private var filledCount = 0
+    @Kept("PDFFormView.working") private var working = false
     /// The printed blanks of a form that has no fields, found by reading its pages.
-    @State private var blanks: [PDFForm.Blank] = []
-    @State private var looking = false
-    @State private var errorText: String?
+    @Kept("PDFFormView.blanks") private var blanks: [PDFForm.Blank] = []
+    @Kept("PDFFormView.looking") private var looking = false
+    @Kept("PDFFormView.errorText") private var errorText: String?
     @State private var showFiles = false
     @State private var me = MyDetails.load()
     @State private var editingMe = false
-    @State private var autoNote: String?
+    @Kept("PDFFormView.autoNote") private var autoNote: String?
 
     var body: some View {
         ToolPage(title: "Fill a Form",
@@ -37,6 +37,7 @@ struct PDFFormView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .keepsWork("PDFFormView", page: "pdfform", title: "Fill a Form", has: sourceData != nil)
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .handoff("pdfform") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }

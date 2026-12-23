@@ -28,39 +28,39 @@ struct StudioView: View {
     }
 
     @State private var pickedItem: PhotosPickerItem?
-    @State private var original: UIImage?
-    @State private var runTurn = 0
-    @State private var originalBytes = 0
-    @State private var job: Job?
-    @State private var preview: UIImage?
-    @State private var output: Output?
-    @State private var changed: [String] = []
-    @State private var working = false
-    @State private var errorText: String?
-    @State private var saved: Bool?
+    @Kept("StudioView.original") private var original: UIImage?
+    @Kept("StudioView.runTurn") private var runTurn = 0
+    @Kept("StudioView.originalBytes") private var originalBytes = 0
+    @Kept("StudioView.job") private var job: Job?
+    @Kept("StudioView.preview") private var preview: UIImage?
+    @Kept("StudioView.output") private var output: Output?
+    @Kept("StudioView.changed") private var changed: [String] = []
+    @Kept("StudioView.working") private var working = false
+    @Kept("StudioView.errorText") private var errorText: String?
+    @Kept("StudioView.saved") private var saved: Bool?
 
     // listing
-    @State private var marketIdx = 0
-    @State private var shadow = true
+    @Kept("StudioView.marketIdx") private var marketIdx = 0
+    @Kept("StudioView.shadow") private var shadow = true
     // profile
-    @State private var profileBG: ImageStudio.ProfileBackground = .keep
+    @Kept("StudioView.profileBG") private var profileBG: ImageStudio.ProfileBackground = .keep
     // fix
-    @State private var enhanceUpscale = false
-    @State private var fixLook: ImageStudio.Look = .natural
+    @Kept("StudioView.enhanceUpscale") private var enhanceUpscale = false
+    @Kept("StudioView.fixLook") private var fixLook: ImageStudio.Look = .natural
     // cut out
-    @State private var bgIdx = 0
+    @Kept("StudioView.bgIdx") private var bgIdx = 0
     /// Cut-out backdrop beyond flat colours: 1 the photo itself, softly blurred; 2 a photo the person picks.
-    @State private var cutMode = 0
-    @State private var cutBackdrop: UIImage?
+    @Kept("StudioView.cutMode") private var cutMode = 0
+    @Kept("StudioView.cutBackdrop") private var cutBackdrop: UIImage?
     @State private var backdropItem: PhotosPickerItem?
-    @State private var cutShadow = true
+    @Kept("StudioView.cutShadow") private var cutShadow = true
     private let backgrounds: [(String, UIColor?)] = [("See-through", nil), ("White", .white), ("Black", .black), ("Light grey", UIColor(white: 0.9, alpha: 1)), ("Blue", UIColor(red: 0.84, green: 0.9, blue: 0.97, alpha: 1))]
-    @State private var passportCounted = false
+    @Kept("StudioView.passportCounted") private var passportCounted = false
     // smaller / format
-    @State private var resizeIdx = 1
+    @Kept("StudioView.resizeIdx") private var resizeIdx = 1
     private let resizeOptions: [(String, CGFloat)] = [("4096 px", 4096), ("2048 px", 2048), ("1280 px", 1280), ("800 px", 800)]
-    @State private var sizeLimitIdx: Int? = 0
-    @State private var format: ImageStudio.Format = .jpg
+    @Kept("StudioView.sizeLimitIdx") private var sizeLimitIdx: Int? = 0
+    @Kept("StudioView.format") private var format: ImageStudio.Format = .jpg
 
     private var overQuota: Bool { !Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) }
 
@@ -109,7 +109,7 @@ struct StudioView: View {
                         }
                         if working { ToolProgressBar(label: "Working on your photo…") }
                         if let errorText { SayText(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-                        if let output { landing(output) }
+                        if let output { landing(output).accessibilityElement(children: .contain).accessibilityIdentifier("studio-result") }
                     }
                 } else {
                     Image(uiImage: original).resizable().scaledToFit().frame(maxHeight: 200).frame(maxWidth: .infinity)
@@ -136,6 +136,7 @@ struct StudioView: View {
                 }.disabled(working)   // a job still running is for the photo that's here
             }
         }
+        .keepsWork("StudioView", page: "studio", title: "Photo Studio", has: original != nil)
         .onAppear { if Launch.sample, original == nil { original = SampleAssets.photo(); originalBytes = original?.jpegData(compressionQuality: 0.95)?.count ?? 0 } }
         // Handed a photo from another tool (e.g. the cut-out's "Profile picture"): straight into that job.
         .handoff("studio") { p in

@@ -79,6 +79,7 @@ struct ShareReadyView: View {
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf], allowsMultipleSelection: true) { res in
                 if case .success(let urls) = res { loadPDFs(urls) }
             }
+            PickUpTo(store.isPremium ? 0 : 10)
 
             if !queue.isEmpty {
                 Text("\(queue.count) file\(queue.count == 1 ? "" : "s") ready · metadata will be stripped from all").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

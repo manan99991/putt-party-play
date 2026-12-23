@@ -34,7 +34,7 @@ struct HowToVideosView: View {
                     ForEach(HowToVideo.available) { v in
                         Button { playing = v } label: {
                             HStack(spacing: HandySpacing.s12) {
-                                Image(systemName: v.icon).font(.nunito(size: 20, weight: .bold)).foregroundStyle(.white)
+                                Image(systemName: v.icon).font(.nunito(size: 20, weight: .bold)).foregroundStyle(HandyColor.onAccent)
                                     .frame(width: 48, height: 48).background(HandyColor.accent.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {

@@ -98,7 +98,7 @@ struct ReceiptResult: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
-                Image(systemName: "receipt").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(.white)
+                Image(systemName: "receipt").font(.nunito(size: 20, weight: .semibold)).foregroundStyle(HandyColor.onAccent)
                     .frame(width: 40, height: 40).background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     TextField(L("Shop"), text: $r.merchant).font(HandyFont.cardTitle).accessibilityIdentifier("receipt-shop")
