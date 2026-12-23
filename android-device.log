@@ -1,463 +1,850 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.CleanerKeepsOneOnDeviceTest:
-INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+com.handytools.app.FileOpenOnDeviceTest:
+INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCopySavedAgainIsFoundAndALookAlikeIsNot
+INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCopySavedAgainIsFoundAndALookAlikeIsNot
+INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS: test=everyFileTypeLandsOnFileOptionsOpenFirst
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS: test=everyFileTypeLandsOnFileOptionsOpenFirst
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS: test=fileViewerDecodesCommonImageFormatsToARealBitmap
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS: test=fileViewerDecodesCommonImageFormatsToARealBitmap
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=quickSortKnowsWhenBothCopiesWouldGo
+INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=quickSortKnowsWhenBothCopiesWouldGo
+INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PapersOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aBillInCapture
+INSTRUMENTATION_STATUS: test=everyEntryPointLandsOnFileOptions
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aBillInCapture
+INSTRUMENTATION_STATUS: test=everyEntryPointLandsOnFileOptions
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aListAndAWeekPlan
+INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aListAndAWeekPlan
+INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=anAppointmentLetter
+INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.FileOpenOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=anAppointmentLetter
+INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=threeCardsInOnePhotoAreThreePeople
+com.handytools.app.LegacyVideoOnDeviceTest:
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=threeCardsInOnePhotoAreThreePeople
+INSTRUMENTATION_STATUS: test=openWithAVobPlaysStraightAwayWithoutAFullTranscodeFirst
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aMenuIsShown
+INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aMenuIsShown
+INSTRUMENTATION_STATUS: test=dvdVobWithMpeg2AndAc3BecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTableIsATable
+INSTRUMENTATION_STATUS: test=interlacedVobIsDeinterlaced
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTableIsATable
+INSTRUMENTATION_STATUS: test=interlacedVobIsDeinterlaced
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aWarrantyAndAReturnWindowAreReadOffTheReceipt
+INSTRUMENTATION_STATUS: test=readerIsInThisBuild
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aWarrantyAndAReturnWindowAreReadOffTheReceipt
+INSTRUMENTATION_STATUS: test=readerIsInThisBuild
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aReceiptInCaptureIsKeptAsPrinted
+INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aReceiptInCaptureIsKeptAsPrinted
+INSTRUMENTATION_STATUS: test=eachFileInsideAnArchiveGetsItsOwnPage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=twoReceiptsInOnePhoto
+INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PapersOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=twoReceiptsInOnePhoto
+INSTRUMENTATION_STATUS: test=mpeg2WithMp2SoundBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaperWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PaperWordsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=words
+INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PaperWordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.LegacyVideoOnDeviceTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=words
+INSTRUMENTATION_STATUS: test=wmvBecomesAPlayingMp4
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PdfFixesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=redactAndMarkUpHaveTheirButtonInReach
+com.handytools.app.BuilderParityOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whiteboardTasksAreListedForEmail
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=redactAndMarkUpHaveTheirButtonInReach
+INSTRUMENTATION_STATUS: test=whiteboardTasksAreListedForEmail
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=signingWhereItAsksLeavesNoSpareSignature
+INSTRUMENTATION_STATUS: test=copyTheWordsFromAPhoto
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=signingWhereItAsksLeavesNoSpareSignature
+INSTRUMENTATION_STATUS: test=copyTheWordsFromAPhoto
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFilledFormIsShownFilled
+INSTRUMENTATION_STATUS: test=theWordsAreDrawnReadablyInEveryFont
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFilledFormIsShownFilled
+INSTRUMENTATION_STATUS: test=theWordsAreDrawnReadablyInEveryFont
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=19
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=wordsComeFromTheChosenPagesOnly
+INSTRUMENTATION_STATUS: test=anEmailSignatureBecomesAContact
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=19
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=wordsComeFromTheChosenPagesOnly
+INSTRUMENTATION_STATUS: test=anEmailSignatureBecomesAContact
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=20
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDamagedPdfSaysSo
+INSTRUMENTATION_STATUS: test=theBuilderStepDecoratesForDiwaliWithLampsAlongTheBottom
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=20
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDamagedPdfSaysSo
+INSTRUMENTATION_STATUS: test=theBuilderStepDecoratesForDiwaliWithLampsAlongTheBottom
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=21
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLockedPdfIsAskedForItsPasswordAndTurnedIntoPictures
+INSTRUMENTATION_STATUS: test=theFirstMinuteOfAVideoIsReadyToEmail
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=21
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLockedPdfIsAskedForItsPasswordAndTurnedIntoPictures
+INSTRUMENTATION_STATUS: test=theFirstMinuteOfAVideoIsReadyToEmail
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=22
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=protectStillOpensALockedFileItself
+INSTRUMENTATION_STATUS: test=aScannedPageBecomesAPdfUnderOneMegabyte
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PdfFixesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=22
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=protectStillOpensALockedFileItself
+INSTRUMENTATION_STATUS: test=aScannedPageBecomesAPdfUnderOneMegabyte
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=23
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.StitchFitOnDeviceTest:
-INSTRUMENTATION_STATUS: test=shotsAreMovedAddedAndTakenOut
+INSTRUMENTATION_STATUS: test=animatedStickersGoToWhatsAppAsAnAnimatedPack
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=23
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=shotsAreMovedAddedAndTakenOut
+INSTRUMENTATION_STATUS: test=animatedStickersGoToWhatsAppAsAnAnimatedPack
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=24
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=threeShotsStayInTheirOrder
+INSTRUMENTATION_STATUS: test=photosBecomeAFlipbook
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=24
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=threeShotsStayInTheirOrder
+INSTRUMENTATION_STATUS: test=photosBecomeAFlipbook
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=25
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
+INSTRUMENTATION_STATUS: test=everyCelebrationDrawsItsDecorations
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.StitchFitOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=25
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
+INSTRUMENTATION_STATUS: test=everyCelebrationDrawsItsDecorations
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=26
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.WordsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=shorterKeepsTheRequest
+INSTRUMENTATION_STATUS: test=aChristmasVideoKeepsItsSizeLengthAndSoundAndIsDecorated
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=26
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=shorterKeepsTheRequest
+INSTRUMENTATION_STATUS: test=aChristmasVideoKeepsItsSizeLengthAndSoundAndIsDecorated
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=27
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aTripGetsAPlan
+INSTRUMENTATION_STATUS: test=aChatScreenshotIsCheckedForScams
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=27
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aTripGetsAPlan
+INSTRUMENTATION_STATUS: test=aChatScreenshotIsCheckedForScams
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=28
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLandlordGetsAMessageToSend
+INSTRUMENTATION_STATUS: test=aMeasuredPhotoHasTheNumbersDrawnOnIt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=28
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLandlordGetsAMessageToSend
+INSTRUMENTATION_STATUS: test=aMeasuredPhotoHasTheNumbersDrawnOnIt
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=29
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OneReaderOnDeviceTest:
-INSTRUMENTATION_STATUS: test=tooBlurredIsNeverFiledWrong
+INSTRUMENTATION_STATUS: test=everyNewReadyMadeToolIsOfferedForWhatItStartsWith
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=29
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=tooBlurredIsNeverFiledWrong
+INSTRUMENTATION_STATUS: test=everyNewReadyMadeToolIsOfferedForWhatItStartsWith
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=30
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theSameAnswerEveryWay
+INSTRUMENTATION_STATUS: test=anIdIsWatermarkedAndShrunkUnderHalfAMegabyte
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=30
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSameAnswerEveryWay
+INSTRUMENTATION_STATUS: test=anIdIsWatermarkedAndShrunkUnderHalfAMegabyte
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=31
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=onThePages
+INSTRUMENTATION_STATUS: test=aSavedBusinessCardKeepsTheCardAsTheContactsPhoto
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=31
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=onThePages
+INSTRUMENTATION_STATUS: test=aSavedBusinessCardKeepsTheCardAsTheContactsPhoto
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=32
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aClipIsNeverMadeBigger
+INSTRUMENTATION_STATUS: test=everyVoiceReadyMadeChangesTheVoice
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=32
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=32
+INSTRUMENTATION_STATUS: numtests=47
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aClipIsNeverMadeBigger
+INSTRUMENTATION_STATUS: test=everyVoiceReadyMadeChangesTheVoice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPdfIsSummedUpInFiveSentences
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.BuilderParityOnDeviceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPdfIsSummedUpInFiveSentences
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.NewWorkOnDeviceTest:
+INSTRUMENTATION_STATUS: test=theBestPartIsWhereSomethingHappens
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theBestPartIsWhereSomethingHappens
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tappingAHiddenNameShowsItAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tappingAHiddenNameShowsItAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=neonLinesAndTheNewPlacesChangeThePicture
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=neonLinesAndTheNewPlacesChangeThePicture
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pagesOpenBelowTheClockWithAWayOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pagesOpenBelowTheClockWithAWayOut
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aSheetOfCodesAndAWifiCardReadBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aSheetOfCodesAndAWifiCardReadBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aCameraThatWontStartNeverClosesTheApp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aCameraThatWontStartNeverClosesTheApp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=faceToFaceShowsBothHalvesAndCloses
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=faceToFaceShowsBothHalvesAndCloses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPhotoAndAVideoConvertTogetherAndFinishAfterThePageIsClosed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stack=java.lang.ClassCastException: android.net.Uri$HierarchicalUri cannot be cast to java.util.List
+	at com.handytools.app.tools.PickLineKt$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.invoke$lambda$0(ActivityResultRegistry.kt:106)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.$r8$lambda$VLs2Oqd6MzDD-LGilzyhNhDSH_4(Unknown Source:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1$$ExternalSyntheticLambda0.onActivityResult(D8$$SyntheticClass:0)
+	at androidx.activity.result.ActivityResultRegistry.dispatchResult(ActivityResultRegistry.kt:356)
+	at com.handytools.app.NewWorkOnDeviceTest$picks$1$activityResultRegistry$1.onLaunch(NewWorkOnDeviceTest.kt:111)
+	at androidx.activity.result.ActivityResultRegistry$register$3.launch(ActivityResultRegistry.kt:199)
+	at androidx.activity.compose.ActivityResultLauncherHolder.launch(ActivityResultRegistry.kt:154)
+	at androidx.activity.compose.ManagedActivityResultLauncher.launch(ActivityResultRegistry.kt:143)
+	at androidx.activity.result.ActivityResultLauncher.launch(ActivityResultLauncher.kt:37)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.invoke$lambda$3$lambda$2(ConverterToolScreen.kt:288)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.$r8$lambda$zLk2kF-1uPEFrjCHJsy31ETpXmg(Unknown Source:0)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke-k-4lQ0M(Clickable.kt:639)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke(Clickable.kt:633)
+	at androidx.compose.foundation.gestures.TapGestureDetectorKt$detectTapAndPress$2$1.invokeSuspend(TapGestureDetector.kt:255)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTaskKt.resume(DispatchedTask.kt:163)
+	at kotlinx.coroutines.DispatchedTaskKt.dispatch(DispatchedTask.kt:152)
+	at kotlinx.coroutines.CancellableContinuationImpl.dispatchResume(CancellableContinuationImpl.kt:470)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core(CancellableContinuationImpl.kt:504)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default(CancellableContinuationImpl.kt:493)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeWith(CancellableContinuationImpl.kt:359)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine.offerPointerEvent(SuspendingPointerInputFilter.kt:719)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.dispatchPointerEvent(SuspendingPointerInputFilter.kt:598)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.onPointerEvent-H0pRuoY(SuspendingPointerInputFilter.kt:620)
+	at androidx.compose.foundation.AbstractClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:1044)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:387)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:229)
+	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:144)
+	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:120)
+	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1994)
+	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1945)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:1829)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:68)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:63)
+	at androidx.compose.ui.test.AndroidInputDispatcher.sendAndRecycleEvent(AndroidInputDispatcher.android.kt:597)
+	at androidx.compose.ui.test.AndroidInputDispatcher.access$sendAndRecycleEvent(AndroidInputDispatcher.android.kt:83)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:562)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:548)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.runOnUiThread$lambda$0(AndroidSynchronization.android.kt:37)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.$r8$lambda$opyMdTZ52jorqLaIG4SKpPr_Zno(Unknown Source:0)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2223)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:223)
+	at android.app.ActivityThread.main(ActivityThread.java:7656)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aPhotoAndAVideoConvertTogetherAndFinishAfterThePageIsClosed(com.handytools.app.NewWorkOnDeviceTest):
+java.lang.ClassCastException: android.net.Uri$HierarchicalUri cannot be cast to java.util.List
+	at com.handytools.app.tools.PickLineKt$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.invoke$lambda$0(ActivityResultRegistry.kt:106)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.$r8$lambda$VLs2Oqd6MzDD-LGilzyhNhDSH_4(Unknown Source:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1$$ExternalSyntheticLambda0.onActivityResult(D8$$SyntheticClass:0)
+	at androidx.activity.result.ActivityResultRegistry.dispatchResult(ActivityResultRegistry.kt:356)
+	at com.handytools.app.NewWorkOnDeviceTest$picks$1$activityResultRegistry$1.onLaunch(NewWorkOnDeviceTest.kt:111)
+	at androidx.activity.result.ActivityResultRegistry$register$3.launch(ActivityResultRegistry.kt:199)
+	at androidx.activity.compose.ActivityResultLauncherHolder.launch(ActivityResultRegistry.kt:154)
+	at androidx.activity.compose.ManagedActivityResultLauncher.launch(ActivityResultRegistry.kt:143)
+	at androidx.activity.result.ActivityResultLauncher.launch(ActivityResultLauncher.kt:37)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.invoke$lambda$3$lambda$2(ConverterToolScreen.kt:288)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.$r8$lambda$zLk2kF-1uPEFrjCHJsy31ETpXmg(Unknown Source:0)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke-k-4lQ0M(Clickable.kt:639)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke(Clickable.kt:633)
+	at androidx.compose.foundation.gestures.TapGestureDetectorKt$detectTapAndPress$2$1.invokeSuspend(TapGestureDetector.kt:255)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTaskKt.resume(DispatchedTask.kt:163)
+	at kotlinx.coroutines.DispatchedTaskKt.dispatch(DispatchedTask.kt:152)
+	at kotlinx.coroutines.CancellableContinuationImpl.dispatchResume(CancellableContinuationImpl.kt:470)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core(CancellableContinuationImpl.kt:504)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default(CancellableContinuationImpl.kt:493)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeWith(CancellableContinuationImpl.kt:359)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine.offerPointerEvent(SuspendingPointerInputFilter.kt:719)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.dispatchPointerEvent(SuspendingPointerInputFilter.kt:598)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.onPointerEvent-H0pRuoY(SuspendingPointerInputFilter.kt:620)
+	at androidx.compose.foundation.AbstractClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:1044)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:387)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:229)
+	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:144)
+	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:120)
+	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1994)
+	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1945)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:1829)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:68)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:63)
+	at androidx.compose.ui.test.AndroidInputDispatcher.sendAndRecycleEvent(AndroidInputDispatcher.android.kt:597)
+	at androidx.compose.ui.test.AndroidInputDispatcher.access$sendAndRecycleEvent(AndroidInputDispatcher.android.kt:83)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:562)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:548)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.runOnUiThread$lambda$0(AndroidSynchronization.android.kt:37)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.$r8$lambda$opyMdTZ52jorqLaIG4SKpPr_Zno(Unknown Source:0)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2223)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:223)
+	at android.app.ActivityThread.main(ActivityThread.java:7656)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+
+INSTRUMENTATION_STATUS: test=aPhotoAndAVideoConvertTogetherAndFinishAfterThePageIsClosed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aChosenCoverIsTheFirstPictureAndTheLengthStays
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aChosenCoverIsTheFirstPictureAndTheLengthStays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theClockIsReadableOnTheDarkThemeWhateverThePhoneIsSetTo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theClockIsReadableOnTheDarkThemeWhateverThePhoneIsSetTo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=whatWasMadeIsShownBeforeItsSharedAndCloses
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatWasMadeIsShownBeforeItsSharedAndCloses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=planMyDaysShopButtonOpensMapsOrTheMapsPage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=planMyDaysShopButtonOpensMapsOrTheMapsPage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLetterIsReadCheckedKeptAndGoesToRecentlyDeleted
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLetterIsReadCheckedKeptAndGoesToRecentlyDeleted
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aScannedPdfIsReadOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.NewWorkOnDeviceTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=47
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aScannedPdfIsReadOut
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 863.663
+Time: 1,174.861
+There was 1 failure:
+1) aPhotoAndAVideoConvertTogetherAndFinishAfterThePageIsClosed(com.handytools.app.NewWorkOnDeviceTest)
+java.lang.ClassCastException: android.net.Uri$HierarchicalUri cannot be cast to java.util.List
+	at com.handytools.app.tools.PickLineKt$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.invoke$lambda$0(ActivityResultRegistry.kt:106)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1.$r8$lambda$VLs2Oqd6MzDD-LGilzyhNhDSH_4(Unknown Source:0)
+	at androidx.activity.compose.ActivityResultRegistryKt$rememberLauncherForActivityResult$1$1$$ExternalSyntheticLambda0.onActivityResult(D8$$SyntheticClass:0)
+	at androidx.activity.result.ActivityResultRegistry.dispatchResult(ActivityResultRegistry.kt:356)
+	at com.handytools.app.NewWorkOnDeviceTest$picks$1$activityResultRegistry$1.onLaunch(NewWorkOnDeviceTest.kt:111)
+	at androidx.activity.result.ActivityResultRegistry$register$3.launch(ActivityResultRegistry.kt:199)
+	at androidx.activity.compose.ActivityResultLauncherHolder.launch(ActivityResultRegistry.kt:154)
+	at androidx.activity.compose.ManagedActivityResultLauncher.launch(ActivityResultRegistry.kt:143)
+	at androidx.activity.result.ActivityResultLauncher.launch(ActivityResultLauncher.kt:37)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.invoke$lambda$3$lambda$2(ConverterToolScreen.kt:288)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3.$r8$lambda$zLk2kF-1uPEFrjCHJsy31ETpXmg(Unknown Source:0)
+	at com.handytools.app.tools.power.ConverterToolScreenKt$ConverterToolScreen$3$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke-k-4lQ0M(Clickable.kt:639)
+	at androidx.compose.foundation.ClickableNode$clickPointerInput$3.invoke(Clickable.kt:633)
+	at androidx.compose.foundation.gestures.TapGestureDetectorKt$detectTapAndPress$2$1.invokeSuspend(TapGestureDetector.kt:255)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTaskKt.resume(DispatchedTask.kt:163)
+	at kotlinx.coroutines.DispatchedTaskKt.dispatch(DispatchedTask.kt:152)
+	at kotlinx.coroutines.CancellableContinuationImpl.dispatchResume(CancellableContinuationImpl.kt:470)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core(CancellableContinuationImpl.kt:504)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default(CancellableContinuationImpl.kt:493)
+	at kotlinx.coroutines.CancellableContinuationImpl.resumeWith(CancellableContinuationImpl.kt:359)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine.offerPointerEvent(SuspendingPointerInputFilter.kt:719)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.dispatchPointerEvent(SuspendingPointerInputFilter.kt:598)
+	at androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.onPointerEvent-H0pRuoY(SuspendingPointerInputFilter.kt:620)
+	at androidx.compose.foundation.AbstractClickableNode.onPointerEvent-H0pRuoY(Clickable.kt:1044)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:387)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.Node.dispatchMainEventPass(HitPathTracker.kt:373)
+	at androidx.compose.ui.input.pointer.NodeParent.dispatchMainEventPass(HitPathTracker.kt:229)
+	at androidx.compose.ui.input.pointer.HitPathTracker.dispatchChanges(HitPathTracker.kt:144)
+	at androidx.compose.ui.input.pointer.PointerInputEventProcessor.process-BIzXfog(PointerInputEventProcessor.kt:120)
+	at androidx.compose.ui.platform.AndroidComposeView.sendMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1994)
+	at androidx.compose.ui.platform.AndroidComposeView.handleMotionEvent-8iAsVTc(AndroidComposeView.android.kt:1945)
+	at androidx.compose.ui.platform.AndroidComposeView.dispatchTouchEvent(AndroidComposeView.android.kt:1829)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:68)
+	at androidx.compose.ui.test.AndroidInputDispatcher_androidKt$createInputDispatcher$2.invoke(AndroidInputDispatcher.android.kt:63)
+	at androidx.compose.ui.test.AndroidInputDispatcher.sendAndRecycleEvent(AndroidInputDispatcher.android.kt:597)
+	at androidx.compose.ui.test.AndroidInputDispatcher.access$sendAndRecycleEvent(AndroidInputDispatcher.android.kt:83)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:562)
+	at androidx.compose.ui.test.AndroidInputDispatcher$flush$1.invoke(AndroidInputDispatcher.android.kt:548)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.runOnUiThread$lambda$0(AndroidSynchronization.android.kt:37)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt.$r8$lambda$opyMdTZ52jorqLaIG4SKpPr_Zno(Unknown Source:0)
+	at androidx.compose.ui.test.AndroidSynchronization_androidKt$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2223)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:223)
+	at android.app.ActivityThread.main(ActivityThread.java:7656)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
 
-OK (32 tests)
+FAILURES!!!
+Tests run: 47,  Failures: 1
 
 
 INSTRUMENTATION_CODE: -1
