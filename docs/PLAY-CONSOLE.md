@@ -67,7 +67,7 @@ No other service type is used. Long jobs finish as ordinary scheduled jobs, whic
 ## Health
 
 Google takes health features only from an organization account. 1.0.22 was rejected while the account was personal; it is now an
-Organization account (Deeyan Productions LLC), so 1.0.23 ships with Medicine Reminders, Mood Diary and Sleep Sounds, the health
+Organization account (Deeyan Productions LLC), so 1.0.23 and later ship with Medicine Reminders, Mood Diary and Sleep Sounds, the health
 form stays as in the table above, and the foreground service form as above, night recorder included.
 
 - They only remind, note down and play sound. The store text, the privacy page and the app say that Tenzy is not a medical device.
@@ -152,7 +152,7 @@ could still mention clapping.
 
 ## Version and update
 
-- Version name 1.0.23. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
+- Version name 1.0.24. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
 - Seen in Play Console on 12 December: internal 398 (1.0.19), closed testing 82 (1.0.2), production 280 (1.0.14) as a
   **draft only**. On 5 December production was described as public. **OWNER: look at Production to settle which.**
 - Updating over 82, 280 and 398 is tested in CI ("Android on a device", classes = `upgrade`): each old version saves things
