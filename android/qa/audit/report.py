@@ -23,7 +23,7 @@ for t in order:
     a = tools[t]; c = lambda k: sum(1 for f in finds if f[0] == t and f[1] == k); o.append(f'| {a[1]} | `{a[2]}` | {a[3]} | {a[4]} | {c("BUG")} | {c("GAP")} | {c("LOOKS")} |')
 tot = lambda k: sum(1 for f in finds if f[1] == k); bs = lambda s: sum(1 for f in finds if f[1] == 'BUG' and f[2] == s)
 o += ['', f'Total: {tot("BUG")} bugs ({", ".join(f"{bs(s)} {SEVN[s]}" for s in SEV)}), {tot("GAP")} gaps against the iPhone, {tot("LOOKS")} looks.', '']
-fx = [f for f in finds if f[1] == 'BUG']; done = [f for f in fx if f[7] and not f[7].startswith('open')]
+fx = [f for f in finds if f[1] == 'BUG']; done = [f for f in fx if f[7] and not f[7].startswith(('open','left'))]
 o += [f'Fixed so far: {len(done)} of {len(fx)} bugs; still open: ' + ', '.join(f'{sum(1 for f in fx if f[2] == s and f not in done)} {SEVN[s]}' for s in SEV) + '. A test named beside a fix is what holds it.', '']
 o += ['## Bugs, worst first', '', '| # | How bad | Tool | Bug | Evidence | Where | Good fix | Fixed in |', '|---|---|---|---|---|---|---|---|']
 n = 0
