@@ -11,9 +11,6 @@ struct SubFinderView: View {
     @State private var checkedAt: Date? = SubFinderView.saved()?.at
     @State private var reminded: Set<String> = []
     @State private var note: String?
-    @State private var job: Task<Void, Never>?
-    @State private var removed: SubFinder.Sub?
-    @State private var hidden = Set(UserDefaults.standard.stringArray(forKey: "subfinder.hidden") ?? [])
 
     private var yearTotal: Double { (subs ?? []).reduce(0) { $0 + $1.perYear } }
 
@@ -24,9 +21,9 @@ struct SubFinderView: View {
                 "A month or two of payments is enough.",
                 "See every subscription, what it costs a year, and how to cancel.",
             ])
-            PictureIn(title: (subs ?? []).isEmpty ? "Pick statement screenshots" : "Add another card or month", id: "subfinder") { read($0) }
+            PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
             if subs == nil && !busy { example }
-            if busy { ToolProgressBar(value: progress, label: "Reading your statement…"); StopJob { job?.cancel(); busy = false } }
+            if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let subs, !busy {
                 if subs.isEmpty {
@@ -41,21 +38,12 @@ struct SubFinderView: View {
                         Text(SubFinder.money(yearTotal)).font(HandyFont.display).foregroundStyle(HandyColor.accent)
                         Text(L("a year for") + " \(subs.count) " + L(subs.count == 1 ? "subscription" : "subscriptions")).font(HandyFont.bodyStrong)
                     }.frame(maxWidth: .infinity).cardStyle()
-                    if let removed {
-                        Button { put(back: removed) } label: { Label("\(L("Put it back")) · \(removed.name)", systemImage: "arrow.uturn.backward") }.compactButton().accessibilityIdentifier("subfinder-undo")
-                    }
                     ForEach(subs) { s in row(s) }
-                    HStack(spacing: 8) {
-                        ShareButton(item: SubFinder.words(subs)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
-                        Button { self.subs = nil; checkedAt = nil; keep() } label: { Label(L("Start again"), systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity) }.secondaryButton()
-                    }
                     Text(L("Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
-        // Reminders already set are shown as set, also after Tenzy was closed.
-        .task { for r in await UNUserNotificationCenter.current().pendingNotificationRequests() where r.identifier.hasPrefix("subfinder-") { reminded.insert(String(r.identifier.dropFirst(10))) } }
     }
 
     /// Before the first check: what the answer looks like, so the page shows its purpose on open (made-up figures,
@@ -97,16 +85,11 @@ struct SubFinderView: View {
                     Text(s.name).font(HandyFont.bodyStrong)
                     Text(SubFinder.money(s.perMonth) + " " + L("a month") + " · " + SubFinder.money(s.perYear) + " " + L("a year"))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    if let was = s.was, abs(was - s.amount) > 0.005 {
-                        Text(String(format: L(s.amount > was ? "Price went up from %@" : "Price went down from %@"), SubFinder.money(was))).font(HandyFont.micro).foregroundStyle(s.amount > was ? HandyColor.amber : HandyColor.success)
-                    }
                     if let n = s.next(), n > Date() {
                         Text(L("Next charge about") + " " + n.formatted(date: .abbreviated, time: .omitted)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
                 Spacer()
-                Button { remove(s) } label: { Image(systemName: "xmark").frame(width: 44, height: 44).contentShape(Rectangle()) }
-                    .buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Not a subscription"))
             }
             HStack(spacing: 8) {
                 Link(destination: SubFinder.howToCancel(s)) { Label(L("How to cancel"), systemImage: "xmark.circle").frame(maxWidth: .infinity) }
@@ -121,36 +104,22 @@ struct SubFinderView: View {
     }
 
     private func read(_ images: [UIImage]) {
-        busy = true; progress = 0; note = nil; removed = nil
-        job = Task {
+        busy = true; progress = 0; note = nil
+        Task {
             var text = ""
             for (i, img) in images.enumerated() {
-                // Read in rows, as printed: a shop's name and its amount at the far side of the page stay on one line.
-                text += (await Deadline.wait(for: .vision, 30) { await OffPool.run { ChainText.documentText(img) } } ?? "") + "\n"
-                if Task.isCancelled { return }
+                text += await AIEngine.recognizeText(img) + "\n"
                 progress = Double(i + 1) / Double(images.count)
             }
-            let found = SubFinder.find(in: text), before = subs ?? []
-            let all = SubFinder.merged(before, found, hidden: hidden)
-            if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { note = L("Nothing could be read on that. Try a sharper photo or a screenshot.") }
-            else if !before.isEmpty { let n = all.count - before.count; note = n > 0 ? String(format: L("%d more found."), n) : L("Nothing new on these.") }
-            subs = all
-            if !all.isEmpty { checkedAt = Date(); keep(); HandyHaptics.success() }
+            let found = SubFinder.find(in: text)
+            subs = found
+            if !found.isEmpty {
+                checkedAt = Date()
+                if let d = try? JSONEncoder().encode(Saved(subs: found, at: Date())) { UserDefaults.standard.set(d, forKey: Self.key) }
+            }
             busy = false
         }
     }
-
-    private func keep() {
-        if let subs, !subs.isEmpty, let d = try? JSONEncoder().encode(Saved(subs: subs, at: checkedAt ?? Date())) { UserDefaults.standard.set(d, forKey: Self.key) }
-        else { UserDefaults.standard.removeObject(forKey: Self.key) }
-        UserDefaults.standard.set(Array(hidden), forKey: "subfinder.hidden")
-    }
-    /// Not a subscription after all: it goes, its reminder too, and it stays away.
-    private func remove(_ s: SubFinder.Sub) {
-        removed = s; hidden.insert(s.name); subs?.removeAll { $0.name == s.name }; keep()
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["subfinder-\(s.name)"]); reminded.remove(s.name)
-    }
-    private func put(back s: SubFinder.Sub) { hidden.remove(s.name); subs = SubFinder.merged(subs ?? [], [s]); removed = nil; keep() }
 
     /// Two days before the next charge, at 9 am, so there's time to cancel.
     private func remind(_ s: SubFinder.Sub, _ next: Date) {

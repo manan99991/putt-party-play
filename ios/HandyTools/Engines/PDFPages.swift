@@ -17,24 +17,6 @@ enum PDFPages {
     /// One item per source page, in the original order — the starting point the user edits.
     static func items(pageCount: Int) -> [Item] { (0..<max(0, pageCount)).map { Item(index: $0) } }
 
-    /// "1-3, 8, 12-" as page numbers, in the order written; the last is open-ended. nil when it can't be meant (letters, page 40 of 12).
-    static func numbers(_ s: String, count: Int) -> [Int]? {
-        var out: [Int] = []
-        let clean = s.replacingOccurrences(of: "[–—]", with: "-", options: .regularExpression).replacingOccurrences(of: "[;、，\\n]", with: ",", options: .regularExpression)
-        for part in clean.split(separator: ",").map({ $0.trimmingCharacters(in: .whitespaces) }) where !part.isEmpty {
-            let ends = part.split(separator: "-", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
-            guard ends.count <= 2, let a = ends[0].isEmpty ? 1 : Int(ends[0]) else { return nil }
-            guard let b = ends.count == 1 ? a : ends[1].isEmpty ? count : Int(ends[1]), a >= 1, b >= 1, a <= count, b <= count else { return nil }
-            out += a <= b ? Array(a...b) : Array((b...a).reversed())
-        }
-        return out.isEmpty ? nil : out
-    }
-    /// The page at `from` put at place `to` (both counted from 0), the others closing up.
-    static func moved(_ items: [Item], from: Int, to: Int) -> [Item] {
-        guard items.indices.contains(from) else { return items }
-        var out = items; let one = out.remove(at: from); out.insert(one, at: max(0, min(out.count, to))); return out
-    }
-
     /// Normalise any rotation into 0, 90, 180 or 270.
     static func normalized(_ degrees: Int) -> Int { ((degrees % 360) + 360) % 360 }
 
