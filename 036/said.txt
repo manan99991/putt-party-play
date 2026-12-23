@@ -1,0 +1,75 @@
+9f1a64d73a26dd872ee12aed91d02767  /sdcard/DCIM/Camera/holiday 16.jpg
+be432d0bcd5dedf6e9188b8f1b3eec28  /sdcard/DCIM/Camera/holiday 17.jpg
+16a5bd44e4a3418b13fe8fcd62602092  /sdcard/DCIM/Camera/holiday 23.jpg
+c31e3850d407269e853f0d6f305b1507  /sdcard/DCIM/Camera/holiday 24.jpg
+
+  1425360 2026-12-23 17:49 IMG_2041.jpg
+  1314105 2026-12-23 17:49 IMG_2042.jpg
+  1303107 2026-12-23 17:49 IMG_2043.jpg
+  1007713 2026-12-23 17:49 IMG_2044.jpg
+  3733886 2026-12-23 17:49 IMG_7001.HEIC
+    72513 2026-12-23 17:49 Screenshot_20261201-094100.png
+    95550 2026-12-23 17:49 Screenshot_chat_1.png
+   103940 2026-12-23 17:49 Screenshot_chat_2.png
+   111950 2026-12-23 17:49 Screenshot_chat_3.png
+ 15959503 2026-12-23 17:49 VID_beach.mp4
+ 15959554 2026-12-23 17:49 VID_upright.mov
+   166024 2026-12-23 17:49 anna portrait.jpg
+   196300 2026-12-23 17:49 blurry.jpg
+     9400 2026-12-23 17:49 broken.jpg
+   207246 2026-12-23 17:49 businesscard.jpg
+   262611 2026-12-23 17:49 holiday 01.jpg
+   257572 2026-12-23 17:49 holiday 02.jpg
+   261998 2026-12-23 17:49 holiday 03.jpg
+   262135 2026-12-23 17:49 holiday 04.jpg
+   265743 2026-12-23 17:49 holiday 05.jpg
+   263620 2026-12-23 17:49 holiday 06.jpg
+   263752 2026-12-23 17:49 holiday 07.jpg
+   263460 2026-12-23 17:49 holiday 08.jpg
+   258709 2026-12-23 17:49 holiday 09.jpg
+   263189 2026-12-23 17:49 holiday 10.jpg
+   263372 2026-12-23 17:49 holiday 11.jpg
+   263712 2026-12-23 17:49 holiday 12.jpg
+   256805 2026-12-23 17:49 holiday 13.jpg
+   259752 2026-12-23 17:49 holiday 14.jpg
+   263499 2026-12-23 17:49 holiday 15.jpg
+   261213 2026-12-23 17:49 holiday 16.jpg
+   260825 2026-12-23 17:49 holiday 17.jpg
+   264610 2026-12-23 17:49 holiday 18.jpg
+   264364 2026-12-23 17:49 holiday 19.jpg
+   263874 2026-12-23 17:49 holiday 20.jpg
+   261527 2026-12-23 17:49 holiday 21.jpg
+   262883 2026-12-23 17:49 holiday 22.jpg
+   265086 2026-12-23 17:49 holiday 23.jpg
+   264790 2026-12-23 17:49 holiday 24.jpg
+   263421 2026-12-23 17:49 holiday 25.jpg
+   262633 2026-12-23 17:49 holiday 26.jpg
+   263799 2026-12-23 17:49 holiday 27.jpg
+   262858 2026-12-23 17:49 holiday 28.jpg
+   261844 2026-12-23 17:49 holiday 29.jpg
+   263191 2026-12-23 17:49 holiday 30.jpg
+  1029187 2026-12-23 17:49 qr on the wall.jpg
+  1017611 2026-12-23 17:49 scan bill.jpg
+    41904 2026-12-23 17:49 silent clip.mp4
+
+Row: 0 _display_name=VID_beach.mp4, duration=14023, _size=15959503
+Row: 1 _display_name=VID_upright.mov, duration=14023, _size=15959554
+Row: 2 _display_name=silent clip.mp4, duration=6000, _size=41904
+
+Row: 28 _display_name=holiday 16.jpg, _size=261213, date_added=1798048177, datetaken=NULL, width=1600
+Row: 29 _display_name=holiday 17.jpg, _size=260825, date_added=1798048177, datetaken=NULL, width=1600
+Row: 35 _display_name=holiday 23.jpg, _size=265086, date_added=1798048178, datetaken=NULL, width=1600
+Row: 36 _display_name=holiday 24.jpg, _size=264790, date_added=1798048178, datetaken=NULL, width=1600
+
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_IMAGES: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+
+## duplicates
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off} | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+COULD NOT TAP Rescan
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Up to 0 B | Checked all 46 photos and 0 videos for copies. | {Rescan} | Rescan | Nothing to clean — your photos are tidy. | Quick Sort: swipe to tidy | Keep or delete one photo at a time | Notify me when it's time to clean | A daily check — a nudge when your screenshots pile up. | {Off}
+
+[93 s]
