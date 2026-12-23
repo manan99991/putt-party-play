@@ -80,7 +80,7 @@ class SpaceOnDeviceTest {
     private fun why(u: Uri, name: String) = kotlinx.coroutines.runBlocking {
         val it = ShrinkEngine.candidates(h.ctx, true).first { c -> c.uri == u || c.name == name }
         for (mime in listOf("video/hevc", "video/avc")) for (r in com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)) {
-            val f = com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, r, mime); android.util.Log.i("NEWWORK", "NEWWORK| $name $mime at $r: ${f?.length()} ${f?.let { o -> com.handytools.app.tools.autoruns.HeavyVideos.worstMatch(h.ctx, u, o, it.durationMs / 1000.0) }}"); f?.delete() }
+            val f = com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, r, mime); android.util.Log.i("NEWWORK", "NEWWORK| $name $mime at $r: ${f?.length()} ${f?.let { o -> ShrinkEngine.worstVideoMatch(h.ctx, u, o, it.durationMs) }} ${f?.let { o -> android.media.MediaMetadataRetriever().run { setDataSource(o.path); (extractMetadata(18) + " x " + extractMetadata(19)).also { release() } } }}"); f?.delete() }
     }
     @Test fun aFilmIn1080() = big("film1080.mp4")
     @Test fun aFilmIn4k() = big("film4k.mp4")

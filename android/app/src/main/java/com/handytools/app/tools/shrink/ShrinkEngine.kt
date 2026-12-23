@@ -74,9 +74,11 @@ object ShrinkEngine {
     /**
      * A genuinely smaller copy of a video at the same picture size and frame rate: aimed at about 55% of the original, and at 40%
      * when the first try saved too little (hard-to-compress footage overshoots). Checked at seven frames; one that is clearly
-     * worse is never offered. Null when no try is both smaller and good. The same for Shrink Videos, Free up space and the autorun.
+     * worse is never offered. Null when no try is both smaller and good; [couldnt] is called when that says nothing about its looks:
+     * the phone couldn't make the copy at this picture size, or its frames couldn't be read to check it. The same for Shrink Videos, Free up space and the autorun.
      */
-    suspend fun video(ctx: Context, it: Item, progress: (Float) -> Unit): Made? {
+    suspend fun video(ctx: Context, it: Item, couldnt: () -> Unit = {}, progress: (Float) -> Unit): Made? {
+        var tried = false
         val hevc = runCatching { androidx.media3.transformer.EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H265).isNotEmpty() }.getOrDefault(false)
         val tries = com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)
         for ((n, bitrate) in tries.withIndex()) {
@@ -85,13 +87,17 @@ object ShrinkEngine {
                 { p -> progress(from + span * p.toFloat()) }) ?: continue
             val out = File(outDir(ctx), "tenzy-${System.nanoTime()}.mp4")
             if (!made.renameTo(out)) { made.copyTo(out, overwrite = true); made.delete() }
+            // A phone whose encoder stops below this size hands back a smaller picture: that isn't the same video.
+            if (sizeOf { r -> r.setDataSource(ctx, it.uri) }.let { a -> a != null && a != sizeOf { r -> r.setDataSource(out.absolutePath) } }) { out.delete(); continue }
+            tried = true
             val after = out.length()
             if (!videoWorthIt(it.bytes, after)) { out.delete(); continue }
-            val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) }
+            val db = withContext(Dispatchers.Default) { worstVideoMatch(ctx, it.uri, out, it.durationMs) } ?: run { out.delete(); couldnt(); return null }
             if (db < com.handytools.app.tools.autoruns.SmartRuns.VIDEO_FLOOR_DB) { out.delete(); return null }     // smaller still would only look worse
             progress(1f)
             return Made(it, out, after, db)
         }
+        if (!tried) couldnt()
         return null
     }
 
@@ -139,20 +145,37 @@ object ShrinkEngine {
         return if (mse == 0.0) 99.0 else 10 * log10(255.0 * 255.0 / mse)
     }
 
-    private fun worstVideoMatch(ctx: Context, src: Uri, out: File, durationMs: Long): Double {
-        val a = MediaMetadataRetriever(); val b = MediaMetadataRetriever()
+    /** The upright picture's sides, longest first (a turned video is the same picture), or null when it can't be told. */
+    private fun sizeOf(open: (MediaMetadataRetriever) -> Unit): Pair<Int, Int>? {
+        val r = MediaMetadataRetriever()
         return try {
-            a.setDataSource(ctx, src); b.setDataSource(out.absolutePath)
-            var worst = 99.0
+            open(r)
+            val w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull(); val h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull()
+            if (w == null || h == null) null else maxOf(w, h) to minOf(w, h)
+        } catch (_: Throwable) { null } finally { runCatching { r.release() } }
+    }
+
+    /** Frames out of one video. A reader that has stumbled gives nothing more, so a fresh one is opened for another go. */
+    private class Frames(private val open: (MediaMetadataRetriever) -> Unit) {
+        private var r = MediaMetadataRetriever().also(open)
+        fun at(us: Long): IntArray? = get(us) ?: run { close(); r = MediaMetadataRetriever().also(open); get(us) }
+        private fun get(us: Long): IntArray? = try { r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST)?.let { b -> gray(b, 320).also { b.recycle() } } } catch (_: Throwable) { null }
+        fun close() { runCatching { r.release() } }
+    }
+
+    /** The worst match over seven moments. One that neither reader gives up is passed over, but most must have been compared: null when they weren't. */
+    internal fun worstVideoMatch(ctx: Context, src: Uri, out: File, durationMs: Long): Double? {
+        var a: Frames? = null; var b: Frames? = null
+        return try {
+            a = Frames { it.setDataSource(ctx, src) }; b = Frames { it.setDataSource(out.absolutePath) }
+            var worst = 99.0; var compared = 0
             for (f in listOf(0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95)) {
-                val us = (durationMs * f * 1000).toLong()
-                val fa = a.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST) ?: return 0.0
-                val fb = b.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST) ?: return 0.0
-                worst = minOf(worst, psnr(gray(fa, 320), gray(fb, 320)))
-                fa.recycle(); fb.recycle()
+                val us = (durationMs * f * 1000).toLong(); val fa = a.at(us); val fb = if (fa == null) null else b.at(us)
+                if (fa == null || fb == null) { android.util.Log.w("Shrink", "no frame at $us: ${if (fa == null) "the original" else "the copy"}"); continue }
+                compared++; worst = minOf(worst, psnr(fa, fb))
             }
-            worst
-        } catch (_: Throwable) { 0.0 } finally { runCatching { a.release() }; runCatching { b.release() } }
+            if (compared >= 5) worst else null
+        } catch (_: Throwable) { null } finally { a?.close(); b?.close() }
     }
 
     // MARK: keeping

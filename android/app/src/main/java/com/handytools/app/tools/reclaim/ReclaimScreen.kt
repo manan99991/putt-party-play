@@ -236,9 +236,11 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 val total2 = Reclaim.summary(s.made.filter { it.first.keepNew }.map {
                     Reclaim.Outcome(it.first.item.uri.toString(), it.first.item.bytes, it.first.after, it.first.worstDb, it.second)
                 })
-                Text(if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
+                Text(if (s.made.isEmpty() && s.couldnt > 0) I18n.t("Nothing was made smaller.") else if (s.made.isEmpty()) I18n.t("None of these could get smaller without a visible change, so they're left as they are.")
                      else I18n.t("You'll get back %@.").replace("%@", Reclaim.human(total2.reclaimed)), style = MaterialTheme.typography.titleMedium)
-                if (s.skipped > 0) Text("${s.skipped} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
+                if (s.couldnt > 0) Text("${s.couldnt} ${I18n.t("left as they are — this phone couldn't make or check a smaller copy.")}",
+                                      style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                if (s.skipped > s.couldnt) Text("${s.skipped - s.couldnt} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 s.made.forEachIndexed { i, m ->
                     Spacer(Modifier.height(10.dp))
