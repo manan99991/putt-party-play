@@ -273,7 +273,8 @@ private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit)
         img?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(12.dp)).testTag("warranty-draft-photo"), contentScale = ContentScale.Fit) }
         OutlinedTextField(store, { store = it }, Modifier.fillMaxWidth().testTag("warranty-store"), singleLine = true, label = { Text(t("Store")) })
         OutlinedTextField(total, { total = it }, Modifier.fillMaxWidth().testTag("warranty-total"), singleLine = true, label = { Text(t("Total")) })
-        CheckTotal(d.check && total == d.total)
+        var right by remember { mutableStateOf(false) }; val doubt = d.check && total == d.total
+        CheckTotal(doubt, right, if (total.isBlank()) null else { v -> right = v })
         val ctx = LocalContext.current
         HSecondaryButton(t("Date") + ": " + dateText(ReceiptVault.day(date)), Modifier.fillMaxWidth().testTag("warranty-date")) {
             val day = ReceiptVault.day(date)
@@ -298,7 +299,7 @@ private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit)
         }
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HSecondaryButton("Cancel", Modifier.weight(1f)) { onCancel() }
-            HPrimaryButton("Save", Modifier.weight(1f).testTag("warranty-save")) {
+            HPrimaryButton("Save", Modifier.weight(1f).testTag("warranty-save"), enabled = !doubt || right || total.isBlank()) {
                 val id = System.currentTimeMillis()
                 onSave(Receipt(id, store.ifBlank { "Receipt" }, total.trim(), date, months ?: 0, d.image, d.text, d.items, ret, id))
             }

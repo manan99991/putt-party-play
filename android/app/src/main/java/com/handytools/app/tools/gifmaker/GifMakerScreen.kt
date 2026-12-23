@@ -121,7 +121,7 @@ fun GifMakerScreen() {
                 } catch (e: Exception) { null } finally { try { mmr.release() } catch (_: Exception) {} }
             }
             busy = false
-            if (out == null) status = "Couldn't read that video. Try a short MP4."
+            if (out == null) status = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't read that video. Try a short MP4.")
             else { gif = out.first; preview = out.second; HandyHaptics.success(ctx) }
         }
     }

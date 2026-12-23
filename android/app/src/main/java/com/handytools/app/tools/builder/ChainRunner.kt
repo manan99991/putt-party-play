@@ -191,8 +191,7 @@ object ChainRunner {
         try {
             when {
                 b == Block.READ_TEXT && input is Payload.Pic -> {
-                    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    val seen = try { r.process(InputImage.fromBitmap(com.handytools.app.tools.receipts.ReceiptRows.readable(input.bmp), 0)).await() } finally { r.close() }
+                    val seen = kotlinx.coroutines.withContext(Dispatchers.IO) { com.handytools.app.tools.receipts.ReceiptEyes.read(com.handytools.app.tools.receipts.ReceiptRows.readable(input.bmp)) }
                     // A paper's amounts belong to the line they stand on; two receipts in one photo come one after the other.
                     val text = com.handytools.app.tools.receipts.ReceiptRows.papers(seen).joinToString("\n").trim()
                     if (text.isEmpty()) none() else Outcome.Done(Payload.Words(text))
@@ -293,7 +292,8 @@ object ChainRunner {
                 }
                 b == Block.EXPENSE_ROW && input is Payload.Words -> {
                     val r = CaptureClassifier.classify(input.text)
-                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, r.total, r.tax)))
+                    // A total nothing on the receipt bears out isn't written down as if it were right: its place stays empty.
+                    if (r.total.isBlank() && r.items.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.expenseRow(r.purchaseMs, r.merchant, if (r.check) "" else r.total, r.tax)))
                 }
                 b == Block.ADD_TO_LIST && input is Payload.Words -> {
                     // Every run adds to the same sheet (one per month by default) and hands back the whole sheet.

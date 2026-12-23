@@ -216,6 +216,7 @@ private fun ReceiptPart(text: String) {
     val ctx = LocalContext.current
     val r = remember(text) { ReceiptRules.read(text) }
     var filed by remember(text) { mutableStateOf(false) }
+    var right by remember(text) { mutableStateOf(false) }
     val money = { v: Double -> String.format(java.util.Locale.US, "%.2f", v) }
     HCard(Modifier.fillMaxWidth().testTag("datagrab-receipt")) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -226,14 +227,14 @@ private fun ReceiptPart(text: String) {
             if (r.taxOdd) Text("⚠ " + t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("datagrab-tax-odd"), fontSize = 12.sp, color = Amber)
             r.tip?.let { Row { Text(t("Tip"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.total?.let { Row { Text(t("Total"), Modifier.weight(1f), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface); Text(money(it), Modifier.testTag("datagrab-total"), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) } }
-            com.handytools.app.tools.receipts.CheckTotal(r.check)
+            com.handytools.app.tools.receipts.CheckTotal(r.check, right, if (r.total == null) null else { v -> right = v })
         }
     }
     val rows = DataGrab.receiptRows(r.items, r.subtotal, r.tax, r.tip, r.total)
     HPrimaryButton("Open as a spreadsheet (.xlsx)", Modifier.testTag("datagrab-receipt-xlsx")) {
         DataGrab.workbook(rows, "Receipt")?.let { saveAndShare(ctx, (r.merchant.ifBlank { "Receipt" }).replace(Regex("[/\\\\:]"), "-") + ".xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
     }
-    HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed) {
+    HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed && (!r.check || right || r.total == null)) {
         val id = System.currentTimeMillis()
         val day = ReceiptVault.guessDate(text)
         var path = ""

@@ -60,7 +60,7 @@ fun BeatReelScreen() {
         working = page.long {
             val out = Reels.make(ctx, uris, style, length) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make the reel — try other clips." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the reel — try other clips.") else result = out
         }
     }
 

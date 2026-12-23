@@ -49,14 +49,14 @@ object ReceiptsWaiting {
 
     fun toJson(s: State): String = JSONObject().put("from", s.from).put("ids", JSONArray(s.dealtIds.toList())).put("read", JSONArray(s.read.toList()))
         .put("looks", JSONArray().apply { s.dealtLooks.forEach { put(JSONObject().put("l", it.looks.toString()).put("t", it.total)) } })
-        .put("waiting", JSONArray().apply { s.waiting.forEach { r -> put(JSONObject().put("photo", r.photo).put("merchant", r.merchant).put("total", r.total).put("tax", r.tax).put("taxOdd", r.taxOdd)
+        .put("waiting", JSONArray().apply { s.waiting.forEach { r -> put(JSONObject().put("photo", r.photo).put("merchant", r.merchant).put("total", r.total).put("tax", r.tax).put("taxOdd", r.taxOdd).put("check", r.check)
             .put("dated", r.dated).put("saved", r.saved).put("looks", r.looks.toString()).apply { r.dateMs?.let { put("date", it) } }) } }).toString()
     fun fromJson(t: String): State {
         val o = JSONObject(t)
         fun strings(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
         fun objects(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
         return State(objects("waiting").map { r -> PaperFinds.Receipt(r.getString("photo"), r.optString("merchant"), r.optString("total"), if (r.has("date")) r.getLong("date") else null,
-            r.optString("tax"), r.optBoolean("taxOdd"), r.optBoolean("dated"), r.optLong("saved"), r.optString("looks").toLongOrNull() ?: 0L) },
+            r.optString("tax"), r.optBoolean("taxOdd"), r.optBoolean("dated"), r.optLong("saved"), r.optString("looks").toLongOrNull() ?: 0L, r.optBoolean("check")) },
             strings("ids").toSet(), objects("looks").map { Look(it.getString("l").toLong(), it.getString("t")) }, strings("read").toSet(), o.optLong("from"))
     }
 

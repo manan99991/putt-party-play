@@ -98,7 +98,7 @@ fun AnimateScreen() {
             val silent = withContext(Dispatchers.Default) {
                 AnimateRender.render(photos, settings, dir, cancelled = { cancel }) { p -> progress = p }
             }
-            if (silent == null) { progress = null; status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."; return@long }
+            if (silent == null) { progress = null; status = if (cancel) null else com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the video on this phone. Try fewer photos or a smaller shape."); return@long }
             val s = song
             if (s != null) {
                 progress = null; status = "Adding your music…"

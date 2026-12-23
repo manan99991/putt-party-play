@@ -207,8 +207,8 @@ object CaptureClassifier {
         val rules = com.handytools.app.tools.receipts.ReceiptRules.read(text); val ruled = rules.total
         val totalLine = lines.lastOrNull { Regex("""(?i)\btotal\b""").containsMatchIn(it) && !Regex("""(?i)sub""").containsMatchIn(it) && moneyRe.containsMatchIn(it) }
         val total = ruled?.let { String.format(java.util.Locale.US, "%.2f", it) }
-            ?: totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
-            ?: money.maxByOrNull { numeric(it.value) }?.value?.trim().orEmpty()
+            ?: totalLine?.takeIf { !rules.check }?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
+            ?: ""
         // By where the receipt is from: 05/12 on a rupee receipt is the 5th of December. A day still to come is a last day to return it, not the day it was bought.
         val late = java.time.LocalDate.now().plusDays(1); val days = com.handytools.app.tools.receipts.PaperPlace.days(text)
         val date = (days.firstOrNull { it <= late } ?: days.firstOrNull())?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli() ?: dates.firstNotNullOfOrNull { parseDate(it.value) }
@@ -332,7 +332,7 @@ object CaptureClassifier {
         r.items.forEach { (n, p) -> sb.append('"').append(n.replace("\"", "\"\"")).append("\",").append(p).append('\n') }
         // A receipt with no goods read has its total; the shop's address and card number aren't things bought.
         if (r.items.isEmpty() && r.kind != CaptureKind.RECEIPT) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
-        if (r.total.isNotBlank()) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
+        if (r.total.isNotBlank() && !r.check) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
         return sb.toString()
     }
 

@@ -46,6 +46,9 @@ object VideoMake {
 
     /** Under [target] bytes, or as near as this phone gets. A second, smaller try when the first lands over. */
     suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): File? {
+        val now = MediaEngine.sizeOf(ctx, uri)
+        // Already small enough: the clip as it is. Making it again could only cost quality, and once came out bigger.
+        if (now in 1..target) { val same = File(ctx.cacheDir, "Tenzy-${System.nanoTime()}.mp4"); return if (runCatching { ctx.contentResolver.openInputStream(uri)!!.use { i -> same.outputStream().use { i.copyTo(it) } } }.isSuccess && same.length() > 0) same else null }
         val tall = MediaEngine.videoHeightPx(ctx, uri)
         var rate = TextTidy.videoBitrate(target, MediaEngine.videoDurationMs(ctx, uri)); var best: File? = null
         for (attempt in 0 until 2) {
@@ -55,7 +58,8 @@ object VideoMake {
             if (out.length() in 1..target || rate <= 150_000) break
             rate = (rate * 0.7).toInt().coerceAtLeast(150_000)
         }
-        return best
+        // Never one that is bigger than what was given.
+        return best?.let { b -> if (now > 0 && b.length() >= now) { b.delete(); null } else b }
     }
     suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).build(), progress)
     suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).setRemoveAudio(true).build(), progress)

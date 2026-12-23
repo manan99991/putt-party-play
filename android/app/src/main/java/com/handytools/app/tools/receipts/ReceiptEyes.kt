@@ -2,8 +2,12 @@ package com.handytools.app.tools.receipts
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -43,12 +47,22 @@ object ReceiptEyes {
         }
         return if (own != null) runCatching { look(b, "") }.getOrDefault(first) else first
     }
+    /** The usual reader, started once for the whole app: starting it costs as much as reading a photo. */
+    private val latin by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    /** Waits until it has started. */
+    fun wake() { look(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888), "") }
     private fun look(b: Bitmap, script: String): Words {
-        val r = TextRecognition.getClient(when (script) { "hi" -> DevanagariTextRecognizerOptions.Builder().build(); "ja" -> JapaneseTextRecognizerOptions.Builder().build(); "zh" -> ChineseTextRecognizerOptions.Builder().build(); else -> TextRecognizerOptions.DEFAULT_OPTIONS })
+        if (script.isEmpty()) return Tasks.await(latin.process(InputImage.fromBitmap(b, 0)))
+        val r = TextRecognition.getClient(when (script) { "ja" -> JapaneseTextRecognizerOptions.Builder().build(); "zh" -> ChineseTextRecognizerOptions.Builder().build(); else -> DevanagariTextRecognizerOptions.Builder().build() })
         return try { Tasks.await(r.process(InputImage.fromBitmap(b, 0))) } finally { r.close() }
     }
 }
 
-/** Beside a total nothing else on the receipt agrees with. */
+/** Beside a total nothing else on the receipt agrees with. With [onRight] it's held back until the person says it's right, or changes it. */
 @Composable
-fun CheckTotal(show: Boolean) { if (show) Text("⚠ " + I18n.t("Check this total"), Modifier.padding(vertical = 2.dp).testTag("check-total"), color = Color(0xFFF5A623), fontSize = 13.sp) }
+fun CheckTotal(show: Boolean, right: Boolean = false, onRight: ((Boolean) -> Unit)? = null) {
+    if (show) Row(verticalAlignment = Alignment.CenterVertically) {
+        Text("⚠ " + I18n.t("Check this total"), Modifier.weight(1f, fill = false).padding(vertical = 2.dp).testTag("check-total"), color = Color(0xFFF5A623), fontSize = 13.sp)
+        onRight?.let { Checkbox(right, it, Modifier.testTag("check-right")); Text(I18n.t("It's right"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface) }
+    }
+}

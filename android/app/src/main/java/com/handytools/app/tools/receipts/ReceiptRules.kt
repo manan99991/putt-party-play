@@ -185,7 +185,8 @@ object ReceiptRules {
         }
         if (total == null) total = balance
         if (total == null && sub != null) total = sub!! + (tax?.takeUnless { ExpenseCheck.taxImpossible(it, sub!! + it) } ?: 0.0) + (tip ?: 0.0)
-        guessed = total == null; if (total == null && items.isNotEmpty()) total = items.sum()
+        // No line names the sum: what was bought isn't it (a blurred 186.38 was filed as the one price that could be read, 3.25).
+        guessed = total == null && items.isNotEmpty()
         val odd = ExpenseCheck.taxImpossible(tax, total)
         return Read(merchant, total, named, if (odd) null else tax, tip, sub, odd)
         }
@@ -193,6 +194,6 @@ object ReceiptRules {
         val r = if (sums.changes.isEmpty()) asRead else pass(sums.changes)
         // A rupee sign is never read as one, so a lone total that begins with one of the digits it's taken for can't be trusted by itself.
         val sign = place.currency == "INR" && !sums.agrees && r.total?.let { it >= 100 && it.toString()[0] in "712" } == true
-        return r.copy(check = r.total != null && (guessed || (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed)
+        return r.copy(check = guessed || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed)
     }
 }

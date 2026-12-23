@@ -342,11 +342,11 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     val list = ReceiptStore.load(ctx).toMutableList()
                     // The warranty and the return window only when the receipt prints them; nothing is made up.
                     val id = System.currentTimeMillis(); val day = r.purchaseMs?.let { com.handytools.app.tools.receipts.ReceiptVault.day(it) }
-                    list.add(Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total, r.purchaseMs ?: id, com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) ?: 0, path, r.text,
+                    list.add(Receipt(id, r.merchant.ifBlank { "Receipt" }, if (r.check) "" else r.total, r.purchaseMs ?: id, com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) ?: 0, path, r.text,
                         com.handytools.app.tools.receipts.ReceiptVault.items(r.text), com.handytools.app.tools.receipts.ReceiptVault.guessReturnDays(r.text, day), id))
                     ReceiptStore.save(ctx, list)
                     HandyHaptics.success(ctx)
-                    toast(ctx, "Saved to Receipts · ${r.total.ifBlank { "no total" }} · ${r.merchant.ifBlank { "Receipt" }}")
+                    toast(ctx, "Saved to Receipts · ${(if (r.check) "" else r.total).ifBlank { "no total" }} · ${r.merchant.ifBlank { "Receipt" }}")
                 }
             }
             ActionButton("📅 Set return / warranty reminder", false) { reminderOpen = !reminderOpen }
