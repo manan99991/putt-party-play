@@ -114,4 +114,16 @@ class CleanerKeepsOneOnDeviceTest {
         assertTrue("no set goes whole", KeepOne.wiped(mine.sets, all).isEmpty())
         for (id in listOf("dupes", "videos", "blurry", "shots")) assertTrue("$id opens safely", KeepOne.wiped(mine.sets, mine.categories.first { it.id == id }.suggested).isEmpty())
     }
+    /** Quick Sort, swiped card by card: both copies thrown away is said before they go; a picture with no copy is the person's own choice. */
+    @Test fun quickSortKnowsWhenBothCopiesWouldGo() {
+        val engine = com.handytools.app.tools.spaceclean.SpaceCleanerEngine
+        assertEquals(listOf(added.subList(0, 3).toSet()), engine.wholeSets(ctx, added.subList(0, 3) + added[5]).map { it.toSet() })
+        assertTrue(engine.wholeSets(ctx, added.subList(0, 2)).isEmpty()); assertTrue(engine.wholeSets(ctx, listOf(added[5])).isEmpty())
+        open = ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "cleanup"))
+        tap("Quick Sort"); until { says("Quick 20") }; tap("Quick 20"); until { says("Delete") }
+        repeat(20) { if (left().isNotEmpty() && !says("Your delete pile")) { runCatching { rule.onNodeWithTag("quicksort-delete").performClick() }; rule.waitForIdle() } }
+        until { says("Your delete pile") }; Shots.save("quicksort-pile"); rule.onNodeWithTag("quicksort-delete-pile").performClick(); until { says("Delete every copy?") }; Shots.save("quicksort-every-copy")
+        assertEquals("nothing has gone", 6, left().values.sum())
+        rule.onNode(hasText("Keep one of each") and hasAnyAncestor(hasTestTag("quicksort-every-copy")), useUnmergedTree = true).performClick(); rule.waitForIdle(); allow(); until { left()['a'] == 1 && left()['b'] == 1 }
+    }
 }

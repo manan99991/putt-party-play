@@ -142,6 +142,19 @@ object SpaceCleanerEngine {
         }
     }
 
+    /** The sets of identical copies that would be gone altogether if [uris] went: every copy the phone has is among them. A photo with no copy isn't one. */
+    fun wholeSets(ctx: Context, uris: Collection<Uri>): List<List<Uri>> {
+        val going = uris.toHashSet()
+        fun of(base: Uri): List<Pair<Uri, Long>> {
+            val out = ArrayList<Pair<Uri, Long>>()
+            runCatching { ctx.contentResolver.query(base, arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.SIZE), null, null, null)?.use { c -> while (c.moveToNext()) out += ContentUris.withAppendedId(base, c.getLong(0)) to c.getLong(1) } }
+            return out
+        }
+        return (of(MediaStore.Images.Media.EXTERNAL_CONTENT_URI) + of(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)).filter { it.second > 0 }.groupBy { it.second }.values
+            .filter { s -> s.count { it.first in going } > 1 }
+            .flatMap { s -> s.map { it.first }.groupBy { contentHash(ctx, it) }.filterKeys { it != null }.values }.filter { s -> s.size > 1 && s.all { it in going } }
+    }
+
     /** Indexes grouped by identical size, only where two or more share it. Pure, unit-tested. */
     fun sameSizeSets(sizes: List<Long>): List<List<Int>> =
         sizes.indices.groupBy { sizes[it] }.values.filter { it.size > 1 }
