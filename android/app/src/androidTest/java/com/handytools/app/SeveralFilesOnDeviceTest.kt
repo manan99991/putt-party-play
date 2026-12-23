@@ -40,6 +40,7 @@ import com.handytools.app.tools.ToolInbox
 import com.handytools.app.tools.autoruns.PaperFinds
 import com.handytools.app.tools.builder.ChainStore
 import com.handytools.app.tools.builder.Kind
+import com.handytools.app.tools.power.FileArrivals
 import com.handytools.app.tools.power.ManyPlan
 import org.junit.After
 import androidx.compose.ui.graphics.asAndroidBitmap
