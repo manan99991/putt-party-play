@@ -87,6 +87,15 @@ enum DocEngine {
         // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
         // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
         if found.isEmpty { found = pass(cg, guessLanguage: false); if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
+        // 23 Dec: once in some hundreds of runs both ways still came back empty on clear words, and the same picture read fine a moment
+        // later. When the quicker finder does see writing, nothing isn't the answer: given half a second and asked once more.
+        if found.isEmpty, !Task.isCancelled {
+            let marks = VNDetectTextRectanglesRequest()
+            if (try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([marks])) != nil, !(marks.results ?? []).isEmpty {
+                Thread.sleep(forTimeInterval: 0.5); found = pass(cg, guessLanguage: false)
+                print("UPG| writing was there but not read; asked again: \(found.count) lines")
+            }
+        }
         let sure = found.isEmpty ? 0 : found.map(\.1).reduce(0, +) / Float(found.count)
         if found.count < 12 || sure < 0.75 {
             var extra: [(OCRLine, Float)] = []
