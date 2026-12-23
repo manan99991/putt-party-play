@@ -88,7 +88,7 @@ final class StallTests: XCTestCase {
         Deadline.hanging = [.network]; Deadline.scale = 0.1; let u = URL(string: "https://example.com/page")!
         let m = await within(4, "road miles") { await MileageRoute.find(from: "Home", to: "Work") }; XCTAssertNil(m)
         let n = await within(3, "a drive's street") { await DrivePlaces.name(lat: 41.7, lng: -88.1) }; XCTAssertEqual(n, "")
-        let w = await within(6, "a page read aloud") { await Reader.fromWeb(u) }; XCTAssertEqual(w, "")
+        let w = await within(6, "a page read aloud") { await ReadSource.fromWeb(u) }; XCTAssertEqual(w, "")
         let f = await within(6, "a page for a tool") { await ChainExtras.fetch(u) }; XCTAssertNil(f)
         let p = await within(6, "a watched price") { await PageWatcher.fetch(u, etag: nil) }; if case .failed(let why) = p { XCTAssertTrue(why.contains("too long")) } else { XCTFail("a silent page wasn't called one") }
     }
