@@ -83,10 +83,6 @@ enum DocEngine {
         guard var cg = image.normalizedUp().cgImage else { return [] }
         let long = max(cg.width, cg.height)
         if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) {
-            #if DEBUG
-            let wrong = wrongFromCoreImage(cg, by: min(3, 1600 / CGFloat(long)))
-            if wrong > 0.02 { note("Core Image would have given a wrong picture: \(String(format: "%.2f", wrong))") }
-            #endif
             cg = up
         }
         // nil: no answer at all, which is not the same as no words.
@@ -108,7 +104,7 @@ enum DocEngine {
             // The finder misses rows too (dim writing; one line read of a whole receipt, 23 Dec), so a low count from it is never proof of
             // a short page: with three lines or fewer the other ways are always tried, on the picture and, while nothing is read, brightened.
             let enough = max(4, (rows + 1) / 2)
-            note("\(looked ? "\(rows)" : "unknown") rows seen, \(found.count) read")
+            note(bands(cg)); note("\(looked ? "\(rows)" : "unknown") rows seen, \(found.count) read")
             func tryWays(_ c: CGImage, _ name: String) {
                 for way in [Way.plain, .quick] where found.count < enough && !Task.isCancelled {
                     // With everything silent so far, the other ways get a few seconds each: a page never waits a minute to hear nothing.
@@ -159,10 +155,15 @@ enum DocEngine {
     static var trail: String { trailLock.lock(); defer { trailLock.unlock() }; return trailLines.joined(separator: " | ") }
     nonisolated(unsafe) private static var trailLines: [String] = []
     private static let trailLock = NSLock()
-    private static func note(_ s: String) {
+    /// Tests only: how dark each eighth of the picture is, top to bottom, so a half-drawn picture can be told from a poor reading.
+    static func bands(_ cg: CGImage) -> String {
+        guard let g = GrayPixels.read(cg, w: 64, h: 64) else { return "unreadable" }
+        return "\(cg.width)x\(cg.height) " + (0..<8).map { b in let r = g[(b * 512)..<(b * 512 + 512)]; return "\(r.reduce(0) { $0 + Int($1) } / 512)/\(r.min() ?? 0)" }.joined(separator: " ")
+    }
+    static func note(_ s: String) {
         #if DEBUG
         print("UPG| DIAG| \(s)")
-        trailLock.lock(); trailLines = Array((trailLines + [s]).suffix(12)); trailLock.unlock()
+        trailLock.lock(); trailLines = Array((trailLines + [s]).suffix(24)); trailLock.unlock()
         #endif
     }
 
@@ -219,8 +220,7 @@ enum DocEngine {
         return ctx.createCGImage(sharp, from: ci.extent)
     }
 
-    /// Drawn by the plain processor. 23 Dec: this was Core Image, and on the build Mac, now and then, a small photo came back from it blank
-    /// or with only its last strip drawn. Every reader then agreed there was nothing there, or one line of a whole receipt.
+    /// Drawn by the plain processor, so it doesn't depend on the graphics part being free.
     static func scaled(_ cg: CGImage, by f: CGFloat) -> CGImage? {
         guard f > 1.05 else { return cg }
         let w = Int((CGFloat(cg.width) * f).rounded()), h = Int((CGFloat(cg.height) * f).rounded())
@@ -232,15 +232,6 @@ enum DocEngine {
         c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
         return c.makeImage()
     }
-
-    #if DEBUG
-    /// Tests only: how much of the picture the old, Core Image way got wrong just now (0 to 1), to show whether it really was the cause.
-    private static func wrongFromCoreImage(_ cg: CGImage, by f: CGFloat) -> Double {
-        let ci = CIImage(cgImage: cg).applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: f, kCIInputAspectRatioKey: 1])
-        guard let out = ctx.createCGImage(ci, from: ci.extent.integral), let a = GrayPixels.read(cg, w: 64, h: 64), let b = GrayPixels.read(out, w: 64, h: 64) else { return 1 }
-        return Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 24 }.count) / Double(a.count)
-    }
-    #endif
 
     private static func overlap(_ a: CGRect, _ b: CGRect) -> CGFloat {
         let i = a.intersection(b); guard !i.isNull, i.width > 0, i.height > 0 else { return 0 }

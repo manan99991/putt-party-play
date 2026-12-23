@@ -1087,6 +1087,9 @@ enum ChainRunner {
         case (.returnBy, .text(let t)):
             // The last day to take it back, counted from the date on the receipt (today if it shows none), as a calendar entry.
             let r = await ReceiptAI.read(t)
+            #if DEBUG
+            print("UPG| DIAG| return-by: \(t.components(separatedBy: "\n").count) lines, total \(r.total ?? -1), date \(r.date.map { "\($0)" } ?? "none")")
+            #endif
             guard r.total != nil || !r.items.isEmpty || r.date != nil else { return .failure(.nothingFound(b)) }
             let days = ChainText.returnDays(step.settings["days"])
             let due = ChainText.returnDeadline(purchased: r.date, days: days)
@@ -1490,6 +1493,9 @@ enum ChainText {
     /// The words of the document in a photo or screenshot — cut to the page first when one sits inside it.
     static func readDocument(_ img: UIImage) -> [DocEngine.OCRLine] {
         let page = PageFlatten.cropToPage(img)
+        #if DEBUG
+        if let c = img.cgImage { DocEngine.note("picture " + DocEngine.bands(c) + "; page " + (page?.cgImage.map(DocEngine.bands) ?? "none")) }
+        #endif
         // Only a phone screenshot has a status bar. On a photo of a page the top line is often a table's header —
         // "Role", "Team" — and dropping short words up there lost it (27 Nov).
         let screenShaped = page == nil && looksLikeScreenshot(img)
