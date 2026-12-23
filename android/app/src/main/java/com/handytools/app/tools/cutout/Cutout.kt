@@ -73,9 +73,17 @@ object Cutout {
     }
     /** Follows the download to its end, with [CutoutComing] telling how far it is. Android keeps Tenzy awake for it when the person leaves. */
     suspend fun wait(ctx: Context): Boolean {
-        CutoutComing.start()
-        return try { com.handytools.app.tools.KeepGoing.during(ctx.applicationContext) { quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true } } finally { CutoutComing.stop() }
+        CutoutComing.start(); val end = System.currentTimeMillis() + patience
+        return try { com.handytools.app.tools.KeepGoing.during(ctx.applicationContext) {
+            // Nobody is held up by this, so it isn't given up after the first silence: on a phone with the Play Store the first 75 seconds went
+            // unanswered, and asked again the 20 MB were there in 21.
+            var came = quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true
+            while (!came && System.currentTimeMillis() < end) { delay(5_000); came = quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true }
+            came
+        } } finally { CutoutComing.stop() }
     }
+    /** How long it keeps asking. */
+    internal var patience = 300_000L
     /** The same, left where it stood in a picture as big as [photo]: for putting something else behind it. */
     suspend fun inPlace(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext, whole = true), photo, progress)
 
