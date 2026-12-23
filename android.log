@@ -9,10 +9,10 @@ Daemon will be stopped at the end of the build
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
@@ -25,10 +25,10 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -208,10 +208,10 @@ exception:                                     ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:525:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
 exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:226:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:246:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:255:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
@@ -223,10 +223,10 @@ exception:                                             ^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:518:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:755:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -241,7 +241,7 @@ exception:                                                                      
 exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:364:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
 exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:455:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:458:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -362,9 +362,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798030443406.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798034016172.json
 
-BUILD SUCCESSFUL in 6m 15s
+BUILD SUCCESSFUL in 7m 6s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -393,12 +393,12 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
 > Task :app:kspDebugKotlin
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
-> Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -583,10 +583,10 @@ exception:                                     ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:525:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
 exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:226:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:246:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:255:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
@@ -598,10 +598,10 @@ exception:                                             ^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:518:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:755:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -616,7 +616,7 @@ exception:                                                                      
 exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:364:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
 exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:455:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:458:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -724,16 +724,16 @@ exception:                                 ^^^^^^^^^
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
-> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeProjectDexDebug
 > Task :app:mergeDebugJavaResource
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798030817708.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798034442979.json
 
-BUILD SUCCESSFUL in 6m 14s
+BUILD SUCCESSFUL in 7m 8s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -757,9 +757,9 @@ Daemon will be stopped at the end of the build
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
-> Task :app:parseReleaseLocalResources
 
 > Task :app:processReleaseMainManifest
 /home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
@@ -772,15 +772,15 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
+> Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseArtProfile
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
-> Task :app:processReleaseManifestForPackage
 > Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
 > Task :app:mergeReleaseResources
@@ -969,10 +969,10 @@ exception:                                     ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:525:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 Icon(Icons.Outlined.InsertDriveFile, null, Modifier.size(28.dp), tint = HandyColors.Accent)
 exception:                                     ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:226:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:246:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:255:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:312:34: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
 exception:                                  ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:208:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
@@ -984,10 +984,10 @@ exception:                                             ^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:211:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:     else -> Icons.Outlined.InsertDriveFile
 exception:                            ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:518:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:533:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                             else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
 exception:                                                                                                       ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:755:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:763:79: warning: 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
 exception:                 HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
 exception:                                                                               ^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/FlashlightToolScreen.kt:318:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
@@ -1002,7 +1002,7 @@ exception:                                                                      
 exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:364:42: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
 exception:                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:455:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:458:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -1138,9 +1138,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798031192761.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798034872661.json
 
-BUILD SUCCESSFUL in 10m 22s
+BUILD SUCCESSFUL in 11m 45s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1175,6 +1175,6 @@ BUILD SUCCESSFUL in 10m 22s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 563;
+  public static final int VERSION_CODE = 564;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
