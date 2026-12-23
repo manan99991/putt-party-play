@@ -107,7 +107,19 @@ object BlockGoals {
     fun starting(kind: Kind): List<Block> = Block.values().filter { kind.feeds(it.takes) }
 }
 
-data class Step(val block: Block, val settings: Map<String, String> = emptyMap())
+data class Step(val block: Block, val settings: Map<String, String> = emptyMap(),
+                /** Only run this step when this holds. Null: always. */ val only: StepRule? = null,
+                /** Do it on every page of a PDF, or every line of a text, instead of once on the whole. */ val each: Boolean = false) {
+    /** A photo step whose result is a photo can be done to each page of a PDF; a text step to each line. */
+    val canRepeat: Boolean get() = (block.takes == Kind.IMAGE && block.gives in listOf(Kind.IMAGE, Kind.PHOTO_FILE)) || (block.takes == Kind.TEXT && block.gives == Kind.TEXT)
+    private val onPages: Boolean get() = each && block.takes == Kind.IMAGE && canRepeat
+    /** What this step needs to be given. */
+    val takes: Kind get() = if (onPages) Kind.PDF else block.takes
+    /** What comes out when it's given [k]; null when it can't work with that. */
+    fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
+    /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
+    val title: String get() = block.title + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
+}
 
 /** The short "how this works" at the top of Build your own. Same three ideas and wording as iOS. */
 object BuilderIntro {
@@ -278,16 +290,29 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                  val versus: Boolean = false,
                  /** Several photos flip like the pages of a book: a page-riffle video (the iPhone's flipbook). */
                  val flipbook: Boolean = false) {
-    val start: Kind get() = steps.firstOrNull()?.block?.takes ?: Kind.IMAGE
-    val end: Kind? get() = steps.lastOrNull()?.block?.gives
+    val start: Kind get() = steps.firstOrNull()?.takes ?: Kind.IMAGE
+    val end: Kind? get() = if (steps.isEmpty()) null else given(steps.size)
+    /** What step [i] is given when every step before it runs. */
+    fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
     /** null when the steps fit together, otherwise a plain-words reason. */
     fun problem(starting: Kind = start): String? {
         if (steps.isEmpty()) return "Add at least one step."
-        var kind = starting
+        // Everything the step above might hand over: a step with "only if" may be left out, and then what it was given goes on.
+        var kinds = listOf(starting); var maybe: Int? = null
         steps.forEachIndexed { i, s ->
-            if (!kind.feeds(s.block.takes)) return "Step ${i + 1}, ${s.block.title}, needs ${s.block.takes.label} but gets ${kind.label}."
-            kind = s.block.gives
+            val out = LinkedHashSet<Kind>(if (s.only == null) emptyList() else kinds)
+            for (k in kinds) {
+                val next = s.gives(k)
+                if (next == null) {
+                    val m = maybe
+                    return if (m != null && k != kinds.last()) "Step ${m + 1} only runs sometimes. When it doesn't, step ${i + 1}, ${s.block.title}, gets ${k.label} but needs ${s.takes.label}."
+                    else "Step ${i + 1}, ${s.block.title}, needs ${s.block.takes.label} but gets ${k.label}."
+                }
+                out += next
+            }
+            if (s.only != null) maybe = i
+            kinds = out.toList()
         }
         return null
     }
@@ -295,7 +320,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     /** @param forSharing a shared tool never carries the owner's recipients (someone's email or phone number). */
     fun toJson(forSharing: Boolean = false): JSONObject = JSONObject().put("id", id).put("name", name).put("steps", JSONArray().also { a ->
         // A shared tool never carries a PDF password either.
-        steps.forEach { s -> a.put(JSONObject().put("block", s.block.id).put("settings", JSONObject(if (forSharing) s.settings - "password" else s.settings))) }
+        steps.forEach { s -> a.put(JSONObject().put("block", s.block.id).put("settings", JSONObject(if (forSharing) s.settings - "password" else s.settings)).also { o -> s.only?.let { o.put("only", it.toJson()) }; if (s.each) o.put("each", true) }) }
     }).also { o -> if (collage) o.put("collage", true); if (gif) o.put("gif", true); if (versus) o.put("versus", true); if (flipbook) o.put("flipbook", true); finish?.let { f -> o.put("finish", JSONObject().put("kind", f.kind).put("to", if (forSharing) "" else f.to)) }; if (combine) o.put("combine", true); if (fileName.isNotBlank()) o.put("fileName", fileName); if (onePage) o.put("onePage", true)
         // A shared tool never carries the owner's reminder times.
         if (!forSharing) schedule?.let { w -> o.put("schedule", JSONObject().put("hour", w.hour).put("minute", w.minute).put("days", JSONArray(w.cleanDays))) }
@@ -317,7 +342,9 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                 val st = s.optJSONObject("settings")
                 val map = HashMap<String, String>()
                 st?.keys()?.forEach { k -> map[k] = st.optString(k) }
-                Step(b, map)
+                // A question this phone doesn't know can't be judged, and running the step anyway isn't what was asked.
+                val only = s.optJSONObject("only")?.let { StepRule.fromJson(it) ?: return null }
+                Step(b, map, only, s.optBoolean("each"))
             }
             val fin = o.optJSONObject("finish")?.let { f -> Finish(f.optString("kind", "share").takeIf { it in Finish.KINDS } ?: "share", f.optString("to", "")) }
             Chain(o.optString("id", UUID.randomUUID().toString()), o.optString("name", "My tool"), steps, fin, o.optBoolean("combine", false), o.optString("fileName", ""), o.optBoolean("onePage", false),
@@ -394,7 +421,7 @@ fun unsupportedNote(mime: String?, name: String?): String {
 object ChainOffers {
     fun forKind(kind: Kind, mine: List<Chain>, last: String?, text: String? = null): List<Chain> {
         val all = (mine + ChainTemplates.listed).filter {
-            it.steps.isNotEmpty() && it.steps.first().block.takes == kind && it.problem(kind) == null &&
+            it.steps.isNotEmpty() && it.start == kind && it.problem(kind) == null &&
                 (kind != Kind.TEXT || text == null || fitsText(it, text))
         }.toMutableList()
         val i = all.indexOfFirst { it.id == last }
@@ -539,6 +566,24 @@ object ChainPlanner {
      */
     fun guess(ask: String): Pair<Chain, Boolean>? {
         val clean = PlannerWords.tidy(ask)
+        fun named(c: Chain) = c.copy(name = toolName(ask, c))
+        RuleReader.condition(clean)?.let { said ->
+            val g = guess(said.rest) ?: return@let
+            // Only what the rest surely asks for counts: "email it" alone is guessed into a tool of its own.
+            val other = if (said.without.any { it.isLetter() }) guess(said.without)?.takeIf { it.second }?.first else null
+            RuleReader.put(said.rule, g.first, other, number(" ${said.rest} ", "mb", "megabyte", "kb") != null)?.let { return named(it) to g.second }
+        }
+        RuleReader.everyPage.find(clean)?.let { m ->
+            val photo = clean.replaceRange(m.range, " ").replace(Regex("""\bpdfs?\b"""), "photo")
+            plainGuess(if ("photo" in photo) photo else "$photo photo")?.takeIf { it.first.start == Kind.IMAGE }?.let { g -> RuleReader.onPages(g.first)?.let { return named(it) to g.second } }
+        }
+        RuleReader.everyLine.find(clean)?.let { m -> plainGuess(clean.replaceRange(m.range, " text "))?.let { g -> RuleReader.onLines(g.first)?.let { return named(it) to g.second } } }
+        return plainGuess(ask)
+    }
+
+    /** The tool for a sentence with no conditions in it. */
+    private fun plainGuess(ask: String): Pair<Chain, Boolean>? {
+        val clean = PlannerWords.tidy(ask)
         val ruled = rules(clean)
         var c = ruled ?: fallback(clean) ?: return null
         val sure = ruled != null
@@ -582,6 +627,8 @@ object ChainPlanner {
     fun autoName(chain: Chain): String {
         val blocks = chain.steps.map { it.block }
         if (blocks.isEmpty()) return "My tool"
+        // A step with "only if" or on every page isn't what the ready-made tool of the same steps does, so it's named for itself.
+        if (chain.steps.any { it.only != null || it.each }) return chain.steps[0].title + (if (blocks.size > 1) " + ${blocks.size - 1} more" else "")
         // A ready-made tool's name only when the settings say the same too: "…into English" must never sit on a tool set to Spanish.
         val alike = ChainTemplates.all.filter { t -> t.steps.map { it.block } == blocks }
         fun differ(t: Chain) = t.steps.zip(chain.steps).flatMap { (a, b) -> a.settings.keys.filter { k -> b.settings[k] != null && b.settings[k] != a.settings[k] } }

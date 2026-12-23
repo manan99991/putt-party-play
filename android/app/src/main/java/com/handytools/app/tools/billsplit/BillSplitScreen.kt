@@ -61,6 +61,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.tools.Amount
+import com.handytools.app.tools.receipts.ReceiptRows
 import com.handytools.app.tools.receipts.ReceiptRules
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HChip
@@ -139,7 +140,7 @@ fun BillSplitScreen() {
             val r = withContext(Dispatchers.IO) {
                 runCatching {
                     val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) ?: return@runCatching null
-                    val text = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text
+                    val text = ReceiptRows.text(TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await())
                     ReceiptRules.read(text)
                 }.getOrNull()
             }

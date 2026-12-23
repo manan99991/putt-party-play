@@ -127,7 +127,8 @@ class Upgrades25OnDeviceTest {
     }
     private fun there(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun until(ms: Long = 20_000, what: () -> Boolean) = rule.waitUntil(ms) { what() }
+    private fun onPage() = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("words") { it.config.contains(SemanticsProperties.Text) }, useUnmergedTree = true).fetchSemanticsNodes().joinToString(" | ") { n -> n.config[SemanticsProperties.Text].joinToString { it.text } }
+    private fun until(ms: Long = 20_000, what: () -> Boolean) = try { rule.waitUntil(ms) { what() } } catch (e: androidx.compose.ui.test.ComposeTimeoutException) { throw AssertionError("still waiting; on the page: " + onPage(), e) }
     private fun tap(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }
     private fun tapText(t: String) { rule.onAllNodesWithText(t, useUnmergedTree = true).onFirst().performScrollTo().performClick(); rule.waitForIdle() }
     private fun type(tag: String, t: String) { rule.onNodeWithTag(tag).performScrollTo().performTextReplacement(t); rule.waitForIdle() }
@@ -286,6 +287,50 @@ class Upgrades25OnDeviceTest {
         // A price read wrong and put right: the discount is worked out again from the receipt's own total.
         tap("billsplit-fix-0"); type("billsplit-price", "11"); tap("billsplit-keep")
         assertEquals(BillSplit.money(-2.0), read("billsplit-other")); assertEquals(BillSplit.money(20.80), read("billsplit-total"))
+    }
+
+    // ---------------------------------------------------------------- Fill a Form
+
+    private val printed = listOf("Membership application", "First name: ______________________", "Last name:", "Email: _________________   Phone: ______________",
+        "Address: ________________________________________", "Please fill in every line and return it to the office.", "Fee: 20 dollars", "Signature: ____________________")
+    /** A printed form with no fields; [scan]: only a picture of it, as from a scanner. */
+    private fun flat(scan: Boolean): File {
+        PdfCore.init(ctx)
+        val f = File(ctx.cacheDir, "form-$scan.pdf"); val font = PDType1Font.HELVETICA
+        PDDocument().use { doc ->
+            val page = PDPage(PDRectangle(612f, 792f)); doc.addPage(page)
+            PDPageContentStream(doc, page).use { cs -> printed.forEachIndexed { i, l -> cs.beginText(); cs.setFont(font, 14f); cs.newLineAtOffset(60f, 720f - i * 48); cs.showText(l); cs.endText() } }
+            doc.save(f)
+        }
+        if (!scan) return f
+        val pic = PdfCore.render(f, 0, 1700)!!; val g = File(ctx.cacheDir, "form-scanned.pdf")
+        PDDocument().use { doc -> val page = PDPage(PDRectangle(612f, 792f)); doc.addPage(page); val img = JPEGFactory.createFromImage(doc, pic, 0.9f); PDPageContentStream(doc, page).use { it.drawImage(img, 0f, 0f, 612f, 792f) }; doc.save(g) }
+        return g
+    }
+    private fun fills(scan: Boolean) {
+        val form = flat(scan); assertTrue("the test's form must have no real fields", com.handytools.app.tools.pdf.PdfMarkup.fields(ctx, form).isEmpty())
+        show(picks(form)) { com.handytools.app.tools.pdf.PdfFormScreen() }
+        tapText("Choose a PDF"); until(90_000) { there("form-go") }
+        val blanks = runBlocking { com.handytools.app.tools.pdf.FormBlanks.read(form) }; val names = blanks.map { it.label.lowercase() }; log("blanks (scan $scan): $names")
+        val me = mapOf("first name" to "Maria", "last name" to "Lindgren", "email" to "maria@example.com", "phone" to "312 555 0142", "address" to "48 Harbour Street")
+        for (w in me.keys) assertTrue("$w wasn't found: $names", w in names)
+        assertTrue("not blanks: $names", names.none { it.contains("fee") || it.contains("sign") || it.contains("please") })
+        blanks.forEachIndexed { i, b -> me[b.label.lowercase()]?.let { type("form-blank-$i", it) } }
+        tap("form-go"); until(60_000) { says("The answers are typed onto the page.") }
+        val out = File(ctx.cacheDir, "out").listFiles()!!.filter { it.name.endsWith("(filled).pdf") }.maxByOrNull { it.lastModified() }!!
+        val lines = runBlocking { com.handytools.app.tools.pdf.PdfMarkup.ocr(PdfCore.render(out, 0, 1700)!!) }
+        fun row(w: String) = lines.firstOrNull { it.text.lowercase().contains(w) }?.box?.cy ?: throw AssertionError("$w isn't on the page: ${lines.map { it.text }}")
+        for ((label, answer) in listOf("first name" to "maria", "last name" to "lindgren", "email" to "maria@", "phone" to "0142", "address" to "harbour")) assertEquals("$answer isn't on the $label line", row(label), row(answer), 0.02f)
+        assertTrue("typed as words, not a picture", com.handytools.app.tools.pdf.PdfMarkup.text(ctx, out).contains("48 Harbour Street"))
+    }
+    @Test fun aPrintedFormIsFilledOnItsOwnLines() = fills(false)
+    @Test fun aScannedFormIsFilledOnItsOwnLines() = fills(true)
+    @Test fun anAnswerInAnotherAlphabetIsWrittenToo() {
+        val form = flat(false); val b = runBlocking { com.handytools.app.tools.pdf.FormBlanks.read(form) }; val out = File(ctx.cacheDir, "form-ja.pdf")
+        assertTrue(com.handytools.app.tools.pdf.FormBlanks.type(ctx, form, out, b, b.map { if (it.label.startsWith("Address", true)) "東京都港区芝公園" else "" }))
+        val box = b.first { it.label.startsWith("Address", true) }.box
+        fun ink(f: File): Int { val p = PdfCore.render(f, 0, 1200)!!; var k = 0; for (y in (box.t * p.height).toInt() until (box.b * p.height).toInt()) for (x in (box.l * p.width).toInt() until (box.r * p.width).toInt()) { val c = p.getPixel(x, y); if (Color.blue(c) > Color.red(c) + 40) k++ }; return k }
+        assertEquals(0, ink(form)); assertTrue("${ink(out)}", ink(out) > 200)
     }
 
     // ---------------------------------------------------------------- the 23 Dec batch, tapped through

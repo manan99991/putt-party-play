@@ -99,7 +99,7 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(c.name, style = MaterialTheme.typography.titleSmall)
-                        Text(c.steps.joinToString("  ›  ") { it.block.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        Text(c.steps.joinToString("  ›  ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     }
                     TextButton({ ChainStore.setLastShared(ctx, c.id); running = c }) { Text(com.handytools.app.I18n.t("Run")) }
                 }
@@ -154,6 +154,7 @@ fun BuilderScreen() {
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
     var renaming by remember { mutableStateOf<Chain?>(null) }
+    var showOnce by remember { mutableStateOf(false) }           // a before and an after, and Tenzy works out the steps
     var newName by remember { mutableStateOf("") }
     // "Start with what you have": the thing picked (a file with its type, or text), waiting for a tool to be chosen.
     var givenUri by remember { mutableStateOf<Uri?>(null) }
@@ -190,7 +191,12 @@ fun BuilderScreen() {
         }
         val g = ChainPlanner.guess(ask)
         if (g != null) {
-            editHint = if (g.second) null else "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+            editHint = when {
+                !g.second -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+                // A condition that can't sit on any step isn't dropped in silence.
+                g.first.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
+                else -> null
+            }
             editing = g.first; note = null
         }
         else note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
@@ -238,6 +244,7 @@ fun BuilderScreen() {
             }) { Text(com.handytools.app.I18n.t("Save")) } },
             dismissButton = { TextButton({ renaming = null }) { Text(com.handytools.app.I18n.t("Cancel")) } })
     }
+    if (showOnce) { ShowOnceScreen(onClose = { showOnce = false }) { c, unsure -> showOnce = false; editHint = unsure; editing = c }; return }
     running?.let { c -> ChainRunScreen(c, initial = runOn) { running = null; runOn = null }; return }
     if (showSheets) { SheetsScreen { showSheets = false }; return }
     if (showHistory) { HistoryScreen { showHistory = false }; return }
@@ -333,6 +340,13 @@ fun BuilderScreen() {
                         }
                     }, Modifier.testTag("describe-paste")) { Text(com.handytools.app.I18n.t("Paste")) }
                 }
+            }
+        }
+
+        HCard(Modifier.fillMaxWidth().testTag("show-once"), onClick = { showOnce = true }) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Space16, vertical = HandyTokens.Space12)) {
+                Text(com.handytools.app.I18n.t("Show it once"), style = MaterialTheme.typography.titleSmall)
+                Text(com.handytools.app.I18n.t("Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         }
 
@@ -437,7 +451,7 @@ private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: ()
         Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(c.name, style = MaterialTheme.typography.titleSmall)
-                Text(c.steps.joinToString("  ›  ") { it.block.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(c.steps.joinToString("  ›  ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 if (ExtraSteps.unavailable(LocalContext.current, c) != null) Text(com.handytools.app.I18n.t("Has a step this phone can't run"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 if (c.auto.isNotEmpty()) Text(AutoRun.label(c.auto), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 c.schedule?.let { w -> Text(com.handytools.app.I18n.t("Reminder: ") + w.label(android.text.format.DateFormat.is24HourFormat(LocalContext.current)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
@@ -469,7 +483,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
     val ctx = LocalContext.current
     val premium = com.handytools.app.ToolsOpen.watch()
     val openPaywall = com.handytools.app.ui.LocalOpenPaywall.current
-    val fitting = chain.end?.let { e -> Block.values().filter { e.feeds(it.takes) } } ?: startChoice?.let { BlockGoals.starting(it) } ?: emptyList()
+    val fitting = chain.end?.let { e -> Block.values().filter { e.feeds(it.takes) || (e == Kind.PDF && Step(it, each = true).takes == Kind.PDF && chain.steps.any { s -> s.each }) } } ?: startChoice?.let { BlockGoals.starting(it) } ?: emptyList()
     // Steps that fit here and that this phone can run, and the ones that fit but it can't.
     val options = fitting.filter { ExtraSteps.unavailable(ctx, it) == null }
     val missing = fitting.filter { ExtraSteps.unavailable(ctx, it) != null }
@@ -478,7 +492,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
     LaunchedEffect(chain.steps) {
         previews.clear(); chain.steps.forEach { previews.add(null) }
         val first = chain.steps.firstOrNull() ?: return@LaunchedEffect
-        if (first.block.takes == Kind.VIDEO || first.block.takes == Kind.AUDIO || first.block.takes == Kind.PDF) {
+        if (first.takes == Kind.VIDEO || first.takes == Kind.AUDIO || first.takes == Kind.PDF) {
             // There is no sample video, recording or PDF to try steps on, so say what each one will do instead of showing a result.
             chain.steps.forEachIndexed { i, s -> previews[i] = ExtraSteps.unavailable(ctx, s.block)?.let { Preview.Bad("Not available on this phone. $it") } ?: Preview.Doc(s.block.blurb) }
             return@LaunchedEffect
@@ -521,6 +535,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                     Text("${i + 1}. ${s.block.title}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
                     Text(s.block.blurb, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    StepRuleRow(s, chain.given(i)) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     StepSettings(s) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     PreviewStrip(previews.getOrNull(i))
                     Row {
@@ -898,16 +913,19 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     /** So the result is still there after this screen is closed. */
     fun keep(made: Payload) { scope.launch(Dispatchers.IO) { RunHistory.add(ctx, chain.name, TextTidy.fileName(chain.fileName, chain.name, ext = "").trimEnd('.'), made) } }
 
-    fun go(input: Payload) {
-        busy = true; result = null; message = null; batch = emptyList(); joined = emptyList()
+    fun go(input: Payload, from: ChainRunner.Checkpoint? = null) {
+        busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); run.lines = emptyList(); run.point = from
         runInput = input; runTool = live(); picks = emptyMap()
         source = (input as? Payload.Pic)?.bmp
         look = live().steps.lastOrNull()?.let { if (it.block == Block.ART_FILTER) PixelArt.style(it.settings["style"]) else it.settings["style"] ?: it.settings["emoji"] } ?: "classic"
-        scope.launch {
-            when (val r = ChainRunner.run(live(), input)) {
-                is Outcome.Done -> { result = r.value; keep(r.value) }
-                is Outcome.Stopped -> message = r.why
-            }
+        val tool = live()
+        run.work {
+            val r = ChainRunner.report(tool, input, from) { run.point = it }
+            // The step-by-step story, when there's more than one step to tell of or something was left out.
+            run.lines = if (tool.steps.size > 1 || r.lines.any { it.mark is ChainRunner.Mark.NotNeeded }) r.lines else emptyList()
+            run.point = r.checkpoint
+            val made = r.result?.takeIf { r.completed }
+            if (made != null) { result = made; keep(made); message = r.caution } else message = r.why ?: "Stopped."
             busy = false
         }
     }
@@ -926,7 +944,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             }
             else -> {
                 val bmp = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, initial, 4096) }
-                if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
+                if (bmp != null) go(Payload.Pic(bmp, initial, MediaEngine.sizeOf(ctx, initial))) else message = "That photo couldn't be opened. Try another."
             }
         }
     }
@@ -937,7 +955,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
         if (k >= 1f) b else android.graphics.Bitmap.createScaledBitmap(b, maxOf(1, (b.width * k).toInt()), maxOf(1, (b.height * k).toInt()), true)
     }
     fun runBatch(uris: List<Uri>) {
-        val picked = uris.take(MAX_BATCH)
+        val picked = uris.take(MAX_BATCH); run.lines = emptyList(); run.point = null
         busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); runInput = null; runTool = null; picks = emptyMap()
         scope.launch {
             val dir = File(ctx.cacheDir, "batch-${System.currentTimeMillis()}").also { it.mkdirs() }
@@ -951,7 +969,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 progress = "Working… ${i + 1} of ${picked.size}"
                 val bmp = withContext(Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri, 4096) }
                 if (bmp == null) { out.add(BatchItem(i + 1, note = "Couldn't open this photo.")); return@forEachIndexed }
-                val r = if (perPage.steps.isEmpty()) Outcome.Done(Payload.Pic(bmp)) else ChainRunner.run(perPage, Payload.Pic(bmp))
+                val r = if (perPage.steps.isEmpty()) Outcome.Done(Payload.Pic(bmp)) else ChainRunner.run(perPage, Payload.Pic(bmp, uri, MediaEngine.sizeOf(ctx, uri)))
                 when (r) {
                     is Outcome.Done -> {
                         if (chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook) when (val v = r.value) {
@@ -1036,7 +1054,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
         if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus && !chain.flipbook) {
             val bmp = com.handytools.app.SafeBitmap.decode(ctx, uris[0], 4096)
-            if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
+            if (bmp != null) go(Payload.Pic(bmp, uris[0], MediaEngine.sizeOf(ctx, uris[0]))) else message = "That photo couldn't be opened. Try another."
         } else runBatch(uris)
     }
 
@@ -1084,7 +1102,15 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     val pdfFiles = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
         val picked = uris.take(MAX_BATCH)
         if (picked.isEmpty()) return@rememberLauncherForActivityResult
-        busy = true; result = null; message = null; batch = emptyList()
+        busy = true; result = null; message = null; batch = emptyList(); run.lines = emptyList(); run.point = null
+        if (picked.size == 1) {
+            // One PDF runs like any single thing: step by step, and on from where it stopped.
+            scope.launch {
+                val bytes = withContext(Dispatchers.IO) { BuilderInputs.bytes(ctx, picked[0]) }
+                if (bytes == null) { busy = false; message = "Couldn't open this file." } else go(Payload.Doc(bytes, "pdf"))
+            }
+            return@rememberLauncherForActivityResult
+        }
         scope.launch {
             val dir = File(ctx.cacheDir, "batch-${System.currentTimeMillis()}").also { it.mkdirs() }
             val out = ArrayList<BatchItem>()
@@ -1154,7 +1180,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
         return
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(chain.name, chain.steps.joinToString("  ›  ") { it.block.title })
+        ToolHeader(chain.name, chain.steps.joinToString("  ›  ") { it.title })
         ExtraSteps.unavailable(ctx, chain)?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         if (memeStep != null) {
             OutlinedTextField(memeTop, { memeTop = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Top line")) })
@@ -1199,8 +1225,15 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             HSecondaryButton("Choose a PDF") { pdf.launch("application/pdf") }
             Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else if (chain.flipbook) "Pick 2–20 photos. They flip like the pages of a book." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
-        if (busy) RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
+        if (busy) {
+            RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
+            if (run.stoppable) HSecondaryButton("Stop", Modifier.testTag("run-stop")) { run.stop() }
+        }
         message?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        if (!busy && run.lines.isNotEmpty()) {
+            val at = run.point; val given = runInput
+            RunStepLog(run.lines, if (at != null && given != null && result == null && runTool?.steps == live().steps) ({ go(given, at) }) else null)
+        }
         when (val r = result) {
             is Payload.Words -> {
                 Text(r.text, style = MaterialTheme.typography.bodyMedium)

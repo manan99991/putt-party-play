@@ -130,7 +130,11 @@ object ExtraSteps {
                             pageCount(src) <= 0 -> stop(cantOpen(b))
                             input.bytes.size <= TextTidy.pdfLimit(step.settings["mb"]) * 1_048_576L -> Outcome.Done(input)     // already fits
                             else -> {
-                                val small = withContext(Dispatchers.IO) { DocEngine.compress(ctx, Uri.fromFile(src)) }
+                                // Under the size that was asked for, its words kept; when even the smallest is over, as small as it goes.
+                                val fit = File(ctx.cacheDir, "pdf-step-${System.nanoTime()}.pdf")
+                                val small = withContext(Dispatchers.IO) {
+                                    if (com.handytools.app.tools.fitit.PdfShrink.fit(ctx, src, TextTidy.pdfLimit(step.settings["mb"]) * 1_000_000L, fit) != null) fit else DocEngine.compress(ctx, Uri.fromFile(src))
+                                }
                                 val bytes = small?.takeIf { it.length() in 1 until input.bytes.size.toLong() }?.readBytes()
                                 small?.delete()
                                 Outcome.Done(Payload.Doc(bytes ?: input.bytes, "pdf"))      // never bigger than it came in

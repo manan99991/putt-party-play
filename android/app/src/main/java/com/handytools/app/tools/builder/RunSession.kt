@@ -47,6 +47,18 @@ internal class RunSession(private val app: Context, private val toolId: String, 
     var runTool by mutableStateOf<Chain?>(null)
     var picks by mutableStateOf<Map<String, String>>(emptyMap())
     var batch by mutableStateOf<List<BatchItem>>(emptyList())
+    /** What each step of the last single run did, and where it stood after the last finished one, so a stopped run can go on. */
+    var lines by mutableStateOf<List<ChainRunner.Line>>(emptyList())
+    var point by mutableStateOf<ChainRunner.Checkpoint?>(null)
+    private var work: kotlinx.coroutines.Job? = null
+    /** Starts a single run that [stop] can end. */
+    fun work(what: suspend CoroutineScope.() -> Unit) { work = scope.launch(block = what) }
+    val stoppable: Boolean get() = working && work?.isActive == true
+    fun stop() {
+        val w = work ?: return
+        work = null; w.cancel(); RunProgress.end()
+        message = "Stopped."; lines = point?.lines.orEmpty(); busy = false
+    }
     var progress by mutableStateOf("")
     /** What each result of a many-at-once run is called in the list: a photo, or a file. */
     var noun by mutableStateOf("Photo")

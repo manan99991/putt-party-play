@@ -59,7 +59,11 @@ object ReceiptRules {
                     // Fewer amounts than labels: a count line at the top of the run ("QTY(S) : 13" before TOTAL / CASH /
                     // CHANGE) has no amount of its own, so the amounts start after it.
                     var off = 0
-                    while (off < k - (m - j) && has("\\b(items?|qty|qtys?|quantity|pcs)\\b", out[i + off])) off++
+                    // A shop's name on top has none either: the last amount belongs to the last line that names a sum.
+                    val spare = k - (m - j)
+                    val sum = (i until j).lastOrNull { has("\\b(total|change|cash|balance|amount|visa|mastercard|card)\\b", out[it]) }
+                    if (spare > 0 && sum != null && sum - i + 1 - (m - j) in 0..spare) off = sum - i + 1 - (m - j)
+                    else while (off < k - (m - j) && has("\\b(items?|qty|qtys?|quantity|pcs)\\b", out[i + off])) off++
                     for (n in 0 until minOf(k, m - j)) { out[i + off + n] = out[i + off + n] + "  " + out[j + n].trim(); out[j + n] = "" }
                     i = m; continue
                 }
@@ -68,6 +72,16 @@ object ReceiptRules {
         }
         return out.filter { it.isNotEmpty() }
     }
+
+    /** How well a reading holds together: 0 the lines add up to the total, 1 but for a discount or a charge, 2 they don't. */
+    private fun fit(r: Read): Int {
+        val total = r.total ?: return 2
+        if (r.items.isEmpty() || (r.tax ?: 0.0) < 0 || (r.tip ?: 0.0) < 0) return 2
+        val lines = r.items.sumOf { it.second }; val gap = kotlin.math.abs(total - lines - (r.tax ?: 0.0) - (r.tip ?: 0.0))
+        return if (gap < 0.02) 0 else if (gap <= 0.4 * lines) 1 else 2
+    }
+    /** The same receipt as the reader gave it ([plain]) and put back in rows by where the words stand ([rows]): whichever adds up better. */
+    fun best(plain: String, rows: String): String = if (rows.isNotBlank() && fit(read(rows)) < fit(read(plain))) rows else plain
 
     fun read(text: String): Read {
         // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.

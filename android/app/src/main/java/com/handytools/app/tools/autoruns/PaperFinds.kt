@@ -114,7 +114,7 @@ object PaperFinds {
     }
     private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        fun read(b: Bitmap) = Tasks.await(r.process(InputImage.fromBitmap(b, 0))).text
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(Tasks.await(r.process(InputImage.fromBitmap(b, 0))))
         // The reader takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't
         // counted against the first photos (they'd be given up on, and their receipts not found until the next look).
         Deadline.run(start) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }

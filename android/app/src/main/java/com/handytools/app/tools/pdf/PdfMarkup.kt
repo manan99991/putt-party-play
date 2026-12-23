@@ -55,7 +55,7 @@ object PdfMarkup {
         return doc
     }
 
-    private fun shown(page: PDPage): Triple<Float, Float, FloatArray> {
+    internal fun shown(page: PDPage): Triple<Float, Float, FloatArray> {
         val b: PDRectangle = page.cropBox ?: page.mediaBox
         val (w, h) = PageMath.shownSize(b.width, b.height, page.rotation)
         return Triple(w, h, PageMath.shownToUser(b.lowerLeftX, b.lowerLeftY, b.upperRightX, b.upperRightY, page.rotation))

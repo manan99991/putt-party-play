@@ -11,6 +11,7 @@ import com.handytools.app.tools.power.MediaEngine
 import com.handytools.app.tools.power.ScrubberEngine
 import com.handytools.app.tools.power.VoiceText
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -19,7 +20,8 @@ import java.util.Locale
 import java.util.TimeZone
 
 sealed class Payload {
-    class Pic(val bmp: Bitmap) : Payload()
+    /** [from] and [size]: the file it was opened from, when it was. */
+    class Pic(val bmp: Bitmap, val from: android.net.Uri? = null, val size: Long = 0) : Payload()
     class Words(val text: String) : Payload()
     class Doc(val bytes: ByteArray, val ext: String) : Payload()
     /** A video stays a file (it is far too big to hold in memory); steps hand its location along. */
@@ -39,8 +41,10 @@ sealed class Payload {
 }
 
 sealed class Outcome {
-    class Done(val value: Payload) : Outcome()
-    class Stopped(val why: String) : Outcome()
+    /** [bare]: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered. */
+    class Done(val value: Payload, val bare: Boolean = false) : Outcome()
+    /** [empty]: there was nothing in it to find, which isn't the same as going wrong. */
+    class Stopped(val why: String, val empty: Boolean = false) : Outcome()
 }
 
 object ChainRunner {
@@ -136,19 +140,69 @@ object ChainRunner {
     /** Runs every step in order; a step that cannot produce anything stops the chain and names itself. */
     /** @param dryRun true while the builder previews on sample data, so a step that keeps something (a running list) doesn't save it. */
     suspend fun run(chain: Chain, input: Payload, dryRun: Boolean = false): Outcome {
-        chain.problem(input.kind)?.let { return Outcome.Stopped(it) }
-        var v = input
-        for (s in chain.steps) when (val r = apply(s, v, dryRun)) {
-            is Outcome.Done -> v = r.value
-            is Outcome.Stopped -> return r
+        val r = report(chain, input, dryRun = dryRun)
+        return r.result?.takeIf { r.completed }?.let { Outcome.Done(it) } ?: Outcome.Stopped(r.why ?: "Stopped.")
+    }
+
+    /** What happened to each step, for the person to see. */
+    sealed class Mark {
+        object Ran : Mark(); object Bare : Mark(); object Skipped : Mark()
+        /** Its "only if" didn't hold this time. */ class NotNeeded(val rule: StepRule) : Mark()
+        class Stopped(val why: String) : Mark()
+    }
+    class Line(val block: Block, val mark: Mark)
+    /** Where a run stands after a finished step, with everything made so far, so it can go on from there. */
+    class Checkpoint(val next: Int, val value: Payload, val lines: List<Line>, val size: Long)
+    class Report(val lines: List<Line>, val result: Payload?, val completed: Boolean, val why: String? = null, val checkpoint: Checkpoint? = null) {
+        /** Said with the result, wherever it's shown. */
+        val caution: String? get() = if (lines.any { it.mark is Mark.Bare }) "No faces or personal text were found, so nothing was covered. Check it before you share it." else null
+    }
+
+    /**
+     * Runs the steps and keeps a record of each (the iPhone's runReport). A "find…" step that finds nothing is skipped and the next steps
+     * still run; the last step, a step that changes the kind of thing, or a real failure stops the run. [from]: go on where an earlier run
+     * stopped, without doing the finished steps again. [told] hears where it stands after every step, so a stopped run can go on too.
+     */
+    suspend fun report(chain: Chain, input: Payload, from: Checkpoint? = null, dryRun: Boolean = false, told: (Checkpoint) -> Unit = {}): Report {
+        chain.problem(input.kind)?.let { return Report(emptyList(), null, false, it) }
+        // A checkpoint from a tool that has since been changed is no use: start again.
+        val start = from?.takeIf { it.next < chain.steps.size && chain.steps[it.next].gives(it.value.kind) != null }
+        var v = start?.value ?: input; val lines = ArrayList(start?.lines.orEmpty())
+        val size = start?.size ?: StepChecks.bytes(input)
+        for (i in (start?.next ?: 0) until chain.steps.size) {
+            kotlin.coroutines.coroutineContext.ensureActive()
+            val s = chain.steps[i]
+            val rule = s.only?.takeIf { !it.isBlank }
+            if (rule != null && !StepChecks.holds(rule, v, if (v === input) size else 0)) lines += Line(s.block, Mark.NotNeeded(rule))
+            else when (val r = perform(s, v, dryRun)) {
+                is Outcome.Done -> { v = r.value; lines += Line(s.block, if (r.bare) Mark.Bare else Mark.Ran) }
+                is Outcome.Stopped -> {
+                    kotlin.coroutines.coroutineContext.ensureActive()
+                    if (r.empty && i < chain.steps.size - 1 && (s.block.takes == s.block.gives || s.each)) lines += Line(s.block, Mark.Skipped)
+                    else {
+                        val at = if (i > 0) Checkpoint(i, v, lines.toList(), size) else null
+                        return Report(lines + Line(s.block, Mark.Stopped(r.why)), v.takeIf { it !== input }, false, r.why, at)
+                    }
+                }
+            }
+            if (i < chain.steps.size - 1) told(Checkpoint(i + 1, v, lines.toList(), size))
         }
-        return Outcome.Done(v)
+        // Nothing had to be done: what comes back is the very file that was given.
+        return Report(lines, if (v === input) StepChecks.asGiven(input) else v, true)
+    }
+
+    /** A step as the tool has it: once, or on every page or line. */
+    private suspend fun perform(step: Step, input: Payload, dryRun: Boolean): Outcome = when {
+        !step.each || !step.canRepeat -> apply(step, input, dryRun)
+        input is Payload.Words -> StepChecks.onLines(step, input.text, dryRun)
+        input is Payload.Doc && input.kind == Kind.PDF -> StepChecks.onPages(step, input.bytes, dryRun)
+        else -> apply(step, input, dryRun)
     }
 
     suspend fun apply(step: Step, raw: Payload, dryRun: Boolean = false): Outcome = withContext(Dispatchers.Default) {
         val b = step.block
         fun none() = Outcome.Stopped(
-            if (b.takes == Kind.TEXT) "${b.title} didn't find anything in that text." else "${b.title} didn't find anything in it. Try a clearer or closer picture.")
+            if (b.takes == Kind.TEXT) "${b.title} didn't find anything in that text." else "${b.title} didn't find anything in it. Try a clearer or closer picture.", empty = true)
         fun fail() = Outcome.Stopped("${b.title} couldn't finish. Try again.")
 
         // A step this phone can't do says so plainly instead of failing halfway.
@@ -370,7 +424,7 @@ object ChainRunner {
                     rects.addAll(personalText(input.bmp))
                     val style = when (step.settings["style"]) { "pixelate" -> ScrubberEngine.HideStyle.PIXELATE; "emoji" -> ScrubberEngine.HideStyle.EMOJI; else -> ScrubberEngine.HideStyle.BLOCK }
                     val out = if (rects.isEmpty()) input.bmp else ScrubberEngine.scrub(input.bmp, rects, style)
-                    Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"))
+                    Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"), bare = rects.isEmpty())
                 }
                 b == Block.BUSINESS_CARD && input is Payload.Words -> {
                     val c = CaptureClassifier.classify(input.text)
@@ -387,7 +441,7 @@ object ChainRunner {
                 // The newer steps (recordings, PDFs, links, codes, translating, more video) live in ExtraSteps.
                 else -> ExtraSteps.apply(step, input, dryRun) ?: Outcome.Stopped("${b.title} can't use that input.")
             }
-        } catch (_: Exception) { fail() }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { fail() }
     }
 
     /** Only text that looks personal (long digit runs, emails) is covered, so the rest of the photo stays readable. */

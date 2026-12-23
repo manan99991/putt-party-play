@@ -117,7 +117,7 @@ fun ReceiptKeeperScreen() {
                     val bmp = SafeBitmap.decode(ctx, uri, 2400) ?: return@runCatching null
                     dst.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
                     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    val text = try { r.process(InputImage.fromBitmap(bmp, 0)).await().text } finally { r.close() }
+                    val text = try { ReceiptRows.text(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
                     val read = ReceiptRules.read(text)
                     val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
                     val day = ReceiptVault.guessDate(text)

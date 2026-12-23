@@ -43,7 +43,7 @@ object PdfShrink {
     /** How many of the drawing steps are tried with words before going without: words take room too. */
     private const val WORDED = 6
 
-    private class Word(val text: String, val x: Float, val y: Float, val angle: Int, val width: Float, val size: Float)
+    internal class Word(val text: String, val x: Float, val y: Float, val angle: Int, val width: Float, val size: Float)
     private class Slot(val home: PDResources, val name: COSName, val old: PDImageXObject)
 
     /** Null when even the smallest is over the limit, or the file can't be read. */
@@ -114,7 +114,8 @@ object PdfShrink {
     // ---------------------------------------------------------------- pages drawn, their words kept
 
     /** Every word of every page and where it stands on the page as shown, from the top left, in points. */
-    private fun words(ctx: Context, src: File): List<List<Word>> = PdfMarkup.open(ctx, src).use { doc ->
+    private fun words(ctx: Context, src: File): List<List<Word>> = PdfMarkup.open(ctx, src).use(::words)
+    internal fun words(doc: PDDocument): List<List<Word>> =
         (1..doc.numberOfPages).map { n ->
             val list = ArrayList<Word>()
             object : PDFTextStripper() {
@@ -127,7 +128,6 @@ object PdfShrink {
             }.apply { sortByPosition = true; startPage = n; endPage = n }.getText(doc)
             list
         }
-    }
 
     private fun drawn(src: File, sizes: List<Pair<Int, Int>>, words: List<List<Word>>?, scale: Float, q: Int, out: File): Boolean = runCatching {
         PDDocument().use { doc ->
@@ -148,7 +148,7 @@ object PdfShrink {
         true
     }.getOrDefault(false)
 
-    private fun lay(cs: PDPageContentStream, words: List<Word>, height: Float) {
+    internal fun lay(cs: PDPageContentStream, words: List<Word>, height: Float) {
         val font = PDType1Font.HELVETICA
         cs.beginText()
         cs.setRenderingMode(RenderingMode.NEITHER)
