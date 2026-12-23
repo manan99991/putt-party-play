@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:235: -[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace] : Test skipped - runs in the QA lab
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.001 seconds).
-Test Suite 'ToolOutputQualityTests' passed at 2026-12-22 18:52:17.033.
-	 Executed 9 tests, with 8 tests skipped and 0 failures (0 unexpected) in 0.013 (0.015) seconds
-Test Suite 'ToughPhotoTests' started at 2026-12-22 18:52:17.033.
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testCORDReceipts] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testHandwritingIsRead] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble] : Test skipped - runs in the accuracy job
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.003 seconds).
-Test Suite 'ToughPhotoTests' passed at 2026-12-22 18:52:17.040.
-	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.006 (0.007) seconds
-Test Suite 'TrailerTests' started at 2026-12-22 18:52:17.040.
-Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
-2026-12-22 18:52:17.041000-0600 HandyTools[45084:432336] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 18:52:17.041460-0600 HandyTools[45084:432336] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 18:52:17.215345-0600 HandyTools[45084:437838] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 18:52:17.215800-0600 HandyTools[45084:437838] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-22 18:52:19.206226-0600 HandyTools[45084:435524] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 18:52:39.353501-0600 HandyTools[45084:432842] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 18:52:59.452165-0600 HandyTools[45084:439805] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 18:53:19.654229-0600 HandyTools[45084:439807] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-22 18:53:39.739489-0600 HandyTools[45084:440188] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.006 seconds).
+Test Suite 'WifiTests' passed at 2026-12-22 18:54:50.449.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'WindowPhotosTests' started at 2026-12-22 18:54:50.449.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
+Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
+Test Suite 'WindowPhotosTests' passed at 2026-12-22 18:54:50.452.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'WorkClockTests' started at 2026-12-22 18:54:50.452.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-22 18:54:50.454.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-22 18:54:50.454.
+	 Executed 1191 tests, with 31 tests skipped and 0 failures (0 unexpected) in 634.403 (634.683) seconds
+Test Suite 'All tests' passed at 2026-12-22 18:54:50.455.
+	 Executed 1191 tests, with 31 tests skipped and 0 failures (0 unexpected) in 634.403 (634.685) seconds
+2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 670.064 elapsed -- Testing started completed.
+2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 670.064 sec, +670.064 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
