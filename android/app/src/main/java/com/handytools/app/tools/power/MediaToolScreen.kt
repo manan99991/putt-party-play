@@ -340,7 +340,7 @@ fun MediaToolScreen() {
         working = true; status = null; ready.clear(); kept = null; modelMissing = false
         job = page.long {
             // People at once; pets and things need Google's one-time download, which is waited for and shown.
-            val got = com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) { f -> scope.launch { info("Getting the cut-out ready (once)…"); fetching = f } }
+            val got = com.handytools.app.tools.cutout.Cutout.of(ctx, p.bitmap, whole = true) { f -> scope.launch { info("Getting the cut-out ready (once)…"); fetching = f } }
             fetching = null; status = null; statusIsError = false
             val fg = (got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
             if (fg == null) { working = false; modelMissing = got == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded; fail(com.handytools.app.tools.cutout.Cutout.message(got) ?: com.handytools.app.tools.cutout.Cutout.FAILED); return@long }
@@ -357,6 +357,7 @@ fun MediaToolScreen() {
             val bytes = withContext(Dispatchers.IO) { if (transparent) MediaEngine.png(composed) else MediaEngine.jpeg(composed, 92) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-cutout.${if (transparent) "png" else "jpg"}", if (transparent) "image/png" else "image/jpeg",
                 composed, "${composed.width}×${composed.height}", transparent, "bgremove", Limits.FREE_BG_REMOVE_PER_DAY)
+            if ((got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.rough == true) info(com.handytools.app.tools.cutout.Cutout.ROUGH)
         }
     }
 
@@ -397,7 +398,7 @@ fun MediaToolScreen() {
         val spec = PASSPORT[passportSel]
         working = true; status = null; ready.clear(); kept = null
         job = page.long {
-            val fg = (com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
+            val fg = (com.handytools.app.tools.cutout.Cutout.of(ctx, p.bitmap, whole = true) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
             val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
             passportResult = out
             passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())

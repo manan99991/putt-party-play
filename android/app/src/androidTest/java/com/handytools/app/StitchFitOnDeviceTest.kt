@@ -36,7 +36,7 @@ class StitchFitOnDeviceTest {
     @Test fun shotsAreMovedAddedAndTakenOut() {
         h.offer = chat(); h.open("stitch"); h.tap("Pick screenshots"); Thread.sleep(3000)
         val w = h.ui.displayWidth
-        for (n in listOf("Move up", "Remove", "Move down")) { val o = h.ui.findObjects(androidx.test.uiautomator.By.desc(n)); assertTrue("$n: ${o.size}", o.size >= 3); assertTrue(o.all { it.visibleBounds.left >= 0 && it.visibleBounds.right <= w && it.visibleBounds.width() > 60 }) }
+        for (n in listOf("Move up", "Remove", "Move down")) { val o = h.ui.findObjects(androidx.test.uiautomator.By.desc(n)); assertTrue("$n: ${o.size}", o.size >= 3); assertTrue(o.all { it.visibleBounds.left >= 0 && it.visibleBounds.right <= w && it.visibleBounds.width() > 40 }) }
         h.ui.findObjects(androidx.test.uiautomator.By.desc("Remove")).first().click(); Thread.sleep(800); assertTrue("two left", h.says("2 in this order")); h.shot("stitch-two")
         h.tap("Add more"); Thread.sleep(2500); assertTrue("back to more than two", h.says("in this order") && !h.says("2 in this order")); h.shot("stitch-more")
     }

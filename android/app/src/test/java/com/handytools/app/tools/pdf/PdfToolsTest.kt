@@ -32,4 +32,9 @@ class PdfToolsTest {
     @Test fun zipNamesNeverClash() {
         assertEquals(listOf("a.pdf", "a (2).pdf", "b", "b (2)", "A (3).pdf"), Zipper.uniqueNames(listOf("a.pdf", "a.pdf", "b", "b", "A.pdf")))
     }
+
+    @Test fun aPageOnItsHeadIsTold() {
+        assertEquals(listOf(0, 180, 180, 0, 90, 270), listOf(PdfPages.stands(1.5f, 0), PdfPages.stands(-179f, 0), PdfPages.stands(178f, 0), PdfPages.stands(180f, 180), PdfPages.stands(90f, 0), PdfPages.stands(-88f, 0)))
+        assertEquals(listOf(true, false, false), listOf(PdfPages.standsOnItsHead(0, 22), PdfPages.standsOnItsHead(22, 0), PdfPages.standsOnItsHead(0, 2)))
+    }
 }

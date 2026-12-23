@@ -58,8 +58,8 @@ class JobsKeepOnDeviceTest {
         h.offer = listOf(photo()); h.open("media"); h.tap("Choose photo||Photo"); Thread.sleep(3000); h.tap("Make it smaller"); h.tap("Under 500 KB"); last("Shrink")
         assertTrue(h.until(60, "Done ·")); leave()
         assertTrue("in My stuff", results(20) { f, _ -> f.size == 1 && f[0].length() in 1..512_000 })
-        h.open("media"); assertTrue("still there", h.until(15, "Done ·")); h.tap("Save"); assertTrue(h.until(20, "Saved to your phone")); h.shot("photo-saved"); leave()
-        h.open("media"); assertFalse("saved, so the page starts afresh", h.says("Done ·"))
+        h.open("media"); assertTrue("still there", h.find("Done ·") != null); h.shot("photo-back"); h.tap("Save"); assertTrue(h.until(20, "Saved to your phone")); h.shot("photo-saved"); leave()
+        h.open("media"); assertFalse("saved, so the page starts afresh", h.says("460 KB") || h.says("Under 500 KB"))
     }
     @Test fun aFinishedVideoWaitsToo() {
         h.offer = listOf(clip()); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("Mute"); h.tap("Remove the sound")

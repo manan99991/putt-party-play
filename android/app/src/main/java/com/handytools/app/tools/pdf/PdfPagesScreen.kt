@@ -77,21 +77,18 @@ object PdfPages {
         try {
             pages.forEachIndexed { k, p ->
                 onPage(k); val b = PdfCore.render(sources[p.source], p.page, 1200) ?: return@forEachIndexed
-                // Words that stand upright and words that stand on their heads, as the reader sees them. It reads some of the second kind too, so both ways count.
-                suspend fun words(turn: Int): Pair<Int, Int> {
-                    val lines = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, (p.turn + turn) % 360)).await() }.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
-                    fun count(l: List<com.google.mlkit.vision.text.Text.Line>) = l.sumOf { x -> x.elements.count { e -> e.text.count { it.isLetter() } >= 3 && e.text.all { it.isLetter() || it in ".,:;'’-!?()" } } }
-                    return count(lines.filter { kotlin.math.abs(it.angle) < 45f }) to count(lines.filter { kotlin.math.abs(it.angle) > 135f })
-                }
-                val now = words(0); val other = words(180); b.recycle()
-                val up = (now.first + other.second).toFloat(); val turned = (now.second + other.first).toFloat()
-                android.util.Log.i("NEWWORK", "NEWWORK| page ${p.page + 1} as it is $now, turned $other")
+                // The reader reads a page either way up, and says how each line stands in the picture.
+                val lines = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, 0)).await() }.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }; b.recycle()
+                var up = 0; var turned = 0
+                for (l in lines) { val n = l.elements.count { e -> e.text.count { it.isLetter() } >= 3 }; when (stands(l.angle, p.turn)) { 0 -> up += n; 180 -> turned += n } }
                 if (standsOnItsHead(up, turned)) out += p.source to p.page
             }
         } finally { rec.close() }
         return out
     }
-    fun standsOnItsHead(up: Float, turned: Float) = turned >= 4 && turned > up * 1.5f
+    fun standsOnItsHead(up: Int, turned: Int) = turned >= 4 && turned > up * 1.5
+    /** How a line stands once its page is turned by [turn]: 0 upright, 180 on its head, 90 or 270 on its side. */
+    fun stands(angle: Float, turn: Int): Int = (((Math.round((angle + turn) / 90f)) % 4 + 4) % 4) * 90
 
     fun build(ctx: Context, sources: List<File>, items: List<PageItem>, out: File): Boolean = runCatching {
         PdfCore.init(ctx)
