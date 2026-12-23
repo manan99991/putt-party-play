@@ -1,0 +1,17 @@
+/tmp/sh/classes.dex: 1 file pushed, 0 skipped. 12.0 MB/s (3336 bytes in 0.000s)
+
+
+===== Budget 2026
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet shared: 0
+Traceback (most recent call last):
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 109, in main
+    try: exec(open(f'{IN}/{f}').read(),G)
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 5, in <module>
+  File "<string>", line 3, in S
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 11, in shot
+    global n; n+=1
+              ^^^^
+TypeError: can only concatenate str (not "int") to str
+
+[18 s]
