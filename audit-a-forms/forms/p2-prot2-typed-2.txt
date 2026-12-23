@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+            Password to open @85,260,453,321
+            *(on) {Password to open} @858,227,995,353
+            *[field] •••••••• @85,374,995,542
+            Password @127,371,287,419
+            *[field] •••••••• @85,563,995,731
+            Type it again @127,560,336,608
+            Good @85,752,167,813
+             {Make a strong one for me} @85,834,995,971
+            Make a strong one for me @292,872,789,933
+            Anyone opening the file will need this password. Tenzy doesn't keep it — note it somewhere safe. @85,992,995,1114
+            What they can do with it @85,1210,594,1271
+            Block printing @85,1325,373,1386
+            * {Block printing} @858,1292,995,1418
+            Block copying the words @85,1472,589,1533
+            * {Block copying the words} @858,1439,995,1565
+            Honoured by Adobe, Chrome and other standard PDF apps. Nobody can switch these back on — keep your original. @85,1586,995,1708
+            Watermark on every page · Password to open · Hidden details removed @53,1772,1027,1894
+             {Protect PDF} @53,1926,1027,2063
+            Protect PDF @422,1964,658,2025
+            Choose a different PDF @314,2128,767,2189
+!! TWICE •••••••• x2

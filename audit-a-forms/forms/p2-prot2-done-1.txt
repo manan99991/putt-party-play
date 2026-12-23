@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+             {Preview} @53,200,1027,1374
+             {Share} @53,1406,1027,1543
+            Share @483,1444,598,1505
+             {Save to my files} @53,1564,1027,1701
+            Save to my files @386,1602,694,1663
+             {Start again} @53,1722,1027,1859
+            Start again @432,1760,648,1821
+             {Send the password separately} @53,1880,1027,2017
+            Send the password separately @244,1918,836,1979
+            Send it a different way from the file — if you emailed the PDF, text the password. Then anyone who gets one without the other can't open it. @53,2038,1027,2221

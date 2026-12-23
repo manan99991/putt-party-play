@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+             {VOID} @85,200,264,301
+             {Diagonal, selected} @85,301,328,427
+             {Repeated} @393,301,643,427
+             {Bottom edge} @702,301,995,427
+            * {Colour} @62,433,167,559
+            * {Colour} @167,433,272,559
+            * {Colour} @272,433,377,559
+            * {Colour} @377,433,503,559
+            Strength @505,465,639,526
+            *[field]  @85,579,995,747
+            Who is this copy for? (optional) @127,643,756,704
+            Burn it in @85,768,274,829
+            Nobody can delete the watermark in a PDF editor. The words on the pages stop being selectable. @85,829,858,951
+            * {Burn it in} @858,797,995,923
+            Password to open @85,1080,453,1141
+            *(on) {Password to open} @858,1047,995,1173
+            *[field] •••••••• @85,1194,995,1362
+            Password @127,1191,287,1239
+            *[field] •••••••• @85,1383,995,1551
+            Type it again @127,1380,336,1428
+            Good @85,1572,167,1633
+             {Make a strong one for me} @85,1654,995,1791
+            Make a strong one for me @292,1692,789,1753
+            Anyone opening the file will need this password. Tenzy doesn't keep it — note it somewhere safe. @85,1812,995,1934
+            What they can do with it @85,2030,594,2091
+            Block printing @85,2145,373,2206
+            * {Block printing} @858,2112,995,2238
+            * {Block copying the words} @858,2259,995,2274
+!! TWICE Colour x4
+!! TWICE •••••••• x2

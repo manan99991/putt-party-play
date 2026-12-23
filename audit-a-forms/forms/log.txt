@@ -1,0 +1,88 @@
+===== forms part 1
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> pick form.pdf
+> tool pdfform
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> type 0|Sam Taylor
+> type 1|sam@example.com
+  MISS field 1 (there are 0)
+> type 2|Naperville
+  MISS field 2 (there are 0)
+> tap I agree to the rules
+  MISS nothing says 'I agree to the rules'
+> whole form2-typed
+  shot form2-typed-1
+> tap Fill & preview
+  MISS nothing says 'Fill & preview'
+> sleep 6
+> whole form2-done
+  shot form2-done-1
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+===== end forms part 1
+===== forms part 2
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> pick contract.pdf
+> tool pdfprotect
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> scroll down|2
+> type 1|lake1234
+> type 2|lake1234
+> sleep 1
+> whole prot2-typed
+  shot prot2-typed-1
+  shot prot2-typed-2
+> tap Protect PDF
+> sleep 8
+> whole prot2-done
+  shot prot2-done-1
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p2-out1-contract _protected_.pdf 6018 bytes, type said application/pdf
+> sleep 3
+===== end forms part 2
+===== forms part 3
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> tool codes
+> tap Create
+> tap Wi-Fi
+> type 0|Lake House
+> type 1|sunny-days-42
+  MISS field 1 (there are 1)
+> sleep 2
+> tapn Share|0
+  MISS nothing says 'Share|0'
+> sleep 2
+> tap Many at once
+> sleep 1
+> whole codes2-many
+  shot codes2-many-1
+  shot codes2-many-2
+> type 0|https://example.com/a\nhttps://example.com/b\nhttps://example.com/c
+> sleep 3
+> whole codes2-many-done
+  shot codes2-many-done-1
+===== end forms part 3
+===== forms part 4
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> tool textstudio
+> type 0|hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted?
+> tap Fix spelling & grammar
+  MISS nothing says 'Fix spelling & grammar'
+> sleep 5
+> whole ts2-fix
+  shot ts2-fix-1
+> tool untangle
+> sleep 2
+> shot unt2
+  shot unt2
+===== end forms part 4

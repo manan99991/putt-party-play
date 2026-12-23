@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+            Codes @432,452,649,553
+            Scan any QR or barcode, or create your own for text, links, Wi-Fi, contacts and more — generated right on your phone. @95,564,985,738
+             {Scan} @53,792,222,918
+             {Create, selected} @238,792,438,918
+            WHAT TO ENCODE @58,992,363,1035
+             {Text} @53,1036,214,1152
+             {Link} @235,1036,394,1162
+             {Wi-Fi} @415,1036,602,1162
+             {Phone} @623,1036,819,1162
+             {SMS} @840,1036,1004,1162
+             {Email} @53,1152,236,1268
+             {Contact} @257,1152,477,1278
+             {Location} @498,1152,733,1278
+             {Many at once, selected} @53,1268,370,1394
+            *[field]  @53,1410,1027,1759
+            One per line @95,1474,341,1535
+            One link or text per line. Put a name and a comma before a link to print it under the code. @53,1791,1027,1887
+            LOOK @58,1951,150,1994
+             {Classic, selected} @53,1995,261,2111
+             {Dots} @282,1995,449,2121
+             {Rounded} @470,1995,710,2121
+             {Colour} @731,1995,931,2121
+             {Scan me card} @53,2111,370,2237
