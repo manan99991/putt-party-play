@@ -67,8 +67,8 @@ class ReadFixesOnDeviceTest {
         assertFalse("the passport's Save stays behind", h.says("passport.jpg")); h.shot("passport-then-fix")
     }
     @Test fun aPixelatedFaceIsNobody() {
-        val b = BitmapFactory.decodeFile(asset("person.jpg").path); val f = ScrubberEngine.detectFaces(b); assertTrue("the test's photo has a face", f.isNotEmpty())
-        val out = ScrubberEngine.scrub(b, f, ScrubberEngine.HideStyle.PIXELATE); assertTrue("a face can still be found", faces(out).isEmpty() && ScrubberEngine.detectFaces(out).isEmpty())
+        val b = BitmapFactory.decodeFile(asset("person.jpg").path); val f = runBlocking { ScrubberEngine.detectFaces(b) }; assertTrue("the test's photo has a face", f.isNotEmpty())
+        val out = ScrubberEngine.scrub(b, f, ScrubberEngine.HideStyle.PIXELATE); assertTrue("a face can still be found", faces(out).isEmpty() && runBlocking { ScrubberEngine.detectFaces(out) }.isEmpty())
         out.compress(Bitmap.CompressFormat.JPEG, 85, File(File(h.ctx.filesDir, "shots").also { it.mkdirs() }, "pixelated.jpg").outputStream())
     }
     @Test fun oneCardIsThePersonNotTheCompany() {
