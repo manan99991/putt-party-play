@@ -20,8 +20,8 @@ PAPERS
 • Make a quick invoice
 
 YOUR DAY
-• Medicine reminders with a Taken button and a refill countdown
-• Plan my day, morning summary, birthdays, Price Watch
+• Plan my day, morning summary, Price Watch
+• Reminders for birthdays, bills and medicines
 • Merge duplicate contacts and scan business cards
 • Paste a text or email and see if it looks like a scam, and why
 
