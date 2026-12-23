@@ -1,1 +1,34 @@
-(no log file produced)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
+	uses-permission#com.google.android.gms.permission.AD_ID was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
+	uses-permission#android.permission.ACCESS_ADSERVICES_AD_ID was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
+	uses-permission#android.permission.ACCESS_ADSERVICES_ATTRIBUTION was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/putt-party-play/putt-party-play/android/app/src/health/AndroidManifest.xml Warning:
+	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:processDebugResources
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
