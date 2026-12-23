@@ -17,6 +17,6 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalFoundationApi::class)
 fun Modifier.comeIntoView(key: Any?, show: Int = 260): Modifier = composed {
     val asker = remember { BringIntoViewRequester() }; val focus = LocalFocusManager.current; val keys = LocalSoftwareKeyboardController.current; val px = with(LocalDensity.current) { show.dp.toPx() }
-    LaunchedEffect(key) { focus.clearFocus(); keys?.hide(); kotlinx.coroutines.delay(350); asker.bringIntoView(Rect(0f, 0f, 1f, px)) }
+    LaunchedEffect(key) { focus.clearFocus(); keys?.hide(); repeat(6) { androidx.compose.runtime.withFrameNanos { } }; asker.bringIntoView(Rect(0f, 0f, 1f, px)) }
     bringIntoViewRequester(asker)
 }

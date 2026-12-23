@@ -93,6 +93,9 @@ object Mileage {
         return rows.joinToString("\n") + "\n"
     }
 
+    /** "42.5", "12": the miles as a person writes them ("%g" made 42.5000 of it). */
+    fun plain(miles: Double): String = java.math.BigDecimal(miles).setScale(1, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+
     fun fileName(year: Int) = "Mileage $year.csv"
 }
 

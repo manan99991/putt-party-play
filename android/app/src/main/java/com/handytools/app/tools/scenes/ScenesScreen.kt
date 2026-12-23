@@ -98,6 +98,7 @@ fun ScenesScreen() {
             fetching = null
             person = (cut as? Cutout.Result.Cut)?.bitmap
             working = false
+            if ((cut as? Cutout.Result.Cut)?.rough == true) note = I18n.t(Cutout.ROUGH)
             if (person == null) { note = I18n.t(if (cut == Cutout.Result.Nothing) "No one stood out clearly in that photo. Try one where the person stands clear of the background." else Cutout.message(cut)!!)
                 again = if (cut == Cutout.Result.Nothing) null else u }
             else if (scene != null) draw()

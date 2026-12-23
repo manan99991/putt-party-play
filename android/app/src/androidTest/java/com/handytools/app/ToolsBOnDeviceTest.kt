@@ -84,7 +84,7 @@ class ToolsBOnDeviceTest {
     private fun exactly(t: String) = rule.onAllNodesWithText(t).fetchSemanticsNodes().isNotEmpty()
     private fun words() = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { n ->
         n.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsProperties.EditableText)?.text) }
-    private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
+    private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { log("waited for nothing; on the page: " + runCatching { words().joinToString(" | ") }.getOrNull()); runCatching { shot("waited-" + System.currentTimeMillis() % 10_000) }; throw e }
     private fun tap(tag: String) { until { there(tag) }; rule.onNodeWithTag(tag).let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun press(text: String) { until { says(text) }; rule.onAllNodesWithText(text, useUnmergedTree = false).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun type(text: String) { rule.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text); rule.waitForIdle() }
@@ -111,7 +111,7 @@ class ToolsBOnDeviceTest {
         if (StickerSession.subjects.isNotEmpty()) {
             until { there("sticker-preview") }; Thread.sleep(6_000); shot("sticker-3-cat")
             val b = StickerSession.subjects.single(); val solid = (0 until b.width step 6).sumOf { x -> (0 until b.height step 6).count { y -> (b.getPixel(x, y) ushr 24) > 200 } }; val all = (b.width / 6) * (b.height / 6)
-            log("cat: ${b.width}x${b.height}, $solid of $all solid"); assertTrue("a whole cat: $solid of $all", solid > all / 3)
+            log("cat: ${b.width}x${b.height}, $solid of $all solid"); assertTrue("a whole cat: $solid of $all", solid > all / 3); assertTrue("not just the photo again: $solid of $all", solid < all * 97 / 100 || b.width < 1190)
         } else { assertTrue(says("one-time download")); assertFalse(says("Couldn't find a person")); assertTrue(says("Try again")) }
     }
 
@@ -172,7 +172,7 @@ class ToolsBOnDeviceTest {
 
     @Test fun aScamsAnswerIsOnScreen() {
         go("safety"); type("USPS: Your package is on hold because of an unpaid fee of $1.99. Pay within 12 hours http://usps-redelivery.top/pay")
-        press("Check it"); Thread.sleep(2_000); shot("scam-answer")
+        press("Check it"); rule.mainClock.advanceTimeBy(1_000); rule.waitForIdle(); Thread.sleep(1_500); shot("scam-answer")
         rule.onAllNodes(hasText("Likely a scam"), useUnmergedTree = true).onFirst().assertIsDisplayed()
     }
 
@@ -241,6 +241,13 @@ class ToolsBOnDeviceTest {
     // Papers
 
     @Test fun theAccidentReportSaysWhatIsMissing() { go("accident"); until { says("Make the report") }; rule.onAllNodesWithText("Make the report").onFirst().performScrollTo(); shot("accident"); assertTrue(says("fill in the other driver")) }
+
+    @Test fun theMilesGoOutAsExcel() {
+        com.handytools.app.tools.business.MileageStore.add(ctx, com.handytools.app.tools.business.Mileage.Trip(id = "a", date = System.currentTimeMillis(), from = "Shop", to = "Oak Street", why = "Fitting", miles = 42.5, roundTrip = false, purpose = com.handytools.app.tools.business.Mileage.Purpose.BUSINESS))
+        val f = com.handytools.app.tools.business.MileageStore.sheetFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!
+        assertEquals("xlsx", f.extension); val x = java.util.zip.ZipFile(f).use { z -> z.getInputStream(z.getEntry("xl/worksheets/sheet1.xml")).readBytes().toString(Charsets.UTF_8) }
+        assertTrue(x, x.contains("<v>42.5</v>") && x.contains("Oak Street")); go("mileage"); until { says("Your drives") }; shot("mileage")
+    }
 
     @Test fun aVeryLargeTotalStandsClear() {
         val d = InvoiceLogic.Doc(number = "INV-0042", date = System.currentTimeMillis(), due = null, kind = InvoiceLogic.Kind.INVOICE, from = "Oak Street Joinery", to = "A Very Large Customer", currency = "$",

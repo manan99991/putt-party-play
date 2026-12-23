@@ -114,7 +114,7 @@ object StickerSession {
         cutting = true; cutDone = 0; cutTotal = uris.size; cutStarted = System.currentTimeMillis(); error = null; note = null; again = emptyList(); fetching = null
         scope.launch {
             val found = ArrayList<Bitmap>()
-            var unreadable = 0; var waited = 0
+            var unreadable = 0; var waited = 0; var rough = false
             var worst: Cutout.Result? = null
             var first: Bitmap? = null
             for (u in uris) {
@@ -124,7 +124,7 @@ object StickerSession {
                     if (first == null) first = photo
                     val r = Cutout.of(app, photo) { p -> scope.launch(Dispatchers.Main) { fetching = p } }
                     withContext(Dispatchers.Main) { fetching = null }
-                    if (r is Cutout.Result.Cut) found.add(r.bitmap) else if (worst == null || r != Cutout.Result.Nothing) worst = r
+                    if (r is Cutout.Result.Cut) { found.add(r.bitmap); if (r.rough) rough = true } else if (worst == null || r != Cutout.Result.Nothing) worst = r
                     // Without the download the next photo would only wait for it again.
                     if (r == Cutout.Result.NotDownloaded && found.isEmpty() && uris.size > 1) waited++
                 }
@@ -142,6 +142,7 @@ object StickerSession {
                 }
                 val skipped = uris.size - found.size
                 if (skipped > 0) { note = "$skipped " + t("photo(s) skipped — no clear subject found."); if (worst == Cutout.Result.NotDownloaded) note = note + " " + t(Cutout.NOT_DOWNLOADED) }
+                if (rough) note = listOfNotNull(note, t(Cutout.ROUGH)).joinToString(" ")
                 labels = seen.first
                 ideas = StickerLogic.ideas(seen.first, seen.second)
                 subjects = found

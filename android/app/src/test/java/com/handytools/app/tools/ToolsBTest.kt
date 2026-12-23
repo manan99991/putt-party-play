@@ -75,6 +75,8 @@ class ToolsBTest {
 
     @Test fun aNameStandsClearOfItsAmount() { assertEquals(400f, invoiceLabelEnd(400f, 500f, 60f), 0f); assertEquals(336f, invoiceLabelEnd(400f, 500f, 150f), 0f) }
 
+    @Test fun milesAreWrittenPlainly() { assertEquals("42.5", com.handytools.app.tools.business.Mileage.plain(42.5)); assertEquals("12", com.handytools.app.tools.business.Mileage.plain(12.0)); assertEquals("100", com.handytools.app.tools.business.Mileage.plain(100.0)) }
+
     @Test fun aCropKeepsTheHead() {
         assertEquals("already in", 25f, ComicStrip.start(100f, 50f, 25f, 30f, 60f), 0f); assertEquals("moved up to the head", 5f, ComicStrip.start(100f, 50f, 25f, 5f, 40f), 0f)
         assertEquals("never past the edge", 50f, ComicStrip.start(100f, 50f, 80f, 70f, 95f), 0f); assertEquals("too big to fit: its middle", 20f, ComicStrip.start(100f, 50f, 0f, 5f, 85f), 0f)

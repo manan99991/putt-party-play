@@ -21,7 +21,11 @@ class CutoutGoogleTest {
         val t = System.currentTimeMillis(); val came = g.fetch { log("fetched ${(it * 100).toInt()}%") }
         log("arrived: $came after ${(System.currentTimeMillis() - t) / 1000} s, there now: ${g.here()}")
         val b = runCatching { g.subject(cat) }.onFailure { log("it stopped: ${it.message}") }.getOrNull()
-        log("the cat: ${b?.width}x${b?.height}"); log("the person finder on a cat: ${g.person(cat)?.let { "${it.width}x${it.height}" }}")
-        assertTrue("the cut-out arrived", came); assertTrue("and cut out the cat", b != null)
+        log("the cat: ${b?.width}x${b?.height}")
+        assertTrue("a cat is not a person", g.person(cat) == null)
+        val who = inst.context.assets.open("tools-b/person.jpg").use { BitmapFactory.decodeStream(it) }
+        assertTrue("a person is", g.person(who) != null)
+        // Whether Google's part comes depends on the phone; when it does, it has to do the cat.
+        if (came) assertTrue("and cut out the cat", b != null)
     }
 }
