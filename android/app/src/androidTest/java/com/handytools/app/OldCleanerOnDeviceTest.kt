@@ -93,7 +93,7 @@ class OldCleanerOnDeviceTest {
 
     /** 1.0.24, as it was: Review, then Move to Trash, then Android's Allow, nothing else touched. The same rule as now: one of each is left. */
     @Test fun oneOfEachIsLeft() {
-        val h = Hands(); h.open("cleanup"); h.tap("Scan photos"); assertTrue(run { Thread.sleep(8000); h.find("Duplicate copies") != null }); Thread.sleep(2000); val d = h.find("Duplicate copies")!!; Thread.sleep(500); h.shot("old-found")
+        val h = Hands(); h.open("cleanup"); Thread.sleep(4000); for (k in 0..5) if (h.says("Tap Scan to find")) { h.ui.findObject(By.textStartsWith("Scan photos"))?.visibleBounds?.let { r -> h.ui.click(r.centerX(), r.centerY()) }; Thread.sleep(3000) }; assertTrue(run { Thread.sleep(8000); h.find("Duplicate copies") != null }); Thread.sleep(2000); val d = h.find("Duplicate copies")!!; Thread.sleep(500); h.shot("old-found")
         val y = h.find("Duplicate copies")!!.visibleBounds.centerY(); h.ui.findObjects(By.textContains("Review")).minBy { kotlin.math.abs(it.visibleBounds.centerY() - y) }.click(); Thread.sleep(3000); h.shot("old-review")
         h.tap("to Trash"); allow(); Thread.sleep(4000); h.shot("old-after"); android.util.Log.i("NEWWORK", "NEWWORK| 1.0.24 left in the gallery: ${left()} of {a=3, b=2, c=1}"); h.close()
         assertEquals(mapOf('a' to 1, 'b' to 1, 'c' to 1), left())
