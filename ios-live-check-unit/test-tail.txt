@@ -1,40 +1,40 @@
-2026-12-23 07:46:39.222617-0600 HandyTools[65401:2225563] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-23 07:46:39.222773-0600 HandyTools[65401:2225563] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
-2026-12-23 07:46:39.222955-0600 HandyTools[65401:2225563] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12644b3c0 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x3d7518e60 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceRequestFeedbackKey=false, AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, NSUnderlyingError=0x14613def0 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x1436427f0 (not displayed)}, AppleIntelligenceErrorCategory=illegalOperation, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported}}}}}
-MATRIX|step-describe|PASS|0.2s|
-2026-12-23 07:46:39.247565-0600 HandyTools[65401:2225563] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:46:39.250757-0600 HandyTools[65401:2225563] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:46:39.872640-0600 HandyTools[65401:2225563] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:46:39.872688-0600 HandyTools[65401:2225563] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:46:39.880233-0600 HandyTools[65401:2225563] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:46:39.880260-0600 HandyTools[65401:2225563] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:46:39.880289-0600 HandyTools[65401:2225563] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:46:39.880311-0600 HandyTools[65401:2225563] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:46:39.883531-0600 HandyTools[65401:2225548] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:46:39.883579-0600 HandyTools[65401:2225548] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:46:39.919989-0600 HandyTools[65401:2224694] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:46:39.920086-0600 HandyTools[65401:2224694] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:46:39.920631-0600 HandyTools[65401:2224694] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:46:39.923449-0600 HandyTools[65401:2224694] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:46:39.923488-0600 HandyTools[65401:2224694] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:46:39.925252-0600 HandyTools[65401:2224694] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3337
-2026-12-23 07:46:39.925354-0600 HandyTools[65401:2224694] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
-2026-12-23 07:46:39.928940-0600 HandyTools[65401:2225655] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-MATRIX|step-videoRotate|PASS|1.1s|
-MATRIX|step-pdfLock|PASS|0.0s|
-2026-12-23 07:46:41.148652-0600 HandyTools[65401:2225563] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|step-emojiMosaic|PASS|0.1s|
-2026-12-23 07:46:41.292598-0600 HandyTools[65401:2225563] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|enhance+shrinkImage|PASS|0.1s|
-2026-12-23 07:46:41.405302-0600 HandyTools[65401:2225563] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|hideSensitive+shrinkImage|PASS|0.5s|
-2026-12-23 07:46:41.912032-0600 HandyTools[65401:2225564] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-23 07:46:42.901639-0600 HandyTools[65401:2225564] [] CVPixelBufferCreate returned err -6680. width 1132, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|watermark+photoPdf|PASS|1.0s|
-2026-12-23 07:46:42.931985-0600 HandyTools[65401:2225564] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|stripLocation+convertImage|PASS|0.0s|
-2026-12-23 07:46:42.950710-0600 HandyTools[65401:2225559] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|resizePhoto+convertImage|PASS|0.0s|
-2026-12-23 07:46:42.976518-0600 HandyTools[65401:2224698] [] CVPixelBufferCreate returned err -6680. width 1600, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-MATRIX|enhance+watermark|PASS|0.0s|
-2026-12-23 07:46:43.041686-0600 HandyTools[65401:2224698] [] CVPixelBufferCreate returned err -6680. width 1754, height 1240, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-23 07:56:35.314802-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 07:56:35.314835-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 07:56:35.314872-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 07:56:35.314892-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 07:56:35.315813-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:35.315852-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:35.331738-0600 HandyTools[65401:2243534] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:56:35.331774-0600 HandyTools[65401:2243534] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:56:37.310874-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.310995-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.311617-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.311982-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:56:37.312016-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 07:56:37.312280-0600 HandyTools[65401:2243044] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3337
+2026-12-23 07:56:37.312379-0600 HandyTools[65401:2243044] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2026-12-23 07:56:37.319941-0600 HandyTools[65401:2243562] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+Test Case '-[HandyToolsTests.ToolOutputGapTests testAScrubbedVideoKeepsItsSound]' passed (2.318 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testASubjectOnANewBackgroundKeepsItsOwnColour]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testASubjectOnANewBackgroundKeepsItsOwnColour]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testAVideoInAnotherContainerIsTheSameVideo]' started.
+2026-12-23 07:56:37.477312-0600 HandyTools[65401:2242013] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.477805-0600 HandyTools[65401:2242013] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.626207-0600 HandyTools[65401:2243541] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:37.626256-0600 HandyTools[65401:2243541] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:37.631271-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 07:56:37.631296-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 07:56:37.631335-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 07:56:37.631353-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 07:56:37.632198-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:37.632227-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 07:56:37.669956-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 07:56:37.670368-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.ToolOutputGapTests testAVideoInAnotherContainerIsTheSameVideo]' passed (0.256 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testAWebPageIsReadWithoutItsMenusAndScripts]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testAWebPageIsReadWithoutItsMenusAndScripts]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testEveryMemeLookShowsBothLinesAndThePhoto]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testEveryMemeLookShowsBothLinesAndThePhoto]' passed (5.985 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' started.
+Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' passed (3.368 seconds).
+Test Case '-[HandyToolsTests.ToolOutputGapTests testMemesWithLongAndEmptyWords]' started.

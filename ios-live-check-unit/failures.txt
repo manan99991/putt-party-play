@@ -1,1 +1,4 @@
-passed: 487
+passed: 1401
+	 Executed 5 tests, with 1 failure (0 unexpected) in 9.185 (9.186) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/PageCutTests.swift:113: error: -[HandyToolsTests.PageCutTests testTheIDCopyKeepsTheWholeCardWhenTheOutlineIsWrong] : XCTAssertEqual failed: ("["31.12"]") is not equal to ("[]") - a part of the page was taken for all of it
+Test Case '-[HandyToolsTests.PageCutTests testTheIDCopyKeepsTheWholeCardWhenTheOutlineIsWrong]' failed (0.996 seconds).
