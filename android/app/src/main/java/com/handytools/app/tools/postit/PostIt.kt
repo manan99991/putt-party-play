@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import androidx.core.content.FileProvider
 import com.handytools.app.tools.builder.VideoSteps
 import java.io.File
 
@@ -237,7 +236,7 @@ object PostIt {
      */
     fun send(ctx: Context, parts: List<File>, p: Platform, words: String): Sent {
         if (parts.isEmpty()) return Sent.FAILED
-        val uris = ArrayList(parts.map { FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", it) })
+        val uris = ArrayList(parts.map { com.handytools.app.tools.Share.address(ctx, com.handytools.app.tools.Share.steady(ctx, it)) })
         val i = Intent(if (uris.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).setType("video/mp4")
             .setPackage(p.pkg).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         if (uris.size > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris) else i.putExtra(Intent.EXTRA_STREAM, uris[0])

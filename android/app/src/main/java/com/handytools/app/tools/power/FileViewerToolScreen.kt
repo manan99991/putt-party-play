@@ -221,7 +221,7 @@ private fun shareFile(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uri).setType(mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(Intent.createChooser(i, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (_: Exception) {}
+    } catch (_: Exception) { android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing on this phone can take that file."), android.widget.Toast.LENGTH_SHORT).show() }
 }
 
 /* ---------------- a bounded, scrollable mono panel used by text/hex ---------------- */

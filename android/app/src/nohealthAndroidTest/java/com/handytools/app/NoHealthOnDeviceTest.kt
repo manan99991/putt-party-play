@@ -146,7 +146,7 @@ class NoHealthOnDeviceTest {
     @Test fun describeItSaysNotYet() {
         open("builder"); assertTrue(see("Describe it"))
         ui.findObject(By.clazz("android.widget.EditText").pkg(ctx.packageName)).text = "remind me when to take my medicine and count the pills"
-        ui.pressBack(); Thread.sleep(600)
+        Thread.sleep(600)
         tap("Build it for me")
         assertTrue(see("Medicine reminders aren't available on Android yet", 10_000)); assertTrue(see("Tell the developer", 5_000))
     }

@@ -147,9 +147,9 @@ object PaperPdfs {
             photos.forEachIndexed { i, p ->
                 ensureActive()
                 progress(0.7 * (i + 1) / max(1, photos.size))
-                val b = PhotoDays.small(ctx, p.uri, 2000) ?: return@forEachIndexed
-                val t = runCatching { Tasks.await(reader.process(InputImage.fromBitmap(b, 0))) }.getOrNull()
-                b.recycle()
+                val b = com.handytools.app.tools.Deadline.run(6_000) { PhotoDays.small(ctx, p.uri, 2000) } ?: return@forEachIndexed
+                val t = com.handytools.app.tools.Deadline.run(10_000) { Tasks.await(reader.process(InputImage.fromBitmap(b, 0))) }
+                if (t != null) b.recycle()          // one still being read is left to the reader
                 if (t == null || !isPaper(t.text)) return@forEachIndexed
                 read[p.uri.toString()] = p.uri to t; pages += Page(p.uri.toString(), p.created, t.text)
             }

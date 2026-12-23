@@ -16,7 +16,8 @@ object ReceiptRules {
 
     /** `items`: each bought line's name and amount (Split the Bill); `tax` and `tip` when the receipt prints them. */
     data class Read(val merchant: String, val total: Double?, val items: List<Pair<String, Double>> = emptyList(),
-                    val tax: Double? = null, val tip: Double? = null, val subtotal: Double? = null)
+                    val tax: Double? = null, val tip: Double? = null, val subtotal: Double? = null,
+                    /** A tax was read that no receipt could have (it, or the total, was misread); [tax] is then empty. */ val taxOdd: Boolean = false)
 
     private fun money(t: String) = moneyRe.findAll(t).map { it.value }.toList()
     private fun has(p: String, s: String) = Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(s)
@@ -76,7 +77,7 @@ object ReceiptRules {
         fun shopLike(l: String): Boolean {
             val low = l.lowercase().trim(' ', ':', '#')
             return l.length > 2 && !moneyRe.containsMatchIn(l) && !Regex("^\\d").containsMatchIn(l) && !has(NOT_SHOP, low) && !has(NOT_SHOP_LINE, low) &&
-                !low.contains("@") && !low.contains("www") && l.count { it.isLetter() } >= 3
+                !ExpenseCheck.isPlaceholder(l) && !low.contains("@") && !low.contains("www") && l.count { it.isLetter() } >= 3
         }
         val merchant = top.firstOrNull { shopLike(it) && has(SHOP_WORD, it) } ?: first.firstOrNull { shopLike(it) } ?: ""
 
@@ -139,8 +140,9 @@ object ReceiptRules {
             if (cur == null || (kotlin.math.abs(cur - paid) > 0.01 && (cur > t || cur == 0.0))) total = paid
         }
         if (total == null) total = balance
-        if (total == null && sub != null) total = sub!! + (tax ?: 0.0) + (tip ?: 0.0)
+        if (total == null && sub != null) total = sub!! + (tax?.takeUnless { ExpenseCheck.taxImpossible(it, sub!! + it) } ?: 0.0) + (tip ?: 0.0)
         if (total == null && items.isNotEmpty()) total = items.sum()
-        return Read(merchant, total, named, tax, tip, sub)
+        val odd = ExpenseCheck.taxImpossible(tax, total)
+        return Read(merchant, total, named, if (odd) null else tax, tip, sub, odd)
     }
 }

@@ -27,7 +27,7 @@ import kotlin.math.roundToInt
  * (people, sharp, one per moment, little ones first, spread across the day), and laid out as one picture.
  */
 object PhotoDays {
-    data class Photo(val uri: Uri, val created: Long, val width: Int, val height: Int, val screenshot: Boolean)
+    data class Photo(val uri: Uri, val created: Long, val width: Int, val height: Int, val screenshot: Boolean, val added: Long = created)
 
     /** The photos added in [window], oldest first (at most [limit], the newest kept). */
     fun find(ctx: Context, window: LongRange, limit: Int = 300): List<Photo> = runCatching {
@@ -41,7 +41,7 @@ object PhotoDays {
                 val taken = c.getLong(1).takeIf { it > 0 } ?: (c.getLong(2) * 1000)
                 val name = (c.getString(5) ?: "") + " " + (c.getString(6) ?: "")
                 out += Photo(ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0)), taken, c.getInt(3), c.getInt(4),
-                    name.contains("screenshot", ignoreCase = true))
+                    name.contains("screenshot", ignoreCase = true), c.getLong(2) * 1000)
             }
         }
         out.sortedBy { it.created }
@@ -75,10 +75,11 @@ object PhotoDays {
             photos.mapIndexed { i, p ->
                 ensureActive()
                 progress((i + 1).toDouble() / max(1, photos.size))
-                val b = if (p.screenshot) null else small(ctx, p.uri)
-                val n = b?.let { runCatching { Tasks.await(faces.process(InputImage.fromBitmap(it, 0))).size }.getOrDefault(0) } ?: 0
+                val b = if (p.screenshot) null else com.handytools.app.tools.Deadline.run(6_000) { small(ctx, p.uri) }
+                val counted = b?.let { com.handytools.app.tools.Deadline.run(10_000) { Tasks.await(faces.process(InputImage.fromBitmap(it, 0))).size } }
+                val n = counted ?: 0
                 val sharp = b?.let { sharpness(it) } ?: 0.0
-                b?.recycle()
+                if (counted != null) b?.recycle()       // one still being looked at is left alone
                 SmartRuns.Found(p.uri.toString(), p.created, isScreenshot = p.screenshot, width = p.width, height = p.height,
                     seen = SmartRuns.PhotoSeen(emptyList(), "", n, sharp))
             }

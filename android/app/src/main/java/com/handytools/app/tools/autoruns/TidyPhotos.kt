@@ -65,10 +65,12 @@ object TidyPhotos {
                 val b = PhotoDays.small(ctx, s.uri, 720)
                 val keep = b?.let { bmp ->
                     val img = InputImage.fromBitmap(bmp, 0)
-                    val hasCode = runCatching { Tasks.await(codes.process(img)).isNotEmpty() }.getOrDefault(false)
-                    hasCode || worthKeeping(runCatching { Tasks.await(text.process(img)).text }.getOrDefault(""))
+                    // Neither is waited for beyond ten seconds, and one that couldn't be read is kept, never offered for deletion.
+                    val code = runCatching { Tasks.await(codes.process(img), 10, java.util.concurrent.TimeUnit.SECONDS).isNotEmpty() }.getOrNull()
+                    val said = if (code == true) "" else runCatching { Tasks.await(text.process(img), 10, java.util.concurrent.TimeUnit.SECONDS).text }.getOrNull()
+                    if (code != null && said != null) bmp.recycle()
+                    code != false || said == null || worthKeeping(said)
                 } ?: true
-                b?.recycle()
                 if (keep) stay += s else go += s
             }
         } finally { text.close(); codes.close() }

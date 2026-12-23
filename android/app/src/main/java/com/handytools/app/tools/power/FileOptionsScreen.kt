@@ -276,5 +276,5 @@ private fun shareAll(ctx: Context, uris: List<Uri>) {
         i.type = "*/*"
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(Intent.createChooser(i, I18n.t("Share")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
+    }.onFailure { android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing on this phone can take that file."), android.widget.Toast.LENGTH_SHORT).show() }
 }

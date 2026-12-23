@@ -34,6 +34,7 @@ data class CaptureResult(
     val total: String = "",
     val purchaseMs: Long? = null,
     val items: List<Pair<String, String>> = emptyList(),
+    val tax: String = "",
     // business card
     val name: String = "",
     val title: String = "",
@@ -174,12 +175,12 @@ object CaptureClassifier {
 
     private fun receiptResult(text: String, lines: List<String>, money: List<MatchResult>, dates: List<MatchResult>): CaptureResult {
         val merchant = lines.firstOrNull { l ->
-            l.length in 3..40 && l.any { it.isLetter() } && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
+            l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
-        } ?: lines.firstOrNull().orEmpty()
+        } ?: lines.firstOrNull()?.takeUnless { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) }.orEmpty()
         // The receipt rules shared with the iPhone (labels and amounts in two columns, rounded totals, cash minus change);
         // the old "total line, else the biggest amount" only when they find nothing.
-        val ruled = com.handytools.app.tools.receipts.ReceiptRules.read(text).total
+        val rules = com.handytools.app.tools.receipts.ReceiptRules.read(text); val ruled = rules.total
         val totalLine = lines.lastOrNull { Regex("""(?i)\btotal\b""").containsMatchIn(it) && !Regex("""(?i)sub""").containsMatchIn(it) && moneyRe.containsMatchIn(it) }
         val total = ruled?.let { String.format(java.util.Locale.US, "%.2f", it) }
             ?: totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
@@ -195,7 +196,7 @@ object CaptureClassifier {
         fields.add("Total" to total.ifBlank { "—" })
         if (card.isNotBlank()) fields.add("Card" to card)
         if (items.isNotEmpty()) fields.add("Items" to "${items.size}")
-        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items)
+        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items, tax = rules.tax?.let { String.format(java.util.Locale.US, "%.2f", it) }.orEmpty())
     }
 
     private fun numeric(s: String): Double = s.filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0

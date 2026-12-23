@@ -199,6 +199,7 @@ private fun ReceiptPart(text: String) {
             r.items.forEach { (n, v) -> Row { Text(n, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface); Text(money(v), color = MaterialTheme.colorScheme.onSurface) } }
             r.subtotal?.let { Row { Text(t("Subtotal"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.tax?.let { Row { Text(t("Tax"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
+            if (r.taxOdd) Text("⚠ " + t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("datagrab-tax-odd"), fontSize = 12.sp, color = Amber)
             r.tip?.let { Row { Text(t("Tip"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.total?.let { Row { Text(t("Total"), Modifier.weight(1f), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface); Text(money(it), Modifier.testTag("datagrab-total"), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) } }
         }
