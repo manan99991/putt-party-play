@@ -1,0 +1,22 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+            CONVERT PAGES TO @58,223,389,266
+             {PNG, selected} @53,267,218,393
+             {JPEG} @239,267,412,393
+            SHARPNESS @58,409,259,452
+             {Standard · 150 dpi} @53,453,462,579
+             {Sharp · 200 dpi, selected} @483,453,836,579
+             {Print · 300 dpi} @53,569,388,695
+             {Convert} @53,721,1027,858
+            Convert @463,759,617,820
+            Converted @201,942,415,1003
+            Done · 3 files @201,1003,416,1051
+             {Converted preview} @95,1083,985,1608
+            +2 more @808,1533,938,1576
+             {Save all 3} @95,1640,985,1777
+            Save all 3 @480,1678,674,1739
+             {Share all 3} @95,1798,985,1935
+            Share all 3 @434,1836,646,1897
+             {See them all} @95,1935,405,2051
+            See them all @127,1963,373,2024
+            “Save all” writes every file to a folder you pick; Share hands them all over at once. @95,2083,985,2179

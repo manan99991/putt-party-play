@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Fit Under a Limit @361,101,720,162
+            Or the exact limit: @53,200,350,254
+             {10 MB} @53,255,253,371
+             {5 MB} @274,255,451,381
+             {2 MB, selected} @472,255,649,381
+             {1 MB} @670,255,847,381
+             {500 KB} @53,371,268,497
+             {200 KB} @289,371,504,497
+             {50 KB} @525,371,717,497
+            *[field]  @53,497,665,665
+            Custom @95,561,249,622
+             {MB, selected} @686,503,829,629
+             {KB} @845,503,980,629
+            Fits — 2.0 MB @53,697,379,762
+            Down from 6.0 MB · 67% smaller @53,762,603,823
+            Full size kept · 4000 × 3000 · 75% quality @53,823,744,884
+             {Preview} @53,905,1027,1636
+             {Share} @53,1662,1027,1799
+            Share @483,1700,598,1761
+             {Save to Photos} @53,1820,1027,1957
+            Save to Photos @394,1858,687,1919
+             {Try another limit} @53,1957,440,2073
+            Try another limit @85,1985,408,2046
+             {Different photo/video} @53,2084,529,2221
+            Different photo/video @116,2105,466,2200
+             {Different PDF} @550,2084,1027,2221
+            Different PDF @654,2122,923,2183

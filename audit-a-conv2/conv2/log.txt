@@ -1,0 +1,96 @@
+===== conv2 part 1
+> pick cat.jpg|coffee.jpg|bike.jpg|person.jpg
+> tool converter
+> tap Choose several photos
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=true offered=4
+> sleep 3
+> scroll down|2
+> tap Convert
+> wait See them all||Save all||Couldn't|60
+  MISS wait 'See them all||Save all||Couldn't' after 60.41s
+> whole cv-four
+  shot cv-four-1
+  shot cv-four-2
+  shot cv-four-3
+> try See them all
+  tapped
+> sleep 2
+> shot cv-look
+  shot cv-look
+> try Close
+  tapped
+> tap Combine
+> scroll down|2
+> tap Convert
+> sleep 10
+> whole cv-pdf
+  shot cv-pdf-1
+  shot cv-pdf-2
+> tapn Share|0
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-Converted-1798028907532.pdf 1508068 bytes, type said application/pdf
+> sleep 3
+===== end conv2 part 1
+===== conv2 part 2
+> pick contract.pdf
+> tool converter
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 3
+> scroll down|2
+> tap Convert
+> sleep 15
+> whole cv-frompdf
+  shot cv-frompdf-1
+  shot cv-frompdf-2
+  shot cv-frompdf-3
+===== end conv2 part 2
+===== conv2 part 3
+> pick party.mp4
+> tool converter
+> tap Choose a file
+  PICKER OPEN_DOCUMENT type=*/* */* several=false offered=1
+> sleep 3
+> scroll down|2
+> tap Audio only
+> sleep 1
+> scroll down|2
+> tap Convert
+> sleep 15
+> whole cv-audio
+  shot cv-audio-1
+  shot cv-audio-2
+> tapn Share|0
+  OUT android.intent.action.SEND type=audio/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-party-audio-1798029113023.m4a 89937 bytes, type said audio/mpeg
+> sleep 3
+===== end conv2 part 3
+===== conv2 part 4
+> pick big.jpg
+> tool fitit
+> tap From Photos
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=false offered=1
+> sleep 5
+> scroll down|2
+> tap Fit under 2 MB
+> sleep 25
+> whole ft-done
+  shot ft-done-1
+  shot ft-done-2
+> tapn Share|0
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p4-out1-big _fitted_.jpg 1956655 bytes, type said image/jpeg
+> sleep 3
+===== end conv2 part 4
+===== conv2 part 5
+> pick locked.pdf
+> tool fitit
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> scroll down|2
+> tap Fit under
+> sleep 10
+> whole ft-locked
+  shot ft-locked-1
+===== end conv2 part 5

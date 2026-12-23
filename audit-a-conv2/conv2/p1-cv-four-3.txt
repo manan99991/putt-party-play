@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+             {Just the sound} @53,200,389,259
+            CONVERT TO @58,296,271,339
+             {PNG} @53,340,218,466
+             {JPEG, selected} @239,340,412,466
+             {WEBP} @433,340,632,466
+             {Combine → PDF} @653,340,1023,466
+            Quality @53,471,201,532
+            90 @973,471,1027,532
+             {Convert} @53,721,1027,858
+            Convert @463,759,617,820
+            Converted @201,942,415,1003
+            Done · 4 files @201,1003,416,1051
+             {Converted preview} @95,1083,985,1608
+            +3 more @808,1533,938,1576
+             {Save all 4} @95,1640,985,1777
+            Save all 4 @480,1678,674,1739
+             {Share all 4} @95,1798,985,1935
+            Share all 4 @434,1836,646,1897
+             {See them all} @95,1935,405,2051
+            See them all @127,1963,373,2024
+            “Save all” writes every file to a folder you pick; Share hands them all over at once. @95,2083,985,2179

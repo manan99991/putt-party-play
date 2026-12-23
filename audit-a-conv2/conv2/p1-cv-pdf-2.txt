@@ -1,0 +1,22 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+             {Keep the see-through background} @53,200,730,271
+             {Smallest file} @53,261,358,377
+             {Print or a document, selected} @379,261,809,387
+             {Just the sound} @53,377,389,503
+            CONVERT TO @58,540,271,583
+             {PNG} @53,584,218,710
+             {JPEG} @239,584,412,710
+             {WEBP} @433,584,632,710
+             {Combine → PDF, selected} @653,584,1023,710
+            Quality @53,715,201,776
+            90 @973,715,1027,776
+             {Convert} @53,965,1027,1102
+            Convert @463,1003,617,1064
+            Converted @201,1186,415,1247
+            Done · 1.4 MB @201,1247,432,1295
+             {Converted preview} @95,1327,985,1852
+             {Save} @95,1884,985,2021
+            Save @529,1922,625,1983
+             {Share} @95,2042,985,2179
+            Share @483,2080,598,2141

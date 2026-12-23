@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Fit Under a Limit @361,101,720,162
+             {Free up space in bulk (photos + videos)} @53,200,1027,331
+            Free up space in bulk (photos + videos) @161,232,920,293
+            locked.pdf @85,363,301,424
+            Now 5 KB @85,424,252,485
+            Where is it going? @53,543,354,604
+             {Email (Gmail, Outlook, Yahoo) · 25 MB} @53,605,804,731
+             {WhatsApp video · 16 MB} @53,721,577,847
+             {Discord · 10 MB} @598,721,960,847
+             {Job application · 5 MB} @53,837,521,953
+             {Most website forms · 2 MB, selected} @53,953,601,1069
+             {US visa photo (DS-160) · 240 KB} @53,1069,714,1195
+             {Small photo upload · 100 KB} @53,1185,640,1311
+             {Signature upload · 50 KB} @53,1301,573,1427
+            Or the exact limit: @53,1432,350,1493
+             {10 MB} @53,1494,253,1610
+             {5 MB} @274,1494,451,1620
+             {2 MB, selected} @472,1494,649,1620
+             {1 MB} @670,1494,847,1620
+             {500 KB} @53,1610,268,1736
+             {200 KB} @289,1610,504,1736
+             {50 KB} @525,1610,717,1736
+            *[field]  @53,1736,665,1904
+            Custom @95,1800,249,1861
+             {MB, selected} @686,1742,829,1868
+             {KB} @845,1742,980,1868
+             {Fit under 2 MB} @53,1936,1027,2073
+            Fit under 2 MB @396,1974,685,2035
+             {Different photo/video} @53,2084,529,2221
+            Different photo/video @116,2105,466,2200
+             {Different PDF} @550,2084,1027,2221
+            Different PDF @654,2122,923,2183

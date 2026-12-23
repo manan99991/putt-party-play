@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,137
+             {Choose a file} @53,200,1027,324
+            Choose a file @451,225,703,286
+             {Choose several photos or videos} @53,345,1027,482
+            Choose several photos or videos @225,383,856,444
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,514,1027,658
+            party.mp4 @201,732,411,793
+            MP4 video · 7.1 MB @201,793,519,841
+            WHAT'S IT FOR? @58,915,323,958
+             {A website, Windows or Android won't open it} @53,959,935,1085
+             {Keep the see-through background} @53,1075,730,1201
+             {Smallest file} @53,1191,358,1307
+             {Print or a document} @379,1191,809,1317
+             {Just the sound, selected} @53,1307,389,1433
+            CONVERT TO @58,1470,271,1513
+             {MP4 video} @53,1514,323,1630
+             {Muted MP4} @344,1514,630,1640
+             {Audio only · M4A, selected} @53,1630,440,1756
+            AUDIO QUALITY @58,1772,322,1815
+             {Small · 64 kbps} @53,1816,408,1932
+             {Standard · 128 kbps, selected} @429,1816,866,1942
+             {High · 256 kbps} @53,1932,415,2058
+             {Max · 320 kbps} @436,1932,786,2058
+             {Convert} @53,2084,1027,2221
+            Convert @463,2122,617,2183

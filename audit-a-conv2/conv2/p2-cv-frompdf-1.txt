@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+             {Free up space in bulk (photos + videos)} @53,200,1027,303
+            Free up space in bulk (photos + videos) @161,204,920,265
+             {Choose a file} @53,303,1027,440
+            Choose a file @451,341,703,402
+             {Choose several photos or videos} @53,461,1027,598
+            Choose several photos or videos @225,499,856,560
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,630,1027,774
+            contract.pdf @201,848,450,909
+            PDF document · 3.8 KB @201,909,578,957
+            WHAT'S IT FOR? @58,1031,323,1074
+             {A website, Windows or Android won't open it, selected} @53,1075,935,1201
+             {Keep the see-through background} @53,1191,730,1317
+             {Smallest file} @53,1307,358,1423
+             {Print or a document} @379,1307,809,1433
+             {Just the sound} @53,1423,389,1549
+            CONVERT PAGES TO @58,1586,389,1629
+             {PNG, selected} @53,1630,218,1756
+             {JPEG} @239,1630,412,1756
+            SHARPNESS @58,1772,259,1815
+             {Standard · 150 dpi} @53,1816,462,1942
+             {Sharp · 200 dpi, selected} @483,1816,836,1942
+             {Print · 300 dpi} @53,1932,388,2058
+             {Convert} @53,2084,1027,2221
+            Convert @463,2122,617,2183

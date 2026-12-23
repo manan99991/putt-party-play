@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Converter @435,101,646,162
+            WHAT'S IT FOR? @58,200,323,238
+             {A website, Windows or Android won't open it} @53,239,935,365
+             {Keep the see-through background} @53,355,730,481
+             {Smallest file} @53,471,358,587
+             {Print or a document} @379,471,809,597
+             {Just the sound, selected} @53,587,389,713
+            CONVERT TO @58,750,271,793
+             {MP4 video} @53,794,323,910
+             {Muted MP4} @344,794,630,920
+             {Audio only · M4A, selected} @53,910,440,1036
+            AUDIO QUALITY @58,1052,322,1095
+             {Small · 64 kbps} @53,1096,408,1212
+             {Standard · 128 kbps, selected} @429,1096,866,1222
+             {High · 256 kbps} @53,1212,415,1338
+             {Max · 320 kbps} @436,1212,786,1338
+             {Convert} @53,1364,1027,1501
+            Convert @463,1402,617,1463
+            Converted @201,1585,415,1646
+            Done · 87.8 KB @201,1646,445,1694
+            * {Play preview} @95,1726,221,1852
+            Play preview @253,1747,489,1795
+             {Save} @95,1884,985,2021
+            Save @529,1922,625,1983
+             {Share} @95,2042,985,2179
+            Share @483,2080,598,2141
