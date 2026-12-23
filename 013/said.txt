@@ -1,0 +1,23 @@
+
+===== csv-tidy
+text/comma-separated-values shared: 0
+{Back} | Sum up long text in 3 sentences | Summarize | Paste | Speak | Contact | PDF | Location | ﻿Name;Stadt;Umsatz / Müller;Köln;1.234,50 / Łukasz Żak;Gdańsk;99,00 / "Schmidt; Söhne";Ulm;0,75 /  | Your text | {Run} | Run | ﻿Name;Stadt;satz Müller;Köln;1.234,50 Łukasz Żak;Gdańsk;99,00 | {Copy} | Copy | How long | {1 sentence} | {3 sentences, selected} | {5 sentences} | Layout | {Paragraph, selected} | {Bullet points}
+Allow Tenzy to record audio? | While using the app | Only this time | Don’t allow
+{Back} | {Switch input method} | Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it
+
+-- make photo smaller
+{Back} | {Switch input method} | Tenzy | The Everything App | make photo smaller | {Clear} | {Speak} | {Camera} | Build it for me | Shrink big photos | Only photos: make the biggest ones smaller | Fit under a size limit | Shrink any file under an upload limit | Shrink or cut out | Shrink it, cut it out or fix the light | Free up gigabytes | Shrink the biggest photos and videos together | Hide, strip and shrink a photo to share | Hide faces and numbers  ›  Strip location  ›  Shrink to size | Scan a document | Paper into a clean PDF, or join and split PDFs | Make a passport photo | Passport photo | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location | Watermark my ID and shrink it for upload | Add a watermark  ›  Strip location  ›  Shrink to size
+
+-- my kid lost the remote
+{Back} | {Switch input method} | Tenzy | The Everything App | my kid lost the remote | {Clear} | {Speak} | {Camera} | Build it for me | Watermark my ID and shrink it for upload | Add a watermark  ›  Strip location  ›  Shrink to size | Send where I am | Tidy text | Contacts and backup | Find, fix, back up and merge your contacts | See what's using space | Only looks: what fills your phone, and how much | Scan a document | Paper into a clean PDF, or join and split PDFs | Make a before-and-after reveal | Strip location | Turn a voice memo into written notes | Write out what is said  ›  Tidy text | Photos into one collage | Strip location | Get a product photo ready to sell online | Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location
+
+-- password
+{Back} | {Switch input method} | Tenzy | The Everything App | password | {Clear} | {Speak} | {Camera} | Build it for me | Lock a PDF | It opens only with your password | Find a photo | Find it by what's in the picture | Hide private photos | Lock away private photos and files | Turn a Wi-Fi sign into a join code | Read text  ›  Wi-Fi join code
+
+-- xyzzy blorp
+{Back} | {Switch input method} | Tenzy | The Everything App | xyzzy blorp | {Clear} | {Speak} | {Camera} | Build it for me | No tool does that yet.
+
+-- quiero firmar un pdf
+{Back} | {Switch input method} | Tenzy | The Everything App | quiero firmar un pdf | {Clear} | {Speak} | {Camera} | Build it for me | Change a file's format | Photos, PDFs, sound and video as another kind of file
+
+[80 s]
