@@ -1,260 +1,488 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SeveralFilesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
+com.handytools.app.CutoutOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aCatWaitsForTheDownloadAndIsThenCutOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
+INSTRUMENTATION_STATUS: test=aCatWaitsForTheDownloadAndIsThenCutOut
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
+INSTRUMENTATION_STATUS: test=aFaultIsTriedAgain
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:162)
-
-INSTRUMENTATION_STATUS: stream=
-Error in hardPhotosAreReadWhole(com.handytools.app.SeveralFilesOnDeviceTest):
-java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:162)
-
-INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFaultIsTriedAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
+INSTRUMENTATION_STATUS: test=nothingThereIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
+INSTRUMENTATION_STATUS: test=nothingThereIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
+INSTRUMENTATION_STATUS: test=eachEndingHasItsOwnWords
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
+INSTRUMENTATION_STATUS: test=eachEndingHasItsOwnWords
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
+INSTRUMENTATION_STATUS: test=noDownloadIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
+INSTRUMENTATION_STATUS: test=noDownloadIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
+INSTRUMENTATION_STATUS: test=aFaultIsNotNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.aHolidayPhotoAndTheSameReceiptTwiceAreSaid(SeveralFilesOnDeviceTest.kt:168)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aHolidayPhotoAndTheSameReceiptTwiceAreSaid(com.handytools.app.SeveralFilesOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.aHolidayPhotoAndTheSameReceiptTwiceAreSaid(SeveralFilesOnDeviceTest.kt:168)
-
-INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFaultIsNotNothing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
+INSTRUMENTATION_STATUS: test=aPersonDoesNotWait
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:229)
-
-INSTRUMENTATION_STATUS: stream=
-Error in fourPhotosBecomeACollage(com.handytools.app.SeveralFilesOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:229)
-
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPersonDoesNotWait
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+com.handytools.app.ToolsBOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
+INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
-
-INSTRUMENTATION_STATUS: stream=
-Error in fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
-
-INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
+INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=26
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
+INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: one page from the top of the screen, a step of 98 under the clock
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 0 of 5478
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SeveralFilesOnDeviceTest.solid(SeveralFilesOnDeviceTest.kt:186)
-	at com.handytools.app.SeveralFilesOnDeviceTest.documentsAreShownBeforeTheyAreSaved(SeveralFilesOnDeviceTest.kt:205)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
 
 INSTRUMENTATION_STATUS: stream=
-Error in documentsAreShownBeforeTheyAreSaved(com.handytools.app.SeveralFilesOnDeviceTest):
-java.lang.AssertionError: one page from the top of the screen, a step of 98 under the clock
+Error in theComicFillsItsFrame(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: 0 of 5478
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SeveralFilesOnDeviceTest.solid(SeveralFilesOnDeviceTest.kt:186)
-	at com.handytools.app.SeveralFilesOnDeviceTest.documentsAreShownBeforeTheyAreSaved(SeveralFilesOnDeviceTest.kt:205)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
 
-INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
+INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
 INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStickerOfAPerson
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStickerOfAPerson
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aMenuIsTranslatedFromItsOwnLanguage(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+
+INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: cut off: 541 of 541.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theFaceEmojiIsWhole(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: cut off: 541 of 541.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+
+INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=someonePutInAScene
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains '🚔 In jail' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:118)
+
+INSTRUMENTATION_STATUS: stream=
+Error in someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest):
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains '🚔 In jail' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:118)
+
+INSTRUMENTATION_STATUS: test=someonePutInAScene
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=26
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 645.511
-There were 5 failures:
-1) hardPhotosAreReadWhole(com.handytools.app.SeveralFilesOnDeviceTest)
-java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.SeveralFilesOnDeviceTest.hardPhotosAreReadWhole(SeveralFilesOnDeviceTest.kt:162)
-2) aHolidayPhotoAndTheSameReceiptTwiceAreSaid(com.handytools.app.SeveralFilesOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.aHolidayPhotoAndTheSameReceiptTwiceAreSaid(SeveralFilesOnDeviceTest.kt:168)
-3) fourPhotosBecomeACollage(com.handytools.app.SeveralFilesOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:229)
-4) fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:131)
-5) documentsAreShownBeforeTheyAreSaved(com.handytools.app.SeveralFilesOnDeviceTest)
-java.lang.AssertionError: one page from the top of the screen, a step of 98 under the clock
+Time: 102.671
+There were 4 failures:
+1) theComicFillsItsFrame(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: 0 of 5478
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.SeveralFilesOnDeviceTest.solid(SeveralFilesOnDeviceTest.kt:186)
-	at com.handytools.app.SeveralFilesOnDeviceTest.documentsAreShownBeforeTheyAreSaved(SeveralFilesOnDeviceTest.kt:205)
+	at com.handytools.app.ToolsBOnDeviceTest.theComicFillsItsFrame(ToolsBOnDeviceTest.kt:226)
+2) aMenuIsTranslatedFromItsOwnLanguage(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains 'Camera' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.aMenuIsTranslatedFromItsOwnLanguage(ToolsBOnDeviceTest.kt:178)
+3) theFaceEmojiIsWhole(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: cut off: 541 of 541.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.ToolsBOnDeviceTest.theFaceEmojiIsWhole(ToolsBOnDeviceTest.kt:234)
+4) someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest)
+java.lang.AssertionError: Failed to inject touch input.
+Can't retrieve node at index '0' of 'Text + EditableText contains '🚔 In jail' (ignoreCase: false)'
+There are no existing nodes for that selector.
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
+	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
+	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:88)
+	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:118)
 
 FAILURES!!!
-Tests run: 11,  Failures: 5
+Tests run: 26,  Failures: 4
 
 
 INSTRUMENTATION_CODE: -1
