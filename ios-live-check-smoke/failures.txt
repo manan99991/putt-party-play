@@ -1,4 +1,1 @@
-passed: 20
-	 Executed 6 tests, with 1 failure (0 unexpected) in 134.877 (134.882) seconds
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:72: error: -[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs] : XCTAssertLessThan failed: ("1856") is not less than ("1800") - startup: the main thread was blocked 1856 ms (bar 1800 ms) during launch — a startup freeze
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' failed (14.368 seconds).
+passed: 14
