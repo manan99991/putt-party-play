@@ -1,120 +1,272 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=withThingsInThem
+com.handytools.app.JoinedFaultsOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whatAToolCantDoIsSaidBeforeItIsBuilt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=withThingsInThem
+INSTRUMENTATION_STATUS: test=whatAToolCantDoIsSaidBeforeItIsBuilt
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=anEmptyFileIsCalledEmptyAndOfferedNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=anEmptyFileIsCalledEmptyAndOfferedNothing
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=theReadyJobPutsTheReceiptInTheExpenseSheet
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=theReadyJobPutsTheReceiptInTheExpenseSheet
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: numtests=42
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hugeText
+INSTRUMENTATION_STATUS: test=aLockedPdfAsksForItsPasswordAndOpens
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[alltools|split word: Documents, onboarding|loses words: Start, rest|split word: Volume, rest|split word: Summer night, sticker|loses words: Holographic, audiotags|split word: AUD-WA0004.m4a, post|loses words: T, post|loses words: I, post|split word: Instagram Reels, post|loses words: Instagram Reels, post|split word: Instagram Stories, post|loses words: Instagram Stories, post|split word: Instagram post, post|loses words: Instagram post, post|loses words: Y, post|loses words: YouTube Shorts, post|loses words: F, post|loses words: S, mileage|loses words: miles this month]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:111)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
-	at com.handytools.app.PagesOnDeviceTest.hugeText(PagesOnDeviceTest.kt:155)
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLockedPdfAsksForItsPasswordAndOpens
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theProductPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theProductPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=toolsThatNeedProSayItInEveryList
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=toolsThatNeedProSayItInEveryList
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=builtToolsShowTheRoughCutOutAndSwapIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=builtToolsShowTheRoughCutOutAndSwapIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBuiltToolPutsTheReceiptInTheExpenseSheet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBuiltToolPutsTheReceiptInTheExpenseSheet
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theSameLetterIsHiddenTheSameBothWays
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theSameLetterIsHiddenTheSameBothWays
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mediaStudioShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mediaStudioShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aSlowReaderIsWaitedForAndTheCountIsShown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aSlowReaderIsWaitedForAndTheCountIsShown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thePassportPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=thePassportPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBuiltToolAsksForALockedPdfsPassword
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBuiltToolAsksForALockedPdfsPassword
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=remindMeIsAReminderAndNotAListOfTools
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=remindMeIsAReminderAndNotAListOfTools
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theProPageSaysTheTrialItsLengthAndTheFirstCharge
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theProPageSaysTheTrialItsLengthAndTheFirstCharge
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aReaderThatNeverAnswersSaysWhichAndCanBeTriedAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aReaderThatNeverAnswersSaysWhichAndCanBeTriedAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=thirtyPhotosBecomeOnePdfSmallEnoughToSend
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=42
+INSTRUMENTATION_STATUS: stack=java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.handytools.app.tools.builder.BuilderScreenKt$ChainRunScreen$runBatch$2.invokeSuspend(BuilderScreen.kt:1141)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:223)
+	at android.app.ActivityThread.main(ActivityThread.java:7656)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@baa2641, Dispatchers.Main.immediate]
 
 INSTRUMENTATION_STATUS: stream=
-Error in hugeText(com.handytools.app.PagesOnDeviceTest):
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[alltools|split word: Documents, onboarding|loses words: Start, rest|split word: Volume, rest|split word: Summer night, sticker|loses words: Holographic, audiotags|split word: AUD-WA0004.m4a, post|loses words: T, post|loses words: I, post|split word: Instagram Reels, post|loses words: Instagram Reels, post|split word: Instagram Stories, post|loses words: Instagram Stories, post|split word: Instagram post, post|loses words: Instagram post, post|loses words: Y, post|loses words: YouTube Shorts, post|loses words: F, post|loses words: S, mileage|loses words: miles this month]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:111)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
-	at com.handytools.app.PagesOnDeviceTest.hugeText(PagesOnDeviceTest.kt:155)
+Process crashed while executing thirtyPhotosBecomeOnePdfSmallEnoughToSend(com.handytools.app.JoinedFaultsOnDeviceTest):
+java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+	at kotlin.collections.EmptyList.get(Collections.kt:37)
+	at kotlin.collections.EmptyList.get(Collections.kt:25)
+	at com.handytools.app.tools.builder.BuilderScreenKt$ChainRunScreen$runBatch$2.invokeSuspend(BuilderScreen.kt:1141)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loop(Looper.java:223)
+	at android.app.ActivityThread.main(ActivityThread.java:7656)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@baa2641, Dispatchers.Main.immediate]
 
-INSTRUMENTATION_STATUS: test=hugeText
+INSTRUMENTATION_STATUS: test=thirtyPhotosBecomeOnePdfSmallEnoughToSend
 INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=a3Buttons
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=a3Buttons
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=6
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_RESULT: stream=
-
-Time: 3,206.188
-There was 1 failure:
-1) hugeText(com.handytools.app.PagesOnDeviceTest)
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[alltools|split word: Documents, onboarding|loses words: Start, rest|split word: Volume, rest|split word: Summer night, sticker|loses words: Holographic, audiotags|split word: AUD-WA0004.m4a, post|loses words: T, post|loses words: I, post|split word: Instagram Reels, post|loses words: Instagram Reels, post|split word: Instagram Stories, post|loses words: Instagram Stories, post|split word: Instagram post, post|loses words: Instagram post, post|loses words: Y, post|loses words: YouTube Shorts, post|loses words: F, post|loses words: S, mileage|loses words: miles this month]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:111)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:90)
-	at com.handytools.app.PagesOnDeviceTest.hugeText(PagesOnDeviceTest.kt:155)
-
-FAILURES!!!
-Tests run: 6,  Failures: 1
-
-
-INSTRUMENTATION_CODE: -1
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
