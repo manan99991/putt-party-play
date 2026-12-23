@@ -1,8 +1,8 @@
-tool medicines
-whole medicines
+tool medreminder
+whole medreminder
 font 2.0
-tool medicines
-shot medicines-big
+tool medreminder
+shot medreminder-big
 font 1.0
 tool daydiary
 whole daydiary
