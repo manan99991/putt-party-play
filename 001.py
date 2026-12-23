@@ -1,0 +1,5 @@
+print(sh('getprop ro.build.version.release'), sh(f'dumpsys package {PKG} | grep -E "versionName|versionCode"'))
+put(*sorted(f for f in os.listdir(IN+'/files') if f.endswith(('.jpg','.png','.HEIC','.mp4','.mov'))),to='DCIM/Camera')
+put(*sorted(f for f in os.listdir(IN+'/files') if not f.endswith(('.jpg','.png','.HEIC','.mp4','.mov'))))
+print(len(ids('images/media')),'pictures', len(ids('video/media')),'videos'); sh('logcat -b crash -c')
+app(); shot('first'); ui()
