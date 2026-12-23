@@ -103,7 +103,7 @@ class CleanerKeepsOneOnDeviceTest {
         review(); tap("Select all"); assertTrue(says("Move 5 to Trash")); trash()
         until { says("Delete every copy?") }; Shots.save("cleaner-every-copy")
         assertEquals("nothing has gone", 6, left().values.sum())
-        tap("Keep one of each"); allow(); until { left() == mapOf('a' to 1, 'b' to 1, 'c' to 1) }
+        rule.onNode(hasText("Keep one of each") and hasAnyAncestor(hasTestTag("clean-every-copy")), useUnmergedTree = true).performClick(); rule.waitForIdle(); allow(); until { left() == mapOf('a' to 1, 'b' to 1, 'c' to 1) }
     }
     /** "Free 1 GB" takes from the same lists: it may offer the copies, never the last one. */
     @Test fun freeOneGigabyteNeverPicksTheLastCopy() {
