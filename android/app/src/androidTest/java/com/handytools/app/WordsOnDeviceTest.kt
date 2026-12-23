@@ -24,7 +24,7 @@ class WordsOnDeviceTest {
     @Test fun aLandlordGetsAMessageToSend() { h.open("thinking"); h.type(0, "my landlord won't fix the heating, what do I do"); h.tap("Think it through"); assertTrue(h.until(15, "Get it in writing")); h.shot("think-landlord"); assertTrue(h.find("Ready to send") != null) }
     @Test fun shorterKeepsTheRequest() {
         h.open("textstudio"); h.type(0, "Hi Sam, hope you had a good weekend. The team has been working on the new layout and it is coming along nicely. Can you send me the budget file by Friday? I also wanted to say the photos from the trip look great.")
-        h.tap("Shorten"); h.tap("Make it shorter"); assertTrue(h.until(20, "Kept what you ask for")); h.shot("text-shorter"); assertTrue(h.find("Hi Sam, Can you send me the budget file by Friday?") != null)
+        h.tap("Shorten"); h.tap("Make it shorter"); assertTrue(h.until(20, "Kept what you ask for")); h.shot("text-shorter"); assertTrue(h.says("send me the budget file by Friday?"))
         h.open("textstudio"); assertTrue("the draft is still there", h.until(10, "budget file"))
     }
 }

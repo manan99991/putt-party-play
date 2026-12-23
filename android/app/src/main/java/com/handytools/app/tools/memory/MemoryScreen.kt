@@ -225,9 +225,9 @@ fun MemoryScreen() {
                     }
                     Spacer(Modifier.size(12.dp))
                     Row {
-                        HSecondaryButton(com.handytools.app.I18n.t(if (e.video) "Open the video" else "Open the photo")) { openInGallery(ctx, e) }
+                        HSecondaryButton(com.handytools.app.I18n.t(if (e.video) "Open the video" else "Open the photo"), Modifier.weight(1f)) { openInGallery(ctx, e) }
                         Spacer(Modifier.size(8.dp))
-                        HPrimaryButton("Done") { viewing = null }
+                        HPrimaryButton("Done", Modifier.weight(1f)) { viewing = null }
                     }
                 }
             }

@@ -92,7 +92,7 @@ fun ThinkingScreen() {
         }
     }
 
-    PowerToolPage("thinking") {
+    PowerToolPage("thinking", compactHeader = answer != null) {
         val a = answer
         if (a == null) {
             OutlinedTextField(
@@ -156,7 +156,7 @@ private fun AnswerView(
 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(I18n.t(a.kind.label), style = MaterialTheme.typography.labelMedium, color = accent, modifier = Modifier.weight(1f))
-        HSecondaryButton(I18n.t("New")) { onNew() }
+        com.handytools.app.ui.HTextButton("New") { onNew() }
     }
     Spacer(Modifier.size(8.dp))
 

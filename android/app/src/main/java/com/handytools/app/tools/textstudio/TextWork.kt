@@ -50,7 +50,7 @@ object TextWork {
         if (keep.size < n) { val best = summarize(text, n).toSet(); for (i in all.indices) if (keep.size < n && all[i] in best) keep += i }
         // "Hi Sam," goes with the first line that stays.
         val hello = Regex("(?i)^\\s*((hi|hello|hey|dear)\\b[^,.!?\\n]{0,30}[,!])").find(text)?.groupValues?.get(1)?.takeIf { h -> keep.none { all[it].startsWith(h) } }
-        return (listOfNotNull(hello) + keep.sorted().map { all[it].trim() }).joinToString(" ")
+        return (hello?.let { "$it\n\n" } ?: "") + keep.sorted().joinToString(" ") { all[it].trim() }
     }
 
     /** Picks [count] real sentences by the distinct topic words each carries, never two that say the same thing. */

@@ -198,7 +198,7 @@ fun StitchToolScreen() {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 SectionLabel("${sources.size} ${I18n.t("in this order")}")
                 Spacer(Modifier.weight(1f))
-                HSecondaryButton(I18n.t("Reverse order")) { sources = sources.reversed(); result = null; seams = emptyList() }
+                com.handytools.app.ui.HTextButton("Reverse order") { sources = sources.reversed(); result = null; seams = emptyList() }
             }
             Spacer(Modifier.height(6.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -217,11 +217,11 @@ fun StitchToolScreen() {
                 Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${i + 1}", Modifier.width(24.dp), color = Handy.palette.textSecondary)
                     Spacer(Modifier.weight(1f))
-                    if (i > 0) HSecondaryButton(I18n.t("Up"), Modifier.testTag("stitch-up-$i")) { move(i, -1) }
+                    if (i > 0) com.handytools.app.ui.HTextButton("Up", Modifier.testTag("stitch-up-$i")) { move(i, -1) }
                     Spacer(Modifier.width(6.dp))
-                    if (i < sources.size - 1) HSecondaryButton(I18n.t("Down"), Modifier.testTag("stitch-down-$i")) { move(i, 1) }
+                    if (i < sources.size - 1) com.handytools.app.ui.HTextButton("Down", Modifier.testTag("stitch-down-$i")) { move(i, 1) }
                     Spacer(Modifier.width(6.dp))
-                    HSecondaryButton(I18n.t("Remove"), Modifier.testTag("stitch-remove-$i")) { removeAt(i) }
+                    com.handytools.app.ui.HTextButton("Remove", Modifier.testTag("stitch-remove-$i")) { removeAt(i) }
                 }
             }
             Spacer(Modifier.height(8.dp))

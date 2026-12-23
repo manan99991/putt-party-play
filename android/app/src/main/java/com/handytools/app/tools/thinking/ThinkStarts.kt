@@ -42,7 +42,7 @@ internal object ThinkStarts {
     private val children = "\\b(kids?|child(ren)?|son|daughter|toddler|baby|grandkids)\\b"
 
     private fun trip(t: String, k: Kind): Answer {
-        val where = place(t); val n = days(t) ?: 3; val kids = has(t, children); val there = where ?: "there"
+        val where = place(t); val n = days(t) ?: 3; val kids = has(t, children)
         val plan = ArrayList<String>()
         plan += "Day 1: arrive, drop the bags, a walk near where you stay, an easy early dinner."
         if (n >= 3) plan += "Day 2: the one big thing you came for in the morning, lunch nearby, something light in the afternoon."
@@ -56,7 +56,7 @@ internal object ThinkStarts {
                 Section("Book before anything else", listOf("How you get there and where you sleep: they set the dates and most of the cost.", "The one or two things that sell out: a famous museum, a boat, a show.", "A table for the evening you arrive.")),
                 Section("Pack", listOfNotNull("ID, cards and a little cash", "Chargers and a battery", "Medicines for a day more than you need", "A layer for the evening and shoes you can walk in", if (kids) "Snacks, wipes, one favourite toy, a change of clothes in the day bag" else null)),
             ),
-            steps = listOf(Step("Fix the dates and what you can spend", 10), Step("Compare two ways to get $there and two places to stay", 30), Step("Write down three things you'd be sad to miss, and check their opening days", 20), Step("Book the journey and the bed", 20)),
+            steps = listOf(Step("Fix the dates and what you can spend", 10), Step("Compare two ways to get there and two places to stay", 30), Step("Write down three things you'd be sad to miss, and check their opening days", 20), Step("Book the journey and the bed", 20)),
             recommendation = "Settle the dates and the bed today. The rest can wait a week.",
             followUps = listOf("What should we pack?", "Find places to eat"))
     }

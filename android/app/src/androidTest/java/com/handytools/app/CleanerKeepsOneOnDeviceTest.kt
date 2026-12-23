@@ -120,8 +120,9 @@ class CleanerKeepsOneOnDeviceTest {
         assertEquals(listOf(added.subList(0, 3).toSet()), engine.wholeSets(ctx, added.subList(0, 3) + added[5]).map { it.toSet() })
         assertTrue(engine.wholeSets(ctx, added.subList(0, 2)).isEmpty()); assertTrue(engine.wholeSets(ctx, listOf(added[5])).isEmpty())
         open = ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "cleanup"))
-        tap("Quick Sort"); until { says("Quick 20") }; tap("Quick 20"); until { says("Delete") }
-        repeat(20) { if (left().isNotEmpty() && !says("Your delete pile")) { runCatching { rule.onNodeWithTag("quicksort-delete").performClick() }; rule.waitForIdle() } }
+        fun there(t: String) = rule.onAllNodes(hasTestTag(t)).fetchSemanticsNodes().isNotEmpty()
+        tap("Quick Sort: swipe"); until { there("quicksort-recent") }; rule.onNodeWithTag("quicksort-recent").performClick(); until { there("quicksort-delete") }; Shots.save("quicksort-card")
+        repeat(20) { if (there("quicksort-delete")) { rule.onNodeWithTag("quicksort-delete").performClick(); rule.waitForIdle() } }
         until { says("Your delete pile") }; Shots.save("quicksort-pile"); rule.onNodeWithTag("quicksort-delete-pile").performClick(); until { says("Delete every copy?") }; Shots.save("quicksort-every-copy")
         assertEquals("nothing has gone", 6, left().values.sum())
         rule.onNode(hasText("Keep one of each") and hasAnyAncestor(hasTestTag("quicksort-every-copy")), useUnmergedTree = true).performClick(); rule.waitForIdle(); allow(); until { left()['a'] == 1 && left()['b'] == 1 }
