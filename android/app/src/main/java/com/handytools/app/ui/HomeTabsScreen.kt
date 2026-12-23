@@ -364,7 +364,6 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             }
         }
         Spacer(Modifier.height(HandyTokens.Space8))
-        if (com.handytools.app.tools.KeptPages.ready != null) { com.handytools.app.tools.ReadyLine { onOpen(it) }; Spacer(Modifier.height(HandyTokens.Space8)) }
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
@@ -482,6 +481,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"),
                 ) { onOpen("untangle") }
             }
+            // A job that finished while its page was closed: a small line, under what's always here.
+            com.handytools.app.tools.ReadyLine { onOpen(it) }
             // One more card at most (iPhone parity): Home stays one screen without scrolling, so the extra "for you"
             // cards are capped to the single most useful one rather than stacking and pushing the grid off-screen.
             cards.filter { it.kind != "car" && it.kind !in HealthTools.cardLooks }.take(1).let { extra -> if (extra.isNotEmpty()) {

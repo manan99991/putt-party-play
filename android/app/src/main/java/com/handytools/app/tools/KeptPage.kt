@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.material3.Text
@@ -55,6 +57,9 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     private var running = 0
     private var unseen = false
     private var began = 0L
+    private var seenAt = 0L
+    /** How long the page was looked at. One left at once was only passed through: its job isn't news. */
+    private var stayed = Long.MAX_VALUE
     private val key = "page-$route"
 
     /** One thing the page remembers, by [name]. Made by [init] the first time only. */
@@ -78,11 +83,11 @@ class KeptPage internal constructor(private val app: Context, val route: String)
         if (stopped) { KeptPages.drop(this); return }
         unseen = true
         // Still in Tenzy on another page: a line at the bottom says so. Away from Tenzy: a notification does.
-        if (KeepGoing.onScreen()) { if (System.currentTimeMillis() - began > 5_000) { KeptPages.readyAt = System.currentTimeMillis(); KeptPages.ready = route } } else note()
+        if (KeepGoing.onScreen()) { if (System.currentTimeMillis() - began > 5_000 && stayed > 4_000) { KeptPages.readyAt = System.currentTimeMillis(); KeptPages.ready = route } } else note()
     }
 
-    internal fun opened() { open = true; unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
-    internal fun closed() { open = false; if (running == 0 && !unseen) KeptPages.drop(this) }
+    internal fun opened() { open = true; seenAt = System.currentTimeMillis(); unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
+    internal fun closed() { open = false; stayed = System.currentTimeMillis() - seenAt; if (running == 0 && !unseen) KeptPages.drop(this) }
 
     private fun note() {
         if (!Permissions.canPostNotifications(app)) return
@@ -127,10 +132,13 @@ fun ReadyLine(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     val r = KeptPages.ready ?: return
     // Old news isn't news: half an hour later it's gone.
     if (System.currentTimeMillis() - KeptPages.readyAt > 30 * 60_000L) { androidx.compose.runtime.SideEffect { KeptPages.ready = null }; return }
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(HandyColors.Accent)
-        .clickable { KeptPages.ready = null; onOpen(r) }.padding(horizontal = 16.dp, vertical = 14.dp).testTag("ready-line"), verticalAlignment = Alignment.CenterVertically) {
-        Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = HandyColors.OnAccent, fontSize = 15.sp, maxLines = 2)
-        Text(I18n.t("Open"), color = HandyColors.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+    val ink = androidx.compose.material3.MaterialTheme.colorScheme
+    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(ink.surface)
+        .clickable { KeptPages.ready = null; onOpen(r) }.padding(start = 14.dp).testTag("ready-line"), verticalAlignment = Alignment.CenterVertically) {
+        Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = ink.onSurface, fontSize = 13.sp, maxLines = 2)
+        Text(I18n.t("Open"), color = ink.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        androidx.compose.material3.IconButton({ KeptPages.ready = null }, Modifier.testTag("ready-close")) {
+            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.Close, I18n.t("Close"), Modifier.size(16.dp), tint = ink.onSurface) }
     }
 }
 
