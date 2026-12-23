@@ -1,0 +1,6 @@
+Starting: Intent { act=android.intent.action.SEND typ=image/jpeg flg=0x1 pkg=com.tenzy.toolkit (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+WAITED IN VAIN for ['receipt']
+{Back} | This file couldn't be opened | The app it came from didn't let Tenzy read it. Share it again from there.
+
+[28 s]
