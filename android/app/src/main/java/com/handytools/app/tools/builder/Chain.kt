@@ -737,6 +737,9 @@ object ChainPlanner {
     }
 
     /** "…and email it" / "…then text it": how the tool should end, when the sentence says. Null leaves it at Save or share. */
+    /** PNG or JPG: what it should become, not what it is ("turn a png into a jpg"). */
+    fun format(s: String): String = Regex("""\b(?:in ?to|to|as|into|in) (?:an? )?(?:\w+ )?(png|jpe?g)s?\b""").findAll(s).lastOrNull()?.let { if (it.groupValues[1] == "png") "PNG" else "JPG" } ?: if (s.contains("png") && !s.contains("jpg") && !s.contains("jpeg")) "PNG" else "JPG"
+
     fun ending(clean: String): Finish? {
         PlanReader.ending(clean)?.let { return it }
         val s = " $clean "
@@ -985,7 +988,7 @@ object ChainPlanner {
         val posting = has(" post", "social", "instagram", "facebook", "online", "publicly")
         if (posting || has("location", "gps", "exif", "metadata", "safe to share", "safe-to-share", "strip", "personal", "sensitive", "confidential")) steps.add(Step(Block.STRIP_LOCATION))
         if (has("35x45", "35 x 45", "pixels", "pixel size", " px")) steps.add(Step(Block.RESIZE_PHOTO, mapOf("size" to if (has("35x45", "35 x 45")) "413x531" else "600x600")))
-        if (has("png", "jpg", "jpeg", "convert", "format")) steps.add(Step(Block.CONVERT, mapOf("format" to if (s.contains("png")) "PNG" else "JPG")))
+        if (has("png", "jpg", "jpeg", "convert", "format")) steps.add(Step(Block.CONVERT, mapOf("format" to format(s))))
         if (posting || has("shrink", "smaller", "compress", "reduce", "under ", " mb", " kb", "email", "upload", "size")) {
             // "under 50 kb" is common for upload forms; a kilobyte figure wins over the megabyte default.
             val kb = number(s, "kb", "kilobyte")

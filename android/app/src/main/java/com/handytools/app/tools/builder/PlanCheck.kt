@@ -89,7 +89,7 @@ object PlanComplete {
         return out
     }
 
-    private val LONG = Regex("""(\d+) ?-?(s\b|sec|minute|min\b)""")
+    private val LONG = Regex("""(\d+) ?-?(?:first |last |primi |premi[eè]res? |primeros |ersten )?(s\b|sec|minute|min\b)""")
     fun trim(s: String): Map<String, String> {
         val m = LONG.find(s); val n = m?.groupValues?.get(1)?.toIntOrNull() ?: 30; val secs = if (m != null && m.groupValues[2].startsWith("m")) n * 60 else n
         return mapOf("side" to if (Regex("""\blast\b|\bthe end\b""").containsMatchIn(s)) "last" else "first", "secs" to maxOf(1, secs).toString())
@@ -101,6 +101,18 @@ object PlanComplete {
         Block.RESIZE_PHOTO -> Regex("""\b(\d{2,4}) ?(?:x|×|by) ?(\d{2,4})\b""").find(s)?.let { m -> val (w, h) = m.destructured; step.copy(settings = step.settings + ("size" to if (w == "35" && h == "45") "413x531" else "${w}x$h")) } ?: step
         Block.VIDEO_TRIM -> if (LONG.containsMatchIn(s)) step.copy(settings = step.settings + trim(s)) else step
         else -> step
+    }
+
+    /** A step with everything the sentence says about it: how small, which pages, which language. */
+    fun filled(s: String, ask: String, step: Step): Step {
+        val st = step.copy(settings = defaults(step.block) + step.settings); val mb = Regex("""\b(\d+(?:\.\d+)?) ?(mb|megabytes?|kb)\b""").find(s)?.let { (it.groupValues[1].toDoubleOrNull() ?: return@let null) / if (it.groupValues[2] == "kb") 1000.0 else 1.0 }
+        return when (step.block) {
+            Block.SHRINK -> mb?.let { st.copy(settings = st.settings + ("mb" to it.toString())) } ?: st
+            Block.VIDEO_SHRINK, Block.PDF_SHRINK -> mb?.let { st.copy(settings = st.settings + ("mb" to maxOf(1, it.toInt()).toString())) } ?: st
+            Block.TRANSLATE -> PlanReader.language(s)?.let { st.copy(settings = st.settings + ("to" to it)) } ?: st
+            Block.PDF_PAGES -> PlanReader.pages(s)?.let { st.copy(settings = st.settings + ("pages" to it)) } ?: st
+            else -> settle(st, ask, s)
+        }
     }
 
     /** The words after "saying", "that says", "with the words", or in quotes. */

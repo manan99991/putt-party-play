@@ -288,7 +288,7 @@ class SeveralFilesOnDeviceTest {
             com.handytools.app.tools.builder.BuilderScreen() } } } }) }
         rule.waitForIdle(); rule.onAllNodesWithText("Photo").onFirst().performScrollTo().performClick(); until { there("these-count") }; assertTrue(says("4 photos"))
         rule.onNodeWithTag("describe-field").performTextInput("read my receipts into Excel"); shot("builder-four-picked"); tap("these-build")
-        until { says("Name your tool") || says("Save") }; rule.onAllNodesWithText("Save").onFirst().performScrollTo().performClick()
+        until { there("plan-page") }; assertEquals("nothing is kept before it's agreed to", 0, ChainStore.load(ctx).size); shot("builder-four-plan"); tap("plan-build")
         until(150_000) { File(ctx.cacheDir.path).listFiles()!!.any { it.extension == "xlsx" && it.length() > 0 } }
         until { there("table-view") && says("CORNER MARKET") }; shot("builder-four-in-one-sheet"); assertTrue("named for what it is", ctx.cacheDir.listFiles()!!.any { it.name.matches(Regex("Receipts \\d{4}-\\d{2}-\\d{2}\\.xlsx")) })
         check(rows(ctx.cacheDir.listFiles()!!.filter { it.extension == "xlsx" }.maxByOrNull { it.lastModified() }!!))

@@ -239,10 +239,22 @@ class JoinedFaultsOnDeviceTest {
 
     /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
     @Test fun whatItWillDoIsSaidAndTheNearestIsOffered() {
-        inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("builder-does") }
-        rule.onNode(hasTestTag("builder-does")).assertIsDisplayed(); assertTrue(says("This will: Sketch, comic or pop art, then Shrink to size.")); assertFalse("not the sentence as its name", says("Make my photo black and white and shrink it")); Shots.save("joined-this-will")
+        inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") }
+        assertTrue(says("1. Change the look: Black and white") && says("2. Make the photo smaller than 2 MB")); assertEquals("nothing is saved before Build it", 0, com.handytools.app.tools.builder.ChainStore.load(ctx).size); Shots.save("joined-plan")
+        rule.onNode(hasTestTag("plan-change-0")).performScrollTo().performClick(); until { tag("plan-swap-0") }; Shots.save("joined-plan-change")
+        rule.onNode(hasTestTag("plan-remove-1")).performScrollTo().performClick(); until { !tag("plan-line-1") }; rule.onNode(hasTestTag("plan-edit")).performScrollTo().assertIsDisplayed()
+        rule.onNode(hasTestTag("plan-build")).performScrollTo().performClick(); until { !tag("plan-page") && com.handytools.app.tools.builder.ChainStore.load(ctx).size == 1 }
+        assertEquals(listOf(Block.ART_FILTER), com.handytools.app.tools.builder.ChainStore.load(ctx).single().steps.map { it.block }); Shots.save("joined-plan-built")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "add rain sounds to my video" }; page("builder"); until { tag("builder-near-0") }; Shots.save("joined-nearest")
         assertTrue("why, in words", says("add rain sounds to my video")); rule.onNode(hasTestTag("builder-near-0")).performScrollTo().performClick(); until { !tag("builder-near-0") }
+    }
+
+    /** Words that don't say which way round get one question with two buttons; the answer is a plan, still not a tool. */
+    @Test fun anUnclearRequestIsAskedAboutFirst() {
+        inst.runOnMainSync { BuilderHandoff.ask = "split pdf pages 3-5" }; page("builder"); until { tag("which-way") }; assertTrue(says("What should happen to page 3-5?")); Shots.save("joined-which-way")
+        rule.onNode(hasTestTag("which-first")).performScrollTo().performClick(); until { tag("plan-page") }; assertTrue(says("1. Keep only these pages: 3-5")); assertEquals(0, com.handytools.app.tools.builder.ChainStore.load(ctx).size)
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "lock my pdf with a password" }; page("builder"); until { tag("plan-page") }; rule.onNode(hasTestTag("plan-build")).assertIsNotEnabled(); Shots.save("joined-plan-password")
+        rule.onNode(hasSetTextAction()).performScrollTo().performTextInput("maple7"); until { runCatching { rule.onNode(hasTestTag("plan-build")).assertIsEnabled() }.isSuccess }
     }
 
     /** Someone who only wants a password doesn't send out a contract stamped CONFIDENTIAL. */
@@ -276,9 +288,9 @@ class JoinedFaultsOnDeviceTest {
     // Describe it: what can't be done is said at the top, before anything is built
 
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
-        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
-        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
-        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("builder-hint") }; rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("on a beach")); Shots.save("joined-beach")
+        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("plan-hint") }
+        assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("plan-not") || tag("built-in-not") }; assertTrue(says("Not included:")); Shots.save("joined-beach")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") && says("No tool does that, but Tenzy can remind you.") }; Shots.save("joined-remind-offer")
         rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }

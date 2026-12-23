@@ -13,7 +13,7 @@ object PlannerCases {
         "make this photo smaller than 2 mb" to "SHRINK",
         "compress my pictures so i can email them" to "SHRINK|mail",
         "remove the location from my photos before i share them" to "STRIP_LOCATION",
-        "take the gps data out of this picture and send it on whatsapp" to "STRIP_LOCATION|message",
+        "take the gps data out of this picture and send it on whatsapp" to "STRIP_LOCATION|whatsapp",
         "cut out the background of this photo" to "CUTOUT",
         "remove background from product photo" to "CUTOUT",
         "make my photo look better brighter and sharper" to "ENHANCE",
@@ -99,7 +99,7 @@ object PlannerCases {
         "i need a tool that takes a photo of my id puts a watermark that says for rental only and makes it under one megabyte" to "WATERMARK,SHRINK",
         "every morning read me a summary of this text" to "SUMMARIZE",
         "build me a tool that reads a menu in french and tells me in english" to "TRANSLATE",
-        "take my long video make it shorter and smaller and send it on whats app" to "VIDEO_SHRINK|message",
+        "take my long video make it shorter and smaller and send it on whats app" to "VIDEO_SHRINK|whatsapp",
         "convert this photo of a document into a pdf and lock it with a password" to "PHOTO_PDF",
         "pic of a whiteboard into tasks and email them to my team" to "ACTION_ITEMS|mail")
 
@@ -595,7 +595,7 @@ object PlannerCases {
         Triple("check this link before I open it", "SCAM_CHECK", "!"),
         Triple("make this pdf into an audiobook", "PDF_TEXT,READ_ALOUD", "!"),
         Triple("Lies mir diesen Brief vor", "READ_TEXT,READ_ALOUD", "!"),
-        Triple("resume este texto y mándalo por whatsapp", "SUMMARIZE|message", "!"),
+        Triple("resume este texto y mándalo por whatsapp", "SUMMARIZE|whatsapp", "!"),
         Triple("take the sticker off my photo", "CANNOT", "STICKER"),
         Triple("put a sticker on my photo", "CANNOT", "STICKER"),
         Triple("delete everything after page 10 in this pdf", "@pdfpages", ""),

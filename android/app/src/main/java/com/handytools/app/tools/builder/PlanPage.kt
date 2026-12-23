@@ -1,0 +1,91 @@
+package com.handytools.app.tools.builder
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import com.handytools.app.I18n
+import com.handytools.app.ui.*
+
+/** The name a tool goes by on Home. */
+internal fun toolLabel(route: String): String = I18n.t(HomeShelves.jobName(route) ?: SEARCHABLE.firstOrNull { it.route == route }?.name ?: if (route == "ask") "Ask your stuff" else "Tenzy")
+/** Those of [routes] this version has. */
+internal fun here(routes: List<String>): List<String> = routes.filter { r -> SEARCHABLE.any { it.route == r } }
+
+/** The nearest tools, each a tap away, with what was picked already in it. */
+@Composable
+internal fun NearestTools(routes: List<String>, title: String, open: (String) -> Unit) {
+    if (routes.isEmpty()) return
+    Text(I18n.t(title), Modifier.padding(top = HandyTokens.Space8), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+    routes.forEachIndexed { i, r -> HSecondaryButton(toolLabel(r), Modifier.testTag("builder-near-$i")) { open(r) } }
+}
+
+/** One short question before anything is planned: which way round. */
+@Composable
+internal fun WhichWay(q: Describe.Said.Ask, said: String, onPick: (String) -> Unit, onBack: () -> Unit) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("which-way"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+        ToolHeader(I18n.t(q.question), I18n.f("You asked: %@", said))
+        HPrimaryButton(q.first.first, Modifier.testTag("which-first")) { onPick(q.first.second) }
+        HPrimaryButton(q.second.first, Modifier.testTag("which-second")) { onPick(q.second.second) }
+        HTextButton("Say it another way", Modifier.fillMaxWidth()) { onBack() }
+    }
+}
+
+/** What a described tool will do, step by step, before it exists. Nothing is saved or run until "Build it". */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PlanPage(plan: Describe.Said.Plan, said: String, files: String?, hint: String?, onBuild: (Chain) -> Unit, onChange: (Chain) -> Unit, onOpen: (String) -> Unit, onBack: () -> Unit) {
+    var c by remember(plan) { mutableStateOf(plan.chain) }
+    // A password that isn't there yet is asked for on the page.
+    var open by remember(plan) { mutableStateOf(plan.chain.steps.indexOfFirst { Describe.waits(it) }) }
+    var swap by remember { mutableStateOf(-1) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val lines = Describe.lines(c)
+    val waits = c.steps.any { Describe.waits(it) }
+    val nothing = c.steps.isEmpty() && lines.isEmpty()
+    val problem = if (nothing || c.steps.isEmpty()) null else c.problem()
+    fun set(i: Int, s: Step) { c = c.copy(steps = c.steps.toMutableList().also { it[i] = s }) }
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter).testTag("plan-page"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+        ToolHeader(I18n.t("This will:"), I18n.f("You asked: %@", said))
+        files?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary) }
+        HCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                if (nothing) Text(I18n.t("Nothing is left to do. Change it, or say it another way."), Modifier.testTag("plan-empty"), style = MaterialTheme.typography.bodyLarge)
+                lines.forEachIndexed { n, l ->
+                    if (n > 0) HorizontalDivider(color = Handy.palette.border)
+                    Text("${n + 1}. ${l.text}", Modifier.fillMaxWidth().testTag("plan-line-$n"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                    val i = l.step
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                        if (i != null) TextButton({ open = if (open == i) -1 else i }, Modifier.testTag("plan-change-$n").semantics { contentDescription = I18n.t("Change") + ": " + l.text }) { Text(I18n.t("Change")) }
+                        TextButton({ open = -1; c = Describe.without(c, l) }, Modifier.testTag("plan-remove-$n").semantics { contentDescription = I18n.t("Remove") + ": " + l.text }) { Text(I18n.t("Remove")) }
+                    }
+                    if (i != null && open == i) {
+                        StepSettings(c.steps[i]) { set(i, it) }
+                        val others = remember(c, i) { Describe.instead(c, i).filter { ExtraSteps.unavailable(ctx, it) == null } }
+                        if (others.isNotEmpty()) Box {
+                            TextButton({ swap = i }, Modifier.testTag("plan-swap-$n")) { Text(I18n.t("Do something else instead")) }
+                            DropdownMenu(swap == i, { swap = -1 }) { others.forEach { b -> DropdownMenuItem(text = { Text(I18n.t(b.title)) }, onClick = { swap = -1; set(i, Step(b, defaults(b))) }) } }
+                        }
+                    }
+                }
+            }
+        }
+        if (plan.not.isNotEmpty()) {
+            Text(I18n.fmt("Not included: %@.", plan.not.joinToString(", ") { I18n.t(it) }), Modifier.testTag("plan-not"), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+            plan.elsewhere?.let { r -> HTextButton(I18n.f("For that part, open “%@”.", toolLabel(r)), Modifier.testTag("plan-elsewhere")) { onOpen(r) } }
+        }
+        hint?.let { Text(I18n.t(it), Modifier.testTag("plan-hint"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground) }
+        problem?.let { Text(it, Modifier.testTag("plan-problem"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
+        HPrimaryButton("Build it", Modifier.testTag("plan-build"), enabled = !nothing && problem == null && !waits) { onBuild(c) }
+        HSecondaryButton("Change it", Modifier.testTag("plan-edit")) { onChange(c) }
+        Text(I18n.t("Nothing is saved or run until you tap Build it."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        NearestTools(here(plan.near), "Not what you meant? Open one of these:") { onOpen(it) }
+        HTextButton("Say it another way", Modifier.fillMaxWidth().testTag("plan-back")) { onBack() }
+    }
+}

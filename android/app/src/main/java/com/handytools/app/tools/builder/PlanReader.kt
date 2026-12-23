@@ -193,7 +193,7 @@ object PlanReader {
         fun like(p: String): Boolean = Regex(p).containsMatchIn(s)
         if (like("""\b(?:and|then|or|to|can|i|just|will|please|to be|and then) e?-?mails? (?:it|them|me|this|that|to|my|the|a|him|her|everyone|when)?\b|\be-?mail (?:it|them|me|to|a copy|everyone|him|her|my|this|these|those)\b|\b(?:by|via|on|over|through|in an?|as an?|to my|enough to|i can) e-?mail\b|\binto an? .{0,16}e-?mail\b|\band e-?mail\b|\b(?:send|sends|sent) .{0,40}\be-?mail\b""") &&
            (!like("""\bemail address(?:es)?\b""") || like("""\bsend\b|\bemail it\b"""))) { return Finish("mail", "") }
-        if (like("""\b(?:by|via|as a) (?:text|sms|message)\b|\b(?:and|then) text (?:it|them|to)?\b|\btext (?:it|them|this) to\b|\b(?:send|share|sends) .{0,26}(?:on|over|via|by|through|to|in) .{0,10}(?:whats ?app|imessage|messenger|telegram|text)\b|\bsend a (?:text|message)\b""")) { return Finish("message", "") }
+        if (like("""\b(?:by|via|as a) (?:text|sms|message)\b|\b(?:and|then) text (?:it|them|to)?\b|\btext (?:it|them|this) to\b|\b(?:send|share|sends) .{0,26}(?:on|over|via|by|through|to|in) .{0,10}(?:whats ?app|imessage|messenger|telegram|text)\b|\bsend a (?:text|message)\b""")) { return Finish(if (like("""\bwhats ?app\b""")) "whatsapp" else "message", "") }
         return null
     }
 
