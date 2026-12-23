@@ -75,6 +75,30 @@ class SafetyFixesOnDeviceTest {
         for (t in listOf(1.0, 9.0)) { val b = frame(out, t); assertTrue("covered at $t", Color.red(b.getPixel(b.width / 2, b.height / 2)) > 200) }
     }
 
+    private fun faces(b: Bitmap): Int = runBlocking { com.google.mlkit.vision.face.FaceDetection.getClient().process(InputImage.fromBitmap(b, 0)).await().size }
+
+    /** A whole face that wanders over the picture for six seconds: none may be found in the clean video, at any moment. */
+    @Test fun aFaceThatMovesIsCoveredAllTheWay() {
+        val whole = InstrumentationRegistry.getInstrumentation().context.assets.open("tools-a/person.jpg").use { android.graphics.BitmapFactory.decodeStream(it) }
+        val face = Bitmap.createScaledBitmap(whole, 560, 560 * whole.height / whole.width, true)
+        val page = Bitmap.createBitmap(1280, 720, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(200, 210, 220)) }
+        val png = File(ctx.cacheDir, "wall-${System.nanoTime()}.png").also { f -> f.outputStream().use { page.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        val over = TimedOverlay({ face to 1f }, anchorAt = { t -> (-0.5 + t / 6).toFloat() to (0.1 * kotlin.math.sin(t * 2)).toFloat() })
+        val item = EditedMediaItem.Builder(MediaItem.Builder().setUri(Uri.fromFile(png)).setImageDurationMs(6_000).build()).setFrameRate(30)
+            .setEffects(Effects(emptyList(), listOf(OverlayEffect(ImmutableList.of<TextureOverlay>(over))))).build()
+        val made = File(ctx.cacheDir, "face-${System.nanoTime()}.mp4"); val out = File(ctx.cacheDir, "face-clean-${System.nanoTime()}.mp4")
+        val times = (0..18).map { 0.05 + it * 0.31 }
+        runBlocking {
+            assertNull(VideoJob.run({}) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(Composition.Builder(listOf(EditedMediaItemSequence(listOf(item)))).build(), made.absolutePath) } })
+        }
+        assertTrue("the test's own video has to show a face", times.count { faces(frame(made, it)) > 0 } >= 14)
+        val r = runBlocking { ScrubberEngine.scrubVideo(ctx, Uri.fromFile(made), out, faces = true, text = true) }
+        assertNull(r.why, r.why); assertTrue(r.found)
+        listOf(0.36, 3.15, 5.0).forEachIndexed { i, t -> frame(out, t).let { b -> File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "scrub-face-$i.jpg").outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 80, it) } } }
+        val left = times.filter { faces(frame(out, it)) > 0 }
+        log("faces left at $left"); assertTrue("a face can be seen at $left", left.isEmpty())
+    }
+
     @Test fun aVideoWithNothingPrivateSaysSo() {
         val page = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(90, 150, 200)) }
         val png = File(ctx.cacheDir, "sky-${System.nanoTime()}.png").also { f -> f.outputStream().use { page.compress(Bitmap.CompressFormat.PNG, 100, it) } }

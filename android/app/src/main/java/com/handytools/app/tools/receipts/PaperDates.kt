@@ -33,6 +33,23 @@ object PaperDates {
     /** The first time of day written in [s]. */
     fun timeIn(s: String): LocalTime? = time(Regex("(?i)(?<![\\d:/.])(?:$TIME)").find(s))
 
+    private val nearly = Regex("(?<![0-9A-Za-z/])([0-9OoBIlS|]{1,4})(?:\\s?([/])\\s?|([.\\-]))([0-9OoBIlS|]{1,2})(?:\\s?\\2\\s?|\\3)(2[0Oo][0-9OoBIlS|]{2}|[0-9OoBIlS|]{2})(?=\\d{1,2}:\\d\\d|[^0-9A-Za-z/]|$)")
+    private val lostSlash = Regex("(?<![\\d/])(0?[1-9]|[12]\\d|3[01])(?:/([0-3]\\d)[1Il|]?|[1Il|]([0-3]\\d)/)(20[1-4]\\d)(?!\\d)")
+    /**
+     * The numbers of a day put right where the camera took a letter for one ("0B/11/2022", "12/l4/2026"), put air round the slashes, ran the time into
+     * the year ("12/14/20265:42 PM") or missed a slash ("12/1412026"): the day was lost and today's stood in for it. Only what is shaped like a day changes.
+     */
+    fun mended(text: String): String {
+        val a = nearly.replace(text) { m ->
+            val g = m.groupValues; val all = g[1] + g[4] + g[5]
+            if (all.count { it.isDigit() } < 4 || (g[3].isNotEmpty() && all.all { it.isDigit() } && text.getOrNull(m.range.last + 1)?.isDigit() != true)) return@replace m.value
+            fun d(s: String) = s.map { "OoBIl|S".indexOf(it).let { i -> if (i < 0) it else "0081115"[i] } }.joinToString("").let { it }
+            val sep = g[2].ifEmpty { g[3] }
+            d(g[1]) + sep + d(g[4]) + sep + d(g[5]) + if (text.getOrNull(m.range.last + 1)?.isDigit() == true) " " else ""
+        }
+        return lostSlash.replace(a) { m -> val g = m.groupValues; g[1] + "/" + g[2].ifEmpty { g[3] } + "/" + g[4] }
+    }
+
     /** "05/06/2026" is the day first where people write it so ([dayFirstHere]), unless it can't be. */
     fun all(text: String, today: LocalDate = LocalDate.now(), dayFirstHere: Boolean = false): List<Found> {
         val out = ArrayList<Found>()

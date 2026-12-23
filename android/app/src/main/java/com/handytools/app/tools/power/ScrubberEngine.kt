@@ -295,9 +295,11 @@ internal object ScrubberEngine {
             val a = looks.getOrNull(k)?.second.orEmpty(); val b = looks.getOrNull(k + 1)?.second.orEmpty()
             out += a; out += b
             for (x in a) for (y in b) if (x.near(y)) out += x.with(y)
+            // Lost from sight for a moment and there again (a turned head, a blurred word): it was there all along.
+            for ((t0, before) in looks) if (t0 <= t && t - t0 <= LOST) for ((t1, later) in looks) if (t1 > t && t1 - t0 <= LOST) for (x in before) for (y in later) if (x.near(y)) out += x.with(y)
             return out.toList()
         }
-        companion object { const val EVERY = 0.2; const val AROUND = 0.45 }
+        companion object { const val EVERY = 0.2; const val AROUND = 0.45; const val LOST = 2.0 }
     }
 
     /** Looks through the whole clip. Null when it couldn't be looked at properly: then nothing may be called clean. */

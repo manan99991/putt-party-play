@@ -4,16 +4,13 @@ For the shared-parts fixer. Nothing here is done by me: these files aren't mine.
 
 ## Lines to change
 
+Done in the port since (61da02a7), so taken off this list: the page for one shared file, the lines under its jobs, result names, button heights, words beside a switch.
+
 | Where | Change | Why |
 |---|---|---|
-| tools/builder/BuilderScreen.kt:84-111 (one shared or opened file) | Offer the real tools for that file, as the iPhone's ToolHandoff.swift:52 does: PDF → Sign, Fill, Redact, Annotate, Organize, Convert, Protect, Searchable, Fit; photo → Photo Studio, Scrubber, Fit, Long Screenshot, Business Cards, Menu, Planner, Receipts, Data Grabber, Warranty; video → Video, Video Studio, Social Video, Fit | Finding 2 in the report. The only blocked job in my group that I can't reach. |
-| The same page | The whole row tappable, not only "Run"; the shared file's picture and name on top; a locked or damaged file said so before the list | "Pick one. It runs right away", but a tap on the name does nothing. |
-| The same page | The line under a ready-made job says what the job does | "Photos into one collage: Strip location", "Join PDFs into one: Keep some pages". |
 | tools/builder/VideoSteps.kt:131-142 `vertical(blurredEdges = true)` | Use `TallVideo.make(ctx, uri, progress)` (tools/postit) or the effect `ReadyToPost.TallFrame()` | GaussianBlurWithFrameOverlaid makes the picture taller by one over its last number: a wide 1080p clip asked for 1920 × 3413, a tall one for more than the 8192 the phone can draw, and the step failed. |
-| Results of ready-made jobs | "contract (smaller).pdf", not "Tenzy-result.pdf" | |
 | Any preview of a PDF (File Viewer, LookFirst) | `PdfMarkup.drawn(ctx, file)` before PdfRenderer | PdfRenderer leaves out what was typed into a form, so a filled form looks empty. |
 | tools/builder/ChainRunner.kt, Block.READ_TEXT | `ReceiptRows.papers(seen).joinToString("\n")` in place of the RECEIPT test and `ReceiptRows.text` | Bills and plain documents need their rows too; two receipts in one photo come out one after the other. |
-| ui: buttons with a fixed height, `BigToggle` | heightIn(min), text that wraps, the switch never over the words | "Pick phot", "My cards have a back side". |
 | Business cards in ready-made jobs | `CardReader.card(text)` is now the one reader; `CaptureClassifier.classify(text)` calls it | |
 
 ## Good to know
