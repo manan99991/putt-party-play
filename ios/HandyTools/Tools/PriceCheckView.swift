@@ -135,37 +135,40 @@ private struct ComparePanel: View {
 
 // MARK: Cart vs budget
 
-private struct CartLine: Identifiable, Equatable { var id = UUID(); var name = ""; var price = "" }
-
 private struct CartPanel: View {
-    @State private var budget = ""
-    @State private var lines: [CartLine] = [CartLine()]
+    @AppStorage("pricecheck.budget") private var budget = ""
+    @AppStorage("pricecheck.carttax") private var tax = ""
+    /// The cart stays until it's cleared: a call, a glance at a message or closing the app no longer empties it in the aisle.
+    @AppStorage("pricecheck.cart") private var kept = Data()
+    @State private var lines: [PriceMath.CartLine] = [.init()]
+    @State private var cleared: [PriceMath.CartLine] = []
+    @State private var loaded = false
 
-    private var total: Double { lines.reduce(0) { $0 + (PriceBrain.price($1.price) ?? 0) } }
+    private var sums: (goods: Double, tax: Double, total: Double) { PriceMath.cart(lines, taxPercent: PriceBrain.price(tax) ?? 0) }
     private var budgetValue: Double? { PriceBrain.price(budget) }
-    private var remaining: Double? { budgetValue.map { $0 - total } }
-    private var progress: Double {
-        guard let b = budgetValue, b > 0 else { return 0 }
-        return min(max(total / b, 0), 1)
-    }
+    private var filled: Bool { lines.contains { !$0.name.isEmpty || !$0.price.isEmpty } }
 
     var body: some View {
+        let s = sums, remaining = budgetValue.map { $0 - s.total }
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            TextField(L("Budget (optional)"), text: $budget).keyboardType(.decimalPad).priceField()
-
+            HStack(spacing: HandySpacing.s8) {
+                TextField(L("Budget (optional)"), text: $budget).keyboardType(.decimalPad).priceField()
+                TextField(L("Sales tax % (optional)"), text: $tax).keyboardType(.decimalPad).priceField()
+            }
             VStack(spacing: HandySpacing.s8) {
                 HStack {
                     Text(L("Running total")).font(HandyFont.bodyStrong)
                     Spacer()
-                    Text(PriceBrain.money(total)).font(HandyFont.bodyStrong)
+                    Text(PriceBrain.money(s.total)).font(HandyFont.bodyStrong).monospacedDigit().accessibilityIdentifier("cart-total")
                 }
+                if s.tax > 0 { Text("\(L("Includes tax")) \(PriceBrain.money(s.tax))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
                 if let remaining {
                     HStack {
                         Text(L(remaining < 0 ? "Over budget by" : "Left to spend")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         Spacer()
                         Text(PriceBrain.money(abs(remaining))).font(HandyFont.body).foregroundStyle(remaining < 0 ? HandyColor.danger : HandyColor.accent)
                     }
-                    ProgressView(value: progress)
+                    ProgressView(value: min(max(s.total / max(0.01, budgetValue ?? 1), 0), 1))
                         .tint(remaining < 0 ? HandyColor.danger : HandyColor.accent)
                 }
             }.cardStyle(padding: HandySpacing.s12)
@@ -173,15 +176,27 @@ private struct CartPanel: View {
             ForEach($lines) { $line in
                 HStack(spacing: HandySpacing.s8) {
                     TextField(L("Item"), text: $line.name).priceField()
-                    TextField(L("Price"), text: $line.price).keyboardType(.decimalPad).priceField().frame(width: 100)
+                    TextField(L("Price"), text: $line.price).keyboardType(.decimalPad).priceField().frame(width: 80)
+                    Menu {
+                        ForEach(1...12, id: \.self) { n in Button("× \(n)") { line.count = n } }
+                    } label: { Text("× \(line.count)").font(HandyFont.caption).monospacedDigit().frame(minWidth: 34, minHeight: 44) }
+                        .accessibilityLabel(L("How many")).accessibilityValue("\(line.count)")
+                    Button { let id = line.id; lines.removeAll { $0.id == id }; if lines.isEmpty { lines = [.init()] } } label: { Image(systemName: "xmark.circle.fill").frame(minHeight: 44) }
+                        .buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary).accessibilityLabel(L("Remove"))
                 }
             }
-            HStack {
-                Button { lines.append(CartLine()) } label: { Label(L("Add item"), systemImage: "plus") }.textButton()
-                Spacer()
-                if lines.count > 1 { Button(role: .destructive) { lines.removeLast() } label: { Label(L("Remove"), systemImage: "minus") }.textButton() }
+            HandyFlow(spacing: HandySpacing.s8) {
+                Button { lines.append(.init()) } label: { Label(L("Add item"), systemImage: "plus") }.compactButton().accessibilityIdentifier("cart-add")
+                if filled {
+                    Button { Copier.copy(PriceMath.cartText(lines, taxPercent: PriceBrain.price(tax) ?? 0), note: "Copied") } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
+                    Button { cleared = lines; lines = [.init()] } label: { Label(L("Start over"), systemImage: "trash") }.compactButton().accessibilityIdentifier("cart-clear")
+                } else if !cleared.isEmpty {
+                    Button { lines = cleared; cleared = [] } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton()
+                }
             }
         }
+        .onAppear { if !loaded { loaded = true; if let was = try? JSONDecoder().decode([PriceMath.CartLine].self, from: kept), !was.isEmpty { lines = was } } }
+        .onChange(of: lines) { _, now in kept = (try? JSONEncoder().encode(now)) ?? Data() }
     }
 }
 
@@ -284,21 +299,25 @@ private struct LabelPanel: View {
 
             if let result {
                 if let note = result.servingNote {
-                    Label(L(note), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
+                    Label(note, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
                 }
                 if result.flags.isEmpty {
-                    Text(L(result.rawText.isEmpty ? "Couldn't read that — try a straight, well-lit shot of the ingredients list." : "Nothing on our watch-list stood out. Here's what we read below."))
+                    Text(L(result.rawText.isEmpty ? "Couldn't read that — try a straight, well-lit shot of the ingredients list." : "No allergen or additive Tenzy knows was read. That is not a promise there is none: check the label."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 } else {
                     Text(L("On this label")).font(HandyFont.bodyStrong)
                     ForEach(result.flags) { f in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(f.term.capitalized).font(HandyFont.body)
-                            Text(f.note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        HStack(alignment: .top, spacing: HandySpacing.s8) {
+                            Image(systemName: f.kind == .contains ? "exclamationmark.circle.fill" : f.kind == .mayContain ? "questionmark.circle.fill" : "info.circle")
+                                .foregroundStyle(f.kind == .contains ? HandyColor.danger : f.kind == .mayContain ? HandyColor.amber : HandyColor.textSecondary).accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(f.kind == .contains ? "\(L("Contains")): \(f.term)" : f.kind == .mayContain ? "\(L("May contain")): \(f.term)" : f.term.capitalized).font(HandyFont.body)
+                                Text(f.note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            }
                         }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s8)
                     }
-                    Text(L("Guidance, not medical advice. Always check the label itself for allergens."))
+                    Text(L("A photo can miss a word. Always read the label itself for allergens."))
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
                 if !result.rawText.isEmpty {

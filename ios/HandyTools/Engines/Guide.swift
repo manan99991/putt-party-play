@@ -165,7 +165,7 @@ enum Guide {
         if kind == .video {
             switch id {
             case "video", "audiomix", "celebrate": return "clip"
-            case "fitit", "post": return "share"
+            case "fitit", "post", "formatfix": return "share"
             case "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress": return "sound"
             case "meetingnotes": return "words"
             default: break
@@ -176,7 +176,7 @@ enum Guide {
         case "celebrate": return "fun"
         case "comicstrip": return count > 1 ? "together" : "fun"
         case "sticker", "faceemoji", "scenes", "meme": return "fun"
-        case "scrub", "fitit": return "share"
+        case "scrub", "fitit", "formatfix": return "share"
         case "menu": return "read"
         case "identify": return "read"
         case "shield": return "read"
@@ -331,6 +331,7 @@ enum Guide {
     /// A choice's name, in plain words: a saved request ("I want an image to convert to pdf") becomes what it does.
     /// Audio tools offered for a video are named for what they do to the video, so the Video list reads as video jobs.
     static let videoNames: [String: (name: String, gets: String)] = [
+        "formatfix": ("Change its format", "MP4, MOV or a GIF, so it opens on their phone or computer"),
         "audioconvert": ("Save the sound as an audio file", "Just the audio from your video — M4A plays everywhere, WAV for editing"),
         "ringtone": ("Ringtone from this video", "Up to 30 seconds of its sound, with the steps to set it"),
         "post": ("Post it to TikTok, Reels, Shorts and more", "The right shape, length and size for where it's going — then the app opens on it"),

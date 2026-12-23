@@ -2,6 +2,7 @@ import SwiftUI
 import PhotosUI
 import UIKit
 import Photos
+import PDFKit
 
 /// Long Screenshot — pick the screenshots you took while scrolling (any app), get one tall image.
 /// The fixed header/footer appear once and the overlaps are removed automatically.
@@ -19,6 +20,9 @@ struct StitchView: View {
     @State private var savedNote: String?
     @State private var seams: [CGFloat] = []          // where each join is, in pixels from the top
     @State private var hiddenCount: Int?
+    @State private var loose: [Int] = []              // joins where the two shots share nothing
+    @State private var ordered = false                // the person set the order: it's kept
+    @State private var pages = 0
     @State private var hiding = false
 
     private var overQuota: Bool { !Usage.hasRoom("stitch", limit: Limits.freeStitchPerDay) }
@@ -34,7 +38,7 @@ struct StitchView: View {
                 HStack { if finding { BusySpinner().tint(.white) }; Label(L("Use the screenshots I just took"), systemImage: "sparkles.rectangle.stack") }.frame(maxWidth: .infinity)
             }
             .primaryButton().disabled(finding).accessibilityIdentifier("stitch-latest")
-            PhotosPicker(selection: $items, maxSelectionCount: 12, matching: .screenshots) {
+            PhotosPicker(selection: $items, maxSelectionCount: StitchExtras.most, matching: .screenshots) {
                 Label(L(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots"), systemImage: "rectangle.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()
@@ -64,7 +68,7 @@ struct StitchView: View {
                 HStack {
                     Text("\(shots.count) screenshot\(shots.count == 1 ? "" : "s"), in this order").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
-                    Button(L("Reverse order")) { shots.reverse() }.textButton().font(HandyFont.caption)
+                    Button(L("Reverse order")) { shots.reverse(); ordered = true }.textButton().font(HandyFont.caption)
                 }
 
                 if !store.isPremium { QuotaChip(name: "stitch", limit: Limits.freeStitchPerDay).environmentObject(store) }
@@ -99,6 +103,14 @@ struct StitchView: View {
                     Label("\(L("Joined in")) \(seams.count) \(L(seams.count == 1 ? "place — the blue line shows where. Check nothing is doubled or missing." : "places — the blue lines show where. Check nothing is doubled or missing."))", systemImage: "line.3.horizontal")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
+                ForEach(loose, id: \.self) { n in
+                    Label(String(format: L("Shots %1$d and %2$d don't share anything, so a part between them is probably missing. Take one more in between, or change the order."), n, n + 1), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
+                }
+                if !loose.isEmpty {
+                    Button(L("Go back and change the order")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; seams = []; loose = []; hiddenCount = nil }
+                        .secondaryButton().accessibilityIdentifier("stitch-back")
+                }
                 Button {
                     hiding = true
                     let src = result
@@ -127,10 +139,10 @@ struct StitchView: View {
                             Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity)
                         }.secondaryButton()
                     }
-                    if let pdf = resultPDF { Text("\(L("The PDF has")) \(StitchExtras.pageSlices(height: result.size.height * result.scale, pageHeight: (result.size.width * result.scale * 1.414).rounded()).count) \(L("pages, sized like A4 — easy to print or email.")) (\(ByteCountFormatter.string(fromByteCount: Int64(pdf.count), countStyle: .file)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                    if let pdf = resultPDF { Text("\(L("The PDF has")) \(pages) \(L("pages, sized like A4 — easy to print or email.")) (\(ByteCountFormatter.string(fromByteCount: Int64(pdf.count), countStyle: .file)))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                     if let savedNote { Text(L(savedNote)).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
                 }
-                Button(L("Start over")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; shots = []; items = []; seams = []; hiddenCount = nil }.textButton()
+                Button(L("Start over")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; shots = []; items = []; seams = []; loose = []; ordered = false; hiddenCount = nil }.textButton()
             }
         }
     }
@@ -148,7 +160,7 @@ struct StitchView: View {
             let found = await StitchExtras.latestRun()
             await MainActor.run {
                 finding = false
-                if found.count >= 2 { shots = found }
+                if found.count >= 2 { shots = found; ordered = false }
                 else { errorText = "Your latest screenshots weren't taken one after another. Scroll and take a few, or choose them yourself." }
             }
         }
@@ -157,7 +169,7 @@ struct StitchView: View {
     private func move(_ i: Int, by d: Int) {
         let j = i + d
         guard shots.indices.contains(i), shots.indices.contains(j) else { return }
-        shots.swapAt(i, j)
+        shots.swapAt(i, j); ordered = true
     }
 
     private func load(_ picked: [PhotosPickerItem]) {
@@ -165,7 +177,7 @@ struct StitchView: View {
         Task {
             var out: [UIImage] = []
             for item in picked { if let d = await item.loadData(), let img = BigPhoto.open(d, limit: BigPhoto.many) { out.append(img) } }
-            await MainActor.run { shots = out }
+            await MainActor.run { shots = out; ordered = false }
         }
     }
 
@@ -175,20 +187,21 @@ struct StitchView: View {
     private func run() {
         guard Usage.hasRoom("stitch", limit: Limits.freeStitchPerDay) else { return }
         working = true; errorText = nil
-        let input = shots
+        let input = shots, keep = ordered
         runTask = Task { @MainActor in
             // Stitch (per-image re-render, overlap search, tall composite) and the PNG encode both run
             // off the main thread — a 12-shot tall image would otherwise lock the UI for seconds.
-            let made = await offMain { Stitcher.stitchWithSeams(input) }
+            let made = await offMain { Stitcher.stitchWithSeams(input, keepOrder: keep) }
             if Task.isCancelled { return }
-            seams = made?.seams ?? []; hiddenCount = nil
+            seams = made?.seams ?? []; loose = made?.loose ?? []; hiddenCount = nil
             if let out = made?.image {
                 let png = await offMain { out.pngData() }
                 if Task.isCancelled { return }
                 _ = Usage.use("stitch", limit: Limits.freeStitchPerDay)
                 result = out; resultPNG = png
-                resultPDF = await Task.detached(priority: .utility) { StitchExtras.pdf(out) }.value
+                resultPDF = await offMain { StitchExtras.pdf(out) }
                 if Task.isCancelled { return }
+                pages = resultPDF.flatMap { PDFDocument(data: $0)?.pageCount } ?? 0
                 working = false
                 HandyHaptics.success()
             } else {

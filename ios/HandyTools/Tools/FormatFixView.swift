@@ -13,9 +13,10 @@ import UIKit
 struct FormatFixView: View {
     @EnvironmentObject var store: StoreManager
     @State private var items: [PhotosPickerItem] = []
-    @State private var loaded: [(kind: Kind, image: UIImage?, url: URL?)] = []
-    @State private var imageOut: ImageOut = .jpg
-    @State private var videoOut: VideoOut = .mp4
+    @State private var loaded: [FormatFix.Entry] = []
+    @State private var loading = false
+    @State private var showFiles = false
+    @State private var look = FormatFix.Look()
     @State private var outputs: [URL] = []
     @State private var working = false
     @State private var runTask: Task<Void, Never>?
@@ -25,46 +26,12 @@ struct FormatFixView: View {
     @State private var errorText: String?
     @State private var playing: PlayerItem?
 
-    private enum Kind { case image, video }
+    private typealias ImageOut = FormatFix.ImageOut
+    private typealias VideoOut = FormatFix.VideoOut
     private var overQuota: Bool { !Usage.hasRoom("formatfix", limit: Limits.freeConvertPerDay) }
     private var maxPick: Int { store.isPremium ? 0 : 10 }
-    private var imageCount: Int { loaded.filter { $0.kind == .image }.count }
-    private var videoCount: Int { loaded.filter { $0.kind == .video }.count }
+    private func count(_ k: FormatFix.Kind) -> Int { loaded.filter { $0.kind == k }.count }
 
-    // MARK: output formats
-
-    /// Photo output formats — every one has a real on-device encoder below (never a dead option).
-    private enum ImageOut: String, CaseIterable, Identifiable {
-        case jpg = "JPG", png = "PNG", heic = "HEIC", tiff = "TIFF", gif = "GIF", pdf = "PDF"
-        var id: String { rawValue }
-        var ext: String { self == .jpg ? "jpg" : rawValue.lowercased() }
-        var note: String {
-            switch self {
-            case .jpg:  return "smallest, opens anywhere"
-            case .png:  return "lossless, keeps transparency"
-            case .heic: return "Apple's compact format"
-            case .tiff: return "uncompressed, for print/editing"
-            case .gif:  return "simple, widely shareable"
-            case .pdf:  return "a document page"
-            }
-        }
-    }
-    /// Video output formats — MP4/MOV/M4V re-container (H.264/AAC), GIF makes a silent loop, Audio pulls
-    /// out the sound as M4A.
-    private enum VideoOut: String, CaseIterable, Identifiable {
-        case mp4 = "MP4", mov = "MOV", m4v = "M4V", gif = "GIF", audio = "Audio"
-        var id: String { rawValue }
-        var ext: String { self == .audio ? "m4a" : rawValue.lowercased() }
-        var note: String {
-            switch self {
-            case .mp4:   return "plays on Windows, Android, the web"
-            case .mov:   return "Apple-native video"
-            case .m4v:   return "Apple/iTunes video"
-            case .gif:   return "short silent loop"
-            case .audio: return "pull out just the sound (M4A)"
-            }
-        }
-    }
     private struct PlayerItem: Identifiable { let id = UUID(); let url: URL }
 
     var body: some View {
@@ -79,14 +46,28 @@ struct FormatFixView: View {
                 Label(L(loaded.isEmpty ? "Choose photos & videos" : "Choose a different batch"), systemImage: "photo.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()
-            .onAppear { if Launch.sample, loaded.isEmpty { loaded = [(kind: .image, image: SampleAssets.photo(), url: nil)] } }
+            .onAppear { if Launch.sample, loaded.isEmpty, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { take([(d, "jpg", "Photo")]) } }
             .onChange(of: items) { _, new in load(new) }
+
+            Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder").frame(maxWidth: .infinity) }
+                .secondaryButton().accessibilityIdentifier("formatfix-files")
+            if loading { ToolProgressBar(label: "Opening…") }
 
             if !loaded.isEmpty {
                 // One row per file type present, each with its own format picker.
                 purposeChips
-                if imageCount > 0 { typeRow(icon: "photo", count: imageCount, noun: "photo") { imageMenu } }
-                if videoCount > 0 { typeRow(icon: "film", count: videoCount, noun: "video") { videoMenu } }
+                if count(.image) > 0 { typeRow(icon: "photo", count: count(.image), noun: "photo") { imageMenu } }
+                if count(.image) > 1, look.image == .pdf {
+                    Toggle(L("All photos in one PDF"), isOn: $look.onePDF).font(HandyFont.body).tint(HandyColor.accent).accessibilityIdentifier("formatfix-onepdf")
+                }
+                if count(.movingGIF) > 0 { typeRow(icon: "sparkles.rectangle.stack", count: count(.movingGIF), noun: "moving GIF") { videoMenu } }
+                if count(.video) > 0 { typeRow(icon: "film", count: count(.video), noun: "video") { videoMenu } }
+                if count(.video) > 0, look.video == .gif {
+                    HStack(spacing: HandySpacing.s8) {
+                        Text(L("GIF size")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        ForEach([("Small", 320.0), ("Medium", 480.0), ("Large", 720.0)], id: \.1) { n, side in HChip(text: n, selected: look.gifSide == side) { look.gifSide = side } }
+                    }
+                }
 
                 Text(L("Location and camera metadata are removed from every file.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
@@ -95,7 +76,7 @@ struct FormatFixView: View {
                 if !store.isPremium { Text(L("Free converts up to 10 at once. Pro: unlimited.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
 
                 Button { convert() } label: {
-                    Text(working ? (progressValue > 0 ? "Converting… \(Int(progressValue * 100))%" : "Converting…") : "Convert \(loaded.count)").frame(maxWidth: .infinity)
+                    Text(working ? (progressValue > 0 ? "\(L("Converting…")) \(Int(progressValue * 100))%" : "Converting…") : "Convert \(loaded.count)").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota)
                 if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: progress); StopJob { stop() } }
             }
@@ -112,6 +93,16 @@ struct FormatFixView: View {
                     }
                 KeepShare(outputs.map(KeepItem.file), tool: "Format Fixer")
             }
+        }
+        .toolFilesMany(isPresented: $showFiles, accepts: [.image, .movie]) { urls in adopt(urls) }
+        .handoffAll("formatfix") { got in
+            take(got.compactMap { p in
+                switch p {
+                case .file(let d, let ext): return (d, ext, "Photo")
+                case .image(let img): return img.jpegData(compressionQuality: 0.95).map { ($0, "jpg", "Photo") }
+                default: return nil
+                }
+            }, also: got.compactMap { if case .video(let u) = $0 { return u }; return nil })
         }
         .sheet(item: $playing) { item in
             VideoPlayerSheet(url: item.url)
@@ -135,8 +126,8 @@ struct FormatFixView: View {
             Text(L("What's it for?")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             HandyFlow(spacing: 6) {
                 ForEach(Array(Self.purposes.enumerated()), id: \.offset) { _, p in
-                    let on = imageOut == p.image && videoOut == p.video
-                    Button { imageOut = p.image; videoOut = p.video } label: {
+                    let on = look.image == p.image && look.video == p.video
+                    Button { look.image = p.image; look.video = p.video } label: {
                         Label(L(p.name), systemImage: p.icon).font(HandyFont.caption)
                             .padding(.horizontal, 10).padding(.vertical, 7)
                             .background(on ? HandyColor.accent : HandyColor.surface, in: Capsule())
@@ -152,7 +143,7 @@ struct FormatFixView: View {
 
     private func typeRow<M: View>(icon: String, count: Int, noun: String, @ViewBuilder menu: () -> M) -> some View {
         HStack(spacing: HandySpacing.s8) {
-            Label("\(count) \(noun)\(count == 1 ? "" : "s")", systemImage: icon).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Label("\(count) \(L(count == 1 ? noun : noun + "s"))", systemImage: icon).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             Image(systemName: "arrow.right").font(.nunito(size: 11)).foregroundStyle(HandyColor.textSecondary)
             menu()
             Spacer()
@@ -161,17 +152,17 @@ struct FormatFixView: View {
 
     private var imageMenu: some View {
         Menu {
-            Picker(L("Photos become"), selection: $imageOut) {
-                ForEach(ImageOut.allCases) { Text("\($0.rawValue) — \($0.note)").tag($0) }
+            Picker(L("Photos become"), selection: $look.image) {
+                ForEach(ImageOut.allCases) { Text("\($0.rawValue) — \(L($0.note))").tag($0) }
             }
-        } label: { formatPill(imageOut.rawValue) }
+        } label: { formatPill(look.image.rawValue) }
     }
     private var videoMenu: some View {
         Menu {
-            Picker(L("Videos become"), selection: $videoOut) {
-                ForEach(VideoOut.allCases) { Text("\($0.rawValue) — \($0.note)").tag($0) }
+            Picker(L("Videos become"), selection: $look.video) {
+                ForEach(VideoOut.allCases) { Text("\($0.rawValue) — \(L($0.note))").tag($0) }
             }
-        } label: { formatPill(videoOut.rawValue) }
+        } label: { formatPill(look.video.rawValue) }
     }
     private func formatPill(_ text: String) -> some View {
         HStack(spacing: 4) {
@@ -186,18 +177,41 @@ struct FormatFixView: View {
     // MARK: load
 
     private func load(_ picked: [PhotosPickerItem]) {
-        outputs = []; errorText = nil
+        guard !picked.isEmpty else { return }
+        outputs = []; errorText = nil; skippedNote = nil; loading = true
         Task {
-            var out: [(Kind, UIImage?, URL?)] = []
+            var out: [FormatFix.Entry] = []
             for item in picked {
                 if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
-                    if let m = await item.loadMovie() { out.append((.video, nil, m.url)) }
-                } else if let d = await item.loadData(), let img = BigPhoto.open(d) {
-                    out.append((.image, img, nil))
-                }
+                    if let m = await item.loadMovie() { out.append(.init(kind: .video, url: m.url, name: "Video \(out.count + 1)")) }
+                } else if let f = await Deadline.run(90, { try? await item.loadTransferable(type: PhotoFileImport.self) }) ?? nil, let e = await offMain({ FormatFix.entry(f.url) }) {
+                    out.append(e)
+                } else if let d = await item.loadData(), let e = await offMain({ Self.write(d, "img", "Photo \(out.count + 1)") }) { out.append(e) }
             }
-            await MainActor.run { loaded = out.map { (kind: $0.0, image: $0.1, url: $0.2) } }
+            loaded = out; loading = false
         }
+    }
+    /// From Files: each keeps its own name.
+    private func adopt(_ urls: [URL]) {
+        outputs = []; errorText = nil; skippedNote = nil; loading = true
+        let most = store.isPremium ? urls.count : min(10, urls.count)
+        Task {
+            loaded = await offMain { urls.prefix(most).compactMap { FormatFix.entry($0) } }; loading = false
+            if loaded.count < urls.count { skippedNote = String(format: L("%1$d of %2$d are here. The rest couldn't be opened, or are over today's 10."), loaded.count, urls.count) }
+        }
+    }
+    /// Handed over from Home, a share or a file's page.
+    private func take(_ got: [(Data, String, String)], also urls: [URL] = []) {
+        guard !got.isEmpty || !urls.isEmpty else { return }
+        loading = true
+        Task {
+            loaded = await offMain { got.enumerated().compactMap { Self.write($1.0, $1.1, got.count > 1 ? "\($1.2) \($0 + 1)" : $1.2) } + urls.compactMap { FormatFix.entry($0) } }
+            loading = false
+            if loaded.isEmpty { errorText = L("That file couldn't be opened. It may be damaged.") }
+        }
+    }
+    nonisolated private static func write(_ d: Data, _ ext: String, _ name: String) -> FormatFix.Entry? {
+        let u = ResultFile.spot("\(name).\(ext)"); return (try? d.write(to: u)) != nil ? FormatFix.entry(u) : nil
     }
 
     // MARK: convert
@@ -208,76 +222,31 @@ struct FormatFixView: View {
     private func convert() {
         guard Usage.hasRoom("formatfix", limit: Limits.freeConvertPerDay) else { return }
         working = true; progressValue = 0; outputs = []; errorText = nil; skippedNote = nil
-        let batch = loaded, ifmt = imageOut, vfmt = videoOut
+        let batch = loaded, how = look
         runTask = Task {
-            var urls: [URL] = []
-            let total = Double(batch.count)
-            for (i, entry) in batch.enumerated() {
-                if Task.isCancelled { return }
-                let base = Double(i)
-                await MainActor.run { progress = batch.count == 1 ? "Converting your file…" : "Converting \(i + 1) of \(batch.count)…" }
-                switch entry.kind {
-                case .image:
-                    if let img = entry.image, let u = await Self.encodeImage(img, as: ifmt, index: i) { urls.append(u) }
-                case .video:
-                    guard let src = entry.url else { break }
-                    let out: URL?
-                    switch vfmt {
-                    case .mp4:   out = await VideoEngine.toMP4(src, progress: { f in Task { @MainActor in progressValue = (base + f) / total } })
-                    case .mov:   out = await VideoEngine.convertContainer(src, type: .mov, ext: "mov")
-                    case .m4v:   out = await VideoEngine.convertContainer(src, type: .m4v, ext: "m4v")
-                    case .gif:   let dur = await VideoEngine.duration(src)
-                                 out = await tenzyGIFFromVideo(url: src, start: 0, duration: dur, fps: 12, speed: 1, maxDim: 480)
-                    case .audio: out = await VideoEngine.extractAudio(src)
-                    }
-                    if let u = out { urls.append(u) }
+            let done = await FormatFix.run(batch, look: how) { i, part in
+                Task { @MainActor in
+                    guard working else { return }
+                    progressValue = part; progress = batch.count == 1 ? "Converting your file…" : "Converting \(i + 1) of \(batch.count)…"
                 }
-                await MainActor.run { progressValue = (base + 1) / total }
             }
-            let done = urls
-            await MainActor.run {
-                if Task.isCancelled { return }
-                outputs = done; working = false; progress = ""
-                if done.isEmpty { errorText = "Nothing could be converted. Try a different batch or format." }
-                else {
-                    _ = Usage.use("formatfix", limit: Limits.freeConvertPerDay); HandyHaptics.success()
-                    if done.count < batch.count { skippedNote = "Converted \(done.count) of \(batch.count). \(batch.count - done.count) couldn't be read in that format and were skipped." }
-                }
+            if Task.isCancelled { return }
+            outputs = done; working = false; progress = ""
+            // Photos put together in one PDF count as made.
+            let joined = how.image == .pdf && how.onePDF && done.contains { $0.pathExtension == "pdf" } ? max(0, batch.filter { $0.kind == .image }.count - 1) : 0
+            let made = done.isEmpty ? 0 : min(batch.count, done.count + joined)
+            if done.isEmpty { errorText = "Nothing could be converted. Try a different batch or format." }
+            else {
+                _ = Usage.use("formatfix", limit: Limits.freeConvertPerDay); HandyHaptics.success()
+                if made < batch.count { skippedNote = "Converted \(made) of \(batch.count). \(batch.count - made) couldn't be read in that format and were skipped." }
             }
         }
-    }
-
-    /// Re-encode a photo off the main thread into the chosen format (no metadata).
-    private static func encodeImage(_ img: UIImage, as fmt: ImageOut, index: Int) async -> URL? {
-        nonisolated(unsafe) let src = img
-        return await Task.detached(priority: .userInitiated) {
-            let data: Data?
-            switch fmt {
-            case .jpg:  data = ImageStudio.encode(src, as: .jpg,  quality: 0.9)
-            case .png:  data = ImageStudio.encode(src, as: .png,  quality: 1)
-            case .heic: data = ImageStudio.encode(src, as: .heic, quality: 0.9)
-            case .tiff: data = imageIOData(src, UTType.tiff)
-            case .gif:  data = imageIOData(src, UTType.gif)
-            case .pdf:  data = pdfData(src)
-            }
-            guard let d = data else { return nil }
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy-\(index + 1)-\(UUID().uuidString.prefix(4)).\(fmt.ext)")
-            try? d.write(to: url); return url
-        }.value
-    }
-    private static func imageIOData(_ img: UIImage, _ type: UTType) -> Data? {
-        guard let cg = img.normalizedUp().cgImage else { return nil }
-        if type == .gif { return gifData(cg) }
-        let out = NSMutableData()
-        guard let dest = CGImageDestinationCreateWithData(out, type.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImage(dest, cg, nil)
-        return CGImageDestinationFinalize(dest) ? out as Data : nil
     }
 
     /// A photo as a GIF that other apps accept. A bare one-frame GIF with no timing is not an animation, and WhatsApp
     /// refuses it ("This item can't be shared", Manan's recording, 1 Dec). So it is written as a real looping GIF:
     /// the same picture twice, a moment each, with the loop count set.
-    static func gifData(_ cg: CGImage) -> Data? {
+    nonisolated static func gifData(_ cg: CGImage) -> Data? {
         let out = NSMutableData()
         guard let dest = CGImageDestinationCreateWithData(out, UTType.gif.identifier as CFString, 2, nil) else { return nil }
         CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFLoopCount as String: 0]] as CFDictionary)
@@ -285,12 +254,6 @@ struct FormatFixView: View {
         CGImageDestinationAddImage(dest, cg, frame as CFDictionary)
         CGImageDestinationAddImage(dest, cg, frame as CFDictionary)
         return CGImageDestinationFinalize(dest) ? out as Data : nil
-    }
-    private static func pdfData(_ img: UIImage) -> Data? {
-        let up = img.normalizedUp()
-        guard up.size.width > 0, up.size.height > 0 else { return nil }
-        let bounds = CGRect(origin: .zero, size: up.size)
-        return UIGraphicsPDFRenderer(bounds: bounds).pdfData { ctx in ctx.beginPage(); up.draw(in: bounds) }
     }
 }
 
@@ -320,7 +283,7 @@ private struct ResultTile: View {
             .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             .contentShape(Rectangle())
             .onTapGesture { if isVideo { onPlay(url) } }
-            Text(ext).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            Text(url.lastPathComponent).font(HandyFont.micro).lineLimit(1).truncationMode(.middle).frame(maxWidth: 84).foregroundStyle(HandyColor.textSecondary)
         }
         .task(id: url) { image = await Self.thumbnail(url) }
     }

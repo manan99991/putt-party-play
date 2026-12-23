@@ -14,57 +14,60 @@ enum Stitcher {
     static func stitch(_ images: [UIImage]) -> UIImage? { stitchWithSeams(images)?.image }
 
     /// The stitched image plus where each join is (pixels from the top), so the joins can be shown and checked.
-    static func stitchWithSeams(_ images: [UIImage]) -> (image: UIImage, seams: [CGFloat])? {
-        let srcs = images.map { $0.normalizedUp() }
-        guard !srcs.isEmpty else { return nil }
-        if srcs.count == 1 { return (srcs[0], []) }
+    /// `loose`: the joins (1 = between shots 1 and 2) where the two shots share nothing, so a part of the page is probably
+    /// missing there. `keepOrder`: the person put them in this order; it isn't worked out again over their choice.
+    /// 23 Dec: shots are opened one at a time, so 30 fit where 12 did.
+    static func stitchWithSeams(_ images: [UIImage], keepOrder: Bool = false) -> (image: UIImage, seams: [CGFloat], loose: [Int])? {
+        guard !images.isEmpty else { return nil }
+        if images.count == 1 { return (images[0].normalizedUp(), [], []) }
 
         // Normalise all to the narrowest pixel width so columns line up.
-        let targetW = srcs.map { $0.size.width * $0.scale }.min() ?? 0
+        let targetW = images.map { $0.size.width * $0.scale }.min() ?? 0
         guard targetW > 10 else { return nil }
-        var norm = srcs.map { normalize($0, pixelWidth: targetW) }
-        var small = norm.map { grayscale($0, width: 160) }
+        var srcs = images
+        var small: [Gray] = []
+        for img in images { if Task.isCancelled { return nil }; small.append(autoreleasepool { grayscale(normalize(img, pixelWidth: targetW), width: 160) }) }
         guard small.allSatisfy({ $0.rows > 20 }) else { return nil }
 
         // The screenshots may have been picked in any order — infer the real top-to-bottom sequence
         // (each image's bottom content flows into the next image's top) before stitching.
-        let order = inferOrder(small)
-        norm = order.map { norm[$0] }
-        small = order.map { small[$0] }
-
-        // Fixed chrome from the first pair (clamped so a giant identical region can't eat the content).
-        var header = 0, footer = 0
-        if small.count >= 2 {
-            header = min(commonTop(small[0], small[1]), small[0].rows / 4)
-            footer = min(commonBottom(small[0], small[1]), small[0].rows / 4)
+        if !keepOrder {
+            let order = inferOrder(small)
+            srcs = order.map { images[$0] }
+            small = order.map { small[$0] }
         }
 
+        // Fixed chrome from the first pair (clamped so a giant identical region can't eat the content).
+        let header = min(commonTop(small[0], small[1]), small[0].rows / 4)
+        let footer = min(commonBottom(small[0], small[1]), small[0].rows / 4)
+
         // Per-pair overlap in small-image rows.
-        var skipTop: [Int] = []
+        var skipTop: [Int] = [], loose: [Int] = []
         for i in 1..<small.count {
             if Task.isCancelled { return nil }
             let L = bestOverlap(small[i - 1], small[i], header: header, footer: footer)
+            if L == 0 { loose.append(i) }
             skipTop.append(header + L)
         }
 
         // Compose at full resolution.
         var pieces: [(UIImage, CGRect)] = []
         var totalH: CGFloat = 0
-        if Task.isCancelled { return nil }
-        for (i, img) in norm.enumerated() {
-            let fullH = img.size.height
+        for (i, img) in srcs.enumerated() {
+            let fullH = (img.size.height * targetW / max(1, img.size.width)).rounded()
             let rowScale = fullH / CGFloat(small[i].rows)
             let top: CGFloat = i == 0 ? 0 : CGFloat(skipTop[i - 1]) * rowScale
-            let bottom: CGFloat = i == norm.count - 1 ? fullH : fullH - CGFloat(footer) * rowScale
+            let bottom: CGFloat = i == srcs.count - 1 ? fullH : fullH - CGFloat(footer) * rowScale
             let h = max(0, bottom - top)
             guard h > 0 else { continue }
-            pieces.append((img, CGRect(x: 0, y: top, width: img.size.width, height: h)))
+            pieces.append((img, CGRect(x: 0, y: top, width: targetW, height: h)))
             totalH += h
         }
-        guard totalH > 0, let out = compose(pieces: pieces, width: targetW, height: totalH) else { return nil }
+        guard totalH > 0, !Task.isCancelled, let out = compose(pieces: pieces, width: targetW, height: totalH) else { return nil }
+        let k = CGFloat(out.cgImage?.height ?? 0) / totalH      // a very long page is drawn smaller: the marks move with it
         var seams: [CGFloat] = [], y: CGFloat = 0
-        for p in pieces.dropLast() { y += p.1.height; seams.append(y) }
-        return (out, seams)
+        for p in pieces.dropLast() { y += p.1.height; seams.append(y * k) }
+        return (out, seams, loose)
     }
 
     // MARK: compose
@@ -73,54 +76,36 @@ enum Stitcher {
     /// UIGraphicsImageRenderer (GPU-backed) silently returns a BLANK image past ~10k px on many
     /// devices — the "one long white image" bug. We composite into a CPU CGBitmapContext instead,
     /// which is limited only by memory (up to 32,767 px/side), on an opaque white background so any
-    /// gap is white rather than transparent. Falls back to a bounded renderer only for extreme sizes.
+    /// gap is white rather than transparent. Longer than that, the whole page is drawn smaller: at 32,000 px tall, not the
+    /// 16,000 it used to be, so 20 screens are still readable.
     static func compose(pieces: [(UIImage, CGRect)], width: CGFloat, height: CGFloat) -> UIImage? {
         guard width > 0, height > 0, !pieces.isEmpty else { return nil }
-        let maxSide: CGFloat = 32_000
-        guard width <= maxSide, height <= maxSide else { return composeBounded(pieces: pieces, width: width, height: height) }
-        let w = Int(width.rounded()), h = Int(height.rounded())
-        guard w > 0, h > 0,
-              let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
-                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
-        else { return composeBounded(pieces: pieces, width: width, height: height) }
-        ctx.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
-        ctx.fill(CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h)))
-        // CGContext counts y from the bottom and draws each image upright in that space. Flipping the whole
-        // context (as this did until 25 Nov) put every piece upside down — Manan's long screenshot read upside
-        // down. Keep the context as it is and place each piece measured from the top instead.
-        var y: CGFloat = 0
-        for (img, src) in pieces {
-            if let cg = img.cgImage?.cropping(to: src) {
-                ctx.draw(cg, in: CGRect(x: 0, y: CGFloat(h) - y - src.height, width: width, height: src.height))
-            }
-            y += src.height
-        }
-        guard let cg = ctx.makeImage() else { return composeBounded(pieces: pieces, width: width, height: height) }
-        return UIImage(cgImage: cg)
-    }
-
-    /// Last-resort path for a composite taller than a bitmap context allows: scale the whole thing down
-    /// to a safe budget and render it. Still legible, and never blank.
-    private static func composeBounded(pieces: [(UIImage, CGRect)], width: CGFloat, height: CGFloat) -> UIImage? {
-        guard width > 0, height > 0 else { return nil }
-        let budget: CGFloat = 24_000_000
-        var scale = min(1, (budget / (width * height)).squareRoot())
-        let cap: CGFloat = 16_000
-        if height * scale > cap { scale = cap / height }
-        if width * scale > cap { scale = min(scale, cap / width) }
-        let outW = max(1, (width * scale).rounded()), outH = max(1, (height * scale).rounded())
-        let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1; fmt.opaque = true
-        return UIGraphicsImageRenderer(size: CGSize(width: outW, height: outH), format: fmt).image { rctx in
-            UIColor.white.setFill(); rctx.fill(CGRect(x: 0, y: 0, width: outW, height: outH))
+        let maxSide: CGFloat = 32_000, budget: CGFloat = 40_000_000
+        for k in [min(1, maxSide / height, maxSide / width, (budget / (width * height)).squareRoot()), min(1, 16_000 / height, (24_000_000 / (width * height)).squareRoot())] {
+            let w = Int((width * k).rounded()), h = Int((height * k).rounded())
+            guard w > 0, h > 0,
+                  let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { continue }
+            ctx.interpolationQuality = .high
+            ctx.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+            ctx.fill(CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h)))
+            // CGContext counts y from the bottom and draws each image upright in that space. Flipping the whole
+            // context (as this did until 25 Nov) put every piece upside down — Manan's long screenshot read upside
+            // down. Keep the context as it is and place each piece measured from the top instead.
             var y: CGFloat = 0
             for (img, src) in pieces {
-                let dh = src.height * scale
-                if let cg = img.cgImage?.cropping(to: src) {
-                    UIImage(cgImage: cg).draw(in: CGRect(x: 0, y: y, width: outW, height: dh))
+                if Task.isCancelled { return nil }
+                autoreleasepool {
+                    let whole = Int(img.size.width * img.scale) == Int(width) && img.imageOrientation == .up ? img : normalize(img, pixelWidth: width)
+                    if let cg = whole.cgImage?.cropping(to: src) {
+                        ctx.draw(cg, in: CGRect(x: 0, y: CGFloat(h) - (y + src.height) * k, width: CGFloat(w), height: src.height * k))
+                    }
                 }
-                y += dh
+                y += src.height
             }
+            if let cg = ctx.makeImage() { return UIImage(cgImage: cg) }
         }
+        return nil
     }
 
     // MARK: helpers

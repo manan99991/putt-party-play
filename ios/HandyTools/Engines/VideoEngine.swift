@@ -359,10 +359,13 @@ func tenzyGIFFromVideo(url: URL, start: Double, duration: Double, fps: Double, s
     gen.requestedTimeToleranceAfter = .zero
     gen.maximumSize = CGSize(width: maxDim, height: maxDim)
     let total = max(0.2, duration)
-    let count = min(Int(total * fps), 72)
-    guard count > 0 else { return nil }
+    // As many frames as fit in memory (240 at 480 px). 23 Dec: it stopped at 72 but still showed each for 1/12 s, so a
+    // 30-second video played five times too fast. What can't be kept is now spread out, at the video's real speed.
+    let most = min(240, max(24, Int(150_000_000 / (maxDim * maxDim * 2.4))))
+    let count = min(max(1, Int(total * fps)), most)
     var frames: [CGImage] = []
     for i in 0..<count {
+        if Task.isCancelled { return nil }
         let t = start + (Double(i) / Double(count)) * total
         if let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) { frames.append(cg) }
     }
@@ -372,7 +375,7 @@ func tenzyGIFFromVideo(url: URL, start: Double, duration: Double, fps: Double, s
         frames = order(shot.count).compactMap { shot.indices.contains($0) ? shot[$0] : nil }
         guard !frames.isEmpty else { return nil }
     }
-    return tenzyWriteGIF(frames: frames, delay: (1.0 / fps) / speed)
+    return tenzyWriteGIF(frames: frames, delay: max(1.0 / fps, total / Double(count)) / speed)
 }
 
 /// Each photo becomes one frame.

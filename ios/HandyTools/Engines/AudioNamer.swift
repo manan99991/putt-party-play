@@ -37,7 +37,7 @@ enum AudioNamer {
         let words = await firstWords(url)
         if words.split(separator: " ").count >= 5 {
             let title = await titleFromWords(words)
-            var t = AudioTags.Tags(title: title, artist: existing.artist.isEmpty ? "Voice recording" : existing.artist,
+            var t = AudioTags.Tags(title: title, artist: existing.artist.isEmpty ? L("Voice recording") : existing.artist,
                                    album: existing.album.isEmpty ? albumName(for: created) : existing.album)
             t.artwork = cover(title: title, subtitle: dayLine(created), bars: analysis?.bars(48) ?? [])
             return Guess(tags: t, source: .speech, heard: words)
@@ -45,8 +45,8 @@ enum AudioNamer {
 
         // No song, no words: keep any real name the file had, otherwise name it from the day.
         let raw = existing.title.isEmpty ? fileName : existing.title
-        let title = looksMachineMade(raw) ? "Recording · \(dayLine(created))" : raw
-        var t = AudioTags.Tags(title: title, artist: existing.artist.isEmpty ? "Recording" : existing.artist,
+        let title = looksMachineMade(raw) ? "\(L("Recording")) · \(dayLine(created))" : raw
+        var t = AudioTags.Tags(title: title, artist: existing.artist.isEmpty ? L("Recording") : existing.artist,
                                album: existing.album.isEmpty ? albumName(for: created) : existing.album)
         t.artwork = existing.artwork ?? cover(title: title, subtitle: dayLine(created), bars: analysis?.bars(48) ?? [])
         return Guess(tags: t, source: .date)
@@ -131,8 +131,18 @@ enum AudioNamer {
         let filler: Set<String> = ["um", "uh", "so", "okay", "ok", "well", "hi", "hey", "hello", "right", "yeah", "and"]
         while let f = w.first, filler.contains(f.lowercased().trimmingCharacters(in: .punctuationCharacters)) { w.removeFirst() }
         let t = w.prefix(6).joined(separator: " ").trimmingCharacters(in: .punctuationCharacters)
-        guard !t.isEmpty else { return "Voice recording" }
+        guard !t.isEmpty else { return L("Voice recording") }
         return t.prefix(1).uppercased() + t.dropFirst() + (w.count > 6 ? "…" : "")
+    }
+
+    // MARK: Save
+
+    /// The file with its name, artist, album and cover written in, called by that name, in a place of its own.
+    /// Videos and formats that can't carry a name are turned into M4A first (AudioTags handles the rest).
+    static func save(_ src: URL, tags: AudioTags.Tags) async -> Result<URL, AudioTags.Failure> {
+        var input = src
+        if AudioTags.route(for: src) == .convert, case .success(let m4a) = await AudioEdit.edit(src, options: AudioEdit.Options(), format: .m4a) { input = m4a }
+        return await AudioTags.write(input, tags: tags).map { ResultFile.place($0, as: "\(fileName(tags)).\($0.pathExtension)") }
     }
 
     // MARK: Names, dates, cover
@@ -148,7 +158,7 @@ enum AudioNamer {
 
     /// "Artist - Title" (or just the title), safe for Files.
     static func fileName(_ t: AudioTags.Tags) -> String {
-        let base = t.artist.isEmpty || t.artist == "Voice recording" || t.artist == "Recording" ? t.title : "\(t.artist) - \(t.title)"
+        let base = t.artist.isEmpty || ["Voice recording", "Recording", L("Voice recording"), L("Recording")].contains(t.artist) ? t.title : "\(t.artist) - \(t.title)"
         let safe = base.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
             .trimmingCharacters(in: .whitespaces)
         return safe.isEmpty ? "Audio" : String(safe.prefix(80))
