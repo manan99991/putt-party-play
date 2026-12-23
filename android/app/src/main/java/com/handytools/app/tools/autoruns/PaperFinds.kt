@@ -95,9 +95,12 @@ object PaperFinds {
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
         // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
         val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
-        return Receipt(id, r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty(), total, printed ?: created,
+        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed ?: created,
             read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks)
     }
+
+    /** "B0OKS" is BOOKS: a nought between letters was an O. */
+    internal fun letters(s: String) = Regex("(?<=\\p{L})0(?=\\p{L})").replace(s) { m -> if (s.getOrNull(m.range.first - 1)?.isLowerCase() == true) "o" else "O" }
 
     /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
     suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
