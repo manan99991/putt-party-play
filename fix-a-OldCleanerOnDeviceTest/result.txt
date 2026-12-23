@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 Error in oneOfEachIsLeft(com.handytools.app.OldCleanerOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
 INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError
 FAILURES!!!
 Tests run: 1,  Failures: 1
