@@ -1,0 +1,85 @@
+APP 200 {"accessibilityUrl": null, "name": "Tenzy: The Everything App", "bundleId": "com.tenzy.toolkit", "sku": "tenzy", "primaryLocale": "en-US", "isOrEverWasMadeForKids": false, "subscriptionStatusUrl": null, "subscriptionStatusUrlVersion": null, "subscriptionStatusUrlForSandbox": null, "subscriptionStatusUrlVersionForSandbox": null, "contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT", "streamlinedPurchasingEnabled": true, "groupPurchaseInvitationMode": "APPLE_HOSTED"}
+
+== versions
+1.2.69 WAITING_FOR_REVIEW WAITING_FOR_REVIEW MANUAL 2026-11-14T14:46:07-08:00
+1.2.45 READY_FOR_DISTRIBUTION READY_FOR_SALE MANUAL 2026-11-07T11:17:23-08:00
+1.2.44 READY_FOR_DISTRIBUTION READY_FOR_SALE MANUAL 2026-10-17T10:42:59-07:00
+
+== version detail 1.2.69
+build 200 {"version": "1797904740", "uploadedDate": "2026-12-21T18:17:11-08:00", "expirationDate": "2027-03-21T19:17:11-07:00", "expired": false, "minOsVersion": "26.0", "lsMinimumSystemVersion": null, "computedMinMacOsVersion": "26.0", "computedMinVisionOsVersion": "26.0", "iconAssetToken": {"templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2e/13/b8/2e13b887-ebcf-a605-a516-168af23d8a08/
+review detail 200 {'contactFirstName': True, 'contactLastName': True, 'contactPhone': True, 'contactEmail': True, 'demoAccountName': False, 'demoAccountPassword': False, 'demoAccountRequired': False, 'notes': 'APP PRIVACY LABEL: this version has no ads, no ad SDK, no IDFA, no ATT prompt and collects no data. The label still shows Device ID used for tracking because live version 1.2.45 contains NSUserTrackingUsageDescription, and App Store Connect refuses the change until that version is replaced. We will set it to "Data Not Collected" as soon as 1.2.69 is live.\n\nNo account or login is required. Review devices use a sandbox receipt, so every tool opens without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. Three tabs: Home ("See all" lists every tool by job), My stuff, Settings. Settings > "I run a small business" adds Business tools (invoices: 3 a month free).\n\nHOW THE APP WORKS\nEveryday tools are free (Flashlight, Find My Phone, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, Scan, What is this?, Read a menu, Sign a PDF, Make a sticker, Find my car). The rest are Tenzy Pro and show a lock for free users.\n\nTENZY PRO (in-app subscription)\n- Two plans in the "Tenzy Pro" group: monthly US$2.99 and yearly US$29.99, each with a 7-day free trial. Monthly is new with this version. Pro unlocks the Pro tools and removes limits.\n- The purchase screen (Settings > Tenzy Pro, or any Pro tool\'s unlock screen) shows the prices, trial terms, auto-renewal disclosure, and Terms of Use (EULA) and Privacy Policy links (3.1.2).\n\nPERMISSIONS (processed on-device unless noted)\n- Contacts: merge duplicates, .vcf backup, copy between the user\'s own accounts.\n- Microphone: Audio Lab, Voice to Notes, Translate\'s voice mode, video sound, Find My Phone. Only when the user starts it.\n- Camera: Scan, Measure, Pro Camera, Identify, See & Read, and "Take a photo" / "Record" in photo and video tools. Only when tapped.\n- Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on.\n- Apple Music: "Add music" uses non-protected songs on the phone.\n- Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).\n- Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps). Always: one opt-in feature, below.\n- Speech Recognition: on-device; Apple\'s speech service only for a language with no on-device model.\n- Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, keeps listening on-device for a whistle (orange mic dot shown, nothing recorded) and stops after the time chosen.\n- Face ID: unlocks the Vault; stops Phone Guard.\n- Notifications: only reminders the user turns on (medicines, birthdays, Morning Summary, parking meter, Price Watch, bills, autoruns, tool reminders), each with a Test run.\n- Background: Refresh runs alerts and Price Watch; Processing finishes the photo index while charging. Nothing is sent, added or deleted until the user taps.\n- Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives.\n- Calendar: plans open the system\'s event editor; nothing is read.\n\nBACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. Nothing is uploaded. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.\n\nCartoons are drawn by Apple\'s Image Playground.\n\nAI: Apple\'s Foundation Models. On iOS 27, harder text requests (Think it through, Build a helper, Meeting Notes, terms explainer, writing tools) may use Apple\'s Private Cloud Compute; Apple keeps nothing. Receipts, scans, documents, IDs and photos always stay on the device. Settings > "Use Apple\'s private cloud" turns it off.'}
+loc en-US desc 3956 False eula True notes 1811 promo: New: Find My Phone. Whistle and your phone rings, even on silent. Plus Video Studio: funny faces, Time Machine eras and  | support https://manan99991.github.io/tenzy/
+   shots [('APP_IPHONE_67', 8), ('APP_IPAD_PRO_3GEN_129', 8)]
+loc hi desc 3472 False eula True notes 1199 promo: दवा, बिल, जन्मदिन, दाम, पार्किंग और आपके फ़ोन के लिए आपका पर्सनल असिस्टेंट। एक बार सेट करो, टेस्ट दबाओ, बस हो गया। | support https://manan99991.github.io/tenzy/
+   shots []
+loc fr-FR desc 3966 False eula True notes 1545 promo: Votre assistant personnel pour médicaments, factures, anniversaires, prix, stationnement et votre téléphone. Réglez, tou | support https://manan99991.github.io/tenzy/
+   shots []
+loc de-DE desc 3960 False eula True notes 1420 promo: Dein persönlicher Assistent für Medikamente, Rechnungen, Geburtstage, Preise, Parken und dein Handy. Einmal einrichten,  | support https://manan99991.github.io/tenzy/
+   shots []
+loc ja desc 1810 False eula True notes 604 promo: 薬、請求書、誕生日、価格、駐車、そしてスマホそのもののためのパーソナルアシスタント。一度設定してテストをタップすれば、あとはおまかせ。 | support https://manan99991.github.io/tenzy/
+   shots []
+loc zh-Hans desc 1397 False eula True notes 453 promo: 你的私人助理：用药、账单、生日、价格、停车，还有手机本身。设置一次，点一下测试，从此省心。 | support https://manan99991.github.io/tenzy/
+   shots []
+loc it desc 3960 False eula True notes 1411 promo: Il tuo assistente personale per farmaci, bollette, compleanni, prezzi, parcheggio e il telefono stesso. Imposta, tocca P | support https://manan99991.github.io/tenzy/
+   shots []
+loc pt-BR desc 3906 False eula True notes 1406 promo: Seu assistente pessoal para remédios, contas, aniversários, preços, estacionamento e o próprio celular. Configure, toque | support https://manan99991.github.io/tenzy/
+   shots []
+loc es-ES desc 3953 False eula True notes 1424 promo: Tu asistente personal para medicinas, facturas, cumpleaños, precios, aparcamiento y tu propio móvil. Configúralo, toca P | support https://manan99991.github.io/tenzy/
+   shots []
+
+== version detail 1.2.45
+build 200 {"version": "1794075759", "uploadedDate": "2026-11-07T10:29:51-08:00", "expirationDate": "2027-02-05T10:29:51-08:00", "expired": false, "minOsVersion": "26.0", "lsMinimumSystemVersion": null, "computedMinMacOsVersion": "26.0", "computedMinVisionOsVersion": "26.0", "iconAssetToken": {"templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/ed/09/08ed090d-7b08-11b3-6b3e-3d88544369c9/
+review detail 200 {'contactFirstName': True, 'contactLastName': True, 'contactPhone': True, 'contactEmail': True, 'demoAccountName': False, 'demoAccountPassword': False, 'demoAccountRequired': False, 'notes': 'No account or login is required. This review build has full access to every tool, so you can evaluate all features directly from the home grid without making a purchase.\n\nHOW THE APP WORKS\nTenzy is 30 on-device utility tools. Seven everyday tools are always free: Flashlight, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, and the Face ID Vault. The remaining tools are part of Tenzy Pro.\n\nTENZY PRO (in-app subscription)\n- A single auto-renewing subscription: "Tenzy Pro", 1 year, US$19.99, with a 3-day free trial. There is no monthly plan.\n- It removes ads and, for end users, unlocks the Pro tools.\n- The purchase screen (Settings > Go Pro, or the unlock screen on any Pro tool) clearly shows the price, the 3-day free-trial terms, the auto-renewal disclosure, and functional links to the Terms of Use (EULA) and Privacy Policy, per Guideline 3.1.2.\n- The purchase can be completed in the sandbox from that screen: it shows the price, the 3-day free trial, the Start button and the terms even though the review build already has every Pro tool unlocked (so you can assess the full app without paying). A real App Store install keeps the Pro tools locked until purchase.\n\nPERMISSIONS (all processed on-device; nothing is uploaded)\n- Contacts: the Contacts tool finds duplicate contacts, merges them without losing a number, and exports a .vcf backup. Requested only when the user opens that tool.\n- Microphone: Audio Lab (decibel meter / tuner), Voice to Notes, and Translate\'s voice mode. Audio is metered or transcribed on-device; a recording is saved only when the user taps record.\n- Camera: Scan, Studio, Measure, Pro Camera, Identify, Translate (camera mode), and See & Read.\n- Photos: Cleaner, Studio, Privacy Scrubber, and Memory read photos the user selects; Memory indexes screenshots on-device only.\n- Motion: the level, compass and sensors inside Measure.\n- Location (when in use): the compass (true north), altitude and the GPS Dashboard. Location stays on the phone.\n- Speech Recognition: Voice to Notes and Translate\'s voice mode transcribe speech on-device where supported.\n- Background audio: Rest keeps playing sleep sounds (or listening for snoring when the user starts it) with the screen off. It runs only after the user taps start.\n- Face ID: unlocks the private Vault.\n- Tracking (ATT): shown only to request personalized ads via AdMob; declining does not limit any feature.\n\nThe on-device AI tools use Apple\'s Foundation Models framework on supported devices and fall back gracefully elsewhere. No data is collected except the AdMob advertising identifier, and Tenzy Pro disables ads entirely.'}
+loc en-US desc 3547 False eula True notes 161 promo: 30 tools in one app: shrink a photo under a size limit, scan a PDF, read a sign in any language, find a Wi-Fi password i | support https://manan99991.github.io/tenzy/
+   shots [('APP_IPHONE_61', 6), ('APP_IPAD_PRO_3GEN_129', 6)]
+
+== app info
+info {"appStoreState": "READY_FOR_SALE", "state": "READY_FOR_DISTRIBUTION", "appStoreAgeRating": "FOUR_PLUS", "australiaAgeRating": null, "brazilAgeRating": "L", "brazilAgeRatingV2": "SELF_RATED_L", "franceAgeRating": null, "koreaAgeRating": null}
+   en-US | Tenzy: 30 Tools in One | The tools your phone forgot | https://manan99991.github.io/tenzy/privacy.html
+  age 200 {"advertising": true, "alcoholTobaccoOrDrugUseOrReferences": "NONE", "contests": "NONE", "datingAndRelationships": null, "gambling": false, "gamblingSimulated": "NONE", "gunsOrOtherWeapons": "NONE", "healthOrWellnessTopics": false, "kidsAgeBand": null, "lootBox": false, "medicalOrTreatmentInformation": "NONE", "messagingAndChat": false, "parentalControls": false, "profanityOrCrudeHumor": "NONE", "ageAssurance": false, "sexualContentGraphicAndNudity": "NONE", "sexualContentOrNudity": "NONE", "sharedLocation": null, "socialMedia": false, "socialMediaAgeRestricted": false, "horrorOrFearThemes": "NONE", "matureOrSuggestiveThemes": "NONE", "unrestrictedWebAccess": false, "userGeneratedContent": false, "violenceCartoonOrFantasy": "NONE", "violenceRealisticProlongedGraphicOrSadistic": "NONE", "violenceRealistic": "NONE", "ageRatingOverride": "NONE", "ageRatingOverrideV2": "NONE", "koreaAgeRatingOverride": "NONE", "gracRatingClassificationNumber": null, "developerAgeRatingInfoUrl": null}
+info {"appStoreState": "WAITING_FOR_REVIEW", "state": "WAITING_FOR_REVIEW", "appStoreAgeRating": "TWELVE_PLUS", "australiaAgeRating": null, "brazilAgeRating": "TWELVE", "brazilAgeRatingV2": "SELF_RATED_TWELVE", "franceAgeRating": null, "koreaAgeRating": null}
+   en-US | Tenzy: The Everything App | Videos, fixes, finds & more | https://manan99991.github.io/tenzy/privacy.html
+   zh-Hans | Tenzy：全能应用 | 视频、修复、发现等 | https://manan99991.github.io/tenzy/privacy.html
+   de-DE | Tenzy: Die Alles-App | Videos, Lösungen, Funde & mehr | https://manan99991.github.io/tenzy/privacy.html
+   it | Tenzy: l'app per tutto | Video, soluzioni e molto altro | https://manan99991.github.io/tenzy/privacy.html
+   pt-BR | Tenzy: o app para tudo | Vídeos, soluções e muito mais | https://manan99991.github.io/tenzy/privacy.html
+   ja | Tenzy：なんでもアプリ | 動画、解決、発見ほか | https://manan99991.github.io/tenzy/privacy.html
+   fr-FR | Tenzy : l'app à tout faire | Vidéos, réparations et plus | https://manan99991.github.io/tenzy/privacy.html
+   hi | Tenzy: सब कुछ एक ऐप में | वीडियो, समाधान और बहुत कुछ | https://manan99991.github.io/tenzy/privacy.html
+   es-ES | Tenzy: La app para todo | Vídeos, arreglos y mucho más | https://manan99991.github.io/tenzy/privacy.html
+  age 200 {"advertising": false, "alcoholTobaccoOrDrugUseOrReferences": "NONE", "contests": "NONE", "datingAndRelationships": null, "gambling": false, "gamblingSimulated": "NONE", "gunsOrOtherWeapons": "NONE", "healthOrWellnessTopics": true, "kidsAgeBand": null, "lootBox": false, "medicalOrTreatmentInformation": "INFREQUENT", "messagingAndChat": false, "parentalControls": false, "profanityOrCrudeHumor": "NONE", "ageAssurance": false, "sexualContentGraphicAndNudity": "NONE", "sexualContentOrNudity": "NONE", "sharedLocation": null, "socialMedia": false, "socialMediaAgeRestricted": false, "horrorOrFearThemes": "NONE", "matureOrSuggestiveThemes": "NONE", "unrestrictedWebAccess": false, "userGeneratedContent": false, "violenceCartoonOrFantasy": "NONE", "violenceRealisticProlongedGraphicOrSadistic": "NONE", "violenceRealistic": "NONE", "ageRatingOverride": "NONE", "ageRatingOverrideV2": "NONE", "koreaAgeRatingOverride": "NONE", "gracRatingClassificationNumber": null, "developerAgeRatingInfoUrl": null}
+
+== subscriptions
+group {'referenceName': 'Tenzy Pro'}
+  group locs [('en-US', 'Tenzy Pro', 'APPROVED')]
+  sub {"name": "Tenzy Pro (Monthly)", "productId": "tenzy_pro_month", "familySharable": false, "state": "WAITING_FOR_REVIEW", "subscriptionPeriod": "ONE_MONTH", "reviewNote": null, "groupLevel": 2, "multiSeatStatus": "ENABLED", "marketSettings": ["APP_STORE", "APPLE_BUSINESS", "APPLE_SCHOOL"]}
+    locs [('en-US', 'Tenzy Pro (Monthly)', 'Every Tenzy tool, no daily limits.', 'PREPARE_FOR_SUBMISSION')]
+    review shot 200 {"errors": null, "warnings": null, "state": "COMPLETE"}
+  sub {"name": "Tenzy Pro (Yearly)", "productId": "tenzy_pro_yearly", "familySharable": false, "state": "APPROVED", "subscriptionPeriod": "ONE_YEAR", "reviewNote": null, "groupLevel": 1, "multiSeatStatus": "ENABLED", "marketSettings": ["APP_STORE", "APPLE_BUSINESS", "APPLE_SCHOOL"]}
+    locs [('en-US', 'Tenzy Pro (Yearly)', 'Everything in Tenzy, unlimited. No ads.', 'APPROVED')]
+    review shot 200 {"errors": null, "warnings": null, "state": "COMPLETE"}
+other in-app purchases 200 []
+
+== review submissions
+WAITING_FOR_REVIEW 2026-12-22T07:44:41.026Z ed7f2510-aa04-4085-a502-0652766dfb6d
+   items ['READY_FOR_REVIEW', 'READY_FOR_REVIEW']
+COMPLETE 2026-11-14T22:46:47.718Z 49b70691-e6e0-438d-b249-decdb5e7bd47
+   items ['APPROVED']
+COMPLETE 2026-11-07T19:52:47.477Z 234e4fb6-bab5-4980-bd43-ac6211891e84
+   items ['APPROVED']
+COMPLETE 2026-11-06T07:02:30.982Z cf6cc068-fa62-42d2-821d-dd56cd48f769
+   items ['APPROVED', 'APPROVED', 'APPROVED']
+COMPLETE 2026-11-03T04:47:03.273Z 16550c10-f352-4048-b1e1-686481736668
+   items ['REMOVED']
+COMPLETE 2026-10-21T17:02:49.986Z 1386275b-9a41-47ed-a841-f3c2de7448ef
+   items ['REMOVED']
+
+== newest builds
+1.2.69 1797904740 VALID 2026-12-21T18:17:11-08:00 expired False encryption False min 26.0
+1.2.69 1797823536 VALID 2026-12-20T19:47:55-08:00 expired False encryption False min 26.0
+1.2.69 1797805689 VALID 2026-12-20T14:45:29-08:00 expired False encryption False min 26.0
+1.2.69 1797800910 VALID 2026-12-20T13:40:26-08:00 expired False encryption False min 26.0
+1.2.69 1797791974 VALID 2026-12-20T10:59:06-08:00 expired False encryption False min 26.0
+1.2.69 1797763513 VALID 2026-12-20T03:01:52-08:00 expired False encryption False min 26.0
+1.2.69 1797245400 VALID 2026-12-14T03:19:06-08:00 expired False encryption False min 26.0
+1.2.69 1797218226 VALID 2026-12-13T19:41:35-08:00 expired False encryption False min 26.0
