@@ -1,0 +1,47 @@
+home|clipped: Photo
+home|clipped: Video
+home|clipped: PDF
+home|clipped: Audio
+home|clipped: File
+home|clipped: Save spot
+home|clipped: Add
+home|clipped: Home
+home|clipped: My stuff
+home|clipped: Settings
+settings|clipped: See Pro
+settings|clipped: Daylight
+builder|clipped: My tools
+builder|clipped: Templates
+builder|clipped: Guide
+autoruns|clipped: Off
+collage|clipped: Collage
+receipts|clipped: Receipts
+scancsv|clipped: Data Grabber
+translate|clipped: Translate
+translate|clipped: Text
+translate|clipped: Camera
+translate|clipped: Conversation
+translate|clipped: How much…
+translate|clipped: Reservation
+translate|clipped: Help
+translate|clipped: Thanks
+paywall|clipped: Photo
+paywall|clipped: Video
+paywall|clipped: PDF
+paywall|clipped: Audio
+paywall|clipped: File
+paywall|clipped: Save spot
+paywall|clipped: Add
+paywall|clipped: Home
+paywall|clipped: My stuff
+paywall|clipped: Settings
+contacts|clipped: Contacts
+docs|clipped: Docs & Capture
+docs|clipped: Capture
+docs|clipped: Scan
+docs|clipped: Merge & split
+docs|clipped: Word Finder
+docs|clipped: Receipt
+docs|clipped: Business card
+docs|clipped: Event flyer
+docs|clipped: Document

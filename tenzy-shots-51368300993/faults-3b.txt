@@ -1,0 +1,319 @@
+home|clipped: Photo
+home|clipped: Video
+home|clipped: PDF
+home|clipped: Audio
+home|clipped: File
+home|clipped: Save spot
+home|clipped: Add
+home|clipped: Home
+home|clipped: My stuff
+home|clipped: Settings
+settings|clipped: See Pro
+settings|clipped: Aurora
+recentlydeleted|dead strip of 550 dp
+paywall|clipped: Photo
+paywall|clipped: Video
+paywall|clipped: PDF
+paywall|clipped: Audio
+paywall|clipped: File
+paywall|clipped: Save spot
+paywall|clipped: Add
+paywall|clipped: Home
+paywall|clipped: My stuff
+paywall|clipped: Settings
+autoruns|clipped: Off
+builder|clipped: My tools
+builder|clipped: Templates
+builder|clipped: Guide
+oldmedicines|clipped: Medicine Reminders
+medreminder|clipped: Medicine Reminders
+daydiary|clipped: Mood Diary
+rest|clipped: Rest
+rest|clipped: Sounds
+rest|clipped: Night recorder
+rest|clipped: Off
+rest|clipped: 15
+rest|clipped: 30
+rest|clipped: 45
+rest|clipped: 60
+rest|clipped: 90
+rest|clipped: Singing bowl · Stream · Wind chimes
+rest|clipped: Rain
+rest|clipped: Roof rain
+rest|clipped: Thunderstorm
+voice|clipped: Voice
+audiolab|clipped: Audio Lab
+audiolab|clipped: Tuner
+audiolab|clipped: Tone
+audiolab|clipped: Speaker test
+audiolab|clipped: Eject water
+audiolab|clipped: Chromatic
+audiolab|clipped: Guitar
+audiolab|clipped: Bass
+audiolab|clipped: Ukulele
+audiolab|clipped: Violin
+contacts|clipped: Contacts
+cards|clipped: Business Cards
+sticker|clipped: Sticker Maker
+menu|clipped: Menu Assistant
+menu|clipped: Vegetarian
+menu|clipped: Vegan
+menu|clipped: No pork
+menu|clipped: No beef
+menu|clipped: No shellfish
+menu|clipped: No nuts
+menu|clipped: Gluten-free
+menu|clipped: Dairy-free
+textstudio|clipped: Text Studio
+textstudio|clipped: Fix
+textstudio|clipped: Rewrite
+textstudio|clipped: Shorten
+textstudio|clipped: Expand
+textstudio|clipped: Bullets
+textstudio|clipped: Summarize
+textstudio|clipped: Reply
+textstudio|clipped: Subject line
+planner|clipped: Photo to Checklist
+untangle|clipped: Plan My Day
+untangle|clipped: Screenshot
+untangle|clipped: Paste
+seeread|clipped: See & Read
+seeread|clipped: Read text
+seeread|clipped: Describe scene
+seeread|clipped: Magnify
+measure|clipped: Measure
+measure|clipped: ft/in
+measure|clipped: m/cm
+video|clipped: Video
+audioconvert|clipped: Audio Convert
+audioconvert|clipped: →  M4A · 0.9 MB
+audiocompress|clipped: Compress Audio
+audiocompress|clipped: →  9.6 MB · fits email
+ringtone|clipped: Ringtone
+ringtone|clipped: →  0:58 – 1:28 ringtone
+audioedit|clipped: Trim & Fade
+audioedit|clipped: →  3:05 · 9 pauses cut
+audiomix|clipped: Join & Speed
+audiomix|clipped: Join clips
+audiomix|clipped: Change speed
+audiomix|clipped: →  One file · 2:23
+audioclean|clipped: Audio Cleanup
+audioclean|clipped: →  Clear · even level
+audiotags|clipped: Name My Audio
+audiotags|clipped: →  Plumber quote for kitchen sink
+soundboard|clipped: Change a Voice
+meetingnotes|clipped: Meeting Notes
+meetingnotes|clipped: →  5 points · 4 to-dos · email
+audiostudio|clipped: Audio Editor
+audiostudio|clipped: ↳ A clean M4A or WAV, heard first
+audiostudio|clipped: ↳ A ringtone in your sound settings
+audiostudio|clipped: ↳ One file, heard before saving
+audiostudio|clipped: ↳ Clearer, before and after
+speechnotes|clipped: Notes from Speech
+speechnotes|clipped: ↳ Notes kept on your phone
+speechnotes|clipped: ↳ Summary, to-dos and an email
+fileviewer|clipped: File Viewer
+docs|clipped: Docs & Capture
+docs|clipped: Capture
+docs|clipped: Scan
+docs|clipped: Merge & split
+docs|clipped: Word Finder
+docs|clipped: Receipt
+docs|clipped: Business card
+docs|clipped: Event flyer
+docs|clipped: Document
+scansort|clipped: Scan & Sort
+media|clipped: Media Studio
+media|clipped: Shrink
+media|clipped: Remove bg
+media|clipped: Redact
+media|clipped: Passport
+media|clipped: Strip location
+media|clipped: Convert
+media|clipped: Product photo
+media|clipped: Profile picture
+media|clipped: Fix a photo
+media|clipped: Under 500 KB
+media|clipped: Under 1 MB
+media|clipped: Under 2 MB
+media|clipped: Under 5 MB
+media|clipped: 1080p
+media|clipped: 720p
+cleanup|clipped: Clean Up
+cleanup|clipped: Space
+cleanup|clipped: Contacts
+cleanup|clipped: Trash
+cleanup|clipped: Off
+converter|clipped: Converter
+instruments|clipped: Instruments
+instruments|clipped: Level
+instruments|clipped: Compass
+instruments|clipped: Sound
+instruments|clipped: Light
+instruments|clipped: Altitude
+instruments|clipped: Metal
+instruments|clipped: Ruler
+instruments|clipped: Magnifier
+instruments|clipped: Torch
+instruments|clipped: Bubble
+instruments|clipped: Bar
+instruments|clipped: Calibrate
+safety|clipped: Safety
+safety|clipped: Message
+safety|clipped: Link
+safety|clipped: Phone
+safety|clipped: QR code
+safety|clipped: History
+safety|clipped: Family emergency
+safety|clipped: Package
+safety|clipped: Normal text
+share|clipped: Share & Connect
+share|clipped: Send a file
+share|clipped: Make QR
+share|clipped: Scan
+share|clipped: Wi-Fi
+network|clipped: Network
+network|clipped: Speed test
+network|clipped: This network
+network|clipped: Devices
+codes|clipped: Codes
+codes|clipped: Scan
+codes|clipped: Create
+scrubber|clipped: Scrubber
+thinking|clipped: Thinking tools
+thinking|clipped: A few big steps
+thinking|clipped: Balanced
+thinking|clipped: Tiny steps
+memory|clipped: Memory
+parked|clipped: Where I Parked
+collage|clipped: Collage
+meme|clipped: Meme Maker
+faceemoji|clipped: Face Emoji
+comicstrip|clipped: Comic Strip
+billsplit|clipped: Split the Bill
+subfinder|clipped: Subscriptions
+parksign|clipped: Can I Park Here?
+inventory|clipped: Home Inventory
+inventory|clipped: Living room
+inventory|clipped: Kitchen
+inventory|clipped: Bedroom
+inventory|clipped: Office
+inventory|clipped: Bathroom
+inventory|clipped: Garage
+inventory|clipped: Other
+fixit|clipped: Fix It
+accident|clipped: Car Accident Kit
+terms|clipped: What Am I Agreeing To?
+findphone|clipped: Find My Phone
+invoice|clipped: Invoices & Quotes
+shrinkvideos|clipped: Shrink Videos
+shrinkphotos|clipped: Shrink Photos
+reclaim|clipped: Free up space
+storage|clipped: Storage
+animate|clipped: Animate
+gifmaker|clipped: GIF Maker
+gifmaker|clipped: Small
+gifmaker|clipped: Medium
+gifmaker|clipped: Large
+gifmaker|clipped: HD
+gifmaker|clipped: 4 s
+gifmaker|clipped: 8 s
+gifmaker|clipped: 15 s
+gifmaker|clipped: 8 fps
+gifmaker|clipped: 12 fps
+gifmaker|clipped: 15 fps
+gifmaker|clipped: From start
+gifmaker|clipped: From middle
+gifmaker|clipped: Last part
+post|clipped: Social Video
+beatreel|clipped: Beat Reel
+trailer|clipped: Movie Trailer
+funny|clipped: Funny Moments
+videofx|clipped: Video Studio
+texttools|clipped: Text Tools
+texttools|clipped: UPPERCASE
+texttools|clipped: lowercase
+texttools|clipped: Title Case
+texttools|clipped: Sentence case
+texttools|clipped: Trim spaces
+texttools|clipped: No line breaks
+texttools|clipped: Reverse
+texttools|clipped: Clear
+myphone|clipped: My Phone
+hearing|clipped: Sound Boost
+quick|clipped: Quick Buttons
+more|clipped: Everything else
+brief|clipped: Morning Summary
+pdfpages|clipped: Organize Pages
+pdfconvert|clipped: Convert
+pdfprotect|clipped: Protect
+pdfsign|clipped: Sign PDF
+pdfform|clipped: Fill a Form
+pdfredact|clipped: Redact PDF
+pdfannotate|clipped: Annotate PDF
+pdfsearchable|clipped: Make Searchable
+fitit|clipped: Fit Under a Limit
+vault|clipped: Vault
+scenes|clipped: Put Me In…
+pricewatch|clipped: Price Watch
+mileage|clipped: Business Miles
+mileage|clipped: miles this month
+mileage|clipped: miles in 2026
+mileage|clipped: Business
+mileage|clipped: Medical
+mileage|clipped: Charity
+pricelist|clipped: Price List
+pricelist|clipped: Symbol
+zipmaker|clipped: Make a Zip
+scancsv|clipped: Data Grabber
+receipts|clipped: Receipts
+sorted|clipped: Sorted
+translate|clipped: Translate
+translate|clipped: Text
+translate|clipped: Camera
+translate|clipped: Conversation
+translate|clipped: How much…
+translate|clipped: Reservation
+translate|clipped: Help
+translate|clipped: Thanks
+lens|clipped: See & Read
+identify|clipped: Identify
+gpsdash|clipped: GPS Dashboard
+gpsdash|clipped: 30 min
+gpsdash|clipped: 1 hour
+gpsdash|clipped: 2 hours
+gpsdash|clipped: 4 hours
+gpsdash|clipped: 5 min before
+gpsdash|clipped: 10 min before
+gpsdash|clipped: 15 min before
+pricecheck|clipped: Price Check
+pricecheck|clipped: Best deal
+pricecheck|clipped: Cart vs budget
+pricecheck|clipped: Sale price
+pricecheck|clipped: Split the bill
+pricecheck|clipped: Decode label
+pricecheck|clipped: Name (optional)
+pricecheck|clipped: Price
+pricecheck|clipped: Size, like 500g
+stitch|clipped: Long Screenshot
+colorvision|clipped: Color Vision
+colorvision|clipped: See clearer
+colorvision|clipped: Simulate
+colorvision|clipped: Sample a colour
+colorvision|clipped: Which type?
+procam|clipped: Pro Camera
+procam|clipped: Photo
+procam|clipped: Video
+procam|clipped: Guided shots
+details|clipped: Ask for details
+details|clipped: Birthday
+details|clipped: Phone
+details|clipped: Email
+details|clipped: Address
+details|clipped: Work
+details|clipped: Personal
+flashlight|clipped: Flashlight
+flashlight|clipped: Never
+flashlight|clipped: 5 min
+flashlight|clipped: 15 min
+flashlight|clipped: 60 min
