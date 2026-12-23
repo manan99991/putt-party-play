@@ -1,0 +1,18 @@
+NEWWORK| film1080.mp4 at 23895763: 20005171
+NEWWORK| film1080.mp4 film 1920 x 1080, 8023 ms, turned 0
+NEWWORK| film1080.mp4 film at 0 option 3: 1920 x 1080 in 390 ms
+NEWWORK| film1080.mp4 film at 0 option 2: 1920 x 1080 in 121 ms
+NEWWORK| film1080.mp4 film at 1000000 option 3: null in 1751 ms
+NEWWORK| film1080.mp4 film at 1000000 option 2: 1920 x 1080 in 117 ms
+NEWWORK| film1080.mp4 film at 2500000 option 3: null in 1642 ms
+NEWWORK| film1080.mp4 film at 2500000 option 2: 1920 x 1080 in 88 ms
+NEWWORK| film1080.mp4 film small: Success(null)
+NEWWORK| film1080.mp4 copy 1920 x 1080, 8034 ms, turned 0
+NEWWORK| film1080.mp4 copy at 0 option 3: 1920 x 1080 in 92 ms
+NEWWORK| film1080.mp4 copy at 0 option 2: 1920 x 1080 in 44 ms
+NEWWORK| film1080.mp4 copy at 1000000 option 3: 1920 x 1080 in 264 ms
+NEWWORK| film1080.mp4 copy at 1000000 option 2: 1920 x 1080 in 43 ms
+NEWWORK| film1080.mp4 copy at 2500000 option 3: 1920 x 1080 in 562 ms
+NEWWORK| film1080.mp4 copy at 2500000 option 2: 1920 x 1080 in 45 ms
+NEWWORK| film1080.mp4 copy small: Success(640)
+NEWWORK| film1080.mp4 match null
