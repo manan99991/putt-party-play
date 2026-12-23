@@ -1,65 +1,235 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=lightTheme
+com.handytools.app.SeveralFilesOnDeviceTest:
+INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=everyToolGetsTheFiles
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=hardPhotosAreReadWhole
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=a3Buttons
+INSTRUMENTATION_STATUS: test=leavingOneOutLeavesItOut
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until$default(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.theBuilderReadsFourReceiptsIntoOneSheet(SeveralFilesOnDeviceTest.kt:256)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theBuilderReadsFourReceiptsIntoOneSheet(com.handytools.app.SeveralFilesOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until$default(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.theBuilderReadsFourReceiptsIntoOneSheet(SeveralFilesOnDeviceTest.kt:256)
+
+INSTRUMENTATION_STATUS: test=theBuilderReadsFourReceiptsIntoOneSheet
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oneReceiptLeadsWithItsOwnJob
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aHolidayPhotoAndTheSameReceiptTwiceAreSaid
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=twoPdfsBecomeOne
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[CORNER MARKET]> but was:<[BREAD]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SeveralFilesOnDeviceTest.check(SeveralFilesOnDeviceTest.kt:124)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:137)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest):
+org.junit.ComparisonFailure: expected:<[CORNER MARKET]> but was:<[BREAD]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SeveralFilesOnDeviceTest.check(SeveralFilesOnDeviceTest.kt:124)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:137)
+
+INSTRUMENTATION_STATUS: test=fourReceiptsBecomeAnExcelFileAndAnExpenseSheet
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fourPhotosBecomeOnePdf
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SeveralFilesOnDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=documentsAreShownBeforeTheyAreSaved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ShellOnDeviceTest:
+INSTRUMENTATION_STATUS: test=threeButtons
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=threeButtons
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: class=com.handytools.app.ShellOnDeviceTest
+INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=4
+INSTRUMENTATION_STATUS: numtests=13
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,015.954
+Time: 397.677
+There were 2 failures:
+1) theBuilderReadsFourReceiptsIntoOneSheet(com.handytools.app.SeveralFilesOnDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.until$default(SeveralFilesOnDeviceTest.kt:110)
+	at com.handytools.app.SeveralFilesOnDeviceTest.theBuilderReadsFourReceiptsIntoOneSheet(SeveralFilesOnDeviceTest.kt:256)
+2) fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest)
+org.junit.ComparisonFailure: expected:<[CORNER MARKET]> but was:<[BREAD]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.SeveralFilesOnDeviceTest.check(SeveralFilesOnDeviceTest.kt:124)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(SeveralFilesOnDeviceTest.kt:137)
 
-OK (4 tests)
+FAILURES!!!
+Tests run: 13,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
