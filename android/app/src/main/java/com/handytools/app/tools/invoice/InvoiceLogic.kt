@@ -128,6 +128,16 @@ object InvoiceStore {
     fun draft(ctx: Context): JSONObject? = ctx.getSharedPreferences(PREFS, 0).getString("draft", null)?.let { runCatching { JSONObject(it) }.getOrNull() }
     fun setDraft(ctx: Context, o: JSONObject?) = ctx.getSharedPreferences(PREFS, 0).edit().apply { if (o == null) remove("draft") else putString("draft", o.toString()) }.apply()
 
+    // The logo for the top of every page: one picture, kept with the invoices (the iPhone's, same sizes).
+    private fun logoFile(ctx: Context) = File(ctx.filesDir, "invoice-logo.png")
+    fun logo(ctx: Context): android.graphics.Bitmap? = logoFile(ctx).takeIf { it.exists() }?.let { android.graphics.BitmapFactory.decodeFile(it.path) }
+    fun setLogo(ctx: Context, b: android.graphics.Bitmap?) {
+        if (b == null) { logoFile(ctx).delete(); return }
+        val k = minOf(1f, 900f / maxOf(b.width, b.height))
+        val small = if (k < 1f) android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true) else b
+        logoFile(ctx).outputStream().use { small.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     /** Your details, typed once. */
     fun from(ctx: Context): String = ctx.getSharedPreferences(PREFS, 0).getString("from", "") ?: ""
     fun setFrom(ctx: Context, v: String) = ctx.getSharedPreferences(PREFS, 0).edit().putString("from", v).apply()

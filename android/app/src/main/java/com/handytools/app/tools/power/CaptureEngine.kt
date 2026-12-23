@@ -324,7 +324,8 @@ object CaptureClassifier {
     fun csv(r: CaptureResult): String {
         val sb = StringBuilder("Item,Price\n")
         r.items.forEach { (n, p) -> sb.append('"').append(n.replace("\"", "\"\"")).append("\",").append(p).append('\n') }
-        if (r.items.isEmpty()) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
+        // A receipt with no goods read has its total; the shop's address and card number aren't things bought.
+        if (r.items.isEmpty() && r.kind != CaptureKind.RECEIPT) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
         if (r.total.isNotBlank()) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
         return sb.toString()
     }

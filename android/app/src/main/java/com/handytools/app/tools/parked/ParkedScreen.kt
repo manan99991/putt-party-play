@@ -58,7 +58,8 @@ import kotlin.math.roundToInt
 private const val PREFS = "parked_spot"
 
 /**
- * Where'd I Park. Drops a GPS pin where you leave the car (plus an optional note like a level or
+ * The one page for parking: Home, the launcher and GPS Dashboard's Find my car all open it, and a spot saved from any of them is
+ * the same spot. Drops a GPS pin where you leave the car (plus an optional note like a level or
  * row), then walks you back: live distance and a compass arrow that points at the spot as you
  * turn. Pin is stored locally in SharedPreferences — nothing leaves the phone. Degrades cleanly
  * if location is off or permission is denied: it says what to do instead of showing a dead screen.
@@ -162,19 +163,19 @@ fun ParkedScreen() {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Filled.Navigation, contentDescription = "Direction to car",
+                            Icons.Filled.Navigation, contentDescription = com.handytools.app.I18n.t("Direction to car"),
                             tint = HandyColors.Accent,
                             modifier = Modifier.size(120.dp).rotate(if (distM.isNaN()) 0f else arrowDeg)
                         )
                     }
                     Spacer(Modifier.size(12.dp))
                     Text(
-                        if (distM.isNaN()) "Finding you…" else formatDistance(distM),
+                        if (distM.isNaN()) com.handytools.app.I18n.t("Finding you…") else formatDistance(distM),
                         fontSize = 40.sp, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     if (note.isNotBlank()) {
-                        Text(com.handytools.app.I18n.t(note), color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
+                        Text(note, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
                     }
                     // An old pin may be from before the last drive (29 Nov, Manan: a 5-day-old pin while the car was home).
                     val at = prefs.getLong("at", 0L)
@@ -186,8 +187,7 @@ fun ParkedScreen() {
                         )
                     }
                     Text(
-                        if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow."
-                        else "to your parking pin",
+                        com.handytools.app.I18n.t(if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow." else "to your parking pin"),
                         color = Handy.palette.textSecondary, fontSize = 13.sp
                     )
                 }
@@ -228,6 +228,8 @@ fun ParkedScreen() {
                 }
             }
         }
+        Spacer(Modifier.size(20.dp))
+        com.handytools.app.tools.power.MeterCard()
     }
 }
 

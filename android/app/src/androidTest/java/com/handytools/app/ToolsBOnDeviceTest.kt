@@ -262,4 +262,56 @@ class ToolsBOnDeviceTest {
         log("invoice: ${t.replace('\n', '/')}")
         assertTrue(t, t.contains("133,909,259.22")); assertTrue(t, Regex("(?m)(^|\\s)Total\\b").containsMatchIn(t))
     }
+
+    // One page for one job, and what the iPhone's tools could do
+
+    @Test fun parkingIsOnePageAndTheSavedSpotIsKept() {
+        for (p in listOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) inst.uiAutomation.grantRuntimePermission(ctx.packageName, p)
+        // A spot saved by the version before this one.
+        ctx.getSharedPreferences("parked_spot", 0).edit().clear().putFloat("lat", 41.5f).putFloat("lon", -87.5f).putString("note", "Level 3, Blue").putLong("at", System.currentTimeMillis()).commit()
+        try {
+            go("gpsdash"); until { there("gps-walk") }; assertFalse("the meter isn't on both pages", there("gps-meter")); rule.onNodeWithTag("gps-walk").performScrollTo(); shot("parking-1-gps")
+            tap("gps-walk"); until { says("Clear pin") }; assertTrue("the spot saved before is there", says("Level 3, Blue")); shot("parking-2-from-gps")
+            assertTrue("the meter is on it", there("gps-meter")); rule.onNodeWithTag("gps-meter").performScrollTo(); shot("parking-3-meter")
+            go("parked"); until { says("Level 3, Blue") }; shot("parking-4-from-home")
+            press("Clear pin"); until { says("Save this spot") }; assertFalse(ctx.getSharedPreferences("parked_spot", 0).contains("lat"))
+            go("gpsdash"); until { there("gps-park") }; tap("gps-park"); until { says("Save this spot") }
+        } finally { ctx.getSharedPreferences("parked_spot", 0).edit().clear().commit() }
+    }
+
+    @Test fun milesCanBeKilometresAtYourOwnRate() {
+        val s = com.handytools.app.tools.business.MileageStore; s.file(ctx).delete(); ctx.getSharedPreferences("mileage", 0).edit().clear().commit(); ctx.getSharedPreferences("pricelist", 0).edit().putString("symbol", "€").commit()
+        try {
+            go("mileage"); until { there("mileage-rate") }; chip("km").onFirst().performClick(); rule.waitForIdle()
+            assertTrue("no estimate at someone else's rate", says("Type the rate your tax office")); shot("km-1-no-rate")
+            rule.onNodeWithTag("mileage-rate").performTextReplacement("0.40"); rule.waitForIdle(); assertTrue(says("At your own rate"))
+            for ((tag, v) in listOf("mileage-from" to "Workshop", "mileage-to" to "Lindenweg 4", "mileage-why" to "Fitting", "mileage-miles" to "12")) { rule.onNodeWithTag(tag).performScrollTo(); rule.onNodeWithTag(tag).performTextReplacement(v); rule.waitForIdle() }
+            tap("mileage-add"); until { says("12.0 km") }; assertEquals("kept as typed", 12.0, s.load(ctx).single().km!!, 0.0); shot("km-2-logged")
+            // A tap changes it, in place of deleting and typing it all again.
+            tap("mileage-drive"); until { says("Change this drive") }; rule.onNodeWithTag("mileage-miles").performScrollTo(); rule.onNodeWithTag("mileage-miles").performTextReplacement("15.5"); shot("km-3-change"); tap("mileage-add"); until { says("15.5 km") }
+            assertEquals(1, s.load(ctx).size); assertTrue("the estimate follows: ${words()}", says("€6.20"))
+            val f = s.csvFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!.readText(); log("km sheet: $f"); assertTrue(f, f.contains("Kilometres") && f.contains("15.5,0.400,6.20"))
+            tap("mileage-export"); until { there("mileage-preview") }; rule.onNodeWithTag("mileage-preview").performScrollTo(); shot("km-4-sheet")
+        } finally { s.file(ctx).delete(); ctx.getSharedPreferences("mileage", 0).edit().clear().commit(); ctx.getSharedPreferences("pricelist", 0).edit().clear().commit() }
+    }
+
+    @Test fun theInvoiceCarriesYourLogo() {
+        val st = com.handytools.app.tools.invoice.InvoiceStore
+        val mark = Bitmap.createBitmap(1200, 500, Bitmap.Config.ARGB_8888).also { b -> val c = android.graphics.Canvas(b); val p = android.graphics.Paint(1); p.color = android.graphics.Color.rgb(200, 30, 60); c.drawRoundRect(0f, 0f, 1200f, 500f, 120f, 120f, p); p.color = -1; p.textSize = 260f; p.isFakeBoldText = true; c.drawText("OAK ST", 130f, 340f, p) }
+        try {
+            st.setLogo(ctx, mark); assertEquals("kept small", 900, st.logo(ctx)!!.width)
+            go("invoice"); until { there("invoice-logo") }; assertTrue(says("Change logo")); rule.onNodeWithTag("invoice-logo").performScrollTo(); shot("logo-1-form")
+            val d = InvoiceLogic.Doc(number = "INV-0007", date = System.currentTimeMillis(), due = null, kind = InvoiceLogic.Kind.INVOICE, from = "Oak Street Joinery", to = "Jordan Lee", currency = "$", lines = listOf(InvoiceLogic.Line("Shelf", 1.0, 120.0)), taxPercent = 0.0, notes = "")
+            fun page(f: File) = ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { r -> r.openPage(0).use { p -> Bitmap.createBitmap(p.width, p.height, Bitmap.Config.ARGB_8888).also { b -> b.eraseColor(-1); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
+            fun red(b: Bitmap): Boolean { val c = b.getPixel(b.width - 48 - 75, 48 + 4); return android.graphics.Color.red(c) > 160 && android.graphics.Color.green(c) < 90 }
+            val with = page(buildInvoicePdf(ctx, d)); File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "b-logo-2-pdf.jpg").outputStream().use { with.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+            assertTrue("it's at the top right of the page", red(with))
+            tap("invoice-logo-remove"); until { says("Add your logo") }; assertFalse(red(page(buildInvoicePdf(ctx, d))))
+        } finally { st.setLogo(ctx, null) }
+    }
+
+    @Test fun everyInstrumentTheIPhoneTunes() {
+        go("audiolab"); until { exactly("Cello") }; for (n in listOf("Drop D", "Half step down", "Open G", "DADGAD", "Mandolin", "Viola", "Banjo")) assertTrue(n, exactly(n))
+        chip("Cello").onFirst().let { it.performScrollTo(); it.performClick() }; until { says("String 1 of 4: C2") }; shot("tunings")
+    }
 }

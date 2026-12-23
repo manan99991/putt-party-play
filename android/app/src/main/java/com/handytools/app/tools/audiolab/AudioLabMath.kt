@@ -27,8 +27,8 @@ object Pitch {
     fun frequency(midi: Int, a4: Double = 440.0) = a4 * 2.0.pow((midi - 69) / 12.0)
 
     /** Fundamental frequency via the normalised square difference function (McLeod-style peak pick).
-     *  Null when the signal is too quiet or too noisy to trust (clarity < 0.85). */
-    fun detect(x: FloatArray, sampleRate: Double, minHz: Double = 50.0, maxHz: Double = 1500.0): Pair<Double, Double>? {
+     *  From 35 Hz: a bass guitar's low E is 41. Null when the signal is too quiet or too noisy to trust (clarity < 0.85). */
+    fun detect(x: FloatArray, sampleRate: Double, minHz: Double = 35.0, maxHz: Double = 1500.0): Pair<Double, Double>? {
         val n = x.size
         if (n < 1024) return null
         var sq = 0.0; for (v in x) sq += v * v
@@ -94,8 +94,10 @@ object TuneGuide {
     }
 
     /** Instrument presets: MIDI numbers of the open strings, low to high (the iPhone's list). */
-    val presets = listOf("Chromatic" to emptyList(), "Guitar" to listOf(40, 45, 50, 55, 59, 64), "Bass" to listOf(28, 33, 38, 43),
-        "Ukulele" to listOf(67, 60, 64, 69), "Violin" to listOf(55, 62, 69, 76))
+    val presets = listOf("Chromatic" to emptyList(), "Guitar" to listOf(40, 45, 50, 55, 59, 64), "Drop D" to listOf(38, 45, 50, 55, 59, 64),
+        "Half step down" to listOf(39, 44, 49, 54, 58, 63), "Open G" to listOf(38, 43, 50, 55, 59, 62), "DADGAD" to listOf(38, 45, 50, 55, 57, 62),
+        "Bass" to listOf(28, 33, 38, 43), "Ukulele" to listOf(67, 60, 64, 69), "Violin" to listOf(55, 62, 69, 76), "Mandolin" to listOf(55, 62, 69, 76),
+        "Viola" to listOf(48, 55, 62, 69), "Cello" to listOf(36, 43, 50, 57), "Banjo" to listOf(67, 50, 55, 59, 62))
 }
 
 /** The tone generator's sound (the iPhone's ToneGenerator render block), as plain sample math. Pure. */

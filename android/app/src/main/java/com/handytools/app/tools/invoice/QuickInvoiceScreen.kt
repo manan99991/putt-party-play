@@ -51,6 +51,7 @@ import com.handytools.app.ui.HandyColors
 import com.handytools.app.ui.HandyHaptics
 import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
+import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.PowerToolPage
 import java.io.File
 import java.io.FileOutputStream
@@ -103,6 +104,15 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         items.clear(); items.addAll(d.lines.map { ItemState(it.what, com.handytools.app.tools.Amount.typed(it.qty), com.handytools.app.tools.Amount.typed(it.price)) })
     }
     var ready by remember { mutableStateOf<Pair<InvoiceLogic.Doc, File>?>(null) }
+    var logo by remember { mutableStateOf(InvoiceStore.logo(ctx)) }
+    var logoNote by remember { mutableStateOf<String?>(null) }
+    // One only: the logo at the top of every invoice is one picture.
+    val pickLogo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { u ->
+        if (u != null) {
+            val b = com.handytools.app.SafeBitmap.decode(ctx, u, 900)
+            if (b != null) { InvoiceStore.setLogo(ctx, b); logo = b; logoNote = null } else logoNote = "Couldn't open that photo."
+        }
+    }
 
     fun draft(): InvoiceLogic.Doc {
         val now = System.currentTimeMillis()
@@ -205,6 +215,13 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         Spacer(Modifier.size(10.dp))
         OutlinedTextField(from, { from = it; InvoiceStore.setFrom(ctx, it) }, modifier = Modifier.fillMaxWidth(), minLines = 2,
             label = { Text(I18n.t("From — your name or business, phone, email")) })
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            logo?.let { Image(it.asImageBitmap(), I18n.t("Your logo"), contentScale = ContentScale.Fit, modifier = Modifier.size(90.dp, 40.dp).testTag("invoice-logo")) }
+            HTextButton(I18n.t(if (logo == null) "Add your logo" else "Change logo"), Modifier.testTag("invoice-logo-pick")) {
+                pickLogo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            if (logo != null) HTextButton(I18n.t("Remove"), Modifier.testTag("invoice-logo-remove")) { logo = null; InvoiceStore.setLogo(ctx, null) }
+        }
+        logoNote?.let { Text(I18n.t(it), fontSize = 12.sp, color = HandyColors.Danger) }
         Spacer(Modifier.size(10.dp))
         OutlinedTextField(billTo, { billTo = it }, modifier = Modifier.fillMaxWidth(), minLines = 2,
             label = { Text(I18n.t(if (kind == InvoiceLogic.Kind.QUOTE) "For — customer name and address" else "Bill to — customer name and address")) })
@@ -348,7 +365,7 @@ internal fun wrapped(s: String, width: Float, p: Paint): List<String> {
 internal fun invoiceLabelEnd(column: Float, right: Float, amount: Float): Float = minOf(column, right - amount - 14f)
 
 /** US Letter where people use it, A4 elsewhere; long lists continue on more pages with the column heads repeated. */
-internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
+internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc, logo: Bitmap? = InvoiceStore.logo(ctx)): File {
     val letter = Locale.getDefault().country in setOf("US", "CA", "MX", "PH", "CL", "CO", "VE")
     val w = if (letter) 612 else 595; val h = if (letter) 792 else 842; val margin = 48f
     val doc = PdfDocument()
@@ -382,6 +399,10 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
         y += 8f; c.drawLine(margin, y, w - margin, y, rule); y += 18f
     }
 
+    if (logo != null && logo.width > 0 && logo.height > 0) {
+        val k = minOf(150f / logo.width, 64f / logo.height)
+        c.drawBitmap(logo, null, android.graphics.RectF(w - margin - logo.width * k, margin, w - margin, margin + logo.height * k), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+    }
     c.drawRect(margin, y, margin + 36f, y + 4f, accent); y += 34f
     c.drawText(I18n.t(if (quote) "QUOTE" else "INVOICE"), margin, y, title); y += 20f
     val dueLabel = d.due?.let { "  ·  " + I18n.t(if (quote) "Valid until" else "Due") + " " + df.format(Date(it)) } ?: ""

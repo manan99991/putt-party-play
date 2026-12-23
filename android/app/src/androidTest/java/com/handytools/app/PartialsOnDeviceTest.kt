@@ -217,17 +217,6 @@ class PartialsOnDeviceTest {
         assertTrue("trip ≈ 750 m ($d)", d in 700.0..800.0)
         assertEquals("750 m", com.handytools.app.tools.power.GpsMath.distanceText(750.0, true))
         assertTrue(text("gps-decimal").startsWith("41.70675, -88.20000"))
-        // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the dashboard.
-        rule.onNodeWithContentDescription("30 min").performScrollTo().performClick()
-        rule.waitForIdle()
-        assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
-        rule.onNodeWithTag("gps-meter-left").assertExists()
-        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
-        rule.onNodeWithTag("gps-meter-test").performScrollTo().performClick()
-        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7474 } }
-        assertEquals("Test run · Parking ends in 10 minutes", nm.activeNotifications.first { it.id == 7474 }.notification.extras.getCharSequence("android.title")?.toString())
-        rule.onNodeWithTag("gps-meter-cancel").performScrollTo().performClick()
-        assertEquals(null, com.handytools.app.tools.power.GpsMeter.ends(ctx))
         // The HUD: full screen, mirrored, and it closes.
         rule.onNodeWithTag("gps-hud").performScrollTo().performClick()
         rule.onNodeWithTag("gps-hud-screen").assertExists()
@@ -423,6 +412,23 @@ class PartialsOnDeviceTest {
         assertTrue("rows: $rows", rows.any { r -> r.any { it.contains("Apples") } && r.any { it.contains("3.20") } })
         val book = com.handytools.app.tools.scancsv.DataGrab.workbook(rows, "Tables")
         assertTrue(book != null && book.size > 500)
+    }
+
+    /** The meter is on the one parking page (it was on GPS Dashboard while the spot was kept elsewhere). */
+    @Test fun theParkingMeterIsOnTheParkingPage() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.parked.ParkedScreen() } }
+        rule.waitForIdle()
+        // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the parking page.
+        rule.onNodeWithContentDescription("30 min").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
+        rule.onNodeWithTag("gps-meter-left").assertExists()
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+        rule.onNodeWithTag("gps-meter-test").performScrollTo().performClick()
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7474 } }
+        assertEquals("Test run · Parking ends in 10 minutes", nm.activeNotifications.first { it.id == 7474 }.notification.extras.getCharSequence("android.title")?.toString())
+        rule.onNodeWithTag("gps-meter-cancel").performScrollTo().performClick()
+        assertEquals(null, com.handytools.app.tools.power.GpsMeter.ends(ctx))
     }
 
     @Test fun whereDidIParkSavesAndFindsForeground() {

@@ -21,16 +21,27 @@ object MileageStore {
     fun load(ctx: Context): List<Mileage.Trip> = SavedList.read(file(ctx), this::one).sortedByDescending { it.date }
     private fun one(o: JSONObject) =
             Mileage.Trip(o.getString("id"), o.getLong("date"), o.optString("from"), o.optString("to"), o.optString("why"), o.getDouble("miles"),
-                o.optBoolean("roundTrip"), runCatching { Mileage.Purpose.valueOf(o.optString("purpose")) }.getOrDefault(Mileage.Purpose.BUSINESS))
+                o.optBoolean("roundTrip"), runCatching { Mileage.Purpose.valueOf(o.optString("purpose")) }.getOrDefault(Mileage.Purpose.BUSINESS),
+                if (o.has("km")) o.getDouble("km") else null)
 
     private fun save(ctx: Context, trips: List<Mileage.Trip>) {
         val a = JSONArray()
         trips.forEach { t -> a.put(JSONObject().put("id", t.id).put("date", t.date).put("from", t.from).put("to", t.to).put("why", t.why)
-            .put("miles", t.miles).put("roundTrip", t.roundTrip).put("purpose", t.purpose.name)) }
+            .put("miles", t.miles).put("roundTrip", t.roundTrip).put("purpose", t.purpose.name).apply { t.km?.let { put("km", it) } }) }
         SavedList.write(file(ctx), a, this::one)
     }
 
     fun add(ctx: Context, t: Mileage.Trip) = save(ctx, (load(ctx) + t).sortedByDescending { it.date })
+
+    fun update(ctx: Context, t: Mileage.Trip) = save(ctx, load(ctx).map { if (it.id == t.id) t else it })
+
+    // Kilometres or miles and the person's own rate, remembered.
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("mileage", 0)
+    fun km(ctx: Context): Boolean = prefs(ctx).getBoolean("km", Mileage.Rule.usual())
+    fun setKm(ctx: Context, km: Boolean) = prefs(ctx).edit().putBoolean("km", km).apply()
+    fun own(ctx: Context): String = prefs(ctx).getString("rate", "").orEmpty()
+    fun setOwn(ctx: Context, rate: String) = prefs(ctx).edit().putString("rate", rate).apply()
+    fun rule(ctx: Context): Mileage.Rule = Mileage.Rule(km(ctx), Mileage.number(own(ctx)).takeIf { it > 0 }, PriceListStore.symbol(ctx))
 
     fun remove(ctx: Context, t: Mileage.Trip) {
         AppBin.keep(ctx, "trip", listOf(t.from, t.to).filter { it.isNotBlank() }.joinToString(" → ").ifBlank { t.why }, file(ctx), "id", t.id)
@@ -46,7 +57,7 @@ object MileageStore {
     /** The year's drives as a table in a text file. */
     fun csvFile(ctx: Context, year: Int): File? = runCatching {
         val trips = load(ctx).filter { java.util.Calendar.getInstance().apply { timeInMillis = it.date }.get(java.util.Calendar.YEAR) == year }
-        File(File(ctx.cacheDir, "business").also { it.mkdirs() }, Mileage.fileName(year)).also { it.writeText(Mileage.csv(trips)) }
+        File(File(ctx.cacheDir, "business").also { it.mkdirs() }, Mileage.fileName(year)).also { it.writeText(Mileage.csv(trips, rule(ctx))) }
     }.getOrNull()
 
     fun newId() = UUID.randomUUID().toString()
