@@ -1,0 +1,22 @@
+
+===== tbl
+image/png shared: 0
+{Back} | Copy a table | {Receipt} | {Card} | {Event} | {Table, selected} | 9 rows × 5 columns · 5 short rows filled with blanks | 9:41: 6261.00 · : 1281.49 · : 3703.75 | 9:41 | Orders - November | Order Customer | City | Qty | Amount | 1041 | Maria Gonzalez-Hernandez | Aurora | $1,204.50 | 1042 | Lee & Sons | Joliet | 12 | $88.00 | 1043 | A. Okonkwo | Naperville | $15.99 | 1044 | Wrzesniewski Plumbing | Chicago | 40 | $3,310.00 | 1045 | Bright Kids Daycare | Lisle | 7 | $245.75 | 1046 | J. Smith | Aurora | 2 | $60.00 | First row is the header | {Save as Excel (.xlsx)} | Save as Excel (.xlsx) | {Save CSV} | Save CSV | {Copy for a spreadsheet} | Copy for a spreadsheet | Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers. | Text that was read ▼ | Different photo | Start over
+Have a look first | {Close} | Close | Table.xlsx | Excel spreadsheet · 2.6 KB | {↗  Open with} | {⇪  Share} | 9:41 | Orders - November | 9:41 | Order Customer | City | Qty | Amount | 9:41 | 1041 | Maria Gonzalez-Hernandez | Aurora | 1204.50 | 9:41 | 1042 | Lee & Sons | Joliet | 12 | 88.00 | 9:41 | 1043 | A. Okonkwo | Naperville | 15.99 | 8 rows | {Save} | Save | {Share} | Share
+./cache/out/Table.xlsx
+
+Table.xlsx
+Bank letter (locked) (unlocked).pdf
+Receipts 2026-12-23.xlsx
+
+cache/out/Table.xlsx
+pulled table.xlsx 2697
+
+===== chat
+image/png shared: 0
+{Back} | Join screenshots | 3 shots ready — put them in order, then Stitch. | {Add more} | Add more | {Start over} | Start over | 3 IN THIS ORDER | {Reverse order} | Reverse order | 1 | {Move up} | {Remove} | {Move down} | 2 | {Move up} | {Remove} | {Move down} | 3 | {Move up} | {Remove} | {Move down} | {Stitch into one} | Stitch into one | Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone.
+{Back} | Join screenshots | {Add more} | Add more | {Start over} | Start over | 1080 × 6802 | Joined in 2 places — the lines show where. Check nothing is doubled or missing. | Shots 1 and 2 don't share anything, so a part between them is probably missing. Take one more in between, or change the order. | {Go back and change the order} | Go back and change the order | {Save & share} | Save & share | {Save as PDF}
+
+
+
+[167 s]
