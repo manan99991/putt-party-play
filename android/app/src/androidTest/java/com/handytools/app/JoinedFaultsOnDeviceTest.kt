@@ -58,7 +58,10 @@ class JoinedFaultsOnDeviceTest {
     private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited"); throw e }
+    private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited")
+        // What was on the page, and whether it could be read at all.
+        throw AssertionError("still waiting; " + runCatching { what() }.fold({ "the last look said $it" }, { "the page couldn't be read: ${it.javaClass.simpleName} ${it.message?.take(200)}" }) + "; on the page: " +
+            runCatching { rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), true).fetchSemanticsNodes().joinToString(" | ") { n -> n.config[androidx.compose.ui.semantics.SemanticsProperties.Text].joinToString { it.text } } }.getOrDefault("?"), e) }
     private fun page(route: String) { open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", route)); rule.waitForIdle() }
     private fun runs(c: Chain, photo: File) {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
@@ -193,13 +196,17 @@ class JoinedFaultsOnDeviceTest {
     }
 
     @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
-        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked.pdf")
+        // Five times over: it came and went, as the keyboard was up in time or not.
+        for (go in 1..5) {
+        open?.close(); File(ctx.cacheDir, "unlocked").deleteRecursively()
+        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked$go.pdf")
         assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
         send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
         rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
         rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performScrollTo().performClick(); until { tag("pdf-pick-note") }
         rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); Thread.sleep(800); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
         rule.onNode(hasTestTag("pdf-password")).performImeAction(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+        }
     }
 
     // One file out of many, and what's done to it afterwards
