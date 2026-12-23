@@ -79,7 +79,9 @@ class SpaceOnDeviceTest {
     /** Why nothing was offered: could the film be made again at all, how big, at what size, and which frames could be read back. */
     private fun why(u: Uri, name: String) = kotlinx.coroutines.runBlocking {
         val it = ShrinkEngine.candidates(h.ctx, true).first { c -> c.uri == u || c.name == name }; val r = com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0).first()
-        val f = com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, r, "video/avc"); fun say(t: String) = android.util.Log.i("NEWWORK", "NEWWORK| $name $t"); say("at $r: ${f?.length()}")
+        val f = com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, r, "video/avc")
+        fun say(t: String) { android.util.Log.i("NEWWORK", "NEWWORK| $name $t") }
+        say("at $r: ${f?.length()}")
         fun look(what: String, open: (android.media.MediaMetadataRetriever) -> Unit) { val m = android.media.MediaMetadataRetriever(); runCatching { open(m) }.onFailure { e -> say("$what can't be opened: $e") }
             say("$what ${m.extractMetadata(18)} x ${m.extractMetadata(19)}, ${m.extractMetadata(9)} ms, turned ${m.extractMetadata(24)}")
             for (t in listOf(0L, 1_000_000L, 2_500_000L)) for (o in listOf(3, 2)) { val t0 = System.currentTimeMillis(); val b = runCatching { m.getFrameAtTime(t, o) }; say("$what at $t option $o: ${b.getOrNull()?.let { x -> "${x.width} x ${x.height}" } ?: b.exceptionOrNull()} in ${System.currentTimeMillis() - t0} ms") }
