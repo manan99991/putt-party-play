@@ -104,14 +104,16 @@ final class PageCutTests: XCTestCase {
     }
     /// The ID copy: the whole card is on it, with its mark, never a strip of it.
     func testTheIDCopyKeepsTheWholeCardWhenTheOutlineIsWrong() async throws {
-        let photo = try XCTUnwrap(try hard().first { $0.name == "on a white table" })
-        PageFlatten.wrongOutline = quad(0, 0.7, 1, 1)
+        // A page on a dark desk, so the cut is really looked for; the wrong outline is well inside the paper and leaves three lines out.
+        let photo = try XCTUnwrap(try hard().first { $0.name == "crumpled" })
+        PageFlatten.wrongOutline = quad(0.2, 0.125, 0.79, 0.55)
         let step = ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"])
         guard case .success(.image(let made)) = await ChainRunner.apply(step, to: .image(photo.photo)) else { return XCTFail("no copy") }
-        XCTAssertEqual(made.size.height / made.size.width, photo.photo.size.height / photo.photo.size.width, accuracy: 0.01)
-        // A right outline is still used: the card is cut out of the desk.
-        PageFlatten.wrongOutline = quad(330 / 1500, 260 / 2000, 1170 / 1500, 1710 / 2000)
+        XCTAssertEqual(made.size.height / made.size.width, photo.photo.size.height / photo.photo.size.width, accuracy: 0.01, "a part of the page was taken for all of it")
+        XCTAssertEqual(missing(["TOTAL", "31.12", "THANK YOU"], in: photo.photo), [])
+        // A right outline is still used: the page is cut out of the desk.
+        PageFlatten.wrongOutline = quad(300 / 1500, 245 / 2000, 1190 / 1500, 1720 / 2000)
         guard case .success(.image(let cut)) = await ChainRunner.apply(step, to: .image(photo.photo)) else { return XCTFail("no copy") }
-        XCTAssertEqual(cut.size.height / cut.size.width, 1450 / 840, accuracy: 0.03)
+        XCTAssertEqual(cut.size.height / cut.size.width, 1475 / 890, accuracy: 0.03)
     }
 }

@@ -283,7 +283,7 @@ enum PageFlatten {
 
     /// The outline isn't a strip of a larger page, nor one of two pages. 23 Dec: on a plain photo of a receipt the page finder sometimes
     /// outlined only the last quarter, so one line of the whole receipt was read, scanned or watermarked and the rest was cut away.
-    /// Refused when more than half as much writing on the same paper lies outside it as inside.
+    /// Refused when more than a third as much writing on the same paper lies outside it as inside.
     static func keepsTheWriting(_ q: Quad, _ cg: CGImage) -> Bool {
         let w = 400, h = max(8, Int(400 * CGFloat(cg.height) / CGFloat(max(1, cg.width))))
         guard h < 4000, let px = rgba(cg, w, h) else { return true }
@@ -314,7 +314,7 @@ enum PageFlatten {
         for s in squares where s.shades.filter({ abs($0 - paper) <= 14 }).count >= 40 && s.shades.filter({ abs($0 - paper) > 30 }).count >= 3 {
             if s.kept { kept += 1 } else { left += 1 }
         }
-        return left < 8 || left * 2 <= kept
+        return left < 8 || left * 3 <= kept
     }
 
     /// A real page: covers 25–97 % of the photo (all of it means it's already a clean page or a full-frame scan).
