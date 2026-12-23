@@ -1233,8 +1233,10 @@ html.mv2 #setsheet .shopcard{color:#1e2a1c;padding-bottom:calc(28px + var(--sai-
     var u = link(1, 1), SH = window.__ppSH, abs = new URL(u, location.href).href, lined = false, t0 = 0;
     try { lined = !!(SH && SH.line && SH.line(window, abs)); } catch (e) {}
     var plain = function () { going = false; open3d(1, 1); };
+    /* the cover goes up UNDER the opening video (z 9000) at once: on an iPhone the menu showed for 2-3 s while the hole took over */
+    try { if (typeof go3dCover === 'function') { go3dCover(1); var cv = document.querySelector('.go3d'); if (cv) cv.style.zIndex = 8999; } } catch (e) {}
     (function wait() { if (window.__ppFlow && __ppFlow.open()) return setTimeout(wait, 80);   // the opening video plays to its end (or Skip)
-      if (!t0) { t0 = Date.now(); step('go'); if (lined && !SH.lined(window) && typeof go3dCover === 'function') go3dCover(1); }
+      if (!t0) { t0 = Date.now(); step('go'); }
       if (!lined) return plain();
       if (SH.lined(window)) { var ok = false; try { ok = SH.go(window, abs); } catch (e) {} return ok ? 0 : plain(); }
       if (Date.now() - t0 > 6000) return plain();
