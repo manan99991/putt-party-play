@@ -9,20 +9,20 @@ enum ReceiptWords {
     static let labels: [(english: String, words: [String])] = [
         ("Subtotal", ["subtotal", "sub total", "sub-total", "base imponible", "base imp", "importe neto", "sous-total", "sous total", "total ht", "total h.t", "total hors taxe", "montant ht", "zwischensumme", "nettobetrag", "nettosumme", "netto", "netto-warenwert", "summe netto",
                       "subtotale", "sub totale", "imponibile", "totale imponibile", "parziale", "subtotaal", "उप-योग", "उप योग", "उपयोग", "小計", "小计", "税抜合計", "税抜", "税抜計", "不含税金额", "未税"]),
-        ("VAT", ["iva", "i.v.a", "total iva", "cuota iva", "igic", "impuesto", "impuestos", "tva", "t.v.a", "dont tva", "montant tva", "total tva", "tva incluse", "mwst", "mwst.", "mehrwertsteuer", "ust", "ust.", "umsatzsteuer", "enthaltene mwst", "inkl. mwst", "inkl mwst", "incl. mwst",
+        ("VAT", ["iva", "iva incluido", "iva incluida", "iva incl", "iva inclusa", "iva compresa", "impuestos incluidos", "mwst enthalten", "mwst inkl", "i.v.a", "total iva", "cuota iva", "igic", "impuesto", "impuestos", "tva", "t.v.a", "dont tva", "montant tva", "total tva", "tva incluse", "mwst", "mwst.", "mehrwertsteuer", "ust", "ust.", "umsatzsteuer", "enthaltene mwst", "inkl. mwst", "inkl mwst", "incl. mwst",
                  "davon mwst", "summe mwst", "steuer", "di cui iva", "totale iva", "imposta", "imposte", "icms", "iss", "imposto", "impostos", "total impostos", "btw", "waarvan btw", "जीएसटी", "कर", "消費税", "消費税等", "内消費税", "内消費税等", "うち消費税", "内税", "外税", "税额", "税額", "增值税", "税费", "税金"]),
         ("GST", ["cgst", "sgst", "igst", "utgst", "c.g.s.t", "s.g.s.t", "cgst amt", "sgst amt", "output cgst", "output sgst", "सीजीएसटी", "एसजीएसटी"]),
         ("Change", ["cambio", "su cambio", "vuelto", "monnaie", "rendu", "rendu monnaie", "monnaie rendue", "a rendre", "à rendre", "rückgeld", "rueckgeld", "wechselgeld", "zurück", "zurueck", "resto", "troco", "wisselgeld", "terug", "वापसी", "お釣り", "お釣", "おつり", "釣銭", "釣り", "找零", "找回", "找贖"]),
         ("Tendered", ["entregado", "recibido", "importe recibido", "reçu", "montant reçu", "gegeben", "erhalten", "ricevuto", "importo ricevuto", "valor recebido", "recebido", "お預り", "お預かり", "お預り金", "お預かり金額", "預り", "实收", "收款", "實收"]),
-        ("Cash", ["efectivo", "especes", "espèces", "bar", "barzahlung", "bargeld", "contanti", "contante", "dinheiro", "contant", "नकद", "現金", "现金"]),
+        ("Cash", ["efectivo", "especes", "espèces", "bar", "barzahlung", "bargeld", "contanti", "contante", "pagamento contante", "pagamento contanti", "pagamento in contanti", "dinheiro", "contant", "नकद", "現金", "现金"]),
         ("Card", ["tarjeta", "tarjeta de credito", "tarjeta de crédito", "tarjeta de debito", "tarjeta de débito", "carte", "carte bancaire", "carte bleue", "cb", "karte", "ec-karte", "ec karte", "kartenzahlung", "girocard", "kreditkarte", "carta", "carta di credito", "bancomat",
-                  "pagamento elettronico", "cartao", "cartão", "cartao credito", "cartão crédito", "cartão débito", "pix", "pin", "कार्ड", "यूपीआई", "カード", "クレジット", "クレジットカード", "刷卡", "银行卡", "信用卡", "微信支付", "支付宝"]),
+                  "pagamento elettronico", "cartao", "cartão", "cartao credito", "cartão crédito", "cartão débito", "multibanco", "eftpos", "pix", "pin", "कार्ड", "यूपीआई", "カード", "クレジット", "クレジットカード", "刷卡", "银行卡", "信用卡", "微信支付", "支付宝"]),
         ("Tip", ["propina", "pourboire", "trinkgeld", "mancia", "gorjeta", "taxa de serviço", "fooi", "टिप", "サービス料", "小费", "服务费", "小費", "服務費"]),
         ("Discount", ["descuento", "descuentos", "dto", "ahorro", "remise", "réduction", "reduction", "rabatt", "nachlass", "preisvorteil", "ersparnis", "sconto", "sconti", "desconto", "descontos", "korting", "छूट", "割引", "値引", "値引き", "优惠", "折扣", "優惠"]),
         ("Rounding", ["redondeo", "arrondi", "rundung", "arrotondamento", "arredondamento", "round off", "roundoff", "राउंड ऑफ"]),
         ("Total", ["total a pagar", "importe total", "total importe", "total factura", "total eur", "total euros", "importe", "a pagar", "total ttc", "total t.t.c", "total à payer", "total a payer", "net à payer", "net a payer", "montant total", "montant ttc", "montant dû", "montant du", "montant", "total général", "à payer", "summe", "summe eur",
-                   "gesamt", "gesamtsumme", "gesamtbetrag", "endbetrag", "endsumme", "rechnungsbetrag", "zu zahlen", "zahlbetrag", "betrag", "totale", "totale complessivo", "totale euro", "totale eur", "totale documento", "importo", "importo totale", "da pagare", "importo pagato", "valor total", "valor total r$",
-                   "total r$", "total geral", "valor a pagar", "valor pago", "totaal", "te betalen", "कुल", "कुल योग", "कुल राशि", "योग", "महायोग", "देय राशि", "合計", "合計金額", "総計", "総合計", "お会計", "ご請求額", "お買上計", "お買上げ計", "お買上合計", "合计", "总计", "总额", "合计金额", "应付", "应付金额", "实付", "实付金额", "應付", "總計", "總額"]),
+                   "gesamt", "gesamtsumme", "gesamtbetrag", "endbetrag", "endsumme", "rechnungsbetrag", "zu zahlen", "zahlbetrag", "betrag", "totale", "totale complessivo", "totale euro", "totale eur", "totale documento", "importo", "importo totale", "da pagare", "importo pagato", "valor total",
+                   "total geral", "valor a pagar", "valor pago", "totaal", "te betalen", "कुल", "कुल योग", "कुल राशि", "योग", "महायोग", "देय राशि", "合計", "合計金額", "総計", "総合計", "お会計", "ご請求額", "お買上計", "お買上げ計", "お買上合計", "合计", "总计", "总额", "合计金额", "应付", "应付金额", "实付", "实付金额", "應付", "總計", "總額"]),
         ("Receipt", ["recibo", "ticket", "factura", "factura simplificada", "reçu", "recu", "facture", "ticket de caisse", "quittung", "rechnung", "kassenbon", "kassenbeleg", "bon", "beleg", "ricevuta", "ricevuta fiscale", "scontrino", "scontrino fiscale", "documento commerciale", "fattura", "nota fiscal", "cupom fiscal",
                      "fatura", "kassabon", "रसीद", "बिल", "領収書", "領収証", "レシート", "ご利用明細", "收据", "小票", "购物小票", "发票", "收據", "發票"]),
         ("Due", ["vencimiento", "échéance", "echeance", "fällig", "fällig am", "scadenza", "vencimento"]),
@@ -39,11 +39,11 @@ enum ReceiptWords {
     }.sorted { $0.1.count > $1.1.count }.compactMap { english, word in
         let w = NSRegularExpression.escapedPattern(for: word)
         // After the label: nothing, an amount, a sign, a rate, or a short code for the tax group ("MwSt A 19%").
-        guard let re = try? NSRegularExpression(pattern: "^([*#>=\\s-]*(?:(?:\\d{1,2}(?:[.,]\\d{1,2})?\\s?%|(?:inkl|incl|enth|davon|di cui|dont|incluido|inclui)\\b\\.?)\\s*){0,2})\(w)\\.?(?=[\\s:.*=)-]*(?:$|[\\d€$£¥￥₹(%+]|(?:EUR|CHF|INR|Rs|R\\$|RMB|CNY|JPY|USD|MXN|BRL|[A-D])\\b[\\s:.*]*(?:$|[\\d(])))", options: [.caseInsensitive]) else { return nil }
+        guard let re = try? NSRegularExpression(pattern: "^([*#>=\\s-]*(?:(?:\\d{1,2}(?:[.,]\\d{1,2})?\\s?%|(?:inkl|incl|enth|davon|di cui|dont|incluido|inclui)\\b\\.?)\\s*){0,2})\(w)\\.?(?=[\\s:.*=)-]*(?:$|[\\d€$£¥￥₹(%+]|R\\$|(?:EUR|CHF|INR|Rs|RMB|CNY|JPY|USD|MXN|BRL|[A-D])\\b[\\s:.*]*(?:$|[\\d(])))", options: [.caseInsensitive]) else { return nil }
         return (re, english)
     }
-    private static let country = try! NSRegularExpression(pattern: #"\b(?:mwst|ust|summe|tva|ttc|iva|nif|cif|siret|partita iva|p\.? ?iva|cnpj|cpf|icms|btw|uid|ust-idnr)\b|€|₹|\bGSTIN\b|\b[CS]GST\b|\bINR\b|\bRs\.?\s?\d|R\$|जीएसटी|कुल"#, options: [.caseInsensitive])
-    private static let rupee = try! NSRegularExpression(pattern: #"₹|\bGSTIN\b|\b[CSI]GST\b|\bINR\b|\bRs\.?\s?\d|\bFSSAI\b|जीएसटी"#, options: [.caseInsensitive])
+    private static let country = try! NSRegularExpression(pattern: #"\b(?:mwst|ust|summe|tva|ttc|iva|nif|cif|siret|partita iva|p\.? ?iva|cnpj|cpf|icms|btw|uid|ust-idnr)\b|€|₹|\bGSTIN\b|\b[CS]GST\b|\bINR\b|\bRs\.?\s?\d|R\$|\+91\b|[\u0900-\u097F]{2}"#, options: [.caseInsensitive])
+    private static let rupee = try! NSRegularExpression(pattern: #"₹|\bGSTIN\b|\b[CSI]GST\b|\bINR\b|\bRs\.?\s?\d|\bFSSAI\b|\+91\b|[\u0900-\u097F]{2}"#, options: [.caseInsensitive])
     private static func has(_ re: NSRegularExpression, _ s: String) -> Bool { re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
     private static func swap(_ s: String, _ pattern: String, _ with: String, _ o: NSString.CompareOptions = []) -> String { s.replacingOccurrences(of: pattern, with: with, options: o.union(.regularExpression)) }
 
@@ -76,6 +76,8 @@ enum ReceiptWords {
             default: return Character(u)
             }
         })
+        // The rupee sign, read as a letter that looks like it, right against the number.
+        if inRupees { s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹") }
         for (re, english) in rules where !top || ["Receipt", "Date"].contains(english) || s.contains(where: \.isNumber) {
             let all = NSRange(s.startIndex..., in: s)
             if re.firstMatch(in: s, range: all) != nil { s = re.stringByReplacingMatches(in: s, range: all, withTemplate: "$1\(english) "); break }
@@ -93,8 +95,6 @@ enum ReceiptWords {
         s = swap(s, #"([¥₩])\s?(\d{1,3}(?:,\d{3})+|\d+)(?![\d.,]*\d)"#, "$1$2.00")
         if inRupees {
             s = swap(s, #"\b(?:Rs|INR)\.?\s?(?=\d)"#, "₹", .caseInsensitive)
-            // The sign itself, read as a letter that looks like it, right against the number.
-            s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹")
             s = swap(s, #"(?<![\d.,])(\d+)(/-)"#, "₹$1.00")
         }
         return s

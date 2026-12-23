@@ -69,4 +69,39 @@ import PDFKit
         let open = try XCTUnwrap(LockedPDF.unlocked(u, "plum42")); XCTAssertFalse(LockedPDF.isLocked(open)); XCTAssertEqual(PDFDocument(url: open)?.pageCount, 1); XCTAssertEqual(open.lastPathComponent, u.lastPathComponent)
         XCTAssertTrue(LockedPDF.isLocked(u), "the original stays as it was")
     }
+
+    // MARK: the same receipts as photos (made for the Android app's check, and shared with it)
+
+    private struct Answer: Decodable { var file, shop, date, currency, total, tax: String }
+    /// The money and the day must be right on every photo the phone can read. Where the reader has no letters for the language (Hindi), the
+    /// total is right or the receipt is held back with a question: it's never put in the sheet wrong without a word.
+    func testPhotosOfReceiptsFromManyCountries() throws {
+        let b = Bundle(for: Self.self), all = try JSONDecoder().decode([Answer].self, from: Data(contentsOf: XCTUnwrap(b.url(forResource: "world-receipts", withExtension: "json"))))
+        XCTAssertEqual(all.count, 18); var wrong: [String] = []
+        for a in all {
+            let name = (a.file as NSString).deletingPathExtension, img = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(b.url(forResource: name, withExtension: "jpg")).path)), start = Date()
+            let read = PaperSplit.read(img, of: .receipt), text = read.first?.text ?? "", r = DataGrab.receipt(text), took = -start.timeIntervalSinceNow
+            let day = r.date.map { let c = Calendar.current.dateComponents([.year, .month, .day], from: $0); return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!) } ?? "none", held = DataGrab.entryProblems(r).block
+            print("AUDIT| \(name) \(String(format: "%.1fs", took)) papers \(read.count): \(r.merchant) | \(r.total ?? -1) of \(a.total) | tax \(r.tax ?? -1) of \(a.tax) | \(day) of \(a.date) | \(r.currency) | \(held ?? "ready") | \(text.replacingOccurrences(of: "\n", with: " / "))")
+            let right = abs((r.total ?? 0) - (Double(a.total) ?? 0)) < 0.005
+            if !right, held == nil { wrong.append("\(name): \(r.total ?? 0) would be saved for \(a.total)") }
+            if name == "in_hindi" { continue }
+            if read.count != 1 { wrong.append("\(name): \(read.count) papers") }
+            if !right { wrong.append("\(name): total \(r.total ?? 0), printed \(a.total)") }
+            if let t = Double(a.tax), abs((r.tax ?? 0) - t) > 0.005 { wrong.append("\(name): tax \(r.tax ?? 0), printed \(a.tax)") }
+            if day != a.date { wrong.append("\(name): day \(day), printed \(a.date)") }
+            if right, let held { wrong.append("\(name): right, and held back: \(held)") }
+            let plain = { (t: String) in String(t.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).filter(\.isLetter).prefix(8)) }
+            if plain(r.merchant) != plain(a.shop) { wrong.append("\(name): shop \(r.merchant), printed \(a.shop)") }
+        }
+        XCTAssertEqual(wrong, [])
+    }
+    func testATableInAScreenshotKeepsItsRowsAndLosesTheClock() throws {
+        let img = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(Bundle(for: Self.self).url(forResource: "orders-table", withExtension: "png")).path))
+        let text = DocEngine.layoutText(ChainText.readDocument(img)), rows = DataGrab.tableRows(text).rows
+        print("AUDIT| table: \(rows)")
+        XCTAssertEqual(rows.count, 7); XCTAssertEqual(rows.first, ["Order", "Customer", "City", "Qty", "Amount"])
+        XCTAssertEqual(rows.dropFirst().first, ["1041", "Maria Gonzalez-Hernandez", "Aurora", "3", "$1,204.50"]); XCTAssertEqual(rows.last?.first, "1046")
+        XCTAssertFalse(rows.joined().contains { $0.contains("9:41") || $0.contains("November") })
+    }
 }

@@ -64,3 +64,10 @@ HandyToolsTests/ShareButtonTests
 HandyToolsTests/ReceiptSweepTests
 HandyToolsTests/StallTests
 HandyToolsTests/StallThenReadTests
+HandyToolsTests/WorldReceiptsTests
+HandyToolsTests/PaperSplitTests
+HandyToolsTests/SilentFinderTests
+HandyToolsTests/AndroidFindsTests
+HandyToolsUITests/KeptWorkUITests
+HandyToolsUITests/ManyReceiptsUITests
+HandyToolsUITests/PurchaseScreenTests

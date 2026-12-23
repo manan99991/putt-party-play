@@ -56,7 +56,7 @@ enum DataGrab {
     /// A price: "$12.50", "1,234.56", "1.234,56" — or a whole-number currency grouped in thousands, the way
     /// rupiah, won, yen and dong are printed ("60.000", "Rp 25.000", "1,250,000"). Dates and phone numbers
     /// ("11.02.2019", "555.123.4567") are not prices.
-    static let moneyPattern = #"(?:[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"#
+    static let moneyPattern = #"(?:R\$|[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"#
 
     /// Words that head a receipt but aren't the shop's name.
     private static let notAShop = #"^(receipt|sales receipt|cash receipt|receipt example|invoice|tax invoice|bill|from|bill to|ship to|sold to|customer( name| address)?|logo|date.*|invoice (number|no\.?)|receipt (number|no\.?|#)|description|qty|thank you.*|welcome.*|copy|duplicate|original)$"#
@@ -114,8 +114,10 @@ enum DataGrab {
         // The shop: right after "From", else the first top line that names a business, else the first plain line.
         // A business name can sit below a logo, a title or (in a screenshot) the browser bar: look a little further
         // for one that says it's a business, but take a plain line only from the very top.
-        let topCells = lines.prefix(25).map { columns($0).first ?? $0 }
-        let firstCells = Array(topCells.prefix(10))
+        // A line with a price on it is something bought, never the shop: "COFFEE  $3.25" was once taken for one. (23 Dec)
+        let priced = lines.map { $0.range(of: moneyPattern, options: .regularExpression) != nil }
+        let topCells = lines.prefix(min(25, priced.firstIndex(of: true) ?? 25)).map { columns($0).first ?? $0 }
+        let firstCells = zip(lines, priced).prefix(10).filter { !$0.1 }.map { columns($0.0).first ?? $0.0 }
         func shopLike(_ l: String) -> Bool {
             let low = l.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " :#"))
             return l.count > 2 && l.range(of: moneyPattern, options: .regularExpression) == nil && l.range(of: #"^\d"#, options: .regularExpression) == nil
@@ -167,6 +169,8 @@ enum DataGrab {
             // (10 Dec: "TOTAL AMOUNT 235.85" in the summary beat "TOTAL AMOUNT DUE 250.00").
             if raw.range(of: #"\b(gst|tax|vat)\s*(summary|analysis|breakdown)\b"#, options: [.regularExpression, .caseInsensitive]) != nil { summary = true; continue }
             if summary, raw.range(of: #"\b(cash|tendered|change|paid|card|visa)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { continue }
+            // A shop's registration number isn't an amount ("CNPJ 12.345.678/0001-90").
+            if raw.range(of: #"\b(cnpj|cpf|cif|nif|siret|siren|abn|gstin|fssai|ust-?id(-?nr)?|steuer-?nr|uid|(vat|tax|gst|hst) (no|reg|id))\b"#, options: [.regularExpression, .caseInsensitive]) != nil { continue }
             // A percentage is a rate, never a price ("Sales Tax 6.25%  9.06").
             let rate = matches(#"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, in: raw).first
             let l = raw.replacingOccurrences(of: #"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, with: " ", options: .regularExpression)
@@ -206,6 +210,8 @@ enum DataGrab {
             else if lowLabel.range(of: #"\b(change|baki)\b"#, options: .regularExpression) != nil { change = amt; continue }
             else if lowLabel.range(of: #"\b(cash|tendered|tunai)\b"#, options: .regularExpression) != nil { tendered = amt; continue }
             else if lowLabel.range(of: #"\b(visa|mastercard|amex|card|auth|approval|paid)\b"#, options: .regularExpression) != nil { continue }
+            // The whole total again, under it: how it was paid ("EFTPOS  $78.45"), not one more thing bought.
+            else if !r.items.isEmpty, amt == strongTotal ?? r.total { continue }
             else if label.filter(\.isLetter).count >= 2, amt > 0, label.split(separator: " ").count <= 9,
                     lowLabel.range(of: #"\b(due date|p\.?o\.?|invoice|receipt (date|number|#))\b"#, options: .regularExpression) == nil {
                 // "1  Front and rear brake cables  100.00  100.00": quantity, item, price of one, line amount.
