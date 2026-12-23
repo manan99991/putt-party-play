@@ -1,0 +1,7 @@
+image/jpeg shared: 0
+{Back} | 2 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | Read 2 receipts | Check them, then add to your expense sheet or send as Excel | Reading photo 2 of 2 | 0.5 | About 0:12 left | {Stop} | Stop | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | {Add 1 to my expense sheet} | Add 1 to my expense sheet | {Send 1 as Excel} | Send 1 as Excel | Make one PDF | Every photo a page, in this order | Make them smaller
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+{Back} | {Switch input method} | Tenzy | The Everything App | test my internet | {Clear} | {Speak} | {Camera} | Build it for me | Test my internet | Speed, Wi-Fi & devices
+{Back} | {Switch input method} | Tenzy | The Everything App | scan a document | {Clear} | {Speak} | {Camera} | Build it for me | Scan a document to a PDF under 1 MB | Make a PDF  ›  Shrink the PDF | Scan a document | Paper into a clean PDF, or join and split PDFs | Scan & Sort | Paper → table, bills & more
+
+[77 s]
