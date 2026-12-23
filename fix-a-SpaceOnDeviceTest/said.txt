@@ -1,5 +1,13 @@
-NEWWORK| film1080.mp4 is 45168578
+NEWWORK| film1080.mp4 is 43730284
 NEWWORK| film1080.mp4: left as it is
-NEWWORK| film4k.mp4 is 56412955
+NEWWORK| film1080.mp4 video/hevc at 23854706: 19988238 0.0
+NEWWORK| film1080.mp4 video/hevc at 17313968: 17296156 0.0
+NEWWORK| film1080.mp4 video/avc at 23854706: 19988238 0.0
+NEWWORK| film1080.mp4 video/avc at 17313968: 17296156 0.0
+NEWWORK| film4k.mp4 is 49099053
 NEWWORK| film4k.mp4: left as it is
+NEWWORK| film4k.mp4 video/hevc at 42881324: 12439999 0.0
+NEWWORK| film4k.mp4 video/hevc at 31151508: 12439999 0.0
+NEWWORK| film4k.mp4 video/avc at 42881324: 12439999 0.0
+NEWWORK| film4k.mp4 video/avc at 31151508: 12439999 0.0
 NEWWORK| counted 1 of 1 over 1 GB
