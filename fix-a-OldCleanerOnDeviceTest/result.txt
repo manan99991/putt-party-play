@@ -1,0 +1,7 @@
+INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
+INSTRUMENTATION_STATUS_CODE: 1
+Error in oneOfEachIsLeft(com.handytools.app.OldCleanerOnDeviceTest):
+INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
+INSTRUMENTATION_STATUS_CODE: -2
+FAILURES!!!
+Tests run: 1,  Failures: 1
