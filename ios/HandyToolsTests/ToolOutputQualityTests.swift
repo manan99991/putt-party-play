@@ -324,7 +324,7 @@ final class ToolOutputQualityTests: XCTestCase {
             } else { fails.append("compress failed") }
             var ring = false
             if case .success(let u) = await AudioConvert.ringtone(clip, start: 1, length: 2.5, fade: 0.3) {
-                ring = near(await Self.seconds(u), 2.5, 0.2) && u.pathExtension.lowercased() == "m4r"
+                ring = near(await Self.seconds(u), 2.5, 0.2) && u.pathExtension.lowercased() == "m4a"
                 if !ring { fails.append("ringtone length or type wrong") }
             } else { fails.append("ringtone failed") }
             var trim = false

@@ -59,6 +59,66 @@ enum PDFForm {
         return doc.dataRepresentation()
     }
 
+    // MARK: flat forms (printed lines, no fields)
+
+    /// A blank on a page that only looks like a form: what it asks for, and where the answer goes (0…1, from the top left).
+    struct Blank: Equatable { let label: String; let page: Int; let box: CGRect }
+
+    /// The blanks of a flat or scanned form, read from its pages. 22 Dec: a form without fields only got "use Sign and type it yourself".
+    static func blanks(_ data: Data, pages: Int = 20) -> [Blank] {
+        guard let doc = PDFDocument(data: data), !doc.isLocked else { return [] }
+        var out: [Blank] = []
+        for p in 0..<min(pages, doc.pageCount) {
+            if Task.isCancelled { return [] }
+            guard let page = doc.page(at: p) else { continue }
+            let lines = autoreleasepool { DocEngine.recognize(DocEngine.renderPage(page, maxWidth: 1700)) }
+            out += blanks(lines: lines, page: p)
+        }
+        return out
+    }
+    /// Pure: "Name: ________  Date: ____", "Email" with an empty line after it, "City ......". Signatures are left to Sign.
+    static func blanks(lines: [DocEngine.OCRLine], page: Int = 0) -> [Blank] {
+        // A label is a few words, then a colon or a drawn line; what follows must be a drawn line, nothing, or the next label.
+        guard let rx = try? NSRegularExpression(pattern: #"(\p{L}[\p{L}\p{M}0-9 '’/()&.-]{0,40}?)\s*(?:[:：]\s*([_.…\-—]{2,})?|([_…]{2,}|\.{4,}))\s*(?=$|\p{L})"#) else { return [] }
+        var out: [Blank] = []
+        for l in lines {
+            let t = l.text as NSString, n = CGFloat(max(1, t.length)), hits = rx.matches(in: l.text, range: NSRange(location: 0, length: t.length))
+            func x(_ at: Int) -> CGFloat { l.box.minX + l.box.width * CGFloat(at) / n }
+            for (i, m) in hits.enumerated() {
+                let label = t.substring(with: m.range(at: 1)).trimmingCharacters(in: .whitespaces)
+                guard label.count >= 2, label.split(separator: " ").count <= 6, label.range(of: #"(?i)\b(sign(ed|ature)?|initials)\b"#, options: .regularExpression) == nil else { continue }
+                let end = NSMaxRange(m.range), drawn = m.range(at: 2).location != NSNotFound || m.range(at: 3).location != NSNotFound
+                let from = x(NSMaxRange(m.range(at: 1)) + 1) + 0.008
+                var to = i + 1 < hits.count ? x(hits[i + 1].range(at: 1).location) - 0.01 : drawn ? l.box.maxX : 0.94
+                if i + 1 == hits.count, !drawn {
+                    // Something printed after a colon is the answer, or not a question at all.
+                    if end < t.length { continue }
+                    // Up to whatever stands next on the same row.
+                    for o in lines where o.box.minX > l.box.maxX - 0.005 && abs(o.box.midY - l.box.midY) < max(o.box.height, l.box.height) * 0.6 { to = min(to, o.box.minX - 0.01) }
+                    // The drawn line may be read as a line of its own just beside it.
+                    if let u = lines.first(where: { $0.box.minX > l.box.maxX - 0.005 && abs($0.box.midY - l.box.midY) < l.box.height && $0.text.range(of: #"^[_.…\-— ]+$"#, options: .regularExpression) != nil }) { to = max(to, u.box.maxX) }
+                }
+                guard to - from > 0.07 else { continue }
+                out.append(Blank(label: label, page: page, box: CGRect(x: from, y: l.box.minY, width: to - from, height: l.box.height)))
+            }
+        }
+        return out
+    }
+    /// The answers typed onto the page, each on its own line and small enough to fit it.
+    static func type(_ data: Data, blanks: [Blank], answers: [String]) -> Data? {
+        guard let doc = PDFDocument(data: data), !doc.isLocked else { return nil }
+        var stamps: [Int: [DocEngine.Stamp]] = [:]
+        for (b, a) in zip(blanks, answers) {
+            let s = a.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !s.isEmpty, let page = doc.page(at: b.page) else { continue }
+            let size = PDFOverlay.displaySize(page), font = min(14, max(7, b.box.height * size.height * 0.82))
+            let wide = (s as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: font)]).width / max(1, size.width)
+            let w = min(b.box.width, wide)
+            stamps[b.page, default: []].append(DocEngine.Stamp(kind: .text(s), center: CGPoint(x: b.box.minX + w / 2, y: b.box.midY - b.box.height * 0.08), width: w, color: UIColor(red: 0.05, green: 0.1, blue: 0.45, alpha: 1)))
+        }
+        return stamps.isEmpty ? data : PDFOverlay.stamp(data, stamps: stamps)
+    }
+
     private static func kind(of a: PDFAnnotation) -> Kind? {
         guard (a.type ?? "").contains("Widget") else { return nil }
         switch a.widgetFieldType {

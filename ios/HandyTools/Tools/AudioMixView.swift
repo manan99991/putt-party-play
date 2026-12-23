@@ -11,7 +11,8 @@ struct AudioMixView: View {
 
     @State private var mode: Mode = .join
     @State private var clips: [Clip] = []
-    @State private var gap: Double = 0
+    @State private var gap: Double = 0            // seconds of silence; -1 = each clip fades into the next
+    @State private var even = true
     @State private var rate: Double = 1.5
     @State private var progress: Double = 0
     @State private var working = false
@@ -39,7 +40,7 @@ struct AudioMixView: View {
         }
     }
 
-    private let gaps: [Double] = [0, 0.5, 1, 2]
+    private let gaps: [Double] = [0, 0.5, 1, 2, -1]
 
     var body: some View {
         ToolPage(title: "Join & Speed",
@@ -105,11 +106,18 @@ struct AudioMixView: View {
                 if !makeVideo {
                     Text(L("Pause between clips")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Segments("", selection: $gap) {
-                        ForEach(gaps, id: \.self) { g in Text(g == 0 ? L("None") : "\(g.formatted()) s").tag(g) }
+                        ForEach(gaps, id: \.self) { g in Text(g == 0 ? L("None") : g < 0 ? L("Blend") : "\(g.formatted()) s").tag(g) }
                     }
+                    if gap < 0 { Text(L("Each clip fades into the next over two seconds.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                    Toggle(isOn: $even) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Same loudness")).font(HandyFont.body)
+                            Text(L("A quiet clip is brought up to the others.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        }
+                    }.tint(HandyColor.accent).accessibilityIdentifier("audiomix-even")
                 }
-                let total = clips.reduce(0) { $0 + $1.seconds } + (makeVideo ? 0 : gap * Double(clips.count - 1))
-                Text("\(L("Total")) \(AudioCompressView.duration(total))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                let total = clips.reduce(0) { $0 + $1.seconds } + (makeVideo ? 0 : (gap < 0 ? -2 : gap) * Double(clips.count - 1))
+                Text("\(L("Total")) \(AudioCompressView.duration(max(0, total)))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Button { runJoin() } label: {
                     Label(L("Join into one"), systemImage: "link").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working)
@@ -265,8 +273,8 @@ struct AudioMixView: View {
         if let bad = clips.first(where: { $0.unreadable || !$0.hasSound }) {
             errorText = "“\(bad.name)” has no sound Tenzy can read — remove it to join the others."; return
         }
-        let urls = clips.map(\.url), g = gap
-        start { p in await AudioMix.merge(urls, gap: g, progress: p) }
+        let urls = clips.map(\.url), g = gap, e = even
+        start { p in await AudioMix.merge(urls, gap: max(0, g), blend: g < 0 ? 2 : 0, even: e, progress: p) }
     }
 
     private func runSpeed() {
@@ -289,7 +297,7 @@ struct AudioMixView: View {
                 let d = (try? await AVURLAsset(url: u).load(.duration))?.seconds ?? 0
                 out.append((name, u, d))
             }
-            if join, out.count > 1, case .success(let j) = await AudioMix.merge(out.map(\.url), gap: 0, progress: { p in Task { @MainActor in progress = (Double(items.count) + p) / Double(items.count + 1) } }) {
+            if join, out.count > 1, case .success(let j) = await AudioMix.merge(out.map(\.url), gap: 0, even: false, progress: { p in Task { @MainActor in progress = (Double(items.count) + p) / Double(items.count + 1) } }) {
                 let d = (try? await AVURLAsset(url: j).load(.duration))?.seconds ?? 0
                 out.append(("All joined (\(r.formatted())x)", j, d))
             }

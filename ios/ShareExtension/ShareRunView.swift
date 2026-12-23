@@ -13,6 +13,8 @@ struct ShareResult: Identifiable {
     var url: URL?
     var text: String?
     var note: String?
+    /// Something to know about a result that did come out (nothing had to be hidden).
+    var caution: String?
     /// "48 MB → 9 MB"
     var detail: String?
 }
@@ -180,10 +182,11 @@ final class ShareModel: ObservableObject {
     }
 
     private func one(_ chain: Chain, input: ChainPayload, n: Int) async -> ShareResult {
-        switch await ChainRunner.run(chain, input: input) {
-        case .success(let p): return ShareModel.write(p, n: n, dir: dir, named: chain.fileName, tool: chain.name, many: photos.count + pdfs.count > 1)
-        case .failure(let f): return ShareResult(n: n, note: ShareModel.words(f))
-        }
+        let r = await ChainRunner.runReport(chain, input: input)
+        guard r.completed, let p = r.result else { return ShareResult(n: n, note: ShareModel.words(r.stopper ?? .invalid("Stopped."))) }
+        var made = ShareModel.write(p, n: n, dir: dir, named: chain.fileName, tool: chain.name, many: photos.count + pdfs.count > 1)
+        if made.note == nil { made.caution = r.caution }
+        return made
     }
 
     /// Several PDFs made at once can go out as one file (the same choice as in the app).
@@ -479,6 +482,7 @@ struct ShareRunView: View {
                             Label(model.results.count > 1 ? LF("%1$@ %2$d is ready", L(model.noun), r.n) : LF("Ready: %@ file", u.pathExtension.uppercased()), systemImage: "checkmark.circle.fill")
                                 .foregroundStyle(.green)
                             if let d = r.detail { Text(d).font(.footnote).monospacedDigit().foregroundStyle(.secondary) }
+                            if let c = r.caution { Label(c, systemImage: "exclamationmark.shield").font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("share-caution") }
                             SharePreviewThumb(url: u, all: model.results.compactMap { $0.note == nil ? $0.url : nil })
                         }
                     }

@@ -51,7 +51,7 @@ struct AudioCleanView: View {
             Image(systemName: "wand.and.stars").font(.nunito(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            Text(L("Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser."))
+            Text(L("Best for steady noise: a fan, traffic, hiss. It can't take out other people talking or a dog."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
@@ -115,7 +115,7 @@ struct AudioCleanView: View {
             Toggle(isOn: $reduceNoise) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Reduce background noise")).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
-                    Text(L("Pushes down steady hiss between words.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("Takes a steady hiss or hum out from under the voice too.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
             }
             .tint(HandyColor.accent)

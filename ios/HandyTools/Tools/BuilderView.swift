@@ -3836,10 +3836,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 guard let item = await load(i) else {
                     out.append(BatchItem(n: i + 1, note: "Couldn't open this \(name.lowercased()).")); continue
                 }
-                switch await ChainRunner.runKeepingBest(tool, input: item) {
+                let (outcome, caution) = await ChainRunner.runTelling(tool, input: item)
+                switch outcome {
                 case .done(let p):
                     if combine || collage || gif || versus || flipbook { kept.append(p) }
-                    var made = await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName) }.value
+                    var made = await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName, hint: caution) }.value
                     // "4.8 MB → 1.9 MB": what it was and what it is now.
                     if let was = before(i), let u = made.url, let now = SizeTarget.fileSize(u) { made.summary = "\(SizeTarget.format(was)) → \(SizeTarget.format(now))" }
                     out.append(made)
@@ -4341,12 +4342,13 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     private func hideInResult(_ d: Data, _ e: String) {
         busy = true; progress = "Hiding faces and personal text…"
         Task {
-            let r = await ChainRunner.apply(ChainStep(block: .hideSensitive), to: .file(d, ext: e))
+            let covered = ChainRunner.Hidden()
+            let r = await ChainRunner.$hidden.withValue(covered) { await ChainRunner.apply(ChainStep(block: .hideSensitive), to: .file(d, ext: e)) }
             let made: ChainPayload? = { if case .success(let p) = r { return p }; return nil }()
             let box = await Self.outbox(made, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false; progress = ""
-                if case .success(let p) = r { result = p; finished(box) }
+                if case .success(let p) = r { result = p; if covered.nothing { message = L("No faces or personal text were found, so nothing was covered. Check it before you share it.") }; finished(box) }
                 else { message = "Couldn't cover them on this photo. Try the Hide faces tool for more control." }
             }
         }
@@ -4471,7 +4473,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if case .text(let t)? = rep.finalInput { scamChecked = t } else { scamChecked = nil }
                 if let p = rep.result {
                     result = p
-                    message = rep.stopper.map(ChainRunView.bestEffortNote)   // best-effort note if a step couldn't finish
+                    message = rep.stopper.map(ChainRunView.bestEffortNote) ?? rep.caution   // best-effort note if a step couldn't finish; or that nothing had to be hidden
                     if case .text(let t) = p { watchLine = ToolWatch.check(chain, text: t, notify: false) }
                     finished(box)
                 } else if let f = rep.stopper {
@@ -4511,7 +4513,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     switch line.mark {
                     case .ran: Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
-                    case .skipped, .notNeeded: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
+                    case .skipped, .notNeeded, .ranEmpty: Image(systemName: "minus.circle.fill").foregroundStyle(HandyColor.textSecondary)
                     case .stopped: Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(HandyColor.amber)
                     }
                     VStack(alignment: .leading, spacing: 1) {
@@ -4520,6 +4522,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         switch line.mark {
                         case .ran: EmptyView()
+                        case .ranEmpty: Text(L("No faces or personal text found.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .skipped: Text(L("Found nothing here, so it was skipped — the next steps still ran.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                         case .notNeeded(let r): Text("\(L("Not needed this time:")) \(r.label).").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         case .stopped(let f): Text(ChainRunView.words(f)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

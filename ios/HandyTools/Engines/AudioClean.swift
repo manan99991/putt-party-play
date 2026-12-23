@@ -2,11 +2,11 @@ import Foundation
 import AVFoundation
 import Accelerate
 
-/// On-device audio cleanup: remove low rumble / mains-hum foundation with a high-pass filter, push down
-/// steady background hiss with a downward gate measured from the clip's own quiet parts, and even out the
+/// On-device audio cleanup: remove low rumble / mains-hum foundation with a high-pass filter, take steady
+/// noise out from under the voice (NoiseReducer, learnt from the clip's own quiet parts), and even out the
 /// volume to a consistent level. Everything runs on the phone; nothing is uploaded.
 ///
-/// This is honest DSP, not a studio denoiser: it tidies real recordings (a voice memo with a fan in the
+/// The gate below is kept for the in-memory path and its tests. This is honest DSP: it tidies real recordings (a voice memo with a fan in the
 /// background, a clip that's too quiet, a hum on the line) without a model. The sample-level work lives in
 /// small pure functions so it is unit-tested directly on buffers, without needing a real file. The file
 /// plumbing (decode → process → encode) mirrors `AudioEdit` so it stays on proven ground.
@@ -208,22 +208,22 @@ enum AudioClean {
             if frame - tick > Int(rate) * 15 || frame < tick { tick = frame; progress?(base + share * min(0.99, Double(frame) / rate / dur)) }
         }
 
-        // 1 — background floor, from the quietest 20 ms windows of the (high-passed) mono mix.
-        var floor: Float = 0
-        if options.reduceNoise {
-            var hp = HighPassState(rate: 16_000)
-            var rms: [Float] = []; var acc: Float = 0, n = 0
-            let ok = await AudioStream.read(src, rate: 16_000, channels: 1) { chunk, first in
-                for x in chunk {
-                    let y = options.highPass ? hp.run(x) : x
-                    acc += y * y; n += 1
-                    if n == 320 { rms.append(sqrt(acc / 320)); acc = 0; n = 0 }
+        // 1 — what the steady noise sounds like, from the recording's own quietest moments (after the rumble is gone).
+        var reducer: NoiseReducer?
+        if options.reduceNoise, options.strength > 0 {
+            guard let meter = NoiseMeter(rate: rate, channels: ch) else { return .failure(.cannotRead) }
+            var hp = (0..<ch).map { _ in HighPassState(rate: rate) }
+            var one = [Float](repeating: 0, count: ch)
+            let ok = await AudioStream.read(src, rate: rate, channels: ch) { chunk, first in
+                for k in 0..<(chunk.count / ch) {
+                    for c in 0..<ch { let x = chunk[k * ch + c]; one[c] = options.highPass ? hp[c].run(x) : x }
+                    one.withUnsafeBufferPointer { meter.push($0.baseAddress!) }
                 }
-                report(0, 0.25, Int(Double(first) * rate / 16_000))
+                report(0, 0.25, first)
                 return true
             }
             guard ok else { return .failure(.cannotRead) }
-            if !rms.isEmpty { rms.sort(); floor = rms[max(0, min(rms.count - 1, Int(Double(rms.count) * 0.2)))] }
+            reducer = meter.noise.flatMap { NoiseReducer(rate: rate, channels: ch, noise: $0, strength: options.strength) }
         }
 
         // 2 — filter into a float scratch file, tracking the peak for the level pass.
@@ -235,25 +235,21 @@ enum AudioClean {
         let base = options.reduceNoise ? 0.25 : 0.0
         guard let tmp = AudioStream.Writer(url: scratch, settings: floatSettings, channels: ch) else { return .failure(.cannotWrite) }
         var hps = (0..<ch).map { _ in HighPassState(rate: rate) }
-        var gate = GateState(rate: rate, floor: options.reduceNoise ? floor : 0, strength: options.strength)
         var peak: Float = 0
         var frame = [Float](repeating: 0, count: ch)
         tick = 0
+        func put(_ f: UnsafeMutablePointer<Float>) { for c in 0..<ch { peak = max(peak, abs(f[c])) }; tmp.push(f) }
         let ok2 = await AudioStream.read(src, rate: rate, channels: ch) { chunk, first in
             for k in 0..<(chunk.count / ch) {
-                var mono: Float = 0
-                for c in 0..<ch {
-                    let x = chunk[k * ch + c]
-                    frame[c] = options.highPass ? hps[c].run(x) : x
-                    mono += frame[c]
+                for c in 0..<ch { let x = chunk[k * ch + c]; frame[c] = options.highPass ? hps[c].run(x) : x }
+                frame.withUnsafeBufferPointer { f in
+                    if let reducer { reducer.push(f.baseAddress!, put) } else { for c in 0..<ch { peak = max(peak, abs(f[c])) }; tmp.push(f.baseAddress!) }
                 }
-                let g = gate.gain(for: mono / Float(ch))
-                for c in 0..<ch { frame[c] *= g; peak = max(peak, abs(frame[c])) }
-                frame.withUnsafeBufferPointer { tmp.push($0.baseAddress!) }
             }
             report(base, 0.6 - base, first)
             return true
         }
+        if ok2 { reducer?.finish(put) }
         guard tmp.finish() else { return .failure(.cannotWrite) }
         guard ok2 else { return .failure(.cannotRead) }
         guard tmp.framesWritten > 0 else { return .failure(.empty) }

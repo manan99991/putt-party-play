@@ -73,8 +73,8 @@ struct ScrubView: View {
 
             if let result {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    Label(L("Clean copy ready — no location, no metadata, redactions permanent."), systemImage: "checkmark.shield.fill")
-                        .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                    Label(L(covered > 0 ? "Clean copy ready — no location, no metadata, redactions permanent." : "Clean copy ready: the location and other hidden details are gone. Nothing in the picture was covered."), systemImage: covered > 0 ? "checkmark.shield.fill" : "exclamationmark.shield")
+                        .font(HandyFont.caption).foregroundStyle(covered > 0 ? HandyColor.success : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
                     if let img = BigPhoto.open(result) {
                         Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 300).frame(maxWidth: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
@@ -303,6 +303,8 @@ struct ScrubView: View {
         }
     }
 
+    @State private var covered = 0
+
     private func make() {
         guard let original else { return }
         guard Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) else { return }
@@ -313,7 +315,7 @@ struct ScrubView: View {
             // Full-size re-draw + JPEG encode runs off the main thread so a large photo can't freeze it.
             let d = await Task.detached(priority: .userInitiated) { Scrubber.render(original, rects: rects, style: st, emoji: em) }.value
             working = false
-            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); result = d; HandyHaptics.success() }
+            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); result = d; covered = rects.count; HandyHaptics.success() }
             else { errorText = "Couldn't make the clean copy. Try another photo." }
         }
     }

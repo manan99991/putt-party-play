@@ -18,7 +18,7 @@ enum AudioConvert {
     /// The output formats an iPhone can genuinely encode on-device. (MP3 is intentionally absent — see
     /// the type doc; `mp3Note` is the line the UI shows about it.)
     enum Format: String, CaseIterable, Identifiable {
-        case m4a, wav, aiff, caf
+        case m4a, wav, flac, aiff, caf
 
         var id: String { rawValue }
         var ext: String { rawValue }
@@ -27,6 +27,7 @@ enum AudioConvert {
             switch self {
             case .m4a: return "M4A (AAC)"
             case .wav: return "WAV"
+            case .flac: return "FLAC"
             case .aiff: return "AIFF"
             case .caf: return "CAF"
             }
@@ -39,6 +40,7 @@ enum AudioConvert {
             ("Edit in GarageBand or Logic", .aiff, "AIFF is the lossless format Apple's audio apps prefer."),
             ("Burn to a CD or DJ software", .wav, "WAV is what CD burners and DJ apps expect."),
             ("Upload to a website", .wav, "Most upload forms accept WAV even when they refuse M4A."),
+            ("Keep every detail, half the size", .flac, "FLAC sounds exactly like the original and takes about half the space of WAV."),
             ("Very long recording", .caf, "CAF has no 4 GB limit, so hours of audio stay in one file."),
         ]
 
@@ -47,6 +49,7 @@ enum AudioConvert {
             switch f {
             case .m4a: return seconds * 128_000 / 8
             case .wav, .aiff, .caf: return seconds * sampleRate * Double(channels) * 2
+            case .flac: return seconds * sampleRate * Double(channels) * 2 * 0.55
             }
         }
 
@@ -54,6 +57,7 @@ enum AudioConvert {
             switch self {
             case .m4a: return "Small file, plays everywhere"
             case .wav: return "Uncompressed, universally supported"
+            case .flac: return "Nothing lost, about half of WAV"
             case .aiff: return "Uncompressed, Apple standard"
             case .caf: return "Uncompressed, good for long audio"
             }
@@ -65,11 +69,12 @@ enum AudioConvert {
             case .wav: return .wav
             case .aiff: return .aiff
             case .caf: return .caf
+            case .flac: return AVFileType("org.xiph.flac")   // written by AudioStream, never by a movie writer
             }
         }
 
         /// WAV/AIFF/CAF carry linear PCM; M4A carries AAC. AIFF stores PCM big-endian.
-        var isPCM: Bool { self != .m4a }
+        var isPCM: Bool { self != .m4a && self != .flac }
         var bigEndian: Bool { self == .aiff }
     }
 
@@ -111,6 +116,20 @@ enum AudioConvert {
         }
         channels = min(max(1, min(2, maxChannels)), max(1, channels))
         if let cap = maxSampleRate, sampleRate > cap { sampleRate = cap }
+
+        if format == .flac {
+            // The movie writer can't make FLAC; the phone's audio files can.
+            let out = VideoEngine.tempURL("flac"), ch = channels
+            guard let w = AudioStream.Writer(url: out, settings: AudioStream.settings(.flac, rate: sampleRate, channels: ch), channels: ch) else { return .failure(.cannotWrite) }
+            let ok = await AudioStream.read(src, rate: sampleRate, channels: ch) { chunk, first in
+                var k = 0
+                while k + ch <= chunk.count { w.push(chunk.baseAddress! + k); k += ch }
+                if durationSec > 0 { progress?(min(0.99, Double(first) / sampleRate / durationSec)) }
+                return true
+            }
+            guard w.finish(), ok, w.framesWritten > 0 else { try? FileManager.default.removeItem(at: out); return .failure(.cannotWrite) }
+            progress?(1); return .success(out)
+        }
 
         let out = VideoEngine.tempURL(format.ext)
         guard let reader = try? AVAssetReader(asset: asset),
@@ -209,11 +228,13 @@ enum AudioConvert {
 
     /// Longest a ringtone may be: iOS rejects a custom tone over 30 seconds.
     static let maxRingtoneSeconds = 30.0
+    /// What is really cut: the encoder adds a few hundredths of a second, and iPhone refuses a tone that is over 30 s by even that.
+    private static let safeRingtoneSeconds = 29.8
 
-    /// Build a ringtone: the [start, start+length] slice of the source re-encoded as AAC in an `.m4r`
-    /// container (the same MPEG-4 audio container iOS uses for tones). `length` is clamped to 30s, and
+    /// Build a ringtone: the [start, start+length] slice of the source re-encoded as AAC in an `.m4a`
+    /// file. (22 Dec: it was `.m4r`; iOS 26's own "Use as Ringtone" takes M4A and MP3.) `length` is clamped to 30s, and
     /// the slice is clamped inside the source so a bad range can never produce an empty or over-long
-    /// file. The caller hands the result off via the share sheet (Files → GarageBand), since iOS gives
+    /// file. The person sets it from Files (Share → Use as Ringtone): iOS gives
     /// no API to set a ringtone directly.
     static func ringtone(_ src: URL, start: Double, length: Double, fade: Double = 0) async -> Result<URL, Failure> {
         let asset = AVURLAsset(url: src)
@@ -223,7 +244,7 @@ enum AudioConvert {
         let total = (try? await asset.load(.duration))?.seconds ?? 0
         guard total > 0 else { return .failure(.noAudioTrack) }
         let begin = max(0, min(start, max(0, total - 0.5)))
-        let len = max(0.5, min(min(length, maxRingtoneSeconds), total - begin))
+        let len = max(0.5, min(min(length, safeRingtoneSeconds), total - begin))
         let range = CMTimeRange(start: CMTime(seconds: begin, preferredTimescale: 600),
                                 duration: CMTime(seconds: len, preferredTimescale: 600))
 
@@ -246,9 +267,9 @@ enum AudioConvert {
             guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
                 return .failure(.cannotWrite)
             }
-            let out = VideoEngine.tempURL("m4r")
+            let out = VideoEngine.tempURL("m4a")
             session.outputURL = out
-            session.outputFileType = .m4a   // .m4r is the same container; only the extension differs
+            session.outputFileType = .m4a
             session.timeRange = range
             session.metadata = []
             session.audioMix = mix
@@ -275,7 +296,7 @@ extension AudioConvert {
     /// Compression levels, smallest last. Each is a bitrate/channel/sample-rate combination the AAC
     /// encoder accepts on every iPhone, so a level never fails for being "invalid".
     enum Level: Int, CaseIterable, Identifiable {
-        case high, balanced, small, smallest
+        case high, balanced, small, smallest, tiny
         var id: Int { rawValue }
         var title: String {
             switch self {
@@ -283,6 +304,7 @@ extension AudioConvert {
             case .balanced: return "Balanced"
             case .small: return "Small"
             case .smallest: return "Smallest (voice)"
+            case .tiny: return "Hours of talk"
             }
         }
         var detail: String {
@@ -291,6 +313,7 @@ extension AudioConvert {
             case .balanced: return "Stereo · 96 kbps — great for most music"
             case .small: return "Mono · 64 kbps — podcasts, lectures, voice memos"
             case .smallest: return "Mono · 32 kbps — speech only, tiny files"
+            case .tiny: return "Mono · 16 kbps — clear enough to follow, for very long recordings"
             }
         }
         var bitRate: Int {
@@ -299,20 +322,21 @@ extension AudioConvert {
             case .balanced: return 96_000
             case .small: return 64_000
             case .smallest: return 32_000
+            case .tiny: return 16_000
             }
         }
         var channels: Int { self == .high || self == .balanced ? 2 : 1 }
-        var sampleRate: Double { self == .smallest ? 22_050 : 44_100 }
+        var sampleRate: Double { self == .tiny ? 16_000 : self == .smallest ? 22_050 : 44_100 }
 
         /// Expected output size for `seconds` of audio (AAC + container overhead ≈ 3%).
         func estimatedBytes(seconds: Double) -> Int { Int(Double(bitRate) / 8 * max(0, seconds) * 1.03) }
     }
 
-    /// The best-sounding level whose estimate fits under `bytes` — or `.smallest` if nothing does
+    /// The best-sounding level whose estimate fits under `bytes` — or `.tiny` if nothing does
     /// (the caller says so honestly).
     static func level(fitting bytes: Int, seconds: Double) -> (level: Level, fits: Bool) {
         for l in Level.allCases where l.estimatedBytes(seconds: seconds) <= bytes { return (l, true) }
-        return (.smallest, false)
+        return (.tiny, false)
     }
 
     /// Re-encode `src` as M4A at `level`. If this phone's encoder refuses that combination, steps up to

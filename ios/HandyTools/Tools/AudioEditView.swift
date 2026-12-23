@@ -28,6 +28,7 @@ struct AudioEditView: View {
     @State private var evenVolume = false
     @State private var ends: Ends = .soft
     @State private var format: AudioConvert.Format = .m4a
+    @State private var cutOut = false            // the chosen part goes, the rest stays
     @State private var progress: Double = 0
     @State private var working = false
     @State private var runTask: Task<Void, Never>?
@@ -134,16 +135,30 @@ struct AudioEditView: View {
     // MARK: Waveform
 
     private var pauses: [Range<Double>] {
-        analysis?.pauses(from: start, to: end) ?? []
+        guard let a = analysis else { return [] }
+        return cutOut ? a.pauses(from: 0, to: start) + a.pauses(from: end, to: total) : a.pauses(from: start, to: end)
     }
+    /// How long what's kept is, before the pauses come out.
+    private var keptLength: Double { cutOut ? max(0, total - (end - start)) : end - start }
 
     private var waveCard: some View {
         let cuts = cutPauses ? pauses : []
         let saved = cuts.reduce(0) { $0 + ($1.upperBound - $1.lowerBound) }
-        let newLength = max(0, end - start - saved)
+        let newLength = max(0, keptLength - saved)
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Segments("", selection: $cutOut) {
+                Text(L("Keep this part")).tag(false)
+                Text(L("Cut this part out")).tag(true)
+            }
+            .accessibilityIdentifier("audioedit-cutout")
+            .onChange(of: cutOut) { _, out in
+                // Nothing would be left if the whole recording is chosen: start with the middle of it.
+                if out { autoNote = nil }
+                if out, start < 0.5, end > total - 0.5 { start = total * 0.4; end = total * 0.6 }
+                edited()
+            }
             TrimWave(bars: bars, total: total, start: $start, end: $end, cuts: cuts,
-                     playhead: player.now, enabled: !working)
+                     playhead: player.now, enabled: !working, takesOut: cutOut)
                 .frame(height: 112)
                 .onChange(of: start) { _, _ in edited() }
                 .onChange(of: end) { _, _ in edited() }
@@ -155,7 +170,7 @@ struct AudioEditView: View {
                         .font(.nunito(size: 18, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 48, height: 48).background(HandyColor.accent, in: Circle())
                 }
-                .accessibilityLabel(L(player.now == nil ? "Play the part you're keeping" : "Stop"))
+                .accessibilityLabel(L(player.now == nil ? (cutOut ? "Play the part you're cutting out" : "Play the part you're keeping") : "Stop"))
                 Spacer(minLength: 0)
                 nudger(value: $end, label: "End", lo: start + 0.5, hi: total)
             }
@@ -291,7 +306,7 @@ struct AudioEditView: View {
         job?.cancel(); player.stop()
         sourceURL = took.url; fileName = took.name
         total = 0; start = 0; end = 0; analysis = nil; bars = []; reading = 0; autoNote = nil
-        cutPauses = false; evenVolume = false; ends = .soft
+        cutPauses = false; evenVolume = false; ends = .soft; cutOut = false
         clearResult()
         let local = took.url
         job = Task {
@@ -351,9 +366,10 @@ struct AudioEditView: View {
         let gainDB = evenVolume ? 20 * log10(Double(a.boost(from: start, to: end))) : 0
         let opts = AudioEdit.Options(start: start, end: end, fadeIn: fi, fadeOut: fo,
                                      removeSilence: cutPauses && !p.isEmpty, keepPause: 0.3,
-                                     normalize: evenVolume)
+                                     normalize: evenVolume, cutOut: cutOut)
         let target = format, name = safeName(fileName)
-        var facts = ["\(Self.clock(max(0, end - start - saved))) \(L("long"))"]
+        var facts = ["\(Self.clock(max(0, keptLength - saved))) \(L("long"))"]
+        if cutOut { facts.append("\(L("Cut out")) \(Self.clock(start)) – \(Self.clock(end))") }
         if !p.isEmpty { facts.append("\(p.count) \(L(p.count == 1 ? "pause cut" : "pauses cut"))") }
         if abs(gainDB) >= 1 { facts.append(String(format: "%+d dB", Int(gainDB.rounded()))) }
         if ends != .cut { facts.append(ends.title) }
@@ -406,6 +422,7 @@ struct TrimWave: View {
     let cuts: [Range<Double>]
     let playhead: Double?
     let enabled: Bool
+    var takesOut = false      // the part between the handles goes, the rest stays
 
     var body: some View {
         GeometryReader { g in
@@ -417,7 +434,7 @@ struct TrimWave: View {
                     let step = size.width / CGFloat(n)
                     for (i, v) in bars.enumerated() {
                         let t = (Double(i) + 0.5) / Double(n) * total
-                        let inside = t >= start && t <= end
+                        let inside = (t >= start && t <= end) != takesOut
                         let cut = cuts.contains { $0.contains(t) }
                         let bh = max(3, CGFloat(v) * size.height * 0.9)
                         let r = CGRect(x: CGFloat(i) * step + step * 0.18, y: (size.height - bh) / 2,
@@ -441,7 +458,7 @@ struct TrimWave: View {
             .coordinateSpace(name: "trimwave")
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(L("Waveform. Drag the handles to choose the part to keep."))
+        .accessibilityLabel(L(takesOut ? "Waveform. Drag the handles to choose the part to cut out." : "Waveform. Drag the handles to choose the part to keep."))
     }
 
     private func handle(at px: CGFloat, h: CGFloat, w: CGFloat, isStart: Bool) -> some View {

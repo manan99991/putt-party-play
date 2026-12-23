@@ -631,6 +631,13 @@ enum ChainRunner {
     /// The size of the file the person started with, while a flow runs — so "shrink" never hands back a photo bigger
     /// than the one they gave it, even after a step before it (hide faces) had to re-save the picture.
     @TaskLocal static var startBytes: Int?
+    /// What "Hide faces and numbers" covered in the step that is running (every page of a PDF together).
+    final class Hidden: @unchecked Sendable {
+        private let lock = NSLock(); private var looked = 0, covered = 0
+        func add(_ n: Int) { lock.lock(); looked += 1; covered += n; lock.unlock() }
+        var nothing: Bool { lock.lock(); defer { lock.unlock() }; return looked > 0 && covered == 0 }
+    }
+    @TaskLocal static var hidden: Hidden?
     private static func bytes(_ p: ChainPayload) -> Int? { if case .file(let d, _) = p { return d.count }; return nil }
 
     /// Every way of running a tool (the app, the Share sheet, Siri, a batch) walks its steps here, so they can't differ:
@@ -651,10 +658,7 @@ enum ChainRunner {
     }
 
     static func runKeepingBest(_ chain: Chain, input: ChainPayload) async -> Outcome {
-        let r = await runReport(chain, input: input)
-        if r.completed, let out = r.result { return .done(out) }
-        let why = r.stopper ?? .invalid("Stopped.")
-        return r.result.map { .partial($0, why) } ?? .failed(why)
+        await runTelling(chain, input: input).0
     }
 
     /// Where a run stopped, with everything the finished steps made, so it can go on from there.
@@ -670,7 +674,8 @@ enum ChainRunner {
     /// ran, which were skipped because there was nothing to find, and which couldn't finish and why.
     struct RunReport {
         /// `notNeeded`: its "only if" didn't hold this time.
-        enum Mark: Equatable { case ran, skipped, notNeeded(StepRule), stopped(Failure) }
+        /// `ranEmpty`: a hiding step that found nothing to hide. The copy is clean, but nobody may think something was covered.
+        enum Mark: Equatable { case ran, ranEmpty, skipped, notNeeded(StepRule), stopped(Failure) }
         struct Line: Identifiable { let id = UUID(); let block: Block; let mark: Mark }
         var lines: [Line]
         var result: ChainPayload?      // the furthest useful payload (the final one if it completed)
@@ -679,6 +684,15 @@ enum ChainRunner {
         var finalInput: ChainPayload? = nil   // what the last step was given (e.g. the text a scam check judged)
         /// Set when it stopped (a step failed, or the person tapped Stop) after at least one step was done.
         var checkpoint: Checkpoint? = nil
+        /// Said with the result, wherever it is shown.
+        var caution: String? { lines.contains { $0.mark == .ranEmpty } ? L("No faces or personal text were found, so nothing was covered. Check it before you share it.") : nil }
+    }
+    /// `runKeepingBest`, with what has to be said about the result.
+    static func runTelling(_ chain: Chain, input: ChainPayload) async -> (Outcome, caution: String?) {
+        let r = await runReport(chain, input: input)
+        if r.completed, let out = r.result { return (.done(out), r.caution) }
+        let why = r.stopper ?? .invalid("Stopped.")
+        return (r.result.map { .partial($0, why) } ?? .failed(why), r.caution)
     }
 
     /// Runs the flow and records every step's outcome. An optional same-type "find/extract" step (find links, find tasks,
@@ -704,16 +718,17 @@ enum ChainRunner {
                 lines.append(.init(block: step.block, mark: .notNeeded(rule)))
                 continue
             }
-            var outcome = await $startBytes.withValue(size) { await perform(step, on: given, dryRun: dryRun) }
+            let covered = Hidden()
+            var outcome = await $hidden.withValue(covered) { await $startBytes.withValue(size) { await perform(step, on: given, dryRun: dryRun) } }
             // A second way, when the first couldn't: the same step on the same thing in its plainest form.
             if case .failure(.failed) = outcome, !Task.isCancelled, let plain = await plainForm(of: given) {
-                let again = await $startBytes.withValue(size) { await perform(step, on: plain, dryRun: dryRun) }
+                let again = await $hidden.withValue(covered) { await $startBytes.withValue(size) { await perform(step, on: plain, dryRun: dryRun) } }
                 if case .success = again { outcome = again }
             }
             switch outcome {
             case .success(let next):
                 value = next; best = next
-                lines.append(.init(block: step.block, mark: .ran))
+                lines.append(.init(block: step.block, mark: step.block == .hideSensitive && covered.nothing ? .ranEmpty : .ran))
             case .failure(.nothingFound) where !isLast && (step.block.takes == step.block.gives || step.each == true):
                 lines.append(.init(block: step.block, mark: .skipped))
             case .failure(let f):
@@ -1138,7 +1153,8 @@ enum ChainRunner {
         case (.hideSensitive, .image(let img)):
             let hits = Scrubber.detect(img)
             let rects = hits.faces + hits.text.filter(\.personal).map(\.rect)
-            // Nothing to hide is still a good result: hand back a clean copy rather than an error.
+            // Nothing to hide is still a good result: hand back a clean copy rather than an error, and say so with it.
+            hidden?.add(rects.count)
             let style: Scrubber.RedactStyle = step.settings["style"] == "pixelate" ? .pixelate : step.settings["style"] == "emoji" ? .emoji : .block
             guard let d = Scrubber.render(img, rects: rects, style: style) else { return .failure(.failed(b)) }
             return .success(.file(d, ext: "jpg"))

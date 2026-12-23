@@ -85,6 +85,7 @@ enum AudioStream {
                     AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false,
                     AVLinearPCMIsBigEndianKey: format.bigEndian, AVLinearPCMIsNonInterleaved: false]
         }
+        if format == .flac { return [AVFormatIDKey: kAudioFormatFLAC, AVSampleRateKey: rate, AVNumberOfChannelsKey: channels, AVEncoderBitDepthHintKey: 16] }
         return [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate, AVNumberOfChannelsKey: channels,
                 AVEncoderBitRateKey: AACRate.safe(channels >= 2 ? 128_000 : 96_000, sampleRate: rate, channels: channels)]
     }

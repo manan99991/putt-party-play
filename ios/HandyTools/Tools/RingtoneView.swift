@@ -4,9 +4,9 @@ import UniformTypeIdentifiers
 import PhotosUI
 
 /// Ringtone maker: pick an audio file (or a video — its audio is used), choose up to a 30-second slice,
-/// and export a `.m4r` ringtone. You preview the exact slice before you Save or Share. iOS gives apps
-/// no way to set a ringtone directly, so the tool is honest about the one manual step: save the `.m4r`
-/// to Files and install it through GarageBand (or Finder on a Mac). On device, nothing uploaded.
+/// and export a ringtone. You preview the exact slice before you Save or Share. iOS gives apps
+/// no way to set a ringtone directly, so the tool says how: save it to Files, then Share → Use as Ringtone
+/// (iOS 26; it takes M4A and MP3 up to 30 seconds). On device, nothing uploaded.
 struct RingtoneView: View {
     @State private var sourceURL: URL?
     @State private var fileName = "Clip"
@@ -30,7 +30,7 @@ struct RingtoneView: View {
 
     var body: some View {
         ToolPage(title: "Ringtone",
-                 subtitle: "Trim a clip to a 30-second ringtone (.m4r) — on your phone.",
+                 subtitle: "Trim a clip to a 30-second ringtone, on your phone.",
                  working: working) {
             VStack(spacing: HandySpacing.s16) {
                 if sourceURL == nil {
@@ -210,7 +210,7 @@ struct RingtoneView: View {
                 ForEach(Array(installSteps.enumerated()), id: \.offset) { i, t in
                     Text("\(i + 1). \(L(t))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
-                Text(L("iPhone doesn't let any app set a tone directly — this is Apple's own way, and it takes under a minute."))
+                Text(L("Only the Files app can set a ringtone on iPhone. It takes about ten seconds."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             Button(L("Make another")) { clearResult() }.textButton().font(HandyFont.caption)
@@ -222,10 +222,9 @@ struct RingtoneView: View {
 
     private var installSteps: [String] {[
         "Tap Save or share, then Save to Files.",
-        "Open GarageBand (free from Apple), tap Browse, and open the file you saved.",
-        "Press and hold the song, tap Share, then Ringtone, then Export.",
-        textTone ? "Tap Use sound as… → Standard Text Tone." : "Tap Use sound as… → Standard Ringtone.",
-    ]}
+        "In the Files app, press and hold the file and tap Share.",
+        "Tap Use as Ringtone. Settings opens with it chosen.",
+    ] + (textTone ? ["For texts, open Settings › Sounds & Haptics › Text Tone and pick it there."] : [])}
 
     private func pickBest() {
         guard !levels.isEmpty else { return }
@@ -296,7 +295,7 @@ struct RingtoneView: View {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = ResultFile.spot("\(name).m4r")
+                    let named = ResultFile.spot("\(name).m4a")
                     let final = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
                     resultURL = final
                     HandyHaptics.success()

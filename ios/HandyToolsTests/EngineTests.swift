@@ -3589,7 +3589,7 @@ final class EngineTests: XCTestCase {
 
     // MARK: Ringtone maker (item 5)
 
-    /// A ringtone must be a real .m4r audio file clamped to ≤30s, cut from the chosen start.
+    /// A ringtone must be a real .m4a audio file clamped to ≤30s, cut from the chosen start.
     func testRingtoneClampsToThirtySecondsAndCutsFromStart() async throws {
         let src = try makeToneFile(seconds: 40.0)   // longer than the 30s ceiling on purpose
         defer { try? FileManager.default.removeItem(at: src) }
@@ -3598,14 +3598,14 @@ final class EngineTests: XCTestCase {
         let outcome = await AudioConvert.ringtone(src, start: 5, length: 60)
         guard case .success(let out) = outcome else { return XCTFail("ringtone export failed") }
         defer { try? FileManager.default.removeItem(at: out) }
-        XCTAssertEqual(out.pathExtension, "m4r", "a ringtone must be a .m4r file")
+        XCTAssertEqual(out.pathExtension, "m4a", "iPhone's own Use as Ringtone takes M4A and MP3")
         let size = ((try? FileManager.default.attributesOfItem(atPath: out.path))?[.size] as? Int) ?? 0
         XCTAssertGreaterThan(size, 1_000, "ringtone output is empty/tiny")
         let asset = AVURLAsset(url: out)
         let audioTracks = try await asset.loadTracks(withMediaType: .audio)   // hoisted: await can't live inside an XCTAssert autoclosure
         XCTAssertFalse(audioTracks.isEmpty, "ringtone has no audio")
         let dur = try await asset.load(.duration).seconds
-        XCTAssertLessThanOrEqual(dur, 30.3, "ringtone must be clamped to 30 seconds")
+        XCTAssertLessThanOrEqual(dur, 30.0, "iPhone refuses a tone over 30 seconds")
         XCTAssertEqual(dur, 30.0, accuracy: 0.6, "a 60s request should fill the 30s ceiling")
     }
 

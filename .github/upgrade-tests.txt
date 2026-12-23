@@ -54,3 +54,5 @@ HandyToolsTests/NextUpFeedTests
 HandyToolsTests/SeeSayShootOutputTests
 HandyToolsTests/AlertWordsTests
 HandyToolsTests/StopJobTests
+HandyToolsTests/StrengthAudioTests
+HandyToolsTests/StrengthFormTests
