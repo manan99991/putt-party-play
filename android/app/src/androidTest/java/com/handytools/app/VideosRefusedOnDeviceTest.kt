@@ -27,6 +27,6 @@ class VideosRefusedOnDeviceTest {
         assertEquals("photos yes, videos no", true to false, may(Manifest.permission.READ_MEDIA_IMAGES) to may(Manifest.permission.READ_MEDIA_VIDEO))
         h.open("cleanup"); Thread.sleep(3000); h.shot("refused-page"); assertFalse("still refused", may(Manifest.permission.READ_MEDIA_VIDEO))
         h.tap("Scan photos"); assertTrue(h.until(90, "Videos weren't checked")); assertFalse("never called checked", h.says("0 videos")); h.shot("refused-said")
-        h.tap("Open settings"); assertTrue("Android's page for Tenzy", h.ui.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg("com.android.settings")), 15_000) == true); Thread.sleep(1500); h.shot("refused-settings"); assertTrue(h.says("Permissions")); h.ui.pressBack()
+        h.realSettings = true; h.tap("Open settings"); assertTrue("Android's page for Tenzy", h.ui.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg("com.android.settings")), 15_000) == true); Thread.sleep(1500); h.shot("refused-settings"); assertTrue(h.says("Permissions")); h.ui.pressBack()
     }
 }
