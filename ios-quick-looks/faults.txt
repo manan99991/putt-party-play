@@ -2,25 +2,26 @@ home|normal|top|small target 196x28: See it work in 10 seconds
 home|normal|top|small target 8x8: Not now
 home|normal|top|small target 40x40: Speak
 home|normal|top|small target 87x34: Paste
-home|normal|top|small target 83x36: All helpers
-home|normal|top|cut-off words: Start with what you have
-home|normal|top|cut-off words: Save where you parked
+home|normal|top|small target 83x35: All helpers
 home|normal|end|small target 196x28: See it work in 10 seconds
 home|normal|end|small target 8x8: Not now
 home|normal|end|small target 40x40: Speak
 home|normal|end|small target 87x34: Paste
-home|normal|end|small target 83x36: All helpers
+home|normal|end|small target 83x35: All helpers
 home|largest|top|small target 196x28: See it work in 10 seconds
 home|largest|top|small target 8x8: Not now
 home|largest|top|small target 40x40: Speak
+home|largest|top|small target 87x34: Paste
 home|largest|top|small target 83x35: All helpers
 home|largest|end|small target 196x28: See it work in 10 seconds
 home|largest|end|small target 8x8: Not now
 home|largest|end|small target 40x40: Speak
+home|largest|end|small target 87x34: Paste
 home|largest|end|small target 83x35: All helpers
 mystuff|normal|top|overlap: Today's doses, bills, birthdays and weather in one / Home
 mystuff|normal|top|overlap: e.g. 'scan my receipts every Friday at 6' / Settings
-mystuff|largest|top|overlap: Run one of my tools on a schedule / Settings
+mystuff|largest|top|overlap: Today's doses, bills, birthdays and weather in one / Home
+mystuff|largest|top|overlap: e.g. 'scan my receipts every Friday at 6' / Settings
 stitch|normal|top|small target 338x21: How to use
 stitch|normal|top|small target 6x11: Move earlier
 stitch|normal|top|small target 6x11: Move later
