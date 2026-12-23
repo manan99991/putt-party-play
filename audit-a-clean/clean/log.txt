@@ -10,7 +10,148 @@
   shot clean-open-2
 > tap Scan photos & videos
 > wait Rescan||Couldn't|120
-  ok after 1.783s
+  ok after 0.963s
 > whole clean-scanned
   shot clean-scanned-1
   shot clean-scanned-2
+> tap Review
+> sleep 4
+> whole clean-review-first
+  shot clean-review-first-1
+  shot clean-review-first-2
+  shot clean-review-first-3
+> tap Back to categories
+> sleep 1
+> tapn Review|1
+  MISS nothing says 'Review|1'
+> sleep 6
+> whole clean-review-second
+  shot clean-review-second-1
+  shot clean-review-second-2
+> real on
+> tap Back to categories
+  MISS nothing says 'Back to categories'
+> tap Review
+> sleep 3
+> tap Move
+  MISS nothing says 'Move'
+> sleep 3
+> shot clean-system-ask
+  shot clean-system-ask
+> tap Allow||Move to trash
+  MISS nothing says 'Allow||Move to trash'
+> sleep 4
+> real off
+> shot clean-after
+  shot clean-after
+> tapn Trash|0
+> sleep 3
+> whole clean-trash
+  shot clean-trash-1
+> newest images|14
+  10 in images
+  big.jpg in DCIM/Camera/ 6028289 bytes
+    FILE p1-kept1-big.jpg 6028289 bytes, type said image/jpeg
+  blurry.jpg in DCIM/Camera/ 81561 bytes
+    FILE p1-kept2-blurry.jpg 81561 bytes, type said image/jpeg
+  receipt1.jpg in DCIM/Camera/ 541298 bytes
+    FILE p1-kept3-receipt1.jpg 541298 bytes, type said image/jpeg
+  person.jpg in DCIM/Camera/ 354900 bytes
+    FILE p1-kept4-person.jpg 354900 bytes, type said image/jpeg
+  bike.jpg in DCIM/Camera/ 576994 bytes
+    FILE p1-kept5-bike.jpg 576994 bytes, type said image/jpeg
+  coffee.jpg in DCIM/Camera/ 383095 bytes
+    FILE p1-kept6-coffee.jpg 383095 bytes, type said image/jpeg
+  cat.jpg in DCIM/Camera/ 267770 bytes
+    FILE p1-kept7-cat.jpg 267770 bytes, type said image/jpeg
+  chat3.png in Pictures/Screenshots/ 84250 bytes
+    FILE p1-kept8-chat3.png 84250 bytes, type said image/png
+  chat2.png in Pictures/Screenshots/ 91482 bytes
+    FILE p1-kept9-chat2.png 91482 bytes, type said image/png
+  chat1.png in Pictures/Screenshots/ 101665 bytes
+    FILE p1-kept10-chat1.png 101665 bytes, type said image/png
+> tapn Contacts|0
+> sleep 4
+> whole clean-contacts
+  shot clean-contacts-1
+  shot clean-contacts-2
+> tapn Space|0
+> sleep 2
+> tap Off
+  MISS nothing says 'Off'
+> sleep 2
+> tap Send me a test
+  MISS nothing says 'Send me a test'
+> sleep 2
+> shot clean-notify
+  shot clean-notify
+> notifs
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+> tool cleanup
+> sleep 2
+> tap Quick Sort
+> sleep 4
+> shot clean-quicksort
+  shot clean-quicksort
+> back
+> sleep 2
+> shot clean-quicksort-back
+  shot clean-quicksort-back
+===== end clean part 1
+===== clean part 2
+> gallery DCIM/Camera|big.jpg|big.jpg|big.jpg|party.mp4
+> tool shrinkphotos
+> tap Find big photos
+> sleep 5
+> whole shrinkp-pick
+  shot shrinkp-pick-1
+> tap Shrink
+> sleep 3
+> shot shrinkp-working
+  shot shrinkp-working
+> wait Keep||None of||Stopped|200
+  ok after 0.022s
+> whole shrinkp-results
+  shot shrinkp-results-1
+> real on
+> try Keep the smaller||Keep
+  tapped
+> sleep 4
+> shot shrinkp-ask
+  shot shrinkp-ask
+> tap Allow||Move to trash
+  MISS nothing says 'Allow||Move to trash'
+> sleep 4
+> shot shrinkp-done
+  shot shrinkp-done
+> real off
+> newest images|3
+  13 in images
+  big (3).jpg in DCIM/Camera/ 6028289 bytes
+    FILE p2-kept1-big _3_.jpg 6028289 bytes, type said image/jpeg
+  big (2).jpg in DCIM/Camera/ 6028289 bytes
+    FILE p2-kept2-big _2_.jpg 6028289 bytes, type said image/jpeg
+  big (1).jpg in DCIM/Camera/ 6028289 bytes
+    FILE p2-kept3-big _1_.jpg 6028289 bytes, type said image/jpeg
+> tool shrinkvideos
+> tap Find big videos
+> sleep 5
+> whole shrinkv-pick
+  shot shrinkv-pick-1
+> tool reclaim
+> tap Find the biggest
+> sleep 5
+> whole reclaim-pick
+  shot reclaim-pick-1
+> tap Shrink
+> wait Keep||None of||Stopped|200
+  MISS wait 'Keep||None of||Stopped' after 200.279s
+> whole reclaim-results
+  shot reclaim-results-1
+> home
+> sleep 2
+> notifs
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+===== end clean part 2

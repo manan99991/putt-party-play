@@ -1,5 +1,5 @@
-            * {Back} @43,134,169,260
-            Clean Up @441,166,639,227
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
             Clean Up @377,381,703,482
             Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,493,985,725
              {Space, selected} @53,779,243,905

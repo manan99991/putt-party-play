@@ -1,0 +1,11 @@
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
+            Clean Up @377,495,703,596
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,607,985,839
+             {Space} @53,893,243,1019
+             {Contacts} @259,893,498,1019
+             {Trash, selected} @514,893,695,1019
+             {Free up space in bulk (photos + videos)} @53,1029,1027,1166
+            Free up space in bulk (photos + videos) @161,1067,920,1128
+            Trash is empty. @389,1523,692,1584
+            Anything you move here can be restored. @207,1595,873,1643

@@ -1,0 +1,35 @@
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,200,985,300
+             {Space, selected} @53,354,243,480
+             {Contacts} @259,354,498,480
+             {Trash} @514,354,695,480
+             {Free up space in bulk (photos + videos)} @53,490,1027,627
+            Free up space in bulk (photos + videos) @161,528,920,589
+            SCREENSHOTS · 3 — THE OLDER ONES ARE ALREADY SELECTED @58,659,1027,744
+             {All 3, selected} @53,745,224,871
+             {No people 3} @240,745,537,871
+             {People 0} @553,745,792,871
+            KEEP THE NEWEST @58,908,366,951
+             {100, selected} @53,952,208,1078
+             {300} @224,952,379,1078
+             {500} @395,952,550,1078
+             {None} @566,952,744,1078
+            *[field]  @53,1078,1027,1246
+            Or type a number @95,1142,448,1203
+             {Select all} @53,1252,302,1378
+             {Keep all} @318,1252,545,1378
+             {chat1.png} @53,1388,367,1702
+             {chat1.png} @53,1388,367,1702
+            99 KB @261,1625,343,1686
+             {chat2.png} @383,1388,697,1702
+             {chat2.png} @383,1388,697,1702
+            89 KB @591,1625,673,1686
+             {chat3.png} @713,1388,1027,1702
+             {chat3.png} @713,1388,1027,1702
+            82 KB @921,1625,1003,1686
+             {Nothing selected} @53,1750,1027,1887
+            Nothing selected @412,1788,743,1849
+             {← Back to categories} @53,1908,1027,2045
+            ← Back to categories @334,1946,747,2007
+            Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. @53,2077,1027,2221

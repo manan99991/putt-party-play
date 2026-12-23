@@ -1,0 +1,17 @@
+            Quick Sort @42,58,923,131
+             {Close} @957,66,1015,124
+            Swipe right to keep, left to delete. Nothing is deleted until you check the pile at the end. @42,179,1038,301
+            Quick 20 @79,370,261,431
+            Your 20 newest photos @79,431,427,492
+            This month @588,370,819,431
+            Everything from this month @588,431,1001,553
+            Free 1 GB @79,648,284,709
+            Biggest first, until 1 GB @79,709,437,770
+            Free 5 GB @588,648,793,709
+            Biggest first, until 5 GB @588,709,946,770
+            Screenshots @79,865,329,926
+            Newest screenshots first @79,926,453,987
+            Videos @588,865,730,926
+            Biggest videos first @588,926,880,987
+             {Close} @42,2221,1038,2358
+            Close @485,2259,596,2320

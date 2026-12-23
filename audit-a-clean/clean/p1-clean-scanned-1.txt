@@ -1,18 +1,18 @@
-            * {Back} @43,134,169,260
-            Clean Up @441,166,639,227
-            Clean Up @377,560,703,661
-            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,672,985,904
-             {Space, selected} @53,958,243,1084
-             {Contacts} @259,958,498,1084
-             {Trash} @514,958,695,1084
-             {Free up space in bulk (photos + videos)} @53,1094,1027,1231
-            Free up space in bulk (photos + videos) @161,1132,920,1193
-            Quick Sort: swipe to tidy @238,1304,745,1365
-            Keep or delete one photo at a time @238,1365,801,1413
-            Notify me when it's time to clean @90,1516,771,1577
-            A daily check — a nudge when your screenshots pile up. @90,1577,990,1673
-             {Off} @90,1684,231,1810
-            Up to 271 KB @53,1863,1027,1986
-            you can free, from 1.51 GB of photos and videos scanned @53,1997,1027,2113
-             {Rescan} @53,2145,1027,2274
-            Rescan @470,2183,610,2244
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
+            Clean Up @377,495,703,596
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,607,985,839
+             {Space, selected} @53,893,243,1019
+             {Contacts} @259,893,498,1019
+             {Trash} @514,893,695,1019
+             {Free up space in bulk (photos + videos)} @53,1029,1027,1166
+            Free up space in bulk (photos + videos) @161,1067,920,1128
+            Quick Sort: swipe to tidy @238,1239,745,1300
+            Keep or delete one photo at a time @238,1300,801,1348
+            Notify me when it's time to clean @90,1451,771,1512
+            A daily check — a nudge when your screenshots pile up. @90,1512,990,1608
+             {Off} @90,1619,231,1745
+            Up to 271 KB @53,1798,1027,1921
+            you can free, from 884.5 MB of photos and videos scanned @53,1932,1027,2048
+             {Rescan} @53,2080,1027,2217
+            Rescan @470,2118,610,2179

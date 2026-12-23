@@ -1,0 +1,19 @@
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
+            Clean Up @377,200,703,241
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,252,985,484
+             {Space} @53,538,243,664
+             {Contacts, selected} @259,538,498,664
+             {Trash} @514,538,695,664
+             {Free up space in bulk (photos + videos)} @53,674,1027,811
+            Free up space in bulk (photos + videos) @161,712,920,773
+            Move contacts between accounts @90,869,774,930
+            Google, your phone, Exchange: copy or move in three taps. @90,930,990,1026
+            Ask for details @90,1126,389,1187
+            Send a link; they fill in their birthday, number and more, and Tenzy saves it. @90,1187,990,1283
+            0 LIKELY DUPLICATES · 0 WITH NO NAME · 0 WITH NO NUMBER @58,1378,1027,1463
+            Contacts are tidy. ✓ @341,1815,739,1876
+            0 contacts, no duplicates found. @282,1887,799,1935
+             {Rescan} @53,1956,1027,2093
+            Rescan @470,1994,610,2055
+            Merging links the entries into one contact and keeps every number and email — nothing is lost. @53,2125,1027,2221
