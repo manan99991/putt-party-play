@@ -26,18 +26,16 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/MediaToolScreen.kt:268:74 Argument type mismatch: actual type is 'kotlin.Function1<kotlin.String, kotlin.Unit>', but 'kotlin.Function1<java.io.File, kotlin.Boolean>' was expected.
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/MediaToolScreen.kt:268:74 No value passed for parameter 'onFail'.
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/Smaller.kt:51:9 Function 'public' exposes its 'internal' return type 'Encoded'.
+e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/power/VideoMake.kt:48:17 Function 'public' exposes its 'internal' return type 'Video'.
 
 > Task :app:compileDebugKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798058144542.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798058339059.json
 
 FAILURE: Build failed with an exception.
 
@@ -52,6 +50,6 @@ Execution failed for task ':app:compileDebugKotlin'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 14s
+BUILD FAILED in 2m 37s
 18 actionable tasks: 18 executed
 == failing tests ==
