@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Redact PDF @414,101,666,162
+            Redact PDF @333,495,748,596
+            Black out anything — the hidden text is destroyed, not just covered over. @95,607,985,723
+             {Previous page} @362,824,425,887
+            Page 1 / 3 @456,825,625,886
+             {Next page} @657,824,720,887
+             {Page} @187,918,893,1916
+            Drag on the page to black out a region. Tap a box to remove it. @53,1916,993,1977
+            0 regions @885,1977,1027,2038
+             {Find personal details for me} @53,2038,1027,2175
+            Find personal details for me @267,2076,813,2137
+             {Redact & preview} @53,2207,1027,2274
+            Redact & preview @368,2245,713,2274

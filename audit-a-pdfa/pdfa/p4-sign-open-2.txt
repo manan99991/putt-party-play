@@ -1,0 +1,15 @@
+            * {Back} @43,69,169,195
+            Sign PDF @441,101,639,162
+            Sign PDF @376,495,705,596
+            Your signature, the date or any text on any page — drag it where it goes. @95,607,985,723
+             {Previous page} @362,824,425,887
+            Page 1 / 3 @456,825,625,886
+             {Next page} @657,824,720,887
+             {Page} @155,918,926,1916
+            Drag to move. Tap one to pick it, then resize or remove it. @53,1916,912,1977
+             {Draw your signature} @85,2030,995,2167
+            Draw your signature @340,2068,740,2129
+             {Add date} @85,2188,529,2274
+            Add date @217,2226,398,2274
+             {Sign where it asks} @550,2188,995,2274
+            Sign where it asks @613,2209,932,2274

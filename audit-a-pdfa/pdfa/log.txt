@@ -1,0 +1,147 @@
+===== pdfa part 1
+> pick contract.pdf|scan.pdf
+> tool pdfredact
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 4
+> whole redact-open
+  shot redact-open-1
+> tap Find personal details
+> sleep 10
+> whole redact-found
+  shot redact-found-1
+> tap Redact & preview
+  MISS nothing says 'Redact & preview'
+> sleep 1
+> shot redact-working
+  shot redact-working
+> wait Edit the redactions||Couldn't|120
+  MISS wait 'Edit the redactions||Couldn't' after 120.414s
+> whole redact-done
+  shot redact-done-1
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+> try Save
+  (not there)
+> sleep 2
+> shot redact-saved
+  shot redact-saved
+===== end pdfa part 1
+===== pdfa part 2
+> pick turned.pdf
+> tool pdfredact
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> shot redact-turned
+  shot redact-turned
+> tap Find personal details
+> sleep 10
+> drag 250|1000|700|1080
+> sleep 1
+> shot redact-turned-found
+  shot redact-turned-found
+> tap Redact & preview
+  MISS nothing says 'Redact & preview'
+> wait Edit the redactions||Couldn't|60
+  MISS wait 'Edit the redactions||Couldn't' after 60.115s
+> shot redact-turned-done
+  shot redact-turned-done
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+> tool pdfredact
+> pick locked.pdf
+> try Choose a different PDF||Edit the redactions
+  (not there)
+> sleep 1
+> try Choose a different PDF
+  (not there)
+> sleep 1
+> try Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 5
+> shot redact-locked
+  shot redact-locked
+> pick damaged.pdf
+> try Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 5
+> shot redact-damaged
+  shot redact-damaged
+===== end pdfa part 2
+===== pdfa part 3
+> pick contract.pdf
+> tool pdfannotate
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> whole annotate-open
+  shot annotate-open-1
+> drag 200|900|800|900
+> drag 200|960|800|960
+> sleep 1
+> tap Draw
+> drag 300|1100|700|1250
+> sleep 1
+> shot annotate-marked
+  shot annotate-marked
+> tap Apply & preview
+  MISS nothing says 'Apply & preview'
+> wait Edit the marks||Couldn't|60
+  MISS wait 'Edit the marks||Couldn't' after 60.329s
+> whole annotate-done
+  shot annotate-done-1
+  shot annotate-done-2
+  shot annotate-done-3
+  shot annotate-done-4
+  shot annotate-done-5
+  shot annotate-done-6
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+===== end pdfa part 3
+===== pdfa part 4
+> pick contract.pdf
+> tool pdfsign
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> whole sign-open
+  shot sign-open-1
+  shot sign-open-2
+> tap Draw your signature
+> sleep 1
+> shot sign-pad
+  shot sign-pad
+> drag 250|1000|500|1200
+> drag 500|1200|800|950
+> shot sign-drawn
+  shot sign-drawn
+> tap Use this signature
+  MISS nothing says 'Use this signature'
+> sleep 2
+> shot sign-ready
+  shot sign-ready
+> tap Sign where it asks
+  MISS nothing says 'Sign where it asks'
+> sleep 8
+> whole sign-auto
+  shot sign-auto-1
+> tap Sign & preview
+  MISS nothing says 'Sign & preview'
+> wait Keep editing||Couldn't|60
+  MISS wait 'Keep editing||Couldn't' after 60.345s
+> whole sign-done
+  shot sign-done-1
+> tap Share
+  MISS nothing says 'Share'
+> sleep 3
+> tool pdfsign
+> sleep 1
+> shot sign-return
+  shot sign-return
+===== end pdfa part 4

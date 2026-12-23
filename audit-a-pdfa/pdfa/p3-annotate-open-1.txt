@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Annotate PDF @390,101,691,162
+            Annotate PDF @291,495,790,596
+            Highlight a line or draw on the page — the marks are written into the file. @95,607,985,723
+             {Highlight, selected} @53,777,304,890
+             {Draw} @325,777,504,890
+             {Previous page} @362,1045,425,1108
+            Page 1 / 3 @456,1046,625,1107
+             {Next page} @657,1045,720,1108
+             {Page} @155,1139,926,2137
+            Drag across a line to highlight it. @53,2137,547,2198
+            0 marks @905,2198,1027,2259
