@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=aBillInCapture
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in aBillInCapture(com.handytools.app.PapersOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=aBillInCapture
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aListAndAWeekPlan
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=aListAndAWeekPlan
@@ -31,20 +28,10 @@ INSTRUMENTATION_STATUS: test=aWarrantyAndAReturnWindowAreReadOffTheReceipt
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aReceiptInCaptureIsKeptAsPrinted
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in aReceiptInCaptureIsKeptAsPrinted(com.handytools.app.PapersOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=aReceiptInCaptureIsKeptAsPrinted
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=twoReceiptsInOnePhoto
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in twoReceiptsInOnePhoto(com.handytools.app.PapersOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=twoReceiptsInOnePhoto
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError
-java.lang.AssertionError
-java.lang.AssertionError
-FAILURES!!!
-Tests run: 9,  Failures: 3
+INSTRUMENTATION_STATUS_CODE: 0
+OK (9 tests)
