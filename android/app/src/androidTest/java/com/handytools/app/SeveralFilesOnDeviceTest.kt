@@ -189,7 +189,7 @@ class SeveralFilesOnDeviceTest {
         val f = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, "lease.pdf"); val d = PdfDocument(); val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create()); p.canvas.drawText("Lease", 60f, 90f, Paint().apply { textSize = 44f }); d.finishPage(p); FileOutputStream(f).use { d.writeTo(it) }; d.close()
         share(listOf(f), "application/pdf"); until { there("job-pdfsign") }
         for (r in listOf("pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit")) assertTrue("$r for a PDF", there("job-$r"))
-        shot("one-pdf-page"); tap("job-pdfsign"); until { ToolInbox.empty }; shot("one-pdf-in-sign")
+        shot("one-pdf-page"); tap("job-pdfsign"); until { ToolInbox.empty }; drawn("pdf-page"); shot("one-pdf-in-sign")
     }
     /** The phone closed Tenzy in the background: the photos picked are still there, though the right to read them has ended. */
     @Test fun pickedFilesComeBackAfterThePhoneClosesTenzy() {

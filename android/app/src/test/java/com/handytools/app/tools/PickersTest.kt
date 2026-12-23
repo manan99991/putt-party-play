@@ -113,6 +113,14 @@ class PickersTest {
     }
     @Test fun businessHasItsTools() { assertEquals(8, com.handytools.app.ui.HomeShelves.business.tools.size); assertEquals("Log an expense", com.handytools.app.ui.HomeShelves.titleOn("business", "receipts")) }
 
+    @Test fun whatTheyWantHelpWithComesFirstOnHome() {
+        val h = com.handytools.app.ui.HomeShelves; assertEquals(h.mostLoved.take(3), h.lovedFor(null))
+        assertEquals(listOf("pdfsign", "pdfredact"), h.lovedFor("pdf").take(2).map { it.route }); assertEquals(3, h.lovedFor("pdf").size); assertEquals("Send an invoice", h.lovedFor("business").first().title)
+    }
+    @Test fun theBackgroundToolIsFoundFirst() {
+        fun first(q: String) = com.handytools.app.ui.HomeSearch.find(q).take(3).mapNotNull { (it as? com.handytools.app.ui.HomeSearch.Hit.Tool)?.tool?.route }
+        assertTrue(first("remove background").toString(), first("remove background").first() == "media"); assertTrue(first("fix blurry photo").toString(), "media" in first("fix blurry photo"))
+    }
     @Test fun aNoughtInsideAWordIsAnO() { val f = com.handytools.app.tools.autoruns.PaperFinds; assertEquals("LAKESIDE BOOKS", f.letters("LAKESIDE B0OKS")); assertEquals("WALMART", f.letters("WA1MART")); assertEquals("CITY TOOLS", f.letters("C1TY TOOLS")); assertEquals("Fresh Basket", f.letters("Fre5h Basket")); assertEquals("Store 1905", f.letters("Store 1905")); assertEquals("7-Eleven 20", f.letters("7-Eleven 20")) }
     @Test fun theShopIsTheTopOfThePaper() {
         fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).merchant

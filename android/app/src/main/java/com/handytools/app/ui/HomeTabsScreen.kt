@@ -506,8 +506,9 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 }
             }
             val premium = com.handytools.app.ToolsOpen.watch()
+            val loved = remember(business) { HomeShelves.lovedFor(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { it != "business" || business } ?: if (business) "business" else null) }
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
-            HomeShelves.mostLoved.take(3).chunked(3).forEach { row ->
+            loved.chunked(3).forEach { row ->
                 Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }

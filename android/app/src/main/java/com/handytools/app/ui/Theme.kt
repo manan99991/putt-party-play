@@ -99,8 +99,9 @@ object HandyColors {
     val AccentGradient = listOf(Color(0xFF2B68FF), Color(0xFF1F5EFF), Color(0xFF1649D6))
     val AccentSoftLight = Color(0xFFE8EEFF)
     val AccentSoftDark = Color(0xFF16224A)
-    val Danger = Color(0xFFE53935)
-    val Success = Color(0xFF2E7D32)
+    // Red and green for words: lighter on the dark themes, where the deep ones were about 3 to 1 against the page. Set by HandyTheme.
+    var Danger = Color(0xFFD32F2F)
+    var Success = Color(0xFF2E7D32)
     val Amber = Color(0xFFB26A00)
     val WarningSoftLight = Color(0xFFFFF4E5)
     val WarningSoftDark = Color(0xFF2A2214)
@@ -270,7 +271,7 @@ enum class TenzyTheme(val title: String, val blurb: String, val isPro: Boolean, 
             Color(0xFF1F5EFF), Color(0xFF1649D6), HandyColors.AccentSoftLight,
             HandyColors.BackgroundLight, HandyColors.SurfaceLight, HandyColors.SurfaceLight,
             HandyColors.TextPrimaryLight, HandyColors.TextSecondaryLight, HandyColors.BorderLight, false)
-        MIDNIGHT -> fixed(0xFF3DE1FF, 0xFF16B6D6, 0xFF0B0E14, 0xFF141925, 0xFF1C2230, 0xFFEAF2FF, true)
+        MIDNIGHT -> fixed(0xFF3DE1FF, 0xFF16B6D6, 0xFF0B0E14, 0xFF141925, 0xFF1C2230, 0xFFEAF2FF, true, 0xFF06141C)
         WARM_PAPER -> fixed(0xFFC2502E, 0xFF9E3F22, 0xFFF6F1E7, 0xFFEFE8D8, 0xFFFFFFFF, 0xFF1C1A17, false)
         NEO_POP -> fixed(0xFFFF2D87, 0xFFD81B6C, 0xFFFBF7F2, 0xFFFFFFFF, 0xFFFFFFFF, 0xFF141414, false)
         MONO -> fixed(0xFFFF5A1F, 0xFFE04715, 0xFFFFFFFF, 0xFFF2F2F2, 0xFFFFFFFF, 0xFF0A0A0A, false)
@@ -318,7 +319,7 @@ private fun schemeFor(t: ResolvedTokens) =
         surfaceVariant = t.surfaceRaised, onSurfaceVariant = t.textSecondary,
         surfaceContainer = t.surface.compositeOver(t.bg), surfaceContainerHigh = t.surfaceRaised,
         surfaceContainerLow = t.surface.compositeOver(t.bg), surfaceContainerHighest = t.surfaceRaised,
-        error = HandyColors.Danger, onError = Color.White,
+        error = if (t.isDark) Color(0xFFFF8A80) else Color(0xFFD32F2F), onError = if (t.isDark) Color(0xFF2A0A08) else Color.White,
         errorContainer = if (t.isDark) HandyColors.WarningSoftDark else HandyColors.WarningSoftLight,
         onErrorContainer = t.textPrimary,
         outline = t.border, outlineVariant = t.border
@@ -339,6 +340,8 @@ fun HandyTheme(content: @Composable () -> Unit) {
     HandyColors.Accent = t.accent
     HandyColors.AccentPressed = t.accentPressed
     HandyColors.OnAccent = t.onAccent
+    HandyColors.Danger = if (t.isDark) Color(0xFFFF8A80) else Color(0xFFD32F2F)
+    HandyColors.Success = if (t.isDark) Color(0xFF7BE495) else Color(0xFF2E7D32)
 
     // The clock and battery at the top must be readable on this theme, whatever the phone's own light or dark setting is.
     val view = androidx.compose.ui.platform.LocalView.current

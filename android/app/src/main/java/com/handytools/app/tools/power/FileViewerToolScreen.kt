@@ -113,7 +113,10 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
     // to route (no nav host), fall back to showing the first file inline here.
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
         if (!picked.isNullOrEmpty()) {
-            if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
+            // One file with no tools of its own (a sheet, a letter, a zip): it opens here at once. A photo, a video, a PDF or a sound gets its page.
+            val only = picked.singleOrNull()?.takeIf { com.handytools.app.tools.builder.kindOf(com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, it), false).let { k -> k == null || k == com.handytools.app.tools.builder.Kind.TEXT } }
+            if (only != null) { uri = only; meta = null }
+            else if (openTool != null) { com.handytools.app.tools.power.FileArrivals.give(picked); openTool("fileoptions") }
             else { uri = picked.first(); meta = null }
         }
     }
@@ -274,6 +277,13 @@ private fun ImageRenderer(uri: Uri) {
     if (b != null) NoteText(com.handytools.app.I18n.t("Pinch to zoom, drag to pan."))
 }
 
+/** Up to [most] bytes of a stream. */
+private fun java.io.InputStream.readNBytesUpTo(most: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream(); val b = ByteArray(1 shl 16)
+    while (out.size() < most) { val n = read(b); if (n < 0) break; out.write(b, 0, n) }
+    return out.toByteArray()
+}
+
 @Composable
 private fun PdfView(uri: Uri) {
     val ctx = LocalContext.current
@@ -283,8 +293,15 @@ private fun PdfView(uri: Uri) {
     var problem by remember(uri, page) { mutableStateOf<String?>(null) }
     // Some providers hand over a pipe that PdfRenderer can't seek in. Fall back to a private cache copy.
     val localCopy = remember(uri) { arrayOfNulls<java.io.File>(1) }
+    var form by remember(uri) { mutableStateOf<Boolean?>(null) }
     fun openRenderer(): PdfRenderer? {
-        runCatching { ctx.contentResolver.openFileDescriptor(uri, "r")?.let { return PdfRenderer(it) } }
+        // The phone's own drawing leaves out what was typed into a form, so a filled form looked empty: those are drawn into the page first.
+        if (form == null) form = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { s -> val b = s.readNBytesUpTo(12_000_000); String(b, Charsets.ISO_8859_1).contains("/AcroForm") } }.getOrDefault(false)
+        if (form == true && localCopy[0] == null) runCatching {
+            val f = java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf"); ctx.contentResolver.openInputStream(uri)!!.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            localCopy[0] = com.handytools.app.tools.pdf.PdfMarkup.drawn(ctx, f)
+        }
+        if (form != true) runCatching { ctx.contentResolver.openFileDescriptor(uri, "r")?.let { return PdfRenderer(it) } }
         return runCatching {
             val f = localCopy[0] ?: java.io.File(ctx.cacheDir, "viewer-${System.nanoTime()}.pdf").also { out ->
                 ctx.contentResolver.openInputStream(uri)?.use { i -> out.outputStream().use { o -> i.copyTo(o) } }

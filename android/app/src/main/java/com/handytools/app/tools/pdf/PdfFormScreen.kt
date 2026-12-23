@@ -132,7 +132,7 @@ fun PdfFormScreen() {
                         }
                     }
                 }
-                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 8.dp)) }
+                note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 8.dp)) }
                 ExampleCard("Every box of the form as a simple row — your name, address and today's date filled in one tap.") { FormExample() }
             }
             looking -> {

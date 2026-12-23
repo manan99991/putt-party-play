@@ -318,7 +318,7 @@ fun VaultScreen() {
                 pack.forEach { p ->
                     val w = VaultLogic.warning(p.title, p.expires, now)
                     Text(p.title, fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 6.dp))
-                    if (w != null) Text(I18n.t(w), fontSize = 12.sp, color = Color(0xFFE53935))
+                    if (w != null) Text(I18n.t(w), fontSize = 12.sp, color = com.handytools.app.ui.HandyColors.Danger)
                     else p.expires?.let { Text(I18n.t("Valid until") + " " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)), fontSize = 12.sp, color = Color(0xFF22C55E)) }
                 }
             }

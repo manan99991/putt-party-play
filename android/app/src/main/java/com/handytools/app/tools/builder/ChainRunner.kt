@@ -218,8 +218,8 @@ object ChainRunner {
                 b == Block.READ_TEXT && input is Payload.Pic -> {
                     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val seen = try { r.process(InputImage.fromBitmap(com.handytools.app.tools.receipts.ReceiptRows.readable(input.bmp), 0)).await() } finally { r.close() }
-                    // A receipt's prices belong to the line they stand on, not to a column of their own.
-                    val text = (if (CaptureClassifier.classify(seen.text).kind == com.handytools.app.tools.power.CaptureKind.RECEIPT) com.handytools.app.tools.receipts.ReceiptRows.text(seen) else seen.text).trim()
+                    // A paper's amounts belong to the line they stand on; two receipts in one photo come one after the other.
+                    val text = com.handytools.app.tools.receipts.ReceiptRows.papers(seen).joinToString("\n").trim()
                     if (text.isEmpty()) none() else Outcome.Done(Payload.Words(text))
                 }
                 b == Block.PULL_RECEIPT && input is Payload.Words -> {
@@ -250,7 +250,7 @@ object ChainRunner {
                     val faces = try { ScrubberEngine.detectFaces(input.bmp).size } catch (_: Throwable) { 0 }
                     val words = try {
                         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                        try { r.process(image).await().text.trim() } finally { r.close() }
+                        try { com.handytools.app.tools.ReadingOrder.of(r.process(image).await()).trim() } finally { r.close() }
                     } catch (_: Throwable) { "" }
                     val line = PriceDeal.describe(labels, faces, words)
                     if (line.isEmpty()) none() else Outcome.Done(Payload.Words(line))
@@ -273,9 +273,7 @@ object ChainRunner {
                 b == Block.PASSPORT_PHOTO && input is Payload.Pic -> {
                     // Cut the person out and centre them on white at the official size. Without the cut-out model, crop instead: still a usable photo.
                     val (w, h) = PriceDeal.passportSize(step.settings["country"])
-                    val seg = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-                        com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                    val fg = try { seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap } catch (_: Throwable) { null } finally { runCatching { seg.close() } }
+                    val fg = (com.handytools.app.tools.cutout.Cutout.of(com.handytools.app.HandyApp.instance, input.bmp) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
                     val photo = if (fg != null) MediaEngine.composeIdPhoto(fg, w, h) else MediaEngine.centreCrop(input.bmp, w, h)
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(photo, 95), "jpg"))
                 }
@@ -290,15 +288,11 @@ object ChainRunner {
                     if (lines.isEmpty()) none() else Outcome.Done(Payload.Words(lines))
                 }
                 b == Block.CUTOUT && input is Payload.Pic -> {
-                    // Google's on-device cut-out. Its model is a one-time download; without it the step says so plainly.
-                    val seg = com.google.mlkit.vision.segmentation.subject.SubjectSegmentation.getClient(
-                        com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                    try {
-                        val fg = seg.process(InputImage.fromBitmap(input.bmp, 0)).await().foregroundBitmap
-                        if (fg == null) none() else Outcome.Done(Payload.Pic(fg))
-                    } catch (_: Throwable) {
-                        Outcome.Stopped("Cut out subject needs a one-time download that isn't on this phone yet. Open Media Studio, remove a background once while online, then run this again.")
-                    } finally { runCatching { seg.close() } }
+                    // Waits for the cut-out's one download, and cuts people out without it.
+                    when (val r = com.handytools.app.tools.cutout.Cutout.of(com.handytools.app.HandyApp.instance, input.bmp)) {
+                        is com.handytools.app.tools.cutout.Cutout.Result.Cut -> Outcome.Done(Payload.Pic(r.bitmap))
+                        else -> Outcome.Stopped(com.handytools.app.tools.cutout.Cutout.message(r) ?: "The photo couldn't be cut out. Try again.")
+                    }
                 }
                 b == Block.RETURN_BY && input is Payload.Words -> {
                     // The last day to take it back, counted from the date on the receipt (today if it shows none), as a calendar entry.
@@ -338,7 +332,7 @@ object ChainRunner {
                 }
                 b == Block.SUMMARIZE && input is Payload.Words -> {
                     val n = (step.settings["sentences"]?.toIntOrNull() ?: 3).coerceAtLeast(1)
-                    val s = VoiceText.sentences(input.text).take(n)
+                    val s = VoiceText.sumUp(input.text, n)
                     if (s.isEmpty()) none() else Outcome.Done(Payload.Words(TextTidy.summaryText(s, step.settings["format"] == "bullets")))
                 }
                 b == Block.ACTION_ITEMS && input is Payload.Words -> {

@@ -39,8 +39,8 @@ object AppBin {
      * Keeps the item whose [idKey] is [idValue] in the JSON array [store], plus [files], before the store removes it.
      * Never blocks a delete: an item that can't be read is kept by its title alone.
      */
-    fun keep(ctx: Context, kind: String, title: String, store: File?, idKey: String = "id", idValue: Any? = null, files: List<File> = emptyList(), now: Long = System.currentTimeMillis()) {
-        val item = runCatching {
+    fun keep(ctx: Context, kind: String, title: String, store: File?, idKey: String = "id", idValue: Any? = null, files: List<File> = emptyList(), now: Long = System.currentTimeMillis(), whole: JSONObject? = null) {
+        val item = whole?.toString() ?: runCatching {
             val a = JSONArray(store!!.readText())
             (0 until a.length()).mapNotNull { a.optJSONObject(it) }.first { it.opt(idKey)?.toString() == idValue.toString() }.toString()
         }.getOrDefault("{}")
@@ -90,6 +90,9 @@ object AppBin {
             }.isSuccess
             return ok   // kept in the bin until 30 days, in case the import is cancelled
         }
+        if (e.kind == "reminder") {
+            if (runCatching { com.handytools.app.tools.builder.OwnReminders.putBack(ctx, JSONObject(e.item)) }.isFailure) return false
+        }
         for ((name, where) in e.files) {
             val dst = File(ctx.filesDir, where)
             if (dst.exists()) continue
@@ -119,7 +122,7 @@ object AppBin {
 
     fun label(kind: String): String = when (kind) {
         "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"; "letter" -> "Letter"
-        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; else -> "Item"
+        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; "reminder" -> "Reminder"; else -> "Item"
     }
 
     private fun save(ctx: Context, list: List<Entry>) {

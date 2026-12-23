@@ -144,14 +144,9 @@ object VideoSteps {
 
     /** The middle of the frame at 9:16 (a phone held upright). */
     suspend fun vertical(ctx: Context, uri: Uri, blurredEdges: Boolean = false): File? {
+        if (blurredEdges) return com.handytools.app.tools.postit.TallVideo.make(ctx, uri)      // the whole picture, over a blurred copy of itself
         val out = outFile(ctx, "mp4")
-        val aspect = if (blurredEdges) displayAspect(ctx, uri) else null
-        val effects = if (aspect != null && aspect > 9f / 16f) {
-            // The whole picture kept, full width, over a blurred copy of itself filling the tall screen: squeeze the
-            // frame into 9:16, blur that, then lay the sharp frame on top at its true shape.
-            listOf(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_STRETCH_TO_FIT),
-                androidx.media3.effect.GaussianBlurWithFrameOverlaid(24f, 1f, (9f / 16f) / aspect))
-        } else listOf(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+        val effects = listOf(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
         val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
     }
