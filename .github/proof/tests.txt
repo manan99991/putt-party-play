@@ -1,15 +1,15 @@
 HandyToolsTests/EffectFidelityTests
-HandyToolsTests/ShareCheckTests
+HandyToolsUITests/ManyReceiptsUITests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
 HandyToolsTests/StageFXTests
-HandyToolsTests/ShareCheckTests
+HandyToolsUITests/FileOpenTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
 HandyToolsTests/VideoFXTests
-HandyToolsTests/ShareCheckTests
+HandyToolsUITests/MultiPhotoTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
@@ -23,7 +23,7 @@ HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
-HandyToolsTests/PickSeveralTests
+HandyToolsTests/ManyReceiptsTests
 HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
