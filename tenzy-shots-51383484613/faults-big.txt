@@ -1,0 +1,12 @@
+settings|split word: Language
+recentlydeleted|dead strip of 354 dp
+rest|loses words: Crickets · Stream · Wind
+audioedit|loses words: →  3:05 · 9 pauses cut
+audiomix|loses words: →  One file · 2:23
+audiotags|loses words: →  Plumber quote for kitchen sink
+meetingnotes|loses words: →  5 points · 4 to-dos · email
+invoice|split word: Symbol
+mileage|loses words: Your own rate (optional)
+scancsv|split word: Notebook A5
+scancsv|split word: Whiteboard
+pricecheck|loses words: Size, like 500g
