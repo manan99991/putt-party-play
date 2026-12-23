@@ -1,0 +1,133 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.HoldingOnDeviceTest:
+INSTRUMENTATION_STATUS: test=socialVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: post was still at work when it was closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:39)
+	at com.handytools.app.HoldingOnDeviceTest.socialVideo(HoldingOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: stream=
+Error in socialVideo(com.handytools.app.HoldingOnDeviceTest):
+java.lang.AssertionError: post was still at work when it was closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:39)
+	at com.handytools.app.HoldingOnDeviceTest.socialVideo(HoldingOnDeviceTest.kt:66)
+
+INSTRUMENTATION_STATUS: test=socialVideo
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fitUnderALimit
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: fitit: a copy in My stuff
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:42)
+	at com.handytools.app.HoldingOnDeviceTest.fitUnderALimit(HoldingOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fitUnderALimit(com.handytools.app.HoldingOnDeviceTest):
+java.lang.AssertionError: fitit: a copy in My stuff
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:42)
+	at com.handytools.app.HoldingOnDeviceTest.fitUnderALimit(HoldingOnDeviceTest.kt:54)
+
+INSTRUMENTATION_STATUS: test=fitUnderALimit
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=animate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=animate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=makeSearchable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=makeSearchable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=gifMaker
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=gifMaker
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=scrubberVideo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HoldingOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=scrubberVideo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 910.119
+There were 2 failures:
+1) socialVideo(com.handytools.app.HoldingOnDeviceTest)
+java.lang.AssertionError: post was still at work when it was closed
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:39)
+	at com.handytools.app.HoldingOnDeviceTest.socialVideo(HoldingOnDeviceTest.kt:66)
+2) fitUnderALimit(com.handytools.app.HoldingOnDeviceTest)
+java.lang.AssertionError: fitit: a copy in My stuff
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.handytools.app.HoldingOnDeviceTest.leaves(HoldingOnDeviceTest.kt:42)
+	at com.handytools.app.HoldingOnDeviceTest.fitUnderALimit(HoldingOnDeviceTest.kt:54)
+
+FAILURES!!!
+Tests run: 6,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1
