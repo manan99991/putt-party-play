@@ -1,40 +1,40 @@
-2026-12-23 07:56:35.314802-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:56:35.314835-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:56:35.314872-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:56:35.314892-0600 HandyTools[65401:2243008] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:56:35.315813-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:35.315852-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:35.331738-0600 HandyTools[65401:2243534] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:56:35.331774-0600 HandyTools[65401:2243534] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:56:37.310874-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.310995-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.311617-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.311982-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:56:37.312016-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 07:56:37.312280-0600 HandyTools[65401:2243044] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3337
-2026-12-23 07:56:37.312379-0600 HandyTools[65401:2243044] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
-2026-12-23 07:56:37.319941-0600 HandyTools[65401:2243562] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-Test Case '-[HandyToolsTests.ToolOutputGapTests testAScrubbedVideoKeepsItsSound]' passed (2.318 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testASubjectOnANewBackgroundKeepsItsOwnColour]' started.
-Test Case '-[HandyToolsTests.ToolOutputGapTests testASubjectOnANewBackgroundKeepsItsOwnColour]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testAVideoInAnotherContainerIsTheSameVideo]' started.
-2026-12-23 07:56:37.477312-0600 HandyTools[65401:2242013] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.477805-0600 HandyTools[65401:2242013] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.626207-0600 HandyTools[65401:2243541] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:37.626256-0600 HandyTools[65401:2243541] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:37.631271-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:56:37.631296-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:56:37.631335-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-23 07:56:37.631353-0600 HandyTools[65401:2243541] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-23 07:56:37.632198-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:37.632227-0600 HandyTools[65401:2243523] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
-2026-12-23 07:56:37.669956-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 07:56:37.670368-0600 HandyTools[65401:2243044] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.ToolOutputGapTests testAVideoInAnotherContainerIsTheSameVideo]' passed (0.256 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testAWebPageIsReadWithoutItsMenusAndScripts]' started.
-Test Case '-[HandyToolsTests.ToolOutputGapTests testAWebPageIsReadWithoutItsMenusAndScripts]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testEveryMemeLookShowsBothLinesAndThePhoto]' started.
-Test Case '-[HandyToolsTests.ToolOutputGapTests testEveryMemeLookShowsBothLinesAndThePhoto]' passed (5.985 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' started.
-Test Case '-[HandyToolsTests.ToolOutputGapTests testHidingAChatCoversWhatIsPrivateAllTheWayDown]' passed (3.368 seconds).
-Test Case '-[HandyToolsTests.ToolOutputGapTests testMemesWithLongAndEmptyWords]' started.
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+2026-12-23 16:44:02.378925-0600 HandyTools[52113:3169585] [default] CSU exception: Failed to create espresso context.
+ENTRY|sticker|image|good|PASS|0.010|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|sticker|image|damaged|n/a|0.000|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|good|PASS|0.226|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|damaged|n/a|0.000|
+2026-12-23 16:44:42.480071-0600 HandyTools[52113:3171435] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 16:44:42.480894-0600 HandyTools[52113:3171435] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 16:44:44.530211-0600 HandyTools[52113:3171917] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 16:44:44.530257-0600 HandyTools[52113:3171917] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 16:44:44.782166-0600 HandyTools[52113:3157840] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
+ENTRY|celebrate|image|good|PASS|0.534|
+ENTRY|celebrate|image|damaged|PASS|0.006|O Take a photo / Couldn't turn that photo into a video - try another.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|collage|image|good|PASS|0.272|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|collage|image|damaged|n/a|0.000|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|faceemoji|image|good|PASS|0.360|
