@@ -15,9 +15,15 @@ struct BillSplitView: View {
     @State private var printedTip: Double = 0
     @State private var other: Double = 0          // a discount (below zero) or a service charge on the receipt
     @State private var tipPercent: Double = 0
+    @State private var total: Double?             // as printed, when there's a receipt
     @State private var newName = ""
     @State private var note: String?
     @FocusState private var typing: Bool
+    // One line being put right or added: what was read wrong could not be changed until 23 Dec, and there was no way in without a photo.
+    @State private var fixing: Int?
+    @State private var fixName = ""
+    @State private var fixPrice = ""
+    @State private var taxText = ""
 
     private var subtotal: Double { items.reduce(0) { $0 + $1.amount } }
     private var tip: Double { printedTip > 0 ? printedTip : (subtotal * tipPercent / 100 * 100).rounded() / 100 }
@@ -35,9 +41,12 @@ struct BillSplitView: View {
                     .primaryButton().accessibilityIdentifier("billsplit-camera")
                 PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
             }
+            if items.isEmpty, !busy {
+                Button { start(); add() } label: { Label(L("Type it in"), systemImage: "keyboard").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("billsplit-type")
+            }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading the receipt…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            if !items.isEmpty {
+            if !items.isEmpty || fixing != nil {
                 peopleCard
                 itemsCard
                 totalsCard
@@ -69,6 +78,11 @@ struct BillSplitView: View {
                             .background(Capsule().fill(current == i ? color(i) : color(i).opacity(0.15)))
                             .foregroundStyle(current == i ? .white : HandyColor.textPrimary)
                     }.buttonStyle(.plain)
+                    .contextMenu { if people.count > 1 { Button(role: .destructive) { drop(i) } label: { Label(L("Remove"), systemImage: "person.badge.minus") } } }
+                    .accessibilityAction(named: L("Remove")) { drop(i) }
+                }
+                if people.count > 2 {
+                    Button { drop(current) } label: { Label(people.indices.contains(current) ? String(format: L("Remove %@"), people[current]) : L("Remove"), systemImage: "person.badge.minus") }.textButton().font(HandyFont.micro)
                 }
             }
             HStack {
@@ -82,6 +96,8 @@ struct BillSplitView: View {
     private var itemsCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(items.indices, id: \.self) { i in
+                if fixing == i { fixRow }
+                HStack(spacing: 0) {
                 Button { toggle(i) } label: {
                     HStack(spacing: 8) {
                         Text(items[i].name).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
@@ -95,15 +111,40 @@ struct BillSplitView: View {
                         Text(SubFinder.money(items[i].amount)).font(HandyFont.body.monospacedDigit()).foregroundStyle(HandyColor.textPrimary)
                     }.padding(.vertical, 6).frame(minHeight: 40).contentShape(Rectangle())
                 }.buttonStyle(.plain)
+                Button { fixing = i; fixName = items[i].name; fixPrice = Amount.typed(items[i].amount) } label: { Image(systemName: "pencil").frame(width: 44, height: 44) }
+                    .buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel("\(L("Change")) \(items[i].name)").accessibilityIdentifier("billsplit-fix-\(i)")
+                }
                 Divider()
             }
+            if fixing == items.count { fixRow }
+            else { Button { add() } label: { Label(L("Add an item"), systemImage: "plus") }.compactButton().accessibilityIdentifier("billsplit-add") }
             Text(L("Nobody tapped on an item? It's shared by everyone.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }.cardStyle()
     }
 
+    private var fixRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                TextField(L("Item"), text: $fixName).textFieldStyle(.handy).accessibilityIdentifier("billsplit-name")
+                TextField(L("Price"), text: $fixPrice).keyboardType(.decimalPad).textFieldStyle(.handy).frame(width: 90).accessibilityIdentifier("billsplit-price")
+            }
+            HStack(spacing: 8) {
+                Button(L("Done")) { keepFix() }.compactButton().disabled((Amount.parse(fixPrice) ?? 0) <= 0).accessibilityIdentifier("billsplit-keep")
+                if let i = fixing, i < items.count {
+                    Button(L("Remove"), role: .destructive) { fixing = nil; items.remove(at: i); who.remove(at: i); settle() }.textButton()
+                }
+                Button(L("Cancel")) { fixing = nil }.textButton()
+            }
+        }.padding(.vertical, 6)
+    }
+
     private var totalsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack { Text(L("Tax")); Spacer(); Text(SubFinder.money(tax)) }.font(HandyFont.caption)
+            HStack {
+                Text(L("Tax")).font(HandyFont.caption); Spacer()
+                TextField("0", text: $taxText).keyboardType(.decimalPad).multilineTextAlignment(.trailing).textFieldStyle(.handy).frame(width: 100).accessibilityLabel(L("Tax"))
+                    .onChange(of: taxText) { _, t in let v = t.isEmpty ? 0 : Amount.parse(t) ?? tax; if v != tax { tax = v; settle() } }
+            }
             if other != 0 {
                 HStack { Text(L(other < 0 ? "Discount on the receipt" : "Other charges on the receipt")); Spacer(); Text(SubFinder.money(other)) }.font(HandyFont.caption)
             }
@@ -130,6 +171,8 @@ struct BillSplitView: View {
                 }
             }
             HStack { Text(L("Total")).font(HandyFont.bodyStrong); Spacer(); Text(SubFinder.money(shares.reduce(0, +))).font(HandyFont.bodyStrong.monospacedDigit()) }
+            ShareLink(item: BillSplit.group(people: people, shares: shares, place: place)) { Label(L("Send everyone's share in one message"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
+                .secondaryButton().accessibilityIdentifier("billsplit-group")
         }.cardStyle()
     }
 
@@ -137,6 +180,28 @@ struct BillSplitView: View {
         let n = newName.trimmingCharacters(in: .whitespaces)
         guard !n.isEmpty else { return }
         people.append(n); current = people.count - 1; newName = ""; typing = false
+    }
+
+    private func start() {
+        if people.isEmpty { people = [L("Me"), L("Friend")] }
+        items = []; who = []; place = ""; tax = 0; taxText = ""; printedTip = 0; other = 0; total = nil; note = nil; current = 0
+    }
+    private func add() { fixing = items.count; fixName = ""; fixPrice = "" }
+    private func keepFix() {
+        guard let i = fixing, let v = Amount.parse(fixPrice), v > 0 else { return }
+        let n = fixName.trimmingCharacters(in: .whitespaces), line = (name: n.isEmpty ? L("Item") : n, amount: v)
+        if i < items.count { items[i] = line } else { items.append(line); who.append([]) }
+        fixing = nil; settle(); HandyHaptics.light()
+    }
+    /// After a line or the tax is put right, what's left between the items and the receipt's own total is worked out again.
+    private func settle() {
+        let amounts = items.map(\.amount)
+        other = BillSplit.adjustment(items: amounts, tax: tax, tip: printedTip, total: total)
+        note = BillSplit.looksIncomplete(items: amounts, tax: tax, tip: printedTip, total: total) ? "These items don't add up to the total on the receipt. Check that none is missing." : nil
+    }
+    private func drop(_ p: Int) {
+        guard people.count > 1, people.indices.contains(p) else { return }
+        people.remove(at: p); who = BillSplit.without(p, who); current = min(current, people.count - 1)
     }
 
     private func toggle(_ i: Int) {
@@ -155,10 +220,9 @@ struct BillSplitView: View {
             current = 0
             place = r.merchant
             tax = r.tax ?? 0
-            printedTip = r.tip ?? 0
-            let amounts = items.map(\.amount)
-            other = BillSplit.adjustment(items: amounts, tax: tax, tip: printedTip, total: r.total)
-            if BillSplit.looksIncomplete(items: amounts, tax: tax, tip: printedTip, total: r.total) { note = "These items don't add up to the total on the receipt. Check that none is missing." }
+            taxText = tax > 0 ? Amount.typed(tax) : ""
+            printedTip = r.tip ?? 0; total = r.total; fixing = nil
+            settle()
             if items.isEmpty { note = "I couldn't find the items on this receipt. Try a flat, well-lit photo of the whole receipt." }
             busy = false
         }

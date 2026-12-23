@@ -95,56 +95,78 @@ enum SizeTarget {
         return nil
     }
 
-    // MARK: PDF — re-render pages at a descending (scale, quality) ladder until it fits. Output is flattened.
+    // MARK: PDF — first its pictures only, then whole pages at a descending (scale, quality) ladder until it fits.
 
     static func pdf(_ data: Data, targetBytes: Int) async -> Data? {
         await offMain { pdfSync(data, targetBytes: targetBytes) }
     }
 
+    /// 23 Dec: every page used to become a picture at once, so the words could no longer be selected, and a page stored turned
+    /// (most scanners) came out cut off. Now the pictures inside are made smaller first, with the text left as it is; when that
+    /// isn't enough the pages are drawn, the right way up, with their words kept underneath while there's room for them.
     static func pdfSync(_ data: Data, targetBytes: Int) -> Data? {
         if data.count <= targetBytes { return data }
-        guard let doc = PDFDocument(data: data), doc.pageCount > 0 else { return nil }
-        // Pixels per point, JPEG quality. Ends around 36 dpi / q 0.3 — still readable text on screen.
+        guard let doc = PDFDocument(data: data), doc.pageCount > 0, !doc.isLocked else { return nil }
+        if let light = doc.dataRepresentation(options: [PDFDocumentWriteOption.saveImagesAsJPEGOption: true, PDFDocumentWriteOption.optimizeImagesForScreenOption: true]),
+           light.count <= targetBytes, PDFDocument(data: light)?.pageCount == doc.pageCount { return light }
+        // Pixels per point, JPEG quality. Ends around 24 dpi / q 0.3.
         let ladder: [(CGFloat, CGFloat)] = [(2.0, 0.8), (1.6, 0.7), (1.3, 0.6), (1.0, 0.55), (0.8, 0.5), (0.65, 0.45), (0.5, 0.4), (0.4, 0.35), (0.33, 0.3)]
+        let words = (0..<doc.pageCount).map { i in autoreleasepool { doc.page(at: i).map(lines) ?? [] } }
+        if words.contains(where: { !$0.isEmpty }) {
+            for (scale, q) in ladder.prefix(6) {
+                if Task.isCancelled { return nil }
+                if let out = rerender(doc, scale: scale, quality: q, words: words), out.count <= targetBytes { return out }
+            }
+        }
         for (scale, q) in ladder {
             if Task.isCancelled { return nil }
-            if let out = rerender(doc, scale: scale, quality: q), out.count <= targetBytes { return out }
+            if let out = rerender(doc, scale: scale, quality: q, words: nil), out.count <= targetBytes { return out }
         }
         return nil
     }
 
-    private static func rerender(_ doc: PDFDocument, scale: CGFloat, quality: CGFloat) -> Data? {
-        guard let first = doc.page(at: 0) else { return nil }
-        let renderer = UIGraphicsPDFRenderer(bounds: first.bounds(for: .mediaBox))
-        return renderer.pdfData { ctx in
+    /// The page's own words, line by line, where a reader shows them.
+    private static func lines(_ page: PDFPage) -> [DocEngine.OCRLine] {
+        let box = page.bounds(for: .mediaBox), shown = PDFOverlay.displaySize(page), t = page.transform(for: .mediaBox)
+        guard shown.width > 0, shown.height > 0, let all = page.selection(for: box) else { return [] }
+        return all.selectionsByLine().prefix(400).compactMap { s in
+            let r = s.bounds(for: page).applying(t)
+            guard let text = s.string?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty, r.width > 0.5, r.height > 0.5 else { return nil }
+            return DocEngine.OCRLine(text: text, box: CGRect(x: r.minX / shown.width, y: 1 - r.maxY / shown.height, width: r.width / shown.width, height: r.height / shown.height))
+        }
+    }
+
+    private static func rerender(_ doc: PDFDocument, scale: CGFloat, quality: CGFloat, words: [[DocEngine.OCRLine]]?) -> Data? {
+        guard doc.pageCount > 0 else { return nil }
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792))
+        var drawn = 0
+        let out = renderer.pdfData { ctx in
             for i in 0..<doc.pageCount {
-                guard !Task.isCancelled, let page = doc.page(at: i) else { continue }
-                let bounds = page.bounds(for: .mediaBox)
-                ctx.beginPage(withBounds: bounds, pageInfo: [:])
-                let px = CGSize(width: max(1, bounds.width * scale), height: max(1, bounds.height * scale))
-                let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-                let raster = UIGraphicsImageRenderer(size: px, format: fmt).image { c in
-                    UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: px))
-                    c.cgContext.saveGState()
-                    c.cgContext.translateBy(x: 0, y: px.height)
-                    c.cgContext.scaleBy(x: scale, y: -scale)
-                    page.draw(with: .mediaBox, to: c.cgContext)
-                    c.cgContext.restoreGState()
-                }
-                // Draw the page as a JPEG-backed CGImage: the PDF then stores the compressed JPEG as-is.
-                // (Drawing a decoded UIImage made the PDF keep raw pixels — the "shrunk" file barely shrank.)
-                if let jd = raster.jpegData(compressionQuality: quality), let provider = CGDataProvider(data: jd as CFData),
-                   let cg = CGImage(jpegDataProviderSource: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent) {
-                    let c = ctx.cgContext
-                    c.saveGState()
-                    c.translateBy(x: bounds.minX, y: bounds.maxY); c.scaleBy(x: 1, y: -1)
-                    c.draw(cg, in: CGRect(origin: .zero, size: bounds.size))
-                    c.restoreGState()
-                } else {
-                    raster.draw(in: bounds)
+                if Task.isCancelled { return }
+                autoreleasepool {
+                    guard let page = doc.page(at: i) else { return }
+                    let bounds = CGRect(origin: .zero, size: PDFOverlay.displaySize(page))
+                    guard bounds.width > 0, bounds.height > 0 else { return }
+                    ctx.beginPage(withBounds: bounds, pageInfo: [:])
+                    let raster = DocEngine.renderPage(page, maxWidth: max(1, bounds.width * scale), maxScale: scale)
+                    // Draw the page as a JPEG-backed CGImage: the PDF then stores the compressed JPEG as-is.
+                    // (Drawing a decoded UIImage made the PDF keep raw pixels — the "shrunk" file barely shrank.)
+                    if let jd = raster.jpegData(compressionQuality: quality), let provider = CGDataProvider(data: jd as CFData),
+                       let cg = CGImage(jpegDataProviderSource: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent) {
+                        let c = ctx.cgContext
+                        c.saveGState()
+                        c.translateBy(x: 0, y: bounds.maxY); c.scaleBy(x: 1, y: -1)
+                        c.draw(cg, in: bounds)
+                        c.restoreGState()
+                    } else {
+                        raster.draw(in: bounds)
+                    }
+                    if let words, words.indices.contains(i) { DocEngine.drawInvisible(words[i], in: bounds, on: ctx.cgContext) }
+                    drawn += 1
                 }
             }
         }
+        return drawn == doc.pageCount ? out : nil     // a page left out is never handed over as the whole document
     }
 
     // MARK: Video — derive a bitrate from the target and duration, transcode with AVAssetWriter, retry tighter if needed.

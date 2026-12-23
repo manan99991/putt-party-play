@@ -46,6 +46,17 @@ enum BillSplit {
         return abs(g) < 0.02 || (tip > 0 && abs(g + tip) < 0.02) ? 0 : g
     }
 
+    /// The whole split in one message for the group chat.
+    static func group(people: [String], shares: [Double], place: String) -> String {
+        let head = place.isEmpty ? L("The bill, split:") : String(format: L("The bill at %@, split:"), place)
+        return ([head] + zip(people, shares).map { "\($0): \(SubFinder.money($1))" } + ["\(L("Total")): \(SubFinder.money(shares.reduce(0, +)))"]).joined(separator: "\n")
+    }
+
+    /// One person taken off the table: their things are shared by who's left on them, and everyone after moves up a place.
+    static func without(_ person: Int, _ who: [Set<Int>]) -> [Set<Int>] {
+        who.map { Set($0.filter { $0 != person }.map { $0 > person ? $0 - 1 : $0 }) }
+    }
+
     /// The message to send someone: their items and what they owe.
     static func message(name: String, owes: Double, items: [String], place: String) -> String {
         let what = items.isEmpty ? "" : " (" + items.prefix(4).joined(separator: ", ") + (items.count > 4 ? "…" : "") + ")"

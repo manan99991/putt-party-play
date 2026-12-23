@@ -8,7 +8,7 @@ import UIKit
 struct FitItView: View {
     @EnvironmentObject var store: StoreManager
 
-    private enum Source { case image(UIImage), video(URL), pdf(Data) }
+    private enum Source: @unchecked Sendable { case image(UIImage), video(URL), pdf(Data) }
     private enum Output { case data(Data, ext: String), file(URL) }
 
     @State private var pickedItem: PhotosPickerItem?
@@ -27,6 +27,7 @@ struct FitItView: View {
     @State private var runTask: Task<Void, Never>?
     @State private var progressValue = 0.0   // 0…1 for video fits; 0 means quick/unmeasured → animated bar
     @State private var errorText: String?
+    @State private var keepsText = false
     @State private var fitNote: String?   // "smallest we could do" when a video can't reach the target
     @State private var fitInfo: String?   // "Full size kept · 4032 × 3024 · 88% quality"
 
@@ -59,8 +60,8 @@ struct FitItView: View {
                         Label(L("From Photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
-                Button { showFiles = true } label: { Label(L("Choose a PDF"), systemImage: "doc.fill").frame(maxWidth: .infinity) }.secondaryButton()
-                PickAnyFileButton(accepts: [.pdf]) { loadPDF($0) }
+                Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder").frame(maxWidth: .infinity) }.secondaryButton()
+                PickAnyFileButton(accepts: Self.kinds) { loadFile($0) }
                 Text(L("Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
@@ -77,7 +78,7 @@ struct FitItView: View {
 
                 HStack {
                     LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) { Label(L("Different photo/video"), systemImage: "photo") }.textButton()
-                    Button { showFiles = true } label: { Label(L("Different PDF"), systemImage: "doc") }.textButton()
+                    Button { showFiles = true } label: { Label(L("From Files"), systemImage: "folder") }.textButton()
                     Spacer()
                 }
             }
@@ -96,7 +97,7 @@ struct FitItView: View {
             else if let img = ToolHandoff.image(p) { source = .image(img); sourceName = "Photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0 }
         }
         .onAppear { if Launch.sample, source == nil { let img = SampleAssets.photo(); source = .image(img); sourceName = "Sample photo"; sourceBytes = img.jpegData(compressionQuality: 0.95)?.count ?? 0; targetBytes = 200_000 } }
-        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { loadPDF($0) }
+        .toolFiles(isPresented: $showFiles, accepts: Self.kinds) { loadFile($0) }
     }
 
     // MARK: pieces
@@ -171,7 +172,7 @@ struct FitItView: View {
             }
             if let previewKind { ResultPreview(kind: previewKind) }   // show the fitted result, don't just describe it
             if case .pdf = source {
-                Text(L("Pages are flattened to reach the size, so text won't be selectable in the copy."))
+                Text(L(keepsText ? "The words can still be selected and searched." : "To reach this size the pages became pictures, so the words can't be selected in the copy."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             shareButton
@@ -230,12 +231,26 @@ struct FitItView: View {
         }
     }
 
-    private func loadPDF(_ url: URL) {
+    private static let kinds: [UTType] = [.pdf, .image, .movie]
+    /// A PDF, photo or video from Files, read off the main thread.
+    private func loadFile(_ url: URL) {
         reset(); originalID = nil
-        let ok = url.startAccessingSecurityScopedResource()
-        defer { if ok { url.stopAccessingSecurityScopedResource() } }
-        guard let d = try? Data(contentsOf: url), PageImages(d) != nil else { source = nil; errorText = PDFOpen.problem(try? Data(contentsOf: url)); return }
-        source = .pdf(d); sourceName = url.lastPathComponent; sourceBytes = d.count
+        let name = url.lastPathComponent
+        Task {
+            let got = await offMain { () -> (source: Source?, bytes: Int, problem: String?) in
+                let ok = url.startAccessingSecurityScopedResource()
+                defer { if ok { url.stopAccessingSecurityScopedResource() } }
+                let type = UTType(filenameExtension: url.pathExtension)
+                if type?.conforms(to: .movie) == true { return (.video(url), SizeTarget.fileSize(url) ?? 0, nil) }
+                let d = try? Data(contentsOf: url)
+                if type?.conforms(to: .image) == true, let d, let img = BigPhoto.open(d) { return (.image(img), d.count, nil) }
+                guard let d, PageImages(d) != nil else { return (nil, 0, PDFOpen.problem(d)) }
+                return (.pdf(d), d.count, nil)
+            }
+            source = got.source; sourceBytes = got.bytes; errorText = got.problem
+            if source != nil { sourceName = name }
+            if case .video = source, targetBytes < 1_000_000 { targetBytes = 2_000_000 }
+        }
     }
 
     private func applyCustom() {
@@ -268,6 +283,7 @@ struct FitItView: View {
             case .pdf(let data):
                 guard let d = await SizeTarget.pdf(data, targetBytes: target) else { if Task.isCancelled { return };  errorText = "Couldn't get this PDF under \(SizeTarget.format(target)). Try a larger limit or fewer pages."; return }
                 if Task.isCancelled { return }
+                keepsText = await offMain { PDFSearchable.hasText(d) }
                 output = .data(d, ext: "pdf"); outputBytes = d.count
             case .video(let url):
                 // Best-effort: always hand back the smallest we can make, and say so if it's still over.

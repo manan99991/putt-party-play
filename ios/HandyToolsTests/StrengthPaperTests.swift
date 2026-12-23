@@ -56,4 +56,52 @@ final class StrengthPaperTests: XCTestCase {
         XCTAssertTrue(first.body.contains("400")); XCTAssertFalse(third.body.contains("400"), "today's screenshot count said days later"); XCTAssertTrue(third.body.contains(L("due today")), third.body)
         XCTAssertTrue(last.body.hasSuffix(L("Open Tenzy to keep these coming."))); XCTAssertFalse(third.body.contains(L("Open Tenzy to keep these coming.")))
     }
+
+    // MARK: Fit Under a Limit
+
+    /// Three pages of print with a big photo on each; the second is stored turned, as most scanners do.
+    private func heavy(photo: Bool = true, turned: Bool = true) throws -> Data {
+        let noisy = SampleAssets.photo(CGSize(width: 1400, height: 1000)).pngData().flatMap(UIImage.init(data:))
+        let d = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { c in
+            for p in 1...3 {
+                c.beginPage(); ("Lease page \(p) signed in Leeds" as NSString).draw(at: CGPoint(x: 60, y: 60), withAttributes: [.font: UIFont.systemFont(ofSize: 24)])
+                if photo { noisy?.draw(in: CGRect(x: 60, y: 200, width: 490, height: 350)) }
+                ("Last words \(p)" as NSString).draw(at: CGPoint(x: 60, y: 730), withAttributes: [.font: UIFont.systemFont(ofSize: 18)])
+            }
+        }
+        let doc = try XCTUnwrap(PDFDocument(data: d)); if turned { doc.page(at: 1)?.rotation = 90 }
+        return try XCTUnwrap(doc.dataRepresentation())
+    }
+    func testAPDFMadeSmallerKeepsItsWordsAndItsTurnedPages() throws {
+        let data = try heavy(), target = min(400_000, data.count * 2 / 3), out = try XCTUnwrap(SizeTarget.pdfSync(data, targetBytes: target)); XCTAssertLessThanOrEqual(out.count, target)
+        let doc = try XCTUnwrap(PDFDocument(data: out)); XCTAssertEqual(doc.pageCount, 3)
+        for i in 0..<3 {
+            let page = try XCTUnwrap(doc.page(at: i)); XCTAssertTrue(page.string?.contains("Lease page \(i + 1)") == true, "page \(i + 1)'s words are gone: \(page.string ?? "nil")")
+            let shown = PDFOverlay.displaySize(page); XCTAssertEqual(shown.width > shown.height, i == 1, "page \(i + 1) changed shape")
+            // Turned upright again, every word printed on the page can still be read: nothing was cut off.
+            let pic = DocEngine.renderPage(page, maxWidth: 1400), upright = i == 1 ? pic.rotated(quarterTurns: 3) : pic
+            let seen = DocEngine.recognize(upright).map(\.text).joined(separator: " "); XCTAssertTrue(seen.contains("Last words \(i + 1)") && seen.contains("Lease page"), "page \(i + 1): \(seen)")
+        }
+    }
+    func testADrawnPageKeepsItsWordsWhereTheyAre() throws {
+        // So tight that the pages must be drawn.
+        let data = try heavy(), out = try XCTUnwrap(SizeTarget.pdfSync(data, targetBytes: 150_000)); XCTAssertLessThanOrEqual(out.count, 150_000)
+        let page = try XCTUnwrap(PDFDocument(data: out)?.page(at: 0)); print("FIT| \(data.count) → \(out.count), words: \(page.string ?? "none")")
+        if let hit = page.document?.findString("Last words 1", withOptions: []).first { let b = hit.bounds(for: page), h = page.bounds(for: .mediaBox).height; XCTAssertLessThan(b.midY / h, 0.15, "the words aren't where they're printed") }
+        XCTAssertNil(SizeTarget.pdfSync(Data("no".utf8), targetBytes: 1))
+    }
+
+    // MARK: Split the Bill, Audio Lab
+
+    func testTheWholeSplitGoesInOneMessageAndAddsUp() {
+        let items = [12.0, 8.5, 20.0], who: [Set<Int>] = [[0], [1, 2], [2]], shares = BillSplit.shares(items: items, who: who, people: 3, tax: 3.24, tip: 7)
+        let text = BillSplit.group(people: ["Ana", "Ben", "Cleo"], shares: shares, place: "Lou's"); XCTAssertEqual(text.components(separatedBy: "\n").count, 5); XCTAssertTrue(text.contains("Lou's")); XCTAssertTrue(text.hasSuffix(SubFinder.money(50.74)), text)
+        let left = BillSplit.without(1, who); XCTAssertEqual(left, [[0], [1], [1]], "Cleo's things moved to someone else")
+        XCTAssertEqual(BillSplit.shares(items: items, who: left, people: 2, tax: 3.24, tip: 7).reduce(0, +), 50.74, accuracy: 0.001)
+    }
+    func testEveryTuningIsTheRealOne() {
+        func names(_ t: String) -> [String] { TuneGuide.tunings.first { $0.0 == t }!.1.map { let n = Pitch.note(for: Pitch.frequency(midi: $0, a4: 440), a4: 440); return "\(n.name)\(n.octave)" } }
+        XCTAssertEqual(names("Guitar"), ["E2", "A2", "D3", "G3", "B3", "E4"]); XCTAssertEqual(names("Drop D").first, "D2"); XCTAssertEqual(names("Open G"), ["D2", "G2", "D3", "G3", "B3", "D4"]); XCTAssertEqual(names("DADGAD"), ["D2", "A2", "D3", "G3", "A3", "D4"])
+        XCTAssertEqual(names("Cello"), ["C2", "G2", "D3", "A3"]); XCTAssertEqual(names("Banjo"), ["G4", "D3", "G3", "B3", "D4"]); XCTAssertEqual(names("Mandolin"), ["G3", "D4", "A4", "E5"]); XCTAssertEqual(names("Half step down").count, 6)
+    }
 }

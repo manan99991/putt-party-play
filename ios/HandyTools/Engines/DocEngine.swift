@@ -250,7 +250,7 @@ enum DocEngine {
 
     /// Core Text with text-drawing-mode "invisible": zero pixels, but the glyphs are in the content
     /// stream exactly where the words sit, so selection and search line up with the image.
-    private static func drawInvisible(_ lines: [OCRLine], in dest: CGRect, on cg: CGContext) {
+    static func drawInvisible(_ lines: [OCRLine], in dest: CGRect, on cg: CGContext) {
         for l in lines where !l.text.isEmpty {
             let r = CGRect(x: dest.minX + l.box.minX * dest.width, y: dest.minY + l.box.minY * dest.height,
                            width: l.box.width * dest.width, height: l.box.height * dest.height)
