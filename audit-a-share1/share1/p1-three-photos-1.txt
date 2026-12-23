@@ -1,12 +1,14 @@
-            Skip @898,203,984,264
-            Everyday jobs, done on your phone @63,643,1017,847
-            Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. @63,868,1017,990
-            What do you want help with? (optional) @63,1360,1017,1421
-            *Photos and space @63,1442,529,1579
-            *Documents and PDFs @550,1442,1017,1579
-            *Daily life and health @63,1600,529,1737
-            *Car and travel @550,1600,1017,1737
-            *Contacts and phone @63,1758,529,1895
-            *Words and messages @550,1758,1017,1895
-            *Running a small business @63,1916,529,2053
-            Start @491,2133,590,2194
+            * {Back} @53,181,179,307
+            File options @332,375,749,476
+            3 files @485,487,596,545
+            Open @185,698,277,751
+            See each one here @185,751,482,799
+            Share or save them all @185,895,558,948
+            Send them on together @185,948,560,996
+            Each file @53,1071,194,1124
+            cat.jpg @185,1188,298,1241
+            JPEG image · 261.5 KB @185,1241,555,1289
+            coffee.jpg @185,1385,347,1438
+            JPEG image · 374.1 KB @185,1438,555,1486
+            bike.jpg @185,1582,317,1635
+            JPEG image · 563.5 KB @185,1635,555,1683

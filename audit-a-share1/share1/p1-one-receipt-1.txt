@@ -1,12 +1,23 @@
-            Skip @898,203,984,264
-            Everyday jobs, done on your phone @63,643,1017,847
-            Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. @63,868,1017,990
-            What do you want help with? (optional) @63,1360,1017,1421
-            *Photos and space @63,1442,529,1579
-            *Documents and PDFs @550,1442,1017,1579
-            *Daily life and health @63,1600,529,1737
-            *Car and travel @550,1600,1017,1737
-            *Contacts and phone @63,1758,529,1895
-            *Words and messages @550,1758,1017,1895
-            *Running a small business @63,1916,529,2053
-            Start @491,2133,590,2194
+            * {Back} @53,181,179,307
+            What to do with this photo @95,375,985,537
+            Pick one. It runs right away, and the result is ready to share on. @95,548,985,664
+            Open @185,817,277,870
+            See it full size @185,870,415,918
+            Read a receipt into your expenses @85,1027,638,1080
+            Read text  ›  Pull receipt fields @85,1080,578,1128
+            Run @880,1047,958,1108
+            Shrink a photo to under 2 MB @85,1249,569,1302
+            Shrink to size @85,1302,304,1350
+            Run @880,1269,958,1330
+            Make a photo safe to share @85,1471,526,1524
+            Strip location @85,1524,304,1572
+            Run @880,1491,958,1552
+            Turn a business card into a contact @85,1693,654,1746
+            Read text  ›  Make a contact @85,1746,537,1794
+            Run @880,1713,958,1774
+            Turn a poster into a calendar event @85,1915,656,1968
+            Read text  ›  Make a calendar event @85,1968,657,2016
+            Run @880,1935,958,1996
+            Turn a whiteboard into a task list @85,2137,626,2190
+            Read text  ›  Find tasks @85,2190,458,2238
+            Run @880,2157,958,2218
