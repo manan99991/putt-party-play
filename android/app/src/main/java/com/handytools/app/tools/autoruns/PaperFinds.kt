@@ -47,7 +47,7 @@ object PaperFinds {
     class Shot(val id: String, val created: Long, val saved: Long, val load: () -> Bitmap?)
 
     /** How long anything is waited for: opening one photo, reading its words, and the whole look (then what's left is for next time). */
-    data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 10_000, val all: Long = Long.MAX_VALUE)
+    data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 60_000, val all: Long = Long.MAX_VALUE)
 
     /**
      * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: a photo that
@@ -116,14 +116,19 @@ object PaperFinds {
     /** What one photo turned out to be: its words, the receipts in it (two can lie side by side), or a card. [words] null: the reader didn't answer. */
     class Seen(val words: String?, val receipts: List<Receipt> = emptyList(), val texts: List<String> = emptyList(), val card: Card? = null)
     /** Reads [uris] (true: a PDF, its first page) and says what each is the moment it's read. The whole picture is read, never a part cut out of it. */
+    /** With someone watching, a slow phone's reader is given all the time it needs: they see how far it is and can stop it. Only one that has
+     *  said nothing at all for this long is taken for stuck, and then it's said, with a way to try again. */
+    internal var patience = 180_000L
+    /** A stand-in for the phone's reader, for the tests. */
+    internal var standIn: ((Bitmap) -> String?)? = null
     suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
         val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
         val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
             (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
-        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
+        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
         run {
-            wake()
-            sweep(shots, words = ::read, progress = progress) { s, text, b ->
+            if (standIn == null) wake(patience)
+            sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, text, b ->
                 val u = Uri.parse(s.id); told += u; val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
                 val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
                 seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null))
@@ -171,7 +176,7 @@ object PaperFinds {
         try {
             // At an alarm there are only seconds for all of it, the reader's start included.
             val brief = limits.all != Long.MAX_VALUE; val t0 = System.nanoTime()
-            fun left() = if (brief) limits.copy(all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
+            fun left() = if (brief) limits.copy(read = minOf(limits.read, 10_000), all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
             val missed = reader(if (brief) limits.all / 2 else 30_000) { words -> sweep(shots(ctx, window, was.read), left(), words, progress) { s, text, b ->
                 synchronized(looked) { looked += s.id }
                 receipt(s.id, s.created, s.saved, text, look(b))?.let { r -> ReceiptsWaiting.update(ctx) { it.offered(r) }; found() }

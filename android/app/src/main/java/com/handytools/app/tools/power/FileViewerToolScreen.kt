@@ -160,12 +160,22 @@ fun FilePreview(uri: Uri) {
 
 @Composable
 private fun FileShown(u: Uri, m: FileViewer.Meta) {
+    val ctx = LocalContext.current
+    val empty by androidx.compose.runtime.produceState(false, u) { value = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } < 0 }.getOrDefault(false) } }
+    if (empty) {
+        HCard(Modifier.fillMaxWidth().testTag("file-empty")) { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(com.handytools.app.I18n.t(EMPTY), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            Text(m.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t("There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+        } }
+        return
+    }
     Column {
             HeaderCard(u, m)
             Spacer(Modifier.height(HandyTokens.Space12))
             when (m.kind) {
                 FileViewer.Kind.IMAGE -> ImageRenderer(u)
-                FileViewer.Kind.PDF -> PdfView(u)
+                FileViewer.Kind.PDF -> LockedFirst(u) { PdfView(it) }
                 FileViewer.Kind.TEXT, FileViewer.Kind.JSON, FileViewer.Kind.XML -> TextRenderer(u, m.kind)
                 FileViewer.Kind.CSV -> CsvRenderer(u)
                 FileViewer.Kind.ARCHIVE -> ArchiveRenderer(u)
@@ -178,6 +188,25 @@ private fun FileShown(u: Uri, m: FileViewer.Meta) {
                 FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
             }
     }
+}
+
+/** A PDF with a password is asked for it here, and then shown. The file itself stays locked. */
+@Composable
+private fun LockedFirst(u: Uri, show: @Composable (Uri) -> Unit) {
+    val ctx = LocalContext.current
+    var open by remember(u) { mutableStateOf<Uri?>(null) }
+    var locked by remember(u) { mutableStateOf<java.io.File?>(null) }
+    LaunchedEffect(u) {
+        val lock = withContext(Dispatchers.IO) {
+            val shut = try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { PdfRenderer(it).close() }; false } catch (_: SecurityException) { true } catch (_: Throwable) { false }
+            if (!shut) null else com.handytools.app.tools.pdf.PdfCore.copy(ctx, u)
+        }
+        if (lock == null) open = u else locked = lock
+    }
+    val f = locked; val o = open
+    if (o != null) show(o)
+    else if (f == null) com.handytools.app.ui.Coming()
+    else com.handytools.app.tools.pdf.PdfPassword(f, com.handytools.app.tools.pdf.PdfCore.name(ctx, u), "This PDF is locked. Type its password to read it. The file itself stays locked.") { locked = null; open = it }
 }
 
 /* ---------------- header + actions ---------------- */

@@ -148,7 +148,7 @@ fun OpenFirstRow(line: String, onClick: () -> Unit) {
 }
 
 @Composable
-internal fun OptionRow(icon: ImageVector?, title: String, line: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun OptionRow(icon: ImageVector?, title: String, line: String, modifier: Modifier = Modifier, pro: Boolean = false, onClick: () -> Unit) {
     HCard(modifier.fillMaxWidth(), onClick = onClick) {
         Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon ?: Icons.Outlined.AutoAwesome, null, Modifier.size(26.dp), tint = HandyColors.Accent)
@@ -157,6 +157,7 @@ internal fun OptionRow(icon: ImageVector?, title: String, line: String, modifier
                 Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(I18n.t(line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
+            if (pro) com.handytools.app.ui.ProMark()
             Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
         }
     }
@@ -202,8 +203,9 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
     val m = meta
     // What's wrong with it, said before anything is offered for it.
     var wrong by remember(u) { mutableStateOf<String?>(null) }
-    LaunchedEffect(u) { wrong = withContext(Dispatchers.IO) { fault(ctx, u) } }
-    if (m == null) {
+    var checked by remember(u) { mutableStateOf(false) }
+    LaunchedEffect(u) { wrong = withContext(Dispatchers.IO) { fault(ctx, u) }; checked = true }
+    if (m == null || !checked) {
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter)) { CircularProgressIndicator(color = HandyColors.Accent) }
         return
     }
@@ -223,6 +225,13 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         }
         return
     }
+    if (wrong == EMPTY) {
+        Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter).testTag("file-empty"), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+            ToolHeader(EMPTY, m.name)
+            Text(I18n.t("There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground)
+        }
+        return
+    }
     if (kind == Kind.VIDEO && old) { OldVideoPage(u, m, line, onOpen); return }
     if (kind != null) {
         // The share-to-tool page, with Open put first.
@@ -236,7 +245,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
             lead = if (kind != Kind.IMAGE) null else ({
                 val one = remember(u) { listOf(u) }
                 val look = rememberPileLook(one, remember(u) { mapOf(u to Kind.IMAGE) })
-                if (look.slips.isNotEmpty()) ReceiptsCard(one, look)
+                if (look.slips.isNotEmpty()) ReceiptsCard(one, look) else if (look.unread(one).isNotEmpty() && !look.stopped) UnreadCard(one, 1, look)
             }))
         return
     }
@@ -250,10 +259,12 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
 }
 
 private const val GONE = "gone"
+internal const val EMPTY = "This file is empty"
 /** Why a file can't be used as it is: [GONE] (the sender's permission ended), a damaged photo, a locked PDF. Null: nothing wrong. */
 internal fun fault(ctx: Context, u: Uri): String? {
     val mime = runCatching { FileArrivals.mimeOf(ctx, u) }.getOrDefault("")
-    if (runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } }.isFailure) return GONE
+    val first = runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } }.getOrNull() ?: return GONE
+    if (first < 0) return EMPTY
     return when {
         mime.startsWith("image/") && mime != "image/svg+xml" && com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null -> "This photo is damaged and can't be opened."
         mime == "application/pdf" -> try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { android.graphics.pdf.PdfRenderer(it).close() }; null }

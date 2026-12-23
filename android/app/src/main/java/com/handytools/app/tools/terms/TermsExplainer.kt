@@ -192,14 +192,14 @@ object TermsExplainer {
         val lang = Locale.getDefault().getDisplayLanguage(Locale.ENGLISH).ifEmpty { "English" }
         val ai = OnDeviceAI.ask("$INSTRUCTIONS Write your answer in $lang.", prompt, 30_000)?.let { parse(it) }
         if (ai != null) return Explanation(who, ai.first, ai.second[0], ai.second[1], ai.second[2], flags, true, notice, changed)
-        return fallback(flags, notice, who, changed, tr, legal(text))
+        return fallback(flags, notice, who, changed, legal(text), tr)
     }
 
     /** Words that terms, policies and contracts are made of. */
     fun legal(text: String): Boolean = Regex("""(?i)\b(terms|agreement|policy|policies|contract|conditions|hereby|herein|liab(?:le|ility)|arbitration|subscription|auto-?renew\w*|governing law|licen[sc]e|consent|you agree)\b""").findAll(text).map { it.value.lowercase() }.toSet().size >= 2
 
     /** Without a model: the same cards, from the clauses the rules found. */
-    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, tr: (String) -> String, legal: Boolean = true): Explanation {
+    fun fallback(flags: List<Flag>, notice: Boolean, company: String?, changed: Pair<Int, Int>?, legal: Boolean = true, tr: (String) -> String): Explanation {
         val lead = company?.let { "$it: " } ?: ""
         val what = lead + tr(when {
             notice -> "A reminder about the terms and policies. This email doesn't say what's in them or what changed; that's behind the link in the email."

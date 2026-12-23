@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -46,7 +47,7 @@ class JoinedFaultsOnDeviceTest {
         com.handytools.app.ui.Onboarding.markSeen(ctx); File(ctx.filesDir, "lists").deleteRecursively(); LookFirst.files = emptyList(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) }
         if (android.os.Build.VERSION.SDK_INT >= 33) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.POST_NOTIFICATIONS) }
     }
-    @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
+    @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; PaperFinds.standIn = null; PaperFinds.patience = 180_000L; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
 
     private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -158,5 +159,55 @@ class JoinedFaultsOnDeviceTest {
             b.setPreviewTrial(null); until { says("Go Pro") }
             assertFalse("no trial is promised", says("days free") || says("trial")); assertFalse(says("first payment")); assertTrue(says("Renews yearly")); Thread.sleep(800); Shots.save("joined-pro-no-trial")
         } finally { b.setPreviewTrial(null); b.setPreviewPremium(was) }
+    }
+
+    // A slow phone, a locked PDF, an empty file, and what needs Pro
+
+    private fun send(vararg files: File, type: String = "*/*") {
+        val u = ArrayList(files.map { Share.address(ctx, it) })
+        val i = Intent(if (u.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).setClass(ctx, MainActivity::class.java).setType(type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (u.size > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, u) else i.putExtra(Intent.EXTRA_STREAM, u[0])
+        open = ActivityScenario.launch<MainActivity>(i); rule.waitForIdle()
+    }
+    private fun four() = arrayOf("harbour-cafe.jpg", "pine-hardware.png", "lakeside-books.webp", "corner-market.webp").map { file("receipts/$it") }.toTypedArray()
+    private val slip = "CORNER CAFE\n12/02/2026\nCoffee 13.72\nTax 1.10\nTOTAL 14.82\nVISA 1042\nThank you"
+
+    @Test fun aSlowReaderIsWaitedForAndTheCountIsShown() {
+        val n = java.util.concurrent.atomic.AtomicInteger()
+        PaperFinds.standIn = { Thread.sleep(12_000); val i = n.incrementAndGet(); slip.replace("14.82", "1$i.82").replace("13.72", "1${i - 1}.72").replace("12/02", "12/0$i") }
+        send(*four(), type = "image/*"); until { says("of 4") }; Shots.save("joined-slow-reading")
+        until(150_000) { (0..3).all { tag("receipt-row-$it") } && tag("receipts-to-sheet") }; assertEquals("each read once, none given up on", 4, n.get()); Shots.save("joined-slow-read")
+    }
+
+    @Test fun aReaderThatNeverAnswersSaysWhichAndCanBeTriedAgain() {
+        PaperFinds.patience = 1_500; PaperFinds.standIn = { Thread.sleep(60_000); null }
+        send(*four(), type = "image/*"); until(60_000) { tag("pile-unread") }; assertTrue(says("4 of 4 couldn't be read")); assertTrue("which ones", tag("thumbs")); Shots.save("joined-unread")
+        PaperFinds.standIn = null; PaperFinds.patience = 180_000
+        rule.onNode(hasTestTag("pile-try")).performScrollTo().performClick(); until(150_000) { (0..3).all { tag("receipt-row-$it") } }
+    }
+
+    @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
+        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked.pdf")
+        assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
+        send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
+        rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
+        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-pick-note") }
+        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+    }
+
+    @Test fun anEmptyFileIsCalledEmptyAndOfferedNothing() {
+        val none = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "report.pdf").also { it.writeBytes(ByteArray(0)) }
+        send(none, type = "application/pdf"); until { tag("file-empty") }; assertTrue(says("This file is empty")); assertFalse("no tools for it", says("Tools for a PDF") || says("Quick jobs") || tag("file-open")); Shots.save("joined-empty")
+        open?.close(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, none))) }; page("fileviewer"); until { says("This file is empty") }; assertFalse(says("Hex"))
+    }
+
+    @Test fun toolsThatNeedProSayItInEveryList() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false)
+        fun marks() = rule.onAllNodes(hasTestTag("pro-mark"), useUnmergedTree = true).fetchSemanticsNodes().size
+        try {
+            send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
+            open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
+            b.setPreviewPremium(true); until { marks() == 0 }
+        } finally { b.setPreviewPremium(was) }
     }
 }

@@ -783,6 +783,7 @@ private fun ResultRow(t: HTool, title: String? = null, onClick: () -> Unit) {
             Text(I18n.t(title ?: HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
             Text(I18n.t(t.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        if (ToolGate.isPro(t.route)) ProMark()
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }
 }
@@ -820,7 +821,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
         Spacer(Modifier.height(2.dp))
-        Text(I18n.t(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+        WholeWords(I18n.t(label), Modifier.padding(horizontal = 2.dp), MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), ink, maxLines = 1)
     }
 }
 
