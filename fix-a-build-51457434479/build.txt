@@ -1,0 +1,3 @@
+BUILD SUCCESSFUL in 6m 42s
+68 actionable tasks: 68 executed
+7e0ce90 A locked PDF's password box and button stay above the keyboard, and its tick opens the PDF; the plan's steps in plainer words [skip ci]
