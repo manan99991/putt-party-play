@@ -1,0 +1,49 @@
+name: How every page looks
+# Every page and tab photographed on the smallest and on a large iPhone, normal and largest text, light and dark, top and end, with what
+# can be measured measured (HandyToolsUITests/LooksTests.swift). The sheets are looked at by eye; findings go in docs/VISUAL-CHECK.md.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/looks/**']
+permissions: { contents: write }
+concurrency: { group: ios-proof-mini, cancel-in-progress: false }
+jobs:
+  looks:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 330
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools
+      - name: Build
+        run: |
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation > build.log 2>&1 || true
+          python3 ../.github/tools/compile-errors.py build.log || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Look
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          pick() { xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]; c=[x for k,v in d.items() if "iOS" in k for x in v]
+          for want in sys.argv[1].split("|"):
+            m=[x for x in c if x["name"].startswith(want)]
+            if m: print(m[0]["udid"], m[0]["name"].replace(" ","-")); break' "$1"; }
+          ROUTES=$(grep -v '^#' ../.github/looks/routes.txt | tr '\n' ' ')
+          for want in "iPhone SE|iPhone 17e|iPhone 16e|iPhone 13 mini" "iPhone 17 Pro Max|iPhone 16 Pro Max"; do
+            set -- $(pick "$want"); UDID=$1; NAME=$2; [ -n "$UDID" ] || { echo "LOOKS| no simulator for $want"; continue; }
+            echo "LOOKS| on $NAME"
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID"; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+            for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+            xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            bash ../.github/tools/settle.sh 300
+            D="$PWD/looks-$NAME"; mkdir -p "$D"
+            TEST_RUNNER_LOOKS_DIR="$D" TEST_RUNNER_LOOKS_ROUTES="$ROUTES" xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" \
+              -destination "id=$UDID" -only-testing:HandyToolsUITests/LooksTests -parallel-testing-enabled NO 2>&1 | tee looks.log | grep -aE "LOOKS\||error: |Test Case .*(passed|failed)" || true
+            tail -c 6000 looks.log > "$D/end.txt"
+            (cd .. && bash .github/publish-log.sh "ios-looks-$NAME" "$D") || true
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true
+          done
