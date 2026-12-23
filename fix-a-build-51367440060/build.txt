@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 5m 40s
+68 actionable tasks: 68 executed
+8887c6b Fit says how far it is with a photo [skip ci]
