@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Price Watch @411,101,670,162
+            Tell me when a price on a web page drops — set it once; the phone checks quietly. @95,200,985,290
+            *[field] https://example.com/ @85,391,995,559
+            Paste the page link @127,388,439,436
+            *[field]  @85,559,995,727
+            Name, e.g. Running shoes @127,623,648,684
+             {goes above} @85,728,367,844
+             {drops below, selected} @388,728,689,854
+             {changes at all} @85,844,415,954
+            *[field]  @85,954,995,1122
+            The number @127,1018,370,1079
+            *[field]  @85,1122,995,1349
+            Words next to it (optional), e.g. Price, Sale @127,1185,953,1307
+             {Check now} @85,1370,995,1507
+            Check now @433,1408,648,1469
+            No number found on the page. Some shops only show prices after the page runs scripts — try the product's mobile page, or add the words next to the price. @85,1523,995,1706
+             {Start watching} @85,1727,995,1864
+            Start watching @396,1765,685,1826
+             {Cancel} @85,1864,282,1980
+            Cancel @117,1892,250,1953
+            Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere. @53,2038,1027,2221
+!! TWICE  x3

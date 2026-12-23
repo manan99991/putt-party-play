@@ -1,0 +1,16 @@
+             {Close} @74,137,137,200
+            My Day is locked @168,136,547,201
+            Choose a PIN only you know. You'll need it to look back at your days — not to save them. @42,252,1037,374
+            *[field]  @42,395,1037,563
+            New PIN (4–8 numbers) @84,459,565,520
+            *[field]  @42,563,1037,731
+            Type it again @84,627,343,688
+            If you forget it @42,763,335,824
+             {The street you grew up on} @42,824,1037,961
+            The street you grew up on @282,862,797,923
+            *[field]  @42,961,1037,1129
+            Your answer @84,1025,332,1086
+            If you forget the PIN, this answer lets you set a new one. Pick something you'll always remember and others don't know. Capitals don't matter. @42,1129,1037,1312
+             {Lock my diary} @42,1338,1037,1475
+            Lock my diary @404,1376,675,1437
+!! TWICE  x3

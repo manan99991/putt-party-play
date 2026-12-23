@@ -1,0 +1,17 @@
+            * {Back} @43,69,169,195
+            Mood Diary @416,101,665,162
+            Mood Diary @335,477,745,578
+            How did today go? One tap saves it — then say why if you like. Private and locked. @95,589,985,705
+            Wednesday, December 23, 2026 @53,774,1027,835
+            ✓ @502,940,579,1067
+            Saved — a good day @283,1124,798,1197
+            Saved. We hope tomorrow is just as beautiful. @141,1218,939,1279
+            1 voice note(s) @419,1300,662,1356
+             {Add another message} @294,1361,786,1477
+            Add another message @326,1389,754,1450
+             {Review my days} @53,1551,1027,1688
+            Review my days @383,1589,698,1650
+             {Look back on the month} @53,1714,1027,1851
+            Look back on the month @306,1752,774,1813
+            Ask me every evening @85,1948,858,2009
+            Saving a day never needs your PIN. Looking back does. Your diary is encrypted on this phone and never uploaded. @53,2099,1027,2221

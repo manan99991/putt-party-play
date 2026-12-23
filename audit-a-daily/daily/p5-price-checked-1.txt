@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Price Watch @411,101,670,162
+            Price Watch @327,495,753,596
+            Tell me when a price on a web page drops — set it once; the phone checks quietly. @95,607,985,723
+            *[field] https://example.com/ @85,824,995,992
+            Paste the page link @127,821,439,869
+            *[field]  @85,992,995,1160
+            Name, e.g. Running shoes @127,1056,648,1117
+             {goes above} @85,1161,367,1277
+             {drops below, selected} @388,1161,689,1287
+             {changes at all} @85,1277,415,1387
+            *[field]  @85,1387,995,1555
+            The number @127,1451,370,1512
+            *[field]  @85,1555,995,1782
+            Words next to it (optional), e.g. Price, Sale @127,1618,953,1740
+             {Check now} @85,1803,995,1940
+            Check now @433,1841,648,1902
+            No number found on the page. Some shops only show prices after the page runs scripts — try the product's mobile page, or add the words next to the price. @85,1956,995,2139
+             {Start watching} @85,2160,995,2274
+            Start watching @396,2198,685,2259
+!! TWICE  x3

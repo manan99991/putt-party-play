@@ -1,0 +1,34 @@
+            * {Back} @43,69,169,195
+            Medicine Reminders @325,101,756,162
+            A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone. @53,200,1027,237
+            Today @53,269,182,330
+            ○ @53,380,137,455
+            Amoxicillin @137,356,365,417
+            500 mg @137,417,256,478
+            8:00 AM @853,356,1027,417
+            Missed? @904,417,1027,478
+            This week: 0 / 1 @53,504,315,565
+            Your medicines @53,650,775,711
+             {Add} @775,612,1027,749
+            Add @860,650,943,711
+            Amoxicillin @53,770,281,831
+            Every day at 8:00 AM @53,831,381,892
+            Family & caregiver @53,960,448,1021
+            Nudge me again if I haven't tapped Taken @53,1021,738,1082
+            *Off @50,1071,176,1197
+            *15 min @188,1071,366,1197
+            *30 min @382,1071,560,1197
+            *1 hour @576,1071,747,1197
+            *[field]  @53,1211,1027,1438
+            Someone who helps — a son, a daughter, a nurse @95,1274,985,1396
+            *[field]  @53,1438,1027,1606
+            Their phone number @95,1502,501,1563
+             {Send the list to another phone} @53,1627,1027,1764
+            Send the list to another phone @245,1665,835,1726
+             {Paste a list someone sent me} @53,1785,1027,1922
+            Paste a list someone sent me @257,1823,823,1884
+             {Test run} @53,1954,1027,2091
+            Test run @461,1992,620,2053
+            Sends you a dose alert now, exactly as it will come. @53,2091,828,2152
+            Android lets only alarm-clock apps ring at the exact minute, so an alert can arrive a few minutes after its time when the phone is resting. @53,2152,1027,2274
+!! TWICE  x2

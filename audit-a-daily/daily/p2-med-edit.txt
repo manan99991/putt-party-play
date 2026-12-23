@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Medicine Reminders @325,101,756,162
+            Medicine Reminders @185,495,896,596
+            Add a medicine and when you take it — Tenzy reminds you, and you tap Taken right from the alert. Counts pills for a refill alert and can nudge someone who helps. Stays on this phone. @95,607,985,839
+            A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone. @53,908,1027,1030
+            Today @53,1062,182,1123
+            ✓ @53,1173,137,1248
+            Amoxicillin @137,1149,365,1210
+            500 mg @137,1210,256,1271
+            8:00 AM @853,1180,1027,1241
+            This week: 1 / 1 @53,1297,315,1358
+            Your medicines @53,1443,775,1504
+             {Add} @775,1405,1027,1542
+            Add @860,1443,943,1504
+            Amoxicillin @53,1563,281,1624
+            Every day at 8:00 AM @53,1624,381,1685
+            Family & caregiver @53,1753,448,1814
+            Nudge me again if I haven't tapped Taken @53,1814,738,1875
+            *Off @50,1864,176,1990
+            *15 min @188,1864,366,1990
+            *30 min @382,1864,560,1990
+            *1 hour @576,1864,747,1990
+            *[field]  @53,2004,1027,2231
+            Someone who helps — a son, a daughter, a nurse @95,2067,985,2189
+            *[field]  @53,2231,1027,2274
+!! TWICE  x2

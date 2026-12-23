@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Price Watch @411,101,670,162
+            Price Watch @327,495,753,596
+            Tell me when a price on a web page drops — set it once; the phone checks quietly. @95,607,985,723
+            *[field]  @85,824,995,992
+            Paste the page link @127,888,512,949
+             {Paste} @85,992,258,1108
+            Paste @117,1020,226,1081
+            *[field]  @85,1108,995,1276
+            Name, e.g. Running shoes @127,1172,648,1233
+             {goes above} @85,1277,367,1393
+             {drops below, selected} @388,1277,689,1403
+             {changes at all} @85,1393,415,1503
+            *[field]  @85,1503,995,1671
+            The number @127,1567,370,1628
+            *[field]  @85,1671,995,1898
+            Words next to it (optional), e.g. Price, Sale @127,1734,953,1856
+             {Check now} @85,1919,995,2056
+            Check now @433,1957,648,2018
+             {Start watching} @85,2077,995,2214
+            Start watching @396,2115,685,2176
+             {Cancel} @85,2214,282,2274
+            Cancel @117,2242,250,2274
+!! TWICE  x4

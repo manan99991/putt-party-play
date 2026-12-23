@@ -1,0 +1,226 @@
+===== daily part 1
+> tool medreminder
+> sleep 1
+> tap Add a medicine
+> sleep 1
+> whole med-form
+  shot med-form-1
+  shot med-form-2
+> type 0|Amoxicillin
+> type 1|500 mg
+> back
+> sleep 1
+> tap Save
+> sleep 2
+> whole med-saved
+  shot med-saved-1
+  shot med-saved-2
+> tap Test run
+> sleep 2
+> notifs
+NotificationRecord(0x02eee630: pkg=com.tenzy.toolkit user=UserHandle{0} id=1560162517 tag=null importance=4 key=0|com.tenzy.toolkit|1560162517|null|10167: Notification(channel=medicine shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 category=reminder a
+icon=Icon(typ=RESOURCE pkg=com.tenzy.toolkit id=0x7f0701e3)
+android.title=String (Time for Amoxicillin)
+android.text=String (500 mg)
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+post_frequency{user_id=0,pkg=com.tenzy.toolkit,day=0,count=1,muted=0/1,demoted=0}
+> shot med-test
+  shot med-test
+> pick receipt1.jpg
+> tap Add
+> sleep 1
+> tap From Photos
+  PICKER GET_CONTENT type=image/* null several=false offered=1
+> sleep 6
+> shot med-label-receipt
+  shot med-label-receipt
+> tap Cancel
+> sleep 1
+> sh dumpsys alarm | grep -A3 -i tenzy
+  Current Alarm Manager state:
+  Settings:
+    min_futurity=+5s0ms
+    min_interval=+1m0s0ms
+    max_interval=+365d0h0m0s0ms
+    listener_timeout=+5s0ms
+    allow_while_idle_short_time=+5s0ms
+    allow_while_idle_long_time=+9m0s0ms
+    allow_while_idle_whitelist_duration=+10s0ms
+    max_alarms_per_uid=500
+    app_standby_window=+1h0m0s0ms
+    standby_active_quota=720
+    standby_working_quota=10
+    standby_frequent_quota=2
+    standby_rare_quota=1
+    standby_never_quota=0
+    standby_restricted_quota=1
+    app_standby_restricted_window=+1d0h0m0s0ms
+
+  Forced App Standby Feature enabled: true
+  Force all apps standby: false
+  Small Battery Device: false
+  Force all apps standby for small battery device: false
+  Plugged In: true
+  Active uids: [u0a115 u0a121 u0a123 u0a132 u0a154 u0a157 u0a162 u0a163 u0a167]
+  Foreground uids: [u0a121 u0a123 u0a154 u0a157 u0a162 u0a163 u0a167]
+  Except-idle + user whitelist appids: [2000, 10079, 10080, 10081, 10083, 10084, 10115, 10121, 10130, 10164]
+  User whitelist appids: []
+  Temp whitelist appids: []
+  Exempted packages:
+  
+  Restricted packages:
+  Stats:
+    UID_FG_STATE_CHANGED: count=125, total=0.6ms, avg=0.005ms, max calls/s=31 max dur/s=0.2ms max time=0.2ms
+    UID_ACTIVE_STATE_CHANGED: count=53, total=171.9ms, avg=3.243ms, max calls/s=9 max dur/s=171.1ms max time=171.0ms
+    RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_UNWHITELISTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_WHITELIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    TEMP_WHITELIST_CHANGED: count=8, total=9.4ms, avg=1.177ms, max calls/s=5 max dur/s=9.3ms max time=4.6ms
+    EXEMPT_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    FORCE_ALL_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    FORCE_APP_STANDBY_FEATURE_FLAG_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    IS_UID_ACTIVE_CACHED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    IS_UID_ACTIVE_RAW: count=9, total=0.1ms, avg=0.017ms, max calls/s=3 max dur/s=0.1ms max time=0.1ms
+
+  App Standby Parole: false
+
+  nowRTC=1798026824954=2026-12-23 11:53:44.954 nowELAPSED=205328
+  mLastTimeChangeClockTime=0=1970-01-01 00:00:00.000
+  mLastTimeChangeRealtime=0
+  mLastTickReceived=2026-12-23 11:53:00.025
+  mLastTickSet=2026-12-23 11:53:00.025
+  mLastTickAdded=2026-12-23 11:53:43.600
+  mLastTickRemoved=1970-01-01 00:00:00.000
+
+  Recent TIME_TICK history:
+    2026-12-23 11:53:00.025
+    2026-12-23 11:52:00.082
+    2026-12-23 11:51:00.000
+    2026-12-23 11:50:59.999
+    -
+    -
+    -
+    -
+    -
+    -
+
+  RuntimeStarted=2026-12-23 11:50:34.439
+  Runtime uptime (elapsed): +3m10s515ms
+  Runtime uptime (uptime): +3m10s515ms
+
+  Max wakeup delay: +2m0s0ms
+  Time since last dispatch: +1s481ms
+  N
+===== end daily part 1
+===== daily part 2
+> tool medreminder
+> sleep 1
+> whole med-restart
+  shot med-restart-1
+  shot med-restart-2
+> tap Amoxicillin
+> sleep 2
+> shot med-edit
+  shot med-edit
+> tap Delete this medicine
+  MISS nothing says 'Delete this medicine'
+> sleep 2
+> shot med-deleted
+  shot med-deleted
+===== end daily part 2
+===== daily part 3
+> tool daydiary
+> sleep 2
+> whole diary-open
+  shot diary-open-1
+> try Good day||Good
+  tapped
+> sleep 2
+> whole diary-good
+  shot diary-good-1
+  shot diary-good-2
+  shot diary-good-3
+> tap Record a short message
+> sleep 4
+> shot diary-recording
+  shot diary-recording
+> tap Stop and save
+> sleep 3
+> whole diary-saved
+  shot diary-saved-1
+  shot diary-saved-2
+> tap That's all||Done
+  MISS nothing says 'That's all||Done'
+> sleep 2
+> whole diary-done
+  shot diary-done-1
+  shot diary-done-2
+> tap Review my days
+> sleep 2
+> whole diary-review
+  shot diary-review-1
+> back
+> sleep 1
+> shot diary-review-back
+  shot diary-review-back
+> tap Look back on the month
+> sleep 2
+> whole diary-month
+  shot diary-month-1
+===== end daily part 3
+===== daily part 4
+> tool daydiary
+> sleep 2
+> whole diary-restart
+  shot diary-restart-1
+  shot diary-restart-2
+===== end daily part 4
+===== daily part 5
+> tool brief
+> sleep 2
+> whole brief-open
+  shot brief-open-1
+> try Test run
+  (not there)
+> sleep 3
+> notifs
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+post_frequency{user_id=0,pkg=com.tenzy.toolkit,day=0,count=1,muted=0/1,demoted=0}
+> whole brief-after
+  shot brief-after-1
+> tool pricewatch
+> sleep 1
+> tap Watch a page
+> sleep 1
+> whole price-form
+  shot price-form-1
+  shot price-form-2
+> type 0|https://example.com/
+> back
+> sleep 1
+> tap Check now
+> sleep 10
+> whole price-checked
+  shot price-checked-1
+  shot price-checked-2
+> try Any change||It changes||Changes
+  tapped
+> tap Start watching
+> sleep 3
+> whole price-watching
+  shot price-watching-1
+> try Test run
+  tapped
+> sleep 2
+> notifs
+NotificationRecord(0x0c00b7cb: pkg=com.tenzy.toolkit user=UserHandle{0} id=-1202787007 tag=null importance=3 key=0|com.tenzy.toolkit|-1202787007|null|10167: Notification(channel=pricewatch shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 vis=PRIVATE))
+icon=Icon(typ=RESOURCE pkg=com.tenzy.toolkit id=0x7f0701e3)
+android.title=String (Test · Price Watch)
+android.text=String (example.com is 0. Tap to see it.)
+android.bigText=String (example.com is 0. Tap to see it.)
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+post_frequency{user_id=0,pkg=com.tenzy.toolkit,day=0,count=2,muted=1/2,demoted=0}
+===== end daily part 5

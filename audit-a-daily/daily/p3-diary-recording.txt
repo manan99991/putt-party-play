@@ -1,0 +1,17 @@
+            * {Back} @43,69,169,195
+            Mood Diary @416,101,665,162
+            Mood Diary @335,495,745,596
+            How did today go? One tap saves it — then say why if you like. Private and locked. @95,607,985,723
+            Wednesday, December 23, 2026 @53,792,1027,853
+            Recording — what made it good? @201,1236,880,1297
+            0:04 @462,1297,618,1398
+             {Stop and save} @95,1424,985,1561
+            Stop and save @402,1462,678,1523
+             {Cancel} @442,1561,639,1677
+            Cancel @474,1589,607,1650
+            Today so far: a good day @53,1745,1027,1806
+             {Review my days} @53,1838,1027,1975
+            Review my days @383,1876,698,1937
+             {Look back on the month} @53,2001,1027,2138
+            Look back on the month @306,2039,774,2100
+            Ask me every evening @85,2235,858,2274

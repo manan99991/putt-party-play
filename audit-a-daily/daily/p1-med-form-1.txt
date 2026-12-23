@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Medicine Reminders @325,101,756,162
+            Medicine Reminders @185,495,896,596
+            Add a medicine and when you take it — Tenzy reminds you, and you tap Taken right from the alert. Counts pills for a refill alert and can nudge someone who helps. Stays on this phone. @95,607,985,839
+             {Scan the label} @53,908,529,1045
+            Scan the label @152,946,431,1007
+             {From Photos} @550,908,1027,1045
+            From Photos @665,946,912,1007
+            *[field]  @53,1045,1027,1213
+            Medicine name @95,1109,396,1170
+            *[field]  @53,1213,1027,1381
+            Dose — e.g. 1 tablet, 5 ml @95,1277,619,1338
+            *[field]  @53,1381,1027,1549
+            Note — e.g. with food (optional) @95,1445,740,1506
+            When @53,1586,179,1636
+            *Every day @53,1636,282,1762
+            *Some days @298,1636,543,1762
+            *Every few hours @559,1636,892,1762
+            *8:00 AM @53,1767,1027,1888
+             {Add a time} @53,1888,1027,2025
+            Add a time @433,1926,647,1987
+            Stop on a date @53,2095,890,2156
+            Refill @53,2225,164,2274
+!! TWICE  x3
