@@ -67,9 +67,17 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 - German: share pages, receipts and jobs are fully translated (F022).
 - No crash in the app's crash log.
 
-## Describe it, 80 fresh sentences
+## Describe it, 120 fresh sentences
 
-Run through the planner alone, not on a phone. First 40, on the source before 8d401fb43: 26 right, 14 wrong; the owner then fixed those 14. Second 40, on 8d401fb43 or just after: 28 right, 12 wrong, 9 of them without a word on the page. The worst: "supprime le lieu de ma photo et mets-la en noir et blanc" leaves the location in and doesn't say so.
+Run through the planner alone, not on a phone. Each set was new when it was run; the owner then fixed what was wrong in it.
+
+| Set | Right, or plainly said it can't | Wrong | Of those, without a word on the page |
+|---|---|---|---|
+| 1 | 26 of 40 | 14 | 10 |
+| 2 | 28 of 40 | 12 | 9 |
+| 3 | 28 of 40 | 12 | 8 |
+
+A new sentence still goes wrong about 3 times in 10, so the fixes so far help the sentences that were tested, not new ones. Examples from the last set: "turn this english pdf into a spanish audio" makes a photo into a PDF; "make the voices clearer in my recording" writes it out as text.
 
 ## The cases
 
