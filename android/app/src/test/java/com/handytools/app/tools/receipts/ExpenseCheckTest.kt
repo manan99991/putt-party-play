@@ -57,6 +57,8 @@ class ExpenseCheckTest {
     @Test fun aFormsOwnWordsNeverMakeAnItemTheShop() {
         fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).let { assertEquals(t, com.handytools.app.tools.power.CaptureKind.RECEIPT, it.kind); it.merchant }
         assertEquals("", shop("SHOP NAME\n12 Main Street\n12/03/2026\nSandwiches\nSubtotal\nTax\nTotal\n41.95\n41.95\n58.50\n100.45\nThank you"))
+        assertEquals("the day read last", "", shop("SHOP NAME\n12 Main Street\nSandwiches\nSubtotal\nTax\nTotal\nThank you\n12/03/2026\n41.95\n41.95\n58.50\n100.45"))
+        assertEquals("the items read first", "", shop("Sandwiches\nSubtotal\nTax\nTotal\nSHOP NAME\n12 Main Street\n12/03/2026\n41.95\n41.95\n58.50\n100.45"))
         assertEquals("a real name under it is still read", "Harbour Hotel", shop("SHOP NAME\nHarbour Hotel\n12/03/2026\nRoom  41.95\nTax  4.10\nTotal  46.05"))
         assertEquals("CORNER CAFE", shop("CORNER CAFE\n12/02/2026\nSandwiches  13.72\nTax  1.10\nTotal  14.82"))
     }
