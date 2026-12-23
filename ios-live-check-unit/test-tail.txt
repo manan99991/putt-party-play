@@ -1,40 +1,40 @@
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-23 16:59:21.018755-0600 HandyTools[52113:3195666] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-23 16:59:21.018833-0600 HandyTools[52113:3195666] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-23 16:59:22.924891-0600 HandyTools[52113:3195658] [General] Nil tableMap buffer in extractTableBoxes.
-2026-12-23 16:59:23.064462-0600 HandyTools[52113:3195510] [default] CSU exception: Failed to create espresso context.
-2026-12-23 16:59:23.222614-0600 HandyTools[52113:3195510] [default] CSU exception: Failed to create espresso context.
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
-2026-12-23 16:59:24.682010-0600 HandyTools[52113:3195661] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-23 16:59:24.682086-0600 HandyTools[52113:3195661] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
-UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+2026-12-23 17:09:14.704650-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:14.973217-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:14.973355-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.268408-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.270845-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.691190-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.691332-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.842316-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.842418-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.990865-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:15.990933-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.147032-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.147097-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.295374-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.295497-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.449621-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.449686-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.589402-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.589476-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.746865-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:16.746974-0600 HandyTools[52113:3213576] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:17.942421-0600 HandyTools[52113:3212739] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 17:09:17.942517-0600 HandyTools[52113:3212739] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 17:09:17.943051-0600 HandyTools[52113:3212739] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-23 17:09:17.943378-0600 HandyTools[52113:3212739] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:17.943406-0600 HandyTools[52113:3212739] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:17.943620-0600 HandyTools[52113:3212739] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3337
+2026-12-23 17:09:17.943698-0600 HandyTools[52113:3212739] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
+2026-12-23 17:09:17.948457-0600 HandyTools[52113:3213870] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
+2026-12-23 17:09:25.078490-0600 HandyTools[52113:3214056] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:25.078547-0600 HandyTools[52113:3214056] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:25.086764-0600 HandyTools[52113:3214064] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-23 17:09:25.086816-0600 HandyTools[52113:3214064] [] (Fig) signalled err=-12900 at <>:1250
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' passed (115.613 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' started.
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' started.
+2026-12-23 17:09:25.151933-0600 HandyTools[52113:3213608] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
