@@ -228,7 +228,7 @@ private fun Group(content: @Composable () -> Unit) {
 
 @Composable
 private fun Divider2() {
-    Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.75.dp).background(Handy.palette.border.copy(alpha = 0.6f)))
+    Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.75.dp).background(Handy.palette.border))
 }
 
 /** One row of the concepts' grouped list: a coloured icon square, the name, a line or the value, a chevron. */

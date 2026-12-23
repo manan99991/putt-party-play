@@ -180,7 +180,7 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
 
     /** CI screenshot only: flip the in-memory entitlement for the `homepro` capture.
      *  Never written to PremiumCache, so it never persists past the process. */
-    fun setPreviewPremium(v: Boolean) { _isPremium.value = v }
+    fun setPreviewPremium(v: Boolean) { if (!BuildConfig.DEBUG) return; _isPremium.value = v }
 }
 
 /** Tiny cache so the first frame after launch doesn't flash a banner at paying users. */

@@ -143,7 +143,7 @@ val TOOLS = listOf(
     HTool("media", "Media Studio", "Shrink it, cut it out or fix the light", R.drawable.tool_media, R.drawable.card_media,
         listOf("photo","video","shrink","compress","resize","smaller","background","remove","remove background","cut out","cutout","fix","fix a blurry photo","blurry","sharpen","brighten","redact","passport","id","convert","heic","jpg","gif","metadata","exif","send","upload"),
         about = "Shrink photos and videos to a target size, cut out backgrounds, make passport photos, and strip location and metadata — all before you share."),
-    HTool("cleanup", "Clean Up", "Copies, old screenshots and big files", R.drawable.tool_cleanup, R.drawable.card_cleanup,
+    HTool("cleanup", "Clean Up", "Delete copies, old screenshots and big files", R.drawable.tool_cleanup, R.drawable.card_cleanup,
         listOf("clean","cleaner","space","storage","duplicate","duplicates","photos","screenshots","videos","large","big","free up","full","contacts","merge","declutter"),
         about = "Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident."),
     HTool("converter", "Converter", "Photos, PDFs, sound and video as another kind of file", R.drawable.ic_converter, R.drawable.card_converter,
@@ -233,19 +233,19 @@ val TOOLS = listOf(
         listOf("invoice","bill","client","charge","quote","pdf","payment","freelance","receipt","line item"),
         about = "Make a clean PDF invoice or quote, send it, and see what's still unpaid — your details remembered, totals worked out. Made on your phone; 3 a month free.",
         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
-    HTool("shrinkvideos", "Shrink Videos", "Smaller videos, same picture", 0, 0,
+    HTool("shrinkvideos", "Shrink Videos", "Only videos: make the biggest ones smaller", 0, 0,
         listOf("shrink","compress","smaller","video","videos","storage","space","free up","gb","hevc","reduce","big","large","full"),
         about = "Find your biggest videos, make them about half the size (checked frame by frame), keep the new copy or the original, and see the space you got back.",
         tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.VideoLibrary),
-    HTool("shrinkphotos", "Shrink Photos", "Smaller photos, same picture", 0, 0,
+    HTool("shrinkphotos", "Shrink Photos", "Only photos: make the biggest ones smaller", 0, 0,
         listOf("shrink","compress","smaller","photo","photos","pictures","jpeg","jpg","storage","space","free up","reduce","big","large"),
         about = "Find your biggest photos, make them smaller with the same picture (checked over the whole photo), keep the new copy or the original, and see the space you got back.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.PhotoLibrary),
-    HTool("reclaim", "Free up space", "Shrink the biggest photos & videos in bulk", 0, 0,
+    HTool("reclaim", "Free up space", "Shrink the biggest photos and videos together", 0, 0,
         listOf("free up space","free space","gigabytes","storage full","shrink","compress","bulk","batch","biggest","photos","videos","smaller"),
         about = "Scan your phone for the biggest photos and videos, shrink a whole batch at once without losing the picture, see every before and after, then get the space back — the originals go to the bin for 30 days, never deleted for good.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.CleaningServices),
-    HTool("storage", "Storage", "See what's filling your phone", 0, 0,
+    HTool("storage", "Storage", "Only looks: what fills your phone, and how much", 0, 0,
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),
         about = "A clear map of what's using your space — photos, videos, the biggest folders and largest files — so you know what to clear.",
         tint = Color(0xFF10B981), vicon = Icons.Outlined.PieChart),
@@ -497,6 +497,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     // An alert or a shortcut to My stuff opens that tab.
     LaunchedEffect(HomeAsk.tab) { HomeAsk.tab?.let { tab = it; HomeAsk.tab = null } }
 
+    val dark = MaterialTheme.colorScheme.background.let { it.red + it.green + it.blue < 1.5f }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A soft wash in the current theme's primary colour so the home page has some life AND follows
         // the selected theme. It used to paint a fixed dark image, which is why themes never reached it.
@@ -504,7 +505,8 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         // soft wash so a picked theme still shows through.
         Box(
             Modifier.fillMaxSize()
-                .background(Brush.verticalGradient(0f to Color(0xFF7B5CFF).copy(alpha = 0.30f), 0.55f to Color(0xFF2A1F6B).copy(alpha = 0.18f), 1f to Color.Transparent))
+                // On a light page only the violet at the top: the dark middle turned the rest gray.
+                .background(Brush.verticalGradient(0f to Color(0xFF7B5CFF).copy(alpha = if (dark) 0.30f else 0.22f), 0.55f to (if (dark) Color(0xFF2A1F6B).copy(alpha = 0.18f) else Color.Transparent), 1f to Color.Transparent))
         )
         Box(
             Modifier.fillMaxWidth().fillMaxHeight(0.42f).align(Alignment.TopCenter)

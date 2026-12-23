@@ -142,7 +142,7 @@ fun FixItScreen() {
                             Row(Modifier.padding(10.dp).heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Color(kk.hex)))
                                 Spacer(Modifier.width(10.dp))
-                                com.handytools.app.ui.WholeWords(t(kk.title), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
+                                com.handytools.app.ui.WholeWords(t(kk.title), style = androidx.compose.material3.MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
                             }
                         }
                     }

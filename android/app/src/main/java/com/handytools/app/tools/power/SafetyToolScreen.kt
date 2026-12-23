@@ -396,7 +396,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
             }
             if (aiBusy || aiText.isNotEmpty()) {
                 Spacer(Modifier.height(HandyTokens.Space12))
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Handy.palette.border.copy(alpha = 0.35f)).padding(12.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Handy.palette.border).padding(12.dp)) {
                     Text(com.handytools.app.I18n.t("On-device AI"), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = HandyColors.Accent)
                     Text(if (aiBusy) com.handytools.app.I18n.t("On-device AI is reading it too…") else "${aiVerdict?.label ?: ""}. $aiText", fontSize = 14.sp)
                 }
