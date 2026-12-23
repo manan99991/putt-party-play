@@ -44,18 +44,9 @@ object VideoMake {
     }
     private fun item(uri: Uri, effects: List<Effect> = emptyList()) = EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects))
 
-    /** Under [target] bytes, or as near as this phone gets. A second, smaller try when the first lands over. */
-    suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): File? {
-        val tall = MediaEngine.videoHeightPx(ctx, uri)
-        var rate = TextTidy.videoBitrate(target, MediaEngine.videoDurationMs(ctx, uri)); var best: File? = null
-        for (attempt in 0 until 2) {
-            val h = TextTidy.videoHeight(rate)
-            val out = export(ctx, item(uri, if (tall == 0 || tall > h) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (attempt == 0) it * 0.95f else 0.5f + it / 2) }, rate) ?: break
-            val b = best; if (b == null || out.length() < b.length()) { b?.delete(); best = out } else out.delete()
-            if (out.length() in 1..target || rate <= 150_000) break
-            rate = (rate * 0.7).toInt().coerceAtLeast(150_000)
-        }
-        return best
+    /** Under [target] bytes, or as near as this phone gets, and never bigger than it was. */
+    suspend fun shrink(ctx: Context, uri: Uri, target: Long, progress: (Float) -> Unit): Smaller.Video? = Smaller.video(ctx, uri, target) { n, h, rate ->
+        export(ctx, item(uri, if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList()).build(), { progress(if (n == 0) it * 0.9f else 0.9f + 0.05f * (n - 1 + it)) }, rate)
     }
     suspend fun mp4(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).build(), progress)
     suspend fun mute(ctx: Context, uri: Uri, progress: (Float) -> Unit) = export(ctx, item(uri).setRemoveAudio(true).build(), progress)

@@ -1,7 +1,6 @@
 package com.handytools.app.ui
 
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBarsPadding
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -375,7 +374,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val said = query.trim()
             if (said.isEmpty()) return
             if (NotYet.of(said) != null) return               // the card under the box already says it isn't here yet
-            ReminderWords.parse(said)?.let { r ->
+            ReminderWords.asked(said)?.let { r ->
                 val set = OwnReminders.from(r); OwnReminders.add(ctx, set); reminderSet = set; query = ""; return
             }
             onBuild(said)
@@ -422,7 +421,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
             // Asked for something this version doesn't have: say so plainly, with a way to tell the developer.
             NotYet.of(query)?.let { NotYetCard(it, query); return@Column }
-            val remind = ReminderWords.parse(query) != null
+            val remind = ReminderWords.asked(query) != null
             // First, the whole sentence: set it as a reminder, or build a tool that does it.
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
@@ -599,11 +598,11 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         )
         Spacer(Modifier.height(HandyTokens.Space12))
         val shelf = tabs.firstOrNull { it.id == open }
-        LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = androidx.compose.foundation.layout.WindowInsets.navigationBars.asPaddingValues(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             reminder?.let { r -> item { ReminderSetCard(r) { reminder = null } } }
             if (query.isNotBlank()) {
                 val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
-                val said = ReminderWords.parse(query)
+                val said = ReminderWords.asked(query)
                 if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminder = r; query = "" } }
                 else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }
@@ -784,6 +783,7 @@ private fun ResultRow(t: HTool, title: String? = null, onClick: () -> Unit) {
             Text(I18n.t(title ?: HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
             Text(I18n.t(t.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        if (ToolGate.isPro(t.route)) ProMark()
         Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
     }
 }
@@ -821,7 +821,7 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
         Spacer(Modifier.height(2.dp))
-        Text(I18n.t(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+        WholeWords(I18n.t(label), Modifier.padding(horizontal = 2.dp), MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold), ink, maxLines = 1)
     }
 }
 

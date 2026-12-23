@@ -336,7 +336,7 @@ fun TranslateToolScreen() {
     if (faceToFace) FaceToFace(from, to, forMe = log.lastOrNull { it.who == "Them" }?.translated, forThem = log.lastOrNull { it.who == "You" }?.translated,
         speaking = if (listeningLang != null) pendingWho else null, problem = convStatus, onTalk = { tapMic(it) }) { faceToFace = false }
 
-    PowerToolPage(route = "translate", tabs = listOf("Text", "Camera", "Conversation"), selected = tab, onTab = { tab = it }) {
+    PowerToolPage(route = "translate", compactHeader = tab == 1 && camBitmap != null || tab == 0 && output.isNotEmpty(), tabs = listOf("Text", "Camera", "Conversation"), selected = tab, onTab = { tab = it }) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LangPicker("From", from, Modifier.weight(1f)) { from = it }
             IconButton(onClick = { val t = from; from = to; to = t; if (output.isNotEmpty()) { input = output; output = "" } }) {

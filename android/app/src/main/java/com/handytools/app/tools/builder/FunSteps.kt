@@ -404,7 +404,8 @@ object FunSteps {
      * (slightly larger, touching) for a wall of emoji.
      */
     fun mosaic(src: Bitmap, style: String? = null, cell: Int = 28): Bitmap? {
-        val look = TextTidy.mosaicLook(style)
+        // An emoji this phone can't draw would be an empty box in the picture.
+        val look = TextTidy.mosaicLook(style).let { l -> l.copy(emojis = l.emojis.filter { com.handytools.app.ui.OldEmoji.has(it) }) }
         val (cols, rows) = TextTidy.mosaicGrid(src.width.toDouble(), src.height.toDouble(), look.long)
         if (cols <= 0 || rows <= 0) return null
         val pal = palette(look.emojis)

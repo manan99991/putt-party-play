@@ -2,6 +2,7 @@ package com.handytools.app
 
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -21,6 +23,7 @@ import com.handytools.app.tools.builder.ChainTemplates
 import com.handytools.app.tools.builder.Chain
 import com.handytools.app.tools.builder.OwnReminders
 import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.BuilderHandoff
 import com.handytools.app.tools.builder.Step
 import com.handytools.app.tools.cutout.Cutout
 import com.handytools.app.tools.cutout.CutoutComing
@@ -46,7 +49,7 @@ class JoinedFaultsOnDeviceTest {
         com.handytools.app.ui.Onboarding.markSeen(ctx); File(ctx.filesDir, "lists").deleteRecursively(); LookFirst.files = emptyList(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) }
         if (android.os.Build.VERSION.SDK_INT >= 33) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.POST_NOTIFICATIONS) }
     }
-    @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
+    @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; PaperFinds.standIn = null; PaperFinds.patience = 180_000L; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
 
     private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -85,7 +88,7 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("home-search")).performTextInput("remind me to call Mum at 6"); until { says("Set this reminder") }
         assertTrue("no tools under it", com.handytools.app.ui.HomeSearch.find("remind me to call Mum at 6").isEmpty()); assertFalse(says("No tool does that yet.")); Shots.save("joined-remind")
         rule.onNode(hasTestTag("home-build")).performClick(); until { tag("reminder-set-text") }
-        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); Shots.save("joined-remind-set")
+        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); rule.waitForIdle(); Thread.sleep(800); Shots.save("joined-remind-set")
         open?.close(); OwnReminders.remove(ctx, r.id); page("alltools"); until { tag("allhelpers-search") }
         rule.onNode(hasTestTag("allhelpers-search")).performTextInput("remind me to call Mum at 6"); until { tag("allhelpers-remind") }
         rule.onNode(hasTestTag("allhelpers-remind")).performClick(); until { tag("reminder-set-text") }; assertEquals("Call Mum", OwnReminders.load(ctx).single().text)
@@ -138,5 +141,124 @@ class JoinedFaultsOnDeviceTest {
     @Test fun theProductPhotoShowsTheRoughCutOutAndSwapsIt() {
         val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
         until { tag("media-job-6") }; rule.onNode(hasTestTag("media-job-6")).performScrollTo().performClick(); swaps("product", g)
+    }
+
+    @Test fun thePassportPhotoShowsTheRoughCutOutAndSwapsIt() {
+        val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
+        until { tag("media-job-3") }; rule.onNode(hasTestTag("media-job-3")).performScrollTo().performClick()
+        until { says("Crop to passport size") }; rule.onNode(androidx.compose.ui.test.hasContentDescription("Crop to passport size")).performScrollTo().performClick(); swaps("passport", g)
+    }
+
+    // The Pro page with a free trial on offer, and without one
+
+    @Test fun theProPageSaysTheTrialItsLengthAndTheFirstCharge() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false); b.setPreviewTrial(7)
+        try {
+            page("paywall"); until { says("7 days free, then \$29.99 a year") }
+            assertTrue(says("7 days free, then \$2.99 a month")); assertTrue(says("Try Pro free for 7 days"))
+            val day = java.time.LocalDate.now().plusDays(7).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG))
+            assertTrue(day, says("Your first payment is on $day")); assertTrue(says("Cancel before the trial ends")); Thread.sleep(800); Shots.save("joined-pro-trial")
+            b.setPreviewTrial(null); until { says("Go Pro") }
+            assertFalse("no trial is promised", says("days free") || says("trial")); assertFalse(says("first payment")); assertTrue(says("Renews yearly")); Thread.sleep(800); Shots.save("joined-pro-no-trial")
+        } finally { b.setPreviewTrial(null); b.setPreviewPremium(was) }
+    }
+
+    // A slow phone, a locked PDF, an empty file, and what needs Pro
+
+    private fun send(vararg files: File, type: String = "*/*") {
+        val u = ArrayList(files.map { Share.address(ctx, it) })
+        val i = Intent(if (u.size > 1) Intent.ACTION_SEND_MULTIPLE else Intent.ACTION_SEND).setClass(ctx, MainActivity::class.java).setType(type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (u.size > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, u) else i.putExtra(Intent.EXTRA_STREAM, u[0])
+        open = ActivityScenario.launch<MainActivity>(i); rule.waitForIdle()
+    }
+    private fun four() = arrayOf("harbour-cafe.jpg", "pine-hardware.png", "lakeside-books.webp", "corner-market.webp").map { file("receipts/$it") }.toTypedArray()
+    private val slip = "CORNER CAFE\n12/02/2026\nCoffee 13.72\nTax 1.10\nTOTAL 14.82\nVISA 1042\nThank you"
+
+    @Test fun aSlowReaderIsWaitedForAndTheCountIsShown() {
+        val n = java.util.concurrent.atomic.AtomicInteger()
+        PaperFinds.standIn = { Thread.sleep(12_000); val i = n.incrementAndGet(); slip.replace("14.82", "1$i.82").replace("13.72", "1${i - 1}.72").replace("12/02", "12/0$i") }
+        send(*four(), type = "image/*"); until { says("of 4") }; Shots.save("joined-slow-reading")
+        until(150_000) { (0..3).all { tag("receipt-row-$it") } && tag("receipts-to-sheet") }; assertEquals("each read once, none given up on", 4, n.get()); Shots.save("joined-slow-read")
+    }
+
+    @Test fun aReaderThatNeverAnswersSaysWhichAndCanBeTriedAgain() {
+        PaperFinds.patience = 1_500; PaperFinds.standIn = { Thread.sleep(60_000); null }
+        send(*four(), type = "image/*"); until(60_000) { tag("pile-unread") }; assertTrue(says("4 of 4 couldn't be read")); assertTrue("which ones", tag("thumbs")); Shots.save("joined-unread")
+        PaperFinds.standIn = null; PaperFinds.patience = 180_000
+        rule.onNode(hasTestTag("pile-try")).performScrollTo().performClick(); until(150_000) { (0..3).all { tag("receipt-row-$it") } }
+    }
+
+    @Test fun aLockedPdfAsksForItsPasswordAndOpens() {
+        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "locked.pdf")
+        assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
+        send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
+        rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
+        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-pick-note") }
+        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+    }
+
+    // One file out of many, and what's done to it afterwards
+
+    private fun runsAll(c: Chain, files: List<File>, kind: com.handytools.app.tools.builder.Kind) {
+        ctx.cacheDir.listFiles()!!.filter { it.extension == "pdf" }.forEach { it.delete() }
+        val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s; val u = files.map { Share.address(ctx, it) }
+        s.onActivity { a -> a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { ChainRunScreen(c, initialKind = kind, initialMany = u) {} } } }) }
+    }
+    private fun thePdf() = ctx.cacheDir.listFiles()!!.filter { it.extension == "pdf" && it.length() > 0 }
+    private fun pageCount(f: File) = android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { d -> android.graphics.pdf.PdfRenderer(d).use { it.pageCount } }
+
+    @Test fun thirtyPhotosBecomeOnePdfSmallEnoughToSend() {
+        val four = four(); val dir = File(ctx.cacheDir, "joined"); val thirty = (0 until 30).map { i -> four[i % 4].copyTo(File(dir, "p$i." + four[i % 4].extension), true) }
+        runsAll(com.handytools.app.tools.power.ManyPlan.ONE_PDF, thirty, com.handytools.app.tools.builder.Kind.IMAGE)
+        until(240_000) { thePdf().singleOrNull()?.let { pageCount(it) == 30 } == true }; val given = thirty.sumOf { it.length() }; val made = thePdf()[0].length()
+        android.util.Log.i("NEWWORK", "NEWWORK|thirty photos|$given bytes in, $made bytes in the PDF"); assertTrue("$made bytes from $given", made < 30 * 700_000L)
+        until { tag("run-preview") }; rule.onNode(hasText("Save or share")).assertIsDisplayed(); assertFalse("no photos listed under the PDF", tag("batch-1") || tag("batch-more")); Shots.save("joined-thirty-pdf")
+    }
+
+    @Test fun whatComesAfterTheJoinIsDoneToTheOnePdf() {
+        fun shut(f: File) = try { pageCount(f); false } catch (_: SecurityException) { true }
+        val lock = Step(Block.PDF_LOCK, mapOf("password" to "maple7"))
+        runsAll(Chain("photos-lock", "Photos in one locked PDF", listOf(Step(Block.PHOTO_PDF), lock), combine = true), four().toList(), com.handytools.app.tools.builder.Kind.IMAGE)
+        until(120_000) { thePdf().singleOrNull()?.let { shut(it) } == true }
+        val letter = file("files/letter.pdf"); val two = letter.copyTo(File(letter.parentFile, "two.pdf"), true); open?.close(); val said = ChainPlanner.answer("join my pdfs into one and lock it with a password").chain!!
+        runsAll(said.copy(id = "pdfs-lock", steps = said.steps.map { if (it.block == Block.PDF_LOCK) lock else it }), listOf(letter, two), com.handytools.app.tools.builder.Kind.PDF)
+        until(120_000) { thePdf().singleOrNull()?.let { shut(it) } == true }; Shots.save("joined-lock-after")
+    }
+
+    /** A shrink never hands back a bigger file, however often it is asked and however loose the limit. */
+    @Test fun aShrinkNeverGrowsAFile() = kotlinx.coroutines.runBlocking<Unit> {
+        var v = file("files/clip.mov"); val said = StringBuilder()
+        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
+        val made = com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L) { }!!; said.append("video page ${v.length()} > ${made.file.length()}; "); assertTrue(said.toString(), made.file.length() <= v.length())
+        var p = file("receipts/harbour-cafe.jpg")
+        for (i in 1..3) { val b = com.handytools.app.tools.power.MediaEngine.loadImage(ctx, android.net.Uri.fromFile(p))!!; val e = com.handytools.app.tools.power.Smaller.photo(b.bitmap, 2L * 1_048_576, p.length()).bytes
+            said.append("photo ${p.length()} > ${e.size}; "); assertTrue(said.toString(), e.size <= p.length()); p = File(p.parentFile, "again-$i.jpg").also { it.writeBytes(e) } }
+        val pdf = file("files/letter.pdf"); val small = com.handytools.app.tools.power.DocEngine.compress(ctx, android.net.Uri.fromFile(pdf)); said.append("pdf ${pdf.length()} > ${small?.length()}"); assertTrue(said.toString(), small == null || small.length() < pdf.length())
+        android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
+    }
+
+    // Describe it: what can't be done is said at the top, before anything is built
+
+    @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
+        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
+        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("taking a password off a PDF")); assertTrue("the tool that does it", says("For that part, open")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") }; Shots.save("joined-remind-offer")
+        rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
+    }
+
+    @Test fun anEmptyFileIsCalledEmptyAndOfferedNothing() {
+        val none = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "report.pdf").also { it.writeBytes(ByteArray(0)) }
+        send(none, type = "application/pdf"); until { tag("file-empty") }; assertTrue(says("This file is empty")); assertFalse("no tools for it", says("Tools for a PDF") || says("Quick jobs") || tag("file-open")); Shots.save("joined-empty")
+        open?.close(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "fileviewer", listOf(Share.address(ctx, none))) }; page("fileviewer"); until { says("This file is empty") }; assertFalse(says("Hex"))
+    }
+
+    @Test fun toolsThatNeedProSayItInEveryList() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false)
+        fun marks() = rule.onAllNodes(hasTestTag("pro-mark"), useUnmergedTree = true).fetchSemanticsNodes().size
+        try {
+            send(file("tools-b/cat.jpg"), type = "image/jpeg"); until { says("Tools for a photo") }; until { marks() > 3 }; Shots.save("joined-pro-marks")
+            open?.close(); page("alltools"); until { tag("allhelpers-search") }; rule.onNode(hasTestTag("allhelpers-search")).performTextInput("collage"); until { marks() >= 1 }
+            b.setPreviewPremium(true); until { marks() == 0 }
+        } finally { b.setPreviewPremium(was) }
     }
 }

@@ -102,6 +102,7 @@ internal fun DocMergePanel(st: DocMergeState) {
         scope.launch {
             val out = withContext(Dispatchers.IO) { try { block() } catch (_: Exception) { emptyList() } }
             st.working = false
+            if (out.isEmpty() && label == "Compressing") { st.status = Smaller.ALREADY; return@launch }
             if (out.isEmpty()) { st.status = "Couldn't complete that. Check the files and try again."; return@launch }
             Usage.use(ctx, "pdftools", Limits.FREE_PDF_OPS_PER_DAY)
             val total = out.sumOf { it.length() }

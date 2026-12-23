@@ -90,6 +90,27 @@ object PdfShrink {
         false
     }
 
+    /**
+     * Android's PDF maker stores each picture unpacked, about ten times its size as a photo (23 Dec: 55 MB for 5.6 MB of photos). The same file with
+     * its pictures as JPEGs, no longer than [side]; words stay words. The file is left as it was when that saves nothing or can't be done.
+     */
+    fun light(src: File, out: File = src, side: Int = 2400, quality: Int = 85): Boolean = runCatching {
+        val ctx = com.handytools.app.HandyApp.instance; PdfCore.init(ctx)
+        val made = File(ctx.cacheDir, "light-${System.nanoTime()}.pdf")
+        try {
+            PdfMarkup.open(ctx, src).use { doc ->
+                val slots = ArrayList<Slot>(); val seen = IdentityHashMap<COSBase, Boolean>()
+                for (p in doc.pages) p.resources?.let { gather(it, slots, seen) }
+                if (slots.isEmpty()) return false
+                val done = IdentityHashMap<COSBase, PDImageXObject>()
+                for (slot in slots) slot.home.put(slot.name, done.getOrPut(slot.old.cosObject) { smaller(doc, slot.old, side, quality) })
+                doc.save(made)
+            }
+            if (made.length() !in 1 until src.length()) return false
+            made.copyTo(out, overwrite = true); true
+        } finally { made.delete() }
+    }.getOrDefault(false)
+
     /** Every picture a page shows, also those inside its stamps and letterheads. */
     private fun gather(r: PDResources, into: MutableList<Slot>, seen: IdentityHashMap<COSBase, Boolean>) {
         if (seen.put(r.cosObject, true) != null) return

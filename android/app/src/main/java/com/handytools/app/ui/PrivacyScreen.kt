@@ -47,7 +47,7 @@ fun PrivacyScreen() {
             t("Scans, receipts, warranties, invoices, notes and what's in your Vault"),
             t("Voice recordings and what was said in them"),
             t(HealthTools.privacyKept),
-            t("The list Search My Photos makes so it can find your pictures"),
+            t("The list Tenzy makes to find your photos"),
         ), t("Kept in the app's private storage. Deleting the app deletes it. We have no server and can't see it."))
 
         Block(t("Never sent to us"), true, listOf(
@@ -66,7 +66,7 @@ fun PrivacyScreen() {
             t("No ads, free or Pro. No ad code and no advertising ID."),
         ), null)
 
-        Block(t("Payments"), false, listOf(t("Pro is \$2.99 a month or \$29.99 a year, each with a 7-day free trial, billed by Google Play. We never see your card.")), null)
+        Block(t("Payments"), false, listOf(t("Pro is billed by Google Play, which shows the price and any free trial before you pay. We never see your card.")), null)
         Block(t("Permissions"), false, listOf(
             t("Each one is asked for by the tool that needs it."),
             t("Camera: scanning, codes, measuring, Pro Camera, Identify, Color Vision and taking a photo in a tool."),

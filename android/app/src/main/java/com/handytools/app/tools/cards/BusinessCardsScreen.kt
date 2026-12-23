@@ -215,6 +215,8 @@ fun BusinessCardsScreen() {
 
     PowerToolPage("cards", compactHeader = entries.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Cards that were read come first; the ways to add more go under them.
+            val more: @Composable () -> Unit = {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (reading) WorkProgress("Reading your cards…", (progress * 100).toInt(), 100, started)
@@ -228,6 +230,8 @@ fun BusinessCardsScreen() {
                     Text(t("Scan a whole stack in one go — each card becomes its own contact."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
+            }
+            if (entries.isEmpty() || reading) more()
             if (entries.isNotEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -246,6 +250,7 @@ fun BusinessCardsScreen() {
                     androidx.compose.runtime.key(e.id) { CardEditor(e, place, followUp, onRemove = { entries.remove(e) }, onSaved = { msg -> note = msg }) }
                 }
             }
+            if (entries.isNotEmpty() && !reading) more()
             notCards.toList().forEach { txt -> NotACard(txt) { notCards.remove(txt) } }
             note?.let { Text("✓ $it", fontSize = 13.sp, color = Color(0xFF16A34A)) }
             error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }

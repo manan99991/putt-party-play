@@ -123,7 +123,7 @@ fun TermsScreen() {
         }
     }
 
-    PowerToolPage("terms") {
+    PowerToolPage("terms", compactHeader = result != null) {
         OutlinedTextField(text, { text = it }, label = { Text(t("Paste the email or terms here")) }, minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth())
         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(link, { link = it }, label = { Text(t("…or the link to the terms")) }, singleLine = true,

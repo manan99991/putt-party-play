@@ -58,7 +58,7 @@ class GapsOnDeviceTest {
         }
     }
     @Test fun aLimitOfYourOwnAndAGifFromTheMiddle() = runBlocking<Unit> {
-        val f = clip(6); val out = VideoMake.shrink(h.ctx, Uri.fromFile(f), 150_000L) { }!!; assertTrue("${out.length()}", out.length() < f.length() && abs(ms(out) - ms(f)) < 400)
+        val f = clip(6); val out = VideoMake.shrink(h.ctx, Uri.fromFile(f), 150_000L) { }!!.file; assertTrue("${out.length()}", out.length() < f.length() && abs(ms(out) - ms(f)) < 400)
         val gif = MediaEngine.videoToGif(h.ctx, Uri.fromFile(f), 320, maxSpanMs = 2000, speed = 2.0, fromMs = 3000)!!; assertTrue(gif.first.length() > 1000)
     }
     @Test fun theVideoPageStops() {

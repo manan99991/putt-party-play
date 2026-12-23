@@ -398,12 +398,12 @@ fun HandyTheme(content: @Composable () -> Unit) {
 /** The words in a button: centred, and as many lines as they need. A button grows with them, so nothing is ever cut in half. */
 @Composable
 private fun ButtonWords(text: String, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.labelLarge) =
-    WholeWords(com.handytools.app.I18n.t(text), style = style, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    WholeWords(OldEmoji.words(com.handytools.app.I18n.t(text)), style = style, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
 
 /** True when a line ends in the middle of a word ("Camer / a"). Writing without spaces between words may end anywhere. */
 fun splitsAWord(l: androidx.compose.ui.text.TextLayoutResult): Boolean {
     val t = l.layoutInput.text.text
-    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetter() && t[e].isLetter() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
+    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetterOrDigit() && t[e].isLetterOrDigit() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
 }
 
 /** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. The size is settled
@@ -649,7 +649,7 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
     val ctx: Context = LocalContext.current
     FilterChip(
         selected = selected, onClick = { HandyHaptics.light(ctx); onClick() },
-        label = { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
+        label = { Text(OldEmoji.words(com.handytools.app.I18n.t(text)), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
         leadingIcon = leading?.let { { Icon(it, null, Modifier.size(17.dp)) } },
         // clearAndSetSemantics collapses the chip to one node that actually carries the name + selected
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen

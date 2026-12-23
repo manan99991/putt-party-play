@@ -41,14 +41,18 @@ class PagesOnDeviceTest {
         repeat(4) {
             sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (three) "threebutton" else "gestural")
             val end = System.currentTimeMillis() + 10_000
-            while (System.currentTimeMillis() < end) { if (sh("settings get secure navigation_mode").trim() == want) { Thread.sleep(3_000); return }; Thread.sleep(500) }
+            while (System.currentTimeMillis() < end) { if (sh("settings get secure navigation_mode").trim() == want) {
+                // The change before this one may still be on its way: it has to stay so for a while.
+                var held = 0; while (held < 6 && sh("settings get secure navigation_mode").trim() == want) { Thread.sleep(1_000); held++ }
+                if (held == 6) return else break
+            }; Thread.sleep(500) }
         }
         android.util.Log.i("NEWWORK", "NEWWORK|pages|the phone's buttons didn't change to $want")
     }
     private val extra = listOf("home", "settings", "ask", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
         "audioconvert", "audiocompress", "ringtone", "audioedit", "audiomix", "audioclean", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes")
     private val routes = (extra + ALL_TOOLS.map { it.route }).distinct()
-    @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural") }
+    @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); bar(three = false) }
 
     private fun under(n: SemanticsNode, list: ArrayList<SemanticsNode> = ArrayList()): List<SemanticsNode> { n.children.forEach { list += it; under(it, list) }; return list }
     private fun name(n: SemanticsNode): String = (n.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: n.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: under(n).firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() } ?: n.config.getOrNull(SemanticsProperties.TestTag) ?: "?").take(40)
@@ -87,10 +91,10 @@ class PagesOnDeviceTest {
         com.handytools.app.ui.Onboarding.markSeen(ctx); val failed = ArrayList<String>(); var n = 0
         val billing = HandyApp.instance.billing; val was = billing.isPremium.value
         for (r in list) {
-            billing.setPreviewPremium(if (r == "paywall") false else was)          // the plans and their prices, as someone without Pro sees them
+            billing.setPreviewPremium(if (r == "paywall") false else was); billing.setPreviewTrial(if (r == "paywall") 7 else null)          // the plans and their prices, as someone without Pro sees them
             val s = runCatching { ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)) }.getOrNull() ?: run { failed += r; null } ?: continue
             val ok = runCatching {
-                Thread.sleep(1_300); runCatching { rule.waitForIdle() }
+                repeat(6) { Thread.sleep(250); runCatching { rule.waitForIdle() } }
                 if (r == "paywall") { androidx.test.uiautomator.UiDevice.getInstance(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()).wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."))), 15_000); Thread.sleep(900) }
                 Shots.save("page-$setup-${r.replace('/', '_')}"); n++
                 val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots").also { it.mkdirs() }, "faults-$setup.txt").appendText(f.joinToString("") { "$r|$it\n" })
@@ -100,6 +104,7 @@ class PagesOnDeviceTest {
         }
         android.util.Log.i("NEWWORK", "NEWWORK|pages|$setup|photographed $n of ${list.size}, not opened: $failed")
         assertEquals("pages that couldn't be opened", emptyList<String>(), failed)
+        if (setup == "3b" || setup == "big") assertEquals("photographed with the three buttons", "0", sh("settings get secure navigation_mode").trim())
         val file = java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-$setup.txt")
         val broken = file.takeIf { it.exists() }?.readLines().orEmpty().filter { "|split word: " in it || "|loses words: " in it }.distinct()
         broken.forEach { android.util.Log.i("NEWWORK", "NEWWORK|broken|$setup|$it") }
@@ -114,28 +119,40 @@ class PagesOnDeviceTest {
         "billsplit" to "tools-a/receipt1.jpg", "fitit" to "tools-a/person.jpg", "safety" to "tools-a/letter.jpg", "menu" to "tools-a/menu.jpg", "planner" to "tools-a/board.jpg", "pdfsign" to "files/letter.pdf", "pdfpages" to "files/letter.pdf",
         "video" to "files/standard.mp4", "audioedit" to "tools-b/nodate.m4a", "converter" to "tools-a/table.jpg", "terms" to "tools-a/letter.jpg", "fileviewer" to "files/data.csv")
     private fun filled(setup: String) {
-        com.handytools.app.ui.Onboarding.markSeen(ctx); val failed = ArrayList<String>(); val inst = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        com.handytools.app.ui.Onboarding.markSeen(ctx); val failed = ArrayList<String>(); val lost = ArrayList<String>(); val inst = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         for ((r, path) in things) {
+            fun words(): Set<String> = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes().flatMap { n -> n.config[SemanticsProperties.Text].map { it.text } }.toSet()
+            // The page with nothing in it, to know the file by what it adds.
+            val bare = runCatching { ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)).use { repeat(8) { Thread.sleep(250); runCatching { rule.waitForIdle() } }; words() } }.getOrDefault(emptySet())
             val ok = runCatching {
                 inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, r, listOf(com.handytools.app.tools.Share.address(ctx, asset(path)))) }
                 ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)).use {
                     // Until it stops working, as a person waits: at most 40 s.
+                    // The page only draws and works while the test lets its clock run, so it's nudged all the time instead of slept on:
+                    // asleep, most tools stood there with nothing in them.
+                    fun live(ms: Long) { val t = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < t) { runCatching { rule.waitForIdle() }; Thread.sleep(150) } }
                     val end = System.currentTimeMillis() + 30_000
-                    while (!com.handytools.app.tools.ToolInbox.empty && System.currentTimeMillis() < end) Thread.sleep(300)      // the page has it
-                    Thread.sleep(8_000); var left = 40
-                    while (left-- > 0 && rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().any { n -> n.config[SemanticsProperties.ProgressBarRangeInfo].let { p -> p.current == 0f && p.range.start == p.range.endInclusive } }) Thread.sleep(1_000)
+                    while (!com.handytools.app.tools.ToolInbox.empty && System.currentTimeMillis() < end) live(300)      // the page has it
+                    live(8_000); var left = 40
+                    while (left-- > 0 && rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().any { n -> n.config[SemanticsProperties.ProgressBarRangeInfo].let { p -> p.current == 0f && p.range.start == p.range.endInclusive } }) live(1_000)
                     Shots.save("full-$setup-$r")
+                    val new = words() - bare
+                    android.util.Log.i("NEWWORK", "NEWWORK|filled|$r|${com.handytools.app.tools.ToolInbox.empty}|" + new.take(8).joinToString(" ; ") { it.take(40) })
+                    if (!com.handytools.app.tools.ToolInbox.empty || new.size < 2) lost += r
                     val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-full-$setup.txt").appendText(f.joinToString("") { x -> "$r|$x\n" })
                 }
             }
             if (ok.isFailure) failed += "$r (${ok.exceptionOrNull()?.javaClass?.simpleName})"
         }
         assertEquals("tools that couldn't show what they were given", emptyList<String>(), failed)
+        assertEquals("tools whose page doesn't show the file they were handed", emptyList<String>(), lost)
     }
     @Test fun withThingsInThem() { bar(three = true); filled("3b") }
     @Test fun a3Buttons() { bar(three = true); look("3b") }
     @Test fun gestures() { bar(three = false); look("gest", listOf("home", "settings", "builder", "collage", "receipts", "paywall", "autoruns", "contacts", "scancsv", "translate", "onboarding", "fileviewer", "vault", "docs", "wallet", "shortcut", "alltools", "procam", "codes", "pdfsign")) }
     @Test fun bigText() { bar(three = true); sh("wm size 1080x2340"); sh("wm density 480"); sh("settings put system font_scale 1.3"); Thread.sleep(4_000); look("big") }
+    /** The largest text the phone has. */
+    @Test fun hugeText() { bar(three = true); sh("settings put system font_scale 2.0"); Thread.sleep(4_000); look("huge") }
     @Test fun lightTheme() {
         val was = com.handytools.app.ui.ThemeStore.load(ctx); val light = com.handytools.app.ui.TenzyTheme.DAYLIGHT
         com.handytools.app.ui.ThemeStore.set(ctx, light)

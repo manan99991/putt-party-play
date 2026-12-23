@@ -345,7 +345,8 @@ fun StickerMakerScreen() {
                 when {
                     animated && moving.isNotEmpty() -> Playing(moving, Modifier.fillMaxSize().padding(8.dp).testTag("sticker-preview"), t("Animated sticker") + ": " + t(motion.title))
                     !animated && preview != null -> Image(preview!!.asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp).testTag("sticker-preview"), contentScale = ContentScale.Fit)
-                    else -> CircularProgressIndicator(color = HandyColors.Accent)
+                    // The cut-out itself, while its style is being drawn.
+                    else -> Image(subjects.first().asImageBitmap(), t("Your sticker"), Modifier.fillMaxSize().padding(12.dp), contentScale = ContentScale.Fit)
                 }
             }
 

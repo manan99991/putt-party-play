@@ -212,6 +212,8 @@ class PileLook {
     var took by mutableStateOf(0.0)
     val done: Boolean get() = looked >= of || stopped
     fun change(at: Int, s: Slip) { slips[at] = s }
+    /** The ones the reader never answered for, once it has finished or was stopped. */
+    fun unread(of: List<Uri>): List<Uri> = if (!done || of.isEmpty()) emptyList() else of.filter { kinds[it] == PileKind.UNREAD || it !in kinds && (stopped || this.of > 0) }
 
     internal fun take(u: Uri, s: PaperFinds.Seen) {
         s.card?.let { cards[u] = it }
@@ -310,7 +312,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                 val unread = uris.count { look.kinds[it] == PileKind.UNREAD || it !in look.kinds }
                 val other = uris.count { look.kinds[it].let { k -> k != null && k != PileKind.RECEIPT && k != PileKind.UNREAD } }
                 if (other > 0) Note(count(other, "1 photo isn't a receipt, so it's left out.", "%d photos aren't receipts, so they're left out."), "receipts-unread")
-                if (unread > 0) Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Note(count(unread, "1 photo couldn't be read just now.", "%d photos couldn't be read just now.")) }
+                if (unread > 0) Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Column { Note(count(unread, "1 photo couldn't be read just now.", "%d photos couldn't be read just now.")); ThumbRow(uris.filter { look.kinds[it] == PileKind.UNREAD || it !in look.kinds }, named = false) } }
                     HTextButton("Try again", Modifier.testTag("receipts-try")) { look.stopped = false; look.turn++ } }
                 if (list.isEmpty() && unread == 0) Text(I18n.t("No receipts here"), Modifier.testTag("receipts-none"), style = MaterialTheme.typography.titleSmall)
             }
@@ -353,12 +355,24 @@ private fun LookBar(look: PileLook) {
 @Composable
 private fun Reading(look: PileLook, papers: Boolean = false) {
     Text(I18n.t(if (papers) "Looking at what's in them…" else "Looking for receipts…"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+    Text(I18n.t(if (papers) "File %1\$d of %2\$d" else "Reading photo %1\$d of %2\$d").replace("%1\$d", "${minOf(look.of, look.looked + 1)}").replace("%2\$d", "${look.of}"), Modifier.testTag("pile-count"), style = MaterialTheme.typography.titleSmall)
     LookBar(look)
+    HTextButton("Stop", Modifier.testTag("pile-stop")) { look.stopped = true }
+}
+
+/** What couldn't be read, shown so it's known which, with another go. */
+@Composable
+internal fun UnreadCard(which: List<Uri>, of: Int, look: PileLook) = HCard(Modifier.fillMaxWidth().testTag("pile-unread")) {
+    Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+        Text(if (look.stopped) I18n.fmt("Stopped. %1\$d of %2\$d weren't read.", which.size, of) else I18n.fmt("%1\$d of %2\$d couldn't be read", which.size, of), style = MaterialTheme.typography.titleMedium)
+        ThumbRow(which, named = false)
+        HPrimaryButton("Try again", Modifier.testTag("pile-try")) { look.stopped = false; look.turn++ }
+    }
 }
 
 /** A job as a card: what it does, and one line on what comes out. */
 @Composable
-internal fun JobCard(j: ManyPlan.Job, onClick: () -> Unit) = OptionRow(iconFor(j), j.title, j.line, Modifier.testTag("job-${j.id}"), onClick = onClick)
+internal fun JobCard(j: ManyPlan.Job, onClick: () -> Unit) = OptionRow(iconFor(j), j.title, j.line, Modifier.testTag("job-${j.id}"), pro = j.route?.let { com.handytools.app.ui.ToolGate.isPro(it) } == true, onClick = onClick)
 
 private fun iconFor(j: ManyPlan.Job): ImageVector? = when {
     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
@@ -419,6 +433,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
         Column(Modifier.onPlaced { top = it.positionInParent().y.toInt() }.onSizeChanged { if (tall >= 0 && scroll.value > top) scroll.dispatchRawDelta((it.height - tall).toFloat()); tall = it.height }) { when {
             receipts -> { ReceiptsCard(papers, look); led += "receipts" }
             !look.done -> HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { Reading(look, photos.isEmpty()) } }
+            look.unread(papers).isNotEmpty() && lead == null -> { UnreadCard(look.unread(papers), papers.size, look) }
             lead == PileKind.CARD -> {
                 led += "cards"
                 val names = papers.mapNotNull { look.cards[it]?.let { c -> c.name.ifBlank { c.company } } }

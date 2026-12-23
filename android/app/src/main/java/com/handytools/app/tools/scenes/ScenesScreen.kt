@@ -176,7 +176,7 @@ fun ScenesScreen() {
             }
             Spacer(Modifier.height(10.dp))
             HSecondaryButton("Surprise me", enabled = !working && person != null) { scene = Scenes.surprise(scene?.id) { Random.nextInt(it) }; seed = Random.nextInt(1, 1_000_000); draw() }
-        } else if (photo == null) ExampleCard("Anyone, cut out of their own photo and dropped into a scene — in jail, on a wanted poster, floating in space.") {
+        } else if (photo == null) ExampleCard("The person is cut out and put in the scene.") {
             Column {
                 Text("🚔 " + I18n.t("In jail") + "  ·  🤠 " + I18n.t("Wanted poster") + "  ·  🚀 " + I18n.t("In space"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
                 Text(I18n.t("Pick a photo, then a scene — one tap each."), fontSize = 12.sp, color = Handy.palette.textSecondary)

@@ -139,7 +139,7 @@ object AnimateRender {
             }
             page?.let { doc.finishPage(it) }
             out.parentFile?.mkdirs()
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
             out.length() > 0
         } catch (e: Throwable) {
             android.util.Log.e("Animate", "flipbook failed", e); false

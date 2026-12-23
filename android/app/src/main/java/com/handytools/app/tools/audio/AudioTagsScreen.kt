@@ -252,7 +252,7 @@ fun AudioTagsScreen() {
                 cur == null -> {
                     SoundPickCard("Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you.",
                         note = "Named from what's said in it, on your phone. Nothing is uploaded.", multiple = true) { if (it.size > 1) many = it else { file = it.first(); listen(it.first()) } }
-                    ExampleCard("AUD-20261203-WA0004.m4a", "No name, no cover", "Plumber quote for kitchen sink")
+                    ExampleCard("AUD-WA0004.m4a", "No name, no cover", "Plumber quote for kitchen sink")
                 }
                 else -> {
                     FileRow(cur.second, "") { file = null; guessJob.cancel(); guessJob.clear(); job.clear() }

@@ -17,6 +17,12 @@ class PreviewSwitchTest {
         val uses = src.walkTopDown().filter { it.extension == "kt" && it.name != "BillingManager.kt" }.flatMap { f -> f.readLines().filter { "setPreviewPremium(" in it } }.toList()
         assertTrue(uses.isNotEmpty() && uses.all { "BuildConfig.DEBUG" in it })
     }
+    @Test fun aMadeUpTrialCantShowOutsideADebugBuild() {
+        val code = File(src, "com/handytools/app/billing/BillingManager.kt").readText()
+        assertTrue(code.contains("fun setPreviewTrial(days: Int?) { if (!BuildConfig.DEBUG) return; ")); assertTrue(code.contains("if (BuildConfig.DEBUG) _previewTrial.value?.let { return it }"))
+        assertEquals("set in one place", 1, Regex("_previewTrial\\.value = ").findAll(code).count())
+        assertTrue("nothing in the app uses it", src.walkTopDown().filter { it.extension == "kt" && it.name != "BillingManager.kt" }.none { "setPreviewTrial(" in it.readText() })
+    }
     @Test fun releaseBuildsAreNotDebuggable() {
         val gradle = listOf(File("build.gradle.kts"), File("app/build.gradle.kts")).first { it.exists() }.readText()
         assertTrue(!gradle.contains("isDebuggable = true"))

@@ -118,7 +118,7 @@ object HomeInventory {
             text(tr("Added") + " " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(i.added)), 284f, top + 92f, 11f, grey = true, c = c)
         }
         doc.finishPage(page)
-        out.outputStream().use { doc.writeTo(it) }
+        out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         doc.close()
     }
 }

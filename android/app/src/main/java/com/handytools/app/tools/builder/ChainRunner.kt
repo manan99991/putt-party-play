@@ -51,46 +51,21 @@ object ChainRunner {
     /** One PDF with a page per picture. "auto" makes each page the shape of its picture (long side 842 pt);
      * "a4"/"letter" fit each picture, centred with a margin, onto a fixed A4 or US-Letter page. */
     fun onePdf(pages: List<android.graphics.Bitmap>, onePage: Boolean = false, pageSize: String = "auto"): ByteArray {
-        val fixed: Pair<Int, Int>? = when (pageSize) { "a4" -> 595 to 842; "letter" -> 612 to 792; else -> null }
-        val doc = android.graphics.pdf.PdfDocument()
         if (onePage && pages.size > 1) {
             // Every picture on one A4-shaped sheet, stacked top to bottom, each as large as fits (both sides of an ID).
-            val w = 595; val h = 842
-            val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, 1).create())
+            val w = 1240; val h = 1754
+            val sheet = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888); val canvas = android.graphics.Canvas(sheet).apply { drawColor(android.graphics.Color.WHITE) }
             val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-            TextTidy.slots(pages.size, w.toFloat(), h.toFloat(), 34f).forEachIndexed { i, s ->
+            TextTidy.slots(pages.size, w.toFloat(), h.toFloat(), 71f).forEachIndexed { i, s ->
                 val bmp = pages[i]
                 val k = minOf((s[2] - s[0]) / bmp.width, (s[3] - s[1]) / bmp.height)
                 val bw = bmp.width * k; val bh = bmp.height * k
                 val cx = (s[0] + s[2]) / 2f; val cy = (s[1] + s[3]) / 2f
-                page.canvas.drawBitmap(bmp, null, android.graphics.RectF(cx - bw / 2f, cy - bh / 2f, cx + bw / 2f, cy + bh / 2f), paint)
+                canvas.drawBitmap(bmp, null, android.graphics.RectF(cx - bw / 2f, cy - bh / 2f, cx + bw / 2f, cy + bh / 2f), paint)
             }
-            doc.finishPage(page)
-            val out = java.io.ByteArrayOutputStream(); doc.writeTo(out); doc.close()
-            return out.toByteArray()
+            return JpegPdf.make(listOf(JpegPdf.page(sheet)), "auto").also { sheet.recycle() }
         }
-        pages.forEachIndexed { i, bmp ->
-            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
-            if (fixed != null) {
-                val (pw, ph) = fixed
-                val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(pw, ph, i + 1).create())
-                page.canvas.drawColor(android.graphics.Color.WHITE)
-                val margin = 24f
-                val k = minOf((pw - 2 * margin) / bmp.width, (ph - 2 * margin) / bmp.height)
-                val bw = bmp.width * k; val bh = bmp.height * k
-                val left = (pw - bw) / 2f; val top = (ph - bh) / 2f
-                page.canvas.drawBitmap(bmp, null, android.graphics.RectF(left, top, left + bw, top + bh), paint)
-                doc.finishPage(page)
-            } else {
-                val scale = 842f / maxOf(bmp.width, bmp.height)
-                val w = (bmp.width * scale).toInt().coerceAtLeast(1); val h = (bmp.height * scale).toInt().coerceAtLeast(1)
-                val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(w, h, i + 1).create())
-                page.canvas.drawBitmap(bmp, null, android.graphics.Rect(0, 0, w, h), paint)
-                doc.finishPage(page)
-            }
-        }
-        val out = java.io.ByteArrayOutputStream(); doc.writeTo(out); doc.close()
-        return out.toByteArray()
+        return JpegPdf.make(pages.map { JpegPdf.page(it) }, pageSize)
     }
 
     /**
@@ -363,7 +338,7 @@ object ChainRunner {
                     TextTidy.tableCsv(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
-                    val e = MediaEngine.shrinkToBytes(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong())
+                    val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong(), input.size)
                     Outcome.Done(Payload.Doc(e.bytes, "jpg"))
                 }
                 b == Block.STAMP && input is Payload.Pic -> {

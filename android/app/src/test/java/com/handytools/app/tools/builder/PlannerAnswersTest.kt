@@ -15,6 +15,23 @@ class PlannerAnswersTest {
         return if (fits) null else said
     }
     @Test fun theTestersJobs() { assertEquals(emptyList<String>(), PlannerCases.tester.mapNotNull { (a, n) -> wrong(a, n) }) }
+    /** "Take the password off a pdf and shrink it" was built as shrink and LOCK: a job is never taken for its opposite, and what isn't done is named. */
+    @Test fun aJobIsNeverTakenForItsOpposite() {
+        assertEquals(emptyList<String>(), PlannerCases.opposites.mapNotNull { (ask, need, never) ->
+            val a = ChainPlanner.answer(ask); val has = a.chain?.steps?.map { it.block.name }.orEmpty()
+            wrong(ask, need) ?: never.split(",").filter { it in has }.takeIf { it.isNotEmpty() }?.let { "$ask -> $has" } ?: if (never == "!" && a.cannot.isNotEmpty()) "$ask -> cannot=${a.cannot}" else null
+        })
+    }
+    @Test fun fasterIsNotSlower() {
+        fun speed(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]
+        assertTrue(speed("speed up my slow motion video")!!.startsWith("fast")); assertEquals("slow", speed("slow down my fast video"))
+    }
+    /** A real word is never taken for a slip of another; a slip still is. */
+    @Test fun realWordsStayAsTheyAre() {
+        for (w in listOf("contract", "silences", "films", "block", "sharp", "college", "planet", "quite", "project", "training", "sheep")) assertEquals(w, PlannerWords.fix(w).let { if (w == "silences" && it == "silent") "changed" else it })
+        assertEquals("receipt", PlannerWords.fix("reciept")); assertEquals("watermark", PlannerWords.fix("watermrk"))
+        assertEquals(listOf("“make it louder”"), ChainPlanner.answer("trim my recording and make it louder").cannot)       // the other tool's part is named
+    }
     @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
     @Test fun everydayRequests() {
         // A request one of Tenzy's own tools does better goes there.

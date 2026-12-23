@@ -102,7 +102,7 @@ fun FixItScreen() {
 
     BackHandler(enabled = open != null || kind != null) { if (open != null) open = null else kind = null }
 
-    PowerToolPage("fixit") {
+    PowerToolPage("fixit", compactHeader = image != null || open != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HPrimaryButton("Photograph", Modifier.weight(1f), enabled = !busy) { camera() }
             HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }

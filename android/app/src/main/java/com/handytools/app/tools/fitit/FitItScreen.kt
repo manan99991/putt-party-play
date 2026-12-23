@@ -117,7 +117,7 @@ fun FitItScreen() {
         if (d != null && f != null) runCatching { ctx.contentResolver.openOutputStream(d)?.use { o -> f.inputStream().use { i -> i.copyTo(o) } } }
     }
 
-    PowerToolPage("fitit") {
+    PowerToolPage("fitit", compactHeader = uri != null) {
         val k = kind
         if (k == null) {
             HPrimaryButton("From Photos") { media.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
@@ -175,7 +175,7 @@ fun FitItScreen() {
                 when (k) {
                     FitKind.PHOTO -> {
                         val img = withContext(Dispatchers.IO) { u?.let { MediaEngine.loadImage(ctx, it, 6000) } }
-                        val r = img?.let { withContext(Dispatchers.Default) { FitEngine.photo(it.bitmap, t) { p -> progress = p } } }
+                        val r = img?.let { withContext(Dispatchers.Default) { FitEngine.photo(it.bitmap, if (srcBytes > 0) minOf(t, srcBytes) else t) { p -> progress = p } } }
                         if (r == null) note = I18n.f("Couldn't get this photo under %@ without ruining it. Try a slightly larger limit.", FitPlan.format(t))
                         else {
                             val f = File(File(ctx.cacheDir, "fitit").also { it.mkdirs() }, MediaEngine.baseName(srcName) + " (fitted).jpg").also { it.writeBytes(r.bytes) }

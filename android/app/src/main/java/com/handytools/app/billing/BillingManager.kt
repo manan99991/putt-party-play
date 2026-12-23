@@ -87,8 +87,14 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
         return pct.takeIf { it > 0 }
     }
 
+    /** For test pictures only, where there is no Google Play to offer a trial: a build people get returns before it does anything. */
+    private val _previewTrial = MutableStateFlow<Int?>(null)
+    val previewTrial: StateFlow<Int?> = _previewTrial
+    fun setPreviewTrial(days: Int?) { if (!BuildConfig.DEBUG) return; _previewTrial.value = days }
+
     /** Days of free trial a plan really offers this person right now (null when none). */
     fun trialDays(yearlyPlan: Boolean): Int? {
+        if (BuildConfig.DEBUG) _previewTrial.value?.let { return it }
         val ph = offerOf(if (yearlyPlan) _yearly.value else _monthly.value)?.pricingPhases?.pricingPhaseList
             ?.firstOrNull { it.priceAmountMicros == 0L } ?: return null
         return com.handytools.app.billing.trialDays(ph.billingPeriod)

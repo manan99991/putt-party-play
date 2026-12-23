@@ -249,12 +249,13 @@ fun MediaToolScreen() {
     }
 
     /** One export for shrink, remux and audio. True when it worked; [onFail] says why not. */
-    suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, onFail: (String) -> Unit): Boolean {
+    suspend fun export(edited: EditedMediaItem, configure: (Transformer.Builder) -> Transformer.Builder, outName: String, mime: String, kind: MediaEngine.Kind, /** Looks at what was made before it counts; false throws it away. */ keep: (File) -> Boolean = { true }, onFail: (String) -> Unit): Boolean {
         val out = File(ctx.cacheDir, outName)
         working = true; progress = 0f; status = null; statusIsError = false; kept = null
         val why = VideoJob.run({ progress = it }) { l -> configure(Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS)).addListener(l).build().also { it.start(edited, out.absolutePath) } }
         working = false; progress = null
         if (why != null) { onFail(why); return false }
+        if (!keep(out)) { out.delete(); return false }
         resultBytes = out.length(); resultDims = withContext(Dispatchers.IO) { if (kind == MediaEngine.Kind.VIDEO) MediaEngine.videoDims(ctx, Uri.fromFile(out)) else "audio" }
         ready += Ready(out, mime, kind)
         Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
@@ -281,24 +282,21 @@ fun MediaToolScreen() {
         // bits = budget × 8, kept to ~88% so the container + audio track still fit, divided by the
         // clip's length in seconds. Clamp so a very short clip doesn't balloon and a long one stays
         // watchable. A resolution-only target (budget 0) keeps the encoder's own quality.
-        val configure: (Transformer.Builder) -> Transformer.Builder = { b ->
-            b.setVideoMimeType(MimeTypes.VIDEO_H264)
-            if (budget > 0L) {
-                val durMs = MediaEngine.videoDurationMs(ctx, v)
-                if (durMs > 0L) {
-                    val bits = (budget.toDouble() * 8.0 * 0.88) / (durMs / 1000.0)
-                    val bps = bits.toInt().coerceIn(200_000, 12_000_000)
-                    b.setEncoderFactory(
-                        DefaultEncoderFactory.Builder(ctx)
-                            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bps).build())
-                            .build()
-                    )
-                }
-            }
-            b
+        // Left to itself the phone's encoder made a 15.2 MB video 20.3 MB, so the bitrate is always set, under what the video has now.
+        val had = MediaEngine.sizeOf(ctx, v); val durMs = MediaEngine.videoDurationMs(ctx, v)
+        fun configure(attempt: Int): (Transformer.Builder) -> Transformer.Builder = { b ->
+            b.setVideoMimeType(MimeTypes.VIDEO_H264).setEncoderFactory(DefaultEncoderFactory.Builder(ctx)
+                .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(Smaller.rate(budget, had, durMs, attempt)).build()).build())
         }
         val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
-        return export(edited, configure, "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail("Couldn't shrink this video ($why).") }
+        for (attempt in 0 until 3) {
+            var bigger = false
+            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> (had <= 0L || f.length() < had).also { bigger = !it } }) { why -> fail("Couldn't shrink this video ($why).") }
+            if (ok) return true
+            if (!bigger) return false
+        }
+        info("This video is already as small as it gets without spoiling it. Your original is unchanged.")
+        return false
     }
 
     fun shrink() {
@@ -307,12 +305,14 @@ fun MediaToolScreen() {
             working = true; status = null; ready.clear(); kept = null
             job = page.long {
                 val enc = withContext(Dispatchers.IO) {
-                    if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]) else MediaEngine.shrinkToBytes(p.bitmap, SHRINK_KB[shrinkSel] * 1024)
+                    if (SHRINK_PX[shrinkSel] > 0) MediaEngine.shrinkToPx(p.bitmap, SHRINK_PX[shrinkSel]).let { e -> if (p.bytes > 0 && e.bytes.size >= p.bytes) Smaller.photo(p.bitmap, p.bytes, p.bytes) else e }
+                    else Smaller.photo(p.bitmap, SHRINK_KB[shrinkSel] * 1024, p.bytes)
                 }
                 val preview = withContext(Dispatchers.IO) { android.graphics.BitmapFactory.decodeByteArray(enc.bytes, 0, enc.bytes.size) } ?: p.bitmap
                 val hit = SHRINK_KB[shrinkSel] == 0L || enc.bytes.size <= SHRINK_KB[shrinkSel] * 1024
                 finishImage(enc.bytes, "${MediaEngine.baseName(p.name)}-small.jpg", "image/jpeg", preview, "${enc.width}×${enc.height}", false, "media_img", Limits.FREE_CONVERT_PER_DAY)
                 if (!hit) info("Got it to ${MediaEngine.human(enc.bytes.size.toLong())} — as small as it goes without wrecking it.")
+                else if (SHRINK_KB[shrinkSel] > 0 && p.bytes in 1..SHRINK_KB[shrinkSel] * 1024) info(com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(p.bytes)))
             }
             return
         }
@@ -420,13 +420,15 @@ fun MediaToolScreen() {
                 val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
                 finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img".takeIf { count }, Limits.FREE_CONVERT_PER_DAY)
                 if (fg == null) info("Couldn't cut the person out cleanly, so this is a centered crop at the right ratio.")
+                else if ((got as? Cutout.Result.Cut)?.rough == true) info(Cutout.ROUGH)
             }
             val got = Cutout.first(ctx, p.bitmap, whole = true); show(got, count = true)
             if (got != null && (got as? Cutout.Result.Cut)?.rough != true) return@long
             val shown = passportResult
             fun same() = !working && photo === p && passportResult === shown && passportSel == PASSPORT.indexOf(spec)
-            page.calm = true
-            if (!Cutout.wait(ctx) || !same()) return@long
+            coming = true; page.calm = true
+            val came = try { Cutout.wait(ctx) } finally { coming = false }
+            if (!came || !same()) return@long
             val better = Cutout.of(ctx, p.bitmap, whole = true)
             if (better is Cutout.Result.Cut && !better.rough && same()) show(better, count = false)
         }
@@ -644,6 +646,7 @@ fun MediaToolScreen() {
                 QuotaNote(imgRoom, "photos")
                 Spacer(Modifier.height(12.dp))
                 HPrimaryButton(if (working) "Cropping…" else "Crop to passport size", enabled = hasPhoto && !working && imgRoom) { cropPassport() }
+                if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = result != null, modifier = Modifier.padding(top = 8.dp))
                 if (passportResult != null) {
                     if (passportChecks.isNotEmpty()) {
                         SectionLabel(com.handytools.app.I18n.t("Quick check"))

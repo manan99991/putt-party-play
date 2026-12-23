@@ -106,7 +106,7 @@ fun FaceEmojiScreen() {
         }
     }
 
-    PowerToolPage("faceemoji") {
+    PowerToolPage("faceemoji", compactHeader = photo != null) {
         val img = photo
         if (img == null) {
             HCard(Modifier.fillMaxWidth()) {

@@ -103,7 +103,7 @@ fun MemeScreen() {
         previews.clear(); previews.putAll(made)
     }
 
-    PowerToolPage("meme") {
+    PowerToolPage("meme", compactHeader = photo != null) {
         val p = photo
         if (p == null) {
             HCard(Modifier.fillMaxWidth()) {

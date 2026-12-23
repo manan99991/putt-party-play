@@ -202,7 +202,7 @@ internal object DocEngine {
                 doc.finishPage(page)
             }
             val f = outFile(ctx, "Tenzy-scan")
-            FileOutputStream(f).use { doc.writeTo(it) }
+            FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
             return f
         } catch (_: Exception) {
             return null
@@ -292,7 +292,7 @@ internal object DocEngine {
                 doc.finishPage(page)
             }
             val f = outFile(ctx, "Tenzy-scan")
-            FileOutputStream(f).use { doc.writeTo(it) }
+            FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
             return f
         } catch (_: Exception) {
             return null
@@ -444,7 +444,7 @@ internal object DocEngine {
             }
             if (n == 0) return null
             val f = outFile(ctx, "Tenzy-signed")
-            FileOutputStream(f).use { doc.writeTo(it) }
+            FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
             return f
         } catch (_: Exception) {
             return null
@@ -468,7 +468,7 @@ internal object DocEngine {
             }
             if (n == 0) return null
             val f = outFile(ctx, "Tenzy-merged")
-            FileOutputStream(f).use { doc.writeTo(it) }
+            FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
             return f
         } catch (_: Exception) { return null } finally { doc.close() }
     }
@@ -489,7 +489,7 @@ internal object DocEngine {
                 }
                 if (n > 0) {
                     val f = outFile(ctx, "Tenzy-pages")
-                    FileOutputStream(f).use { doc.writeTo(it) }
+                    FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
                     out += f
                 }
                 doc.close()
@@ -501,7 +501,7 @@ internal object DocEngine {
                         page.canvas.drawBitmap(bmp, 0f, 0f, null)
                         doc.finishPage(page)
                         val f = File(ctx.cacheDir, "Tenzy-page-${i + 1}-${System.currentTimeMillis()}.pdf")
-                        FileOutputStream(f).use { doc.writeTo(it) }
+                        FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
                         doc.close()
                         out += f
                     }
@@ -511,21 +511,19 @@ internal object DocEngine {
         return out
     }
 
+    /** A smaller copy: the pictures inside first, with the words left as they are; else the pages drawn small. Null when it can't be read or doesn't get smaller. */
     fun compress(ctx: Context, uri: Uri): File? {
-        val doc = PdfDocument(); var n = 0
+        val f = outFile(ctx, "Tenzy-small"); val src = File(ctx.cacheDir, "small-in-${System.nanoTime()}.pdf")
         try {
-            eachPage(ctx, uri, 1.3f) { bmp, _ ->
-                val jpeg = ByteArrayOutputStream().also { bmp.compress(Bitmap.CompressFormat.JPEG, 50, it) }.toByteArray()
-                val small = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size) ?: return@eachPage
-                val page = doc.startPage(PdfDocument.PageInfo.Builder(small.width, small.height, ++n).create())
-                page.canvas.drawBitmap(small, 0f, 0f, null)
-                doc.finishPage(page)
-            }
-            if (n == 0) return null
-            val f = outFile(ctx, "Tenzy-small")
-            FileOutputStream(f).use { doc.writeTo(it) }
-            return f
-        } catch (_: Exception) { return null } finally { doc.close() }
+            ctx.contentResolver.openInputStream(uri)?.use { i -> src.outputStream().use { i.copyTo(it) } } ?: return null
+            if (com.handytools.app.tools.fitit.PdfShrink.light(src, f, 1300, 55) && f.length() < src.length() * 0.8) return f
+            val pages = ArrayList<com.handytools.app.tools.builder.JpegPdf.Page>()
+            eachPage(ctx, uri, 1.6f) { bmp, _ -> val o = ByteArrayOutputStream(); bmp.compress(Bitmap.CompressFormat.JPEG, 55, o); pages += com.handytools.app.tools.builder.JpegPdf.Page(o.toByteArray(), bmp.width, bmp.height) }
+            if (pages.isEmpty()) return null
+            val drawn = com.handytools.app.tools.builder.JpegPdf.make(pages)
+            if (drawn.size < (if (f.exists() && f.length() > 0) minOf(f.length(), src.length()) else src.length())) f.writeBytes(drawn)
+            return f.takeIf { it.length() in 1 until src.length() }
+        } catch (_: Exception) { return null } finally { src.delete() }
     }
 
     fun rotate(ctx: Context, uri: Uri, degrees: Int): File? {
@@ -541,7 +539,7 @@ internal object DocEngine {
             }
             if (n == 0) return null
             val f = outFile(ctx, "Tenzy-rotated")
-            FileOutputStream(f).use { doc.writeTo(it) }
+            FileOutputStream(f).use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f)
             return f
         } catch (_: Exception) { return null } finally { doc.close() }
     }

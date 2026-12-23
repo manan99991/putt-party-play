@@ -149,7 +149,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             val r: VResult? = withContext(Dispatchers.IO) {
                 when (m) {
                     VMode.SHRINK -> VideoMake.shrink(ctx, v, under, tell)?.let {
-                        VResult(it, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.length() <= under) null else "Smallest we could make it on this phone.")
+                        VResult(it.file, "video/mp4", MediaEngine.Kind.VIDEO, note = if (it.same) Smaller.ALREADY else if (it.file.length() <= under) null else "Smallest we could make it on this phone.")
                     }
                     VMode.TRIM -> VideoMake.trim(ctx, v, (trimStart * 1000).toLong(), (trimEnd * 1000).toLong(), tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
                     VMode.CONVERT -> VideoMake.mp4(ctx, v, tell)?.let { VResult(it, "video/mp4", MediaEngine.Kind.VIDEO) }
@@ -193,7 +193,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     }
     val askLibrary = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { saveAndBin() }
 
-    PowerToolPage("video") {
+    PowerToolPage("video", compactHeader = source != null) {
         if (source == null) {
             Spacer(Modifier.size(14.dp))
             HPrimaryButton(I18n.t("Choose a video"), Modifier.fillMaxWidth().testTag("video-pick")) {

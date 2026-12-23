@@ -117,8 +117,8 @@ object PlanComplete {
         "adding music" to """\b(?:add|put|with) (?:some |my |a )?(?:background )?(?:music|song)\b""",
         "joining videos" to """\b(?:join|merge|combine|stitch) (?:\w+ ){0,3}(?:videos|clips?)\b""",
         "removing a person or an object" to """\b(?:remove|erase|delete|take out) (?:the |a |that |this )?(?:person|people|man|woman|object|stranger|photobomb\w*|wire|pole)""",
-        "swapping or changing a face" to """\b(?:face ?swap|swap (?:the |our |my )?faces?|make me (?:look )?(?:older|younger)|add a (?:beard|moustache|mustache|hat))\b""",
-        "renaming files" to """\brename\b""", "adding page numbers" to """\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\bnumber (?:the |my )?pages\b""",
+        "swapping or changing a face" to """\b(?:face ?swap|swap (?:the |our |my )?faces?|(?:make |get )?(?:me|him|her|my (?:face|skin|\w+)|(?:his|her|the) face) (?:look )?(?:\w+ )?(?:older|younger|thinner|slimmer|prettier)|add a (?:beard|moustache|mustache|hat))\b""",
+        "renaming files" to """\brename\b""", "adding page numbers" to """\bpage numbers?\b.{0,16}\b(?:to|on|in|onto)\b|\bnumber (?:the |my |all |all the |its )?pages\b|\bpage numbers?\b""",
         "an MP3 file (you get an M4A, which plays almost everywhere)" to """\bmp3\b""",
         "printing" to """\bprint (?:out )?(?:it|them|this|the|my|these|\d+)\b(?!.{0,24}\bacross\b)""",
         "making a phone call" to """\b(?:call|phone|ring) (?:my|the|him|her|them)\b""",
@@ -126,7 +126,10 @@ object PlanComplete {
         "saving to a cloud service" to """\b(?:upload|save|send|copy) (?:it |them |this )?(?:in|on|to) (?:my )?(?:dropbox|google drive|onedrive|notion|slack)\b""",
         "copying a person's voice" to """\bclone (?:my|a|the) voice\b""")
     /** Jobs that are the whole request: with them out, nothing useful is left to build. */
-    fun hopeless(s: String) = listOf("renaming files", "adding page numbers", "making a phone call").any { it in beyond(s) }
+    private val whole = listOf("renaming files", "adding page numbers", "making a phone call")
+    fun hopeless(s: String) = whole.any { it in beyond(s) }
+    /** The sentence without those jobs. */
+    fun without(s: String): String = notYet.filter { it.first in whole }.fold(s) { t, (_, p) -> Regex(p).replace(t, " ") }.replace(Regex(" +"), " ")
     fun beyond(s: String): List<String> = notYet.filter { Regex(it.second).containsMatchIn(s) }.map { it.first }
 }
 
@@ -142,12 +145,12 @@ object PlanCheck {
         Full("pdfform", """\bfill (?:in |out )?(?:a |the |my |this )?(?:\w+ )?(?:form|application)\b"""),
         Full("pdfannotate", """\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"""),
         Full("pdfpages", """\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b""", """\b(?:delete|remove|drop|move|turn) (?:a |the |some |blank |two |one |these )*pages?\b"""),
-        Full("pdfconvert", """\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"""),
+        Full("pdfconvert", """\bpdfs? (?:\w+ ){0,2}(?:in)?to (?:a |an |separate |single )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b""", """\b(?:take|get|pull|extract|save|rip) (?:all |out )*(?:the |its )?(?:pictures?|photos?|images?) (?:out of|from|in|inside|off) (?:\w+ ){0,2}pdf\b""", """\b(?:pages?|each page|every page) (?:of|from|in) (?:\w+ ){0,2}pdf (?:in|as|to|into|out as) (?:a |an |separate )?(?:photos?|images?|pictures?|jpe?gs?|pngs?)\b""", """\bpdf (?:in)?to (?:a |an )?(?:photos?|images?|pictures?|jpe?gs?|pngs?|word|docx?)\b"""),
         Full("ringtone", """\bringtones?\b""", """\b(?:notification|alarm) sound\b"""),
         Full("audioedit", """\b(?:trim|cut|remove|take out|get rid of)\b.{0,30}\b(?:silen\w+|pauses?|gaps?)\b""", """\b(?:trim|cut|shorten)\b.{0,16}\b(?:recording|voice memo|audio|song|podcast)\b"""),
         Full("audiocompress", """\b(?:shrink|compress|smaller|reduce)\b.{0,20}\b(?:recording|voice memo|audio|podcast)\b""", """\b(?:recording|voice memo|audio)\b.{0,20}\b(?:smaller|too big|under \d+)\b"""),
         Full("audiomix", """\b(?:join|merge|combine)\b.{0,20}\b(?:recordings?|voice memos?|songs?|audio)\b""", """\b(?:speed up|slow down|faster|slower)\b.{0,20}\b(?:recording|lecture|podcast|audio)\b"""),
-        Full("audioclean", """\b(?:noise|hiss|hum|background noise)\b.{0,24}\b(?:recording|voice|audio|memo)\b""", """\bclean(?: up)? (?:a |my |the |this )?(?:recording|audio|voice memo)\b"""),
+        Full("audioclean", """\b(?:louder|turn .{0,12}up|too quiet|even out the volume)\b.{0,24}(?:recording|voice|audio|memo)?""", """\b(?:noise|hiss|hum|background noise)\b.{0,24}\b(?:recording|voice|audio|memo)\b""", """\bclean(?: up)? (?:a |my |the |this )?(?:recording|audio|voice memo)\b"""),
         Full("audioconvert", """\b(?:recording|audio|voice memo|song|m4a|wav|ogg)\b.{0,16}\b(?:to|into|as) (?:an? )?(?:m4a|wav|ogg|mp3)\b"""),
         Full("animate", """\b(?:photos?|pictures?|pics)\b.{0,24}\b(?:into|as|to) (?:a |an )?(?:slideshow |short )?(?:video|movie|film)\b""", """\bslideshow (?:video|with (?:music|a song))\b""", """\bvideo (?:from|of|out of) (?:my |the |these )?(?:\w+ )?(?:photos|pictures)\b"""),
         Full("trailer", """\bmovie trailer\b""", """\btrailer (?:from|of|for) my\b"""),
@@ -156,6 +159,9 @@ object PlanCheck {
         Full("zipmaker", """\bzip (?:up |file|these|this|my|the|them|a|folder|\w+ (?:and|to))""", """\b(?:make|into|in|as) (?:a |one )?zip\b"""),
         Full("pricecheck", """\bcompare\b.{0,16}\bprices?\b""", """\bwhich (?:one |pack |box )?is (?:cheaper|better value)\b(?!.{0,40}photo)"""),
         Full("cleanup", """\bfree up (?:some )?(?:space|storage)\b""", """\bstorage (?:is )?full\b""", """\bphone is full\b""", """\bout of storage\b""", """\bduplicate (?:photos|pictures|videos)\b""", """\bclean up my (?:phone|photos)\b""", """\bdelete duplicates\b"""),
+        Full("cleanup", """\b(?:delete|clear out|get rid of|bin|trash) (?:all )?(?:my |the )?(?:old|blurry|bad|duplicate|extra|unwanted) (?:photos|pictures|videos|screenshots|files)\b"""),
+        Full("docs", """\b(?:scan|scanned|crooked|page|paper|letter)\b.{0,40}\bsearchable\b"""),
+        Full("pdfsearchable", """\bsearchable\b"""),
         Full("stitch", """\blong screenshot\b""", """\b(?:stitch|join|combine) (?:my |the |these )?screenshots\b"""),
         Full("vault", """\b(?:hide|lock) (?:my |some |private )*(?:photos|pictures|videos)\b(?!.{0,20}\bfaces?\b)""", """\b(?:private|secret) (?:photos|album)\b""", """\block away\b"""),
         Full("contacts", """\b(?:back ?up|backed up|export|copy of|save all|send) (?:all )?(?:my |the )?contacts\b""", """\bcontacts\b.{0,24}\bback(?:ed)? ?up\b""", """\bduplicate contacts\b"""),

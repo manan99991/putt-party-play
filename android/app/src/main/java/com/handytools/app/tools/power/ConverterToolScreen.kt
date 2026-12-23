@@ -281,13 +281,13 @@ fun ConverterToolScreen() {
         }
     }
 
-    PowerToolPage("converter") {
+    PowerToolPage("converter", compactHeader = single != null || batch != null) {
         HPrimaryButton("Choose a file", icon = Icons.Outlined.InsertDriveFile) { pickOne.launch(arrayOf("*/*")) }
         Spacer(Modifier.height(HandyTokens.Space8))
         HSecondaryButton("Choose several photos or videos") {
             pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
         }
-        NoteText(com.handytools.app.I18n.t("One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing."))
+        NoteText(com.handytools.app.I18n.t("Photos, PDFs, sound and video. Everything stays on your phone."))
 
         if (inspecting) {
             Spacer(Modifier.height(HandyTokens.Space16))
