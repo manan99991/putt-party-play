@@ -86,7 +86,7 @@ fun PriceListScreen() {
                 Text(I18n.t(if (editing == null) "Add an item" else "Change this item"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                 OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(I18n.t("What — e.g. Faucet repair, Logo design")) }, modifier = Modifier.fillMaxWidth().testTag("price-name"))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(symbol, { symbol = it.take(3); PriceListStore.setSymbol(ctx, symbol) }, singleLine = true, label = { Text(I18n.t("Symbol"), maxLines = 1) }, modifier = Modifier.width(96.dp))
+                    OutlinedTextField(symbol, { symbol = it.take(3); PriceListStore.setSymbol(ctx, symbol) }, singleLine = true, label = { com.handytools.app.ui.WholeWords(I18n.t("Symbol"), style = androidx.compose.material3.LocalTextStyle.current, maxLines = 1) }, modifier = Modifier.width(96.dp))
                     OutlinedTextField(price, { price = it }, singleLine = true, label = { Text(I18n.t("Price")) }, modifier = Modifier.width(104.dp).testTag("price-price"),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                     Column(Modifier.weight(1f)) {

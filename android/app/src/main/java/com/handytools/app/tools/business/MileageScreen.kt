@@ -111,7 +111,7 @@ fun MileageScreen() {
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     HChip("miles", !km) { km = false; MileageStore.setKm(ctx, false); editing?.let { change(it) } }
                     HChip("km", km) { km = true; MileageStore.setKm(ctx, true); editing?.let { change(it) } }
-                    OutlinedTextField(own, { own = it; MileageStore.setOwn(ctx, it) }, singleLine = true, label = { Text(I18n.t(if (km) "Your rate per km" else "Your own rate (optional)"), maxLines = 1) },
+                    OutlinedTextField(own, { own = it; MileageStore.setOwn(ctx, it) }, singleLine = true, label = { Text(I18n.t(if (km) "Your rate per km" else "Your own rate"), maxLines = 2) },
                         modifier = Modifier.weight(1f).testTag("mileage-rate"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 }
                 if (rule.own != null) Text(I18n.fmt("At your own rate: %1\$@ for each %2\$@. An estimate, not tax advice.", rule.money + own.trim(), rule.unit), fontSize = 11.sp, color = Handy.palette.textSecondary)

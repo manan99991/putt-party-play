@@ -1,5 +1,11 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.semantics.getTextLayoutResult
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.draw.drawBehind
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.core.tween
@@ -400,13 +406,50 @@ fun splitsAWord(l: androidx.compose.ui.text.TextLayoutResult): Boolean {
     return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetter() && t[e].isLetter() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
 }
 
-/** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. */
+/** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. The size is settled
+ *  while the page is laid out, so what is drawn is always what was measured. (Shrinking after the fact, from onTextLayout, left
+ *  "Camer / a" on the page.) */
 @Composable
 fun WholeWords(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Color.Unspecified,
                maxLines: Int = Int.MAX_VALUE, textAlign: androidx.compose.ui.text.style.TextAlign? = null) {
-    var k by remember(text, style.fontSize, maxLines) { androidx.compose.runtime.mutableFloatStateOf(1f) }
-    Text(text, modifier, color = color, style = style.copy(fontSize = style.fontSize * k, lineHeight = 1.2.em), maxLines = maxLines, textAlign = textAlign,
-        onTextLayout = { if (k > 0.6f && (splitsAWord(it) || (maxLines != Int.MAX_VALUE && it.hasVisualOverflow))) k -= 0.08f })
+    val ink = if (color != Color.Unspecified) color else if (style.color != Color.Unspecified) style.color else androidx.compose.material3.LocalContentColor.current
+    val full = style.copy(color = ink, lineHeight = 1.2.em, textAlign = textAlign ?: style.textAlign)
+    val pen = androidx.compose.ui.text.rememberTextMeasurer(16)
+    val policy = remember(text, full, pen, maxLines) { WholeWordsPolicy(text, full, pen, maxLines) }
+    androidx.compose.ui.layout.Layout(modifier.semantics {
+        this.text = androidx.compose.ui.text.AnnotatedString(text)
+        getTextLayoutResult { out -> policy.laid?.let { out.add(it) } ?: false }
+    }.drawBehind { policy.laid?.let { l -> drawText(l) } }, policy)
+}
+
+private class WholeWordsPolicy(val text: String, val full: androidx.compose.ui.text.TextStyle, val pen: androidx.compose.ui.text.TextMeasurer, val maxLines: Int) : androidx.compose.ui.layout.MeasurePolicy {
+    var laid by mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null)
+
+    fun at(k: Float, room: androidx.compose.ui.unit.Constraints, d: androidx.compose.ui.unit.Density, dir: androidx.compose.ui.unit.LayoutDirection) =
+        pen.measure(text, full.copy(fontSize = full.fontSize * k), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = maxLines, constraints = room, layoutDirection = dir, density = d)
+
+    fun best(room: androidx.compose.ui.unit.Constraints, d: androidx.compose.ui.unit.Density, dir: androidx.compose.ui.unit.LayoutDirection): androidx.compose.ui.text.TextLayoutResult {
+        var k = 1f
+        while (true) {
+            val l = at(k, room, d, dir)
+            val whole = !splitsAWord(l) && !l.multiParagraph.didExceedMaxLines && (0 until l.lineCount).none { l.isLineEllipsized(it) }
+            if (whole || k <= 0.6f) return l
+            k -= 0.05f
+        }
+    }
+
+    override fun androidx.compose.ui.layout.MeasureScope.measure(measurables: List<androidx.compose.ui.layout.Measurable>, constraints: androidx.compose.ui.unit.Constraints): androidx.compose.ui.layout.MeasureResult {
+        val l = best(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity), this, layoutDirection); laid = l
+        return layout(constraints.constrainWidth(l.size.width), constraints.constrainHeight(l.size.height), mapOf(androidx.compose.ui.layout.FirstBaseline to l.firstBaseline.toInt(), androidx.compose.ui.layout.LastBaseline to l.lastBaseline.toInt())) {}
+    }
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) =
+        at(1f, androidx.compose.ui.unit.Constraints(), this, layoutDirection).size.width
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, height: Int) =
+        kotlin.math.ceil(at(1f, androidx.compose.ui.unit.Constraints(), this, layoutDirection).multiParagraph.minIntrinsicWidth).toInt()
+    private fun androidx.compose.ui.layout.IntrinsicMeasureScope.tall(width: Int) =
+        best(androidx.compose.ui.unit.Constraints(maxWidth = width), this, layoutDirection).size.height
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = tall(width)
+    override fun androidx.compose.ui.layout.IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<androidx.compose.ui.layout.IntrinsicMeasurable>, width: Int) = tall(width)
 }
 private val ButtonRoom = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp)
 

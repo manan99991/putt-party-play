@@ -214,6 +214,7 @@ fun MenuScreen() {
     val scope = rememberCoroutineScope()
     val s = MenuSession
     val prefs = remember { ctx.getSharedPreferences("menu", 0) }
+    var choices by remember { mutableStateOf(false) }
     var diets by remember { mutableStateOf(prefs.getString("diets", "").orEmpty().split(',').mapNotNull { Diet.of(it) }.toSet()) }
     var onlyFits by remember { mutableStateOf(false) }
     val home = remember { runCatching { Currency.getInstance(Locale.getDefault()).currencyCode }.getOrDefault("USD") }
@@ -264,7 +265,8 @@ fun MenuScreen() {
 
     PowerToolPage("menu", compactHeader = s.items.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // A menu that is read shows its dishes at once; what you eat and your money are one tap away.
+            if (s.items.isEmpty() || choices) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(t("Your diet"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Diet.values().forEach { d ->
@@ -277,6 +279,15 @@ fun MenuScreen() {
                 }
             }
 
+            if (choices && cur != null && cur != home) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("1 $cur =", fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                    OutlinedTextField(rateText, { v -> rateText = v; prefs.edit().putString("rate.$cur.$home", v).apply() }, Modifier.width(110.dp).testTag("menu-rate"),
+                        singleLine = true, placeholder = { Text("0.00") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    Text(home, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+                }
+                Text(t("Type today's rate once (from your bank or a search) — prices then show in your money too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
+            }
             if (s.items.isEmpty()) {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -299,19 +310,11 @@ fun MenuScreen() {
                 return@Column
             }
 
-            if (cur != null && cur != home) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("1 $cur =", fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
-                    OutlinedTextField(rateText, { v -> rateText = v; prefs.edit().putString("rate.$cur.$home", v).apply() }, Modifier.width(110.dp).testTag("menu-rate"),
-                        singleLine = true, placeholder = { Text("0.00") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                    Text(home, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
-                }
-                Text(t("Type today's rate once (from your bank or a search) — prices then show in your money too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
-            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HSecondaryButton(if (s.translated.isEmpty()) "Translate dishes" else "Translate again", Modifier.weight(1f).testTag("menu-translate"), enabled = !s.translating && !s.reading) { s.translate() }
                 HSecondaryButton("What should I order?", Modifier.weight(1f).testTag("menu-picks"), enabled = !picking) { suggest() }
             }
+            TextButton({ choices = !choices }, Modifier.testTag("menu-choices")) { Text(t(if (choices) "Close" else "Your diet and your money"), color = HandyColors.Accent) }
             if (s.reading) WorkProgress("Reading the small print for more dishes…", startedAt = s.readStarted)
             if (s.translating) WorkProgress("Translating the dishes on your phone…")
             if (picking) WorkProgress("Choosing for you…")
@@ -364,7 +367,7 @@ private fun DishRow(item: Item, diets: Set<Diet>, rate: Double?, home: String, t
                     if (foreign) Text(item.name, fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    if (item.priceText.isNotEmpty()) Text(t(item.priceText), color = MaterialTheme.colorScheme.onSurface)
+                    if (item.priceText.isNotEmpty()) Text(t(item.priceText), Modifier.padding(start = 10.dp), color = MaterialTheme.colorScheme.onSurface)
                     val p = item.price
                     if (p != null && rate != null) Text(runCatching {
                         java.text.NumberFormat.getCurrencyInstance().apply { currency = Currency.getInstance(home) }.format(p * rate)

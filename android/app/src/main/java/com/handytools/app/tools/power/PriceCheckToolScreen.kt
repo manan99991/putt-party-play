@@ -149,7 +149,7 @@ private fun ComparePanel() {
                     Field(row.name, { row.name = it }, "Name (optional)")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Field(row.price, { row.price = it }, "Price", Modifier.weight(1f), number = true, tag = "price-$i")
-                        Field(row.size, { row.size = it }, "Size, like 500g", Modifier.weight(1.4f), tag = "size-$i")
+                        Field(row.size, { row.size = it }, "Size (500g)", Modifier.weight(1.4f), tag = "size-$i")
                     }
                     if (r != null) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(r.perBase?.let { money(it) + " " + t(r.label) } ?: t(r.label), Modifier.weight(1f).testTag("unit-$i"), fontSize = 13.sp,

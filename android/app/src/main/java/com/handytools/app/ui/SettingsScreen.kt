@@ -235,7 +235,7 @@ private fun Divider2() {
 @Composable
 internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = null, value: String? = null,
                  chevron: ImageVector = Icons.Outlined.ChevronRight, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
-    val tint = Color(hex)
+    val tint = Color(hex); val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
     Row(modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.testTag("set-tile").size(34.dp).clip(RoundedCornerShape(10.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
@@ -245,8 +245,9 @@ internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nu
             Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
             // Wraps rather than being cut: a line that ends in "…" says nothing.
             if (sub != null) Text(sub, fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
+            if (value != null && large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary)
         }
-        if (value != null) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
+        if (value != null && !large) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
         if (trailing != null) trailing() else Icon(chevron, null, Modifier.size(20.dp), tint = Handy.palette.textSecondary)
     }
 }

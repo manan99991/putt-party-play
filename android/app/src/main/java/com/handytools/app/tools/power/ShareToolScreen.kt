@@ -249,7 +249,7 @@ private fun ShareSendPanel(st: ShareSendState) {
     if (st.phase in 1..4) {
         NoteText(com.handytools.app.I18n.t("Both phones must be on the SAME Wi-Fi. On an iPhone, Safari may warn the link “isn't private/secure” — that's normal for a direct phone-to-phone link, not an error: tap “Show IP Address” if offered, then “Continue”, then “Download file”. Nothing is uploaded."))
     }
-    NoteText(com.handytools.app.I18n.t("The file is served straight from your phone and the mini server stops when you leave or tap Stop. Guest/public Wi-Fi often blocks phone-to-phone connections — if it won't connect, use “Send another way” for Quick Share, email or a messaging app instead."))
+    NoteText(com.handytools.app.I18n.t("The file goes straight from your phone, until you tap Stop or leave. Public Wi-Fi often blocks this: then use “Send another way”."))
 }
 
 /** Hand the file to the OS share sheet (AirDrop, Nearby Share, messaging, email…) — the reliable

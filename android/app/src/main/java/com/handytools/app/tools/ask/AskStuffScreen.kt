@@ -103,9 +103,9 @@ fun AskStuffScreen(onOpen: (String) -> Unit) {
     LaunchedEffect(asked, all) { val have = all; answer = if (asked.isBlank() || have == null) null else withContext(Dispatchers.Default) { AskStuff.answer(asked, have) } }
     fun ask(q: String) { question = q; asked = q.trim(); keys.clearFocus() }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter, vertical = 6.dp),
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-        ToolHeader("Ask your stuff", if (!HealthTools.ON) "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, results and sheets. The Vault stays closed." else "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, medicines, results and sheets. The Vault and your diary stay closed.", art = "ui_ask")
+        ToolHeader("Ask your stuff", "Answers from what you keep in Tenzy. The Vault stays closed.", art = "ui_ask")
         OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth().testTag("ask-field"), singleLine = true,
             placeholder = { Text(I18n.t("What did the drill cost?")) },
             trailingIcon = { if (question.isNotEmpty()) IconButton({ question = ""; asked = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },

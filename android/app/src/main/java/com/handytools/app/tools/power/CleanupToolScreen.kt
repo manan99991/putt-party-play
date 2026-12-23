@@ -360,21 +360,6 @@ private fun SpaceTab(
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
     onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {},
 ) {
-    if (granted && cat == null) {
-        HCard(Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onQuickSort) {
-            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Delete, null, tint = HandyColors.Accent)
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(com.handytools.app.I18n.t("Quick Sort: swipe to tidy"), style = MaterialTheme.typography.titleMedium)
-                    Text(com.handytools.app.I18n.t("Keep or delete one photo at a time"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                }
-            }
-        }
-        CleanNotifyCard()
-    }
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
         else AskCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", "Scanned on this phone only — nothing is uploaded.", onAsk)
@@ -420,6 +405,7 @@ private fun SpaceTab(
                 }
             }
         }
+        if (granted) MoreWaysToTidy(onQuickSort)
     } else if (cat.id == "shots") {
         ShotsReview(cat.items, selected, onSelect, onSet, onTrash, onBack)
     } else {
@@ -722,5 +708,25 @@ private fun ThumbGridReadOnly(items: List<CleanItem>) {
             row.forEach { item -> Thumb(item, false, false, Modifier.weight(1f), null) }
             repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
         }
+    }
+}
+
+/** Two more ways to tidy: one photo at a time, or a reminder. They come after the scan and what it found. */
+@Composable
+private fun MoreWaysToTidy(onQuickSort: () -> Unit) {
+    Column {
+        HCard(Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onQuickSort) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Outlined.Delete, null, tint = HandyColors.Accent)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(com.handytools.app.I18n.t("Quick Sort: swipe to tidy"), style = MaterialTheme.typography.titleMedium)
+                    Text(com.handytools.app.I18n.t("Keep or delete one photo at a time"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+            }
+        }
+        CleanNotifyCard()
     }
 }

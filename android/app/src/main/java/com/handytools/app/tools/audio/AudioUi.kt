@@ -241,8 +241,9 @@ fun ExampleCard(title: String, before: String, after: String, bars: FloatArray =
             }
             Bars(bars, Modifier.fillMaxWidth().height(44.dp), highlight)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(t(before), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
-                Text("→  " + t(after), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(t(before), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Spacer(Modifier.width(10.dp))
+                Text("→  " + t(after), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, fontWeight = FontWeight.SemiBold)
             }
         }
     }

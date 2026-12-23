@@ -35,6 +35,16 @@ class PagesOnDeviceTest {
     private val ctx: Context get() = inst.targetContext
     private val device = UiDevice.getInstance(inst)
     private fun sh(c: String) = device.executeShellCommand(c)
+    /** The three buttons or the thin bar at the bottom, and the phone saying that it has changed: asked once, it sometimes hadn't. */
+    private fun bar(three: Boolean) {
+        val want = if (three) "0" else "2"
+        repeat(4) {
+            sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar." + if (three) "threebutton" else "gestural")
+            val end = System.currentTimeMillis() + 10_000
+            while (System.currentTimeMillis() < end) { if (sh("settings get secure navigation_mode").trim() == want) { Thread.sleep(3_000); return }; Thread.sleep(500) }
+        }
+        android.util.Log.i("NEWWORK", "NEWWORK|pages|the phone's buttons didn't change to $want")
+    }
     private val extra = listOf("home", "settings", "ask", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
         "audioconvert", "audiocompress", "ringtone", "audioedit", "audiomix", "audioclean", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes")
     private val routes = (extra + ALL_TOOLS.map { it.route }).distinct()
@@ -110,7 +120,9 @@ class PagesOnDeviceTest {
                 inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, r, listOf(com.handytools.app.tools.Share.address(ctx, asset(path)))) }
                 ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)).use {
                     // Until it stops working, as a person waits: at most 40 s.
-                    Thread.sleep(6_000); var left = 34
+                    val end = System.currentTimeMillis() + 30_000
+                    while (!com.handytools.app.tools.ToolInbox.empty && System.currentTimeMillis() < end) Thread.sleep(300)      // the page has it
+                    Thread.sleep(8_000); var left = 40
                     while (left-- > 0 && rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().any { n -> n.config[SemanticsProperties.ProgressBarRangeInfo].let { p -> p.current == 0f && p.range.start == p.range.endInclusive } }) Thread.sleep(1_000)
                     Shots.save("full-$setup-$r")
                     val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-full-$setup.txt").appendText(f.joinToString("") { x -> "$r|$x\n" })
@@ -120,10 +132,10 @@ class PagesOnDeviceTest {
         }
         assertEquals("tools that couldn't show what they were given", emptyList<String>(), failed)
     }
-    @Test fun withThingsInThem() = filled("3b")
-    @Test fun a3Buttons() { sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton"); Thread.sleep(3_000); look("3b") }
-    @Test fun gestures() { look("gest", listOf("home", "settings", "builder", "collage", "receipts", "paywall", "autoruns", "contacts", "scancsv", "translate", "onboarding", "fileviewer", "vault", "docs", "wallet", "shortcut", "alltools", "procam", "codes", "pdfsign")) }
-    @Test fun bigText() { sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton"); sh("wm size 1080x2340"); sh("wm density 480"); sh("settings put system font_scale 1.3"); Thread.sleep(4_000); look("big") }
+    @Test fun withThingsInThem() { bar(three = true); filled("3b") }
+    @Test fun a3Buttons() { bar(three = true); look("3b") }
+    @Test fun gestures() { bar(three = false); look("gest", listOf("home", "settings", "builder", "collage", "receipts", "paywall", "autoruns", "contacts", "scancsv", "translate", "onboarding", "fileviewer", "vault", "docs", "wallet", "shortcut", "alltools", "procam", "codes", "pdfsign")) }
+    @Test fun bigText() { bar(three = true); sh("wm size 1080x2340"); sh("wm density 480"); sh("settings put system font_scale 1.3"); Thread.sleep(4_000); look("big") }
     @Test fun lightTheme() {
         val was = com.handytools.app.ui.ThemeStore.load(ctx); val light = com.handytools.app.ui.TenzyTheme.DAYLIGHT
         com.handytools.app.ui.ThemeStore.set(ctx, light)

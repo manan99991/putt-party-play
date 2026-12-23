@@ -308,8 +308,8 @@ private fun TablePart(text: String) {
                     Row(Modifier.background(when { header && ri == 0 -> HandyColors.Accent.copy(alpha = 0.12f); ri % 2 == 0 -> MaterialTheme.colorScheme.surface; else -> Color.Transparent })) {
                         r.forEachIndexed { ci, v ->
                             Box(Modifier.weight(1f).background(if ((ri to ci) in check.suspect) Amber.copy(alpha = 0.35f) else Color.Transparent).border(0.25.dp, Handy.palette.border).padding(horizontal = 4.dp, vertical = 5.dp)) {
-                                Text(v, fontSize = if (width > 4) 11.sp else 13.sp, fontWeight = if (header && ri == 0) FontWeight.SemiBold else FontWeight.Normal, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    textAlign = if (DataGrab.number(v) != null) TextAlign.End else TextAlign.Start, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.onSurface)
+                                com.handytools.app.ui.WholeWords(v, Modifier.fillMaxWidth(), MaterialTheme.typography.bodySmall.copy(fontSize = if (width > 4) 11.sp else 13.sp, fontWeight = if (header && ri == 0) FontWeight.SemiBold else FontWeight.Normal),
+                                    MaterialTheme.colorScheme.onSurface, maxLines = 3, textAlign = if (DataGrab.number(v) != null) TextAlign.End else TextAlign.Start)
                             }
                         }
                     }

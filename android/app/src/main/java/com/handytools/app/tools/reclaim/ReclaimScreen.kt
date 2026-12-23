@@ -177,9 +177,9 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
         when (stage) {
             "start" -> {
                 Text(I18n.t(when (kind) {
-                    ShrinkKind.BOTH -> "Scan your phone for the biggest photos and videos, shrink a whole batch at once, and get the space back. You see every before and after first, and the originals go to the bin for 30 days — nothing is deleted for good."
-                    ShrinkKind.VIDEOS -> "Each video is saved again about half the size, at its own picture size, then checked frame by frame. You see every one before you keep it."
-                    ShrinkKind.PHOTOS -> "JPEG photos are saved again with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered."
+                    ShrinkKind.BOTH -> "You see every before and after first. The originals stay in the bin for 30 days."
+                    ShrinkKind.VIDEOS -> "About half the size, checked frame by frame. You see each one before you keep it."
+                    ShrinkKind.PHOTOS -> "Smaller copies that look the same, with their date and place kept. You see each one before you keep it."
                 }),
                      color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(14.dp))

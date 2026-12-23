@@ -97,7 +97,7 @@ fun PowerToolPage(
                 Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
             }
             WholeWords(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp), MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
-                MaterialTheme.colorScheme.onBackground, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                MaterialTheme.colorScheme.onBackground, maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
             if (compactHeader || largeText) Spacer(Modifier.height(8.dp))

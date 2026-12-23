@@ -314,8 +314,8 @@ private fun MixTile(m: NoiseSynth.Mix) {
         .testTag("rest-mix-${m.id}").padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(mixIcon(m.id), null, Modifier.size(20.dp), tint = Color.White)
         Spacer(Modifier.height(4.dp))
-        Text(t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2)
-        Text(m.layers.joinToString(" · ") { t(it.first.title) }, fontSize = 10.sp, color = Color.White.copy(alpha = 0.82f), maxLines = 2)
+        Text(t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        Text(m.layers.joinToString(" · ") { t(it.first.title) }, fontSize = 10.sp, lineHeight = 13.sp, color = Color.White.copy(alpha = 0.82f))
     }
 }
 

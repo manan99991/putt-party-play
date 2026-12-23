@@ -271,7 +271,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
 
         Spacer(Modifier.size(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(currency, { currency = it.take(3) }, modifier = Modifier.width(80.dp), label = { Text(I18n.t("Symbol")) })
+            OutlinedTextField(currency, { currency = it.take(3) }, modifier = Modifier.weight(1f), label = { com.handytools.app.ui.WholeWords(I18n.t("Symbol"), style = androidx.compose.material3.LocalTextStyle.current, maxLines = 1) })
             OutlinedTextField(taxPct, { taxPct = it }, modifier = Modifier.weight(1f), label = { Text(I18n.t("Tax %")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
             OutlinedTextField(offPct, { offPct = it }, modifier = Modifier.weight(1f).testTag("invoice-discount"), label = { Text(I18n.t("% off")) },

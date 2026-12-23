@@ -208,7 +208,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HealthTools.summaryLink?.let { (title, route) -> HSecondaryButton(title) { onOpen(route) } }
             HSecondaryButton("Invoices") { onOpen("invoice") }
-            HSecondaryButton("Where I Parked") { onOpen("parked") }
+            HSecondaryButton("Find my car") { onOpen("parked") }
         }
     }
 }

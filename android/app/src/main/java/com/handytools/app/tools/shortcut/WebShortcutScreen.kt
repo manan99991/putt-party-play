@@ -77,9 +77,9 @@ fun WebShortcutScreen(initialUrl: String? = null) {
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
         ToolHeader("Web page on Home screen", "Paste a link, and it gets its own icon.", art = "ui_alltools")
-        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("URL")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("Link")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-        HPrimaryButton("Fetch", enabled = url.isNotBlank() && !loading) { load(url) }
+        HPrimaryButton("Find the page", enabled = url.isNotBlank() && !loading) { load(url) }
         HTextButton("Paste from clipboard") {
             val t = (com.handytools.app.tools.Pasted.read(ctx) as? com.handytools.app.tools.Pasted.Words)?.text.orEmpty()
             Regex("https?://\\S+|[\\w.-]+\\.[a-z]{2,}\\S*").find(t)?.value?.let { url = it; load(it) }

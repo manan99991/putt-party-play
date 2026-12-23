@@ -210,7 +210,7 @@ fun PriceWatchScreen() {
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
-        Text(I18n.t("Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere."),
+        Text(I18n.t("Tap Check now to see if this shop's page works. A few shops hide their prices. Nothing about you is sent."),
             fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
     }
 }

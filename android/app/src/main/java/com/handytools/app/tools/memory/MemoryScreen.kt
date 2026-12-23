@@ -111,7 +111,7 @@ fun MemoryScreen() {
         if (!authorized) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
-                    Text(com.handytools.app.I18n.t("Search My Photos reads your photos and videos"), style = MaterialTheme.typography.titleMedium)
+                    Text(com.handytools.app.I18n.t("Tenzy reads your photos and videos"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.size(6.dp))
                     Text(com.handytools.app.I18n.t("It needs access to your photos and videos to find things in them. Nothing is uploaded — it stays on your phone."),
                         style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
