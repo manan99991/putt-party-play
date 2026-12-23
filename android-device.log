@@ -111,7 +111,7 @@ INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: 
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
 	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:223)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
 
 INSTRUMENTATION_STATUS: stream=
 Error in fourPhotosBecomeACollage(com.handytools.app.SeveralFilesOnDeviceTest):
@@ -119,7 +119,7 @@ androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied 
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
 	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:223)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
 
 INSTRUMENTATION_STATUS: test=fourPhotosBecomeACollage
 INSTRUMENTATION_STATUS_CODE: -2
@@ -223,7 +223,7 @@ INSTRUMENTATION_STATUS: test=gestures
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 591.678
+Time: 600.331
 There were 3 failures:
 1) hardPhotosAreReadWhole(com.handytools.app.SeveralFilesOnDeviceTest)
 java.lang.AssertionError: a long one with a fold expected:<[GREEN GROCER 81.35 1.35]> but was:<[]>
@@ -236,7 +236,7 @@ androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied 
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
 	at com.handytools.app.SeveralFilesOnDeviceTest.until(SeveralFilesOnDeviceTest.kt:110)
-	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:223)
+	at com.handytools.app.SeveralFilesOnDeviceTest.fourPhotosBecomeACollage(SeveralFilesOnDeviceTest.kt:227)
 3) fourReceiptsBecomeAnExcelFileAndAnExpenseSheet(com.handytools.app.SeveralFilesOnDeviceTest)
 androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
