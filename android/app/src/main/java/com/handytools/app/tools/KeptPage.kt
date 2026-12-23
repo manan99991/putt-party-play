@@ -101,7 +101,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
 
     private fun finished(stopped: Boolean) {
         if (--running > 0) return
-        KeepGoing.end(key)
+        KeepGoing.end(key); going(false)
         if (!stopped && (!open || !KeepGoing.onScreen())) copyToResults()
         if (open) { if (!stopped && !KeepGoing.onScreen()) note(); return }
         if (stopped) { KeptPages.drop(this); return }
@@ -115,6 +115,20 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     internal fun turned() { if (screens > 0) screens-- }
     internal fun closed() { if (--screens > 0) return; screens = 0; stayed = System.currentTimeMillis() - seenAt; if (running > 0 || unseen) return
         if (waiting() == null) KeptPages.drop(this) else { copyToResults(); KeptPages.holding(this) }
+    }
+
+    /** While they're in another app: a quiet line in the notifications says it's still at it, and for how long. Gone when they come back or it ends. */
+    internal fun going(show: Boolean) {
+        val nm = app.getSystemService(NotificationManager::class.java) ?: return; val id = key.hashCode() + 1
+        if (!show) { runCatching { nm.cancel(id) }; return }
+        if (running == 0 || !Permissions.canPostNotifications(app)) return
+        runCatching {
+            nm.createNotificationChannel(NotificationChannel("job-going", I18n.t("Jobs still going"), NotificationManager.IMPORTANCE_LOW))
+            val go = Intent(app, MainActivity::class.java).putExtra("route", route).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+            nm.notify(id, NotificationCompat.Builder(app, "job-going").setSmallIcon(R.drawable.ic_notif).setContentTitle(KeptPages.name(route)).setContentText(I18n.t("Still working. You'll be told when it's done."))
+                .setContentIntent(PendingIntent.getActivity(app, id, go, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+                .setOngoing(true).setOnlyAlertOnce(true).setProgress(0, 0, true).setWhen(began).setShowWhen(true).setUsesChronometer(true).build())
+        }
     }
 
     private fun note() {
@@ -135,6 +149,10 @@ object KeptPages {
     /** A tool whose job finished while the person was on another page of the app. */
     var ready by mutableStateOf<String?>(null)
     internal var readyAt = 0L
+
+    /** Tenzy went to the back, or came to the front again. */
+    fun left() { if (!KeepGoing.onScreen()) synchronized(all) { all.values.filter { it.busy } }.forEach { it.going(true) } }
+    fun back() { synchronized(all) { all.values.toList() }.forEach { it.going(false) } }
 
     internal val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val held = ArrayList<KeptPage>()

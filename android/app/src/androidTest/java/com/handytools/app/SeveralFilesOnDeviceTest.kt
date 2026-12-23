@@ -183,7 +183,7 @@ class SeveralFilesOnDeviceTest {
         share(receipts().take(1), "image/jpeg"); until { there("job-scrubber") }
         for (r in listOf("scrubber", "fitit", "media", "sticker", "collage", "faceemoji", "meme", "menu", "cards", "scancsv", "receipts", "billsplit", "translate", "identify", "planner", "sorted")) assertTrue("$r for a photo", there("job-$r"))
         assertTrue("its name and picture", there("file-head")); shot("one-photo-page")
-        tap("job-meme"); until { ToolInbox.empty }; until { there("tool-meme") || says("Meme Maker") }; shot("one-photo-in-meme")
+        tap("job-meme"); until { ToolInbox.empty }; until { there("tool-meme") || says("Make a meme") }; shot("one-photo-in-meme")
     }
     @Test fun onePdfOffersEveryTool() {
         val f = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, "lease.pdf"); val d = PdfDocument(); val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create()); p.canvas.drawText("Lease", 60f, 90f, Paint().apply { textSize = 44f }); d.finishPage(p); FileOutputStream(f).use { d.writeTo(it) }; d.close()

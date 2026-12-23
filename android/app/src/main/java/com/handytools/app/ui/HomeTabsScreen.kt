@@ -468,18 +468,25 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             HomeSection("Today for you")
             var todayTick by remember { mutableStateOf(0) }
             val parkedAt = remember(todayTick) { ForYouAndroid.parkedAt(ctx) }
-            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Side by side; one under the other once the text is large, so no word is ever broken.
+            val car: @Composable (Modifier) -> Unit = { m ->
                 TodayCard(
-                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.25f).testTag("today-car"),
+                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = m.testTag("today-car"),
                     title = if (parkedAt != null) I18n.t("Your car is parked") else I18n.t("Find my car"),
                     line = if (parkedAt != null) android.text.format.DateUtils.getRelativeTimeSpanString(parkedAt).toString() else I18n.t("Save where you parked"),
                     button = if (parkedAt != null) I18n.t("Show the way") else I18n.t("Save spot"),
                 ) { onOpen("parked") }
-                if (HealthTools.ON) HealthTools.HomeCard(todayTick, Modifier.weight(1f), { todayTick++ }, onOpen)
+            }
+            val second: @Composable (Modifier) -> Unit = { m ->
+                if (HealthTools.ON) HealthTools.HomeCard(todayTick, m, { todayTick++ }, onOpen)
                 else TodayCard(
-                    art = "untangle", tint = Color(0xFFF97316), modifier = Modifier.weight(1f).testTag("today-plan"),
+                    art = "untangle", tint = Color(0xFFF97316), modifier = m.testTag("today-plan"),
                     title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"),
                 ) { onOpen("untangle") }
+            }
+            if (largeWords()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { car(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth()) }
+            else Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                car(Modifier.weight(1.25f)); second(Modifier.weight(1f))
             }
             // A job that finished while its page was closed: a small line, under what's always here.
             com.handytools.app.tools.ReadyLine { onOpen(it) }
@@ -508,12 +515,13 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val premium = com.handytools.app.ToolsOpen.watch()
             val loved = remember(business) { HomeShelves.lovedFor(prefs.getString(HomeShelves.TAB_KEY, null)?.takeIf { it != "business" || business } ?: if (business) "business" else null) }
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
-            loved.chunked(3).forEach { row ->
+            val across = if (largeWords()) 1 else 3
+            loved.chunked(across).forEach { row ->
                 Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }
                     }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
 
@@ -812,6 +820,9 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 }
 
 /** A tall phone has room under Home's rows: they grow to use it. */
+@Composable
+private fun largeWords(): Boolean = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+
 @Composable
 private fun roomy(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp >= 760 && it.fontScale < 1.2f }
 

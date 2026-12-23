@@ -181,7 +181,6 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(t(line), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             if (recorder.recording) {
                 var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
                 LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(250) } }

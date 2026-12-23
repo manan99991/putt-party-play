@@ -158,7 +158,7 @@ fun AudioCleanScreen() {
                 }) { player.stop(); job.clear() }
                 cur == null -> {
                     SoundPickCard("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level.",
-                        note = "Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser.") { file = it.first(); job.clear() }
+                        note = "Best on a voice memo or a clip that is too quiet.") { file = it.first(); job.clear() }
                     ExampleCard("Voice memo with a fan on", "Hiss · too quiet", "Clear · even level")
                 }
                 else -> {

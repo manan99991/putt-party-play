@@ -325,8 +325,6 @@ fun StickerMakerScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("✂️", fontSize = 52.sp)
-                        Text(t("Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from."),
-                            style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                         if (s.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = false)
                         if (s.cutting) WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
                         else {
@@ -579,9 +577,9 @@ private fun FineTune(style: Style, set: (Style) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Group("Look") { Look.values().forEach { v -> HChip(v.title, style.look == v) { set(style.copy(look = v)) } } }
         Group("Edge") { Edge.values().forEach { v -> HChip(v.title, style.edge == v) { set(style.copy(edge = v)) } } }
-        Swatches("Edge colour", style.edgeColor, true) { set(style.copy(edgeColor = it)) }
+        Swatches("Edge color", style.edgeColor, true) { set(style.copy(edgeColor = it)) }
         Group("Behind it") { Backdrop.values().forEach { v -> HChip(v.title, style.backdrop == v) { set(style.copy(backdrop = v)) } } }
-        if (style.backdrop != Backdrop.NONE) Swatches("Backdrop colour", style.backdropColor, false) { set(style.copy(backdropColor = it)) }
+        if (style.backdrop != Backdrop.NONE) Swatches("Backdrop color", style.backdropColor, false) { set(style.copy(backdropColor = it)) }
         BigToggle(t("Comic outline"), style.outline) { set(style.copy(outline = it)) }
         BigToggle(t("Neon glow"), style.glow) { set(style.copy(glow = it)) }
         BigToggle(t("Drop shadow"), style.shadow) { set(style.copy(shadow = it)) }

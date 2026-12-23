@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_name">Als Nächstes</string>
+    <string name="widget_next_about">Woran dich Tenzy als Nächstes erinnert.</string>
+    <string name="widget_quick_name">Schnelle Tools</string>
+    <string name="widget_quick_about">Vier Aufgaben, ein Tipp entfernt.</string>
+    <string name="widget_mine_name">Meine Tools</string>
+    <string name="widget_mine_about">Deine eigenen Tools, ein Tipp entfernt.</string>
+</resources>

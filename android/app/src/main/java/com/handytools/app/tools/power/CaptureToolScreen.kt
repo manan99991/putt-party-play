@@ -294,7 +294,7 @@ fun ColumnScope.CapturePanel() {
             HSecondaryButton("📤 Share photo") { sharePhoto() }
         }
 
-        NoteText(com.handytools.app.I18n.t("Text recognition runs on the phone (ML Kit). Nothing is uploaded."))
+        NoteText(com.handytools.app.I18n.t("Read on your phone. Nothing is uploaded."))
 }
 
 // ---------------------------------------------------------------------------------------------

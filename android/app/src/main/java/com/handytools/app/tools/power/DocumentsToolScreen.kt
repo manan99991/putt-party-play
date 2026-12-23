@@ -395,7 +395,7 @@ internal fun DocScanPanel(st: DocScanState) {
         else "Export PDF ($n page${if (n > 1) "s" else ""}, searchable)",
         enabled = n > 0 && !st.working && hasRoom
     ) {
-        st.working = true; st.status = "Recognising text…"
+        st.working = true; st.status = "Recognizing text…"
         scope.launch {
             if (st.sizeLimitOn) {
                 val r = withContext(Dispatchers.Default) { DocEngine.exportSearchablePdfUnderBytes(ctx, st.pages.toList(), st.filter, st.sizeLimitBytes, st.watermark.ifBlank { null }) }
@@ -487,7 +487,7 @@ internal fun DocScanPanel(st: DocScanState) {
         }
     }
 
-    NoteText(com.handytools.app.I18n.t("Edge detection and the text layer run on the phone. The PDF is searchable — the recognised text sits invisibly under each page."))
+    NoteText(com.handytools.app.I18n.t("Edge detection and the text layer run on the phone. The PDF is searchable — the recognized text sits invisibly under each page."))
 }
 
 // ------------------------------------------------------------------------------------------------

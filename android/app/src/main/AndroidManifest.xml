@@ -157,6 +157,41 @@
             android:name=".tools.sorted.LetterReceiver"
             android:exported="false" />
 
+        <!-- Tenzy on the phone's Home screen. -->
+        <receiver
+            android:name=".NextUpWidget"
+            android:exported="false"
+            android:label="@string/widget_next_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_info" />
+        </receiver>
+        <receiver
+            android:name=".QuickToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_quick_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_info" />
+        </receiver>
+        <receiver
+            android:name=".MyToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_mine_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mine_info" />
+        </receiver>
+
         <receiver
             android:name=".tools.builder.OwnReminderReceiver"
             android:exported="false" />

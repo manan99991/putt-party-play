@@ -112,8 +112,6 @@ fun FaceEmojiScreen() {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("🙈", fontSize = 52.sp)
-                    Text(t("Pick a photo. Tenzy finds the faces — tap to choose which get an emoji. Great for kids' photos before posting."),
-                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose a photo", Modifier.fillMaxWidth().testTag("faceemoji-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     if (finding) NoteText(t("Finding faces…"))
                     note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }

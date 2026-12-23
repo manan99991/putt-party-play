@@ -115,7 +115,7 @@ fun PaywallContent(onBack: () -> Unit) {
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Spacer(Modifier.height(HandyTokens.Space8))
-        HTextButton("Not now", onClick = onBack)
+        HTextButton(if (premium) "Close" else "Not now", onClick = onBack)
     }
 }
 

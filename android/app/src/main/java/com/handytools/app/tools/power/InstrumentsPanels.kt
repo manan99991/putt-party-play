@@ -147,9 +147,9 @@ internal fun AltitudePanel() {
         InstrSubLine(
             when {
                 best == null && searching -> "Getting fix…"
-                best == null && !hasBaro -> "metres above sea level · tap Get altitude"
-                baroAlt != null -> "metres above sea level · barometer"
-                else -> "metres above sea level · GPS"
+                best == null && !hasBaro -> "meters above sea level · tap Get altitude"
+                baroAlt != null -> "meters above sea level · barometer"
+                else -> "meters above sea level · GPS"
             }
         )
         if (!ref.isNaN() && best != null) {

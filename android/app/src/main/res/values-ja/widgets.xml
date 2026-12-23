@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_name">次の予定</string>
+    <string name="widget_next_about">Tenzyの次のお知らせ。</string>
+    <string name="widget_quick_name">クイックツール</string>
+    <string name="widget_quick_about">4つの作業をワンタップで。</string>
+    <string name="widget_mine_name">マイツール</string>
+    <string name="widget_mine_about">自分で作ったツールをワンタップで。</string>
+</resources>

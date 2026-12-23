@@ -124,7 +124,7 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
                     row.forEach { c ->
                         val on = c in picked
                         Text(
-                            (if (on) "✓  " else "") + com.handytools.app.I18n.t(c.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                            (if (on) "✓  " else "") + com.handytools.app.I18n.t(c.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                             color = if (on) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 52.dp)
                                 .background(if (on) HandyColors.Accent else MaterialTheme.colorScheme.surface, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))

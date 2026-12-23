@@ -38,8 +38,8 @@ object FixIt {
                urgency = Urgency.StopNow, steps = listOf("Slow down and avoid hard acceleration.", "Stop driving as soon as it's safe.", "Get it checked before driving far; a garage reads the fault code in minutes."), icon = "engine.combustion.fill"),
         Answer(id = "car-engine", title = "Check engine (amber engine)", meaning = "The engine or emissions system found a fault. Often minor, like a loose fuel cap.",
                urgency = Urgency.Soon, steps = listOf("Check the fuel cap is tight; the light can take a few drives to go out.", "Drive gently and watch for it flashing (then stop).", "Book a check: any garage or parts shop can read the fault code."), icon = "engine.combustion"),
-        Answer(id = "car-tyre", title = "Tyre pressure (horseshoe with !)", meaning = "One or more tyres are low on air.",
-               urgency = Urgency.Soon, steps = listOf("Look at all four tyres for one that's flat or damaged.", "At the next stop, check the pressures and inflate to the numbers on the driver's door sticker.", "If one keeps losing air, have it checked for a puncture."), icon = "tirepressure"),
+        Answer(id = "car-tyre", title = "Tire pressure (horseshoe with !)", meaning = "One or more tires are low on air.",
+               urgency = Urgency.Soon, steps = listOf("Look at all four tires for one that's flat or damaged.", "At the next stop, check the pressures and inflate to the numbers on the driver's door sticker.", "If one keeps losing air, have it checked for a puncture."), icon = "tirepressure"),
         Answer(id = "car-abs", title = "ABS (amber ABS)", meaning = "The anti-lock brakes are off. Your normal brakes still work, but wheels can lock in a hard stop.",
                urgency = Urgency.Soon, steps = listOf("Leave more distance and brake gently, especially in the wet.", "Have the ABS checked soon."), icon = "abs.brakesignal"),
         Answer(id = "car-airbag", title = "Airbag (person with circle)", meaning = "The airbag system has a fault and may not go off in a crash.",
@@ -60,7 +60,7 @@ object FixIt {
 
     val router: List<Answer> = listOf(
         Answer(id = "router-internet", title = "Internet light red, orange or off", meaning = "The router can't reach your provider. The problem is the line or the provider, not your phone.",
-               urgency = Urgency.Soon, steps = listOf("Check your provider's outage page or app (use mobile data).", "Turn the router (and modem, if separate) off at the wall for 30 seconds.", "Turn the modem on first, wait 2 minutes, then the router.", "Check the cable from the wall socket is pushed in firmly at both ends.", "Still red after 10 minutes? Call your provider with the light colours to hand."), icon = "globe"),
+               urgency = Urgency.Soon, steps = listOf("Check your provider's outage page or app (use mobile data).", "Turn the router (and modem, if separate) off at the wall for 30 seconds.", "Turn the modem on first, wait 2 minutes, then the router.", "Check the cable from the wall socket is pushed in firmly at both ends.", "Still red after 10 minutes? Call your provider with the light colors to hand."), icon = "globe"),
         Answer(id = "router-wifi", title = "Wi‑Fi light off, or no network to join", meaning = "The router's Wi‑Fi radio is off or the router is still starting.",
                urgency = Urgency.Soon, steps = listOf("Look for a Wi‑Fi or WLAN button on the router and press it once.", "Restart the router at the wall and give it 3 minutes.", "Your network name and password are usually on a sticker on the router's back."), icon = "wifi.slash"),
         Answer(id = "router-slow", title = "All green but slow or dropping", meaning = "The connection works, but something is slowing it down.",
@@ -79,7 +79,7 @@ object FixIt {
         Answer(id = "plant-droop-wet", title = "Drooping, soil wet", meaning = "The roots may be rotting from too much water.", urgency = Urgency.Soon,
                steps = listOf("Ease it out of the pot and look at the roots: healthy ones are firm and pale.", "Cut off brown, mushy roots with clean scissors.", "Repot in fresh, dry potting mix with a drainage hole, and water less."), icon = "exclamationmark.triangle.fill"),
         Answer(id = "plant-powder", title = "White powder on leaves", meaning = "Powdery mildew, a fungus that likes still, damp air.", urgency = Urgency.Soon,
-               steps = listOf("Remove the worst leaves.", "Give it more air and light; water the soil, not the leaves.", "Spray with 1 teaspoon of baking soda and a drop of washing-up liquid in 1 litre of water, weekly."), icon = "aqi.low"),
+               steps = listOf("Remove the worst leaves.", "Give it more air and light; water the soil, not the leaves.", "Spray with 1 teaspoon of baking soda and a drop of washing-up liquid in 1 liter of water, weekly."), icon = "aqi.low"),
         Answer(id = "plant-bugs", title = "Sticky leaves or tiny bugs", meaning = "Aphids, scale or mealybugs.", urgency = Urgency.Soon,
                steps = listOf("Move it away from your other plants.", "Wipe leaves (tops and undersides) with soapy water on a cloth.", "Dab white fluffy bugs with rubbing alcohol on a cotton bud.", "Repeat every few days for 2 weeks."), icon = "ant.fill"),
         Answer(id = "plant-leggy", title = "Long, pale, stretched stems", meaning = "Not enough light.", urgency = Urgency.Info,
@@ -90,7 +90,7 @@ object FixIt {
 
     val laundry: List<Answer> = listOf(
         Answer(id = "lab-tub", title = "Tub with water (dots or a number)", meaning = "Machine washable. The number or dots is the most heat it takes: 1 dot about 30 °C, 2 dots 40 °C, 3 dots 50 °C. A hand in the tub means hand wash; a cross means don't wash.", urgency = Urgency.Info, steps = listOf("Lines under the tub mean a gentler cycle: one line synthetics, two lines delicates or wool."), icon = "drop.fill"),
-        Answer(id = "lab-triangle", title = "Triangle", meaning = "Bleach. Plain triangle: any bleach. Two stripes inside: only colour-safe, non-chlorine bleach. Crossed out: no bleach.", urgency = Urgency.Info, steps = listOf(), icon = "triangle"),
+        Answer(id = "lab-triangle", title = "Triangle", meaning = "Bleach. Plain triangle: any bleach. Two stripes inside: only color-safe, non-chlorine bleach. Crossed out: no bleach.", urgency = Urgency.Info, steps = listOf(), icon = "triangle"),
         Answer(id = "lab-square-circle", title = "Square with a circle", meaning = "Tumble dryer. Dots inside are the heat: one dot low, two dots normal. Crossed out: don't tumble dry.", urgency = Urgency.Info, steps = listOf(), icon = "square"),
         Answer(id = "lab-square-lines", title = "Square with lines, no circle", meaning = "Dry it naturally. A curved line at the top: hang on a line. Three lines down: drip dry. One flat line across: dry flat (knits).", urgency = Urgency.Info, steps = listOf(), icon = "square.split.1x2"),
         Answer(id = "lab-iron", title = "Iron", meaning = "Dots are the heat: one dot low (silk, synthetics), two dots medium (wool), three dots hot (cotton, linen). Crossed out: don't iron.", urgency = Urgency.Info, steps = listOf(), icon = "flame"),

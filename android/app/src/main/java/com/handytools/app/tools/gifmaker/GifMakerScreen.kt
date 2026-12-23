@@ -47,7 +47,7 @@ private val SIZES = listOf(Size("Small", 180), Size("Medium", 240), Size("Large"
 private data class Len(val label: String, val ms: Long)
 private val LENGTHS = listOf(Len("4 s", 4000L), Len("8 s", 8000L), Len("15 s", 15000L))
 private data class Smooth(val label: String, val fps: Int)
-private val SMOOTHS = listOf(Smooth("8 fps", 8), Smooth("12 fps", 12), Smooth("15 fps", 15))
+private val SMOOTHS = listOf(Smooth("Small file", 8), Smooth("Smooth", 12), Smooth("Smoothest", 15))
 private data class From(val label: String, val where: Int)   // 0 start, 1 middle, 2 end
 private val FROMS = listOf(From("From start", 0), From("From middle", 1), From("Last part", 2))
 
@@ -177,7 +177,7 @@ fun GifMakerScreen() {
 
         Spacer(Modifier.size(16.dp))
         Text(
-            com.handytools.app.I18n.t("Encoded on your phone — nothing is uploaded. The preview shows the first frame; the saved file loops. Longer, smoother and bigger GIFs make larger files — if memory runs short the frame rate is lowered automatically."),
+            com.handytools.app.I18n.t("The saved GIF loops. Longer, smoother and bigger ones make larger files."),
             color = Handy.palette.textSecondary, fontSize = 12.sp,
         )
     }

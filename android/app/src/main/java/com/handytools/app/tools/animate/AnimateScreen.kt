@@ -113,8 +113,6 @@ fun AnimateScreen() {
 
     PowerToolPage("animate") {
         if (photos.isEmpty()) {
-            Text(I18n.t("Pick photos — any number — and Tenzy turns them into a video: a real 3D cube, a flipbook on a table, cards flipping over, and more."),
-                color = Handy.palette.textSecondary, fontSize = 14.sp)
             Spacer(Modifier.size(14.dp))
             HPrimaryButton(I18n.t("Choose photos"), Modifier.fillMaxWidth().testTag("animate-pick")) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))

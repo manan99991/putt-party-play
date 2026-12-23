@@ -96,8 +96,8 @@ import java.io.File
 private val TABS = listOf("Shrink", "Remove bg", "Redact", "Passport", "Strip location", "Convert", "Product photo", "Profile picture", "Fix a photo")
 /** "What's it for?", asked of a photo first, in the iPhone's words: the job, what comes of it, and the tab that does it. */
 private val PHOTO_JOBS = listOf(
-    Triple("Product photo for a listing", "On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", 6),
-    Triple("Profile picture", "Your face centred for the round crop every app uses", 7),
+    Triple("Product photo for a listing", "On pure white, centered, square — sized for Amazon, eBay, Etsy or Marketplace", 6),
+    Triple("Profile picture", "Your face centered for the round crop every app uses", 7),
     Triple("Fix a dark or dull photo", "Brighter, clearer, sharper — see exactly what changed", 8),
     Triple("Passport or ID photo", "Measured to your country's rules, ready to print", 3),
     Triple("Cut out the subject", "The background removed, or a new one behind", 1),
@@ -123,7 +123,7 @@ private val VIDEO_TARGETS = listOf(
     Triple("480p", 480, 0L),
 )
 private val VID_480P_INDEX = VIDEO_TARGETS.indexOfFirst { it.second == 480 }
-private val BG_MODES = listOf("Transparent", "White", "Blur", "Colour", "Your photo")
+private val BG_MODES = listOf("Transparent", "White", "Blur", "Color", "Your photo")
 private val BG_COLOURS = listOf(0xFF1F5EFF, 0xFFE53935, 0xFF2E7D32, 0xFFFFC107, 0xFF8E24AA, 0xFF111111)
 private data class PassportSpec(val label: String, val w: Int, val h: Int, val dims: String)
 private val PASSPORT = listOf(
@@ -403,7 +403,7 @@ fun MediaToolScreen() {
             passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
             val bytes = withContext(Dispatchers.IO) { MediaEngine.jpeg(out, 95) }
             finishImage(bytes, "${MediaEngine.baseName(p.name)}-passport.jpg", "image/jpeg", out, spec.dims, false, "media_img", Limits.FREE_CONVERT_PER_DAY)
-            if (fg == null) info("Couldn't cut the person out cleanly, so this is a centred crop at the right ratio.")
+            if (fg == null) info("Couldn't cut the person out cleanly, so this is a centered crop at the right ratio.")
         }
     }
 
@@ -584,7 +584,7 @@ fun MediaToolScreen() {
                                 .border(if (bgColour == i) 3.dp else 1.dp, if (bgColour == i) HandyColors.Accent else Handy.palette.border, CircleShape)
                                 .clickable { bgColour = i }
                                 // Colour swatches are icon-less interactive nodes — name each one and its state.
-                                .semantics { contentDescription = "Background colour ${i + 1}" + if (bgColour == i) ", selected" else "" })
+                                .semantics { contentDescription = "Background color ${i + 1}" + if (bgColour == i) ", selected" else "" })
                         }
                     }
                 }
@@ -653,9 +653,9 @@ fun MediaToolScreen() {
                 }
                 QuotaNote(imgRoom, "photos")
                 Spacer(Modifier.height(12.dp))
-                HPrimaryButton(if (working) "Saving…" else if (stripped) "Stripped ✓" else "Strip metadata", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
-                NoteText(com.handytools.app.I18n.t("Re-encodes the image so nothing hidden travels with it."))
-                if (hasVideo) NoteText(com.handytools.app.I18n.t("This reads photo metadata — choose a photo above. Shrinking a video re-encodes it from scratch."))
+                HPrimaryButton(if (working) "Saving…" else if (stripped) "Removed ✓" else "Remove hidden details", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
+                NoteText(com.handytools.app.I18n.t("The copy forgets where and when it was taken."))
+                if (hasVideo) NoteText(com.handytools.app.I18n.t("This is for photos. Choose one above."))
             }
             in 6..8 -> {
                 // Photo Studio's jobs (the iPhone's): before → after with what changed, then Save or Share.
@@ -823,6 +823,6 @@ private fun PhotoCanvas(bmp: Bitmap, transparent: Boolean, redact: Boolean, guid
             }
         }
     }
-    if (guide) Text(com.handytools.app.I18n.t("Line the head up inside the oval — it's cut out and centred for you."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
+    if (guide) Text(com.handytools.app.I18n.t("Line the head up inside the oval — it's cut out and centered for you."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
     if (redact) Text(com.handytools.app.I18n.t("Drag a box over anything to hide it. Undo removes the last one."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 }
