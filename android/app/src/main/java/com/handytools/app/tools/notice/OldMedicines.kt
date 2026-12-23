@@ -19,9 +19,10 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * For people who saved medicines in an earlier version (this one has no reminders): their alarms are cancelled, they are
- * told once and clearly that no more reminders will come, and they can read and export the list they saved. Nothing they
- * saved is changed or deleted, here or in any other removed tool; the file is only ever read.
+ * Only does anything in a build without the health tools (healthTools=false). For people who saved medicines in an earlier
+ * version: their alarms are cancelled, they are told once and clearly that no more reminders will come, and they can read and
+ * export the list they saved. Nothing they saved is changed or deleted; the file is only ever read. A build with the tools
+ * takes all of that back ([undo]): the notice goes and every reminder is set again.
  */
 object OldMedicines {
     const val OLD_ROUTE = "medreminder"
@@ -84,7 +85,7 @@ object OldMedicines {
 
     /** Clears the old alarms, alerts and alert settings, and posts the notice. Safe to run at every start. */
     @Synchronized fun settle(ctx: Context) {
-        if (HealthTools.ON) return
+        if (HealthTools.ON) { undo(ctx); return }
         val am = ctx.getSystemService(AlarmManager::class.java); val nm = ctx.getSystemService(NotificationManager::class.java)
         if (!prefs(ctx).getBoolean(SETTLED, false)) {
             val armed = ctx.getSharedPreferences("medalarms", 0).getStringSet("armed", emptySet()).orEmpty()
@@ -107,13 +108,21 @@ object OldMedicines {
         }
     }
 
+    /** The reminders are here again: someone a build without them told otherwise gets them back, and the notice goes. */
+    private fun undo(ctx: Context) {
+        if (prefs(ctx).all.isEmpty()) return
+        HealthTools.rearm(ctx)
+        ctx.getSystemService(NotificationManager::class.java)?.let { nm -> nm.cancel(NOTE_ID); runCatching { nm.deleteNotificationChannel(CHANNEL) } }
+        prefs(ctx).edit().clear().apply()          // so a later build without them would tell them again
+    }
+
     const val TITLE = "Medicine reminders have stopped"
     const val NOTICE = "This version of Tenzy doesn't send medicine reminders. Don't rely on Tenzy for your doses: set them up somewhere else today. Your list is still on this phone."
 }
 
-/** Right after an update, even if Tenzy isn't opened: someone waiting for a reminder must hear that none will come. */
+/** Right after an update, even if Tenzy isn't opened: reminders are set again, or, in a build without them, the person hears that none will come. */
 class UpdatedReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) runCatching { OldMedicines.settle(ctx) }
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) { runCatching { OldMedicines.settle(ctx) }; HealthTools.rearm(ctx) }
     }
 }

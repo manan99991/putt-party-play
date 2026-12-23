@@ -11,9 +11,8 @@ import com.handytools.app.ui.HTool
 import com.handytools.app.ui.HomeShelves
 
 /**
- * The build everyone gets: no health tool of any kind. The real ones live in src/health and are compiled only with
- * -PhealthTools=true (Google asks for an organization account first). android/qa/health_check.py fails the build if any
- * of them comes back.
+ * A build with no health tool of any kind (-PhealthTools=false), kept in case Google objects to them. The real ones live in
+ * src/health. android/qa/health_check.py proves that none of them is in it.
  */
 object HealthTools {
     const val ON = false
@@ -22,6 +21,16 @@ object HealthTools {
 
     val tools: List<HTool> = emptyList()
     val moreTools: List<HTool> = emptyList()
+    fun worded(t: HTool): HTool = t
+    fun worded(s: HomeShelves.Suggest): HomeShelves.Suggest = s
+    const val summaryFrom = "It's built from what's already in Tenzy — Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."
+    val summaryLink: Pair<String, String>? = null
+    const val amplifierNote = "Start low and keep the volume comfortable: loud sound can harm your ears."
+    const val dailyLife = "Everyday life"
+    const val welcome = "Sign a PDF, shrink a video, find your car, find your phone. Nothing is uploaded."
+    const val dayArt = "brief"
+    @Suppress("UNUSED_PARAMETER") fun tint(route: String): Color? = null
+
     val jobNames: Map<String, String> = emptyMap()
     val tryNext: List<HomeShelves.Suggest> = emptyList()
     fun shelves(all: List<HomeShelves.Shelf>): List<HomeShelves.Shelf> = all
@@ -30,6 +39,8 @@ object HealthTools {
     @Suppress("UNUSED_PARAMETER") fun icon(route: String): ImageVector? = null
     @Suppress("UNUSED_PARAMETER") fun NavGraphBuilder.routes(back: () -> Unit) {}
     @Suppress("UNUSED_PARAMETER") fun boot(ctx: Context) {}
+
+    @Suppress("UNUSED_PARAMETER") fun rearm(ctx: Context) {}
 
     data class Running(val title: String, val line: String, val route: String)
     @Suppress("UNUSED_PARAMETER") fun running(ctx: Context): Running? = null

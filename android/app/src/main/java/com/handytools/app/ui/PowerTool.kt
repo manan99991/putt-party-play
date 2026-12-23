@@ -269,7 +269,7 @@ fun toolTint(route: String): Color = when (route) {
     "audiolab" -> Color(0xFF8B5CF6)
     "seeread" -> Color(0xFF0EA5E9)
     "measure" -> Color(0xFF0EA5E9)
-    else -> HandyColors.Accent
+    else -> com.handytools.app.tools.health.HealthTools.tint(route) ?: HandyColors.Accent
 }
 
 /** Small uppercase section label, like the prototype's .lbl */

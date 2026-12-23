@@ -113,8 +113,9 @@ jobs:
           gradle --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps.txt
           python3 qa/manifest_check.py 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
-      # The Play form says "no health features": prove it on the finished bundle, its merged manifest and the listing's words.
-      - name: No health feature in the bundle or the listing
+      # The health tools are in every build (android/gradle.properties), and the forms and store text say so: prove it on the
+      # finished bundle, its merged manifest and the texts. (Without them is checked in its own job below.)
+      - name: Health tools are in the bundle, and the store text says so
         if: success()
         run: python3 qa/health_check.py 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
@@ -260,23 +261,24 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: bash .github/publish-log.sh android-supply android/supply.log || true
 
-  # The health tools are kept, switched off, until the store account is an organization: they must still build and pass their tests.
+  # A version without any health tool, kept ready in case Google objects: it must still build, pass its tests, and really have none.
   # Nothing made here is kept or sent anywhere.
-  health-tools-still-build:
+  without-health-tools:
     if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ship == 'no' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    defaults:
+      run: { working-directory: android }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
-      - name: Unit tests and a debug manifest with the health tools in
-        working-directory: android
-        run: |
-          gradle --no-daemon testDebugUnitTest processDebugMainManifest compileDebugAndroidTestKotlin -PhealthTools=true --warning-mode none
-          grep -rq "tools.meds.MedReceiver" app/build/intermediates/merged_manifest*/debug && echo "health tools: built and tested"
+      - name: Unit tests and a release bundle without them
+        run: gradle --no-daemon testDebugUnitTest compileDebugAndroidTestKotlin bundleRelease -PhealthTools=false --warning-mode none
+      - name: Nothing of theirs is in it
+        run: python3 qa/health_check.py off
 
   screenshots:
     needs: build

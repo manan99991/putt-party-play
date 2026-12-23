@@ -474,7 +474,9 @@ internal fun UnderClock(content: @androidx.compose.runtime.Composable () -> Unit
 
 /** An alert or icon left by an earlier version, for a page this one doesn't have: the medicine ones open the notice and the saved list. */
 private fun MainActivity.landing(route: String?): String? =
-    (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines" else route)
+    (if (!com.handytools.app.tools.health.HealthTools.ON && route == com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE && com.handytools.app.tools.notice.OldMedicines.saved(this)) "oldmedicines"
+     else if (com.handytools.app.tools.health.HealthTools.ON && route == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.OLD_ROUTE      // a notice left by a build without them
+     else route)
         .also { if (it == "oldmedicines") com.handytools.app.tools.notice.OldMedicines.read(this) }      // that page is the notice
 
 /** Pages earlier versions had. Google keeps what they needed (exact alarms, drawing over apps, reading notifications) for other kinds of app. */

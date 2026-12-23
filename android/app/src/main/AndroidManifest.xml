@@ -180,7 +180,7 @@
             android:name=".tools.power.BillReminderReceiver"
             android:exported="false" />
 
-        <!-- Right after an update: clears what a removed tool left behind and tells anyone who had medicine reminders that they've stopped. -->
+        <!-- Right after an update: sets the reminders again (in a build without the health tools: clears theirs and tells the person they've stopped). -->
         <receiver
             android:name=".tools.notice.UpdatedReceiver"
             android:exported="false">

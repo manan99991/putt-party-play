@@ -1,5 +1,5 @@
 # Records the short screen video Google Play asks for on the "Foreground service permissions" form
-# (microphone → Find My Phone, the only foreground service since 1.0.23).
+# (media playback → Sleep Sounds; microphone → Find My Phone and the night recorder).
 # Builds a debug app and runs it on an emulator. Nothing here signs, uploads or publishes to any store.
 name: Android Play demo video
 
@@ -97,16 +97,29 @@ jobs:
           stop_from_notification() { adb shell cmd statusbar expand-notifications; sleep 3; find_ui "text=\"$2\"" || tap "Expand" || true; sleep 2; shot "$1"; tap "$2" || tap "$(echo "$2" | tr a-z A-Z)" || FAIL=1; sleep 3; adb shell cmd statusbar collapse; sleep 2; }
           FAIL=0
 
-          # Microphone: Find My Phone, started by a tap, with a notification that turns it off.
+          # 1. Media playback: a sound the person starts, still going with the screen locked, stopped from its notification.
+          go rest; film sleep-sounds; sleep 2; shot s1-open
+          tap "Rain" || { adb shell input swipe 540 1700 540 900 400; sleep 2; tap "Rain" || FAIL=1; }
+          sleep 4; shot s2-playing; need "Now playing\|NOW PLAYING\|Pause"
+          adb shell input keyevent KEYCODE_SLEEP; sleep 6
+          adb shell dumpsys activity services com.tenzy.toolkit | grep -q "RestService" && echo "still playing while locked" || { echo "::error::stopped when locked"; FAIL=1; }
+          adb shell input keyevent KEYCODE_WAKEUP; sleep 3; shot s3-woken; adb shell wm dismiss-keyguard || true; sleep 2
+          stop_from_notification s4-notification "Stop"
+          go rest; shot s5-stopped; cut_ sleep-sounds
+
+          # 2. Microphone: Find My Phone, then the night recorder. Each is started by a tap and shows a notification with a way to stop it.
           # The whistle itself can't be heard by an emulator, so this video doesn't claim to show the phone answering.
           go findphone; film microphone; sleep 2; shot m1-open
           tap "Turn on" || FAIL=1; sleep 5; shot m2-listening; adb shell input keyevent KEYCODE_HOME; sleep 2
           stop_from_notification m3-notification "Turn off"
           go findphone; shot m4-off; need "Turn on"
-          cut_ microphone
+          go rest; tap "Night recorder" || FAIL=1; sleep 3; for k in 1 2 3; do find_ui "Start listening" && break; adb shell input swipe 540 1800 540 900 400; sleep 2; done
+          tap "Start listening" || FAIL=1; sleep 6; shot m5-recorder; need "Stop for tonight"
+          adb shell cmd statusbar expand-notifications; sleep 4; shot m6-recorder-notification; adb shell cmd statusbar collapse; sleep 2
+          tap "Stop for tonight" || FAIL=1; sleep 3; shot m7-stopped; cut_ microphone
 
           ls -l "$OUT"
-          adb logcat -d -v brief 2>/dev/null | grep -iE "FATAL|FindPhone" | tail -20 || true
+          adb logcat -d -v brief 2>/dev/null | grep -iE "FATAL|RestService|FindPhone" | tail -20 || true
           [ "$FAIL" = 0 ] || { echo "::error::Something in the recording didn't go as shown on the form."; exit 1; }
 
       - name: Publish the video and stills

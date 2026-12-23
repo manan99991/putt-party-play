@@ -113,7 +113,7 @@ fun HearingBoostScreen() {
                 Text(com.handytools.app.I18n.t("Keep earbuds in to avoid feedback."), color = Handy.palette.textSecondary, fontSize = 13.sp)
             }
             Spacer(Modifier.size(12.dp))
-            Text(com.handytools.app.I18n.t("Start low and keep the volume comfortable: loud sound can harm your ears."),
+            Text(com.handytools.app.I18n.t(com.handytools.app.tools.health.HealthTools.amplifierNote),
                 color = Handy.palette.textSecondary, fontSize = 12.sp)
         }
     }

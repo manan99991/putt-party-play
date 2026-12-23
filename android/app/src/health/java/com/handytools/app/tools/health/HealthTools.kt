@@ -27,8 +27,8 @@ import com.handytools.app.ui.TodayCard
 import java.util.Calendar
 
 /**
- * Medicine Reminders, Mood Diary and Sleep Sounds, joined to the rest of the app in one place. This folder is compiled
- * only with -PhealthTools=true; every other build gets the empty twin in src/nohealth, so none of it is in the app at all.
+ * Medicine Reminders, Mood Diary and Sleep Sounds, joined to the rest of the app in one place. This folder is in the app
+ * while healthTools is true (android/gradle.properties); with false, the empty twin in src/nohealth stands in for it.
  */
 object HealthTools {
     const val ON = true
@@ -50,6 +50,24 @@ object HealthTools {
         listOf("sleep","rest","white noise","pink noise","brown noise","noise","rain","ocean","waves","fan","sound","focus","relax","calm","timer","night","baby","tinnitus"),
         about = "Soft, steady sleep and focus sound — noise (white, pink, brown) plus rain, ocean and a fan, generated on your phone so it never loops, with a sleep timer that stops it for you."),
     )
+
+    /** Other tools that mention these: how they're described while these are here. */
+    fun worded(t: HTool): HTool = when (t.route) {
+        "brief" -> t.copy(blurb = "One note each morning: doses, birthdays, what's due", keywords = t.keywords + "doses",
+            about = "One short note each morning with what matters today — your medicines, late invoices, birthdays, your parked car and a tidy-up nudge. Set it once and it just comes.")
+        "more" -> t.copy(keywords = t.keywords + "rest")
+        "hearing" -> t.copy(keywords = t.keywords + listOf("hearing", "ear", "hard of hearing", "assist"))
+        "audiolab" -> t.copy(keywords = t.keywords + "hearing test")
+        else -> t
+    }
+    fun worded(s: HomeShelves.Suggest) = if (s.route == "brief") s.copy(why = "Your day in one note: doses, bills, birthdays") else s
+    const val summaryFrom = "It's built from what's already in Tenzy — Medicine Reminders, Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."
+    val summaryLink: Pair<String, String>? = "Medicines" to "medreminder"
+    const val amplifierNote = "A casual sound amplifier, not a hearing aid or medical device. Keep the volume comfortable to protect your ears, and see a hearing professional if you have trouble hearing."
+    const val dailyLife = "Daily life and health"
+    const val welcome = "Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded."
+    const val dayArt = "medreminder"
+    fun tint(route: String): Color? = if (route == "rest") Color(0xFF5B21B6) else null
 
     val jobNames: Map<String, String> = mapOf("medreminder" to "Medicine reminders", "daydiary" to "Mood diary", "rest" to "Sleep sounds")
     val tryNext: List<HomeShelves.Suggest> = listOf(HomeShelves.Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"))
@@ -80,6 +98,13 @@ object HealthTools {
 
     /** After a restart. (The diary and the bedtime nudge have receivers of their own.) */
     fun boot(ctx: Context) = MedAlarms.sync(ctx)
+
+    /** Every alarm of theirs that's switched on, set again: after an update, and for anyone who had a build without them (which cancelled them). */
+    fun rearm(ctx: Context) {
+        runCatching { MedAlarms.sync(ctx) }
+        runCatching { com.handytools.app.tools.diary.DiaryStore.arm(ctx); com.handytools.app.tools.diary.DiaryStore.armMonth(ctx) }
+        runCatching { com.handytools.app.tools.power.Bedtime.arm(ctx) }
+    }
 
     data class Running(val title: String, val line: String, val route: String)
     fun running(ctx: Context): Running? = runCatching { MedStore.load(ctx).first }.getOrDefault(emptyList()).takeIf { it.isNotEmpty() }

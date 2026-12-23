@@ -107,7 +107,7 @@ object HomeShelves {
     /** "Try something new" (Manan, 12 Dec: no greeting — show a tool they haven't used that would help them): helpful
      *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
     data class Suggest(val route: String, val title: String, val why: String, val art: String)
-    val tryNext = HealthTools.tryNext + listOf(
+    val tryNext: List<Suggest> = HealthTools.tryNext + listOf(
         Suggest("subfinder", "Find your subscriptions", "What you pay for each month, and how to cancel", "fy_bill"),
         Suggest("brief", "Morning summary", "Your day in one note: birthdays, bills, your car", "brief"),
         Suggest("scrubber", "Hide faces and location", "Before you post a photo anywhere", "scrub"),
@@ -117,10 +117,10 @@ object HomeShelves {
         Suggest("meme", "Make a meme", "Funny lines written for your photo", "meme"),
         Suggest("terms", "Explain the fine print", "What an email or contract really means", "textstudio"),
         Suggest("inventory", "List what you own", "A photo list for insurance, room by room", "warranty"),
-    )
+    ).map { HealthTools.worded(it) }
 
     /** The suggestion for today: one they haven't used, changing day by day so it never nags with the same one. */
-    val onHome = setOf("parked", "gpsdash", "untangle") + HealthTools.tools.map { it.route }
+    val onHome = setOf("parked", "gpsdash", if (HealthTools.ON) "medreminder" else "untangle")
     fun suggestion(used: Set<String>, day: Int): Suggest? {
         // Never one Home already shows: Most loved, or what Today for you holds.
         val fresh = tryNext.filter { it.route !in used && it.route !in onHome && mostLoved.none { m -> m.route == it.route } }

@@ -192,7 +192,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
-        Text(I18n.t("It's built from what's already in Tenzy — Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."),
+        Text(I18n.t(HealthTools.summaryFrom),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
 
         Spacer(Modifier.size(16.dp))
@@ -203,7 +203,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
         Spacer(Modifier.size(16.dp))
         Text(I18n.t("Where it comes from"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            HealthTools.running(ctx)?.let { h -> HSecondaryButton(h.title) { onOpen(h.route) } }
+            HealthTools.summaryLink?.let { (title, route) -> HSecondaryButton(title) { onOpen(route) } }
             HSecondaryButton("Invoices") { onOpen("invoice") }
             HSecondaryButton("Where I Parked") { onOpen("parked") }
         }

@@ -637,7 +637,7 @@ private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () 
 
 /** The 3D picture each section wears (the iPhone's categoryArt). */
 private val categoryArt = mapOf("camera" to "procam", "photos" to "collage", "video" to "video", "pdf" to "pdfconvert", "audio" to "audiolab",
-    "words" to "translate", "day" to "brief", "phone" to "shield", "business" to "invoice")
+    "words" to "translate", "day" to HealthTools.dayArt, "phone" to "shield", "business" to "invoice")
 
 /** A tool used by hand on three or more days lately becomes one Home card offering the matching autorun (the iPhone's habit offer). */
 private fun habitOffer(ctx: Context): List<ForYouAndroid.Card> {

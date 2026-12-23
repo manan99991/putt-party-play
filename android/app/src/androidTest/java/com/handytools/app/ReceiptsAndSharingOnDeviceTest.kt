@@ -43,6 +43,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -99,6 +100,10 @@ class ReceiptsAndSharingOnDeviceTest {
         assertEquals(setOf("21", "22", "23", "24"), missed.toSet()); assertEquals(21, at.size)
         assertTrue("done in the time two stuck ones take, not in minutes ($all ms)", all < 8_000)
         assertEquals("every photo moved the bar", 25, said.max())
+        // A reader that's slow to start costs nobody their receipt: those photos get a second go.
+        val slowFirst = java.util.concurrent.atomic.AtomicInteger(); val got = java.util.Collections.synchronizedList(ArrayList<String>())
+        val lost = PaperFinds.sweep(shots.take(6), PaperFinds.Limits(read = 500), words = { if (slowFirst.getAndIncrement() < 3) Thread.sleep(1_200); "words" }) { s, _, _ -> got += s.id }
+        assertEquals("none given up on", emptyList<String>(), lost); assertEquals(6, got.toSet().size); assertEquals("each told once", 6, got.size)
         // A reader that never answers is the same.
         val t1 = System.currentTimeMillis()
         val stuck = PaperFinds.sweep(shots.take(2), PaperFinds.Limits(read = 700), words = { never.await(); "" }) { _, _, _ -> }
@@ -115,7 +120,9 @@ class ReceiptsAndSharingOnDeviceTest {
         val first = toGallery(a); toGallery(a)                                   // saved twice
         toGallery(receipt("SHOP NAME", "12/03/2026", "41.95", "58.50", "100.45"))   // a form's own words, and a tax that can't be
         rule.setContent { HandyTheme { ReceiptsRun({}) } }
-        rule.waitUntil(60_000) { rule.onAllNodesWithTag("receipt-row").fetchSemanticsNodes().size >= 2 && rule.onAllNodesWithTag("autorun-stop").fetchSemanticsNodes().isEmpty() }
+        fun rows() = rule.onAllNodesWithTag("receipt-row").fetchSemanticsNodes().size; fun looking() = rule.onAllNodesWithTag("autorun-stop").fetchSemanticsNodes().isNotEmpty()
+        val ended = runCatching { rule.waitUntil(120_000) { rows() >= 2 && !looking() } }.isSuccess
+        if (!ended) fail("rows ${rows()}, still looking ${looking()}, missed ${rule.onAllNodesWithTag("receipts-missed").fetchSemanticsNodes().size}, none ${rule.onAllNodesWithTag("receipts-none").fetchSemanticsNodes().size}, waiting ${ReceiptsWaiting.load(ctx).waiting}")
         val w = ReceiptsWaiting.load(ctx).waiting
         log("waiting: ${w.map { listOf(it.merchant, it.total, it.tax, it.taxOdd, it.dated) }}")
         assertEquals("the one saved twice waits once", 2, w.size)

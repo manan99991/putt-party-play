@@ -5,7 +5,8 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-val healthTools = project.findProperty("healthTools")?.toString() == "true"
+// Set in gradle.properties, so every build (CI, the upload, a developer's own) gets the same; -PhealthTools=false builds without them.
+val healthTools = project.property("healthTools").toString().also { require(it == "true" || it == "false") { "healthTools is true or false" } } == "true"
 
 android {
     namespace = "com.handytools.app"
@@ -27,8 +28,8 @@ android {
         // false; CI sets it for the internal track. MUST be false for any production release
         // (a Pro-unlock backdoor in production is a store-rejection risk).
         buildConfigField("boolean", "INTERNAL_UNLOCK", (project.findProperty("internalUnlock")?.toString() ?: "false"))
-        // Medicine Reminders, Mood Diary and Sleep Sounds. False for every build anyone gets: Google lets only an organization
-        // account publish health features. Off means not compiled in (see sourceSets below); qa/health_check.py proves it.
+        // Medicine Reminders, Mood Diary and Sleep Sounds. Google takes health features only from an organization account (ours
+        // is one since December 2026). Off means not compiled in (see sourceSets below); qa/health_check.py proves either way.
         buildConfigField("boolean", "HEALTH_TOOLS", "$healthTools")
     }
 

@@ -51,7 +51,7 @@ object PaperFinds {
 
     /**
      * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: a photo that
-     * doesn't open at once goes to the back and is tried again after the others; each photo and each reading has a
+     * doesn't open at once, or a reading that takes too long, goes to the back and is tried once more after the others; each has a
      * deadline, and [seen] is told about every photo the moment it's been read. Returns the ids that couldn't be read in time.
      */
     suspend fun sweep(shots: List<Shot>, limits: Limits = Limits(), words: (Bitmap) -> String?, progress: (done: Int, of: Int) -> Unit = { _, _ -> },
@@ -71,6 +71,7 @@ object PaperFinds {
                     val b = Deadline.run(if (patient) limits.open else limits.open / 4) { s.load() }
                     if (b == null && !patient) { later += s; continue }
                     val t = b?.let { pic -> Deadline.run(limits.read) { words(pic) ?: "" } }
+                    if (b != null && t == null && !patient) { later += s; continue }          // a busy phone reads it the second time
                     // A picture still being read is left to the reader; anything else is let go here.
                     if (b == null || t == null) missed += s.id else one.withLock { runCatching { seen(s, t, b) }; b.recycle() }
                     progress(done.incrementAndGet(), queue.size)
@@ -111,9 +112,13 @@ object PaperFinds {
         return if (r.kind == CaptureKind.CARD && (r.phone.isNotBlank() || r.email.isNotBlank()) && com.handytools.app.tools.cards.CardReader.looksLikeCard(text))
             Card(s.id, r.name, r.title, r.company, r.phone, r.email, s.created) else null
     }
-    private suspend fun <T> reader(use: suspend ((Bitmap) -> String?) -> T): T {
+    private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        try { return use { b -> Tasks.await(r.process(InputImage.fromBitmap(b, 0))).text } } finally { r.close() }
+        fun read(b: Bitmap) = Tasks.await(r.process(InputImage.fromBitmap(b, 0))).text
+        // The reader takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't
+        // counted against the first photos (they'd be given up on, and their receipts not found until the next look).
+        Deadline.run(start) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
+        try { return use { b -> read(b) } } finally { r.close() }
     }
 
     /**
@@ -127,7 +132,10 @@ object PaperFinds {
         val looked = ArrayList<String>()
         fun keep() { val ids = synchronized(looked) { looked.toList().also { looked.clear() } }; if (ids.isNotEmpty()) ReceiptsWaiting.update(ctx) { it.looked(ids) } }
         try {
-            val missed = reader { words -> sweep(shots(ctx, window, was.read), limits, words, progress) { s, text, b ->
+            // At an alarm there are only seconds for all of it, the reader's start included.
+            val brief = limits.all != Long.MAX_VALUE; val t0 = System.nanoTime()
+            fun left() = if (brief) limits.copy(all = (limits.all - (System.nanoTime() - t0) / 1_000_000).coerceAtLeast(0)) else limits
+            val missed = reader(if (brief) limits.all / 2 else 30_000) { words -> sweep(shots(ctx, window, was.read), left(), words, progress) { s, text, b ->
                 synchronized(looked) { looked += s.id }
                 receipt(s.id, s.created, s.saved, text, look(b))?.let { r -> ReceiptsWaiting.update(ctx) { it.offered(r) }; found() }
             } }

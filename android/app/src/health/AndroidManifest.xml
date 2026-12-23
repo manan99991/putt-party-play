@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Merged in only with -PhealthTools=true. No build anyone gets has these. -->
+<!-- Merged in while healthTools is true (android/gradle.properties). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
