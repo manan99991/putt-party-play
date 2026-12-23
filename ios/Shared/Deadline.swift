@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreML
 import Foundation
 import Vision
 
@@ -213,14 +214,22 @@ extension VNImageRequestHandler {
         guard let r = Deadline.blocking(for: .vision, seconds, { () -> Error? in do { try me.perform(asked); return nil } catch { return error } }) else { throw NoAnswer() }
         if let r { throw r }
     }
-    /// For a look whose failure would be mistaken for "nothing there": Vision can refuse for a moment when much else is using it, so it's
-    /// asked twice before that's believed. False: it didn't look.
+    /// For a look whose failure would be mistaken for "nothing there": Vision can refuse, for a moment when much else is using it, or
+    /// because its newest model can't start. So it's asked again on the plain processor, then with the older model. False: it didn't look.
     func surely(_ r: VNRequest) -> Bool {
-        for go in 0..<2 {
-            do { try look([r]); if r.results != nil { return true }; print("DIAG| \(type(of: r)) gave no answer, try \(go + 1)") }
+        let first = r.revision
+        defer { r.revision = first }
+        for go in 0..<3 {
+            if go == 1, let all = try? r.supportedComputeStageDevices {
+                for (stage, devices) in all { if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) { r.setComputeDevice(cpu, for: stage) } }
+            }
+            if go == 2 {
+                guard let older = type(of: r).supportedRevisions.filter({ $0 < first }).max() else { return false }
+                r.revision = older
+            }
+            do { try look([r]); if r.results != nil { return true }; print("DIAG| \(type(of: r)) gave no answer, way \(go + 1)") }
             catch is NoAnswer { return false }
-            catch { print("DIAG| \(type(of: r)) failed, try \(go + 1): \(error)") }
-            Thread.sleep(forTimeInterval: 0.25)
+            catch { print("DIAG| \(type(of: r)) failed, way \(go + 1): \((error as NSError).localizedDescription)") }
         }
         return false
     }
