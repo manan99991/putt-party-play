@@ -1,0 +1,30 @@
+            Make a photo safe to share @85,63,526,104
+            Strip location @85,104,304,152
+            Run @880,71,958,132
+            Turn a business card into a contact @85,273,654,326
+            Read text  ›  Make a contact @85,326,537,374
+            Run @880,293,958,354
+            Turn a poster into a calendar event @85,495,656,548
+            Read text  ›  Make a calendar event @85,548,657,596
+            Run @880,515,958,576
+            Turn a whiteboard into a task list @85,717,626,770
+            Read text  ›  Find tasks @85,770,458,818
+            Run @880,737,958,798
+            Hide faces and numbers in a photo @85,939,656,992
+            Hide faces and numbers @85,992,477,1040
+            Run @880,959,958,1020
+            Turn a photo of a table into a spreadsheet @85,1161,770,1214
+            Read text  ›  Text to spreadsheet @85,1214,614,1262
+            Run @880,1181,958,1242
+            Receipt into this month's expense sheet @85,1370,741,1423
+            Read text  ›  Receipt to one expense row  ›  Add to a running list @85,1423,843,1519
+            Run @880,1415,958,1476
+            Turn a receipt into a return-by reminder @85,1628,734,1681
+            Read text  ›  Return-by reminder @85,1681,610,1729
+            Run @880,1648,958,1709
+            Turn a Wi-Fi sign into a join code @85,1850,631,1903
+            Read text  ›  Wi-Fi join code @85,1903,541,1951
+            Run @880,1870,958,1931
+            Find out what this is @85,2072,422,2125
+            Identify it @85,2125,241,2173
+            Run @880,2092,958,2153

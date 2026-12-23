@@ -1,0 +1,14 @@
+            * {Back} @53,116,179,242
+            File options @332,310,749,411
+            3 files @485,422,596,480
+            Open @185,633,277,686
+            See each one here @185,686,482,734
+            Share or save them all @185,830,558,883
+            Send them on together @185,883,560,931
+            Each file @53,1006,194,1059
+            cat.mp4 @185,1123,321,1176
+            MP4 video · 2.2 MB @185,1176,503,1224
+            coffee.mp4 @185,1320,369,1373
+            MP4 video · 1.1 MB @185,1373,503,1421
+            launch.mp4 @185,1517,381,1570
+            MP4 video · 1.4 MB @185,1570,503,1618

@@ -1,0 +1,45 @@
+            Tenzy @153,84,278,146
+            The Everything App @153,146,427,186
+            *[field]  @64,218,874,365
+            What do you need? @106,261,497,322
+             {Camera} @917,261,980,324
+            Fix a problem, find a photo, explain a bill, remind me… @106,365,921,426
+            Start with what you have @53,468,585,529
+             {Photo} @53,545,231,692
+            Photo @96,622,189,683
+             {Video} @252,545,430,692
+            Video @295,622,387,683
+             {PDF} @451,545,629,692
+            PDF @508,622,573,683
+             {Audio} @650,545,828,692
+            Audio @693,622,786,683
+             {File} @849,545,1027,692
+            File @909,622,967,683
+            Today for you @53,708,337,769
+            Find my car @200,814,411,875
+            Save where you parked @200,875,521,914
+            Save spot @116,934,280,995
+            Medicines @750,814,930,875
+            Never miss a dose @750,875,1001,914
+            Add @666,934,736,995
+            Most loved @53,1075,732,1136
+            All helpers @748,1075,964,1136
+             {Add effects to a video} @53,1174,363,1447
+            Add effects to a video @79,1305,337,1393
+            Funny faces, music @79,1393,325,1426
+             {Whistle to find your phone} @384,1174,695,1447
+            Whistle to find your phone @410,1305,669,1393
+            Even on silent @410,1393,594,1426
+             {Free up space} @716,1174,1027,1447
+            Free up space @742,1342,976,1390
+            Duplicates, big videos @742,1390,1001,1426
+            Try something new @232,1484,500,1545
+            Sleep sounds @232,1545,491,1606
+            Rain, waves or fan noise to fall asleep to @232,1606,832,1667
+            Try it @869,1545,958,1606
+             {Home} @189,2102,242,2155
+            Home @166,2160,265,2221
+             {My stuff} @514,2102,567,2155
+            My stuff @471,2160,609,2221
+             {Settings} @839,2102,892,2155
+            Settings @796,2160,935,2221

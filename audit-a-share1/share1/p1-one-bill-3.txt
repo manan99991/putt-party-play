@@ -1,0 +1,30 @@
+            Receipt into this month's expense sheet @85,63,741,68
+            Read text  ›  Receipt to one expense row  ›  Add to a running list @85,68,843,164
+            Run @880,63,958,121
+            Turn a receipt into a return-by reminder @85,273,734,326
+            Read text  ›  Return-by reminder @85,326,610,374
+            Run @880,293,958,354
+            Turn a Wi-Fi sign into a join code @85,495,631,548
+            Read text  ›  Wi-Fi join code @85,548,541,596
+            Run @880,515,958,576
+            Find out what this is @85,717,422,770
+            Identify it @85,770,241,818
+            Run @880,737,958,798
+            Make a passport photo @85,939,461,992
+            Passport photo @85,992,334,1040
+            Run @880,959,958,1020
+            Cut the subject out of a photo @85,1161,573,1214
+            Cut out subject @85,1214,333,1262
+            Run @880,1181,958,1242
+            Put both sides of an ID on one page @85,1383,670,1436
+            Add a watermark @85,1436,368,1484
+            Run @880,1403,958,1464
+            Hide, strip and shrink a photo to share @85,1592,713,1645
+            Hide faces and numbers  ›  Strip location  ›  Shrink to size @85,1645,843,1741
+            Run @880,1637,958,1698
+            Check if a QR code is safe @85,1850,507,1903
+            Read a QR or barcode  ›  Check for scams @85,1903,756,1951
+            Run @880,1870,958,1931
+            Photos into one collage @85,2072,474,2125
+            Strip location @85,2125,304,2173
+            Run @880,2092,958,2153

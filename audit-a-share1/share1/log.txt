@@ -10,75 +10,84 @@ com.android.simappdialog
 [x] com.android.simappdialog.auto_generated_rro_product__
 
 com.android.carrierconfig
-[x] com.android.carrierconfig.auto_generated_rro_vendor__
 [x] com.android.carrierconfig.auto_generated_rro_product__
 
-com.google.android.marvin.talkback
-[x] com.google.android.marvin.talkbackoverlay
-
 android
-[x] android.auto_generated_rro_vendor__
-[x] com.google.android.overlay.googleconfig
-[x] com.google.android.overlay.googlewebview
-[x] com.google.android.overlay.largescreenconfig
-[x] com.google.android.overlay.pixelconfigcommon
-[x] android.auto_generated_rro_product__
 [ ] com.android.internal.display.cutout.emulation.corner
 [ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.theme.icon.pebble
 [ ] com.android.internal.systemui.navbar.gestural_wide_back
-[ ] com.android.internal.emulation.pixel_3a_xl
-[ ] com.android.internal.emulation.pixel_6_pro
-[ ] com.android.internal.emulation.pixel_7_pro
-[ ] com.android.internal.emulation.pixel_8_pro
-[ ] com.android.internal.emulation.pixel_3a
+[ ] com.android.theme.icon.vessel
+[ ] com.android.theme.color.cinnamon
+[ ] com.android.theme.icon.taperedrect
+[ ] com.android.theme.icon_pack.rounded.android
 [ ] com.android.internal.emulation.pixel_4a
-[ ] com.android.internal.emulation.pixel_6a
-[ ] com.android.internal.emulation.pixel_7a
 [ ] com.android.internal.display.cutout.emulation.hole
 [ ] com.android.internal.display.cutout.emulation.tall
+[ ] com.android.theme.color.black
+[ ] com.android.theme.color.green
+[ ] com.android.theme.color.ocean
+[ ] com.android.theme.color.space
 [x] com.android.internal.systemui.navbar.threebutton
 [ ] com.android.internal.systemui.navbar.twobutton
 [ ] com.android.internal.systemui.navbar.gestural_extra_wide_back
-[ ] com.android.internal.emulation.pixel_3
 [ ] com.android.internal.emulation.pixel_4
 [ ] com.android.internal.emulation.pixel_5
-[x] com.android.internal.emulation.pixel_6
-[ ] com.android.internal.emulation.pixel_7
-[ ] com.android.internal.emulation.pixel_8
 [ ] com.android.internal.display.cutout.emulation.emu01
+[ ] com.android.theme.icon.teardrop
 [ ] com.android.theme.font.notoserifsource
+[ ] com.android.theme.icon_pack.filled.android
 [ ] com.android.internal.display.cutout.emulation.waterfall
-[ ] com.android.internal.systemui.navbar.transparent
-[ ] com.android.role.notes.enabled
+[ ] com.android.theme.icon.squircle
 [ ] com.android.internal.emulation.pixel_2_xl
 [ ] com.android.internal.emulation.pixel_3_xl
 [ ] com.android.internal.emulation.pixel_4_xl
-[ ] com.android.internal.emulation.pixel_fold
 [ ] com.android.internal.systemui.navbar.gestural
+[ ] com.android.theme.color.orchid
+[ ] com.android.theme.color.purple
+[ ] com.android.theme.icon.roundedrect
 [ ] com.android.internal.systemui.navbar.gestural_narrow_back
-[ ] com.android.systemui:neutral
-[ ] com.android.systemui:accent
-[ ] com.android.systemui:dynamic
+[ ] com.android.theme.icon_pack.circular.android
 
 com.android.nfc
 [x] com.android.nfc.auto_generated_rro_product__
 
-com.android.systemui.accessibility.accessibilitymenu
-[x] com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__
+com.android.launcher3
+--- com.android.theme.icon_pack.rounded.launcher
+--- com.android.theme.icon_pack.filled.launcher
+--- com.android.theme.icon_pack.circular.launcher
 
 com.google.android.permissioncontroller
 [x] com.google.android.overlay.permissioncontroller
 
 com.android.providers.settings
-[x] com.android.providers.settings.auto_generated_rro_vendor__
-[x] com.google.android.overlay.largescreensettingsprovider
-[x] com.android.providers.settings.auto_generate
+[x] com.android.providers.settings.auto_generated_rro_product__
+
+com.android.bips
+[x] com.android.bips.auto_generated_rro_product__
+
+com.android.server.telecom
+[x] com.android.server.telecom.auto_generated_rro_product__
+
+com.google.android.apps.nexuslauncher
+[x] com.google.android.apps.nexuslauncher.auto_generated_rro_product__
+
+com.android.managedprovisioning
+--- com.android.managedprovisioning.auto_generated_rro_product__
+
+com.android.settings
+[x] com.android.settings.auto_generated_rro_product__
+[ ] com.android.theme.icon_pack.filled.settings
+[ ] com.android.theme.icon_pack.circular.settings
+[ ] com.android.theme.icon_pack.rounded.settings
+
+com.android.wal
 > start
 > whole onboarding
   shot onboarding-1
 > sharein image/*|receipt1.jpg|receipt2.jpg|receipt3.jpg|receipt4.jpg
 > wait KB||MB|20
-  ok after 1.628s
+  ok after 0.685s
 > whole four-receipts
   shot four-receipts-1
 > sharein image/*|cat.jpg|coffee.jpg|bike.jpg
@@ -89,3 +98,76 @@ com.android.providers.settings
 > sleep 4
 > whole one-receipt
   shot one-receipt-1
+  shot one-receipt-2
+  shot one-receipt-3
+  shot one-receipt-4
+  shot one-receipt-5
+  shot one-receipt-6
+> sharein image/jpeg|bill.jpg
+> sleep 4
+> whole one-bill
+  shot one-bill-1
+  shot one-bill-2
+  shot one-bill-3
+  shot one-bill-4
+  shot one-bill-5
+  shot one-bill-6
+> sharein image/jpeg|person.jpg
+> sleep 4
+> whole one-person
+  shot one-person-1
+  shot one-person-2
+  shot one-person-3
+  shot one-person-4
+  shot one-person-5
+  shot one-person-6
+> sharein application/pdf|contract.pdf
+> sleep 4
+> whole one-pdf
+  shot one-pdf-1
+> sharein application/pdf|contract.pdf|scan.pdf
+> sleep 2
+> whole two-pdfs
+  shot two-pdfs-1
+> sharein video/mp4|party.mp4
+> sleep 4
+> whole one-video
+  shot one-video-1
+  shot one-video-2
+  shot one-video-3
+  shot one-video-4
+> sharein video/*|cat.mp4|coffee.mp4|launch.mp4
+> sleep 2
+> whole three-videos
+  shot three-videos-1
+> sharein */*|cat.jpg|cat.mp4|contract.pdf
+> sleep 2
+> whole mixed
+  shot mixed-1
+> openwith contract.pdf
+> sleep 4
+> whole openwith-pdf
+  shot openwith-pdf-1
+> sharein application/pdf|locked.pdf
+> sleep 4
+> whole locked-pdf
+  shot locked-pdf-1
+> sharein image/jpeg|broken.jpg
+> sleep 4
+> whole broken-photo
+  shot broken-photo-1
+  shot broken-photo-2
+  shot broken-photo-3
+  shot broken-photo-4
+  shot broken-photo-5
+  shot broken-photo-6
+> sharetext Hi team, can we move the meeting to Thursday at 3pm? Call me on (630) 555-0188.
+> sleep 3
+> whole text
+  shot text-1
+  shot text-2
+> tool home
+> sleep 2
+> whole home
+  shot home-1
+===== end share1 part 1

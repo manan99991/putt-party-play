@@ -1,0 +1,22 @@
+            * {Back} @53,116,179,242
+            What to do with this PDF @95,310,985,472
+            Pick one. It runs right away, and the result is ready to share on. @95,483,985,599
+            Open @185,752,277,805
+            Read it here @185,805,382,853
+            Shrink a PDF under 5 MB and email it @85,962,704,1015
+            Shrink the PDF @85,1015,330,1063
+            Run @880,982,958,1043
+            Join PDFs into one @85,1184,389,1237
+            Keep some pages @85,1237,371,1285
+            Run @880,1204,958,1265
+            Sum up a PDF in 5 sentences @85,1406,565,1459
+            Read the PDF's words  ›  Summarize @85,1459,677,1507
+            Run @880,1426,958,1487
+            Translate a PDF into English @85,1628,553,1681
+            Read the PDF's words  ›  Translate @85,1681,648,1729
+            Run @880,1648,958,1709
+            Listen to a PDF read aloud @85,1850,521,1903
+            Read the PDF's words  ›  Read it aloud @85,1903,714,1951
+            Run @880,1870,958,1931
+             {Open with another app} @53,2027,1027,2164
+            Open with another app @314,2065,767,2126

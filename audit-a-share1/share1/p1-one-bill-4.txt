@@ -1,0 +1,31 @@
+            Put both sides of an ID on one page @85,63,670,81
+            Add a watermark @85,81,368,129
+            Run @880,63,958,109
+            Hide, strip and shrink a photo to share @85,237,713,290
+            Hide faces and numbers  ›  Strip location  ›  Shrink to size @85,290,843,386
+            Run @880,282,958,343
+            Check if a QR code is safe @85,495,507,548
+            Read a QR or barcode  ›  Check for scams @85,548,756,596
+            Run @880,515,958,576
+            Photos into one collage @85,717,474,770
+            Strip location @85,770,304,818
+            Run @880,737,958,798
+            Turn photos into a GIF @85,939,450,992
+            Strip location @85,992,304,1040
+            Run @880,959,958,1020
+            Turn a photo into a sticker @85,1161,513,1214
+            Make a sticker @85,1214,317,1262
+            Run @880,1181,958,1242
+            Put an emoji over every face @85,1383,549,1436
+            Emoji over faces @85,1436,350,1484
+            Run @880,1403,958,1464
+            Make a meme @85,1605,313,1658
+            Add meme text @85,1658,337,1706
+            Run @880,1625,958,1686
+            Photo made of emojis @85,1827,442,1880
+            Rebuild it from emojis @85,1880,443,1928
+            Run @880,1847,958,1908
+            Turn a photo into a pencil sketch @85,2049,620,2102
+            Sketch, comic or pop art @85,2102,479,2150
+            Run @880,2069,958,2130
+            Turn a photo into a comic @85,2271,500,2274

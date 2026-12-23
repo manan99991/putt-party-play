@@ -1,0 +1,30 @@
+            Put an emoji over every face @85,63,549,81
+            Emoji over faces @85,81,350,129
+            Run @880,63,958,109
+            Make a meme @85,250,313,303
+            Add meme text @85,303,337,351
+            Run @880,270,958,331
+            Photo made of emojis @85,472,442,525
+            Rebuild it from emojis @85,525,443,573
+            Run @880,492,958,553
+            Turn a photo into a pencil sketch @85,694,620,747
+            Sketch, comic or pop art @85,747,479,795
+            Run @880,714,958,775
+            Turn a photo into a comic @85,916,500,969
+            Sketch, comic or pop art @85,969,479,1017
+            Run @880,936,958,997
+            Make a before-and-after reveal @85,1138,596,1191
+            Strip location @85,1191,304,1239
+            Run @880,1158,958,1219
+            Turn photos into a flipbook @85,1360,528,1413
+            Strip location @85,1413,304,1461
+            Run @880,1380,958,1441
+            Get a product photo ready to sell online @85,1569,739,1622
+            Cut out subject  ›  Enhance  ›  Exact pixel size  ›  Strip location @85,1622,843,1718
+            Run @880,1614,958,1675
+            Read a foreign letter out loud in English @85,1827,739,1880
+            Read text  ›  Translate  ›  Read it aloud @85,1880,709,1928
+            Run @880,1847,958,1908
+            Sign a form and make it a PDF under 1 MB @85,2036,784,2089
+            Sign and stamp  ›  Make a PDF  ›  Shrink the PDF @85,2089,843,2185
+            Run @880,2081,958,2142

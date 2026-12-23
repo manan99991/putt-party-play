@@ -1,0 +1,30 @@
+            Post a video to TikTok, Reels or Shorts @85,118,716,171
+            Get it ready to post @85,171,401,219
+            Run @880,138,958,199
+            Slow-motion video @85,340,399,393
+            Slow it down or speed it up @85,393,536,441
+            Run @880,360,958,421
+            Change video speed @85,562,419,615
+            Slow it down or speed it up @85,615,536,663
+            Run @880,582,958,643
+            Give a video a funny voice @85,784,513,837
+            Keep only the sound  ›  Change the voice @85,837,746,885
+            Run @880,804,958,865
+            Decorate a video for a celebration @85,1006,639,1059
+            Decorate it for a celebration @85,1059,539,1107
+            Run @880,1026,958,1087
+            Email the first minute of a video @85,1215,608,1268
+            Keep the start or the end  ›  Shrink video to size @85,1268,843,1364
+            Run @880,1260,958,1321
+            Or open it in a sound tool @53,1428,471,1481
+             {Trim a recording} @53,1498,421,1624
+             {Make a ringtone} @437,1498,802,1609
+             {Join or speed up} @53,1609,419,1720
+             {Clean up a recording} @435,1609,880,1735
+             {Shrink a recording} @53,1720,456,1846
+             {Change audio format} @472,1720,921,1846
+             {Name a recording} @53,1831,445,1942
+             {Change your voice} @461,1831,866,1957
+             {Notes from a meeting} @53,1942,515,2068
+             {Open with another app} @53,2084,1027,2221
+            Open with another app @314,2122,767,2183

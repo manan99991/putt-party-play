@@ -1,6 +1,6 @@
-            Skip @898,203,984,264
-            Everyday jobs, done on your phone @63,643,1017,847
-            Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. @63,868,1017,990
+            Skip @898,138,984,199
+            Everyday jobs, done on your phone @63,578,1017,782
+            Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. @63,803,1017,925
             What do you want help with? (optional) @63,1360,1017,1421
             *Photos and space @63,1442,529,1579
             *Documents and PDFs @550,1442,1017,1579

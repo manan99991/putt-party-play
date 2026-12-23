@@ -1,0 +1,29 @@
+            Pull out links, emails and phone numbers @85,131,763,184
+            Find links, emails, phones @85,184,503,232
+            Run @880,151,958,212
+            Tidy up pasted text @85,353,405,406
+            Tidy text @85,406,230,454
+            Run @880,373,958,434
+            Turn text or a link into a QR code @85,575,626,628
+            Make a QR code @85,628,349,676
+            Run @880,595,958,656
+            WhatsApp a number without saving it @85,797,718,850
+            WhatsApp link for a number @85,850,548,898
+            Run @880,817,958,878
+            Share my contact as a QR code @85,1019,595,1072
+            Contact as a QR code @85,1072,435,1120
+            Run @880,1039,958,1100
+            Read it aloud, listen later @85,1241,497,1294
+            Read it aloud @85,1294,303,1342
+            Run @880,1261,958,1322
+            Send where I am @85,1463,361,1516
+            Tidy text @85,1516,230,1564
+            Run @880,1483,958,1544
+            Tidy and rewrite a message more clearly @85,1685,752,1738
+            Tidy text  ›  Rewrite it @85,1738,439,1786
+            Run @880,1705,958,1766
+            Turn an email signature into a contact @85,1907,706,1960
+            Tidy text  ›  Make a contact @85,1960,525,2008
+            Run @880,1927,958,1988
+             {Go to Tenzy} @53,2084,1027,2221
+            Go to Tenzy @424,2122,656,2183

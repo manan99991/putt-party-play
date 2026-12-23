@@ -1,0 +1,31 @@
+            Grab a still from a video @85,63,480,104
+            Grab a still @85,104,266,152
+            Run @880,71,958,132
+            Remove the sound from a video @85,273,605,326
+            Remove the sound @85,326,388,374
+            Run @880,293,958,354
+            Cut a video's first 30 s, tall for stories @85,495,696,548
+            Keep the start or the end  ›  Crop to tall (9:16) @85,548,833,596
+            Run @880,515,958,576
+            Turn a video into a GIF @85,717,455,770
+            Make a GIF @85,770,268,818
+            Run @880,737,958,798
+            Make a boomerang GIF from a video @85,939,677,992
+            Boomerang GIF @85,992,339,1040
+            Run @880,959,958,1020
+            Post a video to TikTok, Reels or Shorts @85,1161,716,1214
+            Get it ready to post @85,1214,401,1262
+            Run @880,1181,958,1242
+            Slow-motion video @85,1383,399,1436
+            Slow it down or speed it up @85,1436,536,1484
+            Run @880,1403,958,1464
+            Change video speed @85,1605,419,1658
+            Slow it down or speed it up @85,1658,536,1706
+            Run @880,1625,958,1686
+            Give a video a funny voice @85,1827,513,1880
+            Keep only the sound  ›  Change the voice @85,1880,746,1928
+            Run @880,1847,958,1908
+            Decorate a video for a celebration @85,2049,639,2102
+            Decorate it for a celebration @85,2102,539,2150
+            Run @880,2069,958,2130
+            Email the first minute of a video @85,2258,608,2274

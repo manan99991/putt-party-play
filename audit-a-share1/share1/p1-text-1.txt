@@ -1,0 +1,25 @@
+            * {Back} @53,116,179,242
+            What to do with this @171,310,910,411
+            Pick one. It runs right away, and the result is ready to share on. @95,422,985,538
+            Hi team, can we move the meeting to Thursday at 3pm? Call me on (630) 555-0188. @53,659,1027,755
+            Sum up long text in 3 sentences @85,832,613,885
+            Summarize @85,885,266,933
+            Run @880,852,958,913
+            Pull out links, emails and phone numbers @85,1054,763,1107
+            Find links, emails, phones @85,1107,503,1155
+            Run @880,1074,958,1135
+            Tidy up pasted text @85,1276,405,1329
+            Tidy text @85,1329,230,1377
+            Run @880,1296,958,1357
+            Turn text or a link into a QR code @85,1498,626,1551
+            Make a QR code @85,1551,349,1599
+            Run @880,1518,958,1579
+            WhatsApp a number without saving it @85,1720,718,1773
+            WhatsApp link for a number @85,1773,548,1821
+            Run @880,1740,958,1801
+            Share my contact as a QR code @85,1942,595,1995
+            Contact as a QR code @85,1995,435,2043
+            Run @880,1962,958,2023
+            Read it aloud, listen later @85,2164,497,2217
+            Read it aloud @85,2217,303,2265
+            Run @880,2184,958,2245
