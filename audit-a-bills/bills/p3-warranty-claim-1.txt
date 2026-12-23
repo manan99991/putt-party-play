@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,162
+            Total @53,200,263,207
+            2210.24 @263,200,1027,207
+            Warranty @53,233,263,294
+            Until Nov 28, 2028 · 706 days left @263,233,1027,294
+            Return @53,320,263,381
+            By Dec 28, 2026 · 5 days to return @263,320,1027,381
+            Items @53,407,166,468
+            • BRIGHT ELECTRONICS @53,494,436,555
+            • 88 Mall Avenue @53,581,319,642
+            • SAMSUNG 55" QLED TV @53,668,459,729
+            • HDMI CABLE 2M @53,755,341,816
+            • Chicago, IL @53,842,245,903
+            • S/N QN55Q60D -88213 @53,929,451,990
+            • RETURN WITHIN 30 DAYS @53,1016,491,1077
+            • 2 YEAR MANUFACTURER WARRANTY @53,1103,677,1164
+             {Share receipt} @53,1190,1027,1327
+            Share receipt @411,1228,670,1289
+            🔧 Something wrong with it? @85,1385,678,1446
+            *[field] Screen flickers @85,1467,995,1635
+            What's wrong (optional) @127,1464,528,1512
+            Photo of the problem added @85,1656,508,1717
+             {Take a photo} @85,1738,529,1875
+            Take a photo @181,1776,433,1837
+             {From Photos} @550,1738,995,1875
+            From Photos @649,1776,896,1837
+            Ready @85,1896,228,1961
+            Receipt, warranty details and the problem — ready to send to the shop or maker. @85,1961,995,2083
+             {Preview} @85,2109,995,2274

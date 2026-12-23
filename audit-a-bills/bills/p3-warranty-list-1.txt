@@ -1,0 +1,20 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,162
+            Receipts @390,495,691,596
+            File receipts and never miss a warranty — snap the receipt, Tenzy keeps it and reminds you before the warranty or return window runs out. @95,607,985,781
+             {Photograph} @53,850,529,987
+            Photograph @176,888,406,949
+             {From Photos} @550,850,1027,987
+            From Photos @665,888,912,949
+            🔔 Notify me @85,1051,950,1112
+            ▼ @950,1051,995,1112
+            What you can still return @85,1208,599,1264
+            BRIGHT ELECTRONICS @85,1296,604,1357
+            2210.24   @604,1296,754,1357
+            5 days to return @754,1296,995,1357
+            *[field]  @53,1432,1027,1600
+            Search receipts — store, item, or a rough amount @95,1496,985,1557
+            BRIGHT ELECTRONICS @206,1643,682,1704
+            Nov 28, 2026 · 2210.24 @206,1704,573,1765
+            ↩ 5d   @862,1674,953,1735
+            706d @953,1674,1027,1735

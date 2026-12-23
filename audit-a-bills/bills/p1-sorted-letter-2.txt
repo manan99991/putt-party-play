@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,137
+            *[field] Riverside Dental Clinic / 310 River Road, Suite 4 (630) 555-0188 / December 10, 2026 / Dear Sam Taylor, / This is a reminder of your appointment on Tuesday, January 12, / 2027 at 2:30 PM with Dr. Patel. Please arrive 15 minutes early / and bring your insurance card. / To reschedule call (630) 555-0188 or write to / desk@riverside.example. / Kind regards, / Riverside Dental Clinic @95,200,985,391
+             {Photo} @53,454,363,591
+            Photo @150,492,266,553
+             {Camera} @384,454,695,591
+            Camera @464,492,615,553
+             {Paste} @716,454,1027,591
+            Paste @817,492,926,553
+             {Make sense of it} @53,612,1027,749
+            Make sense of it @382,650,698,711
+            APPOINTMENT @95,823,337,866
+            Check it and fix anything @95,866,498,914
+            *[field] Riverside Dental Clinic @95,935,985,1103
+            What it is @137,932,298,980
+            *[field]  @95,1119,985,1287
+            Amount @137,1183,299,1244
+             {Dec 10, 2026, selected} @95,1293,417,1419
+             {No date} @438,1293,660,1419
+            Remind me @95,1424,279,1472
+             {No reminder} @95,1473,396,1599
+             {On the day} @417,1473,694,1589
+             {Day before, selected} @95,1589,370,1705
+             {3 days before} @391,1589,712,1715
+             {A week before} @95,1705,430,1831
+             {7:00 AM} @95,1821,329,1947
+             {9:00 AM, selected} @350,1821,584,1947
+             {12:00 PM} @605,1821,860,1947
+             {6:00 PM} @95,1937,326,2063
+            And again on the day @95,2090,525,2151
+            *(on) {And again on the day} @848,2058,985,2184
+            That moment has passed. Pick a later one. @95,2197,782,2245
+            From the letter @95,2271,339,2274

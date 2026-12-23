@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,162
+            Ready @85,200,228,216
+            Receipt, warranty details and the problem — ready to send to the shop or maker. @85,216,995,338
+             {Preview} @85,364,995,1541
+             {Share} @85,1573,995,1710
+            Share @483,1611,598,1672
+             {Save to my files} @85,1731,995,1868
+            Save to my files @386,1769,694,1830
+             {Start again} @85,1889,995,2026
+            Start again @432,1927,648,1988
+             {Delete} @53,2084,1027,2221
+            Delete @474,2122,606,2183

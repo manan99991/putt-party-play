@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,137
+            *[field] NORTHERN POWER & LIGHT / PO Box 9921, Chicago IL 60601 / ELECTRICITY BILL / Account number: 7731-20998 / Billing period: Nov 15 - Dec 14, 2026 / Previous balance / Payment received / New charges / AMOUNT DUE / $118.20 / -$118.20 / $142.67 / $142.67 / DUE DATE January 8, 2027 / Pay online at www.northernpl.example or call 1-800-555-0142. / A late fee of $5.00 applies after the due date. @95,200,985,635
+             {Photo} @53,698,363,835
+            Photo @150,736,266,797
+             {Camera} @384,698,695,835
+            Camera @464,736,615,797
+             {Paste} @716,698,1027,835
+            Paste @817,736,926,797
+             {Make sense of it} @53,856,1027,993
+            Make sense of it @382,894,698,955
+            BILL @95,1067,166,1110
+            Check it and fix anything @95,1110,498,1158
+            *[field] NORTHERN POWER & LIGHT @95,1179,985,1347
+            What it is @137,1176,298,1224
+            *[field] $142.67 @95,1363,985,1531
+            Amount @137,1360,268,1408
+             {Jan 8, 2027, selected} @95,1537,383,1663
+             {No date} @404,1537,626,1663
+            Remind me @95,1668,279,1716
+             {No reminder} @95,1717,396,1843
+             {On the day} @417,1717,694,1833
+             {Day before, selected} @95,1833,370,1949
+             {3 days before} @391,1833,712,1959
+             {A week before} @95,1949,430,2075
+             {7:00 AM} @95,2065,329,2191
+             {9:00 AM, selected} @350,2065,584,2191
+             {12:00 PM} @605,2065,860,2191
+             {6:00 PM} @95,2181,326,2274

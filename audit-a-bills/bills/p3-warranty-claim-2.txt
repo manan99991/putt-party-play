@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,137
+            *[field] Screen flickers @85,200,995,280
+!! SMALL TARGET 910x80 Screen flickers
+            Photo of the problem added @85,301,508,362
+             {Take a photo} @85,383,529,520
+            Take a photo @181,421,433,482
+             {From Photos} @550,383,995,520
+            From Photos @649,421,896,482
+            Ready @85,541,228,606
+            Receipt, warranty details and the problem — ready to send to the shop or maker. @85,606,995,728
+             {Preview} @85,754,995,1931
+             {Share} @85,1963,995,2100
+            Share @483,2001,598,2062
+             {Save to my files} @85,2121,995,2258
+            Save to my files @386,2159,694,2220

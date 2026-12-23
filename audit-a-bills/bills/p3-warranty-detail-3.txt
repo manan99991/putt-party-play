@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,162
+            Warranty @53,226,263,287
+            Until Nov 28, 2028 · 706 days left @263,226,1027,287
+            Return @53,313,263,374
+            By Dec 28, 2026 · 5 days to return @263,313,1027,374
+            Items @53,400,166,461
+            • BRIGHT ELECTRONICS @53,487,436,548
+            • 88 Mall Avenue @53,574,319,635
+            • SAMSUNG 55" QLED TV @53,661,459,722
+            • HDMI CABLE 2M @53,748,341,809
+            • Chicago, IL @53,835,245,896
+            • S/N QN55Q60D -88213 @53,922,451,983
+            • RETURN WITHIN 30 DAYS @53,1009,491,1070
+            • 2 YEAR MANUFACTURER WARRANTY @53,1096,677,1157
+             {Share receipt} @53,1183,1027,1320
+            Share receipt @411,1221,670,1282
+            🔧 Something wrong with it? @85,1378,678,1439
+            *[field]  @85,1460,995,1628
+            What's wrong (optional) @127,1524,619,1585
+            A photo of the problem helps (optional) @85,1649,686,1710
+             {Take a photo} @85,1731,529,1868
+            Take a photo @181,1769,433,1830
+             {From Photos} @550,1731,995,1868
+            From Photos @649,1769,896,1830
+             {Make the claim pack (PDF)} @85,1889,995,2026
+            Make the claim pack (PDF) @280,1927,801,1988
+             {Delete} @53,2084,1027,2221
+            Delete @474,2122,606,2183

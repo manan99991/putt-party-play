@@ -1,0 +1,11 @@
+            * {Back} @43,69,169,195
+            Memory @453,101,628,162
+            Memory @396,495,684,596
+            Ask your own screenshots anything — the Wi-Fi password, a confirmation number, where you parked. Read on your phone, never uploaded. @95,607,985,781
+            *[field] electricity bill go to the go @90,877,739,1003
+             {Search} @765,888,990,993
+            Search @807,916,927,966
+            6 photos & videos read @53,1061,429,1109
+             {Check for new photos} @53,1125,1027,1262
+            Check for new photos @328,1163,753,1224
+            Reads the words in your photos and what they show (objects, scenes), on your phone. Nothing is uploaded. @53,1294,1027,1390

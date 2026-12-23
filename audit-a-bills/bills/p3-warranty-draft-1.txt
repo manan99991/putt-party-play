@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Receipts @448,101,632,162
+            Save receipt @53,221,335,286
+            *[field] BRIGHT ELECTRONICS @53,838,1027,1006
+            Store @95,835,183,883
+            *[field] 2210.24 @53,1032,1027,1200
+            Total @95,1029,178,1077
+            Date: Nov 28, 2026 @53,1226,376,1287
+            Warranty @53,1313,249,1374
+             {No warranty, selected} @53,1385,355,1511
+             {1 year} @376,1385,570,1511
+             {2 years} @591,1385,803,1511
+             {3 years} @53,1501,265,1627
+            Return window @53,1637,367,1698
+             {Not tracking} @53,1709,354,1835
+             {14 days} @375,1709,598,1835
+             {30 days, selected} @619,1709,842,1835
+             {60 days} @53,1825,276,1951
+             {90 days} @297,1825,520,1951
+            ✓ Found on the receipt: 30-day returns @53,1961,644,2022
+            Return by Dec 28, 2026 — we'll remind you 2 days before and on the last day. @53,2048,1027,2170
+             {Cancel} @53,2196,529,2274
+            Cancel @225,2234,358,2274
+             {Save} @550,2196,1027,2274
+            Save @741,2234,837,2274

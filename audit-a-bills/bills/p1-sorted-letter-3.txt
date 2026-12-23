@@ -1,0 +1,33 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,162
+             {No reminder} @95,200,396,244
+             {On the day} @417,200,694,234
+             {Day before, selected} @95,234,370,350
+             {3 days before} @391,234,712,360
+             {A week before} @95,350,430,476
+             {7:00 AM} @95,466,329,592
+             {9:00 AM, selected} @350,466,584,592
+             {12:00 PM} @605,466,860,592
+             {6:00 PM} @95,582,326,708
+            And again on the day @95,735,525,796
+            *(on) {And again on the day} @848,703,985,829
+            That moment has passed. Pick a later one. @95,842,782,890
+            From the letter @95,916,339,964
+             {☎ (630) 555-0188} @95,965,523,1081
+             {✉ desk@riverside.example} @95,1081,639,1207
+             {Keep it in My letters} @53,1254,1027,1391
+            Keep it in My letters @346,1292,735,1353
+             {Add to Calendar} @53,1412,1027,1549
+            Add to Calendar @380,1450,701,1511
+             {Copy / Share} @53,1570,1027,1707
+            Copy / Share @416,1608,664,1669
+            A reading aid, not official advice — always check the original for the exact terms and deadline. @53,1733,1027,1829
+            My letters @53,1882,315,1960
+            January 2027 · 1 due · 142.67 @53,1971,535,2019
+            NORTHERN POWER & LIGHT @211,2085,627,2138
+            $142.67 · Jan 8, 2027 @211,2138,562,2186
+             {Open} @627,2077,799,2193
+            Open @659,2105,767,2166
+             {Delete} @799,2077,995,2193
+            Delete @831,2105,963,2166
+            Kept on this phone. Tick one when it's done and its reminder stops. @53,2251,1027,2274

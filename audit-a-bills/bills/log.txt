@@ -1,0 +1,228 @@
+===== bills part 1
+> pick bill.jpg|letter.jpg
+> tool sorted
+> tap Photo
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 8
+> whole sorted-bill
+  shot sorted-bill-1
+  shot sorted-bill-2
+  shot sorted-bill-3
+> tap Save||Keep it||Keep this
+> sleep 2
+> whole sorted-kept
+  shot sorted-kept-1
+> pick letter.jpg
+> tap Photo
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 8
+> whole sorted-letter
+  shot sorted-letter-1
+  shot sorted-letter-2
+  shot sorted-letter-3
+  shot sorted-letter-4
+> pick broken.jpg
+> tap Photo
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 4
+> shot sorted-broken
+  shot sorted-broken
+> back
+===== end bills part 1
+===== bills part 2
+> tool sorted
+> sleep 1
+> whole sorted-restart
+  shot sorted-restart-1
+> sh dumpsys alarm | grep -B2 -A4 -i letter
+  Current Alarm Manager state:
+  Settings:
+    min_futurity=+5s0ms
+    min_interval=+1m0s0ms
+    max_interval=+365d0h0m0s0ms
+    listener_timeout=+5s0ms
+    allow_while_idle_short_time=+5s0ms
+    allow_while_idle_long_time=+9m0s0ms
+    allow_while_idle_whitelist_duration=+10s0ms
+    max_alarms_per_uid=500
+    app_standby_window=+1h0m0s0ms
+    standby_active_quota=720
+    standby_working_quota=10
+    standby_frequent_quota=2
+    standby_rare_quota=1
+    standby_never_quota=0
+    standby_restricted_quota=1
+    app_standby_restricted_window=+1d0h0m0s0ms
+
+  Forced App Standby Feature enabled: true
+  Force all apps standby: false
+  Small Battery Device: false
+  Force all apps standby for small battery device: false
+  Plugged In: true
+  Active uids: [u0a115 u0a122 u0a123 u0a134 u0a154 u0a157 u0a164 u0a165 u0a167]
+  Foreground uids: [u0a122 u0a123 u0a154 u0a157 u0a164 u0a165 u0a167]
+  Except-idle + user whitelist appids: [2000, 10079, 10080, 10081, 10083, 10085, 10115, 10122, 10129, 10163]
+  User whitelist appids: []
+  Temp whitelist appids: []
+  Exempted packages:
+    User 0
+      com.google.android.networkstack.tethering
+      com.android.providers.telephony
+      com.android.dynsystem
+      com.google.android.cellbroadcastservice
+      com.android.providers.calendar
+      com.android.mms.service
+      com.android.providers.downloads
+      com.android.vending
+      android
+      com.android.nfc
+      com.android.ons
+      com.android.stk
+      com.android.providers.settings
+      com.android.se
+      com.android.inputdevices
+      com.android.cellbroadcastreceiver
+      com.google.android.networkstack
+      com.android.server.telecom
+      com.android.keychain
+      com.android.service.ims
+      com.google.android.gms
+      com.google.android.ims
+      com.android.localtransport
+      com.android.proxyhandler
+      com.android.emulator.multidisplay
+      com.android.service.ims.presence
+      com.google.android.networkstack.permissionconfig
+      com.android.settings
+      com.android.phone
+      com.android.shell
+      com.android.wallpaperbackup
+      com.android.location.fused
+      com.google.android.cellbroadcastreceiver
+      com.android.bluetooth
+      com.android.providers.contacts
+  
+  Restricted packages:
+  Stats:
+    UID_FG_STATE_CHANGED: count=141, total=1.0ms, avg=0.007ms, max calls/s=15 max dur/s=0.5ms max time=0.5ms
+    UID_ACTIVE_STATE_CHANGED: count=67, total=69.0ms, avg=1.029ms, max calls/s=10 max dur/s=34.2ms max time=34.2ms
+    RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_UNWHITELISTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_WHITELIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    TEMP_WHITELIST_CHANGED: count=8, total=2.4ms, avg=0.300ms, max calls/s=2 max dur/s=2.1ms max time=2.1ms
+    EXEMPT_CHANGED: count=35, total=0.1ms, avg=0.003ms, max calls/s=0 max dur/s=0.0ms max time=0.1ms
+===== end bills part 2
+===== bills part 3
+> pick warranty.jpg|receipt3.jpg
+> tool receipts
+> tap From Photos
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> wait Save receipt||Couldn't|40
+  ok after 18.26s
+> whole warranty-draft
+  shot warranty-draft-1
+  shot warranty-draft-2
+  shot warranty-draft-3
+> tap 2 years
+> tapn Save|1
+> sleep 2
+> whole warranty-list
+  shot warranty-list-1
+> tap BRIGHT ELECTRONICS
+> sleep 2
+> whole warranty-detail
+  shot warranty-detail-1
+  shot warranty-detail-2
+  shot warranty-detail-3
+> type 0|Screen flickers
+> back
+> pick cat.jpg
+> tap From Photos
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 3
+> tap Make the claim pack
+> sleep 8
+> whole warranty-claim
+  shot warranty-claim-1
+  shot warranty-claim-2
+  shot warranty-claim-3
+> try Share
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-receipt_1798026929868.jpg 497319 bytes, type said image/jpeg
+  tapped
+> sleep 3
+> back
+> sleep 1
+> shot warranty-back-from-detail
+  shot warranty-back-from-detail
+> tool receipts
+> pick receipt3.jpg
+> tap From Photos
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 8
+> back
+> sleep 2
+> shot warranty-back-from-draft
+  shot warranty-back-from-draft
+> tool receipts
+> tap Notify me
+> sleep 1
+> tap Test run
+> sleep 2
+> whole warranty-notify
+  shot warranty-notify-1
+  shot warranty-notify-2
+  shot warranty-notify-3
+> notifs
+NotificationRecord(0x0d46ba51: pkg=com.tenzy.toolkit user=UserHandle{0} id=7782 tag=null importance=3 key=0|com.tenzy.toolkit|7782|null|10167: Notification(channel=receipts shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 vis=PRIVATE))
+icon=Icon(typ=RESOURCE pkg=com.tenzy.toolkit id=0x7f0701e3)
+android.title=String (Test run · Warranty ending soon)
+android.text=String (BRIGHT ELECTRONICS — warranty ends Nov 28, 2028. Tap to find the receipt.)
+android.bigText=String (BRIGHT ELECTRONICS — warranty ends Nov 28, 2028. Tap to find the receipt.)
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+post_frequency{user_id=0,pkg=com.tenzy.toolkit,day=0,count=1,muted=1/1,demoted=0}
+> tap BRIGHT
+> sleep 2
+> tap Delete
+> sleep 1
+> shot warranty-deleted
+  shot warranty-deleted
+===== end bills part 3
+===== bills part 4
+> tool receipts
+> sleep 1
+> shot warranty-restart
+  shot warranty-restart
+> tool memory
+> sleep 2
+> whole memory-open
+  shot memory-open-1
+> tap Read my photos
+  MISS nothing says 'Read my photos'
+> sleep 40
+> whole memory-read
+  shot memory-read-1
+> type 0|electricity bill
+> sleep 4
+> whole memory-search
+  shot memory-search-1
+  shot memory-search-2
+  shot memory-search-3
+  shot memory-search-4
+  shot memory-search-5
+  shot memory-search-6
+> type 0|how much was the drill
+> sleep 4
+> whole memory-ask
+  shot memory-ask-1
+  shot memory-ask-2
+  shot memory-ask-3
+  shot memory-ask-4
+  shot memory-ask-5
+  shot memory-ask-6
+> type 0|cat
+> sleep 4
+> shot memory-cat
+  shot memory-cat
+===== end bills part 4

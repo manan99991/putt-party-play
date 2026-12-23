@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,162
+            Sorted @420,495,660,596
+            Snap a bill, letter or appointment and Sorted pulls out the due date and amount and drops a reminder on your calendar. @95,607,985,781
+            *[field]  @95,860,985,986
+            Snap or paste the document… @95,892,985,953
+             {Photo} @53,1016,363,1153
+            Photo @150,1054,266,1115
+             {Camera} @384,1016,695,1153
+            Camera @464,1054,615,1115
+             {Paste} @716,1016,1027,1153
+            Paste @817,1054,926,1115
+            My letters @53,1206,315,1284
+            January 2027 · 1 due · 142.67 @53,1295,535,1343
+            NORTHERN POWER & LIGHT @211,1409,627,1462
+            $142.67 · Jan 8, 2027 @211,1462,562,1510
+             {Open} @627,1401,799,1517
+            Open @659,1429,767,1490
+             {Delete} @799,1401,995,1517
+            Delete @831,1429,963,1490
+            Kept on this phone. Tick one when it's done and its reminder stops. @53,1575,1027,1671

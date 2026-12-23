@@ -1,0 +1,15 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,162
+            Sorted @420,495,660,596
+            Snap a bill, letter or appointment and Sorted pulls out the due date and amount and drops a reminder on your calendar. @95,607,985,781
+            *[field] Riverside Dental Clinic / 310 River Road, Suite 4 (630) 555-0188 / December 10, 2026 / Dear Sam Taylor, / This is a reminder of your appointment on Tuesday, January 12, / 2027 at 2:30 PM with Dr. Patel. Please arrive 15 minutes early / and bring your insurance card. / To reschedule call (630) 555-0188 or write to / desk@riverside.example. / Kind regards, / Riverside Dental Clinic @95,892,985,1746
+             {Photo} @53,1809,363,1946
+            Photo @150,1847,266,1908
+             {Camera} @384,1809,695,1946
+            Camera @464,1847,615,1908
+             {Paste} @716,1809,1027,1946
+            Paste @817,1847,926,1908
+             {Make sense of it} @53,1967,1027,2104
+            Make sense of it @382,2005,698,2066
+            APPOINTMENT @95,2178,337,2221
+            Check it and fix anything @95,2221,498,2269

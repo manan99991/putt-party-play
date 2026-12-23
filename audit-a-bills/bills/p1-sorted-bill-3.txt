@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Sorted @468,101,612,137
+            *[field] NORTHERN POWER & LIGHT @95,137,985,167
+            *[field] $142.67 @95,200,985,351
+            Amount @137,200,268,228
+             {Jan 8, 2027, selected} @95,357,383,483
+             {No date} @404,357,626,483
+            Remind me @95,488,279,536
+             {No reminder} @95,537,396,663
+             {On the day} @417,537,694,653
+             {Day before, selected} @95,653,370,769
+             {3 days before} @391,653,712,779
+             {A week before} @95,769,430,895
+             {7:00 AM} @95,885,329,1011
+             {9:00 AM, selected} @350,885,584,1011
+             {12:00 PM} @605,885,860,1011
+             {6:00 PM} @95,1001,326,1127
+            And again on the day @95,1154,525,1215
+            *(on) {And again on the day} @848,1122,985,1248
+             {Test run} @95,1261,985,1398
+            Test run @461,1299,620,1360
+            From the letter @95,1424,339,1472
+             {Copy 7731-20998} @95,1473,504,1599
+             {Keep it in My letters} @53,1646,1027,1783
+            Keep it in My letters @346,1684,735,1745
+             {Add to Calendar} @53,1804,1027,1941
+            Add to Calendar @380,1842,701,1903
+             {Copy / Share} @53,1962,1027,2099
+            Copy / Share @416,2000,664,2061
+            A reading aid, not official advice — always check the original for the exact terms and deadline. @53,2125,1027,2221

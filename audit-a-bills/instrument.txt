@@ -1,7 +1,7 @@
 
 com.handytools.app.AuditDrive:.
 
-Time: 355.369
+Time: 227.441
 
 OK (1 test)
 
@@ -9,7 +9,7 @@ OK (1 test)
 
 com.handytools.app.AuditDrive:.
 
-Time: 15.638
+Time: 15.782
 
 OK (1 test)
 
@@ -17,10 +17,16 @@ OK (1 test)
 
 com.handytools.app.AuditDrive:.
 
-Time: 375.453
+Time: 339.244
 
 OK (1 test)
 
 
 
-com.handytools.app.AuditDrive:
+com.handytools.app.AuditDrive:.
+
+Time: 226.534
+
+OK (1 test)
+
+
