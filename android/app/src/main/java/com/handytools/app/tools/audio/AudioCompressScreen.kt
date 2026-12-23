@@ -69,19 +69,23 @@ fun AudioCompressScreen() {
         val pick = chosen.first
         job.clear()
         AudioJobs.start(ctx, "audiocompress", t("Compressing…"), "Compress Audio") { report, cancelled ->
-            var last: AudioCore.Failure? = null
+            var last: AudioCore.Failure? = null; var refused = false
             // Best effort: if the encoder refuses this level on this phone, step to the next one up instead of failing.
-            for (l in AudioMath.Level.values().reversed().filter { it.ordinal <= pick.ordinal }) {
+            for (l in AudioMath.Level.values().reversed().filter { it.ordinal <= pick.ordinal } + AudioMath.Level.values().filter { it.ordinal > pick.ordinal }) {
+                if (refused && l.ordinal < pick.ordinal) continue
                 val out = AudioCore.outFile(ctx, f.second + " (compressed)", "m4a")
                 try {
                     AudioCore.render(ctx, listOf(AudioCore.Piece(f.first)), out, AudioMath.Format.M4A, bitRate = l.bitRate, channels = l.channels,
                         rate = l.sampleRate, cancelled = cancelled, progress = report)
+                    // Never a bigger file than the one it came from: a lower level is tried, else the person's own is kept.
+                    if (srcBytes > 0 && out.length() >= srcBytes) { out.delete(); refused = true; continue }
                     val saved = if (srcBytes > 0) 100 - (out.length() * 100 / srcBytes).toInt() else 0
                     val head = if (saved > 0) AudioMath.size(srcBytes) + " → " + AudioMath.size(out.length()) + " · $saved% " + t("smaller")
                                else t("Done") + " — " + AudioMath.size(out.length()) + ". " + t("It was already well compressed.")
                     return@start AudioJobs.Result(listOf(out), "audio/mp4", head, listOf(t(l.title) + " · " + t(l.detail)))
                 } catch (e: AudioCore.Failure) { last = e; if (e.userMessage != AudioCore.CANT_WRITE) throw e }
             }
+            if (refused) throw AudioCore.Failure("This sound is already as small as it gets without spoiling it. Your original is unchanged.")
             throw last ?: AudioCore.Failure(AudioCore.CANT_WRITE)
         }
     }

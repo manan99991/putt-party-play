@@ -155,6 +155,7 @@ fun BuilderScreen() {
     var have by remember { mutableStateOf<Kind?>(null) }     // "What do you have?": narrows the starters
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
+    var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
@@ -206,6 +207,7 @@ fun BuilderScreen() {
                 Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb.orEmpty()), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
                 HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; if (many.isNotEmpty()) com.handytools.app.tools.ToolInbox.give(ctx, o.route, many); openRoute?.invoke(o.route) }
                 com.handytools.app.ui.HTextButton("Not now", Modifier.fillMaxWidth()) { offer = null }
             }
@@ -228,12 +230,11 @@ fun BuilderScreen() {
         if (remindOffer != null) { note = null; return }
         val a = ChainPlanner.answer(ask)
         // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
-        if (a.tool != null) { note = null; offer = a.tool; return }
+        if (a.tool != null) { note = null; offer = a.tool; offerNot = notDone(a); return }
         val c = a.chain
         if (c != null) {
             editHint = when {
-                a.cannot.isNotEmpty() -> com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
-                    (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
+                a.cannot.isNotEmpty() -> notDone(a)
                 !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                 // A condition that can't sit on any step isn't dropped in silence.
                 c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
@@ -1035,7 +1036,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             run.lines = if (tool.steps.size > 1 || r.lines.any { it.mark is ChainRunner.Mark.NotNeeded }) r.lines else emptyList()
             run.point = r.checkpoint
             val made = r.result?.takeIf { r.completed }
-            if (made != null) { result = made; keep(made); message = r.caution } else message = r.why ?: "Stopped."
+            if (made != null) { result = made; keep(made); message = r.caution ?: noSmaller(ctx, tool, input, made) } else message = r.why ?: "Stopped."
             busy = false
             if (!rough.yes) return@work
             // Shown at once, made without Google's cut-out: when that is here, the same steps again and the better one in its place.
@@ -1124,8 +1125,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { b -> withContext(Dispatchers.Default) { hold(b) } } ?: run { joinable = false }
                             else -> joinable = false
                         }
-                        val had = (given as? Payload.Pic)?.size ?: 0L; val got = (r.value as? Payload.Doc)?.bytes?.size?.toLong() ?: 0L
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.all { it.block == Block.SHRINK }) shrunk(had, got, perPage.steps[0]) else null))
+                        val had = weight(ctx, given); val got = weight(ctx, r.value)
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else null))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
@@ -1645,9 +1646,18 @@ internal class BatchItem(val n: Int, val file: File? = null, val text: String? =
     }
 }
 
+private val SHRINKS = setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK)
+private fun weight(ctx: Context, p: Payload): Long = when (p) { is Payload.Pic -> p.size; is Payload.Doc -> p.bytes.size.toLong(); is Payload.Clip -> MediaEngine.sizeOf(ctx, p.uri); else -> 0L }
+/** Said when a shrink had nothing to take away. */
+private fun noSmaller(ctx: Context, tool: Chain, had: Payload, got: Payload): String? =
+    if (tool.steps.lastOrNull()?.block in SHRINKS && tool.steps.size == 1 && weight(ctx, had).let { it > 0 && weight(ctx, got) >= it }) com.handytools.app.tools.power.Smaller.ALREADY else null
+/** The parts of a request nothing here does, by name, and the tool that does the first of them. Null when all of it is done. */
+private fun notDone(a: ChainPlanner.Answer): String? = if (a.cannot.isEmpty()) null else
+    com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
+        (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
 /** What shrinking did: from and to, or that it was small enough already. */
 private fun shrunk(had: Long, got: Long, s: Step): String =
-    if (had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))
+    if (got >= had || s.block == Block.SHRINK && had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))
     else MediaEngine.human(had) + " → " + MediaEngine.human(got)
 
 /** A step's choices as chips that wrap onto as many lines as they need (no sideways scrolling), the current one picked. */

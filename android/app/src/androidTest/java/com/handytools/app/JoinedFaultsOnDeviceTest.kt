@@ -225,6 +225,18 @@ class JoinedFaultsOnDeviceTest {
         until(120_000) { thePdf().singleOrNull()?.let { shut(it) } == true }; Shots.save("joined-lock-after")
     }
 
+    /** A shrink never hands back a bigger file, however often it is asked and however loose the limit. */
+    @Test fun aShrinkNeverGrowsAFile() = kotlinx.coroutines.runBlocking<Unit> {
+        var v = file("files/clip.mov"); val said = StringBuilder()
+        for (i in 1..3) { val out = com.handytools.app.tools.builder.VideoSteps.shrink(ctx, android.net.Uri.fromFile(v), 50)!!; said.append("${v.length()} > ${out.length()}; "); assertTrue(said.toString(), out.length() <= v.length()); v = out }
+        val made = com.handytools.app.tools.power.VideoMake.shrink(ctx, android.net.Uri.fromFile(v), 50_000_000L) { }!!; said.append("video page ${v.length()} > ${made.file.length()}; "); assertTrue(said.toString(), made.file.length() <= v.length())
+        var p = file("receipts/harbour-cafe.jpg")
+        for (i in 1..3) { val b = com.handytools.app.tools.power.MediaEngine.loadImage(ctx, android.net.Uri.fromFile(p))!!; val e = com.handytools.app.tools.power.Smaller.photo(b.bitmap, 2L * 1_048_576, p.length()).bytes
+            said.append("photo ${p.length()} > ${e.size}; "); assertTrue(said.toString(), e.size <= p.length()); p = File(p.parentFile, "again-$i.jpg").also { it.writeBytes(e) } }
+        val pdf = file("files/letter.pdf"); val small = com.handytools.app.tools.power.DocEngine.compress(ctx, android.net.Uri.fromFile(pdf)); said.append("pdf ${pdf.length()} > ${small?.length()}"); assertTrue(said.toString(), small == null || small.length() < pdf.length())
+        android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
+    }
+
     // Describe it: what can't be done is said at the top, before anything is built
 
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {

@@ -53,29 +53,12 @@ object VideoSteps {
         } ?: false
     }
 
-    /**
-     * The video under [limitMb]. A video already under the limit is still re-saved, so its location is left behind.
-     * If the first try lands over the limit it goes once more, smaller. Best effort: the smallest result is returned
-     * even if a very long video can't be brought all the way down. Null only when the video can't be read at all.
-     */
-    suspend fun shrink(ctx: Context, uri: Uri, limitMb: Int): File? {
-        val target = limitMb.toLong() * 1_048_576L
-        val duration = MediaEngine.videoDurationMs(ctx, uri)
-        val srcHeight = MediaEngine.videoHeightPx(ctx, uri)
-        var bitrate = TextTidy.videoBitrate(target, duration)
-        var best: File? = null
-        for (attempt in 0 until 2) {
-            val wanted = TextTidy.videoHeight(bitrate)
-            val effects = if (srcHeight == 0 || srcHeight > wanted) Effects(emptyList(), listOf(Presentation.createForHeight(wanted))) else Effects(emptyList(), emptyList())
-            val out = outFile(ctx, "mp4")
-            val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(effects).build(), out, bitrate)
-            if (!ok || out.length() == 0L) { out.delete(); break }
-            if (best == null || out.length() < (best?.length() ?: Long.MAX_VALUE)) { best?.delete(); best = out } else out.delete()
-            if (out.length() <= target) break
-            bitrate = (bitrate * 0.7).toInt().coerceAtLeast(150_000)
-        }
-        return best
-    }
+    /** The video under [limitMb], and never bigger than it was: see [com.handytools.app.tools.power.Smaller]. Null only when it can't be read at all. */
+    suspend fun shrink(ctx: Context, uri: Uri, limitMb: Int): File? = com.handytools.app.tools.power.Smaller.video(ctx, uri, limitMb.toLong() * 1_048_576L) { _, h, rate ->
+        val out = outFile(ctx, "mp4")
+        val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), if (h > 0) listOf(Presentation.createForHeight(h)) else emptyList())).build(), out, rate)
+        if (ok && out.length() > 0L) out else { out.delete(); null }
+    }?.file
 
     /** The videos one after another in one file, each whole and upright in the first one's shape, with their own sound. */
     suspend fun join(ctx: Context, clips: List<Uri>, progress: (Double) -> Unit = {}): File? {

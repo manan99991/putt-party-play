@@ -35,11 +35,15 @@ object PlanSaid {
         Way("making text longer", "textstudio", """\b(?:longer|expanded|more detailed) (?:version|text|message|email|answer|letter)\b|\bmake $THE?(?:text|message|email|note|letter|paragraph|essay) (?:\w+ )?longer\b|\bexpand (?:on )?$THE?(?:text|message|email|note|notes|letter|paragraph|it|this)\b""", thing = "text"),
         Way("making a video or recording longer", null, """\b(?:make|get) (?:it|this|my (?:video|clip|recording)|the (?:video|clip|recording)) (?:\w+ )?longer\b|\bextend (?:it|this|my \w+|the \w+)\b""", thing = "video"),
         Way("adding pages to a PDF", null, """\b(?:add|insert|put in) (?:a |an |another |more |some |one |two |extra |new |blank |empty |the )*pages?\b(?! numbers?)(?: \d+)?""", thing = "pdf"),
-        Way("making it darker", "media", """\bless bright\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
+        Way("making it darker", "media", """\bless bright\b|\b(?:make|get|want) (?:it|this|my \w+|the \w+) (?:\w+ )?(?:darker|dimmer)\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
         Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?! (?:from|with|between))|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
         Way("a wide video", null, """\b(?:turn |make |change |convert |flip |from |my |a |the |this )*(?:vertical|tall|portrait)? ?(?:video|clip)? ?\b(?:in)?to (?:a )?(?:landscape|horizontal|wide\w*|16:9)\b|\b(?:make|crop|get|want|need|turn) (?:it|this|my (?:\w+ )?(?:video|clip)|the (?:\w+ )?(?:video|clip)|a (?:\w+ )?(?:video|clip)) (?:landscape|horizontal|wide\w*|16:9)\b""", only = """\b(?:videos?|clips?|vertical)\b""", thing = "video"),
-        Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
+        Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my |los |las |les |die |i |gli |le |os |as )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away|del|de|du|dal|do|da|(?:\w+ ){1,3}(?:remove|off|away)))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
         Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?""", only = """\bpdfs?\b""", thing = "pdf"),
+        Way("", null, """\b(?:drop|remove|lose|delete|without|ditch|no) (?:the )?(?:picture|images?|video part|visuals) (?:from|of|in|off)\b""", only = """\b(?:videos?|clips?|movies?)\b""", instead = " keep only the sound from ", thing = "video"),
+        Way("stopping a GIF from looping", null, """\bstop\w* .{0,16}\bloop\w*\b|\b(?:not|no|without|from) loop\w*\b|\bplay(?:s)? (?:only )?once\b"""),
+        Way("a chart", null, """(?:\b(?:turn|make|convert|change) (?:this|my|the|a) \w+ )?\b(?:in|to|into|as|make|draw|create|build|give me|show me) (?:me )?(?:it )?(?:a |an )?(?:\w+ )?(?:charts?|graphs?|diagrams?)\b""", thing = "text"),
+        Way("a Word file", null, """\b(?:make|turn|change|convert|get|save|put) (?:\w+ ){1,8}?(?:in|to|into|as) (?:a |an )?(?:editable )?(?:microsoft )?word(?: file| doc\w*)?\b""", only = """\bpdfs?\b""", instead = " turn my pdf into text ", thing = "pdf"),
         Way("splitting a video into parts", null, """\b(?:split|divide|break|cut) (?:up )?$THE?(?:video|clip|movie|recording)s? (?:up |in |into )""", thing = "video"),
         Way("opening a zip", "fileviewer", """\bun-?zip\w*\b|\bextract $THE?(?:\w+ )?zip\b|\bopen $THE?zip\b"""),
         Way("adding color to a black and white photo", null, """\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|""" + "(?:" + on("colou?rs?") + """)(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"""),
@@ -64,6 +68,8 @@ object PlanSaid {
         if (Regex("""\bslow\w* (?:\w+ ){0,3}?down\b|\bslower\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:fast|sped[- ]up) (?=video|clip|footage|movie)"""), "")
         // "Don't let anyone copy it" is a job, not something to leave alone.
         if (!Regex("""\b(?:don'?t|do not) (?:let|allow|want)\b""").containsMatchIn(s)) s = leave.replace(s) { if (Regex("""\bnot? (?:e-?mail|text|formal)""").containsMatchIn(it.value)) it.value else " " }
+        // "Darker, not brighter"
+        s = s.replace(Regex("""(?:,|\bbut| and)? ?\bnot (?:too )?\w+er\b"""), " ")
         for (w in ways) {
             val rx = Regex(w.pattern)
             if (w.only != null && !Regex(w.only).containsMatchIn(s)) continue
@@ -126,6 +132,14 @@ object PlanSaid {
         if (own.isEmpty() || rest.none { p -> PlanReader.read("$p $thing").jobs.isNotEmpty() }) return emptyList<String>() to ""
         val said = rest.joinToString(" and ")
         return own to if (Regex(THINGS).containsMatchIn(said) && !Regex("""\bit\b""").containsMatchIn(said)) said else "$said $thing".trim()
+    }
+
+    /** Two jobs for two tools ("join my voice memos and cut the silences"): the part [tool] doesn't do, and the one that does. */
+    fun second(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, PlanCheck.BuiltIn?> {
+        val parts = split.split(" $text ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
+        val thing = Regex(THINGS).find(text)?.value.orEmpty()
+        val other = parts.map { it to (PlanCheck.builtIn(it) ?: PlanCheck.builtIn("$it $thing")) }.filter { it.second != null && it.second!!.route != tool.route }
+        return other.map { "“" + it.first + "”" } to other.firstOrNull()?.second
     }
 
     /** Is it an order at all ("remove the red eye from my photo"), and not only a kind of thing ("a photo tool")? */

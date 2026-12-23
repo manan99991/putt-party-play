@@ -633,7 +633,7 @@ object ChainPlanner {
             val (own, rest) = PlanSaid.apart(text, tool)
             if (own.isNotEmpty() && rest.isNotEmpty()) answer(rest).let { a -> if (a.chain != null) return Answer(a.chain.copy(name = withEnding(autoName(a.chain), a.chain.finish)), a.sure, (heard.missing + own.map { "“$it”" } + a.cannot).distinct(), elsewhere = tool) }
         }
-        PlanCheck.builtIn(text)?.let { return if (heard.missing.isEmpty()) Answer(null, true, tool = it) else Answer(null, false, heard.missing + "the rest is a job for one tool: ask for it by itself") }
+        PlanCheck.builtIn(text)?.let { return if (heard.missing.isEmpty()) PlanSaid.second(text, it).let { o -> Answer(null, true, o.first, it, o.second) } else heard.route?.let { r -> Answer(null, true, listOf("“$text”"), PlanCheck.BuiltIn(r), it) } ?: Answer(null, false, heard.missing + "the rest is a job for one tool: ask for it by itself") }
         var plain = text; var s = " " + PlannerWords.tidy(PlanReader.english(text)) + " "; val extra = ArrayList(heard.missing)
         // Something no step does, beside something they do: the rest is built, and this is named.
         if (PlanComplete.hopeless(s)) {
@@ -679,9 +679,9 @@ object ChainPlanner {
         if (!photoFirst && first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
         if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block }) &&
             // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
-            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first
+            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first.first to (first.second || read.said && first.first.steps.map { it.block }.toSet() == steps.map { it.block }.toSet())
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
-        val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several)\b""").containsMatchIn(clean)
+        val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b""").containsMatchIn(clean)
         c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
             combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
         return c.copy(name = toolName(ask, c)) to true
@@ -1022,7 +1022,39 @@ object PlannerWords {
         "chinese japanese korean russian turkish dutch polish indonesian vietnamese thai ukrainian boomerang reverse backwards motion slowmo speed faster timelapse meme memes stickers emoji emojis mosaic slideshow funny sketch pencil drawing cartoon comic chipmunk helium comparison black white").split(" ").toSet()
 
     /** Ordinary words that sit one letter away from a word above and must never be "corrected" into it. */
-    val REAL: Set<String> = ("shorter longer write wrote written writes bright brighter darker lighter bigger larger louder quieter slower older younger thinner lecture picnic birthday wedding mother father sister brother daughter teacher doctor customer garden kitchen beach forest mountain river ocean music dance dinner lunch breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours green yellow orange purple brown square circle round corner middle center front behind below inside outside third fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty wrong broken fixed found heavy early twice least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
+    /** Real words that stand one slip from a word above and aren't it: "contract" is no contact, "films" are no files. From the commonest words of six languages. */
+    private val OTHERS: Set<String> = ("acciones actin addio aktion alluded arabia auction auctioned auctions audit audited auditing audits backward backyard berichten blanc bland bleed " +
+        "bleeding bleeds blick blink blinked blinking block blocked blocking blocks brachten bread brewed brightest brightly brightness brighton captains " +
+        "captives cared caution cautioned cautious cheater cheaters chiese chinoise cinese cleaner cleaners cleanser cleansing cleared cleaver collagen " +
+        "collapse collapses colleague colleagues college colleges columbus column columnist combing comin companion companions comparaison compares compassion " +
+        "complessa complessi complesso comprise comprises concert concerted concerti concerto concerts conducts congress connects constant constantes constants " +
+        "contains contamos contatos contents contests contexts contract contracted contracting contracts contrast contrasted contrasting contrasts contrats " +
+        "convent converge converse convicts convient convierte couvert covert crean crear dante dealt decade decades decal decide decides delegate delegates " +
+        "delicate depleted descreve detail detalles ditch ditched ditches ditching dokument doucement drafting dragging draining dreaming drowning durch durchs " +
+        "enfance entrance entrances excess excesses expanse expel expensive expresses facet facets facts fades fakes fanny fares fases fastened fates fatter " +
+        "feces fester fieles fills films fines fires fives fixes flames flies formulated foster fostered fostering fosters fotos foyer foyers freud friendlies " +
+        "funky geist germain germanic germany gorman headphones heide hindu hindus imagines improper improv improvise improvised incite indonesia informaciones " +
+        "informatics informational informative informato informazione informazioni italia japonesa japoneses joint joints koran korea lanes latter leder ledge " +
+        "leisten leiter lester letzter letztere letzteres licks liebsten liens lignes likes linen listed lister litter littered lives locating locke lunes " +
+        "lutter marge massage massages menge mensagens mensajes merle meses monies movin nodes noites nomes noses nummer paces pacte paige paints pares parte " +
+        "parted partes pasaporte pases passaporte passaporto passed passeport passes passiert pasta pastures pattes peinture peintures persona personalised " +
+        "personalized personnel peste photons pints pinturas piste pistes plage plages planes planet planets plank planks planned planning plans platt plotting " +
+        "pointe pointing pointless pointy police polishing ponts portait porter portoghese portrays poser posing poter potter pourrait primate primates prints " +
+        "profesional profesionales profession professions profissionais profissional project projected projecting projecto projectos projects prosecuted " +
+        "prosecuting prospect prospects protectors protest protested protesting protests proto provate proyecto proyectos puncture punishing qualify qualifying " +
+        "quantity quilt quite quitting react reacted reacting reacts ready rebel rebels receitas receives recurring reforming regarding remote repel reporting " +
+        "resorting retourne retraite retraites revel revere reversal reverted reward rewarded rewarding rewards reworked rewritten riduce rounding ruining " +
+        "runnin russia russland russlands sacan saeed scant scare scares seize sensibile sequence sequences shade shades shake shakes shale shame shane shapes " +
+        "shards shark sharks sharp sharper sharpness shave sheen sheep sheer shilling shire shore shores shortest shrine shrines shrunk sidewalk sidewalks " +
+        "sientes signatories silenced silencing sketchy skill skilled skills smallest smart snare snickers soares societal sorten sozial soziales space spacex " +
+        "spades spare spares speedy spices spied spill spilled spilling spills stall stalled stalling stalls stark starling starr starred starring stars " +
+        "startled startling starved starving stell stiles stirling stomp stomping stony stores storey storm stormed storming storms stormy straps stricken " +
+        "stricter strides strikers strikes striking stripe strives striving stuart stump stumps summaries suspicion suspicions swamp swamps sweet sweets tablet " +
+        "tablets tackling talks tally tanks teaching teachings thanking tracing trailing training transaction transactions transition transitioned " +
+        "transitioning transitions translating translational trapping trekking tricking trucking turin unload unloaded unloading unser unseres unter vista " +
+        "wards webseite weite whine whyte widen widened widening wilde woods works worlds worms ").trim().split(" ").toSet()
+
+    val REAL: Set<String> = ("silence silences shorter longer write wrote written writes bright brighter darker lighter bigger larger louder quieter slower older younger thinner lecture picnic birthday wedding mother father sister brother daughter teacher doctor customer garden kitchen beach forest mountain river ocean music dance dinner lunch breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours green yellow orange purple brown square circle round corner middle center front behind below inside outside third fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty wrong broken fixed found heavy early twice least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
 
     /** Words too general to tell one starter from another. */
     val PLAIN: Set<String> = ("photo photos picture pictures image images text video videos into from with that this your mine make turn want need have please some them then just only also file files thing something anything notes words page pages link links code list sheet").split(" ").toSet()
@@ -1046,7 +1078,7 @@ object PlannerWords {
      */
     fun fix(w: String): String {
         SHORT[w]?.let { return it }
-        if (w.length < 5 || w in VOCAB || w in REAL) return w
+        if (w.length < 5 || w in VOCAB || w in REAL || w in OTHERS) return w
         nearest(w)?.let { return it }
         for (ending in listOf("ing", "ed", "es", "s")) {
             if (!w.endsWith(ending) || w.length - ending.length < 5) continue

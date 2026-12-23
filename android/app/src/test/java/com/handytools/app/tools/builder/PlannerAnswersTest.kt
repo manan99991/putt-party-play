@@ -26,6 +26,12 @@ class PlannerAnswersTest {
         fun speed(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]
         assertTrue(speed("speed up my slow motion video")!!.startsWith("fast")); assertEquals("slow", speed("slow down my fast video"))
     }
+    /** A real word is never taken for a slip of another; a slip still is. */
+    @Test fun realWordsStayAsTheyAre() {
+        for (w in listOf("contract", "silences", "films", "block", "sharp", "college", "planet", "quite", "project", "training", "sheep")) assertEquals(w, PlannerWords.fix(w).let { if (w == "silences" && it == "silent") "changed" else it })
+        assertEquals("receipt", PlannerWords.fix("reciept")); assertEquals("watermark", PlannerWords.fix("watermrk"))
+        assertEquals(listOf("“make it louder”"), ChainPlanner.answer("trim my recording and make it louder").cannot)       // the other tool's part is named
+    }
     @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
     @Test fun everydayRequests() {
         // A request one of Tenzy's own tools does better goes there.

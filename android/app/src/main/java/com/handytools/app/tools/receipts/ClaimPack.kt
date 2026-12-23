@@ -67,7 +67,7 @@ object ClaimPack {
                 p.canvas.drawBitmap(img, null, dst, Paint(Paint.FILTER_BITMAP_FLAG))
                 doc.finishPage(p)
             }
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         } finally { doc.close() }
         true
     }.getOrDefault(false)

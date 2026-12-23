@@ -119,11 +119,15 @@ fun rememberLineFiles(takes: Set<Kind> = emptySet(), busy: () -> Boolean = { fal
     return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { PickLine.start(id, it) }
 }
 
+private fun leftOut(ctx: android.content.Context, max: Int, more: Int) = android.widget.Toast.makeText(ctx, com.handytools.app.I18n.fmt("This takes %d at a time. The other %d were left out.", max, more), android.widget.Toast.LENGTH_LONG).show()
+
 /** Photos (or videos) for a tool that takes several together. */
 @Composable
 fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
     val now by rememberUpdatedState(use)
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) now(it.take(max)) } }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // More than it holds is never dropped in silence.
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) { now(it.take(max)); if (it.size > max) leftOut(ctx, max, it.size - max) } } }
     return rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(max)) { if (it.isNotEmpty()) now(it) }
 }
 

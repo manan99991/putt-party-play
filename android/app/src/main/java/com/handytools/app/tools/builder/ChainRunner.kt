@@ -338,7 +338,7 @@ object ChainRunner {
                     TextTidy.tableCsv(input.text).let { if (it.isEmpty()) none() else Outcome.Done(Payload.Doc(it.toByteArray(), "csv")) }
                 b == Block.SHRINK && input is Payload.Pic -> {
                     val mb = step.settings["mb"]?.toDoubleOrNull() ?: 2.0
-                    val e = MediaEngine.shrinkToBytes(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong())
+                    val e = com.handytools.app.tools.power.Smaller.photo(input.bmp, (mb.coerceAtLeast(0.01) * 1_048_576).toLong(), input.size)
                     Outcome.Done(Payload.Doc(e.bytes, "jpg"))
                 }
                 b == Block.STAMP && input is Payload.Pic -> {

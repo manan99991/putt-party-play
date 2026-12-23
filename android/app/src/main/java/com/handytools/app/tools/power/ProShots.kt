@@ -172,7 +172,7 @@ object ProShots {
             }
             doc.finishPage(page)
         }
-        out.outputStream().use { doc.writeTo(it) }
+        out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
         doc.close()
         return out
     }
