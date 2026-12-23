@@ -1172,6 +1172,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
     /** One goes step by step, with its story; several go one after another. */
     fun take(uris: List<Uri>, kind: Kind) {
         if (uris.isEmpty()) return
+        // One photo can't be a collage, a flipbook or a before and after: ask for the rest instead of handing it back with bars.
+        if (uris.size == 1 && kind == Kind.IMAGE && (chain.collage || chain.gif || chain.versus || chain.flipbook)) {
+            message = if (chain.versus) "Pick two photos: the before, then the after." else "This needs two photos or more. Pick them together."; return
+        }
         val one = uris.size == 1 && !(kind == Kind.IMAGE && (chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook))
         if (!one) { runBatch(uris, kind); return }
         busy = true; message = null
@@ -1304,7 +1308,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             HPrimaryButton("Choose photos", enabled = !busy) { picker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             HSecondaryButton("Scan a document") { scan() }
             HSecondaryButton("Choose a PDF") { pdf.launch(arrayOf("application/pdf")) }
-            Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else if (chain.flipbook) "Pick 2–20 photos. They flip like the pages of a book." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(if (chain.combine) com.handytools.app.I18n.t("Pick or scan as many pages as you need. They all go into one PDF.") else if (chain.collage) com.handytools.app.I18n.f("Pick up to %@ photos. They are laid out as one picture.", MAX_BATCH) else if (chain.gif) com.handytools.app.I18n.f("Pick up to %@ photos. They play one after another as a GIF.", MAX_BATCH) else if (chain.versus) com.handytools.app.I18n.t("Pick two photos: the before, then the after.") else if (chain.flipbook) com.handytools.app.I18n.t("Pick 2–20 photos. They flip like the pages of a book.") else com.handytools.app.I18n.f("Pick one, or up to %@ at once. Each one gets the same steps.", MAX_BATCH), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         if (busy) {
             RunProgressLine(progress.ifEmpty { "Working…" }, busySince)

@@ -27,4 +27,17 @@ class HomeSearchTest {
         }
     }
     @Test fun everyCoveringToolExists() = HomeSearch.coveredBy.values.forEach { r -> assertTrue(r, SEARCHABLE.any { it.route == r }) }
+
+    @Test fun aToolsOwnWordsLead() {
+        assertEquals("receipts", searchTools("warranty").first().route); assertEquals("zipmaker", searchTools("zip").first().route)
+        assertTrue(searchTools("zip").none { it.route == "network" })
+        assertTrue(searchTools("wifi").take(3).map { it.route }.toString(), searchTools("wifi").take(3).any { it.route == "network" })
+        assertTrue(searchTools("wifi").take(4).any { it.route == "codes" })
+    }
+
+    /** Two tools never carry the same name on their tiles and pages. */
+    @Test fun everyToolHasItsOwnName() {
+        val names = SEARCHABLE.map { (HomeShelves.jobName(it.route) ?: it.name).lowercase() }
+        assertEquals(emptyList<String>(), names.groupBy { it }.filter { it.value.size > 1 }.keys.toList())
+    }
 }

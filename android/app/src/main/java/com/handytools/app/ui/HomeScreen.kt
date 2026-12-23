@@ -155,9 +155,9 @@ val TOOLS = listOf(
     HTool("safety", "Safety", "Spot scams & bad links", R.drawable.tool_safety, R.drawable.card_safety,
         listOf("scam","safety","phishing","fraud","link","text","sms","email","qr","suspicious","check","protect","shield","fake","spam"),
         about = "Paste a suspicious text, link, email or QR code and get a plain-language scam verdict with the reasons — before you tap."),
-    HTool("share", "Share & Connect", "QR, Wi-Fi & file transfer", R.drawable.tool_share, R.drawable.card_share,
+    HTool("share", "Share & Connect", "Send a file, or share your Wi-Fi", R.drawable.tool_share, R.drawable.card_share,
         listOf("share","send","transfer","file","wifi","nearby","connect","airdrop"),
-        about = "Make QR and Wi-Fi codes, and send files to a nearby device over your local network — no account, no cloud."),
+        about = "Send a file to a phone or computer near you, or let someone join your Wi-Fi with a code. No account, no cloud."),
     HTool("network", "Network", "Speed, Wi-Fi & devices", R.drawable.ic_network, R.drawable.card_network,
         listOf("network","wifi","speed","internet","speedtest","signal","router","dns","ip","devices","scan","connection","ping","lan","mbps","latency","download","scout"),
         about = "Measure your real internet speed, see everything about your Wi-Fi connection — signal, IP, router, DNS — and scan the network to see who else is on it. All on your phone, nothing uploaded."),
@@ -167,9 +167,9 @@ val TOOLS = listOf(
     HTool("scrubber", "Scrubber", "Blur & strip data", R.drawable.ic_scrubber, R.drawable.card_scrubber,
         listOf("scrub","scrubber","blur","hide","face","faces","plate","licence","license","redact","anonymize","privacy","metadata","exif","gps","location","strip","personal"),
         about = "Blur faces and licence plates and strip hidden location and metadata from a photo before you post it — the covered pixels are gone for good."),
-    HTool("thinking", "Thinking tools", "Untangle a task, plan your day", 0, 0,
+    HTool("thinking", "Thinking tools", "Untangle a worry, weigh a choice, get a plan", 0, 0,
         listOf("think","thinking","plan","planner","clear","head","brain","dump","todo","tasks","organise","organize","focus","break down","steps","mind"),
-        about = "Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone.",
+        about = "Bring a decision, a plan or a worry, and work it out step by step. It stays on your phone.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Psychology),
     HTool("voice", "Voice", "Record, transcribe & trim", R.drawable.tool_voice, R.drawable.card_voice,
         listOf("voice","record","recorder","transcribe","transcript","speech","text","dictate","dictation","audio","trim","cut","memo","note","speak"),
@@ -449,8 +449,8 @@ val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != 
 fun searchTools(raw: String): List<HTool> {
     val letters = letterSearchTools(raw)
     // Test report TZ-08: "free up" found unrelated tools — the tile's job name ("Free up space") is searched too.
-    val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, HomeShelves.jobName(it.route) ?: it.name,
-        it.name + " " + it.blurb + " " + it.about, it.keywords) }
+    val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, listOfNotNull(HomeShelves.jobName(it.route), it.name).distinct().joinToString(" "),
+        it.blurb, it.keywords) }
     val hits = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
     if (hits.isEmpty()) return letters
     val byId = SEARCHABLE.associateBy { it.route }
@@ -464,11 +464,12 @@ fun searchTools(raw: String): List<HTool> {
 
 /** The older letter-match ranking. */
 fun letterSearchTools(raw: String): List<HTool> {
-    val query = raw.lowercase().trim()
+    val query = raw.lowercase().trim().replace("wi-fi", "wifi")
     if (query.isEmpty()) return emptyList()
     val tokens = query.split(" ").filter { it.length >= 2 }
     fun score(t: HTool): Int {
-        val name = t.name.lowercase(); val blurb = t.blurb.lowercase()
+        // The name on its tile and page counts like its own; "Wi-Fi" is found by "wifi".
+        val name = (HomeShelves.jobName(t.route).orEmpty() + " " + t.name).lowercase().replace("-", "").trim(); val blurb = t.blurb.lowercase().replace("-", "")
         var s = 0
         if (name == query) s += 1000
         if (name.startsWith(query)) s += 500
@@ -476,12 +477,13 @@ fun letterSearchTools(raw: String): List<HTool> {
         if (t.keywords.contains(query)) s += 200
         for (tok in tokens) {
             if (name.contains(tok)) s += 120
-            for (k in t.keywords) { if (k == tok) s += 90 else if (k.contains(tok) || tok.contains(k)) s += 45 }
+            for (k in t.keywords) { if (k == tok) s += 90 else if (k.contains(tok) || (k.length >= 4 && tok.contains(k))) s += 45 }
             if (blurb.contains(tok)) s += 25
         }
-        return s
+        // The two group tiles come after the tools they hold.
+        return if (t.route == "scansort" || t.route == "more") s / 3 else s
     }
-    return SEARCHABLE.map { it to score(it) }.filter { it.second > 0 }.sortedByDescending { it.second }.map { it.first }
+    return SEARCHABLE.map { it to score(it) }.filter { it.second > 0 }.sortedByDescending { it.second }.let { all -> all.filter { it.second * 5 >= all.first().second } }.map { it.first }
 }
 
 @Composable

@@ -239,7 +239,7 @@ fun AllToolsScreen(onOpen: (String) -> Unit) {
         Text(com.handytools.app.I18n.t("Every tool, in one place — tap any to open it. It all runs on your phone."),
             style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space16))
-        TOOLS.forEach { t -> MapRow(t.name, t.blurb, pro = ToolGate.isPro(t.route) && !premium) { onOpen(t.route) } }
+        TOOLS.forEach { t -> MapRow(HomeShelves.jobName(t.route) ?: t.name, t.blurb, pro = ToolGate.isPro(t.route) && !premium) { onOpen(t.route) } }
         Spacer(Modifier.height(HandyTokens.Space24))
         NavBarSpace()
     }

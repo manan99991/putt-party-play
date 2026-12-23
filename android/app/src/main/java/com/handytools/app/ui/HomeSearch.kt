@@ -39,7 +39,7 @@ object HomeSearch {
         val byRoute = SEARCHABLE.associateBy { it.route }
         val flows = (mine + ChainTemplates.listed.filter { it.id !in coveredBy }).filter { it.steps.isNotEmpty() }
         val byId = flows.associateBy { it.id }
-        val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, HomeShelves.jobName(it.route) ?: it.name, it.name + " " + it.blurb + " " + it.about, it.keywords) } +
+        val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, listOfNotNull(HomeShelves.jobName(it.route), it.name).distinct().joinToString(" "), it.blurb, it.keywords) } +
             flows.map { c -> MeaningSearch.Doc(c.id, MeaningSearch.Kind.FLOW, c.name, c.steps.joinToString(" ") { it.block.title + " " + it.block.blurb }, keywords(c)) }
         val ranked = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms).mapNotNull { h ->
             if (h.kind == MeaningSearch.Kind.TOOL) byRoute[h.id]?.let { Hit.Tool(it) } else byId[h.id]?.let { Hit.Flow(it) }

@@ -300,6 +300,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
         val t = com.handytools.app.I18n::t
         return when {
             collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
+            id == "where-i-am" -> t("Your place as a map link, in a message")
             steps.isEmpty() -> t("One after another, with their own sound")
             combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
             else -> steps.joinToString("  ›  ") { t(it.title) }
