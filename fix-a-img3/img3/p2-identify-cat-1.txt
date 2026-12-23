@@ -1,0 +1,18 @@
+            * {Back} @43,69,169,195
+            Identify @458,99,622,164
+            Identify @404,495,676,595
+            Point a photo at something and know what it is — everyday objects, plants, animals and products, recognised on your phone, with a one-tap web lookup. @95,606,985,838
+             {Identify another} @53,1464,1027,1601
+            Identify another @385,1504,696,1561
+             {Take a photo} @53,1622,1027,1759
+            Take a photo @414,1662,666,1719
+            LOOKS LIKE @58,1833,248,1876
+            Cat @90,1929,905,1990
+            99% @905,1929,990,1987
+            Pet @90,2085,905,2095
+            97% @905,2085,990,2095
+            1 of 2 @42,2158,139,2211
+             {Skip the rest} @181,2127,491,2243
+            Skip the rest @213,2155,459,2216
+             {Next one} @491,2116,1038,2253
+            Next one @677,2156,853,2213

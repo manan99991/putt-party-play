@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Long Screenshot @362,99,718,162
+!! SMALL TARGET 974x99 Pick different screenshots
+             {Pick different screenshots} @53,200,1027,299
+            Pick different screenshots @289,202,791,259
+            3 IN THIS ORDER @58,380,334,423
+             {Reverse order} @334,325,1027,462
+            Reverse order @544,365,817,422
+            1 @64,489,92,550
+            2 @337,489,365,550
+            3 @610,489,638,550
+            1 @53,1024,116,1085
+             {Down} @132,986,1027,1123
+            Down @521,1026,639,1083
+            2 @53,1388,116,1449
+             {Up} @116,1350,1027,1487
+            Up @543,1390,601,1447
+            3 @53,1752,116,1813
+             {Up} @116,1714,1027,1851
+            Up @543,1754,601,1811
+             {Stitch into one} @53,1985,1027,2122
+            Stitch into one @400,2025,681,2082
+            Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone. @53,2154,1027,2274

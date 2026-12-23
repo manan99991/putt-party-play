@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Identify @458,99,622,164
+             {Identify another} @53,521,1027,658
+            Identify another @385,561,696,618
+             {Take a photo} @53,679,1027,816
+            Take a photo @414,719,666,776
+            LOOKS LIKE @58,890,248,933
+            Cat @90,986,905,1047
+            99% @905,986,990,1044
+            Pet @90,1142,905,1203
+            97% @905,1142,990,1200
+            Ear @90,1298,905,1359
+            81% @905,1298,990,1356
+            Eyelash @90,1454,905,1515
+            73% @905,1454,990,1512
+            Textile @90,1610,905,1671
+            72% @905,1610,990,1668
+             {Search the web for "Cat"} @53,1729,1027,1866
+            Search the web for "Cat" @298,1769,783,1826
+            Recognises everyday objects, plants, animals and products on-device — the photo never leaves your phone. For a web lookup it opens your browser. @53,1898,1027,2042
+            1 of 2 @42,2158,139,2211
+             {Skip the rest} @181,2127,491,2243
+            Skip the rest @213,2155,459,2216
+             {Next one} @491,2116,1038,2253
+            Next one @677,2156,853,2213

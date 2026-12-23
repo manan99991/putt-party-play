@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,99,637,164
+             {Pick photos} @53,221,421,358
+            Pick photos @124,261,350,318
+             {Camera} @442,221,724,358
+            Camera @508,261,659,318
+             {Video} @745,221,1027,358
+            Video @829,261,944,318
+            Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit. @53,390,1027,582
+            This photo contains your location @53,603,602,656
+            The clean copy never carries it. @53,656,556,704
+             {Photo 1, selected} @53,736,275,862
+             {Photo 2} @296,736,518,862
+             {Scrubbed preview} @53,883,1027,1857
+            Hiding 3 areas · tap one to show it. @53,1878,623,1926
+             {Hide more with your finger} @53,1947,608,2073
+             {Save all} @53,2105,529,2242
+            Save all @250,2145,407,2202
+             {Share all} @550,2105,1027,2242
+            Share all @701,2145,877,2202
+            Saved to Photos, with no location or hidden details. @53,2263,893,2274

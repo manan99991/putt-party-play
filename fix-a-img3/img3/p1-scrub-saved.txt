@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,99,637,164
+             {Scrubbed preview} @53,200,1027,1122
+            Hiding 3 areas · tap one to show it. @53,1143,623,1191
+             {Hide more with your finger} @53,1212,608,1338
+             {Save all} @53,1370,529,1507
+            Save all @250,1410,407,1467
+             {Share all} @550,1370,1027,1507
+            Share all @701,1410,877,1467
+            Saved to Photos, with no location or hidden details. @53,1528,893,1576
+            WHAT TO HIDE @58,1629,306,1672
+            Hide faces @53,1731,858,1792
+            *(on) {Hide faces} @890,1699,1027,1825
+            Hide text (plates, names, numbers) @53,1881,858,1942
+            *(on) {Hide text (plates, names, numbers)} @890,1849,1027,1975
+            STYLE @58,2041,160,2084
+             {Pixelate} @53,2100,280,2226
+             {Blur} @301,2100,460,2226
+             {Black bars, selected} @481,2100,747,2226
+             {Emoji} @768,2100,950,2226
+            Black bars are the most private: what was there is gone. @53,2242,967,2274

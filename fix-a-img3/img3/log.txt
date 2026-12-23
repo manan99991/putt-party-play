@@ -1,0 +1,134 @@
+===== img3 part 1
+> pick private.jpg|receipt1.jpg
+> tool scrubber
+> tap Pick photos
+  PICKER OPEN_DOCUMENT type=*/* image/* several=true offered=2
+> wait Hiding|60
+  ok after 54.881s
+> whole scrub-found
+  shot scrub-found-1
+  shot scrub-found-2
+> tap Black bar||Solid||Black
+> sleep 3
+> shot scrub-black
+  shot scrub-black
+> tap Hide faces
+> sleep 2
+> shot scrub-nofaces
+  shot scrub-nofaces
+> tap Hide faces
+> sleep 2
+> tap Save
+> sleep 3
+> shot scrub-saved
+  shot scrub-saved
+> tap Share all
+> sleep 5
+  OUT android.intent.action.SEND_MULTIPLE type=image/jpeg data=null pkg=null files=2 text=null extras=
+    FILE p1-out1-Scrubbed-1798033612253.jpg 254809 bytes, type said image/jpeg
+    FILE p1-out2-Scrubbed-1798033612296.jpg 492834 bytes, type said image/jpeg
+> tap Strip location & metadata
+  MISS nothing says 'Strip location & metadata'
+> sleep 1
+> tap Share all
+> sleep 5
+  OUT android.intent.action.SEND_MULTIPLE type=image/jpeg data=null pkg=null files=2 text=null extras=
+    FILE p1-out3-Scrubbed-1798033642285.jpg 254809 bytes, type said image/jpeg
+    FILE p1-out4-Scrubbed-1798033642442.jpg 492834 bytes, type said image/jpeg
+> shot scrub-strip-off
+  shot scrub-strip-off
+> pick broken.jpg|private.jpg
+> tap Pick photos
+  PICKER OPEN_DOCUMENT type=*/* image/* several=true offered=2
+> sleep 10
+> shot scrub-one-broken
+  shot scrub-one-broken
+> pick party.mp4
+> tap Video
+  PICKER OPEN_DOCUMENT type=*/* video/* several=true offered=1
+> sleep 3
+> whole scrub-video
+  shot scrub-video-1
+> tap Scrub video
+> sleep 4
+> shot scrub-video-working
+  shot scrub-video-working
+> wait Watch it through||No faces||Couldn't|400
+  ok after 153.494s
+> whole scrub-video-done
+  shot scrub-video-done-1
+> tap Share
+> sleep 3
+===== end img3 part 1
+===== img3 part 2
+> pick cat.jpg|coffee.jpg
+> tool identify
+> tap Choose a photo
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=2
+> wait Identify another||Couldn't|60
+  ok after 2.451s
+> whole identify-cat
+  shot identify-cat-1
+  shot identify-cat-2
+> back
+> sleep 1
+> tool identify
+> pick receipt1.jpg
+> tap Choose a photo||Identify another
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 12
+> whole identify-receipt
+  shot identify-receipt-1
+  shot identify-receipt-2
+  shot identify-receipt-3
+> pick broken.jpg
+> tap Choose a photo||Identify another
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=1
+> sleep 5
+> shot identify-broken
+  shot identify-broken
+===== end img3 part 2
+===== img3 part 3
+> pick chat1.png|chat2.png|chat3.png
+> tool stitch
+> tap Pick screenshots
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=3
+> sleep 4
+> whole stitch-picked
+  shot stitch-picked-1
+  shot stitch-picked-2
+  shot stitch-picked-3
+> tap Stitch into one
+> sleep 2
+> wait Save & share||Couldn't|90
+  ok after 0.031s
+> whole stitch-done
+  shot stitch-done-1
+> tap Save & share
+> sleep 4
+  OUT android.intent.action.SEND type=image/png data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-Tenzy-long-1798034227248.png 207249 bytes, type said image/png
+> shot stitch-saved
+  shot stitch-saved
+> tap Save as PDF
+> sleep 5
+> shot stitch-pdf
+  shot stitch-pdf
+> tap Hide private details
+  MISS nothing says 'Hide private details'
+> sleep 10
+> shot stitch-hidden
+  shot stitch-hidden
+> tap Start over
+  MISS nothing says 'Start over'
+> pick cat.jpg|coffee.jpg
+> tap Pick screenshots
+  MISS nothing says 'Pick screenshots'
+> sleep 3
+> tap Stitch into one
+  MISS nothing says 'Stitch into one'
+> sleep 10
+> whole stitch-nomatch
+  shot stitch-nomatch-1
+  shot stitch-nomatch-2
+===== end img3 part 3

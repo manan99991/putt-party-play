@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Long Screenshot @362,99,718,164
+            Stitch a set of scrolling screenshots into one tall image — Tenzy finds the overlap between each shot and joins them seamlessly, so a chat or page reads as one picture. @95,200,985,424
+             {Pick different screenshots} @53,1103,1027,1240
+            Pick different screenshots @289,1143,791,1200
+            1080 × 4810 @58,1293,264,1336
+            Joined in 2 places — the lines show where. Check nothing is doubled or missing. @53,1352,1027,1448
+             {Save & share} @53,1464,1027,1601
+            Save & share @412,1504,668,1561
+             {Save as PDF} @53,1612,1027,1749
+            Save as PDF @418,1652,663,1709
+             {Hide private details} @53,1760,1027,1897
+            Hide private details @350,1800,731,1857
+             {Start over} @53,1908,1027,2045
+            Start over @443,1948,638,2005
+            Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone. @53,2077,1027,2221
