@@ -276,8 +276,9 @@ final class ShareModel: ObservableObject {
 
     /// A shared file of one kind (a PDF), copied into the private folder under `name`.
     static func copyFile(_ p: NSItemProvider, type: UTType, to dir: URL, name: String) async -> URL? {
-        await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
-            _ = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+        nonisolated(unsafe) let p = p
+        return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 let dst = dir.appendingPathComponent(name)
                 if let url, (try? FileManager.default.copyItem(at: url, to: dst)) != nil { cont.resume(returning: dst); return }
                 // Some apps hand the file over as data instead.
@@ -285,7 +286,9 @@ final class ShareModel: ObservableObject {
                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
                 }
             }
-        }
+            nonisolated(unsafe) let watched = coming      // as long as it needs while it's coming in; half a minute without a sign and it's left out
+            Task.detached { while !Task.isCancelled, !watched.isFinished { beat.at(watched.fractionCompleted); try? await Task.sleep(for: .milliseconds(500)) } }
+        } } ?? nil
     }
 
     /// Any shared file, kept with its own name (in its own folder, so two files with one name both survive).
@@ -294,8 +297,9 @@ final class ShareModel: ObservableObject {
         guard let type = types.first(where: { $0.conforms(to: .data) && !$0.conforms(to: .plainText) }) ?? types.first(where: { $0.conforms(to: .data) }) ?? types.first else { return nil }
         let slot = dir.appendingPathComponent(String(format: "%03d", n), isDirectory: true)
         try? FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
-        return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
-            _ = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+        nonisolated(unsafe) let p = p
+        return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 if let url {
                     let dst = slot.appendingPathComponent(url.lastPathComponent.isEmpty ? (p.suggestedName ?? "File \(n)") : url.lastPathComponent)
                     if (try? FileManager.default.copyItem(at: url, to: dst)) != nil { cont.resume(returning: dst); return }
@@ -307,12 +311,15 @@ final class ShareModel: ObservableObject {
                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
                 }
             }
-        }
+            nonisolated(unsafe) let watched = coming      // as long as it needs while it's coming in; half a minute without a sign and it's left out
+            Task.detached { while !Task.isCancelled, !watched.isFinished { beat.at(watched.fractionCompleted); try? await Task.sleep(for: .milliseconds(500)) } }
+        } } ?? nil
     }
 
     static func copyImage(_ p: NSItemProvider, to dir: URL, n: Int) async -> URL? {
-        await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
-            _ = p.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+        nonisolated(unsafe) let p = p
+        return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            let coming = p.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
                 if let url {
                     let ext = url.pathExtension.isEmpty ? "jpg" : url.pathExtension
                     let dst = dir.appendingPathComponent("in-\(n).\(ext)")
@@ -324,7 +331,9 @@ final class ShareModel: ObservableObject {
                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
                 }
             }
-        }
+            nonisolated(unsafe) let watched = coming      // as long as it needs while it's coming in; half a minute without a sign and it's left out
+            Task.detached { while !Task.isCancelled, !watched.isFinished { beat.at(watched.fractionCompleted); try? await Task.sleep(for: .milliseconds(500)) } }
+        } } ?? nil
     }
 }
 

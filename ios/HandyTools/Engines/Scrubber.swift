@@ -48,7 +48,7 @@ enum Scrubber {
         // Accurate (not fast) + no language correction: we need the real characters to tell a plate /
         // number from prose, and autocorrect would mangle plates like "7XYZ123".
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .accurate; tr.usesLanguageCorrection = false
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([tr])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([tr])
         let text: [TextHit] = (tr.results as? [VNRecognizedTextObservation] ?? []).map {
             TextHit(rect: flip($0.boundingBox), personal: looksPersonal($0.topCandidates(1).first?.string ?? ""))
         }
@@ -62,7 +62,7 @@ enum Scrubber {
     static func faces(in image: UIImage) -> [CGRect] {
         guard let cg = image.normalizedUp().cgImage else { return [] }
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([hr])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([hr])
         var rects = thoroughFaces(cg).map { $0.insetBy(dx: -$0.width * 0.12, dy: -$0.height * 0.14) }
         // Safety net: a face the detector missed is still a person the body detector found — cover the
         // head region (the top of the upper body) so nobody is left showing.
@@ -82,7 +82,7 @@ enum Scrubber {
     static func thoroughFaces(_ cg: CGImage) -> [CGRect] {
         func detect(_ img: CGImage, orientation: CGImagePropertyOrientation = .up) -> [CGRect] {
             let r = VNDetectFaceRectanglesRequest(); r.revision = VNDetectFaceRectanglesRequestRevision3
-            try? VNImageRequestHandler(cgImage: img, orientation: orientation).perform([r])
+            try? VNImageRequestHandler(cgImage: img, orientation: orientation).look([r])
             return (r.results ?? []).filter { $0.confidence > 0.5 }.map { flip($0.boundingBox) }
         }
         var found = detect(cg)
@@ -198,7 +198,7 @@ enum Scrubber {
         let fr = VNDetectFaceRectanglesRequest(); fr.revision = VNDetectFaceRectanglesRequestRevision3
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .fast; tr.usesLanguageCorrection = false
-        for r in [fr, hr, tr] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
+        for r in [fr, hr, tr] as [VNRequest] { try? handler.look([r]) }   // each on its own: one failing model must not blank the rest
         var rects = (fr.results ?? []).map { flip($0.boundingBox).insetBy(dx: -$0.boundingBox.width * 0.12, dy: -$0.boundingBox.height * 0.14) }
         for h in (hr.results ?? []) {   // same body-detection safety net as the photo path
             let body = flip(h.boundingBox)
@@ -243,10 +243,7 @@ enum Scrubber {
         guard !Task.isCancelled, let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let outURL = VideoEngine.tempURL("mp4")
         session.outputURL = outURL; session.outputFileType = .mp4; session.videoComposition = comp; session.metadata = []
-        let poll = Task { while !Task.isCancelled { progress?(0.6 + 0.4 * Double(session.progress)); try? await Task.sleep(nanoseconds: 300_000_000) } }
-        await withTaskCancellationHandler { await session.export() } onCancel: { session.cancelExport() }
-        poll.cancel()
-        guard session.status == .completed, !Task.isCancelled else { try? FileManager.default.removeItem(at: outURL); return nil }
+        guard await ExportGuard.run(session, progress: { p in progress?(0.6 + 0.4 * p) }), !Task.isCancelled else { try? FileManager.default.removeItem(at: outURL); return nil }
         return (outURL, seen.looks.contains { !$0.rects.isEmpty } || live.found)
     }
 

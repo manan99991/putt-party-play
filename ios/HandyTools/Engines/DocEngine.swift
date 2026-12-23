@@ -105,7 +105,7 @@ enum DocEngine {
         req.usesLanguageCorrection = true
         req.minimumTextHeight = 0.008
         if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = guessLanguage }
-        do { try VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req]) } catch {
+        do { try VNImageRequestHandler(cgImage: cg, orientation: .up).look([req]) } catch {
             // The phone's text reader can fail for a moment when much else is using it; that isn't a page with no words.
             print("UPG| text reading failed\(again ? ", trying once more" : " twice"): \(error)")
             guard again else { return [] }

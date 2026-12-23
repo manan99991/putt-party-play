@@ -194,7 +194,7 @@ enum VoiceList {
             if Task.isCancelled { break }
             let u = utterance(s)
             sink.resumed = false
-            let ok: Bool = await withCheckedContinuation { cont in
+            let ok: Bool = await withCheckedContinuation { cont in  // waits: 25 seconds a sentence, below
                 // A serial gate makes resume exactly-once, and a timer guarantees we resume even if the
                 // synthesizer never delivers its terminal empty buffer — so "Export audio" can't hang.
                 let gate = DispatchQueue(label: "tenzy.tts.export")
@@ -236,8 +236,9 @@ enum ReadSource {
     }
 
     static func fromWeb(_ url: URL) async -> String {
-        var req = URLRequest(url: url); req.setValue("Mozilla/5.0 (iPhone) Tenzy ReadAloud", forHTTPHeaderField: "User-Agent")
-        guard let (data, _) = try? await URLSession.shared.data(for: req), let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else { return "" }
+        var req = URLRequest(url: url, timeoutInterval: 20); req.setValue("Mozilla/5.0 (iPhone) Tenzy ReadAloud", forHTTPHeaderField: "User-Agent")
+        let ask = req
+        guard let (data, _) = await Deadline.wait(for: .network, 25, { try? await URLSession.shared.data(for: ask) }) ?? nil, let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else { return "" }
         return extract(html: html)
     }
 

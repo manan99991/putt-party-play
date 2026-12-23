@@ -41,7 +41,7 @@ struct AudioTagsView: View {
         .onChange(of: artPick) { _, item in
             guard let item else { return }
             Task {
-                let data = try? await item.loadTransferable(type: Data.self)
+                let data = await item.loadData()
                 let jpeg = data.flatMap { UIImage(data: $0) }.flatMap { AudioTags.coverJPEG(from: $0) }
                 await MainActor.run { if let jpeg { tags.artwork = jpeg; resultURL = nil } }
             }

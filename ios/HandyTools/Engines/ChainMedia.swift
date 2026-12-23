@@ -498,6 +498,11 @@ final class Once<T>: @unchecked Sendable {
         waiting = c
         lock.unlock()
     }
+    /// The value, or `other` the moment the job around it is stopped.
+    func value(ifStopped other: T) async -> T {
+        nonisolated(unsafe) let o = other
+        return await withTaskCancellationHandler { await withCheckedContinuation { wait($0) } } onCancel: { finish(o) }  // waits: every caller sets its own time limit
+    }
     var isFinished: Bool { lock.lock(); defer { lock.unlock() }; return done }
     func finish(_ v: T) {
         lock.lock()
@@ -619,10 +624,7 @@ enum Transcriber {
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-stt-\(UUID().uuidString).m4a")
         export.outputURL = out
         export.outputFileType = .m4a
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-            export.exportAsynchronously { cont.resume() }
-        }
-        return export.status == .completed ? out : url
+        return await ExportGuard.run(export) ? out : url
     }
 
     /// Number of windows a recording of `frames` at `sampleRate` is split into. It always covers the
@@ -698,7 +700,8 @@ enum Transcriber {
         // A recogniser that never answers just loses the comparison — it doesn't hold the job up. With no speech in it,
         // a stretch can get no answer at all, so the wait matches the audio's length instead of a flat minute.
         DispatchQueue.global().asyncAfter(deadline: .now() + waitFor(seconds: Double(read) / fmt.sampleRate)) { box.task?.cancel(); once.finish(("", 0)) }
-        let r = await withCheckedContinuation { once.wait($0) }
+        let r = await once.value(ifStopped: ("", 0))
+        box.task?.cancel()
         return (r.0, r.1)
     }
 
@@ -708,7 +711,7 @@ enum Transcriber {
         var also: SFSpeechRecognizer? = nil
         let asked = Once<SFSpeechRecognizerAuthorizationStatus>()
         Permission.speech { asked.finish($0) }
-        let status = await withCheckedContinuation { asked.wait($0) }
+        let status = await withCheckedContinuation { asked.wait($0) }  // waits: a person
         guard status == .authorized else { return .failure(.denied) }
         var locale = locale
         // A language chosen by name is that language or nothing: never someone's Vietnamese forced through English.
@@ -783,6 +786,7 @@ enum Transcriber {
         var parts: [String] = []
         var allWords: [(text: String, start: Double, end: Double)] = []   // timed words, for captions
         let recogError = Flag()
+        var silent = 0
         let listeners = [recognizer] + (also.map { [$0] } ?? [])
         while file.framePosition < total {
             if Task.isCancelled { break }
@@ -818,10 +822,13 @@ enum Transcriber {
             }
             for req in reqs { req.endAudio() }
             // A recogniser that never answers for a stretch just gives that stretch up; the job carries on.
-            let wait = waitFor(seconds: Double(read) / fmt.sampleRate)
+            let wait = (silent >= 3 ? 8 : waitFor(seconds: Double(read) / fmt.sampleRate)) * Deadline.scale
             for (box, once) in zip(boxes, waits) { DispatchQueue.global().asyncAfter(deadline: .now() + wait) { box.task?.cancel(); once.finish(("", 0, [])) } }
             var heard: [Said] = []
-            for once in waits { heard.append(await withCheckedContinuation { once.wait($0) }) }
+            for once in waits { heard.append(await once.value(ifStopped: ("", 0, []))) }
+            // A recogniser that has stopped answering altogether: each stretch is still tried, but not waited half a minute for.
+            silent = heard.allSatisfy { $0.text.isEmpty } ? silent + 1 : 0
+            if Task.isCancelled { boxes.forEach { $0.task?.cancel() }; break }
             if let best = heard.filter({ !$0.text.isEmpty }).max(by: { $0.sure < $1.sure }) {
                 parts.append(best.text); allWords += best.words
             }
@@ -904,7 +911,7 @@ final class CaptionArt: @unchecked Sendable {
         // the person to allow a language download) it gets two minutes.
         DispatchQueue.main.asyncAfter(deadline: .now() + 12) { if !started.isFinished { result.finish(nil) } }
         DispatchQueue.main.asyncAfter(deadline: .now() + 120) { result.finish(nil) }
-        let out = await withCheckedContinuation { result.wait($0) }
+        let out = await withCheckedContinuation { result.wait($0) }  // waits: 12 seconds, or two minutes while a language downloads (set above)
         host.willMove(toParent: nil); host.view.removeFromSuperview(); host.removeFromParent()
         return out
     }

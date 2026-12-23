@@ -73,8 +73,10 @@ final class ReceiptSweepTests: XCTestCase {
     }
     /// Vision, or Apple Intelligence, never answers: the run still ends, with the bar moving.
     func testAReaderThatNeverAnswersIsLeftBehind() async {
-        Deadline.hanging = [.intelligence]; let (a, va) = await run(library()); XCTAssertEqual(Set(a.entries.compactMap(\.total)), [31.40, 18.75, 100.45], "the rules should read what the model doesn't"); XCTAssertLessThan(va.gap, 5)
-        Deadline.hanging = [.vision]; let (b, vb) = await run(Array(library().prefix(8))); XCTAssertTrue(b.entries.isEmpty); XCTAssertLessThan(vb.gap, 5); XCTAssertLessThan(vb.took, 25)
+        Deadline.hanging = [.intelligence]; let (a, va) = await run(library()); XCTAssertEqual(Set(a.entries.compactMap(\.total)), [31.40, 18.75, 100.45], "the rules should read what the model doesn't"); XCTAssertLessThan(va.gap, 5); XCTAssertEqual(va.finds.count, 3); XCTAssertTrue(va.finds.allSatisfy { $0.0 < 5 }, "a receipt waited for the model: \(va.finds)")
+        Deadline.hanging = [.vision]; let reads = SmartReceipts.ReadCache(nil), (b, vb) = await run(library(), reads: reads); XCTAssertTrue(b.entries.isEmpty); XCTAssertEqual(b.unread.count, 25, "photos nobody read were passed off as no receipts"); XCTAssertLessThan(vb.gap, 5); XCTAssertLessThan(vb.took, 13)
+        // Try again, once it answers: nothing was remembered as "not a receipt".
+        Deadline.hanging = []; let (c, _) = await run(library(), reads: reads); XCTAssertEqual(c.entries.count, 3)
     }
     func testADeadlineAnswersWhateverHangs() async {
         for what in Deadline.Slow.allCases { Deadline.hanging = [what]; let t = Date(), r = await Deadline.wait(for: what, 0.5) { 1 }; XCTAssertNil(r); XCTAssertLessThan(Date().timeIntervalSince(t), 1.5, what.rawValue); Deadline.hanging = []; let ok = await Deadline.wait(for: what) { 1 }; XCTAssertEqual(ok, 1) }

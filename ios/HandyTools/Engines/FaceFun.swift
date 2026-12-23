@@ -113,7 +113,7 @@ enum FaceFun {
     /// from the box and its tilt with ordinary face proportions.
     static func faces(in img: CIImage, boxes: ((CGRect) -> Void)?) -> [Face] {
         let req = VNDetectFaceLandmarksRequest()
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         let W = img.extent.width, H = img.extent.height, origin = img.extent.origin
         let frame = img.extent
         return (req.results ?? []).filter { $0.confidence > 0.5 }
@@ -235,7 +235,7 @@ enum FaceFun {
 
     static func body(in img: CIImage) -> Body? {
         let req = VNDetectHumanBodyPoseRequest()
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         guard let o = req.results?.first, let pts = try? o.recognizedPoints(.all) else { return nil }
         let W = img.extent.width, H = img.extent.height
         func at(_ j: VNHumanBodyPoseObservation.JointName) -> CGPoint? {

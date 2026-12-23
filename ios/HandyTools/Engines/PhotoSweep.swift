@@ -34,17 +34,18 @@ enum PhotoSweep {
     private enum Got: Sendable { case seen(String, PhotoFinder.Seen), cloud(SweepPhoto), missed(String) }
 
     /// `found` is called for every photo as soon as it's been looked at, and may take its time: other photos go on meanwhile.
-    /// `stuck`: the photos iCloud didn't hand over.
+    /// `stuck`: the photos iCloud didn't hand over. `unread`: on the phone, but the phone's reader didn't answer.
     static func look(_ photos: [SweepPhoto], cache: [String: PhotoFinder.Seen], limits: Limits = Limits(), forReceipts: Bool = false, bar: LiveBar,
-                     found: @escaping @Sendable (SweepPhoto, PhotoFinder.Seen, _ cloud: Bool) async -> Void = { _, _, _ in }) async -> (cache: [String: PhotoFinder.Seen], stuck: [String]) {
-        var cache = cache, later: [SweepPhoto] = [], stuck: [String] = [], looked = 0
+                     found: @escaping @Sendable (SweepPhoto, PhotoFinder.Seen, _ cloud: Bool) async -> Void = { _, _, _ in }) async -> (cache: [String: PhotoFinder.Seen], stuck: [String], unread: [String]) {
+        var cache = cache, later: [SweepPhoto] = [], stuck: [String] = [], unread: [String] = [], silent = 0, looked = 0
         let n = photos.count
         bar.say(n == 0 ? L("Looking for photos…") : "\(L("Looking at photo")) 1 \(L("of")) \(n)")
         func pass(_ list: [SweepPhoto], cloud: Bool, until: Date?) async {
             await withTaskGroup(of: Got.self) { group in
                 var next = 0
                 func start() {
-                    guard next < list.count, !Task.isCancelled else { return }
+                    // Four photos running with no answer from the phone's own reader: the rest aren't put through the same wait.
+                    guard next < list.count, !Task.isCancelled, silent < 4 else { return }
                     if let until, Date() >= until { return }
                     let p = list[next]; next += 1
                     let known = cache[p.id].flatMap { $0.modified == p.modified ? $0 : nil }
@@ -64,8 +65,8 @@ enum PhotoSweep {
                 for _ in 0..<max(1, limits.atOnce) { start() }
                 while let g = await group.next() {
                     switch g {
-                    case .seen(let id, let s): cache[id] = s; looked += 1; bar.end(id)
-                    case .missed(let id): if cloud { stuck.append(id) }; looked += 1; bar.end(id)
+                    case .seen(let id, let s): cache[id] = s; looked += 1; silent = 0; bar.end(id)
+                    case .missed(let id): if cloud { stuck.append(id) } else { unread.append(id); silent += 1 }; looked += 1; bar.end(id)
                     case .cloud(let p): later.append(p); bar.pause(p.id)
                     }
                     if Task.isCancelled { group.cancelAll(); continue }
@@ -73,6 +74,7 @@ enum PhotoSweep {
                     bar.say(cloud ? String(format: L("Asking iCloud: photo %1$d of %2$d"), min(list.count, next + 1), list.count) : "\(L("Looking at photo")) \(at) \(L("of")) \(n)")
                     start()
                 }
+                if !cloud, next < list.count, !Task.isCancelled { unread += list[next...].map(\.id) }
                 if cloud, next < list.count { for p in list[next...] { stuck.append(p.id); looked += 1; bar.begin(p.id, limit: 1); bar.end(p.id) } }
             }
         }
@@ -82,6 +84,6 @@ enum PhotoSweep {
             bar.say(String(format: L("%d photos are only in iCloud. Asking for them…"), waiting.count))
             await pass(waiting, cloud: true, until: Date().addingTimeInterval(limits.cloudAll))
         }
-        return (cache, stuck)
+        return (cache, stuck, unread)
     }
 }

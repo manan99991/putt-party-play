@@ -336,7 +336,8 @@ enum Animate {
             if i % 6 == 0 { progress?(Double(i + 1) / Double(frameCount)) }
         }
         input.markAsFinished()
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in writer.finishWriting { cont.resume() } }
+        nonisolated(unsafe) let w = writer
+        _ = await Deadline.wait(for: .export, 60) { await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in w.finishWriting { cont.resume() } } }
         guard writer.status == .completed else { try? FileManager.default.removeItem(at: url); return nil }
         progress?(1)
         return url
@@ -1162,7 +1163,7 @@ enum Animate {
         if let cg = image.resized(maxDimension: 1024).normalizedUp().cgImage {
             let handler = VNImageRequestHandler(cgImage: cg)
             let req = VNGenerateForegroundInstanceMaskRequest()
-            if (try? handler.perform([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty,
+            if (try? handler.look([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty,
                let mask = try? res.generateScaledMaskForImage(forInstances: res.allInstances, from: handler),
                let cut = ImageStudio.refinedCutout(cg, mask: CIImage(cvPixelBuffer: mask)) {
                 let share = ImageStudio.visibleShare(cut)

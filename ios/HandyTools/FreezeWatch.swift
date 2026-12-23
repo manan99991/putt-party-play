@@ -44,7 +44,7 @@ final class FreezeWatch: @unchecked Sendable {
                     if ms >= 150 { print("FREEZE| main thread busy \(ms) ms, \(Int(ProcessInfo.processInfo.systemUptime * 1000) - self.startedAt) ms after the start") }   // for the launch profile
                     sem.signal()
                 }
-                sem.wait()                              // wait until the main thread serviced it
+                sem.wait()                              // wait until the main thread serviced it (waits: the freeze watcher itself)
                 Thread.sleep(forTimeInterval: 0.03)     // ~30 samples/sec, so a stall is caught to ~33 ms
             }
         }

@@ -87,7 +87,7 @@ enum MemeWriter {
         guard let cg = photo?.resized(maxDimension: 600).cgImage else { return [] }
         return await Task.detached(priority: .userInitiated) {
             let req = VNClassifyImageRequest()
-            try? VNImageRequestHandler(cgImage: cg).perform([req])
+            try? VNImageRequestHandler(cgImage: cg).look([req])
             return (req.results ?? []).filter { $0.confidence > 0.15 }.prefix(6).map { $0.identifier.replacingOccurrences(of: "_", with: " ") }
         }.value
     }

@@ -135,7 +135,7 @@ enum Boomerang {
     static func focus(_ frames: [CGImage]) -> CGPoint {
         let mid = frames[frames.count / 2]
         let req = VNDetectFaceRectanglesRequest()
-        if (try? VNImageRequestHandler(cgImage: mid).perform([req])) != nil,
+        if (try? VNImageRequestHandler(cgImage: mid).look([req])) != nil,
            let f = (req.results ?? []).max(by: { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }) {
             return CGPoint(x: f.boundingBox.midX, y: f.boundingBox.midY)
         }

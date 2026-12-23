@@ -17,6 +17,10 @@ import Photos
     private(set) var dealt = SmartReceipts.Dealt()
     /// Photos iCloud didn't hand over in time: "Try them" asks again.
     @Published private(set) var inCloud: [String] = []
+    /// On the phone, but its text reader didn't answer: said, with Try again.
+    @Published private(set) var unread: [String] = []
+    /// How each waiting receipt was first read, to know whether the person has touched it since.
+    private var early: [String: SmartReceipts.Entry] = [:]
     private var job: Task<Void, Never>?
     private var dealtURL: URL { folder.appendingPathComponent("receipts-dealt.json") }
     @Published private(set) var videos: [SmartVideos.Result] = []          // smaller copies made, waiting for a look
@@ -65,7 +69,7 @@ import Photos
     private var filmsURL: URL { folder.appendingPathComponent("films.json") }
     private var contactsURL: URL { folder.appendingPathComponent("contacts.json") }
     private var memosURL: URL { folder.appendingPathComponent("memos.json") }
-    private var tidyURL: URL { folder.appendingPathComponent("tidy.json") }
+    private var tidyURL: URL { folder.appendingPathComponent("tidy-v2.json") }
 
     init() {
         if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
@@ -169,13 +173,13 @@ import Photos
 
     /// The photos iCloud didn't hand over last time, asked for again.
     func tryInCloud() async {
-        guard working == nil, !inCloud.isEmpty else { return }
-        let ids = inCloud
+        guard working == nil, !(inCloud + unread).isEmpty else { return }
+        let ids = inCloud + unread
         turn += 1; let mine = turn
-        working = .receipts; started = Date(); progress = (0.01, L("Asking iCloud…"))
+        working = .receipts; started = Date(); progress = (0.01, inCloud.isEmpty ? L("Looking for photos…") : L("Asking iCloud…"))
         let t = Task {
             let r = await SmartReceipts.again(ids, found: adding(), progress: reporter())
-            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud }; saveReceipts()
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud; unread = r.unread }; saveReceipts()
         }
         job = t; await t.value
         if turn == mine { working = nil; started = nil; job = nil }
@@ -184,8 +188,13 @@ import Photos
     nonisolated private func adding() -> @Sendable (SmartReceipts.Entry) -> Void { { [weak self] e in Task { @MainActor in self?.offer(e) } } }
     /// One receipt joins the ones waiting, unless it was dealt with before or is already there under another reading.
     private func offer(_ e: SmartReceipts.Entry) {
-        guard !dealt.knows(e), !receipts.contains(where: { SmartReceipts.same($0, e) }) else { return }
-        receipts.append(e); saveReceipts()
+        guard !dealt.knows(e) else { return }
+        if let i = receipts.firstIndex(where: { $0.id == e.id }) {      // a better reading of one that's here, unless it's been corrected by hand
+            if receipts[i] == early[e.id], receipts[i] != e { receipts[i] = e; early[e.id] = e; saveReceipts() }
+            return
+        }
+        guard !receipts.contains(where: { SmartReceipts.same($0, e) }) else { return }
+        early[e.id] = e; receipts.append(e); saveReceipts()
     }
 
     private func work(_ k: SmartRuns.Kind, test: Bool, days: Int) async {
@@ -197,7 +206,7 @@ import Photos
         case .receipts:
             // Each one shows up as it's read; what's already waiting (perhaps edited) stays as it is.
             let r = await SmartReceipts.gather(in: SmartRuns.receiptWindow(lastRun: lastRun(k), now: now), skip: Set(dealt.ids + receipts.map(\.id)), found: adding(), progress: reporter())
-            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud }; saveReceipts()
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud; unread = r.unread }; saveReceipts()
         case .drives, .overdueInvoices:
             progress = (1, "Done")   // drives and invoices are Tenzy's own records; the run only gathers them for a look
         case .heavyVideos:
@@ -381,7 +390,8 @@ import Photos
         let chosen = tidy.filter(\.selected)
         let ids = chosen.flatMap(\.ids)
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil)
-        var list: [PHAsset] = []; assets.enumerateObjects { a, _, _ in list.append(a) }
+        // Marked as a favourite since the run: it stays.
+        var list: [PHAsset] = []; assets.enumerateObjects { a, _, _ in if !a.isFavorite { list.append(a) } }
         guard !list.isEmpty, await PhotoCleaner.delete(list) else { return nil }
         let freed = chosen.reduce(0) { $0 + $1.bytes }
         tidy.removeAll(where: \.selected); persistTidy()
@@ -548,9 +558,14 @@ enum SmartRunAlerts {
     private static func post(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64) async {
         let c = UNUserNotificationCenter.current()
         c.removePendingNotificationRequests(withIdentifiers: (0..<2).map { id(k, $0) })
-        guard p.on else { return }
+        for r in requests(k, p, waiting: waiting, tidyBytes: tidyBytes) { try? await c.add(r) }
+    }
+    /// What will be shown and when. Apart from the sending, so it's tested.
+    static func requests(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64 = 0) -> [UNNotificationRequest] {
+        var out: [UNNotificationRequest] = []
+        guard p.on else { return [] }
         // Drives and invoices are known as they happen: nothing waiting, no notification.
-        if (k == .drives || k == .overdueInvoices || k == .contactsBackup) && waiting == 0 { return }
+        if (k == .drives || k == .overdueInvoices || k == .contactsBackup) && waiting == 0 { return [] }
         // Something is waiting: said once a day, not at every time chosen.
         for (n, t) in p.times.enumerated().prefix(k == .receipts && waiting > 0 ? 1 : 2) {
             let body = UNMutableNotificationContent()
@@ -595,8 +610,9 @@ enum SmartRunAlerts {
             var when = DateComponents(hour: t.hour, minute: t.minute)
             when.weekday = p.weekday
             let trig = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
-            try? await c.add(UNNotificationRequest(identifier: id(k, n), content: body, trigger: trig))
+            out.append(UNNotificationRequest(identifier: id(k, n), content: body, trigger: trig))
         }
+        return out
     }
 
     /// After a run: the next notification says what's waiting.

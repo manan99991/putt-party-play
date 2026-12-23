@@ -252,8 +252,7 @@ enum BeatReel {
     private static func probe(_ comp: AVComposition) async -> String {
         guard let s = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetLowQuality) else { return "no session" }
         s.outputURL = VideoEngine.tempURL("mp4"); s.outputFileType = .mp4
-        await s.export()
-        return s.status == .completed ? "ok" : "\((s.error as NSError?)?.code ?? 0)"
+        return await ExportGuard.run(s) ? "ok" : "\((s.error as NSError?)?.code ?? 0)"
     }
 
     /// Photos become 3-second clips (with a slow push-in) so they can sit in a reel with the videos.

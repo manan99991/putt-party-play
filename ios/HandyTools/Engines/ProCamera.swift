@@ -336,7 +336,7 @@ import UniformTypeIdentifiers
         // Clamp to what the output supports so no combination can crash.
         let want: AVCapturePhotoOutput.QualityPrioritization = isRAW ? .speed : .quality
         settings.photoQualityPrioritization = want.rawValue <= photo.maxPhotoQualityPrioritization.rawValue ? want : photo.maxPhotoQualityPrioritization
-        return await withCheckedContinuation { cont in
+        return await withCheckedContinuation { cont in  // waits: 15 seconds, below
             continuation = cont
             photo.capturePhoto(with: settings, delegate: self)
             // Safety timeout: if the capture delegate never fires (hardware/driver error), resume with

@@ -18,7 +18,7 @@ enum ImageStudio {
         guard let cg = image.normalizedUp().cgImage else { return nil }
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateForegroundInstanceMaskRequest()
-        if (try? handler.perform([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty {
+        if (try? handler.look([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty {
             if let mask = try? res.generateScaledMaskForImage(forInstances: res.allInstances, from: handler) {
                 var m = CIImage(cvPixelBuffer: mask)
                 if tidy, let t = peopleOnly(cg, instanceMask: m) { m = t }
@@ -42,7 +42,7 @@ enum ImageStudio {
     static func peopleOnly(_ cg: CGImage, instanceMask inst: CIImage) -> CIImage? {
         let preq = VNGeneratePersonSegmentationRequest()
         preq.qualityLevel = .balanced
-        guard (try? VNImageRequestHandler(cgImage: cg).perform([preq])) != nil,
+        guard (try? VNImageRequestHandler(cgImage: cg).look([preq])) != nil,
               let pb = preq.results?.first?.pixelBuffer else { return nil }
         let target = inst.extent
         guard target.width > 0, target.height > 0 else { return nil }
@@ -115,7 +115,7 @@ enum ImageStudio {
     private static func saliencyCutout(_ cg: CGImage) -> UIImage? {
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateAttentionBasedSaliencyImageRequest()
-        guard (try? handler.perform([req])) != nil,
+        guard (try? handler.look([req])) != nil,
               let obs = req.results?.first as? VNSaliencyImageObservation else { return nil }
         let full = CIImage(cgImage: cg)
         let heat = CIImage(cvPixelBuffer: obs.pixelBuffer)

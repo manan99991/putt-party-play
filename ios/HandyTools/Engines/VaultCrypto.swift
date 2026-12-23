@@ -27,7 +27,7 @@ enum VaultCrypto {
 
     /// Authenticate an LAContext exactly once, via a single Face ID / Touch ID / passcode prompt.
     private static func authenticate(_ ctx: LAContext, reason: String) async throws {
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in  // waits: a person
             ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, error in
                 if ok { cont.resume() }
                 else if let e = error as? LAError, e.code == .userCancel || e.code == .appCancel || e.code == .systemCancel {

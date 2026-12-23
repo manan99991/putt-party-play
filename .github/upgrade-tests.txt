@@ -62,3 +62,4 @@ HandyToolsTests/StrengthPaperTests
 HandyToolsTests/StrengthBusinessTests
 HandyToolsTests/ShareButtonTests
 HandyToolsTests/ReceiptSweepTests
+HandyToolsTests/StallTests

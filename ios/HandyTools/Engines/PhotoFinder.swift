@@ -1,3 +1,4 @@
+import AVFoundation
 import Photos
 import UIKit
 import Vision
@@ -78,6 +79,9 @@ enum PhotoFinder {
         var faces: Int
         var codes: Int
         var screenshot: Bool
+        /// Faces, codes and writing were all really looked for. nil: looked at before 23 Dec, or only in part. Only a picture that
+        /// was fully looked at may ever be called clutter.
+        var checked: Bool?
     }
 
     // MARK: scoring (pure)
@@ -224,7 +228,7 @@ enum PhotoFinder {
         if got == nil { held.cancel() }        // given up on: nothing goes on downloading behind it
         return got ?? (cloud ? .failed : .cloudOnly)
     }
-    private final class RequestHold: @unchecked Sendable {
+    final class RequestHold: @unchecked Sendable {
         private let lock = NSLock(); private var _id = PHInvalidImageRequestID
         var id: PHImageRequestID { get { lock.lock(); defer { lock.unlock() }; return _id } set { lock.lock(); _id = newValue; lock.unlock() } }
         func cancel() { if id != PHInvalidImageRequestID { PHImageManager.default().cancelImageRequest(id) } }
@@ -232,25 +236,32 @@ enum PhotoFinder {
 
     /// The photo's own file, untouched — so a flow that strips location or shrinks it works on the real bytes and its
     /// real size (a re-saved copy would lose the details and could even be bigger than what the person picked).
-    static func original(_ a: PHAsset) async -> (Data, String)? {
-        let opt = PHImageRequestOptions()
-        opt.isNetworkAccessAllowed = true; opt.version = .current; opt.deliveryMode = .highQualityFormat
-        return await withCheckedContinuation { cont in
-            PHImageManager.default().requestImageDataAndOrientation(for: a, options: opt) { data, uti, _, _ in
-                guard let data else { cont.resume(returning: nil); return }
-                let ext = uti.flatMap { UTType($0)?.preferredFilenameExtension } ?? "jpg"
-                cont.resume(returning: (data, ext))
-            }
-        }
+    static func original(_ a: PHAsset, progress: ((Double) -> Void)? = nil) async -> (Data, String)? {
+        guard let r = await PhotoFetch.data(a, progress: progress) else { return nil }
+        return (r.0, r.1.flatMap { UTType($0)?.preferredFilenameExtension } ?? "jpg")
     }
 
     /// Every photo's quick look: what's on the phone first, in seconds; what is only in iCloud last and never for long (see
     /// `PhotoSweep`). What was learned is saved, so the next run is instant.
-    static func readAll(_ assets: [PHAsset], progress: ((Double, String) -> Void)? = nil) async -> [String: Seen] {
+    /// `left`: the photos iCloud didn't hand over.
+    static func readAll(_ assets: [PHAsset], left: (([String]) -> Void)? = nil, progress: ((Double, String) -> Void)? = nil) async -> [String: Seen] {
         let bar = LiveBar(total: Double(assets.count)) { f, w in progress?(f, w) }
         let r = await PhotoSweep.look(assets.map(SweepPhoto.init), cache: loadCache(), bar: bar)
-        bar.finish(); saveCache(r.cache)
+        bar.finish(); saveCache(r.cache); left?(r.stuck)
         return r.cache
+    }
+    /// For a row of photos fetched one after another: iCloud gets two chances to stay silent, then only what's on the phone is used,
+    /// so ten missing photos cost seconds, not minutes.
+    final class Patience: @unchecked Sendable {
+        private let lock = NSLock(); private var misses = 0
+        var left: Bool { lock.lock(); defer { lock.unlock() }; return misses < 2 }
+        func note(_ ok: Bool) { lock.lock(); misses = ok ? 0 : misses + 1; lock.unlock() }
+    }
+    static func image(_ a: PHAsset, side: CGFloat, patience: Patience) async -> UIImage? {
+        if case .image(let i) = await load(a, side: side, cloud: false, wait: 4) { return i }
+        guard patience.left, !Task.isCancelled else { return nil }
+        if case .image(let i) = await load(a, side: side, cloud: true, wait: 8) { patience.note(true); return i }
+        patience.note(false); return nil
     }
 
     /// Read one photo: labels, a fast text pass, faces, codes. Small image, one handler — about 0.1 s on a phone.
@@ -263,7 +274,8 @@ enum PhotoFinder {
     /// answer in time: it isn't remembered, so it's looked at again next time.
     static func look(at img: UIImage, modified: Double, screenshot shot: Bool, forReceipts brief: Bool = false, sharper: @escaping @Sendable (CGFloat) async -> UIImage?) async -> Seen? {
         guard let cg = img.cgImage else { return nil }
-        let seen = await Deadline.wait(for: .vision) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
+        let seen = await Deadline.wait(for: .vision, 10) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool, checked: Bool)? in
+            var checked = !brief
             let cls = VNClassifyImageRequest()
             let lines = VNDetectTextRectanglesRequest()      // where writing is, in any script — cheap
             let face = VNDetectFaceRectanglesRequest()
@@ -274,9 +286,11 @@ enum PhotoFinder {
             // too, so a business card or receipt photo scored zero and the autoruns found nothing.
             // Looking for receipts only, faces and codes don't matter, and a picture with hardly any writing isn't read at all:
             // that's most of a camera roll, passed in a fraction of the time.
-            for r in (brief ? [lines] : [lines, face, code]) as [VNRequest] { try? handler.perform([r]) }
+            for r in (brief ? [lines] : [lines, face, code]) as [VNRequest] { do { try handler.look([r]); if r.results == nil { checked = false } } catch { checked = false } }
+            // Where the writing is wasn't answered: not looked at, which is not the same as nothing there.
+            if lines.results == nil { return nil }
             // A classifier that couldn't load isn't loaded again for every photo: that's most of a photo's time, for nothing.
-            if ClassifierState.shared.usable, !brief || (lines.results?.count ?? 0) >= 5 { do { try handler.perform([cls]); ClassifierState.shared.worked() } catch { ClassifierState.shared.failed() } }
+            if ClassifierState.shared.usable, !brief || (lines.results?.count ?? 0) >= 5 { do { try handler.look([cls]); ClassifierState.shared.worked() } catch { ClassifierState.shared.failed() } }
             let labels = (cls.results ?? []).filter { $0.confidence > 0.25 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             // Only photos with real writing on them are read word by word — carefully, in whatever language it's in
             // (a Chinese menu read by the quick English-only pass came back empty).
@@ -285,11 +299,11 @@ enum PhotoFinder {
             if found >= (brief ? 5 : 3) {
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
-                try? handler.perform([txt])
+                do { try handler.look([txt]) } catch { return nil }
                 text = (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             }
-            return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25)
-        } }
+            return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25, checked: checked)
+        } } ?? nil
         guard let quick = seen else { return nil }
         // A page packed with small writing (a menu board, a full menu, a statement) is unreadable at 720 px: read it
         // again sharper, so what's on it is actually known (23 Nov: menu boards weren't found).
@@ -300,12 +314,12 @@ enum PhotoFinder {
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
                 txt.minimumTextHeight = 0.008
-                try? VNImageRequestHandler(cgImage: bcg, options: [:]).perform([txt])
+                try? VNImageRequestHandler(cgImage: bcg, options: [:]).look([txt])
                 return (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             } } ?? text
         }
         return Seen(modified: modified, labels: quick.labels, text: String(text.prefix(2000)),
-                    faces: quick.faces, codes: quick.codes, screenshot: shot)
+                    faces: quick.faces, codes: quick.codes, screenshot: shot, checked: quick.checked)
     }
 }
 
@@ -334,36 +348,36 @@ enum PhotoFinder {
             // Any photo will do: show them all at once — nothing to read.
             if kind == .any { matches = assets; looked = assets.count; finished = true; return }
             if kind == .photo { matches = assets.filter { !$0.mediaSubtypes.contains(.photoScreenshot) }; looked = assets.count; finished = true; return }
-            var cache = PhotoFinder.loadCache()
+            let cache = await offMain { PhotoFinder.loadCache() }
             var scored: [(PHAsset, Double)] = []
-            var fresh = 0
-            for a in assets {
-                if Task.isCancelled { break }
+            func take(_ a: PHAsset, _ s: PhotoFinder.Seen) {
+                let sc = PhotoFinder.score(s, for: kind)
+                guard sc >= PhotoFinder.threshold else { return }
+                // Newest first among the strong matches, so what you just photographed leads.
+                scored.append((a, sc)); scored.sort { ($0.0.creationDate ?? .distantPast) > ($1.0.creationDate ?? .distantPast) }
+                matches = scored.map(\.0)
+            }
+            // What's known already, at once. Then the newest few hundred that aren't, carefully, in any language: the ones on the phone
+            // first, the ones only in iCloud last and never for long. Older ones use what Search My Photos already read, so the
+            // whole library is searched without reading 9,000 photos again.
+            var todo: [PHAsset] = []
+            for (n, a) in assets.enumerated() {
                 let mod = a.modificationDate?.timeIntervalSince1970 ?? 0
-                var seen = cache[a.localIdentifier]
-                // The newest few hundred are read here, carefully, in any language. Older ones use what Search My Photos
-                // already read, so the whole library is searched without reading 9,000 photos again.
-                if looked >= limit, seen == nil || seen!.modified != mod {
+                if let s = cache[a.localIdentifier], s.modified == mod { looked += 1; take(a, s) }
+                else if n < limit { todo.append(a) }
+                else {
+                    looked += 1
                     if let e = index[a.localIdentifier], e.readOK ?? true {
-                        seen = PhotoFinder.Seen(modified: mod, labels: e.labels ?? [], text: String(e.text.prefix(1200)), faces: 0, codes: 0,
-                                                screenshot: e.isScreenshot ?? a.mediaSubtypes.contains(.photoScreenshot))
-                    } else { looked += 1; continue }
-                } else if seen == nil || seen!.modified != mod {
-                    seen = await PhotoFinder.read(a)
-                    if let s = seen { cache[a.localIdentifier] = s; fresh += 1 }
-                    if fresh > 0, fresh % 40 == 0 { PhotoFinder.saveCache(cache) }
-                }
-                looked += 1
-                if let s = seen {
-                    let sc = PhotoFinder.score(s, for: kind)
-                    if sc >= PhotoFinder.threshold {
-                        scored.append((a, sc))
-                        // Newest first among the strong matches, so what you just photographed leads.
-                        matches = scored.map(\.0)
+                        take(a, PhotoFinder.Seen(modified: mod, labels: e.labels ?? [], text: String(e.text.prefix(1200)), faces: 0, codes: 0, screenshot: e.isScreenshot ?? a.mediaSubtypes.contains(.photoScreenshot)))
                     }
                 }
             }
-            if fresh > 0 { PhotoFinder.saveCache(cache) }
+            let byID = Dictionary(todo.map { ($0.localIdentifier, $0) }, uniquingKeysWith: { a, _ in a }), bar = LiveBar(total: Double(todo.count)) { _, _ in }
+            let r = await PhotoSweep.look(todo.map(SweepPhoto.init), cache: cache, bar: bar) { p, seen, _ in
+                await MainActor.run { [weak self] in guard let self, !Task.isCancelled else { return }; self.looked += 1; if let a = byID[p.id] { take(a, seen) } }
+            }
+            bar.finish(); looked = max(looked, min(total, looked + r.stuck.count))
+            await offMain { PhotoFinder.saveCache(r.cache) }
             finished = true
         }
     }
@@ -378,4 +392,62 @@ private final class ClassifierState: @unchecked Sendable {
     var usable: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
     func worked() { lock.lock(); fails = 0; lock.unlock() }
     func failed() { lock.lock(); fails += 1; if fails >= 2 { until = Date().addingTimeInterval(600); fails = 0 }; lock.unlock() }
+}
+
+/// Photos an autorun couldn't look at because iCloud didn't hand them over: kept by job and looked at again next time, whatever period
+/// that run covers, so a card or a letter isn't missed for good.
+enum PhotosLeft {
+    static func ids(_ k: SmartRuns.Kind) -> [String] { AppGroup.defaults.stringArray(forKey: "smartRuns.left.\(k.rawValue)") ?? [] }
+    static func set(_ k: SmartRuns.Kind, _ ids: [String]) { AppGroup.defaults.set(Array(ids.suffix(200)), forKey: "smartRuns.left.\(k.rawValue)") }
+    static func with(_ k: SmartRuns.Kind, _ found: [PHAsset]) -> [PHAsset] {
+        let have = Set(found.map(\.localIdentifier)), extra = ids(k).filter { !have.contains($0) }
+        guard !extra.isEmpty else { return found }
+        var out: [PHAsset] = []; PHAsset.fetchAssets(withLocalIdentifiers: extra, options: nil).enumerateObjects { a, _, _ in out.append(a) }
+        return (out + found).sorted { ($0.creationDate ?? .distantFuture) < ($1.creationDate ?? .distantFuture) }
+    }
+}
+
+/// Full-size photos and videos, on the phone or from iCloud. A big one may take minutes and that's fine; what isn't is one that
+/// doesn't come at all. While iCloud reports progress it goes on; twenty seconds without any and nil comes back, with nothing left
+/// downloading behind it.
+enum PhotoFetch {
+    private final class Reply<T>: @unchecked Sendable {
+        private let lock = NSLock(); private var c: CheckedContinuation<T?, Never>?
+        init(_ c: CheckedContinuation<T?, Never>) { self.c = c }
+        func give(_ v: T?) { lock.lock(); let k = c; c = nil; lock.unlock(); k?.resume(returning: v) }
+    }
+    private static func ask<T>(cloud: Bool, still: Double?, progress: ((Double) -> Void)?, _ start: @escaping (_ moved: @escaping (Double) -> Void, _ done: @escaping (T?) -> Void) -> PHImageRequestID) async -> T? {
+        let held = PhotoFinder.RequestHold()
+        nonisolated(unsafe) let go = start, tell = progress
+        struct Box: @unchecked Sendable { let v: T? }
+        let r = await Deadline.moving(for: cloud ? .icloud : .photos, still: still) { beat -> Box in
+            Box(v: await withCheckedContinuation { c in
+                let reply = Reply(c)
+                held.id = go({ p in beat.at(p); tell?(p) }, { reply.give($0) })
+            })
+        }
+        if r == nil { held.cancel() }
+        return r?.v
+    }
+    static func data(_ a: PHAsset, cloud: Bool = true, still: Double? = nil, progress: ((Double) -> Void)? = nil) async -> (Data, String?)? {
+        await ask(cloud: cloud, still: still, progress: progress) { moved, done in
+            let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = cloud; o.version = .current; o.deliveryMode = .highQualityFormat; o.progressHandler = { p, _, _, _ in moved(p) }
+            return PHImageManager.default().requestImageDataAndOrientation(for: a, options: o) { d, uti, _, _ in done(d.map { ($0, uti) }) }
+        }
+    }
+    static func video(_ a: PHAsset, cloud: Bool = true, still: Double? = nil, progress: ((Double) -> Void)? = nil) async -> AVAsset? {
+        await ask(cloud: cloud, still: still, progress: progress) { moved, done in
+            let o = PHVideoRequestOptions(); o.isNetworkAccessAllowed = cloud; o.version = .current; o.deliveryMode = .highQualityFormat; o.progressHandler = { p, _, _, _ in moved(p) }
+            return PHImageManager.default().requestAVAsset(forVideo: a, options: o) { v, _, _ in done(v) }
+        }
+    }
+    static func picture(_ a: PHAsset, size: CGSize, fill: Bool = false, cloud: Bool = true, still: Double? = nil, progress: ((Double) -> Void)? = nil) async -> UIImage? {
+        await ask(cloud: cloud, still: still, progress: progress) { moved, done in
+            let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = cloud; o.deliveryMode = .highQualityFormat; o.resizeMode = .fast; o.progressHandler = { p, _, _, _ in moved(p) }
+            return PHImageManager.default().requestImage(for: a, targetSize: size, contentMode: fill ? .aspectFill : .aspectFit, options: o) { i, info in
+                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { return }
+                done(i)
+            }
+        }
+    }
 }

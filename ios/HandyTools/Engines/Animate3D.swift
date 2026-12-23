@@ -899,7 +899,7 @@ final class Stage3D {
         guard let cg = img.cgImage else { return (nil, img) }
         let req = VNGenerateForegroundInstanceMaskRequest()
         let handler = VNImageRequestHandler(cgImage: cg)
-        guard (try? handler.perform([req])) != nil, let r = req.results?.first,
+        guard (try? handler.look([req])) != nil, let r = req.results?.first,
               let maskPB = try? r.generateScaledMaskForImage(forInstances: r.allInstances, from: handler) else { return (nil, img) }
         let src = CIImage(cgImage: cg)
         // The mask is plain coverage, not a colour picture: read it with no colour space (as sRGB it asks the GPU for a

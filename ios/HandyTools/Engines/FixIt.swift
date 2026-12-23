@@ -303,12 +303,7 @@ enum FixIt {
         ask += "What is the problem in this photo?"
         if !text.isEmpty { ask += " Text the camera read: " + String(text.prefix(600)) }
         do {
-            let out = try await withThrowingTaskGroup(of: AIRead?.self) { g in
-                g.addTask { try await session.respond(generating: AIRead.self, options: GenerationOptions(samplingMode: .greedy)) { ask; Attachment(cg) }.content }
-                g.addTask { try await Task.sleep(nanoseconds: 25_000_000_000); return nil }
-                defer { g.cancelAll() }
-                return try await g.next() ?? nil
-            }
+            let out = try await AIEngine.ask(25) { () -> Result<AIRead, Error>? in do { return .success(try await session.respond(generating: AIRead.self, options: GenerationOptions(samplingMode: .greedy)) { ask; Attachment(cg) }.content) } catch { return .failure(error) } }?.get()
             guard let out else { return nil }
             var r = Read(kind: Kind(rawValue: out.kind.lowercased()) ?? hint, text: text)
             if let a = answer(id: out.listId.trimmingCharacters(in: .whitespaces)) { r.picked = [a]; r.kind = Kind.allCases.first { answers($0).contains(a) } ?? r.kind; return r }

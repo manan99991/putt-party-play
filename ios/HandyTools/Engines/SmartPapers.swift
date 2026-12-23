@@ -126,21 +126,19 @@ enum SmartPapers {
     /// Reads the window's photos, finds the pages and makes one searchable PDF per document. `skip`: photos already made.
     static func gather(in window: DateInterval, skip: Set<String> = [], progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
         // Taken OR saved in the window.
-        let assets = WindowPhotos.fetch(.image, in: window).filter { !skip.contains($0.localIdentifier) }
+        let assets = PhotosLeft.with(.paperPDFs, WindowPhotos.fetch(.image, in: window)).filter { !skip.contains($0.localIdentifier) }, patience = PhotoFinder.Patience()
         trail = ["\(assets.count) photos in the window"]
-        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.25 * f, m) }
+        let cache = await PhotoFinder.readAll(assets, left: { PhotosLeft.set(.paperPDFs, $0) }) { f, m in progress?(0.25 * f, m) }
         var found: [(id: String, taken: Date, text: String)] = []
         var byID: [String: PHAsset] = [:]
         for (i, a) in assets.enumerated() {
             if Task.isCancelled { break }
             progress?(0.25 + 0.15 * Double(i) / Double(max(1, assets.count)), "\(L("Looking at photo")) \(i + 1)/\(assets.count)")
-            let seen: PhotoFinder.Seen?
-            if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
-            else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }
+            let seen = cache[a.localIdentifier]
             let taken = a.creationDate ?? window.end
             let after = found.last.map { taken.timeIntervalSince($0.taken) <= 180 } ?? false
             var looked = ""
-            if let small = await PhotoFinder.image(a, side: 720), let cg = small.cgImage {
+            if Launch.uitest, let small = await PhotoFinder.image(a, side: 720), let cg = small.cgImage {
                 let px = Stitcher.grayscale(small, width: 40).px
                 looked = " · read back \(cg.width)x\(cg.height) \(cg.bitsPerComponent)bpc \(cg.colorSpace?.name.map { $0 as String } ?? "?") mean \(px.reduce(0) { $0 + Int($1) } / max(1, px.count))"
             }
@@ -155,8 +153,8 @@ enum SmartPapers {
             // The photo index reads at 720 px, where a full page's print is too small to be seen as writing (a letter's
             // body text is ~6–14 px there, and the index reads nothing). A photo without people that the index found
             // little writing on is read properly, at full size, before deciding it isn't paper.
-            if !isPaper(seen, afterAPage: after), worthAFullRead(seen), let big = await PhotoFinder.image(a, side: 2000) {
-                seen.text = await Task.detached(priority: .utility) { ChainText.documentText(big) }.value
+            if !isPaper(seen, afterAPage: after), worthAFullRead(seen), let big = await PhotoFinder.image(a, side: 2000, patience: patience) {
+                seen.text = await Deadline.wait(for: .vision, 20) { await OffPool.run { ChainText.documentText(big) } } ?? seen.text
                 let words = seen.text.split { $0 == " " || $0 == "\n" }.count
                 trail.append(String(format: "read in full: doc %.1f rec %.1f card %.1f · %d words", PhotoFinder.score(seen, for: .document),
                                     PhotoFinder.score(seen, for: .receipt), PhotoFinder.score(seen, for: .card), words))
@@ -164,7 +162,6 @@ enum SmartPapers {
             guard isPaper(seen, afterAPage: after) else { continue }
             found.append((a.localIdentifier, taken, seen.text)); byID[a.localIdentifier] = a
         }
-        PhotoFinder.saveCache(cache)
         let docs = group(found)
         var out: [Entry] = []
         for (d, ids) in docs.enumerated() {
@@ -182,9 +179,12 @@ enum SmartPapers {
     static func make(_ pages: [PHAsset], title wanted: String? = nil) async -> Entry? {
         guard let first = pages.first else { return nil }
         var images: [UIImage] = []
-        for a in pages { if let img = await PhotoFinder.image(a, side: 2600) { images.append(img) } }
+        let patience = PhotoFinder.Patience()
+        for a in pages { if let img = await PhotoFinder.image(a, side: 2600, patience: patience) { images.append(img) } }
         guard !images.isEmpty else { return nil }
-        guard let (data, text, words) = await Task.detached(priority: .userInitiated, operation: { build(images) }).value else { return nil }
+        // A letter missing a page isn't the letter: it waits for the next run.
+        guard images.count == pages.count else { PhotosLeft.set(.paperPDFs, PhotosLeft.ids(.paperPDFs) + pages.map(\.localIdentifier)); return nil }
+        guard let (data, text, words) = await Deadline.wait(for: .vision, 30 + 30 * Double(images.count), { await OffPool.run { build(images) } }) ?? nil else { return nil }
         let file = "\(UUID().uuidString).pdf"
         guard (try? data.write(to: folder.appendingPathComponent(file), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
         let name = wanted ?? title(text)

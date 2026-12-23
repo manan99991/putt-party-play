@@ -36,15 +36,18 @@ enum ChainMotion {
         writer.startSession(atSourceTime: .zero)
         let ts = Int32(max(1, fps.rounded()))
         for (i, frame) in frames.enumerated() {
-            while !input.isReadyForMoreMediaData { try? await Task.sleep(nanoseconds: 5_000_000) }
+            var waited = 0
+            while !input.isReadyForMoreMediaData, !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 5_000_000); waited += 1
+                if waited > 6_000 || writer.status == .failed { writer.cancelWriting(); return nil }
+            }
             if Task.isCancelled { writer.cancelWriting(); return nil }
             guard let cg = picture(frame), let buffer = pixelBuffer(from: cg, size: size, pool: adaptor.pixelBufferPool) else { continue }
             adaptor.append(buffer, withPresentationTime: CMTime(value: Int64(i), timescale: ts))
         }
         input.markAsFinished()
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-            writer.finishWriting { cont.resume() }
-        }
+        nonisolated(unsafe) let w = writer
+        _ = await Deadline.wait(for: .export, 60) { await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in w.finishWriting { cont.resume() } } }
         return writer.status == .completed ? url : nil
     }
 

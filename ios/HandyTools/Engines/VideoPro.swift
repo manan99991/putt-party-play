@@ -63,7 +63,8 @@ enum VideoPro {
         guard let s = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else { return nil }
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("pro-\(UUID().uuidString).mov")
         s.videoComposition = composition
-        do { try await s.export(to: out, as: .mov) } catch { return nil }
+        s.outputURL = out; s.outputFileType = .mov
+        guard await VideoEngine.run(s, seconds: 0) else { return nil }
         return FileManager.default.fileExists(atPath: out.path) ? out : nil
     }
 }

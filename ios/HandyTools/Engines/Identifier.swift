@@ -36,7 +36,7 @@ enum Identifier {
 
         // Barcode — a product barcode is a definite answer, not a guess.
         let barcodeReq = VNDetectBarcodesRequest()
-        try? handler.perform([barcodeReq])
+        try? handler.look([barcodeReq])
         let bc = barcodeReq.results?.first
         let barcode = bc?.payloadStringValue
         let symbology = bc.map { prettySymbology($0.symbology) }
@@ -64,7 +64,7 @@ enum Identifier {
         let box = Merge()
         DispatchQueue.concurrentPerform(iterations: frames.count) { i in
             let req = VNClassifyImageRequest()
-            try? VNImageRequestHandler(cgImage: frames[i].0, orientation: .up).perform([req])
+            try? VNImageRequestHandler(cgImage: frames[i].0, orientation: .up).look([req])
             box.add((req.results ?? []).filter { $0.confidence > 0.08 }.map { ($0.identifier, Double($0.confidence)) }, weight: frames[i].1)
         }
         let best = box.best
@@ -163,7 +163,7 @@ enum Identifier {
         req.minimumAspectRatio = 0.4
         req.maximumAspectRatio = 0.72
         req.quadratureTolerance = 20
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let found = (req.results ?? []).sorted { $0.boundingBox.width * $0.boundingBox.height > $1.boundingBox.width * $1.boundingBox.height }
         for r in found {
@@ -248,7 +248,7 @@ enum Identifier {
         let req = VNRecognizeTextRequest()
         req.recognitionLevel = .accurate
         req.usesLanguageCorrection = true
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         let lines = (req.results ?? [])
             .compactMap { obs -> (text: String, height: CGFloat)? in
                 guard let s = obs.topCandidates(1).first?.string else { return nil }
@@ -267,7 +267,7 @@ enum Identifier {
     private static func peopleCoverage(_ cg: CGImage) -> CGFloat {
         let faces = VNDetectFaceRectanglesRequest()
         let bodies = VNDetectHumanRectanglesRequest()
-        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [faces, bodies] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
+        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [faces, bodies] as [VNRequest] { try? one.look([r]) } }   // each on its own: one failing model must not blank the rest
         func cover(_ boxes: [CGRect]) -> CGFloat { min(1, boxes.reduce(0) { $0 + $1.width * $1.height }) }
         let faceCover = cover((faces.results ?? []).map { $0.boundingBox })
         let bodyCover = cover((bodies.results ?? []).map { $0.boundingBox })
@@ -279,7 +279,7 @@ enum Identifier {
     /// Apple's on-device cat/dog recogniser. Returns the kind and how sure it is.
     private static func recognisedAnimal(_ cg: CGImage) -> (label: String, confidence: Double)? {
         let req = VNRecognizeAnimalsRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         guard let obj = req.results?.max(by: { ($0.labels.first?.confidence ?? 0) < ($1.labels.first?.confidence ?? 0) }),
               let top = obj.labels.first, top.confidence > 0.6 else { return nil }
         return (cleanLabel(top.identifier), Double(top.confidence))
@@ -319,7 +319,7 @@ enum Identifier {
     /// A tight crop around the most salient region, so classification focuses on the actual subject.
     private static func subjectCrop(_ cg: CGImage) -> CGImage? {
         let req = VNGenerateObjectnessBasedSaliencyImageRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         guard let obj = req.results?.first as? VNSaliencyImageObservation,
               let salient = obj.salientObjects?.max(by: { $0.confidence < $1.confidence }) else { return nil }
         let b = salient.boundingBox

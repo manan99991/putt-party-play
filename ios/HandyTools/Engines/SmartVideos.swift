@@ -45,10 +45,7 @@ enum SmartVideos {
         return out
     }
 
-    static func avAsset(_ a: PHAsset) async -> AVAsset? {
-        let opt = PHVideoRequestOptions(); opt.isNetworkAccessAllowed = true; opt.deliveryMode = .highQualityFormat; opt.version = .current
-        return await withCheckedContinuation { c in PHImageManager.default().requestAVAsset(forVideo: a, options: opt) { av, _, _ in c.resume(returning: av) } }
-    }
+    static func avAsset(_ a: PHAsset, progress: ((Double) -> Void)? = nil) async -> AVAsset? { await PhotoFetch.video(a, progress: progress) }
 
     /// The video track's codec four-char code ('hvc1'/'hev1' = HEVC, 'avc1' = H.264), or 0 if unknown.
     static func videoCodec(_ asset: AVAsset) async -> FourCharCode {

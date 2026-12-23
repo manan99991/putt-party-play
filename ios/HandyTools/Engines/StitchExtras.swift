@@ -33,15 +33,7 @@ enum StitchExtras {
     }
 
     private static func full(_ a: PHAsset) async -> UIImage? {
-        await withCheckedContinuation { c in
-            let o = PHImageRequestOptions(); o.deliveryMode = .highQualityFormat; o.isNetworkAccessAllowed = true; o.isSynchronous = false
-            var done = false
-            PHImageManager.default().requestImage(for: a, targetSize: PHImageManagerMaximumSize, contentMode: .default, options: o) { img, info in
-                if done { return }
-                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { return }
-                done = true; c.resume(returning: img)
-            }
-        }
+        await PhotoFetch.picture(a, size: PHImageManagerMaximumSize)
     }
 
     /// Page cuts down a tall image: each page as tall as `pageHeight`, the last one shorter.

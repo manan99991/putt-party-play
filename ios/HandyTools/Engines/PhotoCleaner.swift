@@ -35,7 +35,7 @@ enum PhotoCleaner {
     // MARK: access
 
     static func authorize() async -> PHAuthorizationStatus {
-        await withCheckedContinuation { cont in
+        await withCheckedContinuation { cont in      // waits: a person
             PHPhotoLibrary.requestAuthorization(for: .readWrite) { cont.resume(returning: $0) }
         }
     }
@@ -128,12 +128,17 @@ enum PhotoCleaner {
         let full = PHImageRequestOptions()
         full.isSynchronous = true; full.deliveryMode = .highQualityFormat; full.resizeMode = .fast; full.isNetworkAccessAllowed = false
         func thumb(_ a: PHAsset) -> CGImage? {
-            var image: UIImage?
-            mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: req) { im, _ in image = im }
-            if image == nil {
-                mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: full) { im, _ in image = im }
-            }
-            return image?.cgImage
+            // Four seconds at most: one damaged photo mustn't hold up the whole library. It counts as not checked.
+            Deadline.blocking(for: .photos) { () -> UIImage? in
+                var image: UIImage?
+                // waits: inside Deadline.blocking
+                mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: req) { im, _ in image = im }
+                if image == nil {
+                    // waits: inside Deadline.blocking
+                    mgr.requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFit, options: full) { im, _ in image = im }
+                }
+                return image
+            }.flatMap { $0 }?.cgImage
         }
 
         // 1. A difference hash for every photo (most come straight from the saved index).
@@ -161,9 +166,13 @@ enum PhotoCleaner {
         // two items are copies when they're the same shape and every small patch of the picture matches (`sameContent`).
         // When a picture can't be read, it isn't called a copy: unsure means no.
         func grey(_ a: PHAsset, rows: Int) -> [UInt8]? {
-            var image: UIImage?
-            mgr.requestImage(for: a, targetSize: CGSize(width: 320, height: 320), contentMode: .aspectFit, options: full) { im, _ in image = im }
-            guard let cg = image?.cgImage else { return nil }
+            let got = Deadline.blocking(for: .photos) { () -> UIImage? in
+                var image: UIImage?
+                // waits: inside Deadline.blocking
+                mgr.requestImage(for: a, targetSize: CGSize(width: 320, height: 320), contentMode: .aspectFit, options: full) { im, _ in image = im }
+                return image
+            }.flatMap { $0 }
+            guard let cg = got?.cgImage else { return nil }
             return GrayPixels.read(cg, w: Self.checkWidth, h: rows)
         }
         // 2. Photos with a near-twin hash.
@@ -236,13 +245,12 @@ enum PhotoCleaner {
 
     /// The frame halfway through a clip that's on the phone (never downloaded for this), or nil.
     static func middleFrame(_ a: PHAsset, mgr: PHImageManager) async -> CGImage? {
-        let o = PHVideoRequestOptions(); o.isNetworkAccessAllowed = false; o.deliveryMode = .highQualityFormat
-        let asset: AVAsset? = await withCheckedContinuation { c in mgr.requestAVAsset(forVideo: a, options: o) { av, _, _ in c.resume(returning: av) } }
-        guard let asset else { return nil }
+        guard let asset = await PhotoFetch.video(a, cloud: false) else { return nil }
         let g = AVAssetImageGenerator(asset: asset)
         g.appliesPreferredTrackTransform = true
         g.maximumSize = CGSize(width: 320, height: 320)
-        return try? await g.image(at: CMTime(seconds: max(0, a.duration / 2), preferredTimescale: 600)).image
+        nonisolated(unsafe) let gen = g; let at = CMTime(seconds: max(0, a.duration / 2), preferredTimescale: 600)
+        return await Deadline.wait(for: .photos, 8) { try? await gen.image(at: at).image } ?? nil
     }
 
     /// Every pair of hashes at most `within` bits apart, without comparing every photo with every other: split the
@@ -433,7 +441,7 @@ enum PhotoCleaner {
 
     static func delete(_ assets: [PHAsset]) async -> Bool {
         guard !assets.isEmpty else { return false }
-        return await withCheckedContinuation { cont in
+        return await withCheckedContinuation { cont in      // waits: a person (iPhone's own Delete question)
             PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest.deleteAssets(assets as NSFastEnumeration)
             } completionHandler: { ok, _ in cont.resume(returning: ok) }

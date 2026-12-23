@@ -183,9 +183,8 @@ enum AudioConvert {
         guard reader.startReading(), writer.startWriting() else { return .failure(.cannotWrite) }
         writer.startSession(atSourceTime: .zero)
 
-        let beat = AudioStream.Heartbeat()
-        let finished: Bool = await withTaskGroup(of: Bool.self) { group in
-            group.addTask {
+        // Stops only when the work stalls for `timeout` seconds — never for a file being long.
+        let finished = await Deadline.moving(for: .export, still: timeout) { beat -> Bool in
                 await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
                     aIn.requestMediaDataWhenReady(on: DispatchQueue(label: "tenzy.audioconvert")) {
                         while aIn.isReadyForMoreMediaData {
@@ -198,7 +197,7 @@ enum AudioConvert {
                             guard let s = aOut.copyNextSampleBuffer(), aIn.append(s) else {
                                 aIn.markAsFinished(); writer.finishWriting { cont.resume() }; return
                             }
-                            beat.beat()
+                            beat.mark()
                             if durationSec > 0, let p = progress {
                                 p(min(0.99, CMSampleBufferGetPresentationTimeStamp(s).seconds / durationSec))
                             }
@@ -206,21 +205,8 @@ enum AudioConvert {
                     }
                 }
                 return writer.status == .completed
-            }
-            group.addTask {
-                // Stops only when the work stalls for `timeout` seconds — never for a file being long.
-                while !Task.isCancelled, !beat.stalled(after: timeout) {
-                    try? await Task.sleep(nanoseconds: 2_000_000_000)
-                }
-                if Task.isCancelled { return false }
-                reader.cancelReading(); writer.cancelWriting()
-                return false
-            }
-            let first = await group.next() ?? false
-            group.cancelAll()
-            return first
-        }
-
+        } ?? false
+        if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         if finished { progress?(1); return .success(out) }
         try? FileManager.default.removeItem(at: out)
         return .failure(reader.status == .cancelled ? .timedOut : .cannotWrite)

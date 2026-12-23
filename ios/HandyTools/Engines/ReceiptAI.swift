@@ -18,10 +18,14 @@ enum ReceiptAI {
         if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }
         return r
     }
+    /// What the rules alone read: at once, on any phone.
+    static func plain(_ text: String) -> DataGrab.Receipt {
+        var r = DataGrab.receipt(text); if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }; return r
+    }
     private static func reading(_ text: String, timeout: TimeInterval) async -> DataGrab.Receipt {
         let rules = DataGrab.receipt(text)
         #if canImport(FoundationModels)
-        if #available(iOS 26, *), AIEngine.isAvailable, let ai = await model(text, timeout: timeout) {
+        if #available(iOS 26, *), AIEngine.isAvailable || Deadline.hanging.contains(.intelligence), let ai = await model(text, timeout: timeout) {
             return merge(rules: rules, ai: ai, text: text)
         }
         #endif

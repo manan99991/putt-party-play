@@ -31,13 +31,14 @@ enum ContactPlans {
     /// The drive time from here to the address, in minutes, or nil when it can't be worked out right now.
     static func driveMinutes(to address: String, from here: CLLocation?) async -> Int? {
         guard let here, !address.isEmpty,
-              let place = try? await CLGeocoder().geocodeAddressString(address.replacingOccurrences(of: "\n", with: ", ")).first,
+              let place = await Deadline.wait(for: .network, 10, { try? await CLGeocoder().geocodeAddressString(address.replacingOccurrences(of: "\n", with: ", ")).first }) ?? nil,
               let dest = place.location else { return nil }
         let req = MKDirections.Request()
         req.source = MKMapItem(placemark: MKPlacemark(coordinate: here.coordinate))
         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: dest.coordinate))
         req.transportType = .automobile
-        guard let eta = try? await MKDirections(request: req).calculateETA() else { return nil }
+        nonisolated(unsafe) let trip = req
+        guard let eta = await Deadline.wait(for: .network, 10, { try? await MKDirections(request: trip).calculateETA() }) ?? nil else { return nil }
         return max(1, Int((eta.expectedTravelTime / 60).rounded()))
     }
 

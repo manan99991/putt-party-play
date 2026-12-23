@@ -45,7 +45,8 @@ import UserNotifications
         let req = MKLocalSearch.Request()
         req.naturalLanguageQuery = query
         req.region = MKCoordinateRegion(center: loc.coordinate, latitudinalMeters: 8000, longitudinalMeters: 8000)
-        let items = (try? await MKLocalSearch(request: req).start().mapItems) ?? []
+        nonisolated(unsafe) let ask = req
+        let items = await Deadline.wait(for: .network, 10) { (try? await MKLocalSearch(request: ask).start().mapItems) ?? [] } ?? []
         var found: [Place] = items.compactMap { m in
             guard let p = m.placemark.location else { return nil }
             let addr = [m.placemark.subThoroughfare, m.placemark.thoroughfare, m.placemark.locality].compactMap { $0 }.joined(separator: " ")
@@ -58,7 +59,8 @@ import UserNotifications
             d.source = MKMapItem.forCurrentLocation()
             d.destination = found[i].item
             d.transportType = .automobile
-            if let eta = try? await MKDirections(request: d).calculateETA() {
+            nonisolated(unsafe) let trip = d
+            if let eta = await Deadline.wait(for: .network, 6, { try? await MKDirections(request: trip).calculateETA() }) ?? nil {
                 found[i].driveMinutes = max(1, Int((eta.expectedTravelTime / 60).rounded()))
             }
         }

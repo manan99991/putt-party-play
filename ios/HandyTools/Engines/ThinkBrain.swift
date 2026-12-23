@@ -692,12 +692,7 @@ enum ThinkBrain {
             #if canImport(FoundationModels)
             if #available(iOS 26.0, *), let session = self.session as? LanguageModelSession {
                 let prompt = "Break this step into smaller steps they can start right now. \(detail.prompt) Step: \(step.text)"
-                if let r = try? await withThrowingTaskGroup(of: AIBreakdown?.self, body: { g in
-                    g.addTask { try await session.respond(to: prompt, generating: AIBreakdown.self).content }
-                    g.addTask { try await Task.sleep(nanoseconds: 60_000_000_000); return nil }
-                    defer { g.cancelAll() }
-                    return try await g.next() ?? nil
-                }), !r.steps.isEmpty {
+                if let r = await AIEngine.ask(60, { try? await session.respond(to: prompt, generating: AIBreakdown.self).content }), !r.steps.isEmpty {
                     return r.steps.map { Step(text: $0.text, minutes: $0.minutes > 0 ? $0.minutes : nil) }
                 }
             }
@@ -737,12 +732,7 @@ enum ThinkBrain {
                     : (fresh ? "Earlier they said:\n\(earlier)\n\nTheir follow-up:\n\(text)" : "Their follow-up:\n\(text)")
                 let prompt = (override ?? base) + "\n\n" + detail.prompt
                 do {
-                    let r = try await withThrowingTaskGroup(of: AIAnswer?.self) { g in
-                        g.addTask { try await session.respond(to: prompt, generating: AIAnswer.self).content }
-                        g.addTask { try await Task.sleep(nanoseconds: 90_000_000_000); return nil }
-                        defer { g.cancelAll() }
-                        return try await g.next() ?? nil
-                    }
+                    let r = try await AIEngine.ask(90) { () -> Result<AIAnswer, Error>? in do { return .success(try await session.respond(to: prompt, generating: AIAnswer.self).content) } catch { return .failure(error) } }?.get()
                     guard let r else { Diagnostics.shared.crumb("Think: model timed out"); Self.lastFailure = "took too long"; return nil }
                     var a = ThinkBrain.answer(from: r, engine: engine, asked: text)
                     if ThinkBrain.isPlaces(text) { a.kind = .places; a.places = ThinkBrain.placeQueries(text); a.options = [] }
@@ -795,12 +785,7 @@ enum ThinkBrain {
             let session = LanguageModelSession { ThinkBrain.liteInstructions }
             let prompt = (earlier.isEmpty ? "" : "Earlier they said:\n" + earlier.map { "- \($0)" }.joined(separator: "\n") + "\n\n") + "What they wrote:\n\(text)"
             do {
-                let r = try await withThrowingTaskGroup(of: AILite?.self) { g in
-                    g.addTask { try await session.respond(to: prompt, generating: AILite.self).content }
-                    g.addTask { try await Task.sleep(nanoseconds: 90_000_000_000); return nil }
-                    defer { g.cancelAll() }
-                    return try await g.next() ?? nil
-                }
+                let r = try await AIEngine.ask(90) { () -> Result<AILite, Error>? in do { return .success(try await session.respond(to: prompt, generating: AILite.self).content) } catch { return .failure(error) } }?.get()
                 guard let r else { return nil }
                 let k: Kind = ThinkBrain.isPlaces(text) ? .places : (Kind(rawValue: r.kind.lowercased().trimmingCharacters(in: .whitespaces)) ?? ThinkBrain.kind(of: text))
                 var a = Answer(kind: k, understood: r.understood, headline: r.headline,

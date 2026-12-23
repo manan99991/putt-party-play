@@ -21,6 +21,7 @@ struct ToolProgressBar: View {
     // re-renders that update `value`, so the estimate keeps counting from the true start.
     @State private var startedAt = Date()
     @State private var spin = false
+    @State private var guess = TimeLeft()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -52,6 +53,7 @@ struct ToolProgressBar: View {
         .padding(.vertical, 2)
         .animation(.easeInOut(duration: 0.25), value: value)
         .onAppear { spin = true }
+        .onChange(of: value) { _, v in if let v { guess.saw(v, at: Date().timeIntervalSince(startedAt)) } }
     }
 
     private func status(at now: Date) -> String {
@@ -60,7 +62,7 @@ struct ToolProgressBar: View {
             let pct = Int((min(max(v, 0), 1)) * 100)
             if v >= 0.999 { return L("Finishing up…") }
             if elapsed > 2 {   // wait for a little signal before estimating, so the number doesn't jump around
-                let remaining = elapsed * (1 - v) / v
+                let remaining = guess.seconds(at: elapsed) ?? elapsed * (1 - v) / v
                 return remaining < 3 ? "\(L("Almost done")) · \(pct)%" : "\(LF("About %@ left", clock(remaining))) · \(pct)%"
             }
             return "\(pct)%"

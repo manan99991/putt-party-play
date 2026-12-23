@@ -85,7 +85,7 @@ enum AudioNamer {
             t.album = info.album
             art = info.art ?? art
         }
-        if let a = art, let (d, _) = try? await URLSession.shared.data(from: a), let img = UIImage(data: d) {
+        if let a = art, let (d, _) = await Deadline.wait(for: .network, 12, { try? await URLSession.shared.data(from: a) }) ?? nil, let img = UIImage(data: d) {
             t.artwork = AudioTags.coverJPEG(from: img)
         }
         return t
@@ -94,7 +94,7 @@ enum AudioNamer {
     /// Album name and a 1000 px cover from Apple's public catalog lookup.
     private static func catalog(_ id: String) async -> (album: String, art: URL?)? {
         guard let u = URL(string: "https://itunes.apple.com/lookup?id=\(id)"),
-              let (d, _) = try? await URLSession.shared.data(from: u),
+              let (d, _) = await Deadline.wait(for: .network, 12, { try? await URLSession.shared.data(from: u) }) ?? nil,
               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
               let r = (j["results"] as? [[String: Any]])?.first else { return nil }
         let album = (r["collectionName"] as? String) ?? ""

@@ -12,7 +12,8 @@ enum MileageRoute {
         guard let a = await place(from, near: nil), let b = await place(to, near: a.placemark.coordinate) else { return nil }
         let req = MKDirections.Request()
         req.source = a; req.destination = b; req.transportType = .automobile
-        guard let eta = try? await MKDirections(request: req).calculateETA() else { return nil }
+        nonisolated(unsafe) let trip = req
+        guard let eta = await Deadline.wait(for: .network, 10, { try? await MKDirections(request: trip).calculateETA() }) ?? nil else { return nil }
         let m = miles(metres: eta.distance)
         return m > 0 ? Answer(miles: m, from: label(a), to: label(b)) : nil
     }
@@ -22,7 +23,8 @@ enum MileageRoute {
         let req = MKLocalSearch.Request()
         req.naturalLanguageQuery = text
         if let near { req.region = MKCoordinateRegion(center: near, latitudinalMeters: 80_000, longitudinalMeters: 80_000) }
-        return try? await MKLocalSearch(request: req).start().mapItems.first
+        nonisolated(unsafe) let ask = req
+        return await Deadline.wait(for: .network, 10) { try? await MKLocalSearch(request: ask).start().mapItems.first } ?? nil
     }
     private static func label(_ i: MKMapItem) -> String {
         var parts: [String] = []

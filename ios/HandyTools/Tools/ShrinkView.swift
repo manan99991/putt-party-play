@@ -216,15 +216,7 @@ struct ShrinkView: View {
 
     private func loadThumb(_ id: String) async {
         guard thumbs[id] == nil, let a = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return }
-        let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = true; o.deliveryMode = .opportunistic
-        let img: UIImage? = await withCheckedContinuation { k in
-            var done = false
-            PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: 160, height: 160), contentMode: .aspectFill, options: o) { i, info in
-                let degraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
-                if !degraded, !done { done = true; k.resume(returning: i) }
-            }
-        }
-        if let img { thumbs[id] = img }
+        if let img = await PhotoFetch.picture(a, size: CGSize(width: 160, height: 160), fill: true) { thumbs[id] = img }
     }
 
     // MARK: Work
@@ -317,10 +309,7 @@ struct PhotoCompare: View {
         .task {
             // The original at full screen size, so the two are compared fairly.
             guard let a = PHAsset.fetchAssets(withLocalIdentifiers: [made.id], options: nil).firstObject else { return }
-            let o = PHImageRequestOptions(); o.isNetworkAccessAllowed = true; o.deliveryMode = .highQualityFormat
-            original = await withCheckedContinuation { k in
-                PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: 2000, height: 2000), contentMode: .aspectFit, options: o) { i, _ in k.resume(returning: i) }
-            }
+            original = await PhotoFetch.picture(a, size: CGSize(width: 2000, height: 2000))
         }
     }
 }

@@ -83,6 +83,7 @@ enum ReadyForYou {
         guard !assets.isEmpty else { return [] }
         var cache = PhotoFinder.loadCache()
         var fresh = 0
+        // Shown on Home, so only what's on the phone: it never waits for iCloud there.
         var out: [Item] = []
         for a in assets {
             let id = a.localIdentifier
@@ -90,7 +91,11 @@ enum ReadyForYou {
             if seen == nil || seen?.modified != (a.modificationDate?.timeIntervalSince1970 ?? 0) {
                 guard fresh < 10 else { continue }
                 fresh += 1
-                seen = await PhotoFinder.read(a)
+                seen = nil
+                if case .image(let img) = await PhotoFinder.load(a, side: 720, cloud: false, wait: 4) {
+                    seen = await PhotoFinder.look(at: img, modified: a.modificationDate?.timeIntervalSince1970 ?? 0, screenshot: a.mediaSubtypes.contains(.photoScreenshot)) { side in
+                        if case .image(let big) = await PhotoFinder.load(a, side: side, cloud: false, wait: 4) { return big }; return nil }
+                }
                 if let seen { cache[id] = seen }
             }
             if let seen, let k = kind(seen) { out.append(Item(id: id, kind: k, taken: a.creationDate ?? now)) }

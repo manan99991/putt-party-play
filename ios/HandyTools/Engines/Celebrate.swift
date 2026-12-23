@@ -427,7 +427,7 @@ enum Celebrate {
         let top = CGPoint(x: 0.5, y: 0.16), bottom = CGPoint(x: 0.5, y: 0.82)
         guard let frame else { return top }
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: frame, options: [:]).perform([req])
+        try? VNImageRequestHandler(cgImage: frame, options: [:]).look([req])
         let faces = (req.results ?? []).map(\.boundingBox)        // 0…1, y up
         func covers(_ y: CGFloat) -> Bool { faces.contains { f in (1 - f.maxY) < y + 0.12 && (1 - f.minY) > y - 0.12 } }
         if !covers(top.y) { return top }

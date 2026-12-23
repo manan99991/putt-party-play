@@ -118,7 +118,7 @@ enum PDFPages {
         let checker = UITextChecker()
         func score(_ o: CGImagePropertyOrientation) -> Int {
             let r = VNRecognizeTextRequest(); r.recognitionLevel = .fast; r.usesLanguageCorrection = false
-            try? VNImageRequestHandler(cgImage: cg, orientation: o).perform([r])
+            try? VNImageRequestHandler(cgImage: cg, orientation: o).look([r])
             let words = (r.results ?? []).compactMap { $0.topCandidates(1).first?.string }
                 .flatMap { $0.split(whereSeparator: { !$0.isLetter }).map(String.init) }.filter { $0.count >= 3 }
             return words.filter { w in

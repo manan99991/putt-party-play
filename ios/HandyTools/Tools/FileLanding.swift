@@ -184,8 +184,10 @@ enum FileLanding {
                 ?? types.first(where: { $0.conforms(to: .fileURL) }) else { return nil }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("given-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
-            _ = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+        // As long as it needs while it's coming in; half a minute without a sign and it's given up on (the page then says so).
+        nonisolated(unsafe) let p = p
+        return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
+            let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 if let url {
                     let name = p.suggestedName.map { n in (n as NSString).pathExtension.isEmpty && !url.pathExtension.isEmpty ? "\(n).\(url.pathExtension)" : n } ?? url.lastPathComponent
                     let dst = dir.appendingPathComponent(name)
@@ -198,7 +200,9 @@ enum FileLanding {
                     if let data, (try? data.write(to: dst)) != nil { cont.resume(returning: dst) } else { cont.resume(returning: nil) }
                 }
             }
-        }
+            nonisolated(unsafe) let watched = coming
+            Task.detached { while !Task.isCancelled, !watched.isFinished { beat.at(watched.fractionCompleted); try? await Task.sleep(for: .milliseconds(500)) } }
+        } } ?? nil
     }
 
     // MARK: - UI tests

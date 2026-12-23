@@ -424,7 +424,7 @@ enum VideoFX {
         let req = VNGeneratePersonSegmentationRequest()
         req.qualityLevel = fast ? .fast : .balanced
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         guard let pb = req.results?.first?.pixelBuffer else { return nil }
         let m = CIImage(cvPixelBuffer: pb)
         guard m.extent.width > 0, m.extent.height > 0 else { return nil }
@@ -498,7 +498,7 @@ enum VideoFX {
 
     static func faces(in img: CIImage) -> [Face] {
         let req = VNDetectFaceLandmarksRequest()
-        try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: img, options: [:]).look([req])
         let W = img.extent.width, H = img.extent.height
         return (req.results ?? []).filter { $0.confidence > 0.5 }.map { f in
             let b = VNImageRectForNormalizedRect(f.boundingBox, Int(W), Int(H))
@@ -798,7 +798,8 @@ enum VideoFX {
         s.metadata = []
         s.timeRange = CMTimeRange(start: .zero, duration: CMTimeMinimum(length, CMTime(seconds: seconds, preferredTimescale: 600)))
         let out = VideoEngine.tempURL("mp4")
-        do { try await s.export(to: out, as: .mp4) } catch { NSLog("VIDEOFX| previewClip export failed: %@", String(describing: error)); return nil }
+        s.outputURL = out; s.outputFileType = .mp4
+        guard await ExportGuard.run(s) else { NSLog("VIDEOFX| previewClip export failed: %@", String(describing: s.error)); return nil }
         return FileManager.default.fileExists(atPath: out.path) ? out : nil
     }
 

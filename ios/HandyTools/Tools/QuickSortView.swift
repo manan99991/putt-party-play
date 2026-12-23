@@ -40,6 +40,7 @@ struct QuickSortView: View {
     @State private var assets: [String: PHAsset] = [:]
     @State private var sort = QuickSort([])
     @State private var image: UIImage?
+    @State private var missing = false      // the picture didn't come: it can be kept or tried again, not deleted unseen
     @State private var drag: CGSize = .zero
     @State private var loading = false
     @State private var reviewing = false
@@ -93,20 +94,27 @@ struct QuickSortView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 20).fill(HandyColor.accent.opacity(0.06))
                 if let image { Image(uiImage: image).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 20)) }
+                else if missing {
+                    VStack(spacing: HandySpacing.s8) {
+                        Image(systemName: "icloud.slash").font(.nunito(size: 34)).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("This one is still in iCloud. Keep it, or try again.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
+                        Button(L("Try again")) { load() }.compactButton()
+                    }.padding()
+                }
                 else { BusySpinner() }
                 if drag.width > 40 { stamp(L("Keep"), HandyColor.success, .topLeading) }
-                if drag.width < -40 { stamp(L("Delete"), HandyColor.danger, .topTrailing) }
+                if drag.width < -40, image != nil { stamp(L("Delete"), HandyColor.danger, .topTrailing) }
             }
             .frame(maxHeight: .infinity)
             .offset(x: drag.width, y: drag.height * 0.2).rotationEffect(.degrees(Double(drag.width / 25)))
             .gesture(DragGesture().onChanged { drag = $0.translation }.onEnded { v in
-                if v.translation.width > 110 { decide(keep: true) } else if v.translation.width < -110 { decide(keep: false) }
+                if v.translation.width > 110 { decide(keep: true) } else if v.translation.width < -110, image != nil { decide(keep: false) }
                 withAnimation(.spring) { drag = .zero }
             })
             if let c = sort.current { Text(PhotoCleaner.format(c.bytes)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: 16) {
                 Button { decide(keep: false) } label: { Image(systemName: "trash.fill").font(.title2).frame(width: 64, height: 64) }
-                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.danger)).accessibilityLabel(L("Delete"))
+                    .buttonStyle(.plain).foregroundStyle(.white).background(Circle().fill(HandyColor.danger)).accessibilityLabel(L("Delete")).disabled(image == nil).opacity(image == nil ? 0.35 : 1)
                 Button { withAnimation { sort.undo() }; load() } label: { Image(systemName: "arrow.uturn.backward").font(.title3).frame(width: 52, height: 52) }
                     .buttonStyle(.plain).background(Circle().fill(HandyColor.accent.opacity(0.12))).accessibilityLabel(L("Undo"))
                 Button { decide(keep: true) } label: { Image(systemName: "heart.fill").font(.title2).frame(width: 64, height: 64) }
@@ -195,10 +203,10 @@ struct QuickSortView: View {
     }
 
     private func load() {
-        image = nil
+        image = nil; missing = false
         guard let c = sort.current, let a = assets[c.id] else { return }
         let id = c.id
-        Task { let img = await PhotoFinder.image(a, side: 1400); if sort.current?.id == id { image = img } }
+        Task { let img = await PhotoFinder.image(a, side: 1400); if sort.current?.id == id { image = img; missing = img == nil } }
     }
 
     private func thumb(_ id: String) async {

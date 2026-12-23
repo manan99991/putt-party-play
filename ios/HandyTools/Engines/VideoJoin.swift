@@ -77,16 +77,7 @@ enum VideoJoin {
         let out = VideoEngine.tempURL("mp4")
         session.outputURL = out; session.outputFileType = .mp4; session.videoComposition = vc; session.metadata = []
         session.audioTimePitchAlgorithm = .spectral
-        let ok: Bool = await withTaskGroup(of: Bool?.self) { group in
-            group.addTask { await session.export(); return session.status == .completed }
-            group.addTask {
-                while !Task.isCancelled { progress?(Double(session.progress)); try? await Task.sleep(nanoseconds: 250_000_000) }
-                return nil
-            }
-            var result = false
-            for await v in group { if let v { result = v; group.cancelAll(); break } }
-            return result
-        }
+        let ok = await ExportGuard.run(session, progress: progress)
         return ok ? out : nil
     }
 }

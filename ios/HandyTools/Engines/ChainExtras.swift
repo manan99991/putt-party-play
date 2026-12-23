@@ -130,7 +130,7 @@ enum ChainExtras {
         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
             let request = VNDetectBarcodesRequest()
             request.revision = revision
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([request])
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([request])
             let found = (request.results ?? []).filter { !($0.payloadStringValue ?? "").isEmpty }
             if let hit = found.first(where: { $0.symbology == .qr }) ?? found.first { return hit.payloadStringValue }
         }
@@ -143,7 +143,8 @@ enum ChainExtras {
     static func fetch(_ url: URL) async -> String? {
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.setValue("Mozilla/5.0 (Mobile) Tenzy", forHTTPHeaderField: "User-Agent")
-        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return nil }
+        let ask = request
+        guard let (data, response) = await Deadline.wait(for: .network, 25, { try? await URLSession.shared.data(for: ask) }) ?? nil else { return nil }
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) { return nil }
         guard data.count < 6_000_000 else { return nil }
         return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1)

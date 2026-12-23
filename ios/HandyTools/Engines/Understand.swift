@@ -381,17 +381,10 @@ enum Understand {
         Headings like 'TO PUBLISH:' or 'BUILD-FIX' are section titles.
         """)
         do {
-            let r = try await withThrowingTaskGroup(of: AIBoard?.self) { g in
-                g.addTask {
-                    try await session.respond(generating: AIBoard.self, options: GenerationOptions(samplingMode: .greedy)) {
+            let r = try await AIEngine.ask(25) { () -> Result<AIBoard, Error>? in do { return .success(try await session.respond(generating: AIBoard.self, options: GenerationOptions(samplingMode: .greedy)) {
                         ask
                         Attachment(cg)
-                    }.content
-                }
-                g.addTask { try await Task.sleep(nanoseconds: 25_000_000_000); return nil }
-                defer { g.cancelAll() }
-                return try await g.next() ?? nil
-            }
+                    }.content) } catch { return .failure(error) } }?.get()
             guard let r else { return nil }
             return board(from: r, rulesHint: hint, now: now)
         } catch { return nil }

@@ -302,7 +302,7 @@ enum Matroska {
         }
         let done = DispatchSemaphore(value: 0)
         w.finishWriting { done.signal() }
-        done.wait()
+        if done.wait(timeout: .now() + 120) == .timedOut { w.cancelWriting() }
         return w.status == .completed
     }
 

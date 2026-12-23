@@ -145,7 +145,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         Task { @MainActor in
             guard self.done != nil else { return }
             // The address is a nicety; with no connection the map link alone is still enough.
-            let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
+            let marks = await Deadline.wait(for: .network, 6) { try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon)) } ?? nil
             let p = marks?.first
             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
             self.finish(ChainText.locationText(latitude: lat, longitude: lon, address: address))
@@ -208,11 +208,11 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
 enum LivePhotoVideo {
     /// The short video inside a picked Live Photo, copied to a temporary file. nil when the pick isn't a Live Photo.
     static func movie(from item: PhotosPickerItem) async -> URL? {
-        guard let live = try? await item.loadTransferable(type: PHLivePhoto.self),
+        guard let live = await Deadline.wait(for: .icloud, 60, { try? await item.loadTransferable(type: PHLivePhoto.self) }) ?? nil,
               let film = PHAssetResource.assetResources(for: live).first(where: { $0.type == .pairedVideo }) else { return nil }
         let url = VideoEngine.tempURL("mov")
         let done = Once<Bool>()
         PHAssetResourceManager.default().writeData(for: film, toFile: url, options: nil) { error in done.finish(error == nil) }
-        return await withCheckedContinuation({ done.wait($0) }) ? url : nil
+        return await Deadline.wait(for: .icloud, 60, { await done.value(ifStopped: false) }) == true ? url : nil
     }
 }

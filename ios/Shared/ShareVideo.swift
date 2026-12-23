@@ -80,12 +80,7 @@ enum ShareVideo {
     private static func export(_ asset: AVAsset, _ preset: String, to out: URL, as type: AVFileType, _ progress: @escaping @Sendable (Double) -> Void) async -> Bool {
         guard let s = AVAssetExportSession(asset: asset, presetName: preset) else { return false }
         s.shouldOptimizeForNetworkUse = true
-        let watch = Task {
-            for await state in s.states(updateInterval: 0.4) {
-                if case .exporting(let p) = state { progress(p.fractionCompleted) }
-            }
-        }
-        defer { watch.cancel() }
-        do { try await s.export(to: out, as: type); return true } catch { return false }
+        s.outputURL = out; s.outputFileType = type
+        return await ExportGuard.run(s, progress: progress)
     }
 }

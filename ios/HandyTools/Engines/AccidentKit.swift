@@ -57,17 +57,15 @@ enum AccidentKit {
     static func barcode(in image: UIImage) async -> String? {
         guard let cg = image.normalizedUp().cgImage else { return nil }
         nonisolated(unsafe) let cgSafe = cg
-        return await withCheckedContinuation { cont in
-            DispatchQueue.global(qos: .userInitiated).async {
-                // The older reader too, as the QR tools do: where the newest one can't start, it said "nothing there".
-                for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
-                    let req = VNDetectBarcodesRequest()
-                    req.revision = revision; req.symbologies = [.pdf417]
-                    try? VNImageRequestHandler(cgImage: cgSafe, options: [:]).perform([req])
-                    if let v = req.results?.compactMap(\.payloadStringValue).first(where: { !$0.isEmpty }) { return cont.resume(returning: v) }
-                }
-                cont.resume(returning: nil)
+        return await OffPool.run {
+            // The older reader too, as the QR tools do: where the newest one can't start, it said "nothing there".
+            for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
+                let req = VNDetectBarcodesRequest()
+                req.revision = revision; req.symbologies = [.pdf417]
+                try? VNImageRequestHandler(cgImage: cgSafe, options: [:]).look([req])
+                if let v = req.results?.compactMap(\.payloadStringValue).first(where: { !$0.isEmpty }) { return v }
             }
+            return nil
         }
     }
 

@@ -39,7 +39,7 @@ enum MusicTrack {
 
     static var libraryAccess: MPMediaLibraryAuthorizationStatus { MPMediaLibrary.authorizationStatus() }
     static func askForLibrary() async -> MPMediaLibraryAuthorizationStatus {
-        await withCheckedContinuation { c in MPMediaLibrary.requestAuthorization { c.resume(returning: $0) } }
+        await withCheckedContinuation { c in MPMediaLibrary.requestAuthorization { c.resume(returning: $0) } }  // waits: a person
     }
 
     /// Songs in the Music app that can go into a video, A–Z, and how many are locked (streamed or protected).
@@ -117,8 +117,7 @@ enum MusicTrack {
         if FileManager.default.fileExists(atPath: cache.path) { return cache }
         guard let s = AVAssetExportSession(asset: AVURLAsset(url: song.url), presetName: AVAssetExportPresetAppleM4A) else { return nil }
         s.outputURL = cache; s.outputFileType = .m4a
-        await s.export()
-        return s.status == .completed ? cache : nil
+        return await VideoEngine.run(s, seconds: 0) ? cache : nil
     }
 
     // MARK: - Reading the beat

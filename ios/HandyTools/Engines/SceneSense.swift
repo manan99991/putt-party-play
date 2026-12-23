@@ -272,7 +272,7 @@ enum SceneSense {
         let k = 768 / max(img.extent.width, img.extent.height)
         let small = img.transformed(by: CGAffineTransform(scaleX: min(1, k), y: min(1, k)))
         let req = VNDetectHorizonRequest()
-        try? VNImageRequestHandler(ciImage: small, options: [:]).perform([req])
+        try? VNImageRequestHandler(ciImage: small, options: [:]).look([req])
         guard let h = req.results?.first else { return nil }
         return Double(h.angle) * 180 / .pi
     }
@@ -397,7 +397,7 @@ enum SceneSense {
             let classify = VNClassifyImageRequest()
             let faces = VNDetectFaceRectanglesRequest()
             let text = VNDetectTextRectanglesRequest()
-            do { let one = VNImageRequestHandler(cgImage: tCG, options: [:]); for r in [classify, faces, text] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
+            do { let one = VNImageRequestHandler(cgImage: tCG, options: [:]); for r in [classify, faces, text] as [VNRequest] { try? one.look([r]) } }   // each on its own: one failing model must not blank the rest
             let lines = text.results?.count ?? 0
             var labels: [String: Float] = [:]
             for o in (classify.results ?? []).prefix(40) where o.confidence > 0.15 { labels[o.identifier.lowercased()] = o.confidence }

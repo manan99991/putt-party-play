@@ -393,13 +393,13 @@ enum PassportPhoto {
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
         let rects = VNDetectFaceRectanglesRequest(); rects.revision = VNDetectFaceRectanglesRequestRevision3
-        try? handler.perform([rects])
+        try? handler.look([rects])
         let faces = rects.results ?? []
         guard let main = faces.max(by: { $0.boundingBox.height < $1.boundingBox.height }) else { return nil }
         let marks = VNDetectFaceLandmarksRequest(); marks.revision = VNDetectFaceLandmarksRequestRevision3
         marks.inputFaceObservations = [main]
         let quality = VNDetectFaceCaptureQualityRequest(); quality.inputFaceObservations = [main]
-        for r in [marks, quality] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
+        for r in [marks, quality] as [VNRequest] { try? handler.look([r]) }   // each on its own: one failing model must not blank the rest
         let obs = marks.results?.first ?? main
         let size = CGSize(width: W, height: H)
         let bb = main.boundingBox
@@ -474,7 +474,7 @@ enum PassportPhoto {
         req.qualityLevel = .accurate
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8
         let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
-        guard (try? handler.perform([req])) != nil, let pb = req.results?.first?.pixelBuffer else { return nil }
+        guard (try? handler.look([req])) != nil, let pb = req.results?.first?.pixelBuffer else { return nil }
         return pb
     }
 

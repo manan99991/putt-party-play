@@ -486,7 +486,7 @@ enum MenuReader {
             req.usesLanguageCorrection = true
             if let languages { req.recognitionLanguages = languages; req.customWords = menuVocabulary } else { req.automaticallyDetectsLanguage = true }
             req.minimumTextHeight = minHeight
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
             return req.results ?? []
         }
         /// A piece the camera read, placed on the whole page. `tile` is where the read happened, in page pixels.

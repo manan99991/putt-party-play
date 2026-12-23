@@ -79,8 +79,7 @@ enum AudioTags {
         session.outputURL = out
         session.outputFileType = .m4a
         session.metadata = metadataItems(tags)
-        await session.export()
-        guard session.status == .completed else {
+        guard await ExportGuard.run(session) else {
             try? FileManager.default.removeItem(at: out)
             return .failure(.cannotWrite)
         }

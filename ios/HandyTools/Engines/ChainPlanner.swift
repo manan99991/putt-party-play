@@ -539,7 +539,7 @@ enum ChainPlanner {
         // Cloud model first when switched on (better at long, rambling asks), then the phone's own model.
         var planned: PlannedChain? = nil
         for session in AIEngine.bestSessions(instructions: instructions) {
-            if let o = try? await session.respond(to: ask, generating: PlannedChain.self).content { planned = o; break }
+            if let o = await AIEngine.ask(45, { try? await session.respond(to: ask, generating: PlannedChain.self).content }) { planned = o; break }
         }
         guard let out = planned else { return nil }
         var steps: [ChainStep] = []

@@ -47,7 +47,7 @@ extension ShowOnce {
         var f = start
         guard let cg = i.normalizedUp().cgImage else { return f }
         let faces = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([faces])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([faces])
         f.faces = faces.results?.count ?? 0
         f.seeThrough = clear(cg)
         f.text = DocEngine.text(DocEngine.recognize(i)); f.lang = language(f.text)

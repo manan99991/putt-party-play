@@ -427,7 +427,7 @@ enum Guide {
             let codes = VNDetectBarcodesRequest()
             let kinds = VNClassifyImageRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
-            for r in [faces, text, codes, kinds] as [VNRequest] { try? h.perform([r]) }   // each on its own: one failing model must not blank the rest
+            for r in [faces, text, codes, kinds] as [VNRequest] { try? h.look([r]) }   // each on its own: one failing model must not blank the rest
             c.light = averageLight(cg)
             c.labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             c.faces = faces.results?.count ?? 0

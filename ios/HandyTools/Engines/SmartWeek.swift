@@ -72,7 +72,7 @@ enum SmartWeek {
     /// The week's film. nil when the week didn't have enough moments (or the phone couldn't make it).
     static func make(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> Result? {
         progress?(0.02, L("Looking back over your week…"))
-        let photos = await SmartCollage.found(in: window)
+        let photos = await SmartCollage.found(in: window) { f, w in progress?(0.02 + 0.13 * f, w) }, patience = PhotoFinder.Patience()
         let picks = SmartRuns.collagePicks(photos.map(\.0), limit: 21)
         progress?(0.15, L("Finding the best clips…"))
         let clipPairs = await SmartPosts.best(in: window, limit: 4)
@@ -91,7 +91,7 @@ enum SmartWeek {
             switch part {
             case .photos(let ids):
                 var images: [UIImage] = []
-                for id in ids { if let a = photos.first(where: { $0.0.id == id })?.1, let img = await PhotoFinder.image(a, side: 1600) { images.append(img.normalizedUp()) } }
+                for id in ids { if let a = photos.first(where: { $0.0.id == id })?.1, let img = await PhotoFinder.image(a, side: 1600, patience: patience) { images.append(img.normalizedUp()) } }
                 guard !images.isEmpty, let u = await glide(images, opening: titleCard) else { continue }
                 titleCard = nil; pieces.append(u); shownPhotos += images.count
             case .clip(let id):

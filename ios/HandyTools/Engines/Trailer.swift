@@ -155,7 +155,7 @@ enum Trailer {
         u.volume = 1
         let sink = Sink()
         let gate = DispatchQueue(label: "tenzy.trailer.voice")
-        _ = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+        _ = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in  // waits: 20 seconds, below
             func finish(_ v: Bool) { gate.async { if !sink.done { sink.done = true; cont.resume(returning: v) } } }
             gate.asyncAfter(deadline: .now() + 20) { finish(false) }
             // The synthesizer is made and started on a thread of its own: on 9 Dec the speech service hung inside

@@ -59,24 +59,20 @@ enum SmartCards {
     /// Today's business cards, read and checked against Contacts.
     static func gather(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
         // Taken OR saved in the window (a downloaded card keeps its old date).
-        let assets = WindowPhotos.fetch(.image, in: window)
-        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.7 * f, m) }
+        let assets = PhotosLeft.with(.businessCards, WindowPhotos.fetch(.image, in: window)), patience = PhotoFinder.Patience()
+        let cache = await PhotoFinder.readAll(assets, left: { PhotosLeft.set(.businessCards, $0) }) { f, m in progress?(0.7 * f, m) }
         var out: [Entry] = []
         for (i, a) in assets.enumerated() {
             if Task.isCancelled { break }
             progress?(0.7 + 0.3 * Double(i) / Double(max(1, assets.count)), L("Reading the cards"))
-            let seen: PhotoFinder.Seen?
-            if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
-            else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }
-            guard let seen, !seen.screenshot, PhotoFinder.score(seen, for: .card) >= PhotoFinder.threshold,
-                  let img = await PhotoFinder.image(a, side: 2400) else { continue }
-            let text = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
+            guard let seen = cache[a.localIdentifier], !seen.screenshot, PhotoFinder.score(seen, for: .card) >= PhotoFinder.threshold,
+                  let img = await PhotoFinder.image(a, side: 2400, patience: patience) else { continue }
+            let text = await Deadline.wait(for: .vision, 20) { await OffPool.run { ChainText.documentText(img) } } ?? seen.text
             guard CardKit.looksLikeCard(text) else { continue }
             let c = DataGrab.card(text)
             guard !c.emails.isEmpty || !c.phones.isEmpty else { continue }
             out.append(Entry(id: a.localIdentifier, taken: a.creationDate ?? window.end, card: c))
         }
-        PhotoFinder.saveCache(cache)
         var list = deduped(out)
         if CNContactStore.authorizationStatus(for: .contacts) == .authorized {
             let store = CNContactStore()

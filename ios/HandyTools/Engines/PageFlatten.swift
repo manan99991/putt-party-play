@@ -246,11 +246,11 @@ enum PageFlatten {
     /// The page's corners, normalised, when a page clearly fills a good part of the photo but not all of it.
     static func corners(_ cg: CGImage) -> Quad? {
         let req = VNDetectDocumentSegmentationRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg) { return q }
         let rect = VNDetectRectanglesRequest()
         rect.minimumAspectRatio = 0.3; rect.maximumAspectRatio = 1; rect.minimumSize = 0.4; rect.quadratureTolerance = 25; rect.maximumObservations = 1
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([rect])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([rect])
         if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg) { return q }
         return nil
     }

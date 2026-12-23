@@ -161,7 +161,7 @@ struct CaptureView: View {
         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
             let req = VNDetectBarcodesRequest()
             req.revision = revision
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
             if let v = req.results?.compactMap(\.payloadStringValue).first { return v }
         }
         return nil

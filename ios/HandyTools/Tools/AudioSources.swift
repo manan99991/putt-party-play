@@ -115,19 +115,21 @@ enum SpokenSample {
         utterance.voice = AVSpeechSynthesisVoice(language: Localizer.shared.language) ?? AVSpeechSynthesisVoice(language: "en-US")
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(L("Sample")) \(UUID().uuidString.prefix(4)).caf")
         let box = Box()
-        let ok: Bool = await withCheckedContinuation { cont in
+        let said = Once<Bool>()
+        do {
             var finished = false
             synth.write(utterance) { buffer in
                 guard !finished else { return }
                 guard let pcm = buffer as? AVAudioPCMBuffer else { return }
                 if pcm.frameLength == 0 {
-                    finished = true; box.file = nil; cont.resume(returning: box.wrote); return
+                    finished = true; box.file = nil; said.finish(box.wrote); return
                 }
                 if box.file == nil { box.file = try? AVAudioFile(forWriting: url, settings: pcm.format.settings, commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved) }
                 if (try? box.file?.write(from: pcm)) != nil { box.wrote = true }
             }
         }
-        guard ok else { return nil }
+        // The phone's voice service can stop answering (9 Dec).
+        guard await Deadline.wait(for: .speech, 20, { await said.value(ifStopped: false) }) == true else { synth.stopSpeaking(at: .immediate); return nil }
         memo[text] = url
         return url
     }

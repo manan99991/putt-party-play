@@ -106,36 +106,7 @@ enum AudioMix {
         session.outputURL = out
         session.outputFileType = .m4a
         session.audioTimePitchAlgorithm = .spectral
-        // Stop ends the export itself, not only the page.
-        let outcome: Int = await withTaskCancellationHandler { await withTaskGroup(of: Int.self) { group -> Int in
-            group.addTask { await session.export(); return session.status == .completed ? 1 : 0 }
-            group.addTask {
-                while !Task.isCancelled {
-                    progress?(Double(session.progress))
-                    try? await Task.sleep(nanoseconds: 250_000_000)
-                }
-                return -2
-            }
-            group.addTask {
-                // Stops only when progress stalls for `timeout` seconds — never for a file being long.
-                var seen: Float = -1, since = Date()
-                while !Task.isCancelled {
-                    let now = session.progress
-                    if now != seen { seen = now; since = Date() }
-                    if Date().timeIntervalSince(since) > timeout { session.cancelExport(); return -1 }
-                    try? await Task.sleep(nanoseconds: 2_000_000_000)
-                }
-                return -2
-            }
-            var result = -2
-            while let r = await group.next() {
-                if r != -2 { result = r; break }
-            }
-            group.cancelAll()
-            return result
-        } } onCancel: { session.cancelExport() }
-        if outcome == 1 { progress?(1); return .success(out) }
-        try? FileManager.default.removeItem(at: out)
-        return .failure(outcome == -1 ? .timedOut : .cannotWrite)
+        if await ExportGuard.run(session, still: timeout, progress: progress) { progress?(1); return .success(out) }
+        return .failure(session.status == .failed ? .cannotWrite : .timedOut)
     }
 }

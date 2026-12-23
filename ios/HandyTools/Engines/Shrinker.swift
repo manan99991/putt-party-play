@@ -137,11 +137,7 @@ enum Shrinker {
     /// One photo: re-saved as HEIC at high quality with every bit of its metadata (date, place, camera), then compared
     /// with the original over the whole picture.
     static func photo(_ c: Candidate) async -> Made? {
-        let opt = PHImageRequestOptions()
-        opt.isNetworkAccessAllowed = true; opt.version = .current; opt.deliveryMode = .highQualityFormat
-        let data: Data? = await withCheckedContinuation { k in
-            PHImageManager.default().requestImageDataAndOrientation(for: c.asset, options: opt) { d, _, _, _ in k.resume(returning: d) }
-        }
+        let data = await PhotoFetch.data(c.asset)?.0
         guard let data, let src = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
         let out = folder.appendingPathComponent("\(UUID().uuidString).heic")
         guard let dst = CGImageDestinationCreateWithURL(out as CFURL, UTType.heic.identifier as CFString, 1, nil) else { return nil }

@@ -174,8 +174,9 @@ enum VideoEngine {
         guard reader.startReading(), writer.startWriting() else { return nil }
         writer.startSession(atSourceTime: .zero)
 
-        let finished: Bool = await withTaskGroup(of: Bool.self) { group in
-            group.addTask {
+        // No time limit: a long or 4K video takes its time, with progress showing. It ends on Stop, or when not one frame has been written
+        // for a minute.
+        let finished = await Deadline.moving(for: .export) { beat -> Bool in
                 await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
                     let dg = DispatchGroup()
                     dg.enter()
@@ -190,6 +191,7 @@ enum VideoEngine {
                             guard let s = vOut.copyNextSampleBuffer(), vIn.append(s) else {
                                 vIn.markAsFinished(); dg.leave(); break
                             }
+                            beat.mark()
                             // Report real progress from how far through the timeline this frame sits, so
                             // the UI can show a moving percentage instead of an endless spinner. (Capped
                             // just under 1 — the final 1.0 is reported once writing actually completes.)
@@ -214,19 +216,8 @@ enum VideoEngine {
                     dg.notify(queue: .global(qos: .userInitiated)) { writer.finishWriting { cont.resume() } }
                 }
                 return writer.status == .completed
-            }
-            // No time limit — a long or 4K video simply takes its time, with progress showing. It stops only
-            // when the person taps Stop (the task is cancelled).
-            group.addTask {
-                while !Task.isCancelled { try? await Task.sleep(nanoseconds: 300_000_000) }
-                // Only a job still running is stopped; a finished file is never touched.
-                if writer.status == .writing { reader.cancelReading(); writer.cancelWriting() }
-                return false
-            }
-            let first = await group.next() ?? false
-            group.cancelAll()
-            return first
-        }
+        } ?? false
+        if !finished { reader.cancelReading(); if writer.status == .writing { writer.cancelWriting() } }
         if finished { progress?(1); return out }
         try? FileManager.default.removeItem(at: out)
         return nil
@@ -324,21 +315,7 @@ enum VideoEngine {
     /// cancelled so the tool says so instead of freezing.
     static func run(_ session: AVAssetExportSession, seconds: Double) async -> Bool {
         await MainActor.run { RunProgress.shared.begin() }
-        let completed = await withTaskGroup(of: Bool?.self) { group -> Bool in
-            group.addTask { await session.export(); return session.status == .completed }
-            group.addTask {
-                // No time limit: it runs as long as the video needs, showing progress, and stops only on Stop.
-                while !Task.isCancelled {
-                    await MainActor.run { RunProgress.shared.set(min(0.99, Double(session.progress))) }
-                    try? await Task.sleep(nanoseconds: 300_000_000)
-                }
-                if session.status == .exporting || session.status == .waiting { session.cancelExport() }
-                return false
-            }
-            var result = false
-            for await r in group { if let r { result = r; group.cancelAll(); break } }
-            return result
-        }
+        let completed = await ExportGuard.run(session) { p in Task { @MainActor in RunProgress.shared.set(min(0.99, p)) } }
         await MainActor.run { RunProgress.shared.end() }
         return completed
     }
@@ -406,18 +383,22 @@ struct MovieImport: Transferable {
 
     /// Loads a picked video with its real download/copy progress (0…1). Any size; stops only when cancelled.
     @MainActor static func load(_ item: PhotosPickerItem, progress: @escaping (Double) -> Void) async -> MovieImport? {
-        await withCheckedContinuation { (cont: CheckedContinuation<MovieImport?, Never>) in
+        await withCheckedContinuation { (cont: CheckedContinuation<MovieImport?, Never>) in  // waits: two minutes without a change, below
             var done = false
             let p = item.loadTransferable(type: MovieImport.self) { r in
                 Task { @MainActor in if !done { done = true; cont.resume(returning: try? r.get()) } }
             }
             Task { @MainActor in
                 // No time limit: a big iCloud video keeps arriving with the percentage showing. Stop cancels it.
-                var last = -1.0
+                var last = -1.0, still = 0.0
                 while !done {
                     if Task.isCancelled { done = true; p.cancel(); cont.resume(returning: nil); return }
                     let f = p.fractionCompleted
-                    if f != last { last = f; progress(f) }
+                    if f != last { last = f; progress(f); still = 0 } else { still += 0.3 }
+                    // Two minutes without a sign: iCloud isn't sending it.
+                    if still > (Deadline.hanging.contains(.icloud) ? 1 : 120) {
+                        done = true; p.cancel(); CopyToast.shared.notice(L(PhotosPickerItem.videoFailed), icon: "exclamationmark.icloud"); cont.resume(returning: nil); return
+                    }
                     try? await Task.sleep(nanoseconds: 300_000_000)
                 }
             }

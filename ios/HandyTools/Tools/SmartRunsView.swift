@@ -348,7 +348,8 @@ struct SmartRunsView: View {
                 }
             }
             // Under the button that was tapped: what it's doing, then what it found.
-            if k == .receipts, store.working == nil, !store.inCloud.isEmpty { InCloudRow() }
+            if store.working == nil, !left(k).isEmpty { InCloudRow(kind: k) }
+            if k == .receipts, store.working == nil, !store.unread.isEmpty { UnreadRow() }
             if store.working == k { workingCard(k) }
             else if noteFor == k, let note {
                 Label { Text(L(note)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
@@ -399,7 +400,7 @@ struct SmartRunsView: View {
             // Nothing to read on the phone: the invoices are Tenzy's own.
         } else if on, k == .voiceNotes {
             if SmartVoice.folder == nil { pickingMemoFolder = true }
-            let asked = await withCheckedContinuation { c in Permission.speech { c.resume(returning: $0) } }
+            let asked = await withCheckedContinuation { c in Permission.speech { c.resume(returning: $0) } }  // waits: a person
             guard asked == .authorized else {
                 note = L("Tenzy needs Speech Recognition to write up memos — allow it in Settings › Apps › Tenzy. It runs on your phone."); return
             }
@@ -507,7 +508,8 @@ struct SmartRunsView: View {
                                + (Launch.uitest ? " [" + SmartVideos.trail.joined(separator: " | ") + "]" : "")
         } else {
             let left = store.waitingCount(k)
-            note = left > 0 ? "\(left) \(L(left == 1 ? "receipt waiting" : "receipts waiting")). \(L("Check them before they're added."))"
+            note = left == 0 && !store.unread.isEmpty ? L("The phone's text reader didn't answer, so these photos aren't read yet. Try again below.")
+                 : left > 0 ? "\(left) \(L(left == 1 ? "receipt waiting" : "receipts waiting")). \(L("Check them before they're added."))"
                              : L("Test run worked: no receipt in your new photos or PDFs that isn't dealt with already.")
                                + (Launch.uitest ? Self.photoTrail() : "")
         }
@@ -537,7 +539,10 @@ struct SmartReceiptsReview: View {
                 if store.receipts.isEmpty && done == nil {
                     EmptyState(icon: "receipt", line: "Nothing waiting", sub: "New receipts show up here after the next run.")
                 }
-                if store.working == .receipts { SmartRunWorkingCard(started: store.started) } else if !store.inCloud.isEmpty { InCloudRow() }
+                if store.working == .receipts { SmartRunWorkingCard(started: store.started) } else {
+                    if !store.inCloud.isEmpty { InCloudRow(kind: .receipts) }
+                    if !store.unread.isEmpty { UnreadRow() }
+                }
                 if let skipped {
                     Button { store.putBack(skipped); self.skipped = nil } label: { Label("\(L("Put it back")) · \(skipped.merchant.isEmpty ? L("Receipt") : skipped.merchant)", systemImage: "arrow.uturn.backward") }
                         .compactButton().accessibilityIdentifier("smartreceipt-undo")
@@ -568,13 +573,31 @@ struct SmartReceiptsReview: View {
 /// unsure marked), and why it's held back if it is.
 /// "3 photos are still in iCloud. Try them": said instead of waiting for them.
 private struct InCloudRow: View {
+    let kind: SmartRuns.Kind
+    @ObservedObject private var store = SmartRunStore.shared
+    var body: some View {
+        let n = left(kind).count
+        HStack(spacing: HandySpacing.s8) {
+            Image(systemName: "icloud.and.arrow.down").foregroundStyle(HandyColor.accent).accessibilityHidden(true)
+            Text(n == 1 ? L("1 photo is still in iCloud.") : String(format: L("%d photos are still in iCloud."), n)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(L("Try them")) { Task { if kind == .receipts { await store.tryInCloud() } else { await store.run(kind, test: true) } } }.compactButton().accessibilityIdentifier("smartrun-try-icloud")
+        }.accessibilityElement(children: .contain)
+    }
+}
+/// The photos of this job that iCloud didn't hand over.
+@MainActor private func left(_ k: SmartRuns.Kind) -> [String] {
+    k == .receipts ? SmartRunStore.shared.inCloud : k == .businessCards || k == .paperPDFs ? PhotosLeft.ids(k) : []
+}
+/// The phone's own text reader didn't answer: plain words and a way on, never "no receipts found".
+private struct UnreadRow: View {
     @ObservedObject private var store = SmartRunStore.shared
     var body: some View {
         HStack(spacing: HandySpacing.s8) {
-            Image(systemName: "icloud.and.arrow.down").foregroundStyle(HandyColor.accent).accessibilityHidden(true)
-            Text(store.inCloud.count == 1 ? L("1 photo is still in iCloud.") : String(format: L("%d photos are still in iCloud."), store.inCloud.count)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+            Image(systemName: "exclamationmark.triangle").foregroundStyle(HandyColor.amber).accessibilityHidden(true)
+            Text(store.unread.count == 1 ? L("1 photo couldn't be read just now.") : String(format: L("%d photos couldn't be read just now."), store.unread.count)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Button(L("Try them")) { Task { await store.tryInCloud() } }.compactButton().accessibilityIdentifier("smartrun-try-icloud")
+            Button(L("Try again")) { Task { await store.tryInCloud() } }.compactButton().accessibilityIdentifier("smartrun-try-unread")
         }.accessibilityElement(children: .contain)
     }
 }
@@ -879,7 +902,11 @@ struct SmartTidyReview: View {
                     EmptyState(icon: "sparkles.rectangle.stack", line: "Nothing to tidy", sub: "Old screenshots, duplicates and extra burst frames show up here after a run.")
                 }
                 ForEach(store.tidy) { g in group(g) }
-                let chosen = store.tidy.filter(\.selected)
+                if store.working == .tidyPhotos {
+                    ToolProgressBar(value: store.progress.0, label: L(store.progress.1))
+                    StopJob { store.stop() }
+                }
+                let chosen = store.tidy.filter { $0.selected && !$0.ids.isEmpty }
                 if !chosen.isEmpty {
                     let n = chosen.reduce(0) { $0 + $1.ids.count }, bytes = chosen.reduce(Int64(0)) { $0 + $1.bytes }
                     Button(role: .destructive) {
@@ -904,25 +931,32 @@ struct SmartTidyReview: View {
 
     private func group(_ g: SmartTidy.Group) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Toggle(isOn: Binding(get: { g.selected }, set: { on in
+            if let left = g.unread {
+                HStack {
+                    Label("\(L(SmartTidy.title(g))) · \(left.count)", systemImage: "icloud").font(HandyFont.bodyStrong)
+                    Spacer(minLength: 0)
+                    Button(L("Try them")) { Task { await store.run(.tidyPhotos, test: true) } }.compactButton().disabled(store.working != nil).accessibilityIdentifier("smarttidy-try")
+                }
+            } else { Toggle(isOn: Binding(get: { g.selected }, set: { on in
                 if let i = store.tidy.firstIndex(where: { $0.id == g.id }) { store.tidy[i].selected = on; store.persistTidy() }
             })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(L(SmartTidy.title(g))) · \(g.ids.count)").font(HandyFont.bodyStrong)
                     Text(PhotoCleaner.format(g.bytes)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.accent)
                 }
-            }.tint(HandyColor.accent).accessibilityIdentifier("smarttidy-\(g.id)")
+            }.tint(HandyColor.accent).accessibilityIdentifier("smarttidy-\(g.id)") }
             Text(SmartTidy.why(g)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             // A look at what would go: a wrapping grid, the first 12 shown, the rest one tap away.
-            let assets = PHAsset.fetchAssets(withLocalIdentifiers: Array(g.ids.prefix(open == g.id ? 60 : 12)), options: nil)
+            let shownIDs = g.unread ?? g.ids
+            let assets = PHAsset.fetchAssets(withLocalIdentifiers: Array(shownIDs.prefix(open == g.id ? 60 : 12)), options: nil)
             let list: [PHAsset] = (0..<assets.count).map { assets.object(at: $0) }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), spacing: 4) {
                 ForEach(list, id: \.localIdentifier) { a in
                     PhotoThumb(asset: a).aspectRatio(1, contentMode: .fill).clipShape(RoundedRectangle(cornerRadius: 6)).contentShape(Rectangle())
                 }
             }
-            if g.ids.count > 12 {
-                Button { open = open == g.id ? nil : g.id } label: { Text(open == g.id ? L("Show fewer") : "\(L("Show more")) (\(g.ids.count - 12))") }.textButton()
+            if shownIDs.count > 12 {
+                Button { open = open == g.id ? nil : g.id } label: { Text(open == g.id ? L("Show fewer") : "\(L("Show more")) (\(shownIDs.count - 12))") }.textButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -1654,16 +1688,17 @@ struct SmartMemosReview: View {
 private struct SmartRunWorkingCard: View {
     let started: Date?
     @ObservedObject private var meter = RunMeter.shared
+    @State private var guess = TimeLeft()
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack { BusySpinner(); Text(L(meter.what)).font(HandyFont.caption) }
             ProgressView(value: meter.share).tint(HandyColor.accent)
+                .onChange(of: meter.share) { _, v in if let s = started { guess.saw(v, at: Date().timeIntervalSince(s)) } }
             StopJob { SmartRunStore.shared.stop() }
             if let s = started {
                 TimelineView(.periodic(from: s, by: 1)) { ctx in
                     let gone = ctx.date.timeIntervalSince(s)
-                    let left = meter.share > 0.05 ? gone / meter.share - gone : nil
-                    Text(left.map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
+                    Text(guess.seconds(at: gone).map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
                         .font(HandyFont.micro.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
                 }
             }

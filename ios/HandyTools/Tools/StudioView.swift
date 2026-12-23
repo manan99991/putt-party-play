@@ -19,7 +19,7 @@ struct StudioView: View {
     private static func hasFace(_ img: UIImage) -> Bool {
         guard let cg = img.resized(maxDimension: 640).cgImage else { return false }
         let r = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([r])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([r])
         return (r.results ?? []).contains { $0.boundingBox.width * $0.boundingBox.height > 0.01 }
     }
     private enum Output { case png(Data), jpg(Data), heic(Data)

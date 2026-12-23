@@ -203,7 +203,7 @@ enum SmartReceipts {
     // MARK: reading the phone
 
     /// What a run found, and which photos iCloud didn't hand over in time.
-    struct Found { var entries: [Entry] = []; var inCloud: [String] = [] }
+    struct Found { var entries: [Entry] = []; var inCloud: [String] = []; var unread: [String] = [] }
 
     /// Every receipt taken or saved in the window, read and checked. Each is handed to `found` the moment it's read, so the first can
     /// be looked over while the rest are still being looked for.
@@ -233,7 +233,9 @@ enum SmartReceipts {
         let known = cache ?? PhotoFinder.loadCache().merging(reads.looks()) { full, _ in full }
         let looked = await PhotoSweep.look(photos, cache: known, limits: limits, forReceipts: true, bar: bar) { p, seen, cloud in
             guard PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { return }
-            if let e = await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads), box.add(e) { found(e) }
+            // Shown at once as the rules read it; made better in place if Apple Intelligence has something to add.
+            let early: @Sendable (Entry) -> Void = { e in if box.add(e) { found(e) } }
+            if let e = await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads, early: early), box.settle(e) { found(e) }
         }
         reads.keep(looked.cache.filter { known[$0.key] != $0.value })
         reads.save()
@@ -245,33 +247,47 @@ enum SmartReceipts {
             bar.end(u.path)
         }
         bar.finish()
-        return Found(entries: box.all, inCloud: looked.stuck)
+        return Found(entries: box.all, inCloud: looked.stuck, unread: looked.unread)
     }
     private final class Box: @unchecked Sendable {
         private let lock = NSLock(); private var list: [Entry] = []
         /// False when it's one already found in this run.
         func add(_ e: Entry) -> Bool { lock.lock(); defer { lock.unlock() }; let n = list.count; list = SmartReceipts.deduped(list + [e]); return list.count > n }
+        /// The final reading: takes the place of the early one. False when that changes nothing worth telling.
+        func settle(_ e: Entry) -> Bool {
+            lock.lock()
+            if let i = list.firstIndex(where: { $0.id == e.id }) { let new = list[i] != e; list[i] = e; lock.unlock(); return new }
+            lock.unlock(); return add(e)
+        }
         var all: [Entry] { lock.lock(); defer { lock.unlock() }; return list }
     }
 
     /// One photo that looks like a receipt, read in full. Every part has a deadline and something to fall back on: the small copy when the
     /// sharp one doesn't come, the quick reading when the careful one doesn't, the rules when Apple Intelligence doesn't.
-    static func read(_ p: SweepPhoto, seen: PhotoFinder.Seen, cloud: Bool, wait: Double, reads: ReadCache) async -> Entry? {
+    static func read(_ p: SweepPhoto, seen: PhotoFinder.Seen, cloud: Bool, wait: Double, reads: ReadCache, early: @Sendable (Entry) -> Void = { _ in }) async -> Entry? {
         if let known = reads.get(p.id, p.modified) { return known.entry }
         var big: UIImage?, sharp = true
         if case .image(let i) = await p.load(3000, false, 4) { big = i }
         else if case .image(let i) = await p.load(3000, true, wait) { big = i }
         else if case .image(let i) = await p.load(720, cloud, 4) { big = i; sharp = false }
         var text = seen.text
-        if let big, let t = await Deadline.wait(for: .vision, 12, { await OffPool.run { ChainText.documentText(big) } }) { text = t } else { sharp = false }
+        if let big, let t = await Deadline.wait(for: .vision, 12, { await OffPool.run { ChainText.documentText(big) } }), !t.isEmpty { text = t } else { sharp = false }
         guard DataGrab.looksLikeReceipt(text) else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
+        let look: UInt64?
+        if let big { look = await OffPool.run { ExpenseCheck.look(of: big) } } else { look = nil }
+        let isSharp = sharp, words = text
+        func entry(_ r: DataGrab.Receipt) -> Entry {
+            var e = Entry(id: p.id, from: p.screenshot ? "Screenshot" : "Photo", taken: p.taken ?? p.saved ?? Date(), receipt: r)
+            e.saved = p.saved; e.looks = look
+            e.readKeeping(words)
+            if !isSharp, !e.unsure.contains("total") { e.unsure.append("total") }       // read from a small copy: worth a look
+            return e
+        }
+        let plain = ReceiptAI.plain(text)
+        if plain.total != nil, AIEngine.isAvailable || Deadline.hanging.contains(.intelligence) { early(entry(plain)) }
         let r = await ReceiptAI.read(text)
         guard r.total != nil || !r.lines.isEmpty else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
-        var e = Entry(id: p.id, from: p.screenshot ? "Screenshot" : "Photo", taken: p.taken ?? p.saved ?? Date(), receipt: r)
-        e.saved = p.saved
-        if let big { e.looks = await OffPool.run { ExpenseCheck.look(of: big) } }
-        e.readKeeping(text)
-        if !sharp, !e.unsure.contains("total") { e.unsure.append("total") }       // read from a small copy: worth a look
+        let e = entry(r)
         if sharp { reads.put(p.id, p.modified, e) }
         return e
     }

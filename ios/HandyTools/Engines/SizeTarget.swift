@@ -241,7 +241,8 @@ enum SizeTarget {
         for (name, side) in presets where !Task.isCancelled && side <= max(640, longest) && side >= min(minSide, 1920) {
             guard let s = AVAssetExportSession(asset: asset, presetName: name), s.supportedFileTypes.contains(.mp4) else { continue }
             s.outputFileType = .mp4
-            let est: Int64 = await withCheckedContinuation { c in s.estimateOutputFileLength { len, _ in c.resume(returning: len) } }
+            nonisolated(unsafe) let q = s
+            let est = await Deadline.wait(for: .export, 20) { await withCheckedContinuation { (c: CheckedContinuation<Int64, Never>) in q.estimateOutputFileLength { len, _ in c.resume(returning: len) } } } ?? 0
             guard est > 0, est <= Int64(Double(targetBytes) * 0.9) else { continue }
             let out = VideoEngine.tempURL("mp4")
             s.outputURL = out; s.metadata = []; s.shouldOptimizeForNetworkUse = true

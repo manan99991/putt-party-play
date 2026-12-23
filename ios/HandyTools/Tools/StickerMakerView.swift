@@ -564,7 +564,7 @@ enum StickerWords {
             guard let cg = image.resized(maxDimension: 800).cgImage else { return ideas(labels: [], faces: 0) }
             let kinds = VNClassifyImageRequest(), faces = VNDetectFaceRectanglesRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
-            for r in [kinds, faces] as [VNRequest] { try? h.perform([r]) }
+            for r in [kinds, faces] as [VNRequest] { try? h.look([r]) }
             let labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(10).map { $0.identifier.lowercased() }
             return ideas(labels: labels, faces: faces.results?.count ?? 0)
         }.value

@@ -29,6 +29,7 @@ enum ComicPanels {
         var out = [UIImage?](repeating: nil, count: photos.count)
         for (i, p) in photos.enumerated() {
             guard !Task.isCancelled else { return nil }
+            // waits: drawing on the phone itself; Vision inside it has its own limit
             out[i] = await withCheckedContinuation { done in
                 queue.async { let img = autoreleasepool { ChainFun.art(p.normalizedUp(), style: "comic", long: 1100) }; done.resume(returning: img) }
             }
@@ -44,7 +45,7 @@ enum ComicPanels {
         guard let cg = photo.normalizedUp().cgImage else { return [photo, photo, photo, photo] }
         let W = CGFloat(cg.width), H = CGFloat(cg.height)
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         let face = (req.results ?? []).max { $0.boundingBox.width < $1.boundingBox.width }.map { o -> CGRect in
             let b = o.boundingBox
             return CGRect(x: b.minX * W, y: (1 - b.maxY) * H, width: b.width * W, height: b.height * H)

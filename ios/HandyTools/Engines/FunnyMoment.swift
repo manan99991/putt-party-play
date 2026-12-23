@@ -259,7 +259,7 @@ enum FunnyMoment {
         gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = CMTime(seconds: 0.1, preferredTimescale: 600)
         guard let cg = try? await gen.image(at: CMTime(seconds: t, preferredTimescale: 600)).image else { return CGPoint(x: 0.5, y: 0.58) }
         let req = VNDetectFaceRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, options: [:]).look([req])
         guard let f = req.results?.max(by: { $0.boundingBox.width < $1.boundingBox.width }) else { return CGPoint(x: 0.5, y: 0.58) }
         return CGPoint(x: f.boundingBox.midX, y: f.boundingBox.midY)
     }

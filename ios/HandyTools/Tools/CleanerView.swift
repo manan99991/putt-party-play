@@ -24,7 +24,10 @@ struct CleanerView: View {
     @State private var busy = false
     @State private var note: String?
     @State private var extraRows: [PhotoCleaner.PlanRow] = []     // bursts, old screenshots, videos sent to you
-    @State private var planOff: Set<String> = []
+    @State private var planOff: Set<String> = ["sent"]        // someone sent these to you: only you can say they can go
+    @State private var shotsUnread = 0, shotsLooking = false   // old screenshots not looked at yet: never in the plan
+    @State private var notChecked: Set<String> = []
+    @State private var planTask: Task<Void, Never>?
     @State private var freeBefore: Int64?
     @State private var cleanedBytes: Int64 = 0
     // "Keep only my newest N screenshots" — starts at the number the screenshot alert watches for.
@@ -73,7 +76,7 @@ struct CleanerView: View {
     private var selectedItems: [PhotoCleaner.Item] { all.filter { selected.contains($0.id) } }
     private var reclaim: Int64 { selectedItems.reduce(Int64(0)) { $0 + $1.bytes } }
     private var totalBytes: Int64 { all.reduce(Int64(0)) { $0 + $1.bytes } }
-    private var allSelected: Bool { !all.isEmpty && selected.count == all.count }
+    private var allSelected: Bool { let can = all.filter { !notChecked.contains($0.id) }; return !can.isEmpty && can.allSatisfy { selected.contains($0.id) } }
 
     // MARK: body
 
@@ -145,7 +148,7 @@ struct CleanerView: View {
             if authorized { CleanerIndex.shared.prewarm(); refreshForCat(); loadPlan() }
         }
         .onChange(of: index.duplicates) { _, _ in if cat == .duplicates { preselectDuplicateExtras() } }
-        .onDisappear { peopleTask?.cancel() }
+        .onDisappear { peopleTask?.cancel(); planTask?.cancel() }
     }
 
     // MARK: hero — the safe win, done for you
@@ -165,16 +168,30 @@ struct CleanerView: View {
     private func loadPlan() {
         guard authorized else { return }
         freeBefore = PhotoCleaner.freeBytes()
-        Task.detached(priority: .utility) {
-            let b = PhotoCleaner.bursts()
-            let old = PhotoCleaner.oldScreenshots()
-            let sent = PhotoCleaner.videos(receivedOnly: true)
-            let rows = [
-                PhotoCleaner.PlanRow(id: "bursts", title: "Extra burst shots", why: b.isEmpty ? "" : "Keeping one of each burst — \(b.first!.why)", items: b.flatMap(\.extras)),
-                PhotoCleaner.PlanRow(id: "oldshots", title: "Screenshots older than a month", why: "Favourites left alone", items: old),
-                PhotoCleaner.PlanRow(id: "sent", title: "Videos sent to you", why: "Saved or forwarded — not recorded on this phone", items: sent),
-            ]
-            await MainActor.run { extraRows = rows }
+        planTask?.cancel()
+        planTask = Task(priority: .utility) {
+            let (b, old, sent) = await offMain { (PhotoCleaner.bursts(), PhotoCleaner.oldScreenshots(), PhotoCleaner.videos(receivedOnly: true)) }
+            let extras = b.flatMap(\.extras), open = await SmartTidy.opens(extras.map { SweepPhoto($0.asset) })
+            func rows(_ shots: [PhotoCleaner.Item]) -> [PhotoCleaner.PlanRow] { [
+                PhotoCleaner.PlanRow(id: "bursts", title: "Extra burst shots", why: b.isEmpty ? "" : "Keeping one of each burst — \(b.first!.why)", items: extras.filter { open.contains($0.id) }),
+                PhotoCleaner.PlanRow(id: "oldshots", title: "Screenshots older than a month", why: "People, receipts, tickets and favourites left alone", items: shots),
+                PhotoCleaner.PlanRow(id: "sent", title: "Videos sent to you", why: "Look at them first, then switch this on", items: sent),
+            ] }
+            extraRows = rows([])
+            // The same rule as the Tidy up autorun: looked at, one by one, before it may go. Two hundred at a time, so the total grows as you watch.
+            guard !old.isEmpty else { return }
+            shotsLooking = true; shotsUnread = old.count
+            var cache = await offMain { PhotoFinder.loadCache() }, clutter: [PhotoCleaner.Item] = [], unread = 0
+            for from in stride(from: 0, to: old.count, by: 200) {
+                let part = Array(old[from..<min(from + 200, old.count)])
+                var gentle = PhotoSweep.Limits(); gentle.atOnce = 2; gentle.cloudAll = 0
+                let r = await SmartTidy.sort(part.map { SweepPhoto($0.asset) }, cache: cache, limits: gentle)
+                cache = r.cache; let keep = cache; await offMain { PhotoFinder.saveCache(keep) }
+                if Task.isCancelled { return }
+                clutter += part.filter { r.clutter.contains($0.id) }; unread += r.unread.count
+                extraRows = rows(clutter); shotsUnread = unread + (old.count - from - part.count)
+            }
+            shotsLooking = false
         }
     }
 
@@ -201,6 +218,10 @@ struct CleanerView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }.tint(HandyColor.accent)
+                }
+                if shotsUnread > 0 {
+                    Text(shotsLooking ? String(format: L("Looking at %d older screenshots…"), shotsUnread) : String(format: L("%d screenshots not checked yet: still in iCloud. They stay."), shotsUnread))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("cleaner-unread")
                 }
                 Button { cleanPlan() } label: {
                     HStack { if busy { BusySpinner().tint(.white) }
@@ -253,7 +274,7 @@ struct CleanerView: View {
             .onChange(of: shotView) { _, _ in autoSelect() }
             .accessibilityIdentifier("shot-view")
             if peopleChecking {
-                let done = items.filter { hasPeople[$0.id] != nil }.count
+                let done = items.filter { hasPeople[$0.id] != nil || notChecked.contains($0.id) }.count
                 HStack(spacing: 6) {
                     ProgressView(value: Double(done), total: Double(max(1, items.count)))
                     Text("\(L("Checking for people")) \(done)/\(items.count)").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -261,6 +282,11 @@ struct CleanerView: View {
             } else if shotView != .all {
                 Text(L(shotView == .noPeople ? "Screenshots with no faces — all ticked, ready to delete." : "Screenshots with people in them — all ticked, ready to delete."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+            let left = items.filter { notChecked.contains($0.id) }.count
+            if left > 0 {
+                Label(String(format: L("%d screenshots not checked yet: still in iCloud. They stay."), left), systemImage: "icloud")
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -271,7 +297,7 @@ struct CleanerView: View {
         guard cat == .screenshots else { return }
         let protect: (PhotoCleaner.Item) -> Bool = { keepFavourites && $0.asset.isFavorite }
         switch shotView {
-        case .all: selected = Set(PhotoCleaner.beyondNewest(items, keep: keepN, protect: protect).map(\.id))
+        case .all: selected = Set(PhotoCleaner.beyondNewest(items, keep: keepN, protect: protect).map(\.id)).subtracting(notChecked)
         case .noPeople, .withPeople: selected = Set(shownItems.filter { !protect($0) }.map(\.id))
         }
     }
@@ -284,7 +310,8 @@ struct CleanerView: View {
         peopleChecking = true
         peopleTask = Task {
             for a in assets { if let c = await PeopleScan.shared.cached(a.localIdentifier) { hasPeople[a.localIdentifier] = c } }
-            await PeopleScan.shared.scan(assets) { id, has in hasPeople[id] = has }
+            notChecked = []
+            await PeopleScan.shared.scan(assets, unread: { id in notChecked.insert(id); selected.remove(id) }) { id, has in hasPeople[id] = has }
             if Task.isCancelled { return }
             peopleChecking = false
             if shotView != .all { autoSelect() }
@@ -324,8 +351,8 @@ struct CleanerView: View {
                 Text("\(L("You have")) \(items.count) \(L("screenshots.")) \(older.count) \(L("older ones would go — about")) \(PhotoCleaner.format(bytes)).")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 Button {
-                    selected = Set(older.map(\.id)); sortBySize = false
-                    note = "Selected \(older.count) older screenshot\(older.count == 1 ? "" : "s"). Scroll to check them, then tap Delete — iPhone asks you to confirm, and they stay in Recently Deleted for 30 days."
+                    selected = Set(older.map(\.id)).subtracting(notChecked); sortBySize = false
+                    note = "Selected \(selected.count) older screenshot\(selected.count == 1 ? "" : "s"). Scroll to check them, then tap Delete — iPhone asks you to confirm, and they stay in Recently Deleted for 30 days."
                 } label: {
                     Label("\(L("Select the")) \(older.count) \(L("older screenshots"))", systemImage: "checkmark.circle").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(busy).accessibilityIdentifier("keep-newest-select")
@@ -418,7 +445,7 @@ struct CleanerView: View {
             HStack(spacing: HandySpacing.s16) {
                 Button(L(selecting ? "Done" : "Select")) { selecting.toggle() }.textButton()
                 Button(L(allSelected ? "Deselect all" : "Select all")) {
-                    selected = allSelected ? [] : Set(all.map { $0.id })
+                    selected = allSelected ? [] : Set(all.map { $0.id }).subtracting(notChecked)
                 }.textButton()
                 Spacer()
                 Text("\(selectedItems.count) \(L("selected"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -587,6 +614,7 @@ private struct AssetThumb: View {
 
     private func load() {
         let o = PHImageRequestOptions(); o.deliveryMode = .opportunistic; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
+        // waits: nothing does; the tile fills in when the picture comes
         PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 300, height: 300), contentMode: .aspectFill, options: o) { im, info in
             if let im { img = im; unavailable = false }
             else if (info?[PHImageErrorKey] != nil) || (info?[PHImageCancelledKey] as? Bool == true) || (info?[PHImageResultIsInCloudKey] as? Bool == true) {

@@ -121,7 +121,8 @@ enum PageWatcher {
         req.setValue("text/html", forHTTPHeaderField: "Accept")
         if let etag { req.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         do {
-            let (data, resp) = try await session.data(for: req)
+            let ask = req
+            guard let (data, resp) = try await Deadline.wait(for: .network, 28, { () -> Result<(Data, URLResponse), Error> in do { return .success(try await session.data(for: ask)) } catch { return .failure(error) } })?.get() else { return .failed("The page took too long to answer.") }
             let http = resp as? HTTPURLResponse
             if http?.statusCode == 304 { return .unchanged }
             guard let code = http?.statusCode, (200..<300).contains(code) else { return .failed("The page didn't open (error \(http?.statusCode ?? 0)).") }

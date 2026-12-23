@@ -220,7 +220,7 @@ enum ChainFun {
         var faces: [CGRect] = []
         if style == "comic", let small = ctx.makeImage() {
             let req = VNDetectFaceRectanglesRequest()
-            try? VNImageRequestHandler(cgImage: small, orientation: .up).perform([req])
+            try? VNImageRequestHandler(cgImage: small, orientation: .up).look([req])
             faces = (req.results ?? []).map { o in
                 let b = o.boundingBox
                 return CGRect(x: b.minX * CGFloat(w), y: (1 - b.maxY) * CGFloat(h), width: b.width * CGFloat(w), height: b.height * CGFloat(h))
