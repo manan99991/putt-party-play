@@ -28,7 +28,7 @@ HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
-HandyToolsTests/SegmentsTests
+HandyToolsTests/SameFaultTests
 HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
