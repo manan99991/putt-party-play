@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,162
+             {Subject line} @53,200,344,212
+            Your answer @53,222,246,283
+             {Yes} @53,294,197,405
+             {Yes, but later} @218,294,531,420
+             {No, sorry, selected} @552,294,795,420
+             {Ask for details} @53,405,390,531
+             {Thank them} @411,405,705,531
+            Tone @53,541,129,602
+             {Clearer, selected} @53,613,265,724
+             {Friendlier} @286,613,539,739
+             {More formal} @560,613,857,739
+             {More casual} @53,724,347,850
+             {Confident} @368,724,624,850
+             {Apologetic} @645,724,920,850
+             {Neutral} @53,835,269,961
+            This phone has no on-device AI, so Tenzy does this with its built-in rules. @53,971,1027,1093
+             {Draft a clearer reply} @53,1119,1027,1256
+            Draft a clearer reply @343,1157,737,1218
+            Hi, /  / About “Can you send me the budget file by Friday?”: I'm sorry, but I can't this time. Happy to help another way if I can. /  / Thanks @85,1314,995,1741
+            A reply from your answer and their question. Check it before you send it. @85,1762,995,1884
+             {Copy} @85,1905,529,2042
+            Copy @257,1943,357,2004
+             {Share} @550,1905,995,2042
+            Share @715,1943,830,2004
+            ↺ Keep working on this version @117,2096,733,2157

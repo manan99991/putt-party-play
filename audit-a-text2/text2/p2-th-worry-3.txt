@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            What you can do @95,294,449,355
+            •   @95,371,144,432
+            Write each worry on its own line. Next to each, write the one thing you could do about it — or 'nothing right now'. @144,371,985,554
+            •   @95,570,144,631
+            Cross out the ones that are 'nothing right now'. What's left is your real list, and it's shorter. @144,570,985,753
+            Small first steps @95,869,438,930
+            1 @95,951,123,1012
+            Write down the one thing that would make tomorrow a bit lighter @149,951,893,1073
+            5 min @893,951,985,999
+            *Too big? Break it down @158,1039,531,1165
+            Ask next @53,1200,199,1248
+             {What should I do first?} @53,1264,1027,1401
+            What should I do first? @318,1302,763,1363
+             {How do I stop overthinking this?} @53,1417,1027,1554
+            How do I stop overthinking this? @226,1455,854,1516
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,1586,1027,1730
+             {Share} @53,1756,1027,1893
+            Share @483,1794,598,1855
+            *[field]  @53,1935,1027,2103
+            Ask a follow-up… @95,1999,444,2060
+             {Ask} @53,2124,1027,2261
+            Ask @503,2162,578,2223

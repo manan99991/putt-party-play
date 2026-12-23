@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,137
+            *[field] Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @53,200,1027,546
+            Paste @85,605,194,666
+            Clear @279,605,385,666
+            28 words · 7s read · grade 5 @53,724,478,785
+             {Fix} @53,796,191,907
+             {Rewrite} @212,796,433,922
+             {Shorten} @454,796,678,922
+             {Expand} @699,796,914,922
+             {Bullets} @53,907,262,1018
+             {Summarize} @283,907,561,1033
+             {Reply} @582,907,767,1033
+             {Subject line, selected} @53,1018,344,1144
+            This phone has no on-device AI, so Tenzy does this with its built-in rules. @53,1154,1027,1276
+             {Suggest subject lines} @53,1302,1027,1439
+            Suggest subject lines @333,1340,747,1401
+            Regarding: Send budget file / Question about send budget file / Send budget file by Friday / Follow-up: send budget file / Quick note on send budget file @85,1497,731,1802
+            Made from what the email talks about most. @85,1823,753,1884
+             {Copy} @85,1905,529,2042
+            Copy @257,1943,357,2004
+             {Share} @550,1905,995,2042
+            Share @715,1943,830,2004
+            ↺ Keep working on this version @117,2096,733,2157

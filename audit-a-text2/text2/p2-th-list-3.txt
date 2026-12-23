@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            *Too big? Break it down @158,200,531,241
+!! SMALL TARGET 373x41 Too big? Break it down
+            2 @95,223,123,284
+            Call the plumber @149,223,485,284
+            *Too big? Break it down @158,250,531,358
+            3 @95,358,123,419
+            Book dentist for Jan 8 at 9am @149,358,736,419
+            *Too big? Break it down @158,385,531,511
+            4 @95,493,123,554
+            Pay the rent @149,493,395,554
+            *Too big? Break it down @158,520,531,639
+             {Add dated steps to Calendar} @95,639,985,776
+            Add dated steps to Calendar @260,677,820,738
+            What I'd do @95,892,342,953
+            Do the quickest one first — it gets you moving. @95,964,985,1086
+            Ask next @53,1160,199,1208
+             {Which of these should I do first?} @53,1224,1027,1361
+            Which of these should I do first? @225,1262,855,1323
+             {Plan my day around these} @53,1377,1027,1514
+            Plan my day around these @287,1415,794,1476
+            Built-in answer, worked out on your phone. Nothing left your phone. A fuller AI-written answer comes to Android when an on-device model lands. @53,1546,1027,1690
+             {Share} @53,1716,1027,1853
+            Share @483,1754,598,1815
+            *[field]  @53,1895,1027,2063
+            Ask a follow-up… @95,1959,444,2020
+             {Ask} @53,2084,1027,2221
+            Ask @503,2122,578,2183
+!! TWICE Too big? Break it down x4

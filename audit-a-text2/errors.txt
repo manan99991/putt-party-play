@@ -1,0 +1,18 @@
+12-23 12:07:56.516 E/libc    ( 5090): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:07:56.516 E/libc    ( 5090): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:07:56.516 E/libc    ( 5090): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:07:56.516 E/libc    ( 5090): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:08:01.333 E/libc    ( 2761): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:08:01.333 E/libc    ( 2761): Access denied finding property "service.adb.tls.port"
+12-23 12:08:04.617 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:09:03.271 E/libc    ( 5931): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:09:03.271 E/libc    ( 5931): Access denied finding property "service.adb.tls.port"
+12-23 12:10:34.653 E/libc    ( 5931): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:10:34.654 E/libc    ( 5931): Access denied finding property "service.adb.tls.port"
+12-23 12:11:13.918 E/libc    ( 6101): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:11:13.918 E/libc    ( 6101): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:11:13.918 E/libc    ( 6101): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:11:13.918 E/libc    ( 6101): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:11:20.426 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:12:56.807 E/libc    ( 5931): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:12:56.811 E/libc    ( 5931): Access denied finding property "service.adb.tls.port"

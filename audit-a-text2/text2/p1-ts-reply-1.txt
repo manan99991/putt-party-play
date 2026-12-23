@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,137
+            *[field] Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @53,200,1027,407
+            Paste @85,466,194,527
+            Clear @279,466,385,527
+            28 words · 7s read · grade 5 @53,585,478,646
+             {Fix} @53,657,191,768
+             {Rewrite} @212,657,433,783
+             {Shorten} @454,657,678,783
+             {Expand} @699,657,914,783
+             {Bullets} @53,768,262,879
+             {Summarize} @283,768,561,894
+             {Reply, selected} @582,768,767,894
+             {Subject line} @53,879,344,1005
+            Your answer @53,1015,246,1076
+             {Yes} @53,1087,197,1198
+             {Yes, but later} @218,1087,531,1213
+             {No, sorry, selected} @552,1087,795,1213
+             {Ask for details} @53,1198,390,1324
+             {Thank them} @411,1198,705,1324
+            Tone @53,1334,129,1395
+             {Clearer, selected} @53,1406,265,1517
+             {Friendlier} @286,1406,539,1532
+             {More formal} @560,1406,857,1532
+             {More casual} @53,1517,347,1643
+             {Confident} @368,1517,624,1643
+             {Apologetic} @645,1517,920,1643
+             {Neutral} @53,1628,269,1754
+            This phone has no on-device AI, so Tenzy does this with its built-in rules. @53,1764,1027,1886
+             {Draft a clearer reply} @53,1912,1027,2049
+            Draft a clearer reply @343,1950,737,2011
+            Hi, /  / About “Can you send me the budget file by Friday?”: I'm sorry, but I can't this time. Happy to help another way if I can. /  / Thanks @85,2107,995,2274

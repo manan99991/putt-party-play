@@ -1,0 +1,69 @@
+===== text2 part 1
+> tool textstudio
+> type 0|hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan
+> back
+> tap Fix spelling & grammar
+> sleep 4
+> shot ts-fix
+  shot ts-fix
+> tap Clear
+> type 0|Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then.
+> back
+> tap Shorten
+> tap Make it shorter
+> sleep 3
+> shot ts-short
+  shot ts-short
+> tap Reply
+> tap No, sorry
+> tap Draft a
+> sleep 3
+> whole ts-reply
+  shot ts-reply-1
+  shot ts-reply-2
+> tap Subject line
+> sleep 1
+> tap Write subject||Suggest||subject
+> sleep 3
+> whole ts-subject
+  shot ts-subject-1
+  shot ts-subject-2
+> tap Rewrite
+> tap More formal
+> sleep 1
+> at 540|1900
+> sleep 3
+> whole ts-formal
+  shot ts-formal-1
+  shot ts-formal-2
+===== end text2 part 1
+===== text2 part 2
+> tool thinking
+> type 0|Plan a 3 day trip to Boston with two kids in March
+> back
+> tap Think it through
+> sleep 5
+> shot th-trip
+  shot th-trip
+> try New
+  tapped
+> type 0|I'm worried about my presentation tomorrow
+> back
+> tap Think it through
+> sleep 5
+> whole th-worry
+  shot th-worry-1
+  shot th-worry-2
+  shot th-worry-3
+  shot th-worry-4
+> try New
+  tapped
+> type 0|buy milk, call the plumber, book dentist for Jan 8 at 9am, pay the rent
+> back
+> tap Think it through
+> sleep 5
+> whole th-list
+  shot th-list-1
+  shot th-list-2
+  shot th-list-3
+===== end text2 part 2

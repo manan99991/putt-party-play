@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,137
+            *[field] Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @53,200,1027,203
+!! SMALL TARGET 974x3 Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then.
+            Paste @85,262,194,323
+            Clear @279,262,385,323
+            28 words · 7s read · grade 5 @53,381,478,442
+             {Fix} @53,453,191,564
+             {Rewrite, selected} @212,453,433,579
+             {Shorten} @454,453,678,579
+             {Expand} @699,453,914,579
+             {Bullets} @53,564,262,675
+             {Summarize} @283,564,561,690
+             {Reply} @582,564,767,690
+             {Subject line} @53,675,344,801
+             {Clearer} @53,796,265,907
+             {Friendlier} @286,796,539,922
+             {More formal, selected} @560,796,857,922
+             {More casual} @53,907,347,1033
+             {Confident} @368,907,624,1033
+             {Apologetic} @645,907,920,1033
+             {Neutral} @53,1018,269,1144
+            This phone has no on-device AI, so Tenzy does this with its built-in rules. @53,1154,1027,1276
+             {Rewrite — more formal} @53,1302,1027,1439
+            Rewrite — more formal @312,1340,769,1401
+            Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @85,1497,995,1741
+            Rewritten by Tenzy's built-in rules (this phone has no on-device AI). @85,1762,995,1884
+             {Copy} @85,1905,529,2042
+            Copy @257,1943,357,2004
+             {Share} @550,1905,995,2042
+            Share @715,1943,830,2004
+            ↺ Keep working on this version @117,2096,733,2157

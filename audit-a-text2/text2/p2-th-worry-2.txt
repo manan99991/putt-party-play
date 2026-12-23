@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,143
+!! SMALL TARGET 974x80 New
+             {New} @53,200,1027,280
+            New @494,200,586,242
+            Make it smaller, one piece at a time @95,874,985,1026
+            That's a heavy load, and it makes sense that it feels overwhelming. @95,1037,985,1159
+            You sound stressed — kept this calm and short. @95,1175,865,1223
+            What I'd do @95,1339,342,1400
+            Pick the smallest step above and do it today. Momentum beats a perfect plan. @95,1411,985,1533
+            What you can do @95,1649,449,1710
+            •   @95,1726,144,1787
+            Write each worry on its own line. Next to each, write the one thing you could do about it — or 'nothing right now'. @144,1726,985,1909
+            •   @95,1925,144,1986
+            Cross out the ones that are 'nothing right now'. What's left is your real list, and it's shorter. @144,1925,985,2108
+            Small first steps @95,2224,438,2274

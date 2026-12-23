@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,162
+            *[field] hey i cant make it to teh meeting tomorow becuase my car broke down. can we do thursday insted? write me at sam.taylor@example.com or see www.example.com/plan @53,221,1027,671
+            Paste @85,730,194,791
+            Clear @279,730,385,791
+            26 words · 6s read · grade 7 @53,849,478,910
+             {Fix, selected} @53,921,191,1032
+             {Rewrite} @212,921,433,1047
+             {Shorten} @454,921,678,1047
+             {Expand} @699,921,914,1047
+             {Bullets} @53,1032,262,1143
+             {Summarize} @283,1032,561,1158
+             {Reply} @582,1032,767,1158
+             {Subject line} @53,1143,344,1269
+             {Fix spelling & grammar} @53,1279,1027,1416
+            Fix spelling & grammar @313,1317,767,1378
+            Hey I can't make it to the meeting tomorrow because my car broke down. Can we do thursday instead? Write me at sam.taylor@example.com or see www.example.com/plan @85,1474,995,1779
+            Fixed misspellings and tidied spacing and capitals: 5 @85,1800,878,1861
+             {Copy} @85,1882,529,2019
+            Copy @257,1920,357,1981
+             {Share} @550,1882,995,2019
+            Share @715,1920,830,1981
+            ↺ Keep working on this version @117,2073,733,2134

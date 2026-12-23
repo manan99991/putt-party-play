@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Text Studio @418,101,663,162
+            *[field] Can you send me the budget file by Friday? The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @53,221,1027,671
+            Paste @85,730,194,791
+            Clear @279,730,385,791
+            28 words · 7s read · grade 5 @53,849,478,910
+             {Fix} @53,921,191,1032
+             {Rewrite} @212,921,433,1047
+             {Shorten, selected} @454,921,678,1047
+             {Expand} @699,921,914,1047
+             {Bullets} @53,1032,262,1143
+             {Summarize} @283,1032,561,1158
+             {Reply} @582,1032,767,1158
+             {Subject line} @53,1143,344,1269
+             {Make it shorter} @53,1279,1027,1416
+            Make it shorter @393,1317,688,1378
+            The board meets on Monday and we need the final numbers, the travel costs and the headcount before then. @85,1474,995,1657
+            Kept the most informative sentences. @85,1678,644,1739
+             {Copy} @85,1760,529,1897
+            Copy @257,1798,357,1859
+             {Share} @550,1760,995,1897
+            Share @715,1798,830,1859
+            ↺ Keep working on this version @117,1951,733,2012

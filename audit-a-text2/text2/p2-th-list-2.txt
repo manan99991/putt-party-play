@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Thinking tools @387,101,693,162
+            Your list, tidied @95,538,493,616
+            4 things to get done. @95,627,514,688
+            Your list @95,804,267,865
+            1 @95,886,123,947
+            Buy milk @149,886,325,947
+            *Too big? Break it down @158,913,531,1039
+            2 @95,1021,123,1082
+            Call the plumber @149,1021,485,1082
+            *Too big? Break it down @158,1048,531,1156
+            3 @95,1156,123,1217
+            Book dentist for Jan 8 at 9am @149,1156,736,1217
+            *Too big? Break it down @158,1183,531,1309
+            4 @95,1291,123,1352
+            Pay the rent @149,1291,395,1352
+            *Too big? Break it down @158,1318,531,1437
+             {Add dated steps to Calendar} @95,1437,985,1574
+            Add dated steps to Calendar @260,1475,820,1536
+            What I'd do @95,1690,342,1751
+            Do the quickest one first — it gets you moving. @95,1762,985,1884
+            Ask next @53,1958,199,2006
+             {Which of these should I do first?} @53,2022,1027,2159
+            Which of these should I do first? @225,2060,855,2121
+             {Plan my day around these} @53,2175,1027,2274
+            Plan my day around these @287,2213,794,2274
+!! TWICE Too big? Break it down x4
