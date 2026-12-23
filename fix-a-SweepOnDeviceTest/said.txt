@@ -1,1 +1,1 @@
-NEWWORK| takes several: [media, video, fitit, identify, codes, docs, scancsv, sorted, receipts, share, converter]; not: [planner: Next one doesn't bring the second]
+NEWWORK| takes several: [media, video, fitit, identify, codes, docs, scancsv, sorted, receipts, planner, share, converter]; not: []

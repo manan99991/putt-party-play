@@ -24,24 +24,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.SweepOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.noWordsUnderTheirSwitch(SweepOnDeviceTest.kt:75)
-
-INSTRUMENTATION_STATUS: stream=
-Error in noWordsUnderTheirSwitch(com.handytools.app.SweepOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.noWordsUnderTheirSwitch(SweepOnDeviceTest.kt:75)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=noWordsUnderTheirSwitch
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.SweepOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -67,24 +52,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.SweepOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.everyPickerTakesSeveral(SweepOnDeviceTest.kt:52)
-
-INSTRUMENTATION_STATUS: stream=
-Error in everyPickerTakesSeveral(com.handytools.app.SweepOnDeviceTest):
-java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.everyPickerTakesSeveral(SweepOnDeviceTest.kt:52)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=everyPickerTakesSeveral
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.SweepOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -101,25 +71,9 @@ INSTRUMENTATION_STATUS: test=nothingShowsThroughThePageOnTop
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 381.418
-There were 2 failures:
-1) noWordsUnderTheirSwitch(com.handytools.app.SweepOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.noWordsUnderTheirSwitch(SweepOnDeviceTest.kt:75)
-2) everyPickerTakesSeveral(com.handytools.app.SweepOnDeviceTest)
-java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at org.junit.Assert.assertEquals(Assert.java:146)
-	at com.handytools.app.SweepOnDeviceTest.everyPickerTakesSeveral(SweepOnDeviceTest.kt:52)
+Time: 276.754
 
-FAILURES!!!
-Tests run: 5,  Failures: 2
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
