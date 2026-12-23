@@ -1,1 +1,4 @@
-12-23 22:20:23.026 E/native  ( 5372): E0000 00:00:1798064423.026813    8074 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 23:14:14.525 E/native  ( 5320): E0000 00:00:1798067654.525552    8182 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 23:14:28.339 E/BufferQueueProducer(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16b0000003b,api:4,p:417,c:363) cancelBuffer: BufferQueue has been abandoned
+12-23 23:14:28.352 E/BufferQueueProducer(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16b0000003b,api:4,p:417,c:363) cancelBuffer: BufferQueue has been abandoned
+12-23 23:14:28.374 E/BufferQueueProducer(  363): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:16b0000003b,api:4,p:417,c:363) queueBuffer: BufferQueue has been abandoned
