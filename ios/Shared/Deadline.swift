@@ -202,6 +202,9 @@ enum OffPool {
     }
 }
 
+/// A value handed between tasks that nothing else touches meanwhile.
+struct Carried<T>: @unchecked Sendable { let v: T }
+
 extension VNImageRequestHandler {
     struct NoAnswer: Error {}
     /// `perform`, with a limit. Every look at a picture in Tenzy goes through here (a CI check sees to it).

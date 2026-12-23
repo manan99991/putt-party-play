@@ -143,11 +143,10 @@ enum AIEngine {
     /// of twenty questions doesn't wait twenty times. The caller always has its built-in way.
     static func ask<T>(_ seconds: Double, _ work: @escaping () async -> T?) async -> T? {
         guard Deadline.Pause.shared.open(.intelligence) else { return nil }
-        struct Box: @unchecked Sendable { let v: T? }
         nonisolated(unsafe) let go = work
-        let r = await Deadline.wait(for: .intelligence, seconds) { Box(v: await go()) }
+        let r = await Deadline.wait(for: .intelligence, seconds) { Carried(v: await go()) }
         if !Task.isCancelled { Deadline.Pause.shared.note(.intelligence, answered: r != nil) }
-        return r?.v
+        return r?.v ?? nil
     }
     #endif
 

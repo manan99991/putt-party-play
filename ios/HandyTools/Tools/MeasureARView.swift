@@ -694,7 +694,7 @@ struct MeasureARView: View {
     func snapshot() async -> UIImage? {
         guard let v = view else { return nil }
         nonisolated(unsafe) let view = v
-        return await Deadline.wait(for: .photos, 6) { @MainActor in await withCheckedContinuation { cont in
+        return await Deadline.wait(for: .photos, 6) { @MainActor () -> UIImage? in await withCheckedContinuation { (cont: CheckedContinuation<UIImage?, Never>) in
             view.snapshot(saveToHDR: false) { img in cont.resume(returning: img) }
         } } ?? nil
     }

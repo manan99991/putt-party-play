@@ -349,39 +349,44 @@ enum PhotoFinder {
             if kind == .any { matches = assets; looked = assets.count; finished = true; return }
             if kind == .photo { matches = assets.filter { !$0.mediaSubtypes.contains(.photoScreenshot) }; looked = assets.count; finished = true; return }
             let cache = await offMain { PhotoFinder.loadCache() }
-            var scored: [(PHAsset, Double)] = []
-            func take(_ a: PHAsset, _ s: PhotoFinder.Seen) {
-                let sc = PhotoFinder.score(s, for: kind)
-                guard sc >= PhotoFinder.threshold else { return }
-                // Newest first among the strong matches, so what you just photographed leads.
-                scored.append((a, sc)); scored.sort { ($0.0.creationDate ?? .distantPast) > ($1.0.creationDate ?? .distantPast) }
-                matches = scored.map(\.0)
-            }
+            self.kind = kind
             // What's known already, at once. Then the newest few hundred that aren't, carefully, in any language: the ones on the phone
             // first, the ones only in iCloud last and never for long. Older ones use what Search My Photos already read, so the
             // whole library is searched without reading 9,000 photos again.
-            var todo: [PHAsset] = []
+            var todo: [PHAsset] = [], known: [(PHAsset, Double)] = [], passed = 0
             for (n, a) in assets.enumerated() {
                 let mod = a.modificationDate?.timeIntervalSince1970 ?? 0
-                if let s = cache[a.localIdentifier], s.modified == mod { looked += 1; take(a, s) }
+                if let s = cache[a.localIdentifier], s.modified == mod { passed += 1; let sc = PhotoFinder.score(s, for: kind); if sc >= PhotoFinder.threshold { known.append((a, sc)) } }
                 else if n < limit { todo.append(a) }
                 else {
-                    looked += 1
+                    passed += 1
                     if let e = index[a.localIdentifier], e.readOK ?? true {
-                        take(a, PhotoFinder.Seen(modified: mod, labels: e.labels ?? [], text: String(e.text.prefix(1200)), faces: 0, codes: 0, screenshot: e.isScreenshot ?? a.mediaSubtypes.contains(.photoScreenshot)))
+                        let sc = PhotoFinder.score(PhotoFinder.Seen(modified: mod, labels: e.labels ?? [], text: String(e.text.prefix(1200)), faces: 0, codes: 0, screenshot: e.isScreenshot ?? a.mediaSubtypes.contains(.photoScreenshot)), for: kind)
+                        if sc >= PhotoFinder.threshold { known.append((a, sc)) }
                     }
                 }
             }
+            scored = known; matches = known.map(\.0); looked = passed       // newest first already
             let byID = Dictionary(todo.map { ($0.localIdentifier, $0) }, uniquingKeysWith: { a, _ in a }), bar = LiveBar(total: Double(todo.count)) { _, _ in }
             let r = await PhotoSweep.look(todo.map(SweepPhoto.init), cache: cache, bar: bar) { p, seen, _ in
                 await MainActor.run { [weak self] in guard let self, !Task.isCancelled else { return }; self.looked += 1; if let a = byID[p.id] { take(a, seen) } }
             }
-            bar.finish(); looked = max(looked, min(total, looked + r.stuck.count))
-            await offMain { PhotoFinder.saveCache(r.cache) }
+            bar.finish(); await offMain { PhotoFinder.saveCache(r.cache) }
+            if Task.isCancelled { return }
+            looked = total
             finished = true
         }
     }
 
+    private var scored: [(PHAsset, Double)] = []
+    private var kind = PhotoFinder.Kind.any
+    private func take(_ a: PHAsset, _ s: PhotoFinder.Seen) {
+        let sc = PhotoFinder.score(s, for: kind)
+        guard sc >= PhotoFinder.threshold else { return }
+        // Newest first, so what you just photographed leads.
+        scored.append((a, sc)); scored.sort { ($0.0.creationDate ?? .distantPast) > ($1.0.creationDate ?? .distantPast) }
+        matches = scored.map(\.0)
+    }
     func stop() { task?.cancel() }
 }
 
@@ -419,15 +424,14 @@ enum PhotoFetch {
     private static func ask<T>(cloud: Bool, still: Double?, progress: ((Double) -> Void)?, _ start: @escaping (_ moved: @escaping (Double) -> Void, _ done: @escaping (T?) -> Void) -> PHImageRequestID) async -> T? {
         let held = PhotoFinder.RequestHold()
         nonisolated(unsafe) let go = start, tell = progress
-        struct Box: @unchecked Sendable { let v: T? }
-        let r = await Deadline.moving(for: cloud ? .icloud : .photos, still: still) { beat -> Box in
-            Box(v: await withCheckedContinuation { c in
+        let r = await Deadline.moving(for: cloud ? .icloud : .photos, still: still) { beat -> Carried<T?> in
+            Carried(v: await withCheckedContinuation { (c: CheckedContinuation<T?, Never>) in
                 let reply = Reply(c)
                 held.id = go({ p in beat.at(p); tell?(p) }, { reply.give($0) })
             })
         }
         if r == nil { held.cancel() }
-        return r?.v
+        return r?.v ?? nil
     }
     static func data(_ a: PHAsset, cloud: Bool = true, still: Double? = nil, progress: ((Double) -> Void)? = nil) async -> (Data, String?)? {
         await ask(cloud: cloud, still: still, progress: progress) { moved, done in

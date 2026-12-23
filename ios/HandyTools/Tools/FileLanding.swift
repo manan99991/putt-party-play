@@ -185,7 +185,6 @@ enum FileLanding {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("given-\(UUID().uuidString.prefix(8))", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         // As long as it needs while it's coming in; half a minute without a sign and it's given up on (the page then says so).
-        nonisolated(unsafe) let p = p
         return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 if let url {

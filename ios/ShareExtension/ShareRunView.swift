@@ -276,7 +276,6 @@ final class ShareModel: ObservableObject {
 
     /// A shared file of one kind (a PDF), copied into the private folder under `name`.
     static func copyFile(_ p: NSItemProvider, type: UTType, to dir: URL, name: String) async -> URL? {
-        nonisolated(unsafe) let p = p
         return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 let dst = dir.appendingPathComponent(name)
@@ -297,7 +296,6 @@ final class ShareModel: ObservableObject {
         guard let type = types.first(where: { $0.conforms(to: .data) && !$0.conforms(to: .plainText) }) ?? types.first(where: { $0.conforms(to: .data) }) ?? types.first else { return nil }
         let slot = dir.appendingPathComponent(String(format: "%03d", n), isDirectory: true)
         try? FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
-        nonisolated(unsafe) let p = p
         return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let coming = p.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
                 if let url {
@@ -317,7 +315,6 @@ final class ShareModel: ObservableObject {
     }
 
     static func copyImage(_ p: NSItemProvider, to dir: URL, n: Int) async -> URL? {
-        nonisolated(unsafe) let p = p
         return await Deadline.moving(for: .icloud, still: 30) { beat in await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let coming = p.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
                 if let url {
