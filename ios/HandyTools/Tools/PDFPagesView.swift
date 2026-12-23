@@ -19,6 +19,10 @@ struct PDFPagesView: View {
     @State private var adding = false
     @State private var splitURLs: [URL] = []
     @State private var note: String?
+    @State private var before: [PDFPages.Item]?      // the pages as they were before the last removal
+    @State private var asking: Ask?
+    @State private var typed = ""
+    private enum Ask: Equatable { case keep, move(Int) }
 
     var body: some View {
         ToolPage(title: "Organize Pages",
@@ -78,6 +82,10 @@ struct PDFPagesView: View {
             }
             quickActions
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.success).frame(maxWidth: .infinity, alignment: .leading) }
+            if let before {
+                Button { items = before; self.before = nil; note = nil } label: { Label(L("Put it back"), systemImage: "arrow.uturn.backward") }.compactButton()
+                    .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("pages-undo")
+            }
             VStack(spacing: HandySpacing.s8) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { pos, item in row(pos, item) }
             }
@@ -98,6 +106,11 @@ struct PDFPagesView: View {
             Button(L("Choose a different PDF")) { reset() }.textButton().font(HandyFont.caption)
         }
         .onChange(of: items.map(\.id)) { _, _ in splitURLs = [] }
+        .alert(L(asking == .keep ? "Keep only these pages" : "Move to which place?"), isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } })) {
+            TextField(asking == .keep ? "1-3, 8" : "1", text: $typed).keyboardType(asking == .keep ? .numbersAndPunctuation : .numberPad)
+            Button(L(asking == .keep ? "Keep" : "Move")) { answer() }
+            Button(L("Cancel"), role: .cancel) { asking = nil }
+        } message: { Text(asking == .keep ? L("Page numbers as they stand now, like 1-3, 8. They come out in the order you write them.") : "1 – \(items.count)") }
     }
 
     private var quickActions: some View {
@@ -106,9 +119,10 @@ struct PDFPagesView: View {
                 .accessibilityIdentifier("pages-add")
             Button {
                 let before = items.count
+                let was = items
                 items.removeAll { PDFPages.looksBlank(thumbs[$0.index]) }
                 if items.isEmpty { items = PDFPages.items(pageCount: thumbs.count); note = "Every page looked blank, so nothing was removed." }
-                else { note = before == items.count ? "No blank pages found." : "Removed \(before - items.count) blank page\(before - items.count == 1 ? "" : "s")." }
+                else { if was.count != items.count { self.before = was }; note = before == items.count ? "No blank pages found." : "Removed \(before - items.count) blank page\(before - items.count == 1 ? "" : "s")." }
                 splitURLs = []
             } label: { Label(L("Drop blank pages"), systemImage: "doc.badge.ellipsis") }.compactButton()
                 .accessibilityIdentifier("pages-blank")
@@ -127,6 +141,8 @@ struct PDFPagesView: View {
                 }
             } label: { Label(L("Fix upside-down pages"), systemImage: "arrow.uturn.down") }.compactButton()
                 .accessibilityIdentifier("pages-upside")
+            Button { typed = ""; asking = .keep } label: { Label(L("Keep only…"), systemImage: "checklist") }.compactButton().disabled(items.count < 2)
+                .accessibilityIdentifier("pages-keep")
             Button { items.reverse(); splitURLs = []; note = nil } label: { Label(L("Reverse order"), systemImage: "arrow.up.arrow.down") }.compactButton()
             Button { for i in items.indices { items[i].rotation = PDFPages.normalized(items[i].rotation + 90) }; splitURLs = []; note = nil } label: { Label(L("Turn all"), systemImage: "rotate.right") }.compactButton()
         }
@@ -159,6 +175,19 @@ struct PDFPagesView: View {
         }
     }
 
+    private func answer() {
+        defer { asking = nil }
+        switch asking {
+        case .keep:
+            guard let n = PDFPages.numbers(typed, count: items.count) else { note = String(format: L("Write page numbers from 1 to %d, like 1-3, 8."), items.count); return }
+            before = items; items = n.map { PDFPages.Item(index: items[$0 - 1].index, rotation: items[$0 - 1].rotation) }; note = nil
+        case .move(let from):
+            guard let n = Int(typed.filter(\.isNumber)), (1...items.count).contains(n) else { note = String(format: L("Write a place from 1 to %d."), items.count); return }
+            items = PDFPages.moved(items, from: from, to: n - 1); note = nil
+        case nil: break
+        }
+    }
+
     private func row(_ pos: Int, _ item: PDFPages.Item) -> some View {
         HStack(spacing: HandySpacing.s12) {
             Image(uiImage: thumbs[item.index]).resizable().scaledToFit()
@@ -168,7 +197,10 @@ struct PDFPagesView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(L("Page")) \(pos + 1)").font(HandyFont.bodyStrong).lineLimit(1).fixedSize()
+                Button { typed = ""; asking = .move(pos) } label: {
+                    HStack(spacing: 4) { Text("\(L("Page")) \(pos + 1)").font(HandyFont.bodyStrong).lineLimit(1).fixedSize(); Image(systemName: "arrow.up.and.down").font(.caption2).foregroundStyle(HandyColor.accent) }
+                        .frame(minHeight: 30).contentShape(Rectangle())
+                }.buttonStyle(.plain).disabled(items.count < 2).accessibilityHint(L("Move to which place?")).accessibilityIdentifier("pages-move-\(pos + 1)")
                 if item.index != pos || item.rotation != 0 {
                     Text(item.rotation == 0 ? "\(L("was page")) \(item.index + 1)"
                                             : "\(L("was page")) \(item.index + 1) · \(item.rotation)°")
@@ -182,7 +214,7 @@ struct PDFPagesView: View {
                 iconButton("arrow.up", L("Move up"), disabled: pos == 0) { items.swapAt(pos, pos - 1) }
                 iconButton("arrow.down", L("Move down"), disabled: pos == items.count - 1) { items.swapAt(pos, pos + 1) }
                 iconButton("rotate.right", L("Rotate")) { items[pos].rotation = PDFPages.normalized(items[pos].rotation + 90) }
-                iconButton("trash", L("Remove page"), disabled: items.count == 1, tint: HandyColor.danger) { items.remove(at: pos) }
+                iconButton("trash", L("Remove page"), disabled: items.count == 1, tint: HandyColor.danger) { before = items; items.remove(at: pos) }
             }
         }
         .padding(HandySpacing.s8)
@@ -241,7 +273,7 @@ struct PDFPagesView: View {
     }
 
     private func reset() {
-        sourceData = nil; thumbs = PageImages(images: []); items = []; resultURL = nil; resultPreview = nil; errorText = nil; splitURLs = []; note = nil
+        sourceData = nil; thumbs = PageImages(images: []); items = []; resultURL = nil; resultPreview = nil; errorText = nil; splitURLs = []; note = nil; before = nil
     }
 
     private func run() {

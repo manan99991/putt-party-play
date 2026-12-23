@@ -71,10 +71,13 @@ enum SubFinder {
         var times: Int
         var cancelURL: URL?
         var known: Bool
-        var perYear: Double { yearly ? amount : amount * 12 }
-        var perMonth: Double { yearly ? amount / 12 : amount }
+        var weekly: Bool?
+        /// What it cost before, when the price has changed since.
+        var was: Double?
+        var perYear: Double { yearly ? amount : weekly == true ? amount * 52 : amount * 12 }
+        var perMonth: Double { perYear / 12 }
         /// When it should charge again: a month (or a year) after the last charge.
-        func next(cal: Calendar = .current) -> Date? { lastCharged.flatMap { cal.date(byAdding: yearly ? .year : .month, value: 1, to: $0) } }
+        func next(cal: Calendar = .current) -> Date? { lastCharged.flatMap { cal.date(byAdding: yearly ? .year : weekly == true ? .day : .month, value: !yearly && weekly == true ? 7 : 1, to: $0) } }
     }
 
     /// "$15.49", "15.49", "-15.49", "15,49 €", "£7.99" → the number. Statement money always has two decimals.
@@ -136,33 +139,66 @@ enum SubFinder {
 
     static let ignore = ["Balance", "Total", "Thank You", "Interest", "Transfer", "Deposit", "Atm", "Zelle", "Venmo", "Cash"]
 
-    /// The subscriptions: known services once each, plus unknown merchants that charged the same amount on two days.
+    /// How often it's charged, from the days it was: a week, a month or a year apart. nil: not enough to tell.
+    enum Every { case week, month, year }
+    static func every(_ days: [Date]) -> Every? {
+        let d = Array(Set(days.map { Calendar.current.startOfDay(for: $0) })).sorted()
+        guard d.count >= 2 else { return nil }
+        let gaps = zip(d.dropFirst(), d).map { $0.timeIntervalSince($1) / 86_400 }.sorted(), mid = gaps[gaps.count / 2]
+        if mid > 5.5, mid < 8.5, d.count >= 3 { return .week }      // twice in one week is only shopping
+        if mid > 330 { return .year }
+        return mid > 19 ? .month : nil
+    }
+
+    /// The subscriptions: known services, plus unknown merchants that charged the same amount again a month (or a week, three times) later.
     static func find(in text: String, now: Date = Date()) -> [Sub] {
-        let cs = charges(in: text, now: now)
-        let known = Set(services.map(\.name))
-        var subs: [String: Sub] = [:]
-        for c in cs where known.contains(c.name) {
-            let svc = services.first { $0.name == c.name }
-            let yearly = c.amount >= 60 && c.line.uppercased().contains("ANNUAL") || c.line.uppercased().contains("YEARLY")
-            if var s = subs[c.name] {
-                s.times += 1
-                if let d = c.date, d > (s.lastCharged ?? .distantPast) { s.lastCharged = d; s.amount = c.amount }
-                subs[c.name] = s
-            } else {
-                subs[c.name] = Sub(name: c.name, amount: c.amount, yearly: yearly, lastCharged: c.date, times: 1,
-                                   cancelURL: svc?.cancel.flatMap(URL.init(string:)), known: true)
+        let cs = charges(in: text, now: now), known = Set(services.map(\.name))
+        var out: [Sub] = []
+        for (name, all) in Dictionary(grouping: cs.filter { known.contains($0.name) }, by: \.name) {
+            // One service can bill twice in a month (Apple charges each app apart): those are two subscriptions. Another amount in
+            // another month is a new price.
+            let by = Dictionary(grouping: all) { String(format: "%.2f", $0.amount) }.values.map { g in (g, g.compactMap(\.date).max()) }
+                .sorted { ($0.1 ?? .distantPast, $0.0[0].amount) > ($1.1 ?? .distantPast, $1.0[0].amount) }
+            var kept: [(charges: [Charge], last: Date?, was: Double?)] = []
+            for (g, last) in by {
+                if let i = kept.firstIndex(where: { k in guard let a = k.last, let b = last else { return false }; return abs(a.timeIntervalSince(b)) > 20 * 86_400 && !g.contains { c in k.charges.contains { d in d.date == c.date } } }) {
+                    if kept[i].was == nil { kept[i].was = g[0].amount }
+                    kept[i].charges += g
+                } else { kept.append((g, last, nil)) }
+            }
+            let link = services.first { $0.name == name }?.cancel.flatMap(URL.init(string:))
+            for k in kept {
+                let amount = k.charges[0].amount, how = every(k.charges.compactMap(\.date))
+                let said = k.charges.contains { let u = $0.line.uppercased(); return u.contains("ANNUAL") || u.contains("YEARLY") }
+                out.append(Sub(name: kept.count == 1 ? name : "\(name) · \(money(amount))", amount: amount, yearly: said || how == .year, lastCharged: k.last, times: k.charges.count,
+                               cancelURL: link, known: true, weekly: how == .week ? true : nil, was: k.was))
             }
         }
-        // Unknown merchants: the same name and the same amount on at least two different dates.
+        // Unknown merchants: the same name and the same amount, coming back.
         let others = cs.filter { c in !known.contains(c.name) && !ignore.contains { c.name.localizedCaseInsensitiveContains($0) } }
-        let unknown = Dictionary(grouping: others) { "\($0.name)|\(String(format: "%.2f", $0.amount))" }
-        for (_, group) in unknown {
-            let days = Set(group.compactMap { $0.date.map { Calendar.current.startOfDay(for: $0) } })
-            guard days.count >= 2, let c = group.first else { continue }
-            let last = days.max()
-            subs[c.name] = Sub(name: c.name, amount: c.amount, yearly: false, lastCharged: last, times: group.count, cancelURL: nil, known: false)
+        for (_, group) in Dictionary(grouping: others, by: { "\($0.name)|\(String(format: "%.2f", $0.amount))" }) {
+            guard let how = every(group.compactMap(\.date)), let c = group.first else { continue }
+            out.append(Sub(name: c.name, amount: c.amount, yearly: how == .year, lastCharged: group.compactMap(\.date).max(), times: group.count, cancelURL: nil, known: false, weekly: how == .week ? true : nil))
         }
-        return subs.values.sorted { $0.perYear > $1.perYear }
+        return out.sorted { ($0.perYear, $1.name) > ($1.perYear, $0.name) }
+    }
+
+    /// A second card or an older page adds to what's here; the newer charge of the same subscription wins.
+    static func merged(_ old: [Sub], _ new: [Sub], hidden: Set<String> = []) -> [Sub] {
+        var by = Dictionary(old.map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
+        for n in new where !hidden.contains(n.name) {
+            guard let o = by[n.name] else { by[n.name] = n; continue }
+            var (late, early) = (n.lastCharged ?? .distantPast) >= (o.lastCharged ?? .distantPast) ? (n, o) : (o, n)
+            if abs(late.amount - early.amount) > 0.005 { late.was = early.amount } else if late.was == nil { late.was = early.was }
+            if let a = late.lastCharged, let b = early.lastCharged, a != b { let how = every([a, b]); if how == .year { late.yearly = true } }
+            late.times = max(o.times, n.times)
+            by[n.name] = late
+        }
+        return by.values.sorted { ($0.perYear, $1.name) > ($1.perYear, $0.name) }
+    }
+    /// The list in words, to send or keep.
+    static func words(_ subs: [Sub]) -> String {
+        (subs.map { "\($0.name): \(money($0.amount)) \(L($0.yearly ? "a year" : $0.weekly == true ? "a week" : "a month"))" } + ["", "\(L("Total")): \(money(subs.reduce(0) { $0 + $1.perYear })) \(L("a year"))"]).joined(separator: "\n")
     }
 
     static func howToCancel(_ s: Sub) -> URL {

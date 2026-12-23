@@ -64,12 +64,12 @@ enum ZipWriter {
 
     /// The same archive written straight to a file, a piece at a time: a 1 GB video goes in without ever being in memory
     /// (21 Dec: the whole of every file was, twice, which closes the app). nil when it worked.
-    static func write(_ files: [(name: String, url: URL)], to out: URL, progress: ((Double) -> Void)? = nil) -> Failure? {
+    static func write(_ files: [(name: String, url: URL)], to out: URL, folders: Bool = false, progress: ((Double) -> Void)? = nil) -> Failure? {
         guard !files.isEmpty else { return .empty }
         let sizes = files.map { ((try? FileManager.default.attributesOfItem(atPath: $0.url.path)[.size]) as? NSNumber)?.intValue ?? 0 }
         let total = sizes.reduce(0, +)
         guard files.count < 65_535, total < maxTotalBytes else { return .tooBig }
-        let names = uniqueNames(files.map(\.name)), (time, date) = dosStamp(Date())
+        let names = folders ? uniquePaths(files.map(\.name)) : uniqueNames(files.map(\.name)), (time, date) = dosStamp(Date())
         guard FileManager.default.createFile(atPath: out.path, contents: nil), let to = try? FileHandle(forWritingTo: out) else { return .cannotWrite }
         defer { try? to.close() }
         var central = Data(), offset = 0, done = 0
@@ -155,6 +155,17 @@ enum ZipWriter {
             seen.insert(name.lowercased())
             return name
         }
+    }
+
+    /// "Trip/day 1/a.jpg" keeps its folders; two of the same name in one folder are numbered. Never a path that climbs out ("..").
+    static func uniquePaths(_ raw: [String]) -> [String] {
+        let parts = raw.map { $0.replacingOccurrences(of: "\\", with: "-").split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty && $0 != "." && $0 != ".." } }
+        var out = raw
+        for (_, group) in Dictionary(grouping: parts.indices, by: { parts[$0].dropLast().joined(separator: "/").lowercased() }) {
+            let names = uniqueNames(group.map { parts[$0].last ?? "" })
+            for (i, n) in zip(group, names) { out[i] = (parts[i].dropLast() + [n]).joined(separator: "/") }
+        }
+        return out
     }
 
     // MARK: - Pieces
