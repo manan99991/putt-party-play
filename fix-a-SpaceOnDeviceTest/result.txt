@@ -1,0 +1,34 @@
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+Error in aFilmIn4k(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: nine isn't ten
+Error in theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError: nine isn't ten
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=manyAtOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=manyAtOnce
+INSTRUMENTATION_STATUS_CODE: 0
+java.lang.AssertionError
+java.lang.AssertionError
+java.lang.AssertionError: nine isn't ten
+FAILURES!!!
+Tests run: 5,  Failures: 3

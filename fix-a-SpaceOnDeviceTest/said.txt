@@ -1,0 +1,5 @@
+NEWWORK| film1080.mp4 is 45168578
+NEWWORK| film1080.mp4: left as it is
+NEWWORK| film4k.mp4 is 56412955
+NEWWORK| film4k.mp4: left as it is
+NEWWORK| counted 1 of 1 over 1 GB

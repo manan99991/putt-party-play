@@ -1,0 +1,144 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.SpaceOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:79)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:79)
+
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:80)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFilmIn4k(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:80)
+
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: nine isn't ten
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest):
+java.lang.AssertionError: nine isn't ten
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:88)
+
+INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=manyAtOnce
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manyAtOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,016.956
+There were 3 failures:
+1) aFilmIn1080(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:79)
+2) aFilmIn4k(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:80)
+3) theReminderForVideosOverOneGigabyte(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError: nine isn't ten
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.handytools.app.SpaceOnDeviceTest.theReminderForVideosOverOneGigabyte(SpaceOnDeviceTest.kt:88)
+
+FAILURES!!!
+Tests run: 5,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1
