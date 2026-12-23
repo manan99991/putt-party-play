@@ -59,7 +59,7 @@ class ToolsBTest {
     @Test fun aPageIsSummedUpInSentences() {
         val s = VoiceText.sumUp(lease, 3); assertEquals(s.toString(), 3, s.size)
         assertTrue(s.toString(), s.none { it.contains("RESIDENTIAL") || it.startsWith("Landlord") || it.startsWith("Tenant:") || it.contains("PETS") })
-        assertTrue("a sentence cut by the paper's edge is whole", VoiceText.sumUp(lease, 9).any { it.contains("12 months unless either party gives 60 days written notice") })
+        val all = VoiceText.sumUp(lease, 9); assertTrue("a sentence cut by the paper's edge is whole: $all", all.any { it.contains("12 months unless either party gives 60 days written notice") })
         assertEquals(listOf("Milk", "Eggs"), VoiceText.sumUp("Milk\nEggs", 3))
     }
 

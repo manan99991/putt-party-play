@@ -6,7 +6,8 @@ package com.handytools.app.tools
  */
 object Emails {
     private val plain = Regex("""[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}""")
-    private val torn = Regex("""([A-Za-z0-9_%+\-]+(?: ?\. ?[A-Za-z0-9_%+\-]+)*) ?[@©®] ?([A-Za-z0-9\-]+(?: ?\. ?[A-Za-z0-9\-]+)* ?\. ?[A-Za-z]{2,})(?![A-Za-z0-9])""")
+    /** Never a space on both sides of the @: that is "meet @ noon". */
+    private val torn = Regex("""([A-Za-z0-9_%+\-]+(?: ?\. ?[A-Za-z0-9_%+\-]+)*)(?:[@©®] ?| [@©®])([A-Za-z0-9\-]+(?: ?\. ?[A-Za-z0-9\-]+)* ?\. ?[a-z]{2,})(?![A-Za-z0-9])""")
 
     fun find(text: String): List<String> = text.lines().flatMap { l ->
         val whole = plain.findAll(l).map { it.value }.toList()

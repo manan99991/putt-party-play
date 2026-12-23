@@ -138,11 +138,12 @@ object VoiceText {
      * joined first; headings and "Tenant: …" labels aren't sentences and don't count as any.
      */
     fun sumUp(text: String, n: Int): List<String> {
-        val whole = ArrayList<String>()
+        val whole = ArrayList<String>(); var wide = 0     // how long the line above was on the paper
         for (raw in text.lines().map { it.trim() }) {
-            if (raw.isEmpty()) { whole += ""; continue }
+            if (raw.isEmpty()) { whole += ""; wide = 0; continue }
             val last = whole.lastOrNull().orEmpty()
-            if (last.isNotEmpty() && last.last() !in ".!?:;" && (raw.first().isLowerCase() || last.length > 60)) whole[whole.size - 1] = "$last $raw" else whole += raw
+            if (last.isNotEmpty() && last.last() !in ".!?:;" && (raw.first().isLowerCase() || wide > 60 && raw != raw.uppercase() && ":" !in raw.take(20))) whole[whole.size - 1] = "$last $raw" else whole += raw
+            wide = raw.length
         }
         val all = whole.flatMap { com.handytools.app.tools.textstudio.TextWork.sentences(it) }
         val real = all.filter { s -> s.split(Regex("\\s+")).size >= 5 && s.any { it.isLowerCase() } && (s.last() in ".!?\"”)" || s.split(' ').size >= 9) }
