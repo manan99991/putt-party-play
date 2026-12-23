@@ -1,0 +1,24 @@
+name: Room on the mini
+# What is on the Mac mini's disk that our own jobs made, and how much is free. It only looks.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/mini-room/**']
+permissions: { contents: read }
+concurrency: { group: mini-room, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Look
+        run: |
+          say() { sed 's/^/ROOM /'; }
+          df -h /System/Volumes/Data | tail -1 | awk '{print "free " $4 " of " $2}' | say
+          W="$(cd "$RUNNER_WORKSPACE/.." && pwd)"; cd "$W"
+          echo "the runner's work folder:" | say; du -sh . 2>/dev/null | say
+          du -xh -d 3 . 2>/dev/null | sort -rh | head -45 | say
+          echo "biggest files in it:" | say
+          find . -xdev -type f -size +50M -exec ls -lh {} + 2>/dev/null | awk '{print $5, $6, $7, $8, $9, $10, $11}' | sort -rh | head -30 | say
+          echo "the runner's own folder, outside work:" | say; du -xh -d 1 "$W/.." 2>/dev/null | sort -rh | head -12 | say
+          echo "in /tmp, of ours:" | say; ls -la /private/tmp 2>/dev/null | awk '{print $5, $9}' | sort -rn | head -20 | say
