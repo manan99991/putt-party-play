@@ -1,0 +1,70 @@
+
+#### sheet
+[001] receipts waiting: ‹ Back | ‹ Back | Receipts waiting | They wait here until you add or skip them. | HOT DOG | 20 Dec 2026 · 23.77 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | USB-C CABLE | 21 Dec 2026 · 183.58 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | Statenment Nov 21 - Dec 20 2026 | 21 Nov 2026 · 263.90 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | BANANAS | 18 Dec 2026 · 21.69 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | Store 1905 Plainfield IL | 19 Dec 2026 · 29.78 | Saved to your phone 23 Dec 2026 | Back | Home | Recents
+[002] receipt opened: ‹ Back | ‹ Back | Receipts waiting | They wait here until you add or skip them. | HOT DOG | 20 Dec 2026 · 23.77 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | USB-C CABLE | 21 Dec 2026 · 183.58 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | Statenment Nov 21 - Dec 20 2026 | 21 Nov 2026 · 263.90 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | BANANAS | 18 Dec 2026 · 21.69 | Saved to your phone 23 Dec 2026 | See the photo | See the photo | Skip | Skip | Store 1905 Plainfield IL | 19 Dec 2026 · 29.78 | Saved to your phone 23 Dec 2026 | Back | Home | Recents
+[003] added to sheet: ‹ Back | ‹ Back | Receipts waiting | Added to Expenses 2026-12. | Also read receipts saved as PDFs | Also read receipts saved as PDFs | Back | Home | Recents
+[]
+[004] my sheets: Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 6 entries · changed today | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[005] sheet open: Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 6 entries · changed today | Date   Merchant   Total   Tax   Currency | 2026-12-20   HOT DOG   23.77       | 2026-12-21   USB-C CABLE   183.58       | 2026-11-21   Statenment Nov 21 - Dec 20 2026   263.90       | 2026-12-18   BANANAS   21.69       | 2026-12-19   Store 1905 Plainfield IL   29.78       | 2026-12-23   Trattoria Da Marco   104.00       | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+    ~ sideways @(85, 899, 995, 1235)
+[006] sheet open lower: Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 6 entries · changed today | Date   Merchant   Total   Tax   Currency | 2026-12-20   HOT DOG   23.77       | 2026-12-21   USB-C CABLE   183.58       | 2026-11-21   Statenment Nov 21 - Dec 20 2026   263.90       | 2026-12-18   BANANAS   21.69       | 2026-12-19   Store 1905 Plainfield IL   29.78       | 2026-12-23   Trattoria Da Marco   104.00       | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+    ~ sideways @(85, 899, 995, 1235)
+[007] sheet send: Sharing 1 file | Expenses 2026-12.xlsx | No recommended people to share with | Quick Share | Tenzy | Drive | Messages | Bluetooth | Back | Home | Recents
+  share sheet: Sharing 1 file | Expenses 2026-12.xlsx | No recommended people to share with | Quick Share | Tenzy | Drive | Messages | Bluetooth | Back | Home | Recents
+
+#### counts
+[009] count results kept: Back | Recent results | The last 20 things your tools made. They stay on this phone until you clear them. | Nothing yet. Run a tool and its result appears here. | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[010] back from results kept: My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | autoruns on | 0 | results kept | 1 | sheet | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | Set reminder | Set reminder | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+  ?? no 'sheets' on screen
+[011] count sheets: Back | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 6 entries · changed today | Send | CSV | Rename | Undo last | Delete | Back | Back | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[012] back from sheets: My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | autoruns on | 0 | results kept | 1 | sheet | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | Set reminder | Set reminder | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[013] count helpers: ‹ Back | My tools | Nothing saved yet. Build one from the start screen and it lands here. | My sheets | 1 sheet your tools add to | Back | Home | Recents
+[014] back from helpers: My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | autoruns on | 0 | results kept | 1 | sheet | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | Set reminder | Set reminder | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[015] count autoruns on: Back | Home | Recents | Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos | My newest photos as one collage | Off | My week, as one short film | Off | Get my best new videos ready to post | Off
+[016] back from autoruns on: Back | Home | Recents | My stuff | Your helpers, autoruns, results and sheets, all in one place. | 0 | helpers | 0 | autoruns on | 0 | results kept | 1 | sheet | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | Set reminder | Set reminder | Home | Home | My stuff | My stuff | Settings | Settings
+
+#### calendar
+2 activities found:
+  Activity #0:
+    priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true
+    com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity
+  Activity #1:
+    priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true
+    com.tenzy.toolkit/com.handytools.app.MainActivity
+2 activities found:
+  Activity #0:
+    priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true
+    com.google.android.apps.messaging/.ui.conversation.LaunchConversationActivity
+  Activity #1:
+    priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true
+    com.tenzy.toolkit/com.handytools.app.MainActivity
+[017] a calendar day tapped: Back | Home | Recents | Open with | Tenzy | Calendar | Just once | Always
+
+#### rotate
+[018] sideways: Back | Home | Recents | Back | Collage | Collage | Pick 2 to 12 photos, choose a layout and where it's going (Story, Portrait, Square or Wide), and add a caption. Faces stay in frame. Made on your phone. | Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post. | Choose photos | Choose photos
+
+#### kill
+  picker: photos | This app can only access the photos you select / Recent / Photo taken on Dec 23, 2026, 11:50:06 AM / Photo taken on Dec 23, 2026, 11:50:03 AM / Photo taken on Dec 23, 2026, 11:37:10 AM / Photo taken on Dec 23, 2026, 11:34:07 AM / Photo taken on Dec 23, 2026, 1
+  pressed Add (2)
+[019] two photos: Back | File options | 2 files | Open | See each one here | Share or save them all | Send them on together | Each file | 1000000039.jpg | JPEG image · 1.1 MB | 1000000040.jpg | JPEG image · 1.2 MB | Back | Home | Recents
+[020] two photos after Android closed it: Back | File options | Nothing came through from that app. Try sharing it again, or open the file from the Files app. | Back | Home | Recents
+
+#### reminders
+[021] home ask reminder: Tenzy | The Everything App | remind me to call Mum tomorrow at 9am | Clear | Speak | Camera | Set this reminder | Explain the fine print | Terms and update emails in plain words | Medicine reminders | Dose alerts with a Taken button and refills | Add a funny moment | Record scratch, dramatic zoom, crickets… | Make a ringtone | Trim a clip into a ringtone | Notes from a meeting | Notes and to-dos from a meeting | Watch a price | Watch a shop's page, get told when it drops | Translate anything | Text, camera & conversation | Tune or test speakers | Tune an instrument, test speakers | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[022] home reminder set: Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Reminder set | Call Mum | Thu 24 Dec, 9:00 AM | Test it | Undo | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+    ~ small 974x47 '' @(53, 1939, 1027, 1986)
+
+#### feedback
+[023] rate: At a glance | Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | Tenzy | Google search | Google app | Voice search | Google Lens | Back | Home | Recents
+  ?? no 'Settings' on screen
+  ?? no 'Permissions' on screen
+[024] permissions: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+[025] privacy: Back | Home | Recents | Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report
+  ?? no 'Settings' on screen
+  ?? no 'Restore purchases' on screen
+  ?? no 'Terms of Service' on screen
+[027] terms of service: Back | Home | Recents | Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or fan noise to fall asleep to | Try it | Home | Home | My stuff | My stuff | Settings | Settings
+  ?? no 'Settings' on screen
+  ?? no 'Share Tenzy with a friend' on screen
+  share sheet: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+exit 0
