@@ -62,14 +62,15 @@ enum SmartVideos {
     /// saves nothing on the HEVC videos iPhones record). Aims for ~45% smaller, then shows before/after so the person
     /// keeps it only if the picture still looks good. nil when it can't be made meaningfully smaller.
     static func shrink(_ found: SmartRuns.Found, _ asset: PHAsset, progress: ((Double) -> Void)? = nil) async -> Result? {
-        guard let src = await avAsset(asset) else { note("couldn't open the video"); return nil }
+        // Coming down from iCloud is the first fifth of the bar; a video that's on the phone goes straight past it.
+        guard let src = await avAsset(asset, progress: { p in progress?(0.2 * p) }) else { note("couldn't open the video"); return nil }
         let before = found.bytes > 0 ? found.bytes : ((src as? AVURLAsset).flatMap { SizeTarget.fileSize($0.url) } ?? 0)
         guard before > 0 else { note("size unknown"); return nil }
         guard let url = (src as? AVURLAsset)?.url else { note("no readable file for this video"); return nil }
         // Target ~55% of the original — real space back, while the bitrate stays high enough to look great. The
         // reader/writer transcode (same engine as "Shrink to a size limit") derives the bitrate from this target.
         let target = max(5_000_000, Int(Double(before) * 0.55))
-        guard let made = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: progress) else {
+        guard let made = await SizeTarget.videoBestEffort(url: url, targetBytes: target, progress: { p in progress?(0.2 + 0.8 * p) }) else {
             note("couldn't shrink this video"); return nil
         }
         // Stage the result in our own folder (the Result's file lives there).

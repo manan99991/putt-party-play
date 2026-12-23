@@ -430,3 +430,38 @@ Proven on the build machine, runs 51230575243, 51233370532 and 51235465205 (last
 | 33 s on "photo 1 of 25" | iCloud photos were waited for up to 40 s each, in front of the others | Photos on the phone first, iCloud last (6 s each, 20 s in all), then "Try them"; Stop; second run instant | ReceiptSweepTests: 25 local photos 2.7 s; iCloud never answering: finds in 2.5 s, over in 15.6 s, never more than 2.9 s without a change |
 | "Today", "last 24 hours" | Receipts wait until dealt with | "New receipts into my expense sheet", "Receipts waiting", when taken and when saved; added or skipped never comes back | ReceiptSweepTests, SmartRunsTests, the review page read on screen |
 | One receipt three times | Same shop name was needed to call it a copy | Picture, total, date and tax count too; form words are not a shop; tax over 40% is held for a check; no blank dates; Remove and put back | ReceiptSweepTests, SendSheetTests |
+
+## Nothing waits for ever, nothing unread is deleted (23 Dec)
+
+One set of limits, `Shared/Deadline.swift`: a call that doesn't answer is left behind, never waited for. Work that may rightly be long (a video
+from iCloud, an export, a transcript) ends only when nothing has moved for a while. `.github/tools/no-endless-wait.py` fails the build on a new wait
+outside it. `StallTests` makes each dependency hang.
+
+**Offered for deleting: only what was really looked at**
+
+| Place | Before | Now |
+|---|---|---|
+| Tidy up photos | A screenshot that couldn't be opened counted as clutter | "Not checked yet", unticked, with Try them. Lists made by older versions are dropped |
+| Cleaner, screenshots older than a month | On, never looked at | Looked at with the same rule as Tidy up; people, receipts, tickets stay; the rest counted as not checked |
+| Cleaner, videos sent to you | On | Off until you switch it on |
+| Cleaner, No people / People / Keep my newest / Select all | An unopened screenshot was "no people" and ticked | Not in either list, never ticked, counted |
+| Burst frames (both) | Listed by iPhone's marks alone | Only frames that open on the phone |
+| Duplicates | Already right: both copies are read and compared | A damaged photo is skipped after 4 s |
+| Quick Sort | A photo could be swiped away before it had appeared | Delete works only once you can see it; "still in iCloud" with Try again |
+| Free up space, Shrink, Heavy videos | Already right: original and copy are both read and compared first | |
+
+**Every wait, and what it does now**
+
+| Waits for | Where | Limit | After it |
+|---|---|---|---|
+| Photos on the phone | all autoruns, finder, cleaner | 4 s a photo | next photo |
+| iCloud photos | receipts, cards, papers, collage, week film, finder, tidy | 6 s each, 20 s in all, last | named, with Try them; cards and papers are looked at again next run |
+| iCloud originals and videos | picker, Shrink, Free up space, heavy videos, ready to post, week film, Long Screenshot, Search My Photos | 20 s without progress | said so; the picker keeps what's ticked and shows progress and Stop |
+| Files from other apps, videos from Photos | file page, Share sheet, video tools | 30 s / 2 min without progress | said so |
+| Vision | all 50 places | 8 s (20 s a full page) | the quick reading, or "couldn't be read" with Try again; not asked again for half a minute after two silences |
+| Speech | Meeting Notes, Speech to Notes, captions, Voice memos autorun | model 45 s; then 45 s to 3 min without a word | the older recogniser, stretch by stretch; no stretch is skipped |
+| Apple Intelligence | every tool that asks it | 25 to 90 s, 8 s for a receipt | the built-in way |
+| Maps and addresses | Business Miles, contacts, nearby, drives, location | 6 to 10 s | typed miles, or no address |
+| Web | price watch, read a page, song names | 12 to 28 s | said so |
+| Exports | every video and sound tool | 60 s standing still (120 s joining sound) | the tool says it couldn't; half files are removed |
+
