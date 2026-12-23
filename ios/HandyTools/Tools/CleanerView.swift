@@ -25,7 +25,8 @@ struct CleanerView: View {
     @State private var note: String?
     @State private var extraRows: [PhotoCleaner.PlanRow] = []     // bursts, old screenshots, videos sent to you
     @State private var planOff: Set<String> = ["sent"]        // someone sent these to you: only you can say they can go
-    @State private var shotsUnread = 0, shotsLooking = false   // old screenshots not looked at yet: never in the plan
+    @State private var shotsLooking = false
+    @State private var shotsUnread = 0   // old screenshots not looked at yet: never in the plan
     @State private var notChecked: Set<String> = []
     @State private var planTask: Task<Void, Never>?
     @State private var freeBefore: Int64?

@@ -23,5 +23,5 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation -IDEBuildingContinueBuildingAfterErrors=YES > build.log 2>&1 || true
-          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -80 | sed 's/^/::error::/' || true
+          python3 ../.github/tools/compile-errors.py build.log || true
           grep -q "TEST BUILD SUCCEEDED" build.log
