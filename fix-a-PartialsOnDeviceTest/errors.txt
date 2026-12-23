@@ -1,2 +1,2 @@
-12-23 21:27:15.660 E/native  ( 5123): E0000 00:00:1798061235.660947    7241 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
-12-23 21:27:43.129 E/SurfaceFlinger(  348): [com.tenzy.toolkit/androidx.activity.ComponentActivity#1] rejecting buffer: bufWidth=1080, bufHeight=2400, front.active_legacy.{w=1079, h=2210}
+12-23 22:12:16.069 E/native  ( 4386): E0000 00:00:1798063936.069422    5298 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 22:12:45.818 E/SurfaceFlinger(  365): [com.tenzy.toolkit/androidx.activity.ComponentActivity#1] rejecting buffer: bufWidth=1080, bufHeight=2400, front.active_legacy.{w=1079, h=2210}
