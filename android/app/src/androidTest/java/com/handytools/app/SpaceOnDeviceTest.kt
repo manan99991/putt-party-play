@@ -73,8 +73,14 @@ class SpaceOnDeviceTest {
     private fun big(name: String) {
         val u = film(name); val s = size(u); settle(); android.util.Log.i("NEWWORK", "NEWWORK| $name is $s"); assertTrue("over 25 MB: $s", s > 25_000_000)
         find("shrinkvideos", "Find big videos"); assertTrue(h.until(30, name.substringBefore('.'))); shrink("Shrink 1"); assertTrue(h.until(2000, "You'll get back||None of these")); h.shot("$name-made")
-        android.util.Log.i("NEWWORK", "NEWWORK| $name: ${if (h.says("You'll get back")) "made smaller" else "left as it is"}"); assertTrue(h.says("You'll get back")); keep(); h.ui.wait(Until.findObject(By.text("Allow")), 30_000)!!.click(); assertTrue(h.until(20, "reclaimed"))
+        android.util.Log.i("NEWWORK", "NEWWORK| $name: ${if (h.says("You'll get back")) "made smaller" else "left as it is"}"); if (!h.says("You'll get back")) why(u, name); assertTrue(h.says("You'll get back")); keep(); h.ui.wait(Until.findObject(By.text("Allow")), 30_000)!!.click(); assertTrue(h.until(20, "reclaimed"))
         Thread.sleep(1500); val new = ids(videos).single(); assertTrue(size(new) < s * 8 / 10); android.media.MediaMetadataRetriever().run { setDataSource(h.ctx, new); assertTrue(getFrameAtTime(1_000_000) != null); android.util.Log.i("NEWWORK", "NEWWORK| $name now ${size(new)}, ${extractMetadata(18)} x ${extractMetadata(19)}"); release() }
+    }
+    /** Why nothing was offered: could the film be made again at all, how big, and how alike. */
+    private fun why(u: Uri, name: String) = kotlinx.coroutines.runBlocking {
+        val it = ShrinkEngine.candidates(h.ctx, true).first { c -> c.uri == u || c.name == name }
+        for (mime in listOf("video/hevc", "video/avc")) for (r in com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)) {
+            val f = com.handytools.app.tools.autoruns.HeavyVideos.encode(h.ctx, u, r, mime); android.util.Log.i("NEWWORK", "NEWWORK| $name $mime at $r: ${f?.length()} ${f?.let { o -> com.handytools.app.tools.autoruns.HeavyVideos.worstMatch(h.ctx, u, o, it.durationMs / 1000.0) }}"); f?.delete() }
     }
     @Test fun aFilmIn1080() = big("film1080.mp4")
     @Test fun aFilmIn4k() = big("film4k.mp4")
@@ -85,9 +91,9 @@ class SpaceOnDeviceTest {
         h.ctx.contentResolver.openFileDescriptor(u, "rw")!!.close(); inst.uiAutomation.executeShellCommand("content call --uri content://media --method scan_volume --arg external_primary").close(); Thread.sleep(6000)
         android.util.Log.i("NEWWORK", "NEWWORK| counted ${ShrinkEngine.gigVideos(h.ctx)} of 1 over 1 GB"); assertEquals("counted for real", 1, ShrinkEngine.gigVideos(h.ctx)); h.ctx.contentResolver.delete(u, null, null)
         ShrinkReminder.set(h.ctx, false, 10); h.open("shrinkvideos"); h.find("When I have lots of videos over 1 GB"); h.ui.findObjects(By.checkable(true)).maxBy { it.visibleBounds.top }.click(); h.ui.wait(Until.findObject(By.text("Allow")), 2500)?.click(); Thread.sleep(800)
-        assertTrue("on", ShrinkReminder.on(h.ctx)); h.shot("giga-on"); ShrinkEngine.countStand = 9; ShrinkReminder.check(h.ctx); assertFalse("nine isn't ten", shade("videos over 1 GB"))
+        assertTrue("on", ShrinkReminder.on(h.ctx)); h.shot("giga-on"); ShrinkEngine.countStand = 9; ShrinkReminder.check(h.ctx); assertFalse("nine isn't ten", shade("You have "))
         ShrinkEngine.countStand = 12; ShrinkReminder.check(h.ctx); assertTrue("told", shade("You have 12 videos over 1 GB")); h.ui.openNotification(); h.shot("giga-note"); h.ui.wait(Until.findObject(By.textContains("You have 12 videos")), 5000).click(); assertTrue("a tap opens the page", h.until(15, "Find big videos")); h.shot("giga-opened")
-        ShrinkReminder.check(h.ctx); assertFalse("once a day", shade("videos over 1 GB")); ShrinkReminder.set(h.ctx, false, 10)
+        ShrinkReminder.check(h.ctx); assertFalse("once a day", shade("You have ")); ShrinkReminder.set(h.ctx, false, 10)
     }
     private fun shade(t: String): Boolean { h.ui.openNotification(); val y = h.ui.wait(Until.hasObject(By.textContains(t)), 4000) == true; h.ui.pressBack(); Thread.sleep(800); return y }
 }

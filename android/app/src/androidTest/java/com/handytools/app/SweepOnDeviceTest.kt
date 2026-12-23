@@ -46,7 +46,7 @@ class SweepOnDeviceTest {
             inst.runOnMainSync { PickLine.clear(); KeptPages.drop(KeptPages.of(h.ctx, o.route)); com.handytools.app.tools.scancsv.DataGrabSession.text = "" }
             h.offer = o.files(); h.open(o.route); o.first?.let { h.tap(it) }; h.tap(o.pick)
             assertTrue("no '1 of 3'", h.until(30, "1 of 3")); var ok = false; val end = System.currentTimeMillis() + 60_000
-            while (!ok && System.currentTimeMillis() < end) { h.ui.findObject(By.text("Next one"))?.takeIf { it.isEnabled || it.parent?.isEnabled == true }?.click(); Thread.sleep(1200); ok = h.says("2 of 3") }
+            while (!ok && System.currentTimeMillis() < end) { if (o.route == "planner") h.ui.findObject(By.text("Cancel"))?.let { it.click(); Thread.sleep(800) }; h.ui.findObject(By.text("Next one"))?.takeIf { it.isEnabled || it.parent?.isEnabled == true }?.click(); Thread.sleep(1200); ok = h.says("2 of 3") }
             assertTrue("Next one doesn't bring the second", ok); seen += o.route
         }.onFailure { e -> Shots.save("sweep-${o.route}"); out += "${o.route}: ${e.message}" }
         android.util.Log.i("NEWWORK", "NEWWORK| takes several: $seen; not: $out"); assertEquals(emptyList<String>(), out)
@@ -67,11 +67,11 @@ class SweepOnDeviceTest {
         h.ui.pressBack(); Thread.sleep(1500); h.open("docs"); h.tap("Scan"); assertTrue("offered again", h.until(15, "Go on with your last scan")); assertTrue(h.says("2 pages")); h.shot("scan-again"); h.tap("Go on with your last scan"); assertTrue(h.find("Export PDF (2 pages, searchable)") != null)
     }
     @Test fun noWordsUnderTheirSwitch() {
-        val out = ArrayList<String>()
+        val out = ArrayList<String>(); inst.runOnMainSync { com.handytools.app.tools.planner.PlannerStore.add(h.ctx, listOf(com.handytools.app.tools.planner.PlannerLogic.Entry(text = "Bring the blue folder", list = "Home"))) }
         for (scale in listOf("1.0", "1.3", "2.0")) { sh("settings put system font_scale $scale"); Thread.sleep(2500)
-            for ((route, words) in listOf("planner" to "A note at 8:00", "cards" to "My cards have a back side")) { h.open(route); val t = h.find(words); if (t == null) { out += "$route $scale: not there"; continue }
+            for ((route, words) in listOf("planner" to "A note at 8:00", "cards" to "My cards have a back side")) { h.open(route); h.find(words); val t = h.ui.findObjects(By.textStartsWith(words)).firstOrNull { !it.isCheckable }; if (t == null) { out += "$route $scale: not there"; continue }
                 val a = t.visibleBounds; val sw = h.ui.findObjects(By.checkable(true)).map { it.visibleBounds }.filter { it.centerY() in a.top - 60..a.bottom + 60 }; h.shot("switch-$route-$scale")
-                if (sw.isEmpty()) out += "$route $scale: no switch"; for (s in sw) if (android.graphics.Rect.intersects(a, s) && !s.contains(a)) out += "$route $scale: words $a, switch $s"; if (sw.any { it.right > h.ui.displayWidth }) out += "$route $scale: off the edge" } }
+                if (sw.isEmpty()) out += "$route $scale: no switch"; for (s in sw) if (android.graphics.Rect.intersects(a, s)) out += "$route $scale: words $a, switch $s"; if (sw.any { it.right > h.ui.displayWidth }) out += "$route $scale: off the edge" } }
         assertEquals(emptyList<String>(), out)
     }
 }

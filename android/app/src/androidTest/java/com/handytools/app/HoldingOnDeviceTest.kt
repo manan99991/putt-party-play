@@ -34,6 +34,8 @@ class HoldingOnDeviceTest {
     private fun asset(n: String) = File(h.room, n).also { f -> inst.context.assets.open("tools-a/$n").use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun last(t: String) { h.ui.findObjects(By.text(t)).maxBy { it.visibleBounds.top }.click(); Thread.sleep(300) }
     private fun cut(secs: Int): File { asset("long.mp4"); return File(h.room, "part.mp4").also { o -> kotlinx.coroutines.runBlocking { com.handytools.app.tools.builder.VideoSteps.trim(h.ctx, Uri.fromFile(File(h.room, "long.mp4")), 0, secs * 1000L)!!.copyTo(o, true) } } }
+    /** A film big enough to take a while: made by the workflow, the fixture itself when it isn't there. */
+    private fun film(): File { val o = File(h.room, "film.mp4"); android.os.ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand("cat /data/local/tmp/audit/fixtures/film1080.mp4")).use { i -> o.outputStream().use { i.copyTo(it) } }; return if (o.length() > 1_000_000) o else asset("long.mp4") }
     /** Closed at once; [going] when it was still at work then. */
     private fun leaves(route: String, done: String, secs: Int, back: String, ok: (List<File>) -> Boolean) {
         val going = !h.says(done); h.ui.pressBack(); Thread.sleep(1500); android.util.Log.i("NEWWORK", "NEWWORK| $route closed while ${if (going) "at work" else "ALREADY DONE"}"); assertTrue("$route was still at work when it was closed", going)
@@ -50,7 +52,7 @@ class HoldingOnDeviceTest {
         leaves("pdfsearchable", "Searchable now", 240, "Searchable now") { it.size == 1 && it[0].extension == "pdf" && com.handytools.app.tools.pdf.PdfMarkup.text(h.ctx, it[0]).contains("garden") }
     }
     @Test fun fitUnderALimit() {
-        h.offer = listOf(cut(40)); h.open("fitit"); h.tap("From Photos"); assertTrue(h.until(30, "Where is it going?")); h.tap("200 KB||500 KB||1 MB"); h.tap("Fit under")
+        h.offer = listOf(film()); h.open("fitit"); h.tap("From Photos"); assertTrue(h.until(30, "Where is it going?")); h.tap("1 MB"); h.tap("Fit under 1 MB")
         leaves("fitit", "Down from", 240, "Down from") { it.size == 1 && it[0].extension == "mp4" && it[0].length() > 1000 }
     }
     @Test fun scrubberVideo() {
@@ -62,7 +64,7 @@ class HoldingOnDeviceTest {
         leaves("gifmaker", "GIF ready", 240, "GIF ready") { it.size == 1 && it[0].extension == "gif" && BitmapFactory.decodeFile(it[0].path) != null }
     }
     @Test fun socialVideo() {
-        h.offer = listOf(cut(20)); h.open("post"); h.tap("Choose a video"); Thread.sleep(1000)
+        h.offer = listOf(film()); h.open("post"); h.tap("Choose a video")
         leaves("post", "Ready for", 300, "Ready for") { it.isNotEmpty() && it.all { f -> f.extension == "mp4" && f.length() > 1000 } }
     }
     @Test fun animate() {
