@@ -4,6 +4,11 @@ INSTRUMENTATION_STATUS: test=threeShotsStayInTheirOrder
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Different PDF||Choose a PDF
+Error in theSizeIsTheLastFilesOwn(com.handytools.app.StitchFitOnDeviceTest):
+java.lang.AssertionError: on the page: Different PDF||Choose a PDF
 INSTRUMENTATION_STATUS: test=theSizeIsTheLastFilesOwn
-INSTRUMENTATION_STATUS_CODE: 0
-OK (2 tests)
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: on the page: Different PDF||Choose a PDF
+FAILURES!!!
+Tests run: 2,  Failures: 1
