@@ -12,6 +12,8 @@ struct VoiceNotesView: View {
     @State private var query = ""
     @State private var showLanguages = false
     @State private var note: String?
+    /// The note these words are kept in, from the first sentence on.
+    @State private var keptID: UUID?
 
     private var overQuota: Bool { !Usage.hasRoom("audio", limit: Limits.freeAudioPerDay) }
 
@@ -41,7 +43,7 @@ struct VoiceNotesView: View {
                     Button { toggle() } label: { Label(speech.running ? "Stop" : (speech.transcript.isEmpty ? "Record" : "Continue"), systemImage: speech.running ? "stop.fill" : "mic.fill").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(overQuota && !speech.running)
                     Button { showLanguages = true } label: { Image(systemName: "globe").accessibilityLabel(L("Language")).frame(width: 36, height: 36) }.compactButton()
-                    if !speech.transcript.isEmpty && !speech.running { Button(role: .destructive) { speech.clear(); summary = []; todos = [] } label: { Image(systemName: "trash").accessibilityLabel(L("Clear transcript")).frame(width: 36, height: 36) }.compactButton() }
+                    if !speech.transcript.isEmpty && !speech.running { Button(role: .destructive) { throwAway(); speech.clear(); summary = []; todos = [] } label: { Image(systemName: "trash").accessibilityLabel(L("Clear transcript")).frame(width: 36, height: 36) }.compactButton() }
                 }
                 if !store.isPremium { QuotaChip(name: "audio", limit: Limits.freeAudioPerDay).environmentObject(store) }
                 if overQuota && !speech.running { LimitReachedBanner(message: "You've used today's \(Limits.freeAudioPerDay) free recordings.") }
@@ -87,7 +89,7 @@ struct VoiceNotesView: View {
             }
             Text(L(speech.onDevice ? "Transcribed on your phone; the recording is never uploaded." : "This phone can't write out that language by itself. Pick another one.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
-        .onDisappear { speech.stop() }
+        .keepsWords(speech, in: notes, id: $keptID)
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }
     }
 
@@ -143,11 +145,41 @@ struct VoiceNotesView: View {
         s.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " •-*☐0123456789.)")) }.filter { $0.count > 2 }
     }
 
+    /// The bin beside Record: into Recently deleted, like any note.
+    private func throwAway() { if let n = notes.items.first(where: { $0.id == keptID }) { notes.delete(n) }; keptID = nil }
+
     private func save() {
         let title = (summary.first ?? TextTools.sentences(speech.transcript).first ?? "Voice note").prefix(60)
-        notes.add(VoiceNote(title: String(title), text: speech.transcript, summary: summary, todos: todos))
+        var n = notes.items.first { $0.id == keptID } ?? VoiceNote(title: "", text: "", summary: [], todos: [])
+        n.title = String(title); n.text = speech.transcript; n.summary = summary; n.todos = todos
+        notes.put(n); keptID = n.id
         HandyHaptics.success()
     }
+}
+
+/// Words spoken into a live page are in the saved notes from the first sentence, not only after "Save note": Back, a call, another app or
+/// Tenzy being closed loses nothing (23 Dec).
+private struct KeepWords: ViewModifier {
+    @ObservedObject var speech: SpeechStream
+    let notes: VoiceNoteStore
+    @Binding var id: UUID?
+    var title: String?
+    private func keep() { let words = speech.transcript; if words.isEmpty { id = nil } else { id = notes.keep(words, id: id, title: title) } }
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: speech.committed.count) { _, _ in keep() }
+            .onChange(of: speech.running) { _, on in if !on { keep() } }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in keep() }
+            .onDisappear {
+                speech.stop(); keep()
+                // The last words can arrive a moment after the stop.
+                let s = speech, n = notes, was = id, name = title
+                Task { @MainActor in try? await Task.sleep(for: .seconds(2)); if !s.transcript.isEmpty { _ = n.keep(s.transcript, id: was, title: name) } }
+            }
+    }
+}
+extension View {
+    func keepsWords(_ speech: SpeechStream, in notes: VoiceNoteStore, id: Binding<UUID?>, title: String? = nil) -> some View { modifier(KeepWords(speech: speech, notes: notes, id: id, title: title)) }
 }
 
 struct VoiceNote: Identifiable, Codable {
@@ -161,6 +193,16 @@ struct VoiceNote: Identifiable, Codable {
     nonisolated private static func load() -> [VoiceNote] { (try? SafeList.decode([VoiceNote].self, from: Data(contentsOf: url))) ?? [] }
     private func persist() { try? JSONEncoder().encode(items).write(to: Self.url) }
     func add(_ n: VoiceNote) { items.insert(n, at: 0); persist() }
+    /// The note in its place, or as a new one.
+    func put(_ n: VoiceNote) { if let i = items.firstIndex(where: { $0.id == n.id }) { items[i] = n; persist() } else { add(n) } }
+    /// Words as they're spoken. The first call makes the note, the next ones add to it. Returns its id.
+    func keep(_ words: String, id: UUID?, title: String? = nil) -> UUID? {
+        let t = words.trimmingCharacters(in: .whitespacesAndNewlines); guard t.count > 2 else { return id }
+        var n = items.first { $0.id == id } ?? VoiceNote(title: "", text: "", summary: [], todos: [])
+        guard n.text != t else { return n.id }
+        n.text = t; if n.summary.isEmpty { n.title = title ?? String((TextTools.sentences(t).first ?? L("Voice note")).prefix(60)) }
+        put(n); return n.id
+    }
     func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n); items.removeAll { $0.id == n.id }; persist() }
     /// From Recently deleted.
     func restore(_ n: VoiceNote) { if !items.contains(where: { $0.id == n.id }) { items.append(n); items.sort { $0.date > $1.date }; persist() } }

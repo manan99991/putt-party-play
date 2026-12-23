@@ -164,11 +164,13 @@ enum AudioNamer {
         return safe.isEmpty ? "Audio" : String(safe.prefix(80))
     }
 
+    /// A file with no date in it often says 1904 or 1970, the day its clock starts from.
+    static func real(_ d: Date) -> Bool { d.timeIntervalSince1970 > 631_152_000 && d.timeIntervalSinceNow < 2 * 86_400 }
     private static func recordedDate(_ url: URL) async -> Date {
         let items = (try? await AVURLAsset(url: url).load(.commonMetadata)) ?? []
         if let d = items.first(where: { $0.commonKey == .commonKeyCreationDate }),
-           let v = try? await d.load(.dateValue) { return v }
-        return (try? url.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? Date()
+           let v = try? await d.load(.dateValue), real(v) { return v }
+        return (try? url.resourceValues(forKeys: [.creationDateKey]).creationDate).flatMap { real($0) ? $0 : nil } ?? Date()
     }
 
     static func dayLine(_ d: Date) -> String {

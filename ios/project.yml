@@ -336,6 +336,7 @@ targets:
       - HandyTools/Engines/PassportCheck.swift
       - HandyTools/Engines/GrayPixels.swift
       - HandyTools/Engines/Scrubber.swift
+      - HandyTools/Engines/SplitNumbers.swift
       - HandyTools/Engines/ScamAnalyzer.swift
       - HandyTools/Engines/LinkCleaner.swift
       - HandyTools/Engines/PriceBrain.swift

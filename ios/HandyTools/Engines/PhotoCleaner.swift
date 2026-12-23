@@ -206,6 +206,7 @@ enum PhotoCleaner {
         }
         groups += seededGroups(count: videos.count, matches: videoMatches).map { $0.map { Item(asset: videos[$0], bytes: estimatedBytes(of: videos[$0])) } }
         progress(1)
+        if scanLimit == nil { copies = groups.map { $0.map(\.id) } }
         return DupScan(groups: groups, skipped: skipped, photos: photos.count, videos: videos.count)
     }
 
@@ -439,7 +440,14 @@ enum PhotoCleaner {
 
     // MARK: delete (iOS shows the confirmation and performs it)
 
-    static func delete(_ assets: [PHAsset]) async -> Bool {
+    /// Every way Tenzy deletes photos ends here, so this is where the last copy is kept: of photos known to be copies of each other, one
+    /// always stays, whatever was ticked (23 Dec: Select all in Duplicates ticked every copy). `spared` says how many stayed.
+    static func delete(_ asked: [PHAsset]) async -> Bool {
+        let ids = asked.map(\.localIdentifier), groups = copies.filter { !Set($0).isDisjoint(with: ids) }
+        var there = Set<String>()
+        if !groups.isEmpty { PHAsset.fetchAssets(withLocalIdentifiers: groups.flatMap { $0 }, options: nil).enumerateObjects { a, _, _ in there.insert(a.localIdentifier) } }
+        let stay = lastCopies(of: ids, groups: groups, there: there), assets = asked.filter { !stay.contains($0.localIdentifier) }
+        spared = stay.count
         guard !assets.isEmpty else { return false }
         return await withCheckedContinuation { cont in      // waits: a person (iPhone's own Delete question)
             PHPhotoLibrary.shared().performChanges {
@@ -447,6 +455,28 @@ enum PhotoCleaner {
             } completionHandler: { ok, _ in cont.resume(returning: ok) }
         }
     }
+
+    /// The ones that must stay: the first (best) of each group whose every copy still on the phone was ticked. Pure.
+    static func lastCopies(of ticked: [String], groups: [[String]], there: Set<String>) -> Set<String> {
+        let ticked = Set(ticked)
+        return Set(groups.compactMap { g -> String? in
+            let left = g.filter { there.contains($0) }
+            return left.count > 1 && left.allSatisfy(ticked.contains) ? left.first : nil
+        })
+    }
+    nonisolated(unsafe) private(set) static var spared = 0
+
+    /// Which photos are copies of each other, from the last look through the library; kept, so it's known after Tenzy was closed too.
+    static var copies: [[String]] {
+        get { copiesLock.lock(); defer { copiesLock.unlock() }
+            if let known { return known }
+            let k = (try? Data(contentsOf: copiesURL)).flatMap { try? JSONDecoder().decode([[String]].self, from: $0) } ?? []; known = k; return k }
+        set { copiesLock.lock(); known = newValue; copiesLock.unlock()
+            if let d = try? JSONEncoder().encode(newValue) { try? d.write(to: copiesURL, options: .atomic) } }
+    }
+    nonisolated(unsafe) private static var known: [[String]]?
+    private static let copiesLock = NSLock()
+    private static var copiesURL: URL { FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("photo-copies.json") }
 
     static func format(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)

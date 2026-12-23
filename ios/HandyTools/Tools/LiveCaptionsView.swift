@@ -6,6 +6,8 @@ import SwiftUI
 struct LiveCaptionsView: View {
     @StateObject private var speech = SpeechStream()
     @StateObject private var speaker = Speaker()
+    @StateObject private var notes = VoiceNoteStore()
+    @State private var keptID: UUID?
     @AppStorage("captions.size") private var fontSize = 28.0
     @State private var reply = ""
     @State private var showLanguages = false
@@ -66,7 +68,8 @@ struct LiveCaptionsView: View {
             Text(L(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This phone can't write out that language by itself. Pick another one."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
-        .onDisappear { speech.stop(); speaker.stop() }
+        .keepsWords(speech, in: notes, id: $keptID, title: L("Live Captions") + ", " + Date().formatted(date: .abbreviated, time: .shortened))
+        .onDisappear { speaker.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }
     }
 

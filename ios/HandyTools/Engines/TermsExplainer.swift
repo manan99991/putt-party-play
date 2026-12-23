@@ -34,11 +34,13 @@ enum TermsExplainer {
              meaning: "You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it.", watch: true),
         Rule(id: "fees", pattern: #"\b(fee|fees|surcharge|penalty|late charge)\b"#, title: "There are fees",
              meaning: "Some actions cost money. Check which ones apply to how you use it.", watch: true),
+        Rule(id: "pricechange", pattern: #"\b(may|can|could|might|reserves? the right to|will)\b[^.]{0,30}\b(change|raise|increase|adjust|modify|update)\b[^.]{0,40}\b(prices?|pricing|rates?|charges?|subscription (fee|cost)s?|fees?)\b|\b(prices?|pricing|rates?|fees?)\b[^.]{0,40}\b(may|can|could|might|are subject to|is subject to)\b[^.]{0,20}\b(change|increase|go up|adjusted|vary)\b"#, title: "They can change the price",
+             meaning: "What you pay today can go up later. Check how much notice they give, and whether you can cancel first.", watch: true),
         Rule(id: "nofund", pattern: #"\bnon-?refundable\b|\bno refunds?\b|\brefunds? (are|will) not\b"#, title: "No refunds",
              meaning: "Once you pay, you may not get money back, even if you stop using it.", watch: true),
         Rule(id: "continueuse", pattern: #"\b(by continuing to use|continued use|continuing to access|if you continue to use)\b"#, title: "Keep using it and you've said yes",
              meaning: "You don't have to click anything. Just using it after the change date counts as agreeing.", watch: true),
-        Rule(id: "changeanytime", pattern: #"\bmay (change|modify|amend|update|revise)\b[^.]{0,80}\b(terms|policy|policies|agreement|at any time|from time to time)\b"#, title: "They can change the rules later",
+        Rule(id: "changeanytime", pattern: #"\b(may|can|could|reserves? the right to) (change|modify|amend|update|revise)\b[^.]{0,80}\b(terms|policy|policies|agreement|at any time|from time to time)\b"#, title: "They can change the rules later",
              meaning: "These terms aren't fixed. They can update them, usually with notice like this email.", watch: false),
         Rule(id: "sell", pattern: #"\bsell (your )?(personal )?(data|information)\b|\bsale of (your )?personal information\b"#, title: "Your information may be sold",
              meaning: "They may sell details about you to other companies. Check for a 'Do not sell my information' setting.", watch: true),
@@ -88,6 +90,8 @@ enum TermsExplainer {
         }
         // "Keep using it" says more than "they can change it": show one, not both.
         if out.contains(where: { $0.id == "continueuse" }) { out.removeAll { $0.id == "changeanytime" } }
+        // One sentence about prices is said once, as that.
+        if let p = out.first(where: { $0.id == "pricechange" }) { out.removeAll { $0.id == "changeanytime" && $0.quote == p.quote || $0.id == "fees" && $0.quote == p.quote } }
         return out.sorted { $0.watch && !$1.watch }
     }
 

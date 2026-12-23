@@ -49,9 +49,9 @@ enum Scrubber {
         // number from prose, and autocorrect would mangle plates like "7XYZ123".
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .accurate; tr.usesLanguageCorrection = false
         try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([tr])
-        let text: [TextHit] = (tr.results as? [VNRecognizedTextObservation] ?? []).map {
-            TextHit(rect: flip($0.boundingBox), personal: looksPersonal($0.topCandidates(1).first?.string ?? ""))
-        }
+        let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
+        let whole = SplitNumbers.parts(read)
+        let text: [TextHit] = read.enumerated().map { i, r in TextHit(rect: r.box, personal: looksPersonal(r.text) || whole.contains(i)) }
         return (faces(in: image), text)
     }
 
@@ -172,8 +172,11 @@ enum Scrubber {
                 case .pixelate:
                     if let sub = base.cgImage?.cropping(to: px) {
                         let region = UIImage(cgImage: sub)
-                        let cols = 12, rows = max(1, Int((CGFloat(12) * px.height / px.width).rounded()))
-                        let small = UIGraphicsImageRenderer(size: CGSize(width: cols, height: rows)).image { _ in
+                        // Eight blocks across the longer side, counted in real dots. 23 Dec: this small picture was made at the screen's
+                        // scale, so on an iPhone 12 blocks were 36 and a face could still be known.
+                        let k = 8 / max(px.width, px.height), cols = max(1, Int((px.width * k).rounded())), rows = max(1, Int((px.height * k).rounded()))
+                        let dots = UIGraphicsImageRendererFormat(); dots.scale = 1; dots.opaque = true
+                        let small = UIGraphicsImageRenderer(size: CGSize(width: cols, height: rows), format: dots).image { _ in
                             region.draw(in: CGRect(x: 0, y: 0, width: cols, height: rows))
                         }
                         ctx.cgContext.interpolationQuality = .none
@@ -205,9 +208,9 @@ enum Scrubber {
             let head = CGRect(x: body.minX, y: body.minY, width: body.width, height: body.height * 0.46)
             if !rects.contains(where: { $0.intersects(head) }) { rects.append(head) }
         }
-        rects += (tr.results as? [VNRecognizedTextObservation] ?? []).compactMap {
-            looksPersonal($0.topCandidates(1).first?.string ?? "") ? flip($0.boundingBox) : nil
-        }
+        let read = (tr.results as? [VNRecognizedTextObservation] ?? []).map { (text: $0.topCandidates(1).first?.string ?? "", box: flip($0.boundingBox)) }
+        let whole = SplitNumbers.parts(read)
+        rects += read.enumerated().compactMap { i, r in looksPersonal(r.text) || whole.contains(i) ? r.box : nil }
         return rects
     }
 

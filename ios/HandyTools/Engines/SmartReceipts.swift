@@ -62,7 +62,7 @@ enum SmartReceipts {
         /// Adds what the small print says about returns and warranty (from the whole text read).
         mutating func readKeeping(_ text: String) {
             returnDays = ReceiptScan.guessReturnDays(text, purchase: date)
-            warrantyMonths = SmartReceipts.lastsYears(text, merchant: merchant) ? 12 : nil
+            warrantyMonths = ReceiptScan.guessWarrantyMonths(text) ?? (SmartReceipts.lastsYears(text, merchant: merchant) ? 12 : nil)
             keep = (returnDays != nil || warrantyMonths != nil) ? true : nil   // only offered when it applies
         }
 

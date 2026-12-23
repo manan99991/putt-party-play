@@ -252,7 +252,12 @@ private struct DraftSheet: View {
     @State private var months: Int? = nil
     @State private var returnDays: Int? = nil
     @State private var foundReturn: Int? = nil
-    private let options: [(String, Int?)] = [("No warranty", nil), ("1 year", 12), ("2 years", 24), ("3 years", 36)]
+    private var options: [(String, Int?)] {
+        var o: [(String, Int?)] = [("No warranty", nil), ("1 year", 12), ("2 years", 24), ("3 years", 36)]
+        // What the receipt itself says, when it's another length.
+        if let f = ReceiptScan.guessWarrantyMonths(draft.scan.rawText), ![12, 24, 36].contains(f) { o.insert((f % 12 == 0 ? "\(f / 12) years" : "\(f) months", f), at: 1) }
+        return o
+    }
     private var returnOptions: [(String, Int?)] {
         var o: [(String, Int?)] = [("Not tracking", nil), ("14 days", 14), ("30 days", 30), ("60 days", 60), ("90 days", 90)]
         if let f = foundReturn, ![14, 30, 60, 90].contains(f) { o.insert(("\(f) days", f), at: 1) }
@@ -301,6 +306,7 @@ private struct DraftSheet: View {
             }
             .onAppear {
                 storeName = draft.scan.store; total = draft.scan.total
+                if months == nil { months = ReceiptScan.guessWarrantyMonths(draft.scan.rawText) }
                 foundReturn = ReceiptScan.guessReturnDays(draft.scan.rawText, purchase: draft.scan.date)
                 returnDays = foundReturn
             }

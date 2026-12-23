@@ -74,6 +74,18 @@ enum ReceiptScan {
     /// The store's return window, read off the receipt's small print: "returns within 30 days",
     /// "30-day return policy", "refund or exchange within 14 days", or an explicit "return by 12/15/2026"
     /// (counted from the purchase date). Nil when the receipt doesn't say.
+    /// "2 YEAR MANUFACTURER WARRANTY", "Warranty: 24 months", "limited warranty 90 days" → months. nil when the paper names no length.
+    static func guessWarrantyMonths(_ text: String) -> Int? {
+        let t = text.lowercased().replacingOccurrences(of: "\n", with: " ")
+        let words = ["one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10], n = "(\\d{1,3}|one|two|three|four|five|ten)"
+        for p in ["\\b\(n)[\\s-]*(year|yr|month|mo|day)s?\\b[a-z\\s,&'-]{0,40}\\b(?:warranty|guarantee)", "\\b(?:warranty|guarantee)\\b[a-z\\s,:&'-]{0,30}?\\b\(n)[\\s-]*(year|yr|month|mo|day)s?\\b"] {
+            guard let re = try? NSRegularExpression(pattern: p), let m = re.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)),
+                  let a = Range(m.range(at: 1), in: t), let u = Range(m.range(at: 2), in: t), let v = Int(t[a]) ?? words[String(t[a])] else { continue }
+            let months = t[u].hasPrefix("y") ? v * 12 : t[u].hasPrefix("m") ? v : Int((Double(v) / 30).rounded())
+            if (1...300).contains(months) { return months }
+        }
+        return nil
+    }
     static func guessReturnDays(_ text: String, purchase: Date?) -> Int? {
         let t = text.lowercased().replacingOccurrences(of: "\n", with: " ")
         let patterns = [

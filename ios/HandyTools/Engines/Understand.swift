@@ -220,6 +220,13 @@ enum Understand {
         for (i, n) in names.enumerated() where low.range(of: "\\b\(n)[a-z]*\\b", options: .regularExpression) != nil && low.range(of: "\\b(by|on|due|before)\\s+\(n)", options: .regularExpression) != nil {
             return cal.nextDate(after: now, matching: DateComponents(weekday: i + 1), matchingPolicy: .nextTime)
         }
+        // "Return library books by Dec 30", "by 12/30": the next time that day comes.
+        if let d = DataGrab.monthDay(in: s, now: now) { return cal.startOfDay(for: d) }
+        if let m = low.range(of: #"\b(by|on|due|before)\s+\d{1,2}/\d{1,2}\b"#, options: .regularExpression) {
+            let n = low[m].split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }, us = Locale.current.region?.identifier ?? "US"
+            let (a, b) = ["US", "PH", "CA"].contains(us) || n[1] > 12 ? (n[0], n[1]) : (n[1], n[0])
+            if (1...12).contains(a), (1...31).contains(b) { return cal.nextDate(after: cal.startOfDay(for: now).addingTimeInterval(-1), matching: DateComponents(month: a, day: b), matchingPolicy: .nextTime) }
+        }
         return nil
     }
 

@@ -117,6 +117,24 @@ enum TextTools {
         return chosen.sorted().map { tidySpoken(sents[$0]) }
     }
 
+    /// About half as long, and never without what was asked: a question, a request, a date or a time always stays.
+    static func shorten(_ text: String) -> [String] {
+        let all = sentences(text), n = max(1, all.count / 2)
+        guard all.count > 1 else { return all }
+        let dates = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue)
+        func must(_ s: String) -> Bool {
+            s.contains("?") || dates?.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
+                || s.range(of: #"\b(please|can you|could you|would you|need you to|let me know|deadline|due|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|noon))\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+        }
+        var keep = Set(all.indices.filter { must(all[$0]) })
+        if keep.count < n {
+            let best = Set(summarize(text, sentences: n))
+            for i in all.indices where keep.count < n && !keep.contains(i) && best.contains(tidySpoken(all[i])) { keep.insert(i) }
+            for i in all.indices where keep.count < n { keep.insert(i) }
+        }
+        return keep.sorted().map { tidySpoken(all[$0]) }
+    }
+
     /// Words that are talk-habit, not subject matter.
     static let fillers: Set<String> = ["right", "okay", "yeah", "know", "really", "going", "think", "said", "well", "actually", "basically", "kind", "mean", "stuff", "thing", "things", "something", "anyway", "anyways", "sorry", "thanks", "thank", "yes", "sure", "gonna", "want", "guys", "look", "maybe", "pretty", "much", "even", "back", "forth", "still", "want"]
 

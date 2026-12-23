@@ -9,9 +9,10 @@ enum RedactFinder {
     static func find(_ page: UIImage) -> [CGRect] {
         let lines = DocEngine.recognize(page)
         let address = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue | NSTextCheckingResult.CheckingType.phoneNumber.rawValue)
-        return lines.compactMap { l in
+        let whole = SplitNumbers.parts(lines.map { ($0.text, $0.box) })
+        return lines.enumerated().compactMap { i, l in
             let t = l.text
-            let personal = Scrubber.looksPersonal(t)
+            let personal = Scrubber.looksPersonal(t) || whole.contains(i)
                 || t.range(of: #"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#, options: [.regularExpression, .caseInsensitive]) != nil
                 || t.range(of: #"\b(account|acct|sort code|routing|iban|swift|ssn|social security|passport|licen[cs]e|member|policy)\b.{0,12}[A-Z0-9-]{4,}"#, options: [.regularExpression, .caseInsensitive]) != nil
                 || (address?.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil)

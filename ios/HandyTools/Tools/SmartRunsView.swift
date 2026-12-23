@@ -694,7 +694,7 @@ struct ReceiptEntryCard: View {
         if let d = entry.returnDays, let by = Calendar.current.date(byAdding: .day, value: d, to: entry.date ?? entry.taken) {
             parts.append("\(L("Return by")) \(by.formatted(date: .abbreviated, time: .omitted))")
         }
-        if entry.warrantyMonths != nil { parts.append(L("a reminder before the 1-year warranty ends")) }
+        if entry.warrantyMonths != nil { parts.append(L("a reminder before the warranty ends")) }
         return parts.isEmpty ? L("With its photo, to find it again") : parts.joined(separator: " · ")
     }
 

@@ -74,10 +74,14 @@ struct CleanerView: View {
     private var all: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0 } : shownItems }
     /// What a delete removes: exactly what's ticked. Tenzy suggests the extra copies; ticking every copy of a picture
     /// deletes every copy (Manan, 26 Nov: "they can delete every copy if they decide to choose all the copies").
+    /// Copies that will stay although they're ticked, because every copy of that photo is.
+    private var staying: Int { cat == .duplicates ? groups.filter { g in g.allSatisfy { selected.contains($0.id) } }.count : 0 }
     private var selectedItems: [PhotoCleaner.Item] { all.filter { selected.contains($0.id) } }
     private var reclaim: Int64 { selectedItems.reduce(Int64(0)) { $0 + $1.bytes } }
     private var totalBytes: Int64 { all.reduce(Int64(0)) { $0 + $1.bytes } }
-    private var allSelected: Bool { let can = all.filter { !notChecked.contains($0.id) }; return !can.isEmpty && can.allSatisfy { selected.contains($0.id) } }
+    /// What "Select all" ticks: in Duplicates every copy but the one that stays.
+    private var tickable: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0.dropFirst() } : all.filter { !notChecked.contains($0.id) } }
+    private var allSelected: Bool { let can = tickable; return !can.isEmpty && can.allSatisfy { selected.contains($0.id) } }
 
     // MARK: body
 
@@ -446,7 +450,7 @@ struct CleanerView: View {
             HStack(spacing: HandySpacing.s16) {
                 Button(L(selecting ? "Done" : "Select")) { selecting.toggle() }.textButton()
                 Button(L(allSelected ? "Deselect all" : "Select all")) {
-                    selected = allSelected ? [] : Set(all.map { $0.id }).subtracting(notChecked)
+                    selected = allSelected ? [] : Set(tickable.map(\.id))
                 }.textButton()
                 Spacer()
                 Text("\(selectedItems.count) \(L("selected"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -455,6 +459,7 @@ struct CleanerView: View {
                 Text(L("Drag across photos to select or deselect a whole run."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.accent).frame(maxWidth: .infinity, alignment: .leading)
             }
+            if staying > 0 { Text(L("One copy of each photo always stays.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("cleaner-stays") }
             Button { deleteSelected() } label: {
                 HStack {
                     if busy { BusySpinner().tint(.white) }
@@ -558,7 +563,7 @@ struct CleanerView: View {
                 CleanerIndex.shared.remove(ids: ids)
                 selected = []
                 if cat == .screenshots { autoSelect() }      // every tab shows what is left, with the next batch ticked
-                note = "Done — removed from your library."; DeletedNote.show(.photos)
+                note = PhotoCleaner.spared > 0 ? "Done. One copy of each photo was kept." : "Done — removed from your library."; DeletedNote.show(.photos)
                 HandyHaptics.success()
             }
         }

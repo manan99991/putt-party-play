@@ -166,6 +166,10 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
     private var recorder: AVAudioRecorder?
     private var file: URL?
     private var watch: NSObjectProtocol?
+    private var closing: NSObjectProtocol?
+    /// Every recording is kept in My stuff › Results the moment it stops, however it stops (23 Dec: Back threw it away). The diary keeps
+    /// its own, behind its PIN, so it turns this off.
+    var keeps = true
 
     /// Starts recording once the microphone is allowed and free. `failed` says why it couldn't:
     /// not allowed, on a call, or another app holding the microphone.
@@ -178,7 +182,7 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
                 guard self.begin() else { failed(MicCheck.diagnose()); return }
                 self.watch = MicCheck.watchInterruptions { [weak self] in
                     guard let self, self.running else { return }
-                    self.recorder?.stop(); self.running = false; self.startedAt = nil; self.interrupted = true
+                    self.recorder?.stop(); self.keep(); self.running = false; self.startedAt = nil; self.interrupted = true
                 }
             }
         }
@@ -191,14 +195,26 @@ struct ContactPickerSheet: UIViewControllerRepresentable {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-recording-\(UUID().uuidString).m4a")
         let settings: [String: Any] = [AVFormatIDKey: Int(kAudioFormatMPEG4AAC), AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
         guard let r = try? AVAudioRecorder(url: url, settings: settings), r.record() else { return false }
-        recorder = r; file = url; running = true; startedAt = Date()
+        recorder = r; file = url; running = true; startedAt = Date(); kept = false
+        // Tenzy closed while recording: the file is finished and kept first.
+        closing = NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { guard let self, self.running else { return }; self.recorder?.stop(); self.keep() }
+        }
         return true
+    }
+
+    private var kept = false
+    private func keep() {
+        guard keeps, !kept, let file, let from = startedAt, Date().timeIntervalSince(from) > 1 else { return }
+        kept = true
+        RunHistory.add(Outbox(files: [file]), tool: L("Recording"))
     }
 
     /// Stops and hands back the recording.
     func stop() -> URL? {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
-        recorder?.stop(); recorder = nil; running = false; startedAt = nil
+        if let closing { NotificationCenter.default.removeObserver(closing) }; closing = nil
+        recorder?.stop(); recorder = nil; keep(); running = false; startedAt = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         return file
     }

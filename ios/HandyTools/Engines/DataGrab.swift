@@ -26,6 +26,7 @@ enum DataGrab {
         let lower = text.lowercased()
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let moneyLines = lines.filter { $0.range(of: moneyPattern, options: .regularExpression) != nil }.count
+        if headedTable(lines) { return .table }
         if lower.range(of: #"\b(total|subtotal|amount due|balance due|change|cash|visa|mastercard|receipt|thank you for)\b"#, options: .regularExpression) != nil, moneyLines >= 2 { return .receipt }
         let emails = matches(#"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#, in: text, options: .caseInsensitive).count
         let phones = phoneNumbers(in: text).count
@@ -34,6 +35,17 @@ enum DataGrab {
         if lines.count >= 3, lines.filter({ columns($0).count >= 2 }).count >= Int(Double(lines.count) * 0.6) { return .table }
         if emails > 0 || phones > 0, lines.count <= 14 { return .card }
         return .text
+    }
+
+    /// Straight columns under a heading row ("Item  Qty  Price  Total"), with nothing that only a till prints: a table, not a receipt.
+    static func headedTable(_ lines: [String]) -> Bool {
+        guard lines.count >= 3, let h = lines.prefix(3).firstIndex(where: { l in
+            let c = columns(l).map { $0.lowercased() }
+            return c.count >= 3 && c.filter { ["item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku"].contains($0) }.count >= 2 && !l.contains(where: \.isNumber)
+        }) else { return false }
+        let under = lines[(h + 1)...], wide = columns(lines[h]).count
+        guard under.count >= 2, Double(under.filter { abs(columns($0).count - wide) <= 1 }.count) >= 0.6 * Double(under.count) else { return false }
+        return lines.joined(separator: "\n").lowercased().range(of: #"\b(subtotal|sales tax|visa|mastercard|amex|debit|cash|change due|receipt|invoice|thank you)\b"#, options: .regularExpression) == nil
     }
 
     // MARK: receipt
@@ -285,7 +297,18 @@ enum DataGrab {
         let low = text.lowercased()
         let words = low.range(of: #"\b(total|subtotal|amount|tax|vat|gst|paid|cash|change|visa|mastercard|amex|debit|credit|balance|receipt|invoice)\b"#, options: .regularExpression) != nil
         let days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].filter { low.range(of: "\\b\($0)\\b", options: .regularExpression) != nil }.count
-        return money >= 2 && words && days < 4
+        return money >= 2 && words && days < 4 && !statementOrMenu(low, lines)
+    }
+
+    /// A bank or card statement (many dated lines, or its own words) or a menu (many prices and nothing totalled): full of amounts, and
+    /// never one purchase. (23 Dec, from the Android check: both were offered as receipts, ready to be added.)
+    static func statementOrMenu(_ low: String, _ lines: [String]) -> Bool {
+        if low.range(of: #"\b(statement (period|date|balance|of account)|account (summary|statement)|(opening|closing|beginning|ending|previous|available) balance|minimum payment)\b"#, options: .regularExpression) != nil { return true }
+        let priced = lines.filter { $0.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }
+        let dated = priced.filter { $0.range(of: #"^\s*(\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?|\d{4}-\d{2}-\d{2}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
+        if dated.count >= 4, dated.count * 2 >= priced.count { return true }
+        let totalled = low.range(of: #"\b(sub-?\s?total|total|amount (due|paid)|balance due|to pay|paid|change( due)?|visa|mastercard|amex|receipt|invoice)\b"#, options: .regularExpression) != nil
+        return priced.count >= 6 && !totalled
     }
 
     static func expenseRow(_ r: Receipt) -> String {

@@ -143,9 +143,9 @@ struct TextStudioView: View {
             let r = TextTools.fixSpelling(input, language: NLLanguageGuess.documentLanguage(input))
             return (r.text, r.fixes == 0 ? L("No misspellings found; tidied spacing and capitals.") : String(format: L(r.fixes == 1 ? "Fixed %d misspelling and tidied spacing and capitals." : "Fixed %d misspellings and tidied spacing and capitals."), r.fixes))
         case .shorten:
-            let n = max(1, TextTools.sentences(input).count / 2), kept = TextTools.summarize(input, sentences: n)
+            let kept = TextTools.shorten(input)
             // Too short to choose from: kept as it is, never an empty box.
-            return kept.isEmpty ? (input, L("It's already short.")) : (kept.joined(separator: " "), String(format: L(kept.count == 1 ? "Kept the %d most informative sentence." : "Kept the %d most informative sentences."), kept.count))
+            return kept.isEmpty || kept.count == TextTools.sentences(input).count ? (input, L("It's already short.")) : (kept.joined(separator: " "), String(format: L(kept.count == 1 ? "Kept the %d most informative sentence." : "Kept the %d most informative sentences."), kept.count))
         case .bullets: return (TextTools.bullets(input), "")
         case .summarize:
             let kept = TextTools.summarize(input, sentences: 3)

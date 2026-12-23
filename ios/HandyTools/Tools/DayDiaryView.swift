@@ -62,7 +62,9 @@ struct DayDiaryView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
+        .onDisappear { if rec.running, let m = recordingMood { stopAndSave(m) } }      // Back while recording: what was said is in the diary
         .onAppear {
+            rec.keeps = false
             today = DiaryStore.shared.day(DayDiary.key(DayDiary.diaryDay()))
             // Already answered today (e.g. from the notification): show it as done, don't ask Good or Bad again.
             if finished == nil, recordingMood == nil, !recordNow, let d = today { finished = d.mood }

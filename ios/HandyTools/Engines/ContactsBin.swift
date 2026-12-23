@@ -65,7 +65,7 @@ enum DeletedNote {
         UserDefaults.standard.set(now.addingTimeInterval(30 * 86_400).timeIntervalSince1970, forKey: snoozeKey)
     }
     static func text(_ k: Kind) -> String {
-        switch k { case .photos: return photos; case .contacts: return ContactsBin.note; case .app: return AppBin.note }
+        switch k { case .photos: return PhotoCleaner.spared > 0 ? L("One copy of each photo was kept.") + " " + L(photos) : photos; case .contacts: return ContactsBin.note; case .app: return AppBin.note }
     }
     /// Call after any successful delete. Does nothing while the note is snoozed.
     static func show(_ k: Kind) {
