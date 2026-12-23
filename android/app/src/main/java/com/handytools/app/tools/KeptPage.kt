@@ -72,6 +72,8 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     fun <T> keep(name: String, init: () -> T): T { if (name !in kept) kept[name] = init(); return kept[name] as T }
 
     val busy: Boolean get() = running > 0
+    /** What they asked for is already there; what still goes on (a finer cut-out on its way) isn't worth a word outside Tenzy. */
+    var calm = false
 
     /** What the page has made and nobody has saved yet. */
     class Made(val files: List<java.io.File>, val text: String? = null) { internal val key get() = files.joinToString("|") { it.path } + "#" + (text?.hashCode() ?: 0) }
@@ -93,6 +95,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
 
     /** A job that finishes even if the page is closed. Cancelling the returned job (Stop) ends it quietly. */
     fun long(work: suspend CoroutineScope.() -> Unit): Job {
+        calm = false
         if (running++ == 0) { KeepGoing.begin(app, key); began = System.currentTimeMillis() }
         val job = scope.launch { work() }
         job.invokeOnCompletion { why -> scope.launch { finished(stopped = why != null) } }
@@ -121,7 +124,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     internal fun going(show: Boolean) {
         val nm = app.getSystemService(NotificationManager::class.java) ?: return; val id = key.hashCode() + 1
         if (!show) { runCatching { nm.cancel(id) }; return }
-        if (running == 0 || !Permissions.canPostNotifications(app)) return
+        if (running == 0 || calm || !Permissions.canPostNotifications(app)) return
         runCatching {
             nm.createNotificationChannel(NotificationChannel("job-going", I18n.t("Jobs still going"), NotificationManager.IMPORTANCE_LOW))
             val go = Intent(app, MainActivity::class.java).putExtra("route", route).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -108,7 +108,7 @@ fun ScenesScreen() {
             working = false
             if (person != null && scene != null) draw()
             if (first != null && !rough) { if (person == null) ended(first); return@long }
-            coming = true
+            coming = true; page.calm = true
             val better = if (Cutout.wait(ctx)) Cutout.of(ctx, img) else Cutout.Result.NotDownloaded
             if (me != turn.get()) return@long          // another photo was picked meanwhile
             coming = false

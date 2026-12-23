@@ -133,7 +133,7 @@ class HomeExtrasOnDeviceTest {
         val ui = androidx.test.uiautomator.UiDevice.getInstance(inst)
         if (android.os.Build.VERSION.SDK_INT >= 33) ui.executeShellCommand("pm grant ${ctx.packageName} android.permission.POST_NOTIFICATIONS")
         val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
-        fun line() = nm.activeNotifications.firstOrNull { it.notification.channelId == "job-going" }
+        fun line() = nm.activeNotifications.firstOrNull { it.notification.channelId == "job-going" && it.notification.extras.getString("android.title") == "Make a GIF" }
         fun until(ms: Long, what: () -> Boolean): Boolean { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { if (what()) return true; Thread.sleep(300) }; return what() }
         go("gifmaker"); rule.waitForIdle(); Thread.sleep(1_500)
         var job: kotlinx.coroutines.Job? = null

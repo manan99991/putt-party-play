@@ -36,7 +36,7 @@ object ManyPlan {
     }
     /** What to lead with: what at least half of them are. Null when it isn't clear, and then nothing is guessed. */
     fun lead(seen: Collection<PileKind>, of: Int): PileKind? =
-        seen.groupingBy { it }.eachCount().filterKeys { it != PileKind.OTHER && it != PileKind.UNREAD }.maxByOrNull { it.value }?.takeIf { it.value * 2 >= of }?.key
+        seen.groupBy { it }.mapValues { it.value.size }.filterKeys { it != PileKind.OTHER && it != PileKind.UNREAD }.maxByOrNull { it.value }?.takeIf { it.value * 2 >= of }?.key
 
     private fun ready(id: String) = ChainTemplates.all.first { it.id == id }
     val ONE_PDF = Chain("many-one-pdf", "Make one PDF", listOf(Step(Block.PHOTO_PDF)), combine = true)
