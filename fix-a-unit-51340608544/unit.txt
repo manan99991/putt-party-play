@@ -1,0 +1,5 @@
+e: Daemon compilation failed: null
+Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/power/ManyPlan$lead$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
+Caused by: java.lang.AssertionError: Couldn't load KotlinClass from /home/runner/work/putt-party-play/putt-party-play/android/app/build/tmp/kotlin-classes/debug/com/handytools/app/tools/power/ManyPlan$lead$$inlined$groupingBy$1.class; it may happen because class doesn't have valid Kotlin annotations
+BUILD SUCCESSFUL in 6m 42s
+851 tests 0 failed
