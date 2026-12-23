@@ -34,7 +34,7 @@ class KilledOnDeviceTest {
 
     @Test fun a_before() {
         RunHistory.clear(h.ctx)
-        h.offer = listOf(asset("person.jpg")); h.open("media"); h.tap("Choose photo"); assertTrue(h.until(15, "What's it for?")); h.tap("Make it smaller"); h.tap("Under 500 KB")
+        h.offer = listOf(asset("person.jpg")); h.open("media"); h.tap("Choose photo"); assertTrue(h.until(15, "What's it for?")); h.tap("Make it smaller"); h.tap("720p")
         h.ui.findObjects(By.text("Shrink")).maxBy { it.visibleBounds.top }.click(); assertTrue(h.until(60, "Done ·")); h.ui.pressBack(); Thread.sleep(2500)
         assertEquals(1, RunHistory.all(h.ctx).size)
         // And a job that is still going when the end comes.
