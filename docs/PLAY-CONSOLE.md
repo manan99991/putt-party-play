@@ -131,7 +131,7 @@ Why:
 
 ## Store listing
 
-Text and pictures are in `android/fastlane/metadata/android/en-US`. The eight phone pictures were retaken on 22 December
+Text and pictures are in `android/fastlane/metadata/android/en-US`. The eight phone pictures were retaken on 22 December (01_home and 02_plan_my_day again on 23 December, without the health tools)
 from the app's own pages with made-up content, 1080x1920.
 
 **OWNER: check whether Play Console has listings in other languages.** Only English is in this repo, so an old translation
