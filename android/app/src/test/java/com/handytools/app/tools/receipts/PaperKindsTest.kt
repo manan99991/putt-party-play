@@ -64,3 +64,15 @@ class PaperKindsTest {
         assertEquals("a slogan and a handle are nobody", "Sarah Cole", CardReader.card("We make homes happy!\n@sarahcole\nSarah Cole\nRealtor\nsarah@homes.example").name)
     }
 }
+
+/** The order words are read in: rows across, columns of text down. */
+class ReadingOrderTest {
+    private fun bit(s: String, left: Float, y: Float) = ReceiptRows.Bit(s, left + s.length * 5f, y, 20f, s.length * 10f)
+    @Test fun aLineWithAGapStaysOneLine() = assertEquals("Your water bill of $84.20 is due on January 12.\nPay online or by phone to avoid a $15 late fee.",
+        ReceiptRows.page(listOf(bit("Your water bill of", 0f, 10f), bit("Pay online or by phone to avoid", 0f, 50f), bit("a $15 late fee.", 330f, 51f), bit("$84.20 is due on January 12.", 200f, 11f)), " "))
+    @Test fun aStatementKeepsEachPriceByItsName() = assertEquals("11/03 NETFLIX.COM  15.49\n11/05 SPOTIFY USA  11.99", ReceiptRows.page(listOf(bit("11/03 NETFLIX.COM", 0f, 10f), bit("11/05 SPOTIFY USA", 0f, 50f), bit("15.49", 400f, 12f), bit("11.99", 400f, 49f)), "  "))
+    @Test fun twoColumnsOfTextAreReadDown() {
+        val l = (0..3).map { bit("left column sentence number $it", 0f, 40f * it) }; val r = (0..3).map { bit("right column sentence number $it", 500f, 40f * it) }
+        assertEquals((l + r).joinToString("\n") { it.text }, ReceiptRows.page(l + r, " "))
+    }
+}

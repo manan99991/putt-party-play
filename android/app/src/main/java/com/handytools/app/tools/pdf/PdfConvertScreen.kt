@@ -74,7 +74,7 @@ object PdfConvert {
                 if (inside[k].length > 20) return@mapIndexed inside[k]
                 onPage(k + 1, list.size)
                 val b = PdfCore.render(src, i, 1654) ?: return@mapIndexed inside[k]
-                runCatching { rec.process(InputImage.fromBitmap(b, 0)).await().text }.getOrDefault("").trim().ifEmpty { inside[k] }.also { b.recycle() }
+                runCatching { com.handytools.app.tools.receipts.ReceiptRows.reading(rec.process(InputImage.fromBitmap(b, 0)).await()) }.getOrDefault("").trim().ifEmpty { inside[k] }.also { b.recycle() }
             }.filter { it.isNotBlank() }.joinToString("\n\n")
         } finally { rec.close() }
     }

@@ -25,7 +25,10 @@ object TallVideo {
 
     /** [shape]: width over height as shown. Null only when the video can't be read at all. */
     suspend fun make(ctx: Context, uri: Uri, shape: Float, progress: (Float) -> Unit = {}): File? {
-        val blurred = listOf<Effect>(Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_STRETCH_TO_FIT), GaussianBlurWithFrameOverlaid(24f, 1f, (W.toFloat() / H) / shape))
+        // The blur step makes its own picture taller (by one over its last number): it's given the clip at full width, and comes out 1080 × 1920.
+        val high = (W / shape).toInt().coerceIn(2, H) / 2 * 2
+        val blurred = listOf<Effect>(Presentation.createForWidthAndHeight(W, high, Presentation.LAYOUT_STRETCH_TO_FIT), GaussianBlurWithFrameOverlaid(24f, 1f, high.toFloat() / H),
+            Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_STRETCH_TO_FIT))
         val plain = listOf<Effect>(Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_SCALE_TO_FIT))
         return export(ctx, uri, blurred, progress) ?: export(ctx, uri, plain, progress)
     }

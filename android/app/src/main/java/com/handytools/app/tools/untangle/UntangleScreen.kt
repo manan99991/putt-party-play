@@ -153,7 +153,7 @@ class UntangleReceiver : BroadcastReceiver() {
 private suspend fun readText(ctx: Context, uri: Uri): String {
     val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 2600) } ?: return ""
     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    return try { r.process(InputImage.fromBitmap(bmp, 0)).await().textBlocks.joinToString("\n") { it.text } } catch (_: Throwable) { "" } finally { r.close() }
+    return try { com.handytools.app.tools.receipts.ReceiptRows.reading(r.process(InputImage.fromBitmap(bmp, 0)).await()) } catch (_: Throwable) { "" } finally { r.close() }
 }
 
 /**
