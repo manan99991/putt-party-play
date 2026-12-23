@@ -1,0 +1,16 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+===== locked-open
+application/pdf shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 4.4 KB | {↗  Open with} | {⇪  Share} | Bank letter (locked).pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | {Open it} | Open it
+
+===== empty
+application/pdf shared: 0
+COULD NOT TAP Open
+{Back} | This file is empty | empty.pdf | There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again.
+application/pdf shared: 0
+{Back} | This file is empty | empty.pdf | There is nothing in it, so nothing can be done with it. It may not have downloaded all the way: get it or have it sent again.
+image/png shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | Screenshot_20261201-094100.png | PNG image · 70.8 KB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+[181 s]
