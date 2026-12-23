@@ -35,5 +35,5 @@ for t in order:
     a = tools[t]; o += [f'### {a[1]} (`{a[2]}`)', '']
     if len(a) > 5 and a[5]: o += [a[5], '']
     r = sorted([f for f in finds if f[0] == t], key=lambda f: (['BUG', 'GAP', 'LOOKS'].index(f[1]), SEV.index(f[2])))
-    if r: o += ['| Finding | Kind | How bad | Evidence | Where | Good fix |', '|---|---|---|---|---|---|'] + [f'| {esc(f[4])} | {f[1]} | {SEVN[f[2]]} | {f[3]} | {f[5]} | {esc(f[6])} |' for f in r] + ['']
+    if r: o += ['| Finding | Kind | How bad | Evidence | Where | Good fix | Fixed in |', '|---|---|---|---|---|---|---|'] + [f'| {esc(f[4])} | {f[1]} | {SEVN[f[2]]} | {f[3]} | {f[5]} | {esc(f[6])} | {esc(f[7])} |' for f in r] + ['']
 open(root + '/docs/ANDROID-AUDIT-A.md', 'w').write('\n'.join(o) + '\n'); print(len(order), 'tools', len(finds), 'findings', tot('BUG'), 'bugs')
