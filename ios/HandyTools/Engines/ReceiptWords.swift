@@ -77,12 +77,18 @@ enum ReceiptWords {
             }
         })
         // The rupee sign, read as a letter that looks like it, right against the number.
-        if inRupees { s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹") }
+        if inRupees { s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{*र](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹") }
         for (re, english) in rules where !top || ["Receipt", "Date"].contains(english) || s.contains(where: \.isNumber) {
             let all = NSRange(s.startIndex..., in: s)
             if re.firstMatch(in: s, range: all) != nil { s = re.stringByReplacingMatches(in: s, range: all, withTemplate: "$1\(english) "); break }
         }
-        s = swap(s, #"(\d{4})年\s?(\d{1,2})月\s?(\d{1,2})日"#, "$1-$2-$3")
+        s = swap(s, #"(\d{4})年\s?(\d{1,2})月\s?(\d{1,2})日"#, "$1-$2-$3 ")
+        // What the camera pulls apart or runs together: "11.12. 2026", "2026-12-0309:26", "1.065, 76", "12,076 . 00", "849.0O", "€l.065,76".
+        s = swap(s, #"\b(\d{1,2}[./]\d{1,2}[./])\s(\d{4})\b"#, "$1$2")
+        s = swap(s, #"\b(\d{4}-\d{2}-\d{2})(\d{1,2}:\d{2})"#, "$1 $2")
+        s = swap(s, #"(?<=\d[.,]\d)[Oo](?![A-Za-z0-9])"#, "0")
+        s = swap(s, #"(?<=[€$£₹¥])\s?[lI](?=[\d.,])"#, "1")
+        s = swap(s, #"(?<=\d)\s?([.,])\s(\d{2})(?=\s*(?:€|[A-D])?\s*$)"#, "$1$2")
         for (n, names) in months { s = swap(s, #"\b(\d{1,2})\.?º?(?:\s+de)?\s+(?:"# + names + #")\.?(?:\s+de)?\s+(\d{4})\b"#, String(format: "$2-%02d-$1", n), .caseInsensitive) }
         // One way of writing thousands: "1 065,76", "1'065.76", "1,06,576.00", and a gap the camera put after the comma ("1, 065.76").
         s = swap(s, #"(?<![\d.,])(\d{1,3}),\s(\d{3}[.,]\d{2})(?!\d)"#, "$1$2")
@@ -100,9 +106,10 @@ enum ReceiptWords {
         return s
     }
 
-    /// Amounts on a rupee receipt that may begin with a misread ₹: a 7 with no sign before it.
-    static func sevens(_ text: String) -> [NSRange] {
-        guard isRupee(text), let re = try? NSRegularExpression(pattern: #"(?<![\d.,₹])(?<!₹\s)7(?=\d[\d,]*\.\d{2}(?!\d))"#) else { return [] }
+    /// Amounts on a rupee receipt that may begin with a misread ₹: a 7 (or another digit) with no sign before it. "7,240.00" isn't one: a
+    /// sign never has a comma right after it.
+    static func signs(_ text: String, digit: String = "7") -> [NSRange] {
+        guard isRupee(text), let re = try? NSRegularExpression(pattern: #"(?<![\d.,₹])(?<!₹\s)"# + digit + #"(?=\d[\d,]*\.\d{2}(?!\d))"#) else { return [] }
         return re.matches(in: text, range: NSRange(text.startIndex..., in: text)).map(\.range)
     }
     static func without(_ drop: [NSRange], in text: String) -> String {

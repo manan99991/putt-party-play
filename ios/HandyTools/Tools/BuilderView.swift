@@ -3948,6 +3948,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             }
             await MainActor.run {
                 batch = out; busy = false; progress = ""
+                if combine, kept.count > 1 { message = L("They couldn't be put into one PDF, so each is here on its own.") }
                 let ok = out.filter { $0.note == nil }
                 finished(ok.isEmpty ? nil : Outbox(text: ok.compactMap(\.text).isEmpty ? nil : ok.compactMap(\.text).joined(separator: "\n\n"), files: ok.compactMap(\.url)))
             }

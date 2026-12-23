@@ -62,7 +62,7 @@ enum ReceiptAI {
         if DataGrab.agrees(rules) { /* the lines bear the rules' total out: the model doesn't change it */ }
         else if isPrinted(ai.total, in: printed), let t = ai.total, t > 0 {
             // Keep the rules' total only when the model's is the cash handed over (rules total + change also printed).
-            r.total = t
+            r.total = t; r.added = false
         }
         if r.subtotal == nil, isPrinted(ai.subtotal, in: printed) { r.subtotal = ai.subtotal }
         if r.tax == nil, isPrinted(ai.tax, in: printed) { r.tax = ai.tax }

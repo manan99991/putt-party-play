@@ -71,7 +71,7 @@ enum ScanSmart {
             if let m = l.range(of: DataGrab.moneyPattern, options: .regularExpression),
                let v = Double(l[m].filter { $0.isNumber || $0 == "." }) { r.amount = v; break }
         }
-        if r.amount == nil, r.kind == .receipt { r.amount = DataGrab.receipt(text).total }
+        if r.amount == nil, r.kind == .receipt { let one = DataGrab.receipt(text); if DataGrab.check(one) == nil { r.amount = one.total } }
 
         // The name a person would give the file.
         r.name = fileName(r, text: text, now: now)

@@ -212,7 +212,7 @@ struct BillSplitView: View {
     private func run(_ img: UIImage) {
         busy = true; note = nil
         Task {
-            let text = await AIEngine.recognizeText(img)
+            let box = UncheckedImage(img), text = await OffPool.run { ChainText.documentText(box.image.normalizedUp()) }       // the reader every receipt page uses
             let r = await ReceiptAI.read(text)
             items = r.items.map { (name: $0.0, amount: $0.1) }.filter { $0.amount > 0 }
             who = Array(repeating: [], count: items.count)

@@ -44,7 +44,14 @@ import Vision
         XCTAssertEqual(DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nRice  7400.00\nDal  7240.00\nTotal  7640.00").total ?? 0, 640, accuracy: 0.001)
         XCTAssertEqual(DataGrab.receipt("Annapurna Jewels\nGSTIN 27ABCDE1234F1Z5\nGold ring  ₹1,06,500.00\nBox  ₹76.00\nTotal  ₹1,06,576.00").total ?? 0, 106_576, accuracy: 0.001, "lakhs")
         // Really seven thousand: the lines bear it out, so nothing is taken away.
-        let real = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nLamp  7000.00\nBulb  640.00\nTotal  7640.00"); XCTAssertEqual(real.total ?? 0, 7640, accuracy: 0.001); XCTAssertNil(DataGrab.check(real))
+        let real = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nLamp  7000.00\nBulb  640.00\nTotal  7640.00"); XCTAssertEqual(real.total ?? 0, 7640, accuracy: 0.001)
+        // With a comma after the 7 there's no question: a sign never has one.
+        let sure = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nLamp  7,000.00\nBulb  640.00\nTotal  7,640.00"); XCTAssertEqual(sure.total ?? 0, 7640, accuracy: 0.001); XCTAssertNil(DataGrab.check(sure))
+        // The sign read as a 1, and numbers pulled apart, as Android's reader gave them for these photos.
+        XCTAssertEqual(DataGrab.receipt("KRISHNA MEDICALS\nGSTIN 24AAKFK4321B1ZQ\nVitamin D3  1340.00\nCough syrup  ₹118.50\nBP monitor  12,190.00\nTotal  12,648.50").total ?? 0, 2648.5, accuracy: 0.001)
+        XCTAssertEqual(DataGrab.receipt("ELEKTRO BRANDT\nWaschmaschine WX8  €949,00\nAnschluss-Set  €27,76\nLieferung  €89,00\nGesamtbetrag  €l.065, 76\nenth. MwSt 19%  €170, 16").total ?? 0, 1065.76, accuracy: 0.001)
+        // No line names a total: the lines are added up, and that's said, never taken for granted.
+        let none = DataGrab.receipt("Prairie Diner\nPancakes  9.00\nCoffee  3.00\nCash  20.00"); XCTAssertEqual(none.total ?? 0, 12, accuracy: 0.001); XCTAssertNotNil(DataGrab.entryProblems(none).block)
         // Nothing to compare it with: kept as read, and never added without a look.
         let alone = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nTotal  7640.00\nCash"); XCTAssertTrue(alone.doubt); XCTAssertTrue(DataGrab.entryProblems(alone).block?.contains("Check this total") ?? false)
     }
@@ -135,5 +142,51 @@ import Vision
         // Two cells read in one piece go back to their own columns.
         var one = lines(without: [[2, 3], [2, 4]]); one.append(.init(text: "12 $88.00", box: CGRect(x: 0.75, y: 0.22, width: 0.23, height: 0.02)))
         XCTAssertEqual(DataGrab.tableRows(ChainText.documentText(one)).rows, rows)
+    }
+
+    // MARK: one photo, every way it can be kept
+
+    /// 23 Dec, from the Android check: "Keep it as a receipt" gave another total than the receipts page for the same photo.
+    func testOnePhotoGivesOneTotalWhereverItsKept() async throws {
+        let b = Bundle(for: Self.self)
+        for (name, total) in [("de_technik", 1065.76), ("us_thermal", 27.66), ("in_faded", 2648.0), ("it_scontrino", 44.0)] {
+            let u = try XCTUnwrap(b.url(forResource: name, withExtension: "jpg")), d = try Data(contentsOf: u), img = try XCTUnwrap(UIImage(data: d)); var got: [String: Double?] = [:], asked: [String: Bool] = [:]
+            func note(_ way: String, _ r: DataGrab.Receipt) { got[way] = r.total; asked[way] = DataGrab.entryProblems(r).block != nil }
+            let text = ChainText.documentText(img.normalizedUp()); note("Data Grabber", DataGrab.receipt(text)); note("the receipt's own page", await ReceiptAI.read(text))
+            let m = ManyReceipts(); m.start([.file(d, ext: "jpg")], single: true); let end = Date().addingTimeInterval(90); while m.reading, Date() < end { try await Task.sleep(for: .milliseconds(200)) }
+            got["Receipts"] = m.entries.first?.total; asked["Receipts"] = m.entries.first.map { $0.block != nil } ?? true
+            let kept = await ReceiptScan.read(img); got["Warranty"] = Double(kept.total.filter { $0.isNumber || $0 == "." }); asked["Warranty"] = kept.check != nil
+            if case .success(.text(let words)) = await ChainRunner.apply(ChainStep(block: .readText), to: .image(img)) {
+                note("a built tool", await ReceiptAI.read(words))
+                if case .success(.text(let row)) = await ChainRunner.apply(ChainStep(block: .expenseRow), to: .text(words)) { XCTAssertTrue(row.contains(String(format: "%.2f", total)), "\(name): the expense sheet has \(row)") } else { XCTAssertEqual(asked["a built tool"], true, "\(name): not added, and no reason") }
+            } else { XCTFail("\(name): nothing read") }
+            print("AUDIT| one photo \(name): \(got.map { "\($0.key) \($0.value ?? -1)\(asked[$0.key] == true ? " (asks)" : "")" }.sorted())")
+            for (way, t) in got { XCTAssertEqual(t ?? 0, total, accuracy: 0.001, "\(name), \(way)") }
+            XCTAssertEqual(Set(asked.values).count, 1, "\(name): one page asks and another doesn't: \(asked)")
+        }
+    }
+
+    // MARK: shrinking and joining
+
+    func testShrinkNeverGivesABiggerFile() async throws {
+        let made = await SampleAssets.movie(seconds: 6, size: CGSize(width: 640, height: 360), withSound: true), source = try XCTUnwrap(made)
+        let once = await SizeTarget.videoBestEffort(url: source, targetBytes: 120_000), tight = try XCTUnwrap(once), was = try XCTUnwrap(SizeTarget.fileSize(tight.url))
+        for part in [0.98, 0.9, 0.6] {      // already packed tight, and asked for a little less
+            let got = await SizeTarget.videoBestEffort(url: tight.url, targetBytes: Int(Double(was) * part)), r = try XCTUnwrap(got), now = SizeTarget.fileSize(r.url) ?? .max
+            print("AUDIT| shrink: \(was) to \(Int(Double(was) * part)): \(now), fits \(r.fits)"); XCTAssertLessThanOrEqual(now, was, "shrinking made it bigger"); XCTAssertEqual(r.fits, now <= Int(Double(was) * part))
+        }
+    }
+    func testThirtyPhotosMakeThirtyPages() throws {
+        let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+        let photo = UIGraphicsImageRenderer(size: CGSize(width: 3024, height: 4032), format: f).image { c in
+            for y in stride(from: 0, to: 4032, by: 48) { for x in stride(from: 0, to: 3024, by: 48) { UIColor(hue: CGFloat((x * 7 + y * 13) % 360) / 360, saturation: 0.5, brightness: 0.4 + CGFloat((x ^ y) % 97) / 170, alpha: 1).setFill(); c.fill(CGRect(x: x, y: y, width: 48, height: 48)) } }
+        }
+        let jpeg = try XCTUnwrap(photo.jpegData(compressionQuality: 0.9)), all = (0..<30).map { _ in ChainPayload.file(jpeg, ext: "jpg") }
+        guard case .file(let one, "pdf")? = ChainCombine.onePDF(all) else { return XCTFail("no PDF") }
+        print("AUDIT| 30 photos of \(jpeg.count) bytes: a PDF of \(one.count)"); XCTAssertEqual(PDFDocument(data: one)?.pageCount, 30); XCTAssertLessThan(one.count, 40_000_000)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("thirty", isDirectory: true); try? FileManager.default.removeItem(at: dir); try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let entries = try (1...30).map { n -> FormatFix.Entry in let u = dir.appendingPathComponent("p\(n).jpg"); try jpeg.write(to: u); return FormatFix.Entry(kind: .image, url: u, name: "p\(n)") }
+        let u = try XCTUnwrap(FormatFix.onePDF(entries)), size = try XCTUnwrap(SizeTarget.fileSize(u)); print("AUDIT| Convert: 30 photos: a PDF of \(size)")
+        XCTAssertEqual(PDFDocument(url: u)?.pageCount, 30); XCTAssertLessThan(size, 60_000_000)
     }
 }

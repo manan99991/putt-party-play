@@ -16,6 +16,7 @@ enum DataGrab {
         var taxRate: Double?     // e.g. 6.25 for "Sales Tax 6.25%"
         var lines: [Line] = []
         var off = 0.0            // discounts taken off the lines
+        var added = false        // no line names a total: this one is the lines added up, and isn't taken for granted
         var doubt = false        // the total may begin with a misread currency sign, and nothing on the receipt settles it
         static func == (a: Receipt, b: Receipt) -> Bool { a.merchant == b.merchant && a.total == b.total && a.items.map(\.0) == b.items.map(\.0) }
     }
@@ -84,13 +85,18 @@ enum DataGrab {
     static func receipt(_ given: String) -> Receipt {
         let text = ReceiptWords.prepared(given)
         var r = parsed(text)
-        let sevens = ReceiptWords.sevens(text)
-        if !sevens.isEmpty {
-            if agrees(r) { /* the lines bear it out as printed */ }
-            else if sevens.count <= 7, let better = (1..<(1 << sevens.count)).sorted(by: { $0.nonzeroBitCount > $1.nonzeroBitCount }).lazy
-                .map({ m in parsed(ReceiptWords.without(sevens.indices.filter { m >> $0 & 1 == 1 }.map { sevens[$0] }, in: text)) }).first(where: agrees) { r = better }
-            else if sevens.count > 7, case let all = parsed(ReceiptWords.without(sevens, in: text)), agrees(all) { r = all }
-            else if let t = r.total, String(format: "%.2f", t).hasPrefix("7") { r.doubt = true }
+        // A 7 most of all; and, as Android's reader gave for the same photos, a 1 or another digit. Only when the sums then agree.
+        for d in ["7", "1", "2", "4", "3"] {
+            let sevens = ReceiptWords.signs(text, digit: d); guard !sevens.isEmpty else { continue }
+            if agrees(r), !r.added {
+                // It adds up as printed. If it also adds up with the digit taken for the sign, nothing on the paper decides: it's asked.
+                if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7"), case let other = parsed(ReceiptWords.without(sevens, in: text)), agrees(other), other.total != r.total { r.doubt = true }
+                break
+            }
+            if sevens.count <= (d == "7" ? 7 : 4), let better = (1..<(1 << sevens.count)).sorted(by: { $0.nonzeroBitCount > $1.nonzeroBitCount }).lazy
+                .map({ m in parsed(ReceiptWords.without(sevens.indices.filter { m >> $0 & 1 == 1 }.map { sevens[$0] }, in: text)) }).first(where: { agrees($0) && !$0.added }) { r = better; break }
+            else if sevens.count > (d == "7" ? 7 : 4), case let all = parsed(ReceiptWords.without(sevens, in: text)), agrees(all), !all.added { r = all; break }
+            else if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7") { r.doubt = true }
         }
         if let c = ReceiptWords.currency(given) { r.currency = c }
         return r
@@ -143,6 +149,11 @@ enum DataGrab {
         }
         r.date = dated.first { $0.lowercased().contains("date") && !receiptDates($0).isEmpty }.flatMap { receiptDates($0).first }
             ?? dated.lazy.compactMap { receiptDates($0).first }.first
+        // A receipt isn't from the future: where the date can be read both ways and this way it would be, it's the other way.
+        if order == nil, let d = r.date, d > Date().addingTimeInterval(86_400) {
+            let other = dated.lazy.compactMap { l in printedDates(in: l, dayFirst: !(dayFirst ?? monthsSecond)).first }.first
+            if let other, other <= Date().addingTimeInterval(86_400), abs(other.timeIntervalSince(d)) < 400 * 86_400 { r.date = other }
+        }
         if let m = matches(#"(?:receipt|invoice|order|transaction|ticket)\s*(?:#|no\.?|number|num)\s*[:#]?\s*[A-Z0-9][A-Z0-9-]{2,}"#, in: flat.joined(separator: "\n"), options: .caseInsensitive).first,
            let id = matches(#"[A-Z0-9][A-Z0-9-]{2,}$"#, in: m, options: .caseInsensitive).first { r.number = id }
         let low = text.lowercased()
@@ -194,7 +205,7 @@ enum DataGrab {
                 r.tax = (r.tax ?? 0) + amt
                 if let rate { r.taxRate = Double(rate.replacingOccurrences(of: "%", with: "").replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)) }
             }
-            else if lowLabel.range(of: #"^\W*(discounts?|coupons?|savings?|you saved|less)\b"#, options: .regularExpression) != nil { r.off += abs(amt); continue }
+            else if lowLabel.range(of: #"^\W*(?:\w+ )?(discounts?|coupons?|savings?|you saved|less)\b"#, options: .regularExpression) != nil { r.off += abs(amt); continue }
             else if lowLabel.range(of: #"^\W*rounding\b"#, options: .regularExpression) != nil { continue }
             else if lowLabel.range(of: #"\b(tip|gratuity)\b"#, options: .regularExpression) != nil { r.tip = amt }
             else if lowLabel.range(of: #"\btotal\b.*\b(due|payable)\b"#, options: .regularExpression) != nil, amt > 0 { strongTotal = max(strongTotal ?? 0, amt) }
@@ -228,8 +239,8 @@ enum DataGrab {
             if r.total == nil || (r.total.map { abs($0 - paid) > 0.01 && ($0 > t || $0 == 0) } ?? false) { r.total = paid }
         }
         if r.total == nil { r.total = balance }
-        if r.total == nil, let s = r.subtotal { r.total = s + (r.tax ?? 0) + (r.tip ?? 0) }
-        if r.total == nil, !r.items.isEmpty { r.total = r.items.map(\.1).reduce(0, +) }
+        if r.total == nil, let s = r.subtotal { r.total = s + (r.tax ?? 0) + (r.tip ?? 0); r.added = true }
+        if r.total == nil, !r.items.isEmpty { r.total = r.items.map(\.1).reduce(0, +); r.added = true }
         return r
     }
 
@@ -293,6 +304,7 @@ enum DataGrab {
     /// A plain sentence when the numbers on the receipt don't agree, so a misread is caught before it's filed.
     static func check(_ r: Receipt) -> String? {
         if r.doubt { return "Check this total: the currency sign may have been read as a 7. Compare it with the receipt." }
+        if r.added { return "No line on it says which is the total, so this is the lines added up. Check it against the receipt." }
         if agrees(r) { return nil }
         let items = r.lines.map(\.amount).reduce(0, +)
         func money(_ v: Double) -> String { String(format: "%@%.2f", r.currency.isEmpty ? "" : r.currency, v) }
@@ -876,6 +888,8 @@ enum DataGrab {
     }
     /// true when some numeric date on the page can only be day-first (a first number over 12), false when one can
     /// only be month-first, nil when nothing settles it.
+    /// The phone's own region writes the day first.
+    static var monthsSecond: Bool { !(DateFormatter.dateFormat(fromTemplate: "MMdd", options: 0, locale: .current) ?? "MM").hasPrefix("M") }
     static func numericDateOrder(in text: String) -> Bool? {
         guard let re = try? NSRegularExpression(pattern: #"(?<![\d/.-])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d/])"#) else { return nil }
         let ns = text as NSString

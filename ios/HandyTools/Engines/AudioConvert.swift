@@ -79,11 +79,12 @@ enum AudioConvert {
     }
 
     enum Failure: Error {
-        case noAudioTrack, cannotWrite, timedOut
+        case noAudioTrack, cannotWrite, alreadySmall, timedOut
 
         var message: String {
             switch self {
             case .noAudioTrack: return "That file has no audio Tenzy can read."
+            case .alreadySmall: return "This recording is already smaller than this setting would make it, so it was left as it is. Pick a smaller size."
             case .cannotWrite: return "This phone couldn't create that format."
             case .timedOut: return "Your phone stopped making progress on this file. Tap Convert to try again."
             }
@@ -298,7 +299,10 @@ extension AudioConvert {
             let r = await convert(src, to: .m4a, timeout: 600, bitRate: l.bitRate, maxChannels: l.channels,
                                   maxSampleRate: l.sampleRate, progress: progress)
             switch r {
-            case .success(let url): return .success((url, l))
+            case .success(let url):
+                // Never a bigger file than what came in: a voice memo already packed tight is left as it is, and that's said.
+                if let was = SizeTarget.fileSize(src), let now = SizeTarget.fileSize(url), now >= was { try? FileManager.default.removeItem(at: url); return .failure(.alreadySmall) }
+                return .success((url, l))
             case .failure(let f):
                 lastError = f
                 if f != .cannotWrite { return .failure(f) }   // no audio / timed out: a higher level won't help

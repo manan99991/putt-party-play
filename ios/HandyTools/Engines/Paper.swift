@@ -60,14 +60,10 @@ enum Paper {
         let saysReceipt = lines.contains { $0.text.range(of: #"^\s*(sales |cash |payment )?receipt\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
         if only(.receipt), surely(.receipt) || (moneyLines >= 3 && has(#"\b(total|subtotal|amount due|balance|cash|change|vat|gst|tax|visa|mastercard)\b"#)) || (saysReceipt && moneyLines >= 1) || lines.filter({ $0.text.range(of: #"^\s*receipt\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil }).count >= 2 {
             let r = DataGrab.receipt(text)
-            // The total often sits on its own line far from the word TOTAL: then it is the largest amount on the page.
-            let amounts = lines.compactMap { l -> Double? in
-                guard let m = l.text.range(of: #"\d{1,3}(?:[,]\d{3})*[.]\d{2}\b"#, options: .regularExpression) else { return nil }
-                return Double(l.text[m].replacingOccurrences(of: ",", with: ""))
-            }
+            // Only a total the receipt bears out is said: the largest amount on the page can be the cash handed over.
             let from = r.merchant.isEmpty ? "" : " from \(r.merchant)"
             let when = r.date.map { " on " + $0.formatted(date: .abbreviated, time: .omitted) } ?? ""
-            if let t = r.total ?? amounts.max() {
+            if let t = r.total, DataGrab.check(r) == nil {
                 return Read(kind: .receipt, name: "A receipt\(from)", gist: "Total \(r.currency.isEmpty ? (text.contains("$") ? "$" : "") : r.currency)\(String(format: "%.2f", t))\(when).", text: text)
             }
             if saysReceipt || moneyLines >= 3 || surely(.receipt) {

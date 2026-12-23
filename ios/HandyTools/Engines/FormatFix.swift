@@ -143,7 +143,9 @@ enum FormatFix {
                     // As wide as a sheet of paper, turned with the photo, so it prints one photo a page.
                     let k = (img.size.width > img.size.height ? 842 : 595) / img.size.width
                     let box = CGRect(x: 0, y: 0, width: img.size.width * k, height: img.size.height * k)
-                    ctx.beginPage(withBounds: box, pageInfo: [:]); img.draw(in: box); drawn += 1
+                    // Kept as a JPEG at 250 dots to the inch: drawn as it was, 30 photos made a PDF of hundreds of megabytes.
+                    let page = img.resized(maxDimension: 2_900).jpegData(compressionQuality: 0.8).flatMap(UIImage.init(data:)) ?? img
+                    ctx.beginPage(withBounds: box, pageInfo: [:]); page.draw(in: box); drawn += 1
                 }
             }
         }

@@ -46,7 +46,7 @@ struct Receipt: Codable, Identifiable, Equatable {
 /// Pulls the useful fields off a photographed receipt with on-device OCR. Everything is best-effort and
 /// fully editable afterwards — the goal is to save the user typing, never to be the final word.
 enum ReceiptScan {
-    struct Result { let store: String; let date: Date?; let total: String; let items: [String]; let rawText: String }
+    struct Result { let store: String; let date: Date?; let total: String; let items: [String]; let rawText: String; var check: String? = nil }
 
     static func read(_ image: UIImage) async -> Result {
         guard image.normalizedUp().cgImage != nil else { return Result(store: "Receipt", date: nil, total: "", items: [], rawText: "") }
@@ -54,8 +54,12 @@ enum ReceiptScan {
         // receipt tool and the receipts autorun — this one used to read them apart.
         let lines = ChainText.documentText(image.normalizedUp()).components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        return Result(store: guessStore(lines), date: guessDate(lines.joined(separator: " ")),
-                      total: guessTotal(lines), items: guessItems(lines), rawText: lines.joined(separator: "\n"))
+        // 23 Dec: the shop, the date and the total come from the one reader every receipt page uses, with the same question when the total isn't
+        // sure. This page had its own, which took the largest number on the paper when no line said "total": the cash handed over, often.
+        let text = lines.joined(separator: "\n"), r = await ReceiptAI.read(text), known = !DataGrab.unreadableReceipt(text)
+        return Result(store: r.merchant.isEmpty ? guessStore(lines) : r.merchant, date: r.date, total: known ? r.total.map { r.currency + String(format: "%.2f", $0) } ?? "" : "",
+                      items: r.items.isEmpty ? guessItems(lines) : r.items.map(\.0), rawText: text,
+                      check: !known ? DataGrab.typeIt : r.total == nil || DataGrab.looksLikeReceipt(text) ? DataGrab.entryProblems(r).block : nil)
     }
 
     /// The merchant is almost always one of the first few lines, set in big type: mostly letters, not an
@@ -121,20 +125,6 @@ enum ReceiptScan {
 
     /// The total is the amount on (or nearest) a line that says "total" — but not "subtotal". If none is
     /// labelled, fall back to the largest currency amount on the receipt.
-    static func guessTotal(_ lines: [String]) -> String {
-        func amounts(_ s: String) -> [String] {
-            let pat = #"[$€£]?\s?\d{1,3}(?:[,]\d{3})*(?:\.\d{2})"#
-            guard let re = try? NSRegularExpression(pattern: pat) else { return [] }
-            return re.matches(in: s, range: NSRange(s.startIndex..., in: s)).compactMap { Range($0.range, in: s).map { String(s[$0]).trimmingCharacters(in: .whitespaces) } }
-        }
-        for l in lines {
-            let low = l.lowercased()
-            if low.contains("total"), !low.contains("subtotal"), let a = amounts(l).last { return a }
-        }
-        let all = lines.flatMap(amounts)
-        return all.max { numeric($0) < numeric($1) } ?? ""
-    }
-
     static func guessItems(_ lines: [String]) -> [String] {
         lines.filter { l in
             let low = l.lowercased()
@@ -144,7 +134,6 @@ enum ReceiptScan {
         }.prefix(8).map { String($0) }
     }
 
-    private static func numeric(_ s: String) -> Double { Double(s.filter { $0.isNumber || $0 == "." }) ?? 0 }
 }
 
 /// Forgiving receipt search. Typos and vague phrasing still land the right receipt — "cosco tv" finds

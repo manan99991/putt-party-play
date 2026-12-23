@@ -273,6 +273,9 @@ private struct DraftSheet: View {
                         .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     field("Store", text: $storeName)
                     field("Total", text: $total)
+                    if let why = draft.scan.check, total == draft.scan.total {
+                        Label("\(L("Check this total.")) \(L(why))", systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("warranty-check")
+                    }
                     DatePicker(L("Bought on"), selection: $bought, in: ...Date(), displayedComponents: .date).font(HandyFont.bodyStrong).frame(minHeight: 44)
                     if draft.scan.date == nil { Text(L("No date was found on it, so this is today. Change it if that's not right.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
                     Text(L("Warranty")).font(HandyFont.bodyStrong)

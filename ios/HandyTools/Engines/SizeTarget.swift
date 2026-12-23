@@ -228,6 +228,8 @@ enum SizeTarget {
             }
             videoBps = Int(Double(videoBps) * 0.8)
         }
+        // 23 Dec, from the Android check: a 15 MB video came back as 20 MB. One already packed tighter than this phone can is left as it is.
+        if best != nil, let src = fileSize(url), bestSize >= src { try? FileManager.default.removeItem(at: best!); return (url, false) }
         if let best { return (best, false) }   // couldn't hit the target, but hand back the smallest we got
         return nil
     }
