@@ -77,8 +77,7 @@ struct ReceiptResult: View {
                 }
             }
             HStack(spacing: HandySpacing.s8) {
-                ShareLink(item: XLSXFile(rows: DataGrab.receiptRows(r), sheetName: r.merchant.isEmpty ? "Receipt" : String(r.merchant.prefix(30))),
-                          preview: SharePreview("\(r.merchant.isEmpty ? "Receipt" : r.merchant).xlsx")) {
+                ShareButton(item: XLSXFile(rows: DataGrab.receiptRows(r), sheetName: r.merchant.isEmpty ? "Receipt" : String(r.merchant.prefix(30)), fileName: r.merchant.isEmpty ? L("Receipt") : r.merchant)) {
                     Label(L("Open in Numbers or Excel"), systemImage: "tablecells").frame(maxWidth: .infinity)
                 }.compactButton()
                 CopyButton(text: DataGrab.receiptCSV(r), title: "Copy")

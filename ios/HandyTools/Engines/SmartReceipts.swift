@@ -39,6 +39,10 @@ enum SmartReceipts {
         var keep: Bool? = nil
         /// The store's return window read off the small print, in days.
         var returnDays: Int? = nil
+        /// When the photo was saved to the phone, if that's another day than when it was taken (sent by someone, downloaded).
+        var saved: Date? = nil
+        /// What the picture looks like (ExpenseCheck.look): the same receipt again is known by its picture, whatever was read.
+        var looks: UInt64? = nil
         /// Electronics and appliances get a one-year warranty reminder by default.
         var warrantyMonths: Int? = nil
 
@@ -137,20 +141,43 @@ enum SmartReceipts {
         return ([old ? oldHeader : header] + body).joined(separator: "\n")
     }
 
-    /// The same receipt seen twice — a photo and a PDF of it, or a photo taken twice — counts once: same shop, same
-    /// total, same day. The one with fewer problems is kept.
+    private static func row(_ e: Entry) -> ExpenseCheck.Row {
+        ExpenseCheck.Row(date: e.date.map(ExpenseCheck.day) ?? "", merchant: e.merchant, total: e.total, tax: e.tax, number: e.number)
+    }
+    /// One receipt, seen twice: the same photo, a picture that looks the same with the same total, or the same money, day and shop.
+    static func same(_ a: Entry, _ b: Entry) -> Bool {
+        if a.id == b.id { return true }
+        if ExpenseCheck.alike(a.looks, b.looks), a.total == nil || b.total == nil || a.total == b.total { return true }
+        return ExpenseCheck.same(row(a), row(b))
+    }
+
+    /// The same receipt seen twice — a photo and a PDF of it, or a photo taken twice — counts once. The one with fewer
+    /// problems is kept.
     static func deduped(_ entries: [Entry]) -> [Entry] {
         var out: [Entry] = []
-        let cal = Calendar(identifier: .gregorian)
         for e in entries {
-            if let i = out.firstIndex(where: { o in
-                o.total != nil && o.total == e.total && o.merchant.lowercased() == e.merchant.lowercased()
-                    && (o.date == nil || e.date == nil || cal.isDate(o.date!, inSameDayAs: e.date!))
-            }) {
+            if let i = out.firstIndex(where: { same($0, e) }) {
                 if out[i].unsure.count + (out[i].ready ? 0 : 10) > e.unsure.count + (e.ready ? 0 : 10) { out[i] = e }
             } else { out.append(e) }
         }
         return out
+    }
+
+    // MARK: what was dealt with
+
+    /// A receipt that was added or left out never comes back: remembered by its photo and by what it looks like. (23 Dec:
+    /// nothing was remembered, so a Test run offered the one just added again.)
+    struct Dealt: Codable, Equatable {
+        struct Look: Codable, Equatable { var looks: UInt64; var total: Double? }
+        var ids: [String] = [], looks: [Look] = []
+        mutating func add(_ e: Entry) {
+            if !ids.contains(e.id) { ids.append(e.id) }
+            if let l = e.looks, l != 0 { looks.append(Look(looks: l, total: e.total)) }
+            ids = ids.suffix(4000); looks = looks.suffix(2000)
+        }
+        func knows(_ e: Entry) -> Bool {
+            ids.contains(e.id) || looks.contains { ExpenseCheck.alike($0.looks, e.looks) && ($0.total == nil || e.total == nil || $0.total == e.total) }
+        }
     }
 
     // MARK: the folder of PDFs
@@ -175,44 +202,88 @@ enum SmartReceipts {
 
     // MARK: reading the phone
 
-    /// Every receipt made in the window, read and checked. `progress` is the share done (0…1) and what's being read.
-    static func gather(in window: DateInterval, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
-        var out: [Entry] = []
-        // Photos and screenshots taken OR saved in the window (a saved receipt keeps its old date).
-        let assets = WindowPhotos.fetch(.image, in: window)
-        let pdfs = pdfFiles(in: window)
-        let total = Double(max(1, assets.count + pdfs.count))
-        // The quick look at every photo, four at a time, is most of the work: 70% of the bar.
-        let share = 0.7 * Double(assets.count) / total
-        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(f * share, m) }
-        var done = 0.0
-        for a in assets {
-            if Task.isCancelled { break }
-            done += 1
-            // The quick read (cached by the photo index) decides whether it's worth a full read.
-            let seen: PhotoFinder.Seen?
-            if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
-            else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }
-            guard let seen, PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { continue }
-            progress?(share + (1 - share) * (done - 1) / total, L("Reading a receipt"))
-            guard let img = await PhotoFinder.image(a, side: 3000) else { continue }
-            let text = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
-            guard DataGrab.looksLikeReceipt(text) else { continue }
-            let r = await ReceiptAI.read(text)
-            guard r.total != nil || !r.lines.isEmpty else { continue }
-            var e = Entry(id: a.localIdentifier, from: seen.screenshot ? "Screenshot" : "Photo", taken: a.creationDate ?? window.end, receipt: r)
-            e.readKeeping(text)
-            out.append(e)
+    /// What a run found, and which photos iCloud didn't hand over in time.
+    struct Found { var entries: [Entry] = []; var inCloud: [String] = [] }
+
+    /// Every receipt taken or saved in the window, read and checked. Each is handed to `found` the moment it's read, so the first can
+    /// be looked over while the rest are still being looked for.
+    static func gather(in window: DateInterval, skip: Set<String> = [], found: @escaping @Sendable (Entry) -> Void = { _ in }, progress: ((Double, String) -> Void)? = nil) async -> Found {
+        // Something on the bar before anything is asked of Photos.
+        progress?(0.01, L("Looking for photos…"))
+        // Photos and screenshots taken OR saved in the window (a saved receipt keeps its old date), newest first.
+        let photos = await Deadline.wait(for: .photos, 6) { WindowPhotos.fetch(.image, in: window).reversed().filter { !skip.contains($0.localIdentifier) }.map(SweepPhoto.init) } ?? []
+        let pdfs = await OffPool.run { pdfFiles(in: window) }.filter { u in !skip.contains(u.path) }
+        return await gather(photos, pdfs: pdfs, found: found, progress: progress)
+    }
+
+    /// Asks iCloud once more for the ones it didn't hand over.
+    static func again(_ ids: [String], found: @escaping @Sendable (Entry) -> Void = { _ in }, progress: ((Double, String) -> Void)? = nil) async -> Found {
+        let photos = await Deadline.wait(for: .photos, 6) { () -> [SweepPhoto] in
+            var out: [SweepPhoto] = []; PHAsset.fetchAssets(withLocalIdentifiers: ids, options: nil).enumerateObjects { a, _, _ in out.append(SweepPhoto(a)) }; return out
+        } ?? []
+        var l = PhotoSweep.Limits(); l.cloud = 25; l.cloudAll = 60      // asked for by hand: worth a longer wait, with Stop beside it
+        return await gather(photos, pdfs: [], limits: l, found: found, progress: progress)
+    }
+
+    static func gather(_ photos: [SweepPhoto], pdfs: [URL], limits: PhotoSweep.Limits = .init(), cache: [String: PhotoFinder.Seen]? = nil, reads: ReadCache = .shared,
+                       found: @escaping @Sendable (Entry) -> Void = { _ in }, progress: ((Double, String) -> Void)? = nil) async -> Found {
+        let bar = LiveBar(total: Double(photos.count) + 2 * Double(pdfs.count)) { f, w in progress?(f, w) }
+        let box = Box()
+        let looked = await PhotoSweep.look(photos, cache: cache ?? PhotoFinder.loadCache(), limits: limits, bar: bar) { p, seen, cloud in
+            guard PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { return }
+            if let e = await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads), box.add(e) { found(e) }
         }
-        PhotoFinder.saveCache(cache)
-        for p in pdfs {
+        if cache == nil { PhotoFinder.saveCache(looked.cache) }
+        reads.save()
+        for u in pdfs {
             if Task.isCancelled { break }
-            progress?(share + (1 - share) * done / total, "Reading \(p.lastPathComponent)")
-            done += 1
-            out += await readPDF(p)
+            bar.say("\(L("Reading")) \(u.lastPathComponent)"); bar.begin(u.path, limit: 20, worth: 2)
+            // A PDF of many scanned pages is a long read: a minute at most, then the next one.
+            for e in await Deadline.run(60, { await readPDF(u) }) ?? [] where box.add(e) { found(e) }
+            bar.end(u.path)
         }
-        progress?(1, "Done")
-        return deduped(out)
+        bar.finish()
+        return Found(entries: box.all, inCloud: looked.stuck)
+    }
+    private final class Box: @unchecked Sendable {
+        private let lock = NSLock(); private var list: [Entry] = []
+        /// False when it's one already found in this run.
+        func add(_ e: Entry) -> Bool { lock.lock(); defer { lock.unlock() }; let n = list.count; list = SmartReceipts.deduped(list + [e]); return list.count > n }
+        var all: [Entry] { lock.lock(); defer { lock.unlock() }; return list }
+    }
+
+    /// One photo that looks like a receipt, read in full. Every part has a deadline and something to fall back on: the small copy when the
+    /// sharp one doesn't come, the quick reading when the careful one doesn't, the rules when Apple Intelligence doesn't.
+    static func read(_ p: SweepPhoto, seen: PhotoFinder.Seen, cloud: Bool, wait: Double, reads: ReadCache) async -> Entry? {
+        if let known = reads.get(p.id, p.modified) { return known.entry }
+        var big: UIImage?, sharp = true
+        if case .image(let i) = await p.load(3000, false, 4) { big = i }
+        else if case .image(let i) = await p.load(3000, true, wait) { big = i }
+        else if case .image(let i) = await p.load(720, cloud, 4) { big = i; sharp = false }
+        var text = seen.text
+        if let big, let t = await Deadline.wait(for: .vision, 12, { await OffPool.run { ChainText.documentText(big) } }) { text = t } else { sharp = false }
+        guard DataGrab.looksLikeReceipt(text) else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
+        let r = await ReceiptAI.read(text)
+        guard r.total != nil || !r.lines.isEmpty else { if sharp { reads.put(p.id, p.modified, nil) }; return nil }
+        var e = Entry(id: p.id, from: p.screenshot ? "Screenshot" : "Photo", taken: p.taken ?? p.saved ?? Date(), receipt: r)
+        e.saved = p.saved
+        if let big { e.looks = await OffPool.run { ExpenseCheck.look(of: big) } }
+        e.readKeeping(text)
+        if !sharp, !e.unsure.contains("total") { e.unsure.append("total") }       // read from a small copy: worth a look
+        if sharp { reads.put(p.id, p.modified, e) }
+        return e
+    }
+
+    /// Full readings kept, so a second run is instant. A photo edited since is read again.
+    final class ReadCache: @unchecked Sendable {
+        static let shared = ReadCache(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("receipt-reads-v1.json"))
+        struct Read: Codable { var modified: Double; var entry: Entry? }
+        private let url: URL?, lock = NSLock(); private var all: [String: Read]?
+        init(_ url: URL?) { self.url = url }
+        private func loaded() -> [String: Read] { if let all { return all }; let d = url.flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([String: Read].self, from: $0) } ?? [:]; all = d; return d }
+        func get(_ id: String, _ modified: Double) -> Read? { lock.lock(); defer { lock.unlock() }; return loaded()[id].flatMap { $0.modified == modified ? $0 : nil } }
+        func put(_ id: String, _ modified: Double, _ e: Entry?) { lock.lock(); _ = loaded(); all?[id] = Read(modified: modified, entry: e); lock.unlock() }
+        func save() { lock.lock(); let a = all; lock.unlock(); if let url, let a, let d = try? JSONEncoder().encode(a) { try? d.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
     }
 
     /// PDFs in the chosen folder (and one level of folders inside it) saved or changed in the window.
@@ -247,7 +318,7 @@ enum SmartReceipts {
                 let size = page.bounds(for: .mediaBox).size
                 let k = 2400 / max(size.width, size.height, 1)
                 let img = page.thumbnail(of: CGSize(width: size.width * k, height: size.height * k), for: .mediaBox)
-                t = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
+                t = await Deadline.wait(for: .vision, 12) { await OffPool.run { ChainText.documentText(img) } } ?? ""
             }
             pages.append(t)
         }
@@ -309,8 +380,8 @@ enum SmartReceipts {
         let head = existing.components(separatedBy: .newlines).first { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
         let before = RunningList.rowCount(existing)
         let merged = RunningList.merged(existing: existing, incoming: rows(entries.filter(\.ready), header: head))
-        RunningList.write(file, merged)
-        let after = RunningList.rowCount(merged)
+        let wrote = RunningList.write(file, merged)
+        let after = wrote ? RunningList.rowCount(merged) : before
         let ready = entries.filter(\.ready).count
         return ((file as NSString).deletingPathExtension, after - before, max(0, ready - (after - before)))
     }

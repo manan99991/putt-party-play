@@ -229,7 +229,7 @@ struct MileageView: View {
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(HandyColor.border, lineWidth: 1))
                 .accessibilityIdentifier("mileage-preview")
                 if let u = log.file(year: year, rule: rule) {
-                    ShareLink(item: u, preview: SharePreview(Mileage.fileName(year: year))) {
+                    ShareButton(item: u) {
                         Label(L("Send spreadsheet"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                     }.primaryButton().accessibilityIdentifier("mileage-send")
                 }

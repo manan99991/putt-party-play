@@ -8,6 +8,7 @@ import UniformTypeIdentifiers
 // extensions) take a file. Each now hands over a named file in its own temp folder, the way KeepShare does.
 
 enum ShareTemp {
+    static func write(_ data: Data, name: String, ext: String) -> URL? { try? file(data, name: name, ext: ext).file }
     static func file(_ data: Data, name: String, ext: String) throws -> SentTransferredFile {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("share-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

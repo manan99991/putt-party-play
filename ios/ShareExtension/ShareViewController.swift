@@ -9,7 +9,8 @@ final class ShareViewController: UIViewController {
         let model = ShareModel()
         model.finish = { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
         model.shareOn = { [weak self] items in
-            guard let self else { return }
+            // One sheet, however often it's tapped: a second one on top of the first can't be used.
+            guard let self, self.presentedViewController == nil else { return }
             let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
             vc.popoverPresentationController?.sourceView = self.view
             vc.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX, y: self.view.bounds.maxY - 80, width: 1, height: 1)

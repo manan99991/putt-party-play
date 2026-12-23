@@ -96,7 +96,7 @@ struct CaptureView: View {
                     Button { translating = true } label: { Label(L("Translate"), systemImage: "character.bubble").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 HStack(spacing: HandySpacing.s8) {
-                    ShareLink(item: g.text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: g.text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                     if AIEngine.isAvailable {
                         Button { ask(g.text) } label: { HStack { if aiBusy { BusySpinner() }; Label(L("What does this mean?"), systemImage: "sparkles") } }.compactButton().disabled(aiBusy)
                     }

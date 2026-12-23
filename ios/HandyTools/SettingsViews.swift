@@ -256,7 +256,7 @@ struct SettingsView: View {
                             UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)?action=write-review")!)
                         }
                         divider
-                        ShareLink(item: storeLink) {
+                        ShareButton(item: storeLink) {
                             rowFace(icon: "square.and.arrow.up", hex: 0x0EA5E9, title: L("Share Tenzy with a friend"))
                         }
                         .buttonStyle(.plain)
@@ -487,7 +487,7 @@ struct AboutView: View {
                     Button { UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)?action=write-review")!) } label: {
                         Label(L("Rate Tenzy"), systemImage: "star.fill").frame(maxWidth: .infinity)
                     }.primaryButton()
-                    ShareLink(item: storeURL) { Label(L("Share Tenzy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.compactButton()
+                    ShareButton(item: storeURL) { Label(L("Share Tenzy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.compactButton()
                     Button { UIApplication.shared.open(URL(string: "mailto:\(SUPPORT_EMAIL)?subject=Tenzy%20iOS%20\(version)")!) } label: {
                         Label(L("Send feedback"), systemImage: "envelope").frame(maxWidth: .infinity)
                     }.compactButton()
@@ -519,7 +519,7 @@ struct DiagnosticsView: View {
                     Text(L("A local record of what the app did — tools opened, how long actions took, UI freezes and crashes. Share it with me to debug a problem. It only leaves your phone when you send it."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     HStack(spacing: HandySpacing.s8) {
-                        ShareLink(item: fileURL) { Label(L("Share log"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                        ShareButton(item: fileURL) { Label(L("Share log"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                         Button {
                             Diagnostics.shared.clear(); text = Diagnostics.shared.reportText(); fileURL = Diagnostics.shared.reportFileURL()
                         } label: { Label(L("Clear"), systemImage: "trash").frame(maxWidth: .infinity) }.secondaryButton()

@@ -1,1 +1,7 @@
 HandyToolsTests/ShareButtonTests
+HandyToolsTests/ReceiptSweepTests
+HandyToolsUITests/SendSheetTests
+HandyToolsTests/SmartReceiptsTests
+HandyToolsTests/SmartRunsTests
+HandyToolsTests/ReceiptAITests
+HandyToolsTests/ChainRunnerTests

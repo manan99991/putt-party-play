@@ -219,7 +219,7 @@ struct PDFAnnotateView: View {
                         }
                     }
                     HStack {
-                        ShareLink(item: "\(L("Highlights from")) \(fileName)\n\n" + summary) { Label(L("Send to Notes or share"), systemImage: "note.text") }.compactButton()
+                        ShareButton(item: "\(L("Highlights from")) \(fileName)\n\n" + summary) { Label(L("Send to Notes or share"), systemImage: "note.text") }.compactButton()
                         Button { Copier.copy(summary) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)

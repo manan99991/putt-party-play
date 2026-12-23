@@ -141,7 +141,7 @@ struct LensView: View {
                 HStack { Image(systemName: "tortoise"); Slider(value: $rate, in: 0.3...0.7).tint(HandyColor.accent).onChange(of: rate) { _, r in reader.rate = Float(r) }; Image(systemName: "hare"); Text(String(format: "%.1f×", rate / Double(AVSpeechUtteranceDefaultSpeechRate))).font(HandyFont.caption).monospacedDigit().frame(width: 40) }.foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
                     Button { export() } label: { HStack { if reader.exporting { BusySpinner() }; Label(L("Save as audio"), systemImage: "waveform.badge.plus") } }.compactButton().disabled(reader.exporting)
-                    if let exported { ShareLink(item: exported) { Label(L("Share audio"), systemImage: "square.and.arrow.up") }.compactButton() }
+                    if let exported { ShareButton(item: exported) { Label(L("Share audio"), systemImage: "square.and.arrow.up") }.compactButton() }
                     Spacer()
                     Button { reader.stop(); reader.sentences = []; exported = nil } label: { Image(systemName: "xmark").accessibilityLabel(L("Close")).frame(width: 36, height: 36) }.compactButton()
                 }
@@ -191,7 +191,7 @@ struct LensView: View {
                 }.cardStyle()
             }
             if !explanation.isEmpty || !flags.isEmpty || !terms.isEmpty {
-                HStack { ShareLink(item: simplifyShare) { Label(L("Share"), systemImage: "square.and.arrow.up") }.textButton(); Spacer() }
+                HStack { ShareButton(item: simplifyShare) { Label(L("Share"), systemImage: "square.and.arrow.up") }.textButton(); Spacer() }
                 Text(L("General information to help you read the document — not legal, medical or financial advice.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         }
@@ -207,7 +207,7 @@ struct LensView: View {
                     Text(gist).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                     HStack(spacing: HandySpacing.s8) {
                         Button { Copier.copy(gist); ClipStore.add(gist) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                        ShareLink(item: gist) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                        ShareButton(item: gist) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                 }.cardStyle()
             }

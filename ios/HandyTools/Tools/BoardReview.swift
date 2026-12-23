@@ -208,8 +208,7 @@ struct BoardReview: View {
                 Button { send(reminders: false) } label: { Label(L("Add events to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }
                     .secondaryButton().disabled(busy)
             }
-            ShareLink(item: XLSXFile(rows: sheetRows, sheetName: "Board"),
-                      preview: SharePreview("Board.xlsx")) {
+            ShareButton(item: XLSXFile(rows: sheetRows, sheetName: "Board", fileName: "Board")) {
                 Label(L("Open as a spreadsheet"), systemImage: "tablecells").frame(maxWidth: .infinity)
             }.secondaryButton()
             if let status {

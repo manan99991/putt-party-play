@@ -147,7 +147,7 @@ struct SortedView: View {
                 .primaryButton().accessibilityIdentifier("sorted-keep")
             HStack(spacing: HandySpacing.s8) {
                 if let url = icsFile {
-                    ShareLink(item: url) { Label(L("Add to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: url) { Label(L("Add to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 Button { let t = shareText(p); Copier.copy(t); ClipStore.add(t) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.secondaryButton()
             }

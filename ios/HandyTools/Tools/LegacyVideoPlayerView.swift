@@ -210,7 +210,7 @@ struct LegacySaveButton: View {
 
     var body: some View {
         if let mp4 {
-            ShareLink(item: mp4) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+            ShareButton(item: mp4) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("legacy-saveshare")
         } else if let progress {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {

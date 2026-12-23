@@ -106,7 +106,7 @@ struct CalendarEventResult: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             EventCard(event: ICSParse.parse(ics), primary: true)
-            if let u = shareURL { ShareLink(item: u) { Label(L("Save or share the file"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton() }
+            if let u = shareURL { ShareButton(item: u) { Label(L("Save or share the file"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton() }
         }
     }
 }
@@ -282,7 +282,7 @@ struct ContactResult: View {
 
                 Button { showAdd = true } label: { Label(L("Save to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
             }
-            if let u = shareURL { ShareLink(item: u) { Label(L("Save or share the file"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton() }
+            if let u = shareURL { ShareButton(item: u) { Label(L("Save or share the file"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton() }
         }
         .sheet(isPresented: $showAdd) { if let c = contact { ContactAddSheet(contact: c).ignoresSafeArea() } }
     }

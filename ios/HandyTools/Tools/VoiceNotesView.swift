@@ -63,7 +63,7 @@ struct VoiceNotesView: View {
                 TranscriptOrganizerView(text: speech.transcript)
                 HStack(spacing: HandySpacing.s8) {
                     Button { save() } label: { Label(L("Save note"), systemImage: "tray.and.arrow.down").frame(maxWidth: .infinity) }.primaryButton()
-                    ShareLink(item: exportText) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: exportText) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                     Button { Copier.copy(exportText) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")).frame(width: 36, height: 36) }.compactButton()
                 }
             }
@@ -77,7 +77,7 @@ struct VoiceNotesView: View {
                             HStack { Text(n.title).font(HandyFont.bodyStrong).lineLimit(1); Spacer(); Text(n.date.formatted(date: .abbreviated, time: .shortened)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
                             Text(n.summary.isEmpty ? n.text : n.summary.joined(separator: " · ")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
                             HStack(spacing: HandySpacing.s8) {
-                                ShareLink(item: n.export) { Label(L("Share"), systemImage: "square.and.arrow.up") }.textButton()
+                                ShareButton(item: n.export) { Label(L("Share"), systemImage: "square.and.arrow.up") }.textButton()
                                 Button(role: .destructive) { notes.delete(n) } label: { Label(L("Delete"), systemImage: "trash") }.textButton()
                                 Spacer()
                             }

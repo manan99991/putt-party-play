@@ -246,7 +246,7 @@ struct ContactsView: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: HandySpacing.s8) {
                     if MailComposer.canSend { Button { showMail = true } label: { Label(L("Email a copy"), systemImage: "envelope") }.compactButton() }
-                    if let u = autoBackup.lastBackupURL { ShareLink(item: u) { Label(L("Share the backup"), systemImage: "square.and.arrow.up") }.compactButton() }
+                    if let u = autoBackup.lastBackupURL { ShareButton(item: u) { Label(L("Share the backup"), systemImage: "square.and.arrow.up") }.compactButton() }
                 }
             }
         }.cardStyle(padding: HandySpacing.s12)
@@ -276,7 +276,7 @@ struct ContactsView: View {
                     Button { showMail = true } label: { Label(L("Email me the copy now"), systemImage: "envelope.fill").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("backup-request-email")
                 } else if let u = autoBackup.lastBackupURL {
-                    ShareLink(item: u) { Label(L("Send me the copy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    ShareButton(item: u) { Label(L("Send me the copy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("backup-request-share")
                 }
             }
@@ -373,7 +373,7 @@ private struct ContactsTidySheet: View {
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: HandySpacing.s8) {
                 if let url = shareURL {
-                    ShareLink(item: url) { Label(L("Share .vcf"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: url) { Label(L("Share .vcf"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 } else {
                     Button { exportGroup() } label: {
                         HStack { if busy { BusySpinner() }; Label(L("Export (.vcf)"), systemImage: "square.and.arrow.up") }.frame(maxWidth: .infinity)

@@ -227,7 +227,7 @@ private struct CardEditor: View {
                 if let u = CardKit.linkedIn(entry.card) { Link(destination: u) { Label(L("Find on LinkedIn"), systemImage: "magnifyingglass") }.compactButton() }
                 if let p = entry.card.phones.first(where: { !CardKit.digits($0).isEmpty }), let u = URL(string: "tel:\(CardKit.digits(p))") { Link(destination: u) { Label(L("Call"), systemImage: "phone") }.compactButton() }
                 if let m = entry.card.emails.first, let u = URL(string: "mailto:\(m)") { Link(destination: u) { Label(L("Email"), systemImage: "envelope") }.compactButton() }
-                ShareLink(item: VCardFile(data: Data(DataGrab.vcard(entry.card).utf8)), preview: SharePreview(entry.card.name.isEmpty ? "Contact" : entry.card.name)) {
+                ShareButton(item: VCardFile(data: Data(DataGrab.vcard(entry.card).utf8))) {
                     Label(L("Share contact"), systemImage: "square.and.arrow.up")
                 }.compactButton()
                 Button { showQR.toggle() } label: { Label(L("QR code"), systemImage: "qrcode") }.compactButton()

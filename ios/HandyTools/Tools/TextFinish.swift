@@ -60,7 +60,7 @@ struct TextFinishCard: View {
             }
             HStack(spacing: HandySpacing.s8) {
                 CopyButton(text: text)
-                ShareLink(item: text) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: text) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if block != .translate, mapURL == nil { TranslateWords(text: text) }
             Button { voice.toggle(text) } label: {

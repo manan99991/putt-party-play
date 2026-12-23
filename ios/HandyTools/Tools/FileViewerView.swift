@@ -101,7 +101,7 @@ struct OpenedFileView: View {
                     VStack(alignment: .leading, spacing: HandySpacing.s8) {
                         header(u)
                         FileReaderView(url: u, onInner: { i in open(inner: i) })
-                        ShareLink(item: u) { Label(L("Share or save"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                        ShareButton(item: u) { Label(L("Share or save"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                             .secondaryButton()
                         // Named like a song, video, picture or document but holding text: say so instead of a blank preview.
                         if let t = textInstead(u) {

@@ -61,7 +61,7 @@ struct VoiceFinishCard: View {
             if let problem { SayText(problem).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let u = resultURL {
                 if video != nil {
-                    ShareLink(item: u) { Label(L("Just the sound (WAV)"), systemImage: "waveform").frame(maxWidth: .infinity) }.textButton()
+                    ShareButton(item: u) { Label(L("Just the sound (WAV)"), systemImage: "waveform").frame(maxWidth: .infinity) }.textButton()
                 } else {
                     KeepShare(u, lead: .share, tool: "Voice", record: false)
                 }

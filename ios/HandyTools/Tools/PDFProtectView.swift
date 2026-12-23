@@ -303,7 +303,7 @@ struct PDFProtectView: View {
             }
             KeepShare(url, lead: .share, tool: "Protect a PDF")
             if let pw = lockedWith {
-                ShareLink(item: "\(L("Password for")) \(fileName).pdf: \(pw)") {
+                ShareButton(item: "\(L("Password for")) \(fileName).pdf: \(pw)") {
                     Label(L("Send the password separately"), systemImage: "key.horizontal").frame(maxWidth: .infinity)
                 }.secondaryButton()
                 Text(L("Send it a different way from the file — if you emailed the PDF, text the password. Then anyone who gets one without the other can't open it."))

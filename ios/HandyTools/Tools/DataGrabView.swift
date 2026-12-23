@@ -115,7 +115,7 @@ struct DataGrabView: View {
             field("Phone", Binding(get: { card.phones.joined(separator: ", ") }, set: { card.phones = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }))
             field("Email", Binding(get: { card.emails.joined(separator: ", ") }, set: { card.emails = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }))
             field("Website", $card.website); field("Address", $card.address)
-            ShareLink(item: VCardFile(data: Data(DataGrab.vcard(card).utf8)), preview: SharePreview(card.name.isEmpty ? "Contact" : card.name)) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
+            ShareButton(item: VCardFile(data: Data(DataGrab.vcard(card).utf8))) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus").frame(maxWidth: .infinity) }.primaryButton()
             Text(L("Opens the share sheet — pick Contacts to save, or send the card on.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }.cardStyle(padding: HandySpacing.s12)
     }
@@ -178,12 +178,11 @@ struct DataGrabView: View {
                 }
                 .frame(maxHeight: 260)
                 Toggle(L("First row is the header"), isOn: $tableHeader).font(HandyFont.caption).tint(HandyColor.accent)
-                ShareLink(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader),
-                          preview: SharePreview("Table.xlsx")) {
+                ShareButton(item: XLSXFile(rows: rows, sheetName: "Table", header: tableHeader, fileName: "Table")) {
                     Label(L("Save as Excel (.xlsx)"), systemImage: "tablecells.badge.ellipsis").frame(maxWidth: .infinity)
                 }.primaryButton()
                 HandyFlow(spacing: HandySpacing.s8) {
-                    ShareLink(item: CSVFile(data: Data(csv.utf8)), preview: SharePreview("Table.csv")) { Label(L("Save CSV"), systemImage: "tablecells") }.compactButton()
+                    ShareButton(item: CSVFile(data: Data(csv.utf8))) { Label(L("Save CSV"), systemImage: "tablecells") }.compactButton()
                     Button { Copier.copy(DataGrab.tableTSV(text)) } label: { Label(L("Copy for a spreadsheet"), systemImage: "doc.on.doc") }.compactButton()
                 }
                 Text(L("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Numbers and Google Sheets."))

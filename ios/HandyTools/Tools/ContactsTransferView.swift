@@ -97,7 +97,7 @@ struct ContactsTransferView: View {
         if o.failed > 0 { Text("\(o.failed) couldn't be added (the account may be read-only). They were left where they are.").font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         if o.removed > 0 { Text("\(o.removed) removed from the old account").font(HandyFont.caption) }
         if o.kept > 0 { Text(String(format: L("%d stayed in the old account: they hold a number or email the other card doesn't have."), o.kept)).font(HandyFont.caption) }
-        if let backup { ShareLink(item: backup) { Label(L("Save the backup file"), systemImage: "square.and.arrow.up") } }
+        if let backup { ShareButton(item: backup) { Label(L("Save the backup file"), systemImage: "square.and.arrow.up") }.shareTarget() }
     }
 
     private func run() {

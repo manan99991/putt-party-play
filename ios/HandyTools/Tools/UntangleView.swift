@@ -263,7 +263,7 @@ struct UntangleView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { cardImage = UntanglePlanCard.image(p) } label: { Label(L("Share as a picture"), systemImage: "photo").frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("untangle-share-card")
-                ShareLink(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: UntanglePlan.text(p)) { Label(L("Share as text"), systemImage: "text.alignleft").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if let n = note { SayText(n).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             Text(L("To find places nearby, Apple Maps gets your location and what to look for. Tenzy keeps the plan on your phone.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -279,7 +279,7 @@ struct UntangleView: View {
                             .accessibilityLabel(L("Your plan as a picture"))
                     }
                     .safeAreaInset(edge: .bottom) {
-                        ShareLink(item: Image(uiImage: img), preview: SharePreview(L("My plan"), image: Image(uiImage: img))) {
+                        ShareButton(item: PictureFile(image: img, name: L("My plan"))) {
                             Label(L("Send or save the picture"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }
                         .primaryButton().padding(HandySpacing.gutter).background(HandyColor.bg)

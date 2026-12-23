@@ -49,7 +49,7 @@ struct SmartRunsView: View {
                 if noteFor == nil, let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
                 if photosDenied {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(L("To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
+                        Text(L("To find your receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
                             .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
                         Button { Permission.openSettings() } label: { Label(L("Allow Full Access in Settings"), systemImage: "gearshape") }.textButton()
                     }.cardStyle(padding: HandySpacing.s12)
@@ -348,6 +348,7 @@ struct SmartRunsView: View {
                 }
             }
             // Under the button that was tapped: what it's doing, then what it found.
+            if k == .receipts, store.working == nil, !store.inCloud.isEmpty { InCloudRow() }
             if store.working == k { workingCard(k) }
             else if noteFor == k, let note {
                 Label { Text(L(note)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
@@ -495,7 +496,7 @@ struct SmartRunsView: View {
                              : L("Test run worked: no photos of letters, bills or forms from the last 24 hours.")
                                + (Launch.uitest ? " [" + ([SmartPapers.seedNote] + SmartPapers.trail).joined(separator: " | ") + "]" : "")
         } else if k == .dayCollage {
-            note = found > 0 ? L("Test run made today's collage. Tap Check to see it.")
+            note = found > 0 ? L("Test run made a collage. Tap Check to see it.")
                              : L("Test run worked: fewer than three good photos of people from the last 24 hours, so no collage yet.")
         } else if k == .readyToPost {
             note = found > 0 ? "\(L("Test run made")) \(found) \(L(found == 1 ? "clip ready to post" : "clips ready to post")). \(L("Tap Check to watch them."))"
@@ -505,8 +506,9 @@ struct SmartRunsView: View {
                              : L("Test run worked: no video from the last 24 hours could be made noticeably smaller without losing quality.")
                                + (Launch.uitest ? " [" + SmartVideos.trail.joined(separator: " | ") + "]" : "")
         } else {
-            note = found > 0 ? "\(L("Test run found")) \(found) \(L(found == 1 ? "receipt" : "receipts")). \(L("Check them before they're added."))"
-                             : L("Test run worked: no receipts in your photos or PDFs from the last 24 hours.")
+            let left = store.waitingCount(k)
+            note = left > 0 ? "\(left) \(L(left == 1 ? "receipt waiting" : "receipts waiting")). \(L("Check them before they're added."))"
+                             : L("Test run worked: no receipt in your new photos or PDFs that isn't dealt with already.")
                                + (Launch.uitest ? Self.photoTrail() : "")
         }
         HandyHaptics.success()
@@ -518,6 +520,7 @@ struct SmartReceiptsReview: View {
     @ObservedObject private var store = SmartRunStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var done: String?
+    @State private var skipped: SmartReceipts.Entry?
 
     var body: some View {
         ScrollView {
@@ -526,15 +529,20 @@ struct SmartReceiptsReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's receipts")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Receipts waiting")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 let file = (RunningList.target(pattern: RunningList.defaultName) as NSString).deletingPathExtension
-                Text("\(L("Check each one, then add them to")) \u{201C}\(file)\u{201D}.")
+                Text("\(L("Not in your sheet yet. They wait here until you add or skip them. Check each one, then add them to")) \u{201C}\(file)\u{201D}.")
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
                 if store.receipts.isEmpty && done == nil {
                     EmptyState(icon: "receipt", line: "Nothing waiting", sub: "New receipts show up here after the next run.")
                 }
-                ForEach(store.receipts) { e in ReceiptEntryCard(entry: e) }
+                if store.working == .receipts { SmartRunWorkingCard(started: store.started) } else if !store.inCloud.isEmpty { InCloudRow() }
+                if let skipped {
+                    Button { store.putBack(skipped); self.skipped = nil } label: { Label("\(L("Put it back")) · \(skipped.merchant.isEmpty ? L("Receipt") : skipped.merchant)", systemImage: "arrow.uturn.backward") }
+                        .compactButton().accessibilityIdentifier("smartreceipt-undo")
+                }
+                ForEach(store.receipts) { e in ReceiptEntryCard(entry: e) { skipped = store.drop(e.id) } }
                 let ready = store.receipts.filter(\.ready).count
                 if ready > 0 {
                     Button {
@@ -558,11 +566,34 @@ struct SmartReceiptsReview: View {
 
 /// One found receipt: where it came from, the fields that go into the sheet (shop and total editable, anything
 /// unsure marked), and why it's held back if it is.
+/// "3 photos are still in iCloud. Try them": said instead of waiting for them.
+private struct InCloudRow: View {
+    @ObservedObject private var store = SmartRunStore.shared
+    var body: some View {
+        HStack(spacing: HandySpacing.s8) {
+            Image(systemName: "icloud.and.arrow.down").foregroundStyle(HandyColor.accent).accessibilityHidden(true)
+            Text(store.inCloud.count == 1 ? L("1 photo is still in iCloud.") : String(format: L("%d photos are still in iCloud."), store.inCloud.count)).font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(L("Try them")) { Task { await store.tryInCloud() } }.compactButton().accessibilityIdentifier("smartrun-try-icloud")
+        }.accessibilityElement(children: .contain)
+    }
+}
+
 private struct ReceiptEntryCard: View {
     let entry: SmartReceipts.Entry
+    let skip: () -> Void
     @ObservedObject private var store = SmartRunStore.shared
     @State private var shop = ""
     @State private var total = ""
+    @State private var tax = ""
+
+    /// "Photo taken 12 Dec. Saved to your phone 21 Dec." — so it's plain why an older receipt is here.
+    private var when: String {
+        let day = { (d: Date) in d.formatted(date: .abbreviated, time: .omitted) }
+        if entry.from.hasPrefix("PDF") { return String(format: L("Saved %@"), day(entry.taken)) }
+        guard let s = entry.saved, !Calendar.current.isDate(s, inSameDayAs: entry.taken) else { return String(format: L("Photo taken %@"), day(entry.taken)) }
+        return String(format: L("Photo taken %1$@, saved to your phone %2$@"), day(entry.taken), day(s))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -571,9 +602,10 @@ private struct ReceiptEntryCard: View {
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 if entry.from.hasPrefix("PDF: ") { Text(String(entry.from.dropFirst(5))).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
                 Spacer()
-                Button(role: .destructive) { store.drop(entry.id) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary) }
+                Button(role: .destructive, action: skip) { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel(L("Not a business receipt — leave it out"))
             }
+            Text(when).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartreceipt-when")
             TextField(L("Shop"), text: $shop).font(HandyFont.cardTitle)
                 .padding(4).background(entry.unsure.contains("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                 .onSubmit(save)
@@ -589,7 +621,13 @@ private struct ReceiptEntryCard: View {
                     .padding(4).background(entry.unsure.contains("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     .onSubmit(save)
             }
-            if let t = entry.tax { Text("\(L("Tax")) \(entry.currency)\(String(format: "%.2f", t))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            if entry.tax != nil || entry.unsure.contains("tax") {
+                HStack {
+                    Text(L("Tax")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(entry.currency).font(HandyFont.caption)
+                    TextField("0.00", text: $tax).keyboardType(.decimalPad).multilineTextAlignment(.trailing).font(HandyFont.caption.monospacedDigit()).frame(maxWidth: 110)
+                        .padding(4).background(entry.unsure.contains("tax") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6)).onSubmit(save).accessibilityLabel(L("Tax"))
+                }
+            }
             if !entry.lines.isEmpty {
                 Text(entry.lines.prefix(4).joined(separator: " · ") + (entry.lines.count > 4 ? " …" : ""))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
@@ -611,9 +649,10 @@ private struct ReceiptEntryCard: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(entry.block == nil ? .clear : HandyColor.amber, lineWidth: 1.5))
-        .onAppear { shop = entry.merchant; total = entry.total.map { String(format: "%.2f", $0) } ?? "" }
+        .onAppear { shop = entry.merchant; total = entry.total.map { String(format: "%.2f", $0) } ?? ""; tax = entry.tax.map { String(format: "%.2f", $0) } ?? "" }
         .onChange(of: shop) { _, _ in save() }
         .onChange(of: total) { _, _ in save() }
+        .onChange(of: tax) { _, _ in save() }
         .accessibilityElement(children: .contain).accessibilityIdentifier("smartreceipt-card")
     }
 
@@ -630,8 +669,8 @@ private struct ReceiptEntryCard: View {
     private func save() {
         var e = entry
         e.merchant = shop.trimmingCharacters(in: .whitespaces)
-        e.total = Amount.parse(total)
-        store.update(e)
+        e.total = Amount.parse(total); e.tax = tax.trimmingCharacters(in: .whitespaces).isEmpty ? nil : Amount.parse(tax)
+        if e != entry { store.update(e) }
     }
 }
 
@@ -945,7 +984,7 @@ struct SmartInvoicesReview: View {
                     Button { mail = d } label: { Label(L("Send the reminder"), systemImage: "paperplane").frame(maxWidth: .infinity) }
                         .primaryButton().accessibilityIdentifier("smartinvoice-send")
                 } else {
-                    ShareLink(item: SmartInvoices.reminder(d).body) { Label(L("Share the reminder"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    ShareButton(item: SmartInvoices.reminder(d).body) { Label(L("Share the reminder"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton()
                 }
                 Button { invoices.setPaid(d.id, true); note = "\(d.number) \(L("marked paid."))"; store.objectWillChange.send() } label: {
@@ -973,7 +1012,7 @@ struct SmartCardsReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's business cards")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("New business cards")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
                 if store.cards.isEmpty && done == nil {
                     EmptyState(icon: "person.text.rectangle", line: "Nothing waiting", sub: "Business cards show up here after the next run.")
@@ -1069,7 +1108,7 @@ struct SmartCollageReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's collage")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Your collage")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 if let r = store.collages.first {
                     let url = SmartCollage.folder.appendingPathComponent(r.file)
                     let key = "\(r.file)|\(r.layout)"
@@ -1109,10 +1148,10 @@ struct SmartCollageReview: View {
                             Task { saved = await store.saveCollage(r.id); HandyHaptics.success() }
                         } label: { Label(L(r.saved || saved ? "Saved to Photos" : "Save to Photos"), systemImage: r.saved || saved ? "checkmark.circle.fill" : "square.and.arrow.down").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(r.saved || saved || busy).accessibilityIdentifier("smartcollage-save")
-                        ShareLink(item: url) { Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                        ShareButton(item: url) { Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                 } else {
-                    EmptyState(icon: "square.grid.3x3.fill", line: "Nothing waiting", sub: "Today's collage shows up here after the next run.")
+                    EmptyState(icon: "square.grid.3x3.fill", line: "Nothing waiting", sub: "Your collage shows up here after the next run.")
                 }
             }
             .padding(HandySpacing.gutter)
@@ -1141,7 +1180,7 @@ struct SmartPostsReview: View {
                 Text(L("Tall 9:16, your look, sound kept. Watch each one, then save it and post it from the app."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if store.posts.isEmpty {
-                    EmptyState(icon: "sparkles.tv", line: "Nothing waiting", sub: "Today's best clips show up here after the next run.")
+                    EmptyState(icon: "sparkles.tv", line: "Nothing waiting", sub: "Your best new clips show up here after the next run.")
                 }
                 ForEach(store.posts) { r in card(r) }
             }
@@ -1226,7 +1265,7 @@ struct SmartPapersReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's paper, as PDFs")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                Text(L("Your paper, as PDFs")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("Each page was found in the photo, flattened and cleaned, and its words can be searched, selected and copied."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
@@ -1298,7 +1337,7 @@ struct SmartPapersReview: View {
             }
             HStack(spacing: HandySpacing.s16) {
                 if let u = shareCopies[e.id] {
-                    ShareLink(item: u) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+                    ShareButton(item: u) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
                 }
                 if let n = next {
                     Button { Task { busy = e.id; _ = await store.joinPaper(e.id, with: n.id); busy = nil } } label: {
@@ -1433,7 +1472,7 @@ struct SmartWeekReview: View {
                     Label(busy == f.id ? L("Saving…") : L("Save to Photos"), systemImage: "square.and.arrow.down").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(busy != nil).accessibilityIdentifier("smartweek-save")
             }
-            ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+            ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
             if busy == f.id { ProgressView() }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -1485,7 +1524,7 @@ struct SmartContactsReview: View {
                 if MailDraft.canSend {
                     Button { mail = true } label: { Label(L("Email it to myself"), systemImage: "envelope").frame(maxWidth: .infinity) }.secondaryButton()
                 }
-                ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)
@@ -1599,7 +1638,7 @@ struct SmartMemosReview: View {
                 }.padding(.top, 6)
             }.font(HandyFont.caption)
             HStack(spacing: HandySpacing.s16) {
-                ShareLink(item: e.text + "\n" + e.transcript.joined(separator: "\n\n")) { Label(L("Share"), systemImage: "square.and.arrow.up") }
+                ShareButton(item: e.text + "\n" + e.transcript.joined(separator: "\n\n")) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget()
                 if MailDraft.canSend { Button { mail = e } label: { Label(L("Email the notes"), systemImage: "envelope") } }
                 Spacer()
                 Button { store.memoDone(e.id) } label: { Label(L("Done"), systemImage: "checkmark") }.accessibilityIdentifier("smartmemo-done")
@@ -1619,6 +1658,7 @@ private struct SmartRunWorkingCard: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack { BusySpinner(); Text(L(meter.what)).font(HandyFont.caption) }
             ProgressView(value: meter.share).tint(HandyColor.accent)
+            StopJob { SmartRunStore.shared.stop() }
             if let s = started {
                 TimelineView(.periodic(from: s, by: 1)) { ctx in
                     let gone = ctx.date.timeIntervalSince(s)

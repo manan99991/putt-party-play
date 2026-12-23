@@ -356,7 +356,7 @@ struct MonthSharePreview: View {
                         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                         .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                     if let url = shareURL {
-                        ShareLink(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                        ShareButton(item: url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                             .primaryButton()
                     } else {
                         ProgressView()

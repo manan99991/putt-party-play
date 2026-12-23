@@ -378,7 +378,7 @@ private struct ReceiptDetail: View {
                         ForEach(receipt.items, id: \.self) { Text("• \($0)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                     }
                     if let img = store.image(receipt) {
-                        ShareLink(item: Image(uiImage: img), preview: SharePreview(receipt.store, image: Image(uiImage: img))) {
+                        ShareButton(item: PictureFile(image: img, name: receipt.store.isEmpty ? L("Receipt") : receipt.store)) {
                             Label(L("Share receipt"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }.secondaryButton()
                     }

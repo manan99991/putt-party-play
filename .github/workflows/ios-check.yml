@@ -31,6 +31,8 @@ jobs:
       run: { working-directory: ios }
     steps:
       - uses: actions/checkout@v4
+      - name: One Share button in the whole app
+        run: bash ../.github/tools/one-share-button.sh
       - name: Select newest Xcode
         # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
         # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and

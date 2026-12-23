@@ -12,7 +12,13 @@ import FoundationModels
 /// that isn't in the text is thrown away, so it can never invent an amount — the worst thing an expense tool could do.
 enum ReceiptAI {
     /// Rules first (instant, every phone), then the model's reading laid over it where it's grounded.
-    static func read(_ text: String, timeout: TimeInterval = 20) async -> DataGrab.Receipt {
+    static func read(_ text: String, timeout: TimeInterval = 12) async -> DataGrab.Receipt {
+        var r = await reading(text, timeout: timeout)
+        // A form's own words ("Shop Name") are not a shop.
+        if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }
+        return r
+    }
+    private static func reading(_ text: String, timeout: TimeInterval) async -> DataGrab.Receipt {
         let rules = DataGrab.receipt(text)
         #if canImport(FoundationModels)
         if #available(iOS 26, *), AIEngine.isAvailable, let ai = await model(text, timeout: timeout) {
@@ -91,23 +97,18 @@ enum ReceiptAI {
     static func model(_ text: String, timeout: TimeInterval) async -> Reading? {
         let trimmed = String(text.prefix(5000))
         guard !trimmed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return await withTaskGroup(of: Reading?.self) { group in
-            group.addTask {
-                let instructions = """
-                You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
-                often on separate lines. Work out which printed number is which. The total is what the customer paid in \
-                the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
-                printed. Leave a field empty rather than guess.
-                """
-                guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed, cloud: false) else { return nil }
-                return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
-                               items: out.items.map { ($0.name, $0.amount) })
-            }
-            group.addTask { try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000)); return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
-        }
+        // 23 Dec: raced in a task group before, which waits for the loser too: a model that never answered held the receipt for good.
+        return await Deadline.wait(for: .intelligence, timeout) { () -> Reading? in
+            let instructions = """
+            You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
+            often on separate lines. Work out which printed number is which. The total is what the customer paid in \
+            the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
+            printed. Leave a field empty rather than guess.
+            """
+            guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed, cloud: false) else { return nil }
+            return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
+                           items: out.items.map { ($0.name, $0.amount) })
+        } ?? nil
     }
     #endif
 }

@@ -36,7 +36,7 @@ struct SheetsView: View {
                 }
             }.padding(HandySpacing.gutter)
         }
-        .task { sheets = await RunningList.load(); loaded = true }
+        .task { Self.seedForTests(); sheets = await RunningList.load(); loaded = true }
         .background(HandyColor.bg)
         .navigationTitle(L("My sheets")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
@@ -58,6 +58,13 @@ struct SheetsView: View {
             }
             Button(L("Keep it"), role: .cancel) { deleting = nil }
         } message: { Text(L("It goes to Recently deleted for 30 days.")) }
+    }
+
+    /// UI tests (-seedsheet): the sheet from Manan's phone, 22 Dec.
+    static func seedForTests() {
+        guard Launch.uitest, Launch.args.contains("-seedsheet") else { return }
+        let f = RunningList.target(pattern: RunningList.defaultName)
+        if RunningList.read(f).isEmpty { RunningList.write(f, "Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From\n2026-12-20,Hotel,100.45,58.50,$,,Lodging,,Photo\n,Shop Name,100.45,58.50,$,,Other,,Photo\n,Hotel,100.45,58.50,$,,Lodging,,Screenshot") }
     }
 
     private func reload() { Task { sheets = await RunningList.load() } }
@@ -98,15 +105,32 @@ struct SheetsView: View {
                 }.frame(minHeight: 44).contentShape(Rectangle())
             }.buttonStyle(.plain).accessibilityIdentifier("sheet-\(s.name)")
             if open?.file == s.file { rows(s) }
-            HStack(spacing: HandySpacing.s12) {
-                ShareLink(item: RunningList.url(s.file)) { Label(L("Send"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
-                Button { newName = s.name; renaming = s } label: { Label(L("Rename"), systemImage: "pencil") }.font(HandyFont.caption)
-                if s.rows > 0 {
-                    Button { if RunningList.removeLastRow(s.file) { note = "Removed the last entry from \(s.name)."; reload() } } label: { Label(L("Undo last"), systemImage: "arrow.uturn.backward") }.font(HandyFont.caption)
+            if s.repeats > 0 {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "doc.on.doc").foregroundStyle(HandyColor.amber).accessibilityHidden(true)
+                    Text(s.repeats == 1 ? L("1 row looks like a receipt that's already in this sheet.") : String(format: L("%d rows look like receipts that are already in this sheet."), s.repeats))
+                        .font(HandyFont.caption).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Button(L("Remove")) { Task { let n = await offMain { RunningList.removeRepeats(s.file) }; note = n > 0 ? L("Removed. The fullest row of each receipt stayed.") : nil; reload() } }
+                        .compactButton().accessibilityIdentifier("sheet-repeats-\(s.name)")
                 }
-                Spacer()
-                Button(role: .destructive) { deleting = s } label: { Label(L("Delete"), systemImage: "trash") }.font(HandyFont.caption)
-            }.frame(minHeight: 44)
+            } else if s.canPutBack {
+                Button { Task { if await offMain({ RunningList.putBack(s.file) }) { note = L("The rows are back.") }; reload() } } label: { Label(L("Put the removed rows back"), systemImage: "arrow.uturn.backward") }
+                    .textButton().font(HandyFont.caption).accessibilityIdentifier("sheet-putback-\(s.name)")
+            }
+            // A real spreadsheet, as the page promises; the plain CSV beside it for programs that ask for one.
+            HStack(spacing: HandySpacing.s8) {
+                ShareButton(item: SheetFile(file: s.file)) { Label(L("Send"), systemImage: "square.and.arrow.up") }.compactButton().accessibilityIdentifier("sheet-send-\(s.name)")
+                ShareButton(item: RunningList.url(s.file)) { Text("CSV") }.shareTarget().font(HandyFont.caption).accessibilityLabel(L("Send as CSV")).accessibilityIdentifier("sheet-csv-\(s.name)")
+                Spacer(minLength: 0)
+            }
+            HandyFlow(spacing: HandySpacing.s12) {
+                Button { newName = s.name; renaming = s } label: { Label(L("Rename"), systemImage: "pencil").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+                if s.rows > 0 {
+                    Button { if RunningList.removeLastRow(s.file) { note = "Removed the last entry from \(s.name)."; reload() } } label: { Label(L("Undo last"), systemImage: "arrow.uturn.backward").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+                }
+                Button(role: .destructive) { deleting = s } label: { Label(L("Delete"), systemImage: "trash").frame(minHeight: 44).contentShape(Rectangle()) }.font(HandyFont.caption)
+            }
         }
         .cardStyle(padding: HandySpacing.s12)
         .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(current ? HandyColor.accent : .clear, lineWidth: 1.5))
@@ -160,5 +184,15 @@ struct SheetsView: View {
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: changed), to: calendar.startOfDay(for: now)).day ?? 0
         let when = days <= 0 ? "changed today" : days == 1 ? "changed yesterday" : "changed \(days) days ago"
         return count + " · " + when
+    }
+}
+
+/// A sheet as an Excel file, read and built when it's sent.
+struct SheetFile: ShareableFile {
+    let file: String
+    func shareFile() -> URL? {
+        let rows = RunningList.table(file); guard !rows.isEmpty else { return nil }
+        let name = (file as NSString).deletingPathExtension
+        return XLSXFile(rows: rows, sheetName: String(name.prefix(30)), fileName: name).shareFile()
     }
 }

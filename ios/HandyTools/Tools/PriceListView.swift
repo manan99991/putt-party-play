@@ -96,7 +96,7 @@ struct PriceListView: View {
                         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                         .accessibilityLabel(L("Preview")).accessibilityIdentifier("price-preview")
                 }
-                ShareLink(item: sendURL, preview: SharePreview("Price list.pdf")) {
+                ShareButton(item: sendURL) {
                     Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("price-send")
             } else {

@@ -139,7 +139,7 @@ struct MeetingNotesView: View {
                 transcriptSection
                 TranslateWords(text: transcript)
                 if let n = aiNote { SayText(n).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
-                ShareLink(item: fullExport) {
+                ShareButton(item: fullExport) {
                     Label(L("Share all notes"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.primaryButton()
             }
@@ -229,7 +229,7 @@ struct MeetingNotesView: View {
                     Button { UIApplication.shared.open(mail) } label: { Label(L("Open in Mail"), systemImage: "envelope.open").frame(maxWidth: .infinity) }.primaryButton()
                         .accessibilityIdentifier("meeting-mail")
                 }
-                ShareLink(item: emailDraft, subject: Text(emailSubject)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: emailDraft) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)

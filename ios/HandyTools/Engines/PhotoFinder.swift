@@ -187,28 +187,47 @@ enum PhotoFinder {
     /// 7 Dec (Manan: a receipts test run sat on "photo 7 of 23" for 4 minutes): a photo kept only in iCloud can be asked
     /// for and never answered (no network, a stalled download), and this waited forever, so the whole run hung. Now a
     /// photo that hasn't arrived in `wait` seconds is given up on (the request is cancelled) and the run moves on.
-    static func image(_ a: PHAsset, side: CGFloat, wait: Double = 20) async -> UIImage? {
-        let opt = PHImageRequestOptions()
-        opt.deliveryMode = .highQualityFormat; opt.resizeMode = .fast; opt.isNetworkAccessAllowed = true; opt.isSynchronous = false
-        final class Once: @unchecked Sendable {
-            private let lock = NSLock(); private var cont: CheckedContinuation<UIImage?, Never>?
-            var request: PHImageRequestID = PHInvalidImageRequestID
-            private var _rough: UIImage?   // the low-res stand-in Photos shows first; better than nothing if the real one never comes
-            var rough: UIImage? { get { lock.lock(); defer { lock.unlock() }; return _rough } set { lock.lock(); _rough = newValue; lock.unlock() } }
-            init(_ c: CheckedContinuation<UIImage?, Never>) { cont = c }
-            func finish(_ im: UIImage?) { lock.lock(); let c = cont; cont = nil; lock.unlock(); c?.resume(returning: im) }
+    ///
+    /// 22 Dec (Manan: "Looking at photo 1 of 25" for 33 seconds): what's on the phone is asked for first and comes at once;
+    /// iCloud is only asked when it isn't, and never for longer than `wait`.
+    static func image(_ a: PHAsset, side: CGFloat, wait: Double = 8) async -> UIImage? {
+        switch await load(a, side: side, cloud: false, wait: 4) {
+        case .image(let i): return i
+        case .cloudOnly, .failed:
+            if case .image(let i) = await load(a, side: side, cloud: true, wait: wait) { return i }
+            return nil
         }
-        return await withCheckedContinuation { (c: CheckedContinuation<UIImage?, Never>) in
-            let once = Once(c)
-            once.request = PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: side, height: side), contentMode: .aspectFit, options: opt) { im, info in
-                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { once.rough = im; return }
-                once.finish(im)
+    }
+
+    enum Loaded: @unchecked Sendable { case image(UIImage), cloudOnly, failed }
+
+    /// One photo at a size. `cloud: false` never touches the network: it answers at once with the picture, or that it's only in iCloud.
+    static func load(_ a: PHAsset, side: CGFloat, cloud: Bool, wait: Double) async -> Loaded {
+        nonisolated(unsafe) let asset = a
+        let held = RequestHold()
+        let got = await Deadline.wait(for: cloud ? .icloud : .photos, wait) { () async -> Loaded in
+            let opt = PHImageRequestOptions()
+            opt.deliveryMode = .highQualityFormat; opt.resizeMode = .fast; opt.isNetworkAccessAllowed = cloud; opt.isSynchronous = false
+            final class Once: @unchecked Sendable {
+                private let lock = NSLock(); private var c: CheckedContinuation<Loaded, Never>?
+                init(_ c: CheckedContinuation<Loaded, Never>) { self.c = c }
+                func give(_ v: Loaded) { lock.lock(); let k = c; c = nil; lock.unlock(); k?.resume(returning: v) }
             }
-            DispatchQueue.global().asyncAfter(deadline: .now() + wait) {
-                once.finish(once.rough)
-                PHImageManager.default().cancelImageRequest(once.request)
+            return await withCheckedContinuation { (c: CheckedContinuation<Loaded, Never>) in
+                let once = Once(c)
+                held.id = PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: side, height: side), contentMode: .aspectFit, options: opt) { im, info in
+                    if (info?[PHImageResultIsDegradedKey] as? Bool) == true { return }
+                    if let im { once.give(.image(im)) } else { once.give((info?[PHImageResultIsInCloudKey] as? Bool) == true ? .cloudOnly : .failed) }
+                }
             }
         }
+        if got == nil { held.cancel() }        // given up on: nothing goes on downloading behind it
+        return got ?? (cloud ? .failed : .cloudOnly)
+    }
+    private final class RequestHold: @unchecked Sendable {
+        private let lock = NSLock(); private var _id = PHInvalidImageRequestID
+        var id: PHImageRequestID { get { lock.lock(); defer { lock.unlock() }; return _id } set { lock.lock(); _id = newValue; lock.unlock() } }
+        func cancel() { if id != PHInvalidImageRequestID { PHImageManager.default().cancelImageRequest(id) } }
     }
 
     /// The photo's own file, untouched — so a flow that strips location or shrinks it works on the real bytes and its
@@ -225,40 +244,26 @@ enum PhotoFinder {
         }
     }
 
-    /// 7 Dec (Manan: a receipts test run took over 2 minutes for 23 photos): the autoruns read each photo one after
-    /// another, each waiting on Photos (often fetching from iCloud) and then Vision. This reads the ones not already in
-    /// the photo index four at a time, saves what it learned, and reports "Looking at photo 7 of 23" as each one lands.
-    /// The callers then find every quick read in the cache and only do the slow full read on the few that matter.
+    /// Every photo's quick look: what's on the phone first, in seconds; what is only in iCloud last and never for long (see
+    /// `PhotoSweep`). What was learned is saved, so the next run is instant.
     static func readAll(_ assets: [PHAsset], progress: ((Double, String) -> Void)? = nil) async -> [String: Seen] {
-        var cache = loadCache()
-        let todo = assets.filter { a in
-            guard let s = cache[a.localIdentifier] else { return true }
-            return s.modified != (a.modificationDate?.timeIntervalSince1970 ?? 0)
-        }
-        let total = assets.count
-        var looked = total - todo.count
-        progress?(Double(looked) / Double(max(1, total)), "\(L("Looking at photo")) \(min(total, looked + 1)) \(L("of")) \(total)")
-        guard !todo.isEmpty else { return cache }
-        await withTaskGroup(of: (String, Seen?).self) { group in
-            var next = 0
-            while next < min(4, todo.count) { let a = todo[next]; next += 1; group.addTask { (a.localIdentifier, await read(a)) } }
-            while let (id, seen) = await group.next() {
-                if let seen { cache[id] = seen }
-                looked += 1
-                progress?(Double(looked) / Double(max(1, total)), "\(L("Looking at photo")) \(min(total, looked + 1)) \(L("of")) \(total)")
-                if Task.isCancelled { group.cancelAll(); continue }
-                if next < todo.count { let a = todo[next]; next += 1; group.addTask { (a.localIdentifier, await read(a)) } }
-            }
-        }
-        saveCache(cache)
-        return cache
+        let bar = LiveBar(total: Double(assets.count)) { f, w in progress?(f, w) }
+        let r = await PhotoSweep.look(assets.map(SweepPhoto.init), cache: loadCache(), bar: bar)
+        bar.finish(); saveCache(r.cache)
+        return r.cache
     }
 
     /// Read one photo: labels, a fast text pass, faces, codes. Small image, one handler — about 0.1 s on a phone.
     static func read(_ a: PHAsset) async -> Seen? {
-        guard let img = await image(a, side: 720), let cg = img.cgImage else { return nil }
-        let shot = a.mediaSubtypes.contains(.photoScreenshot)
-        let quick = await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
+        guard let img = await image(a, side: 720) else { return nil }
+        return await look(at: img, modified: a.modificationDate?.timeIntervalSince1970 ?? 0, screenshot: a.mediaSubtypes.contains(.photoScreenshot)) { await image(a, side: $0) }
+    }
+
+    /// The quick look at one small picture; `sharper` gets it bigger when it's packed with small writing. nil when Vision didn't
+    /// answer in time: it isn't remembered, so it's looked at again next time.
+    static func look(at img: UIImage, modified: Double, screenshot shot: Bool, sharper: @escaping @Sendable (CGFloat) async -> UIImage?) async -> Seen? {
+        guard let cg = img.cgImage else { return nil }
+        let seen = await Deadline.wait(for: .vision) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
             let cls = VNClassifyImageRequest()
             let lines = VNDetectTextRectanglesRequest()      // where writing is, in any script — cheap
             let face = VNDetectFaceRectanglesRequest()
@@ -280,20 +285,21 @@ enum PhotoFinder {
                 text = (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             }
             return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25)
-        }
+        } }
+        guard let quick = seen else { return nil }
         // A page packed with small writing (a menu board, a full menu, a statement) is unreadable at 720 px: read it
         // again sharper, so what's on it is actually known (23 Nov: menu boards weren't found).
         var text = quick.text
-        if quick.dense, text.count < 900, let big = await image(a, side: 1800), let bcg = big.cgImage {
-            text = await Task.detached(priority: .utility) { () -> String in
+        if quick.dense, text.count < 900, let big = await sharper(1800), let bcg = big.cgImage {
+            text = await Deadline.wait(for: .vision) { await OffPool.run { () -> String in
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
                 txt.minimumTextHeight = 0.008
                 try? VNImageRequestHandler(cgImage: bcg, options: [:]).perform([txt])
                 return (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
-            }.value
+            } } ?? text
         }
-        return Seen(modified: a.modificationDate?.timeIntervalSince1970 ?? 0, labels: quick.labels, text: String(text.prefix(2000)),
+        return Seen(modified: modified, labels: quick.labels, text: String(text.prefix(2000)),
                     faces: quick.faces, codes: quick.codes, screenshot: shot)
     }
 }

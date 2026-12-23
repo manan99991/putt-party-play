@@ -155,7 +155,7 @@ struct KeepShare: View {
     }
 
     private var share: some View {
-        ShareLink(items: urls) { Label(L("Share"), systemImage: "square.and.arrow.up").lineLimit(1).frame(maxWidth: .infinity) }
+        ShareButton(items: urls) { Label(L("Share"), systemImage: "square.and.arrow.up").lineLimit(1).frame(maxWidth: .infinity) }
             .disabled(urls.isEmpty)
             .accessibilityIdentifier("keep-share")
     }

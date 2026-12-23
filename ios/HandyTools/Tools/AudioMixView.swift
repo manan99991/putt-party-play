@@ -186,13 +186,13 @@ struct AudioMixView: View {
                         Text(r.name).font(HandyFont.bodyStrong).lineLimit(1)
                         Spacer()
                         Text(AudioCompressView.duration(r.seconds)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                        ShareLink(item: r.url) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(L("Share"))
+                        ShareButton(item: r.url) { Image(systemName: "square.and.arrow.up") }.shareTarget().accessibilityLabel(L("Share"))
                     }
                     if r.url.pathExtension.lowercased() == "mp4" { VideoFinishCard(url: r.url) } else { AudioPlayBar(url: r.url) }
                 }
                 .cardStyle(padding: HandySpacing.s12)
             }
-            ShareLink(items: speedResults.map(\.url)) {
+            ShareButton(items: speedResults.map(\.url)) {
                 Label(speedResults.count == 1 ? L("Save or share") : "\(L("Save or share all")) (\(speedResults.count))", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
             }.primaryButton()
             Button(L("Back to editing")) { speedResults = []; progress = 0 }.textButton().font(HandyFont.caption)

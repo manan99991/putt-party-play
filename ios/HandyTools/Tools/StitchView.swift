@@ -135,7 +135,7 @@ struct StitchView: View {
                 if let png = resultPNG {
                     KeepShare([.data(png, name: "Long screenshot", ext: "png")], tool: "Long screenshot")
                     if let pdf = resultPDF {
-                        ShareLink(item: PDFFile(data: pdf), preview: SharePreview("Long screenshot.pdf")) {
+                        ShareButton(item: PDFFile(data: pdf)) {
                             Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity)
                         }.secondaryButton()
                     }

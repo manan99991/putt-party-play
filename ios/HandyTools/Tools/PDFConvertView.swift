@@ -194,7 +194,7 @@ struct PDFConvertView: View {
                 .accessibilityIdentifier("convert-tables")
             if let tableNote { Text(L(tableNote)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if tableRows.count >= 2 {
-                ShareLink(item: XLSXFile(rows: tableRows, sheetName: "Tables"), preview: SharePreview("\(fileName).xlsx")) {
+                ShareButton(item: XLSXFile(rows: tableRows, sheetName: "Tables", fileName: fileName)) {
                     Label(L("Open in Numbers or Excel"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                 }.primaryButton()
             }

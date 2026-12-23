@@ -173,10 +173,10 @@ struct HistoryView: View {
             }
             HStack(spacing: HandySpacing.s8) {
                 if !urls.isEmpty {
-                    ShareLink(items: urls) { Label(L("Save or share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+                    ShareButton(items: urls) { Label(L("Save or share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
                 } else if let t = item.text {
                     Button { reading = item } label: { Label(L("Open it"), systemImage: "doc.text") }.font(HandyFont.caption).accessibilityIdentifier("history-read")
-                    ShareLink(item: t) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
+                    ShareButton(item: t) { Label(L("Share"), systemImage: "square.and.arrow.up") }.shareTarget().font(HandyFont.caption)
                     Button { Copier.copy(t) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.font(HandyFont.caption)
                 }
                 Spacer()
@@ -200,10 +200,10 @@ struct ToolLinkSheet: View {
                     Image(uiImage: code).interpolation(.none).resizable().scaledToFit().frame(maxWidth: 260).padding(HandySpacing.s12).background(Color.white, in: RoundedRectangle(cornerRadius: 16))
                         .accessibilityLabel(L("QR code for this tool"))
                     Text(L("Point another phone's camera at this, or send the link. It opens the tool in Tenzy.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-                    ShareLink(item: link) { Label(L("Send the link"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                    ShareButton(item: link) { Label(L("Send the link"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 } else {
                     Text(L("This tool is too big to fit in a QR code. Use Copy to share instead.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
-                    if let link { ShareLink(item: link) { Label(L("Send the link"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton() }
+                    if let link { ShareButton(item: link) { Label(L("Send the link"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton() }
                 }
                 Text(L("The link holds the steps only: no names, addresses, passwords or words you typed.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                 // The one exception, said out loud: the word a step looks for is part of what the step does.

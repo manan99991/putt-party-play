@@ -13,6 +13,12 @@ import Photos
 
     @Published private(set) var plans: [SmartRuns.Kind: SmartRuns.Plan] = [:]
     @Published private(set) var receipts: [SmartReceipts.Entry] = []      // found, waiting for a look
+    /// Added or skipped: never offered again.
+    private(set) var dealt = SmartReceipts.Dealt()
+    /// Photos iCloud didn't hand over in time: "Try them" asks again.
+    @Published private(set) var inCloud: [String] = []
+    private var job: Task<Void, Never>?
+    private var dealtURL: URL { folder.appendingPathComponent("receipts-dealt.json") }
     @Published private(set) var videos: [SmartVideos.Result] = []          // smaller copies made, waiting for a look
     @Published private(set) var posts: [SmartPosts.Result] = []            // clips made ready to post, waiting for a look
     @Published private(set) var collages: [SmartCollage.Result] = []       // the day's collages, waiting for a look
@@ -65,6 +71,7 @@ import Photos
         if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
             plans = Dictionary(uniqueKeysWithValues: p.compactMap { k, v in SmartRuns.Kind(rawValue: k).map { ($0, v) } })
         }
+        if let d = try? Data(contentsOf: dealtURL), let r = try? JSONDecoder().decode(SmartReceipts.Dealt.self, from: d) { dealt = r }
         if let d = try? Data(contentsOf: receiptsURL), let r = try? SafeList.decode([SmartReceipts.Entry].self, from: d) { receipts = r }
         if let d = try? Data(contentsOf: videosURL), let r = try? SafeList.decode([SmartVideos.Result].self, from: d) {
             videos = r.filter { FileManager.default.fileExists(atPath: SmartVideos.folder.appendingPathComponent($0.file).path) }
@@ -149,18 +156,48 @@ import Photos
     /// `days`: how far a weekly job looks back (a Test run of the week film with too little in seven days tries 30).
     func run(_ k: SmartRuns.Kind, test: Bool = false, days: Int = 7) async {
         guard working == nil else { return }
+        // Held, so Stop can end it.
+        turn += 1; let mine = turn
+        let t = Task { await work(k, test: test, days: days) }
+        job = t
+        await withTaskCancellationHandler { await t.value } onCancel: { t.cancel() }
+        if turn == mine { working = nil; started = nil; job = nil }
+    }
+    private var turn = 0
+    /// Ends the run that's going. What it already found stays.
+    func stop() { turn += 1; job?.cancel(); job = nil; working = nil; started = nil; HandyHaptics.light() }
+
+    /// The photos iCloud didn't hand over last time, asked for again.
+    func tryInCloud() async {
+        guard working == nil, !inCloud.isEmpty else { return }
+        let ids = inCloud
+        turn += 1; let mine = turn
+        working = .receipts; started = Date(); progress = (0.01, L("Asking iCloud…"))
+        let t = Task {
+            let r = await SmartReceipts.again(ids, found: adding(), progress: reporter())
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud }; saveReceipts()
+        }
+        job = t; await t.value
+        if turn == mine { working = nil; started = nil; job = nil }
+        await SmartRunAlerts.ready(.receipts, count: waitingCount(.receipts))
+    }
+    nonisolated private func adding() -> @Sendable (SmartReceipts.Entry) -> Void { { [weak self] e in Task { @MainActor in self?.offer(e) } } }
+    /// One receipt joins the ones waiting, unless it was dealt with before or is already there under another reading.
+    private func offer(_ e: SmartReceipts.Entry) {
+        guard !dealt.knows(e), !receipts.contains(where: { SmartReceipts.same($0, e) }) else { return }
+        receipts.append(e); saveReceipts()
+    }
+
+    private func work(_ k: SmartRuns.Kind, test: Bool, days: Int) async {
         working = k; started = Date(); progress = (0, "Starting…")
-        defer { working = nil; started = nil }
         let now = Date()
         let window = k.weekly ? DateInterval(start: Calendar.current.startOfDay(for: now.addingTimeInterval(-Double(max(1, days) - 1) * 86_400)), end: now)
                    : test ? DateInterval(start: now.addingTimeInterval(-24 * 3600), end: now) : SmartRuns.window(lastRun: lastRun(k), now: now)
         switch k {
         case .receipts:
-            let found = await SmartReceipts.gather(in: window, progress: reporter())
-            // Keep what's already waiting (the person may have edited it); add only new ones.
-            let have = Set(receipts.map(\.id))
-            receipts = SmartReceipts.deduped(receipts + found.filter { !have.contains($0.id) })
-            saveReceipts()
+            // Each one shows up as it's read; what's already waiting (perhaps edited) stays as it is.
+            let r = await SmartReceipts.gather(in: SmartRuns.receiptWindow(lastRun: lastRun(k), now: now), skip: Set(dealt.ids + receipts.map(\.id)), found: adding(), progress: reporter())
+            r.entries.forEach(offer); if !Task.isCancelled { inCloud = r.inCloud }; saveReceipts()
         case .drives, .overdueInvoices:
             progress = (1, "Done")   // drives and invoices are Tenzy's own records; the run only gathers them for a look
         case .heavyVideos:
@@ -217,7 +254,7 @@ import Photos
             }
             progress = (1, "Done")
         case .readyToPost:
-            progress = (0.02, "Picking today's best clips…")
+            progress = (0.02, "Picking the best new clips…")
             let have = Set(posts.map(\.id))
             let best = await SmartPosts.best(in: window).filter { !have.contains($0.0.id) }
             let look = plan(.readyToPost).look ?? "vivid"
@@ -233,7 +270,8 @@ import Photos
             progress = (1, "Done")
         default: break
         }
-        if !test { AppGroup.defaults.set(now.timeIntervalSince1970, forKey: lastKey(k)) }
+        // Stopped halfway: the next run looks at the same stretch again.
+        if !test, !Task.isCancelled { AppGroup.defaults.set(now.timeIntervalSince1970, forKey: lastKey(k)) }
         await SmartRunAlerts.ready(k, count: waitingCount(k))
     }
 
@@ -250,13 +288,25 @@ import Photos
         guard let i = receipts.firstIndex(where: { $0.id == e.id }) else { return }
         var e = e; e.recheck(); receipts[i] = e; saveReceipts()
     }
-    func drop(_ id: String) { receipts.removeAll { $0.id == id }; saveReceipts() }
+    /// Left out: it never comes back. Returns it, so a slip can be undone.
+    @discardableResult func drop(_ id: String) -> SmartReceipts.Entry? {
+        guard let e = receipts.first(where: { $0.id == id }) else { return nil }
+        dealt.add(e); receipts.removeAll { $0.id == id }; saveReceipts()
+        Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
+        return e
+    }
+    func putBack(_ e: SmartReceipts.Entry) {
+        dealt.ids.removeAll { $0 == e.id }; dealt.looks.removeAll { $0.looks == e.looks }
+        if !receipts.contains(where: { $0.id == e.id }) { receipts.append(e) }; saveReceipts()
+        Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
+    }
 
     /// Adds the ready ones to the expense sheet and keeps any that still need a fix.
     func addReady() -> (sheet: String, added: Int, already: Int) {
         let r = SmartReceipts.add(receipts)
         let kept = receipts.filter { $0.ready && $0.keep == true }
         if !kept.isEmpty { Task { _ = await SmartReceipts.file(kept) } }   // and into Warranty, with their photos
+        receipts.filter(\.ready).forEach { dealt.add($0) }
         receipts.removeAll(where: \.ready); saveReceipts()
         Task { await SmartRunAlerts.ready(.receipts, count: receipts.count) }
         return r
@@ -450,6 +500,7 @@ import Photos
     }
 
     private func saveReceipts() {
+        if let d = try? JSONEncoder().encode(dealt) { try? d.write(to: dealtURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
         if let d = try? JSONEncoder().encode(receipts) { try? d.write(to: receiptsURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
     }
 }
@@ -500,7 +551,8 @@ enum SmartRunAlerts {
         guard p.on else { return }
         // Drives and invoices are known as they happen: nothing waiting, no notification.
         if (k == .drives || k == .overdueInvoices || k == .contactsBackup) && waiting == 0 { return }
-        for (n, t) in p.times.enumerated() {
+        // Something is waiting: said once a day, not at every time chosen.
+        for (n, t) in p.times.enumerated().prefix(k == .receipts && waiting > 0 ? 1 : 2) {
             let body = UNMutableNotificationContent()
             body.title = L(k.title)
             switch k {
@@ -512,31 +564,31 @@ enum SmartRunAlerts {
                 body.body = "\(waiting) \(L(waiting == 1 ? "invoice is overdue — a reminder is ready to send." : "invoices are overdue — reminders are ready to send."))"
             case .businessCards:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "business card read — save it to Contacts?" : "business cards read — save them to Contacts?"))"
-                                        : L("Tap and Tenzy reads today's business cards into contacts.")
+                                        : L("Tap and Tenzy reads new business cards into contacts.")
             case .voiceNotes:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "voice memo written up — key points and to-dos inside." : "voice memos written up — key points and to-dos inside."))"
-                                        : L("Tap and Tenzy writes up today's voice memos — on your phone.")
+                                        : L("Tap and Tenzy writes up your new voice memos — on your phone.")
             case .contactsBackup:
-                body.body = "\(waiting) \(L(waiting == 1 ? "contact is gone since last week's backup — bring it back?" : "contacts are gone since last week's backup — bring them back?"))"
+                body.body = "\(waiting) \(L(waiting == 1 ? "contact is gone since the backup before — bring it back?" : "contacts are gone since the backup before — bring them back?"))"
             case .weekFilm:
                 body.body = waiting > 0 ? L("Your week's film is ready — have a look.") : L("Tap and Tenzy cuts the best moments of your week into one short film.")
             case .paperPDFs:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "document made into a searchable PDF — have a look." : "documents made into searchable PDFs — have a look."))"
-                                        : L("Tap and Tenzy turns today's photos of paper into clean, searchable PDFs.")
+                                        : L("Tap and Tenzy turns new photos of paper into clean, searchable PDFs.")
             case .dayCollage:
-                body.body = waiting > 0 ? L("Today's collage is ready — have a look.") : L("Tap and Tenzy makes one collage of the best photos of your day.")
+                body.body = waiting > 0 ? L("Your collage is ready — have a look.") : L("Tap and Tenzy makes one collage of your best new photos.")
             case .readyToPost:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "clip is ready to post — watch it first." : "clips are ready to post — watch them first."))"
-                                        : L("Tap and Tenzy picks today's best clips and gets them ready to post.")
+                                        : L("Tap and Tenzy picks the best of your new clips and gets them ready to post.")
             case .heavyVideos:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "video can be made smaller — it looks the same." : "videos can be made smaller — they look the same."))"
-                                        : L("Tap and Tenzy finds today's heavy videos and makes them smaller without losing quality.")
+                                        : L("Tap and Tenzy finds your new heavy videos and makes them smaller without losing quality.")
             case .drives:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "drive to sort — was it for work?" : "drives to sort — which were for work?"))"
                                         : L("Tap to see your drives and log the ones for work.")
             default:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "receipt is ready to check and add." : "receipts are ready to check and add."))"
-                                        : L("Tap and Tenzy finds today's receipts, reads them and gets them ready for your sheet.")
+                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "receipt waiting to go into your expense sheet." : "receipts waiting to go into your expense sheet."))"
+                                        : L("Tap and Tenzy looks for receipts that aren't in your expense sheet yet.")
             }
             body.sound = .default
             body.userInfo = ["open": "smartruns"]

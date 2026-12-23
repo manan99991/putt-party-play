@@ -101,7 +101,7 @@ struct TermsView: View {
             Text(L("Tip: in the email, tap the link to the terms, then Share › Tenzy. That page has what you're actually agreeing to."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
-        ShareLink(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+        ShareButton(item: summary(r)) { Label(L("Share this summary"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
         Text(L(r.byAI ? (AIEngine.cloudOn ? "Written by Apple Intelligence from the text you gave." : "Written by the AI on your phone from the text you gave.") : "Found by Tenzy's checks on your phone."))
             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
     }

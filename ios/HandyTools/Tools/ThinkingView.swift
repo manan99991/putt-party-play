@@ -219,7 +219,7 @@ struct ThinkingToolView: View {
             if !note.isEmpty { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(plainList); ClipStore.add(plainList) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                ShareLink(item: plainList) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: plainList) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if !tasks.isEmpty {
                 Button {
@@ -237,7 +237,7 @@ struct ThinkingToolView: View {
                 } label: { Label(L("Add to Reminders"), systemImage: "checklist").frame(maxWidth: .infinity) }.secondaryButton()
             }
             if let calendarICS {
-                ShareLink(item: calendarICS) { Label(L("Add dates to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: calendarICS) { Label(L("Add dates to Calendar"), systemImage: "calendar.badge.plus").frame(maxWidth: .infinity) }.secondaryButton()
                 Text(L("First time, your phone asks once; after that it's a silent one-tap.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }.cardStyle()
@@ -249,7 +249,7 @@ struct ThinkingToolView: View {
             if !note.isEmpty { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(output); ClipStore.add(output) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                ShareLink(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }.cardStyle()
     }

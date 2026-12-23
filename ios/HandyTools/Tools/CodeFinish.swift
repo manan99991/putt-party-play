@@ -41,7 +41,7 @@ struct CodeFinishCard: View {
                 KeepShare([.data(png, name: "QR code", ext: "png")], lead: .share, tool: "QR code", record: false)
             }
             if let cpng = wifiCard {
-                ShareLink(item: PNGFile(data: cpng), preview: SharePreview("Wi‑Fi card")) {
+                ShareButton(item: PNGFile(data: cpng)) {
                     Label(L("Printable card for guests"), systemImage: "printer").frame(maxWidth: .infinity)
                 }.secondaryButton()
             }
@@ -72,7 +72,7 @@ struct ChatLinkFinishCard: View {
             }
             HStack(spacing: HandySpacing.s8) {
                 CopyButton(text: link)
-                ShareLink(item: link) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                ShareButton(item: link) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
             }
             Text(L("The number is never saved to your contacts.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             if let qr = QRGen.make(link, scale: 10) { CodeFinishCard(image: qr) }

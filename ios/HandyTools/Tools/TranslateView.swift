@@ -184,7 +184,7 @@ struct TranslateView: View {
                 resultAction("Speak", "speaker.wave.2.fill") { say(s, lang: toCode) }
                 resultAction("Show", "arrow.up.left.and.arrow.down.right") { big = BigText(text: s) }
                     .accessibilityHint(L("Shows it big for the other person to read"))
-                ShareLink(item: s) { actionLabel("Share", "square.and.arrow.up") }.buttonStyle(.plain)
+                ShareButton(item: s) { actionLabel("Share", "square.and.arrow.up") }.shareTarget(tinted: false)
             }
         }.cardStyle(padding: HandySpacing.s12)
     }
@@ -229,7 +229,7 @@ struct TranslateView: View {
                 .secondaryButton().disabled(sameLang).accessibilityIdentifier("translate-face")
             Text(L("Lay the phone flat between you: each side reads its own half, in big type, and taps its own mic."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
-            if !exchanges.isEmpty { HStack { Button(role: .destructive) { exchanges = [] } label: { Label(L("Clear"), systemImage: "trash") }.textButton(); Spacer(); ShareLink(item: exchanges.map { "\($0.heard)\n→ \($0.said)" }.joined(separator: "\n\n")) { Label(L("Share transcript"), systemImage: "square.and.arrow.up") }.textButton() } }
+            if !exchanges.isEmpty { HStack { Button(role: .destructive) { exchanges = [] } label: { Label(L("Clear"), systemImage: "trash") }.textButton(); Spacer(); ShareButton(item: exchanges.map { "\($0.heard)\n→ \($0.said)" }.joined(separator: "\n\n")) { Label(L("Share transcript"), systemImage: "square.and.arrow.up") }.textButton() } }
         }
     }
 

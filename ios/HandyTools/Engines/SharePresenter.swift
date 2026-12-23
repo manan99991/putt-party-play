@@ -9,31 +9,97 @@ import ImageIO
 /// 27 Nov: a SwiftUI ShareLink inside a tool's sheet took the sheet's Done button with it when the Share sheet closed
 /// (and on Manan's phone blanked the whole page). Presenting the Share sheet ourselves from the top-most screen leaves
 /// the tool's page, its toolbar and its Done button exactly as they were.
+///
+/// 22 Dec (Manan: "Send doesn't respond… and I couldn't tap WhatsApp although it was there"): the button gave no sign it had
+/// been pressed, so it was tapped again, and every tap opened one more Share sheet on top of the last one; and a tap while a page
+/// was still closing was lost. Now one tap is one sheet: while one is being prepared or is open, further taps do nothing, and a
+/// tap during a closing animation waits for it to end.
 @MainActor enum SharePresenter {
+    private static var preparing = false
+    private static weak var sheet: UIActivityViewController?
+    /// What the sheet on screen was given.
+    private(set) static var handed: [Any] = []
+    static var isOpen: Bool { preparing || (sheet.map { $0.presentingViewController != nil && !$0.isBeingDismissed } ?? false) }
+
     static func present(_ items: [Any], from anchor: CGRect? = nil) {
-        guard !items.isEmpty,
-              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
-                .first(where: { $0.activationState == .foregroundActive }) ?? UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
-              let window = scene.keyWindow ?? scene.windows.first,
-              var top = window.rootViewController else { return }
-        while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
-        // 4 Dec: every file goes out as Tenzy's own steady copy (see `ShareCopies`), so the app it went to can take as long as
-        // it needs to send it. No "did it arrive?" question afterwards — the file simply stays put until it has gone.
-        // 12 Dec: text or a web link is handed over with its preview already filled in. Left to itself the Share sheet
-        // goes online to build a preview for any link it finds (a wa.me link, a page address) before it appears, and on a
-        // slow network that held the screen still for seconds (caught by the result-page check on 1.2.69).
-        let items = items.map { item -> Any in
-            if let u = item as? URL { return u.isFileURL ? SharedFile(ShareCopies.keep(u)) : SharedWords(u.absoluteString, link: u) }
-            if let t = item as? String { return SharedWords(t, link: nil) }
-            return item
+        send(items.compactMap { ($0 as? Shareable)?.shareThing ?? ($0 as? UIImage).map { PictureFile(image: $0).shareThing } }, from: anchor)
+    }
+
+    /// `busy` is told when the wait starts to show (after a tenth of a second) and when it's over.
+    static func send(_ things: [ShareThing], from anchor: CGRect? = nil, busy: @escaping @MainActor (Bool) -> Void = { _ in }) {
+        guard !things.isEmpty, !isOpen else { return }
+        preparing = true
+        Task { @MainActor in
+            let slow = Task { @MainActor in try? await Task.sleep(for: .milliseconds(100)); if !Task.isCancelled { busy(true) } }
+            // 4 Dec: every file goes out as Tenzy's own steady copy (see `ShareCopies`), so the app it went to can take as long
+            // as it needs to send it. 23 Dec: made and copied off the main thread.
+            let ready = await Task.detached(priority: .userInitiated) { () -> [Ready] in
+                let files = things.contains { if case .file = $0 { return true }; return false }
+                if files { ShareCopies.tidy() }
+                return things.compactMap { t in
+                    switch t {
+                    case .words(let w): return w.isEmpty ? nil : .words(w)
+                    case .link(let u): return .link(u)
+                    case .file(let make): return make().flatMap { FileManager.default.fileExists(atPath: $0.path) ? .file(ShareCopies.keep($0)) : nil }
+                    }
+                }
+            }.value
+            slow.cancel(); busy(false)
+            defer { preparing = false }
+            guard ready.count == things.count else {
+                CopyToast.shared.notice(L("That couldn't be made ready to send. Free some space on your phone and try again."), icon: "exclamationmark.triangle"); return
+            }
+            // Text or a web link is handed over with its preview already filled in. Left to itself the Share sheet goes online
+            // to build a preview for any link before it appears, and on a slow network that held the screen for seconds.
+            let items = ready.map { r -> Any in
+                switch r {
+                case .words(let w): return SharedWords(w, link: nil)
+                case .link(let u): return SharedWords(u.absoluteString, link: u)
+                case .file(let u): return SharedFile(u)
+                }
+            }
+            await show(items, from: anchor)
         }
-        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        if let pop = vc.popoverPresentationController {   // iPad: point at the button that was tapped
-            pop.sourceView = window
-            pop.sourceRect = anchor ?? CGRect(x: window.bounds.midX, y: window.bounds.midY, width: 1, height: 1)
-            pop.permittedArrowDirections = anchor == nil ? [] : .any
+    }
+    private enum Ready: Sendable { case words(String), link(URL), file(URL) }
+
+    private static func show(_ items: [Any], from anchor: CGRect?) async {
+        for attempt in 0..<4 {
+            guard let (top, window) = await settled() else { return }
+            if top is UIActivityViewController { return }
+            let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+            if let pop = vc.popoverPresentationController {   // iPad: point at the button that was tapped
+                pop.sourceView = window
+                pop.sourceRect = anchor ?? CGRect(x: window.bounds.midX, y: window.bounds.midY, width: 1, height: 1)
+                pop.permittedArrowDirections = anchor == nil ? [] : .any
+            }
+            vc.completionWithItemsHandler = { kind, done, _, error in
+                Diagnostics.shared.crumb("share sheet: \(kind?.rawValue ?? "closed") done=\(done)\(error.map { " error \($0.localizedDescription)" } ?? "")")
+            }
+            sheet = vc; handed = items
+            top.present(vc, animated: true)
+            try? await Task.sleep(for: .milliseconds(60))
+            // UIKit drops a presentation in silence when the screen under it is on its way out: try again on what's there now.
+            if vc.presentingViewController != nil { return }
+            Diagnostics.shared.crumb("share sheet: not shown, attempt \(attempt + 1)")
+            try? await Task.sleep(for: .milliseconds(250))
         }
-        top.present(vc, animated: true)
+    }
+
+    /// The screen on top once nothing is opening or closing (a second and a half at most).
+    private static func settled() async -> (UIViewController, UIWindow)? {
+        for step in 0..<31 {
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else { return nil }
+            // The app's own window: never one floating above it.
+            let windows = scene.windows.filter { !$0.isHidden && $0.windowLevel == .normal && $0.rootViewController != nil }
+            guard let window = windows.first(where: \.isKeyWindow) ?? windows.last, var top = window.rootViewController else { return nil }
+            var moving = false
+            while let next = top.presentedViewController { if next.isBeingDismissed || next.isBeingPresented { moving = true; if next.isBeingDismissed { break } }; top = next }
+            if !moving || step == 30 { return (top, window) }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        return nil
     }
 }
 
@@ -111,7 +177,6 @@ enum ShareCopies {
     static func keep(_ url: URL) -> URL {
         let fm = FileManager.default
         guard !url.path.hasPrefix(root.path), fm.fileExists(atPath: url.path) else { return url }
-        tidy()
         let dir = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
         let dest = dir.appendingPathComponent(url.lastPathComponent)
         do {
@@ -140,22 +205,5 @@ enum ShareCheck {
         var allowed = CharacterSet.urlQueryAllowed; allowed.remove(charactersIn: "&=+#?")
         guard let q = text.addingPercentEncoding(withAllowedCharacters: allowed), !text.isEmpty else { return nil }
         return URL(string: "whatsapp://send?text=" + q)
-    }
-}
-
-/// A Share button for files that already exist — drop-in for `ShareLink(item: url) { label }`.
-struct ShareFilesButton<Label: View>: View {
-    let urls: [URL]
-    @ViewBuilder var label: () -> Label
-    @State private var frame: CGRect = .zero
-
-    init(_ urls: [URL], @ViewBuilder label: @escaping () -> Label) { self.urls = urls; self.label = label }
-    init(_ url: URL, @ViewBuilder label: @escaping () -> Label) { self.init([url], label: label) }
-
-    var body: some View {
-        Button { SharePresenter.present(urls, from: frame == .zero ? nil : frame) } label: { label() }
-            .disabled(urls.isEmpty)
-            .background(GeometryReader { g in Color.clear.onAppear { frame = g.frame(in: .global) }
-                .onChange(of: g.frame(in: .global)) { _, f in frame = f } })
     }
 }

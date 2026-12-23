@@ -16,15 +16,15 @@ enum SmartRuns {
 
         var title: String {
             switch self {
-            case .receipts: return "Today's receipts into my expense sheet"
-            case .drives: return "Today's drives into my mileage log"
+            case .receipts: return "New receipts into my expense sheet"
+            case .drives: return "My drives into my mileage log"
             case .overdueInvoices: return "Nudge me about overdue invoices"
             case .tidyPhotos: return "Tidy up screenshots, duplicates and bursts"
-            case .heavyVideos: return "Make today's heavy videos smaller"
-            case .readyToPost: return "Get today's best videos ready to post"
-            case .dayCollage: return "Today's photos as one collage"
+            case .heavyVideos: return "Make new heavy videos smaller"
+            case .readyToPost: return "Get my best new videos ready to post"
+            case .dayCollage: return "My newest photos as one collage"
             case .businessCards: return "Business cards into my contacts"
-            case .paperPDFs: return "Today's paper into searchable PDFs"
+            case .paperPDFs: return "New paper into searchable PDFs"
             case .weekFilm: return "My week, as one short film"
             case .contactsBackup: return "Back up my contacts every week"
             case .voiceNotes: return "Voice memos into written notes"
@@ -33,18 +33,18 @@ enum SmartRuns {
         /// What it does, in one plain line.
         var line: String {
             switch self {
-            case .receipts: return "Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over."
+            case .receipts: return "Finds receipts in your photos, screenshots and PDFs that aren't in your expense sheet yet. You look each one over, then it goes in. One you add or skip never comes back."
             case .tidyPhotos: return "Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favourites and the best copy — and shows how much space they'd free."
             case .overdueInvoices: return "When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send."
-            case .drives: return "Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate."
-            case .heavyVideos: return "Re-saves today's big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back."
-            case .readyToPost: return "Picks today's best clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post."
-            case .dayCollage: return "Picks the best photos of the people you took today — sharp, no repeats — and lays them out as one beautiful picture to keep or send."
-            case .businessCards: return "Reads the business cards you photographed today and turns each into a contact, skipping anyone you already have."
-            case .voiceNotes: return "Listens to the voice memos you saved today — on your phone, nothing sent anywhere — and writes each one up: what it's about, the key points, and the to-dos with who and when, ready for Reminders."
+            case .drives: return "Lists the drives your phone noticed and you haven't sorted yet — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate."
+            case .heavyVideos: return "Re-saves your new big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back."
+            case .readyToPost: return "Picks the best of your new clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post."
+            case .dayCollage: return "Picks the best photos of people you took since the last one — sharp, no repeats — and lays them out as one beautiful picture to keep or send."
+            case .businessCards: return "Reads new photos of business cards and turns each into a contact, skipping anyone you already have."
+            case .voiceNotes: return "Listens to your new voice memos — on your phone, nothing sent anywhere — and writes each one up: what it's about, the key points, and the to-dos with who and when, ready for Reminders."
             case .contactsBackup: return "Saves a copy of every contact to Files each week and tells you if anyone has disappeared since the last copy — one tap brings back a contact deleted by mistake."
             case .weekFilm: return "Once a week, picks the best moments — sharp photos of your people, the liveliest seconds of your clips — and cuts them into one tall film, day by day, with a title. Watch it, add your music, keep it."
-            case .paperPDFs: return "Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says."
+            case .paperPDFs: return "Turns new photos of letters, bills and forms into clean, flat PDFs you can search — pages taken together become one file, named from what it says."
             }
         }
         /// Where it's listed on the autoruns page.
@@ -151,6 +151,12 @@ enum SmartRuns {
 
     /// What's looked at: everything made since the last run, but never more than 36 hours back (a phone that sat in a
     /// drawer for a week doesn't get a week of videos re-saved at once), and the last 24 hours on a first run.
+    /// Receipts: everything since the last look, however long ago (a month at most), and a week back the first time. What was
+    /// added or skipped before is left out by what it is, not by when it was.
+    static func receiptWindow(lastRun: Date?, now: Date) -> DateInterval {
+        let start = max(lastRun.map { $0.addingTimeInterval(-3600) } ?? now.addingTimeInterval(-7 * 86_400), now.addingTimeInterval(-31 * 86_400))
+        return DateInterval(start: min(start, now), end: now)
+    }
     static func window(lastRun: Date?, now: Date) -> DateInterval {
         let floor = now.addingTimeInterval(-36 * 3600)
         let start = max(lastRun ?? now.addingTimeInterval(-24 * 3600), floor)

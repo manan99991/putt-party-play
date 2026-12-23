@@ -42,7 +42,7 @@ struct FileReaderView: View {
                 }
                     .navigationTitle(i.url.lastPathComponent).navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { inner = nil } }
-                               ToolbarItem(placement: .primaryAction) { ShareLink(item: i.url) { Image(systemName: "square.and.arrow.up") } } }
+                               ToolbarItem(placement: .primaryAction) { ShareButton(item: i.url) { Image(systemName: "square.and.arrow.up") } } }
             }
         }
     }
@@ -114,7 +114,7 @@ private struct TableReader: View {
             DataGrid(rows: rows).frame(height: 460)
             if !rows.isEmpty {
                 // Built when the Share sheet asks for it — not re-zipped and re-written on every redraw.
-                ShareLink(item: XLSXFile(rows: rows, sheetName: "Sheet1"), preview: SharePreview("\(name).xlsx")) {
+                ShareButton(item: XLSXFile(rows: rows, sheetName: "Sheet1", fileName: name)) {
                     Label(L("Open in Numbers or Excel"), systemImage: "tablecells").frame(maxWidth: .infinity)
                 }.primaryButton()
             }
@@ -580,7 +580,7 @@ struct ConvertVideoCard: View {
                         .accessibilityValue(String(format: "%.2f", seconds))
                         .accessibilityIdentifier("file-converted")
                 }
-                ShareLink(item: result) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                ShareButton(item: result) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 Text(L("Made into an MP4 on your phone so it plays everywhere. The original file is unchanged."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             } else if failed {

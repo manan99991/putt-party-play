@@ -289,7 +289,7 @@ struct RestView: View {
                             Text("\(GeoFormat.duration(e.seconds)) · peak \(Int(e.peakDB)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
-                        ShareLink(item: e.url) { Image(systemName: "square.and.arrow.up") }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
+                        ShareButton(item: e.url) { Image(systemName: "square.and.arrow.up") }.shareTarget(tinted: false).foregroundStyle(HandyColor.textSecondary)
                         Button(role: .destructive) { recorder.delete(e) } label: { Image(systemName: "trash").accessibilityLabel(L("Delete")) }.buttonStyle(.plain).foregroundStyle(HandyColor.textSecondary)
                     }.cardStyle(padding: HandySpacing.s12)
                 }

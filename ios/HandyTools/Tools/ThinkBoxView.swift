@@ -187,7 +187,7 @@ struct ThinkBoxView: View {
                         .accessibilityIdentifier("think-message")
                     HStack {
                         Button { UIPasteboard.general.string = shown.text; HandyHaptics.success() } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
-                        ShareLink(item: shown.text) { Label(L("Send"), systemImage: "paperplane") }.compactButton()
+                        ShareButton(item: shown.text) { Label(L("Send"), systemImage: "paperplane") }.compactButton()
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
             }
@@ -302,7 +302,7 @@ struct ThinkBoxView: View {
                 Text(L(a.engine.note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
             if latest {
-                ShareLink(item: Self.plain(a)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: Self.plain(a)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
     }

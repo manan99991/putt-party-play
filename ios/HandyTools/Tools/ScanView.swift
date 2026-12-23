@@ -296,7 +296,7 @@ struct ScanView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 HStack(spacing: HandySpacing.s8) {
                     Button { Copier.copy(ocrText) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
-                    ShareLink(item: ocrText) { Label(L("Share text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: ocrText) { Label(L("Share text"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 Button { runOCR(all: true) } label: { Label(L("Read every page"), systemImage: "doc.text.magnifyingglass") }.textButton()
             }

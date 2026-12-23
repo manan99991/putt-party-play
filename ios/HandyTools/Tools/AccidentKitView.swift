@@ -216,14 +216,14 @@ struct AccidentKitView: View {
         if m.withoutPhotos { SayText(L("Your phone is nearly full, so this report has the facts but not the photos. Send the photos from the Photos app, or free some space and make it again.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
         else if m.leftOut > 0 { SayText(LF("%d of the photos couldn't be put in. The rest are.", m.leftOut)).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
         PDFFilePreview(url: m.url).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input)).accessibilityIdentifier("accident-preview")
-        ShareLink(item: m.url) { Label(L("Send the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+        ShareButton(item: m.url) { Label(L("Send the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
     }
     private func problemCard(_ p: AccidentKit.Problem) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(L("The report isn't made yet"), systemImage: "exclamationmark.triangle.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.amber)
             Text(L(p.words)).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
             Button { makeReport() } label: { Label(L("Try again"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }.secondaryButton()
-            ShareLink(item: AccidentKit.text(report)) { Label(L("Send the details as text"), systemImage: "text.bubble").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("accident-text")
+            ShareButton(item: AccidentKit.text(report)) { Label(L("Send the details as text"), systemImage: "text.bubble").frame(maxWidth: .infinity) }.secondaryButton().accessibilityIdentifier("accident-text")
         }.cardStyle()
     }
 }

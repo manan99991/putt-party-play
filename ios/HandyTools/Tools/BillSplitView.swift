@@ -165,13 +165,13 @@ struct BillSplitView: View {
                     Text(p).font(HandyFont.bodyStrong)
                     Spacer()
                     Text(SubFinder.money(owes)).font(HandyFont.bodyStrong.monospacedDigit())
-                    ShareLink(item: BillSplit.message(name: p, owes: owes, items: items.indices.filter { who[$0].contains(i) }.map { items[$0].name }, place: place)) {
+                    ShareButton(item: BillSplit.message(name: p, owes: owes, items: items.indices.filter { who[$0].contains(i) }.map { items[$0].name }, place: place)) {
                         Image(systemName: "paperplane.fill")
-                    }.accessibilityLabel(L("Send") + " " + p)
+                    }.shareTarget().accessibilityLabel(L("Send") + " " + p)
                 }
             }
             HStack { Text(L("Total")).font(HandyFont.bodyStrong); Spacer(); Text(SubFinder.money(shares.reduce(0, +))).font(HandyFont.bodyStrong.monospacedDigit()) }
-            ShareLink(item: BillSplit.group(people: people, shares: shares, place: place)) { Label(L("Send everyone's share in one message"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
+            ShareButton(item: BillSplit.group(people: people, shares: shares, place: place)) { Label(L("Send everyone's share in one message"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
                 .secondaryButton().accessibilityIdentifier("billsplit-group")
         }.cardStyle()
     }

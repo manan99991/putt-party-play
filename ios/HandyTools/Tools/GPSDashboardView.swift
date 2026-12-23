@@ -203,7 +203,7 @@ struct GPSDashboardView: View {
                 Text(GeoFormat.dms(c)).font(HandyFont.caption).monospaced().foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
                     Button { UIPasteboard.general.string = GeoFormat.decimal(c); copied = true; HandyHaptics.success() } label: { Label(L(copied ? "Copied" : "Copy"), systemImage: "doc.on.doc") }.compactButton()
-                    ShareLink(item: "I'm here: \(GeoFormat.decimal(c))\n\(GeoFormat.mapsLink(c))") { Label(L("Send my location"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: "I'm here: \(GeoFormat.decimal(c))\n\(GeoFormat.mapsLink(c))") { Label(L("Send my location"), systemImage: "square.and.arrow.up") }.compactButton()
                     Spacer()
                 }
             } else {
@@ -281,7 +281,7 @@ struct GPSDashboardView: View {
                     Button { park() } label: { Label(L("Move pin here"), systemImage: "mappin.and.ellipse") }.compactButton()
                 }
                 HStack(spacing: HandySpacing.s8) {
-                    ShareLink(item: "\(L("My car is here")): \(GeoFormat.mapsLink(p))" + (parkNote.isEmpty ? "" : " — \(parkNote)")) {
+                    ShareButton(item: "\(L("My car is here")): \(GeoFormat.mapsLink(p))" + (parkNote.isEmpty ? "" : " — \(parkNote)")) {
                         Label(L("Send the spot"), systemImage: "square.and.arrow.up")
                     }.compactButton()
                     Spacer()

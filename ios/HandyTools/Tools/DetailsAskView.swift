@@ -70,7 +70,7 @@ struct AskDetailsSheet: View {
                         Text(L("Message preview")).font(HandyFont.bodyStrong)
                         Text(msg).font(HandyFont.caption).padding(10).frame(maxWidth: .infinity, alignment: .leading)
                             .background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
-                        ShareLink(item: msg) { Label(L("Send it"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
+                        ShareButton(item: msg) { Label(L("Send it"), systemImage: "paperplane.fill").frame(maxWidth: .infinity) }
                             .primaryButton().disabled(fields.isEmpty)
                             .simultaneousGesture(TapGesture().onEnded {
                                 DetailsAsk.noteSent(.init(id: id, to: to.isEmpty ? L("Someone") : to, at: Date()))
@@ -108,7 +108,7 @@ struct ReceivedDetailsCard: View {
             if let saved {
                 Text(L("Saved to Contacts")).font(HandyFont.title).foregroundStyle(HandyColor.success)
                 ForEach(saved, id: \.self) { Text("• " + $0).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }
-                ShareLink(item: L("Got your details, thank you! 🙏")) { Label(L("Say thanks"), systemImage: "heart.fill").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: L("Got your details, thank you! 🙏")) { Label(L("Say thanks"), systemImage: "heart.fill").frame(maxWidth: .infinity) }.secondaryButton()
                 Button(L("Done")) { onDone() }.textButton().frame(maxWidth: .infinity)
             } else {
                 ForEach(DetailsAsk.summary(reply, birthdayReminder: false), id: \.self) { Text("• " + $0).font(HandyFont.body).fixedSize(horizontal: false, vertical: true) }

@@ -1349,10 +1349,10 @@ struct CrashBanner: View {
                 Text(summary).font(HandyFont.micro).foregroundStyle(.white.opacity(0.9)).lineLimit(2)
             }
             Spacer(minLength: HandySpacing.s8)
-            ShareLink(item: Diagnostics.shared.reportFileURL()) {
+            ShareButton(item: Diagnostics.shared.reportFileURL()) {
                 Text(L("Send")).font(HandyFont.caption).foregroundStyle(HandyColor.danger)
                     .padding(.horizontal, 12).padding(.vertical, 6).background(.white, in: Capsule())
-            }
+            }.shareTarget()
             Button(action: onDismiss) { Image(systemName: "xmark").foregroundStyle(.white.opacity(0.9)) }.buttonStyle(.plain)
         }
         .padding(HandySpacing.s12)

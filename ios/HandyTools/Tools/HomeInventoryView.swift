@@ -64,13 +64,13 @@ struct HomeInventoryView: View {
             if !items.isEmpty {
                 Button { export() } label: { Label(L("Make the insurance PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
                 if exporting { ToolProgressBar(label: "Making the insurance PDF…") }
-                ShareLink(item: XLSXFile(rows: HomeInventory.rows(items), sheetName: "Inventory"), preview: SharePreview("Home inventory.xlsx")) {
+                ShareButton(item: XLSXFile(rows: HomeInventory.rows(items), sheetName: "Inventory", fileName: "Home inventory")) {
                     Label(L("Share as a spreadsheet"), systemImage: "tablecells").frame(maxWidth: .infinity)
                 }.secondaryButton().accessibilityIdentifier("inventory-sheet")
                 if exportFailed { Text(L("The PDF couldn't be saved. The phone may be full.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let pdfURL, let d = try? Data(contentsOf: pdfURL) {
                     PDFPreview(data: d).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
-                    ShareLink(item: pdfURL) { Label(L("Share or save the PDF"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                    ShareButton(item: pdfURL) { Label(L("Share or save the PDF"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 }
             }
             Text(L("Kept on your phone in Tenzy, not in your camera roll. Export a copy now and then and keep it somewhere safe, like iCloud Drive."))

@@ -483,7 +483,7 @@ private struct CareCard: View {
                 NavigationStack {
                     VStack(alignment: .leading, spacing: HandySpacing.s12) {
                         Text(d.body).font(HandyFont.caption).padding(10).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12))
-                        ShareLink(item: d.body) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                        ShareButton(item: d.body) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                         Spacer()
                     }.padding(HandySpacing.gutter)
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { composing = nil } } }

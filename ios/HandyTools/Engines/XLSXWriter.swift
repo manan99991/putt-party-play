@@ -122,8 +122,11 @@ struct XLSXFile: Transferable {
     private let rows: [[String]]
     private let sheetName: String
     private let header: Bool
+    /// What the file is called when it's sent.
+    private(set) var fileName = "Spreadsheet"
     init(data: Data) { made = data; rows = []; sheetName = "Sheet1"; header = true }
-    init(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true) {
+    init(rows: [[String]], sheetName: String = "Sheet1", header: Bool = true, fileName: String? = nil) {
+        if let fileName, !fileName.isEmpty { self.fileName = fileName }
         made = nil; self.rows = rows; self.sheetName = sheetName; self.header = header
     }
     var data: Data { made ?? XLSXWriter.workbook(rows: rows, sheetName: sheetName, header: header) ?? Data() }

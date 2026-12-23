@@ -316,7 +316,7 @@ struct InvoiceView: View {
                     .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .accessibilityLabel(L("Preview")).accessibilityIdentifier("invoice-preview")
             }
-            ShareLink(item: url, subject: Text(Invoice.fileName(d)), preview: SharePreview(Invoice.fileName(d))) {
+            ShareButton(item: url) {
                 Label(L("Send"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
             }
             .primaryButton().accessibilityIdentifier("invoice-send")

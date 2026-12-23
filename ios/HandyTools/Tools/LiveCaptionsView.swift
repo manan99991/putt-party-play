@@ -58,7 +58,7 @@ struct LiveCaptionsView: View {
 
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(speech.transcript) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton().disabled(speech.transcript.isEmpty)
-                ShareLink(item: speech.transcript) { Label(L("Save transcript"), systemImage: "square.and.arrow.up") }.compactButton().disabled(speech.transcript.isEmpty)
+                ShareButton(item: speech.transcript) { Label(L("Save transcript"), systemImage: "square.and.arrow.up") }.compactButton().disabled(speech.transcript.isEmpty)
                 Button(role: .destructive) { speech.clear() } label: { Label(L("Clear"), systemImage: "trash") }.compactButton().disabled(speech.transcript.isEmpty)
                 Spacer()
             }

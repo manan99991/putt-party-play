@@ -255,9 +255,10 @@ enum DataGrab {
     /// only marked. Pure, so it is tested.
     static func entryProblems(_ r: Receipt) -> (block: String?, unsure: Set<String>) {
         var unsure = Set<String>()
-        if r.merchant.trimmingCharacters(in: .whitespaces).isEmpty { unsure.insert("shop") }
+        if r.merchant.trimmingCharacters(in: .whitespaces).isEmpty || ExpenseCheck.isPlaceholder(r.merchant) { unsure.insert("shop") }
         if r.date == nil { unsure.insert("date") }
         guard let t = r.total, t > 0 else { unsure.insert("total"); return ("No total was found. Type it in from the receipt before adding.", unsure) }
+        if ExpenseCheck.taxImpossible(r.tax, total: t) { unsure.insert("tax"); return ("The tax is too big for this total. One of the two was read wrong: check them against the receipt.", unsure) }
         if let warn = check(r) { unsure.insert("total"); return (warn, unsure) }
         return (nil, unsure)
     }

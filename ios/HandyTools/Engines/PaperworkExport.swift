@@ -95,7 +95,7 @@ struct PaperworkExportCard: View {
             if let p = pack {
                 Label("\(p.receipts) \(L("receipts")) · \(p.letters) \(L("bills and letters")) · \(p.photos) \(L("photos"))", systemImage: "checkmark.circle.fill")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.success)
-                ShareLink(item: p.url) { Label("\(L("Save or send")) \(p.url.lastPathComponent)", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                ShareButton(item: p.url) { Label("\(L("Save or send")) \(p.url.lastPathComponent)", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
             } else {
                 Button { make() } label: {
                     HStack { if working { ProgressView() }; Label(L("Make the paperwork pack"), systemImage: "doc.zipper") }.frame(maxWidth: .infinity)

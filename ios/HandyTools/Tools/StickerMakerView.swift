@@ -276,7 +276,7 @@ struct StickerMakerView: View {
             if working { ToolProgressBar(label: "Making your animated stickers…", showsTime: false) }
             HStack(spacing: HandySpacing.s8) {
                 if let g = gifShare, let m = moving {
-                    ShareLink(item: GIFFile(data: g), preview: SharePreview("Sticker", image: Image(uiImage: m.images?.first ?? m))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: GIFFile(data: g)) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
             }
@@ -316,12 +316,12 @@ struct StickerMakerView: View {
 
             HStack(spacing: HandySpacing.s8) {
                 if let s = sheetURL {
-                    ShareLink(item: s) { Label(L("Print sticker sheet"), systemImage: "printer") }.compactButton()
+                    ShareButton(item: s) { Label(L("Print sticker sheet"), systemImage: "printer") }.compactButton()
                 } else {
                     Button { makeSheet() } label: { Label(L("Sticker sheet to print"), systemImage: "printer") }.compactButton().disabled(working)
                 }
                 if let p = preview, let d = previewPNG {
-                    ShareLink(item: PNGFile(data: d, name: "Sticker"), preview: SharePreview("Sticker", image: Image(uiImage: p))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: PNGFile(data: d, name: "Sticker")) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
             }

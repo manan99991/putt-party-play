@@ -190,8 +190,8 @@ enum PlanCheck {
                                                     "automatically", "on its own", "by itself", "pictures i've taken", "pictures i took",
                                                     "photos i've taken", "photos i took", "camera roll"])
         if receipts, sheet, onItsOwn {
-            return BuiltIn(id: "smartruns", name: "Today's receipts into my expense sheet",
-                           why: "Every evening Tenzy looks through the photos and PDFs you took that day, picks out the receipts, and adds each one to that month's expense sheet — shop, date, items, total and tax — after you give them a quick look.",
+            return BuiltIn(id: "smartruns", name: "New receipts into my expense sheet",
+                           why: "Every evening Tenzy looks through your new photos and PDFs, picks out the receipts that aren't in your expense sheet yet, and adds each one — shop, date, total and tax — after you give it a quick look.",
                            action: "Switch it on", autorun: "receipts")
         }
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {

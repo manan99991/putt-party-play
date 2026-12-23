@@ -346,6 +346,7 @@ struct HandyCompactButtonStyle: ButtonStyle {
             .padding(.horizontal, HandySpacing.s16)
             .frame(minHeight: HandySpacing.compactButtonHeight)
             .background(configuration.isPressed ? HandyColor.accentPressed : HandyColor.accent, in: Capsule())
+            .contentShape(Rectangle().inset(by: -2))      // drawn 40 pt high, touched 44
     }
 }
 

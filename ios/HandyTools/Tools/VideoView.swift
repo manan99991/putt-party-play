@@ -196,7 +196,7 @@ struct VideoView: View {
                         Text("\(sendParts.count > 1 ? "\(L("Part")) \(i + 1): " : "")\(SizeTarget.format(SizeTarget.fileSize(u) ?? 0))\(sourceBytes > 0 ? " · \(L("was")) \(SizeTarget.format(sourceBytes))" : "")")
                             .font(HandyFont.caption.weight(.semibold))
                     }
-                    ShareLink(items: sendParts) { Label(L(sendParts.count > 1 ? "Send all parts" : "Send it"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    ShareButton(items: sendParts) { Label(L(sendParts.count > 1 ? "Send all parts" : "Send it"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .primaryButton()
                     Button {
                         Task { var n = 0; for u in sendParts { if await PhotoSaver.saveVideo(u) { n += 1 } }; sendSaved = n }

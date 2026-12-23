@@ -135,10 +135,10 @@ struct ProCameraView: View {
                     Text(cam.lastMessage).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     Spacer()
                     if let longResult, let d = longResult.jpegData(compressionQuality: 0.95) {
-                        ShareLink(item: JPEGFile(data: d), preview: SharePreview("Long exposure")) { Image(systemName: "square.and.arrow.up") }.compactButton()
+                        ShareButton(item: JPEGFile(data: d)) { Image(systemName: "square.and.arrow.up") }.compactButton()
                     } else if let shareData {
                         // Always offer the full-res photo to save/share — so a denied Photos save never loses it.
-                        ShareLink(item: JPEGFile(data: shareData), preview: SharePreview("Photo")) { Image(systemName: "square.and.arrow.up") }.compactButton()
+                        ShareButton(item: JPEGFile(data: shareData)) { Image(systemName: "square.and.arrow.up") }.compactButton()
                     }
                 }.cardStyle(padding: HandySpacing.s12)
             }
@@ -662,7 +662,7 @@ private struct VideoReview: View {
                             Label(finishing ? L("Finishing…") : L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
                         }.secondaryButton().disabled(finishing)
                     } else {
-                        ShareLink(item: pro ? (finished ?? clip.url) : clip.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                        ShareButton(item: pro ? (finished ?? clip.url) : clip.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
                     Button(role: .destructive) { AppBin.keep(.clip, title: L("Pro Camera"), item: clip.url.lastPathComponent, files: [clip.url] + (finished.map { [$0] } ?? [])); done(L("Clip deleted.")); dismiss() } label: {
                         Label(L("Delete"), systemImage: "trash").frame(maxWidth: .infinity)

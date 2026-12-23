@@ -1055,7 +1055,9 @@ enum ChainRunner {
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
                 return .failure(.invalid("That doesn't look like a receipt, so nothing was added to your sheet. Use a photo or screenshot of the receipt itself."))
             }
-            let row = DataGrab.expenseRow(r)
+            // A tax that can't be right isn't written; the result page says so and shows both numbers to check.
+            var safe = r; if ExpenseCheck.taxImpossible(r.tax, total: r.total ?? 0) { safe.tax = nil }
+            let row = DataGrab.expenseRow(safe)
             DataGrab.remember(row, r)
             return .success(.text(row))
 
@@ -2514,7 +2516,7 @@ enum RunningList {
 
     /// The old sheet plus the new rows. If the new rows start with the sheet's own header line, that line is not
     /// repeated. Blank lines are dropped. Pure, so it is unit-tested.
-    static func merged(existing: String, incoming: String) -> String {
+    static func merged(existing: String, incoming: String, today: Date = Date()) -> String {
         func rows(_ s: String) -> [String] {
             s.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         }
@@ -2537,9 +2539,20 @@ enum RunningList {
         let width = fields(header).count
         var seen = Set<String>()
         var out = [header]
-        for line in (old + new).dropFirst() where line != header {
-            let f = fields(line)
+        // An expense sheet also refuses a receipt it already has under another name, a blank date, and a form's own words.
+        let money = isExpenseHeader(header), names = fields(header)
+        var have: [ExpenseCheck.Row] = []
+        for (i, was) in (old + new).enumerated().dropFirst() where was != header {
+            var line = was, f = fields(line)
             guard width <= 1 || f.count == width else { continue }
+            if money {
+                if i >= old.count || old.isEmpty {
+                    f = ExpenseCheck.tidied(f, header: names, today: today); line = f.map(cell).joined(separator: ",")
+                    let row = ExpenseCheck.row(f, header: names)
+                    if have.contains(where: { ExpenseCheck.same($0, row) }) { continue }
+                    have.append(row)
+                } else { have.append(ExpenseCheck.row(f, header: names)) }
+            }
             let key = f.map { $0.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "." } }.joined(separator: "|")
             guard !key.replacingOccurrences(of: "|", with: "").isEmpty, seen.insert(key).inserted else { continue }
             out.append(line)
@@ -2594,6 +2607,31 @@ enum RunningList {
         if FileManager.default.fileExists(atPath: u.path), (try? String(contentsOf: u, encoding: .utf8)) == nil { return false }
         return (try? text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)) != nil
     }
+    // The sheet as it was before rows were taken out, for a month: "Undo" still works tomorrow.
+    private static func beforeURL(_ fileName: String) -> URL {
+        let d = base.appendingPathComponent("ListsBefore", isDirectory: true); try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d.appendingPathComponent(fileName)
+    }
+    static func canPutBack(_ fileName: String, now: Date = Date()) -> Bool {
+        guard let when = (try? beforeURL(fileName).resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate else { return false }
+        return now.timeIntervalSince(when) < 30 * 86_400
+    }
+    /// Takes out rows that repeat a receipt already in the sheet. Returns how many went.
+    @discardableResult static func removeRepeats(_ fileName: String) -> Int {
+        let was = read(fileName), twice = ExpenseCheck.repeats(in: was)
+        guard !twice.isEmpty, (try? was.write(to: beforeURL(fileName), atomically: true, encoding: .utf8)) != nil, write(fileName, ExpenseCheck.without(twice, in: was)) else { return 0 }
+        return twice.count
+    }
+    /// Puts them back. Rows added since stay.
+    @discardableResult static func putBack(_ fileName: String) -> Bool {
+        guard let was = try? String(contentsOf: beforeURL(fileName), encoding: .utf8) else { return false }
+        let old = was.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        let added = read(fileName).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty && !old.contains($0) }
+        guard write(fileName, (old + added).joined(separator: "\n")) else { return false }
+        try? FileManager.default.removeItem(at: beforeURL(fileName)); return true
+    }
+    /// The sheet as rows of cells, for a real spreadsheet file.
+    static func table(_ fileName: String) -> [[String]] { read(fileName).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.map(fields) }
+
     static func delete(_ fileName: String) { try? FileManager.default.removeItem(at: folder.appendingPathComponent(fileName)) }
 
     /// One saved sheet, as the Sheets screen lists it.
@@ -2601,6 +2639,9 @@ enum RunningList {
         let file: String
         let rows: Int
         let changed: Date
+        /// Rows that repeat a receipt already in it, and whether some taken out can be put back.
+        var repeats = 0
+        var canPutBack = false
         var id: String { file }
         /// The name without ".csv".
         var name: String { (file as NSString).deletingPathExtension }
@@ -2617,8 +2658,9 @@ enum RunningList {
     static func all() -> [Sheet] {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         return files.filter { $0.pathExtension.lowercased() == "csv" }.map { u in
-            Sheet(file: u.lastPathComponent, rows: rowCount((try? String(contentsOf: u, encoding: .utf8)) ?? ""),
-                  changed: (try? u.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast)
+            let text = (try? String(contentsOf: u, encoding: .utf8)) ?? ""
+            return Sheet(file: u.lastPathComponent, rows: rowCount(text), changed: (try? u.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast,
+                         repeats: ExpenseCheck.repeats(in: text).count, canPutBack: canPutBack(u.lastPathComponent))
         }.sorted { $0.changed > $1.changed }
     }
 

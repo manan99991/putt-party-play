@@ -168,7 +168,7 @@ struct IDCopyResult: View {
         }
         // Share and Save to Photos are in the row above (4 Dec: Save to Photos was shown twice); a PDF is the one extra.
         if !isPDF, let img = UIImage(data: d), let u = write(IDCopyCheck.onePagePDF(img), "pdf") {
-            ShareLink(item: u) { Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
+            ShareButton(item: u) { Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
         }
     }
 

@@ -205,7 +205,7 @@ struct ScamVerdictCard: View {
                     .accessibilityIdentifier("scam-ai-opinion")
                 }
             }
-            ShareLink(item: shareText(r)) { Label(L("Share this check with someone"), systemImage: "square.and.arrow.up") }.textButton()
+            ShareButton(item: shareText(r)) { Label(L("Share this check with someone"), systemImage: "square.and.arrow.up") }.textButton()
         }.cardStyle()
         if combinedVerdict(r) != .lowRisk { reportCard(r) }
     }
@@ -225,7 +225,7 @@ struct ScamVerdictCard: View {
             }
             Text(L("To block it: open the message, tap the sender's name at the top, then Block Caller. Then delete the message."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            ShareLink(item: ShieldView.warning(text, findings: r.findings.map(\.title))) {
+            ShareButton(item: ShieldView.warning(text, findings: r.findings.map(\.title))) {
                 Label(L("Warn my family — they may get the same one"), systemImage: "person.2.wave.2.fill").frame(maxWidth: .infinity)
             }.primaryButton()
         }.cardStyle(padding: HandySpacing.s12)

@@ -141,7 +141,7 @@ struct QRWifiView: View {
                     PDFPreview(data: batchSheet).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
                     KeepShare([.data(batchSheet, name: "QR codes", ext: "pdf")], tool: "QR codes")
                 }
-                ShareLink(items: batchImages.compactMap { $0.pngData() }.map { PNGFile(data: $0) }, preview: { _ in SharePreview("QR code") }) { Label(L("Share all"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(items: batchImages.compactMap { $0.pngData() }.map { PNGFile(data: $0) }) { Label(L("Share all"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
     }
@@ -263,7 +263,7 @@ struct QRResultCard: View {
             case .contact(let vcf, let summary):
                 Text(summary).font(HandyFont.body)
                 HStack {
-                    ShareLink(item: VCardFile(data: Data(vcf.utf8)), preview: SharePreview("Contact")) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus") }.compactButton()
+                    ShareButton(item: VCardFile(data: Data(vcf.utf8))) { Label(L("Add to Contacts"), systemImage: "person.crop.circle.badge.plus") }.compactButton()
                     Spacer()
                 }
             case .phone(let number, let message):
@@ -283,7 +283,7 @@ struct QRResultCard: View {
                 HStack { if let m = URL(string: "maps://?ll=\(lat),\(lon)") { Link(destination: m) { Label(L("Open in Maps"), systemImage: "map") }.compactButton() }; Spacer() }
             case .text(let t):
                 Text(t).font(HandyFont.body).textSelection(.enabled)
-                HStack { copyButton(t); ShareLink(item: t) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton(); Spacer() }
+                HStack { copyButton(t); ShareButton(item: t) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton(); Spacer() }
             }
         }
         .cardStyle(padding: HandySpacing.s16)

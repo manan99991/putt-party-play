@@ -761,10 +761,9 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(closed, "Done didn't close the result")
     }
 
-    /// The old SwiftUI ShareLink way on the same page, and another tool's Share button (KeepShare): Done must
-    /// survive both, because it is on the page now, not in the bar.
-    func testTableShareLinkTheOldWay() {
-        let (app, card, grid) = openTableResult(["-sharelink"])
+    /// The CSV button on the same page, and another tool's Share button (KeepShare): Done must survive both.
+    func testTableCSVKeepsDone() {
+        let (app, card, grid) = openTableResult([])
         shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
     }
     func testKeepShareKeepsDone() {

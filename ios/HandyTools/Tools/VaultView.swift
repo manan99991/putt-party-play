@@ -80,7 +80,7 @@ struct VaultView: View {
                 ZStack(alignment: .topTrailing) {
                     Color.black.ignoresSafeArea()
                     Image(uiImage: img).resizable().scaledToFit()
-                    ShareLink(item: JPEGFile(data: d), preview: SharePreview(item.title)) { Image(systemName: "square.and.arrow.up").padding(10).background(.ultraThinMaterial, in: Circle()) }.padding()
+                    ShareButton(item: JPEGFile(data: d)) { Image(systemName: "square.and.arrow.up").padding(10).background(.ultraThinMaterial, in: Circle()) }.shareTarget().padding()
                 }
             } else if let url = previewURL {
                 QuickLookSheet(url: url).onDisappear { try? FileManager.default.removeItem(at: url); previewURL = nil }
@@ -232,7 +232,7 @@ struct VaultView: View {
             }
             Menu {
                 if item.kind == .note { Button { copySecret(item.text) } label: { Label(L("Copy"), systemImage: "doc.on.doc") } }
-                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareLink(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg")), preview: SharePreview(item.title)) { Label(L("Export"), systemImage: "square.and.arrow.up") } }
+                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareButton(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg"))) { Label(L("Export"), systemImage: "square.and.arrow.up") }.shareTarget() }
                 if item.kind == .photo || item.kind == .document || item.kind == .video {
                     if item.expires != nil { Button { vault.setExpiry(item.id, expires: nil) } label: { Label(L("No expiry reminders"), systemImage: "bell.slash") } }
                     else if item.kind == .photo, let d = vault.data(for: item) { Button { readExpiry(item.id, d) } label: { Label(L("Read the expiry date"), systemImage: "calendar.badge.clock") } }

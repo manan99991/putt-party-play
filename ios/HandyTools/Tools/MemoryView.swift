@@ -122,7 +122,7 @@ struct MemoryView: View {
             Text(text).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(text); ClipStore.add(text) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton()
-                ShareLink(item: text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                ShareButton(item: text) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
             }
         }.cardStyle()
     }

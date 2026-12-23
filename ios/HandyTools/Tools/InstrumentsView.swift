@@ -278,7 +278,7 @@ struct InstrumentsView: View {
                     ForEach(loud.suffix(4)) { m in
                         Text("\(m.start.formatted(date: .omitted, time: .standard)) · \(Int(m.seconds.rounded())) s · \(Int(m.peak)) dB").font(HandyFont.caption).monospacedDigit()
                     }
-                    ShareLink(item: sound.logText()) { Label(L("Share the noise log"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareButton(item: sound.logText()) { Label(L("Share the noise log"), systemImage: "square.and.arrow.up") }.compactButton()
                     Text(L("Keep Tenzy open on a table to log a neighbour's noise with times — useful for a complaint.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
             }

@@ -243,7 +243,7 @@ struct AnimateView: View {
             }
             if let note { SayText(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
             if let g = gifURL {
-                ShareLink(item: g) {
+                ShareButton(item: g) {
                     Label(L("Save or share GIF"), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }.secondaryButton()
             } else {
@@ -252,7 +252,7 @@ struct AnimateView: View {
                 }.secondaryButton().disabled(makingGIF)
             }
             if let p = printURL {
-                ShareLink(item: p) { Label(L("Save or print the flipbook"), systemImage: "printer").frame(maxWidth: .infinity) }.secondaryButton()
+                ShareButton(item: p) { Label(L("Save or print the flipbook"), systemImage: "printer").frame(maxWidth: .infinity) }.secondaryButton()
             } else {
                 Button { makePrintable() } label: {
                     Label(L("Print it as a paper flipbook"), systemImage: "book.pages").frame(maxWidth: .infinity)

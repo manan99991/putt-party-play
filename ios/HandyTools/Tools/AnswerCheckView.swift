@@ -55,7 +55,7 @@ struct AnswerCheckView: View {
                 if !results.isEmpty {
                     let good = results.filter(\.problems.isEmpty).count
                     Text("\(good) / \(results.count) \(L("answers meet the bar"))").font(HandyFont.title)
-                    ShareLink(item: report()) { Label(L("Share the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
+                    ShareButton(item: report()) { Label(L("Share the report"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     ForEach(results) { r in
                         VStack(alignment: .leading, spacing: 4) {
                             Label(r.problems.isEmpty ? L("Good") : r.problems.joined(separator: " · "), systemImage: r.problems.isEmpty ? "checkmark.circle.fill" : "xmark.circle.fill")
