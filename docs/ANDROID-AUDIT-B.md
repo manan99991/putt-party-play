@@ -219,6 +219,44 @@ GAP rows are CODE unless said: iPhone from docs/TOOL-UPGRADES.md and the Swift s
 | Notes from Speech | yes | yes | Leads to its tools | | |
 | Audio Editor | yes | yes | Leads to its tools | | |
 
+## The iPhone's extras in these tools: done, or why Android can't (fix-b)
+
+| Tool | On the iPhone | On Android now | Shown by |
+|---|---|---|---|
+| Business Miles | Kilometres, your own rate, the year picked, a drive changed by a tap | Done, same words. Kilometres with no rate of your own show no estimate | milesCanBeKilometresAtYourOwnRate, kilometresAreKeptAsTyped |
+| Business Miles | "Work out the miles" by road between two places | Not done. Apple gives every app free road distances; Android has nothing like it on the phone. Google's or anyone else's needs a paid key and would send both addresses to a server. A straight line would be shorter than the drive, so it isn't offered | |
+| Business Miles | Drives the phone noticed | Not done. It needs location in the background, which was taken out for Google Play on 18 Dec | |
+| Invoices & Quotes | Your logo on every page | Done, same size and place | theInvoiceCarriesYourLogo |
+| Audio Lab | 13 tunings | Done. A bass's low E (41 Hz) was below what the tuner listened for; now it hears down to 35. The iPhone still starts at 50 | everyInstrumentTheIPhoneTunes, aBassGuitarsLowEIsHeard |
+| Meeting Notes | To-dos into Reminders, with who and when | Done, into Tenzy's own reminders in My stuff. Every reminder there has a time, so one with no day said is set for tomorrow at 9:00, and each time is shown | aMeetingsToDosBecomeReminders |
+| Meeting Notes, Voice | Pick the spoken language; translate the words | Done on Android 13 and newer. Older Android can't tell an app which languages it knows, so the choice isn't there | theSpokenLanguageIsPickedAndUsed |
+| Name My Audio | Many files named in one list | Done | severalRecordingsAreNamedInOneList |
+| Name My Audio | Songs recognised (Shazam) | Can't: Shazam's free reader is Apple's; on Android it needs a paid service and sends the sound away | |
+| Split the Bill | Type items in; one message for the table | Already there (ac39fed8) | |
+| Car Accident Kit | Kept as you go, new report, the last one back, sent as text, smaller photos when the phone is full | Done | theAccidentReportIsKeptAndTheLastOneComesBack, aNearlyFullPhoneStillGetsTheFacts |
+| Home Inventory | Share as a spreadsheet | Done | theCartIsStillThereAndTheInventoryIsASheet |
+| Collage | Put a photo back; says how many didn't open | Done, and one photo alone is told it needs two | aPhotoTakenOutOfACollageGoesBack |
+| Put Me In | Make it move | Done: the picture opens in Animate | someonePutInAScene |
+| Price Check | The cart is kept; how many; tax; start over and back | Done | theCartIsStillThereAndTheInventoryIsASheet |
+| Price Check | Allergens on a label | In the build with the health tools only, on purpose (Google's rules for health apps) | |
+| Price List | From a photo of a list or menu | Done, checked before anything is added | aPhotoOfAPriceListIsTypedIn, PriceReadTest |
+| Color Vision | Live through the camera | Done, with the name of the colour in the ring | theCameraShowsColoursPutRight |
+| Comic Strip | A drawn character in each panel | Can't: it is Apple's Image Playground. Google's picture maker for apps isn't on most phones, and any other would send photos to a server | |
+| Put Me In | Drawn as an illustration by Apple | Can't, same reason; Android has its own drawn scenes and the cartoon look | |
+| Translate | Live camera | Not a gap: the iPhone sends people to Capture for it | |
+| Face Emoji | Undo | Not a gap: the iPhone has none | |
+| Can I Park Here? | The whole stack of signs in one photo | The same | |
+
+## What only a real phone can show (fix-b)
+
+- The phone's own speech reader: that it hears people, in which languages, and that "one download" brings a language. The tests use a stand-in that answers with Android's own codes.
+- Whether Android lets Tenzy finish the cut-out's download after someone leaves on a phone that freezes apps quickly (Android 14 and newer, Samsung). It asks to be kept awake; the test left the app on Android 11 only.
+- The better cut-out by Google on a phone with little room or a slow connection; it was seen to arrive on one Play Store emulator.
+- The camera: Color Vision's live picture in real light, scanning a licence, a price board on a wall.
+- The tuner with real instruments, the whistle in Find My Phone, the flashlight, speakers and water eject.
+- Walking back to the car: the arrow, the distance, and the parking alert's time while the phone sleeps.
+- Handing stickers to WhatsApp, and sending from Tenzy into the apps people really have.
+
 ## Describe it: 40 jobs, what was built (SEEN auditC-01)
 
 | Asked | Built | Right? |

@@ -12,7 +12,28 @@ import org.junit.runner.RunWith
 
 /** Google's own cut-out, asked for and waited for on a phone with the Play Store: does it arrive, how long does it take, does it do a cat. */
 @RunWith(AndroidJUnit4::class)
+@org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 class CutoutGoogleTest {
+    @get:org.junit.Rule val rule = androidx.compose.ui.test.junit4.createEmptyComposeRule()
+
+    /** The page as a person meets it the first time: the rough cat at once, the time shown, Google's cat when the download is really here. */
+    @Test fun aFirstCatIsRoughThenBetter() {
+        val inst = InstrumentationRegistry.getInstrumentation(); val ctx = inst.targetContext; val s = com.handytools.app.tools.sticker.StickerSession
+        fun log(x: String) = Log.i("NEWWORK", "NEWWORK|cutout|page: $x")
+        com.handytools.app.ui.Onboarding.markSeen(ctx)
+        val f = java.io.File(java.io.File(ctx.cacheDir, "tools-b").also { it.mkdirs() }, "cat.jpg").also { f -> inst.context.assets.open("tools-b/cat.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } }
+        inst.runOnMainSync { s.reset(); com.handytools.app.tools.ToolInbox.give(ctx, "sticker", listOf(com.handytools.app.tools.Share.address(ctx, f))) }
+        val t = System.currentTimeMillis(); fun sec() = (System.currentTimeMillis() - t) / 1000
+        androidx.test.core.app.ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "sticker")).use {
+            while (s.subjects.isEmpty() && s.error == null && sec() < 90) Thread.sleep(200)
+            log("something to use after ${sec()} s, better on its way: ${s.coming}"); assertTrue("a sticker to use", s.subjects.isNotEmpty()); val rough = s.subjects.single(); val waited = s.coming
+            var said = ""; while (s.coming && sec() < 260) { val n = com.handytools.app.tools.cutout.CutoutComing.words(System.currentTimeMillis()); if (n != said) { said = n; log("says: $n") }; Thread.sleep(1_000) }
+            Thread.sleep(1_500); Shots.save("google-page"); log("the better one after ${sec()} s: ${s.before != null}, ${s.subjects.single().width}x${s.subjects.single().height} in place of ${rough.width}x${rough.height}")
+            // Whether Google's part comes depends on the phone; when it does, the page has to swap it in.
+            if (waited && s.before != null) assertTrue(s.subjects.single() !== rough)
+        }
+    }
+
     @Test fun itArrivesAndCutsOutACat() = runBlocking {
         val inst = InstrumentationRegistry.getInstrumentation(); val real = Cutout.google(inst.targetContext)
         // Play services may still be waking up or updating itself; the app takes that for "not here yet", and so does this.
