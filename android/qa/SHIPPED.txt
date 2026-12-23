@@ -1,0 +1,1 @@
+1.0.23 to internal testers. The app is exactly commit 0c2dae88, where every test passed.
