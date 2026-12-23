@@ -1,0 +1,42 @@
+/tmp/sh/classes.dex: 1 file pushed, 0 skipped. 64.9 MB/s (3336 bytes in 0.000s)
+
+
+===== Budget 2026
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet shared: 0
+{Back} | File options | Budget 2026.xlsx · Excel spreadsheet · 5.3 KB | Open | Read it here | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy
+
+===== Kunden
+text/comma-separated-values shared: 0
+{Back} | What to do with this | Pick a job. Your file is already in it. | ﻿Name;Stadt;Umsatz / Müller;Köln;1.234,50 / Łukasz Żak;Gdańsk;99,00 / "Schmidt; Söhne";Ulm;0,75 /  | {File 1} | Kunden.csv | CSV table · 98 B | Open | Read it here | Quick jobs, done in one tap | Sum up long text in 3 sentences | Summarize | Pull out links, emails and phone numbers | Find links, emails, phones | Tidy up pasted text | Tidy text | Turn text or a link into a QR code | Make a QR code | WhatsApp a number without saving it | WhatsApp link for a number | Read it aloud, listen later
+
+===== Cover letter
+application/vnd.openxmlformats-officedocument.wordprocessingml.document shared: 0
+{Back} | File options | Cover letter.docx · Word document · 35.6 KB | Open | Read it here | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy
+
+===== From the school
+application/zip shared: 0
+{Back} | File options | From the school.zip · ZIP archive · 262.4 KB | Open | See what's inside | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy
+
+===== notes
+text/plain shared: 0
+{Back} | What to do with this | Pick a job. Your file is already in it. | Things for the weekend / - pick up dry cleaning before 5pm Saturday / - call Dr. Alvarez's office (630) 555-0188 / - return the drill, 14 days from Nov 28 / - mum's birthday dinner Sunday 7pm at Olive & Thyme | {File 1} | notes.txt | TXT text · 256 B | Open | Read it here | Quick jobs, done in one tap | Sum up long text in 3 sentences | Summarize | Pull out links, emails and phone numbers | Find links, emails, phones | Tidy up pasted text | Tidy text | Turn text or a link into a QR code | Make a QR code | WhatsApp a number without saving it | WhatsApp link for a number | Read it aloud, listen later
+
+===== Morning
+audio/mpeg shared: 0
+{Back} | What to do with this recording | Pick a job. Your file is already in it. | {File 1} | Morning.mp3 | MP3 audio · 742.7 KB | Open | Play it here | Tools for a recording | Notes from a meeting | What was said, and who does what | Clean up a recording | Less noise, clearer voices | Trim a recording | Cut the silences and fade the ends | Shrink a recording | Small enough to email | Join or speed up | Join clips, change the speed | Name a recording | Names a song or recording and gives it a cover
+
+===== VID_upright
+video/mp4 shared: 0
+{Back} | What to do with this video | Pick a job. Your file is already in it. | {File 1} | VID_upright.mov | MOV video · 15.2 MB | Open | Play it here | Tools for a video | Trim or shrink it | Cut it, mute it, or make it small enough to send | Add effects to a video | Funny faces, backgrounds, music, looks | Post to social apps | One video, ready for every app you post on | Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer | Add a funny moment
+
+===== scan bill
+image/jpeg shared: 0
+{Back} | What to do with this photo | Pick a job. Your file is already in it. | {File 1} | scan bill.jpg | JPEG image · 993.8 KB | Open | See it full size | Tools for a photo | Hide faces and location | A copy that's safe to post | Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move
+
+===== thirty
+image/jpeg shared: 0
+{Back} | 30 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | {File 5} | {In use. Tap to leave it out.} | {File 6} | {In use. Tap to leave it out.} | {File 7} | {In use. Tap to leave it out.} | {File 8} | {In use. Tap to leave it out.} | {Show all · 30} | Show all · 30 | Looking for receipts… | 0.13333334 | About 2:29 left | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when
+CRASH LOG: none
+None True
+
+[202 s]
