@@ -58,7 +58,7 @@ object PaperFinds {
                       seen: (Shot, String, Bitmap) -> Unit): List<String> = coroutineScope {
         val queue = shots.sortedByDescending { it.saved }
         val later = ConcurrentLinkedQueue<Shot>()
-        val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex()
+        val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex(); val reader = Mutex()
         val end = if (limits.all == Long.MAX_VALUE) Long.MAX_VALUE else System.nanoTime() / 1_000_000 + limits.all
         progress(0, queue.size)
         // Twice over: the ones that open quickly, then the slow ones with the whole wait.
@@ -70,7 +70,9 @@ object PaperFinds {
                     if (System.nanoTime() / 1_000_000 > end) { missed += s.id; continue }
                     val b = Deadline.run(if (patient) limits.open else limits.open / 4) { s.load() }
                     if (b == null && !patient) { later += s; continue }
-                    val t = b?.let { pic -> Deadline.run(limits.read) { words(pic) ?: "" } }
+                    // The phone's reader does one picture at a time. Waiting for its turn isn't counted as reading: with three sent at
+                    // once the third ran out of time before it was looked at, and a receipt came back as nothing.
+                    val t = b?.let { pic -> reader.withLock { Deadline.run(limits.read) { words(pic) ?: "" } } }
                     if (b != null && t == null && !patient) { later += s; continue }          // a busy phone reads it the second time
                     // A picture still being read is left to the reader; anything else is let go here.
                     if (b == null || t == null) missed += s.id else one.withLock { runCatching { seen(s, t, b) }; b.recycle() }
@@ -112,18 +114,29 @@ object PaperFinds {
     suspend fun readThese(ctx: Context, uris: Map<Uri, Boolean>, progress: (Int, Int) -> Unit, seen: (Uri, Seen) -> Unit) = withContext(Dispatchers.Default) {
         val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
         val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
-            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let { com.handytools.app.tools.receipts.ReceiptRows.readable(it) } } }
-        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(r.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
-        try {
-            Deadline.run(30_000) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
+            (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
+        run {
+            wake()
             sweep(shots, words = ::read, progress = progress) { s, text, b ->
                 val u = Uri.parse(s.id); told += u; val parts = text.split("\u000C"); val looks = if (parts.size == 1) look(b) else 0L
                 val found = parts.mapIndexedNotNull { i, t -> receipt(if (i == 0) s.id else "${s.id}#$i", s.created, 0L, t, looks)?.let { it to t } }
                 seen(u, Seen(text, found.map { it.first }, found.map { it.second }, if (found.isEmpty()) card(s, text) else null))
             }
-        } finally { r.close() }
+        }
         uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }
+    }
+    /** The phone's reader, started once for the whole app: starting it costs as much as reading a photo. */
+    private val eyes by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    @Volatile private var awake = false
+    /** It takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't counted against the
+     *  first photos (they'd be given up on, and their receipts not found until the next look). */
+    private suspend fun wake(start: Long = 30_000) { if (!awake) awake = Deadline.run(start) { Tasks.await(eyes.process(InputImage.fromBitmap(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888), 0))); true } == true }
+    /** Big enough to read, and no bigger: a small forwarded picture is blown up a little, a huge photo brought down. A long receipt keeps its length. */
+    private fun sized(b: Bitmap): Bitmap {
+        val most = maxOf(b.width, b.height); val long = most > 2 * minOf(b.width, b.height)
+        val to = if (most < 1000) 1000 else if (most > 2000 && !long) 2000 else return b
+        val k = to / most.toFloat(); return Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
     }
     /** The day a photo was taken, from the photo itself. */
     private fun taken(ctx: Context, u: Uri): Long? = runCatching { ctx.contentResolver.openInputStream(u)?.use { androidx.exifinterface.media.ExifInterface(it).getAttribute(androidx.exifinterface.media.ExifInterface.TAG_DATETIME_ORIGINAL) }
@@ -135,12 +148,9 @@ object PaperFinds {
             Card(s.id, r.name, r.title, r.company, r.phone, r.email, s.created) else null
     }
     private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
-        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(Tasks.await(r.process(InputImage.fromBitmap(b, 0))))
-        // The reader takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't
-        // counted against the first photos (they'd be given up on, and their receipts not found until the next look).
-        Deadline.run(start) { read(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)) }
-        try { return use { b -> read(b) } } finally { r.close() }
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0))))
+        wake(start)
+        return use { b -> read(b) }
     }
 
     /**

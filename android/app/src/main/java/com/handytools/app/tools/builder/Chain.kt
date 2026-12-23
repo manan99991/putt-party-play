@@ -295,6 +295,17 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
+    /** Under its name: what is done. A collage or a joined PDF is one result, not the small step it's made of. */
+    val line: String get() {
+        val t = com.handytools.app.I18n::t
+        return when {
+            collage -> t("All of them in one picture"); gif -> t("One moving picture"); versus -> t("One picture that wipes from before to after"); onePage -> t("Both on one page")
+            steps.isEmpty() -> t("One after another, with their own sound")
+            combine && steps.first().block == Block.PDF_PAGES -> t("All in one PDF, in this order"); combine && steps.last().block == Block.PHOTO_PDF -> t("Each photo a page, in this order")
+            else -> steps.joinToString("  ›  ") { t(it.title) }
+        }
+    }
+
     /** What the result file is called: the person's own pattern, else what it is ("Receipts 2026-12-23.xlsx"), else the tool's name. */
     fun outName(ext: String, day: java.util.Date = java.util.Date()): String {
         val receipts = steps.any { it.block == Block.EXPENSE_ROW || it.block == Block.PULL_RECEIPT } && ext in listOf("xlsx", "csv")
@@ -444,7 +455,8 @@ object ChainOffers {
 
     /** A link/phone/page tool fits a piece of text only when that text really has a link, number or URL —
      * so plain prose never offers a tool that would immediately dead-end with "didn't find one". */
-    fun fitsText(chain: Chain, text: String): Boolean = when (chain.steps.firstOrNull()?.block) {
+    fun fitsText(chain: Chain, text: String): Boolean = if (chain.id == "where-i-am") false else when (chain.steps.firstOrNull()?.block) {
+        Block.CONTACT_QR -> false
         Block.CLEAN_LINKS -> TextTidy.cleanLinks(text) != null
         Block.CHAT_LINK -> TextTidy.chatLink(text, TextTidy.callingCode(java.util.Locale.getDefault().country)) != null
         Block.PAGE_TEXT -> TextTidy.pageLink(text) != null

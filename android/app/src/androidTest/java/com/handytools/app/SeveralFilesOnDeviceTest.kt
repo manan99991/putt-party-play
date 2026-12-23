@@ -40,6 +40,7 @@ import com.handytools.app.tools.ToolInbox
 import com.handytools.app.tools.autoruns.PaperFinds
 import com.handytools.app.tools.builder.ChainStore
 import com.handytools.app.tools.builder.Kind
+import com.handytools.app.tools.power.FileArrivals
 import com.handytools.app.tools.power.ManyPlan
 import org.junit.After
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -170,6 +171,36 @@ class SeveralFilesOnDeviceTest {
         tap("receipt-out-1"); assertTrue(says("Send 1 as Excel")); tap("receipts-undo"); assertTrue(says("Send 2 as Excel")); shot("several-receipts-5-notes")
     }
 
+    /** The owner's first job: seconds, never a minute. The emulator needs 3 s for even an empty picture; 5 s each is its limit. */
+    @Test fun readingIsQuick() {
+        val files = receipts(); val at = System.nanoTime()
+        kotlinx.coroutines.runBlocking { PaperFinds.readThese(ctx, files.associate { Share.address(ctx, it) to false }, { _, _ -> }) { _, _ -> } }
+        val each = (System.nanoTime() - at) / 1e9 / files.size
+        android.util.Log.i("NEWWORK", "NEWWORK|speed: %.1f s a photo".format(each)); assertTrue("%.1f s a photo".format(each), each < 5.0)
+    }
+    /** One photo, one PDF, one video: every tool for it is there, and the tool it opens has it. */
+    @Test fun oneFileOffersEveryTool() {
+        share(receipts().take(1), "image/jpeg"); until { there("job-scrubber") }
+        for (r in listOf("scrubber", "fitit", "media", "sticker", "collage", "faceemoji", "meme", "menu", "cards", "scancsv", "receipts", "billsplit", "translate", "identify", "planner", "sorted")) assertTrue("$r for a photo", there("job-$r"))
+        assertTrue("its name and picture", there("file-head")); shot("one-photo-page")
+        tap("job-meme"); until { ToolInbox.empty }; until { there("tool-meme") || says("Meme Maker") }; shot("one-photo-in-meme")
+    }
+    @Test fun onePdfOffersEveryTool() {
+        val f = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, "lease.pdf"); val d = PdfDocument(); val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create()); p.canvas.drawText("Lease", 60f, 90f, Paint().apply { textSize = 44f }); d.finishPage(p); FileOutputStream(f).use { d.writeTo(it) }; d.close()
+        share(listOf(f), "application/pdf"); until { there("job-pdfsign") }
+        for (r in listOf("pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit")) assertTrue("$r for a PDF", there("job-$r"))
+        shot("one-pdf-page"); tap("job-pdfsign"); until { ToolInbox.empty }; shot("one-pdf-in-sign")
+    }
+    /** The phone closed Tenzy in the background: the photos picked are still there, though the right to read them has ended. */
+    @Test fun pickedFilesComeBackAfterThePhoneClosesTenzy() {
+        val was = receipts().take(2); val from = was.map { Uri.fromFile(it.copyTo(File(it.parentFile, "gone-" + it.name), true)) }
+        FileArrivals.give(from); until { from.all { com.handytools.app.tools.power.ArrivalsKept.copied(it) } }
+        from.forEach { File(it.path!!).delete() }; FileArrivals.forget(); assertTrue(FileArrivals.uris.isEmpty())
+        FileArrivals.restore(ctx); assertEquals(2, FileArrivals.uris.size)
+        FileArrivals.uris.forEachIndexed { i, u -> assertEquals(was[i].length(), ctx.contentResolver.openInputStream(u)!!.use { it.readBytes().size }.toLong()) }
+        com.handytools.app.tools.power.ArrivalsKept.clear(ctx)
+    }
+
     @Test fun oneReceiptLeadsWithItsOwnJob() {
         share(receipts().take(1), "image/jpeg")
         until(120_000) { there("receipt-row-0") }
@@ -212,7 +243,7 @@ class SeveralFilesOnDeviceTest {
 
     @Test fun fourPhotosBecomeOnePdf() {
         val t = System.currentTimeMillis(); share(receipts()); tap("job-onepdf")
-        until(120_000) { newest("pdf", t)?.let { pages(it) == 4 } == true }; assertEquals("Make one PDF.pdf", newest("pdf", t)!!.name); drawn("pdf-page"); shot("several-one-pdf")
+        until(120_000) { newest("pdf", t)?.let { pages(it) == 4 } == true }; assertTrue(newest("pdf", t)!!.name, Regex("(Receipts|Photos) \\d+ \\w+ \\d{4}\\.pdf").matches(newest("pdf", t)!!.name)); drawn("pdf-page"); shot("several-one-pdf")
     }
     @Test fun leavingOneOutLeavesItOut() {
         val t = System.currentTimeMillis(); share(receipts()); until { there("thumb-tick-1") }; tap("thumb-tick-1"); shot("several-one-left-out"); tap("job-onepdf")
@@ -223,7 +254,7 @@ class SeveralFilesOnDeviceTest {
             val d = PdfDocument(); for (i in 1..n) { val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, i).create()); p.canvas.drawText("$name page $i", 60f, 90f, Paint().apply { textSize = 44f }); d.finishPage(p) }
             FileOutputStream(f).use { d.writeTo(it) }; d.close() }
         val t = System.currentTimeMillis(); share(listOf(pdf("first.pdf", 2), pdf("second.pdf", 3))); until { says("first.pdf") && says("second.pdf") }; Thread.sleep(2_000); shot("several-pdfs"); tap("job-joinpdfs")
-        until(120_000) { newest("pdf", t)?.let { pages(it) == 5 } == true }; drawn("pdf-page"); shot("several-pdfs-joined")
+        until(120_000) { newest("pdf", t)?.let { pages(it) == 5 } == true }; assertEquals("first and second.pdf", newest("pdf", t)!!.name); drawn("pdf-page"); shot("several-pdfs-joined")
     }
     @Test fun fourPhotosBecomeACollage() {
         share(receipts()); until(120_000) { there("receipt-row-3") && !there("pile-reading") }; tap("job-collage"); until(90_000) { there("collage-make") || there("collage-save") }

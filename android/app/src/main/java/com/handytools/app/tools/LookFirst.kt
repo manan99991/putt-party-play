@@ -63,7 +63,7 @@ fun LookFirstHost() {
     }
     val media = mime.startsWith("image/") || mime.startsWith("video/") || mime.startsWith("audio/")
     com.handytools.app.ui.SolidDialog({ LookFirst.files = emptyList() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().testTag("look-first")) {
+        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("look-first")) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (files.size == 1) I18n.t("Have a look first") else I18n.fmt("%d files", files.size), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 HTextButton(I18n.t("Close"), Modifier.testTag("look-close")) { LookFirst.files = emptyList() }

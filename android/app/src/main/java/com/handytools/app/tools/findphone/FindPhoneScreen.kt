@@ -153,7 +153,7 @@ fun FindPhoneScreen() {
             HCard { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(t("Tenzy needs the microphone to hear you whistle."), fontWeight = FontWeight.SemiBold)
                 HSecondaryButton("Open Settings") {
-                    ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
+                    com.handytools.app.ui.Outside.open(ctx, android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
                 }
             } }
         }

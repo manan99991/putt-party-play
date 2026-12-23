@@ -177,7 +177,7 @@ internal fun AltitudePanel() {
         if (locationOff) {
             Spacer(Modifier.height(8.dp))
             Pill("Location is off on this phone", HandyColors.Amber)
-            HTextButton("Turn on location") { ctx.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            HTextButton("Turn on location") { com.handytools.app.ui.Outside.open(ctx, Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
         Spacer(Modifier.height(12.dp))
         HPrimaryButton(if (searching) "Getting fix…" else "📍 Get altitude") {
