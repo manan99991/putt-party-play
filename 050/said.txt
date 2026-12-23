@@ -1,0 +1,8 @@
+image/jpeg shared: 0
+
+NAME                        %CPU
+[sh]                        12.1
+[sh]                        12.1
+[sh]                        12.1
+
+[23 s]
