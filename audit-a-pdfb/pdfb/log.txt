@@ -8,20 +8,19 @@
   shot convert-open-1
 > tap Turn into photos
 > wait Share all||Start again||Couldn't|60
-  MISS wait 'Share all||Start again||Couldn't' after 60.404s
+  MISS wait 'Share all||Start again||Couldn't' after 60.392s
 > whole convert-photos
   shot convert-photos-1
   shot convert-photos-2
-  shot convert-photos-3
 > tap Share all
 > sleep 3
 > shot convert-look
   shot convert-look
 > tapn Share|0
   OUT android.intent.action.SEND_MULTIPLE type=image/jpeg data=null pkg=null files=3 text=null extras=
-    FILE p1-out1-contract - page 1.jpg 305204 bytes, type said image/jpeg
-    FILE p1-out2-contract - page 2.jpg 306891 bytes, type said image/jpeg
-    FILE p1-out3-contract - page 3.jpg 307149 bytes, type said image/jpeg
+    FILE p1-out1-contract - page 1.jpg 305284 bytes, type said image/jpeg
+    FILE p1-out2-contract - page 2.jpg 306971 bytes, type said image/jpeg
+    FILE p1-out3-contract - page 3.jpg 307229 bytes, type said image/jpeg
 > sleep 3
 > try Close
   tapped
@@ -45,7 +44,6 @@
 > whole convert-table
   shot convert-table-1
   shot convert-table-2
-  shot convert-table-3
 > try Open in Excel
   OUT android.intent.action.SEND type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet data=null pkg=null files=1 text=null extras=
     FILE p1-out4-hours.xlsx 2487 bytes, type said application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
@@ -70,7 +68,7 @@
 > sleep 5
 > tap Turn into photos
 > wait Share all||Start again||Couldn't|60
-  MISS wait 'Share all||Start again||Couldn't' after 60.067s
+  MISS wait 'Share all||Start again||Couldn't' after 60.377s
 > whole convert-turned
   shot convert-turned-1
 ===== end pdfb part 2
@@ -91,6 +89,7 @@
 > whole pages-added
   shot pages-added-1
   shot pages-added-2
+  shot pages-added-3
 > tap Reverse the order
 > sleep 2
 > tap Make the new PDF
@@ -120,3 +119,125 @@
 > shot pages-long-2
   shot pages-long-2
 ===== end pdfb part 4
+===== pdfb part 5
+> pick contract.pdf
+> tool pdfprotect
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> whole protect-open
+  shot protect-open-1
+  shot protect-open-2
+  shot protect-open-3
+> type 0|lake1234
+> type 1|lake1234
+  MISS field 1 (there are 1)
+> back
+> sleep 1
+> whole protect-typed
+  shot protect-typed-1
+  shot protect-typed-2
+  shot protect-typed-3
+> tap Protect PDF
+> sleep 6
+> whole protect-done
+  shot protect-done-1
+> tap Share
+> sleep 3
+> tool pdfprotect
+> try Choose a different PDF
+  (not there)
+> pick locked.pdf
+> try Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 4
+> shot protect-locked
+  shot protect-locked
+> type 0|0000
+> back
+> tap Remove password
+> sleep 4
+> shot protect-wrong
+  shot protect-wrong
+> type 0|1234
+> back
+> tap Remove password
+> sleep 5
+> whole protect-unlocked
+  shot protect-unlocked-1
+  shot protect-unlocked-2
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p5-out1-locked _unlocked_.pdf 3400 bytes, type said application/pdf
+> sleep 3
+===== end pdfb part 5
+===== pdfb part 6
+> pick scan.pdf
+> tool pdfsearchable
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> whole search-open
+  shot search-open-1
+> tap Make it searchable
+> sleep 1
+> shot search-working
+  shot search-working
+> sleep 12
+> whole search-done
+  shot search-done-1
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p6-out1-scan _searchable_.pdf 466773 bytes, type said application/pdf
+> sleep 3
+===== end pdfb part 6
+===== pdfb part 7
+> pick form.pdf
+> tool pdfform
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> whole form-open
+  shot form-open-1
+  shot form-open-2
+> type 0|Sam Taylor
+> type 1|sam@example.com
+  MISS field 1 (there are 0)
+> type 2|Naperville
+  MISS field 2 (there are 0)
+> back
+> sleep 1
+> try I agree to the rules
+  tapped
+> tap Monthly
+> sleep 1
+> shot form-choice
+  shot form-choice
+> try Yearly
+  tapped
+> sleep 1
+> whole form-filled
+  shot form-filled-1
+> tap Fill & preview
+> sleep 6
+> whole form-done
+  shot form-done-1
+  shot form-done-2
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p7-out1-form _filled_.pdf 9655 bytes, type said application/pdf
+> sleep 3
+> pick contract.pdf
+> tool pdfform
+> try Keep editing
+  (not there)
+> try Choose a different PDF
+  (not there)
+> try Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 4
+> shot form-none
+  shot form-none
+===== end pdfb part 7

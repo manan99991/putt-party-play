@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+            Nobody can delete the watermark in a PDF editor. The words on the pages stop being selectable. @85,200,858,274
+            * {Burn it in} @858,200,995,246
+!! SMALL TARGET 137x46 Burn it in
+            Password to open @85,403,453,464
+            *(on) {Password to open} @858,370,995,496
+            *[field]  @85,517,995,685
+            Password @127,581,323,642
+            *[field]  @85,706,995,874
+            Type it again @127,770,386,831
+             {Make a strong one for me} @85,895,995,1032
+            Make a strong one for me @292,933,789,994
+            Anyone opening the file will need this password. Tenzy doesn't keep it — note it somewhere safe. @85,1053,995,1175
+            What they can do with it @85,1271,594,1332
+            Block printing @85,1386,373,1447
+            * {Block printing} @858,1353,995,1479
+            Block copying the words @85,1533,589,1594
+            * {Block copying the words} @858,1500,995,1626
+            Honoured by Adobe, Chrome and other standard PDF apps. Nobody can switch these back on — keep your original. @85,1647,995,1769
+            Watermark on every page · Hidden details removed @53,1833,827,1894
+             {Protect PDF} @53,1926,1027,2063
+            Protect PDF @422,1964,658,2025
+            Choose a different PDF @314,2128,767,2189
+!! TWICE  x2

@@ -1,13 +1,13 @@
-            * {Back} @43,134,169,260
-            Convert @456,166,625,227
-            Convert @401,560,680,661
-            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,672,985,846
-            locked.pdf · 0 pages @53,915,454,976
-             {Small, for email} @53,982,413,1098
-             {Sharp, for sharing, selected} @434,982,829,1108
-             {For printing (300 dpi)} @53,1098,515,1224
-            PNG (lossless, larger) @53,1262,890,1323
-             {Turn into photos} @53,1376,1027,1513
-            Turn into photos @381,1414,700,1475
-             {Turn into text} @53,1534,1027,1671
-            Turn into text @410,1572,671,1633
+            * {Back} @43,69,169,195
+            Convert @456,101,625,162
+            Convert @401,495,680,596
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,607,985,781
+            locked.pdf · 0 pages @53,850,454,911
+             {Small, for email} @53,917,413,1033
+             {Sharp, for sharing, selected} @434,917,829,1043
+             {For printing (300 dpi)} @53,1033,515,1159
+            PNG (lossless, larger) @53,1197,890,1258
+             {Turn into photos} @53,1311,1027,1448
+            Turn into photos @381,1349,700,1410
+             {Turn into text} @53,1469,1027,1606
+            Turn into text @410,1507,671,1568

@@ -1,0 +1,11 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+            locked.pdf @53,221,269,282
+            This PDF is locked. @85,346,474,407
+            *[field] •••• @85,428,995,596
+            Its current password @127,425,461,473
+            Tenzy saves a copy that opens without a password. You need the current password — this doesn't crack files. @85,617,995,739
+            That password didn't open it — check it and try again. @53,803,947,864
+             {Remove password} @53,896,1027,1033
+            Remove password @361,934,720,995
+            Choose a different PDF @314,1098,767,1159

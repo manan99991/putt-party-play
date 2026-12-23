@@ -1,0 +1,17 @@
+            * {Back} @43,69,169,195
+            Fill a Form @426,101,654,162
+            Fill a Form @351,495,730,596
+            Type into a PDF form's boxes, tick its checkboxes, pick its options. @95,607,985,723
+             {Preview} @53,792,1027,1317
+            5 fields @53,1317,167,1378
+             {Fill from My details} @85,1431,995,1568
+            Fill from My details @352,1469,729,1530
+             {My details} @85,1568,351,1684
+            My details @117,1596,319,1657
+            *[field]  @53,1727,1027,1895
+            Full name @95,1791,294,1852
+            *[field]  @53,1917,1027,2085
+            Email @95,1981,207,2042
+            *[field]  @53,2107,1027,2274
+            City @95,2171,177,2232
+!! TWICE  x3

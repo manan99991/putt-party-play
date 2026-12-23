@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Fill a Form @426,101,654,162
+            Ready @53,200,196,221
+            It's still a working form — you or anyone can change the answers later. @53,221,1027,343
+             {Preview} @53,369,1027,1629
+             {Share} @53,1661,1027,1798
+            Share @483,1699,598,1760
+             {Save to my files} @53,1819,1027,1956
+            Save to my files @386,1857,694,1918
+             {Start again} @53,1977,1027,2114
+            Start again @432,2015,648,2076
+             {Keep editing} @53,2114,363,2230
+            Keep editing @85,2142,331,2203

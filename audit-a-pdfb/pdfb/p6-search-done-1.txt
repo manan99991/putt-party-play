@@ -1,0 +1,15 @@
+            * {Back} @43,69,169,195
+            Make Searchable @358,101,723,162
+            Make Searchable @240,495,840,596
+            Turn a scanned PDF into one you can search and copy text from. @95,607,985,723
+            Searchable now — 78 words found @53,792,633,853
+            Here's the text it can now find and copy: @53,853,721,914
+            Lease scan 1 / Page 1. The tenant shall keep the garden tidy and pay water / charges of $41. / Signed copy held by the office. Reference LH-2026-101 / Lease scan 2 / Page 2. The tenant shall keep the garden tidy and pay water / charges of $42. / Signed copy held by the office. Reference LH-2026-102 / Lease scan 3 / Page 3. The tenant shall keep the garden tidy and pay water / charges of $43. / Signed copy held by the office. Reference LH-2026-103 /  @85,962,995,1508
+            Ready @53,1534,196,1599
+            3 pages · scan (searchable).pdf @53,1599,565,1660
+             {Share} @53,1718,1027,1855
+            Share @483,1756,598,1817
+             {Save to my files} @53,1876,1027,2013
+            Save to my files @386,1914,694,1975
+             {Start again} @53,2034,1027,2171
+            Start again @432,2072,648,2133

@@ -1,7 +1,7 @@
-            * {Back} @43,134,169,260
-            Convert @456,166,625,227
-            Convert @401,560,680,661
-            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,672,985,846
-            Ready @53,915,196,980
-            3 photos, one per page @53,980,434,1041
-             {Preview} @53,1067,1027,2274
+            * {Back} @43,69,169,195
+            Convert @456,101,625,162
+            Convert @401,495,680,596
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,607,985,781
+            Ready @53,850,196,915
+            3 photos, one per page @53,915,434,976
+             {Preview} @53,1002,1027,2262

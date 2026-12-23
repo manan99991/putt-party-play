@@ -1,15 +1,15 @@
-            * {Back} @43,134,169,260
-            Convert @456,166,625,227
-            Convert @401,560,680,661
-            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,672,985,846
-            contract.pdf · 3 pages @53,915,488,976
-             {All pages, selected} @53,982,304,1098
-             {Choose pages} @325,982,653,1108
-             {Small, for email} @53,1098,413,1214
-             {Sharp, for sharing, selected} @434,1098,829,1224
-             {For printing (300 dpi)} @53,1214,515,1340
-            PNG (lossless, larger) @53,1378,890,1439
-             {Turn into photos} @53,1492,1027,1629
-            Turn into photos @381,1530,700,1591
-             {Turn into text} @53,1650,1027,1787
-            Turn into text @410,1688,671,1749
+            * {Back} @43,69,169,195
+            Convert @456,101,625,162
+            Convert @401,495,680,596
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,607,985,781
+            contract.pdf · 3 pages @53,850,488,911
+             {All pages, selected} @53,917,304,1033
+             {Choose pages} @325,917,653,1043
+             {Small, for email} @53,1033,413,1149
+             {Sharp, for sharing, selected} @434,1033,829,1159
+             {For printing (300 dpi)} @53,1149,515,1275
+            PNG (lossless, larger) @53,1313,890,1374
+             {Turn into photos} @53,1427,1027,1564
+            Turn into photos @381,1465,700,1526
+             {Turn into text} @53,1585,1027,1722
+            Turn into text @410,1623,671,1684

@@ -1,48 +1,56 @@
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
-.
+com.handytools.app.AuditDrive:.
 
-Time: 287.021
+Time: 186.896
 
 OK (1 test)
 
 
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
-.
+com.handytools.app.AuditDrive:.
 
-Time: 90.856
+Time: 90.099
 
 OK (1 test)
 
 
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
-.
+com.handytools.app.AuditDrive:.
 
-Time: 247.754
+Time: 199.4
 
 OK (1 test)
 
 
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
-.
+com.handytools.app.AuditDrive:.
 
-Time: 26.138
+Time: 23.382
 
 OK (1 test)
 
 
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
+com.handytools.app.AuditDrive:.
+
+Time: 306.059
+
+OK (1 test)
+
+
+
+com.handytools.app.AuditDrive:.
+
+Time: 45.564
+
+OK (1 test)
+
+
+
+com.handytools.app.AuditDrive:.
+
+Time: 235.952
+
+OK (1 test)
+
+

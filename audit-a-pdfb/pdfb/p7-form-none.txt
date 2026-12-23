@@ -1,0 +1,11 @@
+            * {Back} @43,69,169,195
+            Fill a Form @426,101,654,162
+            Fill a Form @351,495,730,596
+            Type into a PDF form's boxes, tick its checkboxes, pick its options. @95,607,985,723
+             {Preview} @53,792,1027,1475
+            This PDF has no fillable boxes — it's a flat form. @53,1496,1027,1618
+            You can still fill it: open Sign a PDF and type anywhere on the page, then add your signature. @53,1618,1027,1740
+             {Type on it with Sign a PDF} @53,1766,1027,1903
+            Type on it with Sign a PDF @282,1804,798,1865
+             {Choose a different PDF} @53,1903,570,2019
+            Choose a different PDF @85,1931,538,1992

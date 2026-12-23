@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+            Checked on the saved file @85,253,611,314
+            ✓ Opens without a password @85,325,569,386
+            Ready @53,439,196,504
+            The lock is off. Anyone can open this copy. @53,504,752,565
+             {Preview} @53,591,1027,1851
+             {Share} @53,1883,1027,2020
+            Share @483,1921,598,1982
+             {Save to my files} @53,2041,1027,2178
+            Save to my files @386,2079,694,2140
+             {Start again} @53,2199,1027,2274
+            Start again @432,2237,648,2274

@@ -1,18 +1,16 @@
-            * {Back} @43,134,169,260
-            Convert @456,166,625,227
-            Convert @401,560,680,661
-            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,672,985,846
-            The text @53,915,227,976
-            Hours - December / Date Client Hours Amount / 2026-12-01 Acme Co 4.5 450.00 / 2026-12-03 Birch Ltd 2.0 200.00 / 2026-12-09 Cedar Inc 7.25 725.00 @53,997,1027,1302
-             {Share the text} @53,1334,1027,1471
-            Share the text @402,1372,678,1433
-             {Save as a text file} @53,1492,1027,1629
-            Save as a text file @368,1530,712,1591
-            22 words @53,1629,210,1690
-             {Tables as a spreadsheet (Excel)} @53,1711,1027,1848
-            Tables as a spreadsheet (Excel) @233,1749,848,1810
-            4 rows × 4 columns — numbers kept as numbers. @53,1848,865,1909
-             {Open in Excel or Sheets} @53,1930,1027,2067
-            Open in Excel or Sheets @308,1968,772,2029
-             {Start again} @53,2088,1027,2225
-            Start again @432,2126,648,2187
+            * {Back} @43,69,169,195
+            Convert @456,101,625,162
+            Convert @401,495,680,596
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,607,985,781
+            The text @53,850,227,911
+            Hours - December / Date Client Hours Amount / 2026-12-01 Acme Co 4.5 450.00 / 2026-12-03 Birch Ltd 2.0 200.00 / 2026-12-09 Cedar Inc 7.25 725.00 @53,932,1027,1237
+             {Share the text} @53,1269,1027,1406
+            Share the text @402,1307,678,1368
+             {Save as a text file} @53,1427,1027,1564
+            Save as a text file @368,1465,712,1526
+            22 words @53,1564,210,1625
+             {Tables as a spreadsheet (Excel)} @53,1646,1027,1783
+            Tables as a spreadsheet (Excel) @233,1684,848,1745
+            Reading the tables… 1 / 1 @53,1783,474,1844
+             {Start again} @53,1865,1027,2002
+            Start again @432,1903,648,1964

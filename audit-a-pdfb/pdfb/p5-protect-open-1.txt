@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Protect @463,101,618,162
+            contract.pdf @53,221,302,282
+             {Page 1 as it will look} @53,314,1027,1154
+            Watermark every page @85,1251,556,1312
+            *(on) {Watermark every page} @858,1218,995,1344
+            *[field] CONFIDENTIAL @85,1365,995,1533
+            Watermark words @127,1362,420,1410
+             {CONFIDENTIAL, selected} @85,1539,445,1665
+             {DRAFT} @466,1539,677,1655
+             {COPY} @698,1539,885,1665
+             {SAMPLE} @85,1655,321,1781
+             {DO NOT SHARE} @342,1655,712,1781
+             {PAID} @733,1655,906,1781
+             {VOID} @85,1771,264,1887
+             {Diagonal, selected} @85,1887,328,2013
+             {Repeated} @393,1887,643,2013
+             {Bottom edge} @702,1887,995,2013
+            * {Colour} @62,2019,167,2145
+            * {Colour} @167,2019,272,2145
+            * {Colour} @272,2019,377,2145
+            * {Colour} @377,2019,503,2145
+            Strength @505,2051,639,2112
+            *[field]  @85,2165,995,2274
+            Who is this copy for? (optional) @127,2229,756,2274
+!! TWICE Colour x4

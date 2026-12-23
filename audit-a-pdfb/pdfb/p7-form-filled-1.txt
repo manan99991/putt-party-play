@@ -1,0 +1,23 @@
+            * {Back} @43,69,169,195
+            Fill a Form @426,101,654,162
+             {Preview} @53,200,1027,599
+            5 fields @53,599,167,660
+             {Fill from My details} @85,713,995,850
+            Fill from My details @352,751,729,812
+             {My details} @85,850,351,966
+            My details @117,878,319,939
+            *[field] to go to ty ty ty ty ty ty ty ty ty ty ty ty ty @53,1009,1027,1177
+            Full name @95,1006,257,1054
+            *[field]  @53,1199,1027,1367
+            Email @95,1263,207,1324
+            *[field]  @53,1389,1027,1557
+            City @95,1453,177,1514
+            I agree to the rules @179,1612,559,1673
+            Plan @53,1727,123,1788
+             {Yearly} @53,1788,1027,1925
+            Yearly @480,1826,601,1887
+             {Fill & preview} @53,1968,1027,2105
+            Fill & preview @405,2006,676,2067
+             {Choose a different PDF} @53,2105,570,2221
+            Choose a different PDF @85,2133,538,2194
+!! TWICE  x2

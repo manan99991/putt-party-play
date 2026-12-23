@@ -1,9 +1,11 @@
-            * {Back} @43,134,169,260
-            Organize Pages @373,166,707,227
-!! SMALL TARGET 476x18 Reverse the order
-             {Reverse the order} @53,265,529,283
-!! SMALL TARGET 477x18 Turn all
-             {Turn all} @550,265,1027,283
+            * {Back} @43,69,169,195
+            Organize Pages @373,101,707,162
+!! SMALL TARGET 476x83 Reverse the order
+             {Reverse the order} @53,200,529,283
+            Reverse the order @117,200,465,245
+!! SMALL TARGET 477x83 Turn all
+             {Turn all} @550,200,1027,283
+            Turn all @714,200,864,245
             Added: 3 pages @53,299,314,360
             Page 1 @253,472,393,533
             *↑ @558,440,674,566

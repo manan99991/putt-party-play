@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Make Searchable @358,101,723,162
+            Make Searchable @240,495,840,596
+            Turn a scanned PDF into one you can search and copy text from. @95,607,985,723
+             {Preview} @53,792,1027,1527
+            3 pages @53,1527,174,1588
+            Reading page 1 of 3… @53,1668,931,1729
+            0:01 @952,1668,1027,1729
+             {Working…} @53,1750,1027,1887
+            Working… @441,1788,640,1849
+             {Choose a different PDF} @53,1887,570,2003
+            Choose a different PDF @85,1915,538,1976
