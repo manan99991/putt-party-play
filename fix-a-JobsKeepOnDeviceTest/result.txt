@@ -1,0 +1,18 @@
+INSTRUMENTATION_STATUS: test=convertGoesOnWhenItsPageIsClosed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=convertGoesOnWhenItsPageIsClosed
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aFinishedVideoWaitsToo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aFinishedVideoWaitsToo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Under 500 KB
+Error in aFinishedPhotoWaitsUntilItIsSaved(com.handytools.app.JobsKeepOnDeviceTest):
+java.lang.AssertionError: on the page: Under 500 KB
+INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: on the page: Under 500 KB
+FAILURES!!!
+Tests run: 3,  Failures: 1
