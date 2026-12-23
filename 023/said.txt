@@ -1,0 +1,39 @@
+
+-- turn my voice note into text and email it to my boss 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Write out what is said | Name your tool | You give it a recording | 1. Write out what is said | Turns a voice memo or any recording into text. The recording stays on this phone. | Always runs ▾ | Spoken: Auto (phone language) | Set this to the language spoken in the recording. | Turns a voice memo or any recording into text. The recording stays on this phone. | Remove | {Add a step} | Add a step | You get text. Then: | Share | Email | Message | WhatsApp
+COULD NOT TAP Build it for me
+
+-- every friday remind me to pay the cleaner 
+    Tenzy | The Everything App | every friday remind me to pay the cleaner | {Clear} | {Speak} | {Camera} | Set this reminder | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+
+-- translate a pdf to spanish 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Translate a pdf to spanish | Name your tool | You give it a PDF | 1. Read the PDF's words | Pulls the words out of a PDF. | Always runs ▾ | Pulls the words out of a PDF. | Down | Remove | 2. Translate | Puts the text into the language you pick. Works out the original language itself. | Always runs ▾ | {Do it line by line} | Do it line by line | Into Spanish | The first time you use a language, the phone downloads it and needs a connection. | Puts the text into the language you pick. Works out the original language itself.
+
+-- make a gif from a video without sound 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Remove the sound + Make a GIF | Name your tool | You give it a video | 1. Remove the sound | The same video with no sound. | Always runs ▾ | The same video with no sound. | Down | Remove | 2. Make a GIF | Turns the first few seconds into a GIF that plays anywhere. | Always runs ▾ | Turns the first few seconds into a GIF that plays anywhere. | Up | Remove | {Add a step} | Add a step | You get a file. Then:
+
+-- take the password off a pdf and shrink it 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Shrink the PDF + Lock with a password | Name your tool | You give it a PDF | 1. Shrink the PDF | Makes a PDF smaller, so it fits in an email or an upload form. | Always runs ▾ | 1 MB | 2 MB | ● 5 MB | 10 MB | 20 MB | Makes a PDF smaller, so it fits in an email or an upload form. | Down | Remove | 2. Lock with a password | Asks for a password before the PDF opens. | Always runs ▾ | Password
+
+-- scan receipts and put them in excel 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Read a receipt into your expenses | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | Always runs ▾ | Trying it on a sample… | Down | Remove | 2. Receipt to one expense row | Date, store and total as one row. | Always runs ▾ | {Do it line by line} | Do it line by line | Trying it on a sample… | Up | Down | Remove | 3. Add to a running list | Adds the rows to the same sheet every time, one sheet a month.
+
+-- order me a pizza 
+    {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | order me a pizza | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools | Templates | Guide
+
+-- call mum at 6 
+    {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | call mum at 6 | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools | Templates | Guide
+
+-- remove the background and put me on a beach 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Cut the subject out of a photo | Name your tool | You give it a photo | 1. Cut out subject | Lifts the main subject off its background. | Always runs ▾ | {Do it on every page of a PDF} | Do it on every page of a PDF | Cutting out pets and things needs a one-time download from Google that hasn't finished. People work without it. Connect to the internet and try again. | Remove | {Add a step} | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date}
+
+-- rename my photos by date 
+    {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | rename my photos by date | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Tenzy can't do this yet: renaming files. | My tools | Templates | Guide
+
+-- join 3 pdfs, number the pages and lock with a password 
+    {Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | join 3 pdfs, number the pages and lock with a password | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | Tenzy can't do this yet: adding page numbers. | My tools | Templates | Guide
+
+-- send this photo to whatsapp in black and white 
+    {Back} | Build a tool | Each step is tried on a sample so you can see it work. | Sketch, comic or pop art | Name your tool | You give it a photo | 1. Sketch, comic or pop art | Redraws the photo as a pencil sketch, a comic, black and white or pop art. | Always runs ▾ | {Do it on every page of a PDF} | Do it on every page of a PDF | {Pencil sketch} | {Comic} | {Black and white, selected} | {Pop art} | {Watercolour} | {Oil paint} | {Neon glow} | {Retro film} | {Halftone print} | Remove
+
+[254 s]
