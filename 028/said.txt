@@ -1,0 +1,25 @@
+
+## qr
+{Back} | Scan a QR code | Scan a QR code | Scan & make codes | {Scan, selected} | {Create} | {Allow camera} | Allow camera | Camera access lets you scan live. You can also scan a picture from your gallery without it. | {Scan from image} | Scan from image
+denied None
+{Back} | Scan a QR code | Scan a QR code | Scan & make codes | {Scan, selected} | {Create} | {Allow camera} | Allow camera | Camera access lets you scan live. You can also scan a picture from your gallery without it. | {Scan from image} | Scan from image
+
+## duplicates
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Photos & videos | Tenzy needs to see your photos and videos to find what you can free up. | Scanned on this phone only — nothing is uploaded. | {Allow} | Allow | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+Allow Tenzy to access photos and videos on this device? | Select photos and videos | Allow all | Don’t allow
+denied True
+{Back} | Free up space | Free up space | Delete copies, old screenshots and big files | {Space, selected} | {Contacts} | {Trash} | Photos & videos | Tenzy needs to see your photos and videos to find what you can free up. | Scanned on this phone only — nothing is uploaded. | {Open settings} | Open settings | Tap Scan to find what you can free up. | {Scan photos & videos} | Scan photos & videos | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. | {Free up space in bulk (photos + videos)} | Free up space in bulk (photos + videos)
+
+## medicine
+{Back} | Medicine reminders | Medicine reminders | Dose alerts with a Taken button and refills | A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone. | Add your first medicine — name, dose and when. Tenzy reminds you, and you tap Taken right from the alert. | {Add a medicine} | Add a medicine
+
+## level
+{Back} | Level and compass | Level and compass | Level, compass, sound and light meters | {Level, selected} | {Compass} | {Sound} | {Light} | {Altitude} | {Metal} | {Ruler} | {Magnifier} | {Torch} | 85.3° | Tilted toward you | {Bubble, selected} | {Bar} | {Calibrate} | Lay the phone flat on the surface. Calibrate zeroes it against a surface you know is level.
+
+## record
+{Back} | Record and transcribe | Record and transcribe | Speak, and get it in writing | 0:00 | Tap Record and start talking — the transcript appears as you speak. | {Record} | Record | {Import} | Import | Spoken language | {This phone's language ▾} | This phone's language ▾ | SAVED NOTES | No notes yet. | Transcription runs on the phone. Nothing is uploaded.
+Allow Tenzy to record audio? | While using the app | Only this time | Don’t allow
+True
+{Back} | Record and transcribe | Record and transcribe | Speak, and get it in writing | 0:00 | Tap Record and start talking — the transcript appears as you speak. | Microphone | Needed to record and transcribe. Audio stays on your phone. | {Open settings} | Open settings | {Record} | Record | {Import} | Import | Spoken language | {This phone's language ▾} | This phone's language ▾ | SAVED NOTES | No notes yet. | Transcription runs on the phone. Nothing is uploaded.
+
+[121 s]
