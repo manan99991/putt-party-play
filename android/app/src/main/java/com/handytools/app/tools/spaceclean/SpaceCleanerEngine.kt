@@ -62,7 +62,7 @@ object SpaceCleanerEngine {
         }
         val total = images.sumOf { it.size }
 
-        // Exact duplicates: same size, confirmed by a content hash (first 1 MB).
+        // Exact duplicates: same size, confirmed by a content hash (the first and the last 1 MB).
         val exact = mutableListOf<CleanGroup>()
         val candidates = images.groupBy { it.size }.values.filter { it.size > 1 }
         val hashedBySize = parallelMap(candidates.flatten()) { m -> m to contentHash(ctx, m.uri) }.toMap()
@@ -151,6 +151,10 @@ object SpaceCleanerEngine {
             val md = MessageDigest.getInstance("MD5")
             val buf = ByteArray(1 shl 16); var n = 0; var read = 0L
             while (read < (1L shl 20) && ins.read(buf).also { n = it } > 0) { md.update(buf, 0, n); read += n }
+            // And its end: two clips can start alike and be the same size without being copies.
+            val left = ins.available().toLong() - (1L shl 20)
+            if (left > 0) { var gone = 0L; while (gone < left) { val k = ins.skip(left - gone); if (k <= 0) break; gone += k } }
+            while (ins.read(buf).also { n = it } > 0) md.update(buf, 0, n)
             md.digest().joinToString("") { "%02x".format(it) }
         }
     }.getOrNull()
