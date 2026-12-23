@@ -1,64 +1,98 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.SpaceOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS: test=whyAFilm
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS: test=whyAFilm
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:85)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:85)
-
-INSTRUMENTATION_STATUS: test=aFilmIn1080
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aMixedBatchDeniedThenAllowed
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS: test=aFilmIn1080
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.first(_Collections.kt:222)
+	at com.handytools.app.SpaceOnDeviceTest$why$1.invokeSuspend(SpaceOnDeviceTest.kt:81)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SpaceOnDeviceTest.why(SpaceOnDeviceTest.kt:80)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:92)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aFilmIn1080(com.handytools.app.SpaceOnDeviceTest):
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.first(_Collections.kt:222)
+	at com.handytools.app.SpaceOnDeviceTest$why$1.invokeSuspend(SpaceOnDeviceTest.kt:81)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SpaceOnDeviceTest.why(SpaceOnDeviceTest.kt:80)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:92)
+
+INSTRUMENTATION_STATUS: test=aFilmIn1080
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFilmIn4k
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:86)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:93)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aFilmIn4k(com.handytools.app.SpaceOnDeviceTest):
@@ -66,29 +100,70 @@ java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:86)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:93)
 
 INSTRUMENTATION_STATUS: test=aFilmIn4k
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=theReminderForVideosOverOneGigabyte
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=6
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manyAtOnce
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,184.13
+There were 2 failures:
+1) aFilmIn1080(com.handytools.app.SpaceOnDeviceTest)
+java.util.NoSuchElementException: List is empty.
+	at kotlin.collections.CollectionsKt___CollectionsKt.first(_Collections.kt:222)
+	at com.handytools.app.SpaceOnDeviceTest$why$1.invokeSuspend(SpaceOnDeviceTest.kt:81)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source:1)
+	at com.handytools.app.SpaceOnDeviceTest.why(SpaceOnDeviceTest.kt:80)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:92)
+2) aFilmIn4k(com.handytools.app.SpaceOnDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:93)
+
+FAILURES!!!
+Tests run: 6,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

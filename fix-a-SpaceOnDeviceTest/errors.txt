@@ -1,9 +1,0 @@
-12-23 20:45:04.511 E/AndroidRuntime( 5766): FATAL EXCEPTION: Instr: androidx.test.runner.AndroidJUnitRunner
-12-23 20:45:04.511 E/AndroidRuntime( 5766): Process: com.tenzy.toolkit, PID: 5766
-12-23 20:45:04.511 E/AndroidRuntime( 5766): java.lang.IllegalStateException: UiAutomation not connected, UiAutomation@2bbce5[id=-1, flags=0]
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at android.app.UiAutomation.throwIfNotConnectedLocked(UiAutomation.java:1239)
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at android.app.UiAutomation.disconnect(UiAutomation.java:296)
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at android.app.Instrumentation.finish(Instrumentation.java:249)
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at androidx.test.runner.MonitoringInstrumentation.finish(MonitoringInstrumentation.java:409)
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:474)
-12-23 20:45:04.511 E/AndroidRuntime( 5766): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)
