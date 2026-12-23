@@ -6,6 +6,7 @@ on:
     inputs:
       classes: { description: "Audit scripts to run, comma-separated", default: "" }
       health: { description: "A finished run's id whose built app is used again (empty: build)", default: "" }
+      src: { description: "Branch whose app code is built (empty: this one)", default: "" }
 permissions: { contents: write, actions: read }
 concurrency: { group: "audit-a-${{ github.run_id }}" }
 jobs:
@@ -16,11 +17,15 @@ jobs:
     steps:
       - id: l
         env: { S: "${{ inputs.classes }}" }
-        run: echo "list=$(echo "$S" | tr -cd 'a-z0-9,_-' | jq -Rc 'split(",")|map(select(.!=""))')" >> "$GITHUB_OUTPUT"
+        run: echo "list=$(echo "$S" | tr -cd 'A-Za-z0-9,_#-' | jq -Rc 'split(",")|map(select(.!="" and .!="unit"))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.src || github.ref }}" }
+      - uses: actions/checkout@v4
+        with: { path: audit, sparse-checkout: "android/app/src/androidTest\n.github" }
       - if: ${{ inputs.health == '' }}
-        uses: actions/checkout@v4
-      - if: ${{ inputs.health == '' }}
-        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          cp audit/android/app/src/androidTest/java/com/handytools/app/AuditDrive.kt android/app/src/androidTest/java/com/handytools/app/; git log --oneline -1
       - if: ${{ inputs.health == '' }}
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
@@ -31,12 +36,52 @@ jobs:
         uses: ./.github/actions/android-ffmpeg
       - if: ${{ inputs.health == '' }}
         working-directory: android
-        run: gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true -PhealthTools=true --warning-mode none
+        run: |
+          set -o pipefail; mkdir -p ../said
+          gradle --no-daemon assembleDebug assembleDebugAndroidTest -PinternalUnlock=true -PhealthTools=true --warning-mode none 2>&1 | tee build.log; rc=$?
+          grep -E "^e: |error:|FAILED|What went wrong|BUILD" -A3 build.log | head -120 > ../said/build.txt
+          echo "$(git log --oneline -1)" >> ../said/build.txt
+          exit $rc
       - if: ${{ inputs.health == '' }}
         uses: actions/upload-artifact@v4
         with: { name: apks, path: "android/app/build/outputs/apk/**/*.apk", retention-days: 3 }
+      - if: ${{ always() && inputs.health == '' }}
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash audit/.github/publish-log.sh "fix-a-build-${{ github.run_id }}" said
+  unit:
+    if: ${{ contains(inputs.classes, 'unit') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.src || github.ref }}" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - uses: ./.github/actions/android-ffmpeg
+      - working-directory: android
+        run: |
+          set -o pipefail; mkdir -p ../said
+          gradle --no-daemon testDebugUnitTest --continue --warning-mode none 2>&1 | tee unit.log; rc=$?
+          { grep -E "^e: |FAILED|tests completed|BUILD|AssertionError|Comparison|at .*Test\.kt" unit.log | head -150
+            python3 - <<'P'
+          import glob,xml.etree.ElementTree as E
+          n=f=0
+          for x in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+              for c in E.parse(x).getroot().iter('testcase'):
+                  n+=1
+                  for k in c.findall('failure'): f+=1; print('FAIL',c.get('classname'),c.get('name'),(k.get('message') or '')[:400].replace(chr(10),' '))
+          print(n,'tests',f,'failed')
+          P
+          } > ../said/unit.txt
+          exit $rc
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh "fix-a-unit-${{ github.run_id }}" said
   drive:
     needs: build
+    if: ${{ needs.build.outputs.list != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy: { fail-fast: false, max-parallel: 8, matrix: { script: "${{ fromJSON(needs.build.outputs.list) }}" } }
@@ -53,7 +98,7 @@ jobs:
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"; export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME" pulled
-          API=$(grep -oE "^# api [0-9]+" "android/qa/audit/scripts/$S.txt" | grep -oE "[0-9]+$" || echo 30); IMG="system-images;android-$API;google_apis;x86_64"
+          API=$(grep -oE "^# api [0-9]+" "android/qa/audit/scripts/$S.txt" 2>/dev/null | grep -oE "[0-9]+$" || echo 30); IMG="system-images;android-$API;google_apis;x86_64"
           yes | sdkmanager "$IMG" >/dev/null 2>&1
           echo no | avdmanager create avd --force --name dev --package "$IMG" --device pixel_6 | tail -1
           echo "disk.dataPartition.size=8G" >> "$ANDROID_AVD_HOME/dev.avd/config.ini"
@@ -73,7 +118,15 @@ jobs:
           adb install -r -g "$(find apks -name 'app-debug.apk')"; adb install -r -g "$(find apks -name 'app-debug-androidTest.apk')"
           adb shell mkdir -p /data/local/tmp/audit; adb push android/qa/audit/fixtures /data/local/tmp/audit/ >/dev/null; adb push android/qa/audit/scripts /data/local/tmp/audit/ >/dev/null; adb shell chmod -R 755 /data/local/tmp/audit
           adb logcat -G 16M; adb logcat -c
-          n=$(grep -c '^===' "android/qa/audit/scripts/$S.txt" || true)
+          n=$(grep -c '^===' "android/qa/audit/scripts/$S.txt" 2>/dev/null || true)
+          if echo "$S" | grep -q '^[A-Z]'; then
+            timeout 3000 adb shell am instrument -w -r -e class "com.handytools.app.$S" com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner > pulled/tests.txt 2>&1
+            grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|Error|Exception:|expected|^OK \(|FAILURES|Tests run" pulled/tests.txt | head -120 | tee pulled/result.txt
+            adb logcat -d -v brief | grep -o -E "(NEWWORK|FIXA)\|.*" | head -200 > pulled/said.txt
+            adb logcat -d -v time '*:E' | grep -E "AndroidRuntime|media3|com.tenzy" | head -150 > pulled/errors.txt
+            adb exec-out run-as com.tenzy.toolkit tar -c -C files shots > s.tar 2>/dev/null && tar -x -C pulled -f s.tar 2>/dev/null
+            grep -q "^OK (" pulled/tests.txt; exit $?
+          fi
           for p in $(seq 1 $((n+1))); do
             if [ "$(timeout 20 adb shell echo ok 2>/dev/null | tr -d '\r')" != ok ]; then
               echo "== the emulator died before part $p; starting it again" | tee -a pulled/instrument.txt; free -m
@@ -95,4 +148,4 @@ jobs:
           cat "pulled/$S/log.txt"; tail -30 pulled/emulator.txt; exit 0
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash .github/publish-log.sh "audit-a-${{ matrix.script }}" pulled
+        run: bash .github/publish-log.sh "${{ inputs.src && 'fix-a' || 'audit-a' }}-${{ matrix.script }}" pulled
