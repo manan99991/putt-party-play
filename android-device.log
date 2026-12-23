@@ -1,199 +1,293 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HealthOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyWayInOpensThem
+com.handytools.app.ParityOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aWhatsAppPackIsWrittenTheWayWhatsAppReadsIt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.HealthOnDeviceTest.everyWayInOpensThem(HealthOnDeviceTest.kt:80)
-
-INSTRUMENTATION_STATUS: stream=
-Error in everyWayInOpensThem(com.handytools.app.HealthOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.HealthOnDeviceTest.everyWayInOpensThem(HealthOnDeviceTest.kt:80)
-
-INSTRUMENTATION_STATUS: test=everyWayInOpensThem
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aWhatsAppPackIsWrittenTheWayWhatsAppReadsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
+INSTRUMENTATION_STATUS: test=theStickerSheetIsAnA4PdfWithTheStickers
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
+INSTRUMENTATION_STATUS: test=theStickerSheetIsAnA4PdfWithTheStickers
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
+INSTRUMENTATION_STATUS: test=aPrintedMenuComesBackAsDishesWithPricesAndWhatsInThem
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
+INSTRUMENTATION_STATUS: test=aPrintedMenuComesBackAsDishesWithPricesAndWhatsInThem
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
+INSTRUMENTATION_STATUS: test=aDrawnSignIsDescribedWithItsText
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
+INSTRUMENTATION_STATUS: test=aDrawnSignIsDescribedWithItsText
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
+INSTRUMENTATION_STATUS: test=everyStickerStyleMakesASeeThroughStickerWithItsEdge
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
+INSTRUMENTATION_STATUS: test=everyStickerStyleMakesASeeThroughStickerWithItsEdge
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SleepSoundsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SleepSoundsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=sleepSoundsMixesTimesAndRecords
+INSTRUMENTATION_STATUS: test=aWhiteboardPhotoBecomesAPlannerWithTicks
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SleepSoundsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=sleepSoundsMixesTimesAndRecords
+INSTRUMENTATION_STATUS: test=aWhiteboardPhotoBecomesAPlannerWithTicks
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ReceiptsAndSharingOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
+INSTRUMENTATION_STATUS: test=aPrintedBusinessCardBecomesTheRightContact
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
+INSTRUMENTATION_STATUS: test=aPrintedBusinessCardBecomesTheRightContact
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
+INSTRUMENTATION_STATUS: test=everyMoveMakesALoopingSeeThroughGif
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: no shop can be read, and none is made up expected:<[]> but was:<[Sandwiches]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:131)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aReceiptWaitsUntilItsAddedAndGoesInOnce(com.handytools.app.ReceiptsAndSharingOnDeviceTest):
-org.junit.ComparisonFailure: no shop can be read, and none is made up expected:<[]> but was:<[Sandwiches]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:131)
-
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyMoveMakesALoopingSeeThroughGif
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
+com.handytools.app.ParityScreensTest:
+INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
+INSTRUMENTATION_STATUS: test=measureWithoutArOffersTheRulerAndAPhoto
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
+INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
+INSTRUMENTATION_STATUS: test=aWrittenTimePinsItsStep
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
+INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=20
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
+INSTRUMENTATION_STATUS: test=audioLabTunesGeneratesAndEjects
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=measuringFromAPhotoWithACardInIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=planMyDayTurnsADumpIntoATimedPlanAndKeepsUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ParityScreensTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seeReadMagnifiesInYellowOnBlack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.TimeMachineOnDeviceTest:
+INSTRUMENTATION_STATUS: test=homeMovieTapeNewsAndDocumentary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=homeMovieTapeNewsAndDocumentary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theWildWestEndsOnItsWantedPoster
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theWildWestEndsOnItsWantedPoster
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theSilentFilmIsBlackAndWhiteFasterAndOpensOnItsTitleCard
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.TimeMachineOnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theSilentFilmIsBlackAndWhiteFasterAndOpensOnItsTitleCard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReclaimOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ReclaimOnDeviceTest:
+INSTRUMENTATION_STATUS: test=reclaimPipelineProducesCorrectOutputOnDevice
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReclaimOnDeviceTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reclaimPipelineProducesCorrectOutputOnDevice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReclaimOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=reclaimScreenComposesAndShowsItsEntryOnDevice
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReclaimOnDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reclaimScreenComposesAndShowsItsEntryOnDevice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReviewerAccessOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.ReviewerAccessOnDeviceTest:
+INSTRUMENTATION_STATUS: test=theCodeOpensTheToolsAndNotTheSubscription
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.ReviewerAccessOnDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theCodeOpensTheToolsAndNotTheSubscription
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 120.378
-There were 2 failures:
-1) everyWayInOpensThem(com.handytools.app.HealthOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.HealthOnDeviceTest.everyWayInOpensThem(HealthOnDeviceTest.kt:80)
-2) aReceiptWaitsUntilItsAddedAndGoesInOnce(com.handytools.app.ReceiptsAndSharingOnDeviceTest)
-org.junit.ComparisonFailure: no shop can be read, and none is made up expected:<[]> but was:<[Sandwiches]>
-	at org.junit.Assert.assertEquals(Assert.java:117)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:131)
+Time: 303.591
 
-FAILURES!!!
-Tests run: 11,  Failures: 2
+OK (20 tests)
 
 
 INSTRUMENTATION_CODE: -1
