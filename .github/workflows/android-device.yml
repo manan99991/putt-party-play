@@ -116,7 +116,7 @@ jobs:
           adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton || true
           adb shell wm size; adb shell cmd overlay list | grep navbar
           adb install -r -g "$(find apks -name 'app-debug.apk')"; adb install -r -g "$(find apks -name 'app-debug-androidTest.apk')"
-          if [ "$S" = SpaceOnDeviceTest ] || [ "$S" = HoldingOnDeviceTest ]; then
+          if [[ "$S" == SpaceOnDevice* || "$S" == HoldingOnDevice* ]]; then
             sudo apt-get install -y ffmpeg >/dev/null 2>&1
             # Films as a phone makes them: a moving, detailed picture at a phone's own rate, with sound.
             for v in "film1080.mp4 1920x1080 45M 8" "film4k.mp4 3840x2160 90M 5"; do set -- $v
