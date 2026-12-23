@@ -399,7 +399,7 @@ internal fun tableFit(data: List<List<String>>, room: Float): List<Float>? {
 internal fun TableView(data: List<List<String>>) {
     if (data.isEmpty()) { NoteText(com.handytools.app.I18n.t("No rows found.")); return }
     val scroll = rememberScrollState(); val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view")) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.62f).dp.coerceAtLeast(300.dp)).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view")) {
         val fit = remember(data, maxWidth, scale) { tableFit(data, (maxWidth.value - 16f) / scale) }
         Column(Modifier.verticalScroll(scroll).padding(8.dp)) {
             if (fit != null) data.take(500).forEachIndexed { ri, row ->

@@ -63,7 +63,7 @@ class StoreShotsTest {
     private fun asset(path: String): File = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
     private fun there(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { shoot("missed"); throw e }
+    private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { shoot("missed-" + System.currentTimeMillis() % 100_000); throw e }
     private fun tap(tag: String) { until { there(tag) }; rule.onAllNodes(hasTestTag(tag)).onFirst().let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
     private fun page(route: String, vararg files: File) {
         if (files.isNotEmpty()) inst.runOnMainSync { ToolInbox.give(ctx, route, files.map { Share.address(ctx, it) }) }
@@ -84,7 +84,7 @@ class StoreShotsTest {
         p.color = Color.argb(235, 255, 247, 220); c.drawCircle(700f + i * 420f, 700f, 190f, p)
         for (k in 0..2) { val y = 1200f + k * 260f; val part = { v: Int -> (v * (1.5f - k * 0.3f)).toInt().coerceAtMost(255) }; p.color = Color.rgb(part(Color.red(hill)), part(Color.green(hill)), part(Color.blue(hill)))
             c.drawPath(Path().apply { moveTo(0f, h.toFloat()); lineTo(0f, y); cubicTo(620f + k * 150, y - 430, 1050f, y + 220, 1600f + i * 70, y - 110); cubicTo(2150f, y - 450, 2500f, y + 110, w.toFloat(), y - 220); lineTo(w.toFloat(), h.toFloat()); close() }, p) }
-        val r = java.util.Random(i.toLong()); val row = IntArray(w); for (y in 0 until h) { b.getPixels(row, 0, w, 0, y, w, 1); for (x in 0 until w) { val n = r.nextInt(13) - 6; val q = row[x]
+        val r = java.util.Random(i.toLong()); val row = IntArray(w); for (y in 0 until h) { b.getPixels(row, 0, w, 0, y, w, 1); for (x in 0 until w) { val n = r.nextInt(7) - 3; val q = row[x]
             row[x] = Color.rgb((Color.red(q) + n).coerceIn(0, 255), (Color.green(q) + n).coerceIn(0, 255), (Color.blue(q) + n).coerceIn(0, 255)) }; b.setPixels(row, 0, w, 0, y, w, 1) }
         return b
     }
@@ -97,20 +97,20 @@ class StoreShotsTest {
         until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; tap("receipts-to-excel"); until { there("table-view") && says("HARBOUR CAFE") }; shoot("1-receipts")
     }
     @Test fun s2FaceEffect() {
-        page("videofx", asset("store/selfie.mp4")); until { there("fx-preview-make") }; tap("fx-tab-funny"); tap("fx-funny-sunglasses"); tap("fx-preview-make"); live(3_000)
+        page("videofx", asset("store/selfie.mp4")); until { there("fx-preview-make") }; tap("fx-tab-faces"); tap("fx-funny-sunglasses"); tap("fx-preview-make"); live(3_000)
         until(180_000) { rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().isEmpty() }; live(2_500)
         ui.swipe(540, 700, 540, 1700, 12); shoot("2-face")
     }
     @Test fun s3SpaceFreed() {
         for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
-        page("shrinkphotos"); tap("shrink-find"); until(240_000) { says("You'll get back") }; shoot("3-space")
+        page("shrinkphotos"); tap("shrink-find"); until(60_000) { there("shrink-run") }; tap("shrink-run"); until(240_000) { says("You'll get back") }; shoot("3-space")
     }
     @Test fun s4Scam() {
         page("safety"); until { says("Check it") }
         rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Mum, I dropped my phone and this is my new number. I need to pay a bill today, can you send \$850 in gift cards? Please don't call, my speaker is broken.")
         shoot("4-typed"); rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Check it")).onFirst().performScrollTo().performClick(); live(4_000); shoot("4-scam")
     }
-    @Test fun s5CleanScan() { page("docs", asset("tools-a/bill.jpg")); live(12_000); shoot("5-scan") }
+    @Test fun s5CleanScan() { inst.runOnMainSync { com.handytools.app.tools.power.DocsOpenTab.tab = 1 }; page("docs", asset("tools-a/bill.jpg")); until { says("Save PDF") || says("Save as PDF") || says("Add page") }; live(8_000); shoot("5-scan") }
     @Test fun s6FindMyPhone() { page("findphone"); until { says("Turn on") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Turn on")).onFirst().performClick(); live(4_000); shoot("6-find") }
     @Test fun s7BuiltTool() {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s

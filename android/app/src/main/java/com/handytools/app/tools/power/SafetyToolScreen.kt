@@ -227,21 +227,9 @@ fun SafetyToolScreen() {
         if (ok) checkNewest() else msgNote = com.handytools.app.I18n.t("Tenzy needs Photos access to find your newest screenshot — or tap Scan a screenshot.")
     }
 
-    PowerToolPage(route = "safety", tabs = SAFETY_TABS, selected = tab, onTab = { tab = it; if (it != 3) scanning = false }) {
-        when (tab) {
-            0 -> {
-                OutlinedTextField(
-                    value = message, onValueChange = { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 5,
-                    placeholder = { Text(com.handytools.app.I18n.t("Paste a suspicious text, email, link or number…")) },
-                )
-                Spacer(Modifier.height(HandyTokens.Space8))
-                com.handytools.app.ui.ChipRow {
-                    MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
-                }
-                Spacer(Modifier.height(HandyTokens.Space8))
-                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
-                Spacer(Modifier.height(HandyTokens.Space12))
-                HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
+    // Once there is an answer it stands right under what was checked; the other ways to check come after it.
+    val moreWays: @Composable () -> Unit = {
+        Column {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton(if (msgBusy) "Reading…" else "🖼 Scan a screenshot", modifier = Modifier.fillMaxWidth(), enabled = !msgBusy) {
                     msgPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -251,6 +239,26 @@ fun SafetyToolScreen() {
                     if (!hasPhotos(ctx)) askPhotos.launch(if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE)
                     else checkNewest()
                 }
+        }
+    }
+    PowerToolPage(route = "safety", tabs = SAFETY_TABS, selected = tab, compactHeader = current != null, onTab = { tab = it; if (it != 3) scanning = false }) {
+        when (tab) {
+            0 -> {
+                OutlinedTextField(
+                    value = message, onValueChange = { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 5,
+                    placeholder = { Text(com.handytools.app.I18n.t("Paste a suspicious text, email, link or number…")) },
+                )
+                if (current == null) {
+                Spacer(Modifier.height(HandyTokens.Space8))
+                com.handytools.app.ui.ChipRow {
+                    MESSAGE_SAMPLES.forEach { (name, text) -> HChip(name, selected = false) { message = text; show(SafetyEngine.checkMessage(text)) } }
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
+                }
+                Spacer(Modifier.height(HandyTokens.Space12))
+                HPrimaryButton("Check it", enabled = message.isNotBlank()) { show(SafetyEngine.checkMessage(message)) }
+                if (current == null) moreWays()
                 msgNote?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
             }
             1 -> {
@@ -319,6 +327,10 @@ fun SafetyToolScreen() {
                 },
             )
             blockHint?.let { NoteText(it) }
+            if (tab == 0) { Column {
+                Spacer(Modifier.height(HandyTokens.Space8))
+                HSecondaryButton(if (msgBusy) "Reading…" else "📋 Paste", modifier = Modifier.fillMaxWidth().testTag("safety-paste"), enabled = !msgBusy) { pasteAndCheck() }
+            }; moreWays() }
         }
 
         NoteText(com.handytools.app.I18n.t("Runs entirely on the phone — nothing is uploaded, and links are never opened. A clean result isn't a guarantee: when money or codes are involved, verify through an official channel."))
