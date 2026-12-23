@@ -1,0 +1,9 @@
+            * {Back} @43,134,169,260
+            Redact PDF @414,166,666,227
+            Redact PDF @333,560,748,661
+            Black out anything — the hidden text is destroyed, not just covered over. @95,672,985,788
+            Choose a PDF, then drag a box over anything you want gone. @53,857,1027,979
+             {Choose a PDF} @53,1011,1027,1148
+            Choose a PDF @403,1049,678,1110
+            Example @85,1212,218,1273
+            Card and account numbers blacked out for good — then checked that they're really gone. @85,1594,995,1716

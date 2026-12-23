@@ -1,0 +1,7 @@
+            * {Back} @43,134,169,260
+            Protect @405,145,675,249
+            Protect @365,560,715,695
+            Lock a PDF with a password so only people you tell can open it — or take the lock off one you know the password to. @95,706,985,1226
+            Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock. @53,1295,1027,1825
+             {Choose a PDF} @53,1857,1027,1994
+            Choose a PDF @303,1878,777,1973

@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Sign PDF @368,145,712,249
+            Sign PDF @317,560,763,695
+            Your signature, the date or any text on any page — drag it where it goes. @95,706,985,1018
+            Choose a PDF, then drop your signature where it needs to go. @53,1087,1027,1405
+             {Choose a PDF} @53,1437,1027,1574
+            Choose a PDF @303,1458,777,1553
+            Example @85,1638,354,1759
+            Alex Sample @143,1927,593,2043
+            Dec 23, 2026 @531,1911,948,2032
+            Your signature and the date, placed on the line — the page stays sharp. @85,2106,995,2274

@@ -1,0 +1,7 @@
+            * {Back} @43,134,169,260
+            Organize Pages @250,145,830,249
+            Organize Pages @166,560,914,695
+            Reorder, rotate or remove pages, add another PDF, drop blank pages or split into single pages — then save a clean new PDF. @95,706,985,1226
+            Choose a PDF, then move, turn or remove its pages. @53,1295,1027,1507
+             {Choose a PDF} @53,1539,1027,1676
+            Choose a PDF @303,1560,777,1655

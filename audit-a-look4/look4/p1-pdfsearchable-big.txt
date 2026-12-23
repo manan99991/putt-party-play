@@ -1,0 +1,10 @@
+            * {Back} @43,134,169,260
+            Make Searchable @225,145,856,249
+            Make Searchable @131,560,949,695
+            Turn a scanned PDF into one you can search and copy text from. @95,706,985,1018
+            Choose a scanned PDF and Tenzy will read every page so you can search and copy its text. @53,1087,1027,1511
+             {Choose a PDF} @53,1543,1027,1680
+            Choose a PDF @303,1564,777,1659
+            Example @85,1744,354,1865
+            Invoice 2041 · Total due $412.50 @85,1881,995,2107
+            Search “412” → found on page 1 @85,2107,995,2274

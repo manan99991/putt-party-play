@@ -1,0 +1,9 @@
+            * {Back} @43,134,169,260
+            Annotate PDF @390,166,691,227
+            Annotate PDF @291,560,790,661
+            Highlight a line or draw on the page — the marks are written into the file. @95,672,985,788
+            Choose a PDF, then highlight lines or draw on the page. @53,857,1027,979
+             {Choose a PDF} @53,1011,1027,1148
+            Choose a PDF @403,1049,678,1110
+            Example @85,1212,218,1273
+            Highlights and pen marks written into the page — every PDF app shows them. @85,1594,995,1716

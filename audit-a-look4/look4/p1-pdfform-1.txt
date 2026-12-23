@@ -1,0 +1,16 @@
+            * {Back} @43,134,169,260
+            Fill a Form @426,166,654,227
+            Fill a Form @351,560,730,661
+            Type into a PDF form's boxes, tick its checkboxes, pick its options. @95,672,985,788
+            Choose a PDF form — an application, a tax or school form — and fill it in here. @53,857,1027,979
+             {Choose a PDF} @53,1011,1027,1148
+            Choose a PDF @403,1049,678,1110
+            Example @85,1212,218,1273
+            Full name @85,1289,449,1350
+            Alex Sample @449,1289,995,1350
+            Email @85,1361,449,1422
+            alex@example.com @449,1361,995,1422
+            Date @85,1433,449,1494
+            12/23/26 @449,1433,995,1494
+            I agree to the terms @148,1506,473,1567
+            Every box of the form as a simple row — your name, address and today's date filled in one tap. @85,1584,995,1706

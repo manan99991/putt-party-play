@@ -1,0 +1,7 @@
+            * {Back} @43,134,169,260
+            Convert @394,145,687,249
+            Convert @351,560,730,695
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,706,985,1226
+            Choose a PDF to turn into photos or into text you can copy. @53,1295,1027,1613
+             {Choose a PDF} @53,1645,1027,1782
+            Choose a PDF @303,1666,777,1761
