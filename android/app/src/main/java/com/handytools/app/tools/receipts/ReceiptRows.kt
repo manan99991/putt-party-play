@@ -39,20 +39,23 @@ object ReceiptRows {
      * Two receipts laid side by side, or one above the other, in one photo: which lines belong to which. Only when each side is a whole
      * receipt of its own (a total, and money). Names and prices of ONE receipt stand apart too, but only one of those sides says "total".
      */
-    fun apart(all: List<Spot>): List<List<Spot>> {
-        fun cut(from: (Spot) -> Int, to: (Spot) -> Int, least: Int, ok: (List<Spot>, List<Spot>) -> Boolean): Pair<List<Spot>, List<Spot>>? {
+    fun apart(all: List<Spot>): List<List<Spot>> = split(all, 8) { a, b, beside ->
+        // One above the other: a card slip under its own receipt has a total too, so both need their own day, and different money.
+        whole(a) && whole(b) && (beside || (a.any { day.containsMatchIn(it.text) } && b.any { day.containsMatchIn(it.text) } &&
+            a.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value } != b.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value }))
+    }
+
+    /** [all] cut at its widest empty strip, side by side first, then one above the other, as long as [two] says each side is a paper of its own; again within each side. */
+    internal fun split(all: List<Spot>, least: Int, two: (List<Spot>, List<Spot>, beside: Boolean) -> Boolean): List<List<Spot>> {
+        fun cut(from: (Spot) -> Int, to: (Spot) -> Int, gap: Int, beside: Boolean): Pair<List<Spot>, List<Spot>>? {
             val s = all.sortedBy(from); var end = Int.MIN_VALUE; val at = ArrayList<Pair<Int, Int>>()
-            s.forEachIndexed { i, l -> if (i > 0 && from(l) - end >= least) at += (from(l) - end) to i; end = maxOf(end, to(l)) }
-            return at.sortedByDescending { it.first }.map { s.take(it.second) to s.drop(it.second) }.firstOrNull { (a, b) -> whole(a) && whole(b) && ok(a, b) }
+            s.forEachIndexed { i, l -> if (i > 0 && from(l) - end >= gap) at += (from(l) - end) to i; end = maxOf(end, to(l)) }
+            return at.sortedByDescending { it.first }.map { s.take(it.second) to s.drop(it.second) }.firstOrNull { (a, b) -> two(a, b, beside) }
         }
-        if (all.size < 8) return listOf(all)
+        if (all.size < least) return listOf(all)
         val h = all.map { it.bottom - it.top }.sorted()[all.size / 2].coerceAtLeast(1)
-        val parts = cut({ it.left }, { it.right }, h) { _, _ -> true }
-            // One above the other: a card slip under its own receipt has a total too, so both need their own day, and different money.
-            ?: cut({ it.top }, { it.bottom }, h * 2) { a, b -> a.any { day.containsMatchIn(it.text) } && b.any { day.containsMatchIn(it.text) } &&
-                a.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value } != b.lastOrNull { total.containsMatchIn(it.text) }?.let { sum.find(it.text)?.value } }
-            ?: return listOf(all)
-        return apart(parts.first) + apart(parts.second)
+        val parts = cut({ it.left }, { it.right }, h, true) ?: cut({ it.top }, { it.bottom }, h * 2, false) ?: return listOf(all)
+        return split(parts.first, least, two) + split(parts.second, least, two)
     }
 
     /** The words of each receipt in the photo: usually one. */
@@ -61,6 +64,13 @@ object ReceiptRows {
         val spots = lines.map { l -> l.boundingBox!!.let { Spot(l.text, it.left, it.top, it.right, it.bottom) } }
         val groups = apart(spots); if (groups.size < 2) return listOf(text(t))
         return groups.map { g -> val mine = lines.filterIndexed { i, _ -> spots[i] in g }; inRows(mine, mine.joinToString("\n") { it.text }) }
+    }
+
+    /** The words of a photo that can be anything: in rows for papers with amounts (each beside its own label), as the reader gave them for a
+     *  card, a poster or a sign, whose columns are not rows. More than one when two receipts lie side by side. */
+    fun papers(t: Text): List<String> {
+        val kind = com.handytools.app.tools.power.CaptureClassifier.classify(t.text).kind
+        return if (kind == com.handytools.app.tools.power.CaptureKind.RECEIPT || kind == com.handytools.app.tools.power.CaptureKind.DOCUMENT) parts(t) else listOf(t.text)
     }
 
     /** What was read, in whichever order adds up better. */

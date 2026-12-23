@@ -128,6 +128,8 @@ fun ColumnScope.CapturePanel() {
 
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
     var result by remember { mutableStateOf<CaptureResult?>(null) }
+    // Two receipts side by side in one photo are two results.
+    var several by remember { mutableStateOf<List<CaptureResult>>(emptyList()) }
     var noText by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
@@ -144,7 +146,7 @@ fun ColumnScope.CapturePanel() {
         onDispose { engine.stop(); engine.shutdown(); recognizer.close() }
     }
 
-    fun reset() { result = null; noText = false; status = null; quotaNote = null; speaking = false; tts.value?.stop() }
+    fun reset() { result = null; several = emptyList(); noText = false; status = null; quotaNote = null; speaking = false; tts.value?.stop() }
 
     fun analyse(bmp: Bitmap) {
         bitmap = bmp; reset(); busy = true
@@ -154,16 +156,17 @@ fun ColumnScope.CapturePanel() {
             return
         }
         scope.launch {
-            val text = withContext(Dispatchers.IO) {
-                runCatching { recognizer.process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+            val texts = withContext(Dispatchers.IO) {
+                runCatching { com.handytools.app.tools.receipts.ReceiptRows.papers(recognizer.process(InputImage.fromBitmap(com.handytools.app.tools.receipts.ReceiptRows.readable(bmp), 0)).await()) }.getOrNull()
             }
             busy = false
             when {
-                text == null -> { noText = true; status = "Couldn't read that photo — try more light or get closer." }
-                text.isBlank() -> { noText = true; status = "No text found — try more light or get closer." }
+                texts == null -> { noText = true; status = "Couldn't read that photo — try more light or get closer." }
+                texts.all { it.isBlank() } -> { noText = true; status = "No text found — try more light or get closer." }
                 else -> {
                     Usage.use(ctx, "ocr", Limits.FREE_OCR_PER_DAY) // only after OCR succeeded
-                    result = CaptureClassifier.classify(text)
+                    several = texts.filter { it.isNotBlank() }.map { CaptureClassifier.classify(it) }
+                    result = several.first()
                     HandyHaptics.success(ctx)
                 }
             }
@@ -274,7 +277,8 @@ fun ColumnScope.CapturePanel() {
         val r = result
         if (r != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
-            Pill("✓ Detected: ${r.kind.label}", HandyColors.Success)
+            if (several.size > 1) ChipRow { several.forEachIndexed { i, x -> HChip("${i + 1}. " + x.merchant.ifBlank { com.handytools.app.I18n.t(x.kind.label) }, x === r) { result = x } } }
+            Pill("✓ " + com.handytools.app.I18n.t("Detected") + ": " + com.handytools.app.I18n.t(if (r.bill) "Bill" else r.kind.label), HandyColors.Success)
             FieldGrid(r.fields)
             SectionLabel("What next?")
             CaptureActions(r, speaking, onSpeak = { speak(r.spoken()) }, onPdf = { savePdf() }, onShare = { sharePhoto() }, bitmap = bitmap)
@@ -298,7 +302,7 @@ private fun FieldGrid(fields: List<Pair<String, String>>) {
         Column(Modifier.padding(horizontal = HandyTokens.Space16, vertical = HandyTokens.Space8)) {
             fields.forEach { (k, v) ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-                    Text(k, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(end = HandyTokens.Space12))
+                    Text(com.handytools.app.I18n.t(k), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(end = HandyTokens.Space12))
                     SelectionContainer(Modifier.weight(1f)) {
                         Text(v, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
                     }
@@ -319,7 +323,10 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var reminderOpen by remember(r) { mutableStateOf(false) }
-    var reminderDays by remember(r) { mutableStateOf(30) }
+    // What the receipt itself promises comes first; otherwise the usual lengths.
+    val back = remember(r) { com.handytools.app.tools.receipts.ReceiptVault.guessReturnDays(r.text, r.purchaseMs?.let { com.handytools.app.tools.receipts.ReceiptVault.day(it) }) }
+    val warranty = remember(r) { com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) }
+    var forWarranty by remember(r) { mutableStateOf(back == null && warranty != null) }
     var translateOpen by remember(r) { mutableStateOf(false) }
     val readLabel = if (speaking) "⏹ Stop reading" else "🔊 Read aloud"
 
@@ -334,7 +341,10 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                         }.getOrDefault("")
                     }
                     val list = ReceiptStore.load(ctx).toMutableList()
-                    list.add(Receipt(System.currentTimeMillis(), r.merchant.ifBlank { "Receipt" }, r.total, r.purchaseMs ?: System.currentTimeMillis(), 12, path))
+                    // The warranty and the return window only when the receipt prints them; nothing is made up.
+                    val id = System.currentTimeMillis(); val day = r.purchaseMs?.let { com.handytools.app.tools.receipts.ReceiptVault.day(it) }
+                    list.add(Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total, r.purchaseMs ?: id, com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) ?: 0, path, r.text,
+                        com.handytools.app.tools.receipts.ReceiptVault.items(r.text), com.handytools.app.tools.receipts.ReceiptVault.guessReturnDays(r.text, day), id))
                     ReceiptStore.save(ctx, list)
                     HandyHaptics.success(ctx)
                     toast(ctx, "Saved to Receipts · ${r.total.ifBlank { "no total" }} · ${r.merchant.ifBlank { "Receipt" }}")
@@ -343,15 +353,16 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
             ActionButton("📅 Set return / warranty reminder", false) { reminderOpen = !reminderOpen }
             if (reminderOpen) {
                 val base = r.purchaseMs ?: System.currentTimeMillis()
-                val whenMs = base + reminderDays * 24L * 3_600_000L
+                val from = com.handytools.app.tools.receipts.ReceiptVault.day(base)
+                val whenMs = com.handytools.app.tools.receipts.ReceiptVault.ms(if (forWarranty) from.plusMonths((warranty ?: 12).toLong()) else from.plusDays((back ?: 30).toLong()))
                 SectionLabel("Remind me on")
                 ChipRow {
-                    HChip("30 days (return)", reminderDays == 30) { reminderDays = 30 }
-                    HChip("1 year (warranty)", reminderDays == 365) { reminderDays = 365 }
+                    HChip(if ((back ?: 30) == 30) "30 days (return)" else com.handytools.app.I18n.fmt("%d days", back!!) + " · " + com.handytools.app.I18n.t("Return window"), !forWarranty) { forWarranty = false }
+                    HChip(when (val w = warranty ?: 12) { 12 -> "1 year (warranty)"; else -> (if (w % 12 == 0) com.handytools.app.I18n.fmt("%d years", w / 12) else com.handytools.app.I18n.fmt("%d months", w)) + " · " + com.handytools.app.I18n.t("Warranty") }, forWarranty) { forWarranty = true }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HPrimaryButton("Set reminder · ${CaptureClassifier.dayFmt.format(Date(whenMs))}") {
-                    val title = (if (reminderDays == 30) "Return window ends: " else "Warranty ends: ") + r.merchant.ifBlank { "receipt" }
+                    val title = (if (!forWarranty) "Return window ends: " else "Warranty ends: ") + r.merchant.ifBlank { "receipt" }
                     open(ctx, Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
                         .putExtra(CalendarContract.Events.TITLE, title)
                         .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, whenMs)
@@ -412,7 +423,16 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
             ActionButton(readLabel, false, onSpeak)
         }
         CaptureKind.DOCUMENT, CaptureKind.SIGN -> {
-            ActionButton("📋 Copy all text", true) { copy(ctx, r.text, "Copied ${r.words} words") }
+            // A bill: the day it has to be paid by goes in the calendar.
+            val due = r.dueMs
+            if (r.bill && due != null) ActionButton("Add the due date to my calendar", true) {
+                open(ctx, Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
+                    .putExtra(CalendarContract.Events.TITLE, com.handytools.app.I18n.f("Pay %@", r.merchant.ifBlank { com.handytools.app.I18n.t("Bill").lowercase() }) + (if (r.total.isBlank()) "" else " · ${r.total}"))
+                    .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, due + 9 * 3_600_000L).putExtra(CalendarContract.EXTRA_EVENT_END_TIME, due + 10 * 3_600_000L)
+                    .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true).putExtra(CalendarContract.Events.DESCRIPTION, r.fields.joinToString("\n") { "${it.first}: ${it.second}" }),
+                    "No calendar app found — the date is ${CaptureClassifier.dayFmt.format(Date(due))}.")
+            }
+            ActionButton("📋 Copy all text", !(r.bill && r.dueMs != null)) { copy(ctx, r.text, "Copied ${r.words} words") }
             ActionButton("🌐 Translate this", false) { translateOpen = !translateOpen }
             if (translateOpen) InlineTranslate(r.text)
             ActionButton("📄 Save as PDF", false, onPdf)

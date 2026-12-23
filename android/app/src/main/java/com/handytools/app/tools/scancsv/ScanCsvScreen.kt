@@ -214,8 +214,8 @@ private fun ReceiptPart(text: String) {
         var path = ""
         DataGrabSession.photo?.let { u -> runCatching { val f = File(ctx.filesDir, "receipt_$id.jpg"); SafeBitmap.decode(ctx, u, 2400)?.let { b -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) } }; path = f.absolutePath } }
         val list = ReceiptStore.load(ctx).toMutableList()
-        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, 0, path, text,
-            ReceiptVault.guessItems(text.lines()), ReceiptVault.guessReturnDays(text, day), id)
+        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
+            ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), id)
         ReceiptStore.save(ctx, list); filed = true; HandyHaptics.success(ctx)
     }
 }

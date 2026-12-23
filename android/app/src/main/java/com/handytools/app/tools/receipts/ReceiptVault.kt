@@ -70,6 +70,19 @@ object ReceiptVault {
         return if (days in 1..365) days else null
     }
 
+    private val counts = mapOf("one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "ten" to 10)
+    /** "2 YEAR MANUFACTURER WARRANTY", "Warranty: 24 months", "limited warranty 90 days" in months; null when the paper names no length (the iPhone's rule). */
+    fun guessWarrantyMonths(text: String): Int? {
+        val t = text.lowercase().replace("\n", " "); val n = "(\\d{1,3}|one|two|three|four|five|ten)"
+        for (p in listOf("\\b$n[\\s-]*(year|yr|month|mo|day)s?\\b[a-z\\s,&'-]{0,40}\\b(?:warranty|guarantee)", "\\b(?:warranty|guarantee)\\b[a-z\\s,:&'-]{0,30}?\\b$n[\\s-]*(year|yr|month|mo|day)s?\\b")) {
+            val m = Regex(p).find(t) ?: continue
+            val v = m.groupValues[1].toIntOrNull() ?: counts[m.groupValues[1]] ?: continue
+            val k = when (m.groupValues[2][0]) { 'y' -> v * 12; 'm' -> v; else -> Math.round(v / 30.0).toInt() }
+            if (k in 1..300) return k
+        }
+        return null
+    }
+
     private val months = listOf("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
     private val dateRe = Regex(
         """(?i)\b(\d{4})-(\d{1,2})-(\d{1,2})\b""" +
@@ -99,7 +112,8 @@ object ReceiptVault {
     fun guessDate(text: String, today: LocalDate = LocalDate.now()): LocalDate? =
         dates(text, today).filter { !it.isAfter(today.plusDays(1)) && it.year >= 1990 }.maxOrNull()
 
-    /** The notable bought lines, for search and the claim pack. */
+    /** What was bought, for search and the claim pack: the lines with a price of their own (an address or a phone number isn't one). */
+    fun items(text: String): List<String> = ReceiptRules.read(text).items.map { it.first }.filter { n -> n.count { it.isLetter() } >= 3 }.take(12).ifEmpty { guessItems(text.lines().map { it.trim() }.filter { it.isNotEmpty() }) }
     fun guessItems(lines: List<String>): List<String> = lines.filter { l ->
         val low = l.lowercase()
         l.count { it.isLetter() } >= 3 && listOf("total", "subtotal", "tax", "change", "cash", "visa", "mastercard", "balance", "receipt", "thank").none { low.contains(it) }

@@ -48,6 +48,9 @@ data class CaptureResult(
     val venue: String = "",
     // document / sign
     val words: Int = 0,
+    /** A bill (something still to pay) and the day it's due. */
+    val bill: Boolean = false,
+    val dueMs: Long? = null,
 ) {
     /** One short sentence for read-aloud, like the prototype's speak() lines. */
     fun spoken(): String = when (kind) {
@@ -55,7 +58,7 @@ data class CaptureResult(
             .filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
         CaptureKind.CARD -> listOf(name, title, company).filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
         CaptureKind.FLYER -> listOf(event, startMs?.let { CaptureClassifier.whenFmt.format(Date(it)) }, venue).filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text }
-        CaptureKind.DOCUMENT, CaptureKind.SIGN -> text
+        CaptureKind.DOCUMENT, CaptureKind.SIGN -> if (bill) listOf(merchant, total, dueMs?.let { com.handytools.app.I18n.t("Due date") + " " + CaptureClassifier.dayFmt.format(Date(it)) }).filterNotNull().filter { it.isNotBlank() }.joinToString(", ").ifBlank { text } else text
     }
 }
 
@@ -89,6 +92,8 @@ object CaptureClassifier {
     fun classify(text: String): CaptureResult {
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
         val lower = text.lowercase()
+        // A bill is full of amounts and dates too, but nothing was bought and nothing can go back: it has a sum to pay and a day to pay it by.
+        com.handytools.app.tools.receipts.BillRules.read(text)?.let { b -> return billResult(text, b) }
         val words = text.split(Regex("\\s+")).filter { it.isNotBlank() }.size
         val money = moneyRe.findAll(text).toList()
         val emails = emailRe.findAll(text).map { it.value }.toList()
@@ -125,7 +130,9 @@ object CaptureClassifier {
         val sign = lines.size <= 3 && words <= 8 && text.count { it.isUpperCase() } >= (text.count { it.isLetter() } * 0.6).toInt() && money.isEmpty() && emails.isEmpty()
 
         val kind = when {
-            receipt >= 8 && receipt >= card && receipt >= flyer -> CaptureKind.RECEIPT
+            receipt >= 8 && receipt >= card && receipt >= flyer && !com.handytools.app.tools.scancsv.DataGrab.headedTable(lines) -> CaptureKind.RECEIPT
+            // An appointment letter has a phone, an email, a date and a time, and is neither a card nor a poster.
+            Regex("""(?im)^\s*dear\b[^\n]{1,40},?\s*$""").containsMatchIn(text) || Regex("""(?i)\b(kind regards|yours sincerely|yours faithfully|sincerely yours)\b""").containsMatchIn(text) -> CaptureKind.DOCUMENT
             card >= 9 && card >= flyer -> CaptureKind.CARD
             flyer >= 9 -> CaptureKind.FLYER
             sign -> CaptureKind.SIGN
@@ -141,6 +148,14 @@ object CaptureClassifier {
                 CaptureResult(CaptureKind.DOCUMENT, text, listOf("Type" to type, "Pages" to "1", "Words" to "$words"), words = words)
             }
         }
+    }
+
+    private fun billResult(text: String, b: com.handytools.app.tools.receipts.BillRules.Bill): CaptureResult {
+        val sign = Regex("[$€£₹¥]").find(text)?.value.orEmpty()
+        val sum = b.amount?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(); val due = b.due?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
+        val fields = listOfNotNull("Type" to "Bill", b.from.takeIf { it.isNotEmpty() }?.let { "From" to it }, "Amount due" to (if (sum.isEmpty()) "—" else sign + sum),
+            "Due date" to (due?.let { dayFmt.format(Date(it)) } ?: "—"), b.account.takeIf { it.isNotEmpty() }?.let { "Account" to it })
+        return CaptureResult(CaptureKind.DOCUMENT, text, fields, merchant = b.from, total = sum, words = text.split(Regex("\\s+")).count { it.isNotBlank() }, bill = true, dueMs = due)
     }
 
     /** The text read as an event (title, start and end, venue), whatever else it looks like — Data Grabber's Event view. */
@@ -193,7 +208,7 @@ object CaptureClassifier {
         val card = Regex("""(?i)\b(visa|mastercard|master card|amex|american express|discover|debit|credit)\b[^\d\n]*(\*{2,}|x{2,}|•{2,})?\s?(\d{4})""").find(text)
             ?.let { "${it.groupValues[1].replaceFirstChar { c -> c.uppercase() }} ••${it.groupValues[3]}" }
             ?: Regex("""(?i)\b(visa|mastercard|amex|discover|cash)\b""").find(text)?.value?.replaceFirstChar { it.uppercase() }.orEmpty()
-        val items = lines.mapNotNull { lineItem(it) }
+        val items = rules.items.map { it.first to String.format(java.util.Locale.US, "%.2f", it.second) }.ifEmpty { lines.mapNotNull { lineItem(it) } }
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Merchant" to merchant.ifBlank { "—" })
         fields.add("Date" to (date?.let { dayFmt.format(Date(it)) } ?: "—"))
@@ -212,30 +227,14 @@ object CaptureClassifier {
         val phone = phones.firstOrNull().orEmpty()
         // An email signature's sign-offs ("Sent from my phone", "Get Outlook for…", a confidentiality line) are never a name or a company.
         val boiler = Regex("""(?i)^(sent from my|sent from|get outlook for|this (e-?mail|message)|confidential|disclaimer|please consider the environment|--+$|__+$)""")
-        val plain = lines.map { it.trim() }.filter { l ->
-            !emailRe.containsMatchIn(l) && !phoneRe.containsMatchIn(l) && !urlRe.containsMatchIn(l) && !boiler.containsMatchIn(l) &&
-                !Regex("""(?i)^(tel|phone|mobile|cell|fax|email|e-mail|www|office)\b""").containsMatchIn(l) && l.any { it.isLetter() }
-        }
-        val titleIdx = plain.indexOfFirst { l -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(l) } && l.split(" ").size <= 6 }
+        // One reader for every page that reads a card (Business Cards, Data Grabber, here).
+        val c = com.handytools.app.tools.cards.CardReader.card(lines.filter { !boiler.containsMatchIn(it) }.joinToString("\n"))
         // "Design Lead, Studio Nine" or "Design Lead at Studio Nine": the title, then the company on the same line.
-        val titleLine = if (titleIdx >= 0) plain[titleIdx] else ""
-        val joined = Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(titleLine)
-        val split = joined?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
+        val split = if (c.company.isNotBlank()) null else Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(c.title)?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
             cardWords.none { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[2]) } }
-        val title = split?.groupValues?.get(1)?.trim() ?: titleLine
-        val companyOnTitleLine = split?.groupValues?.get(2)?.trim()
-        // Name: a 2–4 word line of capitalised words, ideally right above the title.
-        fun looksLikeName(l: String): Boolean {
-            val w = l.split(Regex("\\s+")).filter { it.isNotBlank() }
-            return w.size in 2..4 && w.all { it.first().isUpperCase() || it.first() == '(' } && !l.any { it.isDigit() } &&
-                !Regex("""(?i)\b(inc|llc|ltd|corp|co|gmbh|group|labs|studio|solutions|partners|associates|company|agency)\b""").containsMatchIn(l)
-        }
-        val name = (if (titleIdx > 0) plain.subList(0, titleIdx).lastOrNull { looksLikeName(it) } else null)
-            ?: plain.firstOrNull { looksLikeName(it) } ?: plain.firstOrNull().orEmpty()
-        val company = companyOnTitleLine
-            ?: plain.firstOrNull { it != name && it != titleLine && (Regex("""(?i)\b(inc|llc|ltd|corp|co\.|gmbh|group|labs|studio|solutions|partners|associates|company|agency|technologies|consulting)\b""").containsMatchIn(it)) }
-            ?: plain.firstOrNull { it != name && it != titleLine && it.length in 2..40 }
-            ?: email.substringAfter('@').substringBefore('.').replaceFirstChar { it.uppercase() }
+        val name = c.name; val title = split?.groupValues?.get(1)?.trim() ?: c.title
+        val generic = setOf("gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail")
+        val company = split?.groupValues?.get(2)?.trim() ?: c.company.ifBlank { email.substringAfter('@', "").substringBefore('.').takeIf { it.isNotEmpty() && it.lowercase() !in generic && !name.lowercase().filter { x -> x.isLetter() }.contains(it.lowercase()) }?.replaceFirstChar { it.uppercase() }.orEmpty() }
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Name" to name.ifBlank { "—" })
         if (title.isNotBlank()) fields.add("Title" to title)

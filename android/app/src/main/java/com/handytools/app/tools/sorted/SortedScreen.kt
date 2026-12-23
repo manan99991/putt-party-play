@@ -78,7 +78,7 @@ fun SortedScreen() {
         val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return
         working = true; parsed = null; error = null
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
-            .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." else makeSense() }
+            .addOnSuccessListener { working = false; val words = com.handytools.app.tools.receipts.ReceiptRows.papers(it).joinToString("\n"); text = TextFieldValue(words); if (words.isBlank()) error = "No readable text found in that image." else makeSense() }
             .addOnFailureListener { working = false; error = "Couldn't read that document. Try another photo." }
     }
     val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
@@ -174,7 +174,9 @@ fun SortedScreen() {
                 Spacer(Modifier.size(8.dp))
                 if (d.due != null) {
                     HSecondaryButton("Add to Calendar", modifier = Modifier.fillMaxWidth()) {
-                        val start = Calendar.getInstance().apply { set(d.due.year, d.due.monthValue - 1, d.due.dayOfMonth, 9, 0) }
+                        // The time the letter gives; nine in the morning when it gives none.
+                        val at = p.due?.toInstant()?.atZone(java.time.ZoneId.systemDefault())?.takeIf { it.toLocalDate() == d.due }?.toLocalTime()?.takeIf { it != java.time.LocalTime.MIDNIGHT } ?: java.time.LocalTime.of(9, 0)
+                        val start = Calendar.getInstance().apply { set(d.due.year, d.due.monthValue - 1, d.due.dayOfMonth, at.hour, at.minute, 0) }
                         val title = if (d.amount != null) "${d.title} — ${d.amount}" else d.title
                         val intent = Intent(Intent.ACTION_INSERT)
                             .setData(CalendarContract.Events.CONTENT_URI)

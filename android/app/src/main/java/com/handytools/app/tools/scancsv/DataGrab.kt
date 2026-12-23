@@ -32,6 +32,7 @@ object DataGrab {
         val lower = text.lowercase()
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val moneyLines = lines.count { moneyRe.containsMatchIn(it) }
+        if (headedTable(lines)) return Kind.TABLE
         if (Regex("""\b(total|subtotal|amount due|balance due|change|cash|visa|mastercard|receipt|thank you for)\b""").containsMatchIn(lower) && moneyLines >= 2) return Kind.RECEIPT
         val emails = emailRe.findAll(text).count()
         val ph = phones(text).size
@@ -41,6 +42,16 @@ object DataGrab {
         if (lines.size >= 3 && lines.count { columns(it).size >= 2 } >= (lines.size * 0.6).toInt()) return Kind.TABLE
         if ((emails > 0 || ph > 0) && lines.size <= 14) return Kind.CARD
         return Kind.TEXT
+    }
+
+    private val heads = setOf("item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku")
+    /** Straight columns under a heading row ("Item  Qty  Price  Total"), with nothing that only a till prints: a table, not a receipt (the iPhone's rule). */
+    fun headedTable(lines: List<String>): Boolean {
+        val h = lines.take(4).indexOfFirst { l -> l.none { it.isDigit() } && columns(l).map { it.lowercase() }.let { c -> c.size >= 3 && c.count { it in heads } >= 2 } }
+        if (h < 0) return false
+        val under = lines.drop(h + 1); val wide = columns(lines[h]).size
+        if (under.size < 2 || under.count { abs(columns(it).size - wide) <= 1 } < 0.6 * under.size) return false
+        return !Regex("\\b(subtotal|sales tax|visa|mastercard|amex|debit|cash|change due|receipt|invoice|thank you)\\b").containsMatchIn(lines.joinToString("\n").lowercase())
     }
 
     /** Split a line into columns on tabs, pipes, 2+ spaces, or commas (whichever the line uses). */
