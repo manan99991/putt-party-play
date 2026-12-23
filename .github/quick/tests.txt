@@ -1,1 +1,4 @@
 HandyToolsUITests/FreshEyesUITests
+HandyToolsTests/StrengthFilesTests
+HandyToolsTests/WorldReceiptsTests
+HandyToolsUITests/ManyReceiptsUITests
