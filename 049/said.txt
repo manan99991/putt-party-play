@@ -1,0 +1,24 @@
+  PID NAME                        %CPU
+ 7523 sh                          12.2
+ 7518 sh                          12.2
+ 7528 sh                          12.2
+ 7525 sh                          12.2
+ 7522 sh                          12.2
+ 7519 sh                          12.2
+ 7526 sh                          12.2
+ 7520 sh                          12.2
+ 7529 sh                          12.2
+ 7521 sh                          12.2
+ 7530 sh                          12.2
+ 7531 sh                          12.2
+ 7524 sh                          12.2
+ 7532 sh                          12.2
+ 7527 sh                          12.2
+ 7533 sh                          12.1
+  400 surfaceflinger               5.3
+  518 system_server                4.3
+  388 android.hardware.graphics.composer3-service.ranchu 3.3
+ 5694 com.google.android.gms.persistent 1.4
+  376 android.hardware.sensors-service.multihal 0.8
+
+[0 s]
