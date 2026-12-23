@@ -12,7 +12,8 @@ import com.handytools.app.billing.PremiumCache
 import com.handytools.app.data.AppDb
 import com.handytools.app.tools.builder.ChainStore
 import com.handytools.app.tools.invoice.InvoiceStore
-import com.handytools.app.tools.meds.MedStore
+import com.handytools.app.tools.health.HealthTools
+import com.handytools.app.tools.notice.OldMedicines
 import com.handytools.app.tools.power.VoiceNotes
 import com.handytools.app.tools.receipts.ReceiptStore
 import com.handytools.app.tools.wallet.WalletStore
@@ -38,9 +39,20 @@ class UpgradeOnDeviceTest {
         assumeTrue("only after an upgrade", from > 0)
         assertFalse("this check needs a build with the real Pro gate", BuildConfig.INTERNAL_UNLOCK)
         assertTrue("a newer version code than $from", BuildConfig.VERSION_CODE > from)
+        // Someone who had medicine reminders was told they've stopped by the update itself, before Tenzy was opened.
+        val hadMedicines = from >= 280 && !HealthTools.ON
+        val saved = java.io.File(ctx.filesDir, "tenzy-meds.json"); val bytes = if (saved.exists()) saved.readBytes() else null
+        if (hadMedicines) {
+            // (Starting a test clears the phone's notifications; the workflow reads the notice off the phone before this runs.)
+            assertTrue("the notice came with the update", ctx.getSharedPreferences("old_medicines", 0).getBoolean("posted", false))
+        }
         // The app really opens on Home, not on the welcome pages.
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
         ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        if (hadMedicines) {
+            assertTrue("and Tenzy says so before anything else", device.wait(Until.hasObject(By.text("Medicine reminders have stopped").pkg(ctx.packageName)), 60_000))
+            device.findObject(By.text("I understand").pkg(ctx.packageName)).click()
+        } else assertFalse("nobody else is told", device.wait(Until.hasObject(By.text("Medicine reminders have stopped").pkg(ctx.packageName)), 3_000) == true)
         assertTrue("Home opens", device.wait(Until.hasObject(By.text("What do you need?").pkg(ctx.packageName)), 60_000))
         Thread.sleep(8_000)          // time for the Play check to fail on this phone without Play: it must not take Pro away
         assertTrue("Pro is still on", HandyApp.instance.billing.isPremium.value)
@@ -54,7 +66,10 @@ class UpgradeOnDeviceTest {
         assertEquals(41.5f, p.getFloat("lat", 0f), 0.001f); assertEquals("Level 3", p.getString("note", ""))
         assertEquals("upgrade note", runBlocking { AppDb.get(ctx).notes().getOnce() }?.text)
         if (from >= 280) {
-            assertEquals("Upgrade Vitamin", MedStore.load(ctx).first.single().name)
+            if (!HealthTools.ON) {
+                assertEquals("Upgrade Vitamin", OldMedicines.load(ctx).single().name)
+                assertTrue("the saved file is exactly as it was", bytes!!.contentEquals(saved.readBytes()))
+            }
             val tool = ChainStore.load(ctx).single()
             assertEquals("Upgrade tool", tool.name); assertTrue("its steps came too", tool.steps.isNotEmpty())
             InvoiceStore.load(ctx).single().let { assertEquals("INV-0042", it.number); assertEquals(100.0, it.total, 0.001) }

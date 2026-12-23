@@ -223,7 +223,7 @@ fun UntangleScreen() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // ---- What's on your plate
             OutlinedTextField(s.input, { s.input = it }, Modifier.fillMaxWidth().heightIn(min = if (s.plan == null) 130.dp else 70.dp).testTag("untangle-input"),
-                placeholder = { Text(t("Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\""), fontSize = 13.sp) })
+                placeholder = { Text(t(if (com.handytools.app.tools.health.HealthTools.ON) "Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\"" else "Everything you need to do today, in any order — e.g. \"Shower, groceries, office work, tired today\""), fontSize = 13.sp) })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (voice.available) HChip(if (voice.running) "Stop" else "Talk", voice.running) {
                     if (voice.running) voice.stop() else mic.launch(Manifest.permission.RECORD_AUDIO)
@@ -282,7 +282,7 @@ fun UntangleScreen() {
                 DayPlan.Detail.entries.forEach { d -> HChip(d.title, s.detail == d) { s.detail = d; build() } }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HChip("Read my mood", s.energy == null) { s.energy = null; build() }
+                HChip(if (com.handytools.app.tools.health.HealthTools.ON) "Read my mood" else "From my words", s.energy == null) { s.energy = null; build() }
                 DayPlan.Energy.entries.forEach { e -> HChip(e.title, s.energy == e) { s.energy = e; build() } }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -291,7 +291,7 @@ fun UntangleScreen() {
                     HChip(when (m) { DayPlan.TOMORROW -> "Tomorrow, 8 AM"; 0 -> "Start now"; else -> t("Start in") + " " + DayPlan.duration(m) }, s.startIn == m) { s.startIn = m; build() }
                 }
             }
-            p.careNote?.let { c ->
+            if (com.handytools.app.tools.health.HealthTools.ON) p.careNote?.let { c ->
                 HCard(Modifier.fillMaxWidth()) { Text("🩺 " + t(c), Modifier.padding(12.dp), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface) }
             }
             // ---- Steps
@@ -386,7 +386,7 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     // Maps searches near wherever the phone is; nothing about the plan is sent.
                     TextButton({ runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(q))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                         .onFailure { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/" + Uri.encode(q))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } }) {
-                        Text("📍 " + t(if (q == "pharmacy") "Pharmacies near me" else "Stores near me"), color = HandyColors.Accent)
+                        Text("📍 " + t(if (com.handytools.app.tools.health.HealthTools.ON && q == "pharmacy") "Pharmacies near me" else "Stores near me"), color = HandyColors.Accent)
                     }
                 }
                 Text("✨ " + t(st.feel), fontSize = 12.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurface)

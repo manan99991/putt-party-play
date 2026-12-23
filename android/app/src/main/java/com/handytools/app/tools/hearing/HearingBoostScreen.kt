@@ -52,7 +52,7 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
- * Hearing Boost. Live-amplifies the microphone into wired or Bluetooth earbuds so you can hear a
+ * Sound Boost. Live-amplifies the microphone into wired or Bluetooth earbuds so you can hear a
  * quiet talker or a distant TV — plus a level meter. Best with earbuds in (speaker output will
  * feed back). Audio is passed straight through on-device; nothing is recorded or uploaded.
  */
@@ -113,7 +113,7 @@ fun HearingBoostScreen() {
                 Text(com.handytools.app.I18n.t("Keep earbuds in to avoid feedback."), color = Handy.palette.textSecondary, fontSize = 13.sp)
             }
             Spacer(Modifier.size(12.dp))
-            Text(com.handytools.app.I18n.t("A casual sound amplifier, not a hearing aid or medical device. Keep the volume comfortable to protect your ears, and see a hearing professional if you have trouble hearing."),
+            Text(com.handytools.app.I18n.t("Start low and keep the volume comfortable: loud sound can harm your ears."),
                 color = Handy.palette.textSecondary, fontSize = 12.sp)
         }
     }

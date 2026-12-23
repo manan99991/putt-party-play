@@ -18,7 +18,7 @@ full-screen alerts or an undeclared background service appears. Nothing here has
 | News app | No |
 | Government app | No |
 | Financial features | My app doesn't provide any financial features |
-| Health apps | Medication and treatment management; Mental and behavioral health; Sleep management |
+| Health apps | **My app does not have any health features** (from 1.0.23; see "Health" below) |
 | Content rating | Category: Utility, productivity, communication or other. No to every question about violence, fear, sex, gambling, language, drugs, user chat, sharing location with other users, and buying digital goods from other users. Yes to in-app purchases |
 
 App access, instructions for the reviewer:
@@ -39,30 +39,41 @@ hash, and update the form in the same release: older versions keep their old cod
 
 **Microphone.** Task: Other.
 
-> Find My Phone: the person taps Turn on, and the phone then listens for a whistle so it can ring when it is lost. The night
-> recorder in Sleep Sounds: the person taps to start it, and it listens for snoring and talking until they stop it. Both show
-> a notification the whole time with a button to turn them off. Sound for Find My Phone is checked on the phone and never
-> recorded. Night recordings stay on the phone.
+> Find My Phone: the person taps Turn on, and the phone then listens for a whistle so it can ring when it is lost. It
+> shows a notification the whole time with a button to turn it off. Sound is checked on the phone and never recorded.
 
 If the task is stopped or delayed:
 
-> The phone can't be found by whistling, or the night recording has a gap.
+> The phone can't be found by whistling.
 
-**Media playback.**
+**Media playback is no longer used.** Its permission and its service left the app with Sleep Sounds in 1.0.23, so that part of
+the form should disappear once 1.0.23 replaces every active release. **OWNER: if the form still asks, it is about an older
+bundle on some track; replace or stop that release.**
 
-> Sleep Sounds plays sounds the person starts, and keeps playing with the screen locked while they fall asleep. It is stopped
-> from the notification or the app.
-
-If the task is stopped or delayed:
-
-> The sound cuts out while the person is falling asleep.
-
-**OWNER: one short video for each, recorded on a real phone.**
+**OWNER: one short video, recorded on a real phone.**
 1. Open Find My Phone, tap Turn on, show the notification, whistle, tap Found it, turn it off.
-2. Open Sleep Sounds, start the night recorder, show the notification, stop it.
-3. Open Sleep Sounds, tap a sound, lock the phone, stop it from the notification.
 
 No other service type is used. Long jobs finish as ordinary scheduled jobs, which need no declaration.
+
+## Health
+
+1.0.22 was rejected: its form truthfully declared health features, and Google takes those only from an organization account.
+1.0.23 has none. Medicine Reminders, Mood Diary, Sleep Sounds with the night recorder, the ingredients reader in Price Check,
+the colour-blindness check and the hearing-range check are not compiled into it (`BuildConfig.HEALTH_TOOLS` is false; the code
+is in `android/app/src/health`). `android/qa/health_check.py` reads the finished bundle and fails the build if any of it, its
+receivers or its words come back, here or in the listing.
+
+People updating keep what they saved. Someone who had medicines saved is told once that reminders have stopped and can view and
+export the list. That notice names medicines, but only they can see it.
+
+**OWNER:**
+- Every active release on every track has to be 1.0.23 or newer before "no health features" is true for the app as a whole:
+  the form covers all of them. Older ones (closed testing 82, internal 398 and later, production 280) still have the tools.
+- Don't build with `-PhealthTools=true` for Play until the account is an organization and the form is filled in again.
+
+Left in on purpose, none of them a health feature: a mileage log with the tax office's "medical" rate; the menu reader's
+"contains nuts, meat, milk" marks and its line to ask staff about an allergy; the accident report's "someone is hurt" box and
+emergency number; and Think it through, which shows a crisis line if someone writes that they want to hurt themselves.
 
 ## Photo and video permissions
 
@@ -108,7 +119,7 @@ Why:
 - Location and address are there because Android's address lookup goes to Google: the Location step in Build your own, the
   place on Pro Camera photos, and the drive time to a contact. Google counts anything sent off the phone, so this is the
   careful answer. "Processed ephemerally" is No (entered 22 December): Google doesn't say how long it keeps a lookup.
-- Photos, videos, files, audio, contacts lists, health, messages and money are worked on inside the phone.
+- Photos, videos, files, audio, contacts lists, messages and money are worked on inside the phone.
 - The IP address a website or Cloudflare sees isn't kept by us.
 
 ## Subscription
@@ -128,7 +139,7 @@ could still mention clapping.
 
 ## Version and update
 
-- Version name 1.0.22. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
+- Version name 1.0.23. The version code is the CI run number, so it always goes up. On 22 December it was past 520.
 - Seen in Play Console on 12 December: internal 398 (1.0.19), closed testing 82 (1.0.2), production 280 (1.0.14) as a
   **draft only**. On 5 December production was described as public. **OWNER: look at Production to settle which.**
 - Updating over 82, 280 and 398 is tested in CI ("Android on a device", classes = `upgrade`): each old version saves things
@@ -142,7 +153,7 @@ could still mention clapping.
 ## Order for release day
 
 1. **OWNER:** publish the corrected privacy page.
-2. **OWNER:** fill in the forms above and attach the three videos.
+2. **OWNER:** fill in the forms above and attach the video.
 3. Build with **track = production**. A manual build on any other track has Pro switched on for everyone, so an internal
    build must never be promoted to production. CI fails a production or pushed build if Pro isn't locked, and any build if
    something other than a subscription or the reviewers' code opens it (`android/qa/pro_lock_check.py`).

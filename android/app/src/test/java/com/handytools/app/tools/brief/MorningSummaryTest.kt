@@ -15,14 +15,14 @@ class MorningSummaryTest {
         assertEquals("Nothing pressing today. Enjoy it.", body)
     }
 
-    @Test fun medicinesLateInvoicesBirthdaysCarAndSpace() {
+    @Test fun lateInvoicesBirthdaysCarAndSpace() {
         val f = MorningSummary.Facts(
-            doses = listOf("Magnesium" to at(21), "Vitamin D" to at(8)),
+            first = listOf("A line that leads"),
             lateInvoices = listOf("Jordan Lee" to "$157.00"),
             birthdays = listOf("Asha" to true),
             freeGB = 3.2, parkedAt = now - 3_600_000L)
         val lines = MorningSummary.compose(f, now).third
-        assertEquals("💊 2 doses: Vitamin D 8:00 AM, Magnesium 9:00 PM", lines[0])
+        assertEquals("A line that leads", lines[0])
         assertEquals("📄 Jordan Lee hasn't paid $157.00 yet", lines[1])
         assertEquals("🎂 Asha's birthday is today", lines[2])
         assertTrue(lines.any { it.startsWith("🚗") })

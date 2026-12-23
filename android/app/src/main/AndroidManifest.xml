@@ -17,8 +17,6 @@
          on-device, nothing recorded. Play Console needs the matching foreground-service declaration (microphone). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <!-- Sleep Sounds keeps playing with the screen locked (normal, install-time; started only from a tap). -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -182,10 +180,14 @@
             android:name=".tools.power.BillReminderReceiver"
             android:exported="false" />
 
-        <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
+        <!-- Right after an update: clears what a removed tool left behind and tells anyone who had medicine reminders that they've stopped. -->
         <receiver
-            android:name=".tools.meds.MedReceiver"
-            android:exported="false" />
+            android:name=".tools.notice.UpdatedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Morning Summary: writes and posts the day's note each morning; re-armed after a restart. -->
         <receiver
@@ -240,15 +242,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
-        <receiver
-            android:name=".tools.diary.DiaryReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
         <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
         <service
             android:name=".tools.pricewatch.PriceWatchJob"
@@ -273,12 +266,6 @@
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
-        <!-- Sleep Sounds: the mix and the night recorder keep going with the screen locked (ongoing notification with Stop). -->
-        <service
-            android:name=".tools.power.RestService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback|microphone" />
-
         <!-- Warranty & Receipts: a daily 9:00 look for warranties ending and return windows closing (inexact); re-armed after a restart. -->
         <receiver
             android:name=".tools.receipts.ReceiptAlertReceiver"
@@ -292,15 +279,6 @@
         <receiver
             android:name=".tools.power.MeterReceiver"
             android:exported="false" />
-
-        <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
-        <receiver
-            android:name=".tools.power.BedtimeReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
 
         <service
             android:name=".tools.findphone.FindPhoneService"

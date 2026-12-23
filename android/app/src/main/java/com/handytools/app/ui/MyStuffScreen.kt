@@ -67,7 +67,7 @@ import com.handytools.app.tools.builder.ReminderWords
 import com.handytools.app.tools.builder.RunHistory
 import com.handytools.app.tools.builder.SheetStore
 import com.handytools.app.tools.builder.SheetsScreen
-import com.handytools.app.tools.meds.MedStore
+import com.handytools.app.tools.health.HealthTools
 
 /**
  * My stuff (the iPhone's middle tab, 12 Dec — Manan couldn't find his reminders on Android): everything that's
@@ -87,7 +87,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
     // Read fresh each time the tab is shown (and after a change here).
     val counts = remember(refresh) { MyStuffCounts.now(ctx) }
     val reminders = remember(refresh) { OwnReminders.load(ctx) }
-    val meds = remember(refresh) { runCatching { MedStore.load(ctx).first }.getOrDefault(emptyList()) }
+    val health = remember(refresh) { HealthTools.running(ctx) }
     val autoruns = remember(refresh) { Autoruns.on(ctx) }
     val binCount = remember(refresh) { runCatching { AppBin.all(ctx, purge = false).size }.getOrDefault(0) }
     var allowed by remember { mutableStateOf(Permissions.canPostNotifications(ctx)) }
@@ -97,6 +97,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
     var justSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
     var tested by remember { mutableStateOf<String?>(null) }
+    var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }
     val uses24h = DateFormat.is24HourFormat(ctx)
 
     Column(
@@ -161,13 +162,15 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             }
             Text(I18n.t("Say what and when — it reminds you, and can open the tool you need."), color = Color.White.copy(alpha = 0.9f),
                 style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(said, { said = it; note = null }, Modifier.fillMaxWidth().testTag("reminder-input"),
+            OutlinedTextField(said, { said = it; note = null; notYet = null }, Modifier.fillMaxWidth().testTag("reminder-input"),
                 placeholder = { Text(I18n.t("e.g. remind me to call Mum every Sunday at 6pm")) }, singleLine = true,
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
             HPrimaryButton("Set reminder", Modifier.fillMaxWidth().testTag("reminder-set-button"), enabled = said.isNotBlank()) {
                 val parsed = ReminderWords.parse(said)
-                if (parsed == null) note = I18n.t("Say what and when, like “water the plants every Saturday at 9am”.")
+                val absent = com.handytools.app.tools.health.NotYet.of(said)
+                if (absent != null) { notYet = absent to said; note = null }
+                else if (parsed == null) note = I18n.t("Say what and when, like “water the plants every Saturday at 9am”.")
                 else {
                     val r = OwnReminders.from(parsed)
                     OwnReminders.add(ctx, r)
@@ -176,6 +179,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             }
             note?.let { Text(com.handytools.app.I18n.t(it), color = Color.White, style = MaterialTheme.typography.bodySmall) }
         }
+        notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         justSet?.let { r -> ReminderSetCard(r) { justSet = null; refresh++ } }
 
         if (!allowed) {
@@ -193,7 +197,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
 
         // 5. Everything set and running, each with Test run and a way to change it.
         Text(I18n.t("Set and running"), style = MaterialTheme.typography.titleSmall, color = Handy.palette.textSecondary)
-        val nothing = reminders.isEmpty() && meds.isEmpty() && autoruns.isEmpty() && counts.scheduledTools == 0
+        val nothing = reminders.isEmpty() && health == null && autoruns.isEmpty() && counts.scheduledTools == 0
         if (nothing) {
             HCard(Modifier.fillMaxWidth()) {
                 Text(I18n.t("Nothing is set yet. Switch one on above — each takes a minute and has a Test run."),
@@ -208,10 +212,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                     OwnReminders.remove(ctx, r.id); refresh++
                 })
         }
-        if (meds.isNotEmpty()) {
-            RunningRow(I18n.t("Medicine reminders"), meds.joinToString(", ") { it.name }.take(80), testLabel = "Open", tag = "running-meds",
-                onTest = { onOpen("medreminder") })
-        }
+        health?.let { h -> RunningRow(I18n.t(h.title), h.line, testLabel = "Open", tag = "running-${h.route}", onTest = { onOpen(h.route) }) }
         autoruns.forEach { k ->
             RunningRow(Autoruns.line(k), I18n.t("An autorun"), testLabel = "Open", tag = "running-${k.id}", onTest = { onOpen("autoruns") })
         }
@@ -232,8 +233,7 @@ object MyStuffCounts {
     fun now(ctx: Context): Counts {
         val chains = runCatching { ChainStore.load(ctx) }.getOrDefault(emptyList())
         val scheduled = chains.count { it.schedule != null }
-        val meds = runCatching { if (MedStore.load(ctx).first.isNotEmpty()) 1 else 0 }.getOrDefault(0)
-        val on = runCatching { Autoruns.on(ctx).size }.getOrDefault(0) + runCatching { OwnReminders.load(ctx).size }.getOrDefault(0) + scheduled + meds
+        val on = runCatching { Autoruns.on(ctx).size }.getOrDefault(0) + runCatching { OwnReminders.load(ctx).size }.getOrDefault(0) + scheduled + (if (HealthTools.running(ctx) != null) 1 else 0)
         return Counts(
             helpers = chains.size,
             on = on,

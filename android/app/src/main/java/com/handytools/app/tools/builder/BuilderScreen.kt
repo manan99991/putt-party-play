@@ -155,6 +155,7 @@ fun BuilderScreen() {
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
+    var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
     var renaming by remember { mutableStateOf<Chain?>(null) }
     var newName by remember { mutableStateOf("") }
     // "Start with what you have": the thing picked (a file with its type, or text), waiting for a tool to be chosen.
@@ -181,6 +182,8 @@ fun BuilderScreen() {
 
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
     fun describe() {
+        notYet = com.handytools.app.tools.health.NotYet.of(ask)?.let { it to ask }
+        if (notYet != null) { note = null; reminderSet = null; return }
         // "Remind me to call Mum at 6": that's a reminder, set right away (as on the iPhone), not a tool.
         ReminderWords.parse(ask)?.let { said ->
             val r = OwnReminders.from(said)
@@ -318,7 +321,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -358,6 +361,7 @@ fun BuilderScreen() {
         }
 
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null } }
 
         Spacer(Modifier.weight(1f))

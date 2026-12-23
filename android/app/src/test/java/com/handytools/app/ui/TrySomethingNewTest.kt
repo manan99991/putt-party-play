@@ -9,7 +9,7 @@ import org.junit.Test
 /** Home's "Try something new": only tools they haven't used, never a Most loved one, a different one day to day. */
 class TrySomethingNewTest {
     @Test fun neverSuggestsAToolAlreadyUsed() {
-        val used = setOf("medreminder", "rest")
+        val used = setOf("subfinder", "brief")
         repeat(30) { d -> assertTrue(HomeShelves.suggestion(used, d)!!.route !in used) }
     }
     @Test fun changesFromDayToDay() {
@@ -24,6 +24,6 @@ class TrySomethingNewTest {
         assertEquals(HomeShelves.tryNext.size, HomeShelves.tryNext.map { it.route }.toSet().size)
     }
     @Test fun neverSuggestsWhatTodayForYouAlreadyShows() {
-        repeat(30) { d -> assertTrue(HomeShelves.suggestion(emptySet(), d)!!.route !in setOf("medreminder", "parked", "gpsdash")) }
+        repeat(30) { d -> assertTrue(HomeShelves.suggestion(emptySet(), d)!!.route !in setOf("medreminder", "parked", "gpsdash", "untangle")) }
     }
 }

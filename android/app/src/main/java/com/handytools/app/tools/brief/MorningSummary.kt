@@ -46,10 +46,9 @@ import com.handytools.app.I18n
 import com.handytools.app.MainActivity
 import com.handytools.app.Permissions
 import com.handytools.app.R
+import com.handytools.app.tools.TimeOfDay
+import com.handytools.app.tools.health.HealthTools
 import com.handytools.app.tools.invoice.InvoiceStore
-import com.handytools.app.tools.meds.MedLogic
-import com.handytools.app.tools.meds.MedStore
-import com.handytools.app.tools.meds.TimeOfDay
 import com.handytools.app.ui.Handy
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.PowerToolPage
@@ -60,12 +59,12 @@ import java.util.Locale
 
 /**
  * Morning Summary on Android (the iPhone's Daily brief): one short notification each morning with what matters
- * today — your medicines, invoices a customer is late on, birthdays, your parked car, and one tidy-up nudge — written
+ * today — invoices a customer is late on, birthdays, your parked car, and one tidy-up nudge — written
  * the moment it goes out, so it's never stale. Built only from what's already in Tenzy; no new permission.
  */
 object MorningSummary {
     data class Facts(
-        val doses: List<Pair<String, Long>> = emptyList(),
+        /** Lines that come before everything else (none in a build without the tools that write them). */ val first: List<String> = emptyList(),
         val lateInvoices: List<Pair<String, String>> = emptyList(),   // (customer, amount)
         val birthdays: List<Pair<String, Boolean>> = emptyList(),     // (name, today?)
         val freeGB: Double? = null,
@@ -73,13 +72,9 @@ object MorningSummary {
     )
 
     /** The brief in words: title, a short body for the notification, and every line for the screen. Pure. */
-    fun compose(f: Facts, day: Long, is24: Boolean = false, now: Long = day): Triple<String, String, List<String>> {
+    fun compose(f: Facts, day: Long, now: Long = day): Triple<String, String, List<String>> {
         val lines = mutableListOf<String>()
-        fun t(at: Long) = Calendar.getInstance().apply { timeInMillis = at }.let { TimeOfDay(it.get(Calendar.HOUR_OF_DAY), it.get(Calendar.MINUTE)).label(is24) }
-        if (f.doses.isNotEmpty()) {
-            val times = f.doses.sortedBy { it.second }.map { "${it.first} ${t(it.second)}" }
-            lines += "💊 " + (if (f.doses.size == 1) "Medicine: " else "${f.doses.size} doses: ") + times.take(4).joinToString(", ") + if (times.size > 4) "…" else ""
-        }
+        lines += f.first
         f.lateInvoices.take(3).forEach { (who, amount) -> lines += "📄 $who hasn't paid $amount yet" }
         f.birthdays.take(3).forEach { (name, today) -> lines += "🎂 $name's birthday ${if (today) "is today" else "is tomorrow"}" }
         f.parkedAt?.takeIf { now - it < 48 * 3_600_000L }?.let { lines += "🚗 Your car's spot is saved" }
@@ -103,12 +98,10 @@ object MorningSummary {
     fun minute(ctx: Context) = prefs(ctx).getInt("minute", 0)
 
     fun gather(ctx: Context, day: Long): Facts {
-        val (meds, _) = MedStore.load(ctx)
-        val doses = MedLogic.today(meds, day).map { it.first.name to it.second }
         val late = InvoiceStore.load(ctx).filter { it.overdue(day) }.map { it.who.ifEmpty { it.number } to "${it.currency}${"%,.2f".format(it.total)}" }
         val free = runCatching { StatFs(Environment.getDataDirectory().absolutePath).availableBytes / 1e9 }.getOrNull()
         val parked = ctx.getSharedPreferences("parked_spot", 0).getLong("at", 0L).takeIf { it > 0 }
-        return Facts(doses, late, birthdays(ctx, day), free, parked)
+        return Facts(HealthTools.summaryLines(ctx, day, DateFormat.is24HourFormat(ctx)), late, birthdays(ctx, day), free, parked)
     }
 
     /** Today's and tomorrow's birthdays from contacts — only when Contacts access was already given. */
@@ -147,7 +140,7 @@ object MorningSummary {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel("brief", "Morning summary", NotificationManager.IMPORTANCE_DEFAULT))
         val now = System.currentTimeMillis()
-        val (title, body, _) = compose(gather(ctx, now), now, DateFormat.is24HourFormat(ctx), now)
+        val (title, body, _) = compose(gather(ctx, now), now)
         val open = PendingIntent.getActivity(ctx, 7702, Intent(ctx, MainActivity::class.java).putExtra("route", "brief")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         runCatching { nm.notify(7703, NotificationCompat.Builder(ctx, "brief").setSmallIcon(R.drawable.ic_notif)
@@ -179,7 +172,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
         if (!ok) note = I18n.t("Notifications are off for Tenzy, so the summary can't arrive. Turn them on in Settings › Apps › Tenzy.")
     }
     val now = System.currentTimeMillis()
-    val lines = remember { MorningSummary.compose(MorningSummary.gather(ctx, now), now, is24, now).third }
+    val lines = remember { MorningSummary.compose(MorningSummary.gather(ctx, now), now).third }
 
     PowerToolPage("brief") {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -199,7 +192,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary) }
-        Text(I18n.t("It's built from what's already in Tenzy — Medicine Reminders, Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."),
+        Text(I18n.t("It's built from what's already in Tenzy — Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here."),
             fontSize = 12.sp, color = Handy.palette.textSecondary)
 
         Spacer(Modifier.size(16.dp))
@@ -210,7 +203,7 @@ fun MorningSummaryScreen(onOpen: (String) -> Unit = {}) {
         Spacer(Modifier.size(16.dp))
         Text(I18n.t("Where it comes from"), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Medicines") { onOpen("medreminder") }
+            HealthTools.running(ctx)?.let { h -> HSecondaryButton(h.title) { onOpen(h.route) } }
             HSecondaryButton("Invoices") { onOpen("invoice") }
             HSecondaryButton("Where I Parked") { onOpen("parked") }
         }

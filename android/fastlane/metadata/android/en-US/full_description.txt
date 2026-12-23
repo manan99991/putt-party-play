@@ -21,7 +21,7 @@ PAPERS
 
 YOUR DAY
 • Plan my day, morning summary, Price Watch
-• Reminders for birthdays, bills and medicines
+• Reminders for birthdays, bills and anything you type
 • Merge duplicate contacts and scan business cards
 • Paste a text or email and see if it looks like a scam, and why
 
@@ -29,13 +29,10 @@ BUILD YOUR OWN TOOL
 Say what you need, such as "shrink a photo, remove the location and email it", and Tenzy puts the steps together. Or pick a ready-made one.
 
 AND MORE
-Flashlight with SOS, Sleep Sounds, Audio Lab, measuring with the camera on phones that support it, level and compass, Translate, Color Vision, GPS dashboard, QR and Wi-Fi codes, Zip files, and a private vault. Available in nine languages.
+Flashlight with SOS, Audio Lab, measuring with the camera on phones that support it, level and compass, Translate, Color Vision, GPS dashboard, QR and Wi-Fi codes, Zip files, and a private vault. Available in nine languages.
 
 FREE, WITH OPTIONAL TENZY PRO
 Everyday tools are free, including Find My Phone, Scan, Translate, Clean Up, Where I Parked and the Flashlight. Tenzy Pro unlocks every tool, every builder step and all themes. It costs $2.99 a month or $29.99 a year (your local price is shown before you buy), each starting with a 7-day free trial for new subscribers. When the trial ends, the plan you picked starts and renews automatically until you cancel in Google Play, under Subscriptions. Cancel before the trial ends and you aren't charged.
-
-HEALTH NOTE
-Tenzy is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It only reminds you. Ask your doctor or pharmacist about your medicines.
 
 PRIVACY
 Your photos, files, recordings and words are worked on inside your phone and are never sent to us. Google's text-reading, translation and camera-measuring parts send Google technical details, such as the phone model, an installation ID and how well they ran, never your content. If you ask for a street address or a drive time, Google's map service on your phone looks up that one place. Each permission is asked for only by the tool that needs it.

@@ -232,7 +232,6 @@ fun toolTint(route: String): Color = when (route) {
     "lens" -> Color(0xFF0D9488)         // teal
     "identify" -> Color(0xFF9333EA)     // purple
     "gpsdash" -> Color(0xFF0284C7)      // sky blue
-    "rest" -> Color(0xFF5B21B6)         // deep violet
     "pricecheck" -> Color(0xFFCA8A04)   // gold
     "stitch" -> Color(0xFFDB2777)       // pink
     "colorvision" -> Color(0xFF7C3AED)  // violet

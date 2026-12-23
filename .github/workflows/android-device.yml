@@ -87,9 +87,15 @@ jobs:
           C=com.handytools.app.SeedOldVersion; [ "${{ matrix.code }}" -ge 280 ] && C=$C,com.handytools.app.SeedLaterVersion
           adb shell am instrument -w -e class $C com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee seed.log
           grep -q "^OK (" seed.log
+          old() { adb shell dumpsys alarm | sed '/Past-due non-wakeup/,$d' | grep -E "^ *tag=.*(MedReceiver|DiaryReceiver|BedtimeReceiver|com\.tenzy\.(med|diary|rest)\.)" | sort | uniq -c || true; }
+          echo "medicine, diary and bedtime alarms before the update:"; old
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
           adb install -r -g new/$O/debug/app-debug.apk; adb install -r -g new/$O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.tenzy.toolkit | grep -m1 versionCode
+          sleep 5
+          echo "after it (must be none), and the notice:"; old | tee left.log; [ ! -s left.log ]
+          adb shell dumpsys notification --noredact | grep -A25 "NotificationRecord.*com.tenzy.toolkit" | grep -E "android.title" | tee note.log || true
+          if [ "${{ matrix.code }}" -ge 280 ]; then grep -q "Medicine reminders have stopped" note.log; else ! grep -q "Medicine reminders" note.log; fi
           adb logcat -c
           adb shell am instrument -w -e from ${{ matrix.code }} -e class com.handytools.app.UpgradeOnDeviceTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee up.log
           adb logcat -d -v brief | grep -E "NEWWORK|AndroidRuntime" | head -30 || true

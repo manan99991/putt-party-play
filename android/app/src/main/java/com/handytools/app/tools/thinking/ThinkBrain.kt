@@ -119,7 +119,7 @@ object ThinkBrain {
 
     class Theme(val name: String, val words: List<String>, val control: List<String>, val firstStep: Step)
 
-    val themes: List<Theme> = listOf(
+    val themes: List<Theme> = listOfNotNull(
         Theme(
             "Money",
             listOf("money", "debt", "loan", "credit card", "bills?", "rent", "mortgage", "margin", "stock", "loss", "invest",
@@ -139,7 +139,7 @@ object ThinkBrain {
                 "Tell your manager early what's slipping — a heads-up lands far better than a surprise."),
             Step("Pick the one work thing that matters most this week", 10)
         ),
-        Theme(
+        if (!com.handytools.app.tools.health.HealthTools.ON) null else Theme(
             "Health & energy",
             listOf("sick", "ill", "pain", "tired", "exhausted", "sleep", "health", "doctor", "burn"),
             listOf(

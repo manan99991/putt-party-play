@@ -1,5 +1,6 @@
 package com.handytools.app.tools.untangle
 
+import com.handytools.app.tools.health.HealthTools
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -19,7 +20,7 @@ object DayPlan {
         CARE, GET_UP, HYGIENE, FOOD, GROCERIES("grocery store"), PHARMACY("pharmacy"), ERRAND, WORK, CHORES, CALL, EXERCISE, APPOINTMENT, OTHER;
         val needsTrip get() = this == GROCERIES || this == PHARMACY || this == ERRAND || this == APPOINTMENT
         val icon get() = when (this) {
-            CARE -> "💗"; GET_UP -> "🌅"; HYGIENE -> "🚿"; FOOD -> "🍽"; GROCERIES -> "🛒"; PHARMACY -> "💊"; ERRAND -> "🛍"; WORK -> "💻"
+            CARE -> if (HealthTools.ON) "💗" else "☕"; GET_UP -> "🌅"; HYGIENE -> "🚿"; FOOD -> "🍽"; GROCERIES -> "🛒"; PHARMACY -> if (HealthTools.ON) "💊" else "🛍"; ERRAND -> "🛍"; WORK -> "💻"
             CHORES -> "🏠"; CALL -> "📞"; EXERCISE -> "🚶"; APPOINTMENT -> "📅"; OTHER -> "✓"
         }
     }
@@ -72,12 +73,14 @@ object DayPlan {
         return has(s, states) && !has(s, taskVerbs) && words <= 9
     }
 
-    fun situation(text: String) = Situation(has(text, unwellWords), has(text, lowWords), has(text, bedWords), has(text, rushWords))
+    /** Without the health tools, "not feeling well" only makes the day lighter, like "tired": no care step, no shopping for it, no advice. */
+    fun situation(text: String) = if (HealthTools.ON) Situation(has(text, unwellWords), has(text, lowWords), has(text, bedWords), has(text, rushWords))
+        else Situation(false, has(text, lowWords) || has(text, unwellWords), has(text, bedWords), has(text, rushWords))
 
     fun kind(task: String): Kind {
         fun any(ws: List<String>) = has(task, ws)
         return when {
-            any(listOf("pharmacy", "medicine", "medication", "meds", "prescription", "tylenol", "ibuprofen", "advil", "chemist", "cvs", "walgreens")) -> Kind.PHARMACY
+            any(listOf("pharmacy", "medicine", "medication", "meds", "prescription", "tylenol", "ibuprofen", "advil", "chemist", "cvs", "walgreens")) -> if (HealthTools.ON) Kind.PHARMACY else Kind.ERRAND
             any(listOf("grocery", "groceries", "supermarket", "milk", "eggs", "bread", "vegetables", "costco", "walmart", "trader joe", "aldi", "food shopping", "shopping list", "fruit", "veggies")) -> Kind.GROCERIES
             any(listOf("shower", "bath", "bathe", "brush teeth", "get dressed", "shave", "wash hair", "skincare")) -> Kind.HYGIENE
             any(listOf("breakfast", "lunch", "dinner", "cook", "cooking", "eat", "meal", "meals", "snack")) -> Kind.FOOD
@@ -134,7 +137,7 @@ object DayPlan {
             Step(title = tidy(line), kind = k, minutes = minutes(k, detail, energy), feel = feel(k), substeps = substeps(k), items = items(line),
                 tripMinutes = if (k.needsTrip) tripMinutes * 2 else 0, fixedAt = clock(line, start))
         }.toMutableList()
-        if (sit.unwell) {
+        if (HealthTools.ON && sit.unwell) {
             steps.add(0, Step(title = "Rest, water and something light to eat", kind = Kind.CARE, minutes = if (energy == Energy.LOW) 20 else 15,
                 why = "Your body's asking for it — everything after goes easier on a little fuel.", feel = "A bit steadier, and ready for the next small thing.",
                 substeps = listOf("A full glass of water", "Something light — toast, fruit, soup", "Sit or lie down for a few minutes")))
@@ -150,14 +153,14 @@ object DayPlan {
         if (sit.stuckInBed || (energy == Energy.LOW && steps.isNotEmpty())) {
             steps.add(0, Step(title = "Two-minute start", kind = Kind.GET_UP, minutes = 2, why = "The hardest part is the first move — this one is tiny on purpose.",
                 feel = "You're up. That was the hardest step of the day.",
-                substeps = listOf("Sit up and put your feet on the floor", "Open the curtains — let light in", "Three slow breaths", "Stand up and stretch your arms up once")))
+                substeps = listOf("Sit up and put your feet on the floor", "Open the curtains — let light in", if (HealthTools.ON) "Three slow breaths" else "Drink some water", "Stand up and stretch your arms up once")))
         }
         steps = order(steps, energy).toMutableList()
         for (i in steps.indices) if (steps[i].why.isEmpty()) steps[i] = steps[i].copy(why = why(steps[i], i, energy))
         var all = withRests(steps.filter { it.fixedAt == null }, energy) + steps.filter { it.fixedAt != null }
         if (detail == Detail.QUICK) all = all.map { it.copy(substeps = emptyList()) }
         if (detail == Detail.BALANCED) all = all.map { it.copy(substeps = it.substeps.take(2)) }
-        val plan = Plan(all, sit, detail, energy, start, encouragement(sit, energy, all.count { !it.isRest }), if (sit.unwell) CARE_NOTE else null)
+        val plan = Plan(all, sit, detail, energy, start, encouragement(sit, energy, all.count { !it.isRest }), if (HealthTools.ON && sit.unwell) CARE_NOTE else null)
         return retime(plan, start)
     }
 
@@ -278,7 +281,7 @@ object DayPlan {
         Kind.HYGIENE -> "Fresh and more like yourself — this one lifts the whole day."
         Kind.FOOD -> "Fuelled. Focus comes back after you eat."
         Kind.GROCERIES -> "Fridge stocked — one less thing on your mind all week."
-        Kind.PHARMACY -> "You've got what you need to feel better."
+        Kind.PHARMACY -> if (HealthTools.ON) "You've got what you need to feel better." else "Done and off the list."
         Kind.ERRAND -> "Done and off the list."
         Kind.WORK -> "The work weight is lighter, and you can stop thinking about it."
         Kind.CHORES -> "A calmer space — you'll notice it every time you walk in."
@@ -289,9 +292,9 @@ object DayPlan {
     }
 
     fun substeps(k: Kind): List<String> = when (k) {
-        Kind.HYGIENE -> listOf("Warm water, not hot, if you're unwell", "Clean, comfy clothes after", "Drink a glass of water")
-        Kind.GROCERIES -> listOf("Check the fridge and write the list first", "Go to the nearest store — the map button shows them", "Easy foods if you're unwell: soup, fruit, crackers, tea")
-        Kind.PHARMACY -> listOf("Ask the pharmacist what suits your symptoms", "Check what you already have at home first")
+        Kind.HYGIENE -> listOf(if (HealthTools.ON) "Warm water, not hot, if you're unwell" else "Put a towel within reach", "Clean, comfy clothes after", "Drink a glass of water")
+        Kind.GROCERIES -> listOf("Check the fridge and write the list first", "Go to the nearest store — the map button shows them", if (HealthTools.ON) "Easy foods if you're unwell: soup, fruit, crackers, tea" else "Bring bags, and something cold for the frozen things")
+        Kind.PHARMACY -> if (!HealthTools.ON) emptyList() else listOf("Ask the pharmacist what suits your symptoms", "Check what you already have at home first")
         Kind.WORK -> listOf("Pick the ONE thing that matters most today", "Phone face-down, start a focus timer", "Stop at a natural break and note where you left off")
         Kind.CHORES -> listOf("Set a timer — stop when it rings", "Start with the spot you see most")
         Kind.FOOD -> listOf("Keep it simple", "Water with it")
@@ -316,7 +319,7 @@ object DayPlan {
     }
 
     fun encouragement(s: Situation, energy: Energy, count: Int): String = when {
-        s.unwell -> "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done."
+        HealthTools.ON && s.unwell -> "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done."
         s.stuckInBed -> "Just the two-minute start. Nothing else yet. Once you're up, the next step is waiting and it's small."
         energy == Energy.LOW -> "Low days count too. $count small steps, one at a time — you only ever have to do the next one."
         s.shortOnTime -> "Tight on time, so it's ordered for speed — the must-dos first."

@@ -83,7 +83,6 @@ import androidx.compose.material.icons.outlined.CenterFocusStrong
 import androidx.compose.material.icons.outlined.CarCrash
 import androidx.compose.material.icons.outlined.CallSplit
 import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -99,7 +98,6 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Stop
-import androidx.compose.material.icons.outlined.Medication
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Search
@@ -143,6 +141,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.handytools.app.I18n
 import com.handytools.app.tools.builder.OwnReminders
+import com.handytools.app.tools.health.HealthTools
+import com.handytools.app.tools.health.NotYet
+import com.handytools.app.tools.health.NotYetCard
 import com.handytools.app.tools.builder.ReminderSetCard
 import com.handytools.app.tools.builder.ReminderWords
 import androidx.compose.ui.text.input.ImeAction
@@ -158,15 +159,9 @@ object ForYouAndroid {
 
     fun cards(parkedAt: Long?, now: Long, hidden: Map<String, Long>,
               invoices: List<com.handytools.app.tools.invoice.InvoiceLogic.Doc> = emptyList(),
-              doses: List<Triple<String, Long, Boolean>> = emptyList()): List<Card> {
+              first: Card? = null): List<Card> {
         val out = mutableListOf<Card>()
-        // A dose due within the hour, or missed in the last 3 hours and not marked taken, comes first (as on iPhone).
-        doses.filter { (_, at, taken) -> !taken && at <= now + 3_600_000 && at >= now - 3 * 3_600_000 }.minByOrNull { it.second }?.let { (name, at, _) ->
-            val c = java.util.Calendar.getInstance().apply { timeInMillis = at }
-            val t = com.handytools.app.tools.meds.TimeOfDay(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE)).label(false)
-            out += if (at < now) Card("dose-$name-$at", "$name: did you take it?", "It was due at $t and isn't marked taken", "Open", "medreminder", "dose")
-                   else Card("dose-$name-$at", "$name at $t", "Your next dose is coming up", "Open", "medreminder", "dose")
-        }
+        first?.let { out += it }
         // The invoice a customer is most overdue on (Business, 23 Nov) comes before the car.
         invoices.filter { it.overdue(now) }.minByOrNull { it.due ?: now }?.let { d ->
             out += Card("invoice-${d.id}", if (d.who.isEmpty()) "${d.number} isn't paid yet" else "${d.who} hasn't paid yet",
@@ -194,13 +189,6 @@ object ForYouAndroid {
     fun parkedAt(ctx: Context): Long? = ctx.getSharedPreferences("parked_spot", 0).getLong("at", 0L).takeIf { it > 0 }
 }
 
-/** Today's doses for the For you card: (name, time, taken). */
-private fun medDoses(ctx: Context): List<Triple<String, Long, Boolean>> {
-    val (meds, log) = com.handytools.app.tools.meds.MedStore.load(ctx)
-    return com.handytools.app.tools.meds.MedLogic.today(meds, System.currentTimeMillis())
-        .map { (m, at) -> Triple(m.name, at, com.handytools.app.tools.meds.MedStore.isTaken(log, m, at)) }
-}
-
 private fun tabIcon(id: String): ImageVector = when (id) {
     "camera" -> Icons.Outlined.CameraAlt
     "photos" -> Icons.Outlined.Image
@@ -215,20 +203,20 @@ private fun tabIcon(id: String): ImageVector = when (id) {
 
 /** Icons for routes that aren't in the tool catalog (they open their own screens). */
 /** The 3D art for a tool, shared with the iPhone (ToolArt), when it has one. */
-private val ART = mapOf(
+private val ART = HealthTools.art + mapOf(
     "videofx" to "celebrate", "funny" to "funny", "beatreel" to "beatreel", "trailer" to "trailer", "animate" to "animate", "gifmaker" to "video",
     "post" to "post", "findphone" to "findphone", "cleanup" to "cleaner", "safety" to "shield", "fixit" to "fixit", "collage" to "collage",
     "meme" to "meme", "comicstrip" to "comicstrip", "faceemoji" to "faceemoji", "media" to "studio", "scrubber" to "scrub", "stitch" to "stitch",
     "docs" to "scan", "identify" to "identify", "procam" to "procam", "codes" to "qrwifi", "scancsv" to "datagrab", "colorvision" to "colorvision",
     "pdfpages" to "pdfpages", "pdfconvert" to "pdfconvert", "pdfprotect" to "pdfprotect", "zipmaker" to "zipmaker", "fileviewer" to "fileviewer",
-    "converter" to "formatfix", "voice" to "voicenotes", "rest" to "rest", "translate" to "translate", "lens" to "seeread", "texttools" to "textstudio",
-    "thinking" to "thinking", "medreminder" to "medreminder", "brief" to "brief", "sorted" to "sorted", "receipts" to "receipt", "pricecheck" to "pricecheck",
+    "converter" to "formatfix", "voice" to "voicenotes", "translate" to "translate", "lens" to "seeread", "texttools" to "textstudio",
+    "thinking" to "thinking", "brief" to "brief", "sorted" to "sorted", "receipts" to "receipt", "pricecheck" to "pricecheck",
     "parked" to "gpsdash", "gpsdash" to "gpsdash", "memory" to "memory", "shrinkvideos" to "shrinkvideos", "shrinkphotos" to "shrinkphotos", "flashlight" to "light",
     "invoice" to "invoice", "cleanupspace" to "cleaner", "reclaim" to "shrinkvideos",
     "audioedit" to "audioedit", "ringtone" to "ringtone", "audiomix" to "audiomix", "audioclean" to "audioclean", "audiocompress" to "audiocompress",
     "audioconvert" to "audioconvert", "audiotags" to "audiotags", "soundboard" to "soundboard", "meetingnotes" to "meetingnotes",
     "audiostudio" to "audiostudio", "speechnotes" to "speechnotes",
-    "fitit" to "fitit", "vault" to "vault", "scenes" to "scenes", "daydiary" to "daydiary", "pricewatch" to "pricewatch", "mileage" to "mileage", "pricelist" to "pricelist", "pdfsign" to "pdfsign", "pdfform" to "pdfform", "pdfredact" to "pdfredact", "pdfannotate" to "pdfannotate", "pdfsearchable" to "pdfsearchable",
+    "fitit" to "fitit", "vault" to "vault", "scenes" to "scenes", "pricewatch" to "pricewatch", "mileage" to "mileage", "pricelist" to "pricelist", "pdfsign" to "pdfsign", "pdfform" to "pdfform", "pdfredact" to "pdfredact", "pdfannotate" to "pdfannotate", "pdfsearchable" to "pdfsearchable",
 )
 
 @Composable
@@ -262,7 +250,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "videofx" -> Icons.Outlined.AutoAwesome
     "post" -> Icons.Outlined.Share
     "pdfpages" -> Icons.Outlined.Reorder
-    "pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist" -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
+    "pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "pricewatch", "mileage", "pricelist" -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
     "audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes" -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
     "pdfconvert" -> Icons.Outlined.PictureAsPdf
     "pdfprotect" -> Icons.Outlined.Lock
@@ -272,7 +260,6 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "share" -> Icons.Outlined.Wifi
     "stitch" -> Icons.Outlined.ViewAgenda
     "voice" -> Icons.Outlined.Mic
-    "rest" -> Icons.Outlined.Bedtime
     "hearing" -> Icons.Outlined.Hearing
     "terms" -> Icons.Outlined.Gavel
     "translate" -> Icons.Outlined.Translate
@@ -287,7 +274,6 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "meme" -> Icons.Outlined.EmojiEmotions
     "faceemoji" -> Icons.Outlined.Mood
     "comicstrip" -> Icons.Outlined.ChatBubble
-    "medreminder" -> Icons.Outlined.Medication
     "brief" -> Icons.Outlined.WbSunny
     "sorted" -> Icons.Outlined.ReceiptLong
     "receipts" -> Icons.Outlined.Receipt
@@ -311,7 +297,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "reclaim" -> Icons.Outlined.CleaningServices
     "alarm" -> Icons.Outlined.Alarm
     "timer" -> Icons.Outlined.Timer
-    else -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
+    else -> HealthTools.icon(route) ?: ALL_TOOLS.firstOrNull { it.route == route }?.vicon
 }
 
 private fun greeting(): String = when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
@@ -362,7 +348,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
     LaunchedEffect(business) { if (tabs.none { it.id == tabId }) tabId = tabs.first().id }
     var query by remember { mutableStateOf("") }
     var cards by remember { mutableStateOf(ForYouAndroid.cards(ForYouAndroid.parkedAt(ctx), System.currentTimeMillis(), ForYouAndroid.hidden(ctx),
-        com.handytools.app.tools.invoice.InvoiceStore.load(ctx), medDoses(ctx)).ifEmpty { habitOffer(ctx) }) }
+        com.handytools.app.tools.invoice.InvoiceStore.load(ctx), HealthTools.homeCard(ctx)).ifEmpty { habitOffer(ctx) }) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
@@ -385,6 +371,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             voice.stop()                                       // asked: done talking, so the microphone is let go
             val said = query.trim()
             if (said.isEmpty()) return
+            if (NotYet.of(said) != null) return               // the card under the box already says it isn't here yet
             ReminderWords.parse(said)?.let { r ->
                 val set = OwnReminders.from(r); OwnReminders.add(ctx, set); reminderSet = set; query = ""; return
             }
@@ -431,6 +418,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 
         if (query.isNotBlank()) {
             val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
+            // Asked for something this version doesn't have: say so plainly, with a way to tell the developer.
+            NotYet.of(query)?.let { NotYetCard(it, query); return@Column }
             val remind = ReminderWords.parse(query) != null
             // First, the whole sentence: set it as a reminder, or build a tool that does it.
             Row(
@@ -475,12 +464,10 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFiles.launch(arrayOf("*" + "/" + "*")) }
             }
 
-            // Today for you (the design): always there — your car and your next dose when they're set, the way to set
-            // them up when they're not. Any other card (an overdue invoice, an autorun offer) follows underneath.
+            // Today for you (the design): always there — your car when it's parked, and the day's plan. Any other card (an overdue invoice, an autorun offer) follows underneath.
             HomeSection("Today for you")
             var todayTick by remember { mutableStateOf(0) }
             val parkedAt = remember(todayTick) { ForYouAndroid.parkedAt(ctx) }
-            val nextDose = remember(todayTick) { runCatching { medDoses(ctx) }.getOrDefault(emptyList()).firstOrNull { !it.third } }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TodayCard(
                     art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.25f).testTag("today-car"),
@@ -488,22 +475,15 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     line = if (parkedAt != null) android.text.format.DateUtils.getRelativeTimeSpanString(parkedAt).toString() else I18n.t("Save where you parked"),
                     button = if (parkedAt != null) I18n.t("Show the way") else I18n.t("Save spot"),
                 ) { onOpen("parked") }
-                TodayCard(
-                    art = "fy_dose", tint = Color(0xFFF97316), modifier = Modifier.weight(1f).testTag("today-dose"),
-                    title = nextDose?.first ?: I18n.t("Medicines"),
-                    line = nextDose?.let { java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.second)) + " · " + I18n.t("Taken?") } ?: I18n.t("Never miss a dose"),
-                    button = if (nextDose != null) "✓" else I18n.t("Add"),
-                ) {
-                    if (nextDose != null) {
-                        val (meds, _) = com.handytools.app.tools.meds.MedStore.load(ctx)
-                        meds.firstOrNull { it.name == nextDose.first }?.let { com.handytools.app.tools.meds.MedStore.setTaken(ctx, it.id, nextDose.second, true) }
-                        todayTick++
-                    } else onOpen("medreminder")
-                }
+                if (HealthTools.ON) HealthTools.HomeCard(todayTick, Modifier.weight(1f), { todayTick++ }, onOpen)
+                else TodayCard(
+                    art = "untangle", tint = Color(0xFFF97316), modifier = Modifier.weight(1f).testTag("today-plan"),
+                    title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"),
+                ) { onOpen("untangle") }
             }
             // One more card at most (iPhone parity): Home stays one screen without scrolling, so the extra "for you"
             // cards are capped to the single most useful one rather than stacking and pushing the grid off-screen.
-            cards.filter { it.kind != "car" && it.kind != "dose" }.take(1).let { extra -> if (extra.isNotEmpty()) {
+            cards.filter { it.kind != "car" && it.kind !in HealthTools.cardLooks }.take(1).let { extra -> if (extra.isNotEmpty()) {
                 extra.forEach { c ->
                     ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
                         // An autorun offer, put off, is never offered again (as on the iPhone).
@@ -657,7 +637,7 @@ private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () 
 
 /** The 3D picture each section wears (the iPhone's categoryArt). */
 private val categoryArt = mapOf("camera" to "procam", "photos" to "collage", "video" to "video", "pdf" to "pdfconvert", "audio" to "audiolab",
-    "words" to "translate", "day" to "medreminder", "phone" to "shield", "business" to "invoice")
+    "words" to "translate", "day" to "brief", "phone" to "shield", "business" to "invoice")
 
 /** A tool used by hand on three or more days lately becomes one Home card offering the matching autorun (the iPhone's habit offer). */
 private fun habitOffer(ctx: Context): List<ForYouAndroid.Card> {
@@ -727,7 +707,7 @@ private fun ForYouCard(c: ForYouAndroid.Card, onAct: () -> Unit, onNotNow: () ->
     ) {
         val (hex, icon) = when (c.kind) {
             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
-            "dose" -> Color(0xFF22C55E) to Icons.Outlined.Medication
+            in HealthTools.cardLooks -> HealthTools.cardLooks.getValue(c.kind)
             else -> Color(0xFF2563EB) to Icons.Outlined.DirectionsCar
         }
         Box(Modifier.size(36.dp).background(hex, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
@@ -870,7 +850,7 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
-private fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
+internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
     Column(modifier.height(96.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),

@@ -36,6 +36,8 @@ class HandyApp : Application() {
         createChannels()
         // Tool reminders are lost when the app is updated or force-stopped; put them back (cheap: reads one small file).
         CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.builder.ToolReminders.resync(this@HandyApp); com.handytools.app.tools.builder.PhotoWatch.arm(this@HandyApp) } }
+        // What a removed tool left behind (its alarms and alerts) is cleared, and nothing it saved is touched.
+        CoroutineScope(Dispatchers.IO).launch { runCatching { com.handytools.app.tools.notice.OldMedicines.settle(this@HandyApp) } }
         // Alarm tool removed (its exact-alarm / full-screen-intent permissions are reserved for
         // dedicated alarm-clock apps). No alarm rescheduling on launch.
         scheduleDeferredInit()

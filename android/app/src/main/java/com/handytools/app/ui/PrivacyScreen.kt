@@ -1,5 +1,6 @@
 package com.handytools.app.ui
 
+import com.handytools.app.tools.health.HealthTools
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,7 +46,7 @@ fun PrivacyScreen() {
             t("Photos, videos, PDFs and files you open, and the results, until you save or share them yourself"),
             t("Scans, receipts, warranties, invoices, notes and what's in your Vault"),
             t("Voice recordings and what was said in them"),
-            t("Medicines, mood notes, reminders and your settings"),
+            t(HealthTools.privacyKept),
             t("The list Search My Photos makes so it can find your pictures"),
         ), t("Kept in the app's private storage. Deleting the app deletes it. We have no server and can't see it."))
 
@@ -69,7 +70,7 @@ fun PrivacyScreen() {
         Block(t("Permissions"), false, listOf(
             t("Each one is asked for by the tool that needs it."),
             t("Camera: scanning, codes, measuring, Pro Camera, Identify, Color Vision and taking a photo in a tool."),
-            t("Microphone: recording, dictation, the tuner, Hearing Boost, the sound meter, the Sleep Sounds night recorder, and Find My Phone's whistle while it's on."),
+            t(HealthTools.privacyMic),
             t("Photos and videos: finding duplicates, big files, screenshots and today's papers. Everything else uses the picker."),
             t("Contacts: Contacts, Business Cards, birthdays and the weekly copy. Location: compass, GPS Dashboard, Where I Parked and Wi-Fi tools, only while you use them."),
             t("NFC: reading tags in Codes. Notifications: only the reminders you turn on."),
@@ -80,10 +81,10 @@ fun PrivacyScreen() {
             t("Translation languages are downloaded from Google the first time you use them."),
             t("Device scans and phone-to-phone transfers stay on your own Wi-Fi."),
         ), null)
-        Block(t("Not medical advice"), false, listOf(t("Tenzy is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Ask your doctor or pharmacist.")), null)
+        HealthTools.privacyNote?.let { (title, line) -> Block(t(title), false, listOf(t(line)), null) }
         Block(t("Children"), false, listOf(t("Tenzy isn't for children under 13 and doesn't knowingly collect anything from them.")), null)
         OpenSourceCredits()
-        Text("Questions: $SUPPORT_EMAIL · Last updated December 21, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        Text("Questions: $SUPPORT_EMAIL · Last updated December 23, 2026", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space32))
     }
 }

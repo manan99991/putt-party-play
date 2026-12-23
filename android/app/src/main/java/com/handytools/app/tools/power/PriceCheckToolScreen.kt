@@ -43,6 +43,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.I18n
 import com.handytools.app.SafeBitmap
+import com.handytools.app.tools.health.HealthTools
 import com.handytools.app.tools.builder.PriceDeal
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HCard
@@ -64,7 +65,7 @@ private fun t(s: String) = I18n.t(s)
 private fun money(v: Double) = PriceDeal.money(v)
 
 /** The text a photo holds, read on the phone. */
-private suspend fun readPhoto(ctx: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
+internal suspend fun readPhoto(ctx: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
     runCatching {
         val bmp = SafeBitmap.decode(ctx, uri) ?: return@runCatching null
         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
@@ -79,21 +80,21 @@ private fun Field(value: String, onChange: (String) -> Unit, label: String, modi
 }
 
 /**
- * Price Check (the iPhone's PriceCheckView, ported 14 Dec): five things a shopper needs in the aisle — which size is
+ * Price Check (the iPhone's PriceCheckView, ported 14 Dec): what a shopper needs in the aisle — which size is
  * really the better deal (true unit price across mixed units, troy ounces for gold), whether the cart still fits the
- * budget, what a stacked sale really costs, how to split the bill to the cent, and what the words on a label mean.
+ * budget, what a stacked sale really costs, and how to split the bill to the cent.
  * All on the phone.
  */
 @Composable
 fun PriceCheckToolScreen() {
     var mode by remember { mutableIntStateOf(0) }
-    PowerToolPage("pricecheck", tabs = listOf("Best deal", "Cart vs budget", "Sale price", "Split the bill", "Decode label"), selected = mode, onTab = { mode = it }) {
+    PowerToolPage("pricecheck", tabs = listOf("Best deal", "Cart vs budget", "Sale price", "Split the bill") + HealthTools.priceTabs, selected = mode, onTab = { mode = it }) {
         when (mode) {
             0 -> ComparePanel()
             1 -> CartPanel()
             2 -> SalePanel()
             3 -> SplitPanel()
-            else -> LabelPanel()
+            else -> HealthTools.PriceTab()
         }
     }
 }
@@ -299,51 +300,5 @@ private fun SplitPanel() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LabelPanel() {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<PriceMath.Label?>(null) }
-    var showText by remember { mutableStateOf(false) }
-    fun decode(uri: Uri?) {
-        if (uri == null) return
-        busy = true; result = null
-        scope.launch { result = PriceMath.decodeLabel(readPhoto(ctx, uri) ?: ""); busy = false }
-    }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { decode(it) }
-    val camera = rememberCamera { decode(it) }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HPrimaryButton("Take a photo", Modifier.weight(1f).testTag("label-camera"), enabled = !busy) { camera() }
-            HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-        }
-        if (busy) WorkProgress("Reading the label…")
-        val r = result
-        if (r != null) {
-            r.servingLine { f, a -> I18n.fmt(f, *a) }?.let { n -> HCard(Modifier.fillMaxWidth()) { Text("⚠️ " + n, Modifier.padding(12.dp).testTag("label-serving"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface) } }
-            if (r.flags.isEmpty()) Text(t(if (r.rawText.isBlank()) "Couldn't read that — try a straight, well-lit shot of the ingredients list." else "Nothing on our watch-list stood out. Here's what we read below."),
-                fontSize = 13.sp, color = Handy.palette.textSecondary)
-            else {
-                Text(t("On this label"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                r.flags.forEach { f ->
-                    HCard(Modifier.fillMaxWidth().testTag("label-flag")) {
-                        Column(Modifier.padding(10.dp)) {
-                            Text(f.term.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(f.note), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                        }
-                    }
-                }
-                Text(t("Guidance, not medical advice. Always check the label itself for allergens."), fontSize = 11.sp, color = Handy.palette.textSecondary)
-            }
-            if (r.rawText.isNotBlank()) {
-                TextButton({ showText = !showText }) { Text(t("Text we read") + if (showText) " ▲" else " ▼", color = HandyColors.Accent) }
-                if (showText) Text(r.rawText, fontSize = 12.sp, color = Handy.palette.textSecondary)
-            }
-        } else if (!busy) Text(t("Confused by an ingredients list? Snap it and get a plain-language read of the additives, allergens and the serving-size math."),
-            fontSize = 13.sp, color = Handy.palette.textSecondary)
     }
 }
