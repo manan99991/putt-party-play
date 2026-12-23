@@ -1,0 +1,10 @@
+INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Android's page for Tenzy
+Error in itSaysVideosWerentCheckedAndHowToAllowThem(com.handytools.app.VideosRefusedOnDeviceTest):
+java.lang.AssertionError: Android's page for Tenzy
+INSTRUMENTATION_STATUS: test=itSaysVideosWerentCheckedAndHowToAllowThem
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: Android's page for Tenzy
+FAILURES!!!
+Tests run: 1,  Failures: 1
