@@ -1,0 +1,48 @@
+===== vid2 part 1
+> pick party.mp4|cat.mp4|coffee.mp4|launch.mp4|cat.jpg
+> tool beatreel
+> tap Choose
+  PICKER PICK_IMAGES type=null null several=true offered=5
+> sleep 8
+> whole reel-picked
+  shot reel-picked-1
+  shot reel-picked-2
+> tap Make my reel
+> sleep 5
+> shot reel-working
+  shot reel-working
+> wait Share||Couldn't|600
+  ok after 136.012s
+> whole reel-done
+  shot reel-done-1
+  shot reel-done-2
+> tap Share
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-Tenzy reel 1798025490238.mp4 19430630 bytes, type said video/mp4
+> sleep 3
+===== end vid2 part 1
+===== vid2 part 2
+> pick party.mp4|cat.mp4|coffee.mp4|launch.mp4
+> tool trailer
+> tap Choose
+  PICKER PICK_IMAGES type=null null several=true offered=4
+> sleep 8
+> type 0|Lake Weekend
+> back
+> whole trailer-picked
+  shot trailer-picked-1
+  shot trailer-picked-2
+  shot trailer-picked-3
+> tap Make my trailer
+> sleep 5
+> shot trailer-working
+  shot trailer-working
+> wait Share||Couldn't|600
+  ok after 372.943s
+> whole trailer-done
+  shot trailer-done-1
+> tap Share
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p2-out1-Tenzy trailer 1798025902055.mp4 25520839 bytes, type said video/mp4
+> sleep 3
+===== end vid2 part 2

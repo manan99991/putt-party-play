@@ -1,0 +1,19 @@
+            * {Back} @43,134,169,260
+            Movie Trailer @401,166,679,227
+            Movie Trailer @311,560,769,661
+            Pick a few clips and photos and name your film: Tenzy makes a half-minute trailer with title cards, a deep narrator and its own score — all on your phone. @95,672,985,904
+            Your clips and photos @53,973,495,1034
+            * {Remove} @173,1040,299,1166
+            * {Remove} @420,1040,546,1166
+            * {Remove} @668,1040,794,1166
+            * {Remove} @916,1040,1042,1166
+             {Add more} @53,1483,529,1620
+            Add more @194,1521,388,1582
+             {Record} @550,1483,1027,1620
+            Record @720,1521,858,1582
+            The film's name @53,1662,382,1723
+            *[field] Lake Weekend @53,1744,1027,1891
+            What the narrator says @53,1933,1027,1994
+            *[field] In a world where anything can happen… @53,2015,1027,2162
+            *[field] One story was waiting to be told. @53,2183,1027,2274
+!! TWICE Remove x4
