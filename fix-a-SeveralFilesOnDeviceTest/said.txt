@@ -2,22 +2,40 @@ NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this de
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
-NEWWORK|cutout|NotDownloaded
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
-NEWWORK|cutout|NotDownloaded
-NEWWORK|tools handed several files: 92, lost: []
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|tools handed several files: 93, lost: []
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|words RECEIPT 81.35 not=false: GREEN GROCER / Date: 2026-12-04 / ltem 1  5.00 / Item 2  5.00 / Item 3  5.00 / Item 4  5.00 / Item 5  5.00 / Item 6  5.00 / Item 7  5.00 / Item 8  5.00 / Item 9  5.00 / Item 10  5.00 / Item 11  5.00 / Item 12  5.00 / Item 13  5.00 / tem 14  5.00 / Item 15  5.00 / Item 16  5.00 / Subtotal  80.00 / Tax  1.35 / TOTAL  $81.35 / Thank you for shopping
 NEWWORK|words RECEIPT 27.54 not=false: CITY TOOLS SHOP / Date: 2026-12-09 / Hammer  18.00 / Nails  7.50 / Subtotal  25.50 / Tax  2.04 / TOTAL  $27.54 / Thank you for shopping
 NEWWORK|words RECEIPT 13.13 not=false: GREEN GROCER / Date: 2026-12-04 / Apples  4.20 / Bread  3.45 / Olive oil  4.50 / Subtotal  12.15 / Tax  0.98 / TOTAL  $13.13 / Thank you for shopping
 NEWWORK|words RECEIPT 27.54 not=false: CITY TOOLS SHOP / Date: 2026-12-09 / Hammer  18.00 / Nails  7.50 / Subtotal  25.50 / Tax  2.04 / TOTAL  $27.54 / Thank you for shopping
 NEWWORK|hard photos: [[GREEN GROCER 81.35 1.35], [CITY TOOLS SHOP 27.54 2.04], [GREEN GROCER 13.13 0.98, CITY TOOLS SHOP 27.54 2.04]]
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|sheet Date,Merchant,Total,Tax,Currency / 2026-12-14,HARBOUR CAFE,8.93,0.68 / 2026-12-16,PINE HARDWARE,22.44,1.71 / 2026-12-18,LAKESIDE BOOKS,21.43,1.63 / 2026-12-19,CORNER MARKET,14.16,0.41
-NEWWORK|reading 1 files took 3.7 s, 3.7 s each
-NEWWORK|reading 4 files took 15.4 s, 3.8 s each
-NEWWORK|reading 4 files took 16.9 s, 4.2 s each
-NEWWORK|reading 4 files took 18.3 s, 4.6 s each
+NEWWORK|reading 1 files took 3.3 s, 3.3 s each
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|reading 4 files took 12.5 s, 3.1 s each
+NEWWORK|reading 4 files took 13.7 s, 3.4 s each
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|reading 4 files took 15.6 s, 3.9 s each
 NEWWORK|sheet Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From / 2026-12-14,HARBOUR CAFE,8.93,0.68,Visa 1042,Meals,Photo / 2026-12-16,PINE HARDWARE,22.44,1.71,Mastercard,Supplies &amp; hardware,Photo / 2026-12-18,LAKESIDE BOOKS,21.43,1.63,Cash,Other,Photo / 2026-12-19,CORNER MARKET,14.16,0.41,Debit card 5520,Groceries,Photo
-NEWWORK|speed: 3.5 s a photo
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
+NEWWORK|speed: 3.0 s a photo
+NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
