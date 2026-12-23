@@ -67,21 +67,26 @@ import kotlin.random.Random
 fun ScenesScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    var photo by remember { mutableStateOf<Bitmap?>(null) }
-    var person by remember { mutableStateOf<Bitmap?>(null) }
-    var scene by remember { mutableStateOf<Scenes.Scene?>(null) }
-    var cartoon by remember { mutableStateOf(true) }
-    var seed by remember { mutableIntStateOf(1) }
-    var result by remember { mutableStateOf<Bitmap?>(null) }
-    var working by remember { mutableStateOf(false) }
-    var note by remember { mutableStateOf<String?>(null) }
-    var fetching by remember { mutableStateOf<Float?>(null) }
-    var again by remember { mutableStateOf<Uri?>(null) }
+    // Kept while a job runs, so leaving the page or Tenzy loses nothing and says when it's done.
+    val page = com.handytools.app.tools.rememberKeptPage("scenes")
+    var photo by page.keep("photo") { mutableStateOf<Bitmap?>(null) }
+    var person by page.keep("person") { mutableStateOf<Bitmap?>(null) }
+    var scene by page.keep("scene") { mutableStateOf<Scenes.Scene?>(null) }
+    var cartoon by page.keep("cartoon") { mutableStateOf(true) }
+    var seed by page.keep("seed") { mutableIntStateOf(1) }
+    var result by page.keep("result") { mutableStateOf<Bitmap?>(null) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var note by page.keep("note") { mutableStateOf<String?>(null) }
+    /** The better cut-out is on its way; the rough one is on the page meanwhile. */
+    var coming by page.keep("coming") { mutableStateOf(false) }
+    var before by page.keep("before") { mutableStateOf<Bitmap?>(null) }
+    val turn = page.keep("turn") { java.util.concurrent.atomic.AtomicInteger() }
+    var again by page.keep("again") { mutableStateOf<Uri?>(null) }
 
     fun draw() {
         val p = person ?: return; val s = scene ?: return
         working = true
-        scope.launch {
+        page.scope.launch {
             result = withContext(Dispatchers.Default) { runCatching { SceneArt.draw(s, p, cartoon, seed) }.getOrNull() }
             working = false
             if (result == null) note = I18n.t("Couldn't draw that one — try another scene.")
@@ -89,19 +94,25 @@ fun ScenesScreen() {
     }
 
     fun take(u: Uri) {
-        working = true; note = null; result = null; person = null; again = null
-        scope.launch {
+        val me = turn.incrementAndGet()
+        working = true; note = null; result = null; person = null; again = null; coming = false; before = null
+        page.long {
             val img = withContext(Dispatchers.IO) { MediaEngine.loadImage(ctx, u, 1400)?.bitmap }
-            if (img == null) { working = false; note = I18n.t("That photo couldn't be opened."); return@launch }
+            if (img == null) { working = false; note = I18n.t("That photo couldn't be opened."); return@long }
             photo = img
-            val cut = Cutout.of(ctx, img) { p -> scope.launch { fetching = p } }
-            fetching = null
-            person = (cut as? Cutout.Result.Cut)?.bitmap
+            fun ended(r: Cutout.Result) { note = I18n.t(if (r == Cutout.Result.Nothing) "No one stood out clearly in that photo. Try one where the person stands clear of the background." else Cutout.message(r)!!)
+                again = if (r == Cutout.Result.Nothing) null else u }
+            val first = Cutout.first(ctx, img); val rough = (first as? Cutout.Result.Cut)?.rough == true
+            person = (first as? Cutout.Result.Cut)?.bitmap
             working = false
-            if ((cut as? Cutout.Result.Cut)?.rough == true) note = I18n.t(Cutout.ROUGH)
-            if (person == null) { note = I18n.t(if (cut == Cutout.Result.Nothing) "No one stood out clearly in that photo. Try one where the person stands clear of the background." else Cutout.message(cut)!!)
-                again = if (cut == Cutout.Result.Nothing) null else u }
-            else if (scene != null) draw()
+            if (person != null && scene != null) draw()
+            if (first != null && !rough) { if (person == null) ended(first); return@long }
+            coming = true
+            val better = if (Cutout.wait(ctx)) Cutout.of(ctx, img) else Cutout.Result.NotDownloaded
+            if (me != turn.get()) return@long          // another photo was picked meanwhile
+            coming = false
+            if (better is Cutout.Result.Cut && !better.rough) { if (rough) before = person; person = better.bitmap; if (scene != null) draw() }
+            else if (rough) note = I18n.t(Cutout.ROUGH) else ended(better)
         }
     }
     val camera = rememberCamera { take(it) }
@@ -116,8 +127,12 @@ fun ScenesScreen() {
         }
         note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = com.handytools.app.ui.HandyColors.Danger, modifier = Modifier.padding(top = 6.dp).testTag("scenes-note")) }
         again?.let { u -> if (!working) HSecondaryButton("Try again", Modifier.padding(top = 6.dp).testTag("scenes-again")) { take(u) } }
-        if (working) WorkProgress(if (fetching != null) "Getting the cut-out ready (once)…" else if (person == null) "Cutting out the person…" else "Drawing your scene…")
-        fetching?.let { f -> com.handytools.app.ui.ThinBar(progress = { f }, Modifier.fillMaxWidth().height(6.dp)) }
+        if (working) WorkProgress(if (person == null) "Cutting out the person…" else "Drawing your scene…")
+        if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = person != null, modifier = Modifier.padding(top = 8.dp))
+        before?.let { was -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(I18n.t("The better cut-out is here."), Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+            HTextButton("Use the first one", Modifier.testTag("scenes-first")) { person = was; before = null; draw() }
+        } }
         val r = result
         if (r != null) {
             Spacer(Modifier.height(10.dp))
