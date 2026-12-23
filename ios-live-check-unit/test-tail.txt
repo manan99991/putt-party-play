@@ -1,40 +1,40 @@
-2026-12-23 00:57:10.954469-0600 HandyTools[77879:1372301] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.954504-0600 HandyTools[77879:1372301] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.964096-0600 HandyTools[77879:1372311] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.964141-0600 HandyTools[77879:1372311] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.974352-0600 HandyTools[77879:1372318] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.974392-0600 HandyTools[77879:1372318] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.985383-0600 HandyTools[77879:1372325] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.985415-0600 HandyTools[77879:1372325] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.996024-0600 HandyTools[77879:1372332] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.996060-0600 HandyTools[77879:1372332] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.998396-0600 HandyTools[77879:1372339] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:10.998429-0600 HandyTools[77879:1372339] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.002261-0600 HandyTools[77879:1372346] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.002295-0600 HandyTools[77879:1372346] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.005530-0600 HandyTools[77879:1372353] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.005564-0600 HandyTools[77879:1372353] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.009819-0600 HandyTools[77879:1372360] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.009853-0600 HandyTools[77879:1372360] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.014947-0600 HandyTools[77879:1372367] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.014977-0600 HandyTools[77879:1372367] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.817020-0600 HandyTools[77879:1371119] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:11.817551-0600 HandyTools[77879:1371119] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:11.947627-0600 HandyTools[77879:1372407] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.947682-0600 HandyTools[77879:1372407] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.952335-0600 HandyTools[77879:1371388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:11.952432-0600 HandyTools[77879:1371388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:11.952609-0600 HandyTools[77879:1371388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:11.952919-0600 HandyTools[77879:1371388] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.952948-0600 HandyTools[77879:1371388] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 00:57:11.953172-0600 HandyTools[77879:1371388] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3337
-2026-12-23 00:57:11.953250-0600 HandyTools[77879:1371388] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5051
-2026-12-23 00:57:11.960928-0600 HandyTools[77879:1372415] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:680
-2026-12-23 00:57:12.637218-0600 HandyTools[77879:1370737] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 00:57:12.637793-0600 HandyTools[77879:1370737] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (9.888 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
-2026-12-23 00:57:13.050976-0600 HandyTools[77879:1371513] [default] CSU exception: Failed to create espresso context.
-2026-12-23 00:57:13.081265-0600 HandyTools[77879:1371394] [General] Nil tableMap buffer in extractTableBoxes.
-2026-12-23 00:57:13.697496-0600 HandyTools[77879:1371393] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-23 00:57:13.697563-0600 HandyTools[77879:1371393] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
+Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.000 seconds).
+Test Suite 'VideoSoundTests' passed at 2026-12-23 01:07:03.698.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.764 (1.765) seconds
+Test Suite 'VideoTests' started at 2026-12-23 01:07:03.698.
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
+Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
+Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
+Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
+Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.000 seconds).
+Test Suite 'VideoTests' passed at 2026-12-23 01:07:03.726.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.027 (0.028) seconds
+Test Suite 'VoiceFXTests' started at 2026-12-23 01:07:03.726.
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
+2026-12-23 01:07:03.823050-0600 HandyTools[77879:1392691] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 01:07:03.823115-0600 HandyTools[77879:1392691] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.276 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (1.262 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (0.607 seconds).
+Test Suite 'VoiceFXTests' passed at 2026-12-23 01:07:05.872.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.145 (2.146) seconds
+Test Suite 'VoiceMemoTests' started at 2026-12-23 01:07:05.872.
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testEachSpokenLanguageIsOfferedOnceYoursFirst]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' started.
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheClockCountsAcrossPauses]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VoiceMemoTests testTheRecorderTellsTheClockWhenItOpened]' started.
+2026-12-23 01:07:05.880709-0600 HandyTools[77879:1320027] [AVAudioSession Hang Risk]     AVAudioSession_iOS.mm:978   __delegate_identifier__:Performance Diagnostics__:::____message__:This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+2026-12-23 01:07:05.896299-0600 HandyTools[77879:1393000] [aqme] iOSSimulatorAudioDevice-77879-0: Abandoning I/O cycle because reconfig pending
+2026-12-23 01:07:05.898475-0600 HandyTools[77879:1320027]       HALC_ShellObject.mm:280    HALC_ShellObject::HasProperty: call to the proxy failed, Error: -308 (\M^?\M^?\M-~\M-L)
+2026-12-23 01:07:05.942657-0600 HandyTools[77879:1326948]             HALSystem.cpp:2278   AudioObjectPropertiesChanged: no such object
