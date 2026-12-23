@@ -411,7 +411,7 @@ fun StickerMakerScreen() {
                                 if (th != null) Image(th.asImageBitmap(), null, Modifier.fillMaxSize().padding(6.dp), contentScale = ContentScale.Fit)
                                 else CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                             }
-                            Text(t(p.name), fontSize = 12.sp, maxLines = 1, color = if (on) HandyColors.Accent else MaterialTheme.colorScheme.onBackground)
+                            com.handytools.app.ui.WholeWords(t(p.name), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp), maxLines = 2, color = if (on) HandyColors.Accent else MaterialTheme.colorScheme.onBackground)
                         }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }

@@ -27,7 +27,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     BUSINESS_CARD("businessCard", "Make a contact", Kind.TEXT, Kind.FILE, "Turns card text into a contact file."),
     CALENDAR_EVENT("calendarEvent", "Make a calendar event", Kind.TEXT, Kind.FILE, "Turns event text into a calendar file."),
     ACTION_ITEMS("actionItems", "Find tasks", Kind.TEXT, Kind.TEXT, "Pulls out the things someone has to do."),
-    HIDE_SENSITIVE("hideSensitive", "Hide faces and numbers", Kind.IMAGE, Kind.PHOTO_FILE, "Covers faces and personal numbers."),
+    HIDE_SENSITIVE("hideSensitive", "Hide faces and writing", Kind.IMAGE, Kind.PHOTO_FILE, "Covers faces and everything written, as Hide faces and location does. Or only the faces, or faces and numbers."),
     CLEAN_TEXT("cleanText", "Tidy text", Kind.TEXT, Kind.TEXT, "Removes extra spaces, blank gaps and repeated lines."),
     PULL_DETAILS("pullDetails", "Find links, emails, phones", Kind.TEXT, Kind.TEXT, "Lists every web link, email address and phone number."),
     MAKE_TABLE("makeTable", "Text to spreadsheet", Kind.TEXT, Kind.FILE, "Turns rows of text into a spreadsheet (CSV) file."),
@@ -118,7 +118,11 @@ data class Step(val block: Block, val settings: Map<String, String> = emptyMap()
     /** What comes out when it's given [k]; null when it can't work with that. */
     fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
     /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
-    val title: String get() = com.handytools.app.I18n.t(block.title) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
+    /** What the step is called, in English: what is covered says how much of the photo is. */
+    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; else -> block.title }
+    /** What hiding covers: "all" is what the Hide faces and location page covers; page by page in a PDF only the personal numbers, or nothing would be left to read. */
+    val covers: String get() = settings["what"]?.takeIf { w -> TextTidy.HIDE_WHAT.any { it.first == w } } ?: if (each) "numbers" else "all"
+    val title: String get() = com.handytools.app.I18n.t(plain) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
 }
 
 /** The short "how this works" at the top of Build your own. Same three ideas and wording as iOS. */
@@ -486,7 +490,7 @@ object ChainTemplates {
         Chain("card-to-contact", "Turn a business card into a contact", listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD))),
         Chain("poster-to-event", "Turn a poster into a calendar event", listOf(Step(Block.READ_TEXT), Step(Block.CALENDAR_EVENT))),
         Chain("whiteboard-to-tasks", "Turn a whiteboard into a task list", listOf(Step(Block.READ_TEXT), Step(Block.ACTION_ITEMS))),
-        Chain("hide-sensitive", "Hide faces and numbers in a photo", listOf(Step(Block.HIDE_SENSITIVE))),
+        Chain("hide-sensitive", "Hide faces and writing in a photo", listOf(Step(Block.HIDE_SENSITIVE))),
         Chain("short-summary", "Sum up long text in 3 sentences", listOf(Step(Block.SUMMARIZE, mapOf("sentences" to "3")))),
         Chain("table-to-sheet", "Turn a photo of a table into a spreadsheet", listOf(Step(Block.READ_TEXT), Step(Block.MAKE_TABLE))),
         Chain("links-and-numbers", "Pull out links, emails and phone numbers", listOf(Step(Block.PULL_DETAILS))),
@@ -613,7 +617,7 @@ object ChainPlanner {
     }
 
     /** What "Describe it" answers: a tool to build ([chain]), what it can't do of what was asked ([cannot]), or the tool of Tenzy's own that does this ([tool]). */
-    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null, /** The tool of Tenzy's own that does the missing part. */ val elsewhere: PlanCheck.BuiltIn? = null)
+    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null, /** The tool of Tenzy's own that does the missing part. */ val elsewhere: PlanCheck.BuiltIn? = null, /** A locked PDF's password is asked for when the tool runs, and the new copy opens without one. */ val unlocks: Boolean = false)
 
     /** Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. */
     fun answer(ask: String): Answer {
@@ -633,7 +637,7 @@ object ChainPlanner {
             val (own, rest) = PlanSaid.apart(text, tool)
             if (own.isNotEmpty() && rest.isNotEmpty()) answer(rest).let { a -> if (a.chain != null) return Answer(a.chain.copy(name = withEnding(autoName(a.chain), a.chain.finish)), a.sure, (heard.missing + own.map { "“$it”" } + a.cannot).distinct(), elsewhere = tool) }
         }
-        PlanCheck.builtIn(text)?.let { return if (heard.missing.isEmpty()) Answer(null, true, tool = it) else Answer(null, false, heard.missing + "the rest is a job for one tool: ask for it by itself") }
+        PlanCheck.builtIn(text)?.let { return if (heard.missing.isEmpty()) PlanSaid.second(text, it).let { o -> Answer(null, true, o.first, it, o.second) } else heard.route?.let { r -> Answer(null, true, listOf("“$text”"), PlanCheck.BuiltIn(r), it) } ?: Answer(null, false, heard.missing + "the rest is a job for one tool: ask for it by itself") }
         var plain = text; var s = " " + PlannerWords.tidy(PlanReader.english(text)) + " "; val extra = ArrayList(heard.missing)
         // Something no step does, beside something they do: the rest is built, and this is named.
         if (PlanComplete.hopeless(s)) {
@@ -643,19 +647,25 @@ object ChainPlanner {
         }
         val (c, sure) = guess(plain) ?: return Answer(null, false, extra + PlanComplete.beyond(s))
         if (c.steps.any { it.only != null || it.each }) return Answer(c, sure, extra)
-        val done = PlanComplete.finish(c, plain)
+        // Pages, but not which: they're picked by eye on the page made for it. The step would keep them all.
+        if (c.steps.any { it.block == Block.PDF_PAGES && it.settings["pages"].isNullOrBlank() } && !c.combine) return Answer(null, true, extra, PlanCheck.BuiltIn("pdfpages"))
+        val done = PlanComplete.finish(c, plain).let { d ->
+            // The bar: every step asked for by a word, and the thing named is the thing it starts from.
+            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(PlanProof.counted(s, PlanProof.covering(s, it)), d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
         if (!sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, extra + done.cannot)
         val clean = s.trim()
+        // Every tool that starts from a PDF opens a locked one with its password first, so the password coming off needs no step.
+        val unlocks = heard.route == "pdfprotect" && done.chain.start == Kind.PDF; if (unlocks) extra -= "taking a password off a PDF"
         if (PlanSaid.leftOver(clean, done.chain, whole).let { it.size == 1 && done.chain.steps.size == 1 && done.chain.steps[0].block in listOf(Block.SPEECH_TEXT, Block.VIDEO_SHRINK) && it[0].length >= minOf(clean.length, 60) }) return Answer(null, false, listOf("“$whole”"))
         // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
         if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
         // Several photos into one PDF is one file, however the plan was reached.
         val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
-        val said = (extra + done.cannot + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
+        val said = (extra + done.cannot + PlanProof.extras(clean, done.chain) + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
         val cannot = said + if (!sure && said.isEmpty()) listOf("exactly what you described (this is the closest)") else emptyList()
         val name = if (cannot.isEmpty() && !turned) toolName(whole, done.chain) else autoName(done.chain)
-        return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) })
+        return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) }.takeIf { !unlocks }, unlocks = unlocks)
     }
 
     /** A name that leaves out the sending isn't what was asked: "Write out what is said, then email it". */
@@ -679,11 +689,11 @@ object ChainPlanner {
         if (!photoFirst && first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
         if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block }) &&
             // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
-            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first
+            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first.first to (first.second || read.said && first.first.steps.map { it.block }.toSet() == steps.map { it.block }.toSet())
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
-        val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several)\b""").containsMatchIn(clean)
+        val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b""").containsMatchIn(clean)
         c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
-            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
+            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } && Regex("""\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b""").containsMatchIn(clean) || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
         return c.copy(name = toolName(ask, c)) to true
     }
 
@@ -772,7 +782,7 @@ object ChainPlanner {
             blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
             blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
-            else -> blocks[i].title
+            else -> chain.steps[i].plain
         }
         return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
     }
@@ -794,10 +804,11 @@ object ChainPlanner {
 
         // Just for fun. These requests name exactly what they want, so they are read before anything else.
         val film = has("video", " clip", "movie", "footage", "live photo")
+        if (Regex("""\b(?:both|two|2) sides\b.{0,50}\b(?:one|same|single|a) (?:page|sheet)\b|\b(?:one|same|single) (?:page|sheet)\b.{0,50}\b(?:both|two) sides\b""").containsMatchIn(s)) ChainTemplates.all.firstOrNull { it.id == "id-both-sides" }?.let { return it.copy(id = UUID.randomUUID().toString()) }
         if (has("boomerang")) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "boomerang"))))
         // "Post on TikTok", "make it a reel", "upload to YouTube Shorts": made ready for that platform, then the app opens.
         postPlatform(s)?.let { platform ->
-            if (!has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
+            if (!has(" qr", " link", " code", "thumbnail", " still ") && !has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
                 (film || has("post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"))) return made(listOf(Step(Block.POST_TO, mapOf("platform" to platform))))
         }
         // "Christmas video", "add fireworks to my clip", "Diwali greeting video": decorate it for that celebration.
@@ -810,7 +821,7 @@ object ChainPlanner {
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
-        if (has("collage")) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
+        if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))
         if (has("mosaic") || (has("emoji") && has("made of", "out of", "made from", "rebuild", " art "))) return made(listOf(Step(Block.EMOJI_MOSAIC)))
@@ -884,7 +895,7 @@ object ChainPlanner {
             if (has("words", "text from", "text out", "copy the text", "read the pdf")) return made(listOf(Step(Block.PDF_TEXT)))
             val p = ArrayList<Step>()
             val join = has("merge", "join", "combine", "into one")
-            if (join || has("page ", "pages", "split", "extract")) p.add(Step(Block.PDF_PAGES, mapOf("pages" to if (!join && has("first page")) "1" else "")))
+            if (join || has("page ", "pages", "split", "extract")) p.add(Step(Block.PDF_PAGES, mapOf("pages" to if (join) "" else if (has("first page")) "1" else PlanReader.pages(s))))
             if (has("shrink", "smaller", "compress", "reduce", "under ", " mb", "email")) p.add(Step(Block.PDF_SHRINK, mapOf("mb" to (number(s, "mb", "megabyte") ?: 5).toString())))
             if (has("password", "lock", "protect", "encrypt")) p.add(Step(Block.PDF_LOCK, mapOf("password" to "")))
             if (p.isNotEmpty()) return made(p, combine = join)
@@ -1022,7 +1033,39 @@ object PlannerWords {
         "chinese japanese korean russian turkish dutch polish indonesian vietnamese thai ukrainian boomerang reverse backwards motion slowmo speed faster timelapse meme memes stickers emoji emojis mosaic slideshow funny sketch pencil drawing cartoon comic chipmunk helium comparison black white").split(" ").toSet()
 
     /** Ordinary words that sit one letter away from a word above and must never be "corrected" into it. */
-    val REAL: Set<String> = ("shorter longer write wrote written writes bright brighter darker lighter bigger larger louder quieter slower older younger thinner lecture picnic birthday wedding mother father sister brother daughter teacher doctor customer garden kitchen beach forest mountain river ocean music dance dinner lunch breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours green yellow orange purple brown square circle round corner middle center front behind below inside outside third fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty wrong broken fixed found heavy early twice least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
+    /** Real words that stand one slip from a word above and aren't it: "contract" is no contact, "films" are no files. From the commonest words of six languages. */
+    private val OTHERS: Set<String> = ("acciones actin addio aktion alluded arabia auction auctioned auctions audit audited auditing audits backward backyard berichten blanc bland bleed " +
+        "bleeding bleeds blick blink blinked blinking block blocked blocking blocks brachten bread brewed brightest brightly brightness brighton captains " +
+        "captives cared caution cautioned cautious cheater cheaters chiese chinoise cinese cleaner cleaners cleanser cleansing cleared cleaver collagen " +
+        "collapse collapses colleague colleagues college colleges columbus column columnist combing comin companion companions comparaison compares compassion " +
+        "complessa complessi complesso comprise comprises concert concerted concerti concerto concerts conducts congress connects constant constantes constants " +
+        "contains contamos contatos contents contests contexts contract contracted contracting contracts contrast contrasted contrasting contrasts contrats " +
+        "convent converge converse convicts convient convierte couvert covert crean crear dante dealt decade decades decal decide decides delegate delegates " +
+        "delicate depleted descreve detail detalles ditch ditched ditches ditching dokument doucement drafting dragging draining dreaming drowning durch durchs " +
+        "enfance entrance entrances excess excesses expanse expel expensive expresses facet facets facts fades fakes fanny fares fases fastened fates fatter " +
+        "feces fester fieles fills films fines fires fives fixes flames flies formulated foster fostered fostering fosters fotos foyer foyers freud friendlies " +
+        "funky geist germain germanic germany gorman headphones heide hindu hindus imagines improper improv improvise improvised incite indonesia informaciones " +
+        "informatics informational informative informato informazione informazioni italia japonesa japoneses joint joints koran korea lanes latter leder ledge " +
+        "leisten leiter lester letzter letztere letzteres licks liebsten liens lignes likes linen listed lister litter littered lives locating locke lunes " +
+        "lutter marge massage massages menge mensagens mensajes merle meses monies movin nodes noites nomes noses nummer paces pacte paige paints pares parte " +
+        "parted partes pasaporte pases passaporte passaporto passed passeport passes passiert pasta pastures pattes peinture peintures persona personalised " +
+        "personalized personnel peste photons pints pinturas piste pistes plage plages planes planet planets plank planks planned planning plans platt plotting " +
+        "pointe pointing pointless pointy police polishing ponts portait porter portoghese portrays poser posing poter potter pourrait primate primates prints " +
+        "profesional profesionales profession professions profissionais profissional project projected projecting projecto projectos projects prosecuted " +
+        "prosecuting prospect prospects protectors protest protested protesting protests proto provate proyecto proyectos puncture punishing qualify qualifying " +
+        "quantity quilt quite quitting react reacted reacting reacts ready rebel rebels receitas receives recurring reforming regarding remote repel reporting " +
+        "resorting retourne retraite retraites revel revere reversal reverted reward rewarded rewarding rewards reworked rewritten riduce rounding ruining " +
+        "runnin russia russland russlands sacan saeed scant scare scares seize sensibile sequence sequences shade shades shake shakes shale shame shane shapes " +
+        "shards shark sharks sharp sharper sharpness shave sheen sheep sheer shilling shire shore shores shortest shrine shrines shrunk sidewalk sidewalks " +
+        "sientes signatories silenced silencing sketchy skill skilled skills smallest smart snare snickers soares societal sorten sozial soziales space spacex " +
+        "spades spare spares speedy spices spied spill spilled spilling spills stall stalled stalling stalls stark starling starr starred starring stars " +
+        "startled startling starved starving stell stiles stirling stomp stomping stony stores storey storm stormed storming storms stormy straps stricken " +
+        "stricter strides strikers strikes striking stripe strives striving stuart stump stumps summaries suspicion suspicions swamp swamps sweet sweets tablet " +
+        "tablets tackling talks tally tanks teaching teachings thanking tracing trailing training transaction transactions transition transitioned " +
+        "transitioning transitions translating translational trapping trekking tricking trucking turin unload unloaded unloading unser unseres unter vista " +
+        "wards webseite weite whine whyte widen widened widening wilde woods works worlds worms ").trim().split(" ").toSet()
+
+    val REAL: Set<String> = ("silence silences shorter longer write wrote written writes bright brighter darker lighter bigger larger louder quieter slower older younger thinner lecture picnic birthday wedding mother father sister brother daughter teacher doctor customer garden kitchen beach forest mountain river ocean music dance dinner lunch breakfast recipe grocery shopping market travel flight hotel ticket money dollar euros pound salary apartment window floor chair letters colour color colors colours green yellow orange purple brown square circle round corner middle center front behind below inside outside third fourth fifth begin finish close opened paint printed border shape crown heart smile happy silly angry crazy pretty dirty wrong broken fixed found heavy early twice least extra enough double triple whole entire parts piece pieces stick stuck laminate mirror shirt shirts cover covers carton cosmic spend fasten notion store phone strap plane plate price point their there where which about would could should these those other after before every later thing things something anything everything people person month today tomorrow title state place right light night great small large please thanks really always never maybe while without within between through because again being doing going having making taking getting using wants wanted needs needed friend friends family client clients office house school second flame world paper print").split(" ").toSet()
 
     /** Words too general to tell one starter from another. */
     val PLAIN: Set<String> = ("photo photos picture pictures image images text video videos into from with that this your mine make turn want need have please some them then just only also file files thing something anything notes words page pages link links code list sheet").split(" ").toSet()
@@ -1046,7 +1089,7 @@ object PlannerWords {
      */
     fun fix(w: String): String {
         SHORT[w]?.let { return it }
-        if (w.length < 5 || w in VOCAB || w in REAL) return w
+        if (w.length < 5 || w in VOCAB || w in REAL || w in OTHERS) return w
         nearest(w)?.let { return it }
         for (ending in listOf("ing", "ed", "es", "s")) {
             if (!w.endsWith(ending) || w.length - ending.length < 5) continue

@@ -165,7 +165,7 @@ fun PostItScreen() {
                     val on = p.id in chosenIds
                     Box(Modifier.weight(1f)) {
                         Column(
-                            Modifier.fillMaxWidth().height(if (source == null) 92.dp else 74.dp).clip(RoundedCornerShape(14.dp))
+                            Modifier.fillMaxWidth().heightIn(min = if (source == null) 92.dp else 74.dp).clip(RoundedCornerShape(14.dp))
                                 .background(if (on) Handy.palette.accentSoft else MaterialTheme.colorScheme.surface)
                                 .border(BorderStroke(if (on) 2.dp else 1.dp, if (on) Handy.palette.accent else Handy.palette.border), RoundedCornerShape(14.dp))
                                 .clickable(enabled = !working) { toggle(p.id) }
@@ -174,10 +174,10 @@ fun PostItScreen() {
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                         ) {
                             Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(Color(p.tint)), contentAlignment = Alignment.Center) {
-                                Text(p.name.first().toString(), color = Color.White, fontSize = 16.sp)
+                                Text(p.name.first().toString(), color = Color.White, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 16.dp.toSp() })
                             }
                             Spacer(Modifier.height(4.dp))
-                            Text(I18n.t(p.name), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
+                            com.handytools.app.ui.WholeWords(I18n.t(p.name), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
                         }
                         if (on) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(18.dp).clip(CircleShape).background(Handy.palette.accent), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Check, null, tint = com.handytools.app.ui.HandyColors.OnAccent, modifier = Modifier.size(12.dp))

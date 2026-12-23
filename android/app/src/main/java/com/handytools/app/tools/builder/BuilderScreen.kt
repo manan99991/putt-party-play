@@ -155,6 +155,7 @@ fun BuilderScreen() {
     var have by remember { mutableStateOf<Kind?>(null) }     // "What do you have?": narrows the starters
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
+    var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
@@ -204,8 +205,9 @@ fun BuilderScreen() {
         com.handytools.app.ui.SolidDialog({ offer = null }) {
             Column(Modifier.fillMaxWidth().padding(20.dp).testTag("built-in-offer"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
-                Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb.orEmpty()), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: if (o.route == "ask") "Ask your stuff" else "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb ?: if (o.route == "ask") "Answers from what you keep in Tenzy. The Vault stays closed." else ""), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
                 HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; if (many.isNotEmpty()) com.handytools.app.tools.ToolInbox.give(ctx, o.route, many); openRoute?.invoke(o.route) }
                 com.handytools.app.ui.HTextButton("Not now", Modifier.fillMaxWidth()) { offer = null }
             }
@@ -228,12 +230,12 @@ fun BuilderScreen() {
         if (remindOffer != null) { note = null; return }
         val a = ChainPlanner.answer(ask)
         // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
-        if (a.tool != null) { note = null; offer = a.tool; return }
+        if (a.tool != null) { note = null; offer = a.tool; offerNot = notDone(a); return }
         val c = a.chain
         if (c != null) {
             editHint = when {
-                a.cannot.isNotEmpty() -> com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
-                    (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
+                a.cannot.isNotEmpty() -> notDone(a)
+                a.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
                 !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                 // A condition that can't sit on any step isn't dropped in silence.
                 c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
@@ -445,8 +447,10 @@ fun BuilderScreen() {
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
+                Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
                 Text(com.handytools.app.I18n.t("No tool does that, but Tenzy can remind you."), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
                 HPrimaryButton("Set this reminder", Modifier.fillMaxWidth().testTag("builder-remind-set")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminderSet = r; ask = ""; remindOffer = null }
+                }
             }
         }
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null } }
@@ -642,11 +646,12 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         chain.steps.forEachIndexed { i, s ->
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                    Text("${i + 1}. ${com.handytools.app.I18n.t(s.block.title)}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
+                    Text("${i + 1}. ${com.handytools.app.I18n.t(s.plain)}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
                     Text(com.handytools.app.I18n.t(s.block.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     StepRuleRow(s, chain.given(i)) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     StepSettings(s) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
-                    PreviewStrip(previews.getOrNull(i))
+                    // A step with nothing to try it on would only say its own line again.
+                    PreviewStrip(previews.getOrNull(i).takeUnless { it is Preview.Doc && it.d == com.handytools.app.I18n.t(s.block.blurb) })
                     Row {
                         if (i > 0) TextButton({ chain = chain.copy(steps = chain.steps.toMutableList().also { it.add(i - 1, it.removeAt(i)) }) }) { Text(com.handytools.app.I18n.t("Up")) }
                         if (i < chain.steps.size - 1) TextButton({ chain = chain.copy(steps = chain.steps.toMutableList().also { it.add(i + 1, it.removeAt(i)) }) }) { Text(com.handytools.app.I18n.t("Down")) }
@@ -903,6 +908,7 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         // Every choice on the page at once, wrapping onto more lines — never a sideways scroll.
         Block.VIDEO_SPEED -> ChoiceChips(TextTidy.SPEEDS.map { it.first to it.second },
             TextTidy.SPEEDS.firstOrNull { it.first == s.settings["speed"] }?.first ?: "slow") { set("speed", it) }
+        Block.HIDE_SENSITIVE -> ChoiceChips(TextTidy.HIDE_WHAT, s.covers) { set("what", it) }
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },
             TextTidy.VOICES.firstOrNull { it.first == s.settings["voice"] }?.first ?: "chipmunk") { set("voice", it) }
@@ -1035,7 +1041,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             run.lines = if (tool.steps.size > 1 || r.lines.any { it.mark is ChainRunner.Mark.NotNeeded }) r.lines else emptyList()
             run.point = r.checkpoint
             val made = r.result?.takeIf { r.completed }
-            if (made != null) { result = made; keep(made); message = r.caution } else message = r.why ?: "Stopped."
+            if (made != null) { result = made; keep(made); message = r.caution ?: noSmaller(ctx, tool, input, made) } else message = r.why ?: "Stopped."
             busy = false
             if (!rough.yes) return@work
             // Shown at once, made without Google's cut-out: when that is here, the same steps again and the better one in its place.
@@ -1084,6 +1090,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (clips.size < n) message = com.handytools.app.I18n.fmt("%d of %d couldn't be used and were left out.", n - clips.size, n)
         return true
     }
+    // Locked PDFs are asked for their password, one after another, and what comes back is used in their place.
+    val opened = remember { HashMap<Uri, Uri>() }
+    var shut by remember { mutableStateOf<Triple<File, String, (Uri) -> Unit>?>(null) }
+    suspend fun locked(u: Uri): File? = withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.copy(ctx, u)?.let { f -> if (com.handytools.app.tools.pdf.PdfSecure.isLocked(ctx, f)) f else { f.delete(); null } } }
     var waiting by remember { mutableStateOf<List<Uri>>(emptyList()) }; var waitingKind by remember { mutableStateOf(Kind.IMAGE) }
     /** [quietly]: the same again with the finer cut-out, with the first results staying on the page until the new ones are there. */
     fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE, quietly: Boolean = false) {
@@ -1110,9 +1120,12 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             var joinable = chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook
             noun = if (kind == Kind.IMAGE) "Photo" else "File"
             val keptSmall = ArrayList<Payload>(); val pdfs = ArrayList<ByteArray>()
-            picked.forEachIndexed { i, uri ->
+            if (kind == Kind.PDF) for (u in picked) if (u !in opened) locked(u)?.let { f ->
+                busy = false; progress = ""; shut = Triple(f, ManyRun.name(ctx, u).removeSuffix(".pdf")) { free -> opened[u] = free; shut = null; runBatch(uris, kind, quietly) }; return@work }
+            picked.forEachIndexed { i, one ->
+                val uri = opened[one] ?: one
                 progress = com.handytools.app.I18n.t("Working…") + " ${i + 1} " + com.handytools.app.I18n.t("of") + " ${picked.size}"
-                val name = withContext(Dispatchers.IO) { ManyRun.name(ctx, uri) }
+                val name = withContext(Dispatchers.IO) { ManyRun.name(ctx, one) }
                 val given = ManyRun.open(ctx, uri, kind)
                 if (given == null) { out.add(BatchItem(i + 1, note = "Couldn't open this one.", name = name)); if (!quietly) batch = out.toList(); return@forEachIndexed }
                 when (val r = if (perPage.steps.isEmpty()) Outcome.Done(ManyRun.asFile(ctx, given)) else withContext(rough) { ChainRunner.run(perPage, given) }) {
@@ -1124,8 +1137,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                             is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { b -> withContext(Dispatchers.Default) { hold(b) } } ?: run { joinable = false }
                             else -> joinable = false
                         }
-                        val had = (given as? Payload.Pic)?.size ?: 0L; val got = (r.value as? Payload.Doc)?.bytes?.size?.toLong() ?: 0L
-                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.all { it.block == Block.SHRINK }) shrunk(had, got, perPage.steps[0]) else null))
+                        val had = weight(ctx, given); val got = weight(ctx, r.value)
+                        out.add(BatchItem.of(i + 1, r.value, dir, name, if (had > 0 && got > 0 && perPage.steps.all { it.block in SHRINKS }) shrunk(had, got, perPage.steps[0]) else null))
                     }
                     is Outcome.Stopped -> out.add(BatchItem(i + 1, note = r.why, name = name))
                 }
@@ -1223,6 +1236,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (!one) { runBatch(uris, kind); return }
         busy = true; message = null
         scope.launch {
+            if (kind == Kind.PDF) locked(uris[0])?.let { f -> busy = false; shut = Triple(f, ManyRun.name(ctx, uris[0]).removeSuffix(".pdf")) { free -> shut = null; take(listOf(free), kind) }; return@launch }
             val p = ManyRun.open(ctx, uris[0], kind)
             if (p != null) go(p) else { busy = false; message = if (kind == Kind.IMAGE) "That photo couldn't be opened. Try another." else "That file couldn't be opened. Try another." }
         }
@@ -1355,6 +1369,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             Text(if (chain.combine) com.handytools.app.I18n.t("Pick or scan as many pages as you need. They all go into one PDF.") else if (chain.collage) com.handytools.app.I18n.f("Pick up to %@ photos. They are laid out as one picture.", MAX_BATCH) else if (chain.gif) com.handytools.app.I18n.f("Pick up to %@ photos. They play one after another as a GIF.", MAX_BATCH) else if (chain.versus) com.handytools.app.I18n.t("Pick two photos: the before, then the after.") else if (chain.flipbook) com.handytools.app.I18n.t("Pick 2–20 photos. They flip like the pages of a book.") else com.handytools.app.I18n.f("Pick one, or up to %@ at once. Each one gets the same steps.", MAX_BATCH), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         }
+        shut?.let { (f, called, go) -> HCard(Modifier.fillMaxWidth().testTag("run-locked")) { Column(Modifier.padding(HandyTokens.Space16)) {
+            com.handytools.app.tools.pdf.PdfPassword(f, called, "This PDF is locked with a password. Type it to go on; your own file stays as it is.", go) } } }
         // What was made comes first; the ways to start again go under it. Written text stays where it is, to be changed and run again.
         val made = !busy && chain.start != Kind.TEXT && (result != null || batch.isNotEmpty())
         if (!made) ways()
@@ -1637,17 +1653,26 @@ internal class BatchItem(val n: Int, val file: File? = null, val text: String? =
         private fun made(n: Int, p: Payload, dir: File): BatchItem = try {
             when (p) {
                 is Payload.Words -> BatchItem(n, text = p.text, summary = "${p.text.length} characters")
-                is Payload.Pic -> File(dir, "Tenzy-$n.jpg").also { it.writeBytes(MediaEngine.jpeg(p.bmp, 92)) }.let { BatchItem(n, file = it, summary = "${it.length() / 1024} KB · JPG") }
-                is Payload.Clip -> p.uri.takeIf { it.scheme == "file" }?.path?.let { File(it) }?.takeIf { it.exists() }?.let { BatchItem(n, file = it, summary = "${it.length() / 1024} KB · VIDEO") } ?: BatchItem(n, note = "Couldn't save this result.")
-                is Payload.Doc -> File(dir, "Tenzy-$n.${p.ext}").also { it.writeBytes(p.bytes) }.let { BatchItem(n, file = it, summary = "${p.bytes.size / 1024} KB · ${p.ext.uppercase()}") }
+                is Payload.Pic -> File(dir, "Tenzy-$n.jpg").also { it.writeBytes(MediaEngine.jpeg(p.bmp, 92)) }.let { BatchItem(n, file = it, summary = "${MediaEngine.human(it.length())} · JPG") }
+                is Payload.Clip -> p.uri.takeIf { it.scheme == "file" }?.path?.let { File(it) }?.takeIf { it.exists() }?.let { BatchItem(n, file = it, summary = "${MediaEngine.human(it.length())} · ${it.extension.uppercase()}") } ?: BatchItem(n, note = "Couldn't save this result.")
+                is Payload.Doc -> File(dir, "Tenzy-$n.${p.ext}").also { it.writeBytes(p.bytes) }.let { BatchItem(n, file = it, summary = "${MediaEngine.human(p.bytes.size.toLong())} · ${p.ext.uppercase()}") }
             }
         } catch (_: Exception) { BatchItem(n, note = "Couldn't save this result.") }
     }
 }
 
+private val SHRINKS = setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK)
+private fun weight(ctx: Context, p: Payload): Long = when (p) { is Payload.Pic -> p.size; is Payload.Doc -> p.bytes.size.toLong(); is Payload.Clip -> MediaEngine.sizeOf(ctx, p.uri); else -> 0L }
+/** Said when a shrink had nothing to take away. */
+private fun noSmaller(ctx: Context, tool: Chain, had: Payload, got: Payload): String? =
+    if (tool.steps.lastOrNull()?.block in SHRINKS && tool.steps.size == 1 && weight(ctx, had).let { it > 0 && weight(ctx, got) >= it }) com.handytools.app.tools.power.Smaller.ALREADY else null
+/** The parts of a request nothing here does, by name, and the tool that does the first of them. Null when all of it is done. */
+private fun notDone(a: ChainPlanner.Answer): String? = if (a.cannot.isEmpty()) null else
+    com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
+        (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
 /** What shrinking did: from and to, or that it was small enough already. */
 private fun shrunk(had: Long, got: Long, s: Step): String =
-    if (had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))
+    if (got >= had || s.block == Block.SHRINK && had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))
     else MediaEngine.human(had) + " → " + MediaEngine.human(got)
 
 /** A step's choices as chips that wrap onto as many lines as they need (no sideways scrolling), the current one picked. */

@@ -184,7 +184,7 @@ object PaperPdfs {
             val first = read[ids.first()]?.second?.text.orEmpty()
             val name = fileName(title(first), pages.first { it.id == ids.first() }.taken)
             val f = File(dir, name)
-            runCatching { f.outputStream().use { pdf.writeTo(it) } }
+            runCatching { f.outputStream().use { pdf.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(f) }
             pdf.close()
             if (f.length() > 0) Doc(title(first).ifEmpty { com.handytools.app.I18n.t("Document") }, ids, f, pages.first { it.id == ids.first() }.taken, words) else null
         }

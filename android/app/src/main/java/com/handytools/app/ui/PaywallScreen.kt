@@ -155,6 +155,7 @@ private fun PlanRow(title: String, price: String, caption: String, badge: String
             }
             Text(caption, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        Spacer(Modifier.width(HandyTokens.Space8))
         Text(price, style = MaterialTheme.typography.titleMedium)
     }
 }

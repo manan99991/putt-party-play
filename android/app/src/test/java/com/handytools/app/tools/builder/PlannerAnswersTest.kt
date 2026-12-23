@@ -10,8 +10,8 @@ class PlannerAnswersTest {
         val a = ChainPlanner.answer(ask); val b = a.chain?.steps?.map { it.block.name }.orEmpty(); val said = "$ask -> ${a.tool?.route ?: b} cannot=${a.cannot}, wanted $need"
         if (need == "CANNOT") return if (a.chain == null || a.cannot.isNotEmpty()) null else said
         if (need.startsWith("@")) return if (a.tool?.route == need.drop(1)) null else said
-        val parts = need.removeSuffix("!").split("|"); val end = parts.getOrNull(1)
-        val fits = parts[0].split(",").all { x -> x.split("/").any { it in b } } && (end == null || a.chain?.finish?.kind == end) && (!need.endsWith("!") || a.cannot.isNotEmpty())
+        val parts = need.removeSuffix("!").removeSuffix("?").split("|"); val end = parts.getOrNull(1)
+        val fits = parts[0].split(",").all { x -> x.split("/").any { it in b } } && (end == null || a.chain?.finish?.kind == end) && (!need.endsWith("!") || a.cannot.isNotEmpty()) && (!need.endsWith("?") || a.unlocks && a.cannot.isEmpty())
         return if (fits) null else said
     }
     @Test fun theTestersJobs() { assertEquals(emptyList<String>(), PlannerCases.tester.mapNotNull { (a, n) -> wrong(a, n) }) }
@@ -22,9 +22,28 @@ class PlannerAnswersTest {
             wrong(ask, need) ?: never.split(",").filter { it in has }.takeIf { it.isNotEmpty() }?.let { "$ask -> $has" } ?: if (never == "!" && a.cannot.isNotEmpty()) "$ask -> cannot=${a.cannot}" else null
         })
     }
+    /** What is covered follows what was said. */
+    @Test fun whatIsHiddenIsWhatWasSaid() {
+        fun what(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.HIDE_SENSITIVE }.let { it.covers to it.plain }
+        assertEquals("faces" to "Hide faces", what("blur the faces in my photo")); assertEquals("all" to "Hide faces and writing", what("hide the number plate on my car photo"))
+        assertEquals("numbers" to "Hide faces and numbers", what("black out the account numbers on my bank statement and email it")); assertEquals("all", what("hide my name and address on this letter").first)
+    }
+    @Test fun oneSentenceIsOne() { assertEquals("1", ChainPlanner.answer("shorten this text to one sentence").chain!!.steps.first { it.block == Block.SUMMARIZE }.settings["sentences"]) }
+    /** The pages said are the pages kept: they were left empty, which keeps them all. */
+    @Test fun thePagesSaidAreKept() {
+        fun pages(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.PDF_PAGES }.settings["pages"]
+        assertEquals("3-5", pages("keep pages 3-5 of my pdf")); assertEquals("3-5", pages("split pdf pages 3-5")); assertEquals("2-9", pages("take pages 2 to 9 of this pdf and email them")); assertEquals("1, 4, 6", pages("keep pages 1, 4 and 6 of my pdf")); assertEquals("1", pages("keep only the first page of my pdf"))
+        assertEquals("", pages("join my pdfs into one"))
+    }
     @Test fun fasterIsNotSlower() {
         fun speed(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]
         assertTrue(speed("speed up my slow motion video")!!.startsWith("fast")); assertEquals("slow", speed("slow down my fast video"))
+    }
+    /** A real word is never taken for a slip of another; a slip still is. */
+    @Test fun realWordsStayAsTheyAre() {
+        for (w in listOf("contract", "silences", "films", "block", "sharp", "college", "planet", "quite", "project", "training", "sheep")) assertEquals(w, PlannerWords.fix(w).let { if (w == "silences" && it == "silent") "changed" else it })
+        assertEquals("receipt", PlannerWords.fix("reciept")); assertEquals("watermark", PlannerWords.fix("watermrk"))
+        assertEquals(listOf("“make it louder”"), ChainPlanner.answer("trim my recording and make it louder").cannot)       // the other tool's part is named
     }
     @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
     @Test fun everydayRequests() {
@@ -41,5 +60,5 @@ class PlannerAnswersTest {
     }
     /** Every tool it points to exists. */
     @Test fun theToolsAreReal() { val routes = com.handytools.app.ui.ALL_TOOLS.map { it.route }.toSet(); PlannerCases.tester.map { it.second }.filter { it.startsWith("@") }.forEach { assertTrue(it, it.drop(1) in routes) }
-        PlanCheck.routes.forEach { assertTrue("$it is a tool", it in routes || !com.handytools.app.tools.health.HealthTools.ON) } }
+        PlanCheck.routes.forEach { assertTrue("$it is a tool", it in routes || it == "ask" || !com.handytools.app.tools.health.HealthTools.ON) } }
 }

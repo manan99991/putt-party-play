@@ -58,7 +58,7 @@ object StitchExtras {
                 page.canvas.drawBitmap(img, Rect(0, y, img.width, y + h), RectF(0f, 0f, 595f, h * scale), null)
                 doc.finishPage(page)
             }
-            out.outputStream().use { doc.writeTo(it) }
+            out.outputStream().use { doc.writeTo(it) }; com.handytools.app.tools.fitit.PdfShrink.light(out)
             return slices.size
         } finally { doc.close() }
     }
