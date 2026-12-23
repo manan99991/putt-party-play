@@ -118,7 +118,7 @@ HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests
 HandyToolsTests/LanguageTests
-HandyToolsTests/EntryPointTests
+HandyToolsTests/SampleJobTests
 HandyToolsTests/ShareCheckTests
 HandyToolsTests/VideoGuideTests
 HandyToolsTests/SubFinderTests

@@ -174,6 +174,8 @@ final class StallTests: XCTestCase {
 /// The readings that failed in the long check, run right after everything above has hung, in the same process (its name puts it there).
 final class StallThenReadTests: XCTestCase {
     func testADimPhotoIsStillRead() async throws { try await RunCheckTests().testAnotherWayReadsADimPhoto() }
+    func testADimPhotoTheFinderMissesIsStillRead() async throws { try await RunCheckTests().testADimPhotoIsReadWhenTheReaderAndTheFinderBothMissIt() }
+    func testOneLineOfAReceiptIsStillNotAllOfIt() async throws { try await RunCheckTests().testOneLineOfAReceiptIsNotTakenForAllOfIt() }
     func testAReceiptsReturnDateIsStillFound() async throws { try await SampleJobTests().testRecentReceiptGetsAReturnByReminder() }
     func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
 }
