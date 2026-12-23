@@ -1,27 +1,27 @@
-            * {Back} @43,134,169,260
-            Video @477,166,604,227
-            Video @436,560,645,661
-            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,672,985,962
-            Your video @85,1031,282,1092
-            0:00 · — @85,1092,215,1153
-            Do one thing to it @53,1185,343,1246
-             {Shrink, selected} @53,1247,250,1358
-             {Trim} @271,1247,434,1373
-             {To MP4} @455,1247,672,1373
-             {Mute} @693,1247,866,1373
-             {Audio only} @53,1358,327,1484
-             {GIF} @348,1358,492,1484
-             {For social} @513,1358,766,1484
-            Must be under @53,1500,291,1561
-             {100 MB} @53,1562,276,1688
-             {25 MB, selected} @297,1562,497,1688
-             {16 MB} @518,1562,718,1688
-             {10 MB} @739,1562,939,1688
-             {8 MB} @53,1673,230,1799
-             {5 MB} @251,1673,428,1799
-             {2 MB} @449,1673,626,1799
-             {Shrink under 25 MB} @53,1825,1027,1962
-            Shrink under 25 MB @346,1863,734,1924
-             {Choose a different video} @53,1983,1027,2120
-            Choose a different video @303,2021,778,2082
-            Made on your phone — nothing is uploaded. @53,2157,719,2218
+            * {Back} @43,69,169,195
+            Video @477,101,604,162
+            Video @436,495,645,596
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,607,985,897
+            Your video @85,966,282,1027
+            0:00 · — @85,1027,215,1088
+            Do one thing to it @53,1120,343,1181
+             {Shrink, selected} @53,1182,250,1293
+             {Trim} @271,1182,434,1308
+             {To MP4} @455,1182,672,1308
+             {Mute} @693,1182,866,1308
+             {Audio only} @53,1293,327,1419
+             {GIF} @348,1293,492,1419
+             {For social} @513,1293,766,1419
+            Must be under @53,1435,291,1496
+             {100 MB} @53,1497,276,1623
+             {25 MB, selected} @297,1497,497,1623
+             {16 MB} @518,1497,718,1623
+             {10 MB} @739,1497,939,1623
+             {8 MB} @53,1608,230,1734
+             {5 MB} @251,1608,428,1734
+             {2 MB} @449,1608,626,1734
+             {Shrink under 25 MB} @53,1760,1027,1897
+            Shrink under 25 MB @346,1798,734,1859
+             {Choose a different video} @53,1918,1027,2055
+            Choose a different video @303,1956,778,2017
+            Made on your phone — nothing is uploaded. @53,2092,719,2153

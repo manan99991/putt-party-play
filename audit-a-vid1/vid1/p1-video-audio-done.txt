@@ -1,25 +1,27 @@
-            * {Back} @43,134,169,260
-            Video @477,166,604,227
-            Video @436,560,645,661
-            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,672,985,962
-             {Your video} @53,1031,221,1199
-            Your video @253,1054,450,1115
-            0:10 · 7.1 MB · 1920×1080 @253,1115,669,1176
-            Do one thing to it @53,1231,343,1292
-             {Shrink} @53,1293,250,1404
-             {Trim} @271,1293,434,1419
-             {To MP4} @455,1293,672,1419
-             {Mute} @693,1293,866,1419
-             {Audio only, selected} @53,1404,327,1530
-             {GIF} @348,1404,492,1530
-             {For social} @513,1404,766,1530
-            Saves just the sound as an M4A you can send, transcribe or set as a ringtone source. @53,1546,1027,1668
-             {Save the audio} @53,1710,1027,1847
-            Save the audio @396,1748,685,1809
-             {Choose a different video} @53,1868,1027,2005
-            Choose a different video @303,1906,778,1967
-            * {Play preview} @53,2047,179,2173
-            Play preview @211,2068,447,2116
-            88 KB @53,2173,147,2234
-             {Save} @53,2260,529,2274
-             {Share} @550,2260,1027,2274
+            * {Back} @43,69,169,195
+            Video @477,101,604,162
+            Video @436,495,645,596
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,607,985,897
+             {Your video} @53,966,221,1134
+            Your video @253,989,450,1050
+            0:10 · 7.1 MB · 1920×1080 @253,1050,669,1111
+            Do one thing to it @53,1166,343,1227
+             {Shrink} @53,1228,250,1339
+             {Trim} @271,1228,434,1354
+             {To MP4} @455,1228,672,1354
+             {Mute} @693,1228,866,1354
+             {Audio only, selected} @53,1339,327,1465
+             {GIF} @348,1339,492,1465
+             {For social} @513,1339,766,1465
+            Saves just the sound as an M4A you can send, transcribe or set as a ringtone source. @53,1481,1027,1603
+             {Save the audio} @53,1645,1027,1782
+            Save the audio @396,1683,685,1744
+             {Choose a different video} @53,1803,1027,1940
+            Choose a different video @303,1841,778,1902
+            * {Play preview} @53,1982,179,2108
+            Play preview @211,2003,447,2051
+            88 KB @53,2108,147,2169
+             {Save} @53,2195,529,2274
+            Save @243,2233,339,2274
+             {Share} @550,2195,1027,2274
+            Share @731,2233,846,2274

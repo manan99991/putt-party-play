@@ -1,0 +1,22 @@
+            * {Back} @43,69,169,195
+            Video @477,101,604,162
+            Video @436,495,645,596
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,607,985,897
+             {Your video} @53,966,221,1134
+            Your video @253,989,450,1050
+            0:10 · 7.1 MB · 1920×1080 @253,1050,669,1111
+            Do one thing to it @53,1166,343,1227
+             {Shrink} @53,1228,250,1339
+             {Trim} @271,1228,434,1354
+             {To MP4} @455,1228,672,1354
+             {Mute} @693,1228,866,1354
+             {Audio only} @53,1339,327,1465
+             {GIF} @348,1339,492,1465
+             {For social, selected} @513,1339,766,1465
+            Where will you post it? @53,1481,439,1542
+             {Reels · TikTok · Shorts · 9:16, selected} @53,1543,633,1669
+             {Square · 1:1} @654,1543,947,1669
+             {Portrait · 4:5} @53,1654,357,1765
+             {YouTube · 16:9} @378,1654,720,1780
+             {Fill the frame, selected} @53,1765,373,1891
+             {Show the whole video} @394,1765,867,1891

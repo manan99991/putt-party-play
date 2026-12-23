@@ -1,24 +1,24 @@
-            * {Back} @43,134,169,260
-            Video @477,166,604,227
-            Video @436,518,645,619
-            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,630,985,920
-             {Your video} @53,989,221,1157
-            Your video @253,1012,450,1073
-            0:10 · 7.1 MB · 1920×1080 @253,1073,669,1134
-            Do one thing to it @53,1189,343,1250
-             {Shrink} @53,1251,250,1362
-             {Trim} @271,1251,434,1377
-             {To MP4} @455,1251,672,1377
-             {Mute} @693,1251,866,1377
-             {Audio only} @53,1362,327,1488
-             {GIF, selected} @348,1362,492,1488
-             {For social} @513,1362,766,1488
-            First 3 s · Medium @53,1504,348,1565
-             {Small} @53,1676,239,1802
-             {Medium, selected} @260,1676,484,1802
-             {Large} @505,1676,689,1802
-             {Make a GIF} @53,1828,1027,1965
-            Make a GIF @431,1866,649,1927
-             {Choose a different video} @53,1986,1027,2123
-            Choose a different video @303,2024,778,2085
-            Made on your phone — nothing is uploaded. @53,2160,719,2221
+            * {Back} @43,69,169,195
+            Video @477,101,604,162
+            Video @436,495,645,596
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,607,985,897
+             {Your video} @53,966,221,1134
+            Your video @253,989,450,1050
+            0:10 · 7.1 MB · 1920×1080 @253,1050,669,1111
+            Do one thing to it @53,1166,343,1227
+             {Shrink} @53,1228,250,1339
+             {Trim} @271,1228,434,1354
+             {To MP4} @455,1228,672,1354
+             {Mute} @693,1228,866,1354
+             {Audio only} @53,1339,327,1465
+             {GIF, selected} @348,1339,492,1465
+             {For social} @513,1339,766,1465
+            First 3 s · Medium @53,1481,348,1542
+             {Small} @53,1653,239,1779
+             {Medium, selected} @260,1653,484,1779
+             {Large} @505,1653,689,1779
+             {Make a GIF} @53,1805,1027,1942
+            Make a GIF @431,1843,649,1904
+             {Choose a different video} @53,1963,1027,2100
+            Choose a different video @303,2001,778,2062
+            Made on your phone — nothing is uploaded. @53,2137,719,2198
