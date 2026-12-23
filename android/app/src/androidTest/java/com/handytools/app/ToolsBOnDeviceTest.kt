@@ -330,7 +330,7 @@ class ToolsBOnDeviceTest {
         try {
             go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); until { File(dir, "report.json").readText().contains("John Sample") }
             go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")
-            press("Make the report"); until { says("Send the report") }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
+            press("Make the report"); until { rule.onAllNodesWithText("Send the report").fetchSemanticsNodes().isNotEmpty() }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
             tap("accident-new"); until { says("Start a new report?") }; shot("accident-4-new"); tap("accident-new-yes"); until { there("accident-back") }; assertFalse(says("John Sample"))
             tap("accident-back"); until { says("John Sample") }; shot("accident-5-back")
         } finally { dir.deleteRecursively(); before.deleteRecursively() }
@@ -421,9 +421,9 @@ class ToolsBOnDeviceTest {
         fun put(mime: String, k: String, x: String) = ctx.contentResolver.insert(C, android.content.ContentValues().apply { put("raw_contact_id", raw); put("mimetype", mime); put(k, x) })
         put("vnd.android.cursor.item/name", "data1", "Marisel Listcheck"); put("vnd.android.cursor.item/phone_v2", "data1", "+1 555 010 0111")
         try {
-            go("contacts"); until { there("contacts-search") }; until { rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            go("contacts"); until { there("contacts-search") }; tap("finder-has_phone"); until { rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).onFirst().let { it.performScrollTo(); it.performClick() }; Thread.sleep(800)
-            val first = words().last { it.length > 3 }; log("contacts' list ends with $first"); solid(first, "list-5-contacts")
+            val first = words().first { it.startsWith("No email ·") }; log("contacts' list has $first"); solid(first, "list-5-contacts")
         } finally { runCatching { ctx.contentResolver.delete(android.provider.ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), "_id=?", arrayOf("$raw")) } }
     }
 }

@@ -237,6 +237,7 @@ GAP rows are CODE unless said: iPhone from docs/TOOL-UPGRADES.md and the Swift s
 | Home Inventory | Share as a spreadsheet | Done | theCartIsStillThereAndTheInventoryIsASheet |
 | Collage | Put a photo back; says how many didn't open | Done, and one photo alone is told it needs two | aPhotoTakenOutOfACollageGoesBack |
 | Put Me In | Make it move | Done: the picture opens in Animate | someonePutInAScene |
+| Contacts, Vault, Invoices, Price List | Lists that drop down | Bug 46: looked at in pictures and measured, one plain colour behind each | theListsInInvoicesAndThePriceListAreSolid, theListInTheVaultIsSolid, theListsInContactsAreSolid |
 | Price Check | The cart is kept; how many; tax; start over and back | Done | theCartIsStillThereAndTheInventoryIsASheet |
 | Price Check | Allergens on a label | In the build with the health tools only, on purpose (Google's rules for health apps) | |
 | Price List | From a photo of a list or menu | Done, checked before anything is added | aPhotoOfAPriceListIsTypedIn, PriceReadTest |
@@ -251,7 +252,7 @@ GAP rows are CODE unless said: iPhone from docs/TOOL-UPGRADES.md and the Swift s
 
 - The phone's own speech reader: that it hears people, in which languages, and that "one download" brings a language. The tests use a stand-in that answers with Android's own codes.
 - Whether Android lets Tenzy finish the cut-out's download after someone leaves on a phone that freezes apps quickly (Android 14 and newer, Samsung). It asks to be kept awake; the test left the app on Android 11 only.
-- The better cut-out by Google on a phone with little room or a slow connection; it was seen to arrive on one Play Store emulator.
+- Google's better cut-out arriving. On the Play Store emulator it is a matter of luck: in five runs the 20 MB came three times (68, 81 and 21 seconds), and twice Play services answered every request with its own internal error (8) for five to nine minutes, whether Tenzy stayed open or not. The emulator has no Google account; a real phone does, and may do better. Until it comes people keep the rough one, are told so, and the next photo asks again.
 - The camera: Color Vision's live picture in real light, scanning a licence, a price board on a wall.
 - The tuner with real instruments, the whistle in Find My Phone, the flashlight, speakers and water eject.
 - Walking back to the car: the arrow, the distance, and the parking alert's time while the phone sleeps.
