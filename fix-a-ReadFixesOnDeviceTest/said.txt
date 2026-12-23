@@ -1,8 +1,6 @@
+NEWWORK|cutout|cut out by Tenzy's person finder
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
 NEWWORK|cutout|no answer: 17: API: ModuleInstall.API is not available on this device. Connection failed with: Connec
-NEWWORK| page 1 as it is (22, 0), turned (22, 0)
-NEWWORK| page 2 as it is (0, 22), turned (0, 22)
-NEWWORK| page 3 as it is (22, 0), turned (22, 0)
 NEWWORK| heavy video 27000000

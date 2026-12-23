@@ -4,11 +4,8 @@ INSTRUMENTATION_STATUS: test=thePassportSheetIsGoneWhenAnotherJobIsChosen
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=onlyTheUpsideDownPageIsTurned
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in onlyTheUpsideDownPageIsTurned(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=onlyTheUpsideDownPageIsTurned
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=freeUpSpaceToTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=freeUpSpaceToTheEnd
@@ -23,44 +20,27 @@ INSTRUMENTATION_STATUS: test=aScanCutByHand
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose photo
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 4111 1111 1111 1111 shows at 241
 Error in aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: on the page: Choose photo
+java.lang.AssertionError: 4111 1111 1111 1111 shows at 241
 INSTRUMENTATION_STATUS: test=aCardNumberInFoursAndAWholePhoneNumberAreBlackedOut
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: test=aPageWithNoPriceIsNotWatched
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Watch a page
-Error in aPageWithNoPriceIsNotWatched(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: on the page: Watch a page
 INSTRUMENTATION_STATUS: test=aPageWithNoPriceIsNotWatched
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=shrinkPhotosToTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big photos
-Error in shrinkPhotosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: on the page: Find big photos
 INSTRUMENTATION_STATUS: test=shrinkPhotosToTheEnd
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=oneCardIsThePersonNotTheCompany
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Choose a photo or screenshot
-Error in oneCardIsThePersonNotTheCompany(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: on the page: Choose a photo or screenshot
 INSTRUMENTATION_STATUS: test=oneCardIsThePersonNotTheCompany
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=shrinkVideosToTheEnd
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Find big videos
-Error in shrinkVideosToTheEnd(com.handytools.app.ReadFixesOnDeviceTest):
-java.lang.AssertionError: on the page: Find big videos
 INSTRUMENTATION_STATUS: test=shrinkVideosToTheEnd
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError
-java.lang.AssertionError: on the page: Choose photo
-java.lang.AssertionError: on the page: Watch a page
-java.lang.AssertionError: on the page: Find big photos
-java.lang.AssertionError: on the page: Choose a photo or screenshot
-java.lang.AssertionError: on the page: Find big videos
+INSTRUMENTATION_STATUS_CODE: 0
+java.lang.AssertionError: 4111 1111 1111 1111 shows at 241
 FAILURES!!!
-Tests run: 10,  Failures: 6
+Tests run: 10,  Failures: 1
