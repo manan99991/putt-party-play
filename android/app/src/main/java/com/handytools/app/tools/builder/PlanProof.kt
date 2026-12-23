@@ -20,8 +20,8 @@ object PlanProof {
         s = s.replace(Regex("""\b(?:make|create|build|get|give|want|need|save|send|add)(?: me)? (?:a|an|one|some) (?:\w+ )?$any\b"""), " ")
         s = s.replace(Regex("""\b(?:and|then) (?:zip|pdf) (?:it|them)\b|\bin (?:a|one) (?:$PDF|$ZIP|$VIDEO)\b|\bon (?:my|the|a) $VIDEO call\b"""), " ")
         // The sound of a video, a live photo and "make it a pdf" are about the video, the clip in it, and the photo.
-        s = s.replace(Regex("""\b(?:it|them|this|that) (?:in)?(?:to )?(?:a |an |one )?$PDF\b|\bas (?:\w+ )?$PDF\b|\b$PDF (?:of|from|with|con|avec|mit|com) (?:my|the|a|an|these|this|\w+)\b"""), " ").replace(Regex("""\blive photos?\b"""), " video ")
-        if (Regex("""\b$VIDEO\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:audio|pictures?|photos?|images?|stills?|songs?)\b"""), " ")
+        s = s.replace(Regex("""\b(?:it|them) (?:in)?(?:to )?(?:a |an |one )?$PDF\b|\bas (?:\w+ )?$PDF\b|\b$PDF (?:of|from|with|con|avec|mit|com) (?:my|the|a|an|these|this|\w+)\b"""), " ").replace(Regex("""\blive photos?\b"""), " video ")
+        if (Regex("""\b$VIDEO\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:audio|lectures?|recordings?|podcasts?|pictures?|photos?|images?|stills?|songs?)\b"""), " ")
         return listOf("photo" to PHOTO, "video" to VIDEO, "audio" to AUDIO, "pdf" to PDF, "zip" to ZIP)
             .mapNotNull { (k, p) -> Regex("""\b$p\b""").find(s)?.let { k to it.range.first } }.minByOrNull { it.second }?.first
     }
@@ -104,6 +104,13 @@ object PlanProof {
         val kept = if (steps.size == c.steps.size) c else c.copy(steps = steps).takeIf { it.problem() == null && it.start == c.start } ?: return null
         return kept.takeIf { k -> k.steps.none { it.block == Block.PDF_PAGES && it.settings["pages"].isNullOrBlank() && !k.combine } }
     }
+    /** "In one sentence" is one sentence. */
+    fun counted(s: String, c: Chain): Chain {
+        val words = listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+        val m = Regex("""\b(\d{1,2}|${words.joinToString("|")}|a single) (?:\w+ )?(?:sentences?|lines?|points?|bullets?)\b""").find(" ${s.lowercase()} ") ?: return c
+        val n = m.groupValues[1].toIntOrNull() ?: (words.indexOf(m.groupValues[1]) + 1).takeIf { it > 0 } ?: 1
+        return c.copy(steps = c.steps.map { if (it.block == Block.SUMMARIZE) it.copy(settings = it.settings + ("sentences" to n.toString())) else it })
+    }
     /** "Blur the faces" covers the faces and leaves the writing; "the account numbers" leaves the rest of the page to read. */
     fun covering(s: String, c: Chain): Chain {
         val i = c.steps.indexOfFirst { it.block == Block.HIDE_SENSITIVE }; if (i < 0 || c.steps[i].settings["what"] != null) return c
@@ -119,8 +126,12 @@ object PlanProof {
     fun extras(s: String, c: Chain): List<String> {
         val t = " ${s.lowercase()} "; val has = c.steps.map { it.block }.toSet(); val out = ArrayList<String>()
         if (Block.TRANSLATE !in has) Regex("""\b(?:in|into|to)(?: an?)? $TONGUES\b""").find(t)?.let { m -> if (!Regex("""\b(?:it'?s|is|are|was|written|letter|text|menu|sign) $""").containsMatchIn(t.substring(0, m.range.first))) out += m.value }
+        // The order they should come in: they are taken as they were picked.
+        Regex("""\b(?:newest|oldest|latest|earliest|largest|smallest|biggest|longest|shortest)(?: ones?)? (?:first|last)\b|\bin (?:alphabetical|date|reverse|chronological) order\b|\b(?:sorted|ordered|grouped) by \w+""").find(t)?.let { out += it.value }
         Regex("""\b(?:except|apart from|other than|all but|everything but)\b(?: \w+){1,5}""").find(t)?.let { out += it.value }
         Regex("""\bhow (?:to|much|many|long|often|do i|can i)\b(?: \w+){1,6}""").find(t)?.let { if (Block.PULL_RECEIPT !in has && Block.PRICE_COMPARE !in has) out += it.value }
+        // The loop step makes a short GIF: the whole film backwards is something else.
+        if (Block.VIDEO_LOOP in has && Regex("""\b(?:backwards?|revers\w*|rewind)\b""").containsMatchIn(t) && !Regex("""\b(?:gif|boomerang|loop\w*)\b""").containsMatchIn(t)) return listOf("the whole video backwards (you get a short GIF of the start)")
         for ((p, b) in only) if (b.none { it in has }) Regex("(?:\\w+ ){0,3}(?:$p)(?: \\w+){0,2}").find(t)?.let { m -> if (out.none { it.trim() in m.value || m.value.trim() in it }) out += m.value }
         return out.map { "“" + it.trim() + "”" }
     }

@@ -25,6 +25,7 @@ object PlanSaid {
 
     private val ways = listOf(
         Way("a zip's password", null, """\b(?:unlock|open|crack|lock|protect) $THE?zips?\b.*|\bpassword\b.{0,30}\bzips?\b|\bzips?\b.{0,20}\bpassword\b""", only = """\bzips?\b.*(?:password|lock)|(?:unlock|crack|lock|protect|password).*\bzips?\b"""),
+        Way("sending where you are", null, """\b(?:send|share|text|e-?mail|tell) (?:\w+ )?(?:my|our) (?:live |current |exact )?location\b""", thing = "text"),
         Way("blurring the background", "media", """\bblur\w* $THE?background\b|\bbackground (?:\w+ )?blur\w*\b"""),
         Way("telling if a photo is real", null, """\b(?:is|if|whether) (?:this|that|the|my) (?:photo|picture|image|video|clip) (?:is )?(?:\w+ )?(?:fake|real|genuine|ai|edited|photoshopped)\b"""),
         Way("cutting out the middle", null, """\b(?:cut|take|remove|delete|chop|snip) (?:out )?(?:the |a )?(?:middle|centre|center)(?: (?:part|bit|section))?(?: out)?\b""", thing = "video"),
@@ -57,7 +58,7 @@ object PlanSaid {
         Way("splitting a video into parts", null, """\b(?:split|divide|break|cut) (?:up )?$THE?(?:video|clip|movie|recording)s? (?:up |in |into )""", thing = "video"),
         Way("opening a zip", "fileviewer", """\bun-?zip\w*\b|\bextract $THE?(?:\w+ )?zip\b|\bopen $THE?zip\b"""),
         Way("adding color to a black and white photo", null, """\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|""" + "(?:" + on("colou?rs?") + """)(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"""),
-        Way("", null, off("(?:sound|audio|volume)"), only = """\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b""", instead = " mute "),
+        Way("", null, """(?!\b(?:get|pull|rip) )(?:""" + off("(?:sound|audio|volume)") + ")", only = """\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b""", instead = " mute "),
         Way("", null, off("colou?rs?"), instead = " black and white "),
         Way("", null, """\b(?:less|not so|not too|not) formal\b|\binformal\b|\b(?:more )?casual\b""", instead = " friendlier "),
         Way("a different background", "media", """\b(?:add|change|swap|replace|put in|put|insert|give (?:it|me|this)|use) $THE(?!(?:plain |solid |pure )?(?:white|transparent|plain|clear))(?:different |nicer |better |\w+ )?background\b(?: behind (?:me|us|him|her|them|it))?(?! (?:music|song|noise|sound|to (?:plain |pure )?(?:white|transparent)))"""),
@@ -73,6 +74,8 @@ object PlanSaid {
     /** The sentence, tidied and in English, with everything asked the other way round taken out of it. */
     fun hear(s0: String, raw: String = s0): Heard {
         var s = " " + s0.trim() + " "; val missing = ArrayList<String>(); var route: String? = null; var thing = ""
+        // "Stamp paid on it": those words, not the signature.
+        s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
         // "Into a spanish audio": the language and the kind of thing are two jobs.
         s = s.replace(Regex("""\b(?:in)?to an? (english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek) (audio|speech|recording|pdf|text)\b"""), "to $1 and into $2")
         // "Speed up my slow motion video": how it is now, not what's wanted.
@@ -131,30 +134,51 @@ object PlanSaid {
         val foreign = PlanReader.english(raw) != raw
         if (parts.size < 2) return if (guessed(rest, c)) listOf(quoted(raw)) else emptyList()
         // Said back in the person's own words, also when they were read in another language.
-        val own = (if (foreign) Regex(split.pattern + """|\s+(?:y|e|et|und|puis|luego|dann|poi|depois|और|फिर)\s+|然后|并且|して、|してから""") else split).split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
+        val own = (if (foreign) spoken else split).split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
         return parts.indices.filter { n -> val p = parts[n]
             (order.containsMatchIn(p) && !idle.matches(p) || foreign && !Regex("""(?:por favor|s'?il (?:te|vous) pla[iî]t|bitte|per favore|send it|please|gracias|merci|danke|grazie|obrigad[oa])(?: by \w+)?""").matches(p) && p.replace(Regex(THINGS), " ").count { it.isLetter() } >= 5) && !(Regex("""\btell me (?:if|whether|what)\b""").containsMatchIn(p) && c.steps.any { it.block == Block.SCAM_CHECK || it.block == Block.READ_CODE || it.block == Block.DESCRIBE }) && PlanComplete.beyond(" $p ").isEmpty() && ChainPlanner.ending(p) == null && ChainPlanner.timing(p) == null &&
-                PlanReader.read(p.replace("blackandwhite", "black and white")).jobs.isEmpty() && PlanReader.read(p.replace("blackandwhite", "black and white") + " $thing").jobs.isEmpty() && PlanComplete.wanted(" $p ", c).isEmpty() && !PlanProof.covers(p, c)
+                PlanComplete.wanted(" $p ", c).isEmpty() && !done(p, thing, c)
         }.map { quoted(own[it]) }.distinct()
     }
 
     /** The parts of a sentence [tool] does, and the rest of it when the rest asks for something steps can do. */
     fun apart(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, String> {
-        val parts = split.split(" $text ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to ""
+        val parts = split.split(" ${PlannerWords.tidy(PlanReader.english(text))} ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to ""
         val own = parts.filter { PlanCheck.builtIn(it)?.route == tool.route }; val rest = parts - own.toSet()
+        // "Make a slideshow and shrink it": the second job is for what the tool makes, not for the photos.
+        if (tool.route in makers && parts.first() in own) return emptyList<String>() to ""
         val thing = own.firstOrNull()?.let { Regex(THINGS).findAll(it).lastOrNull()?.value }.orEmpty()
         if (own.isEmpty() || rest.none { p -> PlanReader.read("$p $thing").jobs.isNotEmpty() }) return emptyList<String>() to ""
         val said = rest.joinToString(" and ")
         return own to if (Regex(THINGS).containsMatchIn(said) && !Regex("""\bit\b""").containsMatchIn(said)) said else "$said $thing".trim()
     }
 
+    /** Where one part ends and the next begins, in any of the nine languages. */
+    private val spoken by lazy { Regex(split.pattern + """|\s+(?:y|e|et|und|puis|luego|dann|poi|depois|और|फिर)\s+|然后|并且|して、|してから""") }
+    /** Tools that hand back something new, which "it" then means. */
+    private val makers = setOf("animate", "trailer", "beatreel", "collage", "comicstrip", "stitch", "zipmaker", "scenes", "pdfconvert", "gifmaker", "ringtone")
     /** Two jobs for two tools ("join my voice memos and cut the silences"): the part [tool] doesn't do, and the one that does. */
     fun second(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, PlanCheck.BuiltIn?> {
-        val parts = split.split(" $text ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
-        val thing = Regex(THINGS).find(text)?.value.orEmpty()
+        val read = PlannerWords.tidy(PlanReader.english(text)); val parts = split.split(" $read ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
+        // Named in the person's own words, also when they were read in another language.
+        val own = spoken.split(" ${text.lowercase()} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
+        val thing = Regex(THINGS).find(read)?.value.orEmpty()
         val other = parts.map { it to (PlanCheck.builtIn(it) ?: PlanCheck.builtIn("$it $thing")) }.filter { it.second != null && it.second!!.route != tool.route }
-        return other.map { "“" + it.first + "”" } to other.firstOrNull()?.second
+        val after = parts.filter { p -> other.none { it.first == p } && PlanCheck.builtIn(p)?.route != tool.route && ChainPlanner.ending(p) == null && (PlanReader.read("$p $thing").jobs.isNotEmpty() || order.containsMatchIn(p) && !idle.matches(p)) }
+        return (other.map { it.first } + after).map { "“" + (parts.indexOf(it).takeIf { i -> i >= 0 }?.let { i -> own[i] } ?: it) + "”" } to other.firstOrNull()?.second
     }
+
+    /** One part of a sentence is seen to: a job read in it is in the plan, or a step answers to its words. */
+    private fun done(p: String, thing: String, c: Chain): Boolean {
+        val t = p.replace("blackandwhite", "black and white"); val jobs = PlanReader.read(t).jobs.ifEmpty { PlanReader.read("$t $thing").jobs }.map { it.block }
+        return if (jobs.isNotEmpty()) jobs.any { b -> has(b, c) } else PlanProof.covers(t, c)
+    }
+    private fun has(b: Block, c: Chain): Boolean = c.steps.map { it.block }.toSet().let { h -> b in h || when (b) {
+        Block.CUTOUT -> Block.STICKER in h || Block.PASSPORT_PHOTO in h
+        Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.RESIZE_PHOTO -> h.any { it in setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.POST_TO, Block.RESIZE_PHOTO) }
+        Block.HIDE_SENSITIVE, Block.EMOJI_FACES -> Block.HIDE_SENSITIVE in h || Block.EMOJI_FACES in h
+        else -> PlanProof.covers(b.title.lowercase(), c)          // two names for the same wish ("a table", "a sheet")
+    } }
 
     /** Is it an order at all ("remove the red eye from my photo"), and not only a kind of thing ("a photo tool")? */
     fun orders(rest: String): Boolean = order.containsMatchIn(rest.trim()) && !idle.matches(rest.trim())

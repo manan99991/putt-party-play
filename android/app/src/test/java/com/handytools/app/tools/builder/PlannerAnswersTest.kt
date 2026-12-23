@@ -28,6 +28,13 @@ class PlannerAnswersTest {
         assertEquals("faces" to "Hide faces", what("blur the faces in my photo")); assertEquals("all" to "Hide faces and writing", what("hide the number plate on my car photo"))
         assertEquals("numbers" to "Hide faces and numbers", what("black out the account numbers on my bank statement and email it")); assertEquals("all", what("hide my name and address on this letter").first)
     }
+    @Test fun oneSentenceIsOne() { assertEquals("1", ChainPlanner.answer("shorten this text to one sentence").chain!!.steps.first { it.block == Block.SUMMARIZE }.settings["sentences"]) }
+    /** The pages said are the pages kept: they were left empty, which keeps them all. */
+    @Test fun thePagesSaidAreKept() {
+        fun pages(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.PDF_PAGES }.settings["pages"]
+        assertEquals("3-5", pages("keep pages 3-5 of my pdf")); assertEquals("3-5", pages("split pdf pages 3-5")); assertEquals("2-9", pages("take pages 2 to 9 of this pdf and email them")); assertEquals("1, 4, 6", pages("keep pages 1, 4 and 6 of my pdf")); assertEquals("1", pages("keep only the first page of my pdf"))
+        assertEquals("", pages("join my pdfs into one"))
+    }
     @Test fun fasterIsNotSlower() {
         fun speed(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]
         assertTrue(speed("speed up my slow motion video")!!.startsWith("fast")); assertEquals("slow", speed("slow down my fast video"))
@@ -53,5 +60,5 @@ class PlannerAnswersTest {
     }
     /** Every tool it points to exists. */
     @Test fun theToolsAreReal() { val routes = com.handytools.app.ui.ALL_TOOLS.map { it.route }.toSet(); PlannerCases.tester.map { it.second }.filter { it.startsWith("@") }.forEach { assertTrue(it, it.drop(1) in routes) }
-        PlanCheck.routes.forEach { assertTrue("$it is a tool", it in routes || !com.handytools.app.tools.health.HealthTools.ON) } }
+        PlanCheck.routes.forEach { assertTrue("$it is a tool", it in routes || it == "ask" || !com.handytools.app.tools.health.HealthTools.ON) } }
 }

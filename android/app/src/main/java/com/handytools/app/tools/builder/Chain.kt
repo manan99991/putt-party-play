@@ -647,9 +647,11 @@ object ChainPlanner {
         }
         val (c, sure) = guess(plain) ?: return Answer(null, false, extra + PlanComplete.beyond(s))
         if (c.steps.any { it.only != null || it.each }) return Answer(c, sure, extra)
+        // Pages, but not which: they're picked by eye on the page made for it. The step would keep them all.
+        if (c.steps.any { it.block == Block.PDF_PAGES && it.settings["pages"].isNullOrBlank() } && !c.combine) return Answer(null, true, extra, PlanCheck.BuiltIn("pdfpages"))
         val done = PlanComplete.finish(c, plain).let { d ->
             // The bar: every step asked for by a word, and the thing named is the thing it starts from.
-            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(PlanProof.covering(s, it), d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
+            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(PlanProof.counted(s, PlanProof.covering(s, it)), d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
         if (!sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, extra + done.cannot)
         val clean = s.trim()
@@ -691,7 +693,7 @@ object ChainPlanner {
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
         val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b""").containsMatchIn(clean)
         c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
-            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
+            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } && Regex("""\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b""").containsMatchIn(clean) || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
         return c.copy(name = toolName(ask, c)) to true
     }
 
@@ -806,7 +808,7 @@ object ChainPlanner {
         if (has("boomerang")) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "boomerang"))))
         // "Post on TikTok", "make it a reel", "upload to YouTube Shorts": made ready for that platform, then the app opens.
         postPlatform(s)?.let { platform ->
-            if (!has(" qr", " link", " code") && !has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
+            if (!has(" qr", " link", " code", "thumbnail", " still ") && !has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
                 (film || has("post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"))) return made(listOf(Step(Block.POST_TO, mapOf("platform" to platform))))
         }
         // "Christmas video", "add fireworks to my clip", "Diwali greeting video": decorate it for that celebration.
@@ -819,7 +821,7 @@ object ChainPlanner {
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
-        if (has("collage")) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
+        if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))
         if (has("mosaic") || (has("emoji") && has("made of", "out of", "made from", "rebuild", " art "))) return made(listOf(Step(Block.EMOJI_MOSAIC)))
@@ -893,7 +895,7 @@ object ChainPlanner {
             if (has("words", "text from", "text out", "copy the text", "read the pdf")) return made(listOf(Step(Block.PDF_TEXT)))
             val p = ArrayList<Step>()
             val join = has("merge", "join", "combine", "into one")
-            if (join || has("page ", "pages", "split", "extract")) p.add(Step(Block.PDF_PAGES, mapOf("pages" to if (!join && has("first page")) "1" else "")))
+            if (join || has("page ", "pages", "split", "extract")) p.add(Step(Block.PDF_PAGES, mapOf("pages" to if (join) "" else if (has("first page")) "1" else PlanReader.pages(s))))
             if (has("shrink", "smaller", "compress", "reduce", "under ", " mb", "email")) p.add(Step(Block.PDF_SHRINK, mapOf("mb" to (number(s, "mb", "megabyte") ?: 5).toString())))
             if (has("password", "lock", "protect", "encrypt")) p.add(Step(Block.PDF_LOCK, mapOf("password" to "")))
             if (p.isNotEmpty()) return made(p, combine = join)
