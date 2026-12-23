@@ -1,0 +1,24 @@
+
+===== tbl
+image/png shared: 0
+{Back} | Copy a table | Copy a table | A photo of a table into a spreadsheet | {Take a photo} | Take a photo | {Choose a photo or screenshot} | Choose a photo or screenshot | {Paste} | Paste | Reading… | 0:15 | Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV.
+Have a look first | {Close} | Close | Orders - November.xlsx | Excel spreadsheet · 2.6 KB | {↗  Open with} | {⇪  Share} | Order | Customer | City | Qty | Amount | 1041 | Maria Gonzalez-Hernandez | Aurora | 3 | 1204.50 | 1042 | Lee & Sons | Joliet | 12 | 88.00 | 1043 | A. Okonkwo | Naperville | 1 | 15.99 | 1044 | Wrzesniewski Plumbing | Chicago | 40 | 3310.00 | 1045 | Bright Kids Daycare | Lisle | 7 | 245.75 | 1046 | J. Smith | Aurora | 2 | 60.00 | 6 rows | {Save} | Save | {Share} | Share
+['./cache/out/Orders - November.xlsx']
+pulled table.xlsx 2686
+
+===== chat
+image/png shared: 0
+COULD NOT TAP Join screenshots
+Explain the fine print | Terms and update emails in plain words | Photos to 3D video | Your pictures start to move | Make a reel to the beat | Your clips and photos, in time with a song | Make a movie trailer | Your clips as an epic trailer | Hide private photos | Lock away private photos and files | Price List | Your prices, as a PDF and on invoices | Zip it | One zip to attach | Make a sticker | Photos into stickers for WhatsApp and more | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Join screenshots | One tall picture, nothing repeated
+COULD NOT TAP Stitch into one
+Hide private photos | Lock away private photos and files | Price List | Your prices, as a PDF and on invoices | Zip it | One zip to attach | Make a sticker | Photos into stickers for WhatsApp and more | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Join screenshots | One tall picture, nothing repeated | Tools that take them one after another | Open | See each one here | Share or save them all | Send them on together | Each file
+
+===== vid
+video/mp4 shared: 0
+{Back} | Edit a video | {Your video} | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink, selected} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB} | {16 MB} | {10 MB, selected} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | {Shrink under 10 MB} | Shrink under 10 MB | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+<re.Match object; span=(319, 337), match='Shrink under 10 MB'>
+{Back} | Edit a video | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink, selected} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB} | {16 MB} | {10 MB, selected} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | 0.89 | Working… | About 0:13 left | You can leave, it keeps going | {Stop} | Stop | Made on your phone — nothing is uploaded.
+['./cache/video-made/tenzy-613775768993.mp4']
+pulled small.mp4 7520115
+
+[364 s]
