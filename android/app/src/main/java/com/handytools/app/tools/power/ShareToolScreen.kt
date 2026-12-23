@@ -228,8 +228,8 @@ private fun ShareSendPanel(st: ShareSendState) {
             Spacer(Modifier.height(6.dp))
             Text(
                 when (st.phase) {
-                    1 -> "Waiting for the other device…"
-                    2 -> "Other device connected — tap Download there"
+                    1 -> com.handytools.app.I18n.t("Waiting for the other device…")
+                    2 -> com.handytools.app.I18n.t("Other device connected — tap Download there")
                     3 -> if (st.size > 0) "Sending… ${(frac * 100).toInt()}% · ${LocalFileServer.prettySize(st.sent)} of ${LocalFileServer.prettySize(st.size)}" else "Sending… ${LocalFileServer.prettySize(st.sent)}"
                     4 -> "✓ Delivered"
                     else -> ""
@@ -319,8 +319,8 @@ private fun ShareWifiPanel(st: ShareWifiState, onShareQr: (String) -> Unit) {
                 Column(Modifier.padding(14.dp)) {
                     Text(com.handytools.app.I18n.t("Network name hidden"), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        if (locGranted) "Android also needs Location switched on to show the Wi-Fi name. Everything else above is live."
-                        else "Android only shows the Wi-Fi name to apps with location access. Tenzy never stores or sends your location.",
+                        if (locGranted) com.handytools.app.I18n.t("Android also needs Location switched on to show the Wi-Fi name. Everything else above is live.")
+                        else com.handytools.app.I18n.t("Android only shows the Wi-Fi name to apps with location access. Tenzy never stores or sends your location."),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
                     )
                     if (locGranted) HCompactButton("Open location settings") {

@@ -358,7 +358,7 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Column {
                     Text(verdict.label, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = color)
                     Text(
-                        (if (raised) "On-device AI flagged this — see the note below" else "${c.findings.size} warning sign${if (c.findings.size == 1) "" else "s"}") + (label?.let { " · $it" } ?: ""),
+                        (if (raised) com.handytools.app.I18n.t("The AI on this phone flagged this. See the note below.") else if (c.findings.size == 1) com.handytools.app.I18n.t("1 warning sign") else com.handytools.app.I18n.f("%@ warning signs", c.findings.size)) + (label?.let { " · $it" } ?: ""),
                         color = Handy.palette.textSecondary, fontSize = 12.sp,
                     )
                 }

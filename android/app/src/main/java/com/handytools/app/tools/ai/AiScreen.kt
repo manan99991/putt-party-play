@@ -102,7 +102,7 @@ fun AiScreen(route: String) {
                 HPrimaryButton(s.action, enabled = !working && !overQuota, modifier = Modifier.fillMaxWidth()) {
                     picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }
-                if (overQuota) Text("You've used today's ${Limits.FREE_AI_PER_DAY} free AI actions. Go Pro for unlimited.",
+                if (overQuota) Text(com.handytools.app.I18n.f("You've used today's %@ free AI actions. Go Pro for unlimited.", Limits.FREE_AI_PER_DAY),
                     style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
             }
             Kind.GEN -> {

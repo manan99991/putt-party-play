@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -99,7 +100,7 @@ object Cutout {
 
         override suspend fun fetch(progress: (Float) -> Unit): Boolean {
             val seg = client(); val modules = ModuleInstall.getClient(ctx)
-            val end = CompletableDeferred<Boolean>(); var moved = System.currentTimeMillis()
+            var end = CompletableDeferred<Boolean>(); var moved = System.currentTimeMillis()
             val watch = InstallStatusListener { u ->
                 u.progressInfo?.let { if (it.totalBytesToDownload > 0) { moved = System.currentTimeMillis(); progress((it.bytesDownloaded.toFloat() / it.totalBytesToDownload).coerceIn(0f, 1f)) } }
                 android.util.Log.i("NEWWORK", "NEWWORK|cutout|state ${u.installState}, error ${u.errorCode}, ${u.progressInfo?.bytesDownloaded} of ${u.progressInfo?.totalBytesToDownload}")
@@ -109,15 +110,21 @@ object Cutout {
                 }
             }
             return try {
-                val asked = withTimeoutOrNull(20_000) { modules.installModules(ModuleInstallRequest.newBuilder().addApi(seg).setListener(watch).build()).await() } ?: return false
-                if (asked.areModulesAlreadyInstalled()) return true
-                progress(0f)
-                // As long as it moves it may take its time; 45 seconds without a word and it isn't coming now.
-                while (true) {
-                    withTimeoutOrNull(2_000) { end.await() }?.let { return it }
-                    if (System.currentTimeMillis() - moved > 45_000) return here()
+                // The first request often goes unheard while Play services wakes up or updates itself: on a phone with the Play Store it
+                // sat for 50 seconds, and asked again the 20 MB were there in two. So it is asked again after every 15 quiet seconds.
+                var word = true
+                for (turn in 1..4) {
+                    val asked = try { withTimeoutOrNull(15_000) { modules.installModules(ModuleInstallRequest.newBuilder().addApi(seg).setListener(watch).build()).await() } }
+                        catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.i("NEWWORK", "NEWWORK|cutout|no answer: ${e.message?.take(90)}"); delay(5_000); null }
+                    if (asked?.areModulesAlreadyInstalled() == true) return true
+                    if (word) { progress(0f); word = false }
+                    moved = System.currentTimeMillis()
+                    // As long as it moves it may take its time.
+                    while (System.currentTimeMillis() - moved < 15_000) withTimeoutOrNull(1_000) { end.await() }?.let { if (it) return true else { end = CompletableDeferred(); delay(3_000); moved = 0 } }
+                    if (quiet { here() } == true) return true
+                    runCatching { modules.unregisterListener(watch) }
                 }
-                @Suppress("UNREACHABLE_CODE") false
+                false
             } finally { runCatching { modules.unregisterListener(watch) }; runCatching { seg.close() } }
         }
 

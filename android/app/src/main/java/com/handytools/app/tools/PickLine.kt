@@ -142,8 +142,8 @@ fun PickLineBar() {
     Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp).testTag("pick-line"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("${l.at} ${I18n.t("of")} ${l.total}", Modifier.testTag("pick-line-count"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-        Spacer(Modifier.weight(1f))
+        if (l.rest.isEmpty()) Spacer(Modifier.weight(1f))
         HTextButton(I18n.t(if (l.rest.isEmpty()) "Done" else "Skip the rest"), Modifier.testTag("pick-line-skip")) { PickLine.clear() }
-        if (l.rest.isNotEmpty()) HPrimaryButton("Next one", Modifier.testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() }
+        if (l.rest.isNotEmpty()) HPrimaryButton("Next one", Modifier.weight(1.3f).testTag("pick-line-next"), enabled = !PickLine.busy) { PickLine.next() }
     }
 }

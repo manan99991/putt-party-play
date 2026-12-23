@@ -169,7 +169,7 @@ fun ParkedScreen() {
                     }
                     Spacer(Modifier.size(12.dp))
                     Text(
-                        if (distM.isNaN()) "Finding you…" else formatDistance(distM),
+                        if (distM.isNaN()) com.handytools.app.I18n.t("Finding you…") else formatDistance(distM),
                         fontSize = 40.sp, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -186,8 +186,8 @@ fun ParkedScreen() {
                         )
                     }
                     Text(
-                        if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow."
-                        else "to your parking pin",
+                        if (distM.isNaN()) com.handytools.app.I18n.t("Getting a GPS fix — step outside if it's slow.")
+                        else com.handytools.app.I18n.t("to your parking pin"),
                         color = Handy.palette.textSecondary, fontSize = 13.sp
                     )
                 }

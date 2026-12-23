@@ -111,7 +111,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                     if (open == key) {
                         val lines = remember(key, sheets) { runCatching { s.file.readLines() }.getOrDefault(emptyList()).filter { it.isNotBlank() } }
                         val shown = if (lines.size > 31) listOf(lines[0]) + lines.takeLast(30) else lines
-                        if (lines.size > 31) Text("Showing the last 30 of ${lines.size - 1} entries.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                        if (lines.size > 31) Text(com.handytools.app.I18n.f("Showing the last 30 of %@ entries.", lines.size - 1), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         com.handytools.app.tools.power.TableView(remember(shown) { com.handytools.app.tools.power.FileViewer.table(shown.joinToString("\n")) })
                     }
                     if (open == key) {

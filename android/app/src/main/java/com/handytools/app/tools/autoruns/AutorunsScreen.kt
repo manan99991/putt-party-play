@@ -230,7 +230,7 @@ private fun HeavyVideosRun(onClose: () -> Unit) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(s.item.name, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("${HeavyVideos.human(s.item.bytes)} → ${HeavyVideos.human(s.bytes)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) "Looks the same — 7 frames checked" else "A touch softer — look before you keep"),
+                    Text(I18n.t(if (com.handytools.app.tools.shrink.ShrinkEngine.looksTheSame(s.worstDb)) com.handytools.app.I18n.t("Looks the same — 7 frames checked") else com.handytools.app.I18n.t("A touch softer — look before you keep")),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     var look by remember(s.file) { mutableStateOf(false) }
                     HTextButton(I18n.t("Preview the new copy"), Modifier.testTag("smartvideo-preview")) { look = true }

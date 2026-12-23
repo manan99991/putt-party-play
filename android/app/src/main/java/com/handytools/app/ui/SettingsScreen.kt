@@ -97,7 +97,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
             // The concepts' head (13 Dec): a big title and one line on the aurora — the same as the iPhone.
             Column(Modifier.padding(top = HandyTokens.Space8)) {
                 Text(t.t("Settings"), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-                Text(t.t("Make Tenzy yours"), fontSize = 16.sp, color = Handy.palette.textSecondary)
+                Text(t.t(com.handytools.app.I18n.t("Make Tenzy yours")), fontSize = 16.sp, color = Handy.palette.textSecondary)
             }
 
             // Tenzy Pro banner: crown square, what it is, a lime See Pro.
@@ -112,12 +112,12 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(t.t("Tenzy Pro"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Testing build" else if (premium) t.t("Every helper, no limits")
+                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Testing build" else if (premium) t.t(com.handytools.app.I18n.t("Every helper, no limits"))
                         else t.f("%@ a month", HandyApp.instance.billing.monthlyPriceShown),
                         fontSize = 13.sp, color = Handy.palette.textSecondary)
                 }
                 Spacer(Modifier.width(4.dp))
-                Text(t.t(if (premium && !BuildConfig.INTERNAL_UNLOCK) "Manage" else "See Pro"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                Text(t.t(if (premium && !BuildConfig.INTERNAL_UNLOCK) com.handytools.app.I18n.t("Manage") else "See Pro"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                     color = HandyColors.OnAccent, maxLines = 1,
                     modifier = Modifier.clip(CircleShape).background(HandyColors.Accent).padding(horizontal = 16.dp, vertical = 8.dp))
             }
@@ -397,9 +397,9 @@ private fun ThemePicker(premium: Boolean, onLockedTap: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space4))
-                Text(th.title, style = MaterialTheme.typography.labelMedium, maxLines = 1,
+                Text(com.handytools.app.I18n.t(th.title), style = MaterialTheme.typography.labelMedium, maxLines = 1,
                     color = if (selected) HandyColors.Accent else MaterialTheme.colorScheme.onSurface)
-                Text(if (th.isPro && !premium) "Pro" else th.blurb, style = MaterialTheme.typography.labelSmall,
+                Text(if (th.isPro && !premium) "Pro" else com.handytools.app.I18n.t(th.blurb), style = MaterialTheme.typography.labelSmall,
                     color = Handy.palette.textSecondary, maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             }

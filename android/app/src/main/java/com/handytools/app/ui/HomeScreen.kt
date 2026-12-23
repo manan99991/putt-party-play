@@ -534,7 +534,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             // Search
             TextField(
                 value = query, onValueChange = { query = it },
-                placeholder = { Text("Search $TENZY_TOOL_COUNT tools") },
+                placeholder = { Text(com.handytools.app.I18n.f("Search %@ tools", TENZY_TOOL_COUNT)) },
                 leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, "Clear") } },
                 singleLine = true, keyboardOptions = KeyboardOptions.Default, shape = RoundedCornerShape(50),

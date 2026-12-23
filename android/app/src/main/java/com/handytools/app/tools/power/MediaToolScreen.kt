@@ -558,7 +558,7 @@ fun MediaToolScreen() {
                 Spacer(Modifier.height(12.dp))
                 if (working && hasVideo) Going("Shrinking…", progress) { job?.cancel(); working = false; batchRun = false; progress = null }
                 if (hasVideo && (queue.isNotEmpty() || batchRun)) {
-                    Text(if (working) "Video $batchIdx of $batchTotal" else "${queue.size + 1} videos queued — they'll be shrunk one after another with the target above.",
+                    Text(if (working) com.handytools.app.I18n.f("Video %@ of %@", batchIdx, batchTotal) else com.handytools.app.I18n.f("%@ videos queued — they'll be shrunk one after another with the target above.", queue.size + 1),
                         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 8.dp))
                 }
                 HPrimaryButton(if (working) "Shrinking…" else if (queue.isNotEmpty()) "Shrink ${queue.size + 1} videos" else "Shrink", enabled = (hasPhoto || hasVideo) && !working && room) { batchRun = queue.isNotEmpty(); batchIdx = 1; shrink() }
@@ -734,7 +734,7 @@ private fun ChipRowScroll(content: @Composable () -> Unit) {
 
 @Composable
 private fun QuotaNote(room: Boolean, what: String) {
-    if (!room) Text("You've used today's free $what. Go Pro for unlimited.", style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
+    if (!room) Text(com.handytools.app.I18n.t("You've used today's free goes. Go Pro for unlimited."), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable

@@ -114,10 +114,10 @@ fun IdentifyToolScreen() {
         PreviewBox(minHeight = 200.dp) {
             val p = preview
             if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
-            else Text(if (working) "Looking…" else "Pick a photo of a thing, plant, animal or product.", style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
+            else Text(if (working) com.handytools.app.I18n.t("Looking…") else com.handytools.app.I18n.t("Pick a photo of a thing, plant, animal or product."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
         }
         Spacer(Modifier.height(12.dp))
-        HPrimaryButton(if (working) "Looking…" else if (result != null) "Identify another" else "Choose a photo", enabled = !working) {
+        HPrimaryButton(if (working) com.handytools.app.I18n.t("Looking…") else if (result != null) "Identify another" else "Choose a photo", enabled = !working) {
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
         Spacer(Modifier.height(8.dp))

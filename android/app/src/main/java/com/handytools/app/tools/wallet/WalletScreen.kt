@@ -85,7 +85,7 @@ fun WalletScreen() {
                 }
             }
         }
-        if (atLimit) Text("Free keeps ${Limits.FREE_WALLET_CARDS} cards. Go Pro for unlimited.",
+        if (atLimit) Text(com.handytools.app.I18n.f("Free keeps %@ cards. Go Pro for unlimited.", Limits.FREE_WALLET_CARDS),
             style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(vertical = 8.dp))
         HPrimaryButton("Add a card", enabled = !atLimit, modifier = Modifier.fillMaxWidth()) { adding = true }
         Spacer(Modifier.size(8.dp))
