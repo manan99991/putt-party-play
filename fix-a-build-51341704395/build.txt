@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 6m 31s
+68 actionable tasks: 68 executed
+6e74f2a PDF tools ask for a password, say when a file is damaged, mean every page by Share and Save, show a filled form filled, keep the main button in view; Social Video plays and posts what was picked [skip ci]
