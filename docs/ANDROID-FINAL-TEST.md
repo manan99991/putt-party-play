@@ -4,6 +4,57 @@ Cases written on 23 Dec 2026 before reading any of the fixers' tests. Each says 
 
 Phone: Android 14 emulator, driven one tap at a time from outside the app. "Free" is a second phone without Pro. All files are made up.
 
+## Where it stands
+
+Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](https://github.com/manan99991/putt-party-play/actions/runs/51396676113) (Pro) and [51396681200](https://github.com/manan99991/putt-party-play/actions/runs/51396681200) (free). Every step's pictures and what the page said are on the branches `tenzy-hands-out` and `tenzy-hands-out-free`, one folder per step; "P014" below is step 14 of the first, "F011" step 11 of the second.
+
+<!--RESULTS-->
+## Wrong, worst first
+
+| # | What happens | What it should do | Step | Who has it |
+|---|---|---|---|---|
+| 1 | A rupee receipt for 1,065.76 is listed, added to the expense sheet and sent to Excel as **65.76**. The reader takes the rupee sign for an "F" and the rule then drops "1,". Its date, 05/12/2026, becomes 12 May | 1,065.76 INR, 5 December, or marked "needs a look" | P008, P012-014 | receipts (fix-a) |
+| 2 | Keep it as a receipt, German receipt of 16.55: fills in **58.03** (every number added up) and today's date. No warning | 16.55, 3 Dec 2026 | P029 | receipts (fix-a) |
+| 3 | Copy a table: when one cell isn't read, the rest of the row slides left, so **prices stand under Qty in the saved Excel file** (2 of 6 orders). The clock "9:41" becomes the heading; order numbers are added up | Each value under its own heading, a blank where a cell wasn't read | P020-021 | table reader (fix-a) |
+| 4 | Describe it: "take the password off a pdf and shrink it" builds Shrink + **Lock with a password**, the opposite | Take off, then shrink, or say it can't | P023-024 | Describe it (af3446) |
+| 5 | Make one PDF from 30 photos gives **20 pages** and one grey line. "Do the other 10" is under 20 rows and makes a second PDF | One PDF, 30 pages | P025, P029 | Build / BuilderScreen (af3446) |
+| 6 | That PDF is **55 MB** for 5.6 MB of photos: they're stored unpacked | About the size of the photos | P025 | ChainRunner.onePdf (af3446) |
+| 7 | Join screenshots: three chat shots that overlap by 350 px. Says shots 1 and 2 share nothing, and **messages come twice** (6802 px tall, about 5770 is right) | One chat, nothing doubled | P021 | StitchEngine (fix-a) |
+| 8 | A German receipt, read perfectly, is called "not a receipt" and left out | Read: SUMME, MwSt | P008, P014 | receipts (fix-a) |
+| 9 | Split a bill, same receipt: the sum and both tax lines are listed as dishes, so the bill is about double; dollars instead of euros | Four dishes, 16.55 EUR | P029 | receipts (fix-a) |
+| 10 | Describe it: "remove the background and put me on a beach" builds the cut-out only. The beach is dropped without a word | Say what's missing | P023-024 | Describe it (af3446) |
+| 11 | Slow phone: reading is given up after 10 seconds a photo, then "Looking for receipts..." just vanishes. Nothing says four receipts weren't read | "Couldn't read 4 photos. Try again" | P010-011 | PaperFinds, ManyFiles (af3446) |
+| 12 | A PDF with a password, Open: "can't be opened on this phone's viewer" | Ask for the password | P017 | File Viewer (af3446) |
+| 13 | Free phone: a shared photo or video lists Pro tools without a Pro mark; only tapping tells | A Pro mark in the list | F011 | share page (af3446) |
+| 14 | "Join 3 pdfs, number the pages and lock" is refused whole because of the page numbers | Build the rest, say what's missing | P023 | Describe it (af3446) |
+| 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446) |
+| 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446) |
+| 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446) |
+
+![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
+![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
+![30 photos into one PDF, its end, a locked PDF, an empty PDF](final-test/thirty.jpg)
+![Describe it: password off, a sentence](final-test/describe.jpg)
+![Free phone: no Pro mark, then the lock](final-test/free.jpg)
+
+## Works
+
+- First start on a new phone without any permission: clear, optional, gets to Home (P001, F001).
+- "Medicines" is whole at large and largest text (F002).
+- All helpers: 92 helpers, 8 groups, counts right, nothing listed twice (F014).
+- Dark, crooked receipt: Greenfield Hardware, 28 Nov 2026, 186.38, tax 13.41, Visa (P004). Long receipt 118.45 USD, 19 Dec. Excel file opens and matches the page (P014).
+- Adding to the expense sheet, opening My sheets (P014).
+- Files with no ending are known for what they are; HEIC opens (P016).
+- PDF password: a wrong one is said to be wrong, the right one works; the saved file opens without (P018).
+- Excel, Word, German CSV (1.234,50 kept) and zip are shown readable (F011).
+- Bill photo: Northside Water & Sewer, 75.45, due 9 Jan 2027, reminder the day before (P020). Business card: name, job, company right (P029).
+- Describe it: 300 KB and no location, PDF into Spanish, GIF without sound, receipts into Excel, black and white, email at the end (P022-024). Pizza and renaming files are plainly refused.
+- Leaving in the middle of 30 photos, coming back, turning the phone: the job goes on and finishes (P025).
+- Refused camera, photos or microphone: says what's missing and has Open settings (P028).
+- Without internet: receipts, scan and downloaded languages work (F015-018).
+- Phone with 60 MB left: the PDF is still made (P030).
+- No crash in the app's crash log so far.
+
 ## The cases
 
 | # | What the person does | What they'd expect |
