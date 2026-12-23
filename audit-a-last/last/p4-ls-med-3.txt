@@ -1,0 +1,35 @@
+            * {Back} @43,69,169,195
+            Medicine Reminders @325,101,756,162
+!! SMALL TARGET 476x87 Scan the label
+             {Scan the label} @53,200,529,287
+            Scan the label @152,200,431,249
+!! SMALL TARGET 477x87 From Photos
+             {From Photos} @550,200,1027,287
+            From Photos @665,200,912,249
+            *[field] Vitamin D @53,287,1027,455
+            Medicine name @95,284,339,332
+            *[field]  @53,455,1027,623
+            Dose — e.g. 1 tablet, 5 ml @95,519,619,580
+            *[field]  @53,623,1027,791
+            Note — e.g. with food (optional) @95,687,740,748
+            When @53,828,179,878
+            *Every day @53,878,282,1004
+            *Some days @298,878,543,1004
+            *Every few hours @559,878,892,1004
+            *8:00 AM @53,1009,1027,1130
+             {Add a time} @53,1130,1027,1267
+            Add a time @433,1168,647,1229
+            Stop on a date @53,1337,890,1398
+            Refill @53,1467,164,1528
+            *[field]  @53,1528,363,1696
+            Pills left @95,1592,263,1653
+            *[field] 1 @384,1528,695,1696
+            Per dose @426,1525,569,1573
+            *[field] 7 @716,1528,1027,1696
+            Alert at @758,1525,885,1573
+            You get one alert when the count reaches your number. Tenzy never orders or suggests doses — ask your pharmacist about refills. @53,1696,1027,1879
+             {Save} @53,1926,1027,2063
+            Save @492,1964,588,2025
+             {Cancel} @53,2084,1027,2221
+            Cancel @474,2122,607,2183
+!! TWICE  x3

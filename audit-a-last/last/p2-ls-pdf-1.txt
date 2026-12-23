@@ -1,0 +1,11 @@
+            * {Back} @53,116,179,242
+            Shrink a PDF under 5 MB and email it @95,310,985,472
+            Shrink the PDF @404,483,676,541
+             {Choose a PDF} @53,662,1027,799
+            Choose a PDF @403,700,678,761
+            Pick one, or several at once. Each one gets the same steps. @53,831,1007,879
+            Tenzy-result.pdf @211,948,547,1009
+            PDF document · 3.8 KB · 3 pages @211,1009,746,1057
+             {↗  Open with} @90,1068,407,1194
+             {⇪  Share} @428,1068,654,1194
+             {PDF page 1} @53,1247,1027,2274

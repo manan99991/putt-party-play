@@ -1,0 +1,30 @@
+            Read a receipt into your expenses @85,169,638,222
+            Read text  ›  Pull receipt fields @85,222,578,270
+            Run @880,189,958,250
+            Shrink a photo to under 2 MB @85,391,569,444
+            Shrink to size @85,444,304,492
+            Run @880,411,958,472
+            Make a photo safe to share @85,613,526,666
+            Strip location @85,666,304,714
+            Run @880,633,958,694
+            Turn a business card into a contact @85,835,654,888
+            Read text  ›  Make a contact @85,888,537,936
+            Run @880,855,958,916
+            Turn a poster into a calendar event @85,1057,656,1110
+            Read text  ›  Make a calendar event @85,1110,657,1158
+            Run @880,1077,958,1138
+            Turn a whiteboard into a task list @85,1279,626,1332
+            Read text  ›  Find tasks @85,1332,458,1380
+            Run @880,1299,958,1360
+            Hide faces and numbers in a photo @85,1501,656,1554
+            Hide faces and numbers @85,1554,477,1602
+            Run @880,1521,958,1582
+            Turn a photo of a table into a spreadsheet @85,1723,770,1776
+            Read text  ›  Text to spreadsheet @85,1776,614,1824
+            Run @880,1743,958,1804
+            Receipt into this month's expense sheet @85,1932,741,1985
+            Read text  ›  Receipt to one expense row  ›  Add to a running list @85,1985,843,2081
+            Run @880,1977,958,2038
+            Turn a receipt into a return-by reminder @85,2190,734,2243
+            Read text  ›  Return-by reminder @85,2243,610,2274
+            Run @880,2210,958,2271

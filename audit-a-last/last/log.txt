@@ -1,0 +1,79 @@
+===== last part 1
+> sharein image/jpeg|card1.jpg
+> sleep 5
+> scroll down|1
+> shot ls-list
+  shot ls-list
+> tapn Run|1
+> sleep 15
+> whole ls-run
+  shot ls-run-1
+===== end last part 1
+===== last part 2
+> sharein application/pdf|contract.pdf
+> sleep 5
+> tapn Run|0
+> sleep 15
+> whole ls-pdf
+  shot ls-pdf-1
+  shot ls-pdf-2
+  shot ls-pdf-3
+===== end last part 2
+===== last part 3
+> tool procam
+> sleep 4
+> tap Take the best
+> sleep 10
+> whole ls-photo
+  shot ls-photo-1
+> try Love it
+  tapped
+> sleep 4
+> shot ls-photo-saved
+  shot ls-photo-saved
+> newest images|1
+  2 in images
+  Tenzy-1798030385009-pro.jpg in Pictures/Tenzy/ 51825 bytes
+    FILE p3-kept1-Tenzy-1798030385009-pro.jpg 51825 bytes, type said image/jpeg
+===== end last part 3
+===== last part 4
+> tool medreminder
+> tap Add a medicine
+> sleep 2
+> type 0|Vitamin D
+> back
+> whole ls-med
+  shot ls-med-1
+  shot ls-med-2
+  shot ls-med-3
+> try Save
+  tapped
+> sleep 2
+> whole ls-med-saved
+  shot ls-med-saved-1
+  shot ls-med-saved-2
+> try Edit
+  (not there)
+> sleep 2
+> shot ls-med-edit
+  shot ls-med-edit
+===== end last part 4
+===== last part 5
+> pick receipt1.jpg|receipt2.jpg
+> tool docs
+> tap Scan
+> tap Library
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=2
+> sleep 8
+> tap Remove page
+> sleep 1
+> whole ls-removed
+  shot ls-removed-1
+  shot ls-removed-2
+===== end last part 5
+===== last part 6
+> tool builder
+> sleep 3
+> whole ls-builder
+  shot ls-builder-1
+===== end last part 6

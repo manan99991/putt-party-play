@@ -1,0 +1,19 @@
+            * {Back} @53,116,179,242
+            Build your own @211,118,821,241
+            Make a tool that does the whole job — it runs on your phone. @53,284,1027,400
+            Describe it @95,484,317,545
+            *[field]  @95,566,985,772
+            e.g. shrink a photo under 1 MB and hide where it was taken @137,608,943,730
+             {Build it for me} @95,793,791,930
+            Build it for me @304,831,582,892
+            Paste @844,832,953,893
+            …or start with what you have @53,1014,532,1067
+            Photo @159,1151,258,1204
+            Video @491,1151,589,1204
+            Audio @822,1151,921,1204
+            PDF @172,1309,244,1362
+            File @509,1309,571,1362
+            Paste @825,1309,918,1362
+            My tools @124,2128,292,2189
+            Templates @438,2128,642,2189
+            Guide @814,2128,930,2189

@@ -1,0 +1,15 @@
+            * {Back} @53,116,179,242
+            Shrink a photo to under 2 MB @95,310,985,472
+            Shrink to size @419,483,661,541
+             {Choose photos} @53,662,1027,799
+            Choose photos @395,700,685,761
+             {Scan a document} @53,831,1027,968
+            Scan a document @373,869,707,930
+             {Choose a PDF} @53,1000,1027,1137
+            Choose a PDF @403,1038,678,1099
+            Pick one, or up to 20 at once. Each one gets the same steps. @53,1169,1026,1217
+            Tenzy-result.jpg @211,1286,544,1347
+            JPEG image · 359.1 KB · 1600 × 1200px @211,1347,860,1395
+             {↗  Open with} @90,1406,407,1532
+             {⇪  Share} @428,1406,654,1532
+             {Image preview} @53,1719,1027,2274

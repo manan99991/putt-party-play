@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Medicine Reminders @325,101,756,162
+            Today @53,200,182,216
+            ○ @53,266,137,341
+            Vitamin D @137,242,342,303
+            8:00 AM @853,242,1027,303
+            Missed? @904,303,1027,364
+            This week: 0 / 1 @53,390,315,451
+            Your medicines @53,536,775,597
+             {Add} @775,498,1027,635
+            Add @860,536,943,597
+            Vitamin D @53,656,258,717
+            Every day at 8:00 AM @53,717,381,778
+            Family & caregiver @53,846,448,907
+            Nudge me again if I haven't tapped Taken @53,907,738,968
+            *Off @50,957,176,1083
+            *15 min @188,957,366,1083
+            *30 min @382,957,560,1083
+            *1 hour @576,957,747,1083
+            *[field]  @53,1097,1027,1324
+            Someone who helps — a son, a daughter, a nurse @95,1160,985,1282
+            *[field]  @53,1324,1027,1492
+            Their phone number @95,1388,501,1449
+             {Send the list to another phone} @53,1513,1027,1650
+            Send the list to another phone @245,1551,835,1612
+             {Paste a list someone sent me} @53,1671,1027,1808
+            Paste a list someone sent me @257,1709,823,1770
+             {Test run} @53,1840,1027,1977
+            Test run @461,1878,620,1939
+            Sends you a dose alert now, exactly as it will come. @53,1977,828,2038
+            Android lets only alarm-clock apps ring at the exact minute, so an alert can arrive a few minutes after its time when the phone is resting. @53,2038,1027,2221
+!! TWICE  x2

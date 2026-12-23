@@ -1,0 +1,15 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+             {Page 1} @53,200,1027,1382
+             {Add page} @53,1634,527,1771
+            Add page @232,1672,423,1733
+             {Library} @553,1634,1027,1771
+            Library @721,1672,860,1733
+             {Color, selected} @53,1782,231,1898
+             {Grayscale} @252,1782,508,1908
+             {B&W} @529,1782,706,1908
+             {↻ Rotate} @727,1782,975,1908
+             {Remove page} @53,1898,373,2024
+            *[field]  @53,2040,1027,2208
+            Watermark for a copy (optional) @95,2104,733,2165
+             {Split into separate PDFs} @53,2219,561,2274
