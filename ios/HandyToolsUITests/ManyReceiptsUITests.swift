@@ -45,7 +45,38 @@ final class ManyReceiptsUITests: XCTestCase {
         let app = readFour("share")
         for _ in 0..<8 where !app.buttons["receipts-excel"].isHittable { app.swipeUp() }
         app.buttons["receipts-excel"].tap()
+        let table = app.descendants(matching: .any)["excel-table"].firstMatch
+        XCTAssertTrue(table.waitForExistence(timeout: 10), "the Excel file isn't shown before it's sent")
+        for w in ["HARBOUR CAFE", "PINE HARDWARE", "LAKESIDE BOOKS", "CORNER MARKET", "66.96"] { XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", w)).firstMatch.exists, "\(w) isn't in the table") }
+        app.buttons["excel-share"].tap()
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10), "the Share sheet didn't come up with the Excel file")
+    }
+    /// The whole journey, a picture of each step, for a person to look at. Only when a folder is given.
+    func testPicturesOfTheJourney() throws {
+        guard let dir = ProcessInfo.processInfo.environment["LOOKS_DIR"] else { throw XCTSkip("only when pictures are wanted") }
+        try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        var n = 0
+        let app = open("share")
+        func snap(_ name: String) { n += 1; usleep(700_000); try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.8)?.write(to: URL(fileURLWithPath: dir).appendingPathComponent(String(format: "receipts-%02d-%@.jpg", n, name))) }
+        let looking = app.descendants(matching: .any)["receipts-looking"].firstMatch
+        if looking.waitForExistence(timeout: 30) { snap("looking") }
+        let row = app.buttons["receipts-read"]; XCTAssertTrue(row.waitForExistence(timeout: 60)); snap("first-one-seen")
+        row.tap(); snap("reading")
+        let add = app.buttons["receipts-add"]; XCTAssertTrue(add.waitForExistence(timeout: 60))
+        wait(for: [expectation(for: NSPredicate(format: "label CONTAINS '4' AND enabled == true"), evaluatedWith: add)], timeout: 60); snap("list")
+        // A row put right by hand.
+        let shop = app.textFields.element(boundBy: 0); shop.tap()
+        shop.press(forDuration: 1.2); if app.menuItems["Select All"].waitForExistence(timeout: 3) { app.menuItems["Select All"].tap() }
+        shop.typeText("Harbour Cafe, Pier Road"); snap("correcting")
+        app.swipeUp(); snap("list-end")
+        for _ in 0..<8 where !app.buttons["receipts-excel"].isHittable { app.swipeUp() }
+        snap("buttons"); app.buttons["receipts-excel"].tap(); XCTAssertTrue(app.buttons["excel-share"].waitForExistence(timeout: 10)); snap("excel-table")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Pier Road'")).firstMatch.exists, "the correction isn't in the Excel table")
+        app.buttons["excel-share"].tap(); _ = app.otherElements["ActivityListView"].waitForExistence(timeout: 10); snap("share-sheet")
+        let close = app.buttons["Close"].firstMatch; if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        usleep(1_200_000); app.navigationBars.buttons.element(boundBy: 0).tap(); usleep(900_000)
+        for _ in 0..<8 where !add.isHittable { app.swipeUp() }
+        add.tap(); snap("added"); app.buttons["receipts-open-sheet"].tap(); usleep(900_000); snap("sheet")
     }
     func testDrop() { _ = readFour("drop") }
     func testAlert() { _ = readFour("alert") }

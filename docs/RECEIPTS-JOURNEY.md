@@ -44,7 +44,7 @@ A reader that doesn't answer is never called "not a receipt".
 | --- | --- |
 | Add 4 to my expense sheet | into this month's sheet; "4 receipts added to “Expenses December 2026”." A receipt already there isn't added again: "1 were already in it." |
 | Open my sheets | after adding |
-| Send 4 as Excel | an .xlsx called "Receipts 2026-12-23": Date, Merchant, Total, Tax, Currency, Payment, Category, Receipt #, From |
+| Send 4 as Excel | first the file as a table ("Your Excel file": date, shop, tax, total, and a sum), then Share. An .xlsx called "Receipts 2026-12-23": Date, Merchant, Total, Tax, Currency, Payment, Category, Receipt #, From |
 
 ## In the Share sheet
 

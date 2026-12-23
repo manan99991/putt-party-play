@@ -11,6 +11,7 @@ struct ManyReceiptsView: View {
     @State private var addedIDs = Set<String>()
     @State private var out: (SmartReceipts.Entry, Int)?
     @State private var problem: String?
+    @State private var excel = false
 
     private var ready: [SmartReceipts.Entry] { model.ready }
     private var toAdd: [SmartReceipts.Entry] { ready.filter { !addedIDs.contains($0.id) } }
@@ -41,7 +42,7 @@ struct ManyReceiptsView: View {
                         .primaryButton().disabled(model.reading).accessibilityIdentifier("receipts-add")
                 }
                 if !ready.isEmpty {
-                    Button(action: send) { Label(ready.count == 1 ? L("Send 1 as Excel") : String(format: L("Send %d as Excel"), ready.count), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                    Button { excel = true } label: { Label(ready.count == 1 ? L("Send 1 as Excel") : String(format: L("Send %d as Excel"), ready.count), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .secondaryButton().disabled(model.reading).accessibilityIdentifier("receipts-excel")
                 }
             }
@@ -49,6 +50,7 @@ struct ManyReceiptsView: View {
         }
         .background(Ground())
         .navigationTitle(L("Receipts")).navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $excel) { ReceiptsExcelView(entries: ready) }
         .accessibilityIdentifier("receipts-page")
     }
 
@@ -78,14 +80,52 @@ struct ManyReceiptsView: View {
         done = "\(r.added) \(L(r.added == 1 ? "receipt added to" : "receipts added to")) \u{201C}\(r.sheet)\u{201D}" + (r.already > 0 ? ". \(r.already) \(L("were already in it.")) " : ".")
         HandyHaptics.success()
     }
-    private func send() {
-        let these = ready
-        Task {
-            guard let u = await Task.detached(priority: .userInitiated, operation: { ManyReceipts.excel(these) }).value else { problem = L("The Excel file couldn't be made. Try again."); return }
-            print("DIAG| receipts excel \(u.path)")
-            problem = nil; SharePresenter.present([u])
-        }
+}
+
+/// The Excel file as a table, seen before it's sent: the same rows, whole on the page, nothing to scroll sideways.
+struct ReceiptsExcelView: View {
+    let entries: [SmartReceipts.Entry]
+    private func money(_ v: Double?, _ c: String) -> String { v.map { c + String(format: "%.2f", $0) } ?? "–" }
+    private func sum(_ v: [Double?]) -> String {
+        let c = Set(entries.map(\.currency)); return c.count > 1 ? "" : (c.first ?? "") + String(format: "%.2f", v.compactMap { $0 }.reduce(0, +))
     }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                Text(L("Your Excel file")).font(HandyFont.title).accessibilityAddTraits(.isHeader)
+                Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 10) {
+                    GridRow {
+                        Text(L("Date")); Text(L("Shop")); Text(L("Tax")).gridColumnAlignment(.trailing); Text(L("Total")).gridColumnAlignment(.trailing)
+                    }.font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
+                    Divider()
+                    ForEach(entries) { e in
+                        GridRow {
+                            Text((e.date ?? e.taken).formatted(.dateTime.day().month(.abbreviated))).foregroundStyle(HandyColor.textSecondary)
+                            Text(e.merchant).fixedSize(horizontal: false, vertical: true)
+                            Text(money(e.tax, e.currency)).monospacedDigit().foregroundStyle(HandyColor.textSecondary)
+                            Text(money(e.total, e.currency)).monospacedDigit().fontWeight(.semibold)
+                        }.font(HandyFont.body).accessibilityElement(children: .combine)
+                    }
+                    Divider()
+                    GridRow {
+                        Text(""); Text(L("Total")); Text(sum(entries.map(\.tax))).monospacedDigit(); Text(sum(entries.map(\.total))).monospacedDigit()
+                    }.font(HandyFont.bodyStrong)
+                }
+                .minimumScaleFactor(0.7)
+                .cardStyle(padding: HandySpacing.s12).accessibilityElement(children: .contain).accessibilityIdentifier("excel-table")
+                Text(L("The file also has the currency, how it was paid, a category and the receipt number.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                ShareButton(item: ReceiptsExcel(entries: entries)) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("excel-share")
+            }
+            .padding(HandySpacing.gutter)
+        }
+        .background(Ground())
+        .navigationTitle("Excel").navigationBarTitleDisplayMode(.inline)
+    }
+}
+struct ReceiptsExcel: ShareableFile {
+    let entries: [SmartReceipts.Entry]
+    func shareFile() -> URL? { ManyReceipts.excel(entries) }
 }
 
 /// Files of several kinds brought together: the ones that belong together, and a small picture of each.
