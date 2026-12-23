@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Shrink Photos @392,101,689,162
+            Shrink Photos @292,495,788,596
+            Find your biggest photos, make them smaller with the same picture (checked over the whole photo), keep the new copy or the original, and see the space you got back. @95,607,985,839
+            1 items · 6.0 MB in all @53,908,497,969
+            Biggest 20 @95,1002,307,1063
+            Biggest 50 @412,1002,624,1063
+            Pick none @719,1002,908,1063
+            5.7 MB @289,1114,434,1175
+            Photo · big.jpg @289,1175,527,1223
+             {Shrink 1} @53,1242,1027,1379
+            Shrink 1 @459,1280,621,1341

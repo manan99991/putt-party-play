@@ -1,0 +1,17 @@
+12-23 12:25:28.743 E/libc    ( 3027): Access denied finding property "service.adb.tls.port"
+12-23 12:25:33.787 E/libc    ( 4994): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:25:33.787 E/libc    ( 4994): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:25:33.787 E/libc    ( 4994): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:25:33.787 E/libc    ( 4994): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:25:37.428 E/libc    ( 3027): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:25:37.428 E/libc    ( 3027): Access denied finding property "service.adb.tls.port"
+12-23 12:25:45.903 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:26:12.691 E/libc    ( 3027): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:26:12.691 E/libc    ( 3027): Access denied finding property "service.adb.tls.port"
+12-23 12:26:34.796 E/libc    ( 6222): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:26:34.797 E/libc    ( 6222): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:26:34.797 E/libc    ( 6222): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:26:34.797 E/libc    ( 6222): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:26:41.563 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:27:17.039 E/libc    ( 3027): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:27:17.039 E/libc    ( 3027): Access denied finding property "service.adb.tls.port"

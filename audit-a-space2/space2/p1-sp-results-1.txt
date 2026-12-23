@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Shrink Photos @392,101,689,162
+            You'll get back 2.9 MB. @53,221,523,282
+            5.7 MB → 3.0 MB @258,314,615,375
+            2.8 MB smaller · looks the same @258,375,777,423
+            Preview the new copy @290,456,721,517
+            Keep original @638,603,896,664
+            Keep new @250,603,445,664
+             {Keep 1 smaller copies} @53,728,1027,865
+            Keep 1 smaller copies @326,766,754,827
+            The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days. @53,865,1027,1009
+             {Start over} @53,1009,1027,1146
+            Start over @443,1047,638,1108

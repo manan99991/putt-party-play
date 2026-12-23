@@ -1,0 +1,56 @@
+===== space2 part 1
+> gallery DCIM/Camera|big.jpg|party.mp4|person.jpg|bike.jpg
+> tool shrinkphotos
+> tap Find big photos
+> sleep 6
+> whole sp-found
+  shot sp-found-1
+> tap Shrink 1||Shrink 2||Shrink 3||Shrink 4||Shrink it
+> sleep 2
+> shot sp-working
+  shot sp-working
+> wait get back||None of||Keep|300
+  ok after 0.095s
+> whole sp-results
+  shot sp-results-1
+> real on
+> try Keep the smaller||Keep new||Keep all||Keep
+  tapped
+> sleep 4
+> shot sp-ask
+  shot sp-ask
+> try Allow
+  (not there)
+> sleep 4
+> shot sp-done
+  shot sp-done
+> real off
+> newest images|4
+  3 in images
+  bike.jpg in DCIM/Camera/ 576994 bytes
+    FILE p1-kept1-bike.jpg 576994 bytes, type said image/jpeg
+  person.jpg in DCIM/Camera/ 354900 bytes
+    FILE p1-kept2-person.jpg 354900 bytes, type said image/jpeg
+  big.jpg in DCIM/Camera/ 6028289 bytes
+    FILE p1-kept3-big.jpg 6028289 bytes, type said image/jpeg
+===== end space2 part 1
+===== space2 part 2
+> tool shrinkvideos
+> tap Find big videos
+> sleep 6
+> whole sv-found
+  shot sv-found-1
+> tap Shrink 1||Shrink 2||Shrink it
+  MISS nothing says 'Shrink 1||Shrink 2||Shrink it'
+> sleep 3
+> shot sv-working
+  shot sv-working
+> wait get back||None of||Keep|400
+  ok after 0.083s
+> whole sv-results
+  shot sv-results-1
+> newest videos|3
+  1 in videos
+  party.mp4 in DCIM/Camera/ 7463773 bytes
+    FILE p2-kept1-party.mp4 7463773 bytes, type said video/mp4
+===== end space2 part 2
