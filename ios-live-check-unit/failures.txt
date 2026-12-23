@@ -1,10 +1,1 @@
-passed: 1448
-	 Executed 10 tests, with 2 failures (0 unexpected) in 12.177 (12.179) seconds
-	 Executed 6 tests, with 1 failure (0 unexpected) in 1.512 (1.513) seconds
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/RunCheckTests.swift:55: error: -[HandyToolsTests.RunCheckTests testAnotherWayReadsADimPhoto] : failed - not read
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/SampleJobTests.swift:17: error: -[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder] : failed - return-by: nothingFound(HandyTools.Block.returnBy) — page crop: none, read: Returns within 30 days with receipt
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/StepRuleTests.swift:68: error: -[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF] : XCTAssertTrue failed - page 1 keeps its words: SPECIMEN • 23 Dec 2026
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/StepRuleTests.swift:68: error: -[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF] : XCTAssertTrue failed - page 3 keeps its words: 2Fiday reportSPECIMEN • 23 Dec 2026
-Test Case '-[HandyToolsTests.RunCheckTests testAnotherWayReadsADimPhoto]' failed (1.225 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' failed (1.825 seconds).
-Test Case '-[HandyToolsTests.StepRuleTests testAPhotoStepOnEveryPageOfAPDF]' failed (3.756 seconds).
+passed: 414
