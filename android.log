@@ -26,9 +26,9 @@ Daemon will be stopped at the end of the build
 
 > Task :app:processDebugManifest
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -235,10 +235,10 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:156:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:159:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
 exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:357:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:363:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -359,9 +359,9 @@ w: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/test
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798024006800.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798025619763.json
 
-BUILD SUCCESSFUL in 7m 2s
+BUILD SUCCESSFUL in 4m 15s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -390,23 +390,19 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
 > Task :app:compressDebugAssets
-> Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
-
+> Task :app:mergeDebugJniLibFolders
 > Task :app:kspDebugKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
-
-> Task :app:mergeDebugNativeLibs
 > Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 > Task :app:compileDebugKotlin
 e: Daemon compilation failed: null
 java.lang.Exception
@@ -611,10 +607,10 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:156:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:159:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
 exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:357:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:363:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -729,9 +725,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798024428532.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798025874923.json
 
-BUILD SUCCESSFUL in 7m 7s
+BUILD SUCCESSFUL in 4m 1s
 38 actionable tasks: 23 executed, 15 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -770,25 +766,25 @@ Daemon will be stopped at the end of the build
 	uses-permission#android.permission.ACCESS_ADSERVICES_TOPICS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
-> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseJniLibFolders
+> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:collectReleaseDependencies
 > Task :app:configureReleaseDependencies
 > Task :app:parseReleaseIntegrityConfig
 > Task :app:validateSigningRelease
-> Task :app:processReleaseResources
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseNativeLibs
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarcore_sdk_c.so, libarcore_sdk_jni.so, libavcodec.so, libavfilter.so, libavformat.so, libavutil.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libswresample.so, libswscale.so, libtensorflowlite_jni.so, libtenzyff.so, libtranslate_jni.so, libxeno_native.so.
 
 > Task :app:extractReleaseNativeSymbolTables
+> Task :app:processReleaseResources
 > Task :app:kspReleaseKotlin
 > Task :app:compileReleaseKotlin
 e: Daemon compilation failed: null
@@ -994,10 +990,10 @@ exception:                     ^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/InstrumentsPanels.kt:373:21: warning: 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 exception:     val lifecycle = LocalLifecycleOwner.current
 exception:                     ^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:156:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:159:202: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
 exception:                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:357:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ManyFiles.kt:363:42: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception:                 OptionRow(Icons.Outlined.InsertDriveFile, meta?.name ?: u.lastPathSegment ?: I18n.t("File"), meta?.let { it.typeLabel + " · " + FileViewer.humanSize(it.size) } ?: "Open it and everything for it",
 exception:                                          ^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/power/MediaEngine.kt:131:32: warning: 'fun getLatLong(p0: FloatArray!): Boolean' is deprecated. Deprecated in Java.
@@ -1133,9 +1129,9 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798024856816.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798026117436.json
 
-BUILD SUCCESSFUL in 11m 47s
+BUILD SUCCESSFUL in 6m 49s
 50 actionable tasks: 50 executed
 == release permissions
    android.permission.ACCESS_COARSE_LOCATION
@@ -1170,6 +1166,6 @@ BUILD SUCCESSFUL in 11m 47s
 OK: no ads, no advertising ID, nothing undeclared
 OK: Medicine Reminders, Mood Diary and Sleep Sounds are in the bundle (2 code files) and its manifest, and the store text, privacy page and console guide say the same
   public static final boolean DEBUG = false;
-  public static final int VERSION_CODE = 556;
+  public static final int VERSION_CODE = 557;
   public static final boolean INTERNAL_UNLOCK = true;
 OK: Pro opens with a subscription, or on one phone for 14 days with the reviewers' code
