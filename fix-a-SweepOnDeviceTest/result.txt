@@ -1,0 +1,30 @@
+INSTRUMENTATION_STATUS: test=severalPdfsAreAddedTogether
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=severalPdfsAreAddedTogether
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=noWordsUnderTheirSwitch
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
+Error in noWordsUnderTheirSwitch(com.handytools.app.SweepOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
+INSTRUMENTATION_STATUS: test=noWordsUnderTheirSwitch
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=aScanIsKeptAndAPageComesBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=aScanIsKeptAndAPageComesBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=everyPickerTakesSeveral
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
+Error in everyPickerTakesSeveral(com.handytools.app.SweepOnDeviceTest):
+java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
+INSTRUMENTATION_STATUS: test=everyPickerTakesSeveral
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=nothingShowsThroughThePageOnTop
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=nothingShowsThroughThePageOnTop
+INSTRUMENTATION_STATUS_CODE: 0
+java.lang.AssertionError: expected:<[]> but was:<[planner 1.0: not there, planner 1.3: not there, planner 2.0: not there]>
+java.lang.AssertionError: expected:<[]> but was:<[planner: Next one doesn't bring the second]>
+FAILURES!!!
+Tests run: 5,  Failures: 2
