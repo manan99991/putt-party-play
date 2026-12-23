@@ -1,4 +1,4 @@
-commit 6e4ff77add717b70d8c10a9ec32ca07a879fa0e4 run 51288155931 (still running, 08:41:31)
+commit 6e4ff77add717b70d8c10a9ec32ca07a879fa0e4 run 51288155931 (still running, 08:44:34)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.627 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -166,3 +166,75 @@ Test Case '-[HandyToolsTests.EffectFidelityTests testAPageTurnsLikePaper]' passe
 Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' started.
 Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' passed (0.008 seconds).
 Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' passed (3.049 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' passed (14.365 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' passed (8.995 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testTheSavedVideoKeepsThePhotosColours]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testTheSavedVideoKeepsThePhotosColours]' passed (1.453 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 27.872 (27.874) seconds
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' started.
+ENTRY|offered but not in the catalog|[]
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' passed (0.614 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' started.
+ENTRY|pdfsign|pdf|good|PASS|0.333|
+ENTRY|pdfsign|pdf|damaged|PASS|0.089|
+ENTRY|pdfform|pdf|good|PASS|0.145|
+ENTRY|pdfform|pdf|damaged|PASS|0.084|
+ENTRY|pdfannotate|pdf|good|PASS|0.266|
+ENTRY|pdfannotate|pdf|damaged|PASS|0.088|
+ENTRY|pdfredact|pdf|good|PASS|0.252|
+ENTRY|pdfredact|pdf|damaged|PASS|0.093|
+ENTRY|pdfpages|pdf|good|PASS|0.201|
+ENTRY|pdfpages|pdf|damaged|PASS|0.115|
+ENTRY|pdfconvert|pdf|good|PASS|0.262|
+ENTRY|pdfconvert|pdf|damaged|PASS|0.110|
+ENTRY|pdfsearchable|pdf|good|PASS|0.194|
+ENTRY|pdfsearchable|pdf|damaged|PASS|0.091|
+ENTRY|pdfprotect|pdf|good|PASS|0.435|
+ENTRY|pdfprotect|pdf|damaged|PASS|0.093|
+ENTRY|fitit|pdf|good|PASS|0.226|
+ENTRY|fitit|pdf|damaged|PASS|0.226|
+ENTRY|zipmaker|pdf|good|PASS|0.103|
+ENTRY|zipmaker|pdf|damaged|PASS|0.102|
+ENTRY|scrub|image|good|PASS|0.233|
+ENTRY|scrub|image|damaged|PASS|0.121|
+ENTRY|fitit|image|good|PASS|0.186|
+ENTRY|fitit|image|damaged|n/a|0.000|
+ENTRY|formatfix|image|good|PASS|0.165|
+ENTRY|formatfix|image|damaged|PASS|0.098|
+ENTRY|studio|image|good|PASS|0.241|
+ENTRY|studio|image|damaged|PASS|0.061|
+ENTRY|sticker|image|good|PASS|0.107|
+ENTRY|sticker|image|damaged|PASS|0.102|
+ENTRY|animate|image|good|PASS|0.236|
+ENTRY|animate|image|damaged|PASS|0.106|
+ENTRY|celebrate|image|good|PASS|0.204|
+ENTRY|celebrate|image|damaged|PASS|0.202|
+ENTRY|collage|image|good|PASS|0.281|
+ENTRY|collage|image|damaged|PASS|0.087|
+ENTRY|faceemoji|image|good|PASS|0.295|
+ENTRY|faceemoji|image|damaged|PASS|0.106|
+ENTRY|comicstrip|image|good|PASS|0.139|
+ENTRY|comicstrip|image|damaged|PASS|0.101|
+ENTRY|scenes|image|good|PASS|0.128|
+ENTRY|scenes|image|damaged|PASS|0.092|
+ENTRY|meme|image|good|PASS|0.232|
+ENTRY|meme|image|damaged|PASS|0.103|
+ENTRY|menu|image|good|PASS|0.242|
+ENTRY|menu|image|damaged|PASS|0.141|
+ENTRY|cards|image|good|PASS|0.144|
+ENTRY|cards|image|damaged|PASS|0.090|
+ENTRY|identify|image|good|PASS|0.248|
+ENTRY|identify|image|damaged|PASS|0.081|
+ENTRY|shield|image|good|PASS|0.236|
+ENTRY|shield|image|damaged|PASS|0.196|
+ENTRY|scan|image|good|PASS|0.259|
+ENTRY|scan|image|damaged|PASS|0.143|
+ENTRY|meetingnotes|audio|good|PASS|0.239|
+ENTRY|meetingnotes|audio|damaged|PASS|0.139|
+ENTRY|audioclean|audio|good|PASS|0.183|
+ENTRY|audioclean|audio|damaged|PASS|0.134|
+ENTRY|audioedit|audio|good|PASS|0.303|
+ENTRY|audioedit|audio|damaged|PASS|0.130|
