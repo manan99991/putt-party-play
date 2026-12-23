@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Identify @458,101,622,162
+            Identify @404,495,676,596
+            Point a photo at something and know what it is — everyday objects, plants, animals and products, recognised on your phone, with a one-tap web lookup. @95,607,985,839
+             {Identify another} @53,1465,1027,1602
+            Identify another @385,1503,696,1564
+             {Take a photo} @53,1623,1027,1760
+            Take a photo @414,1661,666,1722
+            LOOKS LIKE @58,1834,248,1877
+            Paper @90,1930,905,1991
+            81% @905,1930,990,1988
+             {Search the web for "Paper"} @53,2049,1027,2186
+            Search the web for "Paper" @274,2087,807,2148
+            Recognises everyday objects, plants, animals and products on-device — the photo never leaves your phone. For a web lookup it opens your browser. @53,2218,1027,2274

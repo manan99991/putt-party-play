@@ -1,0 +1,31 @@
+12-23 11:50:50.948 E/libc    ( 5292): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 11:50:50.948 E/libc    ( 5292): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 11:50:50.948 E/libc    ( 5292): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 11:50:50.948 E/libc    ( 5292): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 11:50:56.693 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:51:57.138 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:51:57.138 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 11:53:26.358 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:53:26.359 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 11:54:11.352 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:54:11.352 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 11:55:50.903 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:55:50.903 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 11:58:36.612 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:58:36.612 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 11:58:36.704 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:58:36.704 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 12:00:50.877 E/libc    ( 5672): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:00:50.877 E/libc    ( 5672): Access denied finding property "service.adb.tls.port"
+12-23 12:03:13.735 E/libc    (13555): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:03:13.735 E/libc    (13555): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:03:13.735 E/libc    (13555): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:03:13.735 E/libc    (13555): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:03:18.859 E/native  (13568): E0000 00:00:1798027398.859651   13625 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 12:04:21.914 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:05:55.179 E/libc    (13820): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:05:55.179 E/libc    (13820): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:05:55.179 E/libc    (13820): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:05:55.179 E/libc    (13820): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:05:56.693 E/libc    (  418): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:07:47.398 E/SurfaceFlinger(  347): [com.tenzy.toolkit/com.handytools.app.MainActivity#1] rejecting buffer: bufWidth=1080, bufHeight=2400, front.active_legacy.{w=1079, h=2210}

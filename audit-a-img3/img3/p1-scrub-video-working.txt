@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,101,637,162
+             {Pick photos} @53,231,363,368
+            Pick photos @190,252,300,347
+             {Camera} @384,231,695,368
+            Camera @464,269,615,330
+             {Video} @716,231,1027,368
+            Video @814,269,929,330
+            Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit. @53,400,1027,592
+            WHAT TO HIDE @58,645,306,688
+            Hide faces @53,747,263,808
+            *(on) {Hide faces} @890,715,1027,841
+            Hide text (plates, names, numbers) @53,897,754,958
+            *(on) {Hide text (plates, names, numbers)} @890,865,1027,991
+            Strip location & metadata @53,1047,565,1108
+            * {Strip location & metadata} @890,1015,1027,1141
+            STYLE @58,1207,160,1250
+             {Pixelate} @53,1251,280,1377
+             {Blur} @301,1251,460,1377
+             {Black bars, selected} @481,1251,747,1377
+             {Emoji} @768,1251,950,1377
+            Video ready to scrub @326,1633,755,1694
+            Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. @53,1860,1027,2052
+             {Scrubbing video…} @53,2127,1027,2264
+            Scrubbing video… @405,2165,750,2226

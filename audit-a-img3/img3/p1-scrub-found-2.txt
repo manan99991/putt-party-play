@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,101,637,162
+            Hide faces @53,247,263,308
+            *(on) {Hide faces} @890,215,1027,341
+            Hide text (plates, names, numbers) @53,397,754,458
+            *(on) {Hide text (plates, names, numbers)} @890,365,1027,491
+            Strip location & metadata @53,547,565,608
+            *(on) {Strip location & metadata} @890,515,1027,641
+            STYLE @58,707,160,750
+             {Pixelate, selected} @53,751,280,877
+             {Blur} @301,751,460,877
+             {Black bars} @481,751,747,877
+             {Emoji} @768,751,950,877
+             {Photo 1, selected} @53,878,275,1004
+             {Photo 2} @296,878,518,1004
+             {Scrubbed preview} @53,1009,1027,1983
+            Hiding 3 areas · tap one to show it, drag to hide more. @53,2004,930,2052
+             {Save} @53,2084,529,2221
+            Save @280,2122,376,2183
+             {Share all} @550,2084,1027,2221
+            Share all @701,2122,877,2183

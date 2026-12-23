@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,101,637,162
+            Scrubber @380,495,700,596
+            Blur faces and licence plates and strip hidden location and metadata from a photo before you post it — the covered pixels are gone for good. @95,607,985,781
+             {Pick photos} @53,850,363,987
+            Pick photos @190,871,300,966
+             {Camera} @384,850,695,987
+            Camera @464,888,615,949
+             {Video} @716,850,1027,987
+            Video @814,888,929,949
+            Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit. @53,1019,1027,1211
+            This photo contains your location @53,1232,602,1285
+            Keep "Strip location & metadata" on and the clean copy won't carry it. @53,1285,1027,1381
+            WHAT TO HIDE @58,1434,306,1477
+            Hide faces @53,1536,263,1597
+            * {Hide faces} @890,1504,1027,1630
+            Hide text (plates, names, numbers) @53,1686,754,1747
+            *(on) {Hide text (plates, names, numbers)} @890,1654,1027,1780
+            Strip location & metadata @53,1836,565,1897
+            *(on) {Strip location & metadata} @890,1804,1027,1930
+            STYLE @58,1996,160,2039
+             {Pixelate} @53,2040,280,2166
+             {Blur} @301,2040,460,2166
+             {Black bars, selected} @481,2040,747,2166
+             {Emoji} @768,2040,950,2166
+             {Photo 1, selected} @53,2167,275,2274
+             {Photo 2} @296,2167,518,2274
