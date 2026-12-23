@@ -44,6 +44,7 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -70,6 +71,22 @@ object PdfPages {
     fun moved(items: List<PageItem>, i: Int): Boolean { val p = items[i]; return p.source != 0 || p.page != i || p.turn != 0 }
 
     /** Builds the new PDF from [sources] in [items] order. Pages are copied, not redrawn, so text stays sharp. */
+    /** Which of [pages] stand on their heads: read as they are and turned round, the way that gives far more words is the right one. */
+    suspend fun upsideDown(sources: List<File>, pages: List<PageItem>, onPage: (Int) -> Unit = {}): Set<Pair<Int, Int>> {
+        val rec = com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS); val out = HashSet<Pair<Int, Int>>()
+        try {
+            pages.forEachIndexed { k, p ->
+                onPage(k); val b = PdfCore.render(sources[p.source], p.page, 1200) ?: return@forEachIndexed
+                suspend fun words(turn: Int): Float = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, (p.turn + turn) % 360)).await() }.getOrNull()
+                    ?.textBlocks?.flatMap { it.lines }?.filter { kotlin.math.abs(it.angle) < 45f }?.flatMap { it.elements }?.filter { e -> e.text.count { it.isLetter() } >= 3 }?.sumOf { it.confidence.toDouble() }?.toFloat() ?: 0f
+                val up = words(0); val turned = words(180); b.recycle()
+                if (standsOnItsHead(up, turned)) out += p.source to p.page
+            }
+        } finally { rec.close() }
+        return out
+    }
+    fun standsOnItsHead(up: Float, turned: Float) = turned >= 2.5f && turned > up * 1.5f
+
     fun build(ctx: Context, sources: List<File>, items: List<PageItem>, out: File): Boolean = runCatching {
         PdfCore.init(ctx)
         val docs = sources.map { PDDocument.load(it) }
@@ -157,6 +174,15 @@ fun PdfPagesScreen() {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HSecondaryButton("Reverse the order", modifier = Modifier.weight(1f)) { items = items.reversed() }
                     HSecondaryButton("Turn all", modifier = Modifier.weight(1f)) { items = PdfPages.turnAll(items) }
+                }
+                Spacer(Modifier.size(6.dp))
+                HSecondaryButton(if (working) "Checking which pages are upside down…" else "Fix upside-down pages", enabled = !working, modifier = Modifier.testTag("pdfpages-upside")) {
+                    working = true; note = null
+                    scope.launch {
+                        val now = items; val flips = withContext(Dispatchers.IO) { PdfPages.upsideDown(sources, now) }
+                        items = items.map { if (it.source to it.page in flips) it.copy(turn = (it.turn + 180) % 360) else it }; working = false
+                        note = if (flips.isEmpty()) "No upside-down pages found." else if (flips.size == 1) "Turned 1 page the right way up." else I18n.f("Turned %@ pages the right way up.", flips.size)
+                    }
                 }
                 note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(vertical = 6.dp)) }
                 items.forEachIndexed { i, p ->

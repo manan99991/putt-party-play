@@ -169,6 +169,13 @@ fun VideoDone(file: File, name: String, prefix: String, onSaved: () -> Unit = {}
     var said by remember(file) { mutableStateOf<String?>(null) }; var saving by remember(file) { mutableStateOf(false) }
     val kept = said == "Saved to your videos (Movies/Tenzy)."
     HPrimaryButton(I18n.t("Share"), Modifier.fillMaxWidth().testTag("$prefix-share")) { com.handytools.app.tools.Share.file(ctx, file, "video/mp4") }
+    // On to the app it is for: Social Video cuts it to fit and hands it over.
+    com.handytools.app.LocalOpenTool.current?.let { go ->
+        Spacer(Modifier.height(HandyTokens.Space8))
+        HSecondaryButton(I18n.t("Post it"), Modifier.fillMaxWidth().testTag("$prefix-post")) {
+            com.handytools.app.tools.ToolInbox.give(ctx, "post", listOf(androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file))); go("post")
+        }
+    }
     Spacer(Modifier.height(HandyTokens.Space8))
     HSecondaryButton(I18n.t(if (kept) "Saved to your videos" else "Save to Photos"), Modifier.fillMaxWidth().testTag("$prefix-save"), enabled = !kept && !saving) {
         saving = true
