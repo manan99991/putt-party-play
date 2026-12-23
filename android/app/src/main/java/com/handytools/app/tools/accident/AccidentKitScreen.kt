@@ -170,7 +170,7 @@ fun AccidentKitScreen() {
                     Text(t(s))
                 }
             }
-            HPrimaryButton(t("Call") + " " + emergency) { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergency"))) }
+            HPrimaryButton(t("Call") + " " + emergency) { com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergency"))) }
             BigToggle(t("Someone is hurt"), report.injuries) { report = report.copy(injuries = it); pdf = null; preview = null }
         } }
         Spacer(Modifier.height(10.dp))

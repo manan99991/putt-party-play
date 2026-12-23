@@ -129,7 +129,7 @@ private suspend fun small(ctx: Context, u: Uri, kind: Kind?): Bitmap? = withCont
  * drag a finger across several.
  */
 @Composable
-fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
+fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null, named: Boolean = true) {
     val ctx = LocalContext.current; val density = LocalDensity.current
     var seeing by remember { mutableStateOf<Uri?>(null) }
     var all by remember { mutableStateOf(false) }
@@ -144,7 +144,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
         }
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val gap = 8.dp; val across = ((maxWidth + gap) / (72.dp + gap)).toInt().coerceAtLeast(3); val side = (maxWidth - gap * (across - 1)) / across
+        val gap = 8.dp; val across = ((maxWidth + gap) / (72.dp + gap)).toInt().coerceAtLeast(if (named) 3 else 1); val side = (maxWidth - gap * (across - 1)) / across
         val shown = if (all || uris.size <= across * 2) uris else uris.take(across * 2)
         val step = with(density) { (side + gap).toPx() }
         fun at(x: Float, y: Float): Uri? = shown.getOrNull((y / step).toInt() * across + (x / step).toInt().coerceIn(0, across - 1))
@@ -171,7 +171,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
                                 if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxSize().alpha(if (off) 0.3f else 1f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
                                     null, tint = HandyColors.Accent)
-                                if (kind != Kind.IMAGE) Text(remember(u) { MediaEngine.displayName(ctx, u) }, Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.62f)).padding(horizontal = 4.dp, vertical = 3.dp),
+                                if (named && kind != Kind.IMAGE) Text(remember(u) { MediaEngine.displayName(ctx, u) }, Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.62f)).padding(horizontal = 4.dp, vertical = 3.dp),
                                     color = Color.White, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 if (out != null) Box(Modifier.align(Alignment.TopEnd).size(44.dp).clickable { if (off) out.remove(u) else if (uris.size - out.size > 1) out.add(u) }.testTag("thumb-tick-$n")
                                     .semantics { contentDescription = I18n.t(if (off) "Left out. Tap to use it." else "In use. Tap to leave it out.") }, contentAlignment = Alignment.TopEnd) {
@@ -236,7 +236,7 @@ fun rememberPileLook(uris: List<Uri>, kinds: Map<Uri, Kind?>): PileLook {
         look.looked = 0; look.of = readable.size; look.began = System.currentTimeMillis()
         PaperFinds.readThese(ctx, readable.associateWith { kinds[it] == Kind.PDF }, progress = { d, _ -> look.looked = minOf(d, look.of - 1) }) { u, s -> androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { look.take(u, s) } }
         look.looked = look.of; look.took = (System.currentTimeMillis() - look.began) / 1000.0
-        android.util.Log.i("NEWWORK", "NEWWORK|reading ${readable.size} files took %.1f s".format(Locale.US, look.took))
+        android.util.Log.i("NEWWORK", "NEWWORK|reading ${readable.size} files took %.1f s, %.1f s each".format(Locale.US, look.took, look.took / readable.size))
     }
     return look
 }
@@ -347,18 +347,18 @@ private fun LookBar(look: PileLook) {
     val part = if (look.of == 0) 0f else look.looked.toFloat() / look.of
     com.handytools.app.ui.ThinBar({ part }, Modifier.fillMaxWidth())
     val left = com.handytools.app.tools.audio.AudioMath.timeLeft(part, now - look.began)
-    Note(if (left != null) I18n.t("About") + " " + com.handytools.app.tools.audio.AudioMath.clock(left / 1000.0 + 1) + " " + I18n.t("left") else I18n.t("Still looking…"))
+    Note(if (left != null) I18n.t("About") + " " + com.handytools.app.tools.audio.AudioMath.clock(left / 1000.0 + 1) + " " + I18n.t("left") else I18n.t("You can pick a job now"))
 }
 
 @Composable
-private fun Reading(look: PileLook) {
-    Text(I18n.t("Looking for receipts…"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+private fun Reading(look: PileLook, papers: Boolean = false) {
+    Text(I18n.t(if (papers) "Looking at what's in them…" else "Looking for receipts…"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
     LookBar(look)
 }
 
 /** A job as a card: what it does, and one line on what comes out. */
 @Composable
-private fun JobCard(j: ManyPlan.Job, onClick: () -> Unit) = OptionRow(iconFor(j), j.title, j.line, Modifier.testTag("job-${j.id}"), onClick = onClick)
+internal fun JobCard(j: ManyPlan.Job, onClick: () -> Unit) = OptionRow(iconFor(j), j.title, j.line, Modifier.testTag("job-${j.id}"), onClick = onClick)
 
 private fun iconFor(j: ManyPlan.Job): ImageVector? = when {
     j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
@@ -397,16 +397,19 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
     val papers = uris.filter { kinds[it] == Kind.IMAGE || kinds[it] == Kind.PDF }
     val groups = listOf(Kind.IMAGE, Kind.VIDEO, Kind.AUDIO, Kind.PDF, null).mapNotNull { k -> uris.filter { kinds[it] == k }.takeIf { it.isNotEmpty() }?.let { k to it } }
     val lead = if (papers.size * 2 >= uris.size) ManyPlan.lead(papers.mapNotNull { look.kinds[it] }, papers.size) else null
+    // A result is called what it is: "Receipts 23 Dec 2026", "first and second".
+    fun named(c: Chain, list: List<Uri>): Chain = if (c.fileName.isNotBlank()) c else c.copy(fileName = ManyPlan.resultName(c, lead, list.map { MediaEngine.displayName(ctx, it) }, kinds[list.first()]))
     fun go(j: ManyPlan.Job, list: List<Uri>) {
         when {
             j.id == "receipts" -> askedReceipts = true
-            j.chain != null -> running = j.chain to list
+            j.chain != null -> running = named(j.chain, list) to list
             j.route != null -> { com.handytools.app.tools.ToolInbox.give(ctx, j.route, list); openTool?.invoke(j.route) }
         }
     }
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxWidth().testTag("many-files").verticalScroll(scroll).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(groups.singleOrNull()?.let { countLabel(uris.size, it.first) } ?: countLabel(uris.size, null), I18n.t("Pick a job. It's done on all of them."))
+        ToolHeader(if (look.done && lead == PileKind.RECEIPT && papers.size == uris.size && uris.all { look.kinds[it] == PileKind.RECEIPT }) I18n.fmt("%d receipts", uris.size)
+            else groups.singleOrNull()?.let { countLabel(uris.size, it.first) } ?: countLabel(uris.size, null), I18n.t("Pick a job. It's done on all of them."))
         ThumbRow(all, out)
         // The job for what they are.
         val receipts = lead == PileKind.RECEIPT || askedReceipts
@@ -415,7 +418,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
         var tall by remember { mutableStateOf(-1) }; var top by remember { mutableStateOf(0) }
         Column(Modifier.onPlaced { top = it.positionInParent().y.toInt() }.onSizeChanged { if (tall >= 0 && scroll.value > top) scroll.dispatchRawDelta((it.height - tall).toFloat()); tall = it.height }) { when {
             receipts -> { ReceiptsCard(papers, look); led += "receipts" }
-            !look.done -> HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { Reading(look) } }
+            !look.done -> HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { Reading(look, photos.isEmpty()) } }
             lead == PileKind.CARD -> {
                 led += "cards"
                 val names = papers.mapNotNull { look.cards[it]?.let { c -> c.name.ifBlank { c.company } } }
@@ -427,7 +430,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
             }
             lead == PileKind.PAGE && photos.size > 1 -> {
                 led += "onepdf"
-                LeadCard(I18n.t("Make one PDF"), I18n.t("These look like pages. They go into one PDF, in this order."), "Make the PDF", "lead-pdf") { running = ManyPlan.ONE_PDF to photos }
+                LeadCard(I18n.t("Make one PDF"), I18n.t("These look like pages. They go into one PDF, in this order."), "Make the PDF", "lead-pdf") { running = named(ManyPlan.ONE_PDF, photos) to photos }
             }
         } }
         // Everything that takes several, by kind.

@@ -237,7 +237,7 @@ private fun CardPart(text: String) {
         }
     }
     // Lands in the phone's own Contacts "new contact" screen, filled in — the person checks it and taps Save there.
-    HPrimaryButton("Add to Contacts", Modifier.testTag("datagrab-contact")) { ctx.startActivity(contactIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    HPrimaryButton("Add to Contacts", Modifier.testTag("datagrab-contact")) { com.handytools.app.ui.Outside.open(ctx, contactIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     HSecondaryButton("Share as a contact card (.vcf)", Modifier.fillMaxWidth()) { saveAndShare(ctx, c.name.ifBlank { "Contact" } + ".vcf", CardReader.vcard(c).toByteArray(), "text/x-vcard") }
 }
 

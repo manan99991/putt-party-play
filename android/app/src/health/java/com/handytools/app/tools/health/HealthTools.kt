@@ -70,7 +70,7 @@ object HealthTools {
     fun tint(route: String): Color? = if (route == "rest") Color(0xFF5B21B6) else null
 
     val jobNames: Map<String, String> = mapOf("medreminder" to "Medicine reminders", "daydiary" to "Mood diary", "rest" to "Sleep sounds")
-    val tryNext: List<HomeShelves.Suggest> = listOf(HomeShelves.Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"))
+    val tryNext: List<HomeShelves.Suggest> = listOf(HomeShelves.Suggest("rest", "Sleep sounds", "Rain, waves or a fan", "rest"))
 
     /** Each tool in its place on Home's shelves. */
     fun shelves(all: List<HomeShelves.Shelf>): List<HomeShelves.Shelf> = all.map { s ->

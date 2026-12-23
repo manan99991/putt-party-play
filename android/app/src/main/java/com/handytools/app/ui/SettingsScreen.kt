@@ -104,7 +104,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
             Row(Modifier.fillMaxWidth().glass(22.dp, tint = Color(0xFF8B5CFF), hero = true)
                 .clickable {
                     if (!premium) onOpen("paywall")
-                    else if (!BuildConfig.INTERNAL_UNLOCK) ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")))
+                    else if (!BuildConfig.INTERNAL_UNLOCK) com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")))
                 }
                 .padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFF9B6BFF), Color(0xFF5B3BE0)))),
@@ -129,7 +129,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 if (themesOpen) Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { ThemePicker(com.handytools.app.ToolsOpen.watch()) { onOpen("paywall") } }
                 Divider2()
                 Row2(Icons.Outlined.Tune, 0xFF22C55E, t.t("Permissions"), t.t("Camera, mic, location, photos")) {
-                    ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 Divider2()
                 Row2(Icons.Outlined.Autorenew, 0xFFEC4899, t.t("Smart autoruns"), t.t("Small jobs done for you each day")) { onOpen("autoruns") }
@@ -140,16 +140,16 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
             // 2 — help.
             Group {
                 Row2(Icons.Outlined.Star, 0xFFF59E0B, t.t("Rate Tenzy"), t.t("30 seconds, means a lot")) {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))
                 }
                 Divider2()
                 Row2(Icons.Outlined.Share, 0xFF0EA5E9, t.t("Share Tenzy with a friend")) {
-                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                    com.handytools.app.ui.Outside.open(ctx, Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${ctx.packageName}"), null))
                 }
                 Divider2()
                 Row2(Icons.Outlined.Mail, 0xFF6366F1, t.t("Send feedback"), SUPPORT_EMAIL) {
-                    ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
                 }
             }
 
@@ -164,7 +164,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 }
                 Divider2()
                 Row2(Icons.Outlined.CreditCard, 0xFF8B5CFF, t.t("Manage subscription"), t.t("Change or cancel in Google Play")) {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
             }
 
@@ -178,11 +178,11 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                 Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Your photos, files and words stay on your phone")) { onOpen("privacy") }
                 Divider2()
                 Row2(Icons.Outlined.Policy, 0xFF0EA5E9, t.t("Privacy Policy"), t.t("How your data is handled")) {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/privacy.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/privacy.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 Divider2()
                 Row2(Icons.Outlined.Description, 0xFF64748B, t.t("Terms of Service"), t.t("The agreement in plain words")) {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/terms.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("https://manan99991.github.io/tenzy/terms.html")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 Divider2()
                 Row2(Icons.Outlined.Info, 0xFF64748B, t.t("About Tenzy"), t.t("Version") + " " + BuildConfig.VERSION_NAME) { showAbout = true }

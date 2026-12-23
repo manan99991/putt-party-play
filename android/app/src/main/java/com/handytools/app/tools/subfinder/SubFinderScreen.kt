@@ -131,7 +131,7 @@ fun SubFinderScreen() {
                         if (next != null && next.isAfter(today)) Text(t("Next charge about") + " " + next.format(fmt), color = Handy.palette.textSecondary, fontSize = 12.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HSecondaryButton("How to cancel", modifier = Modifier.weight(1f)) {
-                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SubFinder.howToCancel(s))))
+                                com.handytools.app.ui.Outside.open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(SubFinder.howToCancel(s))))
                             }
                             if (next != null && !next.isBefore(today)) {
                                 HSecondaryButton(if (s.name in reminded) "Reminder set" else "Remind me first", modifier = Modifier.weight(1f).testTag("subfinder-remind"), enabled = s.name !in reminded) { remind(s, next) }

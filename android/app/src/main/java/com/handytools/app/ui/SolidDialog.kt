@@ -4,13 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
@@ -18,6 +18,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,50 +34,67 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.handytools.app.I18n
 
+/** The pages lying over the app, in its own window: a phone's dialog window stops under the clock on some phones, and a strip of the page behind showed there. */
+class FullPages {
+    class Page { var content by androidx.compose.runtime.mutableStateOf<(@Composable () -> Unit)>({}); var dismiss: () -> Unit = {} }
+    val open = androidx.compose.runtime.mutableStateListOf<Page>()
+}
+val LocalFullPages = androidx.compose.runtime.staticCompositionLocalOf<FullPages?> { null }
+
+/** Draws [app] with any full page over it. The page under one can't be tapped and isn't read out. */
+@Composable
+fun FullPageHost(pages: FullPages, app: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        Box(if (pages.open.isEmpty()) Modifier.fillMaxSize() else Modifier.fillMaxSize().clearAndSetSemantics { }) { app() }
+        pages.open.forEachIndexed { i, p ->
+            androidx.activity.compose.BackHandler(i == pages.open.lastIndex) { p.dismiss() }
+            Solid(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }) {
+                if (isAurora()) AuroraGround()
+                Box(Modifier.fillMaxSize().systemBarsPadding().imePadding()) { p.content() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Solid(modifier: Modifier, content: @Composable () -> Unit) {
+    val ground = if (isAurora()) Look.Navy else MaterialTheme.colorScheme.background
+    val scheme = MaterialTheme.colorScheme.run { copy(surface = surface.compositeOver(ground)) }
+    MaterialTheme(colorScheme = scheme, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes) { Box(modifier.background(ground).testTag("solid")) { content() } }
+}
+
 /**
  * A page or card over the app that nothing shows through. On Aurora the page colour is clear (the aurora is drawn once,
  * under the whole app) and cards are see-through glass, so a plain Dialog let the page below show between its own words.
- * Every dialog in the app is one of these; SolidDialogTest says so. [full]: it covers the whole screen.
+ * Every dialog in the app is one of these; PickersTest says so. [full]: it covers the whole screen.
  */
 @Composable
 fun SolidDialog(onDismissRequest: () -> Unit, properties: DialogProperties = DialogProperties(), full: Boolean = !properties.usePlatformDefaultWidth, content: @Composable () -> Unit) {
-    val ground = if (isAurora()) Look.Navy else MaterialTheme.colorScheme.background
-    val scheme = MaterialTheme.colorScheme.run { copy(surface = surface.compositeOver(ground)) }
-    // Read here, outside: a dialog's own window isn't always told about the phone's bars (Android 15), and Save lay under them.
-    val bars = androidx.compose.foundation.layout.WindowInsets.systemBars.asPaddingValues()
+    val pages = LocalFullPages.current
+    if (full && pages != null) {
+        val p = androidx.compose.runtime.remember { FullPages.Page() }
+        androidx.compose.runtime.SideEffect { p.content = content; p.dismiss = onDismissRequest }
+        androidx.compose.runtime.DisposableEffect(p) { pages.open += p; onDispose { pages.open -= p } }
+        return
+    }
     Dialog(onDismissRequest, properties) {
-        SheetBars(full && !properties.decorFitsSystemWindows)
-        MaterialTheme(colorScheme = scheme, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes) {
-            if (full) Box(Modifier.fillMaxSize().background(ground).testTag("solid")) { if (isAurora()) AuroraGround()
-                if (properties.decorFitsSystemWindows) content() else Box(Modifier.fillMaxSize().padding(bars).consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.systemBars)) { content() } }
-            else Box(Modifier.background(ground, androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).testTag("solid")) { content() }
-        }
+        SheetBars()
+        if (full) Solid(Modifier.fillMaxSize()) { if (isAurora()) AuroraGround(); Box(Modifier.fillMaxSize().systemBarsPadding()) { content() } }
+        else Solid(Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)), content)
     }
 }
 
 /** The phone's buttons under a dialog or a sheet: light on a dark theme, on the sheet's own colour, never a white strip. */
 @Composable
-fun SheetBars(full: Boolean = false) {
+fun SheetBars() {
     val view = androidx.compose.ui.platform.LocalView.current; val dark = MaterialTheme.colorScheme.onBackground.luminance() > 0.5f
-    fun set() {
-        val w = generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()?.window ?: (view as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return
-        // A page over everything goes under the clock and the buttons too, so no strip of the page behind shows at its edges.
-        if (full) {
-            // The same place and size as the app's own window: that one already lies under the clock and the buttons.
-            val app = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()?.window
-            if (app != null && w.attributes.flags != app.attributes.flags) {
-                w.attributes = android.view.WindowManager.LayoutParams().apply { copyFrom(app.attributes); type = w.attributes.type; token = w.attributes.token; windowAnimations = w.attributes.windowAnimations }
-                (view.parent as? android.view.View)?.let { v -> v.layoutParams = v.layoutParams?.apply { width = app.decorView.width; height = app.decorView.height } }
-            }
-            @Suppress("DEPRECATION") w.statusBarColor = android.graphics.Color.TRANSPARENT
-        }
+    androidx.compose.runtime.SideEffect {
+        val w = generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()?.window
+            ?: (view as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return@SideEffect
         @Suppress("DEPRECATION") w.navigationBarColor = android.graphics.Color.TRANSPARENT
         if (android.os.Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
         androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightNavigationBars = !dark; isAppearanceLightStatusBars = !dark }
     }
-    androidx.compose.runtime.SideEffect { set() }
-    // Once more when it is on the screen: the dialog sets its own size as it opens, after the line above.
-    androidx.compose.runtime.LaunchedEffect(view, full) { if (full) { androidx.compose.runtime.withFrameNanos { }; set() } }
 }
 
 /** A bar that fills from the left, with nothing drawn at its far end. */

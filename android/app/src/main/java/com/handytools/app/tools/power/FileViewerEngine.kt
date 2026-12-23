@@ -211,7 +211,10 @@ object FileViewer {
     }
 
     fun csvRows(ctx: Context, uri: Uri, maxBytes: Int = 1_000_000): List<List<String>> {
-        val text = String(readBytes(ctx, uri, maxBytes), Charsets.UTF_8)
+        return table(String(readBytes(ctx, uri, maxBytes), Charsets.UTF_8))
+    }
+    /** The cells of a csv, tsv or the like. */
+    fun table(text: String): List<List<String>> {
         // Auto-detect the delimiter from the first line (handles csv / tsv / psv / ssv).
         val firstLine = text.lineSequence().firstOrNull { it.isNotBlank() } ?: ""
         val sep = listOf('\t', '|', ';', ',').maxByOrNull { c -> firstLine.count { it == c } } ?: ','

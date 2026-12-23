@@ -228,21 +228,17 @@ private fun shareFile(ctx: android.content.Context, uri: Uri, mime: String) {
 /* ---------------- a bounded, scrollable mono panel used by text/hex ---------------- */
 
 @Composable
-private fun MonoPanel(text: String, lineNumbers: Boolean = false, maxHeight: Int = 460) {
-    val scrollV = rememberScrollState()
-    val scrollH = rememberScrollState()
-    Box(
+private fun MonoPanel(text: String, fit: Boolean = false, maxHeight: Int = 460) {
+    androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().heightIn(max = maxHeight.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
-            .verticalScroll(scrollV)
+            .verticalScroll(rememberScrollState())
     ) {
-        Row(Modifier.horizontalScroll(scrollH).padding(10.dp)) {
-            if (lineNumbers) {
-                val lines = text.count { it == '\n' } + 1
-                Text((1..lines).joinToString("\n"), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = Handy.palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.padding(end = 10.dp))
-            }
-            Text(text, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface, softWrap = false)
-        }
+        // Long lines wrap; a table of bytes ([fit]) is set small enough to keep its columns. Nothing runs off the side.
+        val base = MaterialTheme.typography.bodySmall; val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val size = if (fit) remember(text, maxWidth) { val most = text.lineSequence().take(200).maxOf { it.length }.coerceAtLeast(1); ((maxWidth.value - 20f) / (most * 0.61f) / scale).coerceIn(5f, 12f) } else base.fontSize.value
+        Text(text, Modifier.fillMaxWidth().padding(10.dp), style = base.copy(fontSize = androidx.compose.ui.unit.TextUnit(size, androidx.compose.ui.unit.TextUnitType.Sp)),
+            fontFamily = if (fit) FontFamily.Monospace else null, color = MaterialTheme.colorScheme.onSurface, softWrap = !fit)
     }
 }
 
@@ -354,7 +350,7 @@ private fun TextRenderer(uri: Uri, kind: FileViewer.Kind) {
     }
     val t = text
     if (t == null) { com.handytools.app.ui.Coming(); return }
-    MonoPanel(t, lineNumbers = kind == FileViewer.Kind.TEXT)
+    MonoPanel(t)
     if (truncated) NoteText(com.handytools.app.I18n.t("Showing the first part of a large file."))
 }
 
@@ -368,28 +364,47 @@ private fun CsvRenderer(uri: Uri) {
     TableView(data)
 }
 
-/** Rows and columns, each column as wide as what's in it, so a small sheet fits the page without scrolling sideways. */
+/** How a table fits a page [room] wide: each column's share, or null when there are too many to read side by side (then each row is a card). */
+internal fun tableFit(data: List<List<String>>, room: Float): List<Float>? {
+    val rows = data.take(200); val columns = rows.maxOf { it.size }
+    val need = (0 until columns).map { c -> (rows.maxOf { it.getOrNull(c)?.length ?: 0 } * 7.2f + 14f).coerceAtLeast(34f) }
+    if (need.sum() <= room) { val spare = (room - need.sum()) / columns; return need.map { it + spare } }
+    // Words may take two or three lines, numbers and days may not: they keep the width they need.
+    val fixed = (0 until columns).map { c -> rows.drop(1).all { r -> (r.getOrNull(c) ?: "").let { v -> v.isBlank() || v.none { it.isLetter() } } } }
+    val least = need.mapIndexed { c, w -> if (fixed[c]) w else minOf(w, 86f) }
+    if (columns > 6 || least.sum() > room) return null
+    val give = need.indices.sumOf { (need[it] - least[it]).toDouble() }.toFloat()
+    return need.indices.map { least[it] + (room - least.sum()) * (if (give == 0f) 1f / columns else (need[it] - least[it]) / give) }
+}
+
+/** Rows and columns that always fit the page: narrow columns wrap, and a table with many columns shows each row as a card. Never sideways. */
 @Composable
-private fun TableView(data: List<List<String>>) {
+internal fun TableView(data: List<List<String>>) {
     if (data.isEmpty()) { NoteText(com.handytools.app.I18n.t("No rows found.")); return }
-    val scrollV = rememberScrollState(); val scrollH = rememberScrollState()
-    val columns = data.take(200).maxOf { it.size }
-    val wide = remember(data) { (0 until columns).map { c -> (data.take(200).maxOf { it.getOrNull(c)?.length ?: 0 } * 8 + 14).coerceIn(44, 220).dp } }
-    Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view").verticalScroll(scrollV)) {
-        Column(Modifier.horizontalScroll(scrollH).padding(8.dp)) {
-            data.take(500).forEachIndexed { ri, row ->
-                Row {
-                    row.forEachIndexed { c, cell ->
-                        Text(cell, style = MaterialTheme.typography.bodySmall, fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(wide.getOrElse(c) { 120.dp }).padding(horizontal = 6.dp, vertical = 5.dp))
+    val scroll = rememberScrollState(); val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view")) {
+        val fit = remember(data, maxWidth, scale) { tableFit(data, (maxWidth.value - 16f) / scale) }
+        Column(Modifier.verticalScroll(scroll).padding(8.dp)) {
+            if (fit != null) data.take(500).forEachIndexed { ri, row ->
+                Row(Modifier.fillMaxWidth()) {
+                    fit.forEachIndexed { c, w ->
+                        Text(row.getOrElse(c) { "" }, Modifier.weight(w).padding(horizontal = 6.dp, vertical = 5.dp), style = MaterialTheme.typography.bodySmall, fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
+                            color = if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface, maxLines = 4, overflow = TextOverflow.Ellipsis)
                     }
                 }
+            } else data.drop(1).take(300).forEachIndexed { ri, row ->
+                Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp).testTag("table-card-$ri"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    row.forEachIndexed { c, v -> if (v.isNotBlank()) Row {
+                        Text(data[0].getOrElse(c) { "" }, Modifier.weight(0.36f), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
+                        Text(v, Modifier.weight(0.64f), style = MaterialTheme.typography.bodySmall, fontWeight = if (c < 2) FontWeight.SemiBold else FontWeight.Normal, color = MaterialTheme.colorScheme.onSurface)
+                    } }
+                }
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Handy.palette.border))
             }
         }
     }
     val n = (data.size - 1).coerceAtLeast(0)
-    NoteText("$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows") + (if (scrollH.maxValue > 0) " · " + com.handytools.app.I18n.t("scroll sideways for more columns") else ""))
+    NoteText("$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows"))
 }
 
 /** What's inside an archive (the iPhone's, 10 Dec — Manan: "preview all the files inside, select several, save and share
@@ -594,14 +609,7 @@ private fun SqliteRenderer(uri: Uri) {
         }
         Spacer(Modifier.height(8.dp))
         if (cols.isEmpty()) { NoteText(com.handytools.app.I18n.t("(empty)")); return }
-        val sv = rememberScrollState(); val sh = rememberScrollState()
-        Box(Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(sv)) {
-            Column(Modifier.horizontalScroll(sh).padding(8.dp)) {
-                Row { cols.forEach { Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = HandyColors.Accent, maxLines = 1, modifier = Modifier.width(140.dp).padding(horizontal = 6.dp, vertical = 4.dp)) } }
-                rows.forEach { row -> Row { row.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(140.dp).padding(horizontal = 6.dp, vertical = 4.dp)) } } }
-            }
-        }
-        NoteText("First ${rows.size} row${if (rows.size == 1) "" else "s"} of \"$sel\".")
+        TableView(listOf(cols) + rows)
     }
 }
 
@@ -817,7 +825,7 @@ private fun BinaryRenderer(uri: Uri, name: String) {
     Spacer(Modifier.height(8.dp))
     if (!showStrings) {
         val h = hex
-        if (h == null) com.handytools.app.ui.Coming() else MonoPanel(h)
+        if (h == null) com.handytools.app.ui.Coming() else MonoPanel(h, fit = true)
     } else {
         val s = strings
         if (s == null) com.handytools.app.ui.Coming()

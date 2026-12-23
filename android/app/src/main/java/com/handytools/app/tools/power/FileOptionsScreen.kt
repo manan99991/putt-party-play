@@ -65,20 +65,31 @@ object FileArrivals {
     /** What each one said it is, when the sender said (null otherwise). */
     var mimes: Map<Uri, String> = emptyMap()
     /** The one file a "Each file" row opened on its own page. */
-    var one: Uri? = null
+    var one: Uri? = null; set(v) { field = v; ArrivalsKept.note() }
     /** The file Open shows in File Opener. */
-    var opening: Uri? = null
+    var opening: Uri? = null; set(v) { field = v; ArrivalsKept.note() }
     /** Files opened on their own page (each of several, each file inside an archive), by their place in Back. */
     private val pages = ArrayList<Uri>()
 
     /** The route of a file's own page (`filepage/N`). */
-    fun page(u: Uri): String = synchronized(pages) { pages += u; "filepage/${pages.size - 1}" }
+    fun page(u: Uri): String = synchronized(pages) { pages += u; "filepage/${pages.size - 1}" }.also { ArrivalsKept.note() }
     fun pageAt(i: Int): Uri? = synchronized(pages) { pages.getOrNull(i) }
 
     fun give(list: List<Uri>, said: String? = null) {
         uris = list.distinct()
+        ArrivalsKept.keep(uris)
         mimes = if (said != null && !said.endsWith("/*") && said != "*/*" && uris.size == 1) mapOf(uris[0] to said) else emptyMap()
     }
+
+    internal fun allPages(): List<Uri> = synchronized(pages) { pages.toList() }
+    /** The phone closed Tenzy while it was in the background: what was there comes back, from the copies kept on disk. */
+    fun restore(ctx: Context) {
+        val was = ArrivalsKept.read(ctx) ?: return
+        uris = was.uris; mimes = emptyMap(); one = was.one; opening = was.opening; synchronized(pages) { pages.clear(); pages += was.pages }
+        ArrivalsKept.note()
+    }
+    /** For the tests: as after the phone closed the app. */
+    internal fun forget() { uris = emptyList(); mimes = emptyMap(); synchronized(pages) { pages.clear() }; seen.clear() }
 
     /** Every file an intent carries: Open with's data, a share's stream or streams, and any in its clip data. Plain
      *  shared text or a web link is not a file (the share-a-link screen handles those). */
@@ -189,6 +200,9 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         }
     }
     val m = meta
+    // What's wrong with it, said before anything is offered for it.
+    var wrong by remember(u) { mutableStateOf<String?>(null) }
+    LaunchedEffect(u) { wrong = withContext(Dispatchers.IO) { fault(ctx, u) } }
     if (m == null) {
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter)) { CircularProgressIndicator(color = HandyColors.Accent) }
         return
@@ -203,6 +217,12 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         else -> kindOf(mime, false)
     }
     val line = openLine(kind, m.kind == FileViewer.Kind.ARCHIVE)
+    if (wrong == GONE) {
+        Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+            ToolHeader(I18n.t("This file couldn't be opened"), I18n.t("The app it came from didn't let Tenzy read it. Share it again from there."))
+        }
+        return
+    }
     if (kind == Kind.VIDEO && old) { OldVideoPage(u, m, line, onOpen); return }
     if (kind != null) {
         // The share-to-tool page, with Open put first.
@@ -211,7 +231,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         com.handytools.app.tools.builder.ShareToToolScreen(
             uri = if (kind == Kind.TEXT) null else u, mime = toolMime, text = if (kind == Kind.TEXT) text else null,
             otherWay = "Open with another app", onOpenInstead = { openExternally(ctx, u, m.mime) },
-            openFirst = { onOpen(u) }, openLine = line,
+            openFirst = { onOpen(u) }, openLine = line, head = { FileHead(u, m); wrong?.let { WrongNote(it, u) } },
             // A receipt leads with its own job, before the long list.
             lead = if (kind != Kind.IMAGE) null else ({
                 val one = remember(u) { listOf(u) }
@@ -229,6 +249,43 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
     }
 }
 
+private const val GONE = "gone"
+/** Why a file can't be used as it is: [GONE] (the sender's permission ended), a damaged photo, a locked PDF. Null: nothing wrong. */
+internal fun fault(ctx: Context, u: Uri): String? {
+    val mime = runCatching { FileArrivals.mimeOf(ctx, u) }.getOrDefault("")
+    if (runCatching { ctx.contentResolver.openInputStream(u)!!.use { it.read() } }.isFailure) return GONE
+    return when {
+        mime.startsWith("image/") && mime != "image/svg+xml" && com.handytools.app.SafeBitmap.decode(ctx, u, 64) == null -> "This photo is damaged and can't be opened."
+        mime == "application/pdf" -> try { ctx.contentResolver.openFileDescriptor(u, "r")!!.use { android.graphics.pdf.PdfRenderer(it).close() }; null }
+            catch (_: SecurityException) { "This PDF is locked with a password." } catch (_: Throwable) { null }
+        else -> null
+    }
+}
+
+/** What was brought: a small picture of it (tap it to see it whole), its name and size. */
+@Composable
+private fun FileHead(u: Uri, m: FileViewer.Meta) {
+    Row(Modifier.fillMaxWidth().testTag("file-head"), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.foundation.layout.Box(Modifier.width(76.dp)) { ThumbRow(remember(u) { listOf(u) }, named = false) }
+        Spacer(Modifier.width(HandyTokens.Space12))
+        Column(Modifier.weight(1f)) {
+            Text(m.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(m.typeLabel + " · " + FileViewer.humanSize(m.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        }
+    }
+}
+@Composable
+private fun WrongNote(what: String, u: Uri) {
+    val ctx = LocalContext.current; val openTool = com.handytools.app.LocalOpenTool.current
+    HCard(Modifier.fillMaxWidth().testTag("file-wrong")) {
+        Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            Text(I18n.t(what), style = MaterialTheme.typography.titleSmall)
+            if ("password" in what) com.handytools.app.ui.HPrimaryButton("Take the password off", Modifier.fillMaxWidth().testTag("file-unlock")) {
+                com.handytools.app.tools.ToolInbox.give(ctx, "pdfprotect", listOf(u)); openTool?.invoke("pdfprotect") }
+        }
+    }
+}
+
 /**
  * Old video: Open first (it converts and plays there), and while the MP4 is being made a live card with the time left;
  * then the same page as any video, where every video tool gets the MP4. If it can't be read, the ways on.
@@ -240,7 +297,7 @@ private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri)
     val out = job.output
     if (out != null) {
         val mp4 = remember(out) { LegacyJobs.shareable(ctx, out) }
-        com.handytools.app.tools.builder.ShareToToolScreen(uri = mp4, mime = "video/mp4", otherWay = "Open with another app",
+        com.handytools.app.tools.builder.ShareToToolScreen(uri = mp4, mime = "video/mp4", otherWay = "Open with another app", head = { FileHead(u, m) },
             onOpenInstead = { openExternally(ctx, u, m.mime) }, openFirst = { onOpen(u) }, openLine = line)
         return
     }

@@ -82,31 +82,32 @@ object ChainStore {
  */
 @Composable
 fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file",
-                      openFirst: (() -> Unit)? = null, openLine: String = "Read it here", lead: (@Composable () -> Unit)? = null, onOpenInstead: () -> Unit) {
+                      openFirst: (() -> Unit)? = null, openLine: String = "Read it here", head: (@Composable () -> Unit)? = null, lead: (@Composable () -> Unit)? = null, onOpenInstead: () -> Unit) {
+    val openTool = com.handytools.app.LocalOpenTool.current
     val ctx = LocalContext.current
     val kind = kindOf(if (uri != null) mime else null, !text.isNullOrBlank()) ?: Kind.IMAGE
     val tools = remember(kind, text) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx), if (kind == Kind.TEXT) text else null).filter { ExtraSteps.unavailable(ctx, it) == null } }
     var running by remember { mutableStateOf<Chain?>(null) }
     running?.let { c -> ChainRunScreen(c, initial = uri, initialKind = kind, initialText = if (kind == Kind.TEXT) text else null) { running = null }; return }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader("What to do with ${if (kind == Kind.TEXT) "this" else "this " + kind.label.removePrefix("a ")}", "Pick one. It runs right away, and the result is ready to share on.")
+        ToolHeader(com.handytools.app.I18n.t(when (kind) { Kind.IMAGE -> "What to do with this photo"; Kind.VIDEO -> "What to do with this video"; Kind.AUDIO -> "What to do with this recording"; Kind.PDF -> "What to do with this PDF"; else -> "What to do with this" }), com.handytools.app.I18n.t("Pick a job. Your file is already in it."))
         if (kind == Kind.TEXT && text != null) Text(text.take(200), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
+        head?.invoke()
         lead?.invoke()
         // 14 Dec (file page): Open comes first, from every way a file comes in.
         if (openFirst != null) com.handytools.app.tools.power.OpenFirstRow(openLine, openFirst)
-        if (tools.isEmpty() && openFirst == null) Text("No tool takes this yet. Open Build your own, tap Blank, and build one that starts with ${kind.label}.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        tools.forEach { c ->
-            HCard(Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(c.name, style = MaterialTheme.typography.titleSmall)
-                        Text(c.steps.joinToString("  ›  ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    }
-                    TextButton({ ChainStore.setLastShared(ctx, c.id); running = c }) { Text(com.handytools.app.I18n.t("Run")) }
-                }
-            }
-        }
-        if (uri != null && (kind == Kind.AUDIO || kind == Kind.VIDEO)) com.handytools.app.tools.audio.OpenInAudioTool(uri)
+        // The person's own tools, then every tool Tenzy has for this kind with the file already in it, then the ready-made ones.
+        val mine = remember { ChainStore.load(ctx).map { it.id }.toSet() }
+        val real = remember(kind) { if (uri == null) emptyList() else com.handytools.app.tools.power.ManyPlan.forOne(kind) }
+        @Composable fun row(c: Chain) = com.handytools.app.tools.power.OptionRow(null, c.name, c.line, Modifier.testTag("ready-${c.id}")) { ChainStore.setLastShared(ctx, c.id); running = c }
+        @Composable fun heading(s: String) = Text(com.handytools.app.I18n.t(s), Modifier.padding(top = HandyTokens.Space8), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        val own = tools.filter { it.id in mine }
+        if (own.isNotEmpty()) { heading("My tools"); own.forEach { row(it) } }
+        if (real.isNotEmpty()) { heading(when (kind) { Kind.IMAGE -> "Tools for a photo"; Kind.VIDEO -> "Tools for a video"; Kind.AUDIO -> "Tools for a recording"; else -> "Tools for a PDF" })
+            real.forEach { j -> com.handytools.app.tools.power.JobCard(j) { com.handytools.app.tools.ToolInbox.give(ctx, j.route!!, listOf(uri!!)); openTool?.invoke(j.route) } } }
+        val ready = tools.filter { it.id !in mine }
+        if (ready.isNotEmpty()) { heading("Quick jobs, done in one tap"); ready.forEach { row(it) } }
+        if (tools.isEmpty() && openFirst == null) Text(com.handytools.app.I18n.t("No tool does that yet."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         HSecondaryButton(otherWay) { onOpenInstead() }
     }
 }
@@ -434,7 +435,7 @@ private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String
             HCard(Modifier.fillMaxWidth(), onClick = { ChainStore.setLastShared(ctx, c.id); onRun(c) }) {
                 Column(Modifier.fillMaxWidth().padding(HandyTokens.Space12)) {
                     Text(c.name, style = MaterialTheme.typography.titleSmall)
-                    Text(c.steps.joinToString("  ›  ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(c.line, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
             }
         }
@@ -505,7 +506,7 @@ private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: ()
         Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(c.name, style = MaterialTheme.typography.titleSmall)
-                Text(c.steps.joinToString("  ›  ") { it.title }, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                Text(c.line, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 if (ExtraSteps.unavailable(LocalContext.current, c) != null) Text(com.handytools.app.I18n.t("Has a step this phone can't run"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 if (c.auto.isNotEmpty()) Text(AutoRun.label(c.auto), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 c.schedule?.let { w -> Text(com.handytools.app.I18n.t("Reminder: ") + w.label(android.text.format.DateFormat.is24HourFormat(LocalContext.current)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
@@ -1213,7 +1214,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         return
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(chain.name, chain.steps.joinToString("  ›  ") { it.title })
+        ToolHeader(chain.name, chain.line)
         ExtraSteps.unavailable(ctx, chain)?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         if (memeStep != null) {
             OutlinedTextField(memeTop, { memeTop = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Top line")) })
