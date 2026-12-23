@@ -1,0 +1,19 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+            Docs & Capture @265,495,816,596
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,607,985,839
+             {Capture} @53,893,275,1004
+             {Scan} @291,893,460,1019
+             {Merge & split} @476,893,795,1019
+             {Word Finder, selected} @53,1004,357,1130
+            *[field]  @53,1140,1027,1346
+            Find a word or phrase across all your documents… @190,1182,890,1304
+             {＋ Add folder} @53,1352,371,1478
+             {＋ Add files} @392,1352,681,1478
+            Nothing indexed yet. @331,1814,749,1875
+            Add a folder or a few files — Tenzy reads them on the phone, nothing is uploaded. @53,1886,1027,1982
+             {Add folder} @53,2024,527,2161
+            Add folder @185,2062,396,2123
+             {Add files} @553,2024,1027,2161
+            Add files @703,2062,878,2123
+            Searches every PDF, Word, Excel, PowerPoint and text file you add — no account, nothing uploaded. @53,2193,1027,2274

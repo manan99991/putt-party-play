@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+             {📷 Take photo} @53,412,529,549
+            📷 Take photo @151,450,432,511
+             {🖼 Library} @550,412,1027,549
+            🖼 Library @687,450,890,511
+            ✓ Detected: Receipt @77,589,389,633
+            Merchant @95,699,265,757
+            NORTHERN POWER & LIGHT @297,699,985,757
+            Date @95,789,183,847
+            15 Nov 2026 @215,789,985,847
+            Total @95,879,188,937
+            $142.67 @220,879,985,937
+            WHAT NEXT? @58,1006,275,1049
+             {🧾 Save receipt + total} @53,1086,1027,1223
+            🧾 Save receipt + total @319,1124,762,1185
+             {📅 Set return / warranty reminder} @53,1244,1027,1381
+            📅 Set return / warranty reminder @211,1282,869,1343
+             {📊 Export items to spreadsheet (CSV)} @53,1402,1027,1539
+            📊 Export items to spreadsheet (CSV) @172,1440,908,1501
+             {🔊 Read aloud} @53,1560,1027,1697
+            🔊 Read aloud @397,1598,683,1659
+             {📤 Share photo} @53,1718,1027,1855
+            📤 Share photo @389,1756,691,1817
+            All text @95,1930,250,1991
+            NORTHERN POWER & LIGHT … @95,2003,617,2051
+            Text recognition runs on the phone (ML Kit). Nothing is uploaded. @53,2125,1027,2221

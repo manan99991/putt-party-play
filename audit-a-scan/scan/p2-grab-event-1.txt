@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Data Grabber @395,101,685,162
+             {Receipt} @53,206,269,332
+             {Card} @290,206,457,332
+             {Event, selected} @478,206,662,332
+             {Table} @683,206,864,332
+            *[field] Riverside Dental Clinic @85,380,995,548
+            Event @127,377,220,425
+            When: Jan 12, 2027 2:30 PM @85,564,671,625
+            *[field] 310 River Road, Suite 4 (630) 555-0188 @85,641,995,809
+            Where @127,638,238,686
+             {Add to Calendar} @53,873,1027,1010
+            Add to Calendar @380,911,701,972
+            Text that was read ▼ @85,1075,503,1136
+            Different photo @85,1233,384,1294
+            Start over @448,1233,643,1294

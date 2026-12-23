@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Data Grabber @395,101,685,162
+             {Receipt} @53,200,269,215
+             {Card, selected} @290,200,457,215
+             {Event} @478,200,662,215
+             {Table} @683,200,864,215
+            *[field] Brightwave Solar @85,263,995,431
+            Name @127,260,223,308
+            *[field] Head of Sales @85,447,995,615
+            Title @127,444,203,492
+            *[field]  @85,631,995,799
+            Company @127,695,315,756
+            *[field] +1 (312) 555-0147 @85,815,995,983
+            Phone @127,812,231,860
+            *[field] maria.lopez@brightwave.example @85,999,995,1167
+            Email @127,996,219,1044
+            *[field]  @85,1183,995,1351
+            Website @127,1247,294,1308
+            *[field]  @85,1367,995,1535
+            Address @127,1431,293,1492
+             {Add to Contacts} @53,1599,1027,1736
+            Add to Contacts @383,1637,698,1698
+             {Share as a contact card (.vcf)} @53,1768,1027,1905
+            Share as a contact card (.vcf) @260,1806,821,1867
+            Text that was read ▼ @85,1970,503,2031
+            Different photo @85,2128,384,2189
+            Start over @448,2128,643,2189
+!! TWICE  x3

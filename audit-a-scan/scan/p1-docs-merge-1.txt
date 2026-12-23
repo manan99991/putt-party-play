@@ -1,0 +1,22 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+            Docs & Capture @265,495,816,596
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,607,985,839
+             {Capture} @53,893,275,1004
+             {Scan} @291,893,460,1019
+             {Merge & split, selected} @476,893,795,1019
+             {Word Finder} @53,1004,357,1130
+            Pick 2 or more PDFs to merge, or one to split. @131,1308,950,1366
+             {＋ Pick PDFs} @53,1566,527,1703
+            ＋ Pick PDFs @166,1602,415,1667
+             {Clear list} @553,1566,1027,1703
+            Clear list @702,1604,878,1665
+             {Merge → one PDF} @53,1729,527,1866
+            Merge → one PDF @116,1750,464,1845
+             {Split pages} @553,1729,1027,1866
+            Split pages @680,1767,900,1828
+             {Compress} @53,1877,309,1993
+             {Rotate 90°} @330,1877,602,2003
+             {Rotate 180°} @623,1877,918,2003
+             {PDF → images} @53,1993,394,2119
+            Reorder with the arrows. Everything is rebuilt page by page on the phone; PDF → images shares up to 20 pages as JPEGs. @53,2135,1027,2274

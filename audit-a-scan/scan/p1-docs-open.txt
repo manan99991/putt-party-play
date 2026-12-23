@@ -1,20 +1,20 @@
-            * {Back} @43,134,169,260
-            Docs & Capture @373,166,707,227
-            Docs & Capture @265,560,816,661
-            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,672,985,904
-             {Capture, selected} @53,958,275,1069
-             {Scan} @291,958,460,1084
-             {Merge & split} @476,958,795,1084
-             {Word Finder} @53,1069,357,1195
-            Point the camera at a receipt, card, flyer, sign or document. @116,1359,964,1481
-            Tenzy works out what it is and offers the next step. @126,1502,955,1550
-             {📷 Take photo} @53,1736,529,1873
-            📷 Take photo @151,1774,432,1835
-             {🖼 Library} @550,1736,1027,1873
-            🖼 Library @687,1774,890,1835
-            OR TRY A SAMPLE @58,1905,357,1948
-             {Receipt} @53,1949,269,2065
-             {Business card} @290,1949,615,2075
-             {Event flyer} @636,1949,910,2075
-             {Document} @53,2065,317,2191
-            Text recognition runs on the phone (ML Kit). Nothing is uploaded. @53,2207,1027,2274
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+            Docs & Capture @265,495,816,596
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,607,985,839
+             {Capture, selected} @53,893,275,1004
+             {Scan} @291,893,460,1019
+             {Merge & split} @476,893,795,1019
+             {Word Finder} @53,1004,357,1130
+            Point the camera at a receipt, card, flyer, sign or document. @116,1294,964,1416
+            Tenzy works out what it is and offers the next step. @126,1437,955,1485
+             {📷 Take photo} @53,1671,529,1808
+            📷 Take photo @151,1709,432,1770
+             {🖼 Library} @550,1671,1027,1808
+            🖼 Library @687,1709,890,1770
+            OR TRY A SAMPLE @58,1840,357,1883
+             {Receipt} @53,1884,269,2000
+             {Business card} @290,1884,615,2010
+             {Event flyer} @636,1884,910,2010
+             {Document} @53,2000,317,2126
+            Text recognition runs on the phone (ML Kit). Nothing is uploaded. @53,2142,1027,2238

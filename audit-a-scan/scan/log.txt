@@ -5,9 +5,233 @@
 > shot docs-open
   shot docs-open
 > tap Library
-  PICKER PICK_IMAGES type=image/* null several=false offered=4  <<< ONLY ONE CAN BE CHOSEN
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=4  <<< ONLY ONE CAN BE CHOSEN
 > sleep 6
 > whole docs-pages
   shot docs-pages-1
   shot docs-pages-2
+  shot docs-pages-3
 > tap Export PDF
+  MISS nothing says 'Export PDF'
+> sleep 1
+> shot docs-export-working
+  shot docs-export-working
+> wait Have a look first||Couldn't|90
+  MISS wait 'Have a look first||Couldn't' after 90.326s
+> shot docs-look
+  shot docs-look
+> tap Share
+> sleep 3
+  OUT android.intent.action.SEND type=image/jpeg data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-capture_share.jpg 529114 bytes, type said image/jpeg
+> tap Save
+> sleep 2
+> shot docs-saved
+  shot docs-saved
+> tap Close
+  MISS nothing says 'Close'
+> sleep 1
+> tap Find a due date
+  MISS nothing says 'Find a due date'
+> sleep 8
+> shot docs-due
+  shot docs-due
+> back
+> sleep 1
+> tool docs
+> sleep 2
+> shot docs-again
+  shot docs-again
+> pick bill.jpg
+> tap Library
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 5
+> tap Find a due date
+  MISS nothing says 'Find a due date'
+> sleep 8
+> shot docs-bill
+  shot docs-bill
+> try Remind me the day before
+  (not there)
+> sleep 2
+> try Test run
+  (not there)
+> sleep 2
+> shot docs-bill-set
+  shot docs-bill-set
+> notifs
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+> sh dumpsys alarm | grep -A3 tenzy
+  Current Alarm Manager state:
+  Settings:
+    min_futurity=+5s0ms
+    min_interval=+1m0s0ms
+    max_interval=+365d0h0m0s0ms
+    listener_timeout=+5s0ms
+    allow_while_idle_short_time=+5s0ms
+    allow_while_idle_long_time=+9m0s0ms
+    allow_while_idle_whitelist_duration=+10s0ms
+    max_alarms_per_uid=500
+    app_standby_window=+1h0m0s0ms
+    standby_active_quota=720
+    standby_working_quota=10
+    standby_frequent_quota=2
+    standby_rare_quota=1
+    standby_never_quota=0
+    standby_restricted_quota=1
+    app_standby_restricted_window=+1d0h0m0s0ms
+
+  Forced App Standby Feature enabled: true
+  Force all apps standby: false
+  Small Battery Device: false
+  Force all apps standby for small battery device: false
+  Plugged In: true
+  Active uids: [u0a122 u0a123 u0a132 u0a154 u0a157 u0a161 u0a162 u0a167]
+  Foreground uids: [u0a122 u0a123 u0a154 u0a157 u0a161 u0a162 u0a167]
+  Except-idle + user whitelist appids: [2000, 10079, 10080, 10081, 10083, 10084, 10117, 10122, 10129, 10163]
+  User whitelist appids: []
+  Temp whitelist appids: []
+  Exempted packages:
+  
+  Restricted packages:
+  Stats:
+    UID_FG_STATE_CHANGED: count=133, total=301.1ms, avg=2.264ms, max calls/s=29 max dur/s=227.4ms max time=227.4ms
+    UID_ACTIVE_STATE_CHANGED: count=66, total=467.2ms, avg=7.078ms, max calls/s=8 max dur/s=404.6ms max time=278.6ms
+    RUN_ANY_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_UNWHITELISTED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    ALL_WHITELIST_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    TEMP_WHITELIST_CHANGED: count=8, total=1.3ms, avg=0.160ms, max calls/s=5 max dur/s=1.2ms max time=0.6ms
+    EXEMPT_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    FORCE_ALL_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    FORCE_APP_STANDBY_FEATURE_FLAG_CHANGED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    IS_UID_ACTIVE_CACHED: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    IS_UID_ACTIVE_RAW: count=20, total=0.3ms, avg=0.013ms, max calls/s=6 max dur/s=0.2ms max time=0.1ms
+
+  App Standby Parole: false
+
+  nowRTC=1798027042337=2026-12-23 11:57:22.337 nowELAPSED=451655
+  mLastTimeChangeClockTime=0=1970-01-01 00:00:00.000
+  mLastTimeChangeRealtime=0
+  mLastTickReceived=2026-12-23 11:57:00.001
+  mLastTickSet=2026-12-23 11:57:00.001
+  mLastTickAdded=2026-12-23 11:57:00.001
+  mLastTickRemoved=1970-01-01 00:00:00.000
+
+  Recent TIME_TICK history:
+    2026-12-23 11:57:00.001
+    2026-12-23 11:56:00.009
+    2026-12-23 11:55:00.001
+    2026-12-23 11:54:00.001
+    2026-12-23 11:53:00.001
+    2026-12-23 11:52:00.001
+    2026-12-23 11:51:00.000
+    -
+    -
+    -
+
+  RuntimeStarted=2026-12-23 11:50:05.103
+  Runtime uptime (elapsed): +7m17s234ms
+  Runtime uptime (uptime): +7m17s234ms
+
+  M
+> tapn Sign & fill|0
+  MISS nothing says 'Sign & fill|0'
+> sleep 1
+> whole docs-sign
+  shot docs-sign-1
+  shot docs-sign-2
+  shot docs-sign-3
+> tapn Merge & split|0
+> sleep 1
+> whole docs-merge
+  shot docs-merge-1
+  shot docs-merge-2
+> tapn Word Finder||Find|0
+> sleep 1
+> whole docs-finder
+  shot docs-finder-1
+  shot docs-finder-2
+  shot docs-finder-3
+===== end scan part 1
+===== scan part 2
+> pick table.jpg|receipt1.jpg
+> tool scancsv
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> wait Save as Excel||No text||spreadsheet|40
+  ok after 9.994s
+> whole grab-table
+  shot grab-table-1
+> tap Save as Excel
+  MISS nothing says 'Save as Excel'
+> sleep 3
+> tap Save CSV
+  MISS nothing says 'Save CSV'
+> sleep 2
+> tap Start over
+> pick receipt1.jpg|receipt2.jpg|receipt3.jpg|receipt4.jpg
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=4  <<< ONLY ONE CAN BE CHOSEN
+> wait spreadsheet||No text|40
+  ok after 2.984s
+> whole grab-receipt
+  shot grab-receipt-1
+> tap Open as a spreadsheet
+  OUT android.intent.action.SEND type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet data=null pkg=null files=1 text=null extras=
+    FILE p2-out1-GREEN LEAF MARKET.xlsx 2532 bytes, type said application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+> sleep 2
+> tap Keep it in Warranty
+> sleep 2
+> shot grab-filed
+  shot grab-filed
+> tap Start over
+> pick two-receipts.jpg
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 10
+> whole grab-two
+  shot grab-two-1
+> tap Start over
+> pick card1.jpg
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 10
+> whole grab-card
+  shot grab-card-1
+  shot grab-card-2
+  shot grab-card-3
+> tap Add to Contacts
+  OUT android.intent.action.INSERT type=vnd.android.cursor.dir/raw_contact data=null pkg=null files=0 text=null extras=name=Brightwave Solar, email=maria.lopez@brightwave.example, phone=+1 (312) 555-0147, company=, job_title=Head of Sales
+> sleep 2
+> tap Start over
+> pick letter.jpg
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 10
+> whole grab-event
+  shot grab-event-1
+> tap Add to Calendar
+  OUT android.intent.action.INSERT type=null data=content://com.android.calendar/events pkg=null files=0 text=null extras=description=Riverside Dental Clinic
+310 River Road, Suite 4 (630) 555-0188
+December 10, 2026, endTime=1799771400000, beginTime=1799764200000, eventLocation=310 River Road, Suite 4 (630) 555-0188, title=Riverside Dental Clinic
+> sleep 2
+> tap Start over
+> pick broken.jpg
+> tap Choose a photo or screenshot
+  PICKER OPEN_DOCUMENT type=image/* null several=false offered=1
+> sleep 5
+> shot grab-broken
+  shot grab-broken
+> back
+> sleep 1
+> tool scancsv
+> shot grab-return
+  shot grab-return
+===== end scan part 2
+===== scan part 3
+> tool receipts
+> sleep 1
+> whole warranty-with-grabbed
+  shot warranty-with-grabbed-1
+===== end scan part 3

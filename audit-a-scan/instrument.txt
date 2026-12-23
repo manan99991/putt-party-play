@@ -1,4 +1,24 @@
 
-com.handytools.app.AuditDrive:s_glBindAttribLocation: bind attrib 0 name position
-s_glBindAttribLocation: bind attrib 1 name color
-s_glBindAttribLocation: bind attrib 2 name localCoord
+com.handytools.app.AuditDrive:.
+
+Time: 596.249
+
+OK (1 test)
+
+
+
+com.handytools.app.AuditDrive:.
+
+Time: 227.899
+
+OK (1 test)
+
+
+
+com.handytools.app.AuditDrive:.
+
+Time: 15.131
+
+OK (1 test)
+
+

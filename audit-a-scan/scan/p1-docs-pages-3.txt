@@ -1,0 +1,29 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+             {📷 Take photo} @53,322,529,459
+            📷 Take photo @151,360,432,421
+             {🖼 Library} @550,322,1027,459
+            🖼 Library @687,360,890,421
+            ✓ Detected: Receipt @77,499,389,543
+            Merchant @95,609,265,667
+            GREEN LEAF MARKET @297,609,985,667
+            Date @95,699,183,757
+            14 Dec 2026 @215,699,985,757
+            Total @95,789,188,847
+            2.49 @220,789,985,847
+            Card @95,879,182,937
+            VISA @214,879,985,937
+            WHAT NEXT? @58,1006,275,1049
+             {🧾 Save receipt + total} @53,1086,1027,1223
+            🧾 Save receipt + total @319,1124,762,1185
+             {📅 Set return / warranty reminder} @53,1244,1027,1381
+            📅 Set return / warranty reminder @211,1282,869,1343
+             {📊 Export items to spreadsheet (CSV)} @53,1402,1027,1539
+            📊 Export items to spreadsheet (CSV) @172,1440,908,1501
+             {🔊 Read aloud} @53,1560,1027,1697
+            🔊 Read aloud @397,1598,683,1659
+             {📤 Share photo} @53,1718,1027,1855
+            📤 Share photo @389,1756,691,1817
+            All text @95,1930,250,1991
+            GREEN LEAF MARKET … @95,2003,498,2051
+            Text recognition runs on the phone (ML Kit). Nothing is uploaded. @53,2125,1027,2221

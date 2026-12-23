@@ -1,0 +1,24 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,101,707,162
+             {📷 Take photo} @53,867,529,1004
+            📷 Take photo @151,905,432,966
+             {🖼 Library} @550,867,1027,1004
+            🖼 Library @687,905,890,966
+            ✓ Detected: Receipt @77,1044,389,1088
+            Merchant @95,1154,265,1212
+            NORTHERN POWER & LIGHT @297,1154,985,1212
+            Date @95,1244,183,1302
+            15 Nov 2026 @215,1244,985,1302
+            Total @95,1334,188,1392
+            $142.67 @220,1334,985,1392
+            WHAT NEXT? @58,1461,275,1504
+             {🧾 Save receipt + total} @53,1541,1027,1678
+            🧾 Save receipt + total @319,1579,762,1640
+             {📅 Set return / warranty reminder} @53,1699,1027,1836
+            📅 Set return / warranty reminder @211,1737,869,1798
+             {📊 Export items to spreadsheet (CSV)} @53,1857,1027,1994
+            📊 Export items to spreadsheet (CSV) @172,1895,908,1956
+             {🔊 Read aloud} @53,2015,1027,2152
+            🔊 Read aloud @397,2053,683,2114
+             {📤 Share photo} @53,2173,1027,2274
+            📤 Share photo @389,2211,691,2272

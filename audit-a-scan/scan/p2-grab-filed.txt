@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Data Grabber @395,101,685,162
+             {Receipt, selected} @53,206,269,332
+             {Card} @290,206,457,332
+             {Event} @478,206,662,332
+             {Table} @683,206,864,332
+            GREEN LEAF MARKET @85,380,545,441
+            ORG BANANAS @85,457,903,518
+            2.49 @903,457,995,518
+            WHOLE MILK 1G @85,534,903,595
+            4.19 @903,534,995,595
+            SOURDOUGH @85,611,903,672
+            5.99 @903,611,995,672
+            EGGS LARGE 12 @85,688,903,749
+            3.89 @903,688,995,749
+            CHICKEN THIGH @85,765,877,826
+            11.24 @877,765,995,826
+            Subtotal @85,842,877,903
+            27.80 @877,842,995,903
+            Tax @85,919,903,980
+            0.56 @903,919,995,980
+            Total @85,996,877,1057
+            28.36 @877,996,995,1057
+             {Open as a spreadsheet (.xlsx)} @53,1121,1027,1258
+            Open as a spreadsheet (.xlsx) @252,1159,828,1220
+             {Filed in Warranty & Receipts} @53,1290,1027,1427
+            Filed in Warranty & Receipts @261,1328,819,1389
+            Text that was read ▼ @85,1492,503,1553
+            Different photo @85,1650,384,1711
+            Start over @448,1650,643,1711
