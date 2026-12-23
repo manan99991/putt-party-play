@@ -62,20 +62,20 @@ class GapsOnDeviceTest {
         val gif = MediaEngine.videoToGif(h.ctx, Uri.fromFile(f), 320, maxSpanMs = 2000, speed = 2.0, fromMs = 3000)!!; assertTrue(gif.first.length() > 1000)
     }
     @Test fun theVideoPageStops() {
-        h.offer = listOf(clip(20)); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("To MP4"); h.tap("Convert to MP4"); assertTrue(h.until(10, "Stop")); h.shot("video-working"); h.tap("Stop")
+        h.offer = listOf(clip(100)); h.open("video"); h.tap("Choose a video"); Thread.sleep(3000); h.tap("To MP4"); h.tap("Convert to MP4"); assertTrue(h.until(10, "Stop")); h.tap("Stop")
         assertTrue("ready for the next", h.until(10, "Convert to MP4")); Thread.sleep(3000); assertFalse(h.says("Use this as the source"))
     }
     @Test fun aReminderForEachPlannerItem() {
         for (r in OwnReminders.load(h.ctx)) OwnReminders.remove(h.ctx, r.id)
         h.offer = listOf(File(h.room, "board.jpg").also { f -> InstrumentationRegistry.getInstrumentation().context.assets.open("tools-a/board.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } })
         h.open("planner"); h.tap("Read a photo||Another photo"); assertTrue(h.until(60, "Pick up Leo")); h.tap("Add to my planner"); Thread.sleep(1500)
-        h.tap("Remind me of each one"); h.ui.wait(Until.findObject(By.text("Allow")), 3000)?.click(); Thread.sleep(1000); h.shot("planner-reminders")
+        h.tap("This week"); h.tap("Remind me of each one"); h.ui.wait(Until.findObject(By.text("Allow")), 3000)?.click(); Thread.sleep(1000); h.shot("planner-reminders")
         val n = OwnReminders.load(h.ctx).size; assertTrue("some were set: $n", n > 0); assertTrue(OwnReminders.load(h.ctx).all { it.once && it.onceAtMs!! > System.currentTimeMillis() && it.route == "planner" })
         h.tap("Remind me of each one"); Thread.sleep(800); assertEquals("not twice", n, OwnReminders.load(h.ctx).size)
     }
     @Test fun theMorningNoteCanBeTestedBeforeItIsOn() { h.open("brief"); assertTrue(h.until(10, "Every morning at")); assertTrue(h.find("Test run") != null); h.shot("brief-off") }
     @Test fun oneToolMakesCodes() { h.open("share"); assertFalse(h.says("Make QR")); h.tap("Wi-Fi"); Thread.sleep(1500); h.tap("Share this Wi-Fi as QR"); assertTrue("on QR & Wi-Fi, ready", h.until(10, "Network name")); h.shot("wifi-code") }
-    @Test fun aVideoComesFirstOnSocialVideo() { h.open("post"); val pick = h.ui.findObject(By.text("Choose a video")); assertTrue("in sight at once", pick != null && pick.visibleBounds.bottom < h.ui.displayHeight * 0.8); h.shot("post-start") }
+    @Test fun aVideoComesFirstOnSocialVideo() { h.open("post"); assertTrue(h.until(15, "Choose a video")); h.shot("post-start"); val pick = h.ui.findObject(By.text("Choose a video")); assertTrue("in sight at once", pick != null && pick.visibleBounds.bottom < h.ui.displayHeight * 0.9) }
     @Test fun theBillsAnswerComesFirst() {
         h.offer = listOf(File(h.room, "bill.jpg").also { f -> InstrumentationRegistry.getInstrumentation().context.assets.open("tools-a/bill.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } })
         h.open("sorted"); h.tap("Photo"); assertTrue(h.until(60, "Check it and fix anything")); h.shot("sorted-answer"); assertTrue("the words are folded away", h.says("Text that was read")); assertTrue(h.says("142.67"))

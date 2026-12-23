@@ -93,7 +93,7 @@ class ReadFixesOnDeviceTest {
     @Test fun aScanCutByHand() {
         h.offer = listOf(asset("receipt1.jpg")); h.open("docs"); h.tap("Scan"); h.tap("Library"); Thread.sleep(8000); h.tap("Fix the edges"); assertTrue(h.until(20, "Drag the corners")); h.shot("scan-corners")
         h.find("Top left corner")!!.let { o -> val b = o.visibleBounds; h.ui.swipe(b.centerX(), b.centerY(), b.centerX() + 120, b.centerY() + 120, 20) }; Thread.sleep(500); h.shot("scan-corners-moved")
-        h.tap("Use these edges"); Thread.sleep(2000); assertTrue(h.find("Use the whole photo") != null); h.shot("scan-cut"); h.tap("Pages as JPGs instead"); assertTrue(h.until(40, "Scan page 1")); h.shot("scan-jpgs")
+        h.tap("Use these edges"); Thread.sleep(2000); assertTrue(h.find("Use the whole photo") != null); h.shot("scan-cut"); h.tap("Pages as JPGs instead"); assertTrue(h.until(40, "Scan page 1")); h.shot("scan-jpgs"); h.tap("Close")
     }
 
     // ---- Shrink Videos, Shrink Photos and Free up space, to the end
