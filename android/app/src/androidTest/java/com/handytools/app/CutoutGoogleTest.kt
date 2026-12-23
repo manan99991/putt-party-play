@@ -18,8 +18,10 @@ class CutoutGoogleTest {
         val cat = inst.context.assets.open("tools-b/cat.jpg").use { BitmapFactory.decodeStream(it) }
         fun log(s: String) = Log.i("NEWWORK", "NEWWORK|cutout|$s")
         log("on the phone already: ${g.here()}")
-        val t = System.currentTimeMillis(); val came = g.fetch { log("fetched ${(it * 100).toInt()}%") }
+        val t = System.currentTimeMillis(); var came = g.fetch { log("fetched ${(it * 100).toInt()}%") }
         log("arrived: $came after ${(System.currentTimeMillis() - t) / 1000} s, there now: ${g.here()}")
+        // Longer than a person would wait, only to know whether it ever comes: asked again each minute, for twelve.
+        var round = 0; while (!came && round++ < 12) { kotlinx.coroutines.delay(15_000); came = g.here() || g.fetch { log("round $round: ${(it * 100).toInt()}%") }; log("round $round: $came after ${(System.currentTimeMillis() - t) / 1000} s") }
         val b = runCatching { g.subject(cat) }.onFailure { log("it stopped: ${it.message}") }.getOrNull()
         log("the cat: ${b?.width}x${b?.height}")
         assertTrue("a cat is not a person", g.person(cat) == null)
