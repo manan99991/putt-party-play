@@ -1,1 +1,1 @@
-NEWWORK| long clip took 1705 s
+NEWWORK| long clip took 1631 s
