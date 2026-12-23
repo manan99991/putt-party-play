@@ -251,45 +251,6 @@ internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nu
     }
 }
 
-/** The full tool catalogue on its own page, so Settings stays short. Reached from the "All N tools" row. */
-@Composable
-fun AllToolsScreen(onOpen: (String) -> Unit) {
-    val premium = com.handytools.app.ToolsOpen.watch()
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
-        Spacer(Modifier.height(HandyTokens.Space8))
-        Text(com.handytools.app.I18n.t("What Tenzy does"), style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(HandyTokens.Space8))
-        Text(com.handytools.app.I18n.t("Every tool, in one place — tap any to open it. It all runs on your phone."),
-            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        Spacer(Modifier.height(HandyTokens.Space16))
-        TOOLS.forEach { t -> MapRow(HomeShelves.jobName(t.route) ?: t.name, t.blurb, pro = ToolGate.isPro(t.route) && !premium) { onOpen(t.route) } }
-        Spacer(Modifier.height(HandyTokens.Space24))
-    }
-}
-
-/** One line in the "What Tenzy does" map: the tool's name and what it's for, tappable to open it. */
-@Composable
-private fun MapRow(name: String, blurb: String, pro: Boolean = false, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .clickable { onClick() }.padding(vertical = HandyTokens.Space12),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(com.handytools.app.I18n.t(name), style = MaterialTheme.typography.bodyLarge)
-            Text(com.handytools.app.I18n.t(blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-        }
-        if (pro) {
-            Text(com.handytools.app.I18n.t("PRO"), color = HandyColors.OnAccent, style = MaterialTheme.typography.labelSmall,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                modifier = Modifier.padding(end = HandyTokens.Space8)
-                    .background(HandyColors.Accent, androidx.compose.foundation.shape.RoundedCornerShape(50))
-                    .padding(horizontal = HandyTokens.Space8, vertical = 2.dp))
-        }
-        Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
-    }
-}
-
 /** Store reviewers can't buy or start a trial: they type the code we gave the store. Quiet, at the very bottom, and it says plainly
  *  what it is, what it isn't, and when it ends. */
 @Composable

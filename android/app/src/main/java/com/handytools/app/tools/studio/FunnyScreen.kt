@@ -108,8 +108,6 @@ fun FunnyScreen() {
                 }
             }
             source == null -> {
-                Text(I18n.t("Pick a video with a moment worth a laugh. Tenzy finds it for you."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-                Spacer(Modifier.height(HandyTokens.Space12))
                 HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("funny-pick"), enabled = !loading) {
                     pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
                 }

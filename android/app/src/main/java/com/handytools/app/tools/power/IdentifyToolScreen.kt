@@ -154,6 +154,6 @@ fun IdentifyToolScreen() {
                 }
             }
         }
-        NoteText(com.handytools.app.I18n.t("Recognizes everyday objects, plants, animals and products on-device — the photo never leaves your phone. For a web lookup it opens your browser."))
+        NoteText(com.handytools.app.I18n.t("The photo stays on your phone. Looking it up on the web opens your browser."))
     }
 }

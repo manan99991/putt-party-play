@@ -401,7 +401,7 @@ class ToolsBOnDeviceTest {
         try {
             go("invoice"); press("From price list"); until { says("Tap fitting") }; solid(rule.onAllNodesWithText("Tap fitting", substring = true, useUnmergedTree = true).fetchSemanticsNodes().last().config[SemanticsProperties.Text].first().text, "list-1-prices"); device.pressBack(); rule.waitForIdle()
             tap("invoice-customers"); Thread.sleep(500); solid("Jordan Lee", "list-2-customers"); device.pressBack()
-            go("pricelist"); until { says("Unit (optional)") }; press("Unit (optional)"); until { says("per visit") }; solid("per visit", "list-3-units")
+            go("pricelist"); until { says("Unit") }; press("Unit"); until { says("per visit") }; solid("per visit", "list-3-units")
         } finally { p.save(ctx, emptyList()); inv.load(ctx).filter { it.number == "INV-0001" }.forEach { inv.remove(ctx, it.id) } }
     }
 

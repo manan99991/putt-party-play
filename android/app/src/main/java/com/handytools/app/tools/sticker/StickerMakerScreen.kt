@@ -325,8 +325,6 @@ fun StickerMakerScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("✂️", fontSize = 52.sp)
-                        Text(t("Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from."),
-                            style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                         if (s.coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = false)
                         if (s.cutting) WorkProgress("Cutting out your stickers…", s.cutDone, s.cutTotal, s.cutStarted)
                         else {

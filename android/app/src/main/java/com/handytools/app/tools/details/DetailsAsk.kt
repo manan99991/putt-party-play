@@ -15,7 +15,7 @@ import java.util.Base64
  */
 object DetailsAsk {
     const val PAGE = "https://manan99991.github.io/tenzy/d.html"
-    val fields = listOf("birthday" to "Birthday", "phone" to "Phone", "email" to "Email", "address" to "Address", "work" to "Work")
+    val fields = listOf("birthday" to "Birthday", "phone" to "Phone", "email" to "Email", "address" to "Address", "work" to "Company or job")
 
     data class Ask(val id: String, val from: String, val to: String?, val work: Boolean, val f: List<String>)
 

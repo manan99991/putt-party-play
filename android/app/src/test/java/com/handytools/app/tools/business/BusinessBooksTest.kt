@@ -51,7 +51,7 @@ class BusinessBooksTest {
     }
 
     @Test fun priceListLabelsAndInvoiceLines() {
-        val i = PriceList.Item("1", "Labour", 85.0, "per hour")
+        val i = PriceList.Item("1", "Labor", 85.0, "per hour")
         assertEquals("Labor (per hour)", i.label)
         assertEquals("Faucet repair", PriceList.Item("2", "Faucet repair", 120.0).label)
         assertEquals("$1,250.00", PriceList.money(1250.0, "$"))

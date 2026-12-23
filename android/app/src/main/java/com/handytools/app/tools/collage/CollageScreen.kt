@@ -155,8 +155,6 @@ fun CollageScreen() {
         if (photos.isEmpty()) {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(t("Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post."),
-                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("collage-pick")) {
                         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     }

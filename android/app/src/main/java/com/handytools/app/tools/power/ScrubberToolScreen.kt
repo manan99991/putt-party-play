@@ -217,7 +217,7 @@ fun ScrubberToolScreen() {
                 videoPicker.launch(arrayOf("video/*"))
             }
         }
-        NoteText(com.handytools.app.I18n.t("Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit."))
+        NoteText(com.handytools.app.I18n.t("Faces, number plates, names, addresses and account numbers are painted out. The copy also forgets where it was taken."))
 
         if (shots.isEmpty()) status?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
 

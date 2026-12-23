@@ -170,7 +170,7 @@ fun ColorVisionToolScreen() {
                 useType = { d -> type = d.ordinal; mode = 0; if (src != null) recomputeCorrected() })
         }
 
-        NoteText(I18n.t(if (HealthTools.ON) "All on your phone. Daltonisation and the simulation help you tell colors apart or see how others see them; the check is a helper, not a medical test." else "All on your phone. It shifts colors that look alike so you can tell them apart, or shows a photo the way others see it."))
+        NoteText(I18n.t(if (HealthTools.ON) "Helps you tell colors apart, or see a photo the way others do. The check is a helper, not a medical test." else "All on your phone. It shifts colors that look alike so you can tell them apart, or shows a photo the way others see it."))
     }
 }
 

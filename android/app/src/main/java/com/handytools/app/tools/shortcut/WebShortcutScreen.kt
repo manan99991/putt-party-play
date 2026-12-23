@@ -76,7 +76,7 @@ fun WebShortcutScreen(initialUrl: String? = null) {
     LaunchedEffect(initialUrl) { if (initialUrl != null) load(initialUrl) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Web → Home", "Paste a link. We pick a name and icon. Tap Add. Done.")
+        ToolHeader("Web page on Home screen", "Paste a link, and it gets its own icon.", art = "ui_alltools")
         OutlinedTextField(url, { url = it }, label = { Text(com.handytools.app.I18n.t("URL")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         HPrimaryButton("Fetch", enabled = url.isNotBlank() && !loading) { load(url) }

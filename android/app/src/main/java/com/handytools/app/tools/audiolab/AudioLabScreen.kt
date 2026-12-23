@@ -233,8 +233,9 @@ fun AudioLabScreen() {
                         Box(Modifier.offset(x = w / 2 - 3.dp + (w / 2 - 6.dp) * (c / 50).toFloat()).width(6.dp).height(40.dp)
                             .background(if (inTune) Color(0xFF22C55E) else HandyColors.Accent, CircleShape))
                     }
+                    // Nothing heard yet: a note's outline, not a stray line.
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.Bottom) {
-                        Text(if (heard) n.name else "—", fontSize = 80.sp, fontWeight = FontWeight.Bold, color = if (inTune) Color(0xFF22C55E) else MaterialTheme.colorScheme.onSurface,
+                        Text(if (heard) n.name else "♪", fontSize = 80.sp, fontWeight = FontWeight.Bold, color = if (inTune) Color(0xFF22C55E) else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.testTag("audiolab-note"))
                         if (heard) Text("${n.octave}", fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary)
                     }

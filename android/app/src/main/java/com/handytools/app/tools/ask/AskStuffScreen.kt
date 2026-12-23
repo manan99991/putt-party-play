@@ -105,7 +105,7 @@ fun AskStuffScreen(onOpen: (String) -> Unit) {
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-        ToolHeader("Ask your stuff", if (!HealthTools.ON) "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, results and sheets. The Vault stays closed." else "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, medicines, results and sheets. The Vault and your diary stay closed.")
+        ToolHeader("Ask your stuff", if (!HealthTools.ON) "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, results and sheets. The Vault stays closed." else "Ask about anything you keep in Tenzy: receipts, things you own, tasks, invoices, miles, medicines, results and sheets. The Vault and your diary stay closed.", art = "ui_ask")
         OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth().testTag("ask-field"), singleLine = true,
             placeholder = { Text(I18n.t("What did the drill cost?")) },
             trailingIcon = { if (question.isNotEmpty()) IconButton({ question = ""; asked = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },

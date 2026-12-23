@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -95,8 +96,8 @@ fun PowerToolPage(
                 .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
                 Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
             }
-            Text(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
-                color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            WholeWords(name, Modifier.align(Alignment.Center).padding(horizontal = 52.dp), MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
+                MaterialTheme.colorScheme.onBackground, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
             if (compactHeader || largeText) Spacer(Modifier.height(8.dp))
@@ -234,7 +235,7 @@ fun Pill(text: String, tint: Color = HandyColors.Accent) {
 @Composable
 fun PreviewBox(modifier: Modifier = Modifier, minHeight: androidx.compose.ui.unit.Dp = 170.dp, content: @Composable () -> Unit) {
     Box(
-        modifier.fillMaxWidth().height(minHeight).clip(RoundedCornerShape(16.dp))
+        modifier.fillMaxWidth().heightIn(min = minHeight).clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surface)
             .border(1.dp, Handy.palette.border, RoundedCornerShape(16.dp)),
         contentAlignment = Alignment.Center

@@ -53,6 +53,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -391,7 +392,22 @@ fun HandyTheme(content: @Composable () -> Unit) {
 /** The words in a button: centred, and as many lines as they need. A button grows with them, so nothing is ever cut in half. */
 @Composable
 private fun ButtonWords(text: String, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.labelLarge) =
-    Text(com.handytools.app.I18n.t(text), style = style.copy(lineHeight = 1.2.em), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    WholeWords(com.handytools.app.I18n.t(text), style = style, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+
+/** True when a line ends in the middle of a word ("Camer / a"). Writing without spaces between words may end anywhere. */
+fun splitsAWord(l: androidx.compose.ui.text.TextLayoutResult): Boolean {
+    val t = l.layoutInput.text.text
+    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetter() && t[e].isLetter() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
+}
+
+/** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. */
+@Composable
+fun WholeWords(text: String, modifier: Modifier = Modifier, style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge, color: Color = Color.Unspecified,
+               maxLines: Int = Int.MAX_VALUE, textAlign: androidx.compose.ui.text.style.TextAlign? = null) {
+    var k by remember(text, style.fontSize, maxLines) { androidx.compose.runtime.mutableFloatStateOf(1f) }
+    Text(text, modifier, color = color, style = style.copy(fontSize = style.fontSize * k, lineHeight = 1.2.em), maxLines = maxLines, textAlign = textAlign,
+        onTextLayout = { if (k > 0.6f && (splitsAWord(it) || (maxLines != Int.MAX_VALUE && it.hasVisualOverflow))) k -= 0.08f })
+}
 private val ButtonRoom = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp)
 
 /** Primary: pill, accent, 52dp, full width. Scales 0.98 while pressed. */
@@ -523,12 +539,15 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
 }
 
 @Composable
-fun ToolHeader(title: String, subtitle: String) {
-    Column(Modifier.padding(bottom = HandyTokens.Space16)) {
+fun ToolHeader(title: String, subtitle: String, /** Its 3D picture, by name (art_…). */ art: String? = null) {
+    // The X stands where it does on the tools' own pages; these pages start with a margin of their own.
+    Column(Modifier.offset(y = (-11).dp).padding(bottom = 5.dp)) {
         BackArrow()
-        Spacer(Modifier.height(HandyTokens.Space8))
-        Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
+        Spacer(Modifier.height(HandyTokens.Space4))
+        val picture = artRes(art)
+        Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
+            if (picture != 0 && androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) { androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(picture), null, Modifier.size(76.dp)); Spacer(Modifier.height(4.dp)) }
             Text(com.handytools.app.I18n.t(title), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             Spacer(Modifier.height(HandyTokens.Space4))

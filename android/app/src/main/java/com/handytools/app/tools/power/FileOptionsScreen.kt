@@ -176,7 +176,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         if (got.isNotEmpty()) { FileOptionsScreen(got, onOpen, onOpenAll, onOne); return }
         val pick = com.handytools.app.tools.rememberManyFiles { if (it.isNotEmpty()) got = it }
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter)) {
-            ToolHeader(I18n.t("File options"), I18n.t("Nothing came through from that app. Try sharing it again, or open the file from the Files app."))
+            ToolHeader(I18n.t("File options"), I18n.t("Nothing came through from that app. Try sharing it again, or open the file from the Files app."), art = "fileviewer")
             Spacer(Modifier.height(HandyTokens.Space12))
             com.handytools.app.ui.HPrimaryButton("Open a file", Modifier.fillMaxWidth().testTag("have-open")) { pick.launch(arrayOf("*/*")) }
         }
@@ -241,7 +241,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         return
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t("File options"), m.name + " · " + m.typeLabel + " · " + FileViewer.humanSize(m.size))
+        ToolHeader(I18n.t("File options"), m.name + " · " + m.typeLabel + " · " + FileViewer.humanSize(m.size), art = "fileviewer")
         OpenFirstRow(line) { onOpen(u) }
         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
         OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
@@ -302,7 +302,7 @@ private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri)
         return
     }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        ToolHeader(I18n.t("File options"), m.name + " · " + m.typeLabel + " · " + FileViewer.humanSize(m.size))
+        ToolHeader(I18n.t("File options"), m.name + " · " + m.typeLabel + " · " + FileViewer.humanSize(m.size), art = "fileviewer")
         OpenFirstRow(line) { onOpen(u) }
         if (!job.failed) {
             LegacyConvertCard(job, m.name.substringAfterLast('.', ""))

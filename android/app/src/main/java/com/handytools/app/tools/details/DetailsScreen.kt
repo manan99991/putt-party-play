@@ -104,9 +104,6 @@ fun DetailsScreen() {
             return@PowerToolPage
         }
         // The ask
-        Text(t("Ask a friend or contact for their birthday, number and more. They fill in only what they want; nothing is stored online."),
-            color = Handy.palette.textSecondary, fontSize = 14.sp)
-        Spacer(Modifier.height(10.dp))
         OutlinedTextField(to, { to = it }, label = { Text(t("Their name (optional)")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(from, { from = it }, label = { Text(t("Your name")) }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
         Text(t("Ask for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))

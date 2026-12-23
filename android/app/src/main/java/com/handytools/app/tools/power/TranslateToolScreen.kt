@@ -485,7 +485,7 @@ fun TranslateToolScreen() {
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 10.dp))
             }
         }
-        NoteText(com.handytools.app.I18n.t("Offline once a language pack is downloaded (ML Kit on-device). Nothing you translate leaves the phone."))
+        NoteText(com.handytools.app.I18n.t("Works without internet once the language is downloaded. Nothing you translate leaves the phone."))
     }
 }
 

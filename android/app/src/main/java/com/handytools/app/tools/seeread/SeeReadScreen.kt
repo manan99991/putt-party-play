@@ -197,8 +197,6 @@ fun SeeReadScreen() {
 private fun ReadPanel() {
     // The reader right here, as on the iPhone's See & Read: snap or pick anything with words and hear it, without leaving the hub.
     Column(Modifier.fillMaxWidth().testTag("seeread-reader"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(t("Snap or pick anything with words — a letter, a label, a sign — and hear it read aloud, in plain English or boiled down to the gist."),
-            fontSize = 13.sp, color = Handy.palette.textSecondary)
         com.handytools.app.tools.lens.LensContent()
     }
 }

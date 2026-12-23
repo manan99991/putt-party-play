@@ -653,9 +653,9 @@ fun MediaToolScreen() {
                 }
                 QuotaNote(imgRoom, "photos")
                 Spacer(Modifier.height(12.dp))
-                HPrimaryButton(if (working) "Saving…" else if (stripped) "Stripped ✓" else "Strip metadata", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
-                NoteText(com.handytools.app.I18n.t("Re-encodes the image so nothing hidden travels with it."))
-                if (hasVideo) NoteText(com.handytools.app.I18n.t("This reads photo metadata — choose a photo above. Shrinking a video re-encodes it from scratch."))
+                HPrimaryButton(if (working) "Saving…" else if (stripped) "Removed ✓" else "Remove hidden details", enabled = hasPhoto && !working && !stripped && imgRoom) { stripMetadata() }
+                NoteText(com.handytools.app.I18n.t("The copy forgets where and when it was taken."))
+                if (hasVideo) NoteText(com.handytools.app.I18n.t("This is for photos. Choose one above."))
             }
             in 6..8 -> {
                 // Photo Studio's jobs (the iPhone's): before → after with what changed, then Save or Share.

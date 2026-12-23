@@ -90,7 +90,7 @@ fun PriceListScreen() {
                     OutlinedTextField(price, { price = it }, singleLine = true, label = { Text(I18n.t("Price")) }, modifier = Modifier.width(104.dp).testTag("price-price"),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                     Column(Modifier.weight(1f)) {
-                        HTextButton(if (unit.isBlank()) I18n.t("Unit (optional)") else I18n.t(unit)) { unitsOpen = true }
+                        HTextButton(if (unit.isBlank()) I18n.t("Unit") else I18n.t(unit)) { unitsOpen = true }
                         DropdownMenu(unitsOpen, { unitsOpen = false }, containerColor = com.handytools.app.tools.menuGround()) {
                             DropdownMenuItem(text = { Text(I18n.t("No unit")) }, onClick = { unit = ""; unitsOpen = false })
                             PriceList.units.forEach { u -> DropdownMenuItem(text = { Text(I18n.t(u)) }, onClick = { unit = u; unitsOpen = false }) }

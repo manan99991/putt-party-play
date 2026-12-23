@@ -389,7 +389,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
             }
         }
     }
-    NoteText(com.handytools.app.I18n.t("Tap a result to open the file. Scanned PDFs without a text layer get a quick on-device OCR of their first pages."))
+    NoteText(com.handytools.app.I18n.t("Tap a result to open the file. In scans, the first pages are read too."))
 }
 
 private fun iconFor(name: String): String = when (name.substringAfterLast('.', "").lowercase()) {
