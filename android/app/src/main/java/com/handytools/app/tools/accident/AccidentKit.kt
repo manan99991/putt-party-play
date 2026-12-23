@@ -103,7 +103,7 @@ object AccidentKit {
 
     /** The facts, as "label: value", in the order an insurer asks for them. The PDF and the text say the same. */
     fun facts(r: Report, tr: (String) -> String): List<Pair<String?, List<String>>> {
-        fun driver(title: String, d: Driver) = tr(title) to listOf("Name" to d.name, "Phone" to d.phone, "Licence" to listOf(d.licence, d.state).filter { it.isNotEmpty() }.joinToString(" · "),
+        fun driver(title: String, d: Driver) = tr(title) to listOf("Name" to d.name, "Phone" to d.phone, "License" to listOf(d.licence, d.state).filter { it.isNotEmpty() }.joinToString(" · "),
             "Address" to d.address, "Insurer" to d.insurer, "Policy" to d.policy, "Plate" to d.plate, "Car" to d.car).filter { it.second.isNotEmpty() }.map { (k, v) -> tr(k) + ": " + v }
         return buildList {
             if (r.other != Driver()) add(driver("Other driver", r.other))

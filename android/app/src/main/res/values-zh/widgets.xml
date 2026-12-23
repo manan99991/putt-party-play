@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_name">接下来</string>
+    <string name="widget_next_about">Tenzy 接下来的提醒。</string>
+    <string name="widget_quick_name">快捷工具</string>
+    <string name="widget_quick_about">四项常用功能，一点即开。</string>
+    <string name="widget_mine_name">我的工具</string>
+    <string name="widget_mine_about">你做的工具，一点即开。</string>
+</resources>

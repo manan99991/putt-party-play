@@ -91,7 +91,7 @@ class ToolsBTest {
         assertEquals(24.0, t.distance(true), 0.0); assertEquals(14.9, t.distance(false), 0.0); assertEquals("12", t.typed(true)); assertEquals("7.5", t.typed(false))
         val own = Mileage.Rule(true, 0.4, "€"); assertEquals(9.6, Mileage.totals(listOf(t), java.util.Calendar.YEAR, day, own).estimate, 0.0)
         assertEquals("no rate, no estimate", 0.0, Mileage.totals(listOf(t), java.util.Calendar.YEAR, day, Mileage.Rule(true)).estimate, 0.0)
-        assertTrue(Mileage.csv(listOf(t), own).startsWith("Date,From,To,Purpose,Why,Round trip,Kilometres,Rate (€/km),Estimate (€)\n2026-03-02,Shop,Client,Business,Visit,Yes,24.0,0.400,9.60"))
+        assertTrue(Mileage.csv(listOf(t), own).startsWith("Date,From,To,Purpose,Why,Round trip,Kilometers,Rate (€/km),Estimate (€)\n2026-03-02,Shop,Client,Business,Visit,Yes,24.0,0.400,9.60"))
         assertTrue(Mileage.Rule.usual("DE")); assertFalse(Mileage.Rule.usual("US")); assertFalse(Mileage.Rule.usual("GB"))
         assertEquals(listOf(2026, 2024), Mileage.years(listOf(t.copy(date = java.util.GregorianCalendar(2024, 5, 1).timeInMillis)), day))
     }

@@ -382,7 +382,7 @@ private fun SpaceTab(
     if (cat == null) {
         val reclaim = scan?.categories?.sumOf { it.bytes } ?: 0L
         Spacer(Modifier.height(12.dp))
-        Text(if (scan != null) "Up to ${CleanupEngine.human(reclaim)}" else "—", style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        if (scan != null) Text(com.handytools.app.I18n.f("Up to %@", CleanupEngine.human(reclaim)), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text(
             when {
                 scanning -> phase

@@ -70,7 +70,7 @@ fun WalletScreen() {
     val atLimit = !premium && cards.size >= Limits.FREE_WALLET_CARDS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        ToolHeader("Card Wallet", "Every loyalty barcode, ready to scan.")
+        ToolHeader("Card Wallet", "Every loyalty barcode, ready to scan.", art = "cards")
         Spacer(Modifier.size(12.dp))
         if (cards.isNotEmpty()) LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(cards) { c ->
@@ -111,6 +111,7 @@ fun WalletScreen() {
         note = if (found == null) "No barcode was found in that photo. Fill the frame with it and try again, or type the number." else null
     } }
     val camera = com.handytools.app.ui.rememberCamera { read(it) }
+    // One only: a card has one barcode, and each card gets its own name.
     val photo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { it?.let(::read) }
     if (adding) AddCardDialog(found, note, onCamera = camera,
         onPhoto = { photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },

@@ -125,8 +125,6 @@ fun ComicScreen() {
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("💥", fontSize = 52.sp)
-                    Text(t("Pick 1 to 4 photos. Each becomes a comic panel and you add what everyone's saying. One photo makes a funny four-panel story."),
-                        style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     HPrimaryButton("Choose photos", Modifier.fillMaxWidth().testTag("comic-pick")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     if (inking) NoteText(t("Drawing your panels…"))
                     note?.let { Text(com.handytools.app.I18n.t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }

@@ -160,8 +160,6 @@ fun PdfPicker(line: String, mime: String = "application/pdf", unlocks: Boolean =
         HSecondaryButton("Choose a different PDF", modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
         return
     }
-    Text(I18n.t(line), color = Handy.palette.textSecondary)
-    Spacer(Modifier.size(12.dp))
     HPrimaryButton(if (busy) "Opening…" else "Choose a PDF", enabled = !busy, modifier = Modifier.testTag("pdf-pick")) { pick.launch(arrayOf(mime)) }
     note?.let { Text(I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp).testTag("pdf-pick-note")) }
 }

@@ -195,8 +195,6 @@ fun VideoHubScreen(initialUri: Uri? = null) {
 
     PowerToolPage("video") {
         if (source == null) {
-            Text(I18n.t("Pick a clip, then choose one thing to do — trim, shrink to a size, convert, mute, pull the audio, make a GIF, or reshape it for social."),
-                color = Handy.palette.textSecondary, fontSize = 14.sp)
             Spacer(Modifier.size(14.dp))
             HPrimaryButton(I18n.t("Choose a video"), Modifier.fillMaxWidth().testTag("video-pick")) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))

@@ -129,9 +129,6 @@ fun VideoEffectsScreen() {
     PowerToolPage("videofx") {
         val u = source
         if (u == null) {
-            Text(I18n.t("Funny faces, a new background, music, looks and words — then save it or post it anywhere."),
-                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-            Spacer(Modifier.height(HandyTokens.Space12))
             HPrimaryButton(I18n.t("Choose a video or photo"), Modifier.testTag("fx-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
             Spacer(Modifier.height(HandyTokens.Space8))
             HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("tool-record")) { record() }
@@ -295,7 +292,7 @@ fun VideoEffectsScreen() {
                     }
                 }
                 Spacer(Modifier.height(HandyTokens.Space8))
-                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognise."
+                Text(I18n.t(if (recipe.music == "file") "Your own song, from Files. Post it only where you have the right to use that music — apps can mute videos with music they recognize."
                             else "Tenzy makes this music on your phone. It's yours to post anywhere."),
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }

@@ -198,10 +198,6 @@ fun ParkedScreen() {
                     HandyHaptics.light(ctx)
                 }
             } else {
-                Text(
-                    com.handytools.app.I18n.t("Park, then tap below to save this spot. Add a note if the lot has levels or rows."),
-                    color = Handy.palette.textSecondary
-                )
                 Spacer(Modifier.size(16.dp))
                 OutlinedTextField(
                     value = note, onValueChange = { note = it },

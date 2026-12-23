@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+    android:gravity="center" android:padding="8dp" android:background="@drawable/widget_ground">
+    <LinearLayout android:id="@+id/widget_cell1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="4dp">
+        <ImageView android:id="@+id/widget_art1" android:src="@drawable/art_scan" android:layout_width="38dp" android:layout_height="38dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/widget_name1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:textColor="#F5F3FF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/widget_cell2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="4dp">
+        <ImageView android:id="@+id/widget_art2" android:src="@drawable/art_shield" android:layout_width="38dp" android:layout_height="38dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/widget_name2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:textColor="#F5F3FF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/widget_cell3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="4dp">
+        <ImageView android:id="@+id/widget_art3" android:src="@drawable/art_gpsdash" android:layout_width="38dp" android:layout_height="38dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/widget_name3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:textColor="#F5F3FF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/widget_cell4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center" android:padding="4dp">
+        <ImageView android:id="@+id/widget_art4" android:src="@drawable/art_ui_build" android:layout_width="38dp" android:layout_height="38dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/widget_name4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:textColor="#F5F3FF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>

@@ -164,7 +164,6 @@ fun ZipScreen() {
             return@PowerToolPage
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (items.isEmpty()) Text(I18n.t("Add files or photos. Tenzy packs them into one .zip that opens on any phone or computer."), color = Handy.palette.textSecondary)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HPrimaryButton("Add files", modifier = Modifier.weight(1f).testTag("zip-pick")) { pick.launch(arrayOf("*/*")) }
                 HSecondaryButton("Add photos", Modifier.weight(1f)) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }

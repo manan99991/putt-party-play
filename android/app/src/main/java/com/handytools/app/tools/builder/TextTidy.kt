@@ -424,7 +424,7 @@ object TextTidy {
 
     // ------------------------------------------------------------------ "Try another look" under a result (as the iPhone)
 
-    val QR_STYLES = listOf("classic" to "Classic", "dots" to "Dots", "rounded" to "Rounded", "color" to "Colour", "card" to "Scan me card")
+    val QR_STYLES = listOf("classic" to "Classic", "dots" to "Dots", "rounded" to "Rounded", "color" to "Color", "card" to "Scan me card")
     val VIDEO_GIF_LOOKS = listOf("normal" to "Normal", "slow" to "Slow motion", "fast" to "Fast", "small" to "Small for chat", "sharp" to "Sharp for posting")
     /** How a video GIF look is made: how much of the video (ms), frames, playback speed and width. */
     data class VideoGifLook(val spanMs: Long, val frames: Int, val speed: Double, val width: Int)
@@ -436,7 +436,7 @@ object TextTidy {
         else -> VideoGifLook(6000, 48, 1.0, 480)
     }
     val HIDE_STYLES = listOf("block" to "Black bars", "pixelate" to "Pixelate", "emoji" to "Emoji")
-    val BACKDROPS = listOf("white" to "White", "grey" to "Soft grey", "studio" to "Studio fade", "shadow" to "White with shadow")
+    val BACKDROPS = listOf("white" to "White", "grey" to "Soft gray", "studio" to "Studio fade", "shadow" to "White with shadow")
     val TALL_FITS = listOf("crop" to "Fill the screen", "blur" to "Whole video, blurred edges")
     val SUMMARY_LENGTHS = listOf("1" to "1 sentence", "3" to "3 sentences", "5" to "5 sentences")
     val SUMMARY_FORMATS = listOf("text" to "Paragraph", "bullets" to "Bullet points")

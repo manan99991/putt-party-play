@@ -266,7 +266,7 @@ fun FlashlightToolScreen() {
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 HSecondaryButton(if (mirror) "Close mirror" else "🪞 Mirror", Modifier.weight(1f)) { mirror = !mirror }
-                HSecondaryButton("🎨 Colour lamp", Modifier.weight(1f)) { colourIdx = 0; colourLamp = true }
+                HSecondaryButton("🎨 Color lamp", Modifier.weight(1f)) { colourIdx = 0; colourLamp = true }
             }
             if (mirror) MirrorView()
             Spacer(Modifier.height(12.dp))
@@ -387,7 +387,7 @@ private fun ColourLampOverlay(colour: Color, onTap: () -> Unit, onClose: () -> U
         }
     ) {
         Text(
-            com.handytools.app.I18n.t("tap to change colour · hold to close"), style = MaterialTheme.typography.bodySmall,
+            com.handytools.app.I18n.t("tap to change color · hold to close"), style = MaterialTheme.typography.bodySmall,
             color = Color(0x80000000), textAlign = TextAlign.Center,
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = 30.dp)
         )

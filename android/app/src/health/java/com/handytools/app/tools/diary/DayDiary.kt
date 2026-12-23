@@ -62,7 +62,7 @@ object DayDiary {
 
     val questions = listOf(
         "The street you grew up on", "Your first pet's name", "Your childhood best friend's first name",
-        "The city where your parents met", "Your favourite teacher's last name", "A food you hated as a child",
+        "The city where your parents met", "Your favorite teacher's last name", "A food you hated as a child",
     )
 
     /** The next evening reminder at [hour]:[minute] after [now]. */

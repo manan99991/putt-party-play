@@ -142,8 +142,8 @@ class FileOpenOnDeviceTest {
         if (zip == null) android.util.Log.i("FILEOPEN", "FILEOPEN| after Back: " + device.findObjects(By.textContains("")).take(30).joinToString(" / ") { it.text ?: "" })
         assertNotNull("after Back from Open, the ZIP's row isn't there", zip)
         zip!!.click()
-        assertFilePage("one of two, the ZIP", listOf("Open with another app"))
-        openAndCheck("the ZIP on its own", "bundle.zip")
+        // A zip has no other job here, so it opens straight away; if its page shows first, Open is on it.
+        if (device.wait(Until.findObject(By.textContains("notes.txt")), 10_000) == null) openAndCheck("the ZIP on its own", "bundle.zip")
         val inside = device.wait(Until.findObject(By.textContains("notes.txt")), 20_000)
         assertNotNull("the ZIP's files aren't shown; on screen: " + device.findObjects(By.textContains("")).take(40).joinToString(" / ") { it.text ?: "" }, inside)
     }

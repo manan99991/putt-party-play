@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -82,6 +83,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
     var page by remember { mutableStateOf<String?>(null) }   // "sheets" | "results": shown in place, Back returns here
+    LaunchedEffect(HomeAsk.list) { HomeAsk.list?.let { page = it; HomeAsk.list = null } }
     when (page) {
         "sheets" -> { androidx.activity.compose.BackHandler { page = null }; Box(Modifier.fillMaxSize().statusBarsPadding()) { SheetsScreen { page = null } }; return }
         "results" -> { androidx.activity.compose.BackHandler { page = null }; Box(Modifier.fillMaxSize().statusBarsPadding()) { HistoryScreen { page = null } }; return }
@@ -131,6 +133,19 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 CountChip(counts.results, if (counts.results == 1) "result kept" else "results kept", Modifier.weight(1f)) { page = "results" }
                 ChipDivider()
                 CountChip(counts.sheets, if (counts.sheets == 1) "sheet" else "sheets", Modifier.weight(1f)) { page = "sheets" }
+            }
+        }
+
+        // A question in your own words, answered from what's kept here.
+        HCard(Modifier.fillMaxWidth().testTag("mine-ask"), onClick = { onOpen("ask") }) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                Icon(Icons.Outlined.Search, null, tint = MaterialTheme.colorScheme.primary)
+                Column(Modifier.weight(1f)) {
+                    Text(I18n.t("Ask your stuff"), style = MaterialTheme.typography.titleSmall)
+                    Text(I18n.t("What did the drill cost?"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                }
+                Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
         }
 

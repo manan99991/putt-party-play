@@ -159,8 +159,8 @@ fun AccidentKitScreen() {
                     val d = raw?.let { AccidentKit.licence(it) }
                     if (d != null) {
                         setOther(report.other.copy(name = d.name, licence = d.licence, state = d.state, address = d.address))
-                        note = "Read from the licence's barcode."
-                    } else note = "Couldn't read the barcode. Photograph the back of the licence, close and flat, or type the details."
+                        note = "Read from the license's barcode."
+                    } else note = "Couldn't read the barcode. Photograph the back of the license, close and flat, or type the details."
                 }
                 "insurance", "plate" -> {
                     val text = runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(img).await().text }.getOrNull().orEmpty()
@@ -200,17 +200,17 @@ fun AccidentKitScreen() {
         HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(t("The other driver"), fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                HCompactButton(t("Scan licence (back)")) { take("licence") }
+                HCompactButton(t("Scan license (back)")) { take("licence") }
                 HCompactButton(t("Insurance card")) { take("insurance") }
                 HCompactButton(t("Number plate")) { take("plate") }
             }
             Field("Name", other.name) { setOther(other.copy(name = it)) }
             Field("Phone", other.phone, KeyboardType.Phone) { setOther(other.copy(phone = it)) }
-            Field("Licence number", other.licence) { setOther(other.copy(licence = it)) }
+            Field("License number", other.licence) { setOther(other.copy(licence = it)) }
             Field("Insurer", other.insurer) { setOther(other.copy(insurer = it)) }
             Field("Policy number", other.policy) { setOther(other.copy(policy = it)) }
             Field("Plate", other.plate) { setOther(other.copy(plate = it)) }
-            Field("Car (make, model, colour)", other.car) { setOther(other.copy(car = it)) }
+            Field("Car (make, model, color)", other.car) { setOther(other.copy(car = it)) }
         } }
         Spacer(Modifier.height(10.dp))
         // Photos of the scene

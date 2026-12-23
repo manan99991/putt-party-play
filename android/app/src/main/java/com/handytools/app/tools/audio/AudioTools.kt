@@ -118,9 +118,8 @@ fun AudioHubScreen(hub: String, open: (String) -> Unit) {
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Text(t(j.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, maxLines = 1)
+                            Text(t(j.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                            Text("↳ " + t(j.gets), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent)
                         }
                         Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = Handy.palette.textSecondary)
                     }
