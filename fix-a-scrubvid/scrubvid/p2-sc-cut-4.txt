@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,99,707,164
+             {Add page} @53,266,527,403
+            Add page @232,306,423,363
+             {Library} @553,266,1027,403
+            Library @721,306,860,363
+             {Color, selected} @53,429,231,555
+             {Grayscale} @252,429,508,555
+             {B&W} @529,429,706,555
+             {↻ Rotate} @727,429,975,555
+             {Use the whole photo} @53,576,501,702
+             {◀ Move} @522,576,749,702
+             {Move ▶} @770,576,997,702
+             {Remove page} @53,723,373,849
+            *[field]  @53,881,1027,1049
+            Watermark for a copy (optional) @95,945,733,1006
+             {Split into separate PDFs} @53,1075,561,1201
+             {Keep it under a size limit} @53,1227,568,1353
+             {Export PDF (2 pages, searchable)} @53,1385,1027,1522
+            Export PDF (2 pages, searchable) @214,1425,866,1482
+            Page 2 added @53,1548,304,1606
+            Is this a bill? @90,1680,295,1733
+            Find the due date on the page and I'll remind you the day before. @90,1754,990,1850
+             {Find a due date} @90,1871,990,2008
+            Find a due date @389,1911,691,1968
+            Edge detection and the text layer run on the phone. The PDF is searchable — the recognised text sits invisibly under each page. @53,2077,1027,2221

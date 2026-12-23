@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,99,679,164
+            Video Studio @311,269,769,369
+            Make faces funny, swap what's behind you, add Tenzy's music or your own song, a look and words — watch a preview, save it, and post it. All made on your phone. @95,380,985,612
+             {Vibes, selected} @53,1249,237,1375
+             {Scenes} @253,1249,461,1375
+             {Time Machine} @477,1249,806,1375
+             {Faces} @822,1249,1005,1375
+             {Background} @53,1391,345,1517
+             {Music} @361,1391,547,1517
+             {Look} @563,1391,731,1517
+             {Light} @747,1391,923,1517
+             {Motion} @53,1533,260,1659
+             {Texture} @276,1533,492,1659
+             {Sparkle} @508,1533,725,1659
+             {Words} @741,1533,942,1659
+             {Celebrate} @53,1675,306,1801
+             {🎬 Cinematic} @53,1833,369,1959
+             {🌅 Golden hour} @385,1833,742,1959
+             {🪩 Party} @758,1833,967,1959
+             {☁️ Dreamy} @53,1975,330,2101
+             {💖 Love} @346,1975,570,2101
+             {📼 Retro VHS} @586,1975,912,2101
+             {🖤 Noir} @53,2117,269,2243
+             {⚡️ Epic} @285,2117,500,2243
+             {🌙 Night sky} @516,2117,823,2243
+             {📺 On a billboard} @53,2259,445,2274
+             {⚪️ Original, selected} @461,2259,744,2274

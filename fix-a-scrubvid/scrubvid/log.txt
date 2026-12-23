@@ -1,0 +1,40 @@
+===== scrubvid part 1
+> pick party.mp4
+> tool scrubber
+> tap Video
+  PICKER OPEN_DOCUMENT type=*/* video/* several=true offered=1
+> sleep 3
+> tap Scrub video
+> sleep 4
+> shot sv-working
+  shot sv-working
+> wait Watch it through||No faces||Couldn't|500
+  MISS wait 'Watch it through||No faces||Couldn't' after 500.326s
+> whole sv-done
+  shot sv-done-1
+  shot sv-done-2
+===== end scrubvid part 1
+===== scrubvid part 2
+> pick receipt2.jpg|bill.jpg
+> tool docs
+> sleep 2
+> tap Scan
+> sleep 1
+> tap Library
+  PICKER OPEN_DOCUMENT type=image/* null several=true offered=2
+> sleep 8
+> whole sc-cut
+  shot sc-cut-1
+  shot sc-cut-2
+  shot sc-cut-3
+  shot sc-cut-4
+===== end scrubvid part 2
+===== scrubvid part 3
+> pick party.mp4
+> tool videofx
+> tap Choose a video or photo
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=true offered=1
+> sleep 6
+> shot fx-picked
+  shot fx-picked
+===== end scrubvid part 3

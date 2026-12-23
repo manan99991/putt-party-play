@@ -1,0 +1,19 @@
+            * {Back} @43,69,169,195
+            Docs & Capture @373,99,707,164
+             {Page 2} @53,200,1027,1009
+             {Add page} @53,1261,527,1398
+            Add page @232,1301,423,1358
+             {Library} @553,1261,1027,1398
+            Library @721,1301,860,1358
+             {Color, selected} @53,1424,231,1550
+             {Grayscale} @252,1424,508,1550
+             {B&W} @529,1424,706,1550
+             {↻ Rotate} @727,1424,975,1550
+             {Use the whole photo} @53,1571,501,1697
+             {◀ Move} @522,1571,749,1697
+             {Move ▶} @770,1571,997,1697
+             {Remove page} @53,1718,373,1844
+            *[field]  @53,1876,1027,2044
+            Watermark for a copy (optional) @95,1940,733,2001
+             {Split into separate PDFs} @53,2070,561,2196
+             {Keep it under a size limit} @53,2222,568,2274

@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Scrubber @444,99,637,164
+            WHAT TO HIDE @58,200,306,238
+            Hide faces @53,297,858,358
+            *(on) {Hide faces} @890,265,1027,391
+            Hide text (plates, names, numbers) @53,447,858,508
+            *(on) {Hide text (plates, names, numbers)} @890,415,1027,541
+            Video ready to scrub @326,826,755,887
+            Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it. @53,1053,1027,1245
+             {Scrub video} @53,1277,1027,1414
+            Scrub video @462,1317,692,1374
+             {Save} @53,2015,529,2152
+            Save @280,2055,376,2112
+             {Share} @550,2015,1027,2152
+            Share @731,2055,846,2112
+            Watch it through before you share it. @53,2173,650,2221
