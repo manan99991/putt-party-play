@@ -28,7 +28,7 @@ INSTRUMENTATION_STATUS: test=oneOfEachIsLeft
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 138.719
+Time: 125.208
 There was 1 failure:
 1) oneOfEachIsLeft(com.handytools.app.OldCleanerOnDeviceTest)
 java.lang.AssertionError
