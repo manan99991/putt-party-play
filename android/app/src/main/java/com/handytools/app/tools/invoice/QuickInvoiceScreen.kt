@@ -160,7 +160,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                     }
                     Text(money(e.total, e.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
                     androidx.compose.foundation.layout.Box {
-                        androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                        androidx.compose.material3.DropdownMenu(menu, { menu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                             @Composable fun act(label: String, tag: String, todo: () -> Unit) = androidx.compose.material3.DropdownMenuItem(text = { Text(I18n.t(label)) }, onClick = { menu = false; todo() }, modifier = Modifier.testTag(tag))
                             act("Send again", "invoice-again") { show(e) }
                             if (e.kind == InvoiceLogic.Kind.QUOTE) act("Turn into an invoice", "invoice-accept") { fill(InvoiceLogic.accepted(e, docs)); openList = false }
@@ -213,7 +213,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         if (before.isNotEmpty()) androidx.compose.foundation.layout.Box {
             var who by remember { mutableStateOf(false) }
             androidx.compose.material3.TextButton({ who = true }, Modifier.testTag("invoice-customers")) { Text(I18n.t("Someone you've billed before")) }
-            androidx.compose.material3.DropdownMenu(who, { who = false }) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
+            androidx.compose.material3.DropdownMenu(who, { who = false }, containerColor = com.handytools.app.tools.menuGround()) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
         }
 
         Spacer(Modifier.size(16.dp))
@@ -239,7 +239,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             Spacer(Modifier.size(6.dp))
             androidx.compose.foundation.layout.Box {
                 HSecondaryButton("From price list", modifier = Modifier.fillMaxWidth()) { pick = true }
-                androidx.compose.material3.DropdownMenu(pick, { pick = false }) {
+                androidx.compose.material3.DropdownMenu(pick, { pick = false }, containerColor = com.handytools.app.tools.menuGround()) {
                     priced.forEach { pi ->
                         androidx.compose.material3.DropdownMenuItem(text = { Text(pi.label + " · " + com.handytools.app.tools.business.PriceList.money(pi.price, currency)) }, onClick = {
                             pick = false

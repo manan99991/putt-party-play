@@ -53,7 +53,8 @@ object Cutout {
         suspend fun person(photo: Bitmap): Bitmap?
     }
 
-    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext), photo, progress)
+    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(google(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
+    internal fun google(ctx: Context): Parts = Google(ctx.applicationContext)
 
     private val later = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

@@ -207,6 +207,7 @@ fun TranslateToolScreen() {
     }
 
     fun runCamera(uri: Uri) {
+        tab = 1     // a photo that was shared here is on the page for photos
         camBusy = true; camStatus = null; camLines.clear()
         camJob = scope.launch {
             // Opening the photo can't be stopped once started (a photo still coming from the cloud), so wait on it
@@ -499,7 +500,7 @@ private fun LangPicker(label: String, code: String, modifier: Modifier, onPick: 
                 Text(TranslateEngine.name(code), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 380.dp)) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = com.handytools.app.tools.menuGround(), modifier = Modifier.heightIn(max = 380.dp)) {
             TranslateEngine.LANGS.forEach { l ->
                 DropdownMenuItem(
                     text = { Text(l.name, color = if (l.code == code) HandyColors.Accent else MaterialTheme.colorScheme.onSurface) },

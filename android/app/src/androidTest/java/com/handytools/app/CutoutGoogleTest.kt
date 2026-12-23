@@ -1,0 +1,27 @@
+package com.handytools.app
+
+import android.graphics.BitmapFactory
+import android.util.Log
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.handytools.app.tools.cutout.Cutout
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Google's own cut-out, asked for and waited for on a phone with the Play Store: does it arrive, how long does it take, does it do a cat. */
+@RunWith(AndroidJUnit4::class)
+class CutoutGoogleTest {
+    @Test fun itArrivesAndCutsOutACat() = runBlocking {
+        val inst = InstrumentationRegistry.getInstrumentation(); val g = Cutout.google(inst.targetContext)
+        val cat = inst.context.assets.open("tools-b/cat.jpg").use { BitmapFactory.decodeStream(it) }
+        fun log(s: String) = Log.i("NEWWORK", "NEWWORK|cutout|$s")
+        log("on the phone already: ${g.here()}")
+        val t = System.currentTimeMillis(); val came = g.fetch { log("fetched ${(it * 100).toInt()}%") }
+        log("arrived: $came after ${(System.currentTimeMillis() - t) / 1000} s, there now: ${g.here()}")
+        val b = runCatching { g.subject(cat) }.onFailure { log("it stopped: ${it.message}") }.getOrNull()
+        log("the cat: ${b?.width}x${b?.height}"); log("the person finder on a cat: ${g.person(cat)?.let { "${it.width}x${it.height}" }}")
+        assertTrue("the cut-out arrived", came); assertTrue("and cut out the cat", b != null)
+    }
+}

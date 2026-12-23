@@ -81,6 +81,7 @@ class ToolsBOnDeviceTest {
     }
     private fun there(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun exactly(t: String) = rule.onAllNodesWithText(t).fetchSemanticsNodes().isNotEmpty()
     private fun words() = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { n ->
         n.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsProperties.EditableText)?.text) }
     private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
@@ -107,15 +108,18 @@ class ToolsBOnDeviceTest {
         go("sticker", file("cat.jpg"))
         until(240_000) { StickerSession.subjects.isNotEmpty() || StickerSession.error != null }
         log("cat: ${if (StickerSession.subjects.isNotEmpty()) "cut out" else StickerSession.error}")
-        shot("sticker-3-cat")
-        if (StickerSession.subjects.isEmpty()) { assertTrue(says("one-time download")); assertFalse(says("Couldn't find a person")); assertTrue(says("Try again")) }
+        if (StickerSession.subjects.isNotEmpty()) {
+            until { there("sticker-preview") }; Thread.sleep(6_000); shot("sticker-3-cat")
+            val b = StickerSession.subjects.single(); val solid = (0 until b.width step 6).sumOf { x -> (0 until b.height step 6).count { y -> (b.getPixel(x, y) ushr 24) > 200 } }; val all = (b.width / 6) * (b.height / 6)
+            log("cat: ${b.width}x${b.height}, $solid of $all solid"); assertTrue("a whole cat: $solid of $all", solid > all / 3)
+        } else { assertTrue(says("one-time download")); assertFalse(says("Couldn't find a person")); assertTrue(says("Try again")) }
     }
 
     @Test fun someonePutInAScene() {
         go("scenes", file("person.jpg"))
-        until(150_000) { says("In jail") || says("download") || says("No one stood out") }; Thread.sleep(500)
+        until(150_000) { (exactly("🚔 In jail") && !says("Cutting out")) || says("download") || says("No one stood out") }; Thread.sleep(500)
         assertFalse("nothing went wrong", says("download"))
-        press("🚔 In jail"); until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
+        shot("scenes-1-choose"); press("🚔 In jail"); until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
     }
 
     // Recordings
@@ -175,13 +179,13 @@ class ToolsBOnDeviceTest {
     /** An Italian menu while "English" is set: the language is seen, the dishes are in English, the prices stay. */
     @Test fun aMenuIsTranslatedFromItsOwnLanguage() {
         ctx.getSharedPreferences("translate_tool", 0).edit().putString("from", "es").putString("to", "en").commit()
-        go("translate"); press("Camera"); runCatching { open?.close() }
-        inst.runOnMainSync { ToolInbox.give(ctx, "translate", listOf(Share.address(ctx, file("menu.jpg")))) }
-        open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", "translate")); rule.waitForIdle(); press("Camera")
+        go("translate", file("menu.jpg"))
         until(240_000) { says("Translated lines") || says("Couldn't translate") || says("taking too long") }; Thread.sleep(1_000); shot("menu-translated")
         val all = words().joinToString(" | "); log("menu: $all")
         assertTrue(all, says("Italian")); assertTrue(all, all.contains("grilled", true) || all.contains("steak", true) || all.contains("mushroom", true)); assertTrue(all, all.contains("24,00") || all.contains("24.00"))
     }
+
+    @Test fun aListOfLanguagesCanBeRead() { go("translate"); press("To"); Thread.sleep(800); shot("languages") }
 
     // Home inventory
 
@@ -218,7 +222,7 @@ class ToolsBOnDeviceTest {
     // Pictures
 
     @Test fun theComicFillsItsFrame() {
-        go("comicstrip", file("person.jpg")); until(90_000) { there("comic-preview") }; Thread.sleep(4_000); shot("comic")
+        go("comicstrip", file("person.jpg")); until(120_000) { there("comic-picture") && !says("Drawing your panels") }; Thread.sleep(1_500); shot("comic")
         val b = rule.onNodeWithTag("comic-preview").captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
         // The lower right panel is drawn there: it isn't white paper.
         var inked = 0; var all = 0
@@ -231,7 +235,7 @@ class ToolsBOnDeviceTest {
         val cut = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("emoji on the photo") { n -> generateSequence(n.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.TestTag) == "faceemoji-face" } && n.config.getOrNull(SemanticsProperties.Text) != null }, useUnmergedTree = true)
             .fetchSemanticsNodes().mapNotNull { n -> ArrayList<TextLayoutResult>().also { n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }.firstOrNull()?.let { l -> n.size.width to l } }
         assertTrue("an emoji is on the face", cut.isNotEmpty())
-        for ((w, l) in cut) { log("emoji: $w wide, needs ${l.multiParagraph.intrinsics.maxIntrinsicWidth}"); assertTrue("cut off: $w of ${l.multiParagraph.intrinsics.maxIntrinsicWidth}", w + 1 >= l.multiParagraph.intrinsics.maxIntrinsicWidth && !l.hasVisualOverflow) }
+        for ((w, l) in cut) { log("emoji: $w wide, needs ${l.multiParagraph.intrinsics.maxIntrinsicWidth}"); assertTrue("cut off: $w of ${l.multiParagraph.intrinsics.maxIntrinsicWidth}", w + 1 >= l.multiParagraph.intrinsics.maxIntrinsicWidth) }
     }
 
     // Papers

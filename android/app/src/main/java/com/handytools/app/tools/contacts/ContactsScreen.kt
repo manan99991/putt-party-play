@@ -360,7 +360,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
         filters.sortedBy { it.ordinal }.forEach { f -> HChip("✕ " + t(f.title), true) { filters = filters - f } }
         Box {
             HChip("+ " + t("Narrow it down"), false) { narrow = true }
-            DropdownMenu(narrow, { narrow = false }) {
+            DropdownMenu(narrow, { narrow = false }, containerColor = com.handytools.app.tools.menuGround()) {
                 Filter.values().filter { f -> f !in filters && f.opposite?.let { it in filters } != true }.forEach { f ->
                     val n = shown.count { ContactBook.passes(it, f, tags[it.id] ?: emptySet()) }
                     DropdownMenuItem(text = { Text(t(f.title) + " · $n") }, onClick = { filters = filters + f; narrow = false })
@@ -390,7 +390,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.weight(1f)) {
                     Tile("Mark", "★", Modifier.fillMaxWidth(), chosen.isNotEmpty()) { markMenu = true }
-                    DropdownMenu(markMenu, { markMenu = false }) {
+                    DropdownMenu(markMenu, { markMenu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                         Tag.values().forEach { tg ->
                             DropdownMenuItem(text = { Text(t("Mark as") + " " + t(tg.title)) }, onClick = {
                                 markMenu = false; ContactStore.mark(ctx, chosen.map { it.id }, tg, true); tags = ContactStore.tags(ctx); note = "${chosen.size} " + t("marked") + " " + t(tg.title)
@@ -403,7 +403,7 @@ private fun Results(start: Finding, people: List<Person>, tagsIn: Map<String, Se
                 }
                 Box(Modifier.weight(1f)) {
                     Tile("Fix", "✎", Modifier.fillMaxWidth(), chosen.isNotEmpty()) { fixMenu = true }
-                    DropdownMenu(fixMenu, { fixMenu = false }) {
+                    DropdownMenu(fixMenu, { fixMenu = false }, containerColor = com.handytools.app.tools.menuGround()) {
                         ContactBook.BulkField.values().forEach { bf ->
                             DropdownMenuItem(text = { Text(t(bf.title)) }, onClick = {
                                 fixMenu = false; editing = bf
