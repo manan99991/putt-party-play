@@ -1,0 +1,16 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | PRO | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | PRO | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+AUTORUN {Back} | {Switch input method} | Tenzy | The Everything App | autorun | {Clear} | {Speak} | {Camera} | Build it for me | Smart autoruns | Small jobs done for you each day
+video/mp4 shared: 0
+PRO MARKS 5
+image/jpeg shared: 0
+image/png shared: 0
+FREE PLAN {Back} | This will: | You asked: make my photo black and white | 1. Change the look: Black and white | {Change: Change the look: Black and white} | Change | {Remove: Change the look: Black and white} | Remove | {Build it} | Build it | {Change it} | Change it | Nothing is saved or run until you tap Build it. | Not what you meant? Open one of these: | {Add effects to a video} | Add effects to a video | {Shrink or cut out} | Shrink or cut out | {Say it another way} | Say it another way
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+lish | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Couldn't download the Spanish pack. Connect once to fetch it, then it works offline. | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+CRASH LOG: none
+None
+
+[200 s]
