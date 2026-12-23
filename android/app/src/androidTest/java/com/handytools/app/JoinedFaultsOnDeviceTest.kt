@@ -242,7 +242,7 @@ class JoinedFaultsOnDeviceTest {
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
         inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
         rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("taking a password off a PDF")); assertTrue("the tool that does it", says("For that part, open")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
-        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") }; Shots.save("joined-remind-offer")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") && says("No tool does that, but Tenzy can remind you.") }; Shots.save("joined-remind-offer")
         rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }
 

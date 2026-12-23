@@ -115,7 +115,7 @@ class StoreShotsTest {
     @Test fun s6FindMyPhone() { page("findphone"); until { says("Turn on") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Turn on")).onFirst().performClick(); live(4_000); shoot("6-find") }
     @Test fun s7BuiltTool() {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
-        val c = Chain("store-tool", "Safe to send", listOf(Step(Block.HIDE_SENSITIVE), Step(Block.SHRINK, mapOf("mb" to "2")), Step(Block.PHOTO_PDF)))
+        val c = Chain("store-tool", "Hide, shrink, PDF", listOf(Step(Block.HIDE_SENSITIVE), Step(Block.SHRINK, mapOf("mb" to "2")), Step(Block.PHOTO_PDF)))
         val f = asset("tools-a/letter.jpg")
         s.onActivity { a -> a.enableEdgeToEdge(); a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { UnderClock { ChainRunScreen(c, initial = Share.address(ctx, f)) {} } } } }) }
         until(120_000) { there("run-preview") }; live(4_000); shoot("7-built")

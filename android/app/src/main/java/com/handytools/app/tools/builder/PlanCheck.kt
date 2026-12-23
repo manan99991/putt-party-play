@@ -160,6 +160,8 @@ object PlanCheck {
         Full("pricecheck", """\bcompare\b.{0,16}\bprices?\b""", """\bwhich (?:one |pack |box )?is (?:cheaper|better value)\b(?!.{0,40}photo)"""),
         Full("cleanup", """\bfree up (?:some )?(?:space|storage)\b""", """\bstorage (?:is )?full\b""", """\bphone is full\b""", """\bout of storage\b""", """\bduplicate (?:photos|pictures|videos)\b""", """\bclean up my (?:phone|photos)\b""", """\bdelete duplicates\b"""),
         Full("cleanup", """\b(?:delete|clear out|get rid of|bin|trash) (?:all )?(?:my |the )?(?:old|blurry|bad|duplicate|extra|unwanted) (?:photos|pictures|videos|screenshots|files)\b"""),
+        Full("stitch", """\bone (?:\w+ )?(?:long|tall|single|big) (?:picture|image|photo|screenshot)\b.{0,30}\bscreenshots?\b""", """\bscreenshots?\b.{0,20}\b(?:in)?to (?:one|a) (?:\w+ )?(?:long|tall|single|big)?\b ?(?:picture|image|photo|screenshot)\b"""),
+        Full("pdfpages", """^(?!.*\b(?:pdfs?|photos?|scans?)\b).*\bpages? \d+(?: ?(?:to|-|through|and|,) ?\d+)?\b"""),
         Full("docs", """\b(?:scan|scanned|crooked|page|paper|letter)\b.{0,40}\bsearchable\b"""),
         Full("pdfsearchable", """\bsearchable\b"""),
         Full("stitch", """\blong screenshot\b""", """\b(?:stitch|join|combine) (?:my |the |these )?screenshots\b"""),

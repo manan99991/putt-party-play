@@ -11,7 +11,7 @@ FONT = os.path.join(HERE, "..", "app", "src", "main", "res", "font", "nunito_bol
 W, H = 1080, 2160
 LIME = (200, 250, 90)
 SLIDES = [
-    ("1-receipts", "4 receipts, 1 Excel sheet", (200, 250, 90)),
+    ("1-found", "4 receipts, 1 Excel sheet", (200, 250, 90)),
     ("2-face", "Funny faces on any video", (255, 90, 200)),
     ("3-space", "Get your space back", (90, 170, 255)),
     ("4-scam", "Is it a scam? Ask first", (255, 100, 90)),

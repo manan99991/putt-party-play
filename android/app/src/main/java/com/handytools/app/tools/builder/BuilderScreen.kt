@@ -446,8 +446,10 @@ fun BuilderScreen() {
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
+                Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
                 Text(com.handytools.app.I18n.t("No tool does that, but Tenzy can remind you."), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
                 HPrimaryButton("Set this reminder", Modifier.fillMaxWidth().testTag("builder-remind-set")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminderSet = r; ask = ""; remindOffer = null }
+                }
             }
         }
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null } }
@@ -647,7 +649,8 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
                     Text(com.handytools.app.I18n.t(s.block.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     StepRuleRow(s, chain.given(i)) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     StepSettings(s) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
-                    PreviewStrip(previews.getOrNull(i))
+                    // A step with nothing to try it on would only say its own line again.
+                    PreviewStrip(previews.getOrNull(i).takeUnless { it is Preview.Doc && it.d == com.handytools.app.I18n.t(s.block.blurb) })
                     Row {
                         if (i > 0) TextButton({ chain = chain.copy(steps = chain.steps.toMutableList().also { it.add(i - 1, it.removeAt(i)) }) }) { Text(com.handytools.app.I18n.t("Up")) }
                         if (i < chain.steps.size - 1) TextButton({ chain = chain.copy(steps = chain.steps.toMutableList().also { it.add(i + 1, it.removeAt(i)) }) }) { Text(com.handytools.app.I18n.t("Down")) }
@@ -1638,9 +1641,9 @@ internal class BatchItem(val n: Int, val file: File? = null, val text: String? =
         private fun made(n: Int, p: Payload, dir: File): BatchItem = try {
             when (p) {
                 is Payload.Words -> BatchItem(n, text = p.text, summary = "${p.text.length} characters")
-                is Payload.Pic -> File(dir, "Tenzy-$n.jpg").also { it.writeBytes(MediaEngine.jpeg(p.bmp, 92)) }.let { BatchItem(n, file = it, summary = "${it.length() / 1024} KB · JPG") }
-                is Payload.Clip -> p.uri.takeIf { it.scheme == "file" }?.path?.let { File(it) }?.takeIf { it.exists() }?.let { BatchItem(n, file = it, summary = "${it.length() / 1024} KB · VIDEO") } ?: BatchItem(n, note = "Couldn't save this result.")
-                is Payload.Doc -> File(dir, "Tenzy-$n.${p.ext}").also { it.writeBytes(p.bytes) }.let { BatchItem(n, file = it, summary = "${p.bytes.size / 1024} KB · ${p.ext.uppercase()}") }
+                is Payload.Pic -> File(dir, "Tenzy-$n.jpg").also { it.writeBytes(MediaEngine.jpeg(p.bmp, 92)) }.let { BatchItem(n, file = it, summary = "${MediaEngine.human(it.length())} · JPG") }
+                is Payload.Clip -> p.uri.takeIf { it.scheme == "file" }?.path?.let { File(it) }?.takeIf { it.exists() }?.let { BatchItem(n, file = it, summary = "${MediaEngine.human(it.length())} · ${it.extension.uppercase()}") } ?: BatchItem(n, note = "Couldn't save this result.")
+                is Payload.Doc -> File(dir, "Tenzy-$n.${p.ext}").also { it.writeBytes(p.bytes) }.let { BatchItem(n, file = it, summary = "${MediaEngine.human(p.bytes.size.toLong())} · ${p.ext.uppercase()}") }
             }
         } catch (_: Exception) { BatchItem(n, note = "Couldn't save this result.") }
     }
