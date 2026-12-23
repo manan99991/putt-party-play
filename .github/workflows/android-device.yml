@@ -147,7 +147,7 @@ jobs:
           yes | sdkmanager "$I" >/dev/null 2>&1 && echo "image ok"
           echo no | avdmanager create avd --force --name dev --package "$I" --device pixel_6 2>&1 | tail -2
           echo "disk.dataPartition.size=8G" >> "$ANDROID_AVD_HOME/dev.avd/config.ini"
-          nohup emulator -avd dev -no-window -no-audio -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 4096 > emulator.log 2>&1 &
+          nohup emulator -avd dev -no-window -no-audio -camera-back emulated -no-boot-anim -gpu swangle -no-snapshot -memory 3500 > emulator.log 2>&1 &
           timeout 400 adb wait-for-device
           for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done
           sleep 30; adb shell settings put secure show_ime_with_hard_keyboard 0

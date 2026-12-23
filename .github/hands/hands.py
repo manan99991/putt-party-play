@@ -95,9 +95,52 @@ def pull(path,name=None):
     open(f'{OUT}/{now}/{name}','wb').write(r); print('pulled',name,len(r))
 def made(m=10): print(sh(f"run-as {PKG} find . -type f -mmin -{m} -size +0 | grep -v -E 'shared_prefs|databases|code_cache|mlkit|profile' | head -60"))
 def git(*a,c=OUT): return sp.run(['git','-C',c,*a],capture_output=True,timeout=300)
+# A real sharer (am can't pass on the right to read a file), a lighter phone, and shortcuts.
+def light():
+    global d
+    sh('wm size 720x1600; wm density 280; settings put global animator_duration_scale 0; settings put global transition_animation_scale 0; settings put global window_animation_scale 0'); time.sleep(3); d=u2.connect()
+J='''
+import android.content.*; import android.net.Uri; import java.util.*; import java.lang.reflect.*;
+public class Sh { public static void main(String[] a) throws Exception {
+  // action mime uri...
+  Intent i=new Intent("android.intent.action."+a[0]).setPackage("com.tenzy.toolkit"); i.setType(a[1]); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
+  ArrayList<Uri> u=new ArrayList<>(); for(int k=2;k<a.length;k++) u.add(Uri.parse(a[k]));
+  if(a[0].equals("VIEW")) i.setDataAndType(u.get(0),a[1]);
+  else { if(u.size()==1) i.putExtra(Intent.EXTRA_STREAM,u.get(0)); else i.putParcelableArrayListExtra(Intent.EXTRA_STREAM,u);
+    ClipData c=ClipData.newRawUri("",u.get(0)); for(int k=1;k<u.size();k++) c.addItem(new ClipData.Item(u.get(k))); i.setClipData(c); }
+  Object am=Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
+  for(Method m: am.getClass().getMethods()) if(m.getName().equals("startActivityAsUserWithFeature")){ Class<?>[] p=m.getParameterTypes(); Object[] v=new Object[p.length]; int s=0;
+    for(int k=0;k<p.length;k++){ if(p[k]==int.class) v[k]=0; else if(p[k]==String.class){ v[k]= s==0?"com.android.shell": s==2?a[1]:null; s++; } else if(p[k]==Intent.class) v[k]=i; else v[k]=null; }
+    System.out.println("shared: "+m.invoke(am,v)); return; }
+} }
+'''
+os.makedirs('/tmp/sh',exist_ok=True); open('/tmp/sh/Sh.java','w').write(J)
+A=os.environ['ANDROID_HOME']; import glob
+jar=sorted(glob.glob(A+'/platforms/*/android.jar'))[-1]; d8=sorted(glob.glob(A+'/build-tools/*/d8'))[-1]
+def run(c): r=sp.run(c,shell=True,capture_output=True); return (r.stdout+r.stderr).decode()[-900:]
+print(run(f'cd /tmp/sh && javac --release 11 -cp {jar} Sh.java 2>&1; {d8} --lib {jar} --output . Sh.class; ls')); print(adb('push','/tmp/sh/classes.dex','/data/local/tmp/sh.dex'))
+def send(act,mime,us):
+    return sh('CLASSPATH=/data/local/tmp/sh.dex app_process / Sh '+act+" '"+mime+"' "+' '.join(us)).strip()[-500:]
+def share(names,mime=None,act=None):
+    us=[uri(x) for x in names]; ms={u[1] for u in us}; m=mime or (us[0][1] if len(ms)==1 else (us[0][1].split('/')[0]+'/*' if len({x.split('/')[0] for x in ms})==1 else '*/*'))
+    if m in ('NULL','null'): m='*/*'
+    print(m,send(act or ('SEND_MULTIPLE' if len(us)>1 else 'SEND'),m,[u[0] for u in us])); time.sleep(4)
+def view(name,mime=None): u,m=uri(name); print(send('VIEW',mime or m,[u])); time.sleep(4)
+def go(q,name,t=5):
+    app(); tap('What do you need'); typ(q); time.sleep(2); H=d.window_size()[1]
+    f=[x for x in find(name) if x['b'][1]>H*.2]
+    if not f: print('NOT OFFERED',q,name,ui(False)[:500]); return
+    b=f[0]['b']; d.click((b[0]+b[2])/2,(b[1]+b[3])/2); time.sleep(t); shot(q[:12]); print('\n##',q); ui()
+def deny():
+    for w in ['Don’t allow',"Don't allow"]:
+        if has(w): tap(w); return True
+def T(names,label,tool,t=6):
+    print('\n=====',label); kill(); share(names); time.sleep(5); tap(tool,s=60); time.sleep(t); shot(label); ui()
+def last(ext,name,m=2):
+    f=[x for x in sh(f'run-as {PKG} sh -c "find . -name \\"*.{ext}\\" -mmin -{m} | grep -v arrived"').split('\n') if x.strip()]; print(f[:6]); f and pull(f[-1].strip(),name)
 def main():
     global d,now,n
-    d=u2.connect(); d.implicitly_wait(3); G=globals(); done=set(); start=time.time(); last=time.time()
+    d=u2.connect(); light(); d.implicitly_wait(3); G=globals(); done=set(); start=time.time(); last=time.time()
     while time.time()-start<5.4*3600 and time.time()-last<70*60:
         git('pull','-q','--ff-only',c=IN)
         todo=sorted(f for f in os.listdir(IN) if re.fullmatch(r'\d+\.py',f) and f not in done)
