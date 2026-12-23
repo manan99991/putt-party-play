@@ -1,0 +1,22 @@
+INSTRUMENTATION_STATUS: test=aLongClipIsCoveredToTheEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: finished
+Error in aLongClipIsCoveredToTheEnd(com.handytools.app.ScrubLongOnDeviceTest):
+java.lang.AssertionError: finished
+INSTRUMENTATION_STATUS: test=aLongClipIsCoveredToTheEnd
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=thePhotoForgetsWhereItWasTaken
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=thePhotoForgetsWhereItWasTaken
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=theVideoForgetsWhereItWasFilmed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the test's clip knows where it was: null
+Error in theVideoForgetsWhereItWasFilmed(com.handytools.app.ScrubLongOnDeviceTest):
+java.lang.AssertionError: the test's clip knows where it was: null
+INSTRUMENTATION_STATUS: test=theVideoForgetsWhereItWasFilmed
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: finished
+java.lang.AssertionError: the test's clip knows where it was: null
+FAILURES!!!
+Tests run: 3,  Failures: 2
