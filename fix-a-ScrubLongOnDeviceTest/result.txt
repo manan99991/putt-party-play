@@ -11,12 +11,12 @@ INSTRUMENTATION_STATUS: test=thePhotoForgetsWhereItWasTaken
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=theVideoForgetsWhereItWasFilmed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the test's clip knows where it was: null
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 Error in theVideoForgetsWhereItWasFilmed(com.handytools.app.ScrubLongOnDeviceTest):
-java.lang.AssertionError: the test's clip knows where it was: null
+java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=theVideoForgetsWhereItWasFilmed
 INSTRUMENTATION_STATUS_CODE: -2
 java.lang.AssertionError: finished
-java.lang.AssertionError: the test's clip knows where it was: null
+java.lang.AssertionError
 FAILURES!!!
 Tests run: 3,  Failures: 2
