@@ -1,0 +1,92 @@
+Sh.class
+Sh.java
+classes.dex
+
+/tmp/sh/classes.dex: 1 file pushed, 0 skipped. 47.6 MB/s (3336 bytes in 0.000s)
+
+image/jpeg shared: 0
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Looking for receipts… | 0.0 | You can pick a job now | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when | Read the text | The words in all of them, together | Words into another language | Read, then translated for you
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 276, in _http_request
+    _response = conn.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 519, in jsonrpc_call
+    return _jsonrpc_call(self._dev, self._device_server_port, method, params, timeout, self._debug)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 307, in _jsonrpc_call
+    r = _http_request(dev, device_port, "POST", "/jsonrpc/0", payload, timeout=timeout, print_request=print_request)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 292, in _http_request
+    raise HTTPError(f"HTTP request failed: {e}") from e
+uiautomator2.exceptions.HTTPError: HTTP request failed: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 381, in start_uiautomator
+    self._start_uiautomator(dev)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 402, in _start_uiautomator
+    self._setup_apk(dev)
+    ~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 426, in _setup_apk
+    if dev.sync.stat(target_path).mode & stat.S_IFDIR:
+       ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/sync.py", line 55, in stat
+    with self._prepare_sync(path, "STAT") as c:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/sync.py", line 40, in _prepare_sync
+    with self._device.open_transport(timeout=None) as c:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 64, in open_transport
+    return super().open_transport(command=command, timeout=self._bound_timeout(timeout))
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_device_base.py", line 92, in open_transport
+    c.check_okay()
+    ~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/adbutils/_adb.py", line 192, in check_okay
+    raise AdbError(self.read_string_block())
+adbutils.errors.AdbError: device offline
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 109, in main
+    try: exec(open(f'{IN}/{f}').read(),G)
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 28, in <module>
+  File "/home/runner/work/putt-party-play/putt-party-play/.github/hands/hands.py", line 56, in down
+    def down(p=.55): W,H=d.window_size(); d.swipe(W/2,H*.75,W/2,H*(.75-p),.25); time.sleep(.7)
+                                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/__init__.py", line 508, in swipe
+    return self.jsonrpc.swipe(fx, fy, tx, ty, steps)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/base.py", line 146, in __call__
+    return self.server.jsonrpc_call(self.method, params, http_timeout)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 523, in jsonrpc_call
+    self.start_uiautomator()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 388, in start_uiautomator
+    self._dev = self._reconnect_device(force=True)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 396, in _reconnect_device
+    return reconnect_device(self._dev.serial, timeout=self._connect_timeout, force=True)
+  File "/home/runner/.local/lib/python3.14/site-packages/uiautomator2/core.py", line 154, in reconnect_device
+    raise ConnectError(f"device {serial} not online")
+uiautomator2.exceptions.ConnectError: device emulator-5554 not online
+
+[92 s]
