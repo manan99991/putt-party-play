@@ -97,6 +97,17 @@ object ManyPlan {
         return all.sortedBy { j -> order.indexOf(j.route).let { if (it < 0) order.size else it } }
     }
 
+    /** What each one gives you for a photo, in plain words. (The catalogue's own lines are written for the tool, not for a photo in hand.) */
+    private val ON_A_PHOTO = mapOf(
+        "scrubber" to ("Hide faces and location" to "A copy that's safe to post"), "fitit" to ("Fit under a size limit" to "Small enough for any upload"),
+        "converter" to ("Change its format" to "JPG, PNG, WebP or PDF"), "media" to ("Cut out or retouch it" to "New background, passport photo, better light"),
+        "scancsv" to ("Copy a table" to "A printed table as Excel"), "receipts" to ("Keep it as a receipt" to "With its warranty and return date"),
+        "translate" to ("Translate the words" to "Read a sign or menu in your language"), "identify" to ("What is this?" to "Names a plant, an animal or a thing"),
+        "sorted" to ("Track a bill" to "The due date in your calendar"), "lens" to ("Read it aloud" to "Hear the words, or get the gist"),
+        "pricecheck" to ("Compare prices" to "Which pack costs less for what you get"), "codes" to ("Read its QR code" to "See where it leads before you open it"),
+        "safety" to ("Is this a scam?" to "Checks a message or a code in the photo"), "colorvision" to ("Tell colors apart" to "Shifts the ones that look the same to you"),
+        "stitch" to ("Join screenshots" to "One tall picture, nothing repeated"), "share" to ("Send it nearby" to "To another phone on your Wi-Fi"),
+        "zipmaker" to ("Zip it" to "One zip to attach"))
     /** Words that fit what was brought: "Hide private photos" isn't said of a PDF. */
     private fun worded(route: String, kind: Kind): Pair<String, String>? = when {
         route == "vault" && kind == Kind.PDF -> "Lock it away" to "In the Vault, opened only with your screen lock"
@@ -104,6 +115,8 @@ object ManyPlan {
         route == "media" && kind == Kind.VIDEO -> "Shrink a video" to "Smaller, ready to send"
         route == "lens" && kind == Kind.PDF -> "Read it aloud" to "Listen to it, or get the gist"
         route == "docs" -> "Scan it as a document" to "Straight, clean and searchable"
+        kind == Kind.IMAGE && route in ON_A_PHOTO -> ON_A_PHOTO[route]
+        kind == Kind.VIDEO && route == "video" -> "Trim or shrink it" to "Cut it, mute it, or make it small enough to send"
         else -> null
     }
 

@@ -99,8 +99,10 @@ object PaperFinds {
             read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks)
     }
 
-    /** "B0OKS" is BOOKS: a nought between letters was an O. */
-    internal fun letters(s: String) = Regex("(?<=\\p{L})0(?=\\p{L})").replace(s) { m -> if (s.getOrNull(m.range.first - 1)?.isLowerCase() == true) "o" else "O" }
+    /** "B0OKS" is BOOKS, "WA1MART" is WALMART: a digit inside a word of a shop's name was a letter that looks like it. Only for names; never an amount or a number. */
+    internal fun letters(s: String) = Regex("(?<=\\p{L})[015](?=\\p{L})").replace(s) { m ->
+        val low = s.getOrNull(m.range.first - 1)?.isLowerCase() == true && s.getOrNull(m.range.last + 1)?.isLowerCase() == true
+        when (m.value) { "0" -> if (low) "o" else "O"; "5" -> if (low) "s" else "S"; else -> if (low) "l" else if (s.getOrNull(m.range.first - 1) in "AEIOU".toList()) "L" else "I" } }
 
     /** Every photo in [window] read and sorted into receipts and cards. [progress] runs 0…1. */
     suspend fun read(ctx: Context, window: LongRange, progress: (Double) -> Unit = {}): Pair<List<Receipt>, List<Card>> = withContext(Dispatchers.Default) {
