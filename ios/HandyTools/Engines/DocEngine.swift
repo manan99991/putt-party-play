@@ -82,7 +82,13 @@ enum DocEngine {
     static func recognize(_ image: UIImage) -> [OCRLine] {
         guard var cg = image.normalizedUp().cgImage else { return [] }
         let long = max(cg.width, cg.height)
-        if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) { cg = up }
+        if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) {
+            #if DEBUG
+            let wrong = wrongFromCoreImage(cg, by: min(3, 1600 / CGFloat(long)))
+            if wrong > 0.02 { note("Core Image would have given a wrong picture: \(String(format: "%.2f", wrong))") }
+            #endif
+            cg = up
+        }
         // nil: no answer at all, which is not the same as no words.
         let first = pass(cg), silent = first == nil
         var found = first ?? []
@@ -213,11 +219,28 @@ enum DocEngine {
         return ctx.createCGImage(sharp, from: ci.extent)
     }
 
-    private static func scaled(_ cg: CGImage, by f: CGFloat) -> CGImage? {
+    /// Drawn by the plain processor. 23 Dec: this was Core Image, and on the build Mac, now and then, a small photo came back from it blank
+    /// or with only its last strip drawn. Every reader then agreed there was nothing there, or one line of a whole receipt.
+    static func scaled(_ cg: CGImage, by f: CGFloat) -> CGImage? {
         guard f > 1.05 else { return cg }
-        let ci = CIImage(cgImage: cg).applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: f, kCIInputAspectRatioKey: 1])
-        return ctx.createCGImage(ci, from: ci.extent.integral)
+        let w = Int((CGFloat(cg.width) * f).rounded()), h = Int((CGFloat(cg.height) * f).rounded())
+        guard let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.interpolationQuality = .high
+        c.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+        c.fill(CGRect(x: 0, y: 0, width: w, height: h))
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        return c.makeImage()
     }
+
+    #if DEBUG
+    /// Tests only: how much of the picture the old, Core Image way got wrong just now (0 to 1), to show whether it really was the cause.
+    private static func wrongFromCoreImage(_ cg: CGImage, by f: CGFloat) -> Double {
+        let ci = CIImage(cgImage: cg).applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: f, kCIInputAspectRatioKey: 1])
+        guard let out = ctx.createCGImage(ci, from: ci.extent.integral), let a = GrayPixels.read(cg, w: 64, h: 64), let b = GrayPixels.read(out, w: 64, h: 64) else { return 1 }
+        return Double(zip(a, b).filter { abs(Int($0) - Int($1)) > 24 }.count) / Double(a.count)
+    }
+    #endif
 
     private static func overlap(_ a: CGRect, _ b: CGRect) -> CGFloat {
         let i = a.intersection(b); guard !i.isNull, i.width > 0, i.height > 0 else { return 0 }

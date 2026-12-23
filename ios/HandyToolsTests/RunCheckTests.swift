@@ -82,6 +82,15 @@ final class RunCheckTests: XCTestCase {
         let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
         XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72"), t)
     }
+    /// 23 Dec: a small photo was sometimes enlarged to a blank or half-drawn picture before it was read. The larger one must be the same picture.
+    func testAPhotoMadeLargerForReadingIsTheSamePicture() throws {
+        for round in 0..<20 {
+            let cg = try XCTUnwrap(SampleAssets.receipt().cgImage), big = try XCTUnwrap(DocEngine.scaled(cg, by: 1.5))
+            XCTAssertEqual(Double(big.width), Double(cg.width) * 1.5, accuracy: 1)
+            let a = try XCTUnwrap(GrayPixels.read(cg, w: 48, h: 48)), b = try XCTUnwrap(GrayPixels.read(big, w: 48, h: 48))
+            XCTAssertEqual(zip(a, b).filter { abs(Int($0) - Int($1)) > 24 }.count, 0, "round \(round)")
+        }
+    }
     /// Trying harder never makes up words: a picture with no writing stays without, and doesn't take long.
     func testAPictureWithoutWritingGetsNoMadeUpWords() {
         let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true

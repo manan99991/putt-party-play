@@ -81,7 +81,7 @@ jobs:
       # The launch the full check times, five times over: each on a just-erased simulator that was left to settle, as there. Then twice
       # without the wait, to see whether that is what made it slow (23 Dec: 1856 ms against 1800).
       - name: Cold launches
-        if: always() && env.SIM_UDID != ''
+        if: always() && env.SIM_UDID != '' && hashFiles('.github/proof/launches.txt') != ''
         timeout-minutes: 60
         run: |
           for round in settled-1 settled-2 settled-3 settled-4 settled-5 straight-1 straight-2; do
