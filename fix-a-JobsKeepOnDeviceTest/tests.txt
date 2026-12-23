@@ -38,32 +38,29 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.JobsKeepOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: on the page: Under 500 KB
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: still there
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:78)
-	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:58)
+	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:61)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aFinishedPhotoWaitsUntilItIsSaved(com.handytools.app.JobsKeepOnDeviceTest):
-java.lang.AssertionError: on the page: Under 500 KB
+java.lang.AssertionError: still there
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:78)
-	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:58)
+	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:61)
 
 INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 146.749
+Time: 87.357
 There was 1 failure:
 1) aFinishedPhotoWaitsUntilItIsSaved(com.handytools.app.JobsKeepOnDeviceTest)
-java.lang.AssertionError: on the page: Under 500 KB
+java.lang.AssertionError: still there
 	at org.junit.Assert.fail(Assert.java:89)
 	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.Hands.tap(Hands.kt:78)
-	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:58)
+	at com.handytools.app.JobsKeepOnDeviceTest.aFinishedPhotoWaitsUntilItIsSaved(JobsKeepOnDeviceTest.kt:61)
 
 FAILURES!!!
 Tests run: 3,  Failures: 1
