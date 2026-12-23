@@ -1,269 +1,79 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.SavedForGoodOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aDiaryDayThatCantBeOpenedIsNeverWrittenOver
+com.handytools.app.NoHealthOnDeviceTest:
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDiaryDayThatCantBeOpenedIsNeverWrittenOver
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theLabelReaderReadsTheSameOnAPhone
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theLabelReaderReadsTheSameOnAPhone
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=medicinesSurviveOneThatCantBeRead
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=medicinesSurviveOneThatCantBeRead
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=invoicesDrivesAndOwnToolsToo
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SavedForGoodOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=invoicesDrivesAndOwnToolsToo
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.InvoicesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.InvoicesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=longWordsAreWrappedNotCut
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.InvoicesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=longWordsAreWrappedNotCut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.InvoicesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aQuoteBecomesAnInvoiceAndNothingTypedIsLost
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.InvoicesOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aQuoteBecomesAnInvoiceAndNothingTypedIsLost
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ReceiptsAndSharingOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed: assertExists.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'sheet-repeats')
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.text(ReceiptsAndSharingOnDeviceTest.kt:90)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.theSheetsSendButtonOpensThePhonesShareSheetEveryTime(ReceiptsAndSharingOnDeviceTest.kt:200)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theSheetsSendButtonOpensThePhonesShareSheetEveryTime(com.handytools.app.ReceiptsAndSharingOnDeviceTest):
-java.lang.AssertionError: Failed: assertExists.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'sheet-repeats')
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.text(ReceiptsAndSharingOnDeviceTest.kt:90)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.theSheetsSendButtonOpensThePhonesShareSheetEveryTime(ReceiptsAndSharingOnDeviceTest.kt:200)
-
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HealthOnDeviceTest:
-INSTRUMENTATION_STATUS: test=everyWayInOpensThem
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyWayInOpensThem
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDoseIsAnnouncedAndTakenCounts
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theyAreRegisteredWithThePhone
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=nobodyWithMedicinesIsToldTheyStopped
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HealthOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=16
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=someoneWhoWasToldTheyStoppedGetsThemBack
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 126.195
-There was 1 failure:
-1) theSheetsSendButtonOpensThePhonesShareSheetEveryTime(com.handytools.app.ReceiptsAndSharingOnDeviceTest)
-java.lang.AssertionError: Failed: assertExists.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'sheet-repeats')
+Time: 57.942
 
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode$default(SemanticsNodeInteraction.kt:83)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.text(ReceiptsAndSharingOnDeviceTest.kt:90)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.theSheetsSendButtonOpensThePhonesShareSheetEveryTime(ReceiptsAndSharingOnDeviceTest.kt:200)
-
-FAILURES!!!
-Tests run: 16,  Failures: 1
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
