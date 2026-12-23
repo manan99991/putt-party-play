@@ -26,6 +26,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -49,22 +50,26 @@ object PaperFinds {
     data class Limits(val atOnce: Int = 3, val open: Long = 6_000, val read: Long = 10_000, val all: Long = Long.MAX_VALUE)
 
     /**
-     * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: each photo and each reading has a
+     * Looks through [shots], a few at once, newest first. Nothing waits for one that's stuck: a photo that
+     * doesn't open at once goes to the back and is tried again after the others; each photo and each reading has a
      * deadline, and [seen] is told about every photo the moment it's been read. Returns the ids that couldn't be read in time.
      */
     suspend fun sweep(shots: List<Shot>, limits: Limits = Limits(), words: (Bitmap) -> String?, progress: (done: Int, of: Int) -> Unit = { _, _ -> },
                       seen: (Shot, String, Bitmap) -> Unit): List<String> = coroutineScope {
         val queue = shots.sortedByDescending { it.saved }
+        val later = ConcurrentLinkedQueue<Shot>()
         val next = AtomicInteger(); val done = AtomicInteger(); val missed = java.util.Collections.synchronizedList(ArrayList<String>()); val one = Mutex()
         val end = if (limits.all == Long.MAX_VALUE) Long.MAX_VALUE else System.nanoTime() / 1_000_000 + limits.all
         progress(0, queue.size)
-        (1..limits.atOnce).map {
+        // Twice over: the ones that open quickly, then the slow ones with the whole wait.
+        for (patient in listOf(false, true)) (1..limits.atOnce).map {
             launch(Dispatchers.Default) {
                 while (true) {
                     ensureActive()
-                    val s = queue.getOrNull(next.getAndIncrement()) ?: break
+                    val s = (if (patient) later.poll() else queue.getOrNull(next.getAndIncrement())) ?: break
                     if (System.nanoTime() / 1_000_000 > end) { missed += s.id; continue }
-                    val b = Deadline.run(limits.open) { s.load() }
+                    val b = Deadline.run(if (patient) limits.open else limits.open / 4) { s.load() }
+                    if (b == null && !patient) { later += s; continue }
                     val t = b?.let { pic -> Deadline.run(limits.read) { words(pic) ?: "" } }
                     // A picture still being read is left to the reader; anything else is let go here.
                     if (b == null || t == null) missed += s.id else one.withLock { runCatching { seen(s, t, b) }; b.recycle() }

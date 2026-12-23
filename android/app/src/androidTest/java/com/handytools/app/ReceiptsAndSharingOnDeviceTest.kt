@@ -72,7 +72,7 @@ class ReceiptsAndSharingOnDeviceTest {
     private fun receipt(shop: String, day: String, item: String, tax: String, total: String): Bitmap {
         val b = Bitmap.createBitmap(900, 1300, Bitmap.Config.ARGB_8888); val c = Canvas(b); c.drawColor(Color.WHITE)
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 48f; typeface = android.graphics.Typeface.MONOSPACE }
-        listOf(shop to "", "12 Main Street" to "", day to "", "Item" to item, "Subtotal" to item, "Tax" to tax, "Total" to total, "Thank you" to "").forEachIndexed { i, (l, r) ->
+        listOf(shop to "", "12 Main Street" to "", day to "", "Sandwiches" to item, "Subtotal" to item, "Tax" to tax, "Total" to total, "Thank you" to "").forEachIndexed { i, (l, r) ->
             c.drawText(l, 60f, 140f + i * 110f, p); if (r.isNotEmpty()) c.drawText(r, 840f - p.measureText(r), 140f + i * 110f, p)
         }
         return b
@@ -86,7 +86,7 @@ class ReceiptsAndSharingOnDeviceTest {
         ctx.contentResolver.openOutputStream(u)!!.use { b.compress(Bitmap.CompressFormat.JPEG, 95, it) }
         added += u; return u
     }
-    private fun text(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
+    private fun text(tag: String) = rule.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
 
     @Test fun photosThatNeverOpenDontHoldUpTheRest() = runBlocking<Unit> {
         val never = CountDownLatch(1); val t0 = System.currentTimeMillis()
@@ -95,6 +95,7 @@ class ReceiptsAndSharingOnDeviceTest {
         val missed = PaperFinds.sweep(shots, PaperFinds.Limits(open = 1_500), words = { "words" }, progress = { d, n -> assertEquals(25, n); said += d }) { _, _, _ -> at += System.currentTimeMillis() - t0 }
         val all = System.currentTimeMillis() - t0
         log("25 photos, 4 stuck: first read at ${at.first()} ms, all done in $all ms")
+        assertTrue("the first one is read at once, not after the stuck ones (${at.first()} ms)", at.first() < 1_200)
         assertEquals(setOf("21", "22", "23", "24"), missed.toSet()); assertEquals(21, at.size)
         assertTrue("done in the time two stuck ones take, not in minutes ($all ms)", all < 8_000)
         assertEquals("every photo moved the bar", 25, said.max())
@@ -120,8 +121,8 @@ class ReceiptsAndSharingOnDeviceTest {
         assertEquals("the one saved twice waits once", 2, w.size)
         val cafe = w.single { it.total == "14.82" }; assertEquals("1.10", cafe.tax); assertTrue(cafe.merchant, cafe.merchant.contains("CORNER", true)); assertTrue(cafe.saved > 0)
         val odd = w.single { it.total == "100.45" }; assertFalse(odd.merchant, odd.merchant.contains("shop name", true)); assertTrue(odd.taxOdd); assertEquals("", odd.tax)
-        rule.onAllNodesWithTag("receipt-tax-odd").onFirst().performScrollTo().assertIsDisplayed()
-        rule.onAllNodesWithTag("receipt-saved").onFirst().performScrollTo().assertIsDisplayed()
+        rule.onAllNodesWithTag("receipt-tax-odd", useUnmergedTree = true).onFirst().performScrollTo().assertIsDisplayed()
+        rule.onAllNodesWithTag("receipt-saved", useUnmergedTree = true).onFirst().performScrollTo().assertIsDisplayed()
         // The day's reminder: said once, whatever time it's asked again, and again the next day while any wait.
         assertEquals("2 receipts waiting to go into your expense sheet.", Autoruns.receiptsNews(ctx, 2, 0, "2026-12-23"))
         assertNull(Autoruns.receiptsNews(ctx, 2, 0, "2026-12-23")); assertTrue(Autoruns.receiptsNews(ctx, 1, 0, "2026-12-24")!!.startsWith("1 receipt waiting"))
@@ -164,10 +165,10 @@ class ReceiptsAndSharingOnDeviceTest {
         f.appendText("\n2026-12-21,Cafe,4.50,,"); f.delete()
         assertEquals("a row added, or the sheet deleted, after the tap doesn't change what was sent", was, sent.readText()); assertEquals("Expenses 2026-12.csv", sent.name)
         assertEquals("another app can read it", was, ctx.contentResolver.openInputStream(Share.address(ctx, sent))!!.use { it.readBytes().decodeToString() })
-        // A big one is ready at once and outlives the working file it came from.
+        // A big one is copied too, away from the screen, and outlives the working file it came from.
         val big = File(ctx.cacheDir, "big-share-test.mp4"); java.io.RandomAccessFile(big, "rw").use { it.setLength(60_000_000L) }
-        val t = System.nanoTime(); val link = Share.steady(ctx, big); val ms = (System.nanoTime() - t) / 1_000_000; big.delete()
-        log("60 MB ready to share in $ms ms"); assertTrue("$ms ms", ms < 500); assertEquals(60_000_000L, link.length())
+        val t = System.nanoTime(); val link = Share.steady(ctx, big, big = true); val ms = (System.nanoTime() - t) / 1_000_000; big.delete()
+        log("60 MB ready to share in $ms ms"); assertEquals(60_000_000L, link.length())
     }
 
     @Test fun theSheetsSendButtonOpensThePhonesShareSheetEveryTime() {

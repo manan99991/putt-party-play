@@ -15,26 +15,33 @@ object Share {
 
     /**
      * What's handed over is a copy made at the tap, under the same name: the app that takes it reads it later, and Tenzy may have
-     * added a row to the sheet, or cleared its working files, by then. A very big file is linked instead of copied, so a tap never
-     * waits. Yesterday's copies are cleared.
+     * added a row to the sheet, or cleared its working files, by then. Yesterday's copies are cleared. A [BIG] file is copied only
+     * when [big] is true (away from the screen, see [file]); so is nothing there isn't room for.
      */
-    fun steady(ctx: Context, file: File): File {
+    fun steady(ctx: Context, file: File, big: Boolean = false): File {
         val dir = File(ctx.cacheDir, "sent")
         dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86_400_000L }?.forEach { it.deleteRecursively() }
         if (file.path.startsWith(dir.path + File.separator)) return file
+        if ((file.length() > BIG && !big) || ctx.cacheDir.usableSpace < file.length() + 100_000_000L) return file
         val to = File(File(dir, System.nanoTime().toString()).also { it.mkdirs() }, file.name)
         return runCatching {
-            if (file.length() > 30_000_000L) runCatching { android.system.Os.link(file.path, to.path) }.getOrElse { return file } else file.copyTo(to)
+            file.copyTo(to)
             to.takeIf { it.length() == file.length() } ?: file
         }.getOrDefault(file)
     }
 
+    private const val BIG = 30_000_000L
+
     private var openedAt = 0L
+    @Volatile private var copying = false
     /** Opens the share sheet. A second tap while it's coming up doesn't stack another; if it can't open, that's said, never silence. */
     private fun open(ctx: Context, make: () -> Intent) {
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - openedAt < 700) return
         openedAt = now
+        show(ctx, make)
+    }
+    private fun show(ctx: Context, make: () -> Intent) {
         runCatching { ctx.startActivity(Intent.createChooser(make(), com.handytools.app.I18n.t("Share")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure {
             openedAt = 0L
             android.util.Log.w("Share", "couldn't open the share sheet", it)
@@ -44,10 +51,19 @@ object Share {
 
     fun file(ctx: Context, file: File, mime: String) {
         com.handytools.app.RatingAsk.keptSomething(ctx)
-        open(ctx) {
-            check(file.length() > 0) { "nothing in ${file.name}" }
-            Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri(ctx, steady(ctx, file))).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        fun intent(f: File): Intent {
+            check(f.length() > 0) { "nothing in ${f.name}" }
+            return Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri(ctx, f)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
+        if (file.length() <= BIG) { open(ctx) { intent(steady(ctx, file)) }; return }
+        // A long video: copied away from the screen, which stays live and says what it's doing.
+        if (copying) return
+        copying = true
+        android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Getting it ready…"), android.widget.Toast.LENGTH_SHORT).show()
+        Thread {
+            val f = steady(ctx, file, big = true)
+            android.os.Handler(android.os.Looper.getMainLooper()).post { copying = false; show(ctx) { intent(f) } }
+        }.start()
     }
 
     fun files(ctx: Context, files: List<File>, mime: String) {
