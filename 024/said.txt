@@ -1,0 +1,7 @@
+
+## qr code
+{Back} | Scan a QR code | Scan a QR code | Scan & make codes | {Scan, selected} | {Create} | Point the camera at any QR or barcode. It reads on your phone — nothing is uploaded.
+COULD NOT TAP Scan from image
+0
+
+[91 s]
