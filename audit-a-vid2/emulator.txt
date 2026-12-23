@@ -1,7 +1,8 @@
 INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 INFO         | Graphics backend: gfxstream
-INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64/
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64/
 INFO         | Saving last run QEMU version for the AVD to 2
+WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
 INFO         | Guest GLES Driver: Auto (ext controls)
 INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
 INFO         | Checking system compatibility:
@@ -12,7 +13,8 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `dev` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2621
+WARNING      | FeatureControl is requesting a non existing feature.
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2364
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -119,46 +121,42 @@ INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0
 INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
 INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
-INFO         | Sending adb public key [QAAAAMMfPmgVt9G0ioCsK507DJJocDfxtiUWrKtNOD2kxEJ5GOjJiEoUAZAEP62Hd1YaVQTu9MqPO21ZazT4WUIMvHVgFrbzp0ZEUJKPINPI3Xk+b/XOB6HjGSmW+SDBOxdvVazi8XiyTUb31necxf0BASfSJVBXK6X+vITHIiDufzlgq2Tf1v7utSl72D98F540uSpU98wDWO7Q2oFRE9BPjeGGYa3PJ6Cx0x9usHQHQWSQGGLt4BYa/ygKpkly8/CCKpmEmMsD2nEj+KEkqrwKwEBrEAfy0SZp6VVW8O5F4i8IjCcX4GUD1g8KXTvErhs4iapCpsQPtONUTEn0Fwq9yJ4QWhzitBaHLGMKYltQcHG/tw8orK/BkQ6qDa4Wv5jbUjIEAbE6kURK1NniydWlhBQYtglQ8GvQHLc4741MhUqauGZAFt/5FAZJtG2JOH93yYfPbkotV2+KjfzOHJo9P3JUzjl1y5za9B20cRxsO1u38bLr3j0YyelRCs7f6/QZp5hQMgCYbNkkHujPZqRu+/03ZFxVI9BBmHEtiKQYmLB5tmBGRFhNRZSiye8TzFpAmv/rU+0kcyqrXY4gqhzi6319dVkfagz7Ytc/eq6sUkqNQMKveR4WxsiwLJiPf2zLm8bdty6pe7hfjXrLhktclTEB56+Qb+xcQAbV9vlMiaUdX3i7SgEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
+INFO         |   android.bootanim=0
+INFO         |   android.qemud=1
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
-INFO         |   androidboot.dalvik.vm.heapsize=576m
-INFO         |   androidboot.debug.hwui.renderer=skiagl
-INFO         |   androidboot.debug.sf.nobootanimation=1
 INFO         |   androidboot.hardware=ranchu
-INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
-INFO         |   androidboot.logcat=*:V
-INFO         |   androidboot.opengles.version=196608
-INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAMMfPmgVt9G0ioCsK507DJJocDfxtiUWrKtNOD2kxEJ5GOjJiEoUAZAEP62Hd1YaVQTu9MqPO21ZazT4WUIMvHVgFrbzp0ZEUJKPINPI3Xk+b/XOB6HjGSmW+SDBOxdvVazi8XiyTUb31necxf0BASfSJVBXK6X+vITHIiDufzlgq2Tf1v7utSl72D98F540uSpU98wDWO7Q2oFRE9BPjeGGYa3PJ6Cx0x9usHQHQWSQGGLt4BYa/ygKpkly8/CCKpmEmMsD2nEj+KEkqrwKwEBrEAfy0SZp6VVW8O5F4i8IjCcX4GUD1g8KXTvErhs4iapCpsQPtONUTEn0Fwq9yJ4QWhzitBaHLGMKYltQcHG/tw8orK/BkQ6qDa4Wv5jbUjIEAbE6kURK1NniydWlhBQYtglQ8GvQHLc4741MhUqauGZAFt/5FAZJtG2JOH93yYfPbkotV2+KjfzOHJo9P3JUzjl1y5za9B20cRxsO1u38bLr3j0YyelRCs7f6/QZp5hQMgCYbNkkHujPZqRu+/03ZFxVI9BBmHEtiKQYmLB5tmBGRFhNRZSiye8TzFpAmv/rU+0kcyqrXY4gqhzi6319dVkfagz7Ytc/eq6sUkqNQMKveR4WxsiwLJiPf2zLm8bdty6pe7hfjXrLhktclTEB56+Qb+xcQAbV9vlMiaUdX3i7SgEAAQA= runner@unknown
-INFO         |   androidboot.qemu.avd_name=dev
-INFO         |   androidboot.qemu.camera_hq_edge_processing=0
-INFO         |   androidboot.qemu.camera_protocol_ver=1
-INFO         |   androidboot.qemu.cpuvulkan.version=4206592
-INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
-INFO         |   androidboot.qemu.gltransport.name=pipe
-INFO         |   androidboot.qemu.hwcodec.avcdec=2
-INFO         |   androidboot.qemu.hwcodec.hevcdec=2
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
 INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
 INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6656
-INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f8494801000 as it is in the protected range from 0x7f83d4800000 to 0x7f8494a00000
+INFO         |   androidboot.vbmeta.size=6144
+INFO         |   qemu=1
+INFO         |   qemu.avd_name=dev
+INFO         |   qemu.camera_hq_edge_processing=0
+INFO         |   qemu.camera_protocol_ver=1
+INFO         |   qemu.dalvik.vm.heapsize=512m
+INFO         |   qemu.encrypt=1
+INFO         |   qemu.gles=1
+INFO         |   qemu.gltransport=pipe
+INFO         |   qemu.gltransport.drawFlushInterval=800
+INFO         |   qemu.hwcodec.avcdec=2
+INFO         |   qemu.hwcodec.hevcdec=2
+INFO         |   qemu.hwcodec.vpxdec=2
+INFO         |   qemu.opengles.version=196608
+INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   qemu.skin=1080x2400
+INFO         |   qemu.uirenderer=skiagl
+INFO         |   qemu.virtiowifi=1
+INFO         |   qemu.vsync=60
+WARNING: cannnot unmap ptr 0x7f0098c01000 as it is in the protected range from 0x7f0018c00000 to 0x7f0098e00000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2621/jwks/31b67207-1c42-47e8-adbc-0d4cc270cd52/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2621/jwks/31b67207-1c42-47e8-adbc-0d4cc270cd52 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2364/jwks/715eba98-38b1-4b3b-9953-9cbe30c43b38/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2364/jwks/715eba98-38b1-4b3b-9953-9cbe30c43b38 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2621.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2364.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -166,129 +164,99 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 35870 ms
+INFO         | Boot completed in 28391 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 dlopen "libcuda.so" failed!
 Failed to call cuInit, cannot use nvidia cuvid decoder for h264 stream
-[h264 @ 0x5597b8ce3a80] no frame!
-[h264 @ 0x5597b8ce3a80] no frame!
-[h264 @ 0x5597d1419200] no frame!
-[h264 @ 0x5597d1419200] no frame!
-[h264 @ 0x5597b1de7680] no frame!
-[h264 @ 0x5597b1de7680] no frame!
-ERROR        | Failed to find ColorBuffer: 341
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597d141a880] no frame!
-[h264 @ 0x5597d141a880] no frame!
-[h264 @ 0x5597b8d4e900] no frame!
-[h264 @ 0x5597b8d4e900] no frame!
-[h264 @ 0x5597bc562880] no frame!
-[h264 @ 0x5597bc562880] no frame!
-[h264 @ 0x5597c21c4880] no frame!
-[h264 @ 0x5597c21c4880] no frame!
-[h264 @ 0x5597b4e33600] no frame!
-[h264 @ 0x5597b4e33600] no frame!
-[h264 @ 0x5597dc242880] no frame!
-[h264 @ 0x5597dc242880] no frame!
-ERROR        | Failed to find ColorBuffer: 453
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597b624c000] no frame!
-[h264 @ 0x5597b624c000] no frame!
-[h264 @ 0x5597b1323a80] no frame!
-[h264 @ 0x5597b1323a80] no frame!
-[h264 @ 0x5597b7eeda80] no frame!
-[h264 @ 0x5597b7eeda80] no frame!
-[h264 @ 0x5597d6380000] no frame!
-[h264 @ 0x5597d6380000] no frame!
-[h264 @ 0x5597b7eeda80] no frame!
-[h264 @ 0x5597b7eeda80] no frame!
-ERROR        | Failed to find ColorBuffer: 543
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597b624e400] no frame!
-[h264 @ 0x5597b624e400] no frame!
-ERROR        | Failed to find ColorBuffer: 572
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597c0237f80] no frame!
-[h264 @ 0x5597c0237f80] no frame!
-ERROR        | Failed to find ColorBuffer: 587
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597b757c400] no frame!
-[h264 @ 0x5597b757c400] no frame!
-[h264 @ 0x5597bc618d80] no frame!
-[h264 @ 0x5597bc618d80] no frame!
-[h264 @ 0x5597bc619f80] no frame!
-[h264 @ 0x5597bc619f80] no frame!
-[h264 @ 0x5597d138d180] no frame!
-[h264 @ 0x5597d138d180] no frame!
-[h264 @ 0x5597d138d180] no frame!
-[h264 @ 0x5597d138d180] no frame!
-[h264 @ 0x5597b8cc2000] no frame!
-[h264 @ 0x5597b8cc2000] no frame!
-[h264 @ 0x5597b8cc2000] no frame!
-[h264 @ 0x5597b8cc2000] no frame!
-[h264 @ 0x5597b8ce2880] no frame!
-[h264 @ 0x5597b8ce2880] no frame!
-[h264 @ 0x5597b8ce2880] no frame!
-[h264 @ 0x5597b8ce2880] no frame!
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597b7519200] no frame!
-[h264 @ 0x5597b7519200] no frame!
-[h264 @ 0x5597dc240000] no frame!
-[h264 @ 0x5597dc240000] no frame!
-[h264 @ 0x5597dc242400] no frame!
-[h264 @ 0x5597dc242400] no frame!
-[h264 @ 0x5597cc154480] no frame!
-[h264 @ 0x5597cc154480] no frame!
-[h264 @ 0x5597d55fcd80] no frame!
-[h264 @ 0x5597d55fcd80] no frame!
-[h264 @ 0x5597cc157a80] no frame!
-[h264 @ 0x5597cc157a80] no frame!
-ERROR        | Failed to find ColorBuffer: 845
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x559802348480] no frame!
-[h264 @ 0x559802348480] no frame!
-[h264 @ 0x5597d146d180] no frame!
-[h264 @ 0x5597d146d180] no frame!
-ERROR        | Failed to find ColorBuffer: 881
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x55980234ba80] no frame!
-[h264 @ 0x55980234ba80] no frame!
-[h264 @ 0x559802348900] no frame!
-[h264 @ 0x559802348900] no frame!
-ERROR        | Failed to find ColorBuffer: 909
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597c21f4880] no frame!
-[h264 @ 0x5597c21f4880] no frame!
-[h264 @ 0x5597b1de6900] no frame!
-[h264 @ 0x5597b1de6900] no frame!
-ERROR        | Failed to find ColorBuffer: 952
-ERROR        | Failed to bind to texture: invalid color buffer.
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597b56a3b00] no frame!
-[h264 @ 0x5597c3fafa80] no frame!
-[h264 @ 0x5597c3fafa80] no frame!
-[h264 @ 0x5597b870e480] no frame!
-[h264 @ 0x5597b870e480] no frame!
-[h264 @ 0x559802348480] no frame!
-[h264 @ 0x559802348480] no frame!
-[h264 @ 0x5597b88e5a80] no frame!
-[h264 @ 0x5597b88e5a80] no frame!
-[h264 @ 0x5597b588c480] no frame!
-[h264 @ 0x5597b588c480] no frame!
-[h264 @ 0x5597b7518d80] no frame!
-[h264 @ 0x5597b7518d80] no frame!
-[h264 @ 0x5597b7519f80] no frame!
-[h264 @ 0x5597b7519f80] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
-[h264 @ 0x55980761fb00] no frame!
+[h264 @ 0x5635e6817180] no frame!
+[h264 @ 0x5635e6817180] no frame!
+[h264 @ 0x5635f7ac2000] no frame!
+[h264 @ 0x5635f7ac2000] no frame!
+[h264 @ 0x5635e680cd00] no frame!
+[h264 @ 0x5635e680cd00] no frame!
+[h264 @ 0x5635d396c400] no frame!
+[h264 @ 0x5635d396c400] no frame!
+[h264 @ 0x5635dde45180] no frame!
+[h264 @ 0x5635dde45180] no frame!
+[h264 @ 0x5635f7ac4d00] no frame!
+[h264 @ 0x5635f7ac4d00] no frame!
+[h264 @ 0x5635f52d8480] no frame!
+[h264 @ 0x5635f52d8480] no frame!
+[h264 @ 0x5635f9396880] no frame!
+[h264 @ 0x5635f9396880] no frame!
+[h264 @ 0x5635de668d00] no frame!
+[h264 @ 0x5635de668d00] no frame!
+[h264 @ 0x5635f78e4900] no frame!
+[h264 @ 0x5635f78e4900] no frame!
+[h264 @ 0x5635defc4480] no frame!
+[h264 @ 0x5635defc4480] no frame!
+[h264 @ 0x5635df5d2400] no frame!
+[h264 @ 0x5635df5d2400] no frame!
+[h264 @ 0x5635def31b00] no frame!
+[h264 @ 0x5635def31b00] no frame!
+[h264 @ 0x5635f79b8d80] no frame!
+[h264 @ 0x5635f79b8d80] no frame!
+[h264 @ 0x56360b3da400] no frame!
+[h264 @ 0x56360b3da400] no frame!
+[h264 @ 0x5635fb341200] no frame!
+[h264 @ 0x5635fb341200] no frame!
+[h264 @ 0x56360785f200] no frame!
+[h264 @ 0x56360785f200] no frame!
+[h264 @ 0x563607a51a80] no frame!
+[h264 @ 0x563607a51a80] no frame!
+[h264 @ 0x563607a4e900] no frame!
+[h264 @ 0x563607a4e900] no frame!
+[h264 @ 0x5635e67c9680] no frame!
+[h264 @ 0x5635e67c9680] no frame!
+[h264 @ 0x5635e67c9680] no frame!
+[h264 @ 0x5635e67c9680] no frame!
+[h264 @ 0x5635e67c8000] no frame!
+[h264 @ 0x5635e67c8000] no frame!
+[h264 @ 0x5635e67c8000] no frame!
+[h264 @ 0x5635e67c8000] no frame!
+[h264 @ 0x5636043a5680] no frame!
+[h264 @ 0x5636043a5680] no frame!
+[h264 @ 0x5636043a5680] no frame!
+[h264 @ 0x5636043a5680] no frame!
+[h264 @ 0x5636061e8d00] no frame!
+[h264 @ 0x5636061e8d00] no frame!
+[h264 @ 0x563605e07a80] no frame!
+[h264 @ 0x563605e07a80] no frame!
+[h264 @ 0x5635f76a3600] no frame!
+[h264 @ 0x5635f76a3600] no frame!
+[h264 @ 0x5635f9024900] no frame!
+[h264 @ 0x5635f9024900] no frame!
+[h264 @ 0x5635df99b200] no frame!
+[h264 @ 0x5635df99b200] no frame!
+[h264 @ 0x56360b467200] no frame!
+[h264 @ 0x56360b467200] no frame!
+[h264 @ 0x563602f76d80] no frame!
+[h264 @ 0x563602f76d80] no frame!
+[h264 @ 0x56360b3d9200] no frame!
+[h264 @ 0x56360b3d9200] no frame!
+[h264 @ 0x5635f39d7f80] no frame!
+[h264 @ 0x5635f39d7f80] no frame!
+[h264 @ 0x5635dde45600] no frame!
+[h264 @ 0x5635dde45600] no frame!
+[h264 @ 0x5635f7c22000] no frame!
+[h264 @ 0x5635f7c22000] no frame!
+[h264 @ 0x5635f79bb600] no frame!
+[h264 @ 0x5635f79bb600] no frame!
+[h264 @ 0x5635e680da80] no frame!
+[h264 @ 0x5635e680da80] no frame!
+[h264 @ 0x5635f92c4000] no frame!
+[h264 @ 0x5635f92c4000] no frame!
+[h264 @ 0x5635f92c5200] no frame!
+[h264 @ 0x5635f92c5200] no frame!
+[h264 @ 0x563605e04480] no frame!
+[h264 @ 0x563605e04480] no frame!
+[h264 @ 0x5635f78e4d80] no frame!
+[h264 @ 0x5635f78e4d80] no frame!
+[h264 @ 0x56360785ed80] no frame!
+[h264 @ 0x56360785ed80] no frame!
+[h264 @ 0x563607a4ed80] no frame!
+[h264 @ 0x563607a4ed80] no frame!
+[h264 @ 0x5635e680da80] no frame!
+[h264 @ 0x5635e680da80] no frame!

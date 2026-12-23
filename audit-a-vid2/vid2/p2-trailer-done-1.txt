@@ -1,7 +1,23 @@
-            * {Back} @43,134,169,260
-            Movie Trailer @401,166,679,227
-            Pick a few clips and photos and name your film: Tenzy makes a half-minute trailer with title cards, a deep narrator and its own score — all on your phone. @95,270,985,502
-             {Share} @53,1968,1027,2105
-            Share @483,2006,598,2067
-             {Change the title or lines} @53,2105,1027,2221
-            Change the title or lines @306,2133,774,2194
+            * {Back} @43,69,169,195
+            Movie Trailer @401,101,679,162
+            Movie Trailer @311,200,769,205
+            Pick a few clips and photos and name your film: Tenzy makes a half-minute trailer with title cards, a deep narrator and its own score — all on your phone. @95,216,985,448
+            Your clips and photos @53,517,495,578
+            *(off) {Remove} @173,584,299,710
+            *(off) {Remove} @420,584,546,710
+            *(off) {Remove} @668,584,794,710
+            *(off) {Remove} @916,584,1042,710
+             {Add more} @53,1027,529,1164
+            Add more @194,1065,388,1126
+             {Record} @550,1027,1027,1164
+            Record @720,1065,858,1126
+            The film's name @53,1206,382,1267
+            *[field] Lake Weekend @53,1288,1027,1435
+            What the narrator says @53,1477,1027,1538
+            *[field] In a world where anything can happen… @53,1559,1027,1706
+            *[field] One story was waiting to be told. @53,1727,1027,1874
+            *[field] This year, get ready for… @53,1895,1027,2042
+             {Make my trailer} @53,2084,1027,2221
+            Make my trailer @388,2122,692,2183
+            Making your trailer… @53,2253,383,2274
+!! TWICE Remove x4

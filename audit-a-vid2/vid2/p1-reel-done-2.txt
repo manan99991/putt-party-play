@@ -1,5 +1,6 @@
-            * {Back} @43,134,169,260
-            Beat Reel @435,166,645,227
+            * {Back} @43,69,169,195
+            Beat Reel @435,101,645,162
+            Beat Reel @369,200,712,259
             Pick a few clips and photos, pick the music, and Tenzy cuts them into a tall reel — every cut on the beat. The music is Tenzy's own, made on your phone. @95,270,985,502
              {Share} @53,1968,1027,2105
             Share @483,2006,598,2067

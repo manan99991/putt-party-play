@@ -1,6 +1,6 @@
-            * {Back} @43,134,169,260
-            Beat Reel @435,166,645,227
-            Pick a few clips and photos, pick the music, and Tenzy cuts them into a tall reel — every cut on the beat. The music is Tenzy's own, made on your phone. @95,265,985,373
+            * {Back} @43,69,169,195
+            Beat Reel @435,101,645,162
+            Pick a few clips and photos, pick the music, and Tenzy cuts them into a tall reel — every cut on the beat. The music is Tenzy's own, made on your phone. @95,200,985,373
             Your clips and photos @53,442,495,503
             * {Remove} @173,509,299,635
             * {Remove} @420,509,546,635
@@ -12,8 +12,8 @@
              {Record} @550,1379,1027,1516
             Record @720,1417,858,1478
             The music @53,1558,265,1619
-             {☀️ Upbeat · 118 BPM, selected} @53,1625,514,1751
-             {🪩 Party · 126 BPM} @530,1625,958,1751
+             {☀️ Upbeat · 118 BPM, selected} @53,1625,513,1751
+             {🪩 Party · 126 BPM} @529,1625,930,1751
              {🌙 Chill · 88 BPM} @53,1736,446,1862
              {⚡️ Epic · 96 BPM} @462,1736,846,1862
             Length @53,1878,171,1931
