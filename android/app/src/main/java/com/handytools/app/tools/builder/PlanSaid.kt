@@ -34,6 +34,8 @@ object PlanSaid {
         Way("putting sound back into a video", null, """\bun-?mute\w*\b|""" + on("(?:sound|audio|volume)"), thing = "video"),
         Way("taking captions off a video", null, off("(?:captions?|sub-?titles?)"), thing = "video"),
         Way("taking a watermark off", null, off("(?:water ?marks?|logos?|date ?stamps?|time ?stamps?|dates?)")),
+        Way("taking something off a photo", null, off("(?:stickers?|emojis?|frames?|borders?|filters?|memes?|arrows?|drawings?|doodles?|overlays?)")),
+        Way("putting a sticker on a photo", null, """\b(?:put|add|stick|place) (?:a |some |the |an )?(?:\w+ )?(?:stickers?|emojis?) (?:on|onto|in|to) (?:my |the |this |a )?(?:photos?|pictures?|images?|videos?|clips?)\b"""),
         Way("taking a signature off", null, off("signatures?")),
         Way("adding a location to a photo", null, on("(?:locations?|gps(?: \\w+)?|geo ?-?tags?|place it was taken)")),
         Way("showing what was hidden or blurred", null, """\b(?:un-?blur|un-?hide|uncover|reveal|un-?redact|uncensor|de-?pixel\w*|un-?mask)\w*\b(?: (?:the |my |their |all |any |his |her |those )*(?:\w+ )?(?:faces?|plates?|numbers?|names?|address|details|text|words))?|\bshow (?:me )?(?:the |their |my |his |her |those )?(?:hidden |blurred |covered )?(?:faces?|(?:number )?plates?|names?|numbers?)\b(?! (?:in|as) (?:a|an|one) )|""" + off("(?:blur|mosaic|pixel(?:s|ation|ization)|censor(?:ing|ship)?|black bars?|emojis?)")),
@@ -50,7 +52,7 @@ object PlanSaid {
         Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?: (?:up |apart )?(?:in|into|to) (?:\w+ ){0,2}(?:pages|files|pdfs|documents|ones|parts|pieces))?(?! (?:from|with|between)|(?: pages?)? ?\d)|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
         Way("a wide video", null, """\b(?:turn |make |change |convert |flip |from |my |a |the |this )*(?:vertical|tall|portrait)? ?(?:video|clip)? ?\b(?:in)?to (?:a )?(?:landscape|horizontal|wide\w*|16:9)\b|\b(?:make|crop|get|want|need|turn) (?:it|this|my (?:\w+ )?(?:video|clip)|the (?:\w+ )?(?:video|clip)|a (?:\w+ )?(?:video|clip)) (?:landscape|horizontal|wide\w*|16:9)\b""", only = """\b(?:videos?|clips?|vertical)\b""", thing = "video"),
         Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my |los |las |les |die |i |gli |le |os |as )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away|del|de|du|dal|do|da|(?:\w+ ){1,3}(?:remove|off|away)))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
-        Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?""", only = """\bpdfs?\b""", thing = "pdf"),
+        Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?|\b(?:remove|delete|drop|cut|lose|skip|get rid of) (?:\w+ ){0,4}pages? \d+(?: ?(?:-|to|and|,) ?\d+)*""", only = """\bpdfs?\b""", thing = "pdf"),
         Way("", null, """\b(?:drop|remove|lose|delete|without|ditch|no) (?:the )?(?:picture|images?|video part|visuals) (?:from|of|in|off)\b""", only = """\b(?:videos?|clips?|movies?)\b""", instead = " keep only the sound from ", thing = "video"),
         Way("stopping a GIF from looping", null, """\bstop\w* .{0,16}\bloop\w*\b|\b(?:not|no|without|from) loop\w*\b|\bplay(?:s)? (?:only )?once\b"""),
         Way("a chart", null, """(?:\b(?:turn|make|convert|change) (?:this|my|the|a) \w+ )?\b(?:in|to|into|as|make|draw|create|build|give me|show me) (?:me )?(?:it )?(?:a |an )?(?:\w+ )?(?:charts?|graphs?|diagrams?)\b""", thing = "text"),
@@ -74,6 +76,10 @@ object PlanSaid {
     /** The sentence, tidied and in English, with everything asked the other way round taken out of it. */
     fun hear(s0: String, raw: String = s0): Heard {
         var s = " " + s0.trim() + " "; val missing = ArrayList<String>(); var route: String? = null; var thing = ""
+        // "Take the sound from a video and save it" keeps the sound; "take the sound out of it" loses it.
+        s = s.replace(Regex("""\b(?:take|get|grab|pull|rip) (?:just )?(?:the |its )?(?:sound|audio|music|song) (?:from|out of|off) (?=.*\b(?:save|as (?:a|an|my)|into|ringtone|mp3|listen|make|use it)\b)"""), "keep only the sound from ")
+        // The captions as a text are what was said, written down.
+        s = s.replace(Regex("""\b(?:save|get|export|extract|pull|copy|download) (?:the |my )?(?:captions?|subtitles?) (?:from|of|out of|in|on) (?=.*\b(?:text|words|file|note|document|txt)\b)"""), "write out what is said in ")
         // "Stamp paid on it": those words, not the signature.
         s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
         // "Into a spanish audio": the language and the kind of thing are two jobs.
@@ -91,7 +97,7 @@ object PlanSaid {
             val hit = rx.find(s) ?: continue
             // "…so I can see the background" isn't an order; "too big" is about small.
             s = rx.replace(s, w.instead)
-            if (w.what.isNotEmpty()) { if (missing.isEmpty()) { route = w.route; thing = named(s0) ?: w.thing }; missing += w.what }
+            if (w.what.isNotEmpty()) { if (missing.isEmpty()) { route = w.route.takeUnless { it == "media" && named(s0)?.let { t -> Regex("pdf|video|clip|recording|audio|voice|text|message|article").containsMatchIn(t) } == true }; thing = named(s0) ?: w.thing }; missing += w.what }
         }
         place.find(s)?.let { m -> s = s.replaceRange(m.range, " "); if (missing.isEmpty()) { thing = "photo"; route = if (scenes.containsMatchIn(m.value)) (if (Regex("""\bbeach|stage|snow|castle|jungle|city|mountain""").containsMatchIn(m.value)) "videofx" else "scenes") else null }; missing += quoted((place.find(" " + raw.lowercase() + " ") ?: m).value) }
         // "A sticker of my dog on a beach": where it should be, unless that's where the photo was taken.
@@ -137,7 +143,7 @@ object PlanSaid {
         val own = (if (foreign) spoken else split).split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
         return parts.indices.filter { n -> val p = parts[n]
             (order.containsMatchIn(p) && !idle.matches(p) || foreign && !Regex("""(?:por favor|s'?il (?:te|vous) pla[iî]t|bitte|per favore|send it|please|gracias|merci|danke|grazie|obrigad[oa])(?: by \w+)?""").matches(p) && p.replace(Regex(THINGS), " ").count { it.isLetter() } >= 5) && !(Regex("""\btell me (?:if|whether|what)\b""").containsMatchIn(p) && c.steps.any { it.block == Block.SCAM_CHECK || it.block == Block.READ_CODE || it.block == Block.DESCRIBE }) && PlanComplete.beyond(" $p ").isEmpty() && ChainPlanner.ending(p) == null && ChainPlanner.timing(p) == null &&
-                PlanComplete.wanted(" $p ", c).isEmpty() && !done(p, thing, c)
+                PlanComplete.wanted(" $p ", c).isEmpty() && !done(p, thing, c) || PlanProof.undone(p, c)
         }.map { quoted(own[it]) }.distinct()
     }
 
@@ -157,6 +163,8 @@ object PlanSaid {
     private val spoken by lazy { Regex(split.pattern + """|\s+(?:y|e|et|und|puis|luego|dann|poi|depois|और|फिर)\s+|然后|并且|して、|してから""") }
     /** Tools that hand back something new, which "it" then means. */
     private val makers = setOf("animate", "trailer", "beatreel", "collage", "comicstrip", "stitch", "zipmaker", "scenes", "pdfconvert", "gifmaker", "ringtone")
+    /** Only one thing was asked for: a plan that misses a word of it is another plan. */
+    fun single(s: String): Boolean = split.split(" $s ").count { it.isNotBlank() } < 2
     /** Two jobs for two tools ("join my voice memos and cut the silences"): the part [tool] doesn't do, and the one that does. */
     fun second(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, PlanCheck.BuiltIn?> {
         val read = PlannerWords.tidy(PlanReader.english(text)); val parts = split.split(" $read ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
@@ -170,6 +178,7 @@ object PlanSaid {
 
     /** One part of a sentence is seen to: a job read in it is in the plan, or a step answers to its words. */
     private fun done(p: String, thing: String, c: Chain): Boolean {
+        if (c.collage && Regex("""\b(?:collage|grid|side by side)\b""").containsMatchIn(p) || c.gif && "gif" in p || c.flipbook && "flip" in p) return true
         val t = p.replace("blackandwhite", "black and white"); val jobs = PlanReader.read(t).jobs.ifEmpty { PlanReader.read("$t $thing").jobs }.map { it.block }
         return if (jobs.isNotEmpty()) jobs.any { b -> has(b, c) } else PlanProof.covers(t, c)
     }

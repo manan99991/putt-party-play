@@ -660,6 +660,8 @@ object ChainPlanner {
         if (PlanSaid.leftOver(clean, done.chain, whole).let { it.size == 1 && done.chain.steps.size == 1 && done.chain.steps[0].block in listOf(Block.SPEECH_TEXT, Block.VIDEO_SHRINK) && it[0].length >= minOf(clean.length, 60) }) return Answer(null, false, listOf("“$whole”"))
         // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
         if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
+        // One order, and the plan misses the word that carries it ("make the text in my photo sharper" isn't reading it).
+        if (PlanSaid.single(clean) && (PlanProof.undone(clean, done.chain) || PlanProof.missed(clean, done.chain))) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
         // Several photos into one PDF is one file, however the plan was reached.
         val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
         val said = (extra + done.cannot + PlanProof.extras(clean, done.chain) + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
@@ -821,7 +823,7 @@ object ChainPlanner {
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
-        if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
+        if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.let { m -> m.copy(collage = true, steps = (if (Regex("""\b(?:blur|hide|cover)\b.{0,20}\bfaces?\b""").containsMatchIn(s)) listOf(Step(Block.HIDE_SENSITIVE, mapOf("what" to "faces"))) else emptyList()) + m.steps) }
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))
         if (has("mosaic") || (has("emoji") && has("made of", "out of", "made from", "rebuild", " art "))) return made(listOf(Step(Block.EMOJI_MOSAIC)))

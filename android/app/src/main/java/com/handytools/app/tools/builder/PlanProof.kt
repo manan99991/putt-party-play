@@ -26,12 +26,12 @@ object PlanProof {
             .mapNotNull { (k, p) -> Regex("""\b$p\b""").find(s)?.let { k to it.range.first } }.minByOrNull { it.second }?.first
     }
 
-    private const val SMALL = """\b(?:shrink\w*|small\w*|compress\w*|reduc\w*|less space|light(?:er)?|too (?:big|large|heavy)|under|below|max\w*|fits?|size|e-?mail\w*|whats ?app|send\w*|\d+ ?(?:mb|kb|megabytes?|kilobytes?))\b"""
+    private const val SMALL = """\b(?:shrink\w*|small\w*|compress\w*|reduc\w*|less space|light(?:er)?|too (?:big|large|heavy)|under|below|max\w*|fits? (?:in|on|under|into|for)|(?:to|file|smaller|less) size|size limit|e-?mail\w*|whats ?app|send\w*|\d+ ?(?:mb|kb|megabytes?|kilobytes?))\b"""
     private const val WORDS = """\b(?:text|words?|wording|writing|read\w*|copy|type\w*|says?|said|written|writ\w*|ocr|extract\w*|transcri\w*|notes?|list\w*|translat\w*|summar\w*|gist|points?|tasks?|to-?do\w*|contacts?|calendar|events?|appointments?|expenses?|excel|spread ?sheets?|sheets?|csv|tables?|scam\w*|phishing|legit\w*|safe|fake|links?|e-?mails?|phones?|numbers?|address\w*|details?|prices?|deal|cheap\w*|totals?|return\w*|qr|codes?|wi-?fi|aloud|out loud|listen|hear|speech|audio|rewrit\w*|formal|reply|menus?|letters?|receipts?|signs?|labels?|remind\w*|bills?|paid|spen[dt]\w*|cost\w*|save|log|track\w*|keep|pull|what|who)\b"""
     /** The words that ask for each step. A step that only fetches the words for the next one is asked for by that one. */
     private val asks: Map<Block, String> = mapOf(
         Block.SHRINK to SMALL, Block.PDF_SHRINK to SMALL, Block.VIDEO_SHRINK to SMALL,
-        Block.READ_TEXT to WORDS, Block.PDF_TEXT to WORDS, Block.SPEECH_TEXT to WORDS, Block.PAGE_TEXT to WORDS,
+        Block.READ_TEXT to WORDS, Block.PDF_TEXT to WORDS, Block.SPEECH_TEXT to """\b(?:text|words?|wording|writ\w*|typed?|typing|said|says?|say|transcri\w*|notes?|read\w*|minutes|captions?|subtitles?|what|who|spell\w*|dictat\w*)\b""", Block.PAGE_TEXT to WORDS,
         Block.PHOTO_PDF to """\bpdfs?\b""", Block.TEXT_PDF to """\bpdfs?\b""",
         Block.STRIP_LOCATION to """\b(?:locations?|gps|metadata|exif|geo ?-?tags?|where|private\w*|privacy|safe\w*|post\w*|share|sharing|online|instagram|facebook|social|gifs?)\b""",
         Block.HIDE_SENSITIVE to """\b(?:hid\w*|blur\w*|cover\w*|black(?:ed)? out|blank out|redact\w*|censor\w*|pixel\w*|mask\w*|obscur\w*|private|anonym\w*|personal|sensitive|identity|safe\w*|remov\w*|protect\w*|paint out)\b""",
@@ -44,7 +44,7 @@ object PlanProof {
         Block.CUTOUT to """\b(?:cut\w*|background|isolat\w*|transparent|stickers?|sell\w*|product)\b""",
         Block.STICKER to """\bstickers?\b""", Block.PASSPORT_PHOTO to """\b(?:passport|visa|id|licen[cs]e|headshot)\b""",
         Block.MEME to """\b(?:memes?|captions?|funny|top|bottom|text)\b""", Block.EMOJI_MOSAIC to """\bemojis?\b""",
-        Block.ART_FILTER to """\b(?:sketch\w*|comic\w*|cartoon\w*|paint\w*|draw\w*|pencil|pop ?art|black[- ]?and[- ]?white|gr[ae]y ?scale|mono\w*|noir|art\w*|anime|water ?colou?r|b&w|bw|filter|vintage|retro)\b""",
+        Block.ART_FILTER to """\b(?:sketch\w*|comic\w*|cartoon\w*|paint\w*|draw\w*|pencil|pop ?art|black[- ]?and[- ]?white|gr[ae]y ?scale|mono\w*|noir|art\w*|anime|water ?colou?r|b&w|bw|filter|vintage|retro|old|old-fashioned|aged)\b""",
         Block.DESCRIBE to """\b(?:describ\w*|explain\w*|what|tell me|who|see|shows?)\b""", Block.IDENTIFY to """\b(?:identif\w*|what|which|name|kind|type|breed|species|tell me|recogni[sz]e|plant|poison\w*|edible|safe)\b""",
         Block.READ_CODE to """\b(?:qr|bar ?codes?|codes?)\b""", Block.MAKE_QR to """\b(?:qr|codes?)\b""", Block.WIFI_QR to """\b(?:wi-?fi|network|router|guests?)\b""", Block.CONTACT_QR to """\b(?:qr|codes?|contact|card)\b""",
         Block.VIDEO_STILL to """\b(?:stills?|frames?|thumbnails?|photos?|pictures?|images?|screenshot|cover)\b""",
@@ -65,8 +65,8 @@ object PlanProof {
         Block.REWRITE to """\b(?:rewrit\w*|re-?word\w*|rephras\w*|formal\w*|polite\w*|friendl\w*|professional\w*|short\w*|clear\w*|better|nice\w*|improv\w*|spelling|grammar|typos?|fix\w*|tone|sound\w*|reply|answer|kind\w*|warm\w*|firm\w*|casual)\b""",
         Block.CLEAN_TEXT to """\b(?:tid\w*|clean\w*|spac\w*|blank|lines?|duplicat\w*|repeat\w*|dedupe|neat\w*|format\w*|mess\w*)\b""",
         Block.CLEAN_LINKS to """\b(?:links?|url|track\w*)\b""",
-        Block.READ_ALOUD to """\b(?:aloud|out loud|loud|listen\w*|hear\w*|read|audio|speech|speak\w*|say\w*|voice|mp3|podcast|spoken)\b""",
-        Block.SCAM_CHECK to """\b(?:scam\w*|phish\w*|legit\w*|safe|fake|fraud\w*|suspicious|real|trust\w*|genuine|spam|really|believe)\b""",
+        Block.READ_ALOUD to """\b(?:aloud|out loud|loud|listen\w*|hear\w*|read|audio|speech|speak\w*|say\w*|voice|mp3|podcast|spoken|audio ?books?)\b""",
+        Block.SCAM_CHECK to """\b(?:scam\w*|phish\w*|legit\w*|safe|fake|fraud\w*|suspicious|real|trust\w*|genuine|spam|really|believe|check)\b""",
         Block.CALENDAR_EVENT to """\b(?:calendar|events?|appointments?|dates?|schedule|flyer|invit\w*|remind\w*|concert)\b""",
         Block.BUSINESS_CARD to """\b(?:contacts?|cards?|vcard|phone ?book|address book|signature)\b""", Block.ACTION_ITEMS to """\b(?:tasks?|to-?dos?|to do|action\w*|who|jobs|check ?lists?|homework|need to do)\b""",
         Block.PULL_DETAILS to """\b(?:links?|e-?mails?|phones?|numbers?|address\w*|contact|details?|websites?)\b""", Block.MAKE_TABLE to """\b(?:tables?|spread ?sheets?|excel|csv|sheets?|columns?|rows?|google sheets)\b""",
@@ -78,9 +78,34 @@ object PlanProof {
     private val only: List<Pair<String, Set<Block>>> = listOf(
         """\btranslat\w*""" to setOf(Block.TRANSLATE), """\bsummar\w*""" to setOf(Block.SUMMARIZE), """\bpasswords?\b|\bencrypt\w*""" to setOf(Block.PDF_LOCK, Block.WIFI_QR),
         """\bwatermark\w*""" to setOf(Block.WATERMARK), """\bstickers?\b""" to setOf(Block.STICKER), """\bgifs?\b""" to setOf(Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.STRIP_LOCATION), """\b(?:captions?|subtitles?)\b""" to setOf(Block.VIDEO_CAPTIONS, Block.MEME),
+        """\b(?:sharp|sharper|sharpen|crisper|brighter|brighten|less blurry)\b""" to setOf(Block.ENHANCE), """\b(?:louder|quieter|bigger|larger|longer|darker|older|younger|thinner|heavier|taller|wider|cheaper)\b(?! than)""" to setOf(Block.PRICE_COMPARE, Block.VIDEO_VERTICAL), """\bsame size\b""" to setOf(Block.RESIZE_PHOTO),
         """\bmut(?:e|ed|ing)\b""" to setOf(Block.VIDEO_MUTE), """\bqr\b""" to setOf(Block.READ_CODE, Block.MAKE_QR, Block.WIFI_QR, Block.CONTACT_QR), """\b(?:out loud|aloud)\b""" to setOf(Block.READ_ALOUD),
         """\b(?:blur|hide|redact|censor|pixelate)\b""" to setOf(Block.HIDE_SENSITIVE, Block.EMOJI_FACES, Block.STRIP_LOCATION), """\b(?:rotate|flip)\b""" to setOf(Block.VIDEO_ROTATE), """\b(?:compress|shrink)\b""" to setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.RESIZE_PHOTO, Block.POST_TO),
         """\b(?:gps|location)\b""" to setOf(Block.STRIP_LOCATION, Block.VIDEO_SHRINK, Block.SHRINK), """\bblack[- ]?and[- ]?white\b""" to setOf(Block.ART_FILTER), """\bscam\b""" to setOf(Block.SCAM_CHECK), """\bcalendar\b""" to setOf(Block.CALENDAR_EVENT, Block.RETURN_BY, Block.ACTION_ITEMS, Block.READ_TEXT))
+    private val texts = setOf(Block.READ_TEXT, Block.PDF_TEXT, Block.SPEECH_TEXT, Block.PAGE_TEXT, Block.DESCRIBE, Block.READ_CODE)
+    private val small = setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.RESIZE_PHOTO, Block.POST_TO, Block.VIDEO_TRIM, Block.SUMMARIZE)
+    /** What an order's first word can lead to (23 Dec: "sort my photos by size" was a shrink, because of the word size). A word not here is an order nothing answers to. */
+    private val verbs: Map<String, Set<Block>> = listOf<Pair<String, Set<Block>>>(
+        "shrink compress reduce minimize squash downsize lighten" to small, "resize scale" to small, "mute silence" to setOf(Block.VIDEO_MUTE), "hide blur cover redact censor pixelate mask black obscure anonymize" to setOf(Block.HIDE_SENSITIVE, Block.EMOJI_FACES, Block.STRIP_LOCATION),
+        "translate" to setOf(Block.TRANSLATE), "summarize summarise condense sum" to setOf(Block.SUMMARIZE), "shorten" to setOf(Block.SUMMARIZE, Block.REWRITE, Block.VIDEO_TRIM), "rewrite reword rephrase polish proofread" to setOf(Block.REWRITE), "reply respond answer" to setOf(Block.REWRITE),
+        "transcribe" to texts, "read" to texts + setOf(Block.READ_ALOUD), "write type" to texts + setOf(Block.WATERMARK, Block.MEME, Block.VIDEO_CAPTIONS, Block.REWRITE), "copy" to texts + setOf(Block.CLEAN_TEXT, Block.STRIP_LOCATION), "listen hear speak" to setOf(Block.READ_ALOUD),
+        "lock protect encrypt secure" to setOf(Block.PDF_LOCK), "sign initial" to setOf(Block.STAMP), "stamp mark label" to setOf(Block.STAMP, Block.WATERMARK, Block.PDF_LOCK), "watermark" to setOf(Block.WATERMARK), "rotate flip" to setOf(Block.VIDEO_ROTATE),
+        "crop" to setOf(Block.RESIZE_PHOTO, Block.VIDEO_VERTICAL, Block.CUTOUT, Block.PASSPORT_PHOTO), "trim chop" to setOf(Block.VIDEO_TRIM), "cut" to setOf(Block.VIDEO_TRIM, Block.CUTOUT, Block.STICKER), "isolate" to setOf(Block.CUTOUT), "enhance sharpen brighten improve restore" to setOf(Block.ENHANCE, Block.REWRITE),
+        "fix" to setOf(Block.ENHANCE, Block.REWRITE, Block.VIDEO_ROTATE, Block.CLEAN_TEXT), "clean tidy" to setOf(Block.CLEAN_TEXT, Block.CLEAN_LINKS, Block.ENHANCE, Block.CUTOUT), "slow speed" to setOf(Block.VIDEO_SPEED), "caption subtitle" to setOf(Block.VIDEO_CAPTIONS, Block.MEME), "reverse loop" to setOf(Block.VIDEO_LOOP),
+        "describe explain" to setOf(Block.DESCRIBE, Block.IDENTIFY, Block.SUMMARIZE, Block.SCAM_CHECK), "identify recognize recognise" to setOf(Block.IDENTIFY), "scan" to texts + setOf(Block.PHOTO_PDF), "check" to setOf(Block.SCAM_CHECK, Block.PRICE_COMPARE), "compare" to setOf(Block.PRICE_COMPARE),
+        "join merge combine" to setOf(Block.PDF_PAGES, Block.PHOTO_PDF, Block.STRIP_LOCATION, Block.WATERMARK), "split" to setOf(Block.PDF_PAGES), "extract grab pull rip" to texts + setOf(Block.VIDEO_AUDIO, Block.VIDEO_STILL, Block.PULL_DETAILS, Block.MAKE_TABLE, Block.PDF_PAGES, Block.PULL_RECEIPT, Block.BUSINESS_CARD),
+        "list find" to texts + setOf(Block.PULL_DETAILS, Block.ACTION_ITEMS, Block.PULL_RECEIPT, Block.IDENTIFY), "log track record file" to setOf(Block.EXPENSE_ROW, Block.ADD_TO_LIST, Block.CLEAN_LINKS), "decorate celebrate" to setOf(Block.VIDEO_CELEBRATE),
+        "draw sketch paint" to setOf(Block.ART_FILTER), "convert" to setOf(Block.CONVERT, Block.PHOTO_PDF, Block.TEXT_PDF, Block.VIDEO_GIF, Block.VIDEO_AUDIO, Block.VIDEO_LOOP, Block.MAKE_TABLE, Block.PDF_TEXT, Block.READ_TEXT, Block.SPEECH_TEXT, Block.READ_ALOUD, Block.ART_FILTER),
+        "delete erase" to setOf(Block.STRIP_LOCATION, Block.CUTOUT, Block.VIDEO_MUTE, Block.CLEAN_TEXT, Block.CLEAN_LINKS, Block.HIDE_SENSITIVE),
+        "sort order arrange group organize organise rename count measure calculate add_up fill play print call book buy pay open_app animate colorize dance sing repair" to emptySet()
+    ).flatMap { (w, b) -> w.split(" ").map { it to b } }.toMap()
+    private val lead = Regex("""^(?:please |can you |could you |would you |i (?:want|need|would like|'d like) (?:you )?(?:to )?|help me |let me |just |also |then |now |to |and )*(\w+)(?= (?:my|the|this|these|that|those|a|an|it|them|all|every|each|our|his|her|their|some|out|up|down|one|\w+s)\b)""")
+    /** The order this part of a sentence gives is one that no step of [c] carries out. */
+    fun undone(part: String, c: Chain): Boolean {
+        val v = lead.find(part.trim())?.groupValues?.get(1) ?: return false
+        val can = verbs[v] ?: return false
+        return c.steps.none { it.block in can }
+    }
     /** Steps in [c] that no word of the sentence asks for. */
     fun unasked(s: String, c: Chain): List<Block> { val t = " ${s.lowercase()} ".replace(Regex("""\bvoice (?:notes?|messages?|memos?)\b"""), " recording "); return c.steps.map { it.block }.filter { b -> asks[b]?.let { !Regex(it).containsMatchIn(t) } ?: false } }
     /** Is this one part of a sentence asking for a step of [c]? */
@@ -121,11 +146,13 @@ object PlanProof {
         return c.copy(steps = c.steps.mapIndexed { k, st -> if (k == i) st.copy(settings = st.settings + ("what" to what)) else st })
     }
 
+    /** A word that can only mean one job, and that job isn't in the plan. */
+    fun missed(s: String, c: Chain): Boolean { val t = " ${s.lowercase()} "; val has = c.steps.map { it.block }.toSet(); return only.any { (p, b) -> b.none { it in has } && Regex(p).containsMatchIn(t) } }
     private const val TONGUES = """(?:english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek|ukrainian|indonesian|vietnamese|thai|swedish)"""
     /** Conditions and extras a step can't carry, in the person's words: "in spanish", "except the total", "how to water it". */
     fun extras(s: String, c: Chain): List<String> {
         val t = " ${s.lowercase()} "; val has = c.steps.map { it.block }.toSet(); val out = ArrayList<String>()
-        if (Block.TRANSLATE !in has) Regex("""\b(?:in|into|to)(?: an?)? $TONGUES\b""").find(t)?.let { m -> if (!Regex("""\b(?:it'?s|is|are|was|written|letter|text|menu|sign) $""").containsMatchIn(t.substring(0, m.range.first))) out += m.value }
+        if (Block.TRANSLATE !in has) Regex("""\b(?:in|into|to)(?: an?)? $TONGUES\b""").find(t)?.let { m -> if (m.value.trim().startsWith("into") || !Regex("""\b(?:it'?s|is|are|was|written|letter|text|menu|sign) $""").containsMatchIn(t.substring(0, m.range.first))) out += m.value }
         // The order they should come in: they are taken as they were picked.
         Regex("""\b(?:newest|oldest|latest|earliest|largest|smallest|biggest|longest|shortest)(?: ones?)? (?:first|last)\b|\bin (?:alphabetical|date|reverse|chronological) order\b|\b(?:sorted|ordered|grouped) by \w+""").find(t)?.let { out += it.value }
         Regex("""\b(?:except|apart from|other than|all but|everything but)\b(?: \w+){1,5}""").find(t)?.let { out += it.value }

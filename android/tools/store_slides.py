@@ -16,10 +16,22 @@ SLIDES = [
     ("3-space", "Get your\nspace back", (90, 170, 255)),
     ("4-scam", "Is it a scam?\nAsk first", (255, 100, 90)),
     ("5-scan", "Paper to\na clean scan", (120, 230, 255)),
-    ("6-find", "Whistle.\nYour phone rings", (150, 110, 255)),
+    ("6-sign", "Sign it.\nSend it.", (150, 110, 255)),
     ("7-built", "Build your\nown tool", (200, 250, 90)),
     ("8-private", "Hide\nwhat's private", (90, 230, 170)),
 ]
+
+
+def whole(shot, note):
+    """The screen down to its last whole row, then the phone's own bar: nothing stops half way."""
+    if not os.path.exists(note):
+        return shot
+    cut, end = map(int, open(note).read().split())
+    if cut >= end:
+        return shot
+    out = Image.new("RGB", (shot.width, cut + shot.height - end))
+    out.paste(shot.crop((0, 0, shot.width, cut)), (0, 0)); out.paste(shot.crop((0, end, shot.width, shot.height)), (0, cut))
+    return out
 
 
 def slide(shot, words, glow):
@@ -47,8 +59,9 @@ def slide(shot, words, glow):
             out = Image.composite(Image.new("RGB", (W, H), LIME), out, g.filter(ImageFilter.GaussianBlur(22)).convert("L").point(lambda v: int(v * 0.5)))
             d = ImageDraw.Draw(out)
         d.text(at, x, font=f, fill=col)
-    room = H - 350 - 60
-    k = room / shot.height
+    # Never wider than the picture allows; a shorter screen simply ends higher.
+    k = min((H - 350 - 60) / shot.height, (W - 150) / shot.width)
+    room = int(shot.height * k)
     s = shot.convert("RGB").resize((int(shot.width * k), room), Image.LANCZOS)
     x0, y0, r = (W - s.width) // 2, 350, 58
     ring = Image.new("RGB", (W, H), (0, 0, 0))
@@ -66,7 +79,7 @@ def main():
     os.makedirs(dst, exist_ok=True)
     made = []
     for n, (name, words, glow) in enumerate(SLIDES, 1):
-        s = slide(Image.open(os.path.join(src, f"store-{name}.png")), words, glow)
+        s = slide(whole(Image.open(os.path.join(src, f"store-{name}.png")).convert("RGB"), os.path.join(src, f"store-{name}.txt")), words, glow)
         s.save(os.path.join(dst, f"{n}.png")); made.append(s)
     k = 540; h = k * H // W
     sheet = Image.new("RGB", (k * 8 + 20 * 9, h + 40), (24, 24, 30))
