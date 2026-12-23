@@ -1,517 +1,65 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ToolsBOnDeviceTest:
-INSTRUMENTATION_STATUS: test=severalRecordingsAreNamedInOneList
+com.handytools.app.HomeExtrasOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=severalRecordingsAreNamedInOneList
+INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
+INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
+INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=milesCanBeKilometresAtYourOwnRate
+INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=4
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=milesCanBeKilometresAtYourOwnRate
+INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theInvoiceCarriesYourLogo
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theInvoiceCarriesYourLogo
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=6
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=7
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=8
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theAccidentReportIsKeptAndTheLastOneComesBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theAccidentReportIsKeptAndTheLastOneComesBack
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theListsInInvoicesAndThePriceListAreSolid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theListsInInvoicesAndThePriceListAreSolid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyInstrumentTheIPhoneTunes
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyInstrumentTheIPhoneTunes
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCameraShowsColoursPutRight
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCameraShowsColoursPutRight
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoOfAPriceListIsTypedIn
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoOfAPriceListIsTypedIn
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theListInTheVaultIsSolid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theListInTheVaultIsSolid
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCartIsStillThereAndTheInventoryIsASheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCartIsStillThereAndTheInventoryIsASheet
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theMilesGoOutAsExcel
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theMilesGoOutAsExcel
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStickerOfAPerson
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStickerOfAPerson
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoTakenOutOfACollageGoesBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.aPhotoTakenOutOfACollageGoesBack(ToolsBOnDeviceTest.kt:358)
+INSTRUMENTATION_RESULT: stream=
 
-INSTRUMENTATION_STATUS: stream=
-Error in aPhotoTakenOutOfACollageGoesBack(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.aPhotoTakenOutOfACollageGoesBack(ToolsBOnDeviceTest.kt:358)
+Time: 11.937
 
-INSTRUMENTATION_STATUS: test=aPhotoTakenOutOfACollageGoesBack
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aNearlyFullPhoneStillGetsTheFacts
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aNearlyFullPhoneStillGetsTheFacts
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=someonePutInAScene
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: State must be at least CREATED to move to DESTROYED, but was INITIALIZED in component NavBackStackEntry(3f3fb0ee-a9c2-4a9d-9705-94749d5057aa) destination=Destination(0x78d845ec) route=home
-	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:131)
-	at androidx.lifecycle.LifecycleRegistry.setCurrentState(LifecycleRegistry.jvm.kt:107)
-	at androidx.navigation.NavBackStackEntry.updateState(NavBackStackEntry.kt:195)
-	at androidx.navigation.NavBackStackEntry.handleLifecycleEvent(NavBackStackEntry.kt:178)
-	at androidx.navigation.NavController.lifecycleObserver$lambda$2(NavController.kt:200)
-	at androidx.navigation.NavController.$r8$lambda$K8jodmBuizwBSvVXOV95ACRvTsE(Unknown Source:0)
-	at androidx.navigation.NavController$$ExternalSyntheticLambda0.onStateChanged(D8$$SyntheticClass:0)
-	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:320)
-	at androidx.lifecycle.LifecycleRegistry.backwardPass(LifecycleRegistry.jvm.kt:272)
-	at androidx.lifecycle.LifecycleRegistry.sync(LifecycleRegistry.jvm.kt:289)
-	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:142)
-	at androidx.lifecycle.LifecycleRegistry.handleLifecycleEvent(LifecycleRegistry.jvm.kt:124)
-	at androidx.lifecycle.ReportFragment$Companion.dispatch$lifecycle_runtime_release(ReportFragment.android.kt:190)
-	at androidx.lifecycle.ReportFragment$LifecycleCallbacks.onActivityPreDestroyed(ReportFragment.android.kt:146)
-	at android.app.Activity.dispatchActivityPreDestroyed(Activity.java:1498)
-	at android.app.Activity.performDestroy(Activity.java:8235)
-	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1344)
-	at androidx.test.runner.MonitoringInstrumentation.callActivityOnDestroy(MonitoringInstrumentation.java:753)
-	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5096)
-	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5140)
-	at android.app.servertransaction.DestroyActivityItem.execute(DestroyActivityItem.java:44)
-	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:176)
-	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:97)
-	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
-	at android.os.Handler.dispatchMessage(Handler.java:106)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+OK (4 tests)
 
-INSTRUMENTATION_STATUS: stream=
-Process crashed while executing someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.IllegalStateException: State must be at least CREATED to move to DESTROYED, but was INITIALIZED in component NavBackStackEntry(3f3fb0ee-a9c2-4a9d-9705-94749d5057aa) destination=Destination(0x78d845ec) route=home
-	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:131)
-	at androidx.lifecycle.LifecycleRegistry.setCurrentState(LifecycleRegistry.jvm.kt:107)
-	at androidx.navigation.NavBackStackEntry.updateState(NavBackStackEntry.kt:195)
-	at androidx.navigation.NavBackStackEntry.handleLifecycleEvent(NavBackStackEntry.kt:178)
-	at androidx.navigation.NavController.lifecycleObserver$lambda$2(NavController.kt:200)
-	at androidx.navigation.NavController.$r8$lambda$K8jodmBuizwBSvVXOV95ACRvTsE(Unknown Source:0)
-	at androidx.navigation.NavController$$ExternalSyntheticLambda0.onStateChanged(D8$$SyntheticClass:0)
-	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:320)
-	at androidx.lifecycle.LifecycleRegistry.backwardPass(LifecycleRegistry.jvm.kt:272)
-	at androidx.lifecycle.LifecycleRegistry.sync(LifecycleRegistry.jvm.kt:289)
-	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:142)
-	at androidx.lifecycle.LifecycleRegistry.handleLifecycleEvent(LifecycleRegistry.jvm.kt:124)
-	at androidx.lifecycle.ReportFragment$Companion.dispatch$lifecycle_runtime_release(ReportFragment.android.kt:190)
-	at androidx.lifecycle.ReportFragment$LifecycleCallbacks.onActivityPreDestroyed(ReportFragment.android.kt:146)
-	at android.app.Activity.dispatchActivityPreDestroyed(Activity.java:1498)
-	at android.app.Activity.performDestroy(Activity.java:8235)
-	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1344)
-	at androidx.test.runner.MonitoringInstrumentation.callActivityOnDestroy(MonitoringInstrumentation.java:753)
-	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5096)
-	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5140)
-	at android.app.servertransaction.DestroyActivityItem.execute(DestroyActivityItem.java:44)
-	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:176)
-	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:97)
-	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
-	at android.os.Handler.dispatchMessage(Handler.java:106)
-	at android.os.Looper.loop(Looper.java:223)
-	at android.app.ActivityThread.main(ActivityThread.java:7656)
-	at java.lang.reflect.Method.invoke(Native Method)
-	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
 
-INSTRUMENTATION_STATUS: test=someonePutInAScene
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_RESULT: shortMsg=Process crashed.
-INSTRUMENTATION_CODE: 0
+INSTRUMENTATION_CODE: -1
