@@ -1,0 +1,16 @@
+image/jpeg shared: 0
+Have a look first | {Close} | Close | Receipts 2026-12-23.xlsx | Excel spreadsheet · 2.7 KB | {↗  Open with} | {⇪  Share} | Date | 2026-11-28 | Merchant | GREENFIELD HARDWARE | Total | 186.38 | Tax | 13.41 | Payment | Visa | Category | Supplies & hardware | From | Photo | Date | 2026-05-12 | Merchant | ANNAPURNA SWEETS & SAVOURIES | Total | 65.76 | Category | Meals | From | Photo | Date | 2026-12-19 | Merchant | THE REALLY VERY LONG NAMED INTERNATIONAL | Total | 118.45 | Currency | USD | Category | Meals | From | Photo | 3 rows | {Save} | Save | {Share} | Share
+./cache/out/Receipts 2026-12-23.xlsx
+./files/arrived/list.json
+./files/arrived/400186604317/0/IMG_2041.jpg
+./files/arrived/400186604317/1/IMG_2042.jpg
+./files/arrived/400186604317/2/IMG_2043.jpg
+./files/arrived/400186604317/3/IMG_2044.jpg
+
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 3 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 12 May 2026 | 65.76 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it. | 1 photo isn't a receipt, so it's left out. | 3 receipts added to “Expenses 2026-12”. | {Open my sheets} | Open my sheets | {Send 3 as Excel} | Send 3 as Excel
+{Back} | My sheets | Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one. | Expenses 2026-12 | 3 entries · changed today | Send | CSV | Rename | Undo last | Delete | {Back} | Back
+image/jpeg shared: 0
+{Back} | Read the text | Read text | {File 1} | {File 2} | Working… 2 of 2 | Working · 0:17 | {Stop} | Stop | IMG_2042.jpg | Bäckerei Löwenherz GmbH / Königstraße l4, 70173 Stuttgart / Steuer-Nr. 99/123/45678 / 03.12. 2026 08:17 / Brezel 4 X 0, 95  3,80 A / Käsekuchen Stück  3,60 A / Milchkaffee groß  4,20 B / Vollkornbrot 750g  4,95 A / SUMME EUR  16,55 / davon MwSt 7%  0,81 / davon MwSt 19%  0,67 / Bar  20,00 / Rückgeld  3,45 | {Copy all text} | Copy all text | {Done} | Done
+{Back} | Read the text | Read text | {File 1} | {File 2} | Working… 2 of 2 | Working · 0:19 | {Stop} | Stop | IMG_2042.jpg | Bäckerei Löwenherz GmbH / Königstraße l4, 70173 Stuttgart / Steuer-Nr. 99/123/45678 / 03.12. 2026 08:17 / Brezel 4 X 0, 95  3,80 A / Käsekuchen Stück  3,60 A / Milchkaffee groß  4,20 B / Vollkornbrot 750g  4,95 A / SUMME EUR  16,55 / davon MwSt 7%  0,81 / davon MwSt 19%  0,67 / Bar  20,00 / Rückgeld  3,45 | {Copy all text} | Copy all text | {Done} | Done
+
+[91 s]
