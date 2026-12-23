@@ -1,0 +1,10 @@
+image/jpeg shared: 0
+COULD NOT TAP Read its QR code
+Whiteboard, calendar or list into a planner | PRO | Track a bill | The due date in your calendar | PRO | Find my subscriptions | Find what you pay for, cancel the rest | PRO | List what I own | What you own, ready for insurance | PRO | After a car accident | What to do, their details, photos and a report | PRO | Explain the fine print | Terms and update emails in plain words | PRO | Make a reel to the beat | Your clips and photos, in time with a song | PRO | Make a movie trailer | Your clips as an epic trailer | PRO | Hide private photos | Lock away private photos and files | Price List | Your prices, as a PDF and on invoices | PRO | Zip it | One zip to attach | PRO
+Make a reel to the beat | Your clips and photos, in time with a song | PRO | Make a movie trailer | Your clips as an epic trailer | PRO | Hide private photos | Lock away private photos and files | Price List | Your prices, as a PDF and on invoices | PRO | Zip it | One zip to attach | PRO | Join screenshots | One tall picture, nothing repeated | PRO | Is this a scam? | Checks a message or a code in the photo | PRO | Send it nearby | To another phone on your Wi-Fi | PRO | Read its QR code | See where it leads before you open it | Can I park here? | Snap the sign: yes, no, or until when | PRO | Fix a problem | Snap a problem, see what it means and the fix | PRO
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+0 | To | Spanish | Downloading the Spanish pack (one-time, about 30 MB) — after this it works offline. | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translating…} | Translating… | {Cancel} | C
+
+[211 s]
