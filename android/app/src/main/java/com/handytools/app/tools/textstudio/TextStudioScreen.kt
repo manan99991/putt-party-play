@@ -61,7 +61,7 @@ object PhoneSpelling {
                 val listener = object : SpellCheckerSession.SpellCheckerSessionListener {
                     override fun onGetSuggestions(results: Array<out SuggestionsInfo>?) {}
                     override fun onGetSentenceSuggestions(results: Array<out SentenceSuggestionsInfo>?) {
-                        val edits = ArrayList<Triple<Int, Int, String>>()
+                        val edits = ArrayList<Triple<Int, Int, String>>(); val away = TextWork.addresses.findAll(text).map { it.range }.toList()
                         results?.filterNotNull()?.forEach { r ->
                             for (i in 0 until r.suggestionsCount) {
                                 val s = r.getSuggestionsInfoAt(i) ?: continue
@@ -69,6 +69,7 @@ object PhoneSpelling {
                                 if (!typo || s.suggestionsCount < 1) continue
                                 val at = r.getOffsetAt(i); val len = r.getLengthAt(i)
                                 if (at < 0 || len <= 0 || at + len > text.length) continue
+                                if (away.any { at in it }) continue
                                 val word = text.substring(at, at + len)
                                 val g = s.getSuggestionAt(0) ?: continue
                                 // Never a number, and never a capitalised name turned into a lower-case word.

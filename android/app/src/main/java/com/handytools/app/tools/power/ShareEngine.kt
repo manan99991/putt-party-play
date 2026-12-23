@@ -63,13 +63,7 @@ internal object ShareEngine {
         return "WIFI:T:$t;S:${esc(ssid)};${if (password.isBlank()) "" else "P:${esc(password)};"};"
     }
 
-    fun vcard(name: String, phone: String, email: String): String = buildString {
-        append("BEGIN:VCARD\nVERSION:3.0\n")
-        if (name.isNotBlank()) append("FN:").append(name.trim()).append('\n')
-        if (phone.isNotBlank()) append("TEL:").append(phone.trim()).append('\n')
-        if (email.isNotBlank()) append("EMAIL:").append(email.trim()).append('\n')
-        append("END:VCARD")
-    }
+    fun vcard(name: String, phone: String, email: String): String = com.handytools.app.tools.VCard.of(name, phones = listOf(phone), emails = listOf(email))
 
     fun savePng(ctx: Context, bmp: Bitmap, name: String): Boolean = try {
         val values = ContentValues().apply {

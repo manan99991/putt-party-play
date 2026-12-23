@@ -27,4 +27,9 @@ class ShotSelectionTest {
         assertNull(ShotSelection.parseKeep("12a"))
         assertNull(ShotSelection.parseKeep("123456"))
     }
+
+    @Test fun aPictureThatCouldntBeOpenedIsNeverTicked() {
+        val seen = mapOf(1 to false, 2 to true, 4 to false)
+        org.junit.Assert.assertEquals(listOf(2, 4), ShotSelection.looked(ShotSelection.olderThanNewest(listOf(1, 2, 3, 4), 1)) { seen[it] })
+    }
 }

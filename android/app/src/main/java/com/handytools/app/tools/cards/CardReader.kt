@@ -158,21 +158,8 @@ object CardReader {
         return "https://www.linkedin.com/search/results/people/?keywords=" + URLEncoder.encode(q, "UTF-8")
     }
 
-    fun vcard(c: Card, note: String = ""): String {
-        val v = arrayListOf("BEGIN:VCARD", "VERSION:3.0")
-        val parts = c.name.split(' ').filter { it.isNotEmpty() }
-        v.add("N:${parts.lastOrNull() ?: ""};${parts.dropLast(1).joinToString(" ")};;;")
-        v.add("FN:${c.name}")
-        if (c.company.isNotEmpty()) v.add("ORG:${c.company}")
-        if (c.title.isNotEmpty()) v.add("TITLE:${c.title}")
-        c.phones.forEach { v.add("TEL;TYPE=WORK,VOICE:$it") }
-        c.emails.forEach { v.add("EMAIL;TYPE=WORK:$it") }
-        if (c.website.isNotEmpty()) v.add("URL:" + (if (c.website.startsWith("http")) c.website else "https://" + c.website))
-        if (c.address.isNotEmpty()) v.add("ADR;TYPE=WORK:;;" + c.address.replace(",", "\\,") + ";;;;")
-        if (note.isNotEmpty()) v.add("NOTE:" + note.replace(",", "\\,"))
-        v.add("END:VCARD")
-        return v.joinToString("\r\n")
-    }
+    fun vcard(c: Card, note: String = ""): String = com.handytools.app.tools.VCard.of(c.name, c.company, c.title, c.phones, c.emails,
+        if (c.website.isEmpty() || c.website.startsWith("http")) c.website else "https://" + c.website, c.address, note, ";TYPE=WORK,VOICE", ";TYPE=WORK", "\r\n")
 
     /** Given and family name for a new contact ("JANE R. DOE" → "JANE", "R. DOE"). */
     fun nameParts(name: String): Pair<String, String> {

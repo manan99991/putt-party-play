@@ -93,8 +93,22 @@ object TextWork {
 
     fun bullets(text: String): String = sentences(text).joinToString("\n") { "• $it" }
 
+    /** Web and email addresses, file names and @handles: never "fixed" (dont.com became don't.com, and jane@site.com became Jane@site.Com). */
+    val addresses = Regex("""\S*(?:://|@|\b\w[\w-]*\.[A-Za-z]{2,}\b)\S*""")
+    private fun aroundAddresses(s: String, work: (String) -> String): String {
+        val kept = addresses.findAll(s).filter { m -> "://" in m.value || "@" in m.value || looksLikeAddress(m.value) }.map { it.value }.toList()
+        if (kept.isEmpty()) return work(s)
+        // Held as a mark and a letter without capitals, so a sentence that starts with an address still counts as started.
+        var held = s; kept.forEachIndexed { i, a -> held = held.replaceFirst(a, "\uE000${(0x3400 + i).toChar()}") }
+        var out = work(held); kept.forEachIndexed { i, a -> out = out.replace("\uE000${(0x3400 + i).toChar()}", a) }
+        return out
+    }
+    /** "example.com" or "notes.txt", not two sentences run together ("later.Thanks"). */
+    private fun looksLikeAddress(w: String): Boolean = Regex("""(?:^|[/(<"'])(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|io|co|app|dev|ai|me|info|biz|tv|us|uk|ca|au|in|de|fr|es|it|pt|br|jp|cn|eu|nl|ch|pdf|docx?|xlsx?|pptx?|txt|csv|jpe?g|png|mp[34]|zip)\b""", RegexOption.IGNORE_CASE).containsMatchIn(w)
+
     /** Spacing, punctuation, "i" → "I" (English only) and capitals after a full stop. */
-    fun mechanics(input: String, english: Boolean): String {
+    fun mechanics(input: String, english: Boolean): String = aroundAddresses(input) { mechanicsOf(it, english) }
+    private fun mechanicsOf(input: String, english: Boolean): String {
         var s = input.replace(Regex(" {2,}"), " ").replace(Regex(" +([,.!?;:])"), "$1")
         if (english) s = s.replace(Regex("""\bi\b"""), "I")
         return capitalizeSentences(s)
@@ -120,14 +134,14 @@ object TextWork {
     /** Known typos put right, keeping capitals; returns the text and how many were fixed. */
     fun fixTypos(text: String): Pair<String, Int> {
         var n = 0
-        val out = Regex("[A-Za-z']+").replace(text) { m ->
+        val out = aroundAddresses(text) { t -> Regex("[A-Za-z']+").replace(t) { m ->
             val w = m.value
             val fix = typos[w.lowercase()]
             if (fix == null || fix == w.lowercase()) w else {
                 n++
                 if (w[0].isUpperCase() && fix[0].isLowerCase()) fix.replaceFirstChar { it.uppercaseChar() } else fix
             }
-        }
+        } }
         return out to n
     }
 

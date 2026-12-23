@@ -27,7 +27,8 @@ data class ContactAccount(val name: String?, val type: String?, val count: Int, 
  */
 object ContactsTransfer {
     data class Item(val id: Long, val name: String, val numbers: List<String>, val emails: List<String>)
-    data class Outcome(val copied: Int = 0, val alreadyThere: Int = 0, val failed: Int = 0, val removed: Int = 0)
+    data class Outcome(val copied: Int = 0, val alreadyThere: Int = 0, val failed: Int = 0, val removed: Int = 0,
+                       /** Already there, but holding something the other card doesn't: left where they are. */ val kept: Int = 0)
 
     // ---- pure matching (unit-tested) ----
     fun normName(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
@@ -43,6 +44,14 @@ object ContactsTransfer {
         if (na != nb) return false
         return shared || (an.isEmpty() && ae.isEmpty() && bn.isEmpty() && be.isEmpty())
     }
+
+    /** One thing on a card, as it's compared: what it is, and the number, address or words without their dress. */
+    fun mark(mime: String, value: String?): String {
+        val v = value.orEmpty().trim()
+        return mime.substringAfterLast('/') + "|" + if (mime.endsWith("phone_v2")) v.filter(Char::isDigit).let { if (it.length >= 7) it.takeLast(10) else v } else v.lowercase().replace(Regex("\\s+"), " ")
+    }
+    /** Everything on [a] is on [b] too, so [a] can go. A second number, a home address or a note found nowhere else keeps it. */
+    fun covered(a: Set<String>, b: Set<String>): Boolean = b.containsAll(a)
 
     fun plan(source: List<Item>, existing: List<Item>): Pair<List<Item>, List<Item>> {
         val copy = mutableListOf<Item>(); val present = mutableListOf<Item>()
@@ -115,6 +124,13 @@ object ContactsTransfer {
         return rows
     }
 
+    /** What one raw contact holds. Its name is compared elsewhere, and groups can't travel. */
+    private fun marks(ctx: Context, rawId: Long): Set<String> = dataRows(ctx, rawId).mapNotNull { r ->
+        val mime = r.getAsString(ContactsContract.Data.MIMETYPE)
+        if (mime == ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE || mime.startsWith("vnd.android.cursor.item/vnd.")) null
+        else mark(mime, r.getAsString("data1")).takeIf { r.keySet().size > 1 && (!it.endsWith("|") || mime.endsWith("photo")) }
+    }.toSet()
+
     private fun insertCopy(ctx: Context, rawId: Long, to: ContactAccount): Boolean = runCatching {
         val ops = ArrayList<ContentProviderOperation>()
         ops.add(ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI)
@@ -133,13 +149,18 @@ object ContactsTransfer {
         val existing = items(ctx, to).values.toList()
         val (copy, present) = plan(source, existing)
         var copied = 0; var failed = 0
-        val safeToRemove = present.map { it.id }.toMutableList()
+        val safeToRemove = ArrayList<Long>()
         copy.forEachIndexed { i, it ->
             if (insertCopy(ctx, it.id, to)) { copied++; safeToRemove.add(it.id) } else failed++
             if (i % 10 == 0) progress(i / copy.size.coerceAtLeast(1).toFloat())
         }
-        var removed = 0
+        var removed = 0; var kept = 0
         if (move) {
+            // Someone already there goes only when everything on this card is on theirs (read again now, with the new copies in).
+            if (present.isNotEmpty()) {
+                val there = items(ctx, to).values.toList(); val marks = HashMap<Long, Set<String>>()
+                for (p in present) if (there.filter { same(p, it) }.any { t -> covered(marks(ctx, p.id), marks.getOrPut(t.id) { marks(ctx, t.id) }) }) safeToRemove.add(p.id) else kept++
+            }
             // An original is removed only when its copy is saved or it was already in the target.
             for (id in safeToRemove) {
                 val n = runCatching { ctx.contentResolver.delete(ContactsContract.RawContacts.CONTENT_URI, "${ContactsContract.RawContacts._ID}=?", arrayOf(id.toString())) }.getOrDefault(0)
@@ -147,7 +168,7 @@ object ContactsTransfer {
             }
         }
         progress(1f)
-        return Outcome(copied, present.size, failed, removed)
+        return Outcome(copied, present.size, failed, removed, kept)
     }
 
     /** Keep a copy of everything in [from] as a .vcf before a move removes anything. */
@@ -161,12 +182,16 @@ object ContactsTransfer {
                 while (k.moveToNext()) if (k.getLong(0) in contactIds) k.getString(1)?.let(lookups::add)
             }
         }
-        val out = File(ctx.cacheDir, "contacts-before-move-${System.currentTimeMillis()}.vcf")
+        // In Tenzy's own files, not the cache the phone may empty.
+        val out = File(File(ctx.filesDir, "contacts-before-move").also { it.mkdirs() }, "contacts-before-move-${System.currentTimeMillis()}.vcf")
+        var written = 0
         out.outputStream().use { os ->
             for (lk in lookups) runCatching {
-                ctx.contentResolver.openInputStream(android.net.Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, lk))?.use { it.copyTo(os) }
+                ctx.contentResolver.openInputStream(android.net.Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, lk))?.use { if (it.copyTo(os) > 0) written++ }
             }
         }
+        if (written < lookups.size) { out.delete(); return@runCatching null }       // not everyone is in it, so it's no safety copy
+        out.parentFile?.listFiles()?.sortedBy { it.name }?.dropLast(5)?.forEach { it.delete() }
         out
     }.getOrNull()
 }
