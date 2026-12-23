@@ -10,7 +10,7 @@ enum AppBin {
     static let days = 30
 
     enum Kind: String, Codable, CaseIterable {
-        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan
+        case tool, result, voiceNote, receipt, letter, trip, priceItem, invoice, nightClip, sheet, measure, medicine, clip, plan, belonging, watch, reminder
 
         var label: String {
             switch self {
@@ -28,6 +28,9 @@ enum AppBin {
             case .medicine: return "Medicine"
             case .clip: return "Video clip"
             case .plan: return "Planner item"
+            case .belonging: return "Home item"
+            case .watch: return "Watched price"
+            case .reminder: return "Reminder"
             }
         }
         var symbol: String {
@@ -46,6 +49,9 @@ enum AppBin {
             case .medicine: return "pills.fill"
             case .clip: return "video.fill"
             case .plan: return "checklist"
+            case .belonging: return "house.fill"
+            case .watch: return "tag.circle.fill"
+            case .reminder: return "bell.fill"
             }
         }
     }
@@ -169,6 +175,20 @@ enum AppBin {
         case .plan:
             guard let p = item(e, as: PlannerStore.Entry.self) else { return false }
             PlannerStore.shared.restore(p); ok = true
+        case .belonging:
+            guard let i = item(e, as: HomeInventory.Item.self) else { return false }
+            var all = HomeInventory.load(); if !all.contains(where: { $0.id == i.id }) { all.append(i) }
+            HomeInventory.save(all); ok = true
+        case .watch:
+            guard let w = item(e, as: PageWatch.self) else { return false }
+            var all = PageWatcher.load(); guard all.count < PageWatcher.limit || all.contains(where: { $0.id == w.id }) else { return false }
+            if !all.contains(where: { $0.id == w.id }) { all.append(w) }
+            PageWatcher.save(all); ok = true
+        case .reminder:
+            guard let r = item(e, as: OwnReminder.self) else { return false }
+            var all = OwnReminders.load(); guard all.count < OwnReminders.limit || all.contains(where: { $0.id == r.id }) else { return false }
+            if !all.contains(where: { $0.id == r.id }) { all.append(r) }
+            OwnReminders.save(all); ok = true
         case .clip:
             // A clip had no list of its own: it comes back as a kept result (My stuff › Results), ready to save or share.
             let files = e.files.keys.sorted().map { folder(e).appendingPathComponent($0) }.filter { FileManager.default.fileExists(atPath: $0.path) }

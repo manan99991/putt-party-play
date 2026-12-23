@@ -252,7 +252,7 @@ struct ReminderMakerView: View {
             }
             Spacer(minLength: 0)
             Button {
-                saved.removeAll { $0.id == r.id }; OwnReminders.save(saved)
+                AppBin.keep(.reminder, title: r.text, item: r); saved.removeAll { $0.id == r.id }; OwnReminders.save(saved)
             } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
                 .foregroundStyle(HandyColor.danger).accessibilityLabel("\(L("Delete")) \(r.text)")
         }

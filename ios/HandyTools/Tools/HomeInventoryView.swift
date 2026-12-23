@@ -49,7 +49,7 @@ struct HomeInventoryView: View {
                 ForEach(here) { i in
                     Button { editing = i } label: {
                         HStack(spacing: 10) {
-                            Group { if let img = HomeInventory.image(i.photo) { Image(uiImage: img).resizable().scaledToFill() } else { Color.gray.opacity(0.2) } }
+                            Group { if let img = HomeInventory.thumb(i.photo) { Image(uiImage: img).resizable().scaledToFill() } else { Color.gray.opacity(0.2) } }
                                 .frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 8)).contentShape(RoundedRectangle(cornerRadius: 8))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(i.name).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -63,6 +63,10 @@ struct HomeInventoryView: View {
             }
             if !items.isEmpty {
                 Button { export() } label: { Label(L("Make the insurance PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
+                if exporting { ToolProgressBar(label: "Making the insurance PDF…") }
+                ShareLink(item: XLSXFile(rows: HomeInventory.rows(items), sheetName: "Inventory"), preview: SharePreview("Home inventory.xlsx")) {
+                    Label(L("Share as a spreadsheet"), systemImage: "tablecells").frame(maxWidth: .infinity)
+                }.secondaryButton().accessibilityIdentifier("inventory-sheet")
                 if exportFailed { Text(L("The PDF couldn't be saved. The phone may be full.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let pdfURL, let d = try? Data(contentsOf: pdfURL) {
                     PDFPreview(data: d).frame(height: 360).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
@@ -75,9 +79,10 @@ struct HomeInventoryView: View {
         .sheet(isPresented: $showCamera) { CameraShot { img in showCamera = false; if let img { add([img]) } }.ignoresSafeArea() }
         .sheet(item: $editing) { i in ItemEditor(item: i) { saved in
             if let saved { if let k = items.firstIndex(where: { $0.id == saved.id }) { items[k] = saved } }
-            else { items.removeAll { $0.id == i.id } }
+            else { AppBin.keep(.belonging, title: i.name, item: i, files: [HomeInventory.folder.appendingPathComponent(i.photo)]); items.removeAll { $0.id == i.id } }
             HomeInventory.save(items); pdfURL = nil; editing = nil
         } }
+        .onReceive(NotificationCenter.default.publisher(for: .appBinRestored)) { n in if n.object as? String == AppBin.Kind.belonging.rawValue { items = HomeInventory.load() } }
         .onChange(of: picks) { _, sel in
             guard !sel.isEmpty else { return }
             Task {
@@ -95,15 +100,25 @@ struct HomeInventoryView: View {
         Task {
             for img in imgs {
                 let guess = await Identifier.identify(img).guesses.first?.label ?? L("Something")
-                if let file = HomeInventory.store(img) { items.append(HomeInventory.Item(room: r, name: guess.capitalized, value: nil, photo: file)) }
+                if let file = HomeInventory.store(img) { items.append(HomeInventory.Item(room: r, name: guess.capitalized, value: nil, photo: file)); HomeInventory.save(items) }   // kept one by one: closing the app halfway loses nothing
             }
-            HomeInventory.save(items); pdfURL = nil; busy = false
+            pdfURL = nil; busy = false
         }
     }
 
+    @State private var exporting = false
+
     private func export() {
+        guard !exporting else { return }
+        exporting = true; let list = items
+        Task {
+            let made = await offMain { HomeInventory.pdf(list) }
+            exporting = false; keep(made)
+        }
+    }
+    private func keep(_ made: Data) {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("Home inventory " + Date().formatted(.iso8601.year().month().day()) + ".pdf")
-        do { try HomeInventory.pdf(items).write(to: url); pdfURL = url; exportFailed = false } catch { pdfURL = nil; exportFailed = true }
+        do { try made.write(to: url); pdfURL = url; exportFailed = false } catch { pdfURL = nil; exportFailed = true }
     }
 }
 

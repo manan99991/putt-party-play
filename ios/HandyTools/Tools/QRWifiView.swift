@@ -35,6 +35,7 @@ struct QRWifiView: View {
     @State private var sizeIdx = 1
     @State private var qrImage: UIImage?
     @State private var batchImages: [UIImage] = []
+    @State private var batchSheet: Data?
     @State private var cardImage: UIImage?
     @State private var look = QRStyle.Look()
     @State private var styleNote: String?
@@ -102,7 +103,7 @@ struct QRWifiView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(Array(["Link / text", "Wi‑Fi", "Contact", "Phone / SMS", "Batch"].enumerated()), id: \.offset) { i, name in
-                        HChip(text: name, selected: kind == i) { kind = i; qrImage = nil; batchImages = [] }
+                        HChip(text: name, selected: kind == i) { kind = i; qrImage = nil; batchImages = []; batchSheet = nil }
                     }
             }
             switch kind {
@@ -135,6 +136,11 @@ struct QRWifiView: View {
             if !batchImages.isEmpty {
                 Text("\(batchImages.count) codes made").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HandyFlow(spacing: HandySpacing.s8) { ForEach(Array(batchImages.enumerated()), id: \.offset) { _, im in Image(uiImage: im).interpolation(.none).resizable().frame(width: 96, height: 96).background(.white) } }
+                if let batchSheet {
+                    Text(L("One page to print, twelve codes on each, with the words under every code.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    PDFPreview(data: batchSheet).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
+                    KeepShare([.data(batchSheet, name: "QR codes", ext: "pdf")], tool: "QR codes")
+                }
                 ShareLink(items: batchImages.compactMap { $0.pngData() }.map { PNGFile(data: $0) }, preview: { _ in SharePreview("QR code") }) { Label(L("Share all"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
             }
         }
@@ -191,7 +197,7 @@ struct QRWifiView: View {
     }
 
     private func generate() {
-        qrImage = nil; batchImages = []; styleNote = nil
+        qrImage = nil; batchImages = []; batchSheet = nil; styleNote = nil
         switch kind {
         case 0, 1, 2, 3:
             if look == QRStyle.Look() {
@@ -201,7 +207,9 @@ struct QRWifiView: View {
                 if r.fellBack { styleNote = "That style wouldn't scan reliably with this much text, so here's the plain code. Try fewer details, no picture, or squares." }
             }
         default:
-            batchImages = batch.split(whereSeparator: \.isNewline).map { String($0).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.compactMap { QRGen.make($0, scale: 10) }
+            let lines = batch.split(whereSeparator: \.isNewline).map { String($0).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+            batchImages = lines.compactMap { QRGen.make($0, scale: 10) }
+            batchSheet = QRGen.sheet(lines)
         }
         if qrImage != nil || !batchImages.isEmpty { HandyHaptics.success() }
     }
@@ -327,7 +335,7 @@ enum QRPayload {
             var name = "", tel = "", mail = ""
             for line in t.components(separatedBy: .newlines) {
                 let u = line.uppercased()
-                if u.hasPrefix("FN:") { name = String(line.dropFirst(3)) }
+                if u.hasPrefix("FN:") { name = unescape(String(line.dropFirst(3))) }
                 else if u.hasPrefix("TEL") , let v = line.split(separator: ":", maxSplits: 1).last { tel = String(v) }
                 else if u.hasPrefix("EMAIL"), let v = line.split(separator: ":", maxSplits: 1).last { mail = String(v) }
             }
@@ -350,10 +358,12 @@ enum QRPayload {
         "WIFI:T:\(security);S:\(escape(ssid));P:\(escape(password));\(hidden ? "H:true;" : "");"
     }
     static func vcard(name: String, phone: String, email: String, org: String) -> String {
-        var l = ["BEGIN:VCARD", "VERSION:3.0", "FN:\(name)", "N:\(name);;;;"]
+        // The last word is the family name, as Contacts files it (22 Dec: the whole name went in as the family name).
+        let parts = name.split(separator: " ").map(String.init)
+        var l = ["BEGIN:VCARD", "VERSION:3.0", "FN:\(VCardText.safe(name))", "N:\(VCardText.safe(parts.count > 1 ? parts.last! : ""));\(VCardText.safe((parts.count > 1 ? Array(parts.dropLast()) : parts).joined(separator: " ")));;;"]
         if !phone.isEmpty { l.append("TEL;TYPE=CELL:\(phone)") }
         if !email.isEmpty { l.append("EMAIL:\(email)") }
-        if !org.isEmpty { l.append("ORG:\(org)") }
+        if !org.isEmpty { l.append("ORG:\(VCardText.safe(org))") }
         l.append("END:VCARD")
         return l.joined(separator: "\n")
     }
@@ -384,6 +394,24 @@ enum QRGen {
         return UIImage(cgImage: cg)
     }
 
+    /// Many codes on pages to print and cut: three across, four down, each with what it says under it.
+    static func sheet(_ lines: [String]) -> Data? {
+        let codes = lines.compactMap { l in make(l, scale: 10).map { (l, $0) } }
+        guard !codes.isEmpty else { return nil }
+        return UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 612, height: 792)).pdfData { ctx in
+            let para = NSMutableParagraphStyle(); para.alignment = .center; para.lineBreakMode = .byTruncatingTail
+            for (n, c) in codes.enumerated() {
+                if n % 12 == 0 { ctx.beginPage() }
+                let x = 36 + CGFloat(n % 3) * 180, y = 36 + CGFloat(n % 12 / 3) * 180
+                ctx.cgContext.interpolationQuality = .none
+                c.1.draw(in: CGRect(x: x + 20, y: y, width: 140, height: 140))
+                let short = c.0.replacingOccurrences(of: #"^https?://(www\.)?"#, with: "", options: .regularExpression)
+                (short as NSString).draw(with: CGRect(x: x + 6, y: y + 142, width: 168, height: 28), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine],
+                                         attributes: [.font: UIFont.systemFont(ofSize: 10), .foregroundColor: UIColor.black, .paragraphStyle: para], context: nil)
+            }
+        }
+    }
+
     /// 1200×800 printable card: title, QR, network name, and a one-line how-to.
     static func wifiCard(ssid: String, password: String, security: String) -> UIImage? {
         guard let qr = make(QRPayload.wifi(ssid: ssid, password: password, security: security, hidden: false), scale: 14, correction: "H") else { return nil }
@@ -392,13 +420,13 @@ enum QRGen {
         return UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
             UIColor.white.setFill(); ctx.fill(CGRect(origin: .zero, size: size))
             let para = NSMutableParagraphStyle(); para.alignment = .center
-            ("Scan to join our Wi‑Fi" as NSString).draw(in: CGRect(x: 0, y: 56, width: size.width, height: 80),
+            (L("Scan to join our Wi‑Fi") as NSString).draw(in: CGRect(x: 0, y: 56, width: size.width, height: 80),
                 withAttributes: [.font: UIFont.systemFont(ofSize: 58, weight: .bold), .foregroundColor: UIColor.black, .paragraphStyle: para])
             let q: CGFloat = 440
             qr.draw(in: CGRect(x: (size.width - q) / 2, y: 160, width: q, height: q))
             (ssid as NSString).draw(in: CGRect(x: 0, y: 620, width: size.width, height: 60),
                 withAttributes: [.font: UIFont.systemFont(ofSize: 40, weight: .semibold), .foregroundColor: UIColor.black, .paragraphStyle: para])
-            ("Open your camera, point it here, tap the banner." as NSString).draw(in: CGRect(x: 0, y: 690, width: size.width, height: 50),
+            (L("Open your camera, point it here, tap the banner.") as NSString).draw(in: CGRect(x: 0, y: 690, width: size.width, height: 50),
                 withAttributes: [.font: UIFont.systemFont(ofSize: 28), .foregroundColor: UIColor.darkGray, .paragraphStyle: para])
         }
     }

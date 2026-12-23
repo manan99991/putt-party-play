@@ -126,7 +126,7 @@ struct PriceWatchView: View {
             HStack {
                 Button { openURL(p.url) } label: { Label(L("Open page"), systemImage: "safari") }.compactButton()
                 Spacer()
-                Button(role: .destructive) { pages.removeAll { $0.id == p.id }; PageWatcher.save(pages) } label: { Image(systemName: "trash").accessibilityLabel(L("Stop watching")) }.compactButton()
+                Button(role: .destructive) { AppBin.keep(.watch, title: p.name, item: p); pages.removeAll { $0.id == p.id }; PageWatcher.save(pages) } label: { Image(systemName: "trash").accessibilityLabel(L("Stop watching")) }.compactButton()
             }
         }
         .cardStyle(padding: HandySpacing.s12)

@@ -388,7 +388,7 @@ private struct ReceiptDetail: View {
             }
             .navigationTitle(receipt.store).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
-            .confirmationDialog(L("Delete this receipt? This can't be undone."), isPresented: $confirmDelete, titleVisibility: .visible) {
+            .confirmationDialog(L("Delete this receipt? It stays in Recently deleted for 30 days."), isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button(L("Delete receipt"), role: .destructive) { store.delete(receipt); dismiss() }
                 Button(L("Keep"), role: .cancel) {}
             }

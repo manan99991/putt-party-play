@@ -184,7 +184,7 @@ struct DataGrabView: View {
                 }.primaryButton()
                 HandyFlow(spacing: HandySpacing.s8) {
                     ShareLink(item: CSVFile(data: Data(csv.utf8)), preview: SharePreview("Table.csv")) { Label(L("Save CSV"), systemImage: "tablecells") }.compactButton()
-                    Button { Copier.copy(csv.replacingOccurrences(of: ",", with: "\t")) } label: { Label(L("Copy for a spreadsheet"), systemImage: "doc.on.doc") }.compactButton()
+                    Button { Copier.copy(DataGrab.tableTSV(text)) } label: { Label(L("Copy for a spreadsheet"), systemImage: "doc.on.doc") }.compactButton()
                 }
                 Text(L("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Numbers and Google Sheets."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

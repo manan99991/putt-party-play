@@ -474,14 +474,14 @@ enum DataGrab {
     static func vcard(_ c: Card) -> String {
         var v = ["BEGIN:VCARD", "VERSION:3.0"]
         let parts = c.name.split(separator: " ").map(String.init)
-        v.append("N:\(parts.last ?? "");\(parts.dropLast().joined(separator: " "));;;")
-        v.append("FN:\(c.name)")
-        if !c.company.isEmpty { v.append("ORG:\(c.company)") }
-        if !c.title.isEmpty { v.append("TITLE:\(c.title)") }
+        v.append("N:\(VCardText.safe(parts.last ?? ""));\(VCardText.safe(parts.dropLast().joined(separator: " ")));;;")
+        v.append("FN:\(VCardText.safe(c.name))")
+        if !c.company.isEmpty { v.append("ORG:\(VCardText.safe(c.company))") }
+        if !c.title.isEmpty { v.append("TITLE:\(VCardText.safe(c.title))") }
         for p in c.phones { v.append("TEL;TYPE=WORK,VOICE:\(p)") }
         for e in c.emails { v.append("EMAIL;TYPE=WORK:\(e)") }
         if !c.website.isEmpty { v.append("URL:\(c.website.hasPrefix("http") ? c.website : "https://" + c.website)") }
-        if !c.address.isEmpty { v.append("ADR;TYPE=WORK:;;\(c.address.replacingOccurrences(of: ",", with: "\\,"));;;;") }
+        if !c.address.isEmpty { v.append("ADR;TYPE=WORK:;;\(VCardText.safe(c.address));;;;") }
         v.append("END:VCARD")
         return v.joined(separator: "\r\n")
     }
@@ -733,6 +733,11 @@ enum DataGrab {
     }
     static func formatRate(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(format: "%g", v) }
 
+    /// The table for pasting into a spreadsheet: one tab between cells. 22 Dec: it was the CSV with every comma turned into a tab, so
+    /// "1,200" or "Smith, John" landed in two columns and everything after it moved along.
+    static func tableTSV(_ text: String) -> String {
+        tableRows(text).rows.map { $0.map { $0.replacingOccurrences(of: #"[\t\r\n]+"#, with: " ", options: .regularExpression) }.joined(separator: "\t") }.joined(separator: "\n")
+    }
     static func tableCSV(_ text: String) -> String {
         let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
         let width = rows.map(\.count).max() ?? 0
@@ -815,5 +820,12 @@ enum DataGrab {
     private static func dateMatches(in text: String) -> [(date: Date, duration: TimeInterval)] {
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
         return det.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in m.date.map { ($0, m.duration) } }
+    }
+}
+
+/// Words inside a contact card: a comma or a semicolon in "Smith, Jones & Co; Ltd" would otherwise end the field there.
+enum VCardText {
+    static func safe(_ s: String) -> String {
+        s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: ",", with: "\\,").replacingOccurrences(of: ";", with: "\\;").replacingOccurrences(of: #"\r?\n"#, with: "\\\\n", options: .regularExpression)
     }
 }
