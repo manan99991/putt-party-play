@@ -1,0 +1,10 @@
+def S(names,label,t=9):
+    print('\n=====',label); kill(); share(names); time.sleep(t); shot(label); ui()
+S(['Lease agreement.pdf'],'pdf40')
+S(['Bank letter (locked).pdf'],'locked')
+S(['IMG_7001.HEIC'],'heic')
+S(['Screenshot_20261201-094100.png'],'table',14)
+S(['statement'],'noend-pdf'); S(['photo_from_mum'],'noend-jpg')
+S(['empty.pdf'],'empty'); S(['broken.jpg'],'broken')
+S(['holiday 01.jpg','Lease agreement.pdf','VID_beach.mp4'],'mix')
+print(crashed(), alive())
