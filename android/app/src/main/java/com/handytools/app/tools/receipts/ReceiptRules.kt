@@ -196,7 +196,7 @@ object ReceiptRules {
         val r = if (sums.changes.isEmpty()) asRead else pass(sums.changes)
         // A rupee sign is never read as one, so a lone total that begins with one of the digits it's taken for can't be trusted by itself.
         val sign = place.currency == "INR" && !sums.agrees && r.total?.let { it >= 100 && it.toString()[0] in "712" } == true
-        return r.copy(check = guessed || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed,
+        return r.copy(check = guessed || ReceiptMoney.BLURRED in text || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed,
             taxInside = r.total != null && (r.tax ?: 0.0) > 0 && r.items.isNotEmpty() && kotlin.math.abs(r.items.sumOf { it.second } + (r.tip ?: 0.0) - r.total) < 0.025)
     }
 }

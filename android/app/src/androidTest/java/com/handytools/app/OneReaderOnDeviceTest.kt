@@ -64,8 +64,8 @@ class OneReaderOnDeviceTest {
     }
     /** 186.38 can still be seen by a person; the phone may or may not. It reads that, or leaves the total to be put in. */
     @Test fun tooBlurredIsNeverFiledWrong() {
-        for ((how, got) in ways("blurry.jpg")) assertTrue("$how: $got", got == "not a receipt" || got.startsWith("nothing") || got.endsWith("186.38") || got.endsWith("186.38 ?") || got.endsWith(" ?") && !got.contains('.'))
-        h.offer = listOf(asset("blurry.jpg")); h.open("receipts"); h.tap("From Photos"); assertTrue(h.until(90, "Save receipt")); h.shot("blurry-kept"); assertTrue(!h.says("3.25")); assertTrue(h.find("Check this total") != null || h.find("186.38") != null)
+        for ((how, got) in ways("blurry.jpg")) assertTrue("$how: $got", got == "not a receipt" || got.startsWith("nothing") || got.endsWith("186.38") || got.endsWith("?"))
+        h.offer = listOf(asset("blurry.jpg")); h.open("receipts"); h.tap("From Photos"); assertTrue(h.until(90, "Save receipt")); h.shot("blurry-kept"); assertTrue(!h.says("3.25")); assertTrue(h.find("Check this total") != null)
     }
     @Test fun onThePages() {
         for ((n, total) in listOf("ft_2042.jpg" to "16.55", "ft_2041.jpg" to "186.38")) {
@@ -80,7 +80,7 @@ class OneReaderOnDeviceTest {
     @Test fun aClipIsNeverMadeBigger() {
         val f = File(h.room, "located.mp4").also { o -> inst.context.assets.open("tools-a/located.mp4").use { i -> o.outputStream().use { i.copyTo(it) } } }
         val same = runBlocking { com.handytools.app.tools.power.VideoMake.shrink(h.ctx, uri(f), 25L * 1_048_576) {} }!!; assertEquals("already under it: as it was", f.length(), same.length())
-        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && h.find("Shrink under 0.1 MB") != null)
+        inst.runOnMainSync { KeptPages.drop(KeptPages.of(h.ctx, "video")) }; h.offer = listOf(f); h.open("video"); h.tap("Choose a video"); assertTrue(h.until(30, "Do one thing to it")); h.tap("Shrink"); Thread.sleep(1500); h.shot("shrink-limit"); assertTrue("the limit starts below its size", h.find("Shrink under 25 MB") == null && h.find("Shrink under 0.1 MB") != null && h.find("Your own limit") != null)
         assertTrue(com.handytools.app.tools.PhoneRoom.full(3L * 1_048_576)); assertTrue(!com.handytools.app.tools.PhoneRoom.full(500L * 1_048_576))
     }
 }

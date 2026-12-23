@@ -91,4 +91,9 @@ class ReceiptWordsTest {
         for (t in listOf("AAXL12-3\nRAS T1234567890123\n20264F1295A 12:41\n¥980\n4450\n4e-L 2  ¥1,240\n¥2,670\n10%  ¥267\n¥2,937\n¥3,000\n¥63", "EAtiXAE88\nA: 2026-12-04 16:20\n68.00\n32.00\n¥ 28.50\nAit  ¥128.50\n¥ 128.50",
             "HR IIR, GR 302001\nHÌ. +91 98290 00142\nfts: 07/12/2026\nZd Basmati 5kg  T625.00\n3ATCI Atta 10kg  T410.00\nfft Sugar 2kg  T92.00\n1,127.00\nch GST  756.35\nT1,183.35\nT1,200.00\nT16.65")) assertTrue(t, ReceiptMoney.unnamed(t))
     }
+    /** The blurred 186.38, as it was read once: both sums had lost the same digit and agreed with each other. */
+    @Test fun aBlurredPhotoIsAlwaysToBeChecked() {
+        assertTrue(ReceiptMoney.tooBlurred(listOf(0.8f, 0.48f, 0.41f, 0.48f, 0.42f, 0.55f))); assertFalse(ReceiptMoney.tooBlurred(listOf(0.9f, 0.63f, 0.71f, 0.76f)))
+        val t = "GREENFIELD MARDWARE\nTOTAL  86.38\nVISA  86.38"; assertFalse(ReceiptRules.read(t).check); assertTrue(ReceiptRules.read(t + "\n" + ReceiptMoney.BLURRED).check); assertTrue(CaptureClassifier.classify("Receipt\n" + t + "\n" + ReceiptMoney.BLURRED).check)
+    }
 }

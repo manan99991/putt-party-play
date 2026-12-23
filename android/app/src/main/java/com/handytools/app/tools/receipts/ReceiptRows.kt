@@ -70,12 +70,12 @@ object ReceiptRows {
      *  card, a poster or a sign, whose columns are not rows. More than one when two receipts lie side by side. */
     fun papers(t: Text): List<String> {
         val kind = com.handytools.app.tools.power.CaptureClassifier.classify(t.text).kind
-        return if (kind == com.handytools.app.tools.power.CaptureKind.RECEIPT || kind == com.handytools.app.tools.power.CaptureKind.DOCUMENT) parts(t) else listOf(t.text)
+        return if (kind == com.handytools.app.tools.power.CaptureKind.RECEIPT) parts(t) else if (kind == com.handytools.app.tools.power.CaptureKind.DOCUMENT) parts(t).map { p -> if (com.handytools.app.tools.power.CaptureClassifier.classify(p).kind == com.handytools.app.tools.power.CaptureKind.RECEIPT) p else p.replace("\n" + ReceiptMoney.BLURRED, "") } else listOf(t.text)
     }
 
     /** What was read, in whichever order adds up better. */
     fun text(t: Text): String = inRows(t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }, t.text)
-    private fun inRows(lines: List<Text.Line>, plain: String): String = if (lines.size < 2) plain else ReceiptRules.best(plain, rows(bits(lines)))
+    private fun inRows(lines: List<Text.Line>, plain: String): String = (if (lines.size < 2) plain else ReceiptRules.best(plain, rows(bits(lines)))) + if (ReceiptMoney.tooBlurred(lines.map { it.confidence })) "\n" + ReceiptMoney.BLURRED else ""
     internal fun bits(lines: List<Text.Line>): List<Bit> {
         // How crooked the photo is: the middle one of the longer lines' own slopes.
         val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()

@@ -60,6 +60,11 @@ object ReceiptMoney {
         else -> null
     }
 
+    /** Stands on a line of its own under words read from a photo too blurred to trust. It can't be seen, and says so wherever the text goes. */
+    const val BLURRED = "\u2063"
+    /** How sure the reader has to be, on average, before its figures are taken as they are: 23 photos that could be read gave 0.71 to 0.86, a blurred one 0.49. */
+    fun tooBlurred(sure: List<Float>): Boolean = sure.size >= 4 && sure.average() < 0.62
+
     // ---- as printed ----
 
     private const val SIGN = "€£$₹¥₩"
