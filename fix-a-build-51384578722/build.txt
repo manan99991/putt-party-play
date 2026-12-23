@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 9m 45s
+68 actionable tasks: 68 executed
+787c5b4 Merge remote-tracking branch 'origin/tenzy-android-port-24dec' into tenzy-android-fix-a
