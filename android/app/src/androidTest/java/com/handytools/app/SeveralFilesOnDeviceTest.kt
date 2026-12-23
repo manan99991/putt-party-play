@@ -108,7 +108,7 @@ class SeveralFilesOnDeviceTest {
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
     private fun tap(tag: String) { until { there(tag) }; rule.onNodeWithTag(tag).let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
-    private fun shot(name: String) { runCatching { rule.waitForIdle() }; Thread.sleep(700); device.takeScreenshot(File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "$name.png")) }
+    private fun shot(name: String) { runCatching { rule.waitForIdle() }; Thread.sleep(700); Shots.save(name) }
 
     private fun rows(f: File): List<List<String>> = ZipFile(f).use { z ->
         val x = z.getInputStream(z.getEntry("xl/worksheets/sheet1.xml")).readBytes().toString(Charsets.UTF_8)

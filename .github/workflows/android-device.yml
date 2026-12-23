@@ -225,7 +225,6 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/shots" 2>/dev/null)" ]; then
-            (cd "$RUNNER_TEMP/shots" && for f in *.png; do convert "$f" -resize 720x -quality 82 "${f%.png}.jpg" && rm "$f"; done)
             bash .github/publish-log.sh "tenzy-shots-$(echo "$GITHUB_RUN_ID")" "$RUNNER_TEMP/shots" || true; fi
 
       - name: Publish Animate's renders (drawn pictures only)

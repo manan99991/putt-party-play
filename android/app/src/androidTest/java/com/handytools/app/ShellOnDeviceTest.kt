@@ -25,7 +25,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /** The three tabs on a phone with three buttons and on one with gestures: no dead strip above the tab bar, and nothing under it. */
 @RunWith(AndroidJUnit4::class)
@@ -47,7 +46,7 @@ class ShellOnDeviceTest {
         for (tab in listOf("Home", "My stuff", "Settings")) {
             rule.onAllNodesWithText(tab, useUnmergedTree = true).fetchSemanticsNodes().last().let { n -> device.click(n.positionInWindow.x.toInt() + 8, n.positionInWindow.y.toInt() + 8) }
             rule.waitForIdle(); Thread.sleep(1_500)
-            device.takeScreenshot(File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "tab-${tab.replace(" ", "")}-$mode.png"))
+            Shots.save("tab-${tab.replace(" ", "")}-$mode")
             val bar = rule.onNodeWithTag("tab-bar").fetchSemanticsNode().boundsInRoot
             val scrolls = rule.onAllNodes(SemanticsMatcher("scrolls down") { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) != null } and hasAnyAncestor(hasTestTag("tab-page"))).fetchSemanticsNodes()
             assertTrue("$tab has a page that scrolls", scrolls.isNotEmpty())
@@ -66,7 +65,7 @@ class ShellOnDeviceTest {
                     val l = ArrayList<androidx.compose.ui.text.TextLayoutResult>(); n.config[SemanticsActions.GetTextLayoutResult].action?.invoke(l)
                     l.firstOrNull()?.let { t -> if ((0 until t.lineCount).any { t.isLineEllipsized(it) }) cut += t.layoutInput.text.text } }
                 assertEquals("cut off with …", emptyList<String>(), cut)
-                device.takeScreenshot(File(File(ctx.filesDir, "shots"), "tab-Settings-$mode-end.png"))
+                Shots.save("tab-Settings-$mode-end")
             }
         }
         android.util.Log.i("NEWWORK", "NEWWORK|$mode gaps: $said")
