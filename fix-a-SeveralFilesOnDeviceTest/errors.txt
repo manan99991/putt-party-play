@@ -1,26 +1,2 @@
-12-23 21:28:01.423 E/native  ( 5421): E0000 00:00:1798061281.423014    5782 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
-12-23 21:31:37.176 E/AndroidRuntime( 5421): FATAL EXCEPTION: main
-12-23 21:31:37.176 E/AndroidRuntime( 5421): Process: com.tenzy.toolkit, PID: 5421
-12-23 21:31:37.176 E/AndroidRuntime( 5421): java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at kotlin.collections.EmptyList.get(Collections.kt:37)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at kotlin.collections.EmptyList.get(Collections.kt:25)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at com.handytools.app.tools.builder.BuilderScreenKt$ChainRunScreen$runBatch$2.invokeSuspend(BuilderScreen.kt:1141)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.os.Handler.handleCallback(Handler.java:938)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.os.Handler.handleCallback(Handler.java:938)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.os.Looper.loop(Looper.java:223)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at java.lang.reflect.Method.invoke(Native Method)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
-12-23 21:31:37.176 E/AndroidRuntime( 5421): 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@692f424, Dispatchers.Main.immediate]
-12-23 21:31:37.226 E/InputDispatcher(  495): channel 'e390fc7 com.tenzy.toolkit/com.handytools.app.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 22:11:46.786 E/native  ( 5519): E0000 00:00:1798063906.786164    5662 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 22:11:54.473 E/AbstractFuture( 5519): RuntimeException while executing runnable CallbackListener{androidx.media3.transformer.ImageAssetLoader$1@6e828b} with executor java.util.concurrent.Executors$DelegatedScheduledExecutorService@d561f68
