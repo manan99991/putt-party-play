@@ -1,4 +1,4 @@
-commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:08:56)
+commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:11:58)
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' started.
 Test Case '-[HandyToolsTests.AlertWordsTests testADoseInEachLanguage]' passed (0.732 seconds).
 Test Case '-[HandyToolsTests.AlertWordsTests testEveryBlankIsKept]' started.
@@ -62,3 +62,272 @@ UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
 UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+UPG|big file|photo-to-pdf|6.8 s|peak 574 MB
+UPG|big file|photo-sketch|1.4 s|peak 861 MB
+Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeAGiantPhoto]' passed (9.026 seconds).
+Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeALongPDF]' started.
+UPG|big file|pdf-email|0.0 s|peak 411 MB
+UPG|big file|pdf-first-page|0.0 s|peak 411 MB
+UPG|big file|pdf-summary|1.7 s|peak 431 MB
+Test Case '-[HandyToolsTests.BigFileTests testReadyMadeToolsTakeALongPDF]' passed (2.014 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 24.669 (24.671) seconds
+Test Case '-[HandyToolsTests.BillSplitTests testABillThatAddsUpOrIsMisreadIsLeftAlone]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testABillThatAddsUpOrIsMisreadIsLeftAlone]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testADiscountIsSharedAndTheSharesMatchTheReceipt]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testADiscountIsSharedAndTheSharesMatchTheReceipt]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testAnItemNobodyTookIsShared]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testAnItemNobodyTookIsShared]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testEachPaysForWhatTheyHadPlusTheirShareOfTaxAndTip]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testNoPeopleNoShares]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testNoPeopleNoShares]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' started.
+Test Case '-[HandyToolsTests.BillSplitTests testPenniesAlwaysAddUp]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' started.
+Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' started.
+Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' started.
+Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' started.
+Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' started.
+Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.001 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.042 (0.043) seconds
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' started.
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.040 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany]' started.
+Test Case '-[HandyToolsTests.CardReadingTests testHandlesSlogansAndFillerAreNeverANameOrACompany]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' started.
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.044 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.093 (0.093) seconds
+Test Case '-[HandyToolsTests.CartoonWordingTests testEveryLineIsTranslated]' started.
+Test Case '-[HandyToolsTests.CartoonWordingTests testEveryLineIsTranslated]' passed (0.048 seconds).
+Test Case '-[HandyToolsTests.CartoonWordingTests testNothingPromisesWhatAppleDoesNot]' started.
+Test Case '-[HandyToolsTests.CartoonWordingTests testNothingPromisesWhatAppleDoesNot]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.CartoonWordingTests testTheOldWayIsNotTriedOnIOS27]' started.
+Test Case '-[HandyToolsTests.CartoonWordingTests testTheOldWayIsNotTriedOnIOS27]' passed (0.012 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.060 (0.061) seconds
+Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (0.218 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (0.864 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.155 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.005 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1.261 (1.262) seconds
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAColleagueOnTheOfficeNumberIsANewPerson]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAColleagueOnTheOfficeNumberIsANewPerson]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAFriendsAnswerNeverGoesOntoTheirPartnersCard]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAFriendsAnswerNeverGoesOntoTheirPartnersCard]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testANameThePersonTypedStays]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testANameThePersonTypedStays]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAStarterSetToAnotherLanguageLosesItsOldName]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAStarterSetToAnotherLanguageLosesItsOldName]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testATaskWithColdInItIsKept]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testATaskWithColdInItIsKept]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAToolIsNamedForTheLanguageItTranslatesInto]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testAToolIsNamedForTheLanguageItTranslatesInto]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testMergeAllNeverJoinsDifferentNamesOnOneLandline]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testMergeAllNeverJoinsDifferentNamesOnOneLandline]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testNobodyWellIsToldTheyAreUnwell]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testNobodyWellIsToldTheyAreUnwell]' passed (0.080 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testNoTextSaysALocationNeverLeavesThePhone]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testNoTextSaysALocationNeverLeavesThePhone]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.CodeReviewFixTests testSomeoneUnwellStillGetsTheGentlePlan]' started.
+Test Case '-[HandyToolsTests.CodeReviewFixTests testSomeoneUnwellStillGetsTheGentlePlan]' passed (0.059 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.222 (0.224) seconds
+Test Case '-[HandyToolsTests.ComicPanelsTests testAStripIsNeverHalfCartoonHalfInk]' started.
+Test Case '-[HandyToolsTests.ComicPanelsTests testAStripIsNeverHalfCartoonHalfInk]' passed (3.515 seconds).
+Test Case '-[HandyToolsTests.ComicPanelsTests testFourPhotosBecomeFourPanelsInOrderUpright]' started.
+unrecognised property keyTest Case '-[HandyToolsTests.ComicPanelsTests testFourPhotosBecomeFourPanelsInOrderUpright]' passed (4.587 seconds).
+Test Case '-[HandyToolsTests.ComicPanelsTests testTheFourShotsDifferAndHoldTheFace]' started.
+Test Case '-[HandyToolsTests.ComicPanelsTests testTheFourShotsDifferAndHoldTheFace]' passed (0.005 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 8.107 (8.107) seconds
+Test Case '-[HandyToolsTests.ContinueRunTests testACheckpointOfAChangedToolIsNotUsed]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testACheckpointOfAChangedToolIsNotUsed]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testAnOptionalStepThatFindsNothingIsSkippedEverywhere]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testAnOptionalStepThatFindsNothingIsSkippedEverywhere]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testItGoesOnFromTheStepThatFailedWithoutRedoingTheOthers]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testItGoesOnFromTheStepThatFailedWithoutRedoingTheOthers]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.ContinueRunTests testStoppingKeepsWhatIsDone]' started.
+Test Case '-[HandyToolsTests.ContinueRunTests testStoppingKeepsWhatIsDone]' passed (0.000 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Case '-[HandyToolsTests.DiarySafetyTests testADayThatCannotBeOpenedIsNeverWrittenOver]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testADayThatCannotBeOpenedIsNeverWrittenOver]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testAKeyIsOnlyMadeWhenThereWasNeverOne]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testAKeyIsOnlyMadeWhenThereWasNeverOne]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testAMoveOnlyRemovesACardThatIsFullyOnTheOtherSide]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testAMoveOnlyRemovesACardThatIsFullyOnTheOtherSide]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.DiarySafetyTests testARecordingIsKeptFirstAndItsWordsAddedAfter]' started.
+Test Case '-[HandyToolsTests.DiarySafetyTests testARecordingIsKeptFirstAndItsWordsAddedAfter]' passed (0.009 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.020 (0.021) seconds
+Test Case '-[HandyToolsTests.EffectFidelityTests testAPageTurnsLikePaper]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testAPageTurnsLikePaper]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testDustIsBlownDownwind]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryBillboardIsFilledToItsFrame]' passed (2.948 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testEveryStyleShowsEveryPhotoUprightInItsOwnColours]' passed (14.312 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testKeepSheetsToLookAt]' passed (9.187 seconds).
+Test Case '-[HandyToolsTests.EffectFidelityTests testTheSavedVideoKeepsThePhotosColours]' started.
+Test Case '-[HandyToolsTests.EffectFidelityTests testTheSavedVideoKeepsThePhotosColours]' passed (1.403 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 27.856 (27.858) seconds
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' started.
+ENTRY|offered but not in the catalog|[]
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolIdOpensFromOutside]' passed (0.848 seconds).
+Test Case '-[HandyToolsTests.EntryPointTests testEveryToolTakesEveryKindOfFileItIsOfferedFor]' started.
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsign|pdf|good|PASS|0.333|
+ENTRY|pdfsign|pdf|damaged|PASS|0.090|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfform|pdf|good|PASS|0.144|
+ENTRY|pdfform|pdf|damaged|PASS|0.084|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfannotate|pdf|good|PASS|0.308|
+ENTRY|pdfannotate|pdf|damaged|PASS|0.089|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfredact|pdf|good|PASS|0.292|
+ENTRY|pdfredact|pdf|damaged|PASS|0.093|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfpages|pdf|good|PASS|0.201|
+ENTRY|pdfpages|pdf|damaged|PASS|0.116|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfconvert|pdf|good|PASS|0.262|
+ENTRY|pdfconvert|pdf|damaged|PASS|0.111|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfsearchable|pdf|good|PASS|0.194|
+ENTRY|pdfsearchable|pdf|damaged|PASS|0.091|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|pdfprotect|pdf|good|PASS|0.354|
+ENTRY|pdfprotect|pdf|damaged|PASS|0.094|
+ENTRY|fitit|pdf|good|PASS|0.226|
+ENTRY|fitit|pdf|damaged|PASS|0.226|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|zipmaker|pdf|good|PASS|0.103|
+ENTRY|zipmaker|pdf|damaged|PASS|0.103|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|scrub|image|good|PASS|0.273|
+ENTRY|scrub|image|damaged|PASS|0.122|
+ENTRY|fitit|image|good|PASS|0.336|
+ENTRY|fitit|image|damaged|PASS|0.307|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|formatfix|image|good|PASS|0.165|
+ENTRY|formatfix|image|damaged|PASS|0.099|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|studio|image|good|PASS|0.240|
+ENTRY|studio|image|damaged|PASS|0.061|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|sticker|image|good|PASS|0.108|
+ENTRY|sticker|image|damaged|PASS|0.102|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|animate|image|good|PASS|0.235|
+ENTRY|animate|image|damaged|PASS|0.106|
+ENTRY|celebrate|image|good|PASS|0.204|
+ENTRY|celebrate|image|damaged|PASS|0.203|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|collage|image|good|PASS|0.281|
+ENTRY|collage|image|damaged|PASS|0.087|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|faceemoji|image|good|PASS|0.333|
+ENTRY|faceemoji|image|damaged|PASS|0.106|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|comicstrip|image|good|PASS|0.139|
+ENTRY|comicstrip|image|damaged|PASS|0.101|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|scenes|image|good|PASS|0.128|
+ENTRY|scenes|image|damaged|PASS|0.092|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|meme|image|good|PASS|0.218|
+ENTRY|meme|image|damaged|PASS|0.103|
+ENTRY|menu|image|good|PASS|0.243|
+ENTRY|menu|image|damaged|PASS|0.141|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|cards|image|good|PASS|0.144|
+ENTRY|cards|image|damaged|PASS|0.090|
+UPG| DIAG| 0 rows of writing, 0 read; as it is, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; as it is, quick: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, plain: 0, sure 0.0
+UPG| DIAG| 0 rows of writing, 0 read; brightened, quick: 0, sure 0.0
+ENTRY|identify|image|good|PASS|0.248|
+ENTRY|identify|image|damaged|PASS|0.081|
+ENTRY|shield|image|good|PASS|0.236|
+ENTRY|shield|image|damaged|PASS|0.196|
+ENTRY|scan|image|good|PASS|0.259|
+ENTRY|scan|image|damaged|PASS|0.143|
