@@ -1,0 +1,15 @@
+45 sh.dex
+u2
+u2.apk
+ package:com.tenzy.toolkit
+
+/tmp/sh/classes.dex: 1 file pushed, 0 skipped. 11.0 MB/s (3336 bytes in 0.000s)
+
+image/jpeg shared: 0
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Looking for receipts… | 0.0 | You can pick a job now | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when | Read the text | The words in all of them, together | Words into another language | Read, then translated for you
+WAITED IN VAIN for ['186.38|excel|sheet']
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Receipts to Excel | One row for each receipt, all in one sheet | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when | Read the text | The words in all of them, together | Words into another language | Read, then translated for you | Scan it as a document | Straight, clean and searchable | Change its format
+Make them smaller | Each one under 1 MB, easy to send | Remove the location | Copies that don't say where or when | Read the text | The words in all of them, together | Words into another language | Read, then translated for you | Scan it as a document | Straight, clean and searchable | Change its format | JPG, PNG, WebP or PDF | Hide faces and location | A copy that's safe to post | Make a collage | 2 to 12 photos in one designed picture | Make a comic | 1 to 4 photos into a comic with speech bubbles | Find my subscriptions | Find what you pay for, cancel the rest | List what I own | What you own, ready for insurance
+True
+
+[168 s]
