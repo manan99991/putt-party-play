@@ -1,0 +1,17 @@
+/tmp/android-runner/emu-crash-37.3.10.db:
+settings.dat
+attachments
+new
+completed
+pending
+[   16.101031] Adding 3145724k swap on /swapfile.  Priority:-1 extents:17 across:154894336k SS
+[   48.855087] hv_balloon: Max. dynamic memory size: 16384 MB
+[  323.495006] /proc/cgroups lists only v1 controllers, use cgroup.controllers of root cgroup for v2 info
+[  660.575282] kvm: kvm [29194]: vcpu0, guest rIP: 0xffffffff92c03a51 Unhandled WRMSR(0xc0010007) = 0xffff
+True 45 sh.dex
+u2
+u2.apk
+ package:com.tenzy.toolkit
+
+
+[51 s]
