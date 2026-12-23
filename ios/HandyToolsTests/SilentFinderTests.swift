@@ -12,7 +12,9 @@ import PDFKit
 
     func testAPhotoNobodyLookedAtIsNotAPhotoWithoutFaces() async throws {
         let img = try person()
-        for (what, silent) in [(Set<Scrubber.Missed>([.faces]), faces), ([.text], words), ([.faces, .text], { _ in true })] as [(Set<Scrubber.Missed>, (VNRequest) -> Bool)] {
+        let onlyFaces: Set<Scrubber.Missed> = [Scrubber.Missed.faces], onlyText: Set<Scrubber.Missed> = [Scrubber.Missed.text]
+        let cases: [(Set<Scrubber.Missed>, (VNRequest) -> Bool)] = [(onlyFaces, self.faces), (onlyText, self.words), (onlyFaces.union(onlyText), { _ in true })]
+        for (what, silent) in cases {
             Scrubber.silent = silent
             let d = Scrubber.detect(img); XCTAssertEqual(d.missed, what)
             // The step in every built tool: no file comes out, and why is said.
@@ -24,7 +26,7 @@ import PDFKit
         Scrubber.silent = faces
         guard case .failure(.invalid) = await ChainRunner.apply(ChainStep(block: .emojiFaces, settings: [:]), to: .image(img)) else { return XCTFail("emoji over faces nobody looked for") }
         Scrubber.silent = nil
-        XCTAssertEqual(Scrubber.detect(img).missed, [], "with the finder back, the same photo is checked")
+        XCTAssertTrue(Scrubber.detect(img).missed.isEmpty, "with the finder back, the same photo is checked")
     }
     func testAVideoIsNotCleanUntilEveryMomentWasLookedAt() async throws {
         let made = await SampleAssets.movie(), film = try XCTUnwrap(made)
