@@ -10,35 +10,14 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.KilledOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.KilledOnDeviceTest.a_before(KilledOnDeviceTest.kt:38)
-
-INSTRUMENTATION_STATUS: stream=
-Error in a_before(com.handytools.app.KilledOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.KilledOnDeviceTest.a_before(KilledOnDeviceTest.kt:38)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=a_before
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 76.644
-There was 1 failure:
-1) a_before(com.handytools.app.KilledOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.KilledOnDeviceTest.a_before(KilledOnDeviceTest.kt:38)
+Time: 27.588
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
