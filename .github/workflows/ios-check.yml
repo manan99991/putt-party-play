@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Room for it on this Mac?
-        run: bash ../.github/tools/room.sh 15      # not measured yet: 15 is a careful guess until a run has logged its peak
+        run: bash ../.github/tools/room.sh 7       # measured on 23 Dec: a build and a long list of tests took 4 GB at their peak
       - name: One Share button in the whole app
         run: bash ../.github/tools/one-share-button.sh
       - name: No wait without a limit
@@ -104,7 +104,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: Room for it on this Mac?
-        run: bash ../.github/tools/room.sh 12
+        run: bash ../.github/tools/room.sh 9
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { name: checkbuild, path: ios }

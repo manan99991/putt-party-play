@@ -16,7 +16,7 @@ struct PDFProtectView: View {
     @State private var sourceLocked = false
     @State private var fileName = "Document"
     @State private var mode: Mode = .protect
-    @State private var useMark = true
+    @State private var useMark = false       // only when it's switched on: someone who wants a password doesn't expect CONFIDENTIAL across every page
     @State private var useLock = true
     @State private var prot = PDFSecure.Protection(watermark: "CONFIDENTIAL")
     @State private var livePreview: UIImage?

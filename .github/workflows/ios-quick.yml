@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - name: Room for it on this Mac?
-        run: bash ../.github/tools/room.sh 15
+        run: bash ../.github/tools/room.sh 7
       - name: Select newest Xcode
         # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
         # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
