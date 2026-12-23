@@ -35,7 +35,7 @@ enum PhotoSweep {
 
     /// `found` is called for every photo as soon as it's been looked at, and may take its time: other photos go on meanwhile.
     /// `stuck`: the photos iCloud didn't hand over.
-    static func look(_ photos: [SweepPhoto], cache: [String: PhotoFinder.Seen], limits: Limits = Limits(), bar: LiveBar,
+    static func look(_ photos: [SweepPhoto], cache: [String: PhotoFinder.Seen], limits: Limits = Limits(), forReceipts: Bool = false, bar: LiveBar,
                      found: @escaping @Sendable (SweepPhoto, PhotoFinder.Seen, _ cloud: Bool) async -> Void = { _, _, _ in }) async -> (cache: [String: PhotoFinder.Seen], stuck: [String]) {
         var cache = cache, later: [SweepPhoto] = [], stuck: [String] = [], looked = 0
         let n = photos.count
@@ -54,7 +54,7 @@ enum PhotoSweep {
                         let wait = cloud ? limits.cloud : limits.local
                         switch await p.load(720, cloud, wait) {
                         case .image(let img):
-                            guard let s = await PhotoFinder.look(at: img, modified: p.modified, screenshot: p.screenshot, sharper: { side in
+                            guard let s = await PhotoFinder.look(at: img, modified: p.modified, screenshot: p.screenshot, forReceipts: forReceipts, sharper: { side in
                                 if case .image(let big) = await p.load(side, cloud, wait) { return big }; return nil }) else { return .missed(p.id) }
                             await found(p, s, cloud); return .seen(p.id, s)
                         case .cloudOnly, .failed: return cloud ? .missed(p.id) : .cloud(p)

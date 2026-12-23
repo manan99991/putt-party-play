@@ -45,7 +45,7 @@ final class SendSheetTests: XCTestCase {
     }
     func testFromMyStuff() { seed(); start("mystuff"); reach(app.descendants(matching: .any)["mine-sheets"].firstMatch, "My sheets from My stuff"); sendTwice("My stuff") }
     /// Inside a page that itself slid up: where a SwiftUI share link used to lose its page.
-    func testFromMyTools() { seed(); start("mytools"); reach(app.staticTexts["My sheets"].firstMatch, "My sheets from My tools"); sendTwice("My tools") }
+    func testFromMyTools() { seed(); app = .tenzy(); app.launchArguments = ["-route", "mystuff", "-uitest", "-seedtool", "-seedsheet"]; app.launch(); reach(app.descendants(matching: .any)["mine-mytools"].firstMatch, "My tools"); reach(app.staticTexts["My sheets"].firstMatch, "My sheets from My tools"); sendTwice("My tools") }
     /// The way he went: Smart autoruns, a receipt found, checked, added, Open my sheets.
     func testFromAReceiptJustAdded() {
         app = .tenzy(); app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt", "-seedsheet"]

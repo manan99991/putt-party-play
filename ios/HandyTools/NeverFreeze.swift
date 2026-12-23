@@ -78,6 +78,7 @@ final class LiveBar: @unchecked Sendable {
     private struct Going { let from: Date; let limit: Double; let worth: Double }
     private let lock = NSLock(), report: (Double, String) -> Void
     private var total: Double, done = 0.0, going: [String: Going] = [:], words = "", shown = 0.0, ticker: DispatchSourceTimer?
+    private var last = "", changed = Date()
     init(total: Double, _ report: @escaping (Double, String) -> Void) {
         self.total = max(1, total); self.report = report
         let t = DispatchSource.makeTimerSource(queue: .global(qos: .userInitiated))
@@ -89,7 +90,13 @@ final class LiveBar: @unchecked Sendable {
         let part = going.values.reduce(0.0) { $0 + $1.worth * min(0.9, now.timeIntervalSince($1.from) / max(0.1, $1.limit) * 0.9) }
         shown = max(shown, min(0.99, (done + part) / total)); return shown
     }
-    private func tick() { lock.lock(); let v = value(Date()), w = words; lock.unlock(); report(max(0.01, v), w) }
+    /// One slow thing (a model that takes its time) can hold the percentage: after two seconds and a half the seconds are counted beside the words.
+    private func tick() {
+        lock.lock(); let now = Date(), v = value(now); var w = words
+        let key = "\(Int(v * 100)) \(w)"; if key != last { last = key; changed = now }
+        let still = now.timeIntervalSince(changed); if still > 2.5, !w.isEmpty { w += " · \(Int(still)) s" }
+        lock.unlock(); report(max(0.01, v), w)
+    }
     func say(_ w: String) { lock.lock(); words = w; lock.unlock(); tick() }
     func begin(_ id: String, limit: Double, worth: Double = 1) { lock.lock(); going[id] = Going(from: Date(), limit: limit, worth: worth); lock.unlock() }
     /// Put off till later: what it had moved stays on the bar, but it no longer moves it.

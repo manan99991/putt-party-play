@@ -229,11 +229,13 @@ enum SmartReceipts {
                        found: @escaping @Sendable (Entry) -> Void = { _ in }, progress: ((Double, String) -> Void)? = nil) async -> Found {
         let bar = LiveBar(total: Double(photos.count) + 2 * Double(pdfs.count)) { f, w in progress?(f, w) }
         let box = Box()
-        let looked = await PhotoSweep.look(photos, cache: cache ?? PhotoFinder.loadCache(), limits: limits, bar: bar) { p, seen, cloud in
+        // Quick looks made for receipts leave out faces and codes, so they're kept with the readings, not in the cache other tools share.
+        let known = cache ?? PhotoFinder.loadCache().merging(reads.looks()) { full, _ in full }
+        let looked = await PhotoSweep.look(photos, cache: known, limits: limits, forReceipts: true, bar: bar) { p, seen, cloud in
             guard PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { return }
             if let e = await read(p, seen: seen, cloud: cloud, wait: limits.cloud, reads: reads), box.add(e) { found(e) }
         }
-        if cache == nil { PhotoFinder.saveCache(looked.cache) }
+        reads.keep(looked.cache.filter { known[$0.key] != $0.value })
         reads.save()
         for u in pdfs {
             if Task.isCancelled { break }
@@ -276,13 +278,16 @@ enum SmartReceipts {
 
     /// Full readings kept, so a second run is instant. A photo edited since is read again.
     final class ReadCache: @unchecked Sendable {
-        static let shared = ReadCache(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("receipt-reads-v1.json"))
+        static let shared = ReadCache(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("receipt-reads-v2.json"))
         struct Read: Codable { var modified: Double; var entry: Entry? }
-        private let url: URL?, lock = NSLock(); private var all: [String: Read]?
+        private struct Kept: Codable { var reads: [String: Read] = [:]; var looks: [String: PhotoFinder.Seen] = [:] }
+        private let url: URL?, lock = NSLock(); private var all: Kept?
         init(_ url: URL?) { self.url = url }
-        private func loaded() -> [String: Read] { if let all { return all }; let d = url.flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([String: Read].self, from: $0) } ?? [:]; all = d; return d }
-        func get(_ id: String, _ modified: Double) -> Read? { lock.lock(); defer { lock.unlock() }; return loaded()[id].flatMap { $0.modified == modified ? $0 : nil } }
-        func put(_ id: String, _ modified: Double, _ e: Entry?) { lock.lock(); _ = loaded(); all?[id] = Read(modified: modified, entry: e); lock.unlock() }
+        private func loaded() -> Kept { if let all { return all }; let d = url.flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode(Kept.self, from: $0) } ?? Kept(); all = d; return d }
+        func get(_ id: String, _ modified: Double) -> Read? { lock.lock(); defer { lock.unlock() }; return loaded().reads[id].flatMap { $0.modified == modified ? $0 : nil } }
+        func put(_ id: String, _ modified: Double, _ e: Entry?) { lock.lock(); _ = loaded(); all?.reads[id] = Read(modified: modified, entry: e); lock.unlock() }
+        func looks() -> [String: PhotoFinder.Seen] { lock.lock(); defer { lock.unlock() }; return loaded().looks }
+        func keep(_ new: [String: PhotoFinder.Seen]) { guard !new.isEmpty else { return }; lock.lock(); _ = loaded(); all?.looks.merge(new) { _, n in n }; lock.unlock() }
         func save() { lock.lock(); let a = all; lock.unlock(); if let url, let a, let d = try? JSONEncoder().encode(a) { try? d.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) } }
     }
 

@@ -12,7 +12,7 @@ import FoundationModels
 /// that isn't in the text is thrown away, so it can never invent an amount — the worst thing an expense tool could do.
 enum ReceiptAI {
     /// Rules first (instant, every phone), then the model's reading laid over it where it's grounded.
-    static func read(_ text: String, timeout: TimeInterval = 12) async -> DataGrab.Receipt {
+    static func read(_ text: String, timeout: TimeInterval = 8) async -> DataGrab.Receipt {
         var r = await reading(text, timeout: timeout)
         // A form's own words ("Shop Name") are not a shop.
         if ExpenseCheck.isPlaceholder(r.merchant) { r.merchant = "" }
@@ -98,7 +98,10 @@ enum ReceiptAI {
         let trimmed = String(text.prefix(5000))
         guard !trimmed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         // 23 Dec: raced in a task group before, which waits for the loser too: a model that never answered held the receipt for good.
-        return await Deadline.wait(for: .intelligence, timeout) { () -> Reading? in
+        // Once it hasn't answered, the next receipts don't each wait for it again: the rules read them, and it's asked again in two minutes.
+        guard Rest.shared.awake else { return nil }
+        let from = Date()
+        let answer = await Deadline.wait(for: .intelligence, timeout) { () -> Reading? in
             let instructions = """
             You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
             often on separate lines. Work out which printed number is which. The total is what the customer paid in \
@@ -109,6 +112,15 @@ enum ReceiptAI {
             return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
                            items: out.items.map { ($0.name, $0.amount) })
         } ?? nil
+        if answer == nil, !Task.isCancelled, Date().timeIntervalSince(from) > timeout - 0.2 { Rest.shared.begin() }
+        return answer
     }
     #endif
+
+    private final class Rest: @unchecked Sendable {
+        static let shared = Rest()
+        private let lock = NSLock(); private var until = Date.distantPast
+        var awake: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
+        func begin() { lock.lock(); until = Date().addingTimeInterval(120); lock.unlock() }
+    }
 }

@@ -261,7 +261,7 @@ enum PhotoFinder {
 
     /// The quick look at one small picture; `sharper` gets it bigger when it's packed with small writing. nil when Vision didn't
     /// answer in time: it isn't remembered, so it's looked at again next time.
-    static func look(at img: UIImage, modified: Double, screenshot shot: Bool, sharper: @escaping @Sendable (CGFloat) async -> UIImage?) async -> Seen? {
+    static func look(at img: UIImage, modified: Double, screenshot shot: Bool, forReceipts brief: Bool = false, sharper: @escaping @Sendable (CGFloat) async -> UIImage?) async -> Seen? {
         guard let cg = img.cgImage else { return nil }
         let seen = await Deadline.wait(for: .vision) { await OffPool.run { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
             let cls = VNClassifyImageRequest()
@@ -272,15 +272,17 @@ enum PhotoFinder {
             // Each look on its own (5 Dec): one batch meant that when the scene classifier couldn't load its model (it can't
             // in the simulator, and can fail on a phone short of memory), the text, face and code looks came back empty
             // too, so a business card or receipt photo scored zero and the autoruns found nothing.
-            for r in [lines, face, code] as [VNRequest] { try? handler.perform([r]) }
+            // Looking for receipts only, faces and codes don't matter, and a picture with hardly any writing isn't read at all:
+            // that's most of a camera roll, passed in a fraction of the time.
+            for r in (brief ? [lines] : [lines, face, code]) as [VNRequest] { try? handler.perform([r]) }
             // A classifier that couldn't load isn't loaded again for every photo: that's most of a photo's time, for nothing.
-            if ClassifierState.shared.usable { do { try handler.perform([cls]); ClassifierState.shared.worked() } catch { ClassifierState.shared.failed() } }
+            if ClassifierState.shared.usable, !brief || (lines.results?.count ?? 0) >= 5 { do { try handler.perform([cls]); ClassifierState.shared.worked() } catch { ClassifierState.shared.failed() } }
             let labels = (cls.results ?? []).filter { $0.confidence > 0.25 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             // Only photos with real writing on them are read word by word — carefully, in whatever language it's in
             // (a Chinese menu read by the quick English-only pass came back empty).
             var text = ""
             let found = lines.results?.count ?? 0
-            if found >= 3 {
+            if found >= (brief ? 5 : 3) {
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
                 try? handler.perform([txt])
@@ -292,7 +294,8 @@ enum PhotoFinder {
         // A page packed with small writing (a menu board, a full menu, a statement) is unreadable at 720 px: read it
         // again sharper, so what's on it is actually known (23 Nov: menu boards weren't found).
         var text = quick.text
-        if quick.dense, text.count < 900, let big = await sharper(1800), let bcg = big.cgImage {
+        let enough = brief && score(Seen(modified: modified, labels: quick.labels, text: text, faces: 0, codes: 0, screenshot: shot), for: .receipt) >= threshold   // a receipt is read in full anyway
+        if quick.dense, text.count < 900, !enough, let big = await sharper(1800), let bcg = big.cgImage {
             text = await Deadline.wait(for: .vision) { await OffPool.run { () -> String in
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
