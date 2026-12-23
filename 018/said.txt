@@ -1,0 +1,11 @@
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+0  Downloading the Spanish pack (one-time, about 30 MB) — after this it works offline. | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translating…} | Translating… 
+3  Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish | ¿Dónde está la farmacia más cercana? | {Speak} | Speak | {Copy} | Copy | {Share}
+
+## scan
+{Back} | Scan a document | Scan a document | Paper into a clean PDF, or join and split PDFs | {Capture, selected} | {Scan} | {Merge & split} | {Word Finder} | Point the camera at a receipt, card, flyer, sign or document. | Tenzy works out what it is and offers the next step. | {📷 Take photo} | 📷 Take photo | {🖼 Library} | 🖼 Library | OR TRY A SAMPLE | {Receipt} | {Business card} | {Event flyer} | {Document} | Read on your phone. Nothing is uploaded.
+This app can only access the photos you select | Recent | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Photo taken on Dec 23, 2026, 5:47:39 PM} | {Cancel} | {Photos} | Photos | {Albums} | Albums
+
+[150 s]
