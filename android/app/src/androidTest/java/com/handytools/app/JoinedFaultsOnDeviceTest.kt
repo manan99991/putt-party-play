@@ -10,7 +10,6 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -56,6 +55,7 @@ class JoinedFaultsOnDeviceTest {
     @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; PaperFinds.standIn = null; PaperFinds.patience = 180_000L; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
 
     private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
+    private fun sh(c: String): String = android.os.ParcelFileDescriptor.AutoCloseInputStream(inst.uiAutomation.executeShellCommand(c)).bufferedReader().use { it.readText() }
     private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited")
@@ -203,9 +203,14 @@ class JoinedFaultsOnDeviceTest {
         assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
         send(shut, type = "application/pdf"); until { says("locked with a password") && tag("file-open") }
         rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
-        rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performScrollTo().performClick(); until { tag("pdf-pick-note") }
-        rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); Thread.sleep(800); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
-        rule.onNode(hasTestTag("pdf-password")).performImeAction(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+        // Typed with keys, once the keyboard is up, as a person would.
+        rule.onNode(hasTestTag("pdf-password")).performScrollTo().performClick(); until { sh("dumpsys input_method").contains("mInputShown=true") }; rule.waitForIdle()
+        fun typed(n: Int) = until { rule.onNode(hasTestTag("pdf-password")).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text.length == n }
+        sh("input text wrong"); typed(5); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed().performClick(); until { tag("pdf-pick-note") }
+        sh("input keyevent 67 67 67 67 67"); typed(0); sh("input text maple7"); typed(6); rule.waitForIdle(); Shots.save("joined-keyboard"); rule.onNode(hasTestTag("pdf-unlock")).assertIsDisplayed()
+        // The button and the keyboard's tick, turn about.
+        if (go % 2 == 0) rule.onNode(hasTestTag("pdf-unlock")).performClick() else sh("input keyevent 66")
+        until { tag("pdf-page") }; Shots.save("joined-unlocked")
         }
     }
 

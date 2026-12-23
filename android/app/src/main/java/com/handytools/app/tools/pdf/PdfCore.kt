@@ -122,13 +122,15 @@ fun PdfPassword(f: File, called: String, why: String, onOpen: (Uri) -> Unit) {
     fun go() {
         if (password.isEmpty() || busy) return
         busy = true
+        val tried = password          // what was in the box when it was sent, whatever is typed meanwhile
         scope.launch {
             val out = File(File(ctx.cacheDir, "unlocked").also { it.mkdirs() }, called.replace("/", "-") + ".pdf")
-            val ok = withContext(Dispatchers.IO) { PdfSecure.unlock(ctx, f, password, out) }
+            val ok = withContext(Dispatchers.IO) { PdfSecure.unlock(ctx, f, tried, out) }
             busy = false
+            android.util.Log.i("NEWWORK", "NEWWORK|unlock|" + when (ok) { true -> "opened"; null -> "not the password"; false -> "couldn't be read" })
             when (ok) {
                 true -> { f.delete(); onOpen(Uri.fromFile(out)) }
-                null -> note = "That password didn't open it — check it and try again."
+                null -> if (password == tried) note = "That password didn't open it — check it and try again."
                 false -> note = "That password is right, but the file couldn't be read. It may be damaged."
             }
         }

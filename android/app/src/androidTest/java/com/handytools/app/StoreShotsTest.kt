@@ -131,17 +131,15 @@ class StoreShotsTest {
         val big = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 25f; isFakeBoldText = true; color = Color.BLACK }; val t = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 14.5f; color = Color.rgb(40, 40, 48) }; var y = 78f
         pg.canvas.drawColor(Color.WHITE); pg.canvas.drawText("Room rental agreement", 52f, y, big); y += 40
         for (l in listOf("Between Lakeside Rooms and Sam Taylor", "", "The room: 12 Harbour Street, second floor, front", "From 1 February 2027 for twelve months", "Rent: 640.00 a month, on the first of each month", "Deposit: 640.00, given back within 14 days of leaving", "", "Heating, water and internet are included.", "Either side can end this with one month's notice, in writing.", "The room is handed back clean and with both keys.", "", "Both sides have read this and agree to it.")) { pg.canvas.drawText(l, 52f, y, t); y += 27 }
-        pg.canvas.drawText("Signature: ______________________     Date: ______________", 52f, y + 70, t); doc.finishPage(pg); f.outputStream().use { doc.writeTo(it) }; doc.close()
+        pg.canvas.drawText("Signature: ______________________________        Date: ______________", 52f, y + 70, t); doc.finishPage(pg); f.outputStream().use { doc.writeTo(it) }; doc.close()
         val ink = Bitmap.createBitmap(900, 300, Bitmap.Config.ARGB_8888); Canvas(ink).drawText("Sam Taylor", 40f, 200f, Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 170f; color = Color.rgb(24, 40, 130); typeface = android.graphics.Typeface.create("cursive", android.graphics.Typeface.NORMAL) })
         com.handytools.app.tools.pdf.SavedSignature.save(ctx, ink)
         try { page("pdfsign", f); tap("sign-auto"); until { says("Signed 1") }; tap("sign-go"); until { says("placed") && !there("sign-go") }; live(2_500); shoot("6-sign") } finally { File(ctx.filesDir, "signature.png").delete() }
     }
+    /** What was asked for, as the numbered plan to agree to: the whole page fits. */
     @Test fun s7BuiltTool() {
-        val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
-        val c = Chain("store-tool", "Hide, shrink, PDF", listOf(Step(Block.HIDE_SENSITIVE), Step(Block.SHRINK, mapOf("mb" to "2")), Step(Block.PHOTO_PDF)))
-        val f = asset("tools-a/letter.jpg")
-        s.onActivity { a -> a.enableEdgeToEdge(); a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { UnderClock { ChainRunScreen(c, initial = Share.address(ctx, f)) {} } } } }) }
-        until(120_000) { there("run-preview") }; live(4_000); shoot("7-built")
+        inst.runOnMainSync { com.handytools.app.tools.builder.BuilderHandoff.ask = "hide the faces in my photo, make it smaller than 2 MB and turn it into a pdf" }
+        page("builder"); until { there("plan-page") }; live(2_000); shoot("7-built")
     }
     @Test fun s8HidePrivate() { page("scrubber", asset("tools-a/letter.jpg")); until(90_000) { says("Hiding") }; live(6_000); shoot("8-private") }
 }
