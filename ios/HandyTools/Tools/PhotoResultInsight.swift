@@ -23,6 +23,7 @@ struct PhotoResultInsight: View {
     @State private var map: UIImage?
     @State private var faces = 0
     @State private var texts = 0
+    @State private var unchecked = false
     @State private var holding = false
 
     private var beforeImage: UIImage? { UIImage(data: original) }
@@ -34,6 +35,7 @@ struct PhotoResultInsight: View {
             sizeCard
             if stripped { removedCard }
             if faces + texts > 0, let hideFaces { stillShowing(hideFaces) }
+            else if unchecked { Label(L("Tenzy couldn't check this photo for faces and numbers just now. Look it over before you send it."), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
             compare
         }
         .task(id: result.count) { await read() }
@@ -142,7 +144,7 @@ struct PhotoResultInsight: View {
         if stripped, let c = before.coordinate { map = await Scrubber.mapSnapshot(c) }
         if let img = afterImage {
             let found = await Task.detached(priority: .utility) { Scrubber.detect(img.resized(maxDimension: 1600)) }.value
-            faces = found.faces.count; texts = found.text.filter(\.personal).count
+            unchecked = !found.missed.isEmpty; faces = found.faces.count; texts = found.text.filter(\.personal).count
         }
     }
 

@@ -118,8 +118,8 @@ struct StitchView: View {
                     Task {
                         let r = await Task.detached(priority: .userInitiated) { StitchExtras.hidePersonal(src) }.value
                         hiding = false
-                        guard let r else { return }
-                        hiddenCount = r.hidden
+                        guard let r else { errorText = "Couldn't check for faces and numbers just now, so nothing was hidden. Try again."; return }
+                        errorText = nil; hiddenCount = r.hidden
                         guard r.hidden > 0 else { return }
                         self.result = r.image
                         resultPNG = await Task.detached(priority: .userInitiated) { r.image.pngData() }.value

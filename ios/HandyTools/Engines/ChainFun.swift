@@ -22,7 +22,9 @@ enum ChainFun {
 
         case (.emojiFaces, .image(let img)):
             let base = img.normalizedUp()
-            let faces = faceRects(base)
+            let look = Scrubber.lookForFaces(in: base)
+            guard look.looked else { return .failure(.invalid(Scrubber.notChecked)) }
+            let faces = faceRects(base, look.rects)
             guard !faces.isEmpty else {
                 return .failure(.invalid("Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera."))
             }
@@ -105,12 +107,12 @@ enum ChainFun {
     // MARK: emoji over faces
 
     /// Every face in the picture, in its own pixels, counted from the top-left corner.
-    static func faceRects(_ image: UIImage) -> [CGRect] {
+    static func faceRects(_ image: UIImage, _ seen: [CGRect]? = nil) -> [CGRect] {
         // Shares the Privacy Scrubber's stronger detector (latest face model + a body-detection safety
         // net), so Emoji covers the same faces a privacy scrub does — no one left showing. Normalized
         // top-left rects are scaled to pixels for drawing.
         let px = pixels(image)
-        return Scrubber.faces(in: image).map { CGRect(x: $0.minX * px.width, y: $0.minY * px.height, width: $0.width * px.width, height: $0.height * px.height) }
+        return (seen ?? Scrubber.faces(in: image)).map { CGRect(x: $0.minX * px.width, y: $0.minY * px.height, width: $0.width * px.width, height: $0.height * px.height) }
     }
 
     /// The emoji drawn over each face, a little bigger than the face so none of it shows round the edge.

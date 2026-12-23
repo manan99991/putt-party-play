@@ -22,7 +22,8 @@ struct StudioView: View {
         try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([r])
         return (r.results ?? []).contains { $0.boundingBox.width * $0.boundingBox.height > 0.01 }
     }
-    private enum Output { case png(Data), jpg(Data), heic(Data)
+    private enum Output: KeptResult { case png(Data), jpg(Data), heic(Data)
+        var keep: [KeepItem] { [.data(data, name: "Studio", ext: kind.lowercased())] }
         var data: Data { switch self { case .png(let d), .jpg(let d), .heic(let d): return d } }
         var kind: String { switch self { case .png: return "PNG"; case .jpg: return "JPG"; case .heic: return "HEIC" } }
     }

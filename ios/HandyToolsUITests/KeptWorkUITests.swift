@@ -41,4 +41,17 @@ final class KeptWorkUITests: XCTestCase {
         leaveAndComeBack(app, "studio", wait: 6)
         XCTAssertTrue(app.descendants(matching: .any)["studio-result"].firstMatch.waitForExistence(timeout: 30), "the finished photo is gone after Back")
     }
+    /// A finder that never answers: the page says so, offers another try and hiding by hand, and never calls the photo clean.
+    func testAPhotoThatCouldntBeCheckedIsNeverCalledClean() {
+        let app = XCUIApplication.tenzy(); app.launchArguments = ["-route", "scrub", "-uitest", "-sample", "-silentfinder"]; app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["scrub-missed"].firstMatch.waitForExistence(timeout: 30), "nothing says it couldn't look")
+        XCTAssertTrue(app.buttons["scrub-look-again"].exists)
+        let run = app.buttons["scrub-run"].firstMatch; XCTAssertTrue(run.exists); XCTAssertFalse(run.isEnabled, "a copy can be made without a look or a mark")
+        let page = app.descendants(matching: .any)["scrub-page"].firstMatch
+        for _ in 0..<4 where !page.isHittable { app.swipeUp() }
+        page.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.3)).press(forDuration: 0.15, thenDragTo: page.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5)))
+        XCTAssertTrue(run.waitForExistence(timeout: 3) && run.isEnabled); XCTAssertEqual(run.label, "Cover what I marked"); run.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["scrub-by-hand"].firstMatch.waitForExistence(timeout: 20), "the copy doesn't say what wasn't checked")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'clean copy ready'")).firstMatch.exists)
+    }
 }

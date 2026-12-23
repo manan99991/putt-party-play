@@ -94,6 +94,7 @@ enum StitchExtras {
             let h = min(sliceH, H - y)
             if let piece = cg.cropping(to: CGRect(x: 0, y: y, width: W, height: h)) {
                 let hits = Scrubber.detect(UIImage(cgImage: piece))
+                guard hits.missed.isEmpty else { return nil }      // a part nobody looked at is never called hidden
                 for r in hits.faces + hits.text.filter(\.personal).map(\.rect) {
                     rects.append(CGRect(x: r.minX, y: (y + r.minY * h) / H, width: r.width, height: r.height * h / H))
                 }

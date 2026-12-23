@@ -5,6 +5,13 @@ HandyToolsUITests/KeptWorkUITests
 HandyToolsTests/NoTrackingTests
 HandyToolsTests/ManyReceiptsTests
 HandyToolsUITests/PurchaseScreenTests
+HandyToolsTests/SilentFinderTests
 HandyToolsTests/ScrubberStyleTests
+HandyToolsTests/ToolOutputGapTests
+HandyToolsTests/ToolOutputQualityTests
+HandyToolsTests/KeptResultsTests
+HandyToolsTests/ChainRunnerTests
+HandyToolsTests/RedactProofTests
+HandyToolsTests/StrengthFormTests
 HandyToolsUITests/ManyReceiptsUITests
 HandyToolsTests/FlowMatrixTests

@@ -42,9 +42,11 @@ enum RunHistory {
     static func url(_ item: HistoryItem, _ file: String) -> URL { folder.appendingPathComponent(item.id, isDirectory: true).appendingPathComponent(file) }
     static func urls(_ item: HistoryItem) -> [URL] { item.files.map { url(item, $0) }.filter { FileManager.default.fileExists(atPath: $0.path) } }
 
-    /// The newest first, at most `limit`. Pure, so it is unit-tested.
+    /// The newest first, at most `limit`, and the last one of every tool whatever its age: a finished result waits until it's cleared.
     static func kept(_ items: [HistoryItem], limit: Int = limit) -> [HistoryItem] {
-        Array(items.sorted { $0.when > $1.when }.prefix(max(0, limit)))
+        guard limit > 0 else { return [] }
+        var tools = Set<String>()
+        return items.sorted { $0.when > $1.when }.enumerated().filter { i, x in tools.insert(x.tool).inserted || i < limit }.map(\.element)
     }
 
     /// Keeps a copy of what a run made. Never fails the run: anything that can't be copied is simply not kept.

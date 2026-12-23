@@ -207,15 +207,17 @@ struct FaceEmojiView: View {
         let img = raw.resized(maxDimension: 3000).normalizedUp()
         photo = img; finding = true
         Task {
-            let found: [CGRect] = await Task.detached(priority: .userInitiated) {
-                guard let cg = img.cgImage else { return [] }
-                return Scrubber.thoroughFaces(cg).map { $0.insetBy(dx: -$0.width * 0.08, dy: -$0.height * 0.1) }
+            let (found, looked): ([CGRect], Bool) = await Task.detached(priority: .userInitiated) {
+                guard let cg = img.cgImage else { return ([], false) }
+                let f = Scrubber.everyFace(cg)
+                return (f.rects.map { $0.insetBy(dx: -$0.width * 0.08, dy: -$0.height * 0.1) }, f.looked)
             }.value
             await MainActor.run {
                 guard photo === img else { return }   // a newer photo is being searched
                 finding = false
                 covers = found.map { FaceCover(rect: $0, emoji: current) }
-                addMode = found.isEmpty
+                addMode = found.isEmpty || !looked
+                if !looked { errorText = "Tenzy couldn't check the whole photo for faces just now. Tap any face that's still showing to cover it." }
             }
         }
     }

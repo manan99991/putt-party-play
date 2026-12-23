@@ -39,6 +39,13 @@ enum KeepFiles {
         return recorded.insert(key).inserted
     }
 
+    /// Into My stuff › Results at once, for a job that ended while its page was closed: nobody sees the page that would have done it.
+    static func record(_ items: [KeepItem], tool: String) {
+        let urls = items.compactMap(url)
+        guard !urls.isEmpty, firstSighting(urls) else { return }
+        Task.detached(priority: .utility) { RunHistory.add(Outbox(files: urls), tool: tool) }
+    }
+
     /// Pictures and videos go to Photos; everything else to Files.
     static func belongsInPhotos(_ urls: [URL]) -> Bool {
         !urls.isEmpty && urls.allSatisfy { u in

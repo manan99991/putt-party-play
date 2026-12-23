@@ -158,7 +158,11 @@ struct PDFRedactView: View {
             .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             if let proof {
-                if proof.stillFound.isEmpty {
+                if proof.stillFound.isEmpty, proof.unread > 0 {
+                    Label(L("The boxes are burned in, but Tenzy couldn't read the finished file just now to prove it. Look it over before you send it."), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+                    Button(L("Try again")) { let b = (0..<pages.count).map { boxesByPage[$0] ?? [] }, p = pages; Task { @MainActor in await prove(p, b, out) } }.compactButton()
+                } else if proof.stillFound.isEmpty {
                     Label(proof.checked == 0 ? L("Checked: nothing readable was under the boxes.") : "\(L("Proved: searched the finished file for all")) \(proof.checked) \(L("hidden words — none can be found."))",
                           systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success).frame(maxWidth: .infinity, alignment: .leading)
                 } else {
@@ -208,23 +212,32 @@ struct PDFRedactView: View {
             working = false
             guard let out else { return }
             // Prove it: every word that was under a box, searched for in the finished file.
-            proof = await Task.detached(priority: .utility) { RedactFinder.proof(hidden: RedactFinder.hiddenWords(pages: imgs, boxes: boxes), result: out) }.value
+            await prove(imgs, boxes, out)
         }
+    }
+    /// The words under the boxes, looked for in the finished file. A page the reader gave no answer for proves nothing.
+    private func prove(_ imgs: PageImages, _ boxes: [[CGRect]], _ out: Data) async {
+        proof = nil
+        proof = await Task.detached(priority: .utility) { () -> RedactFinder.Proof in
+            let blind = zip(imgs, boxes).filter { !$1.isEmpty && RedactFinder.read($0) == nil }.count
+            var p = RedactFinder.proof(hidden: RedactFinder.hiddenWords(pages: imgs, boxes: boxes), result: out); p.unread += blind; return p
+        }.value
     }
 
     private func findForMe() {
         let imgs = pages
         finding = true; foundNote = nil
         Task { @MainActor in
-            let found = await Task.detached(priority: .userInitiated) { imgs.map { RedactFinder.find($0) } }.value
+            let found = await Task.detached(priority: .userInitiated) { imgs.map { RedactFinder.look($0) } }.value
             var added = 0
+            let blind = found.filter { $0 == nil }.count
             for (i, list) in found.enumerated() {
                 var cur = boxesByPage[i] ?? []
-                for b in list where !cur.contains(where: { RedactFinder.covered(b, by: $0) > 0.6 }) { cur.append(b); added += 1 }
+                for b in list ?? [] where !cur.contains(where: { RedactFinder.covered(b, by: $0) > 0.6 }) { cur.append(b); added += 1 }
                 boxesByPage[i] = cur
             }
             finding = false
-            foundNote = added == 0 ? "Nothing personal found — drag boxes over anything else you want gone."
+            foundNote = blind > 0 ? "Tenzy couldn't read every page just now, so personal details may still be showing. Tap the button again, or drag boxes over them yourself." : added == 0 ? "Nothing personal found — drag boxes over anything else you want gone."
                                    : "Boxed \(added) personal detail\(added == 1 ? "" : "s") — account and card numbers, phones, emails, addresses, IDs. Check each page, tap a box to remove it."
         }
     }

@@ -116,7 +116,7 @@ struct PaperPart: @unchecked Sendable {
     static func several(in img: UIImage) -> [PaperPart] {
         let (page, ocr) = ChainText.readPage(img)
         for kind in [PaperSplit.Of.receipt, .card] {
-            let p = PaperSplit.pieces(page, ocr: ocr, of: kind)
+            let p = PaperSplit.several(in: img, page: page, ocr: ocr, of: kind)
             if p.count > 1 { return p.map { PaperPart(picture: $0, text: ChainText.documentText(DocEngine.recognize($0))) }.filter { !$0.text.isEmpty } }
         }
         return []

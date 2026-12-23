@@ -9,7 +9,10 @@ struct FitItView: View {
     @EnvironmentObject var store: StoreManager
 
     private enum Source: @unchecked Sendable { case image(UIImage), video(URL), pdf(Data) }
-    private enum Output { case data(Data, ext: String), file(URL) }
+    private enum Output: KeptResult {
+        case data(Data, ext: String), file(URL)
+        var keep: [KeepItem] { switch self { case .data(let d, let e): return [.data(d, name: e == "pdf" ? "Fitted PDF" : "Fitted photo", ext: e)]; case .file(let u): return [.file(u)] } }
+    }
 
     @State private var pickedItem: PhotosPickerItem?
     @State private var showFiles = false

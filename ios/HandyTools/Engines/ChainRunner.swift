@@ -888,7 +888,7 @@ enum ChainRunner {
             var text = ChainText.documentText(ocr)
             // Two receipts, or several business cards, in one photo: each read on its own, so nobody's number lands on somebody else.
             for kind in [PaperSplit.Of.receipt, .card] {
-                let each = PaperSplit.pieces(page, ocr: ocr, of: kind)
+                let each = PaperSplit.several(in: img, page: page, ocr: ocr, of: kind)
                 if each.count > 1 { text = each.map { ChainText.documentText(DocEngine.recognize($0)) }.filter { !$0.isEmpty }.joined(separator: PaperSplit.gap); break }
             }
             // Remember how big each piece was printed, so a poster's biggest words can become its title.
@@ -1179,6 +1179,7 @@ enum ChainRunner {
 
         case (.hideSensitive, .image(let img)):
             let hits = Scrubber.detect(img)
+            guard hits.missed.isEmpty else { return .failure(.invalid(Scrubber.notChecked)) }
             let rects = hits.faces + hits.text.filter(\.personal).map(\.rect)
             // Nothing to hide is still a good result: hand back a clean copy rather than an error, and say so with it.
             hidden?.add(rects.count)

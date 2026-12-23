@@ -47,15 +47,37 @@ import UIKit
     /// "Start over", with the page open.
     func startOver(_ name: String) { for (k, b) in boxes where k.hasPrefix(name + ".") { b.stop(); b.reset() } }
 
+    /// What each page calls its finished file, and how it's named in My stuff › Results (as its own Save and Share do).
+    static let results: [String: (tool: String, name: String, ext: String)] = [
+        "PDFConvertView.imageURLs": ("Convert a PDF", "", ""), "PDFConvertView.textURL": ("Convert a PDF", "", ""), "FormatFixView.outputs": ("Format Fixer", "", ""),
+        "AudioConvertView.batchDone": ("Convert audio", "", ""), "AudioConvertView.resultURL": ("Convert audio", "", ""), "AudioCompressView.resultURL": ("Shrink audio", "", ""),
+        "AudioEditView.resultURL": ("Edit audio", "", ""), "AudioCleanView.resultURL": ("Clean up audio", "", ""), "StitchView.resultPNG": ("Long screenshot", "Long screenshot", "png"),
+        "PDFAnnotateView.result": ("Annotate a PDF", L("Annotated PDF"), "pdf"), "PDFFormView.resultURL": ("Fill a form", "", ""), "PDFPagesView.splitURLs": ("Organize PDF pages", "", ""),
+        "PDFPagesView.resultURL": ("Organize PDF pages", "", ""), "SignPDFView.resultURL": ("Sign a PDF", "", ""), "PDFRedactView.result": ("Redact a PDF", L("Redacted PDF"), "pdf"),
+        "ScrubView.videoOutURL": ("Privacy Scrubber", "", ""), "StudioView.output": ("Photo Studio", "Studio", ""), "FitItView.output": ("Fit Under a Limit", "", ""),
+    ]
+    private static func items(_ v: Any, _ as: (tool: String, name: String, ext: String)) -> [KeepItem] {
+        if let r = v as? KeptResult { return r.keep }
+        if let u = v as? URL { return [.file(u)] }
+        if let all = v as? [URL] { return all.map(KeepItem.file) }
+        if let d = v as? Data { return [.data(d, name: `as`.name, ext: `as`.ext)] }
+        return []
+    }
+
     fileprivate func wrote(_ key: String, _ value: Any) {
         guard let dot = key.lastIndex(of: ".") else { return }
         let name = String(key[..<dot]); changed[name] = Date()
+        // Finished with its page closed: kept on the phone too, so it's in Results even after Tenzy itself is closed.
+        if (open[name] ?? 0) == 0, let r = Self.results[key] { KeepFiles.record(Self.items(value, r), tool: r.tool) }
         // A job that ends after its page was closed: said, and tapping it opens the page with the result on it.
         if key.hasSuffix(".working") || key.hasSuffix(".videoWorking"), value as? Bool == false, (open[name] ?? 0) == 0, let p = pages[name], isKept(name) {
             Completion.notifyDone(p.title, ok: nil, open: p.id)
         }
     }
 }
+
+/// A page's own kind of finished result, as the files to keep.
+protocol KeptResult { var keep: [KeepItem] { get } }
 
 @MainActor private protocol KeptValue { func reset(); func stop() }
 @MainActor final class KeptBox<T>: ObservableObject {

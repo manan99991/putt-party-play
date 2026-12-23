@@ -1,4 +1,5 @@
 import UIKit
+import Vision
 
 /// Two receipts laid side by side, or a table of business cards, in ONE photo: which lines belong to which paper. Only cut when each side is
 /// a whole paper of its own; one receipt's names and prices stand apart too, but only one of those sides says "total".
@@ -26,10 +27,22 @@ enum PaperSplit {
     /// Reads a photo that can hold several papers: each with its own picture and words. One when it's one.
     static func read(_ img: UIImage, of kind: Of) -> [(picture: UIImage, text: String)] {
         let (page, ocr) = ChainText.readPage(img)
-        let all = pieces(page, ocr: ocr, of: kind)
+        let all = several(in: img, page: page, ocr: ocr, of: kind)
         print("DIAG| papers: photo \(Int(img.size.width))x\(Int(img.size.height)), read \(Int(page.size.width))x\(Int(page.size.height)), \(ocr.count) lines, \(all.count) \(kind)")
         guard all.count > 1 else { return [(img, ChainText.documentText(ocr))] }
         return all.map { ($0, ChainText.documentText(DocEngine.recognize($0))) }.filter { !$0.text.isEmpty }
+    }
+    /// The papers on the page that was read; or, when the photo was cut to one paper and there is writing left outside it, on the whole
+    /// photo. (23 Dec: the cut kept the upper of two receipts, and the lower one was gone before anything was read.)
+    static func several(in img: UIImage, page: UIImage, ocr: [DocEngine.OCRLine], of kind: Of) -> [UIImage] {
+        let here = pieces(page, ocr: ocr, of: kind)
+        guard page !== img, !ChainText.looksLikeScreenshot(img), rows(img) - rows(page) >= 3 else { return here }
+        let all = pieces(img, ocr: DocEngine.recognize(img), of: kind)
+        return all.count > here.count ? all : here
+    }
+    private static func rows(_ i: UIImage) -> Int {
+        guard let cg = i.normalizedUp().cgImage else { return 0 }
+        let r = VNDetectTextRectanglesRequest(); return VNImageRequestHandler(cgImage: cg, orientation: .up).surely(r) ? (r.results ?? []).count : 0
     }
     /// The words of each paper in a text that "Read text" made.
     static func texts(_ t: String) -> [String] {

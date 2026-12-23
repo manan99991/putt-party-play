@@ -63,6 +63,7 @@ struct ScrubView: View {
 
             if let original {
                 metadataCard
+                if !missed.isEmpty { missedCard }
                 canvas(original)
                 controls
                 LinePhotosPicker(selection: $pickedItem, matching: .any(of: [.images, .videos])) {
@@ -74,20 +75,28 @@ struct ScrubView: View {
 
             if let result {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    if byHand {
+                        Label(L("Copy ready. What you covered is gone for good, and so is the location. Tenzy couldn't check for anything else, so look it over before you send it."), systemImage: "exclamationmark.triangle.fill")
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("scrub-by-hand")
+                    } else {
                     Label(L(covered > 0 ? "Clean copy ready — no location, no metadata, redactions permanent." : "Clean copy ready: the location and other hidden details are gone. Nothing in the picture was covered."), systemImage: covered > 0 ? "checkmark.shield.fill" : "exclamationmark.shield")
                         .font(HandyFont.caption).foregroundStyle(covered > 0 ? HandyColor.success : HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
+                    }
                     if let img = BigPhoto.open(result) {
                         Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 300).frame(maxWidth: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                            .accessibilityLabel(L("The clean copy")).accessibilityIdentifier("scrub-result")
+                            .accessibilityLabel(L(byHand ? "Photo" : "The clean copy")).accessibilityIdentifier("scrub-result")
                     }
-                    KeepShare([.data(result, name: "Clean copy", ext: "jpg")], lead: .share, tool: "Privacy Scrubber")
+                    KeepShare([.data(result, name: byHand ? "Covered by hand" : "Clean copy", ext: "jpg")], lead: .share, tool: "Privacy Scrubber")
                 }
             }
             if original == nil && videoInURL == nil { AlsoInThisTool(hub: "scrub") }
         }
         .keepsWork("ScrubView", page: "scrub", title: "Privacy Scrubber", has: original != nil || videoInURL != nil)
-        .onAppear { if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { originalData = d; original = BigPhoto.open(d); meta = Scrubber.metadata(in: d); if let img = original { let f = Scrubber.detect(img); boxes = f.faces.map { Box(rect: $0, kind: .face, on: true) } + f.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) } } } }
+        .onAppear {
+            if Launch.uitest, Launch.args.contains("-silentfinder") { Scrubber.silent = { _ in true } }     // a finder that never answers
+            if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { Task { await adopt(d) } }
+        }
         .onChange(of: pickedItem) { _, item in load(item) }
         .task(id: previewKey) { await refreshPreview() }
         .handoff("scrub") { p in
@@ -158,6 +167,7 @@ struct ScrubView: View {
                 if detecting { BusySpinner().frame(maxWidth: .infinity, maxHeight: .infinity).accessibilityIdentifier("scrub-detecting") }
             }
             .contentShape(Rectangle())
+            .accessibilityElement(children: .contain).accessibilityIdentifier("scrub-page")
             .gesture(DragGesture(minimumDistance: 6)
                 .onChanged { v in drawing = normRect(from: v.startLocation, to: v.location, fit) }
                 .onEnded { v in
@@ -209,9 +219,9 @@ struct ScrubView: View {
         Button { make() } label: {
             HStack {
                 if working { BusySpinner().tint(.white) }
-                Label(L(boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)"), systemImage: "checkmark.shield")
+                Label(L(!missed.isEmpty ? "Cover what I marked" : boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)"), systemImage: missed.isEmpty ? "checkmark.shield" : "hand.draw")
             }.frame(maxWidth: .infinity)
-        }.primaryButton().disabled(overQuota || detecting || working)
+        }.primaryButton().disabled(overQuota || detecting || working || (!missed.isEmpty && !drawn)).accessibilityIdentifier("scrub-run")
     }
 
     @ViewBuilder private func videoPanel(_ url: URL) -> some View {
@@ -231,7 +241,7 @@ struct ScrubView: View {
                 Button { scrubVideo(url) } label: {
                     HStack {
                         if videoWorking { BusySpinner().tint(.white) }
-                        Label(videoWorking ? "Scrubbing… \(Int(videoProgress * 100))%" : "Black out faces & personal info", systemImage: "checkmark.shield")
+                        Label(videoWorking ? "\(L("Scrubbing…")) \(Int(videoProgress * 100))%" : L(videoMissed ? "Try again" : "Black out faces & personal info"), systemImage: "checkmark.shield")
                     }.frame(maxWidth: .infinity)
                 }.primaryButton().disabled(overQuota || videoWorking)
                 if videoWorking { ToolProgressBar(value: videoProgress > 0 ? videoProgress : nil, label: "Looking through every moment…"); StopJob { videoTask?.cancel(); videoWorking = false } }
@@ -282,14 +292,22 @@ struct ScrubView: View {
     private func adopt(_ d: Data) async {
         guard let img = BigPhoto.open(d) else { await MainActor.run { errorText = "That picture couldn't be read." }; return }
         await MainActor.run {
-            videoInURL = nil; result = nil; errorText = nil
+            videoInURL = nil; result = nil; errorText = nil; missed = []; boxes = []
             originalData = d; original = img.normalizedUp(); meta = Scrubber.metadata(in: d); detecting = true
         }
         // Off the main thread (26 Nov): run on it, face and text detection froze the screen before the photo could show —
         // a photo handed over from "Got something?" looked as if it had never arrived. The same as PhotoResultInsight.
+        await look()
+    }
+    private func look() async {
+        guard let img = original else { return }
+        detecting = true
+        let mine = boxes.filter { $0.kind == .manual }      // drawn while it couldn't look: they stay
         let found = await Task.detached(priority: .userInitiated) { Scrubber.detect(img) }.value
         await MainActor.run {
-            boxes = found.faces.map { Box(rect: $0, kind: .face, on: true) } + found.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) }
+            guard original === img else { return }
+            missed = found.missed
+            boxes = mine + found.faces.map { Box(rect: $0, kind: .face, on: true) } + found.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) }
             detecting = false
         }
     }
@@ -301,15 +319,33 @@ struct ScrubView: View {
         guard Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) else { return }
         videoWorking = true; videoProgress = 0; errorText = nil
         videoTask = Task { @MainActor in
-            let out = await Scrubber.cleaned(url, progress: { f in Task { @MainActor in videoProgress = f } })
+            videoMissed = false
+            let out = await Scrubber.clean(url, progress: { f in Task { @MainActor in videoProgress = f } })
             if Task.isCancelled { return }
             videoWorking = false
-            if let out { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); videoOutURL = out.url; videoFound = out.found; HandyHaptics.success() }
+            if case .clean(let u, let found) = out { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); videoOutURL = u; videoFound = found; HandyHaptics.success() }
+            else if case .unchecked = out { videoMissed = true; errorText = "Tenzy couldn't check every moment of this video for faces and numbers, so no copy was made. Try again in a moment." }
             else { errorText = "Couldn't scrub that video — it may be protected or in an unusual format." }
         }
     }
 
     @Kept("ScrubView.covered") private var covered = 0
+    /// What the finder gave no answer for in this photo. While it's not empty the photo is never called clean.
+    @Kept("ScrubView.missed") private var missed: Set<Scrubber.Missed> = []
+    @Kept("ScrubView.byHand") private var byHand = false             // the copy was made without the finder: said on it
+    @Kept("ScrubView.videoMissed") private var videoMissed = false
+    private var drawn: Bool { boxes.contains { $0.kind == .manual && $0.on } }
+
+    /// It couldn't look: said in plain words, with another try and hiding by hand. Not "0 faces".
+    private var missedCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Label(L(missed == [.text] ? "Tenzy couldn't check this photo for numbers and other text" : missed == [.faces] ? "Tenzy couldn't check this photo for faces" : "Tenzy couldn't check this photo for faces and text"), systemImage: "exclamationmark.triangle.fill")
+                .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
+            Text(L("Your iPhone's finder didn't answer. Try again, or drag on the photo to hide things yourself.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            Button { Task { await look() } } label: { Label(L("Try again"), systemImage: "arrow.clockwise") }.compactButton().disabled(detecting).accessibilityIdentifier("scrub-look-again")
+        }
+        .cardStyle(padding: HandySpacing.s12).accessibilityElement(children: .contain).accessibilityIdentifier("scrub-missed")
+    }
 
     private func make() {
         guard let original else { return }
@@ -321,7 +357,7 @@ struct ScrubView: View {
             // Full-size re-draw + JPEG encode runs off the main thread so a large photo can't freeze it.
             let d = await Task.detached(priority: .userInitiated) { Scrubber.render(original, rects: rects, style: st, emoji: em) }.value
             working = false
-            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); result = d; covered = rects.count; HandyHaptics.success() }
+            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); result = d; covered = rects.count; byHand = !missed.isEmpty; HandyHaptics.success() }
             else { errorText = "Couldn't make the clean copy. Try another photo." }
         }
     }
