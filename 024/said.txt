@@ -1,0 +1,11 @@
+
+-- take the password off a pdf and shrink it
+Always runs ▾ | Password | Kept on this phone with the tool. It is left out when you copy the tool to share. | Asks for a password before the PDF opens. | Up | Remove | {Add a step} | Add a step | You get a PDF. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Join several PDFs into one | Remind me to run this | {Save} | Save | {Cancel} | Cancel
+
+-- remove the background and put me on a beach
+{Add a step} | Add a step | You get a photo. Then: | Share | Email | Message | WhatsApp | File name (optional), e.g. Signed form {date} | Write {date} where today's date should go. |   Put all pages or photos into one PDF |   Put all photos into one picture (a collage) |   Play all photos as one GIF |   Before and after: two photos side by side | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | {Save} | Save | {Cancel} | Cancel
+
+-- turn my voice note into text and email it to my boss
+Always runs ▾ | Spoken: Auto (phone language) | Set this to the language spoken in the recording. | Turns a voice memo or any recording into text. The recording stays on this phone. | Remove | {Add a step} | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Email address (optional) | When the tool finishes, an email opens with the result attached. You tap Send. | Remind me to run this | {Save} | Save | {Cancel} | Cancel
+
+[179 s]
