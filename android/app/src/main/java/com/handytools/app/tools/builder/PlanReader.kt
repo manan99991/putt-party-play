@@ -21,7 +21,7 @@ object PlanReader {
         val pdfIn = like("""\bpdfs?\b""") && (!pdfOut || like("""\b(?:this|these|the|my|two|from a|of a|listen to a|read a|split|merge|join|compress|encrypt|lock) pdfs?\b(?! (?:of|from))|\bpdf (?:to|into) """))
         var source = Source.text; var said = true
         val video = like("""\b(?:videos?|clips?|movies?|footage|film|live photos?)\b""")
-        val audio = like("""\b(?:recordings?|voice ?mails?|voice (?:memos?|messages?|notes?)|audio (?:file|recording|note)s?|podcasts?|lecture audio|(?:my|this|the) audio|interview)\b|\btranscri|\bspeech to text\b""") && !like("""\binto an? audio\b""")
+        val audio = like("""\b(?:recordings?|voice ?mails?|voice (?:memos?|messages?|notes?)|audio (?:file|recording|note)s?|podcasts?|lecture audio|(?:my|this|the) audio|interview)\b|\btranscri|\bspeech to text\b|\b(?:write|type) (?:out|up) (?:my|the|this|a) (?:lecture|meeting|talk|speech|interview|class)\b""") && !like("""\binto an? audio\b""")
         val web = like("""\b(?:web ?pages?|web ?sites?|articles?|blog ?posts?|pages? at)\b""")
         val photo = like("""\b(?:photos?|pictures?|images?|screenshots?|selfies?|snaps?|photograph|scans?|scanned|camera|receipts?|posters?|flyers?|whiteboards?|notice ?board|labels?|menus?|hand ?writ\w*|hand ?writing|letters?|leaflets?|drawings?|(?:business|visiting|name|id) cards?|(?:my|this|the) (?:sign|id|card|licen[cs]e|document|contract|lease|form|shelf|recipe)|sign says|licen[cs]es?|shelf|barcode|bar code|heic|jpe?gs?|pngs?|ocr|invite|invitation|newsletter|invoices?|pic|pics|passport|visa)\b""")
         if (pdfIn && !video) { source = Source.pdf }
@@ -52,7 +52,7 @@ object PlanReader {
 
         when (source) {
         Source.video -> {
-            val speech = like("""\btranscri|\b(?:write|type) .{0,12}what .{0,12}sa(?:id|y)|\bwhat(?:'?s| is| was) said\b|\bsummar""")
+            val speech = like("""\btranscri|\b(?:write|type) .{0,12}what .{0,12}sa(?:id|y)|\bwhat(?:'?s| is| was) said\b|\b(?:in)?to (?:text|words|notes)\b|\bsummar""")
             val soundOnly = like("""\bmp3\b|\b(?:just|only|keep) .{0,14}(?:sound|audio|music)\b|\b(?:extract|get|pull|save|grab|rip) .{0,10}(?:sound|audio|music)\b|\b(?:sound|audio|music) (?:only|from)\b""")
             val quiet = like("""\bmute|\bsilent\b|\b(?:no|without|remove|kill|take|strip|drop|lose|delete) .{0,14}(?:sound|audio|noise)\b""") && !like("""\bmp3\b|\b(?:just|only)\b""")
             if (speech) { add(Block.VIDEO_AUDIO); add(Block.SPEECH_TEXT) } else if (quiet) { add(Block.VIDEO_MUTE) } else if (soundOnly) { add(Block.VIDEO_AUDIO) }
@@ -72,7 +72,7 @@ object PlanReader {
         Source.pdf -> {
             if (like("""\b(?:merge|join|combine)\b|\btogether\b|\binto one\b""")) { add(Block.PDF_PAGES, mapOf("pages" to "")) }
             else if (like("""\b(?:first|last|some|certain|which|but) (?:the )?(?:first )?pages?\b|\bpages? \d|\bsplit\b|\bfirst page\b""")) { add(Block.PDF_PAGES, mapOf("pages" to if (like("""\bfirst page\b""")) "1" else pages(s))) }
-            if (like("""\bpassword|\bencrypt|\block\b|\bprotect|\b(?:stop|block|no|prevent) .{0,16}(?:copy|print)\w*|\bconfidential|\bdraft\b""")) {
+            if (like("""\bpassword|\bencrypt|\block\b|\bprotect|\b(?:stop|block|no|prevent|don'?t let|do not let|nobody|no ?one|can'?t|cannot|never) .{0,22}(?:copy|print)\w*|\bconfidential|\bdraft\b""")) {
                 val set = hashMapOf("password" to "")
                 if (like("""confidential|draft""")) { set["mark"] = if (like("draft")) "DRAFT" else "CONFIDENTIAL" }
                 if (like("""copy""")) { set["nocopy"] = "1" }; if (like("""print""")) { set["noprint"] = "1" }
@@ -84,12 +84,12 @@ object PlanReader {
         }
         Source.photo -> {
             if (like("""\bbackground\b""") && like("""\b(?:remov\w*|eras\w*|delet\w*|lose|drop|gone|white|transparent|without|rid of|cut|take|clear|no|clean)\b""") && (!like("""\b(?:man|woman|person|people|guy|stranger)\b""") || like("""\bisolate\b"""))) { add(Block.CUTOUT) }
-            if (like("""\bcut ?out\b|\bisolate\b|\bout of the background\b""")) { add(Block.CUTOUT) }
-            if (like("""\benhance|\bbright(?:en|er|ens)\b|\bsharp(?:en|er)\b|\bblurry\b|\b(?:really|too|very|came out) dark\b|\bdull\b|\b(?:look|looks|looking) (?:better|nicer|great|good)\b|\bcolou?rs? .{0,10}(?:nicer|better|pop)\b|\b(?:fix|improve|better) .{0,10}(?:colou?rs?|light\w*|quality)\b""")) { add(Block.ENHANCE) }
+            if (like("""\bcut ?out\b|\bcut (?:me|him|her|us|them|it|myself|my \w+|the (?!pages?)\w+) out\b|\bisolate\b|\bout of the background\b""")) { add(Block.CUTOUT) }
+            if (like("""\bfix (?:up )?(?:my|this|the|a|these|our) (?:\w+ )?(?:photos?|pictures?|selfies?|images?)\b|\blook (?:cool|amazing|stunning|professional|pro)\b|\benhance|\bbright(?:en|er|ens)\b|\bsharp(?:en|er)\b|\bblurry\b|\b(?:really|too|very|came out) dark\b|\bdull\b|\b(?:look|looks|looking) (?:better|nicer|great|good)\b|\bcolou?rs? .{0,10}(?:nicer|better|pop)\b|\b(?:fix|improve|better) .{0,10}(?:colou?rs?|light\w*|quality)\b""")) { add(Block.ENHANCE) }
             if (like("""\b(?:blur|hide|cover|black out|blank out|redact|censor|pixel\w*|mask)\b.{0,40}\b(?:faces?|plates?|numbers?|address\w*|details?|names?|cards?|account)\b""")) { if (like("""\b(?:emojis?|smile?ys?|smileys?)\b""")) { add(Block.EMOJI_FACES, mapOf("emoji" to TextTidy.FACE_EMOJIS[0])) } else { add(Block.HIDE_SENSITIVE) } }
             if (like("""\b(?:location|gps|geo ?-?tags?|exif|metadata)\b|\bwhere .{0,18}\b(?:taken|took|was|were)\b""") && !like("""\bmap\b""")) { add(Block.STRIP_LOCATION) }
             if (like("""\b(?:passport|visa) .{0,10}\b(?:photos?|pictures?|size|image)\b|\b(?:photos?|pictures?|image) for .{0,14}\b(?:passport|visa)\b(?! (?:upload|application|form|site|portal))|\b(?:2 ?x ?2|2 by 2) ?in(?:ch)?""")) { add(Block.PASSPORT_PHOTO, mapOf("country" to "us")) }
-            if (like("""\bwatermark|\bcopyright\b|\b(?:write|put|print) .{2,40}\bacross\b""")) { add(Block.WATERMARK, mapOf("text" to "Sample")) }
+            if (like("""\bwatermark|\bcopyright\b|\b(?:put|add|write) (?:my|our|the|a) (?:name|handle|initials|company name|user ?name)\b|\b(?:write|put|print) .{2,40}\bacross\b""")) { add(Block.WATERMARK, mapOf("text" to "Sample")) }
             if (like("""\b\d{3,4} ?(?:x|×|by) ?\d{3,4}\b""")) { add(Block.RESIZE_PHOTO) }
             if (like("""\bsquare\b""") && !like("""\bsquare (?:feet|foot|meters?|metres?)\b""")) { add(Block.RESIZE_PHOTO, mapOf("size" to "1080x1080")) }
             if (like("""\bstickers?\b""")) { add(Block.STICKER) }
@@ -124,7 +124,7 @@ object PlanReader {
         if (like("""\bwhats ?app\b.{0,40}\b(?:number|contacts|chat)\b|\bmessage (?:this|a) number\b|\bchat with (?:this|a) number\b""")) { add(Block.CHAT_LINK); source = Source.text; jobs.removeAll { it.block != Block.CHAT_LINK } }
         if (like("""\b(?:tidy|clean) (?:up |the |this |my )?.{0,16}\b(?:text|notes|list|paste\w*|breaks|spaces)\b|\bduplicate lines\b|\bextra spaces\b|\bline breaks\b|\bblank lines\b""")) { add(Block.CLEAN_TEXT) }
         val reword = like("""\bre-?(?:write|word|phrase)|\bpolite|\bprofessional\b|\bfriendl\w*|\bformal\b|\bgrammar\b|\bsimpler?\b words|\bin simple\b""")
-        if (like("""\bsummar\w*|\btl;?dr\b|\bgist\b|\b(?:key|main|bullet) points?\b|\bshort(?:er)? version\b|\bshorten\b|\bsum (?:it |this |them |that )?up\b|\bboil .{0,14}down\b|\b(?:one|two|three|four|five|\d+)[ -](?:sentences?|lines?)\b|\bminutes of\b|\bin brief\b""") && (!reword || like("summar"))) {
+        if (like("""\bsummar\w*|\btl;?dr\b|\bgist\b|\b(?:key|main|bullet) points?\b|\bshort(?:er)? version\b|\bshorten\b|\b(?:make|get) (?:it|this|the|my|a)? ?(?:\w+ )?shorter\b(?! (?:video|clip|recording))|\bsum (?:it |this |them |that )?up\b|\bboil .{0,14}down\b|\b(?:one|two|three|four|five|\d+)[ -](?:sentences?|lines?)\b|\bminutes of\b|\bin brief\b""") && (!reword || like("summar"))) {
             add(Block.SUMMARIZE, mapOf("sentences" to sentences(s)))
         }
         val to = language(s)
@@ -133,7 +133,7 @@ object PlanReader {
         if (source != Source.video && like("""\baloud\b|\bout loud\b|\bread (?:it|this|them|that|me|my \w+)\b.{0,24}\b(?:to me|back|for me)\b|\bread me\b|\bread .{0,24}to me\b|\blisten to\b(?! (?:my|the|this) (?:voice|recording|audio))|\baudio (?:version|file of)\b|\bto audio\b|\bsays? it\b|\bhear\b|\binto (?:speech|audio|an audio)\b""") && (source != Source.audio || to != null)) { add(Block.READ_ALOUD) }
         if (source == Source.audio && (jobs.isEmpty || like("""\btranscri|\bwrite\b|\bspeech to text\b|\bwhat .{0,20}(?:said|say\w*)\b|\bwritten\b""")) && !like("""\bvoice (?:changer|effect)\b|\bsound(?:s)? like\b|\bmake (?:me|my voice)\b|\b(?:deep|robot|funny|radio|scary|monster|chipmunk)\b""")) { add(Block.SPEECH_TEXT) }
         val onlyWords = jobs.all { !listOf(Block.READ_TEXT).contains(it.block) }
-        if (source == Source.photo && onlyWords && like("""\bocr\b|\btype out\b|\btyped text\b|\b(?:text|words|wording|writing|serial number|number) .{0,20}(?:from|in|off|on|out of)\b.{0,16}\b(?:photos?|pictures?|images?|screenshots?|sign|label|letter|page|menu|this|the|noticeboard|it)\b|\b(?:copy|get|extract|read|pull|give me|want) .{0,14}(?:text|words|wording)\b|\bwhat (?:does|do) .{0,24}(?:say|says)\b|\bwhat .{0,20} says\b""")) { add(Block.READ_TEXT) }
+        if (source == Source.photo && onlyWords && like("""\b(?:in)?to (?:plain |editable |typed )?(?:text|words)\b|\bocr\b|\btype out\b|\btyped text\b|\b(?:text|words|wording|writing|serial number|number(?! plates?)) .{0,20}(?:from|in|off|on|out of)\b.{0,16}\b(?:photos?|pictures?|images?|screenshots?|sign|label|letter|page|menu|this|the|noticeboard|it)\b|\b(?:copy|get|extract|read|pull|give me|want) .{0,14}(?:text|words|wording)\b|\bwhat (?:does|do) .{0,24}(?:say|says)\b|\bwhat .{0,20} says\b""")) { add(Block.READ_TEXT) }
         if (pdfOut) {
             if (source == Source.photo) { add(Block.PHOTO_PDF); if (small || mb != null || kb != null) { add(Block.PDF_SHRINK, mapOf("mb" to maxOf(1, mb ?: 1).toString())) } }
             else if (source != Source.pdf) { add(Block.TEXT_PDF) }

@@ -374,7 +374,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val said = query.trim()
             if (said.isEmpty()) return
             if (NotYet.of(said) != null) return               // the card under the box already says it isn't here yet
-            ReminderWords.parse(said)?.let { r ->
+            ReminderWords.asked(said)?.let { r ->
                 val set = OwnReminders.from(r); OwnReminders.add(ctx, set); reminderSet = set; query = ""; return
             }
             onBuild(said)
@@ -421,7 +421,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val results = remember(query) { HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx)) }
             // Asked for something this version doesn't have: say so plainly, with a way to tell the developer.
             NotYet.of(query)?.let { NotYetCard(it, query); return@Column }
-            val remind = ReminderWords.parse(query) != null
+            val remind = ReminderWords.asked(query) != null
             // First, the whole sentence: set it as a reminder, or build a tool that does it.
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
@@ -602,7 +602,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
             reminder?.let { r -> item { ReminderSetCard(r) { reminder = null } } }
             if (query.isNotBlank()) {
                 val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
-                val said = ReminderWords.parse(query)
+                val said = ReminderWords.asked(query)
                 if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminder = r; query = "" } }
                 else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }

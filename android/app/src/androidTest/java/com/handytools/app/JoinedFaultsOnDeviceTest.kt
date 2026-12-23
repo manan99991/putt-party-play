@@ -2,6 +2,7 @@ package com.handytools.app
 
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -22,6 +23,7 @@ import com.handytools.app.tools.builder.ChainTemplates
 import com.handytools.app.tools.builder.Chain
 import com.handytools.app.tools.builder.OwnReminders
 import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.BuilderHandoff
 import com.handytools.app.tools.builder.Step
 import com.handytools.app.tools.cutout.Cutout
 import com.handytools.app.tools.cutout.CutoutComing
@@ -193,6 +195,43 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("file-open")).performScrollTo().performClick(); until { tag("pdf-password") }; Shots.save("joined-locked")
         rule.onNode(hasTestTag("pdf-password")).performTextInput("wrong"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-pick-note") }
         rule.onNode(hasTestTag("pdf-password")).performTextReplacement("maple7"); rule.onNode(hasTestTag("pdf-unlock")).performClick(); until { tag("pdf-page") }; Shots.save("joined-unlocked")
+    }
+
+    // One file out of many, and what's done to it afterwards
+
+    private fun runsAll(c: Chain, files: List<File>, kind: com.handytools.app.tools.builder.Kind) {
+        ctx.cacheDir.listFiles()!!.filter { it.extension == "pdf" }.forEach { it.delete() }
+        val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s; val u = files.map { Share.address(ctx, it) }
+        s.onActivity { a -> a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { ChainRunScreen(c, initialKind = kind, initialMany = u) {} } } }) }
+    }
+    private fun thePdf() = ctx.cacheDir.listFiles()!!.filter { it.extension == "pdf" && it.length() > 0 }
+    private fun pageCount(f: File) = android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { d -> android.graphics.pdf.PdfRenderer(d).use { it.pageCount } }
+
+    @Test fun thirtyPhotosBecomeOnePdfSmallEnoughToSend() {
+        val four = four(); val dir = File(ctx.cacheDir, "joined"); val thirty = (0 until 30).map { i -> four[i % 4].copyTo(File(dir, "p$i." + four[i % 4].extension), true) }
+        runsAll(com.handytools.app.tools.power.ManyPlan.ONE_PDF, thirty, com.handytools.app.tools.builder.Kind.IMAGE)
+        until(240_000) { thePdf().singleOrNull()?.let { pageCount(it) == 30 } == true }; val given = thirty.sumOf { it.length() }; val made = thePdf()[0].length()
+        android.util.Log.i("NEWWORK", "NEWWORK|thirty photos|$given bytes in, $made bytes in the PDF"); assertTrue("$made bytes from $given", made < 30 * 700_000L)
+        until { tag("run-preview") }; rule.onNode(hasText("Save or share")).assertIsDisplayed(); assertFalse("no photos listed under the PDF", tag("batch-1") || tag("batch-more")); Shots.save("joined-thirty-pdf")
+    }
+
+    @Test fun whatComesAfterTheJoinIsDoneToTheOnePdf() {
+        fun shut(f: File) = try { pageCount(f); false } catch (_: SecurityException) { true }
+        val lock = Step(Block.PDF_LOCK, mapOf("password" to "maple7"))
+        runsAll(Chain("photos-lock", "Photos in one locked PDF", listOf(Step(Block.PHOTO_PDF), lock), combine = true), four().toList(), com.handytools.app.tools.builder.Kind.IMAGE)
+        until(120_000) { thePdf().singleOrNull()?.let { shut(it) } == true }
+        val letter = file("files/letter.pdf"); val two = letter.copyTo(File(letter.parentFile, "two.pdf"), true); open?.close(); val said = ChainPlanner.answer("join my pdfs into one and lock it with a password").chain!!
+        runsAll(said.copy(id = "pdfs-lock", steps = said.steps.map { if (it.block == Block.PDF_LOCK) lock else it }), listOf(letter, two), com.handytools.app.tools.builder.Kind.PDF)
+        until(120_000) { thePdf().singleOrNull()?.let { shut(it) } == true }; Shots.save("joined-lock-after")
+    }
+
+    // Describe it: what can't be done is said at the top, before anything is built
+
+    @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
+        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
+        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("taking a password off a PDF")); assertTrue("the tool that does it", says("For that part, open")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") }; Shots.save("joined-remind-offer")
+        rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }
 
     @Test fun anEmptyFileIsCalledEmptyAndOfferedNothing() {

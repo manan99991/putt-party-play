@@ -62,9 +62,9 @@ fun PaywallScreen(onBack: () -> Unit) {
 fun PaywallContent(onBack: () -> Unit) {
     val billing = HandyApp.instance.billing
     val premium by billing.isPremium.collectAsState()
-    billing.yearly.collectAsState()   // recompose when the prices load
-    billing.monthly.collectAsState()
-    billing.previewTrial.collectAsState()
+    billing.yearly.collectAsState().value   // recompose when the prices load
+    billing.monthly.collectAsState().value
+    billing.previewTrial.collectAsState().value
     var pickYearly by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
     val activity = LocalContext.current.findActivity()
 

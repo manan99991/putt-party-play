@@ -107,4 +107,13 @@ class ReminderWordsTest {
         }
         assertEquals("Reminder", r("remind me at 7", wed(10))!!.text)
     }
+
+    /** "Call mum at 6" is offered as a reminder; a job with a file in it never is. */
+    @Test fun aThingToDoAtATimeIsOffered() {
+        for (t in listOf("call mum at 6", "call Mum at 6pm", "water the plants tomorrow", "pay the rent on friday", "I need to pick up the kids at 3:30", "please ring the dentist tomorrow at 9"))
+            org.junit.Assert.assertNotNull(t, ReminderWords.offered(t))
+        for (t in listOf("email my photos at 6", "trim my video at 10 seconds", "shrink my photos every friday", "call recording", "take a photo tomorrow", "remind me to call mum at 6", "buy milk", "cut my video at 30 seconds"))
+            org.junit.Assert.assertNull(t, ReminderWords.offered(t))
+        assertEquals("Call mum", ReminderWords.offered("call mum at 6")!!.text.replaceFirstChar { it.uppercase() }); assertEquals(18, ReminderWords.offered("call mum at 6")!!.onceAt!!.hour)
+    }
 }

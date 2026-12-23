@@ -15,6 +15,13 @@ class PlannerAnswersTest {
         return if (fits) null else said
     }
     @Test fun theTestersJobs() { assertEquals(emptyList<String>(), PlannerCases.tester.mapNotNull { (a, n) -> wrong(a, n) }) }
+    /** "Take the password off a pdf and shrink it" was built as shrink and LOCK: a job is never taken for its opposite, and what isn't done is named. */
+    @Test fun aJobIsNeverTakenForItsOpposite() {
+        assertEquals(emptyList<String>(), PlannerCases.opposites.mapNotNull { (ask, need, never) ->
+            val a = ChainPlanner.answer(ask); val has = a.chain?.steps?.map { it.block.name }.orEmpty()
+            wrong(ask, need) ?: never.split(",").filter { it in has }.takeIf { it.isNotEmpty() }?.let { "$ask -> $has" } ?: if (never == "!" && a.cannot.isNotEmpty()) "$ask -> cannot=${a.cannot}" else null
+        })
+    }
     @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
     @Test fun everydayRequests() {
         // A request one of Tenzy's own tools does better goes there.

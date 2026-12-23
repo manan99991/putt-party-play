@@ -55,5 +55,12 @@ fun RunProgressLine(label: String, since: Long) {
         Text(I18n.t(label) + (f?.let { " ${(it * 100).toInt()}%" } ?: ""), color = Handy.palette.textSecondary)
         if (f != null) com.handytools.app.ui.ThinBar(progress = { f.toFloat() }, Modifier.fillMaxWidth().height(6.dp), color = HandyColors.Accent)
         Text(RunProgress.words(f, (now - start).coerceAtLeast(0)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        // Long enough to leave for: offered once it is, never asked as a job starts.
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        var may by remember { mutableStateOf(com.handytools.app.Permissions.canPostNotifications(ctx)) }; var asked by remember { mutableStateOf(false) }
+        val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { may = it; asked = true }
+        if (!may && !asked && now - since > 8_000 && android.os.Build.VERSION.SDK_INT >= 33)
+            com.handytools.app.ui.HTextButton("Tell me when it's done", Modifier.testTag("run-tell-me")) { ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
+        else if (asked && may) Text(I18n.t("You can leave. Tenzy will tell you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }

@@ -186,7 +186,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
             HPrimaryButton("Set reminder", Modifier.fillMaxWidth().testTag("reminder-set-button"), enabled = said.isNotBlank()) {
-                val parsed = ReminderWords.parse(said)
+                val parsed = ReminderWords.inItsOwnBox(said)
                 val absent = com.handytools.app.tools.health.NotYet.of(said)
                 if (absent != null) { notYet = absent to said; note = null }
                 else if (parsed == null) note = I18n.t("Say what and when, like “water the plants every Saturday at 9am”.")
