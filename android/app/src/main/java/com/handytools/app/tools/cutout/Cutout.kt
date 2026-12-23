@@ -78,7 +78,8 @@ object Cutout {
             // Nobody is held up by this, so it isn't given up after the first silence: on a phone with the Play Store the first 75 seconds went
             // unanswered, and asked again the 20 MB were there in 21.
             var came = quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true
-            while (!came && System.currentTimeMillis() < end) { delay(5_000); came = quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true }
+            var rest = 10_000L
+            while (!came && System.currentTimeMillis() < end) { delay(rest); rest = minOf(rest * 2, 60_000L); came = quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true }
             came
         } } finally { CutoutComing.stop() }
     }
@@ -145,7 +146,7 @@ object Cutout {
                     if (word) { progress(0f); word = false }
                     moved = System.currentTimeMillis()
                     // As long as it moves it may take its time.
-                    while (System.currentTimeMillis() - moved < 15_000) withTimeoutOrNull(1_000) { end.await() }?.let { if (it) return true else { end = CompletableDeferred(); delay(3_000); moved = 0 } }
+                    while (System.currentTimeMillis() - moved < 15_000) withTimeoutOrNull(1_000) { end.await() }?.let { if (it) return true else { end = CompletableDeferred(); delay(3_000L shl turn); moved = 0 } }          // it said no: asked again after 6, 12, 24 seconds, not at once
                     if (quiet { here() } == true) return true
                     runCatching { modules.unregisterListener(watch) }
                 }

@@ -110,6 +110,9 @@ fun AccidentKitScreen() {
         }
         canBringBack = draft.canBringBack; loaded = true
     }
+    // Left in that moment: kept all the same.
+    val last by androidx.compose.runtime.rememberUpdatedState(Triple(loaded, whole, names.toList()))
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { val (l, r, n) = last; if (l && !r.isEmpty) kotlin.concurrent.thread { runCatching { draft.save(r, n) } } } }
     // Kept a moment after each change.
     LaunchedEffect(report, names.size, loaded) {
         if (!loaded || report.copy(photos = photos.toList()).isEmpty) return@LaunchedEffect

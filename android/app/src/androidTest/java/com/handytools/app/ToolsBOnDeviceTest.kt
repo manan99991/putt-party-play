@@ -70,7 +70,7 @@ class ToolsBOnDeviceTest {
     @Before fun clean() {
         com.handytools.app.ui.Onboarding.markSeen(ctx)
         File(ctx.filesDir, "voice_notes").deleteRecursively(); File(ctx.filesDir, "RecentlyDeleted").deleteRecursively(); File(ctx.filesDir, "inventory").deleteRecursively()
-        inst.runOnMainSync { StickerSession.reset(); PickLine.clear() }
+        inst.runOnMainSync { StickerSession.reset(); PickLine.clear(); com.handytools.app.tools.LookFirst.show(emptyList<File>(), "*/*") }
     }
     @After fun shut() { runCatching { open?.close() } }
 
@@ -328,9 +328,9 @@ class ToolsBOnDeviceTest {
         val dir = File(ctx.filesDir, "accident"); val before = File(ctx.filesDir, "accident-before"); dir.deleteRecursively(); before.deleteRecursively()
         fun name(v: String) { val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); n.performScrollTo(); n.performTextReplacement(v); rule.waitForIdle() }
         try {
-            go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); Thread.sleep(1_500)
+            go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); until { File(dir, "report.json").readText().contains("John Sample") }
             go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")
-            press("Make the report"); until { says("Send the report") }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
+            press("Make the report"); until { rule.onAllNodesWithText("Send the report").fetchSemanticsNodes().isNotEmpty() }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
             tap("accident-new"); until { says("Start a new report?") }; shot("accident-4-new"); tap("accident-new-yes"); until { there("accident-back") }; assertFalse(says("John Sample"))
             tap("accident-back"); until { says("John Sample") }; shot("accident-5-back")
         } finally { dir.deleteRecursively(); before.deleteRecursively() }
@@ -355,7 +355,7 @@ class ToolsBOnDeviceTest {
     @Test fun aPhotoTakenOutOfACollageGoesBack() {
         go("collage", file("cat.jpg"), file("person.jpg"), file("menu.jpg")); until { there("collage-make") }
         val three = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Make this photo first")); until { three.fetchSemanticsNodes().size == 2 }
-        three[1].performScrollTo(); three[1].performSemanticsActionLong(); until { there("collage-undo") }; assertEquals(1, three.fetchSemanticsNodes().size); shot("collage-1-out"); tap("collage-undo"); until { three.fetchSemanticsNodes().size == 2 && !there("collage-undo") }
+        three[1].performScrollTo(); three[1].performSemanticsActionLong(); until { there("collage-undo") }; assertEquals(1, three.fetchSemanticsNodes().size); shot("collage-1-out"); tap("collage-undo"); Thread.sleep(1_500); rule.waitForIdle(); log("collage: ${three.fetchSemanticsNodes().size} besides the first, undo there: ${there("collage-undo")}; " + rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("said") { it.config.getOrNull(SemanticsProperties.ContentDescription) != null }).fetchSemanticsNodes().map { it.config[SemanticsProperties.ContentDescription] }); shot("collage-2-back"); until { chip("Make this photo first").fetchSemanticsNodes().size == 2 && !there("collage-undo") }
     }
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.performSemanticsActionLong() { performTouchInput { longClick() }; rule.waitForIdle() }
 
@@ -409,7 +409,7 @@ class ToolsBOnDeviceTest {
         val v = com.handytools.app.tools.vault.VaultStore; device.executeShellCommand("locksettings set-pin 2468")
         try {
             v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Boiler", "Serial 7741, serviced in May"); v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Locker", "Row 12 by the window")
-            go("vault"); until { there("vault-unlock") }; tap("vault-unlock"); until { says("Serial 7741") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More"), useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() } }
+            go("vault"); until { there("vault-unlock") }; tap("vault-unlock"); Thread.sleep(2_500); if (!runCatching { there("vault-search") }.getOrDefault(false)) { device.executeShellCommand("input text 2468"); device.executeShellCommand("input keyevent 66") }; until { says("Serial 7741") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More"), useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() } }
             rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More")).onFirst().performClick(); until { says("Change") }; solid("Change", "list-4-vault")
         } finally { v.all(ctx).forEach { v.delete(ctx, it) }; device.executeShellCommand("locksettings clear --old 2468") }
     }
@@ -421,9 +421,9 @@ class ToolsBOnDeviceTest {
         fun put(mime: String, k: String, x: String) = ctx.contentResolver.insert(C, android.content.ContentValues().apply { put("raw_contact_id", raw); put("mimetype", mime); put(k, x) })
         put("vnd.android.cursor.item/name", "data1", "Marisel Listcheck"); put("vnd.android.cursor.item/phone_v2", "data1", "+1 555 010 0111")
         try {
-            go("contacts"); until { there("contacts-search") }; until { rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            go("contacts"); until { there("contacts-search") }; tap("finder-has_phone"); until { rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).onFirst().let { it.performScrollTo(); it.performClick() }; Thread.sleep(800)
-            val first = words().last { it.length > 3 }; log("contacts' list ends with $first"); solid(first, "list-5-contacts")
+            val first = words().first { it.startsWith("No email ·") }; log("contacts' list has $first"); solid(first, "list-5-contacts")
         } finally { runCatching { ctx.contentResolver.delete(android.provider.ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), "_id=?", arrayOf("$raw")) } }
     }
 }
