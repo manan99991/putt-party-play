@@ -1,2 +1,13 @@
 HandyToolsTests/StopJobTests
-HandyToolsTests/PDFPageTruthTests
+HandyToolsTests/StrengthAudioTests
+HandyToolsTests/StrengthFormTests
+HandyToolsTests/StrengthListsTests
+HandyToolsTests/StrengthFilesTests
+HandyToolsTests/StrengthPaperTests
+HandyToolsTests/StrengthBusinessTests
+HandyToolsTests/BusinessBooksTests
+HandyToolsTests/InvoiceTests
+HandyToolsTests/AudioNamerTests
+HandyToolsTests/PhotoGifTests
+HandyToolsTests/PickSeveralTests
+HandyToolsTests/LanguageTests
