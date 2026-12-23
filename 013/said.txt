@@ -1,0 +1,13 @@
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 3 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 12 May 2026 | 65.76 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it. | 1 photo isn't a receipt, so it's left out. | {Add 3 to my expense sheet} | Add 3 to my expense sheet | {Send 3 as Excel} | Send 3 as Excel | Make one PDF
+3
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 3 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 12 May 2026 | 65.76 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | Shop | 65.76 | Total | Tax | 2026-05-12 | Date (2026-12-31) | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it.
+COULD NOT TAP Send 3 as Excel
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+./files/arrived/303923268287/0/IMG_2041.jpg
+./files/arrived/303923268287/1/IMG_2042.jpg
+./files/arrived/303923268287/2/IMG_2043.jpg
+./files/arrived/303923268287/3/IMG_2044.jpg
+./files/arrived/list.json
+
+
+[39 s]
