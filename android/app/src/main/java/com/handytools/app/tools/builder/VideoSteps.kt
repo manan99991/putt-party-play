@@ -100,18 +100,17 @@ object VideoSteps {
     }
 
     /** Reshape the video to [arW]:[arH]. fill crops to the centre; fit keeps the whole picture — over a soft blurred
-     *  copy of itself when the source is wider than the target (as "vertical" does), otherwise scaled to fit. */
+     *  copy of itself. */
     suspend fun reframe(ctx: Context, uri: Uri, arW: Int, arH: Int, fit: Boolean): File? {
         val out = outFile(ctx, "mp4")
         val ar = arW.toFloat() / arH
         val effects: List<androidx.media3.common.Effect> = if (!fit) {
             listOf(Presentation.createForAspectRatio(ar, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
         } else {
-            val src = displayAspect(ctx, uri)
-            if (src != null && src > ar) listOf(
-                Presentation.createForAspectRatio(ar, Presentation.LAYOUT_STRETCH_TO_FIT),
-                androidx.media3.effect.GaussianBlurWithFrameOverlaid(24f, 1f, ar / src))
-            else listOf(Presentation.createForAspectRatio(ar, Presentation.LAYOUT_SCALE_TO_FIT))
+            // The same frame Social Video uses, at the size this shape is posted in. (The phone library's own blur asked for a taller picture
+            // than the phone can draw, and every wide clip failed.)
+            val (w, h) = if (ar < 1f) 1080 to (1080 / ar).toInt() / 2 * 2 else (1080 * ar).toInt() / 2 * 2 to 1080
+            listOf(com.handytools.app.tools.autoruns.ReadyToPost.TallFrame(w, h))
         }
         val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
@@ -149,18 +148,6 @@ object VideoSteps {
         val effects = listOf(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
         val ok = export(ctx, EditedMediaItem.Builder(MediaItem.fromUri(uri)).setEffects(Effects(emptyList(), effects)).build(), out, null)
         return if (ok && out.length() > 0L) out else { out.delete(); null }
-    }
-
-    /** Width over height as the video is shown (its rotation applied); null if it can't be read. */
-    private fun displayAspect(ctx: Context, uri: Uri): Float? {
-        val mmr = android.media.MediaMetadataRetriever()
-        return try {
-            mmr.setDataSource(ctx, uri)
-            val w = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toFloatOrNull() ?: return null
-            val h = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toFloatOrNull() ?: return null
-            val rot = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
-            if (w <= 0f || h <= 0f) null else if (rot % 180 != 0) h / w else w / h
-        } catch (_: Throwable) { null } finally { runCatching { mmr.release() } }
     }
 
     /** The same video played [rate] times as fast (0.5 is slow motion). It comes out without sound, since sound at another speed is only noise. */

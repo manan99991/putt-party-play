@@ -73,11 +73,11 @@ object ReadyToPost {
         return uri
     }
 
-    /** The tall frame: the clip fitted whole in 1080×1920, the space around it filled with a blurred, darker copy of itself. */
-    class TallFrame : GlEffect {
-        override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram = Program(useHdr)
+    /** The clip fitted whole in [w]×[h] (1080×1920 unless said), the space around it filled with a blurred, darker copy of itself. */
+    class TallFrame(private val w: Int = W, private val h: Int = H) : GlEffect {
+        override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram = Program(useHdr, w, h)
 
-        private class Program(useHdr: Boolean) : BaseGlShaderProgram(useHdr, 1) {
+        private class Program(useHdr: Boolean, private val w: Int, private val h: Int) : BaseGlShaderProgram(useHdr, 1) {
             private val program: GlProgram = try {
                 GlProgram(VERTEX, FRAGMENT).apply {
                     setBufferAttribute("aFramePosition", GlUtil.getNormalizedCoordinateBounds(), GlUtil.HOMOGENEOUS_COORDINATE_VECTOR_SIZE)
@@ -85,14 +85,14 @@ object ReadyToPost {
             } catch (e: GlUtil.GlException) { throw VideoFrameProcessingException(e) }
             private var inW = 1; private var inH = 1
 
-            override fun configure(inputWidth: Int, inputHeight: Int): Size { inW = inputWidth; inH = inputHeight; return Size(W, H) }
+            override fun configure(inputWidth: Int, inputHeight: Int): Size { inW = inputWidth; inH = inputHeight; return Size(w, h) }
 
             override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
                 try {
                     program.use()
                     program.setSamplerTexIdUniform("uTexSampler", inputTexId, 0)
                     program.setFloatsUniform("uIn", floatArrayOf(inW.toFloat(), inH.toFloat()))
-                    program.setFloatsUniform("uOut", floatArrayOf(W.toFloat(), H.toFloat()))
+                    program.setFloatsUniform("uOut", floatArrayOf(w.toFloat(), h.toFloat()))
                     program.bindAttributesAndUniforms()
                     GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
                     GlUtil.checkGlError()
