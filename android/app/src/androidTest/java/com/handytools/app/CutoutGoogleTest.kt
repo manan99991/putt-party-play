@@ -27,8 +27,14 @@ class CutoutGoogleTest {
         androidx.test.core.app.ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "sticker")).use {
             while (s.subjects.isEmpty() && s.error == null && sec() < 90) Thread.sleep(200)
             log("something to use after ${sec()} s, better on its way: ${s.coming}"); assertTrue("a sticker to use", s.subjects.isNotEmpty()); val rough = s.subjects.single(); val waited = s.coming
-            var said = ""; while (s.coming && sec() < 260) { val n = com.handytools.app.tools.cutout.CutoutComing.words(System.currentTimeMillis()); if (n != said) { said = n; log("says: $n") }; Thread.sleep(1_000) }
+            // They leave Tenzy while it's on its way: Android 14 freezes an app soon after, unless it is kept awake.
+            val dev = androidx.test.uiautomator.UiDevice.getInstance(inst); if (waited) { Thread.sleep(3_000); dev.pressHome(); log("left after ${sec()} s") }
+            var said = 0L; while (s.coming && sec() < 260) { if (sec() / 10 != said) { said = sec() / 10; log("says: " + com.handytools.app.tools.cutout.CutoutComing.words(System.currentTimeMillis())) }; Thread.sleep(500) }
             Thread.sleep(1_500); Shots.save("google-page"); log("the better one after ${sec()} s: ${s.before != null}, ${s.subjects.single().width}x${s.subjects.single().height} in place of ${rough.width}x${rough.height}")
+            if (waited && s.before != null) {
+                val told = ctx.getSystemService(android.app.NotificationManager::class.java).activeNotifications.firstOrNull { it.id == "sticker".hashCode() }?.notification?.extras?.getCharSequence("android.text")
+                log("told: $told"); assertTrue("whoever left is told", told != null)
+            }
             // Whether Google's part comes depends on the phone; when it does, the page has to swap it in.
             if (waited && s.before != null) assertTrue(s.subjects.single() !== rough)
         }

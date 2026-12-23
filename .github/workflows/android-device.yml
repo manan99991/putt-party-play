@@ -169,7 +169,7 @@ jobs:
           adb install -r -g $O/debug/app-debug.apk; adb install -r -g $O/androidTest/debug/app-debug-androidTest.apk
           adb shell dumpsys package com.google.android.gms | grep -m1 versionName
           adb shell am instrument -w -e class com.handytools.app.CutoutGoogleTest com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee g.log
-          adb logcat -d -v time | grep -E "NEWWORK|ModuleInstall|OptionalModule" | tail -40
+          adb logcat -d -v time | grep -E "NEWWORK|ModuleInstall|OptionalModule" | tail -140
           grep -q "^OK (" g.log
 
   device:
