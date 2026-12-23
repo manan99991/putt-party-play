@@ -54,7 +54,7 @@ import UIKit
         "AudioEditView.resultURL": ("Edit audio", "", ""), "AudioCleanView.resultURL": ("Clean up audio", "", ""), "StitchView.resultPNG": ("Long screenshot", "Long screenshot", "png"),
         "PDFAnnotateView.result": ("Annotate a PDF", L("Annotated PDF"), "pdf"), "PDFFormView.resultURL": ("Fill a form", "", ""), "PDFPagesView.splitURLs": ("Organize PDF pages", "", ""),
         "PDFPagesView.resultURL": ("Organize PDF pages", "", ""), "SignPDFView.resultURL": ("Sign a PDF", "", ""), "PDFRedactView.result": ("Redact a PDF", L("Redacted PDF"), "pdf"),
-        "ScrubView.videoOutURL": ("Privacy Scrubber", "", ""), "StudioView.output": ("Photo Studio", "Studio", ""), "FitItView.output": ("Fit Under a Limit", "", ""),
+        "ScrubView.result": ("Privacy Scrubber", "Clean copy", "jpg"), "ScrubView.videoOutURL": ("Privacy Scrubber", "", ""), "StudioView.output": ("Photo Studio", "Studio", ""), "FitItView.output": ("Fit Under a Limit", "", ""),
     ]
     private static func items(_ v: Any, _ as: (tool: String, name: String, ext: String)) -> [KeepItem] {
         if let r = v as? KeptResult { return r.keep }
@@ -68,7 +68,11 @@ import UIKit
         guard let dot = key.lastIndex(of: ".") else { return }
         let name = String(key[..<dot]); changed[name] = Date()
         // Finished with its page closed: kept on the phone too, so it's in Results even after Tenzy itself is closed.
-        if (open[name] ?? 0) == 0, let r = Self.results[key] { KeepFiles.record(Self.items(value, r), tool: r.tool) }
+        if (open[name] ?? 0) == 0, var r = Self.results[key] {
+            // A copy covered by hand isn't called clean in Results either.
+            if key == "ScrubView.result", (boxes["ScrubView.byHand"] as? KeptBox<Bool>)?.value == true { r.name = "Covered by hand" }
+            KeepFiles.record(Self.items(value, r), tool: r.tool)
+        }
         // A job that ends after its page was closed: said, and tapping it opens the page with the result on it.
         if key.hasSuffix(".working") || key.hasSuffix(".videoWorking"), value as? Bool == false, (open[name] ?? 0) == 0, let p = pages[name], isKept(name) {
             Completion.notifyDone(p.title, ok: nil, open: p.id)

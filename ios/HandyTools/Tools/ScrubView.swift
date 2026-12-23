@@ -357,7 +357,7 @@ struct ScrubView: View {
             // Full-size re-draw + JPEG encode runs off the main thread so a large photo can't freeze it.
             let d = await Task.detached(priority: .userInitiated) { Scrubber.render(original, rects: rects, style: st, emoji: em) }.value
             working = false
-            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); result = d; covered = rects.count; byHand = !missed.isEmpty; HandyHaptics.success() }
+            if let d { _ = Usage.use("scrub", limit: Limits.freeScrubPerDay); byHand = !missed.isEmpty; covered = rects.count; result = d; HandyHaptics.success() }
             else { errorText = "Couldn't make the clean copy. Try another photo." }
         }
     }

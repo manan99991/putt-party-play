@@ -22,6 +22,18 @@ jobs:
           for d in ~/Library/Developer/CoreSimulator/Devices ~/Library/Developer/CoreSimulator/Caches ~/Library/Developer/Xcode/DerivedData "$RUNNER_WORKSPACE" "$RUNNER_TEMP" ~/Library/Caches /private/tmp "$TMPDIR"; do
             perl -e 'alarm 60; exec @ARGV' du -sh "$d" 2>/dev/null | tail -1 | awk -v n="$(basename "$d")" '{print "PROOF disk: " $1 " " n}'
           done || true
+      # The test iPhone this job wipes before every run anyway, wiped before the build: what the last run left on it is a few GB.
+      - name: Wipe the test iPhone first
+        run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          du -sh ~/Library/Developer/CoreSimulator/Devices/$UDID 2>/dev/null | awk '{print "PROOF disk: " $1 " test iPhone, before"}' || true
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          df -h /System/Volumes/Data | tail -1 | awk '{print "PROOF disk: " $4 " free after"}'
       - name: Room to work?
         run: |
           free=$(memory_pressure | tail -1 | grep -oE '[0-9]+' | tail -1); echo "PROOF mac: $free% memory free, up $(uptime)"; sysctl vm.swapusage
