@@ -1,0 +1,56 @@
+4
+top - 18:10:29 up 33 min,  0 users,  load average: 3.77, 3.35, 2.47
+Tasks: 167 total,   1 running, 166 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 64.1 us, 31.2 sy,  0.0 ni,  4.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,   4796.2 free,   5178.9 used,   6405.3 buff/cache     
+MiB Swap:   3072.0 total,   3071.9 free,      0.1 used.  10804.1 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  31923 runner    20   0 6096728   4.1g  76128 S 363.6  26.4  13:33.89 qemu-sy+
+  32637 runner    20   0   10968   5292   3236 R   9.1   0.0   0:00.01 top
+      1 root      20   0   25924  17084  11492 S   0.0   0.1   0:02.85 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 4454 u0_a192      10 -10  14G 520M  91M R 60.7  15.2   1:20.37 com.tenzy.toolkit
+  404 system       -3  -8  10G  40M  25M S 46.4   1.1   0:34.80 surfaceflinger
+ 1019 u0_a168      20   0  13G 272M 181M S 21.4   8.0   0:02.42 com.google.android.apps.nexuslauncher
+ 4691 shell        20   0  10G 5.0M 4.2M R  3.5   0.1   0:00.01 top -b -n1 -m 8
+ 4692 shell        20   0  10G 3.5M 2.8M S  0.0   0.1   0:00.00 tail -9
+ 4689 shell        20   0  10G 3.3M 2.7M S  0.0   0.0   0:00.00 sh -c top -b -n1 -m 8 | tail -9
+ 4301 system       20   0  13G 118M  72M S  0.0   3.4   0:00.03 com.android.settings
+ 3889 u0_a131      20   0  13G 171M 125M S  0.0   5.0   0:00.92 com.google.android.gms.unstable
+
+image/jpeg shared: 0
+0 ['Looking for receipts… | 0.0 ']
+3 ['Looking for receipts… | 0.0 ']
+6 ['Looking for receipts… | 0.0 ']
+9 ['Looking for receipts… | 0.25 ']
+12 ['Looking for receipts… | 0.25 ']
+15 ['Looking for receipts… | 0.5 ']
+18 ['Looking for receipts… | 0.5 ']
+21 ['Read 4 receipts ']
+{Back} | 4 photos | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | {File 3} | {In use. Tap to leave it out.} | {File 4} | {In use. Tap to leave it out.} | Read 4 receipts | Check them, then add to your expense sheet or send as Excel | Reading photo 4 of 4 | 0.75 | About 0:09 left | {Stop} | Stop | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | ANNAPURNA SWEETS & SAVOURIES | 12 May 2026 | 65.76 | {Leave this one out} | {Add 2 to my expense sheet} | Add 2 to my expense sheet | {Send 2 as Excel} | Send 2 as Excel | Make one PDF | Every photo a page, in this order
+12-23 18:10:35.515  4775  4775 W ziparchive: Unable to open '/data/app/~~YIc1Vv4mSmYnT5HhB00A6Q==/com.tenzy.toolkit-iaSfekYADJEGeAp2lYCzZA==/base.dm': No such file or directory
+12-23 18:10:36.119  4775  4775 D nativeloader: Configuring clns-6 for other apk /data/app/~~YIc1Vv4mSmYnT5HhB00A6Q==/com.tenzy.toolkit-iaSfekYADJEGeAp2lYCzZA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~YIc1Vv4mSmYnT5HhB00A6Q==/com.tenzy.toolkit-iaSfekYADJEGeAp2lYCzZA==/lib/x86_64:/data/app/~~YIc1Vv4mSmYnT5HhB00A6Q==/com.tenzy.toolkit-iaSfekYADJEGeAp2lYCzZA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.tenzy.toolkit
+12-23 18:10:36.124  4775  4775 V GraphicsEnvironment: ANGLE GameManagerService for com.tenzy.toolkit: false
+12-23 18:10:36.124  4775  4775 V GraphicsEnvironment: com.tenzy.toolkit is not listed in per-application setting
+12-23 18:10:36.246  4775  4775 I PlayCore: UID: [10192]  PID: [4775] AppUpdateService : requestUpdateInfo(com.tenzy.toolkit)
+12-23 18:10:36.576   527  2079 D CoreBackPreview: Window{b68b595 u0 com.tenzy.toolkit/com.handytools.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f727649, mPriority=0, mIsAnimationCallback=false}
+12-23 18:10:36.896   527   544 W ziparchive: Unable to open '/data/app/~~YIc1Vv4mSmYnT5HhB00A6Q==/com.tenzy.toolkit-iaSfekYADJEGeAp2lYCzZA==/base.dm': No such file or directory
+12-23 18:10:36.897   527   544 I ActivityTaskManager: Displayed com.tenzy.toolkit/com.handytools.app.MainActivity for user 0: +2s151ms
+12-23 18:10:37.096   527  1614 D CoreBackPreview: Window{d8c643 u0 Splash Screen com.tenzy.toolkit}: Setting back callback null
+12-23 18:10:37.102   527  1614 W InputManager-JNI: Input channel object 'd8c643 Splash Screen com.tenzy.toolkit (client)' was disposed without first being removed with the input manager!
+12-23 18:10:37.127   527  1614 I ImeTracker: com.tenzy.toolkit:9d692808: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-23 18:10:37.127   527  1614 I ImeTracker: com.tenzy.toolkit:9d692808: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-23 18:10:37.136  1369  1369 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.tenzy.toolkit fieldId=0 fieldName=null extras=null}, false)
+12-23 18:10:38.178  4775  4823 I DynamiteModule: Considering local module com.google.mlkit.dynamite.text.latin:10000 and remote module com.google.mlkit.dynamite.text.latin:0
+12-23 18:10:38.178  4775  4823 I DynamiteModule: Selected local version of com.google.mlkit.dynamite.text.latin
+12-23 18:10:38.369  4775  4836 I native  : I0000 00:00:1798049438.369638    4836 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/conv_model.fb
+12-23 18:10:38.373  4775  4836 I native  : I0000 00:00:1798049438.373075    4836 tflite_model_pooled_runner.cc:636] Loading mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/lstm_model.fb
+12-23 18:10:38.377  4775  4826 I native  : I0000 00:00:1798049438.377602    4826 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
+12-23 18:10:38.378  4775  4826 I native  : I0000 00:00:1798049438.378347    4826 tflite_model_pooled_runner.cc:625] Loading mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
+12-23 18:10:41.771  4775  4850 D ProfileInstaller: Installing profile for com.tenzy.toolkit
+
+
+[37 s]
