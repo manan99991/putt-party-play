@@ -1,0 +1,30 @@
+gallery DCIM/Camera|big.jpg|party.mp4|person.jpg|bike.jpg
+tool shrinkphotos
+tap Find big photos
+sleep 6
+whole sp-found
+tap Shrink 1||Shrink 2||Shrink 3||Shrink 4||Shrink it
+sleep 2
+shot sp-working
+wait get back||None of||Keep|300
+whole sp-results
+real on
+try Keep the smaller||Keep new||Keep all||Keep
+sleep 4
+shot sp-ask
+try Allow
+sleep 4
+shot sp-done
+real off
+newest images|4
+===
+tool shrinkvideos
+tap Find big videos
+sleep 6
+whole sv-found
+tap Shrink 1||Shrink 2||Shrink it
+sleep 3
+shot sv-working
+wait get back||None of||Keep|400
+whole sv-results
+newest videos|3

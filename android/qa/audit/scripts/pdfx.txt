@@ -1,0 +1,77 @@
+pick contract.pdf
+tool pdfredact
+tap Choose a PDF
+sleep 4
+tap Find personal details
+wait Boxed||Nothing personal|120
+sleep 2
+drag 12|1850|12|700|40
+sleep 1
+shot rx-low
+tap Redact & preview
+wait Edit the redactions||Couldn't|120
+sleep 1
+shot rx-done
+drag 12|1850|12|700|40
+shot rx-done2
+tap Share
+sleep 3
+===
+pick contract.pdf
+tool pdfannotate
+tap Choose a PDF
+sleep 4
+drag 230|1185|760|1185|40
+sleep 1
+drag 230|1250|760|1250|40
+tap Draw
+drag 300|1600|700|1750|40
+sleep 1
+shot ax-marked
+drag 12|1850|12|700|40
+shot ax-low
+tap Apply & preview
+wait Edit the marks||Couldn't|60
+shot ax-done
+drag 12|1850|12|700|40
+shot ax-done2
+tap Share
+sleep 3
+===
+pick contract.pdf
+tool pdfsign
+tap Choose a PDF
+sleep 4
+drag 12|1850|12|900|40
+sleep 1
+tap Draw your signature
+sleep 1
+drag 12|1850|12|900|40
+sleep 1
+shot sx-pad
+drag 250|1000|500|1150|30
+drag 500|1150|800|950|30
+shot sx-drawn
+drag 12|1850|12|900|40
+shot sx-low
+tap Use this signature||Done||Use it||Save signature
+sleep 2
+shot sx-ready
+tap Sign where it
+sleep 10
+shot sx-auto
+drag 12|1850|12|700|40
+shot sx-auto2
+tap Sign & preview
+wait Keep editing||Couldn't|60
+shot sx-done
+drag 12|1850|12|700|40
+tap Share
+sleep 3
+back
+tool pdfsign
+sleep 1
+tap Choose a PDF
+sleep 4
+drag 12|1850|12|700|40
+shot sx-again

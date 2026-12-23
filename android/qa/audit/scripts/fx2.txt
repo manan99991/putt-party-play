@@ -1,0 +1,41 @@
+pick cat.mp4
+tool videofx
+tap Choose a video or photo
+sleep 6
+tap Faces
+sleep 1
+shot fx2-faces
+tap Celebrate
+sleep 1
+shot fx2-cel
+tap Vibes
+tap Golden hour
+sleep 2
+shot fx2-picked
+tap Preview
+sleep 20
+shot fx2-preview
+tap Save the video
+sleep 5
+shot fx2-saving
+wait Share||Saved||Couldn't|500
+whole fx2-done
+tapn Share|0
+sleep 3
+newest videos|2
+===
+pick person.jpg
+tool videofx
+tap Choose a video or photo
+sleep 6
+tap Faces
+sleep 1
+tapn 🤡||Clown||Big eyes||Bobblehead|0
+sleep 3
+whole fx2-photo
+===
+pick cat.mp4
+tool post
+tap Choose a video
+wait Post on||Couldn't||couldn't|300
+whole post2
