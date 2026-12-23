@@ -1,10 +1,7 @@
 INSTRUMENTATION_STATUS: test=socialVideo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: post was still at work when it was closed
-Error in socialVideo(com.handytools.app.HoldingOnDeviceTest):
-java.lang.AssertionError: post was still at work when it was closed
 INSTRUMENTATION_STATUS: test=socialVideo
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=fitUnderALimit
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=fitUnderALimit
@@ -25,6 +22,4 @@ INSTRUMENTATION_STATUS: test=scrubberVideo
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: test=scrubberVideo
 INSTRUMENTATION_STATUS_CODE: 0
-java.lang.AssertionError: post was still at work when it was closed
-FAILURES!!!
-Tests run: 6,  Failures: 1
+OK (6 tests)
