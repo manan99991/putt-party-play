@@ -1,0 +1,10 @@
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Ready — translates offline | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+True
+COULD NOT TAP French
+0 | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish | ¿Dónde está la farmacia más cercana? | {Speak} | Speak | {Copy} | Copy | {Share} | Share | Spanish pack | Ready — translates
+/dev/block/dm-40   8107484 1653472   6306556  21% /data/user/0
+
+
+[141 s]
