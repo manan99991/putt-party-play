@@ -112,10 +112,10 @@ import Vision
         }
         guard DataGrab.looksLikeReceipt(text) else { return .other }
         let small = await OffPool.run { (img.resized(maxDimension: 240), ExpenseCheck.look(of: img)) }
-        let when = taken(p) ?? Date()
+        let known = taken(p), when = known ?? Date()
         func entry(_ r: DataGrab.Receipt) -> SmartReceipts.Entry {
             var e = SmartReceipts.Entry(id: "given-\(i)", from: "Photo", taken: when, receipt: r)
-            e.looks = small.1
+            e.looks = small.1; e.dated = known != nil
             return e
         }
         let plain = ReceiptAI.plain(text)

@@ -134,7 +134,7 @@ struct GuideView: View {
                 openRow
                 if isMany { manyRows }
                 else if Self.skip.contains("suggest") { EmptyView() }
-                else if let s = suggested, let g = guess, receipts.count == 0 || g.goal != "together" { suggestion(s, why: g.why, goal: g.goal) }
+                else if let s = suggested, let g = guess, !receipts.reading, receipts.count == 0 || g.goal != "together" { suggestion(s, why: g.why, goal: g.goal) }
                 else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
                 if !Self.skip.contains("grid"), !isMany {
                     VStack(spacing: HandySpacing.s12) {
@@ -332,7 +332,7 @@ struct GuideView: View {
             Button { Diagnostics.shared.crumb("Guide: receipts"); path.append(.receipts) } label: {
                 ActionRow(icon: "receipt", tint: Color(hex: 0x10B981), preview: receipts.entries.first.flatMap { receipts.thumbs[$0.id] },
                           title: n == 1 ? L("Read 1 receipt") : String(format: L("Read %d receipts"), n),
-                          line: L("Check them, then add to your expense sheet or send as Excel"),
+                          line: L("Into your expenses or Excel"),
                           best: receipts.reading ? L("Still looking…") : some ? String(format: L("%1$d of %2$d photos are receipts"), n, given.count) : L("These are receipts"))
             }.buttonStyle(.plain).accessibilityIdentifier("receipts-read")
         } else if receipts.reading {

@@ -444,7 +444,7 @@ enum DataGrab {
                     let looksLikeAPerson = cell(idx).range(of: personLike, options: .regularExpression) != nil && cell(idx).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) == nil
                     // …unless someone else is named on the card: "Every Little Thing" over "Nina Park" at everylittlething.com.
                     let someoneElse = candidates.contains { $0 != idx && cell($0).range(of: personLike, options: .regularExpression) != nil && cell($0).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) == nil }
-                    if looksLikeAPerson && len == 1 && !(joined == domain && someoneElse) { continue }
+                    if looksLikeAPerson && len == 1 && !((joined == domain || domain.count >= 5 && joined.hasPrefix(domain)) && someoneElse) { continue }     // "Brightwave Solar" at brightwave.com, over "Maria Lopez"
                     if joined == domain || (len == 1 && domain.count >= 5 && joined.hasPrefix(domain)) {
                         domainCompany = Array(candidates[start..<(start + len)]); break search
                     }

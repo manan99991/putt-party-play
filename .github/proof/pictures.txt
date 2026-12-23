@@ -1,1 +1,2 @@
 HandyToolsUITests/ManyReceiptsUITests/testPicturesOfTheJourney
+HandyToolsTests/PageCutTests/testEveryLineOfAMarkedCopyCanStillBeRead

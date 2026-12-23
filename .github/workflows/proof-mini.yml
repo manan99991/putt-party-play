@@ -97,7 +97,7 @@ jobs:
         run: |
           D="$PWD/journey"; rm -rf "$D"; mkdir -p "$D"; xcrun simctl status_bar "$SIM_UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
           TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
-            "-only-testing:$(head -1 ../.github/proof/pictures.txt)" 2>&1 | grep -aE "error: |Test Case .*(passed|failed)" | sed 's/^/PROOF PICTURES /' || true
+            $(grep -v '^\s*$' ../.github/proof/pictures.txt | sed 's/^/-only-testing:/' | tr '\n' ' ') 2>&1 | grep -aE "error: |Test Case .*(passed|failed)" | sed 's/^/PROOF PICTURES /' || true
           ls "$D"; (cd .. && bash .github/publish-log.sh ios-journey "$D") || true
       # The launch the full check times, five times over: each on a just-erased simulator that was left to settle, as there. Then twice
       # without the wait, to see whether that is what made it slow (23 Dec: 1856 ms against 1800).

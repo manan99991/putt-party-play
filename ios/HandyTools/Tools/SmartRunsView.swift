@@ -637,15 +637,15 @@ struct ReceiptEntryCard: View {
                 Button(role: .destructive, action: skip) { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel(L("Not a business receipt — leave it out"))
             }
-            Text(when).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartreceipt-when")
+            if entry.dated != false { Text(when).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartreceipt-when") }
             TextField(L("Shop"), text: $shop).font(HandyFont.cardTitle)
                 .padding(4).background(entry.unsure.contains("shop") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                 .onSubmit(save)
             HStack {
-                Text(entry.date.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? L("No date on it — the day it was taken is used"))
+                Text(entry.date.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? L(entry.dated == false ? "No date on it, so today is used" : "No date on it — the day it was taken is used"))
                     .font(HandyFont.caption).padding(4)
                     .background(entry.unsure.contains("date") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
-                Text("· \(L(entry.category))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text("· \(L(entry.category))").lineLimit(1).minimumScaleFactor(0.75).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 Text(entry.currency).font(HandyFont.cardTitle)
                 TextField("0.00", text: $total).keyboardType(.decimalPad).multilineTextAlignment(.trailing)

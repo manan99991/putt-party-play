@@ -472,7 +472,7 @@ struct ShareRunView: View {
                     Button { model.openInTenzy(receipts: true) } label: {
                         Label { VStack(alignment: .leading, spacing: 2) {
                             Text(model.receipts == 1 ? L("Read 1 receipt") : LF("Read %d receipts", model.receipts)).font(.body.weight(.semibold)).foregroundStyle(.primary)
-                            Text(L("Check them, then add to your expense sheet or send as Excel")).font(.footnote).foregroundStyle(.secondary)
+                            Text(L("Into your expenses or Excel")).font(.footnote).foregroundStyle(.secondary)
                         } } icon: { Image(systemName: "receipt").foregroundStyle(.green) }
                     }.accessibilityIdentifier("share-receipts")
                 } footer: {

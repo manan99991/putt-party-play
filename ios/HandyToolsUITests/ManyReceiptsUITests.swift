@@ -65,9 +65,10 @@ final class ManyReceiptsUITests: XCTestCase {
         let add = app.buttons["receipts-add"]; XCTAssertTrue(add.waitForExistence(timeout: 60))
         wait(for: [expectation(for: NSPredicate(format: "label CONTAINS '4' AND enabled == true"), evaluatedWith: add)], timeout: 60); snap("list")
         // A row put right by hand.
-        let shop = app.textFields.element(boundBy: 0); shop.tap()
-        shop.press(forDuration: 1.2); if app.menuItems["Select All"].waitForExistence(timeout: 3) { app.menuItems["Select All"].tap() }
-        shop.typeText("Harbour Cafe, Pier Road"); snap("correcting")
+        let shop = app.textFields.element(boundBy: 0); let was = (shop.value as? String) ?? ""
+        shop.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8), "the shop's name can't be typed into")
+        shop.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: was.count) + "Harbour Cafe, Pier Road"); snap("correcting")
         app.swipeUp(); snap("list-end")
         for _ in 0..<8 where !app.buttons["receipts-excel"].isHittable { app.swipeUp() }
         snap("buttons"); app.buttons["receipts-excel"].tap(); XCTAssertTrue(app.buttons["excel-share"].waitForExistence(timeout: 10)); snap("excel-table")

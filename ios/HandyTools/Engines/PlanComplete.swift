@@ -145,6 +145,10 @@ enum PlanComplete {
 
     /// Things people ask for that no step can do yet, said as the person would.
     private static let notYet: [(label: String, pattern: String)] = [
+        // Jobs a tool of Tenzy's own does: said with its name, never passed off with a step that does something else.
+        ("making a sound file smaller (Compress Audio does that)", #"\b(?:shrink|compress|smaller|reduce)\b.{0,30}\b(?:recordings?|audio|songs?|sound file|voice (?:memo|note)s?|mp3|podcast)\b|\b(?:recordings?|audio|songs?|voice (?:memo|note)s?|mp3|podcast)\b.{0,20}\b(?:smaller|shrink|compress)\b"#),
+        ("cutting out silences (Trim & Fade does that)", #"\b(?:trim|cut|remove|take|delete)\b.{0,24}\b(?:silences?|pauses|dead air|gaps)\b"#),
+        ("making a zip (Make a Zip does that)", #"\bzip\b(?! ?code)"#),
         ("adding music", #"\b(?:add|put|with) (?:some |my |a )?(?:background )?(?:music|song)\b"#),
         ("cropping", #"\bcrop\b"#),
         ("joining videos", #"\b(?:join|merge|combine|stitch) (?:\w+ ){0,3}(?:videos|clips?)\b"#),

@@ -45,6 +45,8 @@ enum SmartReceipts {
         var looks: UInt64? = nil
         /// Electronics and appliances get a one-year warranty reminder by default.
         var warrantyMonths: Int? = nil
+        /// False when the photo doesn't say when it was taken: the card doesn't say so either.
+        var dated: Bool? = nil
 
         var ready: Bool { block == nil || confirmed }
 

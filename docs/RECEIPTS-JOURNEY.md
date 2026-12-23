@@ -14,7 +14,7 @@ First row, above Open, as soon as one receipt is seen:
 | --- | --- |
 | Looking | Looking for receipts… (with a bar) |
 | Title | Read 1 receipt / Read 4 receipts |
-| Line | Check them, then add to your expense sheet or send as Excel |
+| Line | Into your expenses or Excel (short, so it fits one line) |
 | Small note, still reading | Still looking… |
 | Small note, all are receipts | These are receipts |
 | Small note, only some | 3 of 5 photos are receipts |

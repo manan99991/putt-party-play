@@ -19,9 +19,17 @@ enum SortedEngine {
 
     static func dates(in text: String) -> [Date] {
         guard let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
-        var out: [Date] = []
+        var out: [Date] = [], times: [Date] = []
         det.enumerateMatches(in: text, range: NSRange(text.startIndex..., in: text)) { m, _, _ in
-            if let d = m?.date { out.append(d) }
+            guard let m, let d = m.date, let r = Range(m.range, in: text) else { return }
+            // "Time: 2:30 PM" on a line of its own is a time, not today: it belongs to the day found beside it.
+            if String(text[r]).range(of: #"^\s*(at\s+)?\d{1,2}([:.]\d{2})?\s*([ap]\.?m\.?)?\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil { times.append(d) } else { out.append(d) }
+        }
+        guard !out.isEmpty else { return times }
+        if let t = times.first, times.count == 1 {
+            let cal = Calendar.current, h = cal.dateComponents([.hour, .minute], from: t)
+            // Only a day without a time of its own (they come back as noon) takes it.
+            out = out.map { cal.component(.hour, from: $0) == 12 && cal.component(.minute, from: $0) == 0 ? cal.date(bySettingHour: h.hour ?? 12, minute: h.minute ?? 0, second: 0, of: $0) ?? $0 : $0 }
         }
         return out
     }
