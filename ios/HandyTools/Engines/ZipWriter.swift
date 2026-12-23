@@ -163,7 +163,7 @@ enum ZipWriter {
         var out = raw
         for (_, group) in Dictionary(grouping: parts.indices, by: { parts[$0].dropLast().joined(separator: "/").lowercased() }) {
             let names = uniqueNames(group.map { parts[$0].last ?? "" })
-            for (i, n) in zip(group, names) { out[i] = (parts[i].dropLast() + [n]).joined(separator: "/") }
+            for (i, n) in Swift.zip(group, names) { out[i] = (parts[i].dropLast() + [n]).joined(separator: "/") }
         }
         return out
     }
