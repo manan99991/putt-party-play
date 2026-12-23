@@ -78,6 +78,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && env.SIM_UDID != ''
         with: { name: "mini-5-${{ github.run_attempt }}", path: ios/proof-5.txt, retention-days: 7, if-no-files-found: ignore }
+      # Passing once can be luck: the classes named here run five more times, each in a fresh app right after the silences.
+      - name: Five times
+        if: always() && env.SIM_UDID != '' && hashFiles('.github/proof/five.txt') != ''
+        timeout-minutes: 40
+        run: |
+          ONLY=$(grep -v '^\s*$' ../.github/proof/five.txt | sed 's/^/-only-testing:/' | tr '\n' ' '); bad=0
+          for round in 1 2 3 4 5; do
+            xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" $ONLY -parallel-testing-enabled NO > five.log 2>&1 || bad=1
+            grep -aE "error: |Test Case .*failed|Executed .* test" five.log | cut -c1-600 | sed "s/^/PROOF FIVE $round /"
+          done
+          exit $bad
       # The launch the full check times, five times over: each on a just-erased simulator that was left to settle, as there. Then twice
       # without the wait, to see whether that is what made it slow (23 Dec: 1856 ms against 1800).
       - name: Cold launches

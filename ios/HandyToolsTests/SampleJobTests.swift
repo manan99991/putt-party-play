@@ -14,7 +14,7 @@ final class SampleJobTests: XCTestCase {
         case .failure(let f):
             // Say what was read, so a failure shows whether the reading or the understanding missed.
             let read = ChainText.readDocument(img).map(\.text).joined(separator: " | ")
-            XCTFail("\(id): \(f) — page crop: \(PageFlatten.cropToPage(img).map { "\(Int($0.size.width))x\(Int($0.size.height))" } ?? "none"), read: \(read); ways: \(DocEngine.trail)")
+            XCTFail("\(id): \(f) — page crop: \(PageFlatten.cropToPage(img).map { "\(Int($0.size.width))x\(Int($0.size.height))" } ?? "none"), read: \(read)")
             throw XCTSkip("no result")
         }
     }

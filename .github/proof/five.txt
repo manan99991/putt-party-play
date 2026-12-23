@@ -1,0 +1,5 @@
+HandyToolsTests/StallTests
+HandyToolsTests/StallThenReadTests
+HandyToolsTests/RunCheckTests
+HandyToolsTests/SampleJobTests
+HandyToolsTests/StepRuleTests

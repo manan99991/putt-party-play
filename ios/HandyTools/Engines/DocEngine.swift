@@ -82,17 +82,14 @@ enum DocEngine {
     static func recognize(_ image: UIImage) -> [OCRLine] {
         guard var cg = image.normalizedUp().cgImage else { return [] }
         let long = max(cg.width, cg.height)
-        if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) {
-            cg = up
-        }
+        if long < 1600, let up = scaled(cg, by: min(3, 1600 / CGFloat(long))) { cg = up }
         // nil: no answer at all, which is not the same as no words.
         let first = pass(cg), silent = first == nil
         var found = first ?? []
         // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
         // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
         if found.isEmpty, !silent { found = pass(cg, guessLanguage: false) ?? []; if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
-        // 23 Dec: after a great deal of reading the careful reader wears down and gives back nothing, or one line of a whole receipt, and
-        // asking it the same way again doesn't help. The quicker finder says how many rows of writing there are; with fewer lines
+        // 23 Dec: when the careful reader gives nothing back, asking it the same way again doesn't help. The quicker finder says how many rows of writing there are; with fewer lines
         // than that, the page is read another way: the older model on the plain processor, then the quick reader. The fullest is kept.
         if found.count < 8, !Task.isCancelled {
             func look(_ c: CGImage) -> Int? {
@@ -101,24 +98,18 @@ enum DocEngine {
                 return VNImageRequestHandler(cgImage: c, orientation: .up).surely(marks) ? Self.rows(of: (marks.results ?? []).map(\.boundingBox)) : nil
             }
             let seen = look(cg), looked = seen != nil, rows = seen ?? 0
-            // The finder misses rows too (dim writing; one line read of a whole receipt, 23 Dec), so a low count from it is never proof of
-            // a short page: with three lines or fewer the other ways are always tried, on the picture and, while nothing is read, brightened.
-            let enough = max(4, (rows + 1) / 2)
-            note(bands(cg)); note("\(looked ? "\(rows)" : "unknown") rows seen, \(found.count) read")
+            // Dim writing can hide from the finder too, so "no rows" is never taken as proof of an empty page: with nothing read, the
+            // other ways are always tried, on the picture and then on its brightened copy.
+            let enough = rows < 4 ? max(1, rows) : (rows + 1) / 2
             func tryWays(_ c: CGImage, _ name: String) {
                 for way in [Way.plain, .quick] where found.count < enough && !Task.isCancelled {
                     // With everything silent so far, the other ways get a few seconds each: a page never waits a minute to hear nothing.
                     let more = pass(c, way: way, seconds: silent && !looked ? 4 : nil) ?? []
                     let sure = more.isEmpty ? 0 : more.map(\.1).reduce(0, +) / Float(more.count)
-                    note("\(name) \(way): \(more.count), sure \(String(format: "%.2f", sure))")
+                    print("UPG| DIAG| \(looked ? "\(rows)" : "unknown") rows of writing, \(found.count) read; \(name) \(way): \(more.count), sure \(sure)")
                     // The quick reader's guesses aren't handed over as the page's words, least of all where no writing was seen.
-                    if way == .quick, more.isEmpty || sure < (rows < 4 ? 0.5 : 0.4) { continue }
-                    // Some words were read properly: guesses are put beside them only when there's plainly much more on the page.
-                    if way == .quick, rows < 4, !found.isEmpty, more.count < found.count + 3 { continue }
-                    // The fuller reading leads, though never the quick one; lines only the other has are kept too.
-                    let (base, rest) = more.count > found.count && (way != .quick || found.isEmpty) ? (more, found) : (found, more)
-                    let missed = rest.filter { r in !base.contains { overlap($0.0.box, r.0.box) > 0.3 } }
-                    found = missed.isEmpty ? base : (base + missed).sorted { $0.0.box.minY < $1.0.box.minY }
+                    if way == .quick, more.isEmpty || sure < (rows == 0 ? 0.5 : 0.4) { continue }
+                    if more.count > found.count { found = more }
                 }
             }
             tryWays(cg, "as it is,")
@@ -149,23 +140,6 @@ enum DocEngine {
     nonisolated(unsafe) static var worn: Set<Way> = []
     /// Tests only: the finder of rows sees no writing.
     nonisolated(unsafe) static var blind = false
-    /// Tests only: the careful reader gives back just the last line it found.
-    nonisolated(unsafe) static var thin = false
-    /// What the last thin readings tried and got (no words of the page), for the log and for a failed test to show.
-    static var trail: String { trailLock.lock(); defer { trailLock.unlock() }; return trailLines.joined(separator: " | ") }
-    nonisolated(unsafe) private static var trailLines: [String] = []
-    private static let trailLock = NSLock()
-    /// Tests only: how dark each eighth of the picture is, top to bottom, so a half-drawn picture can be told from a poor reading.
-    static func bands(_ cg: CGImage) -> String {
-        guard let g = GrayPixels.read(cg, w: 64, h: 64) else { return "unreadable" }
-        return "\(cg.width)x\(cg.height) " + (0..<8).map { b in let r = g[(b * 512)..<(b * 512 + 512)]; return "\(r.reduce(0) { $0 + Int($1) } / 512)/\(r.min() ?? 0)" }.joined(separator: " ")
-    }
-    static func note(_ s: String) {
-        #if DEBUG
-        print("UPG| DIAG| \(s)")
-        trailLock.lock(); trailLines = Array((trailLines + [s]).suffix(24)); trailLock.unlock()
-        #endif
-    }
 
     private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true, way: Way = .careful, seconds: Double? = nil) -> [(OCRLine, Float)]? {
         if worn.contains(way) { return [] }
@@ -187,7 +161,7 @@ enum DocEngine {
             Thread.sleep(forTimeInterval: 0.3)
             return pass(cg, again: false, guessLanguage: guessLanguage, way: way, seconds: seconds)
         }
-        return (req.results ?? []).suffix(thin && way == .careful ? 1 : .max).compactMap { obs in
+        return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
             let b = obs.boundingBox
             return (OCRLine(text: top.string, box: CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height)), top.confidence)
@@ -220,17 +194,10 @@ enum DocEngine {
         return ctx.createCGImage(sharp, from: ci.extent)
     }
 
-    /// Drawn by the plain processor, so it doesn't depend on the graphics part being free.
-    static func scaled(_ cg: CGImage, by f: CGFloat) -> CGImage? {
+    private static func scaled(_ cg: CGImage, by f: CGFloat) -> CGImage? {
         guard f > 1.05 else { return cg }
-        let w = Int((CGFloat(cg.width) * f).rounded()), h = Int((CGFloat(cg.height) * f).rounded())
-        guard let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
-                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        c.interpolationQuality = .high
-        c.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
-        c.fill(CGRect(x: 0, y: 0, width: w, height: h))
-        c.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
-        return c.makeImage()
+        let ci = CIImage(cgImage: cg).applyingFilter("CILanczosScaleTransform", parameters: [kCIInputScaleKey: f, kCIInputAspectRatioKey: 1])
+        return ctx.createCGImage(ci, from: ci.extent.integral)
     }
 
     private static func overlap(_ a: CGRect, _ b: CGRect) -> CGFloat {

@@ -247,11 +247,11 @@ enum PageFlatten {
     static func corners(_ cg: CGImage) -> Quad? {
         let req = VNDetectDocumentSegmentationRequest()
         try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
-        if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg) { return q }
+        if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
         let rect = VNDetectRectanglesRequest()
         rect.minimumAspectRatio = 0.3; rect.maximumAspectRatio = 1; rect.minimumSize = 0.4; rect.quadratureTolerance = 25; rect.maximumObservations = 1
         try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([rect])
-        if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg) { return q }
+        if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
         return nil
     }
 
@@ -275,6 +275,34 @@ enum PageFlatten {
         let paper = middle.prefix(max(1, middle.count / 3)).reduce(0, +) / Double(max(1, middle.count / 3))
         let insideCorners = corners.map { lum(toward($0, 0.06)) }
         return insideCorners.filter { $0 >= paper * 0.6 }.count >= 3   // a thumb over one corner is fine
+    }
+
+    /// The outline isn't a strip of a larger page. 23 Dec: on a plain photo of a receipt the page finder sometimes outlined only the last
+    /// quarter, so one line of the whole receipt was read, scanned or watermarked and the rest was cut away. Refused when what lies
+    /// outside is the same paper and holds more of the writing than what would be kept.
+    static func keepsTheWriting(_ q: Quad, _ cg: CGImage) -> Bool {
+        let w = 400, h = max(8, Int(400 * CGFloat(cg.height) / CGFloat(max(1, cg.width))))
+        guard h < 4000, let px = rgba(cg, w, h) else { return true }
+        let p = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft].map { CGPoint(x: $0.x * CGFloat(w), y: (1 - $0.y) * CGFloat(h)) }
+        func inside(_ x: CGFloat, _ y: CGFloat) -> Bool {
+            var plus = false, minus = false
+            for i in 0..<4 {
+                let a = p[i], b = p[(i + 1) % 4], c = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x)
+                if c > 0 { plus = true } else if c < 0 { minus = true }
+            }
+            return !(plus && minus)
+        }
+        var kept = [Int](repeating: 0, count: 256), left = kept
+        for y in 0..<h { for x in 0..<w {
+            let i = (y * w + x) * 4, l = (Int(px[i]) * 299 + Int(px[i + 1]) * 587 + Int(px[i + 2]) * 114) / 1000
+            if inside(CGFloat(x) + 0.5, CGFloat(y) + 0.5) { kept[l] += 1 } else { left[l] += 1 }
+        } }
+        // The paper is the most common shade of the part that would be kept.
+        let paper = kept.indices.max { kept[$0] < kept[$1] } ?? 255
+        func count(_ c: [Int], _ test: (Int) -> Bool) -> Int { c.indices.reduce(0) { $0 + (test(abs($1 - paper)) ? c[$1] : 0) } }
+        let all = left.reduce(0, +), same = count(left) { $0 <= 12 }
+        guard all > w * h / 20, Double(same) > 0.6 * Double(all) else { return true }
+        return count(left) { $0 > 30 } <= count(kept) { $0 > 30 }
     }
 
     /// A real page: covers 25–97 % of the photo (all of it means it's already a clean page or a full-frame scan).
