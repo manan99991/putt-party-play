@@ -403,7 +403,7 @@ private fun ButtonWords(text: String, style: androidx.compose.ui.text.TextStyle 
 /** True when a line ends in the middle of a word ("Camer / a"). Writing without spaces between words may end anywhere. */
 fun splitsAWord(l: androidx.compose.ui.text.TextLayoutResult): Boolean {
     val t = l.layoutInput.text.text
-    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetter() && t[e].isLetter() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
+    return (0 until l.lineCount - 1).any { i -> val e = l.getLineEnd(i); e in 1 until t.length && t[e - 1].isLetterOrDigit() && t[e].isLetterOrDigit() && t[e - 1] < '\u0E00' && t[e] < '\u0E00' }
 }
 
 /** Words that get a little smaller, down to 60%, rather than being split in the middle or losing their end. The size is settled

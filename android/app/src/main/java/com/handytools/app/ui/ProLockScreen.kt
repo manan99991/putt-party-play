@@ -1,5 +1,9 @@
 package com.handytools.app.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,8 +37,9 @@ fun ProLockScreen(route: String, onBack: () -> Unit, onPro: () -> Unit) {
     // Test report TZ-04: the paywall says the job the person tapped ("Test my internet"), not the tool's inner name.
     val name = HomeShelves.jobName(route)?.let { com.handytools.app.I18n.t(it) } ?: tool?.name ?: "This tool"
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        IconButton(onClick = onBack, modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) {
-            Icon(Icons.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground)
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(horizontal = HandyTokens.Gutter, vertical = 6.dp).size(40.dp).glass(20.dp).clickable(onClick = onBack)
+            .semantics { contentDescription = com.handytools.app.I18n.t("Back") }, contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
         }
         Column(
             Modifier.align(Alignment.Center).fillMaxWidth().padding(HandyTokens.Gutter),

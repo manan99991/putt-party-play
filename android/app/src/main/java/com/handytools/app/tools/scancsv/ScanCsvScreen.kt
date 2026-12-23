@@ -302,12 +302,13 @@ private fun TablePart(text: String) {
                 fontSize = 12.sp, color = Handy.palette.textSecondary)
             if (check.suspect.isNotEmpty()) Text("⚠ " + I18n.fmt(if (check.suspect.size == 1) "%d cell may be misread — marked in orange. Compare with the photo." else "%d cells may be misread — marked in orange. Compare with the photo.", check.suspect.size),
                 fontSize = 12.sp, color = Amber)
-            // The whole table at once, every column across the width (no sideways scrolling); long cells shorten.
+            // The whole table at once, every column across the width (no sideways scrolling); a column with long words gets more of it.
+            val share = remember(rows) { (0 until width).map { c -> (rows.take(40).maxOf { r -> (r.getOrNull(c) ?: "").split(' ').maxOf { it.length } }).coerceIn(4, 12).toFloat() } }
             Column(Modifier.border(0.5.dp, Handy.palette.border)) {
                 rows.take(40).forEachIndexed { ri, r ->
                     Row(Modifier.background(when { header && ri == 0 -> HandyColors.Accent.copy(alpha = 0.12f); ri % 2 == 0 -> MaterialTheme.colorScheme.surface; else -> Color.Transparent })) {
                         r.forEachIndexed { ci, v ->
-                            Box(Modifier.weight(1f).background(if ((ri to ci) in check.suspect) Amber.copy(alpha = 0.35f) else Color.Transparent).border(0.25.dp, Handy.palette.border).padding(horizontal = 4.dp, vertical = 5.dp)) {
+                            Box(Modifier.weight(share.getOrElse(ci) { 4f }).background(if ((ri to ci) in check.suspect) Amber.copy(alpha = 0.35f) else Color.Transparent).border(0.25.dp, Handy.palette.border).padding(horizontal = 4.dp, vertical = 5.dp)) {
                                 com.handytools.app.ui.WholeWords(v, Modifier.fillMaxWidth(), MaterialTheme.typography.bodySmall.copy(fontSize = if (width > 4) 11.sp else 13.sp, fontWeight = if (header && ri == 0) FontWeight.SemiBold else FontWeight.Normal),
                                     MaterialTheme.colorScheme.onSurface, maxLines = 3, textAlign = if (DataGrab.number(v) != null) TextAlign.End else TextAlign.Start)
                             }

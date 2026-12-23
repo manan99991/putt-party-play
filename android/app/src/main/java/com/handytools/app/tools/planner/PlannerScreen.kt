@@ -376,7 +376,11 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
                     if (task.section != last) { last = task.section; if (task.section.isNotEmpty()) Text(task.section, fontWeight = FontWeight.SemiBold) }
                     Row(Modifier.dragSelectRow(drag, "t$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(task.include, { v -> b = b.copy(tasks = b.tasks.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
-                        Text((if (task.done) "✓ " else "") + task.text, Modifier.weight(1f).clickable { editing = "task" to i; value = task.text })
+                        // Ticked on the paper: it goes in as done, and looks done here.
+                        Column(Modifier.weight(1f).clickable { editing = "task" to i; value = task.text }) {
+                            Text(task.text, textDecoration = if (task.done) TextDecoration.LineThrough else null, color = if (task.done) Handy.palette.textSecondary else MaterialTheme.colorScheme.onSurface)
+                            if (task.done) Text(t("Already done"), Modifier.testTag("board-done"), fontSize = 12.sp, color = HandyColors.Accent)
+                        }
                     }
                 }
                 if (b.events.isNotEmpty()) Text(t("Events"), fontWeight = FontWeight.SemiBold)

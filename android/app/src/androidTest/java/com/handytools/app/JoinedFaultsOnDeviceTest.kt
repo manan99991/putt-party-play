@@ -85,7 +85,7 @@ class JoinedFaultsOnDeviceTest {
         rule.onNode(hasTestTag("home-search")).performTextInput("remind me to call Mum at 6"); until { says("Set this reminder") }
         assertTrue("no tools under it", com.handytools.app.ui.HomeSearch.find("remind me to call Mum at 6").isEmpty()); assertFalse(says("No tool does that yet.")); Shots.save("joined-remind")
         rule.onNode(hasTestTag("home-build")).performClick(); until { tag("reminder-set-text") }
-        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); Shots.save("joined-remind-set")
+        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); rule.waitForIdle(); Thread.sleep(800); Shots.save("joined-remind-set")
         open?.close(); OwnReminders.remove(ctx, r.id); page("alltools"); until { tag("allhelpers-search") }
         rule.onNode(hasTestTag("allhelpers-search")).performTextInput("remind me to call Mum at 6"); until { tag("allhelpers-remind") }
         rule.onNode(hasTestTag("allhelpers-remind")).performClick(); until { tag("reminder-set-text") }; assertEquals("Call Mum", OwnReminders.load(ctx).single().text)
@@ -138,5 +138,11 @@ class JoinedFaultsOnDeviceTest {
     @Test fun theProductPhotoShowsTheRoughCutOutAndSwapsIt() {
         val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
         until { tag("media-job-6") }; rule.onNode(hasTestTag("media-job-6")).performScrollTo().performClick(); swaps("product", g)
+    }
+
+    @Test fun thePassportPhotoShowsTheRoughCutOutAndSwapsIt() {
+        val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
+        until { tag("media-job-3") }; rule.onNode(hasTestTag("media-job-3")).performScrollTo().performClick()
+        until { says("Crop to passport size") }; rule.onNode(androidx.compose.ui.test.hasContentDescription("Crop to passport size")).performScrollTo().performClick(); swaps("passport", g)
     }
 }

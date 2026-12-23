@@ -405,8 +405,9 @@ internal fun TableView(data: List<List<String>>) {
             if (fit != null) data.take(500).forEachIndexed { ri, row ->
                 Row(Modifier.fillMaxWidth()) {
                     fit.forEachIndexed { c, w ->
-                        Text(row.getOrElse(c) { "" }, Modifier.weight(w).padding(horizontal = 6.dp, vertical = 5.dp), style = MaterialTheme.typography.bodySmall, fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
-                            color = if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        com.handytools.app.ui.WholeWords(row.getOrElse(c) { "" }, Modifier.weight(w).padding(horizontal = 6.dp, vertical = 5.dp),
+                            MaterialTheme.typography.bodySmall.copy(fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal),
+                            if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface, maxLines = 4)
                     }
                 }
             } else data.drop(1).take(300).forEachIndexed { ri, row ->

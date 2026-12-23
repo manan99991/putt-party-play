@@ -16,7 +16,7 @@ class EveryWordTranslatedTest {
     private val langs = listOf("es", "fr", "de", "it", "pt", "hi", "ja", "zh")
     /** Names and samples that are the same everywhere. */
     private val same = setOf("Tenzy", "PDF", "GIF", "JPG", "JPEG", "PNG", "CSV", "Wi-Fi", "Excel", "WhatsApp", "TikTok", "Instagram", "YouTube", "Pro", "M4A", "M4A (AAC)", "WAV",
-        "OGG", "URL", "SOS", "HUD", "MP4", "NFC", "WEP", "WPA/WPA2", "Hex", " Mbps", "AUD-20261203-WA0004.m4a")
+        "OGG", "URL", "SOS", "HUD", "MP4", "NFC", "WEP", "WPA/WPA2", "Hex", " Mbps", "AUD-WA0004.m4a")
     private val lit = "\"((?:[^\"\\\\$]|\\\\.)*)\""
 
     private fun plain(s: String) = s.replace("\\\"", "\"").replace("\\n", "\n").replace("\\$", "$").replace("\\u201C", "\u201c").replace("\\u201D", "\u201d").replace("\\\\", "\\")

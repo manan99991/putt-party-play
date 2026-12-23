@@ -72,7 +72,7 @@ fun PaywallContent(onBack: () -> Unit) {
             Icon(Icons.Outlined.WorkspacePremium, null, Modifier.size(32.dp), tint = HandyColors.Accent)
         }
         Spacer(Modifier.height(HandyTokens.Space16))
-        Text(com.handytools.app.I18n.t("Tenzy Pro"), style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp))
+        Text(com.handytools.app.I18n.t("Tenzy Pro"), style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(HandyTokens.Space4))
         Text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."), style = MaterialTheme.typography.bodyLarge, color = Handy.palette.textSecondary)
         Spacer(Modifier.height(HandyTokens.Space24))

@@ -97,6 +97,8 @@ object BoardReader {
         }
         Regex("""^\(?\d{1,2}[.)]\s+""").find(s)?.let { s = s.substring(it.range.last + 1); boxed = true }
         if (s.isNotEmpty() && s.last() in doneMarks) { done = true; s = s.dropLast(1) }
+        // "paint -2 cans": the dash between words stands on its own.
+        s = s.replace(Regex("(?<=\\p{L}) [-–—](?=\\d+ \\p{L})"), " - ")
         return Triple(s.trim { it.isWhitespace() || it == ':' }, done, boxed)
     }
 

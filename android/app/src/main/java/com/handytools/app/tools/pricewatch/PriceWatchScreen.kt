@@ -117,7 +117,7 @@ fun PriceWatchScreen() {
                 }
             }
         }
-        if (pages.isEmpty() && !adding) ExampleCard("Running shoes · drops below 90 — checked a few times a day; you hear once when it does.") {
+        if (pages.isEmpty() && !adding) ExampleCard("Checked a few times a day. You hear once, when it drops.") {
             Column {
                 Row { Text(I18n.t("Running shoes"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f)); Text("$104.99", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground) }
                 Text(I18n.t("Tells you when it drops below 90"), fontSize = 12.sp, color = Handy.palette.textSecondary)

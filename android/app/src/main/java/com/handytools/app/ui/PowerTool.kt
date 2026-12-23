@@ -100,7 +100,10 @@ fun PowerToolPage(
                 MaterialTheme.colorScheme.onBackground, maxLines = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 2 else 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).consumeWindowInsets(WindowInsets.navigationBars).imePadding()) {
-            if (compactHeader || largeText) Spacer(Modifier.height(8.dp))
+            if (compactHeader) Spacer(Modifier.height(8.dp))
+            // With large text the picture gives its room to the work, but the one line stays.
+            else if (largeText) Text(com.handytools.app.I18n.t(tool.blurb), Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(top = 4.dp, bottom = 10.dp),
+                style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             else Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
                 .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
