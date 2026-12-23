@@ -73,6 +73,7 @@ fun PriceWatchScreen() {
     var watch by remember { mutableStateOf(Watch(Condition.BELOW, 0.0, "")) }
     var valueText by remember { mutableStateOf("") }
     var testing by remember { mutableStateOf(false) }
+    var starting by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<String?>(null) }
     var choices by remember { mutableStateOf<List<Pair<Double, String>>>(emptyList()) }
     var checking by remember { mutableStateOf(false) }
@@ -173,12 +174,16 @@ fun PriceWatchScreen() {
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                HPrimaryButton("Start watching", enabled = pageUrl != null && (watch.condition == Condition.CHANGES || valueText.isNotEmpty()), modifier = Modifier.testTag("pricewatch-save")) {
+                HPrimaryButton(if (starting) "Checking…" else "Start watching", enabled = !starting && pageUrl != null && (watch.condition == Condition.CHANGES || (NumberReader.number(valueText) ?: 0.0) > 0), modifier = Modifier.testTag("pricewatch-save")) {
                     val u = pageUrl ?: return@HPrimaryButton
                     if (!Permissions.canPostNotifications(ctx) && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
                     val p0 = PageWatch(PageWatcher.newId(), name.trim().ifEmpty { PageReader.host(u) }, u, watch)
                     scope.launch {
+                        starting = true
                         val (p, line) = withContext(Dispatchers.IO) { PageWatcher.check(p0) }
+                        starting = false
+                        // Nothing to watch: it says so and stays here, instead of watching a number that isn't there.
+                        if (p.lastValue == null) { found = I18n.t(p.problem ?: "No number found on the page."); return@launch }
                         pages = pages + p; PageWatcher.save(ctx, pages)
                         if (line != null) PageWatcher.post(ctx, p, line)
                         adding = false
@@ -198,7 +203,7 @@ fun PriceWatchScreen() {
                 HSecondaryButton("Test run", Modifier.weight(1f).testTag("pricewatch-testrun")) {
                     if (!Permissions.canPostNotifications(ctx)) { notifOff = true; if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS); return@HSecondaryButton }
                     val p = pages.first()
-                    val sample = if (p.watch.condition == Condition.ABOVE) p.watch.value + 1 else (p.watch.value - 1).coerceAtLeast(0.0)
+                    val sample = NumberReader.sample(p.watch, p.lastValue)
                     PageWatcher.post(ctx, p, NumberReader.message(p.watch, sample, p.lastValue, p.name), test = true)
                     note = I18n.t("Test sent — check your notifications. That's what you'll see when it crosses.")
                 }
