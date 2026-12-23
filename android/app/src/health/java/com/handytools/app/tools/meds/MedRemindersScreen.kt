@@ -266,7 +266,8 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
             HandyHaptics.success(ctx)
         }
     }
-    val labelPicker = com.handytools.app.tools.rememberLinePhotos(busy = { labelBusy }) { readLabel(it) }
+    // One only: this form is for one medicine, and it's saved before the next one is added.
+    val labelPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { readLabel(it) }
     val labelCamera = com.handytools.app.ui.rememberCamera { readLabel(it) }
 
     PowerToolPage("medreminder") {

@@ -56,6 +56,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -309,13 +312,16 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
             j.route != null -> { com.handytools.app.tools.ToolInbox.give(ctx, j.route, list); openTool?.invoke(j.route) }
         }
     }
-    Column(Modifier.fillMaxWidth().testTag("many-files").verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+    val scroll = rememberScrollState()
+    Column(Modifier.fillMaxWidth().testTag("many-files").verticalScroll(scroll).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(groups.singleOrNull()?.let { countLabel(uris.size, it.first) } ?: countLabel(uris.size, null), I18n.t("Pick a job. It's done on all of them."))
         ThumbRow(all, out)
         // The job for what they are.
         val receipts = lead == PileKind.RECEIPT || askedReceipts
         val led = HashSet<String>()
-        when {
+        // It grows as things are read. Someone already further down keeps their place, so a card never moves from under a finger.
+        var tall by remember { mutableStateOf(-1) }; var top by remember { mutableStateOf(0) }
+        Column(Modifier.onPlaced { top = it.positionInParent().y.toInt() }.onSizeChanged { if (tall >= 0 && scroll.value > top) scroll.dispatchRawDelta((it.height - tall).toFloat()); tall = it.height }) { when {
             receipts -> { ReceiptsCard(papers, look); led += "receipts" }
             !look.done -> HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) { Reading(look) } }
             lead == PileKind.CARD -> {
@@ -331,7 +337,7 @@ internal fun ManyFiles(all: List<Uri>, onOpenAll: () -> Unit, onOne: (Uri) -> Un
                 led += "onepdf"
                 LeadCard(I18n.t("Make one PDF"), I18n.t("These look like pages. They go into one PDF, in this order."), "Make the PDF", "lead-pdf") { running = ManyPlan.ONE_PDF to photos }
             }
-        }
+        } }
         // Everything that takes several, by kind.
         val mine = remember { ChainStore.load(ctx) }
         val zip = uris.size > 1

@@ -220,10 +220,13 @@ jobs:
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
           grep -q "^OK (" device-tests.log || exit 1
 
-      - name: Keep the page pictures (made-up things only)
+      - name: Publish the page pictures (made-up things only)
         if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: "${{ runner.temp }}/shots", if-no-files-found: ignore, retention-days: 14 }
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/shots" 2>/dev/null)" ]; then
+            (cd "$RUNNER_TEMP/shots" && for f in *.png; do convert "$f" -resize 720x -quality 82 "${f%.png}.jpg" && rm "$f"; done)
+            bash .github/publish-log.sh "tenzy-shots-$(echo "$GITHUB_RUN_ID")" "$RUNNER_TEMP/shots" || true; fi
 
       - name: Publish Animate's renders (drawn pictures only)
         if: always()

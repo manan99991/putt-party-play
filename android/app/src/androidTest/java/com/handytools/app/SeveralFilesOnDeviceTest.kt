@@ -60,6 +60,8 @@ import java.util.zip.ZipFile
 @RunWith(AndroidJUnit4::class)
 class SeveralFilesOnDeviceTest {
     @get:Rule val rule = createEmptyComposeRule()
+    /** What was on screen when a check failed. */
+    @get:Rule val watch = object : org.junit.rules.TestWatcher() { override fun failed(e: Throwable?, d: org.junit.runner.Description) { runCatching { shot("failed-" + d.methodName) } } }
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx: Context get() = inst.targetContext
     private val device = UiDevice.getInstance(inst)
@@ -106,7 +108,7 @@ class SeveralFilesOnDeviceTest {
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun until(ms: Long = 60_000, what: () -> Boolean) = rule.waitUntil(ms) { runCatching(what).getOrDefault(false) }
     private fun tap(tag: String) { until { there(tag) }; rule.onNodeWithTag(tag).let { n -> runCatching { n.performScrollTo() }; n.performClick() }; rule.waitForIdle() }
-    private fun shot(name: String) { rule.waitForIdle(); Thread.sleep(700); device.takeScreenshot(File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "$name.png")) }
+    private fun shot(name: String) { runCatching { rule.waitForIdle() }; Thread.sleep(700); device.takeScreenshot(File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "$name.png")) }
 
     private fun rows(f: File): List<List<String>> = ZipFile(f).use { z ->
         val x = z.getInputStream(z.getEntry("xl/worksheets/sheet1.xml")).readBytes().toString(Charsets.UTF_8)
@@ -165,7 +167,7 @@ class SeveralFilesOnDeviceTest {
         until(120_000) { newest("pdf", t)?.let { pages(it) == 5 } == true }; shot("several-pdfs-joined")
     }
     @Test fun fourPhotosBecomeACollage() {
-        share(receipts()); tap("job-collage"); until(90_000) { there("collage-make") || there("collage-save") }
+        share(receipts()); until(120_000) { there("receipt-row-3") && !there("pile-reading") }; tap("job-collage"); until(90_000) { there("collage-make") || there("collage-save") }
         assertTrue("the collage has them all", ToolInbox.empty); shot("several-collage")
     }
 

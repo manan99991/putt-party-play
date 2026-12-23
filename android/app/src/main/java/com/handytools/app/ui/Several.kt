@@ -35,8 +35,6 @@ private val SEVERAL: Map<String, Several> = mapOf(
     "audiotags" to Several(inTurn = A + V), "soundboard" to Several(inTurn = A + V), "meetingnotes" to Several(inTurn = A + V),
     "pdfsign" to Several(inTurn = P), "pdfform" to Several(inTurn = P), "pdfredact" to Several(inTurn = P), "pdfannotate" to Several(inTurn = P),
     "pdfsearchable" to Several(inTurn = P), "pdfprotect" to Several(inTurn = P), "pdfconvert" to Several(inTurn = P),
-    // Only in a build with the health tools
-    "medreminder" to Several(inTurn = I),
 )
 
 /** How this tool takes several files; null when it has nothing to pick. */
