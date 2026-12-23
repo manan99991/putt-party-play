@@ -53,7 +53,7 @@ import UIKit
         for attempt in 0..<8 {
             guard let (top, _) = await SharePresenter.settled() else { try? await Task.sleep(for: .milliseconds(400)); continue }
             let a = UIAlertController(title: L(wrong ? "That password didn't open it" : "This PDF is locked"),
-                                      message: String(format: L("Type the password for “%@”. It's used once and not kept."), name) + (Launch.uitest ? "\n[\(steps)]" : ""), preferredStyle: .alert)
+                                      message: String(format: L("Type the password for “%@”. It's used once and not kept."), name), preferredStyle: .alert)
             let answer = Answer(); crumb("asking, wrong \(wrong), try \(attempt + 1), over \(type(of: top))")
             a.addTextField { f in f.isSecureTextEntry = true; f.textContentType = .oneTimeCode; f.accessibilityIdentifier = "pdf-password"; f.placeholder = L("Password") }
             a.addAction(UIAlertAction(title: L("Not now"), style: .cancel) { _ in answer.given = .some(nil) })
@@ -70,7 +70,6 @@ import UIKit
         }
         return nil
     }
-    private static func crumb(_ s: String) { print("DIAG| locked PDF: \(s)"); if Launch.uitest { steps += "\(s); " } }
-    static var steps = ""
+    private static func crumb(_ s: String) { print("DIAG| locked PDF: \(s)") }
     private final class Answer { var given: String?? = nil }
 }
