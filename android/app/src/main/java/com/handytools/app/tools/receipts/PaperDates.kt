@@ -51,7 +51,7 @@ object PaperDates {
     }
 
     /** "05/06/2026" is the day first where people write it so ([dayFirstHere]), unless it can't be. */
-    fun all(text: String, today: LocalDate = LocalDate.now(), dayFirstHere: Boolean = false): List<Found> {
+    fun all(text: String, today: LocalDate = LocalDate.now(), dayFirstHere: Boolean = PaperPlace.dayFirst(text)): List<Found> {
         val out = ArrayList<Found>()
         fun put(r: IntRange, y: Int?, m: Int, d: Int) {
             if (out.any { it.range.first <= r.last && r.first <= it.range.last }) return

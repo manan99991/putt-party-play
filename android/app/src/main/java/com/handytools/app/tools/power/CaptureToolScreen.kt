@@ -61,9 +61,6 @@ import androidx.core.content.FileProvider
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.TranslatorOptions
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.Limits
 import com.handytools.app.Usage
 import com.handytools.app.tools.Share
@@ -86,7 +83,6 @@ import com.handytools.app.ui.PreviewBox
 import com.handytools.app.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Date
@@ -138,13 +134,12 @@ fun ColumnScope.CapturePanel() {
     var pendingCamera by remember { mutableStateOf<Uri?>(null) }
     var cameraDenied by remember { mutableStateOf(false) }
 
-    val recognizer = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     val tts = remember { mutableStateOf<TextToSpeech?>(null) }
     var speaking by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         val engine = TextToSpeech(ctx) { }
         tts.value = engine
-        onDispose { engine.stop(); engine.shutdown(); recognizer.close() }
+        onDispose { engine.stop(); engine.shutdown() }
     }
 
     fun reset() { result = null; several = emptyList(); noText = false; status = null; quotaNote = null; speaking = false; tts.value?.stop() }
@@ -158,7 +153,7 @@ fun ColumnScope.CapturePanel() {
         }
         scope.launch {
             val texts = withContext(Dispatchers.IO) {
-                runCatching { com.handytools.app.tools.receipts.ReceiptRows.papers(recognizer.process(InputImage.fromBitmap(com.handytools.app.tools.receipts.ReceiptRows.readable(bmp), 0)).await()) }.getOrNull()
+                runCatching { com.handytools.app.tools.receipts.ReceiptRows.papers(com.handytools.app.tools.receipts.ReceiptEyes.read(com.handytools.app.tools.receipts.ReceiptRows.readable(bmp))) }.getOrNull()
             }
             busy = false
             when {
@@ -283,6 +278,7 @@ fun ColumnScope.CapturePanel() {
             Spacer(Modifier.fillMaxWidth().then(Modifier.comeIntoView(bitmap, 420)).height(1.dp))
             Pill("✓ " + com.handytools.app.I18n.t("Detected") + ": " + com.handytools.app.I18n.t(if (r.bill) "Bill" else r.kind.label), HandyColors.Success)
             FieldGrid(r.fields)
+            com.handytools.app.tools.receipts.CheckTotal(r.check)
             SectionLabel("What next?")
             CaptureActions(r, speaking, onSpeak = { speak(r.spoken()) }, onPdf = { savePdf() }, onShare = { sharePhoto() }, bitmap = bitmap)
             AllText(r.text)

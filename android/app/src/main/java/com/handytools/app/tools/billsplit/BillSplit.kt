@@ -46,7 +46,14 @@ object BillSplit {
         return if (kotlin.math.abs(g) < 0.02 || (tip > 0 && kotlin.math.abs(g + tip) < 0.02)) 0.0 else g
     }
 
-    fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
+    /** The money the receipt is in ("EUR"); empty: this phone's own. */
+    var currency = ""
+    fun money(v: Double): String {
+        val f = NumberFormat.getCurrencyInstance(); f.maximumFractionDigits = 2
+        val c = if (currency.isEmpty()) null else runCatching { java.util.Currency.getInstance(currency) }.getOrNull()
+        if (c != null) { f.currency = c; val n = c.defaultFractionDigits.coerceIn(0, 2); f.minimumFractionDigits = n; f.maximumFractionDigits = n }
+        return f.format(v)
+    }
 
     /** The whole split in one message for the group chat. */
     fun group(people: List<String>, shares: List<Double>, place: String, plain: String, at: String, total: String): String =

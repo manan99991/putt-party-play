@@ -32,7 +32,7 @@ object PaperPlace {
         c("GB", 4, "£|(?i)${A}gbp|vat (no|reg)[^\\n]{0,8}(gb|\\d{3})|\\+ ?44[ -]?\\d"), c("GB", 2, "$A[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$Z"),
         c("AU", 4, "(?i)${A}(abn|eftpos|aud)$Z|\\+ ?61[ -]?\\d"), c("AU", 2, "$A(NSW|VIC|QLD|ACT|TAS) \\d{4}$Z"), c("NZ", 5, "(?i)${A}nzd|\\+ ?64[ -]?\\d"),
         c("CA", 4, "(?i)$A(hst|pst|qst|cad)$Z|C(A)?\\$"), c("CA", 3, "$A[A-Z]\\d[A-Z] ?\\d[A-Z]\\d$Z"),
-        c("US", 4, "(?i)$A(sales tax|usd)$Z"), c("US", 4, "$A[A-Z]{2}\\.? \\d{5}(-\\d{4})?$Z"), c("US", 2, "\\(\\d{3}\\) ?\\d{3}[- ]\\d{4}"),
+        c("US", 4, "(?i)$A(sales tax|usd)$Z"), c("US", 4, "$A[A-Z]{2}\\.? \\d{5}(-\\d{4})?$Z"), c("US", 3, "[a-z],? (A[KLRZ]|C[OT]|DE|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])(?m:$| \\d{5})"), c("US", 1, "(?i)${A}tax$Z"), c("US", 2, "\\(\\d{3}\\) ?\\d{3}[- ]\\d{4}"),
         c("MY", 5, "$A(RM ?\\d|MYR|SST)|(?i)$A(sdn\\.? bhd)|\\+ ?60[ -]?\\d"), c("SG", 5, "S\\$|${A}SGD|\\+ ?65[ -]?\\d"), c("ID", 5, "${A}(Rp\\.? ?\\d|IDR)|(?i)${A}tunai$Z"), c("AE", 5, "(?i)${A}(aed|dhs)|\\+ ?971"), c("ZA", 5, "${A}ZAR|\\+ ?27[ -]?\\d"),
     )
     private val money = mapOf("IN" to "INR", "CH" to "CHF", "MX" to "MXN", "BR" to "BRL", "JP" to "JPY", "CN" to "CNY", "GB" to "GBP", "AU" to "AUD", "NZ" to "NZD", "CA" to "CAD", "US" to "USD", "MY" to "MYR", "SG" to "SGD", "ID" to "IDR", "AE" to "AED", "ZA" to "ZAR",
@@ -44,7 +44,7 @@ object PaperPlace {
         // The name of a tax is shared by neighbours: what only one of them has settles it.
         val best = score.maxByOrNull { it.value }?.takeIf { b -> b.value >= 3 && score.none { it.key != b.key && it.value == b.value && money[it.key] != money[b.key] } }?.key.orEmpty()
         val said = when {
-            '€' in t || Regex("${A}EUR$Z").containsMatchIn(t) -> "EUR"; '£' in t -> "GBP"; '₹' in t -> "INR"; "R$" in t -> "BRL"
+            '€' in t || Regex("${A}EUR$Z").containsMatchIn(t) -> "EUR"; '£' in t -> "GBP"; Regex("C(A)?\\$").containsMatchIn(t) -> "CAD"; Regex("${A}A(U)?\\$").containsMatchIn(t) -> "AUD"; Regex("${A}NZ\\$").containsMatchIn(t) -> "NZD"; Regex("${A}S\\$").containsMatchIn(t) -> "SGD"; '₹' in t -> "INR"; "R$" in t -> "BRL"
             else -> Regex("$A(USD|CAD|AUD|NZD|GBP|INR|CHF|JPY|CNY|MXN|BRL|MYR|SGD|IDR|AED|ZAR|KRW|SEK|NOK|DKK|PLN|CZK)$Z").find(t)?.value
                 ?: money[best] ?: if ('¥' in t) (if (Regex("[\\u3041-\\u30FF円]").containsMatchIn(t)) "JPY" else if (Regex("[\\u4E00-\\u9FFF]").containsMatchIn(t)) "CNY" else "JPY") else if ('₩' in t) "KRW" else if ('$' in t) "USD" else ""
         }

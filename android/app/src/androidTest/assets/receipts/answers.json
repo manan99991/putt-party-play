@@ -142,5 +142,37 @@
 "currency": "INR",
 "total": "2648.00",
 "tax": ""
+},
+{
+"file": "ft_2041.jpg",
+"shop": "GREENFIELD HARDWARE",
+"date": "2026-11-28",
+"currency": "USD",
+"total": "186.38",
+"tax": "13.41"
+},
+{
+"file": "ft_2042.jpg",
+"shop": "Bäckerei Löwenherz GmbH",
+"date": "2026-12-03",
+"currency": "EUR",
+"total": "16.55",
+"tax": "1.48"
+},
+{
+"file": "ft_2043.jpg",
+"shop": "ANNAPURNA SWEETS & SAVOURIES",
+"date": "2026-12-05",
+"currency": "INR",
+"total": "1065.76",
+"tax": "50.76"
+},
+{
+"file": "ft_2044.jpg",
+"shop": "THE REALLY VERY LONG NAMED INTERNATIONAL",
+"date": "2026-12-19",
+"currency": "USD",
+"total": "118.45",
+"tax": ""
 }
 ]

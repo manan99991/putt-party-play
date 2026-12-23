@@ -34,6 +34,7 @@ object DataGrab {
         val moneyLines = lines.count { moneyRe.containsMatchIn(it) }
         if (headedTable(lines)) return Kind.TABLE
         if (Regex("""\b(total|subtotal|amount due|balance due|change|cash|visa|mastercard|receipt|thank you for)\b""").containsMatchIn(lower) && moneyLines >= 2) return Kind.RECEIPT
+        com.handytools.app.tools.receipts.ReceiptMoney.let { m -> if (m.totalWord(text) && m.tillWords(text) >= 1 && com.handytools.app.tools.receipts.ReceiptRules.amounts(m.plain(text)) >= 2) return Kind.RECEIPT }
         val emails = emailRe.findAll(text).count()
         val ph = phones(text).size
         if (lines.size <= 14 && (emails > 0 || ph > 0) && moneyLines == 0 &&
@@ -44,7 +45,7 @@ object DataGrab {
         return Kind.TEXT
     }
 
-    private val heads = setOf("item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku")
+    private val heads = setOf("item", "items", "qty", "quantity", "price", "unit price", "amount", "total", "description", "product", "name", "cost", "date", "category", "units", "sku", "order", "customer", "city", "name")
     /** Straight columns under a heading row ("Item  Qty  Price  Total"), with nothing that only a till prints: a table, not a receipt (the iPhone's rule). */
     fun headedTable(lines: List<String>): Boolean {
         val h = lines.take(4).indexOfFirst { l -> l.none { it.isDigit() } && columns(l).map { it.lowercase() }.let { c -> c.size >= 3 && c.count { it in heads } >= 2 } }
@@ -67,7 +68,7 @@ object DataGrab {
     /** "Supplies order - December" printed over a table's heading row, or null. */
     fun title(text: String): String? {
         val l = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
-        return l.firstOrNull()?.takeIf { l.size > 3 && columns(it).size == 1 && it.any(Char::isLetter) && columns(l[1]).let { c -> c.size >= 3 && c.count { x -> x.lowercase() in heads } >= 2 } }
+        return l.firstOrNull()?.takeIf { l.size > 3 && columns(it).size == 1 && it.any(Char::isLetter) && (columns(l[1]).let { c -> c.size >= 3 && c.count { x -> x.lowercase() in heads } >= 2 } || ('\t' !in it && l.drop(1).all { r -> r.count { x -> x == '\t' } == l[1].count { x -> x == '\t' } && '\t' in r })) }
     }
 
     /** The table as rows of cells, padded to the same width; `ragged` counts rows that were short. */
@@ -106,7 +107,7 @@ object DataGrab {
             numCols += col
             for (x in cells) if (cellNumber(x.value[col]) == null && x.value[col].any { it.isDigit() } && !isTotal(x.value)) suspect += x.index to col
             val sum = nums.filter { !isTotal(it.value) }.sumOf { cellNumber(it.value[col]) ?: 0.0 }
-            sums[col] = sum
+            if (!header || !TablePlaces.isNumbering(rows[0].getOrNull(col).orEmpty(), cells.map { it.value[col] })) sums[col] = sum
             nums.firstOrNull { isTotal(it.value) }?.let { t -> cellNumber(t.value[col])?.let { totals += Total(col, it, sum) } }
         }
         return TableCheck(numCols, sums, suspect, totals)
