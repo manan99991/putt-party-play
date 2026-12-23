@@ -632,6 +632,8 @@ object ChainPlanner {
         val read = PlanReader.read(clean); val outside = PlanReader.outside(clean)
         val steps = PlanReader.steps(read) ?: return if (outside) null else first
         if (outside && !read.said) return null
+        // A voice, a celebration, a post or a meme named outright: the reader below knows only the everyday jobs.
+        if (first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
         if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block })) return first
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
         val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several)\b""").containsMatchIn(clean)
