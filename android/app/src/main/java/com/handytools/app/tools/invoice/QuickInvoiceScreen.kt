@@ -78,14 +78,30 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
     var docs by remember { mutableStateOf(InvoiceStore.load(ctx)) }
     var made by remember { mutableStateOf(InvoiceStore.madeThisMonth(ctx)) }
 
-    var kind by remember { mutableStateOf(InvoiceLogic.Kind.INVOICE) }
+    val was = remember { InvoiceStore.draft(ctx) }
+    var kind by remember { mutableStateOf(if (was?.optString("kind") == "QUOTE") InvoiceLogic.Kind.QUOTE else InvoiceLogic.Kind.INVOICE) }
     var from by remember { mutableStateOf(InvoiceStore.from(ctx)) }
-    var billTo by remember { mutableStateOf("") }
+    var billTo by remember { mutableStateOf(was?.optString("to").orEmpty()) }
     var dueDays by remember { mutableStateOf(14) }
-    var currency by remember { mutableStateOf("$") }
-    var taxPct by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
-    val items = remember { mutableStateListOf(ItemState()) }
+    var currency by remember { mutableStateOf(was?.optString("currency", "$") ?: "$") }
+    var taxPct by remember { mutableStateOf(was?.optString("tax").orEmpty()) }
+    var offPct by remember { mutableStateOf(was?.optString("off").orEmpty()) }
+    var notes by remember { mutableStateOf(was?.optString("notes").orEmpty()) }
+    val items = remember { mutableStateListOf<ItemState>().also { l ->
+        was?.optJSONArray("lines")?.let { a -> for (i in 0 until a.length()) a.optJSONArray(i)?.let { l.add(ItemState(it.optString(0), it.optString(1, "1"), it.optString(2))) } }
+        if (l.isEmpty()) l.add(ItemState())
+    } }
+    var remove by remember { mutableStateOf<InvoiceLogic.Doc?>(null) }
+    // What's typed is kept as it's typed.
+    val form = org.json.JSONObject().put("kind", kind.name).put("to", billTo).put("currency", currency).put("tax", taxPct).put("off", offPct).put("notes", notes)
+        .put("lines", org.json.JSONArray().apply { items.forEach { put(org.json.JSONArray(listOf(it.what, it.qty, it.price))) } })
+    androidx.compose.runtime.LaunchedEffect(form.toString()) { InvoiceStore.setDraft(ctx, form.takeIf { billTo.isNotBlank() || notes.isNotBlank() || items.any { it.what.isNotBlank() || it.price.isNotBlank() } }) }
+    /** Puts an earlier one in the form, to change and make again. */
+    fun fill(d: InvoiceLogic.Doc) {
+        kind = d.kind; billTo = d.to; currency = d.currency; notes = d.notes
+        taxPct = if (d.taxPercent > 0) com.handytools.app.tools.Amount.typed(d.taxPercent) else ""; offPct = if (d.discount > 0) com.handytools.app.tools.Amount.typed(d.discount) else ""
+        items.clear(); items.addAll(d.lines.map { ItemState(it.what, com.handytools.app.tools.Amount.typed(it.qty), com.handytools.app.tools.Amount.typed(it.price)) })
+    }
     var ready by remember { mutableStateOf<Pair<InvoiceLogic.Doc, File>?>(null) }
 
     fun draft(): InvoiceLogic.Doc {
@@ -95,7 +111,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             kind = kind, number = InvoiceLogic.nextNumber(kind, docs), date = now, due = now + days * 86_400_000L,
             from = from.trim(), to = billTo.trim(),
             lines = items.filter { it.what.isNotBlank() }.map { InvoiceLogic.Line(it.what.trim(), InvoiceLogic.number(it.qty), InvoiceLogic.number(it.price)) },
-            taxPercent = InvoiceLogic.number(taxPct), notes = notes.trim(), currency = currency,
+            taxPercent = InvoiceLogic.number(taxPct), notes = notes.trim(), currency = currency, discount = InvoiceLogic.number(offPct).coerceIn(0.0, 100.0),
         )
     }
     val d = draft()
@@ -131,6 +147,35 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             }
             Spacer(Modifier.size(16.dp))
         }
+        // Everything else ever made, to send again, copy, or (a quote that was accepted) turn into an invoice.
+        val earlier = InvoiceLogic.earlier(docs); var openList by remember { mutableStateOf(false) }
+        if (earlier.isNotEmpty() && ready == null) {
+            HSecondaryButton(I18n.t("Quotes and paid invoices") + " · ${earlier.size}", modifier = Modifier.fillMaxWidth().testTag("invoice-earlier")) { openList = !openList }
+            if (openList) earlier.forEach { e ->
+                var menu by remember(e.id) { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { menu = true }.padding(vertical = 8.dp).testTag("invoice-earlier-${e.number}"), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(e.who.ifEmpty { e.number }, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+                        Text(e.number + " · " + SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(e.date)) + if (e.paid) " · " + I18n.t("Paid") else "", fontSize = 12.sp, color = Handy.palette.textSecondary)
+                    }
+                    Text(money(e.total, e.currency), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+                    androidx.compose.foundation.layout.Box {
+                        androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                            @Composable fun act(label: String, tag: String, todo: () -> Unit) = androidx.compose.material3.DropdownMenuItem(text = { Text(I18n.t(label)) }, onClick = { menu = false; todo() }, modifier = Modifier.testTag(tag))
+                            act("Send again", "invoice-again") { show(e) }
+                            if (e.kind == InvoiceLogic.Kind.QUOTE) act("Turn into an invoice", "invoice-accept") { fill(InvoiceLogic.accepted(e, docs)); openList = false }
+                            else act("Not paid yet", "invoice-unpaid") { InvoiceStore.setPaid(ctx, e.id, false); docs = InvoiceStore.load(ctx) }
+                            act("Make another like it", "invoice-copy") { fill(e); openList = false }
+                            act("Delete", "invoice-delete") { remove = e }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.size(12.dp))
+        }
+        remove?.let { e -> androidx.compose.material3.AlertDialog({ remove = null }, title = { Text(I18n.t("Delete") + " ${e.number}?") }, text = { Text(I18n.t("It goes to Recently deleted for 30 days.")) },
+            confirmButton = { androidx.compose.material3.TextButton({ InvoiceStore.remove(ctx, e.id); docs = InvoiceStore.load(ctx); remove = null }) { Text(I18n.t("Delete")) } },
+            dismissButton = { androidx.compose.material3.TextButton({ remove = null }) { Text(I18n.t("Keep it")) } }) }
 
         val r = ready
         if (r != null) {
@@ -163,6 +208,13 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         Spacer(Modifier.size(10.dp))
         OutlinedTextField(billTo, { billTo = it }, modifier = Modifier.fillMaxWidth(), minLines = 2,
             label = { Text(I18n.t(if (kind == InvoiceLogic.Kind.QUOTE) "For — customer name and address" else "Bill to — customer name and address")) })
+
+        val before = remember(docs) { InvoiceLogic.customers(docs) }
+        if (before.isNotEmpty()) androidx.compose.foundation.layout.Box {
+            var who by remember { mutableStateOf(false) }
+            androidx.compose.material3.TextButton({ who = true }, Modifier.testTag("invoice-customers")) { Text(I18n.t("Someone you've billed before")) }
+            androidx.compose.material3.DropdownMenu(who, { who = false }) { before.forEach { b -> androidx.compose.material3.DropdownMenuItem(text = { Text(b.lineSequence().first()) }, onClick = { billTo = b; who = false }) } }
+        }
 
         Spacer(Modifier.size(16.dp))
         Text(I18n.t("What for"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
@@ -205,6 +257,8 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
             OutlinedTextField(currency, { currency = it.take(3) }, modifier = Modifier.width(80.dp), label = { Text(I18n.t("Symbol")) })
             OutlinedTextField(taxPct, { taxPct = it }, modifier = Modifier.weight(1f), label = { Text(I18n.t("Tax %")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            OutlinedTextField(offPct, { offPct = it }, modifier = Modifier.weight(1f).testTag("invoice-discount"), label = { Text(I18n.t("% off")) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
         }
         Text(I18n.t("Use the tax rate that applies to you — check with your accountant if you're not sure."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         if (kind == InvoiceLogic.Kind.INVOICE) {
@@ -220,6 +274,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         Spacer(Modifier.size(14.dp))
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp)) {
             SummaryRow("Subtotal", money(d.subtotal))
+            if (d.off > 0) SummaryRow("${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", "−" + money(d.off))
             if (d.taxPercent > 0) SummaryRow("${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", money(d.tax))
             SummaryRow("Total", money(d.total), bold = true)
         }
@@ -234,7 +289,7 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
                 val doc = draft()
                 InvoiceStore.add(ctx, doc); docs = InvoiceStore.load(ctx); made = InvoiceStore.madeThisMonth(ctx)
                 show(doc); HandyHaptics.success(ctx)
-                billTo = ""; notes = ""; items.clear(); items.add(ItemState())
+                billTo = ""; notes = ""; offPct = ""; InvoiceStore.setDraft(ctx, null); items.clear(); items.add(ItemState())
             }
             if (left != null) Text(I18n.t("%d of 3 free this month left").replace("%d", left.toString()), fontSize = 12.sp, color = Handy.palette.textSecondary)
             if (!canMake) Text(I18n.t("Add who it's from, who it's for, and at least one line with a price."), fontSize = 12.sp, color = Handy.palette.textSecondary)
@@ -277,6 +332,17 @@ private fun pdfPreview(file: File): Bitmap? = runCatching {
         }
     }
 }.getOrNull()
+
+/** Words on as many lines as they need, broken between words (a very long one, inside it). */
+internal fun wrapped(s: String, width: Float, p: Paint): List<String> {
+    val out = ArrayList<String>(); var rest = s.trim()
+    while (rest.isNotEmpty()) {
+        val n = p.breakText(rest, true, width, null).coerceAtLeast(1)
+        val cut = if (n >= rest.length) n else rest.lastIndexOf(' ', n).takeIf { it > 0 } ?: n
+        out += rest.substring(0, cut).trim(); rest = rest.substring(cut).trim()
+    }
+    return out.ifEmpty { listOf("") }
+}
 
 /** US Letter where people use it, A4 elsewhere; long lists continue on more pages with the column heads repeated. */
 internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
@@ -324,29 +390,30 @@ internal fun buildInvoicePdf(ctx: Context, d: InvoiceLogic.Doc): File {
     heads()
 
     for (l in d.lines) {
-        if (y > h - margin - 60f) {
+        val desc = wrapped(l.what, colQty - margin - 52f, body)
+        if (y + (desc.size - 1) * 14f > h - margin - 60f) {
             doc.finishPage(page); pageNo += 1
             page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create()); c = page.canvas; y = margin + 10f
             heads()
         }
-        val maxDesc = colQty - margin - 52f
-        var desc = l.what
-        while (body.measureText(desc) > maxDesc && desc.length > 4) desc = desc.dropLast(2)
-        if (desc != l.what) desc = desc.dropLast(1) + "…"
-        c.drawText(desc, margin, y, body)
+        desc.forEachIndexed { i, s -> c.drawText(s, margin, y + i * 14f, body) }
         right(c, InvoiceLogic.qty(l.qty), colQty, y, body); right(c, money(l.price), colUnit, y, body); right(c, money(l.amount), colAmt, y, body)
-        y += 20f
+        y += 20f + (desc.size - 1) * 14f
     }
 
     if (y > h - margin - 110f) { doc.finishPage(page); pageNo += 1; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create()); c = page.canvas; y = margin + 10f }
     y += 4f; c.drawLine(colQty - 40f, y, w - margin, y, rule); y += 18f
     right(c, I18n.t("Subtotal"), colUnit, y, meta); right(c, money(d.subtotal), colAmt, y, body); y += 17f
+    if (d.off > 0) { right(c, "${I18n.t("Discount")} (${InvoiceLogic.qty(d.discount)}%)", colUnit, y, meta); right(c, "−" + money(d.off), colAmt, y, body); y += 17f }
     if (d.taxPercent > 0) { right(c, "${I18n.t("Tax")} (${InvoiceLogic.qty(d.taxPercent)}%)", colUnit, y, meta); right(c, money(d.tax), colAmt, y, body); y += 17f }
     right(c, I18n.t("Total"), colUnit, y, bold); right(c, money(d.total), colAmt, y, bold); y += 34f
 
     if (d.notes.isNotBlank()) {
         c.drawText(I18n.t("NOTES"), margin, y, label); y += 15f
-        for (line in d.notes.lines()) { c.drawText(line, margin, y, body); y += 15f }
+        for (line in d.notes.lines().flatMap { wrapped(it, w - 2 * margin, body) }) {
+            if (y > h - margin) { doc.finishPage(page); pageNo += 1; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, pageNo).create()); c = page.canvas; y = margin + 10f }
+            c.drawText(line, margin, y, body); y += 15f
+        }
     }
 
     doc.finishPage(page)

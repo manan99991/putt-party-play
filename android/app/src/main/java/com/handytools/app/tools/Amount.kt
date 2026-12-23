@@ -8,6 +8,10 @@ import java.util.Locale
  * inventory, the exchange rate and size limits each had their own reader, and "1,200" came out as 1.20.
  */
 object Amount {
+    /** The number as a person would type it here, every digit kept: 12345.67 → "12345.67" (or "12345,67"). */
+    fun typed(v: Double, locale: Locale = Locale.getDefault()): String =
+        java.text.DecimalFormat("0.####", DecimalFormatSymbols.getInstance(locale)).format(v)
+
     /** Null when there's no number in it. With both marks, the last one is the decimal mark. One mark followed by exactly three
      *  digits is read the way this phone's region writes numbers ("1,200" is twelve hundred in the US, 1.2 in Germany). */
     fun parse(text: String, locale: Locale = Locale.getDefault()): Double? {

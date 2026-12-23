@@ -56,4 +56,14 @@ class InvoiceLogicTest {
         assertEquals("invoice", c.single().route)
         assertEquals(emptyList<ForYouAndroid.Card>(), ForYouAndroid.cards(null, now, emptyMap(), listOf(doc(due = now - 3 * day, paid = true))))
     }
+
+    private val quote = InvoiceLogic.Doc(kind = InvoiceLogic.Kind.QUOTE, number = "Q-0004", date = 1_796_000_000_000, due = null, from = "Rivera Home Repair", to = "Jordan Lee\n14 Maple Ave",
+        lines = listOf(InvoiceLogic.Line("Fix faucet", 1.0, 120.0), InvoiceLogic.Line("Parts", 2.0, 18.5)), taxPercent = 8.0, notes = "", currency = "$", discount = 10.0)
+    @Test fun aDiscountComesOffBeforeTax() { assertEquals(157.0, quote.subtotal, 0.0); assertEquals(15.7, quote.off, 0.001); assertEquals(11.3, quote.tax, 0.001); assertEquals(152.6, quote.total, 0.001); assertEquals(169.56, quote.copy(discount = 0.0).total, 0.001) }
+    @Test fun anAcceptedQuoteBecomesAnInvoice() {
+        val made = InvoiceLogic.accepted(quote, listOf(quote), 1_796_100_000_000); assertEquals("INV-0001", made.number); assertEquals(InvoiceLogic.Kind.INVOICE, made.kind); assertEquals(quote.total, made.total, 0.0)
+        assertEquals(14, ((made.due!! - made.date) / 86_400_000L).toInt()); org.junit.Assert.assertNotEquals(quote.id, made.id)
+        val all = listOf(quote, made); assertEquals(listOf(quote), InvoiceLogic.earlier(all)); assertEquals(2, InvoiceLogic.earlier(listOf(quote, made.copy(paid = true))).size)
+        assertEquals("each customer once", listOf("Jordan Lee\n14 Maple Ave"), InvoiceLogic.customers(all))
+    }
 }

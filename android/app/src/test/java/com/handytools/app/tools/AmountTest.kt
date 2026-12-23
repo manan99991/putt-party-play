@@ -24,4 +24,8 @@ class AmountTest {
             assertEquals(1200.0, InvoiceLogic.number("1,200"), 0.0); assertEquals(1200.0, Mileage.number("1,200"), 0.0); assertEquals(1_200_000L, FitPlan.custom("1,200", false)); assertEquals(1_500_000L, FitPlan.custom("1,5", true))
         } finally { Locale.setDefault(was) }
     }
+    @Test fun aPriceSurvivesTheBox() {
+        for (l in listOf(Locale.US, Locale.GERMANY, Locale("en", "IN"), Locale.FRANCE, Locale("hi", "IN"), Locale.JAPAN)) for (v in listOf(12_345.67, 1_234_567.0, 0.99, 1200.0, 85.0, 1.125, 4.5))
+            assertEquals("$v in $l: ${Amount.typed(v, l)}", v, Amount.parse(Amount.typed(v, l), l) ?: -1.0, 0.00001)
+    }
 }

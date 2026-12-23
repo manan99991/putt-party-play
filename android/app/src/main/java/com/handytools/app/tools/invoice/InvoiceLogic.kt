@@ -21,10 +21,12 @@ object InvoiceLogic {
         val id: String = UUID.randomUUID().toString(), val kind: Kind, val number: String, val date: Long, val due: Long?,
         val from: String, val to: String, val lines: List<Line>, val taxPercent: Double, val notes: String,
         val currency: String, val paid: Boolean = false,
+        /** Percent off, before tax. */ val discount: Double = 0.0,
     ) {
         val subtotal get() = round2(lines.sumOf { it.amount })
-        val tax get() = round2(subtotal * taxPercent / 100)
-        val total get() = round2(subtotal + tax)
+        val off get() = round2(subtotal * discount.coerceIn(0.0, 100.0) / 100)
+        val tax get() = round2((subtotal - off) * taxPercent / 100)
+        val total get() = round2(subtotal - off + tax)
         val who get() = to.lineSequence().firstOrNull()?.trim().orEmpty()
         fun overdue(now: Long): Boolean = kind == Kind.INVOICE && !paid && due != null && startOfDay(due) < startOfDay(now)
     }
@@ -38,6 +40,17 @@ object InvoiceLogic {
         val used = after.filter { it.kind == kind }.mapNotNull { it.number.takeLastWhile(Char::isDigit).toIntOrNull() }
         return prefix + "%04d".format((used.maxOrNull() ?: 0) + 1)
     }
+
+    /** The invoice for a quote that was accepted: same customer, same lines, its own number, due in two weeks. */
+    fun accepted(quote: Doc, after: List<Doc>, now: Long = System.currentTimeMillis()): Doc =
+        quote.copy(id = UUID.randomUUID().toString(), kind = Kind.INVOICE, number = nextNumber(Kind.INVOICE, after), date = now, due = now + 14 * 86_400_000L, paid = false)
+
+    /** Everyone invoiced or quoted before, newest first, each once. */
+    fun customers(docs: List<Doc>, limit: Int = 20): List<String> =
+        docs.sortedByDescending { it.date }.map { it.to.trim() }.filter { it.isNotEmpty() }.distinctBy { it.lowercase() }.take(limit)
+
+    /** Quotes and paid invoices, newest first: everything that isn't waiting to be paid. */
+    fun earlier(docs: List<Doc>): List<Doc> = docs.filter { it.kind == Kind.QUOTE || it.paid }.sortedByDescending { it.date }
 
     fun left(made: Int, premium: Boolean): Int? = if (premium) null else (FREE_PER_MONTH - made).coerceAtLeast(0)
 
@@ -73,7 +86,7 @@ object InvoiceStore {
                 date = o.getLong("date"), due = if (o.has("due")) o.getLong("due") else null,
                 from = o.optString("from"), to = o.optString("to"),
                 lines = (0 until ls.length()).map { j -> ls.getJSONObject(j).let { InvoiceLogic.Line(it.getString("what"), it.getDouble("qty"), it.getDouble("price")) } },
-                taxPercent = o.optDouble("tax", 0.0), notes = o.optString("notes"), currency = o.optString("currency", "$"), paid = o.optBoolean("paid"),
+                taxPercent = o.optDouble("tax", 0.0), notes = o.optString("notes"), currency = o.optString("currency", "$"), paid = o.optBoolean("paid"), discount = o.optDouble("discount", 0.0),
             )
     }
 
@@ -83,7 +96,7 @@ object InvoiceStore {
             a.put(JSONObject().apply {
                 put("id", d.id); put("kind", d.kind.name); put("number", d.number); put("date", d.date)
                 d.due?.let { put("due", it) }
-                put("from", d.from); put("to", d.to); put("tax", d.taxPercent); put("notes", d.notes); put("currency", d.currency); put("paid", d.paid)
+                put("from", d.from); put("to", d.to); put("tax", d.taxPercent); put("notes", d.notes); put("currency", d.currency); put("paid", d.paid); if (d.discount > 0) put("discount", d.discount)
                 put("lines", JSONArray().apply { d.lines.forEach { l -> put(JSONObject().put("what", l.what).put("qty", l.qty).put("price", l.price)) } })
             })
         }
@@ -110,6 +123,10 @@ object InvoiceStore {
         val c = Calendar.getInstance().apply { timeInMillis = t }
         return "made.${c.get(Calendar.YEAR)}-${c.get(Calendar.MONTH) + 1}"
     }
+
+    /** The form as it was left, so a call or a look at another page doesn't lose what was typed. */
+    fun draft(ctx: Context): JSONObject? = ctx.getSharedPreferences(PREFS, 0).getString("draft", null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+    fun setDraft(ctx: Context, o: JSONObject?) = ctx.getSharedPreferences(PREFS, 0).edit().apply { if (o == null) remove("draft") else putString("draft", o.toString()) }.apply()
 
     /** Your details, typed once. */
     fun from(ctx: Context): String = ctx.getSharedPreferences(PREFS, 0).getString("from", "") ?: ""
