@@ -87,7 +87,7 @@ class PagesOnDeviceTest {
         com.handytools.app.ui.Onboarding.markSeen(ctx); val failed = ArrayList<String>(); var n = 0
         val billing = HandyApp.instance.billing; val was = billing.isPremium.value
         for (r in list) {
-            billing.setPreviewPremium(if (r == "paywall") false else was)          // the plans and their prices, as someone without Pro sees them
+            billing.setPreviewPremium(if (r == "paywall") false else was); billing.setPreviewTrial(if (r == "paywall") 7 else null)          // the plans and their prices, as someone without Pro sees them
             val s = runCatching { ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)) }.getOrNull() ?: run { failed += r; null } ?: continue
             val ok = runCatching {
                 repeat(6) { Thread.sleep(250); runCatching { rule.waitForIdle() } }

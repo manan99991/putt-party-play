@@ -145,4 +145,18 @@ class JoinedFaultsOnDeviceTest {
         until { tag("media-job-3") }; rule.onNode(hasTestTag("media-job-3")).performScrollTo().performClick()
         until { says("Crop to passport size") }; rule.onNode(androidx.compose.ui.test.hasContentDescription("Crop to passport size")).performScrollTo().performClick(); swaps("passport", g)
     }
+
+    // The Pro page with a free trial on offer, and without one
+
+    @Test fun theProPageSaysTheTrialItsLengthAndTheFirstCharge() {
+        val b = HandyApp.instance.billing; val was = b.isPremium.value; b.setPreviewPremium(false); b.setPreviewTrial(7)
+        try {
+            page("paywall"); until { says("7 days free, then \$29.99 a year") }
+            assertTrue(says("7 days free, then \$2.99 a month")); assertTrue(says("Try Pro free for 7 days"))
+            val day = java.time.LocalDate.now().plusDays(7).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG))
+            assertTrue(day, says("Your first payment is on $day")); assertTrue(says("Cancel before the trial ends")); Thread.sleep(800); Shots.save("joined-pro-trial")
+            b.setPreviewTrial(null); until { says("Go Pro") }
+            assertFalse("no trial is promised", says("days free") || says("trial")); assertFalse(says("first payment")); assertTrue(says("Renews yearly")); Thread.sleep(800); Shots.save("joined-pro-no-trial")
+        } finally { b.setPreviewTrial(null); b.setPreviewPremium(was) }
+    }
 }
