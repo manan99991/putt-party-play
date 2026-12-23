@@ -58,7 +58,7 @@ class CutoutOnDeviceTest {
     private fun openWithCat(route: String) {
         com.handytools.app.ui.Onboarding.markSeen(ctx); runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.POST_NOTIFICATIONS) }
         val f = java.io.File(java.io.File(ctx.cacheDir, "tools-b").also { it.mkdirs() }, "cat.jpg").also { f -> inst.context.assets.open("tools-b/cat.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } }
-        inst.runOnMainSync { com.handytools.app.tools.sticker.StickerSession.reset(); com.handytools.app.tools.ToolInbox.give(ctx, route, listOf(com.handytools.app.tools.Share.address(ctx, f))) }
+        inst.runOnMainSync { com.handytools.app.tools.sticker.StickerSession.reset(); com.handytools.app.tools.cutout.CutoutComing.forget(); com.handytools.app.tools.ToolInbox.give(ctx, route, listOf(com.handytools.app.tools.Share.address(ctx, f))) }
         open = androidx.test.core.app.ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", route))
     }
     private fun tag(t: String) = rule.onAllNodes(androidx.compose.ui.test.hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
