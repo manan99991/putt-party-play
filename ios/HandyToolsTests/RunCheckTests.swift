@@ -52,7 +52,7 @@ final class RunCheckTests: XCTestCase {
             return Int(g.max() ?? 0) - Int(g.min() ?? 0)
         }
         XCTAssertGreaterThan(spread(other), spread(dim))
-        guard case .success(.text(let t)) = await ChainRunner.run(read, input: .image(other)) else { return XCTFail("not read") }
+        guard case .success(.text(let t)) = await ChainRunner.run(read, input: .image(other)) else { return XCTFail("not read; ways: \(DocEngine.trail)") }
         XCTAssertTrue(t.lowercased().contains("platform"), t)
         let words = await ChainRunner.anotherWay(.text("hello"), for: read); XCTAssertNil(words)
     }
@@ -71,6 +71,14 @@ final class RunCheckTests: XCTestCase {
         DocEngine.worn = [.careful]; DocEngine.blind = true
         try await testAnotherWayReadsADimPhoto()
         DocEngine.worn = [.careful, .plain]
+        let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
+        XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72"), t)
+    }
+    /// Same check: one line was read of a whole receipt and the finder saw no more. The other lines come from the other way.
+    func testOneLineOfAReceiptIsNotTakenForAllOfIt() async throws {
+        defer { DocEngine.thin = false; DocEngine.blind = false }
+        DocEngine.thin = true; DocEngine.blind = true
+        try await SampleJobTests().testRecentReceiptGetsAReturnByReminder()
         let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
         XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72"), t)
     }

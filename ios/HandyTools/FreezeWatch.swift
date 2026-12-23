@@ -19,6 +19,7 @@ final class FreezeWatch: @unchecked Sendable {
 
     private let lock = NSLock()
     private var _maxStallMs = 0
+    private var _trail: [String] = []
     private var started = false
     private let startedAt = Int(ProcessInfo.processInfo.systemUptime * 1000)
 
@@ -28,7 +29,13 @@ final class FreezeWatch: @unchecked Sendable {
     /// Forget the worst so far (a test can call this between screens; not used today but kept for clarity).
     func reset() { lock.lock(); _maxStallMs = 0; lock.unlock() }
 
-    private func record(_ ms: Int) { lock.lock(); if ms > _maxStallMs { _maxStallMs = ms }; lock.unlock() }
+    /// Every stall of 150 ms or more and when it came, for a failed test to show.
+    var trail: String { lock.lock(); defer { lock.unlock() }; return _trail.joined(separator: ", ") }
+
+    private func record(_ ms: Int) {
+        let at = Int(ProcessInfo.processInfo.systemUptime * 1000) - startedAt
+        lock.lock(); if ms > _maxStallMs { _maxStallMs = ms }; if ms >= 150, _trail.count < 40 { _trail.append("\(ms) ms at \(at)") }; lock.unlock()
+    }
 
     func start() {
         lock.lock(); let already = started; started = true; lock.unlock()
@@ -64,6 +71,10 @@ private final class FreezeReadoutUIView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     override var accessibilityLabel: String? {
         get { String(FreezeWatch.shared.maxStallMs) }
+        set { }
+    }
+    override var accessibilityValue: String? {
+        get { FreezeWatch.shared.trail }
         set { }
     }
 }

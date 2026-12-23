@@ -192,6 +192,9 @@ jobs:
           xcrun simctl shutdown "$SIM_UDID" 2>/dev/null || true; xcrun simctl erase "$SIM_UDID" || true
           xcrun simctl boot "$SIM_UDID" || true; xcrun simctl bootstatus "$SIM_UDID" -b
           for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$SIM_UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          # 23 Dec: a cold launch took 1856 ms (limit 1800) as the first thing on a just-erased simulator, still setting itself up. The
+          # proof runs already waited for that; this one didn't. The limit is the same, and the times and the Mac's load are kept in the log.
+          bash ../.github/tools/settle.sh 420 | sed 's/^/FREEZE| mac: /' | tee settle-smoke.log
           bash ../.github/tools/hangwatch-stop.sh   # samplers an earlier run left behind
           HW_LOG=smoke.log HW_PART=check-smoke GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch-smoke.log 2>&1 &
           HW=$!; trap 'kill $HW 2>/dev/null || true' EXIT
@@ -200,7 +203,7 @@ jobs:
             -destination "id=$SIM_UDID" -resultBundlePath TestResults-smoke.xcresult \
             -only-testing:HandyToolsUITests/ToolSmokeTests -only-testing:HandyToolsUITests/SendSheetTests \
             -only-testing:HandyToolsUITests/FreezeGateTests -only-testing:HandyToolsUITests/NoInstantTimerTests \
-            2>&1 | tee smoke.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+            2>&1 | tee smoke.log | grep -E "FREEZE\||error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           grep -E "error: -\[|Test Case .*failed|exceeded|timed out" smoke.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           if ! grep -q "TEST EXECUTE SUCCEEDED" smoke.log; then
             tail -25 smoke.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::smoke: /'
