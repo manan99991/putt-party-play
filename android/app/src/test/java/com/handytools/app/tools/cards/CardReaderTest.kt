@@ -68,3 +68,19 @@ class CardReaderTest {
         assertTrue(v.startsWith("BEGIN:VCARD") && v.contains("ORG:ACME ROBOTICS INC") && v.contains("NOTE:Met at HIMSS") && v.endsWith("END:VCARD"))
     }
 }
+
+/** Several cards in one photo (23 Dec: three became one person, "Brightwave Solar, Head of Sales, at Studio Nair"). */
+class CardsTogetherTest {
+    private fun card(x: Int, y: Int, vararg l: String) = l.mapIndexed { i, s -> com.handytools.app.tools.receipts.ReceiptRows.Spot(s, x, y + 60 * i, x + 20 * s.length, y + 60 * i + 36) }
+    private val a = card(300, 100, "Brightwave Solar", "Maria Lopez", "Head of Sales", "+1 (312) 555-0147", "maria.lopez@brightwave.example", "www.brightwave.example")
+    private val b = card(300, 700, "Okafor & Lind", "James Okafor", "Architect", "+1 (773) 555-0110", "james@okaforlind.example")
+    private val c = card(1300, 120, "Studio Nair", "Priya Nair", "Photographer", "(630) 555-0172", "hello@studionair.example", "@studionair")
+    @Test fun eachCardIsItsOwnPerson() {
+        assertEquals(setOf(a.toSet(), b.toSet(), c.toSet()), CardReader.apart(a + b + c).map { it.toSet() }.toSet())
+        assertEquals(1, CardReader.apart(a).size)
+    }
+    @Test fun oneCardInTwoColumnsStaysWhole() {
+        val one = card(100, 100, "Maria Lopez", "Head of Sales", "Brightwave Solar") + card(900, 100, "+1 (312) 555-0147", "maria.lopez@brightwave.example", "200 Main Street, Chicago")
+        assertEquals(1, CardReader.apart(one).size)
+    }
+}

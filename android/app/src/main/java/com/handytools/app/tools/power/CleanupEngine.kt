@@ -15,22 +15,30 @@ import android.util.LruCache
 import android.util.Size
 import com.handytools.app.tools.contacts.ContactRec
 import com.handytools.app.tools.spaceclean.SpaceCleanerEngine
-import com.handytools.app.tools.storage.StorageEngine
 import java.io.File
 
 internal data class CleanItem(val uri: Uri, val name: String, val size: Long, val isVideo: Boolean, val group: Int = -1, val why: String? = null)
 
 internal class CleanCategory(val id: String, val title: String, val grouped: Boolean, items: List<CleanItem>) {
     var items: List<CleanItem> = items
-    val bytes: Long get() = items.sumOf { it.size }
+    /** The sets of copies in it (none when it isn't about copies). */
+    val sets: List<List<CleanItem>> get() = if (grouped) items.groupBy { it.group }.values.toList() else emptyList()
+    /** What can go: of copies, all but one of each. */
+    val spare: List<CleanItem> get() = if (grouped) KeepOne.extras(sets) { it.size } else items
+    val bytes: Long get() = spare.sumOf { it.size }
+    /** What is ticked when it opens: the extra copies. Videos and blurry shots are only shown; choosing is the person's. */
+    val suggested: List<CleanItem> get() = if (grouped) spare else emptyList()
 }
 
-internal data class CleanScan(val usedBytes: Long, val totalBytes: Long, val categories: List<CleanCategory>)
+/** [photos] and [videos]: how many were looked through. */
+internal data class CleanScan(val photos: Int, val videos: Int, val categories: List<CleanCategory>) {
+    val sets: List<List<CleanItem>> get() = categories.flatMap { it.sets }
+}
 
-/** A file we moved to the pre-Android-11 folder trash (Pictures/Tenzy/.trash), so it can come back. */
-internal data class LegacyTrashRecord(val original: String, val trashed: String, val name: String, val size: Long, val isVideo: Boolean)
+/** A file we moved to the pre-Android-11 folder trash (Pictures/Tenzy/.trash), so it can come back. [uri]: what it was in the gallery. */
+internal data class LegacyTrashRecord(val original: String, val trashed: String, val name: String, val size: Long, val isVideo: Boolean, val uri: Uri? = null)
 
-/** Clean Up: builds on SpaceCleanerEngine (dupes/look-alikes/screenshots) and StorageEngine (used space). */
+/** Clean Up: builds on SpaceCleanerEngine (exact copies, screenshots). */
 internal object CleanupEngine {
     private const val LARGE_VIDEO = 100L * 1024 * 1024
     private const val BLUR_CAP = 500
@@ -45,13 +53,15 @@ internal object CleanupEngine {
         return out
     }
 
-    /** The biggest things across every category to free [targetBytes] (defaults to 1 GB), each once. */
-    fun pickBiggest(scan: CleanScan, targetBytes: Long = 1_000_000_000L): List<CleanItem> =
-        biggestUntil(scan.categories.flatMap { it.items }.distinctBy { it.uri.toString() }, targetBytes) { it.size }
+    /** The biggest things across every category to free [targetBytes] (defaults to 1 GB), each once, one of every set of copies left out. */
+    fun pickBiggest(scan: CleanScan, targetBytes: Long = 1_000_000_000L): List<CleanItem> {
+        val stays = scan.sets.mapNotNull { s -> KeepOne.best(s) { it.size }?.uri }.toSet()
+        return biggestUntil(scan.categories.flatMap { it.spare }.filter { it.uri !in stays }.distinctBy { it.uri }, targetBytes) { it.size }
+    }
 
     fun scan(ctx: Context, onPhase: (String, Float) -> Unit): CleanScan {
-        onPhase("Measuring storage…", 0.08f)
-        val storage = runCatching { StorageEngine.scan(ctx) }.getOrNull()
+        onPhase("Counting your photos and videos…", 0.08f)
+        val photos = count(ctx, MediaStore.Images.Media.EXTERNAL_CONTENT_URI); val clips = count(ctx, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
         onPhase("Finding duplicate copies…", 0.2f)
         val report = SpaceCleanerEngine.scan(ctx)
         val dupes = ArrayList<CleanItem>()
@@ -59,7 +69,7 @@ internal object CleanupEngine {
         // Exact copies only (26 Nov, Manan: "people will delete non-duplicates because the app said so"). Look-alikes —
         // two shots of the same scene, two screenshots of the same app with a different number — are never offered.
         report.exactDupes.forEach { grp ->
-            grp.items.sortedByDescending { it.size }.forEach { dupes.add(CleanItem(it.uri, it.name, it.size, false, g)) }
+            grp.items.sortedByDescending { it.size }.forEach { dupes.add(CleanItem(it.uri, it.name, it.size, it.uri.toString().contains("/video/"), g)) }
             g++
         }
         onPhase("Checking videos…", 0.6f)
@@ -74,8 +84,10 @@ internal object CleanupEngine {
             CleanCategory("shots", "Screenshots", false, report.screenshots?.items?.map { CleanItem(it.uri, it.name, it.size, false) } ?: emptyList()),
             CleanCategory("blurry", "Blurry & dark shots", false, blurry),
         )
-        return CleanScan(storage?.usedBytes ?: report.totalBytes, storage?.totalBytes ?: 0L, cats)
+        return CleanScan(photos, clips, cats)
     }
+
+    private fun count(ctx: Context, what: Uri): Int = runCatching { ctx.contentResolver.query(what, arrayOf(MediaStore.MediaColumns._ID), null, null, null)?.use { it.count } }.getOrNull() ?: 0
 
     private fun largeVideos(ctx: Context): List<CleanItem> {
         val out = ArrayList<CleanItem>()
@@ -231,7 +243,7 @@ internal object CleanupEngine {
             val dst = File(dir, "${System.currentTimeMillis()}_${src.name}")
             if (src.renameTo(dst)) {
                 runCatching { ctx.contentResolver.delete(item.uri, null, null) }
-                moved.add(LegacyTrashRecord(path, dst.absolutePath, item.name, item.size, item.isVideo))
+                moved.add(LegacyTrashRecord(path, dst.absolutePath, item.name, item.size, item.isVideo, item.uri))
             }
         }
         if (moved.isNotEmpty()) saveLegacy(ctx, legacyRecords(ctx) + moved)

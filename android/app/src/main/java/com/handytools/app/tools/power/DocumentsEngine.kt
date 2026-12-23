@@ -30,7 +30,8 @@ import java.io.FileOutputStream
 internal enum class DocScanFilter(val label: String) { COLOR("Color"), GRAY("Grayscale"), BW("B&W") }
 
 /** One scanned page: the source bitmap plus a rotation in degrees (0/90/180/270). */
-internal class DocScanPage(val source: Bitmap, val rotation: Int = 0, val id: String = java.util.UUID.randomUUID().toString())
+/** [whole]: the photo before it was cut to its paper, so it can be put back. */
+internal class DocScanPage(val source: Bitmap, val rotation: Int = 0, val id: String = java.util.UUID.randomUUID().toString(), val whole: Bitmap? = null)
 
 /** Something placed on a page in Sign & fill. Coordinates are fractions of the page size. */
 internal data class SignPlaced(

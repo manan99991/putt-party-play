@@ -58,6 +58,8 @@ object Cutout {
 
     suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(google(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
     internal fun google(ctx: Context): Parts = Google(ctx.applicationContext)
+    /** The same, left where it stood in a picture as big as [photo]: for putting something else behind it. */
+    suspend fun inPlace(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext, whole = true), photo, progress)
 
     private val later = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -86,7 +88,9 @@ object Cutout {
         return if (x1 - x0 < 12 || y1 - y0 < 12) null else Bitmap.createBitmap(b, x0, y0, x1 - x0 + 1, y1 - y0 + 1)
     }
 
-    private class Google(private val ctx: Context) : Parts {
+    private class Google(private val ctx: Context, private val whole: Boolean = false) : Parts {
+        private fun cut(b: Bitmap): Bitmap? = trim(b)?.let { if (whole) b else it }
+
         private fun client() = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
 
         override suspend fun here(): Boolean = client().let { seg ->
@@ -118,7 +122,7 @@ object Cutout {
         }
 
         override suspend fun subject(photo: Bitmap): Bitmap? = client().let { seg ->
-            try { seg.process(InputImage.fromBitmap(photo, 0)).await().foregroundBitmap?.let { b -> withContext(Dispatchers.Default) { trim(b) } } } finally { runCatching { seg.close() } }
+            try { seg.process(InputImage.fromBitmap(photo, 0)).await().foregroundBitmap?.let { b -> withContext(Dispatchers.Default) { cut(b) } } } finally { runCatching { seg.close() } }
         }
 
         /**
@@ -139,7 +143,7 @@ object Cutout {
                     if (faces.none { f -> f.width() > photo.width * 0.03 && sure[(f.centerY() * mh / photo.height).coerceIn(0, mh - 1) * mw + (f.centerX() * mw / photo.width).coerceIn(0, mw - 1)] > 0.6f }) return@withContext null }
                     val w = photo.width; val h = photo.height; val px = IntArray(w * h); photo.getPixels(px, 0, w, 0, 0, w, h)
                     for (y in 0 until h) { val my = y * mh / h * mw; for (x in 0 until w) { val i = y * w + x; px[i] = (edge(sure[my + x * mw / w]) shl 24) or (px[i] and 0xFFFFFF) } }
-                    trim(Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888))
+                    cut(Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888))
                 }
             } finally { runCatching { seg.close() } }
         }

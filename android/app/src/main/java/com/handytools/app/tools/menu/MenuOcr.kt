@@ -55,8 +55,10 @@ object MenuOcr {
 
     private fun score(b: List<MenuReader.Box>) = b.sumOf { x -> x.confidence.toDouble() * x.text.count { it.isLetterOrDigit() } }
 
-    /** Every piece of text on [photo], placed on the page. */
-    suspend fun read(photo: Bitmap, tiles: Boolean = true): List<MenuReader.Box> {
+    /** Every piece of text on [photo], placed on the page. [first] hears what one look at the whole page gave, before the small print is read
+     *  again closer up; that second look stops at [until] with what it has (23 Dec: a clear menu was thrown away because twelve close looks
+     *  together took over a minute). */
+    suspend fun read(photo: Bitmap, tiles: Boolean = true, until: Long = Long.MAX_VALUE, first: suspend (List<MenuReader.Box>) -> Unit = {}): List<MenuReader.Box> {
         val page = scaled(photo, 2400)
         var best = boxes(pass(page, "latin"), 0, 0, page.width.toFloat() / page.width, page.width, page.height)
         var script = "latin"
@@ -68,6 +70,7 @@ object MenuOcr {
                 if (score(next) > score(best) * 1.15) { best = next; script = s }
             }
         }
+        first(best)
         val heights = best.map { MenuReader.lineHeight(it) }.sorted()
         val median = if (heights.isEmpty()) 1.0 else heights[heights.size / 2]
         val full = scaled(photo, 4800)
@@ -78,6 +81,7 @@ object MenuOcr {
         val pad = side * 0.22f
         val found = ArrayList<Pair<MenuReader.Box, Boolean>>()
         for (r in 0 until rows) for (c in 0 until cols) {
+            if (System.currentTimeMillis() > until) break
             val x0 = max(0f, W * c / cols - pad); val x1 = min(W, W * (c + 1) / cols + pad)
             val y0 = max(0f, H * r / rows - pad); val y1 = min(H, H * (r + 1) / rows + pad)
             val tw = (x1 - x0).toInt(); val th = (y1 - y0).toInt()

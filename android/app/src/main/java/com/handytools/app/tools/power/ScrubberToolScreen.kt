@@ -3,8 +3,6 @@ package com.handytools.app.tools.power
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,7 +27,6 @@ import androidx.compose.material.icons.outlined.AddPhotoAlternate
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -96,8 +93,11 @@ fun ScrubberToolScreen() {
 
     var hideFaces by page.keep("hideFaces") { mutableStateOf(true) }
     var hideText by page.keep("hideText") { mutableStateOf(true) }
-    var stripMeta by page.keep("stripMeta") { mutableStateOf(true) }
-    var style by page.keep("style") { mutableStateOf(ScrubberEngine.HideStyle.PIXELATE) }
+    // A finger on the photo scrolls the page; only with the brush on does it paint.
+    var brush by page.keep("brush") { mutableStateOf(false) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var started by page.keep("started") { mutableStateOf(0L) }
+    var style by page.keep("style") { mutableStateOf(ScrubberEngine.HideStyle.BLOCK) }
 
     var loading by page.keep("loading") { mutableStateOf(false) }
     var status by page.keep("status") { mutableStateOf<String?>(null) }
@@ -134,15 +134,17 @@ fun ScrubberToolScreen() {
         scope.launch {
             val loaded = withContext(Dispatchers.IO) {
                 picked.mapNotNull { uri ->
-                    val bmp = ScrubberEngine.loadBitmap(ctx, uri) ?: return@mapNotNull null
+                    val bmp = ScrubberEngine.loadBitmap(ctx, uri)?.takeUnless { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) } ?: return@mapNotNull null
                     val faces = ScrubberEngine.detectFaces(bmp)
                     val text = ScrubberEngine.detectText(bmp)
                     Shot(uri, bmp, faces, text, ScrubberEngine.hasLocation(ctx, uri))
                 }
             }
             loading = false
+            val bad = picked.size - loaded.size
             if (loaded.isEmpty()) { status = "Couldn't open those images — try a different photo."; return@launch }
-            shots.clear(); manual.clear(); shownAgain.clear(); shots.addAll(loaded); current = 0
+            shots.clear(); manual.clear(); shownAgain.clear(); shots.addAll(loaded); current = 0; brush = false
+            if (bad > 0) status = if (bad == 1) "One photo couldn't be opened. It may be damaged." else com.handytools.app.I18n.f("%@ photos couldn't be opened. They may be damaged.", bad)
         }
     }
     val imagePicker = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.IMAGE)) { picked -> usePhotos(picked) }
@@ -156,12 +158,16 @@ fun ScrubberToolScreen() {
         videoUri = picked; videoStatus = null; videoProgress = null; videoOut = null
     }
 
-    val saveImage = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/jpeg")) { uri ->
-        val out = preview
-        if (uri == null || out == null) return@rememberLauncherForActivityResult
+    /** Every photo, as it will look, into Photos: Save means what Share all means. */
+    fun saveAll() {
+        loading = true
         scope.launch {
-            val ok = withContext(Dispatchers.IO) { ScrubberEngine.writeBitmapToUri(ctx, out, uri, png = false) }
-            status = if (ok) "Saved a clean copy — no location or metadata." else "Couldn't save there. Try Share instead."
+            val n = withContext(Dispatchers.IO) { shots.count { shot ->
+                val f = ScrubberEngine.writeBitmap(ctx, ScrubberEngine.scrub(shot.bitmap, rectsFor(shot), style), png = false)
+                f != null && MediaEngine.saveToGallery(ctx, f.name, "image/jpeg", MediaEngine.Kind.IMAGE, file = f) != null
+            } }
+            loading = false
+            status = if (n == shots.size) "Saved to Photos, with no location or hidden details." else "Couldn't save it. Try Share instead."
         }
     }
 
@@ -189,7 +195,8 @@ fun ScrubberToolScreen() {
     fun scrubVideo() {
         val src = videoUri ?: return
         videoWorking = true; videoProgress = 0f; videoStatus = null; videoOut = null
-        page.long {
+        started = System.currentTimeMillis()
+        job = page.long {
             val out = File(ctx.cacheDir, "Scrubbed-${System.currentTimeMillis()}.mp4")
             val r = ScrubberEngine.scrubVideo(ctx, src, out, hideFaces, hideText) { videoProgress = it }
             val why = r.why
@@ -199,7 +206,7 @@ fun ScrubberToolScreen() {
         }
     }
 
-    PowerToolPage("scrubber") {
+    PowerToolPage("scrubber", compactHeader = shots.isNotEmpty() || videoUri != null) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             HPrimaryButton("Pick photos", Modifier.weight(1.3f)) {
                 imagePicker.launch(arrayOf("image/*"))
@@ -211,7 +218,7 @@ fun ScrubberToolScreen() {
         }
         NoteText(com.handytools.app.I18n.t("Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit."))
 
-        status?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        if (shots.isEmpty()) status?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
 
         // ---------------- location card (photo) ----------------
         shots.getOrNull(current)?.let { shot ->
@@ -222,25 +229,9 @@ fun ScrubberToolScreen() {
                 color = if (shot.hasLocation) HandyColors.Accent else Handy.palette.textSecondary,
             )
             if (shot.hasLocation) Text(
-                com.handytools.app.I18n.t("Keep \"Strip location & metadata\" on and the clean copy won't carry it."),
+                com.handytools.app.I18n.t("The clean copy never carries it."),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
-        }
-
-        // ---------------- toggles (shared by photo + video) ----------------
-        if (shots.isNotEmpty() || videoUri != null) {
-            Spacer(Modifier.height(HandyTokens.Space8))
-            SectionLabel("What to hide")
-            BigToggle("Hide faces", hideFaces) { hideFaces = it }
-            BigToggle("Hide text (plates, names, numbers)", hideText) { hideText = it }
-            BigToggle("Strip location & metadata", stripMeta) { stripMeta = it }
-            Spacer(Modifier.height(HandyTokens.Space8))
-            SectionLabel("Style")
-            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                ScrubberEngine.HideStyle.values().forEach { s ->
-                    HChip(s.label, style == s) { style = s }
-                }
-            }
         }
 
         // ---------------- photo path ----------------
@@ -279,8 +270,8 @@ fun ScrubberToolScreen() {
                                 manualRev++
                             }
                         }
-                        .pointerInput(shot.uri) {
-                            detectDragGestures(
+                        .pointerInput(shot.uri, brush) {
+                            if (brush) detectDragGestures(
                                 onDragEnd = { manualRev++ },
                             ) { change, _ ->
                                 change.consume()
@@ -314,9 +305,11 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · tap one to show it, drag to hide more.",
+                "Hiding ${rectsFor(shot).size} area${if (rectsFor(shot).size == 1) "" else "s"} · tap one to show it.",
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
+            Spacer(Modifier.height(HandyTokens.Space8))
+            HChip(if (brush) "Brush on: paint over the photo" else "Hide more with your finger", brush) { brush = !brush }
             if (list.isNotEmpty()) {
                 Spacer(Modifier.height(HandyTokens.Space8))
                 HSecondaryButton("Clear my brush strokes") { list.clear(); manualRev++ }
@@ -324,11 +317,31 @@ fun ScrubberToolScreen() {
 
             Spacer(Modifier.height(HandyTokens.Space12))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                HPrimaryButton("Save", Modifier.weight(1f), enabled = !loading && preview != null, icon = Icons.Outlined.Save) {
-                    val name = "Scrubbed-${System.currentTimeMillis()}.jpg"
-                    saveImage.launch(name)
-                }
+                HPrimaryButton(if (shots.size > 1) "Save all" else "Save", Modifier.weight(1f).testTag("scrub-save"), enabled = !loading && preview != null, icon = Icons.Outlined.Save) { saveAll() }
                 HSecondaryButton(if (shots.size > 1) "Share all" else "Share", Modifier.weight(1f), enabled = !loading) { shareAll() }
+            }
+            status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space8).testTag("scrub-status")) }
+        }
+
+        // ---------------- toggles (shared by photo + video) ----------------
+        if (shots.isNotEmpty() || videoUri != null) {
+            Spacer(Modifier.height(HandyTokens.Space8))
+            SectionLabel("What to hide")
+            BigToggle("Hide faces", hideFaces) { hideFaces = it }
+            BigToggle("Hide text (plates, names, numbers)", hideText) { hideText = it }
+            if (videoUri == null) {
+            Spacer(Modifier.height(HandyTokens.Space8))
+            SectionLabel("Style")
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+                ScrubberEngine.HideStyle.values().forEach { s ->
+                    HChip(s.label, style == s) { style = s }
+                }
+            }
+            Text(com.handytools.app.I18n.t(when (style) {
+                ScrubberEngine.HideStyle.BLOCK -> "Black bars are the most private: what was there is gone."
+                ScrubberEngine.HideStyle.EMOJI -> "A sticker over each one. What was under it is gone."
+                else -> "Keeps the shape but removes the detail."
+            }), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
             }
         }
 
@@ -349,10 +362,8 @@ fun ScrubberToolScreen() {
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (videoWorking) {
-                Spacer(Modifier.height(HandyTokens.Space12))
-                val p = videoProgress
-                if (p != null && p > 0f) com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
-                else LinearProgressIndicator(Modifier.fillMaxWidth(), color = HandyColors.Accent)
+                com.handytools.app.ui.WorkProgress("Scrubbing video…", ((videoProgress ?: 0f) * 100).toInt(), if ((videoProgress ?: 0f) > 0f) 100 else 0, started)
+                com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Stop"), Modifier.fillMaxWidth().testTag("scrub-stop")) { job?.cancel(); job = null; videoWorking = false; videoProgress = null }
             }
             Spacer(Modifier.height(HandyTokens.Space12))
             HPrimaryButton(if (videoWorking) "Scrubbing video…" else "Scrub video", enabled = !videoWorking, icon = Icons.Outlined.Movie) { scrubVideo() }

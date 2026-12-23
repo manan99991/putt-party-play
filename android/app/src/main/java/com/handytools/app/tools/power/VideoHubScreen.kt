@@ -42,6 +42,7 @@ import com.handytools.app.I18n
 import com.handytools.app.Limits
 import com.handytools.app.Usage
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.builder.VideoSteps
 import com.handytools.app.tools.studio.ResultPlayer
 import com.handytools.app.ui.HChip
@@ -203,7 +204,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             Spacer(Modifier.size(12.dp))
             Column {
                 Text(I18n.t("Your video"), fontSize = 15.sp)
-                Text("${clock(durationMs)} · ${MediaEngine.human(sourceBytes)}${dims?.let { " · $it" } ?: ""}", color = Handy.palette.textSecondary, fontSize = 12.sp)
+                Text(if (durationMs <= 0 && thumb == null) I18n.t("Reading it…") else "${clock(durationMs)} · ${MediaEngine.human(sourceBytes)}${dims?.let { " · $it" } ?: ""}", color = Handy.palette.textSecondary, fontSize = 12.sp)
             }
         }
 
@@ -290,10 +291,10 @@ fun VideoHubScreen(initialUri: Uri? = null) {
         status?.let { Spacer(Modifier.size(8.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
 
         result?.let { r ->
-            Spacer(Modifier.size(16.dp))
+            Spacer(Modifier.fillMaxWidth().comeIntoView(r.file.path, 420).size(16.dp))
             when (r.kind) {
                 MediaEngine.Kind.VIDEO -> ResultPlayer(r.file, "video-result")
-                MediaEngine.Kind.IMAGE -> r.gif?.let { Image(it.asImageBitmap(), I18n.t("GIF preview"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(12.dp)).testTag("video-result")) }
+                MediaEngine.Kind.IMAGE -> if (android.os.Build.VERSION.SDK_INT >= 28) com.handytools.app.tools.builder.GifView(remember(r.file.path) { r.file.readBytes() }, Modifier.testTag("video-result").fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(12.dp))) else r.gif?.let { Image(it.asImageBitmap(), I18n.t("GIF preview"), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp).clip(RoundedCornerShape(12.dp)).testTag("video-result")) }
                 MediaEngine.Kind.AUDIO -> Column(Modifier.testTag("video-result")) { com.handytools.app.tools.audio.PlayRow(r.file); Text(MediaEngine.human(r.file.length()), color = Handy.palette.textSecondary, fontSize = 12.sp) }
             }
             Spacer(Modifier.size(10.dp))

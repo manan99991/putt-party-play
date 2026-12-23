@@ -84,7 +84,7 @@ private fun dateText(d: LocalDate) = d.format(DateTimeFormatter.ofLocalizedDate(
 private fun phrase(p: String, d: Int?) = if (p.contains("%d")) I18n.fmt(p, d ?: 0) else t(p)
 
 /** A receipt being reviewed before it's filed — editable, so a bad read is a quick fix. */
-private data class Draft(val image: String, val store: String, val total: String, val dateMs: Long, val text: String, val items: List<String>, val foundReturn: Int?)
+private data class Draft(val image: String, val store: String, val total: String, val dateMs: Long, val text: String, val items: List<String>, val foundReturn: Int?, val foundWarranty: Int? = null)
 
 /**
  * Warranty & Receipts (the iPhone's WarrantyView, ported 14 Dec): snap a receipt and it's filed with the store, date
@@ -123,7 +123,7 @@ fun ReceiptKeeperScreen() {
                     val day = ReceiptVault.guessDate(text)
                     Draft(dst.absolutePath, read.merchant.ifBlank { lines.firstOrNull { l -> l.count { it.isLetter() } >= 3 } ?: "Receipt" },
                         read.total?.let { String.format(java.util.Locale.US, "%.2f", it) } ?: "", day?.let { ReceiptVault.ms(it) } ?: System.currentTimeMillis(),
-                        text, ReceiptVault.guessItems(lines), ReceiptVault.guessReturnDays(text, day))
+                        text, ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), ReceiptVault.guessWarrantyMonths(text))
                 }.getOrNull()
             }
             busy = false
@@ -135,6 +135,7 @@ fun ReceiptKeeperScreen() {
 
     PowerToolPage("receipts", compactHeader = draft != null || open != null) {
         val dr = draft; val op = open
+        androidx.activity.compose.BackHandler(dr != null || op != null) { if (dr != null) { File(dr.image).delete(); draft = null } else open = null }
         when {
             dr != null -> DraftCard(dr, onCancel = { File(dr.image).delete(); draft = null }) { r ->
                 receipts.add(0, r); persist(); draft = null; HandyHaptics.success(ctx)
@@ -268,17 +269,24 @@ private fun AlertsCard() {
 private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit) {
     var store by remember { mutableStateOf(d.store) }
     var total by remember { mutableStateOf(d.total) }
-    var months by remember { mutableStateOf<Int?>(null) }
+    var months by remember { mutableStateOf(d.foundWarranty) }
     var ret by remember { mutableStateOf(d.foundReturn) }
+    var date by remember { androidx.compose.runtime.mutableLongStateOf(d.dateMs) }
     val img = remember(d.image) { decodeSampled(d.image, 900) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(t("Save receipt"), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground)
         img?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(12.dp)).testTag("warranty-draft-photo"), contentScale = ContentScale.Fit) }
         OutlinedTextField(store, { store = it }, Modifier.fillMaxWidth().testTag("warranty-store"), singleLine = true, label = { Text(t("Store")) })
         OutlinedTextField(total, { total = it }, Modifier.fillMaxWidth().testTag("warranty-total"), singleLine = true, label = { Text(t("Total")) })
-        Text(t("Date") + ": " + dateText(ReceiptVault.day(d.dateMs)), fontSize = 13.sp, color = Handy.palette.textSecondary)
+        val ctx = LocalContext.current
+        HSecondaryButton(t("Date") + ": " + dateText(ReceiptVault.day(date)), Modifier.fillMaxWidth().testTag("warranty-date")) {
+            val day = ReceiptVault.day(date)
+            android.app.DatePickerDialog(ctx, { _, y, m, dd -> date = ReceiptVault.ms(LocalDate.of(y, m + 1, dd)) }, day.year, day.monthValue - 1, day.dayOfMonth).show()
+        }
         Text(t("Warranty"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-        ChipRow { listOf<Pair<String, Int?>>("No warranty" to null, "1 year" to 12, "2 years" to 24, "3 years" to 36).forEach { (l, m) -> HChip(l, months == m) { months = m } } }
+        val lengths = listOf<Pair<String, Int?>>("No warranty" to null, "1 year" to 12, "2 years" to 24, "3 years" to 36)
+        ChipRow { (lengths + listOfNotNull(d.foundWarranty?.takeIf { w -> lengths.none { it.second == w } }?.let { (if (it % 12 == 0) I18n.fmt("%d years", it / 12) else I18n.fmt("%d months", it)) to it })).forEach { (l, m) -> HChip(l, months == m) { months = m } } }
+        d.foundWarranty?.let { Text("✓ " + (if (it % 12 == 0) (if (it == 12) t("Found on the receipt: 1-year warranty") else I18n.fmt("Found on the receipt: %d-year warranty", it / 12)) else I18n.fmt("Found on the receipt: %d-month warranty", it)), fontSize = 12.sp, color = Color(0xFF34B37E), modifier = Modifier.testTag("warranty-found-length")) }
         if (months != null) Text(t("We'll remind you before it ends (you choose how early under Notify me)."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         Text(t("Return window"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
         val options = buildList<Pair<String, Int?>> {
@@ -289,14 +297,14 @@ private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit)
         ChipRow { options.forEach { (l, v) -> HChip(l, ret == v) { ret = v } } }
         d.foundReturn?.let { Text("✓ " + I18n.fmt("Found on the receipt: %d-day returns", it), fontSize = 12.sp, color = Color(0xFF34B37E), modifier = Modifier.testTag("warranty-found-return")) }
         ret?.let { days ->
-            Text(t("Return by") + " " + dateText(ReceiptVault.day(d.dateMs).plusDays(days.toLong())) + " — " + t("we'll remind you 2 days before and on the last day."),
+            Text(t("Return by") + " " + dateText(ReceiptVault.day(date).plusDays(days.toLong())) + " — " + t("we'll remind you 2 days before and on the last day."),
                 fontSize = 12.sp, color = Handy.palette.textSecondary)
         }
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HSecondaryButton("Cancel", Modifier.weight(1f)) { onCancel() }
             HPrimaryButton("Save", Modifier.weight(1f).testTag("warranty-save")) {
                 val id = System.currentTimeMillis()
-                onSave(Receipt(id, store.ifBlank { "Receipt" }, total.trim(), d.dateMs, months ?: 0, d.image, d.text, d.items, ret, id))
+                onSave(Receipt(id, store.ifBlank { "Receipt" }, total.trim(), date, months ?: 0, d.image, d.text, d.items, ret, id))
             }
         }
     }

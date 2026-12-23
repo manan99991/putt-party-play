@@ -69,11 +69,7 @@ import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
-import com.google.android.gms.common.moduleinstall.ModuleInstall
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.Limits
@@ -125,7 +121,6 @@ private val PASSPORT = listOf(
     PassportSpec("UK 35×45", 413, 531, "35×45 mm @300dpi"),
 )
 private val CONVERSIONS = listOf("HEIC → JPG", "PNG → JPG", "MOV → MP4", "Video → GIF", "Video → Audio")
-private val SENSITIVE = Regex("""(\d[\d ().\-]{3,}\d)|([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})""")
 
 /** Something made and ready to keep: shown first, saved or shared only when the person says so. */
 private data class Ready(val file: File, val mime: String, val kind: MediaEngine.Kind)
@@ -167,6 +162,7 @@ fun MediaToolScreen() {
     var backdrop by page.keep("backdrop") { mutableStateOf<Bitmap?>(null) }
     var bgColour by page.keep("bgColour") { mutableIntStateOf(0) }
     var modelMissing by page.keep("modelMissing") { mutableStateOf(false) }
+    var fetching by page.keep("fetching") { mutableStateOf<Float?>(null) }
 
     val boxes = page.keep("boxes") { mutableStateListOf<Rect>() }
     var passportSel by page.keep("passportSel") { mutableIntStateOf(0) }
@@ -193,6 +189,7 @@ fun MediaToolScreen() {
             val rows = withContext(Dispatchers.IO) { MediaEngine.readExif(ctx, uri) }
             working = false
             if (loaded == null) { fail("Couldn't open that photo. Try another one or pick it from a different album."); return@launch }
+            if (withContext(Dispatchers.IO) { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) }) { fail(com.handytools.app.tools.DamagedPhoto.SAY); return@launch }
             photo = loaded; photoUri = uri; exif = rows
             val m = loaded.mime
             convSel = when { m.contains("heic") || m.contains("heif") -> 0; m.contains("png") -> 1; else -> 0 }
@@ -325,36 +322,11 @@ fun MediaToolScreen() {
         val p = photo ?: return
         working = true; status = null; ready.clear(); kept = null; modelMissing = false
         scope.launch {
-            val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-            // Ensure the on-device cut-out model (a Play-services optional module) is present —
-            // download it on demand the first time, with a "getting ready" note, instead of failing.
-            val ready = try {
-                val mi = ModuleInstall.getClient(ctx)
-                if (mi.areModulesAvailable(seg).await().areModulesAvailable()) true
-                else {
-                    info("Getting the cut-out model ready (one-time, needs a connection)…")
-                    mi.installModules(ModuleInstallRequest.newBuilder().addApi(seg).build()).await()
-                    true
-                }
-            } catch (e: Exception) { false }
-            if (!ready) {
-                working = false; seg.close()
-                modelMissing = true; fail("Couldn't fetch the cut-out model — it needs Google Play services and a connection. Try Shrink or Redact meanwhile.")
-                return@launch
-            }
-            status = null; statusIsError = false
-            val fg: Bitmap? = try {
-                seg.process(InputImage.fromBitmap(p.bitmap, 0)).await().foregroundBitmap
-            } catch (e: Exception) {
-                working = false; seg.close()
-                val m = (e.message ?: "").lowercase()
-                if (m.contains("model") || m.contains("download") || m.contains("module") || m.contains("unavailable")) {
-                    modelMissing = true; fail("The cut-out model is still downloading — give it a moment and try again, or use Shrink / Redact.")
-                } else fail("Couldn't process that photo. Try one with a clearer subject.")
-                return@launch
-            }
-            seg.close()
-            if (fg == null) { working = false; fail("Couldn't find a clear subject. Try a photo with a distinct foreground."); return@launch }
+            // People at once; pets and things need Google's one-time download, which is waited for and shown.
+            val got = com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) { f -> scope.launch { info("Getting the cut-out ready (once)…"); fetching = f } }
+            fetching = null; status = null; statusIsError = false
+            val fg = (got as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
+            if (fg == null) { working = false; modelMissing = got == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded; fail(com.handytools.app.tools.cutout.Cutout.message(got) ?: com.handytools.app.tools.cutout.Cutout.FAILED); return@launch }
             val composed = withContext(Dispatchers.IO) {
                 when (bgSel) {
                     0 -> fg
@@ -380,7 +352,7 @@ fun MediaToolScreen() {
                     val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val vt = try { rec.process(InputImage.fromBitmap(p.bitmap, 0)).await() } finally { rec.close() }
                     val list = ArrayList<Rect>()
-                    for (b in vt.textBlocks) for (l in b.lines) for (el in l.elements) if (SENSITIVE.containsMatchIn(el.text)) el.boundingBox?.let { list.add(it) }
+                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { list.add(it) }
                     list
                 } catch (e: Exception) { null }
             }
@@ -405,10 +377,7 @@ fun MediaToolScreen() {
         val spec = PASSPORT[passportSel]
         working = true; status = null; ready.clear(); kept = null
         scope.launch {
-            val fg: Bitmap? = try {
-                val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-                try { seg.process(InputImage.fromBitmap(p.bitmap, 0)).await().foregroundBitmap } finally { seg.close() }
-            } catch (e: Exception) { null }
+            val fg = (com.handytools.app.tools.cutout.Cutout.inPlace(ctx, p.bitmap) as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.bitmap
             val out = withContext(Dispatchers.IO) { if (fg != null) MediaEngine.composeIdPhoto(fg, spec.w, spec.h) else MediaEngine.centreCrop(p.bitmap, spec.w, spec.h) }
             passportResult = out
             passportChecks = runCatching { PassportCheck.run(p.bitmap, out) }.getOrDefault(emptyList())
@@ -462,7 +431,7 @@ fun MediaToolScreen() {
                     val out = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, v, 320) }
                     if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
                     working = false
-                    result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height} · first 4 s"
+                    result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height}"
                     ready += Ready(out.first, "image/gif", MediaEngine.Kind.IMAGE)
                     Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
                     info("GIF ready · ${MediaEngine.human(out.first.length())}"); HandyHaptics.success(ctx)
@@ -502,7 +471,7 @@ fun MediaToolScreen() {
         Color(0xFF14B8A6), // Profile picture
         Color(0xFFEAB308), // Fix a photo
     )
-    PowerToolPage("media", tabs = TABS, selected = tab, onTab = { tab = it }, accent = tabTints.getOrNull(tab)) {
+    PowerToolPage("media", tabs = TABS, selected = tab, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
@@ -597,6 +566,7 @@ fun MediaToolScreen() {
                 Spacer(Modifier.height(12.dp))
                 HPrimaryButton(if (working) "Cutting out…" else "Remove background", enabled = hasPhoto && !working && bgRoom) { removeBackground() }
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Background removal works on photos — choose a photo above."))
+                fetching?.let { com.handytools.app.ui.ThinBar(progress = { it }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) }
                 if (modelMissing) {
                     Spacer(Modifier.height(8.dp))
                     com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("Go to Shrink", false) { tab = 0 }; HChip("Go to Redact", false) { tab = 2 } }
@@ -739,7 +709,7 @@ private fun QuotaNote(room: Boolean, what: String) {
 @Composable
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
     }
 }

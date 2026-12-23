@@ -84,6 +84,7 @@ object MenuSession {
     var sectionNames by mutableStateOf<Map<String, String>>(emptyMap())
     var translating by mutableStateOf(false)
     var lines: List<String> = emptyList()
+    private var job: kotlinx.coroutines.Job? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     fun reader(): String = Locale.getDefault().language.ifEmpty { "en" }
@@ -93,30 +94,36 @@ object MenuSession {
         val app = ctx.applicationContext
         reading = true; readStarted = System.currentTimeMillis(); error = null
         items = emptyList(); translated = emptyMap(); sectionNames = emptyMap()
-        scope.launch {
-            // A big menu gets a minute a page (two at most); after that the person is told, never left waiting.
-            val got = withTimeoutOrNull(minOf(120_000L, 60_000L * pages.size)) {
-                pages.take(6).flatMap { MenuReader.lines(MenuOcr.read(it)) }
+        job = scope.launch {
+            suspend fun dishes(got: List<String>): List<Item> {
+                // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
+                val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
+                return MenuReader.parse(got, known).filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
             }
-            if (got == null) {
-                withContext(Dispatchers.Main) { reading = false; error = t("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
-                DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
-                return@launch
+            fun priced(l: List<Item>) = l.count { !it.note && it.price != null }
+            fun show(got: List<String>, kept: List<Item>) { lines = got; items = kept; currency = MenuReader.currency(got) }
+            // One look at each page shows the dishes at once; then the small print is read closer up, half a minute a page at most, and
+            // the list is only replaced when that found at least as many dishes. What was read is never thrown away.
+            val some = ArrayList<String>(); var kept = emptyList<Item>(); var got = emptyList<String>()
+            val end = System.currentTimeMillis() + minOf(90_000L, 40_000L * pages.size)
+            val all = withTimeoutOrNull(120_000L + 30_000L * pages.size) {
+                pages.take(6).flatMap { p ->
+                    MenuReader.lines(MenuOcr.read(p, until = end) { boxes ->
+                        some += MenuReader.lines(boxes); val d = dishes(some)
+                        if (priced(d) >= 2) { kept = d; got = some.toList(); withContext(Dispatchers.Main) { show(got, kept) } }
+                    })
+                }
             }
-            // The phone's dictionary keeps real words as they are, so misreads up to two letters off can be put right.
-            val known = runCatching { PhoneDictionary.known(app, MenuReader.checkable(got)) }.getOrNull()
-            val parsed = MenuReader.parse(got, known)
-            val kept = parsed.filter { it.note || it.price != null || it.detail.isNotEmpty() || it.name.count { c -> c.isLetter() } > 3 }
+            if (all != null) dishes(all).let { d -> if (priced(d) >= priced(kept)) { kept = d; got = all } }
             withContext(Dispatchers.Main) {
                 reading = false
-                if (kept.count { !it.note && it.price != null } < 2) {
-                    error = t("Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.")
+                if (priced(kept) < 2) {
+                    error = t(if (all == null) "Reading this menu is taking too long. Try one page or column at a time, in good light."
+                        else "Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.")
                     DoneNotice.finished(app, "menu", "Menu Assistant", "Didn't finish. Open it to see why.")
                     return@withContext
                 }
-                lines = got
-                items = kept
-                currency = MenuReader.currency(got)
+                show(got, kept)
                 DoneNotice.finished(app, "menu", "Menu Assistant", "Your menu is ready.")
                 if (MenuReader.needsTranslation(got, reader())) translate()
             }
@@ -187,7 +194,7 @@ object MenuSession {
         }
     }
 
-    fun clear() { if (!reading) { items = emptyList(); error = null; translated = emptyMap(); sectionNames = emptyMap() } }
+    fun clear() { job?.cancel(); job = null; reading = false; items = emptyList(); error = null; translated = emptyMap(); sectionNames = emptyMap() }
 }
 
 /** How a dish name sounds in Latin letters (pinyin, romaji…), for pointing at a dish nobody could translate. */
@@ -275,7 +282,10 @@ fun MenuScreen() {
                     Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("🍽️", fontSize = 44.sp)
                         Text(t("Take or choose a photo of the menu. Hold it flat and fill the frame."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-                        if (s.reading) WorkProgress("Reading every line of the menu — small print takes a few seconds…", startedAt = s.readStarted)
+                        if (s.reading) {
+                            WorkProgress("Reading every line of the menu — small print takes a few seconds…", startedAt = s.readStarted)
+                            TextButton({ s.clear() }, Modifier.testTag("menu-stop")) { Text(t("Stop"), color = HandyColors.Accent) }
+                        }
                         else {
                             HPrimaryButton("Take a photo", Modifier.fillMaxWidth().testTag("tool-camera")) { camera() }
                             HSecondaryButton("Choose menu photos", Modifier.fillMaxWidth().testTag("menu-pick")) {
@@ -299,9 +309,10 @@ fun MenuScreen() {
                 Text(t("Type today's rate once (from your bank or a search) — prices then show in your money too."), fontSize = 12.sp, color = Handy.palette.textSecondary)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                HSecondaryButton(if (s.translated.isEmpty()) "Translate dishes" else "Translate again", Modifier.weight(1f).testTag("menu-translate"), enabled = !s.translating) { s.translate() }
+                HSecondaryButton(if (s.translated.isEmpty()) "Translate dishes" else "Translate again", Modifier.weight(1f).testTag("menu-translate"), enabled = !s.translating && !s.reading) { s.translate() }
                 HSecondaryButton("What should I order?", Modifier.weight(1f).testTag("menu-picks"), enabled = !picking) { suggest() }
             }
+            if (s.reading) WorkProgress("Reading the small print for more dishes…", startedAt = s.readStarted)
             if (s.translating) WorkProgress("Translating the dishes on your phone…")
             if (picking) WorkProgress("Choosing for you…")
             if (picks.isNotEmpty()) HCard(Modifier.fillMaxWidth()) {

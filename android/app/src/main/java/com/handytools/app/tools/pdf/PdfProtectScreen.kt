@@ -166,7 +166,7 @@ fun PdfProtectScreen() {
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
-            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.") { uri ->
+            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.", unlocks = false) { uri ->
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
                     if (f == null) { note = t("Couldn't open that PDF."); return@launch }
@@ -224,6 +224,7 @@ fun PdfProtectScreen() {
                                 PwField(pw2, { pw2 = it }, "Type it again", "protect-confirm")
                                 if (pw2.isNotEmpty() && pw2 != pw) Text(t("The two don't match yet."), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 else if (pw.isNotEmpty() && made != pw) Text(t(PdfSecureRules.strength(pw)), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                else if (pw.isEmpty()) Text(t("Type a password, or switch it off."), Modifier.testTag("protect-need"), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 HSecondaryButton("Make a strong one for me", Modifier.fillMaxWidth().testTag("protect-make")) {
                                     val p = PdfSecureRules.strongPassword(); pw = p; pw2 = p; made = p
                                 }

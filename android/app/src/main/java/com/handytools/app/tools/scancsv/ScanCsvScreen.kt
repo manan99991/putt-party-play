@@ -184,7 +184,9 @@ private fun Field(label: String, value: String, tag: String, onChange: (String) 
 }
 
 private fun saveAndShare(ctx: Context, name: String, bytes: ByteArray, mime: String) {
-    val f = File(File(ctx.cacheDir, "out").apply { mkdirs() }, name); f.writeBytes(bytes); Share.file(ctx, f, mime)
+    val f = File(File(ctx.cacheDir, "out").apply { mkdirs() }, name); f.writeBytes(bytes)
+    // Seen first, with Save and Share under it.
+    if (mime == "text/x-vcard") Share.file(ctx, f, mime) else com.handytools.app.tools.LookFirst.show(f, mime)
 }
 
 @Composable
@@ -214,8 +216,8 @@ private fun ReceiptPart(text: String) {
         var path = ""
         DataGrabSession.photo?.let { u -> runCatching { val f = File(ctx.filesDir, "receipt_$id.jpg"); SafeBitmap.decode(ctx, u, 2400)?.let { b -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) } }; path = f.absolutePath } }
         val list = ReceiptStore.load(ctx).toMutableList()
-        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, 0, path, text,
-            ReceiptVault.guessItems(text.lines()), ReceiptVault.guessReturnDays(text, day), id)
+        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
+            ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), id)
         ReceiptStore.save(ctx, list); filed = true; HandyHaptics.success(ctx)
     }
 }
@@ -322,10 +324,10 @@ private fun TablePart(text: String) {
     }
     if (rows.isNotEmpty()) {
         HPrimaryButton("Save as Excel (.xlsx)", Modifier.testTag("datagrab-xlsx")) {
-            DataGrab.workbook(rows, "Table", header)?.let { saveAndShare(ctx, "Table.xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
+            DataGrab.workbook(rows, "Table", header)?.let { saveAndShare(ctx, tableName(text) + ".xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Save CSV", Modifier.weight(1f).testTag("datagrab-csv")) { saveAndShare(ctx, "Table.csv", DataGrab.tableCSV(rows).toByteArray(), "text/csv") }
+            HSecondaryButton("Save CSV", Modifier.weight(1f).testTag("datagrab-csv")) { saveAndShare(ctx, tableName(text) + ".csv", DataGrab.tableCSV(rows).toByteArray(), "text/csv") }
             HSecondaryButton(if (copied) "Copied" else "Copy for a spreadsheet", Modifier.weight(1f)) {
                 (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", DataGrab.tabs(rows))); copied = true
             }
@@ -333,3 +335,5 @@ private fun TablePart(text: String) {
         Text(t("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers."), fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 }
+
+private fun tableName(text: String): String = DataGrab.title(text)?.replace(Regex("[/\\\\:*?\"<>|]"), "-")?.take(50) ?: "Table"

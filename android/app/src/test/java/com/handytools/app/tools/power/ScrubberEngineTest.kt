@@ -29,3 +29,11 @@ class ScrubberSeenTest {
         assertEquals(false, ScrubberEngine.Seen(listOf(0.0 to emptyList())).found)
     }
 }
+
+/** What stands for a covered face: the same few blocks in a small photo and a big one (23 Dec: blocks of 12 dots left a face in a phone photo as clear as before). */
+class ScrubberBlocksTest {
+    @Test fun aBigPhotoIsCoveredAsMuchAsASmallOne() {
+        for (w in listOf(60, 300, 1200, 2400)) assertEquals(12 to 16, ScrubberEngine.blocks(w, w * 4 / 3, 12))
+        assertEquals("a line of words", 12 to 1, ScrubberEngine.blocks(900, 40, 12))
+    }
+}

@@ -67,6 +67,17 @@ class PdfMarksTest {
         assertTrue("a touch bigger than the words", boxes[0].l < 0.1f && boxes[0].r > 0.8f)
     }
 
+    /** 23 Dec: the rent clause went black and the tenant's name stayed. */
+    @Test fun onlyTheDetailIsBoxedNotTheSentence() {
+        fun worded(t: String, y: Float): OcrLine { var x = 0.1f; val ws = t.split(' ').map { w -> val b = NRect(x, y, x + w.length * 0.01f, y + 0.02f); x += (w.length + 1) * 0.01f; w to b }; return OcrLine(t, NRect(0.1f, y, x, y + 0.02f), ws) }
+        val page = listOf(worded("This agreement is made on December 1, 2026 between Sam Taylor (tenant) and Lakeview Homes LLC", 0.1f), worded("The monthly rent is $1201.00, payable on the first day of each month of 2026 and 2027", 0.2f),
+            worded("Tenant phone: (630) 555-0188 at any time", 0.3f), worded("Social security number 123-45-6789 is held on file", 0.4f), worded("Signed by Sam Taylor", 0.5f), worded("The policy applies within 30 days", 0.6f))
+        val b = RedactFinder.find(page); fun at(y: Float) = b.filter { kotlin.math.abs(it.cy - y - 0.01f) < 0.02f }
+        assertEquals("the name", 1, at(0.1f).size); assertTrue("not the sentence", at(0.1f)[0].width < 0.2f); assertEquals("the rent stays", 0, at(0.2f).size)
+        assertTrue(at(0.3f).single().width < 0.2f); assertTrue(at(0.4f).single().width < 0.2f); assertEquals("and wherever the name comes again", 1, at(0.5f).size); assertEquals(0, at(0.6f).size)
+        assertEquals(listOf("sam", "taylor"), RedactFinder.hiddenWords(page.take(1), b))
+    }
+
     @Test fun redactionIsProvedByTheFilesOwnWords() {
         val lines = listOf(line("Card 4111 1111 1111 1111", 0.1f, 0.2f, 0.6f, 0.22f), line("Visible footer", 0.1f, 0.9f, 0.4f, 0.92f))
         val hidden = RedactFinder.hiddenWords(lines, listOf(NRect(0.09f, 0.19f, 0.61f, 0.23f)))

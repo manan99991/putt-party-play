@@ -31,7 +31,7 @@ object NumberReader {
         return s.toDoubleOrNull()
     }
 
-    private val pattern = Regex("""(?:[$€£₹¥]\s?)?-?\d{1,3}(?:[,.]\d{3})*(?:[.,]\d{1,2})?(?!\d)(?:\s?[$€£₹¥])?|(?:[$€£₹¥]\s?)?-?\d+(?:[.,]\d+)?""")
+    private val pattern = Regex("""(?:[$€£₹¥]\s?)?-?\d{1,3}(?:[,.]\d{3})*(?:[.,]\d{1,2})?(?!\d|[.,]\d)(?:\s?[$€£₹¥])?|(?:[$€£₹¥]\s?)?-?\d+(?:[.,]\d+)?""")
 
     data class Found(val value: Double, val money: Boolean, val offset: Int, val end: Int = offset)
 
@@ -85,6 +85,13 @@ object NumberReader {
         }
     }
 
+    /** A number for the Test run that really is past the line, near what the page said last; never "is 0". */
+    fun sample(w: Watch, last: Double?): Double = when (w.condition) {
+        Condition.ABOVE -> last?.takeIf { it > w.value } ?: (w.value * 1.05).let { if (it > w.value) it else 1.0 }
+        Condition.BELOW -> last?.takeIf { it < w.value } ?: (w.value * 0.95)
+        Condition.CHANGES -> (last ?: 20.0) * 0.9
+    }
+
     fun message(w: Watch, value: Double, previous: Double?, what: String): String {
         val v = plain(value)
         return when (w.condition) {
@@ -133,7 +140,10 @@ object PageReader {
      */
     fun bestValue(text: String, w: Watch): Double? {
         val first = NumberReader.pick(text, w.near) ?: return null
-        if (w.near.isNotBlank() || text.startsWith("Product price") || w.condition == Condition.CHANGES || w.value <= 0) return first
+        if (w.near.isNotBlank() || text.startsWith("Product price")) return first
+        // No sign of money anywhere, and nothing to say which number is meant: a year or "1 of 3" isn't a price.
+        if (NumberReader.all(text).none { it.money }) return if (w.condition == Condition.CHANGES || w.value <= 0) null else NumberReader.all(text).map { it.value }.filter { it > 0 }.minByOrNull { abs(ln(it / w.value)) }?.takeIf { abs(ln(it / w.value)) <= ln(4.0) }
+        if (w.condition == Condition.CHANGES || w.value <= 0) return first
         fun ratio(v: Double) = abs(ln(max(v, 0.01) / w.value))
         if (ratio(first) <= ln(4.0)) return first
         val best = NumberReader.all(text).filter { it.money }.map { it.value }.minByOrNull { ratio(it) }

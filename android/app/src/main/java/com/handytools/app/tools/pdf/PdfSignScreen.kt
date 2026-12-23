@@ -97,21 +97,24 @@ fun PdfSignScreen() {
         val p = Mark.Picture(System.nanoTime(), bmp, 0.5f, minOf(0.85f, 0.7f + n * 0.06f), w)
         stamps[page] = here + p; selected = p.id
     }
-    fun update(id: Long, f: (Mark.Picture) -> Mark.Picture) { stamps[page] = here.map { if (it.id == id) f(it) else it } }
+    // The signature put on the page for you when it was drawn, until you move or size it: "Sign where it asks" takes it away again.
+    var waiting by remember { mutableStateOf<Long?>(null) }
+    fun update(id: Long, f: (Mark.Picture) -> Mark.Picture) { if (id == waiting) waiting = null; stamps[page] = here.map { if (it.id == id) f(it) else it } }
 
-    PowerToolPage("pdfsign") {
+    PowerToolPage("pdfsign", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && stamps.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
                 Text(I18n.t("Signed — check it below, then save or share."), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("placed") + " · " + r.name) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("placed") + " · " + r.name) { result = null; preview = null; src = null; stamps.clear(); shown = null; note = null }
                 HTextButton(I18n.t("Keep editing")) { result = null; preview = null }
             }
             s == null -> {
                 PdfPicker("Choose a PDF, then drop your signature where it needs to go.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         src = f; count = n; page = 0; stamps.clear(); name = PdfCore.name(ctx, uri); note = null
@@ -160,7 +163,7 @@ fun PdfSignScreen() {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
                         val sig = signature
-                        if (pad) SignaturePad(onDone = { b -> SavedSignature.save(ctx, b); signature = b; pad = false; add(b, 0.35f) }, onCancel = { pad = false })
+                        if (pad) SignaturePad(onDone = { b -> SavedSignature.save(ctx, b); signature = b; pad = false; add(b, 0.35f); waiting = selected }, onCancel = { pad = false })
                         else if (sig != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Image(remember(sig) { sig.asImageBitmap() }, I18n.t("Your signature"),
@@ -189,6 +192,8 @@ fun PdfSignScreen() {
                                         }
                                     }
                                     finding = false
+                                    val spare = waiting
+                                    if (signs > 0 && spare != null) { stamps.keys.toList().forEach { k -> stamps[k] = stamps[k].orEmpty().filter { it.id != spare } }; selected = null; waiting = null }
                                     if (first >= 0) page = first
                                     note = if (signs + dates == 0) I18n.t("No signature or date lines found — tap Add signature and drag it into place.")
                                     else I18n.f("Signed %@ places and dated %@. Check each page — drag anything that's off.", signs, dates)

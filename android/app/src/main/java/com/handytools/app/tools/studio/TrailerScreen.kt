@@ -66,7 +66,7 @@ fun TrailerScreen() {
         if (done != null) {
             ResultPlayer(done, "trailer-result")
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Share"), Modifier.testTag("trailer-share")) { Share.file(ctx, done, "video/mp4") }
+            VideoDone(done, "trailer", "trailer")
             HTextButton(I18n.t("Change the title or lines"), Modifier.fillMaxWidth()) { result = null }
             return@PowerToolPage
         }
@@ -90,12 +90,9 @@ fun TrailerScreen() {
                 }
             }
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(I18n.t("Make my trailer"), Modifier.testTag("trailer-make"), enabled = working == null) { make() }
+            if (working == null) HPrimaryButton(I18n.t("Make my trailer"), Modifier.testTag("trailer-make"), enabled = working == null) { make() }
             if (working != null) {
-                Spacer(Modifier.height(HandyTokens.Space8))
-                com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                Text(I18n.t("Making your trailer…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                MakingVideo("Making your trailer…", progress) { working?.cancel(); working = null }
             }
         }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

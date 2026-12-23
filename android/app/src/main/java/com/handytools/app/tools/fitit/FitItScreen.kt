@@ -103,7 +103,7 @@ fun FitItScreen() {
     }
     val pickPdf = com.handytools.app.tools.rememberLineFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { u ->
         if (u != null) {
-            reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"
+            reset(); kind = FitKind.PDF; uri = u; srcName = PdfCore.name(ctx, u) + ".pdf"; srcBytes = 0L   // not the last file's size while this one is read
             scope.launch { pdf = withContext(Dispatchers.IO) { PdfCore.copy(ctx, u) }; srcBytes = pdf?.length() ?: 0L
                 if (pdf == null) { note = I18n.t("Couldn't read that PDF."); kind = null } }
         }
@@ -137,7 +137,7 @@ fun FitItScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(srcName, fontWeight = FontWeight.SemiBold, maxLines = 1, color = MaterialTheme.colorScheme.onBackground)
-                Text(I18n.t("Now") + " " + FitPlan.format(srcBytes), fontSize = 13.sp, color = Handy.palette.textSecondary)
+                Text(if (srcBytes > 0) I18n.t("Now") + " " + FitPlan.format(srcBytes) else I18n.t("Reading it…"), fontSize = 13.sp, color = Handy.palette.textSecondary)
             }
         }
         Spacer(Modifier.height(10.dp))

@@ -53,7 +53,10 @@ import kotlinx.coroutines.launch
 class KeptPage internal constructor(private val app: Context, val route: String) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val kept = HashMap<String, Any?>()
-    private var open = false
+    // How many screens show it: opened again over itself (from a notification, or shared to), the new one comes before the old one goes, and
+    // the old one leaving had stopped the page for good: nothing tapped on it did anything.
+    private var screens = 0
+    private val open get() = screens > 0
     private var running = 0
     private var unseen = false
     private var began = 0L
@@ -86,8 +89,8 @@ class KeptPage internal constructor(private val app: Context, val route: String)
         if (KeepGoing.onScreen()) { if (System.currentTimeMillis() - began > 5_000 && stayed > 4_000) { KeptPages.readyAt = System.currentTimeMillis(); KeptPages.ready = route } } else note()
     }
 
-    internal fun opened() { open = true; seenAt = System.currentTimeMillis(); unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
-    internal fun closed() { open = false; stayed = System.currentTimeMillis() - seenAt; if (running == 0 && !unseen) KeptPages.drop(this) }
+    internal fun opened() { screens++; seenAt = System.currentTimeMillis(); unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
+    internal fun closed() { if (--screens > 0) return; screens = 0; stayed = System.currentTimeMillis() - seenAt; if (running == 0 && !unseen) KeptPages.drop(this) }
 
     private fun note() {
         if (!Permissions.canPostNotifications(app)) return

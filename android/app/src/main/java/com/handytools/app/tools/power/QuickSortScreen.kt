@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -161,7 +162,9 @@ internal fun QuickSortScreen(onClose: () -> Unit) {
         }
     }
 
-    fun deletePile() {
+    // Both copies of one picture swiped away: said before they go, as in the list of copies.
+    var wiping by remember { mutableStateOf<List<List<Uri>>>(emptyList()) }
+    fun trash() {
         val uris = sort.pile.map { QuickSortFetch.uri(it) }
         if (uris.isEmpty()) return
         val sender = CleanupEngine.trashRequest(ctx, uris, true)
@@ -173,8 +176,18 @@ internal fun QuickSortScreen(onClose: () -> Unit) {
             if (moved.isNotEmpty()) { freed = moved.sumOf { it.size }; sort = sort.restoreAll() }
         }
     }
+    fun deletePile() {
+        scope.launch {
+            val whole = withContext(Dispatchers.IO) { com.handytools.app.tools.spaceclean.SpaceCleanerEngine.wholeSets(ctx, sort.pile.map { QuickSortFetch.uri(it) }) }
+            if (whole.isEmpty()) trash() else wiping = whole
+        }
+    }
+    if (wiping.isNotEmpty()) androidx.compose.material3.AlertDialog(onDismissRequest = { wiping = emptyList() }, modifier = Modifier.testTag("quicksort-every-copy"), title = { Text(I18n.t("Delete every copy?")) },
+        text = { Text(if (wiping.size == 1) I18n.t("You ticked every copy of one picture. None would be left.") else I18n.f("You ticked every copy of %@ pictures. None of them would be left.", wiping.size)) },
+        confirmButton = { androidx.compose.material3.TextButton({ val keep = wiping.map { it.last() }.toSet(); sort.pile.filter { QuickSortFetch.uri(it) in keep }.forEach { sort = sort.restore(it) }; wiping = emptyList(); trash() }) { Text(I18n.t("Keep one of each"), color = HandyColors.Accent) } },
+        dismissButton = { androidx.compose.material3.TextButton({ wiping = emptyList(); trash() }) { Text(I18n.t("Delete every copy"), color = HandyColors.Danger) } })
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(16.dp)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(I18n.t("Quick Sort"), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Box(Modifier.size(40.dp).clip(CircleShape).background(Handy.palette.accentSoft)
@@ -315,7 +328,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.Review(sort: QuickSor
             Spacer(Modifier.size(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HSecondaryButton(I18n.t("Keep all"), Modifier.weight(1f)) { onRestoreAll() }
-                HPrimaryButton(I18n.t("Delete") + " ${sort.pile.size}", Modifier.weight(1f)) { onDelete() }
+                HPrimaryButton(I18n.t("Delete") + " ${sort.pile.size}", Modifier.weight(1f).testTag("quicksort-delete-pile")) { onDelete() }
             }
             if (!sort.done) { Spacer(Modifier.size(6.dp)); HSecondaryButton(I18n.t("Keep sorting")) { onKeepSorting() } }
             NoteText(I18n.t("Android asks you to confirm. Everything goes to the recoverable Trash for 30 days."))

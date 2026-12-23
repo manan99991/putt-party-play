@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -38,6 +37,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.studio.ResultPlayer
 import com.handytools.app.ui.*
 import kotlinx.coroutines.launch
@@ -62,6 +62,9 @@ fun PostItScreen() {
     var showing by page.keep("showing") { mutableStateOf<String?>(null) }
     var working by page.keep("working") { mutableStateOf(false) }
     var step by page.keep("step") { mutableStateOf("") }
+    var part by page.keep("part") { mutableStateOf(0f) }
+    var started by page.keep("started") { mutableStateOf(0L) }
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var problem by page.keep("problem") { mutableStateOf<String?>(null) }
     var caption by page.keep("caption") { mutableStateOf("") }
     var note by page.keep("note") { mutableStateOf<String?>(null) }
@@ -100,8 +103,8 @@ fun PostItScreen() {
         val u = source ?: return
         if (working) return
         val f = PostIt.facts(ctx, u) ?: run { problem = "That video couldn't be read — try another."; return }
-        working = true; problem = null; note = null; step = ""
-        page.long {
+        working = true; problem = null; note = null; step = ""; part = 0f; started = System.currentTimeMillis()
+        job = page.long {
             val out = HashMap(plain)
             if (captionsOn && captioned == null) {
                 step = "Writing the captions…"
@@ -116,12 +119,12 @@ fun PostItScreen() {
             val ff = PostIt.facts(ctx, from) ?: f
             val todo = chosen.filter { it.id !in out }
             for (g in PostIt.groups(todo, ff.seconds, ff.bytes, ff.width, ff.height)) {
-                val parts = runCatching { PostIt.prepare(ctx, from, g[0]) { step = it } }.getOrDefault(emptyList())
+                val parts = runCatching { PostIt.prepare(ctx, from, g[0], { part = it }) { step = it; part = 0f; started = System.currentTimeMillis() } }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrDefault(emptyList())
                 if (parts.isNotEmpty()) g.forEach { out[it.id] = parts }
             }
             made = out; plain = out; cover = null
             out.values.firstOrNull()?.firstOrNull()?.let { frames = PostIt.frames(it) }
-            working = false
+            working = false; job = null
             if (chosen.none { it.id in out }) problem = "That couldn't be made from this video — try another."
             if (showing == null || showing !in out) showing = chosen.firstOrNull { it.id in out }?.id
         }
@@ -142,7 +145,7 @@ fun PostItScreen() {
         if (showing !in next) showing = next.firstOrNull { it in made }
     }
 
-    PowerToolPage("post") {
+    PowerToolPage("post", compactHeader = source != null) {
         Text(I18n.t("Where do you post? Pick every app — it's remembered."), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(HandyTokens.Space8))
         PostIt.platforms.chunked(3).forEach { row ->
@@ -198,15 +201,18 @@ fun PostItScreen() {
         }
 
         if (working) {
-            Text(I18n.t("Getting it ready for every app you picked"), style = MaterialTheme.typography.titleSmall)
+            Text(I18n.t("Getting it ready for every app you picked"), Modifier.comeIntoView(started, 160), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(Modifier.fillMaxWidth())
-            Text(I18n.t(step.ifEmpty { "Getting it ready…" }), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            com.handytools.app.ui.WorkProgress(step.ifEmpty { "Getting it ready…" }, (part * 100).toInt(), if (part > 0f) 100 else 0, started)
+            job?.let { j -> HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("post-stop")) { j.cancel(); job = null; working = false; if (made.isEmpty()) source = null } }
             Spacer(Modifier.height(12.dp))
         }
         problem?.let {
             Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            if (!working) { HSecondaryButton(I18n.t("Try again")) { makeAll() } }
+            if (!working) {
+                HSecondaryButton(I18n.t("Try again"), Modifier.testTag("post-again")) { makeAll() }
+                if (made.isEmpty()) { Spacer(Modifier.height(8.dp)); HPrimaryButton(I18n.t("Choose a different video"), Modifier.testTag("post-other")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) } }
+            }
         }
 
         val p = chosen.firstOrNull { it.id == showing }
@@ -221,7 +227,7 @@ fun PostItScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text("${I18n.t("Ready for")} ${I18n.t(p.name)} · ${p.ratio}" + if (parts.size > 1) " · ${parts.size} ${I18n.t("parts, in order")}" else "",
-                style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
+                Modifier.comeIntoView(parts[0].path, 420), style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
             Spacer(Modifier.height(HandyTokens.Space8))
             key(parts[0].path) { ResultPlayer(parts[0], "post-preview") }
             Spacer(Modifier.height(HandyTokens.Space12))

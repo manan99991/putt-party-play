@@ -37,15 +37,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.android.gms.common.moduleinstall.ModuleInstall
-import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import com.google.mlkit.vision.segmentation.Segmentation
 import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.ChipRow
@@ -64,16 +60,6 @@ import kotlin.math.min
 
 /** The Photo Studio jobs drawn on the phone (the iPhone's ImageStudio listing, profile and enhance). */
 object PhotoJobs {
-    /** The product, cut out on the phone (Google's on-device subject cut-out; fetched once if missing). */
-    suspend fun cutout(ctx: Context, bmp: Bitmap): Bitmap? {
-        val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-        return try {
-            val mi = ModuleInstall.getClient(ctx)
-            if (!mi.areModulesAvailable(seg).await().areModulesAvailable()) mi.installModules(ModuleInstallRequest.newBuilder().addApi(seg).build()).await()
-            seg.process(InputImage.fromBitmap(bmp, 0)).await().foregroundBitmap
-        } catch (_: Throwable) { null } finally { seg.close() }
-    }
-
     /** The cut-out placed on pure white for [m]: trimmed, centred, filling the square, with a soft contact shadow. */
     fun listing(cut: Bitmap, m: PhotoJobsMath.Market, shadow: Boolean): Bitmap? {
         val px = IntArray(cut.width * cut.height); cut.getPixels(px, 0, cut.width, 0, 0, cut.width, cut.height)
@@ -172,14 +158,16 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
     suspend fun run() {
         val p = photo ?: return
         working = true; error = null; savedNote = null
+        var why: String? = null
         val r: Bitmap? = when (job) {
-            0 -> PhotoJobs.cutout(ctx, p)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it, PhotoJobsMath.markets[market], shadow) } }
+            0 -> com.handytools.app.tools.cutout.Cutout.of(ctx, p).let { c -> why = com.handytools.app.tools.cutout.Cutout.message(c)
+                (c as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it.bitmap, PhotoJobsMath.markets[market], shadow) } } }
             1 -> PhotoJobs.profile(p, bg)
             else -> withContext(Dispatchers.Default) { PhotoJobs.enhance(p, look, upscale) }
         }
         if (r == null) {
             working = false
-            error = t(when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
+            error = t(why?.takeIf { it != com.handytools.app.tools.cutout.Cutout.NOTHING } ?: when (job) { 0 -> "Couldn't find a clear product in that photo. Try one with the item filling more of the frame."
                 1 -> "Couldn't find a face. Try a photo where your face is clear and facing the camera."; else -> "Couldn't fix that photo. Try another." })
             out = null; onShow(null); return
         }

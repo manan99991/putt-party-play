@@ -71,6 +71,9 @@ object MedLogic {
 
     fun doses(m: Med, day: Long): List<Long> = if (!isDue(m, day)) emptyList() else clockTimes(m).map { at(day, it) }
 
+    /** Was this dose due after the medicine was added? One set up at noon has not missed this morning's. */
+    fun counts(m: Med, at: Long): Boolean = at >= m.start
+
     fun today(meds: List<Med>, now: Long): List<Pair<Med, Long>> =
         meds.flatMap { m -> doses(m, now).map { m to it } }.sortedBy { it.second }
 

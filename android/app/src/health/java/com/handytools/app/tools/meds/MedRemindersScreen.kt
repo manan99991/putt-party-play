@@ -77,7 +77,7 @@ fun MedRemindersScreen() {
     val e = editing
     if (e != null) {
         MedEditor(e, is24, onSave = { m ->
-            val list = if (meds.any { it.id == m.id }) meds.map { if (it.id == m.id) m else it } else meds + m
+            val list = if (meds.any { it.id == m.id }) meds.map { if (it.id == m.id) m else it } else meds + (if (m.start == MedLogic.startOfDay(System.currentTimeMillis())) m.copy(start = System.currentTimeMillis()) else m)   // counted from now, not from this morning
             MedStore.save(ctx, list, log); reload(); editing = null
             if (!allowed && Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
         }, onDelete = { m ->
@@ -118,7 +118,7 @@ fun MedRemindersScreen() {
         if (today.isEmpty()) Text(I18n.t("Nothing due today."), fontSize = 13.sp, color = Handy.palette.textSecondary)
         today.forEach { (m, at) ->
             val taken = MedStore.isTaken(log, m, at)
-            val late = !taken && at < now - 3_600_000
+            val late = !taken && at < now - 3_600_000 && MedLogic.counts(m, at)
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
                     MedStore.setTaken(ctx, m.id, at, !taken); reload(); if (!taken) HandyHaptics.success(ctx)
@@ -159,7 +159,7 @@ fun MedRemindersScreen() {
 
         Spacer(Modifier.size(12.dp))
         HSecondaryButton("Test run") {
-            meds.firstOrNull { !it.paused }?.let { MedAlarms.postDose(ctx, it, System.currentTimeMillis()) }
+            meds.firstOrNull { !it.paused }?.let { MedAlarms.postDose(ctx, it, System.currentTimeMillis(), test = true) }
         }
         Text(I18n.t("Sends you a dose alert now, exactly as it will come."), fontSize = 12.sp, color = Handy.palette.textSecondary)
         Text(I18n.t("Android lets only alarm-clock apps ring at the exact minute, so an alert can arrive a few minutes after its time when the phone is resting."),

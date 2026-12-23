@@ -65,9 +65,14 @@ object StitchEngine {
         val bStart = header
         val maxL = min(aEnd - header, b.size - footer - bStart) - 2
         if (maxL < 12) return 0 to Double.MAX_VALUE
+        // An overlap has to show something: a strip of empty background fits any other, and that is how an unrelated pair looked joined.
+        val shows = (avgMag(a) + avgMag(b)) * 0.5 * 0.04
+        var enough = Int.MAX_VALUE; var seen = 0
+        for (r in 0 until maxL) if (abs(b[bStart + r] - b[bStart]) >= shows && ++seen == 6) { enough = r + 1; break }
+        val minL = max(12, enough); if (minL > maxL) return 0 to Double.MAX_VALUE
         var bestL = 0; var bestErr = Double.MAX_VALUE
         var L = maxL
-        while (L >= 12) {
+        while (L >= minL) {
             var err = 0L; val step = max(1, L / 48); var count = 0; var r = 0
             while (r < L) {
                 err += rowDiff(a, aEnd - L + r, b, bStart + r); count++
@@ -121,15 +126,38 @@ object StitchEngine {
         return order.toIntArray()
     }
 
+    /** Whether [b] carries on from [a]: they share a stretch of the same content. */
+    fun follows(a: IntArray, b: IntArray): Boolean = bestOverlap(a, b, min(commonTop(a, b), a.size / 4), min(commonBottom(a, b), a.size / 4)) > 0
+
+    /**
+     * The order to join in: the person's own whenever every shot carries on from the one before it, or when no better one is
+     * found. Only an order in which every pair fits may replace it (shots picked in the wrong order).
+     */
+    fun order(sigs: List<IntArray>): IntArray {
+        fun fits(o: IntArray) = (1 until o.size).all { follows(sigs[o[it - 1]], sigs[o[it]]) }
+        val theirs = IntArray(sigs.size) { it }
+        if (fits(theirs)) return theirs
+        val found = inferOrder(sigs)
+        return if (fits(found)) found else theirs
+    }
+
+    /** [image], where it was joined ([seams], pixels from the top), and the joins with nothing in common ([gaps], 0 = the first): a part is missing there. */
+    class Joined(val image: Bitmap, val seams: List<Int>, val gaps: List<Int>)
+
+    fun join(bitmaps: List<Bitmap>): Joined? {
+        val loose = ArrayList<Int>()
+        return stitchWithSeams(bitmaps) { loose.add(it) }?.let { (b, s) -> Joined(b, s, loose) }
+    }
+
     /** Stitch [bitmaps] into one tall image; also returns where each join sits (pixels from the top). Null on failure. */
-    fun stitchWithSeams(bitmaps: List<Bitmap>): Pair<Bitmap, List<Int>>? {
+    fun stitchWithSeams(bitmaps: List<Bitmap>, onGap: (Int) -> Unit = {}): Pair<Bitmap, List<Int>>? {
         if (bitmaps.isEmpty()) return null
         if (bitmaps.size == 1) return bitmaps[0] to emptyList()
         return try {
             val width = bitmaps.minOf { it.width }
             var norm = bitmaps.map { if (it.width == width) it else Bitmap.createScaledBitmap(it, width, it.height * width / it.width, true) }
             var sigs = norm.map { rowSignatures(it) }
-            val order = inferOrder(sigs)
+            val order = order(sigs)
             norm = order.map { norm[it] }
             sigs = order.map { sigs[it] }
 
@@ -141,7 +169,7 @@ object StitchEngine {
             // Per-piece visible band: skip the shared header (and the removed overlap) except on the first shot;
             // skip the shared footer except on the last.
             val tops = IntArray(norm.size)
-            for (i in 1 until norm.size) tops[i] = header + bestOverlap(sigs[i - 1], sigs[i], header, footer)
+            for (i in 1 until norm.size) { val same = bestOverlap(sigs[i - 1], sigs[i], header, footer); if (same == 0) onGap(i - 1); tops[i] = header + same }
             data class Piece(val bmp: Bitmap, val top: Int, val height: Int)
             val pieces = ArrayList<Piece>()
             for (i in norm.indices) {

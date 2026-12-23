@@ -83,13 +83,14 @@ fun PdfAnnotateScreen() {
     val here = marks[page].orEmpty()
     val total = marks.values.sumOf { it.size }
 
-    PowerToolPage("pdfannotate") {
+    PowerToolPage("pdfannotate", compactHeader = src != null) {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && marks.values.any { it.isNotEmpty() })
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
                 Text(I18n.t("Marked up — written into the page, and the words are still selectable."), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, countLine(total, "1 mark", "marks") + " · " + r.name) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, countLine(total, "1 mark", "marks") + " · " + r.name) { result = null; preview = null; src = null; marks.clear(); shown = null; note = null }
                 if (summary.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
@@ -113,7 +114,7 @@ fun PdfAnnotateScreen() {
             s == null -> {
                 PdfPicker("Choose a PDF, then highlight lines or draw on the page.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         src = f; count = n; page = 0; marks.clear(); name = PdfCore.name(ctx, uri); note = null

@@ -57,6 +57,8 @@ object PdfPages {
         if (to == from) return items
         return items.toMutableList().apply { add(to, removeAt(from)) }
     }
+    /** The page at [from] taken out and put in at [to]. */
+    fun place(items: List<PageItem>, from: Int, to: Int): List<PageItem> = if (from !in items.indices || to !in items.indices) items else items.toMutableList().apply { add(to, removeAt(from)) }
     fun turn(items: List<PageItem>, i: Int) = items.mapIndexed { j, p -> if (j == i) p.copy(turn = (p.turn + 90) % 360) else p }
     /** Turn every page a quarter clockwise — for a whole PDF scanned sideways. */
     fun turnAll(items: List<PageItem>) = items.map { it.copy(turn = (it.turn + 90) % 360) }
@@ -101,12 +103,13 @@ fun PdfPagesScreen() {
     var result by remember { mutableStateOf<File?>(null) }
     var working by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    var moving by remember { mutableStateOf<Int?>(null) }
 
     val inTurn = remember { kotlinx.coroutines.sync.Mutex() }      // several PDFs go in one after another, in order
     fun add(uri: android.net.Uri, first: Boolean) {
         working = true
         scope.launch { inTurn.withLock {
-            val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+            val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
             val n = f?.let { PdfCore.pageCount(it) } ?: 0
             if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@withLock }
             val src = if (first) 0 else sources.size
@@ -119,6 +122,16 @@ fun PdfPagesScreen() {
     val more = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { it.forEach { u -> add(u, false) } }
 
     PowerToolPage("pdfpages") {
+        com.handytools.app.tools.AskBeforeLeaving(result == null && items.isNotEmpty() && !working && items != PdfPages.original(thumbs.keys))
+        moving?.let { from ->
+            var to by remember(from) { mutableStateOf("") }
+            val n = to.trim().toIntOrNull()?.takeIf { it in 1..items.size }
+            androidx.compose.material3.AlertDialog(onDismissRequest = { moving = null }, title = { Text(I18n.f("Move page %@ to…", from + 1)) },
+                text = { androidx.compose.material3.OutlinedTextField(to, { to = it }, Modifier.fillMaxWidth().testTag("pdfpages-to"), singleLine = true, label = { Text(I18n.f("A place from 1 to %@", items.size)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)) },
+                confirmButton = { androidx.compose.material3.TextButton({ items = PdfPages.place(items, from, n!! - 1); moving = null }, enabled = n != null) { Text(I18n.t("Move")) } },
+                dismissButton = { androidx.compose.material3.TextButton({ moving = null }) { Text(I18n.t("Cancel")) } })
+        }
         val r = result
         when {
             r != null -> ResultCard(r, "application/pdf", remember(r) { PdfCore.render(r, 0, 900) },
@@ -153,7 +166,8 @@ fun PdfPagesScreen() {
                             Modifier.width(64.dp).height(84.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, Handy.palette.border, RoundedCornerShape(6.dp)).rotate(p.turn.toFloat()))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("${I18n.t("Page")} ${i + 1}", fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
+                            // Tap the number to send the page straight to another place: in a long file, one step at a time is no way to go.
+                            Text("${I18n.t("Page")} ${i + 1}" + if (items.size > 3) "  ⇅" else "", Modifier.clickable(items.size > 1, onClickLabel = I18n.t("Move to…")) { moving = i }.padding(vertical = 6.dp).testTag("pdfpages-place-$i"), fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground)
                             if (PdfPages.moved(items, i)) Text(
                                 I18n.t("was page") + " ${p.page + 1}" + if (p.turn != 0) " · ${p.turn}°" else "",
                                 fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.testTag("pdfpages-was-$i"))

@@ -13,10 +13,8 @@ import com.handytools.app.tools.untangle.ThinkKind
  * iPhone has three engines, best first: Apple's Private Cloud Compute model, Apple's on-device model, and a
  * built-in reader that needs no model. Android has no on-device language model that every phone can run, so it
  * ships the built-in reader — pure, deterministic and unit-tested — which gives a real, specific answer for the
- * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you). Kinds that
- * truly need a language model to write new prose (a plain-English explanation, a reworded message, a brand-new
- * plan, a recipe, a time estimate) say so plainly rather than faking one — the same fallback the iPhone shows on
- * a phone without Apple Intelligence. This is the closest real alternative, never a dead end.
+ * kinds a reader can handle (worry, decision, to-dos, how a message comes across, places near you), and a general starting plan for a trip,
+ * a party, a dispute, getting ready or a message ([ThinkStarts]). A fact to look up opens the web search with the words filled in.
  */
 object ThinkBrain {
 
@@ -79,6 +77,7 @@ object ThinkBrain {
         val options: List<Option> = emptyList(),
         val places: List<String>? = null,
         val needsModel: Boolean = false,
+        /** What to search the web for, when the answer is a fact to look up. */ val web: String? = null,
     )
 
     /** The option the weights favour, and by how much — null when they tie. Twin of iOS `lean`. */
@@ -228,8 +227,11 @@ object ThinkBrain {
 
     /** The choices in a decision, read from how it's asked: "A or B", "A vs B", or "should I X" (X, or stay). */
     fun decisionOptions(raw: String): List<Option> {
-        val t = raw.trim().trim('?', '.', '!', ' ', '\n', '\r', '\t')
-        val body = t.replace(Regex("(?i)^(should i|do i|which is better[:,]?|help me decide[:,]?|i can'?t decide (between|whether to)?)\\s*"), "")
+        // The question is one sentence; what follows ("My lease ends in March.") is about it, not part of a choice.
+        val asked = raw.trim().split(Regex("(?<=[?.!])\\s+|\\n+")).let { ss -> ss.firstOrNull { has(it, "\\bor\\b|\\bvs\\b|\\bversus\\b") } ?: ss.firstOrNull { has(it, "\\bshould i\\b") } ?: ss.first() }
+        val t = asked.trim().trim('?', '.', '!', ' ', '\n', '\r', '\t')
+        val lead = Regex("(?i)^(should i|do i|which is better[:,]?|help me decide[:,]?|i can'?t decide (between|whether to)?)\\s*(?:(move|go|travel|fly|switch) to\\s+)?")
+        val body = t.replace(lead, "")
         for (sep in listOf("""\s+vs\.?\s+""", """\s+versus\s+""", """\s+or\s+""")) {
             val parts = splitting(body, sep).map { it.trim() }.filter { it.isNotEmpty() }
             if (parts.size >= 2 && !parts.last().lowercase().startsWith("not")) {
@@ -237,6 +239,8 @@ object ThinkBrain {
             }
         }
         val what = body.replace(Regex("(?i)\\s+or not$"), "")
+        // A whole sentence is not a choice: then the person adds their own (the iPhone's rule).
+        if (what.contains(",") || what.split(" ").size > 14 || ThinkStarts.isHelpRequest(t)) return emptyList()
         return listOf(
             Option(capFirst(what), mutableListOf(), mutableListOf()),
             Option("Stay as you are", mutableListOf(), mutableListOf()),
@@ -367,19 +371,23 @@ object ThinkBrain {
                 )
             }
             Kind.DECISION -> {
-                val q = text.replace(Regex("(?i)^should i\\s+"), "").trim('?', '.', ' ')
+                val options = decisionOptions(text)
+                val asked = text.split(Regex("(?<=[?.!])\\s+|\\n+")).filter { it.isNotBlank() }
+                val main = asked.firstOrNull { has(it, "\\bshould i\\b|\\bor\\b|\\bvs\\b") } ?: asked.first()
+                val facts = asked.filter { it != main }.map { it.trim() }
                 Answer(
                     kind = Kind.DECISION,
-                    understood = "You're deciding whether to $q.",
+                    understood = if (options.size >= 2 && options[1].name != "Stay as you are") "You're choosing between ${options.dropLast(1).joinToString(", ") { it.name }} and ${options.last().name}."
+                        else "You're deciding whether to ${main.replace(Regex("(?i)^.*?\\bshould i\\s+"), "").trim('?', '.', ' ')}.",
                     headline = "Questions that settle it",
-                    sections = listOf(Section("Ask yourself", listOf(
+                    sections = (if (facts.isEmpty()) emptyList() else listOf(Section("Keep in mind", facts))) + listOf(Section("Ask yourself", listOf(
                         "A year from now, which would I regret more — doing it or not doing it?",
                         "Can I undo it if it goes wrong? Easy to undo means try it.",
                         "What does it cost — money, time, and what I'd give up?",
                         "If a friend asked me this, what would I tell them?"))),
                     recommendation = "Weigh each side below — tap a point to make it matter more or less, and add your own. The lean updates as you go.",
                     followUps = listOf("What are the pros and cons?", "What would change your answer?"),
-                    options = decisionOptions(text)
+                    options = options
                 )
             }
             Kind.PLACES -> {
@@ -395,18 +403,7 @@ object ThinkBrain {
                     places = qs
                 )
             }
-            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> {
-                val head = text.take(160)
-                Answer(
-                    kind = k,
-                    understood = "You asked: \u201C$head${if (text.length > 160) "…" else ""}\u201D",
-                    headline = "This one needs an AI model",
-                    sections = listOf(Section("Why", listOf(
-                        "Explaining, rewording and planning something new need a language model to write fresh prose. Tenzy answers worries, decisions, to-do lists, how a message comes across and places near you right here on your phone — this kind arrives on Android when an on-device model lands."))),
-                    recommendation = "For now, try rephrasing it as a decision (\"should I…\"), a worry, or a to-do list, and Tenzy will answer it on your phone.",
-                    needsModel = true
-                )
-            }
+            Kind.QUESTION, Kind.MESSAGE, Kind.PREP, Kind.IDEA, Kind.RECIPE, Kind.ESTIMATE -> ThinkStarts.answer(text, k)
         }
     }
 

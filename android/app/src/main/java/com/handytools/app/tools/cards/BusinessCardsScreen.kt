@@ -92,20 +92,34 @@ class CardEntry(val id: String = UUID.randomUUID().toString(), card: CardReader.
     var card by mutableStateOf(card)
 }
 
-/** Text from a card photo, row by row, so a two-column card's sides stay apart ("Name    Company"). */
-suspend fun cardText(photo: Bitmap): String {
+/** The cards in a photo, usually one: each one's part of the picture and its text, row by row, so a two-column card's sides stay apart ("Name    Company"). */
+suspend fun cardsIn(photo: Bitmap): List<Pair<Bitmap, String>> {
     val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    return try {
-        val t = r.process(InputImage.fromBitmap(photo, 0)).await()
-        val lines = t.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { it to l.text } }
+    fun words(lines: List<Pair<android.graphics.Rect, String>>): String {
         val rows = ArrayList<MutableList<Pair<android.graphics.Rect, String>>>()
         for (p in lines.sortedBy { it.first.centerY() }) {
             val row = rows.lastOrNull { r0 -> r0.any { kotlin.math.abs(it.first.centerY() - p.first.centerY()) < 0.5 * maxOf(it.first.height(), p.first.height()) } }
             if (row != null) row.add(p) else rows.add(arrayListOf(p))
         }
-        rows.joinToString("\n") { r0 -> r0.sortedBy { it.first.left }.joinToString("    ") { it.second } }
-    } catch (_: Throwable) { "" } finally { r.close() }
+        return rows.joinToString("\n") { r0 -> r0.sortedBy { it.first.left }.joinToString("    ") { it.second } }
+    }
+    return try {
+        val t = r.process(InputImage.fromBitmap(photo, 0)).await()
+        val lines = t.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { it to l.text } }
+        val spots = lines.map { (b, s) -> com.handytools.app.tools.receipts.ReceiptRows.Spot(s, b.left, b.top, b.right, b.bottom) }
+        val parts = CardReader.apart(spots)
+        if (parts.size < 2) listOf(photo to words(lines)) else parts.sortedBy { p -> p.minOf { it.top } * 4L + p.minOf { it.left } }.map { part ->
+            // A little room round the words, up to where the next card's begin.
+            val pad = part.maxOf { it.bottom - it.top }
+            val x = (part.minOf { it.left } - pad).coerceAtLeast(0); val y = (part.minOf { it.top } - pad).coerceAtLeast(0)
+            val w = (part.maxOf { it.right } + pad).coerceAtMost(photo.width) - x; val h = (part.maxOf { it.bottom } + pad).coerceAtMost(photo.height) - y
+            Bitmap.createBitmap(photo, x, y, w.coerceAtLeast(1), h.coerceAtLeast(1)) to words(lines.filterIndexed { i, _ -> spots[i] in part })
+        }
+    } catch (_: Throwable) { listOf(photo to "") } finally { r.close() }
 }
+
+/** All the words of a card photo, one card after another. */
+suspend fun cardText(photo: Bitmap): String = cardsIn(photo).joinToString("\n") { it.second }
 
 /**
  * Business Cards (the iPhone's BusinessCardsView, ported 14 Dec): scan one card or a whole stack (front and back), see
@@ -136,7 +150,9 @@ fun BusinessCardsScreen() {
             val texts = ArrayList<Pair<Bitmap?, String>>()
             uris.take(30).forEachIndexed { i, u ->
                 val b = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, u, 2400) }
-                texts.add(b to (if (b != null) cardText(b) else ""))
+                // Front and back are one card each; otherwise a photo may hold several.
+                val cards = if (b == null) emptyList() else cardsIn(b)
+                if (b == null) texts.add(null to "") else if (pair) texts.add(b to cards.joinToString("\n") { it.second }) else texts.addAll(cards)
                 progress = (i + 1f) / minOf(30, uris.size)
             }
             val found = ArrayList<CardEntry>(); val other = ArrayList<String>()

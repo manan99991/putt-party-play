@@ -166,12 +166,14 @@ internal fun DocScanPanel(st: DocScanState) {
     val scope = rememberCoroutineScope()
     val hasRoom = Usage.hasRoom(ctx, "scan", Limits.FREE_SCAN_PAGES)
 
-    fun addPages(uris: List<Uri>) {
+    /** [cut]: photos from the library are cut to their paper; the camera scanner has done that already. */
+    fun addPages(uris: List<Uri>, cut: Boolean = false) {
         if (uris.isEmpty()) return
         st.working = true
         scope.launch {
             val bitmaps = withContext(Dispatchers.IO) { uris.mapNotNull { DocEngine.loadBitmap(ctx, it, 1600, lowMem = true) } }
-            bitmaps.forEach { st.pages += DocScanPage(it) }
+            val made = withContext(Dispatchers.Default) { bitmaps.map { b -> (if (cut) PaperEdges.flat(b) else null)?.let { DocScanPage(it, whole = b) } ?: DocScanPage(b) } }
+            st.pages += made
             if (bitmaps.isNotEmpty()) st.current = st.pages.lastIndex
             st.status = if (bitmaps.isEmpty()) "Couldn't read that image — try another." else "Page ${st.pages.size} added"
             st.working = false
@@ -182,7 +184,7 @@ internal fun DocScanPanel(st: DocScanState) {
         val result = GmsDocumentScanningResult.fromActivityResultIntent(res.data)
         addPages(result?.pages?.map { it.imageUri } ?: emptyList())
     }
-    val libraryPicker = com.handytools.app.tools.rememberManyPhotos(10) { addPages(it) }
+    val libraryPicker = com.handytools.app.tools.rememberManyPhotos(10) { addPages(it, cut = true) }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
         else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."
@@ -293,9 +295,10 @@ internal fun DocScanPanel(st: DocScanState) {
         DocScanFilter.values().forEach { f -> HChip(f.label, st.filter == f) { st.filter = f } }
         HChip("↻ Rotate", false) {
             val i = st.current
-            if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360, p.id) }
+            if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360, p.id, p.whole) }
             else st.status = "Scan or pick a page first."
         }
+        st.pages.getOrNull(st.current)?.whole?.let { w -> HChip("Use the whole photo", false) { val i = st.current; val p = st.pages[i]; st.pages[i] = DocScanPage(w, p.rotation) } }
         if (st.pages.size > 1) {
             HChip("◀ Move", false) {
                 val i = st.current

@@ -76,6 +76,7 @@ fun MemoryScreen() {
     var searched by remember { mutableStateOf(false) }
     var viewing by remember { mutableStateOf<MemEntry?>(null) }
     var answer by remember { mutableStateOf<MemoryAnswer.Found?>(null) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
     fun look() {
         if (query.text.isBlank()) return
         searched = true; answer = null; results = MemoryEngine.search(query.text, entries)
@@ -123,7 +124,8 @@ fun MemoryScreen() {
                 Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         BasicTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().testTag("memory-input"),
-                            singleLine = true,
+                            singleLine = true, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus(); look() }),
                             textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                             decorationBox = { inner ->
                                 if (query.text.isBlank()) Text(com.handytools.app.I18n.t("Search your photos — 'dog', 'receipt', 'passport'…"), color = Handy.palette.textSecondary)
@@ -132,7 +134,7 @@ fun MemoryScreen() {
                     }
                     Spacer(Modifier.size(10.dp))
                     HCompactButton("Search") {
-                        look()
+                        focus.clearFocus(); look()
                     }
                 }
             }
@@ -172,9 +174,9 @@ fun MemoryScreen() {
                     val e = hit.entry
                     HCard(Modifier.fillMaxWidth().clickable { viewing = e }.testTag("memory-result")) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            val thumb = remember(e.id, e.video) { loadThumb(ctx, e) }
-                            if (thumb != null) Image(thumb.asImageBitmap(), com.handytools.app.I18n.t("Match"), contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
-                            else Box(Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
+                            val thumb by androidx.compose.runtime.produceState<Bitmap?>(null, e.id, e.video) { value = withContext(Dispatchers.IO) { loadThumb(ctx, e) } }
+                            thumb?.let { Image(it.asImageBitmap(), com.handytools.app.I18n.t("Match"), contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp))) }
+                                ?: Box(Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
                             Spacer(Modifier.size(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(hit.why, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("memory-why"))
@@ -203,11 +205,12 @@ fun MemoryScreen() {
 
     viewing?.let { e ->
         com.handytools.app.ui.SolidDialog(onDismissRequest = { viewing = null }) {
-            val bmp = remember(e.id, e.video) { loadThumb(ctx, e, full = !e.video) }
+            var looked by remember(e.id) { mutableStateOf(false) }
+            val bmp by androidx.compose.runtime.produceState<Bitmap?>(null, e.id, e.video) { value = withContext(Dispatchers.IO) { loadThumb(ctx, e, full = !e.video) }; looked = true }
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
-                    if (bmp != null) Image(bitmap = bmp.asImageBitmap(), contentDescription = com.handytools.app.I18n.t(if (e.video) "Video frame" else "Photo"), modifier = Modifier.fillMaxWidth())
-                    else Text(com.handytools.app.I18n.t("This item isn't on your phone anymore."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                    bmp?.let { Image(bitmap = it.asImageBitmap(), contentDescription = com.handytools.app.I18n.t(if (e.video) "Video frame" else "Photo"), modifier = Modifier.fillMaxWidth()) }
+                    if (bmp == null && looked) Text(com.handytools.app.I18n.t("This item isn't on your phone anymore."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     if (e.labels.isNotEmpty()) {
                         Spacer(Modifier.size(12.dp))
                         Text(com.handytools.app.I18n.t("What it shows"), style = MaterialTheme.typography.titleSmall)
@@ -222,9 +225,9 @@ fun MemoryScreen() {
                     }
                     Spacer(Modifier.size(12.dp))
                     Row {
-                        HSecondaryButton(com.handytools.app.I18n.t(if (e.video) "Open the video" else "Open the photo")) { openInGallery(ctx, e) }
+                        HSecondaryButton(com.handytools.app.I18n.t(if (e.video) "Open the video" else "Open the photo"), Modifier.weight(1f)) { openInGallery(ctx, e) }
                         Spacer(Modifier.size(8.dp))
-                        HPrimaryButton("Done") { viewing = null }
+                        HPrimaryButton("Done", Modifier.weight(1f)) { viewing = null }
                     }
                 }
             }
