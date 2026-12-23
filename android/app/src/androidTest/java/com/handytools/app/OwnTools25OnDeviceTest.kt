@@ -126,7 +126,7 @@ class OwnTools25OnDeviceTest {
         val r = run(each, Payload.Doc(pdf("Minutes of the meeting", "Call Ana\n\n312 555 0199 1234"), "pdf")); val d = (r.result as Payload.Doc).bytes
         assertNull(r.caution); assertTrue("the page with nothing private is untouched", words(d, 0).contains("Minutes of the meeting")); assertFalse("still in the file: ${words(d)}", words(d).contains("0199")); assertFalse(seen(d, 1).contains("0199"))
         val none = run(each, Payload.Doc(pdf("Minutes", "Agenda"), "pdf")); assertEquals(listOf("Bare"), marks(none)); assertNotNull(none.caution)
-        assertNotNull("one photo is the same", run(tool(Step(Block.HIDE_SENSITIVE)), Payload.Pic(PdfCore.render(file("g.pdf", pdf("Garden party")), 0, 1000)!!)).caution)
+        assertNotNull("one photo is the same", run(tool(Step(Block.HIDE_SENSITIVE, mapOf("what" to "numbers"))), Payload.Pic(PdfCore.render(file("g.pdf", pdf("Garden party")), 0, 1000)!!)).caution)
     }
     @Test fun lineByLineKeepsTheLines() {
         val t = (run(tool(Step(Block.CLEAN_LINKS, each = true)), Payload.Words("https://shop.example/a?utm_source=x\n\nNo link on this line\nhttps://shop.example/b?utm_medium=y")).result as Payload.Words).text

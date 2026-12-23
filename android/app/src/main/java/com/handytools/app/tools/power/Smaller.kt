@@ -48,5 +48,5 @@ object Smaller {
     }.getOrNull()?.takeIf { it.length() > 0L }
 
     /** A JPEG of [src] under [limit] and under the [had] bytes it came in with (0 = not known). */
-    fun photo(src: Bitmap, limit: Long, had: Long): MediaEngine.Encoded = MediaEngine.shrinkToBytes(src, if (had > 0L) minOf(limit, had - 1) else limit)
+    internal fun photo(src: Bitmap, limit: Long, had: Long): MediaEngine.Encoded = MediaEngine.shrinkToBytes(src, if (had > 0L) minOf(limit, had - 1) else limit)
 }

@@ -247,9 +247,9 @@ internal fun SignExample() {
             for (i in 0 until 4) drawRect(grey, androidx.compose.ui.geometry.Offset(0f, i * 14f), androidx.compose.ui.geometry.Size(size.width * (if (i == 3) 0.6f else 0.95f), 6f))
             drawLine(Color(0xFF334155), androidx.compose.ui.geometry.Offset(0f, size.height - 8f), androidx.compose.ui.geometry.Offset(size.width * 0.5f, size.height - 8f), 2f)
         }
-        Text("Alex Sample", fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontSize = 26.sp, color = Color(PEN_INK),
+        Text("Alex Sample", fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 26.dp.toSp() }, color = Color(PEN_INK),
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 18.dp))
-        Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date()), fontSize = 12.sp, color = Color(PEN_INK),
+        Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date()), fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.toSp() }, color = Color(PEN_INK),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 22.dp))
     }
 }

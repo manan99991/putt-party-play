@@ -435,6 +435,7 @@ object TextTidy {
         "sharp" -> VideoGifLook(6000, 60, 1.0, 720)
         else -> VideoGifLook(6000, 48, 1.0, 480)
     }
+    val HIDE_WHAT = listOf("all" to "Faces and all writing", "numbers" to "Faces and numbers", "faces" to "Only faces")
     val HIDE_STYLES = listOf("block" to "Black bars", "pixelate" to "Pixelate", "emoji" to "Emoji")
     val BACKDROPS = listOf("white" to "White", "grey" to "Soft gray", "studio" to "Studio fade", "shadow" to "White with shadow")
     val TALL_FITS = listOf("crop" to "Fill the screen", "blur" to "Whole video, blurred edges")

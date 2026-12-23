@@ -391,8 +391,9 @@ object ChainRunner {
                     if (step.settings["format"].equals("PNG", true)) Outcome.Done(Payload.Doc(MediaEngine.png(input.bmp), "png"))
                     else Outcome.Done(Payload.Doc(MediaEngine.jpeg(input.bmp, 90), "jpg"))
                 b == Block.HIDE_SENSITIVE && input is Payload.Pic -> {
+                    // The same finder as the Hide faces and location page, so the same letter comes out the same both ways.
                     val rects = ArrayList<Rect>(ScrubberEngine.detectFaces(input.bmp))
-                    rects.addAll(personalText(input.bmp))
+                    when (step.covers) { "all" -> rects.addAll(ScrubberEngine.detectText(input.bmp)); "numbers" -> rects.addAll(personalText(input.bmp)); else -> {} }
                     val style = when (step.settings["style"]) { "pixelate" -> ScrubberEngine.HideStyle.PIXELATE; "emoji" -> ScrubberEngine.HideStyle.EMOJI; else -> ScrubberEngine.HideStyle.BLOCK }
                     val out = if (rects.isEmpty()) input.bmp else ScrubberEngine.scrub(input.bmp, rects, style)
                     Outcome.Done(Payload.Doc(MediaEngine.jpeg(out, 92), "jpg"), bare = rects.isEmpty())

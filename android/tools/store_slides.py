@@ -11,14 +11,14 @@ FONT = os.path.join(HERE, "..", "app", "src", "main", "res", "font", "nunito_bol
 W, H = 1080, 2160
 LIME = (200, 250, 90)
 SLIDES = [
-    ("1-receipts", "4 receipts, 1 Excel sheet", (200, 250, 90)),
-    ("2-face", "Funny faces on any video", (255, 90, 200)),
-    ("3-space", "Get your space back", (90, 170, 255)),
-    ("4-scam", "Is it a scam? Ask first", (255, 100, 90)),
-    ("5-scan", "Paper to a clean scan", (120, 230, 255)),
-    ("6-find", "Whistle. Your phone rings", (150, 110, 255)),
-    ("7-built", "Build your own tool", (200, 250, 90)),
-    ("8-private", "Hide what's private", (90, 230, 170)),
+    ("1-found", "4 receipts,\n1 Excel sheet", (200, 250, 90)),
+    ("2-face", "Funny faces\non any video", (255, 90, 200)),
+    ("3-space", "Get your\nspace back", (90, 170, 255)),
+    ("4-scam", "Is it a scam?\nAsk first", (255, 100, 90)),
+    ("5-scan", "Paper to\na clean scan", (120, 230, 255)),
+    ("6-find", "Whistle.\nYour phone rings", (150, 110, 255)),
+    ("7-built", "Build your\nown tool", (200, 250, 90)),
+    ("8-private", "Hide\nwhat's private", (90, 230, 170)),
 ]
 
 
@@ -32,14 +32,7 @@ def slide(shot, words, glow):
     size = 92
     while True:
         f = ImageFont.truetype(FONT, size)
-        line, lines = "", []
-        for w in words.split():
-            t = (line + " " + w).strip()
-            if d.textlength(t, font=f) > W - 140 and line:
-                lines.append(line); line = w
-            else:
-                line = t
-        lines.append(line)
+        lines = words.split("\n")
         if len(lines) <= 2 and all(d.textlength(x, font=f) <= W - 140 for x in lines):
             break
         size -= 4

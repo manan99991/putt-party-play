@@ -24,6 +24,12 @@ object PlanSaid {
     private const val NOT_PLACES = """(?!(?:an? |the |my |one |his |her |their |our )*(?:single |new |running )?(?:pdf|file|folder|spread ?sheet|sheet|excel|table|list|calendar|contacts?|order|e-?mail|message|whats ?app|zip|qr|code|album|vault|expenses?|notes?|text|words?|english|spanish|french|german|italian|hindi|japanese|chinese|portuguese|row|column|log|collage|grid|frame|square|gif|video|slideshow|checklist|to-?do|planner|tasks?|one\b|row\b|phone|gallery|drive|cloud|black and white|colou?r|top|bottom|corner|middle|end|start|front|back\b|side))"""
 
     private val ways = listOf(
+        Way("a zip's password", null, """\b(?:unlock|open|crack|lock|protect) $THE?zips?\b.*|\bpassword\b.{0,30}\bzips?\b|\bzips?\b.{0,20}\bpassword\b""", only = """\bzips?\b.*(?:password|lock)|(?:unlock|crack|lock|protect|password).*\bzips?\b"""),
+        Way("sending where you are", null, """\b(?:send|share|text|e-?mail|tell) (?:\w+ )?(?:my|our) (?:live |current |exact )?location\b""", thing = "text"),
+        Way("blurring the background", "media", """\bblur\w* $THE?background\b|\bbackground (?:\w+ )?blur\w*\b"""),
+        Way("telling if a photo is real", null, """\b(?:is|if|whether) (?:this|that|the|my) (?:photo|picture|image|video|clip) (?:is )?(?:\w+ )?(?:fake|real|genuine|ai|edited|photoshopped)\b"""),
+        Way("cutting out the middle", null, """\b(?:cut|take|remove|delete|chop|snip) (?:out )?(?:the |a )?(?:middle|centre|center)(?: (?:part|bit|section))?(?: out)?\b""", thing = "video"),
+        Way("hiding all but one part", null, """\b(?:hide|cover|blur|black out) (?:everything|all of it|it all|all)(?: \w+){0,2} (?:except|but|apart from)\b(?: \w+){0,8}"""),
         Way("taking a password off a PDF", "pdfprotect", off("(?:pass ?words?|pass ?codes?|locks?|protection|encryption|security|restrictions?)") + """|\b(?:unlock|un-lock|decrypt|unprotect|unencrypt)\w*\b|\b(?:open|opens|work|works) without (?:a |the |needing a |needing the |any )?password\b|\bstop\w* asking (?:me )?for (?:a |the )?password\b""", thing = "pdf"),
         Way("putting sound back into a video", null, """\bun-?mute\w*\b|""" + on("(?:sound|audio|volume)"), thing = "video"),
         Way("taking captions off a video", null, off("(?:captions?|sub-?titles?)"), thing = "video"),
@@ -31,12 +37,17 @@ object PlanSaid {
         Way("taking a signature off", null, off("signatures?")),
         Way("adding a location to a photo", null, on("(?:locations?|gps(?: \\w+)?|geo ?-?tags?|place it was taken)")),
         Way("showing what was hidden or blurred", null, """\b(?:un-?blur|un-?hide|uncover|reveal|un-?redact|uncensor|de-?pixel\w*|un-?mask)\w*\b(?: (?:the |my |their |all |any |his |her |those )*(?:\w+ )?(?:faces?|plates?|numbers?|names?|address|details|text|words))?|\bshow (?:me )?(?:the |their |my |his |her |those )?(?:hidden |blurred |covered )?(?:faces?|(?:number )?plates?|names?|numbers?)\b(?! (?:in|as) (?:a|an|one) )|""" + off("(?:blur|mosaic|pixel(?:s|ation|ization)|censor(?:ing|ship)?|black bars?|emojis?)")),
+        Way("making a PDF black and white", null, """\b(?:make |turn |print )?(?:this |my |the |a )?(?:\w+ )?pdf (?:in)?(?:to )?(?:black and white|gr[ae]y ?scale)(?: so (?:that )?it (?:prints|is|costs) \w+(?: to print)?)?""", thing = "pdf"),
+        Way("taking the writing off a photo", null, """\b(?:take|get|clean|wipe) $THE(?:writing|lettering|text|words|caption) off\b(?! (?:the|this|my|a) (?:pdf|page|letter|screenshot|receipt|label|sign|menu))|\b(?:take off|remove|erase|delete|get rid of|clear|wipe off|rub out) $THE(?:writing|lettering|text|words|caption)\b""", only = """\b(?:photos?|pictures?|images?|selfies?|memes?)\b"""),
+        Way("adding them up", null, """\b(?:add|sum|tot|total) up $THE(?:totals?|amounts?|numbers?|receipts?|prices?|bills?|costs?)\b|\b(?:add|total|tot) (?:them|these|those|all of them) up\b""", instead = " read ", thing = "receipt"),
+        Way("correcting the spelling", null, """\b(?:fix|correct|check|mend) $THE(?:spelling|typos?|grammar|mistakes|punctuation)(?: (?:in|of|on))?\b""", only = """\b(?:and|then)\b|,""", thing = "text"),
+        Way("reading a Word file", null, """\bword (?:document|doc|file)s?\b|\bdocx?\b""", only = """\b(?:in)?to (?:a |an )?pdf\b""", instead = " text ", thing = "text"),
         Way("making it bigger", "media", """\b(?:enlarge|upscale|up-?size|magnify|blow up|scale up)\w*\b|\bblow (?:it|this|my \w+|the \w+) up\b|\b(?:make|get|want|need) (?:it|this|them|these|my \w+|the \w+|a \w+) (?:\w+ )?(?:bigger|larger|higher res\w*)\b|\bincrease (?:the |its |my )?(?:\w+ )?(?:size|resolution|dimensions|pixels)\b|\bbigger\b(?! than)|\bto a (?:bigger|larger|higher) (?:size|resolution)\b"""),
         Way("making text longer", "textstudio", """\b(?:longer|expanded|more detailed) (?:version|text|message|email|answer|letter)\b|\bmake $THE?(?:text|message|email|note|letter|paragraph|essay) (?:\w+ )?longer\b|\bexpand (?:on )?$THE?(?:text|message|email|note|notes|letter|paragraph|it|this)\b""", thing = "text"),
         Way("making a video or recording longer", null, """\b(?:make|get) (?:it|this|my (?:video|clip|recording)|the (?:video|clip|recording)) (?:\w+ )?longer\b|\bextend (?:it|this|my \w+|the \w+)\b""", thing = "video"),
         Way("adding pages to a PDF", null, """\b(?:add|insert|put in) (?:a |an |another |more |some |one |two |extra |new |blank |empty |the )*pages?\b(?! numbers?)(?: \d+)?""", thing = "pdf"),
-        Way("making it darker", "media", """\bless bright\b|\b(?:make|get|want) (?:it|this|my \w+|the \w+) (?:\w+ )?(?:darker|dimmer)\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
-        Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?! (?:from|with|between))|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
+        Way("making it darker", null, """\bless bright\b|\b(?:make|get|want) (?:it|this|my \w+|the \w+) (?:\w+ )?(?:darker|dimmer)\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
+        Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?: (?:up |apart )?(?:in|into|to) (?:\w+ ){0,2}(?:pages|files|pdfs|documents|ones|parts|pieces))?(?! (?:from|with|between)|(?: pages?)? ?\d)|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
         Way("a wide video", null, """\b(?:turn |make |change |convert |flip |from |my |a |the |this )*(?:vertical|tall|portrait)? ?(?:video|clip)? ?\b(?:in)?to (?:a )?(?:landscape|horizontal|wide\w*|16:9)\b|\b(?:make|crop|get|want|need|turn) (?:it|this|my (?:\w+ )?(?:video|clip)|the (?:\w+ )?(?:video|clip)|a (?:\w+ )?(?:video|clip)) (?:landscape|horizontal|wide\w*|16:9)\b""", only = """\b(?:videos?|clips?|vertical)\b""", thing = "video"),
         Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my |los |las |les |die |i |gli |le |os |as )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away|del|de|du|dal|do|da|(?:\w+ ){1,3}(?:remove|off|away)))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
         Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?""", only = """\bpdfs?\b""", thing = "pdf"),
@@ -47,7 +58,7 @@ object PlanSaid {
         Way("splitting a video into parts", null, """\b(?:split|divide|break|cut) (?:up )?$THE?(?:video|clip|movie|recording)s? (?:up |in |into )""", thing = "video"),
         Way("opening a zip", "fileviewer", """\bun-?zip\w*\b|\bextract $THE?(?:\w+ )?zip\b|\bopen $THE?zip\b"""),
         Way("adding color to a black and white photo", null, """\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|""" + "(?:" + on("colou?rs?") + """)(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"""),
-        Way("", null, off("(?:sound|audio|volume)"), only = """\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b""", instead = " mute "),
+        Way("", null, """(?!\b(?:get|pull|rip) )(?:""" + off("(?:sound|audio|volume)") + ")", only = """\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b""", instead = " mute "),
         Way("", null, off("colou?rs?"), instead = " black and white "),
         Way("", null, """\b(?:less|not so|not too|not) formal\b|\binformal\b|\b(?:more )?casual\b""", instead = " friendlier "),
         Way("a different background", "media", """\b(?:add|change|swap|replace|put in|put|insert|give (?:it|me|this)|use) $THE(?!(?:plain |solid |pure )?(?:white|transparent|plain|clear))(?:different |nicer |better |\w+ )?background\b(?: behind (?:me|us|him|her|them|it))?(?! (?:music|song|noise|sound|to (?:plain |pure )?(?:white|transparent)))"""),
@@ -63,6 +74,10 @@ object PlanSaid {
     /** The sentence, tidied and in English, with everything asked the other way round taken out of it. */
     fun hear(s0: String, raw: String = s0): Heard {
         var s = " " + s0.trim() + " "; val missing = ArrayList<String>(); var route: String? = null; var thing = ""
+        // "Stamp paid on it": those words, not the signature.
+        s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
+        // "Into a spanish audio": the language and the kind of thing are two jobs.
+        s = s.replace(Regex("""\b(?:in)?to an? (english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek) (audio|speech|recording|pdf|text)\b"""), "to $1 and into $2")
         // "Speed up my slow motion video": how it is now, not what's wanted.
         if (Regex("""\bspeed\w* (?:\w+ ){0,3}?up\b|\bfaster\b|\bspeed up\b""").containsMatchIn(s)) s = s.replace(Regex("""\bslow(?:ed)?(?:[- ]?mo(?:tion)?)? (?=video|clip|footage|movie)"""), "")
         if (Regex("""\bslow\w* (?:\w+ ){0,3}?down\b|\bslower\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:fast|sped[- ]up) (?=video|clip|footage|movie)"""), "")
@@ -102,7 +117,7 @@ object PlanSaid {
 
     // MARK: What nobody picked up
 
-    private val split = Regex("""\s*(?:,|;|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
+    private val split = Regex("""\s*(?:,|;|、|。|\.(?= |$)|\band then\b|\bthen\b|\band also\b|\balso\b|\band\b|\bplus\b|&|\bbut\b|\bafter that\b|\bfinally\b)\s*""")
     private const val VERB = """(?:put|add|make|turn|change|give|swap|replace|insert|draw|paint|move|place|colou?r|remove|delete|erase|take|get|find|play|show|print|post|upload|order|book|call|count|measure|calculate|fill|sign|rotate|crop|flip|merge|split|join|group|sort|name|rename|label|tag|round|animate|sing|dance|zoom|blend|mix|record|number|mark|highlight|underline|circle|frame|decorate|write|tell|check|compare|schedule|share|sharpen|smooth|whiten|lighten|darken|straighten|mirror|bend|melt|age|dress|spin|bounce|build|create|generate|invent|design|bake|cook|pay|buy|open|close|connect|sync|track|scan|read|copy|send|email|text|blur|hide|cover|shrink|compress|translate|summari[sz]e)"""
     private const val POLITE = """^(?:please |can you |could you |i want (?:it )?to |i need (?:it )?to |to |just |help me |let me |it should |should |must |will )*"""
     // A verb we know, or any word that does something to "it", "the…", "my…": "burn it to a dvd".
@@ -115,32 +130,55 @@ object PlanSaid {
         val thing = when (c.start) { Kind.IMAGE -> "photo"; Kind.VIDEO -> "video"; Kind.PDF -> "pdf"; Kind.AUDIO -> "recording"; else -> "text" }
         val whole = { x: String -> x.replace("black and white", "blackandwhite") }
         val parts = split.split(" ${whole(rest)} ").map { it.trim() }.filter { it.isNotEmpty() }
+        // In another language the verb may be one we don't know: there, a part nothing was made of is named whatever its words are.
+        val foreign = PlanReader.english(raw) != raw
         if (parts.size < 2) return if (guessed(rest, c)) listOf(quoted(raw)) else emptyList()
-        val own = split.split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
+        // Said back in the person's own words, also when they were read in another language.
+        val own = (if (foreign) spoken else split).split(" ${whole(raw.lowercase())} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
         return parts.indices.filter { n -> val p = parts[n]
-            order.containsMatchIn(p) && !idle.matches(p) && PlanComplete.beyond(" $p ").isEmpty() && ChainPlanner.ending(p) == null && ChainPlanner.timing(p) == null &&
-                PlanReader.read(p.replace("blackandwhite", "black and white")).jobs.isEmpty() && PlanReader.read(p.replace("blackandwhite", "black and white") + " $thing").jobs.isEmpty() && PlanComplete.wanted(" $p ", c).isEmpty() && ChainPlanner.rules(p) == null && ChainPlanner.rules("$p $thing")
-                    .let { r -> r == null || r.steps.all { it.block == Block.VIDEO_SHRINK } && !Regex("""\b(?:shrink|small|compress|reduce|size|mb)""").containsMatchIn(p) }
+            (order.containsMatchIn(p) && !idle.matches(p) || foreign && !Regex("""(?:por favor|s'?il (?:te|vous) pla[iî]t|bitte|per favore|send it|please|gracias|merci|danke|grazie|obrigad[oa])(?: by \w+)?""").matches(p) && p.replace(Regex(THINGS), " ").count { it.isLetter() } >= 5) && !(Regex("""\btell me (?:if|whether|what)\b""").containsMatchIn(p) && c.steps.any { it.block == Block.SCAM_CHECK || it.block == Block.READ_CODE || it.block == Block.DESCRIBE }) && PlanComplete.beyond(" $p ").isEmpty() && ChainPlanner.ending(p) == null && ChainPlanner.timing(p) == null &&
+                PlanComplete.wanted(" $p ", c).isEmpty() && !done(p, thing, c)
         }.map { quoted(own[it]) }.distinct()
     }
 
     /** The parts of a sentence [tool] does, and the rest of it when the rest asks for something steps can do. */
     fun apart(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, String> {
-        val parts = split.split(" $text ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to ""
+        val parts = split.split(" ${PlannerWords.tidy(PlanReader.english(text))} ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to ""
         val own = parts.filter { PlanCheck.builtIn(it)?.route == tool.route }; val rest = parts - own.toSet()
+        // "Make a slideshow and shrink it": the second job is for what the tool makes, not for the photos.
+        if (tool.route in makers && parts.first() in own) return emptyList<String>() to ""
         val thing = own.firstOrNull()?.let { Regex(THINGS).findAll(it).lastOrNull()?.value }.orEmpty()
         if (own.isEmpty() || rest.none { p -> PlanReader.read("$p $thing").jobs.isNotEmpty() }) return emptyList<String>() to ""
         val said = rest.joinToString(" and ")
         return own to if (Regex(THINGS).containsMatchIn(said) && !Regex("""\bit\b""").containsMatchIn(said)) said else "$said $thing".trim()
     }
 
+    /** Where one part ends and the next begins, in any of the nine languages. */
+    private val spoken by lazy { Regex(split.pattern + """|\s+(?:y|e|et|und|puis|luego|dann|poi|depois|और|फिर)\s+|然后|并且|して、|してから""") }
+    /** Tools that hand back something new, which "it" then means. */
+    private val makers = setOf("animate", "trailer", "beatreel", "collage", "comicstrip", "stitch", "zipmaker", "scenes", "pdfconvert", "gifmaker", "ringtone")
     /** Two jobs for two tools ("join my voice memos and cut the silences"): the part [tool] doesn't do, and the one that does. */
     fun second(text: String, tool: PlanCheck.BuiltIn): Pair<List<String>, PlanCheck.BuiltIn?> {
-        val parts = split.split(" $text ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
-        val thing = Regex(THINGS).find(text)?.value.orEmpty()
+        val read = PlannerWords.tidy(PlanReader.english(text)); val parts = split.split(" $read ").map { it.trim() }.filter { it.isNotEmpty() }; if (parts.size < 2) return emptyList<String>() to null
+        // Named in the person's own words, also when they were read in another language.
+        val own = spoken.split(" ${text.lowercase()} ").map { it.trim() }.filter { it.isNotEmpty() }.takeIf { it.size == parts.size } ?: parts
+        val thing = Regex(THINGS).find(read)?.value.orEmpty()
         val other = parts.map { it to (PlanCheck.builtIn(it) ?: PlanCheck.builtIn("$it $thing")) }.filter { it.second != null && it.second!!.route != tool.route }
-        return other.map { "“" + it.first + "”" } to other.firstOrNull()?.second
+        val after = parts.filter { p -> other.none { it.first == p } && PlanCheck.builtIn(p)?.route != tool.route && ChainPlanner.ending(p) == null && (PlanReader.read("$p $thing").jobs.isNotEmpty() || order.containsMatchIn(p) && !idle.matches(p)) }
+        return (other.map { it.first } + after).map { "“" + (parts.indexOf(it).takeIf { i -> i >= 0 }?.let { i -> own[i] } ?: it) + "”" } to other.firstOrNull()?.second
     }
+
+    /** One part of a sentence is seen to: a job read in it is in the plan, or a step answers to its words. */
+    private fun done(p: String, thing: String, c: Chain): Boolean {
+        val t = p.replace("blackandwhite", "black and white"); val jobs = PlanReader.read(t).jobs.ifEmpty { PlanReader.read("$t $thing").jobs }.map { it.block }
+        return if (jobs.isNotEmpty()) jobs.any { b -> has(b, c) } else PlanProof.covers(t, c)
+    }
+    private fun has(b: Block, c: Chain): Boolean = c.steps.map { it.block }.toSet().let { h -> b in h || when (b) {
+        Block.CUTOUT -> Block.STICKER in h || Block.PASSPORT_PHOTO in h
+        Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.RESIZE_PHOTO -> h.any { it in setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.POST_TO, Block.RESIZE_PHOTO) }
+        Block.HIDE_SENSITIVE, Block.EMOJI_FACES -> Block.HIDE_SENSITIVE in h || Block.EMOJI_FACES in h
+        else -> PlanProof.covers(b.title.lowercase(), c)          // two names for the same wish ("a table", "a sheet")
+    } }
 
     /** Is it an order at all ("remove the red eye from my photo"), and not only a kind of thing ("a photo tool")? */
     fun orders(rest: String): Boolean = order.containsMatchIn(rest.trim()) && !idle.matches(rest.trim())
@@ -160,7 +198,7 @@ object PlanSaid {
             Block.CUTOUT -> Block.STICKER in has || Block.PASSPORT_PHOTO in has
             Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK -> has.any { it == Block.SHRINK || it == Block.PDF_SHRINK || it == Block.VIDEO_SHRINK || it == Block.POST_TO }
             Block.STICKER, Block.EMOJI_FACES, Block.HIDE_SENSITIVE -> has.any { it == Block.STICKER || it == Block.EMOJI_FACES || it == Block.HIDE_SENSITIVE || it == Block.MEME }
-            Block.PDF_LOCK, Block.TRANSLATE, Block.READ_ALOUD, Block.VIDEO_MUTE, Block.VIDEO_CAPTIONS, Block.VIDEO_TRIM, Block.STRIP_LOCATION, Block.WATERMARK, Block.SUMMARIZE, Block.VIDEO_ROTATE -> false
+            Block.PDF_LOCK, Block.TRANSLATE, Block.READ_ALOUD, Block.VIDEO_MUTE, Block.VIDEO_CAPTIONS, Block.VIDEO_TRIM, Block.STRIP_LOCATION, Block.WATERMARK, Block.SUMMARIZE, Block.VIDEO_ROTATE, Block.ART_FILTER, Block.STAMP, Block.VIDEO_SPEED, Block.VIDEO_VERTICAL, Block.PHOTO_PDF -> false
             else -> true          // two names for the same wish ("a table", "a sheet"): the plan chose one
         }
         if (Block.VIDEO_GIF in has || Block.VIDEO_LOOP in has || Block.VIDEO_STILL in has || Block.VIDEO_AUDIO in has) return emptyList()

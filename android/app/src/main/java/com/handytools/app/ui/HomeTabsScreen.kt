@@ -639,7 +639,7 @@ private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () 
         }
         Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
-                Text(I18n.t(sh.title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                WholeWords(I18n.t(sh.title), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(HandyColors.Accent))
                     Spacer(Modifier.width(4.dp))

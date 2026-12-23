@@ -143,7 +143,7 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
             Spacer(Modifier.height(HandyTokens.Space8))
             androidx.compose.material3.Button(
                 onClick = { finish() },
-                modifier = Modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).testTag("welcome-start"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = HandyTokens.PrimaryButtonHeight).testTag("welcome-start"),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = HandyColors.Accent, contentColor = HandyColors.OnAccent),
             ) { Text(com.handytools.app.I18n.t("Start"), style = MaterialTheme.typography.labelLarge) }
         }

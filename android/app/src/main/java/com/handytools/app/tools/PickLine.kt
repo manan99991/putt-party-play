@@ -109,7 +109,7 @@ private fun owned(takes: Set<Kind>, busy: () -> Boolean, use: (Uri) -> Unit): St
 @Composable
 fun rememberLinePhotos(takes: Set<Kind> = setOf(Kind.IMAGE), busy: () -> Boolean = { false }, use: (Uri?) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
     val id = owned(takes, busy) { use(it) }
-    return rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { PickLine.start(id, it) }
+    return rememberLauncherForActivityResult(UpTo(20)) { PickLine.start(id, it) }
 }
 
 /** Files for a tool that works on one at a time. */
@@ -119,6 +119,13 @@ fun rememberLineFiles(takes: Set<Kind> = emptySet(), busy: () -> Boolean = { fal
     return rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { PickLine.start(id, it) }
 }
 
+/** The phone's own picker, with how many it takes said as it opens: it only says so itself once someone picks too many. */
+private class UpTo(private val max: Int) : ActivityResultContracts.PickMultipleVisualMedia(max) {
+    override fun createIntent(context: android.content.Context, input: PickVisualMediaRequest): android.content.Intent {
+        if (max < 100) android.widget.Toast.makeText(context, com.handytools.app.I18n.fmt("You can pick up to %d.", max), android.widget.Toast.LENGTH_LONG).show()
+        return super.createIntent(context, input)
+    }
+}
 private fun leftOut(ctx: android.content.Context, max: Int, more: Int) = android.widget.Toast.makeText(ctx, com.handytools.app.I18n.fmt("This takes %d at a time. The other %d were left out.", max, more), android.widget.Toast.LENGTH_LONG).show()
 
 /** Photos (or videos) for a tool that takes several together. */
@@ -128,7 +135,7 @@ fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (Lis
     val ctx = androidx.compose.ui.platform.LocalContext.current
     // More than it holds is never dropped in silence.
     LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) { now(it.take(max)); if (it.size > max) leftOut(ctx, max, it.size - max) } } }
-    return rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(max)) { if (it.isNotEmpty()) now(it) }
+    return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) now(it) }
 }
 
 /** Files for a tool that takes several together. */
