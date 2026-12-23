@@ -34,7 +34,7 @@ else: bad += [f"manifest: {n}" for n in there]
 # 2. The finished bundle: their pictures, and sentences only they use (the "reminders have stopped" notice and the "not yet" answers have others).
 SAID = """Medicine Reminders|Medicine reminders\0|Dose alerts with|Never miss a dose|did you take it?|Time to refill|Scan the label|Family & caregiver|Mood Diary|Mood diary\0|
 How was your day?|Your month, looked back on|Sleep Sounds|Sleep sounds\0|Sleep timer|Night recorder|night recorder|Bedtime nudge|Time to wind down|Deep sleep|Snoring|snoring and|
-Not a diagnosis|suits your symptoms|if you're unwell|Decode label|limit for heart health|Shellfish allergen|calories, not|Which type?|not a medical test|How high can you hear|
+Not a diagnosis|suits your symptoms|if you're unwell|Decode label|The label says it may contain|Sulphites|calories, not|Which type?|not a medical test|How high can you hear|
 Read my mood|remember your pills|Hearing Boost|hearing professional|Health & energy|Not medical advice|com.tenzy.med.TAKEN|com.tenzy.diary.GOOD|tenzy-meds:|translations-health"""
 SAID = [s.lstrip("\n") for s in SAID.split("|")]
 # With the tools in, each must have its page, its alerts, its words and its picture, after the shrinker too.

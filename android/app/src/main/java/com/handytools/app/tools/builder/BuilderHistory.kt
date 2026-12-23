@@ -1,5 +1,6 @@
 package com.handytools.app.tools.builder
 
+import com.handytools.app.tools.SavedList
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -56,21 +57,18 @@ object RunHistory {
     /** The newest first, at most [limit]. Pure, so it is unit-tested. */
     fun kept(items: List<HistoryItem>, limit: Int = LIMIT): List<HistoryItem> = items.sortedByDescending { it.whenMs }.take(limit.coerceAtLeast(0))
 
-    fun all(ctx: Context): List<HistoryItem> = runCatching {
-        val a = JSONArray(index(ctx).readText())
-        (0 until a.length()).map { i ->
-            val o = a.getJSONObject(i)
+    fun all(ctx: Context): List<HistoryItem> = SavedList.read(index(ctx), this::one)
+    private fun one(o: JSONObject): HistoryItem {
             val f = o.optJSONArray("files")
-            HistoryItem(o.getString("id"), o.optString("tool", "Tool"), o.optLong("when", 0L),
+            return HistoryItem(o.getString("id"), o.optString("tool", "Tool"), o.optLong("when", 0L),
                 if (f == null) emptyList() else (0 until f.length()).map { f.getString(it) }, if (o.has("text")) o.getString("text") else null)
-        }
-    }.getOrDefault(emptyList())
+    }
 
     private fun save(ctx: Context, items: List<HistoryItem>) {
         runCatching {
-            index(ctx).writeText(JSONArray().also { a ->
+            SavedList.write(index(ctx), JSONArray().also { a ->
                 items.forEach { i -> a.put(JSONObject().put("id", i.id).put("tool", i.tool).put("when", i.whenMs).put("files", JSONArray(i.files)).also { o -> i.text?.let { o.put("text", it) } }) }
-            }.toString())
+            }, this::one)
         }
     }
 

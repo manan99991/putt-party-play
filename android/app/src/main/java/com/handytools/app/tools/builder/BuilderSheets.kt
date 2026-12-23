@@ -59,6 +59,14 @@ object SheetStore {
         return runCatching { sheet.file.writeText(next) }.isSuccess
     }
 
+    const val XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    /** The sheet as an Excel file: numbers that add up, dates and names as they are. */
+    fun workbook(ctx: Context, sheet: Sheet): File? = runCatching {
+        val rows = sheet.file.readLines().filter { it.isNotBlank() }.map { com.handytools.app.tools.receipts.ExpenseCheck.fields(it) }
+        val bytes = com.handytools.app.tools.scancsv.DataGrab.workbook(rows, sheet.name, rows.size > 1) ?: return null
+        File(File(ctx.cacheDir, "out").also { it.mkdirs() }, sheet.file.nameWithoutExtension + ".xlsx").also { it.writeBytes(bytes) }
+    }.getOrNull()
+
     // The sheet as it was before rows were taken out, for a month: "Put back" still works tomorrow.
     private fun before(ctx: Context, sheet: Sheet) = File(File(ctx.filesDir, "lists-before").also { it.mkdirs() }, sheet.file.name)
     fun canPutBack(ctx: Context, sheet: Sheet): Boolean = before(ctx, sheet).let { it.exists() && System.currentTimeMillis() - it.lastModified() < 30L * 86_400_000 }
@@ -137,7 +145,9 @@ fun SheetsScreen(onBack: () -> Unit) {
                             TextButton({ deleting = null }) { Text(com.handytools.app.I18n.t("Keep it")) }
                         }
                     } else com.handytools.app.ui.ChipRow {
-                        TextButton({ Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send")) { Text(com.handytools.app.I18n.t("Send")) }
+                        // A real Excel file, which every spreadsheet app opens; the plain text one is beside it.
+                        TextButton({ SheetStore.workbook(ctx, s)?.let { Share.file(ctx, it, SheetStore.XLSX) } ?: Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send")) { Text(com.handytools.app.I18n.t("Send")) }
+                        TextButton({ Share.file(ctx, s.file, "text/csv") }, Modifier.testTag("sheet-send-csv")) { Text("CSV") }
                         TextButton({ newName = s.name; renaming = key }) { Text(com.handytools.app.I18n.t("Rename")) }
                         if (s.rows > 0) TextButton({ if (SheetStore.removeLastRow(s)) { note = "Removed the last entry from ${s.name}."; reload() } }) { Text(com.handytools.app.I18n.t("Undo last")) }
                         TextButton({ deleting = key }) { Text(com.handytools.app.I18n.t("Delete")) }

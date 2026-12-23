@@ -67,40 +67,91 @@ private fun t(s: String) = I18n.t(s)
 object LabelReader {
     // Decode a label
 
-    data class Flag(val term: String, val note: String)
+    enum class Kind { CONTAINS, MAY_CONTAIN, ADDITIVE }
+    /** [term]: the allergen, or the additive as printed. [said]: the label's own word for the allergen. */
+    data class Flag(val term: String, val note: String, val kind: Kind = Kind.ADDITIVE, val said: String = "")
     data class Label(val flags: List<Flag>, val servingNote: String?, val rawText: String, val servings: Int = 0, val calories: Int = 0) {
+        val allergens get() = flags.filter { it.kind == Kind.CONTAINS }.map { it.term }
+        val traces get() = flags.filter { it.kind == Kind.MAY_CONTAIN }.map { it.term }
         /** The serving note in the phone's language. */
         fun servingLine(fmt: (String, Array<Any>) -> String): String? =
             if (servingNote == null) null else fmt(SERVING, arrayOf(servings, servings * calories, calories))
     }
     const val SERVING = "Heads up: %d servings per container. If you finish it, that's %d calories, not %d."
+    const val SAYS = "The label says “%@”."
+    const val MAY = "The label says it may contain “%@”."
 
-    /** A small, plain-language dictionary of things people actually wonder about on a label. */
-    private val dictionary: List<Pair<List<String>, String>> = listOf(
-        listOf("high fructose corn syrup", "hfcs") to "A cheap liquid sweetener — a form of added sugar.",
-        listOf("aspartame") to "Artificial sweetener; avoid if you have PKU.",
-        listOf("monosodium glutamate", "msg", "e621") to "Flavour enhancer (umami). Safe for most people.",
-        listOf("sodium nitrite", "e250") to "Preserves cured meats and keeps them pink; limit for heart health.",
-        listOf("red 40", "allura red", "e129") to "Synthetic food dye; some parents limit it for kids.",
-        listOf("partially hydrogenated") to "Source of trans fat — the kind to avoid.",
-        listOf("palm oil") to "Saturated fat; also an environmental concern for some shoppers.",
-        listOf("carrageenan") to "Thickener from seaweed; a few people find it hard on digestion.",
-        listOf("xanthan gum", "guar gum") to "Common thickener; generally well tolerated.",
-        listOf("natural flavors", "natural flavours") to "A catch-all — the exact ingredients aren't disclosed.",
-        listOf("maltodextrin") to "A starch-based filler/sweetener with a high glycaemic index.",
-        listOf("soy", "soya") to "Common allergen.",
-        listOf("milk", "whey", "casein", "lactose") to "Contains dairy — an allergen and not vegan.",
-        listOf("wheat", "gluten", "barley", "rye") to "Contains gluten.",
-        listOf("peanut", "tree nut", "almond", "cashew", "hazelnut") to "Nut allergen.",
-        listOf("egg", "albumen") to "Contains egg — an allergen.",
-        listOf("shellfish", "crustacean", "shrimp", "crab") to "Shellfish allergen.",
+    /*
+     * The iPhone's LabelDecode, same words. They used to be looked for anywhere inside other words, so eggplant was "egg", buckwheat
+     * was "wheat", coconut milk was dairy, and sesame, fish, mustard, celery, lupin and sulphites were never looked for.
+     */
+    private val additives: List<Pair<String, String>> = listOf(
+        """high fructose corn syrup|hfcs|glucose-fructose syrup|glucose-fructose""" to "A liquid sweetener — a form of added sugar.",
+        """aspartame?|e ?951""" to "Artificial sweetener. It contains phenylalanine.",
+        """monosodium glutamate|msg|e ?621""" to "Flavour enhancer (umami).",
+        """sodium nitrite|e ?250""" to "Preserves cured meats and keeps them pink.",
+        """red 40|allura red|e ?129""" to "Synthetic food dye.",
+        """partially hydrogenated""" to "A source of trans fat.",
+        """palm oil|huile de palme|palmol|aceite de palma|olio di palma|oleo de palma""" to "A saturated fat from the oil palm.",
+        """carrageenan|e ?407""" to "Thickener made from seaweed.",
+        """xanthan gum|guar gum|e ?415|e ?412""" to "Common thickener.",
+        """natural flavou?rs?|natural flavou?rings?""" to "A catch-all — the exact ingredients aren't named.",
+        """maltodextrine?""" to "A starch-based filler or sweetener.",
     )
+    private class Allergen(val name: String, words: String, other: String) { val pattern = Regex("\\b(?:$words)\\b|$other", RegexOption.IGNORE_CASE) }
+    /** The allergens labels must name: whole words without accents, then Hindi, Japanese and Chinese. */
+    private val allergens = listOf(
+        Allergen("Gluten", """gluten|wheat|barley|rye|spelt|kamut|triticale|semolina|malt|ble|froment|orge|seigle|epeautre|weizen\w*|gersten?\w*|roggen\w*|dinkel\w*|trigo|cebada|centeno|espelta|frumento|grano|orzo|segale|farro|cevada|centeio""", """गेहूं|गेहूँ|जौ|小麦|大麦|ライ麦|黑麦|麸质|グルテン"""),
+        Allergen("Milk", """milk|dairy|whey|caseinates?|caseins?|lactose|butter|cream|cheese|yogh?urt|ghee|lait|lactoserum|beurre|creme|fromage|\w*milch\w*|molke\w*|butter\w*fett|sahne\w*|kase\w*|leche|lactosa|mantequilla|nata|queso|latte|lattosio|burro|panna|formaggio|leite|manteiga|natas|queijo|soro de leite""", """दूध|(?<!豆)乳(?!化|酸)|牛奶|奶粉|黄油|バター|チーズ"""),
+        Allergen("Egg", """eggs?|egg ?yolks?|albumen|albumin|(?:oe|œ)ufs?|huevos?|uov[oa]|ovos?|eier|ei|eigelb|vollei\w*|huhnerei\w*""", """अंडा|अंडे|अण्डा|卵|たまご|鸡蛋|蛋黄|蛋清|蛋粉|全蛋"""),
+        Allergen("Peanuts", """peanuts?|groundnuts?|arachides?|cacahuetes?|erdnuss\w*|erdnusse\w*|cacahuates?|mani|arachidi|amendoins?|amendoim""", """मूंगफली|落花生|ピーナッツ|花生"""),
+        Allergen("Tree nuts", """tree nuts?|nuts?|almonds?|cashews?|hazelnuts?|walnuts?|pecans?|pistachios?|macadamias?|brazil nuts?|amandes?|noisettes?|noix|pistaches?|mandel\w*|haselnuss\w*|haselnusse\w*|walnuss\w*|walnusse\w*|schalenfruchte|pistazien?\w*|almendras?|avellanas?|nueces|nuez|anacardos?|pistachos?|mandorle?|nocciol[ea]|noci|anacardi|pistacchi\w*|amendoas?|avelas?|nozes|noz|caju""", """बादाम|काजू|अखरोट|アーモンド|くるみ|カシュー|ヘーゼルナッツ|杏仁|腰果|核桃|榛子|坚果"""),
+        Allergen("Soy", """soy|soya|soybeans?|soja\w*|soia""", """सोया|大豆|黄豆|豆乳|豆奶"""),
+        Allergen("Fish", """fish|anchov(?:y|ies)|salmon|tuna|poissons?|fisch\w*|pescado|pesce|peixes?|merluza|thon|saumon""", """मछली|魚|さけ|さば|鱼"""),
+        Allergen("Shellfish", """shellfish|crustaceans?|shrimps?|prawns?|crabs?|lobsters?|crayfish|crustaces?|crevettes?|krebstiere?\w*|garnelen?\w*|crustaceos?|gambas?|camaron(?:es)?|crostacei|gamber(?:i|etti)|camarao|camaroes|marisco""", """झींगा|केकड़ा|えび|エビ|かに|カニ|虾|蟹"""),
+        Allergen("Molluscs", """mollus[ck]s?|mussels?|oysters?|clams?|scallops?|squid|octopus|mollusques?|moules?|huitres?|weichtiere?\w*|moluscos?|mejillon(?:es)?|calamares|molluschi|cozze|vongole""", """いか|イカ|あわび|软体动物"""),
+        Allergen("Sesame", """sesame|tahini|sesam\w*|sesamo|gergelim""", """तिल|ごま|ゴマ|芝麻"""),
+        Allergen("Mustard", """mustard|moutarde|senf\w*|mostaza|senape|mostarda""", """सरसों|芥末|マスタード"""),
+        Allergen("Celery", """celery|celeriac|celeri|sellerie\w*|apio|sedano|aipo""", """अजवाइन|セロリ|芹菜"""),
+        Allergen("Lupin", """lupins?|lupinen?\w*|altramuz|altramuces|lupini|tremocos?""", """羽扇豆"""),
+        Allergen("Sulphites", """sul(?:ph|f)ites?|sul(?:ph|f)ur dioxide|metabisul(?:ph|f)ites?|e ?22[0-8]|sulfiten?|schwefeldioxid|anhydride sulfureux|sulfitos?|dioxido de azufre|solfiti|anidride solforosa|dioxido de enxofre""", """亜硫酸|二氧化硫|亚硫酸"""),
+    )
+    /** Words that hold an allergen's name but aren't it, taken out before looking. */
+    private val lookalikes = listOf(
+        Regex("""\b(?:coconut|almond|oat|rice|soy|soya|hemp|cashew|hazelnut|plant)[ -]+(?:milk|cream|butter|yogh?urt)\b""", RegexOption.IGNORE_CASE) to "plantdrink",
+        Regex("""\b(?:lait|creme) (?:de|d'|d’) ?(?:coco|amandes?|soja|riz|avoine)\b|\b(?:kokos|mandel|hafer|soja|reis)milch\b|\bleche de (?:coco|almendras?|soja|arroz|avena)\b|\blatte di (?:cocco|mandorla|soia|riso|avena)\b|\bleite de (?:coco|amendoas?|soja|arroz|aveia)\b""", RegexOption.IGNORE_CASE) to "plantdrink",
+        Regex("""\b(?:cocoa|cacao|shea|peanut|nut|apple|body) butter\b|\bbeurre de (?:cacao|karite)\b|\bmanteca de cacao\b|\bburro di cacao\b|\bmanteiga de cacau\b|\bkakaobutter\b""", RegexOption.IGNORE_CASE) to "plantfat",
+        Regex("""\bcream of tartar\b|\bmilk thistle\b|\bmilchsaure\w*\b""", RegexOption.IGNORE_CASE) to "additive",
+        Regex("""\bbuck ?wheat\b|\bble noir\b|\bbuchweizen\w*\b|\btrigo sarraceno\b|\bgrano saraceno\b""", RegexOption.IGNORE_CASE) to "buckgrain",
+        Regex("""\boyster mushrooms?\b|\bwater chestnuts?\b|\bnoix de (?:coco|muscade)\b|\bnoce moscata\b|\bnuez moscada\b|\bnoz[- ]moscada\b""", RegexOption.IGNORE_CASE) to "plant",
+    )
+    /** What a plant drink or a nut butter still is: the nut or bean is kept, the "milk" isn't. */
+    private val kept = Regex("""\b(almond|soya?|cashew|hazelnut|peanut|amandes?|mandel|soja|almendras?|mandorla|soia|amendoas?|nut)\b|(mandel|soja)milch""", RegexOption.IGNORE_CASE)
+    /** "Gluten-free", "sans gluten", "ohne Milch": a promise that it's not in it. */
+    private val without = Regex("""\b(\w+)[- ]free\b|\b(?:free from|free of|without|no|sans|ohne|sin|senza|sem) (?:added |lactose et )?(\w+)\b|\b(\w+)frei\b|(?:不含|无)[^,，。;；\s]{1,3}|[^,、。\s]{1,3}(?:不使用|フリー)""", RegexOption.IGNORE_CASE)
+    private val mayContain = Regex("""(?:may (?:also )?contain|traces? of|(?:made|produced|packed) (?:in|on) (?:a|an|the same)|peut contenir|traces? (?:de|d'|d’|eventuelles)|kann (?:spuren|auch)|spuren von|puede contener|trazas|puo contenere|tracce|pode conter|vestigios|可能含有|可能含|本品製造工場|同じ工場|含まれる可能性)(?:(?!\b(?:contains|contient|enthalt|contiene|contem|ingredients)\b)[^.。;‖]){0,160}""", RegexOption.IGNORE_CASE)
+
+    private fun fold(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFKD).replace(Regex("\\p{Mn}+"), "").lowercase().replace("ß", "ss").replace("œ", "oe")
+
+    /** The text split into what's in it and what it only may contain. */
+    private fun split(text: String): Pair<String, String> {
+        // A line break is not a space here: "SOY" over "MILK" is two allergens, not soy milk. Hindi, Japanese and Chinese are read as printed.
+        var main = fold(text).replace("\n", " ¶ ") + " ‖ " + text.lowercase().filter { it.code > 127 || it == ',' || it == '.' || it == ' ' }
+        for ((p, with) in lookalikes) main = p.replace(main) { hit -> (listOf(with) + kept.findAll(hit.value).map { it.value }).joinToString(" ").replace("milch", "") }
+        main = without.replace(main, " ")
+        return mayContain.replace(main, " ") to mayContain.findAll(main).joinToString(" ") { it.value }
+    }
 
     fun decodeLabel(text: String): Label {
-        val low = text.lowercase()
-        val flags = dictionary.mapNotNull { (terms, note) -> terms.firstOrNull { low.contains(it) }?.let { Flag(it, note) } }
+        val low = text.lowercase(); val (main, may) = split(text); val flat = fold(text).replace("\n", " ")
+        val sure = ArrayList<Flag>(); val maybe = ArrayList<Flag>()
+        for (a in allergens) {
+            val hit = a.pattern.find(main)?.value?.trim()
+            if (hit != null) sure += Flag(a.name, SAYS, Kind.CONTAINS, hit) else a.pattern.find(may)?.value?.trim()?.let { maybe += Flag(a.name, MAY, Kind.MAY_CONTAIN, it) }
+        }
+        val other = additives.mapNotNull { (terms, note) -> Regex("\\b(?:$terms)\\b").find(flat)?.let { Flag(it.value, note) } }
         val sv = servingNumbers(low)
-        return Label(flags, sv?.let { String.format(java.util.Locale.US, SERVING, it.first, it.first * it.second, it.second) }, text, sv?.first ?: 0, sv?.second ?: 0)
+        return Label(sure + maybe + other, sv?.let { String.format(java.util.Locale.US, SERVING, it.first, it.first * it.second, it.second) }, text, sv?.first ?: 0, sv?.second ?: 0)
     }
 
     /** "6 servings per container" + "150 calories per serving" → the number people actually eat. */
@@ -143,13 +194,16 @@ internal fun LabelPanel() {
                 r.flags.forEach { f ->
                     HCard(Modifier.fillMaxWidth().testTag("label-flag")) {
                         Column(Modifier.padding(10.dp)) {
-                            Text(f.term.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }, color = MaterialTheme.colorScheme.onSurface)
-                            Text(t(f.note), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                            Text(when (f.kind) {
+                                LabelReader.Kind.CONTAINS -> t("Contains") + ": " + t(f.term); LabelReader.Kind.MAY_CONTAIN -> t("May contain") + ": " + t(f.term)
+                                else -> f.term.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+                            }, color = MaterialTheme.colorScheme.onSurface)
+                            Text(if (f.said.isEmpty()) t(f.note) else I18n.fmt(f.note, f.said), fontSize = 12.sp, color = Handy.palette.textSecondary)
                         }
                     }
                 }
-                Text(t("Guidance, not medical advice. Always check the label itself for allergens."), fontSize = 11.sp, color = Handy.palette.textSecondary)
             }
+            Text(t("Guidance, not medical advice. Always check the label itself for allergens."), fontSize = 11.sp, color = Handy.palette.textSecondary)
             if (r.rawText.isNotBlank()) {
                 TextButton({ showText = !showText }) { Text(t("Text we read") + if (showText) " ▲" else " ▼", color = HandyColors.Accent) }
                 if (showText) Text(r.rawText, fontSize = 12.sp, color = Handy.palette.textSecondary)

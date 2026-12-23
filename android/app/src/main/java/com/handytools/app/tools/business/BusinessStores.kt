@@ -1,5 +1,6 @@
 package com.handytools.app.tools.business
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -17,19 +18,16 @@ import java.util.UUID
 object MileageStore {
     fun file(ctx: Context) = File(File(ctx.filesDir, "business").also { it.mkdirs() }, "mileage.json")
 
-    fun load(ctx: Context): List<Mileage.Trip> = runCatching {
-        val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+    fun load(ctx: Context): List<Mileage.Trip> = SavedList.read(file(ctx), this::one).sortedByDescending { it.date }
+    private fun one(o: JSONObject) =
             Mileage.Trip(o.getString("id"), o.getLong("date"), o.optString("from"), o.optString("to"), o.optString("why"), o.getDouble("miles"),
                 o.optBoolean("roundTrip"), runCatching { Mileage.Purpose.valueOf(o.optString("purpose")) }.getOrDefault(Mileage.Purpose.BUSINESS))
-        }.sortedByDescending { it.date }
-    }.getOrDefault(emptyList())
 
     private fun save(ctx: Context, trips: List<Mileage.Trip>) {
         val a = JSONArray()
         trips.forEach { t -> a.put(JSONObject().put("id", t.id).put("date", t.date).put("from", t.from).put("to", t.to).put("why", t.why)
             .put("miles", t.miles).put("roundTrip", t.roundTrip).put("purpose", t.purpose.name)) }
-        runCatching { file(ctx).writeText(a.toString()) }
+        SavedList.write(file(ctx), a, this::one)
     }
 
     fun add(ctx: Context, t: Mileage.Trip) = save(ctx, (load(ctx) + t).sortedByDescending { it.date })
@@ -53,15 +51,13 @@ object PriceListStore {
     fun file(ctx: Context) = File(File(ctx.filesDir, "business").also { it.mkdirs() }, "pricelist.json")
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("pricelist", 0)
 
-    fun load(ctx: Context): List<PriceList.Item> = runCatching {
-        val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it) }.map { PriceList.Item(it.getString("id"), it.getString("name"), it.getDouble("price"), it.optString("unit")) }
-    }.getOrDefault(emptyList())
+    fun load(ctx: Context): List<PriceList.Item> = SavedList.read(file(ctx), this::one)
+    private fun one(o: JSONObject) = PriceList.Item(o.getString("id"), o.getString("name"), o.getDouble("price"), o.optString("unit"))
 
     fun save(ctx: Context, items: List<PriceList.Item>) {
         val a = JSONArray()
         items.forEach { i -> a.put(JSONObject().put("id", i.id).put("name", i.name).put("price", i.price).put("unit", i.unit)) }
-        runCatching { file(ctx).writeText(a.toString()) }
+        SavedList.write(file(ctx), a, this::one)
     }
 
     fun remove(ctx: Context, i: PriceList.Item) {

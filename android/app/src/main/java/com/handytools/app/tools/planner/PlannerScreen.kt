@@ -1,5 +1,6 @@
 package com.handytools.app.tools.planner
 
+import com.handytools.app.tools.SavedList
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -100,23 +101,19 @@ object PlannerStore {
     fun load(ctx: Context) {
         if (loaded) return
         loaded = true
-        entries = runCatching {
-            val a = JSONArray(file(ctx).readText())
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+        entries = SavedList.read(file(ctx), this::one)
+    }
+    private fun one(o: JSONObject) =
                 Entry(o.getString("id"), o.getString("text"), o.optString("list"), o.optBoolean("done"),
                     o.optString("due").takeIf { it.isNotEmpty() }?.let { LocalDateTime.parse(it) }, o.optBoolean("hasTime"),
                     o.optString("person").takeIf { it.isNotEmpty() }, o.optString("place"), o.optBoolean("isEvent"), o.optString("source"))
-            }
-        }.getOrDefault(emptyList())
-    }
 
-    private fun json(list: List<Entry>): String = JSONArray().apply {
+    private fun json(list: List<Entry>): JSONArray = JSONArray().apply {
         list.forEach { e -> put(JSONObject().put("id", e.id).put("text", e.text).put("list", e.list).put("done", e.done).put("due", e.due?.toString() ?: "")
             .put("hasTime", e.hasTime).put("person", e.person ?: "").put("place", e.place).put("isEvent", e.isEvent).put("source", e.source)) }
-    }.toString()
+    }
 
-    private fun save(ctx: Context) { runCatching { file(ctx).writeText(json(entries)) }; arm(ctx) }
+    private fun save(ctx: Context) { SavedList.write(file(ctx), json(entries), this::one); arm(ctx) }
 
     /** Adds new entries, skipping exact repeats (the same board read twice). How many were new. */
     fun add(ctx: Context, new: List<Entry>): Int {

@@ -1,1 +1,1 @@
-1.0.23 to internal testers. The app is exactly commit 0c2dae88, where every test passed.
+1.0.24 to internal testers. The app is commit 4925f875, where every test passed, with only the version name changed.

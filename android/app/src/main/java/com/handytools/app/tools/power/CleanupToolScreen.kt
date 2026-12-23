@@ -526,11 +526,13 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     val noPeople = ShotSelection.shown(all, ShotView.NO_PEOPLE) { people[it.uri] }.size
     val withPeople = ShotSelection.shown(all, ShotView.PEOPLE) { people[it.uri] }.size
     // Preselect the older ones again whenever the tab, the number to keep, the list, or the people answers change.
-    val settled = view == ShotView.ALL || !checking
-    LaunchedEffect(view, keep, all.size, settled) { if (settled) onSelect(ShotSelection.olderThanNewest(shown, keep).map { it.uri }.toSet()) }
+    val settled = !checking; val unread = if (settled) all.count { it.uri !in people.keys } else 0
+    fun looked(l: List<CleanItem>) = ShotSelection.looked(l) { people[it.uri] }.map { it.uri }.toSet()
+    LaunchedEffect(view, keep, all.size, settled) { if (settled) onSelect(looked(ShotSelection.olderThanNewest(shown, keep))) }
 
     val sel = shown.filter { it.uri in selected }
     SectionLabel("Screenshots · ${all.size} — the older ones are already selected")
+    if (unread > 0) NoteText(com.handytools.app.I18n.fmt("%d couldn't be opened, so they aren't selected.", unread))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         HChip("All ${all.size}", view == ShotView.ALL) { view = ShotView.ALL }
         HChip("No people $noPeople", view == ShotView.NO_PEOPLE) { view = ShotView.NO_PEOPLE }
@@ -554,7 +556,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     )
     Spacer(Modifier.height(8.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        HChip("Select all", false) { onSelect(shown.map { it.uri }.toSet()) }
+        HChip("Select all", false) { onSelect(looked(shown)) }
         HChip("Keep all", false) { onSelect(emptySet()) }
     }
     Spacer(Modifier.height(10.dp))

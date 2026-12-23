@@ -143,5 +143,11 @@ object SubFinder {
 
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
 
+    /** When to remind of a charge on [next], and how many days before it that is: two days before at 9, else as soon as is still in time. Null when it's too late. */
+    fun reminder(next: LocalDate, now: java.time.LocalDateTime = java.time.LocalDateTime.now()): Pair<java.time.LocalDateTime, Int>? {
+        for (d in listOf(2, 1, 0)) next.minusDays(d.toLong()).atTime(9, 0).let { if (it.isAfter(now)) return it to d }
+        return now.plusHours(1).takeIf { it.toLocalDate() == next }?.let { it to 0 }
+    }
+
     fun daysUntil(d: LocalDate, now: LocalDate = LocalDate.now()) = ChronoUnit.DAYS.between(now, d)
 }

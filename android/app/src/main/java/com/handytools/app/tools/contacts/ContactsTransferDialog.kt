@@ -60,6 +60,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
     var progress by remember { mutableFloatStateOf(0f) }
     var outcome by remember { mutableStateOf<ContactsTransfer.Outcome?>(null) }
     var backup by remember { mutableStateOf<File?>(null) }
+    var noCopy by remember { mutableStateOf(false) }        // no safety copy, so nothing was moved
     var confirm by remember { mutableStateOf(false) }
 
     // A .vcf file (for example Google's "Export as vCard") is handed to the system importer, which asks which account to save into.
@@ -79,14 +80,14 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
 
     fun run() {
         val f = fromAcc ?: return; val t = toAcc ?: return
-        busy = true; outcome = null; progress = 0f; backup = null
+        busy = true; noCopy = false; outcome = null; progress = 0f; backup = null
         scope.launch {
             val (b, o) = withContext(Dispatchers.IO) {
                 // A move saves a backup file of the source first, so nothing is ever only in the removed copy.
                 val bk = if (move) ContactsTransfer.backup(ctx, f) else null
-                bk to ContactsTransfer.transfer(ctx, f, t, move) { progress = it }
+                bk to if (move && bk == null) null else ContactsTransfer.transfer(ctx, f, t, move) { progress = it }
             }
-            backup = b; outcome = o; busy = false; onChanged(); reload()
+            noCopy = o == null; backup = b; outcome = o; busy = false; onChanged(); reload()
         }
     }
 
@@ -126,6 +127,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
 
                 TextButton(onClick = { vcfPicker.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*")) }) { Text(com.handytools.app.I18n.t("Or add contacts from a .vcf file")) }
 
+                if (noCopy) Text(com.handytools.app.I18n.t("The safety copy couldn't be saved, so nothing was moved. Free some space, then try again."), Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.error)
                 outcome?.let { o ->
                     Spacer(Modifier.height(12.dp))
                     HCard(Modifier.fillMaxWidth()) {
@@ -133,6 +135,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                             Text("${o.copied} added", style = MaterialTheme.typography.titleMedium)
                             if (o.alreadyThere > 0) NoteText("${o.alreadyThere} already there, so skipped")
                             if (o.failed > 0) NoteText("${o.failed} couldn't be added. They were left where they are.")
+                            if (o.kept > 0) NoteText(com.handytools.app.I18n.fmt("%d stayed where they were: they hold something the other account doesn't.", o.kept))
                             if (o.removed > 0) NoteText("${o.removed} removed from the old account")
                             backup?.let { f -> TextButton(onClick = { Share.file(ctx, f, "text/x-vcard") }) { Text(com.handytools.app.I18n.t("Save the backup file")) } }
                         }

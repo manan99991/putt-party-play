@@ -92,10 +92,10 @@ fun SubFinderScreen() {
     /** Two days before the next charge, at 9 am, so there's time to cancel. Opens Subscriptions when tapped. */
     fun remind(s: SubFinder.Sub, next: LocalDate) {
         if (Build.VERSION.SDK_INT >= 33 && !Permissions.canPostNotifications(ctx)) askNotes.launch(Manifest.permission.POST_NOTIFICATIONS)
-        val at = next.minusDays(2).atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        if (at <= System.currentTimeMillis()) return
-        OwnReminders.add(ctx, OwnReminders.Reminder("sub-${s.name}", s.name + " " + t("renews in 2 days") + " · " + SubFinder.money(s.amount),
-            true, at, Schedule(9, 0), route = "subfinder"))
+        val (day, days) = SubFinder.reminder(next) ?: run { note = "This one renews today, so there's no time left for a reminder. Cancel it now if you don't need it."; return }
+        val at = day.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        OwnReminders.add(ctx, OwnReminders.Reminder("sub-${s.name}", s.name + " " + t(if (days == 2) "renews in 2 days" else if (days == 1) "renews tomorrow" else "renews today") + " · " + SubFinder.money(s.amount),
+            true, at, Schedule(day.hour, day.minute), route = "subfinder"))
         reminded = reminded + s.name
     }
 

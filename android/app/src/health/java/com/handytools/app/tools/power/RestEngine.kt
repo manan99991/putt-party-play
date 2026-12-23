@@ -1,5 +1,6 @@
 package com.handytools.app.tools.power
 
+import com.handytools.app.tools.SavedList
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -240,15 +241,13 @@ object NightRecorder {
 
     fun load(ctx: Context) { events.value = read(ctx) }
 
-    fun read(ctx: Context): List<Event> = runCatching {
-        val a = JSONArray(index(ctx).readText())
-        (0 until a.length()).map { val o = a.getJSONObject(it); Event(o.getString("id"), o.getLong("date"), o.getDouble("seconds"), o.getDouble("peakDB"), o.getString("file")) }
-    }.getOrDefault(emptyList())
+    fun read(ctx: Context): List<Event> = SavedList.read(index(ctx), this::one)
+    private fun one(o: JSONObject) = Event(o.getString("id"), o.getLong("date"), o.getDouble("seconds"), o.getDouble("peakDB"), o.getString("file"))
 
     private fun save(ctx: Context, list: List<Event>) {
         val a = JSONArray()
         list.forEach { a.put(JSONObject().put("id", it.id).put("date", it.millis).put("seconds", it.seconds).put("peakDB", it.peakDB).put("file", it.file)) }
-        runCatching { index(ctx).writeText(a.toString()) }
+        SavedList.write(index(ctx), a, this::one)
         events.value = list
     }
 

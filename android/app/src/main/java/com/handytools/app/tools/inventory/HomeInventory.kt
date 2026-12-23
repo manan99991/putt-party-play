@@ -1,5 +1,6 @@
 package com.handytools.app.tools.inventory
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -45,14 +46,10 @@ object HomeInventory {
     fun folder(ctx: Context) = File(ctx.filesDir, "inventory").apply { mkdirs() }
     private fun list(ctx: Context) = File(folder(ctx), "items.json")
 
-    fun load(ctx: Context): List<Item> = runCatching {
-        val a = JSONArray(list(ctx).readText())
-        (0 until a.length()).map { k ->
-            val o = a.getJSONObject(k)
+    fun load(ctx: Context): List<Item> = SavedList.read(list(ctx), this::one)
+    private fun one(o: JSONObject) =
             Item(o.getString("id"), o.getString("room"), o.getString("name"), if (o.has("value")) o.getDouble("value") else null,
                 o.getString("photo"), o.optString("serial"), o.optLong("added"))
-        }
-    }.getOrDefault(emptyList())
 
     fun save(ctx: Context, items: List<Item>) {
         val a = JSONArray()
@@ -60,7 +57,7 @@ object HomeInventory {
             put("id", i.id); put("room", i.room); put("name", i.name); i.value?.let { put("value", it) }
             put("photo", i.photo); put("serial", i.serial); put("added", i.added)
         }) }
-        runCatching { list(ctx).writeText(a.toString()) }
+        SavedList.write(list(ctx), a, this::one)
     }
 
     fun store(ctx: Context, bmp: Bitmap): String? = runCatching {

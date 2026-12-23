@@ -25,4 +25,15 @@ class BillSplitTest {
         val m = BillSplit.message("Ana", 12.5, listOf("Burger", "Fries"), "Joe's", "Hi %1\$s, your share%2\$s is %3\$s.", "at")
         assertTrue(m, m.startsWith("Hi Ana, your share at Joe's is ") && m.endsWith("(Burger, Fries)"))
     }
+    /** A discount or a service charge printed on the receipt is shared too, so everyone together pays the bill. */
+    @Test fun aDiscountIsSharedOut() {
+        val off = BillSplit.adjustment(listOf(20.0, 30.0), 4.05, 0.0, 49.05); assertEquals(-5.0, off, 0.001)
+        val s = BillSplit.shares(listOf(20.0, 30.0), listOf(setOf(0), setOf(1)), 2, 4.05 + off, 0.0)
+        assertEquals(49.05, s.sum(), 0.001); assertEquals(19.62, s[0], 0.011); assertEquals(29.43, s[1], 0.011)
+    }
+    @Test fun aBillThatAddsUpOrIsMisreadIsLeftAlone() {
+        assertEquals(0.0, BillSplit.adjustment(listOf(20.0, 30.0), 4.0, 0.0, 54.0), 0.0); assertEquals("total printed before the tip", 0.0, BillSplit.adjustment(listOf(20.0, 30.0), 4.0, 9.0, 54.0), 0.0)
+        assertEquals(0.0, BillSplit.adjustment(listOf(20.0, 30.0), 4.0, 0.0, null), 0.0); assertEquals("an item is missing: nothing made up", 0.0, BillSplit.adjustment(listOf(20.0), 4.0, 0.0, 120.0), 0.0)
+        org.junit.Assert.assertTrue(BillSplit.looksIncomplete(listOf(20.0), 4.0, 0.0, 120.0)); org.junit.Assert.assertFalse(BillSplit.looksIncomplete(listOf(20.0, 30.0), 4.0, 0.0, 54.0))
+    }
 }

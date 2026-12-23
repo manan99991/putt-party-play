@@ -85,12 +85,13 @@ fun BillSplitScreen() {
     var current by remember { mutableStateOf(0) }
     var tax by remember { mutableStateOf(0.0) }
     var printedTip by remember { mutableStateOf(0.0) }
+    var other by remember { mutableStateOf(0.0) }          // a discount (below zero) or a service charge printed on the receipt
     var tipPercent by remember { mutableStateOf(0) }
     var newName by remember { mutableStateOf("") }
 
     val subtotal = items.sumOf { it.second }
     val tip = if (printedTip > 0) printedTip else Math.round(subtotal * tipPercent / 100.0 * 100) / 100.0
-    val shares = BillSplit.shares(items.map { it.second }, who.toList(), people.size, tax, tip)
+    val shares = BillSplit.shares(items.map { it.second }, who.toList(), people.size, tax + other, tip)
 
     fun read(uri: Uri?) {
         if (uri == null) return
@@ -111,6 +112,9 @@ fun BillSplitScreen() {
             place = r?.merchant ?: ""
             tax = r?.tax ?: 0.0
             printedTip = r?.tip ?: 0.0
+            val amounts = items.map { it.second }
+            other = BillSplit.adjustment(amounts, tax, printedTip, r?.total)
+            if (BillSplit.looksIncomplete(amounts, tax, printedTip, r?.total)) note = t("These items don't add up to the total on the receipt. Check that none is missing.")
             if (items.isEmpty()) note = t("I couldn't find the items on this receipt. Try a flat, well-lit photo of the whole receipt.")
             busy = false
         }
@@ -174,6 +178,7 @@ fun BillSplitScreen() {
             Spacer(Modifier.height(10.dp))
             HCard { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row { Text(t("Tax"), Modifier.weight(1f)); Text(BillSplit.money(tax)) }
+                if (other != 0.0) Row { Text(t(if (other < 0) "Discount on the receipt" else "Other charges on the receipt"), Modifier.weight(1f)); Text(BillSplit.money(other)) }
                 if (printedTip > 0) Row { Text(t("Tip on the receipt"), Modifier.weight(1f)); Text(BillSplit.money(printedTip)) }
                 else {
                     Text(t("Tip"))

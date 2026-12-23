@@ -68,4 +68,11 @@ class VaultLogicTest {
         assertEquals(6, VaultLogic.mask("1234").length)
         assertEquals(14, VaultLogic.mask("a-very-long-wifi-password-indeed").length)
     }
+
+    @Test fun searchFindsNotesButNeverGivesASecretAway() {
+        val all = listOf(Triple("Wi-Fi", "hunter2", true), Triple("Door codes", "Garage 4471", false), Triple("Café list", "beans", false))
+        fun find(q: String) = VaultLogic.found(all, q, { it.first }) { if (it.third) "" else it.second }.map { it.first }
+        org.junit.Assert.assertEquals(listOf("Door codes"), find("garage 4471")); org.junit.Assert.assertEquals(emptyList<String>(), find("hunter")); org.junit.Assert.assertEquals(listOf("Wi-Fi"), find("wi-fi"))
+        org.junit.Assert.assertEquals(listOf("Café list"), find("cafe")); org.junit.Assert.assertEquals(3, find("  ").size)
+    }
 }

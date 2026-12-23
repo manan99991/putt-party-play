@@ -400,15 +400,8 @@ object ChainRunner {
         } catch (_: Exception) { emptyList() } finally { r.close() }
     }
 
-    private fun vcard(name: String, title: String, company: String, phone: String, email: String) = buildString {
-        append("BEGIN:VCARD\nVERSION:3.0\n")
-        append("FN:").append(name.ifBlank { email.ifBlank { phone } }).append('\n')
-        if (company.isNotBlank()) append("ORG:").append(company).append('\n')
-        if (title.isNotBlank()) append("TITLE:").append(title).append('\n')
-        if (phone.isNotBlank()) append("TEL:").append(phone).append('\n')
-        if (email.isNotBlank()) append("EMAIL:").append(email).append('\n')
-        append("END:VCARD\n")
-    }
+    private fun vcard(name: String, title: String, company: String, phone: String, email: String) =
+        com.handytools.app.tools.VCard.of(name, company, title, listOf(phone), listOf(email)) + "\n"
 
     private fun ics(title: String, start: Long, end: Long?, where: String): String {
         val f = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }

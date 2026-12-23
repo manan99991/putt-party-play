@@ -1,5 +1,6 @@
 package com.handytools.app.tools.receipts
 
+import com.handytools.app.tools.SavedList
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -25,21 +26,16 @@ object ReceiptStore {
     fun file(ctx: Context) = File(ctx.filesDir, "receipts.json")
 
     fun load(ctx: Context): List<Receipt> {
-        val f = file(ctx)
-        if (!f.exists()) return emptyList()
-        return try {
-            val arr = JSONArray(f.readText())
-            (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
+        return SavedList.read(file(ctx), this::one).sortedBy { it.warrantyEndMs }
+    }
+    private fun one(o: JSONObject): Receipt {
                 val items = o.optJSONArray("items")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
-                Receipt(
+                return Receipt(
                     o.getLong("id"), o.getString("merchant"), o.getString("total"),
                     o.getLong("purchaseMs"), o.getInt("warrantyMonths"), o.getString("imagePath"),
                     o.optString("rawText", ""), items, if (o.has("returnDays") && !o.isNull("returnDays")) o.getInt("returnDays") else null,
                     o.optLong("addedMs", o.getLong("id")),
                 )
-            }.sortedBy { it.warrantyEndMs }
-        } catch (e: Exception) { emptyList() }
     }
 
     fun save(ctx: Context, list: List<Receipt>) {
@@ -51,7 +47,7 @@ object ReceiptStore {
                 put("rawText", r.rawText); put("items", JSONArray(r.items)); r.returnDays?.let { put("returnDays", it) }; put("addedMs", r.addedMs)
             })
         }
-        try { file(ctx).writeText(arr.toString()) } catch (_: Exception) {}
+        SavedList.write(file(ctx), arr, this::one)
         ReceiptAlerts.arm(ctx)
     }
 }

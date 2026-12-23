@@ -19,6 +19,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -122,7 +123,20 @@ fun VaultScreen() {
     var pendingTrash by remember { mutableStateOf<List<Uri>>(emptyList()) }
 
     fun reload() { scope.launch { items = withContext(Dispatchers.IO) { VaultStore.all(ctx) } } }
-    fun lock() { unlocked = false; items = emptyList(); thumbs.clear(); revealed = emptySet(); viewing = null; VaultStore.clearTemp(ctx) }
+    var query by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<VaultStore.Item?>(null) }
+    var draftTitle by remember { mutableStateOf("") }; var draftText by remember { mutableStateOf("") }
+    fun edit(i: VaultStore.Item) { draftTitle = i.title; draftText = i.text; editing = i }
+    /** Saved when it's closed, by Done, Back, or the Vault locking behind it. */
+    fun keepEdit() {
+        val e = editing ?: return; editing = null
+        if (draftTitle.trim() != e.title || draftText != e.text) {
+            val u = e.copy(title = draftTitle.trim().ifEmpty { e.title }, text = draftText, bytes = draftText.length.toLong())
+            if (runCatching { VaultStore.save(ctx, u) }.isSuccess) items = items.map { if (it.id == u.id) u else it }
+        }
+        draftTitle = ""; draftText = ""
+    }
+    fun lock() { keepEdit(); query = ""; unlocked = false; items = emptyList(); thumbs.clear(); revealed = emptySet(); viewing = null; VaultStore.clearTemp(ctx) }
 
     // Locks the moment Tenzy goes to the background — but not while the person is in the camera, the photo picker or a
     // viewer that the Vault itself opened (they come straight back).
@@ -138,7 +152,8 @@ fun VaultScreen() {
     }
 
     val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
+        if (r.resultCode == android.app.Activity.RESULT_OK && !VaultStore.ready(ctx)) toast = I18n.t("The Vault can't be opened right now. Everything in it is still there: try again in a moment.")
+        else if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
     }
     @Suppress("DEPRECATION")
     fun unlock() {
@@ -311,7 +326,11 @@ fun VaultScreen() {
         toast?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp)) }
         if (items.isEmpty()) Text(I18n.t("Nothing here yet. Add a note, a secret, a photo straight from the camera, or a file."),
             fontSize = 14.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 16.dp))
-        items.forEach { item ->
+        // Search looks at names and notes. A secret is found by its name only, so typing here never gives one away.
+        if (items.size > 3) OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("vault-search"), label = { Text(I18n.t("Search the Vault")) })
+        val shown = if (items.size > 3) VaultLogic.found(items, query, { it.title }) { if (it.kind == VaultStore.Kind.NOTE) it.text else "" } else items
+        if (shown.isEmpty() && items.isNotEmpty()) Text(I18n.t("Nothing in the Vault matches."), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(vertical = 10.dp))
+        shown.forEach { item ->
             LaunchedEffect(item.id) {
                 if (item.kind == VaultStore.Kind.PHOTO && thumbs[item.id] == null) withContext(Dispatchers.IO) {
                     VaultStore.data(ctx, item)?.let { d ->
@@ -326,7 +345,7 @@ fun VaultScreen() {
                     when (item.kind) {
                         VaultStore.Kind.PHOTO -> scope.launch { viewing = withContext(Dispatchers.IO) { VaultStore.data(ctx, item)?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } } }
                         VaultStore.Kind.SECRET -> revealed = if (item.id in revealed) revealed - item.id else revealed + item.id
-                        VaultStore.Kind.NOTE -> { copy(ctx, item.text, sensitive = false); toast = I18n.t("Note copied") }
+                        VaultStore.Kind.NOTE -> edit(item)
                         else -> scope.launch {
                             val f = withContext(Dispatchers.IO) { VaultStore.tempFile(ctx, item) } ?: return@launch
                             val u = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", f)
@@ -337,6 +356,7 @@ fun VaultScreen() {
                         }
                     }
                 },
+                onEdit = { edit(item) },
                 onCopy = { copy(ctx, item.text, sensitive = true); toast = I18n.t("Copied — clears from the clipboard in 30 s") },
                 onExport = {
                     scope.launch {
@@ -359,6 +379,20 @@ fun VaultScreen() {
             fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 
+    editing?.let { e ->
+        Dialog(onDismissRequest = { keepEdit() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(16.dp).testTag("vault-note")) {
+                OutlinedTextField(draftTitle, { draftTitle = it }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("vault-note-title"), label = { Text(I18n.t("Title")) })
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(draftText, { draftText = it }, minLines = if (e.kind == VaultStore.Kind.NOTE) 8 else 2, modifier = Modifier.fillMaxWidth().testTag("vault-note-text"), label = { Text(I18n.t(if (e.kind == VaultStore.Kind.SECRET) "The secret itself" else "Note")) })
+                Spacer(Modifier.height(10.dp))
+                HPrimaryButton("Done", Modifier.fillMaxWidth().testTag("vault-note-done")) { keepEdit() }
+                Spacer(Modifier.height(6.dp))
+                HSecondaryButton("Copy", Modifier.fillMaxWidth()) { copy(ctx, draftText, sensitive = e.kind == VaultStore.Kind.SECRET); toast = I18n.t(if (e.kind == VaultStore.Kind.SECRET) "Copied — clears from the clipboard in 30 s" else "Note copied") }
+            }
+        }
+    }
+
     viewing?.let { b ->
         Dialog(onDismissRequest = { viewing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(Color.Black).clickable { viewing = null }) {
@@ -378,7 +412,7 @@ private fun ExampleRow(icon: androidx.compose.ui.graphics.vector.ImageVector, ti
 }
 
 @Composable
-private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, now: Long, onOpen: () -> Unit, onCopy: () -> Unit, onExport: () -> Unit,
+private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, now: Long, onOpen: () -> Unit, onEdit: () -> Unit, onCopy: () -> Unit, onExport: () -> Unit,
                      onExpiry: () -> Unit, onTravel: () -> Unit, onDelete: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     HCard(Modifier.fillMaxWidth().padding(top = 8.dp), onClick = onOpen) {
@@ -415,6 +449,7 @@ private fun VaultRow(item: VaultStore.Item, thumb: Bitmap?, revealed: Boolean, n
                         else if (item.kind == VaultStore.Kind.PHOTO) DropdownMenuItem(text = { Text(I18n.t("Read the expiry date")) }, onClick = { menu = false; onExpiry() })
                         DropdownMenuItem(text = { Text(I18n.t(if (VaultLogic.travel(item.title, item.travel)) "Take out of the travel pack" else "Add to the travel pack")) }, onClick = { menu = false; onTravel() })
                     }
+                    if (item.kind == VaultStore.Kind.NOTE || item.kind == VaultStore.Kind.SECRET) DropdownMenuItem(text = { Text(I18n.t("Change")) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(I18n.t("Delete")) }, onClick = { menu = false; onDelete() })
                 }
             }

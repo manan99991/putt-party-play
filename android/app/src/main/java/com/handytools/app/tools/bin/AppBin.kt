@@ -1,5 +1,6 @@
 package com.handytools.app.tools.bin
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.json.JSONArray
@@ -41,7 +42,7 @@ object AppBin {
     fun keep(ctx: Context, kind: String, title: String, store: File?, idKey: String = "id", idValue: Any? = null, files: List<File> = emptyList(), now: Long = System.currentTimeMillis()) {
         val item = runCatching {
             val a = JSONArray(store!!.readText())
-            (0 until a.length()).map { a.getJSONObject(it) }.first { it.opt(idKey)?.toString() == idValue.toString() }.toString()
+            (0 until a.length()).mapNotNull { a.optJSONObject(it) }.first { it.opt(idKey)?.toString() == idValue.toString() }.toString()
         }.getOrDefault("{}")
         val id = java.util.UUID.randomUUID().toString()
         val dir = File(root(ctx), id).also { it.mkdirs() }
@@ -60,15 +61,7 @@ object AppBin {
 
     /** Everything kept, newest first; anything past 30 days is removed for good on the way. */
     fun all(ctx: Context, now: Long = System.currentTimeMillis(), purge: Boolean = true): List<Entry> {
-        val list = runCatching {
-            val a = JSONArray(index(ctx).readText())
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
-                val fo = o.optJSONObject("files") ?: JSONObject()
-                Entry(o.getString("id"), o.getString("kind"), o.getString("title"), o.getLong("date"), o.optString("store"),
-                      o.optString("idKey", "id"), o.optString("item", "{}"), fo.keys().asSequence().associateWith { fo.getString(it) })
-            }
-        }.getOrDefault(emptyList())
+        val list = SavedList.read(index(ctx), this::one)
         if (!purge) return list
         val old = list.filter { now - it.date > DAYS * DAY }
         if (old.isNotEmpty()) {
@@ -76,6 +69,12 @@ object AppBin {
             save(ctx, list - old.toSet())
         }
         return (list - old.toSet()).sortedByDescending { it.date }
+    }
+
+    private fun one(o: JSONObject): Entry {
+        val fo = o.optJSONObject("files") ?: JSONObject()
+        return Entry(o.getString("id"), o.getString("kind"), o.getString("title"), o.getLong("date"), o.optString("store"),
+            o.optString("idKey", "id"), o.optString("item", "{}"), fo.keys().asSequence().associateWith { fo.getString(it) })
     }
 
     /** Puts it back where it was, files first. The entry goes only when that worked. */
@@ -103,11 +102,11 @@ object AppBin {
                 val f = File(ctx.filesDir, e.store)
                 val a = if (f.exists()) JSONArray(f.readText()) else JSONArray()
                 val o = JSONObject(e.item)
-                val there = (0 until a.length()).any { a.getJSONObject(it).opt(e.idKey)?.toString() == o.opt(e.idKey)?.toString() }
+                val there = (0 until a.length()).any { a.optJSONObject(it)?.opt(e.idKey)?.toString() == o.opt(e.idKey)?.toString() }
                 if (!there && o.length() > 0) {
                     val out = JSONArray().put(o)
                     for (i in 0 until a.length()) out.put(a.get(i))
-                    f.writeText(out.toString())
+                    check(SavedList.replace(f, out.toString()))
                 }
             }.isSuccess
             if (!ok) return false
@@ -129,6 +128,6 @@ object AppBin {
             a.put(JSONObject().put("id", e.id).put("kind", e.kind).put("title", e.title).put("date", e.date).put("store", e.store)
                 .put("idKey", e.idKey).put("item", e.item).put("files", JSONObject(e.files as Map<*, *>)))
         }
-        runCatching { index(ctx).writeText(a.toString()) }
+        SavedList.write(index(ctx), a, this::one)
     }
 }

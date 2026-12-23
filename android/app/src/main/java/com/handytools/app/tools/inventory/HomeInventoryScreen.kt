@@ -196,7 +196,7 @@ private fun ItemEditor(item: HomeInventory.Item, onDone: (HomeInventory.Item?) -
         }
         Spacer(Modifier.height(12.dp))
         HPrimaryButton("Save") {
-            val v = value.filter { it.isDigit() || it == '.' || it == ',' }.replace(',', '.').toDoubleOrNull()
+            val v = com.handytools.app.tools.Amount.parse(value)
             onDone(item.copy(name = name.trim().ifEmpty { item.name }, value = v, serial = serial.trim(), room = room))
         }
         Spacer(Modifier.height(8.dp))
