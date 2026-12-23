@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Business Cards @257,145,824,249
+            Business Cards @174,560,906,695
+            Scan cards into real contacts — check every detail first, never a duplicate. @95,706,985,1122
+             {Scan cards with the camera} @85,1223,995,1360
+            Scan cards with the camera @148,1244,932,1339
+             {Choose card photos} @85,1381,995,1518
+            Choose card photos @207,1402,873,1497
+            My cards have a back side — pair them front, back @85,1539,995,1686
+            * {My cards have a back side — pair them front, back} @932,1550,1058,1676
+            Scan a whole stack in one go — each card becomes its own contact. @85,1710,995,2073

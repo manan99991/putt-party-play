@@ -1,0 +1,9 @@
+            * {Back} @43,134,169,260
+            Make a Zip @339,145,741,249
+            Make a Zip @279,560,802,695
+            Put photos, PDFs or any files into one zip, to send as a single attachment. @95,706,985,1018
+            Add files or photos. Tenzy packs them into one .zip that opens on any phone or computer. @53,1087,1027,1511
+             {Add files} @53,1537,529,1674
+            Add files @140,1558,442,1653
+             {Add photos} @550,1537,1027,1674
+            Add photos @613,1558,964,1653

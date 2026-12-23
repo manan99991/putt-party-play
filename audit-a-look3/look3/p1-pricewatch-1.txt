@@ -1,0 +1,12 @@
+            * {Back} @43,134,169,260
+            Price Watch @411,166,670,227
+            Price Watch @327,560,753,661
+            Tell me when a price on a web page drops — set it once; the phone checks quietly. @95,672,985,788
+            Example @85,921,218,982
+            Running shoes @85,998,824,1059
+            $104.99 @824,998,995,1059
+            Tells you when it drops below 90 @85,1059,590,1120
+            Running shoes · drops below 90 — checked a few times a day; you hear once when it does. @85,1136,995,1258
+             {Watch a page} @53,1290,1027,1427
+            Watch a page @404,1328,676,1389
+            Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere. @53,1453,1027,1636

@@ -1,0 +1,13 @@
+            * {Back} @43,134,169,260
+            Photo to Checklist @344,166,736,227
+            Photo to Checklist @216,560,865,661
+            Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due. @95,672,985,846
+             {Read a photo} @53,915,529,1052
+            Read a photo @161,953,421,1014
+             {Take one} @550,915,1027,1052
+            Take one @701,953,877,1014
+            Works with @85,1116,322,1177
+            ✓ A whiteboard of to-do lists — ticked items come in as done @85,1193,995,1315
+            ✓ A wall calendar with notes and sticky notes — times become events @85,1331,995,1453
+            ✓ A team or family week — who does what each day @85,1469,884,1530
+            ✓ A handwritten list on paper or the fridge @85,1546,734,1607

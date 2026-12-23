@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Plan My Day @405,166,676,227
+            Plan My Day @318,560,762,661
+            Your to-do list → a timed plan built around how you feel today. @95,672,985,788
+            *[field]  @53,857,1027,1198
+            Everything you need to do today, and how you feel — e.g. "Shower, groceries, office work, not feeling well" @95,899,985,1021
+             {Talk} @53,1215,211,1341
+             {Screenshot} @232,1215,512,1341
+             {Paste} @533,1215,715,1341
+             {Make my plan} @53,1357,1027,1494
+            Make my plan @404,1395,677,1456

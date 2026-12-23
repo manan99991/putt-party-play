@@ -1,0 +1,15 @@
+            * {Back} @43,134,169,260
+            Morning Summary @345,166,736,227
+            Morning Summary @216,560,865,661
+            One short note each morning with what matters today — your medicines, late invoices, birthdays, your parked car and a tidy-up nudge. Set it once and it just comes. @95,672,985,904
+            Send me a morning summary @53,1006,890,1067
+            It's built from what's already in Tenzy — Medicine Reminders, Invoices, your contacts' birthdays, your parked car and free space. Add things there and they show up here. @53,1099,1027,1282
+            Today @53,1324,182,1385
+            Nothing pressing today. Enjoy it. @53,1385,705,1446
+            Where it comes from @53,1488,405,1549
+             {Medicines} @53,1549,1027,1686
+            Medicines @443,1587,638,1648
+             {Invoices} @53,1707,1027,1844
+            Invoices @462,1745,619,1806
+             {Where I Parked} @53,1865,1027,2002
+            Where I Parked @387,1903,694,1964

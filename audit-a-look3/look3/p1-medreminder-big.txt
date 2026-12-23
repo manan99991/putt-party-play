@@ -1,0 +1,5 @@
+            * {Back} @43,134,169,260
+            Medicine Reminders @190,145,890,249
+            Medicine Reminders @95,560,985,776
+            Add a medicine and when you take it — Tenzy reminds you, and you tap Taken right from the alert. Counts pills for a refill alert and can nudge someone who helps. Stays on this phone. @95,787,985,1619
+            A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone. @53,1688,1027,2274
