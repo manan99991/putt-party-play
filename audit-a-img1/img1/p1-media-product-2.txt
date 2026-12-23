@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Preview} @68,200,1013,894
+             {Choose photo} @53,920,625,1057
+            Choose photo @204,958,474,1019
+             {Video} @646,920,1027,1057
+            Video @779,958,894,1019
+            347 KB @131,1109,285,1170
+            original @149,1170,267,1213
+            585 KB @463,1109,617,1170
+            result @494,1170,585,1213
+            1536×1536 @752,1109,992,1170
+            size @842,1170,902,1213
+            On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace @53,1265,1027,1387
+             {Amazon, selected} @53,1398,280,1524
+             {eBay} @301,1398,472,1524
+             {Etsy} @493,1398,653,1524
+             {Marketplace} @674,1398,973,1524
+            Soft shadow @53,1567,890,1628
+            Couldn't find a clear product in that photo. Try one with the item filling more of the frame. @53,1686,1027,1808
+            Done · 585 KB @53,1840,313,1898
+            Tenzy-passport-sheet-6.jpg · 585 KB @90,1983,688,2031
+             {Save} @90,2047,529,2184
+            Save @262,2085,358,2146
+             {Share} @550,2047,990,2184
+            Share @713,2085,828,2146

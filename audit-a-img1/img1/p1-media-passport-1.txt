@@ -1,26 +1,28 @@
-            * {Back} @43,134,169,260
-            Media Studio @399,166,681,227
-             {Preview} @68,265,1013,1182
-             {Choose photo} @53,1208,625,1345
-            Choose photo @204,1246,474,1307
-             {Video} @646,1208,1027,1345
-            Video @779,1246,894,1307
-            347 KB @131,1397,285,1458
-            original @149,1458,267,1501
-            109 KB @463,1397,617,1458
-            result @494,1458,585,1501
-            2×2 in @300dpi @716,1397,1027,1458
-            size @842,1458,902,1501
-             {US 2×2 in, selected} @53,1538,312,1654
-             {EU 35×45 mm} @333,1538,670,1664
-             {India 2×2} @691,1538,942,1664
-             {UK 35×45} @53,1654,317,1780
-             {Crop to passport size} @53,1796,1027,1933
-            Crop to passport size @334,1834,747,1895
-            QUICK CHECK @58,1965,284,2008
-            ✗ @53,2032,116,2093
-            Neutral face @116,2032,339,2090
-            That's a big smile. Most countries want a neutral face. @116,2090,993,2138
-            ✗ @53,2154,116,2215
-            Light, plain background @116,2154,542,2212
-            The background is dark or busy. Stand in front of a plain light wall. @116,2212,1027,2274
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Strip location} @53,200,373,264
+             {Convert} @389,200,612,279
+             {Product photo} @628,200,960,279
+             {Profile picture} @53,264,385,390
+             {Fix a photo} @401,264,681,390
+             {Preview} @68,400,1013,1345
+             {Choose photo} @53,1371,625,1508
+            Choose photo @204,1409,474,1470
+             {Video} @646,1371,1027,1508
+            Video @779,1409,894,1470
+            347 KB @131,1560,285,1621
+            original @149,1621,267,1664
+            109 KB @463,1560,617,1621
+            result @494,1621,585,1664
+            2×2 in @300dpi @716,1560,1027,1621
+            size @842,1621,902,1664
+             {US 2×2 in, selected} @53,1701,312,1817
+             {EU 35×45 mm} @333,1701,670,1827
+             {India 2×2} @691,1701,942,1827
+             {UK 35×45} @53,1817,317,1943
+             {Crop to passport size} @53,1959,1027,2096
+            Crop to passport size @334,1997,747,2058
+            QUICK CHECK @58,2128,284,2171
+            ✗ @53,2195,116,2256
+            Neutral face @116,2195,339,2253
+            That's a big smile. Most countries want a neutral face. @116,2253,993,2274

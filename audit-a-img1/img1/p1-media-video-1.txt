@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+            Shrink photos and videos to a target size, cut out backgrounds, make passport photos, and strip location and metadata — all before you share. @95,200,985,298
+             {Shrink, selected} @53,352,250,463
+             {Remove bg} @266,352,545,478
+             {Redact} @561,352,767,478
+             {Passport} @783,352,1022,478
+             {Strip location} @53,463,373,574
+             {Convert} @389,463,612,589
+             {Product photo} @628,463,960,589
+             {Profile picture} @53,574,385,700
+             {Fix a photo} @401,574,681,700
+            Tap the video to play or pause @53,1330,545,1378
+             {Choose photo} @53,1404,625,1541
+            Choose photo @204,1442,474,1503
+             {Video} @646,1404,1027,1541
+            Video @779,1442,894,1503
+            7.1 MB @134,1593,282,1654
+            original @149,1654,267,1697
+            — @517,1593,563,1654
+            result @494,1654,585,1697
+            1920×1080 @752,1593,992,1654
+            size @842,1654,902,1697
+            TARGET @58,1755,189,1798
+             {Keep 4K / original} @53,1799,448,1925
+             {Under 10 MB} @469,1799,786,1925
+             {Under 25 MB, selected} @53,1915,370,2041
+             {Under 50 MB} @391,1915,708,2041
+             {1080p} @729,1915,930,2041
+             {720p} @53,2031,231,2157
+             {480p} @252,2031,430,2157
+            2 videos queued — they'll be shrunk one after another with the target above. @53,2173,1027,2269

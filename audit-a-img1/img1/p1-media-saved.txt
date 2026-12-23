@@ -1,6 +1,8 @@
-            * {Back} @43,134,169,260
-            Media Studio @399,166,681,227
-             {Preview} @53,265,1027,992
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Profile picture} @53,200,385,251
+             {Fix a photo} @401,200,681,251
+             {Preview} @53,261,1027,992
              {Choose photo} @53,1018,625,1155
             Choose photo @204,1056,474,1117
              {Video} @646,1018,1027,1155

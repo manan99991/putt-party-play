@@ -1,0 +1,32 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Shrink} @53,204,250,315
+             {Remove bg} @266,204,545,330
+             {Redact} @561,204,767,330
+             {Passport} @783,204,1022,330
+             {Strip location} @53,315,373,426
+             {Convert, selected} @389,315,612,441
+             {Product photo} @628,315,960,441
+             {Profile picture} @53,426,385,552
+             {Fix a photo} @401,426,681,552
+             {Preview} @53,562,1027,1110
+             {Choose photo} @53,1136,625,1273
+            Choose photo @204,1174,474,1235
+             {Video} @646,1136,1027,1273
+            Video @779,1174,894,1235
+            7.1 MB @134,1325,282,1386
+            original @149,1386,267,1429
+            335 KB @463,1325,617,1386
+            result @494,1386,585,1429
+            320×180 · first 4 s @716,1325,1027,1386
+            size @842,1386,902,1429
+             {HEIC → JPG} @53,1466,348,1582
+             {PNG → JPG} @369,1466,657,1592
+             {MOV → MP4} @678,1466,988,1592
+             {Video → GIF, selected} @53,1582,357,1708
+             {Video → Audio} @378,1582,725,1708
+             {Convert} @53,1724,1027,1861
+            Convert @463,1762,617,1823
+            Works on your phone @77,1901,408,1944
+            HEIC and video conversion use the phone's own codecs. Nothing is uploaded. @53,2005,1027,2101
+            GIF ready · 335 KB @53,2133,390,2191

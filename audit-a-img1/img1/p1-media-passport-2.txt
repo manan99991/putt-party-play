@@ -1,36 +1,41 @@
-            * {Back} @43,134,169,260
-            Media Studio @399,166,681,227
-             {US 2×2 in, selected} @53,265,312,299
-             {EU 35×45 mm} @333,265,670,309
-             {India 2×2} @691,265,942,309
-             {UK 35×45} @53,299,317,425
-             {Crop to passport size} @53,441,1027,578
-            Crop to passport size @334,479,747,540
-            QUICK CHECK @58,610,284,653
-            ✗ @53,677,116,738
-            Neutral face @116,677,339,735
-            That's a big smile. Most countries want a neutral face. @116,735,993,783
-            ✗ @53,799,116,860
-            Light, plain background @116,799,542,857
-            The background is dark or busy. Stand in front of a plain light wall. @116,857,1027,953
-            ✓ @53,969,116,1030
-            One face, clearly visible @116,969,545,1027
-            ✓ @53,1046,116,1107
-            Looking straight at the camera @116,1046,667,1104
-            ✓ @53,1123,116,1184
-            Eyes open @116,1123,303,1181
-            ✓ @53,1200,116,1261
-            Sharp and in focus @116,1200,451,1258
-            ✓ @53,1277,116,1338
-            Enough detail to print @116,1277,511,1335
-            ✓ @53,1354,116,1415
-            Even light, no harsh shadows @116,1354,647,1412
-            A helper, not an official check. @53,1455,544,1503
-            PRINT SHEET · 4×6 IN @58,1535,406,1578
-             {4 copies} @53,1579,282,1705
-             {6 copies, selected} @303,1579,532,1705
-             {Make print sheet} @53,1715,1027,1852
-            Make print sheet @377,1753,703,1814
-            Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing. @53,1884,1027,2028
-            Couldn't cut the person out cleanly, so this is a centred crop at the right ratio. @53,2060,1027,2176
-            person-passport.jpg · 109 KB @90,2261,568,2274
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+            347 KB @131,205,285,266
+            original @149,266,267,309
+            109 KB @463,205,617,266
+            result @494,266,585,309
+            2×2 in @300dpi @716,205,1027,266
+            size @842,266,902,309
+             {US 2×2 in, selected} @53,346,312,462
+             {EU 35×45 mm} @333,346,670,472
+             {India 2×2} @691,346,942,472
+             {UK 35×45} @53,462,317,588
+             {Crop to passport size} @53,604,1027,741
+            Crop to passport size @334,642,747,703
+            QUICK CHECK @58,773,284,816
+            ✗ @53,840,116,901
+            Neutral face @116,840,339,898
+            That's a big smile. Most countries want a neutral face. @116,898,993,946
+            ✗ @53,962,116,1023
+            Light, plain background @116,962,542,1020
+            The background is dark or busy. Stand in front of a plain light wall. @116,1020,1027,1116
+            ✓ @53,1132,116,1193
+            One face, clearly visible @116,1132,545,1190
+            ✓ @53,1209,116,1270
+            Looking straight at the camera @116,1209,667,1267
+            ✓ @53,1286,116,1347
+            Eyes open @116,1286,303,1344
+            ✓ @53,1363,116,1424
+            Sharp and in focus @116,1363,451,1421
+            ✓ @53,1440,116,1501
+            Enough detail to print @116,1440,511,1498
+            ✓ @53,1517,116,1578
+            Even light, no harsh shadows @116,1517,647,1575
+            A helper, not an official check. @53,1618,544,1666
+            PRINT SHEET · 4×6 IN @58,1698,406,1741
+             {4 copies} @53,1742,282,1868
+             {6 copies, selected} @303,1742,532,1868
+             {Make print sheet} @53,1878,1027,2015
+            Make print sheet @377,1916,703,1977
+            Centres the face and crops to the exact ratio at 300 dpi; prints 4 or 6 on a 4×6 sheet. Always check your authority's exact rules before printing. @53,2047,1027,2191
+            Couldn't cut the person out cleanly, so this is a centred crop at the right ratio. @53,2223,1027,2274

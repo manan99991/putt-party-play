@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Preview} @68,200,1013,783
+             {Choose photo} @53,809,625,946
+            Choose photo @204,847,474,908
+             {Video} @646,809,1027,946
+            Video @779,847,894,908
+            347 KB @131,998,285,1059
+            original @149,1059,267,1102
+            585 KB @463,998,617,1059
+            result @494,1059,585,1102
+            1080×1080 @752,998,992,1059
+            size @842,1059,902,1102
+            Your face centred for the round crop every app uses @53,1154,903,1215
+             {Keep, selected} @53,1226,225,1352
+             {Blur} @246,1226,405,1352
+             {Plain colour} @426,1226,719,1352
+             {Before} @53,1362,529,1756
+            Before @241,1756,341,1817
+             {After} @550,1362,1027,1756
+            After @750,1756,828,1817
+            What changed @85,1875,332,1936
+            ✓ Face centred for the round crop @85,1936,592,1997
+            ✓ 1080 × 1080 px @85,1997,370,2058
+             {Save to Photos} @53,2116,1027,2253
+            Save to Photos @394,2154,687,2215

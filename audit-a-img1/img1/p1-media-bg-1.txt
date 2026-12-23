@@ -1,8 +1,11 @@
-            * {Back} @43,134,169,260
-            Media Studio @399,166,681,227
-             {Strip location} @53,265,373,309
-             {Convert} @389,265,612,324
-             {Product photo} @628,265,960,324
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Remove bg, selected} @373,200,389,213
+             {Redact} @612,200,628,213
+             {Passport} @960,200,1022,213
+             {Strip location} @53,200,373,309
+             {Convert} @389,200,612,324
+             {Product photo} @628,200,960,324
              {Profile picture} @53,309,385,435
              {Fix a photo} @401,309,681,435
              {Preview} @68,445,1013,1390

@@ -1,0 +1,36 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+!! SMALL TARGET 572x47 Choose photo
+             {Choose photo} @53,200,625,247
+            Choose photo @204,200,474,209
+!! SMALL TARGET 381x47 Video
+             {Video} @646,200,1027,247
+            Video @779,200,894,209
+            347 KB @131,299,285,360
+            original @149,360,267,403
+            585 KB @463,299,617,360
+            result @494,360,585,403
+            1536×1536 @752,299,992,360
+            size @842,360,902,403
+            Brighter, clearer, sharper — see exactly what changed @53,455,946,516
+             {Natural, selected} @53,527,269,653
+             {Vivid} @290,527,466,653
+             {Warm} @487,527,679,653
+             {Black & white} @700,527,1026,653
+            Make it 2× bigger @53,696,890,757
+             {Before} @53,815,529,1209
+            Before @241,1209,341,1270
+             {After} @550,815,1027,1209
+            After @750,1209,828,1270
+            What changed @85,1328,332,1389
+            ✓ 11% brighter @85,1389,323,1450
+             {Save to Photos} @53,1508,1027,1645
+            Save to Photos @394,1546,687,1607
+             {Share} @53,1671,1027,1808
+            Share @483,1709,598,1770
+            Done · 585 KB @53,1840,313,1898
+            Tenzy-passport-sheet-6.jpg · 585 KB @90,1983,688,2031
+             {Save} @90,2047,529,2184
+            Save @262,2085,358,2146
+             {Share} @550,2047,990,2184
+            Share @713,2085,828,2146

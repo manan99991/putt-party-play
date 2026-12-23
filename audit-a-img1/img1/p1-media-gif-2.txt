@@ -1,0 +1,30 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Profile picture} @53,200,385,259
+             {Fix a photo} @401,200,681,259
+             {Preview} @53,269,1027,817
+             {Choose photo} @53,843,625,980
+            Choose photo @204,881,474,942
+             {Video} @646,843,1027,980
+            Video @779,881,894,942
+            7.1 MB @134,1032,282,1093
+            original @149,1093,267,1136
+            335 KB @463,1032,617,1093
+            result @494,1093,585,1136
+            320×180 · first 4 s @716,1032,1027,1093
+            size @842,1093,902,1136
+             {HEIC → JPG} @53,1173,348,1289
+             {PNG → JPG} @369,1173,657,1299
+             {MOV → MP4} @678,1173,988,1299
+             {Video → GIF, selected} @53,1289,357,1415
+             {Video → Audio} @378,1289,725,1415
+             {Convert} @53,1431,1027,1568
+            Convert @463,1469,617,1530
+            Works on your phone @77,1608,408,1651
+            HEIC and video conversion use the phone's own codecs. Nothing is uploaded. @53,1712,1027,1808
+            GIF ready · 335 KB @53,1840,390,1898
+            Tenzy-1798027487435.gif · 335 KB @90,1983,671,2031
+             {Save} @90,2047,529,2184
+            Save @262,2085,358,2146
+             {Share} @550,2047,990,2184
+            Share @713,2085,828,2146

@@ -1,24 +1,24 @@
-            * {Back} @43,134,169,260
-            Media Studio @399,166,681,227
-             {Preview} @68,265,1013,1126
-             {Choose photo} @53,1152,625,1289
-            Choose photo @204,1190,474,1251
-             {Video} @646,1152,1027,1289
-            Video @779,1190,894,1251
-            347 KB @131,1341,285,1402
-            original @149,1402,267,1445
-            — @517,1341,563,1402
-            result @494,1402,585,1445
-            1536×1536 @752,1341,992,1402
-            size @842,1402,902,1445
-            Works on your phone @77,1505,408,1548
-             {Transparent} @53,1562,347,1688
-             {White, selected} @368,1562,563,1688
-             {Blur} @584,1562,743,1688
-             {Colour} @764,1562,964,1688
-             {Your photo} @53,1678,327,1804
-             {Remove background} @53,1820,1027,1957
-            Remove background @341,1858,740,1919
-             {Go to Shrink} @53,1963,355,2089
-             {Go to Redact} @376,1963,686,2089
-            The cut-out model is still downloading — give it a moment and try again, or use Shrink / Redact. @53,2105,1027,2221
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Preview} @68,200,1013,1068
+             {Choose photo} @53,1094,625,1231
+            Choose photo @204,1132,474,1193
+             {Video} @646,1094,1027,1231
+            Video @779,1132,894,1193
+            347 KB @131,1283,285,1344
+            original @149,1344,267,1387
+            — @517,1283,563,1344
+            result @494,1344,585,1387
+            1536×1536 @752,1283,992,1344
+            size @842,1344,902,1387
+            Works on your phone @77,1447,408,1490
+             {Transparent} @53,1504,347,1630
+             {White, selected} @368,1504,563,1630
+             {Blur} @584,1504,743,1630
+             {Colour} @764,1504,964,1630
+             {Your photo} @53,1620,327,1746
+             {Remove background} @53,1762,1027,1899
+            Remove background @341,1800,740,1861
+             {Go to Shrink} @53,1905,355,2031
+             {Go to Redact} @376,1905,686,2031
+            Couldn't fetch the cut-out model — it needs Google Play services and a connection. Try Shrink or Redact meanwhile. @53,2047,1027,2221

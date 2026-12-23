@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+            Shrink photos and videos to a target size, cut out backgrounds, make passport photos, and strip location and metadata — all before you share. @95,200,985,280
+             {Shrink} @53,334,250,445
+             {Remove bg} @266,334,545,460
+             {Redact, selected} @561,334,767,460
+             {Passport} @783,334,1022,460
+             {Strip location} @53,445,373,556
+             {Convert} @389,445,612,571
+             {Product photo} @628,445,960,571
+             {Profile picture} @53,556,385,682
+             {Fix a photo} @401,556,681,682
+             {Preview} @68,692,1013,1637
+             {Choose photo} @53,1663,625,1800
+            Choose photo @204,1701,474,1762
+             {Video} @646,1663,1027,1800
+            Video @779,1701,894,1762
+            331 KB @131,1852,285,1913
+            original @149,1913,267,1956
+            381 KB @463,1852,617,1913
+            result @494,1913,585,1956
+            1536×1536 @752,1852,992,1913
+            size @842,1913,902,1956
+            Drag on the photo to black out faces, names, card numbers. Numbers and emails can be auto-found on the phone. @53,2014,1027,2110
+             {Find numbers & emails} @53,2121,537,2247
+             {2 boxes, selected} @558,2121,779,2247
+             {Undo} @53,2263,450,2274
+             {Black it out} @471,2263,1027,2274

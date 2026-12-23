@@ -1,0 +1,27 @@
+            * {Back} @43,69,169,195
+            Media Studio @399,101,681,162
+             {Strip location, selected} @53,200,373,264
+             {Convert} @389,200,612,279
+             {Product photo} @628,200,960,279
+             {Profile picture} @53,264,385,390
+             {Fix a photo} @401,264,681,390
+             {Preview} @68,400,1013,1345
+             {Choose photo} @53,1371,625,1508
+            Choose photo @204,1409,474,1470
+             {Video} @646,1371,1027,1508
+            Video @779,1409,894,1470
+            331 KB @131,1560,285,1621
+            original @149,1621,267,1664
+            381 KB @463,1560,617,1621
+            result @494,1621,585,1664
+            1536×1536 @752,1560,992,1621
+            size @842,1621,902,1664
+            GPS location @90,1769,325,1827
+            Removed @819,1769,990,1827
+            Camera / device @90,1859,377,1917
+            Removed @819,1859,990,1917
+            Date taken @90,1949,289,2007
+            Removed @819,1949,990,2007
+             {Stripped ✓} @53,2092,1027,2229
+            Stripped ✓ @433,2130,648,2191
+            Re-encodes the image so nothing hidden travels with it. @53,2261,962,2274

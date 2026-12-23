@@ -1,0 +1,19 @@
+12-23 11:51:38.777 E/libc    ( 5585): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 11:51:38.777 E/libc    ( 5585): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 11:51:38.777 E/libc    ( 5585): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 11:51:38.777 E/libc    ( 5585): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 11:51:48.330 E/libc    (  434): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:52:25.046 E/libc    ( 2913): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:52:25.046 E/libc    ( 2913): Access denied finding property "service.adb.tls.port"
+12-23 11:53:06.646 E/libc    (  434): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:53:54.540 E/libc    ( 2913): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:53:54.540 E/libc    ( 2913): Access denied finding property "service.adb.tls.port"
+12-23 11:56:47.460 E/libc    ( 2913): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:56:47.460 E/libc    ( 2913): Access denied finding property "service.adb.tls.port"
+12-23 12:01:16.459 E/libc    ( 2913): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:01:16.461 E/libc    ( 2913): Access denied finding property "service.adb.tls.port"
+12-23 12:05:53.669 E/libc    ( 7095): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 12:05:53.669 E/libc    ( 7095): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 12:05:53.669 E/libc    ( 7095): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 12:05:53.669 E/libc    ( 7095): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 12:06:00.124 E/libc    (  434): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
