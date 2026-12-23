@@ -380,7 +380,7 @@ fun VaultScreen() {
     }
 
     editing?.let { e ->
-        Dialog(onDismissRequest = { keepEdit() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { keepEdit() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(16.dp).testTag("vault-note")) {
                 OutlinedTextField(draftTitle, { draftTitle = it }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("vault-note-title"), label = { Text(I18n.t("Title")) })
                 Spacer(Modifier.height(8.dp))
@@ -394,7 +394,7 @@ fun VaultScreen() {
     }
 
     viewing?.let { b ->
-        Dialog(onDismissRequest = { viewing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { viewing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(Color.Black).clickable { viewing = null }) {
                 Image(remember(b) { b.asImageBitmap() }, I18n.t("Photo"), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                 Text(I18n.t("Tap to close"), color = Color.White, fontSize = 13.sp, modifier = Modifier.align(Alignment.TopCenter).padding(top = 40.dp))

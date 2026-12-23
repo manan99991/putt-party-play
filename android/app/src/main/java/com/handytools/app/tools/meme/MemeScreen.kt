@@ -116,7 +116,7 @@ fun MemeScreen() {
             }
             return@PowerToolPage
         }
-        previews[chosen]?.let { big ->
+        (previews[chosen] ?: p).let { big ->
             Image(big.asImageBitmap(), t("Your meme"), Modifier.fillMaxWidth().heightIn(max = 380.dp).clip(RoundedCornerShape(14.dp)).testTag("meme-preview"), contentScale = ContentScale.Fit)
         }
         // The six looks, three across, each already with these words.
@@ -127,7 +127,7 @@ fun MemeScreen() {
                         Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface)
                             .border(if (chosen == l.id) 2.dp else 1.dp, if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.border, RoundedCornerShape(10.dp)),
                             contentAlignment = Alignment.Center) {
-                            previews[l.id]?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit) }
+                            Image((previews[l.id] ?: p).asImageBitmap(), null, contentScale = ContentScale.Fit)
                         }
                         Text(t(l.name), fontSize = 11.sp, maxLines = 1, color = if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary)
                     }

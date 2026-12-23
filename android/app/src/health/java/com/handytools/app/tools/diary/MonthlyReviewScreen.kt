@@ -236,7 +236,7 @@ fun MonthlyReviewContent(initialYear: Int, initialMonth: Int) {
     if (sharePreview && result != null) {
         val r = result!!
         val text = shareText(r, writeup)
-        Dialog(onDismissRequest = { sharePreview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { sharePreview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

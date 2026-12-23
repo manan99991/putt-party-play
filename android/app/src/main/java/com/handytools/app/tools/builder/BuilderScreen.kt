@@ -418,8 +418,7 @@ private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String
     val tools = remember(kind) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx)).filter { ExtraSteps.unavailable(ctx, it) == null } }
     androidx.activity.compose.BackHandler { onBack() }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
-        TextButton(onBack) { Text(com.handytools.app.I18n.t("‹ Back")) }
-        Text(com.handytools.app.tools.power.countLabel(uris.size, kind), Modifier.testTag("these-count"), style = MaterialTheme.typography.headlineSmall)
+        Column(Modifier.testTag("these-count")) { ToolHeader(com.handytools.app.tools.power.countLabel(uris.size, kind), com.handytools.app.I18n.t("Say what you need, or pick a job. It's done on all of them.")) }
         com.handytools.app.tools.power.ThumbRow(uris)
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -966,7 +965,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (s.block == Block.MEME) s.copy(settings = s.settings + mapOf("top" to memeTop, "bottom" to memeBottom)) else s })
 
     /** So the result is still there after this screen is closed. */
-    fun keep(made: Payload) { scope.launch(Dispatchers.IO) { RunHistory.add(ctx, chain.name, TextTidy.fileName(chain.fileName, chain.name, ext = "").trimEnd('.'), made) } }
+    fun keep(made: Payload) { scope.launch(Dispatchers.IO) { RunHistory.add(ctx, chain.name, chain.outName("").trimEnd('.'), made) } }
 
     fun go(input: Payload, from: ChainRunner.Checkpoint? = null) {
         busy = true; result = null; message = null; batch = emptyList(); joined = emptyList(); run.lines = emptyList(); run.point = from
@@ -1331,7 +1330,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                     if (restyling) Text(com.handytools.app.I18n.t("Making that look…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 HPrimaryButton("Save or share") {
-                    val f = File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = "jpg")).also { it.writeBytes(MediaEngine.jpeg(r.bmp, 92)) }
+                    val f = File(ctx.cacheDir, chain.outName("jpg")).also { it.writeBytes(MediaEngine.jpeg(r.bmp, 92)) }
                     Share.file(ctx, f, "image/jpeg")
                 }
             }
@@ -1391,12 +1390,12 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 if (!r.ext.equals("gif", ignoreCase = true)) {
                     // The PDF, sound, sheet or picture itself, not just its size.
                     var peek by remember(r) { mutableStateOf<File?>(null) }
-                    LaunchedEffect(r) { peek = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = r.ext)).also { it.writeBytes(r.bytes) } }.getOrNull() } }
+                    LaunchedEffect(r) { peek = withContext(Dispatchers.IO) { runCatching { File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) } }.getOrNull() } }
                     peek?.let { f -> Column(Modifier.testTag("run-preview")) { com.handytools.app.tools.power.FilePreview(com.handytools.app.tools.Share.address(ctx, f)) } }
                 }
                 Text("${r.bytes.size / 1024} KB · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
                 HPrimaryButton("Save or share") {
-                    val f = File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = r.ext)).also { it.writeBytes(r.bytes) }
+                    val f = File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) }
                     Share.file(ctx, f, mimeFor(r.ext))
                 }
             }
@@ -1453,8 +1452,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 val files = ArrayList<File>(); var text: String? = null
                 when (val r = result) {
                     is Payload.Words -> text = r.text
-                    is Payload.Pic -> files.add(File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = "jpg")).also { it.writeBytes(MediaEngine.jpeg(r.bmp, 92)) })
-                    is Payload.Doc -> files.add(File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = r.ext)).also { it.writeBytes(r.bytes) })
+                    is Payload.Pic -> files.add(File(ctx.cacheDir, chain.outName("jpg")).also { it.writeBytes(MediaEngine.jpeg(r.bmp, 92)) })
+                    is Payload.Doc -> files.add(File(ctx.cacheDir, chain.outName(r.ext)).also { it.writeBytes(r.bytes) })
                     is Payload.Clip -> r.uri.path?.let { File(it) }?.takeIf { it.exists() }?.let { files.add(it) }
                     null -> { files.addAll(okItems.mapNotNull { it.file }); text = okItems.mapNotNull { it.text }.joinToString("\n\n").ifEmpty { null } }
                 }

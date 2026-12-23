@@ -68,6 +68,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -131,7 +132,7 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
         val u = uri
         val m = meta
         if (loading) {
-            Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = HandyColors.Accent) }
+            Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { com.handytools.app.ui.Coming() }
         } else if (u != null && m != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
             FileShown(u, m)
@@ -147,7 +148,7 @@ fun FilePreview(uri: Uri) {
     var meta by remember(uri) { mutableStateOf<FileViewer.Meta?>(null) }
     LaunchedEffect(uri) { meta = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, uri) }.getOrNull() } }
     val m = meta
-    if (m == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (m == null) { com.handytools.app.ui.Coming(); return }
     FileShown(uri, m)
 }
 
@@ -270,7 +271,7 @@ private fun ImageRenderer(uri: Uri) {
     ) {
         when {
             b != null -> Image(b.asImageBitmap(), "Image preview", Modifier.fillMaxWidth().graphicsLayer(scaleX = scale, scaleY = scale, translationX = ox, translationY = oy))
-            !done -> CircularProgressIndicator(color = HandyColors.Accent)
+            !done -> com.handytools.app.ui.Coming()
             else -> Text(com.handytools.app.I18n.t("This file looks damaged or uses a very rare format this phone can't open — try “Open with” above."), style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(24.dp))
         }
     }
@@ -298,6 +299,7 @@ private fun PdfView(uri: Uri) {
     }
     LaunchedEffect(uri, page) {
         problem = null
+        bmp = null
         bmp = withContext(Dispatchers.IO) {
             val r = openRenderer()
             if (r == null) { problem = "This PDF can't be opened on this phone's viewer."; return@withContext null }
@@ -326,10 +328,10 @@ private fun PdfView(uri: Uri) {
         }
     }
     val b = bmp
-    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp, max = 560.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
-        if (b != null) Image(b.asImageBitmap(), "PDF page ${page + 1}", Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
+    Box(Modifier.fillMaxWidth().heightIn(min = 240.dp, max = 560.dp).clip(RoundedCornerShape(12.dp)).background(if (b != null) Color.White else MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
+        if (b != null) Image(b.asImageBitmap(), "PDF page ${page + 1}", Modifier.testTag("pdf-page").fillMaxWidth().verticalScroll(rememberScrollState()))
         else if (problem != null) Text(problem ?: "", style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(16.dp))
-        else CircularProgressIndicator(color = HandyColors.Accent)
+        else com.handytools.app.ui.Coming()
     }
     if (count > 0) {
         Spacer(Modifier.height(8.dp))
@@ -351,7 +353,7 @@ private fun TextRenderer(uri: Uri, kind: FileViewer.Kind) {
         text = r.first; truncated = r.second
     }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (t == null) { com.handytools.app.ui.Coming(); return }
     MonoPanel(t, lineNumbers = kind == FileViewer.Kind.TEXT)
     if (truncated) NoteText(com.handytools.app.I18n.t("Showing the first part of a large file."))
 }
@@ -362,26 +364,32 @@ private fun CsvRenderer(uri: Uri) {
     var rows by remember(uri) { mutableStateOf<List<List<String>>?>(null) }
     LaunchedEffect(uri) { rows = withContext(Dispatchers.IO) { FileViewer.csvRows(ctx, uri) } }
     val data = rows
-    if (data == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (data == null) { com.handytools.app.ui.Coming(); return }
+    TableView(data)
+}
+
+/** Rows and columns, each column as wide as what's in it, so a small sheet fits the page without scrolling sideways. */
+@Composable
+private fun TableView(data: List<List<String>>) {
     if (data.isEmpty()) { NoteText(com.handytools.app.I18n.t("No rows found.")); return }
     val scrollV = rememberScrollState(); val scrollH = rememberScrollState()
-    Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(scrollV)) {
+    val columns = data.take(200).maxOf { it.size }
+    val wide = remember(data) { (0 until columns).map { c -> (data.take(200).maxOf { it.getOrNull(c)?.length ?: 0 } * 8 + 14).coerceIn(44, 220).dp } }
+    Box(Modifier.fillMaxWidth().heightIn(max = 460.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).testTag("table-view").verticalScroll(scrollV)) {
         Column(Modifier.horizontalScroll(scrollH).padding(8.dp)) {
-            data.forEachIndexed { ri, row ->
+            data.take(500).forEachIndexed { ri, row ->
                 Row {
-                    row.forEach { cell ->
-                        Text(
-                            cell, style = MaterialTheme.typography.bodySmall,
-                            fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
+                    row.forEachIndexed { c, cell ->
+                        Text(cell, style = MaterialTheme.typography.bodySmall, fontWeight = if (ri == 0) FontWeight.SemiBold else FontWeight.Normal,
                             color = if (ri == 0) HandyColors.Accent else MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1, modifier = Modifier.width(130.dp).padding(horizontal = 6.dp, vertical = 4.dp)
-                        )
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(wide.getOrElse(c) { 120.dp }).padding(horizontal = 6.dp, vertical = 5.dp))
                     }
                 }
             }
         }
     }
-    NoteText("${data.size} row${if (data.size == 1) "" else "s"} · scroll sideways for more columns.")
+    val n = (data.size - 1).coerceAtLeast(0)
+    NoteText("$n " + com.handytools.app.I18n.t(if (n == 1) "row" else "rows") + (if (scrollH.maxValue > 0) " · " + com.handytools.app.I18n.t("scroll sideways for more columns") else ""))
 }
 
 /** What's inside an archive (the iPhone's, 10 Dec — Manan: "preview all the files inside, select several, save and share
@@ -403,7 +411,7 @@ private fun ArchiveRenderer(uri: Uri) {
     val openRoute = com.handytools.app.LocalOpenTool.current
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
-    if (list == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (list == null) { com.handytools.app.ui.Coming(); return }
     val files = list.filter { !it.isDir }.take(1000)
     fun isPic(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic")
     fun isVid(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "3gp", "webm", "mkv")
@@ -553,7 +561,7 @@ private fun ArchiveRenderer(uri: Uri) {
         when {
             pb != null -> Image(pb.asImageBitmap(), pn, Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(10.dp)).background(HandyColors.SurfaceDark))
             pt != null -> MonoPanel(pt.take(60_000), maxHeight = 320)
-            else -> CircularProgressIndicator(color = HandyColors.Accent)
+            else -> com.handytools.app.ui.Coming()
         }
     }
 }
@@ -572,7 +580,7 @@ private fun SqliteRenderer(uri: Uri) {
         tables = if (f != null) withContext(Dispatchers.IO) { FileViewer.sqliteTables(f) } else emptyList()
     }
     val tl = tables
-    if (tl == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (tl == null) { com.handytools.app.ui.Coming(); return }
     if (tl.isEmpty()) { NoteText(com.handytools.app.I18n.t("No readable tables (the file may be encrypted or not a database).")); return }
     SectionLabel("${tl.size} table${if (tl.size == 1) "" else "s"}")
     com.handytools.app.ui.ChipRow {
@@ -609,7 +617,7 @@ private fun ApkRenderer(uri: Uri) {
     }
     val a = info
     if (failed) { NoteText(com.handytools.app.I18n.t("Couldn't parse this APK.")); return }
-    if (a == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (a == null) { com.handytools.app.ui.Coming(); return }
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             kv("App", a.label); kv("Package", a.pkg); kv("Version", "${a.versionName} (${a.versionCode})")
@@ -660,7 +668,7 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     val alreadyConverted = remember(uri) { LegacyVideo.available && LegacyJobs.get(uri)?.output != null }
     var old by remember(uri) { mutableStateOf<Boolean?>(if (alreadyConverted) true else null) }
     LaunchedEffect(uri) { if (!alreadyConverted) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
-    if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (old == null && LegacyVideo.available) { com.handytools.app.ui.Coming(); return }
     // Old/odd formats the system decoder can't read: Tenzy's own on-the-fly reader plays them in-app.
     if (old == true) { LegacyVideoPlayer(uri, m.name) { CantPlayCard(uri, m) }; return }
     // 19 Dec: a standard, decodable video (mp4/mov/webm/…) now PLAYS IN-APP on a SurfaceView, hardware-decoded and
@@ -715,7 +723,7 @@ private fun ModernVideoPlayer(uri: Uri, fallback: @Composable () -> Unit) {
                 })
             }
         }, modifier = Modifier.fillMaxWidth())
-        if (state == 0) CircularProgressIndicator(color = HandyColors.Accent)
+        if (state == 0) com.handytools.app.ui.Coming()
         if (state == 2 || state == 3) Icon(Icons.Outlined.PlayArrow, com.handytools.app.I18n.t("Play"), Modifier.size(56.dp), tint = HandyColors.Accent)
     }
     Spacer(Modifier.height(8.dp))
@@ -757,7 +765,7 @@ private fun EbookRenderer(uri: Uri) {
     var text by remember(uri) { mutableStateOf<String?>(null) }
     LaunchedEffect(uri) { text = withContext(Dispatchers.IO) { FileViewer.ebookText(ctx, uri) } }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (t == null) { com.handytools.app.ui.Coming(); return }
     Box(
         Modifier.fillMaxWidth().heightIn(max = 520.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
@@ -772,9 +780,14 @@ private fun EbookRenderer(uri: Uri) {
 private fun DocRenderer(uri: Uri) {
     val ctx = LocalContext.current
     var text by remember(uri) { mutableStateOf<String?>(null) }
-    LaunchedEffect(uri) { text = withContext(Dispatchers.IO) { FileViewer.officeText(ctx, uri) } }
+    var rows by remember(uri) { mutableStateOf<List<List<String>>?>(null) }
+    LaunchedEffect(uri) {
+        val sheet = withContext(Dispatchers.IO) { FileViewer.sheetRows(ctx, uri) }
+        if (!sheet.isNullOrEmpty()) rows = sheet else text = withContext(Dispatchers.IO) { FileViewer.officeText(ctx, uri) }
+    }
+    rows?.let { TableView(it); return }
     val t = text
-    if (t == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (t == null) { com.handytools.app.ui.Coming(); return }
     Box(
         Modifier.fillMaxWidth().heightIn(max = 520.dp).clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
@@ -804,10 +817,10 @@ private fun BinaryRenderer(uri: Uri, name: String) {
     Spacer(Modifier.height(8.dp))
     if (!showStrings) {
         val h = hex
-        if (h == null) CircularProgressIndicator(color = HandyColors.Accent) else MonoPanel(h)
+        if (h == null) com.handytools.app.ui.Coming() else MonoPanel(h)
     } else {
         val s = strings
-        if (s == null) CircularProgressIndicator(color = HandyColors.Accent)
+        if (s == null) com.handytools.app.ui.Coming()
         else MonoPanel(if (s.isEmpty()) "(no printable strings found)" else s.joinToString("\n"))
     }
     Spacer(Modifier.height(10.dp))

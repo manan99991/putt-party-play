@@ -399,7 +399,7 @@ fun ConverterToolScreen() {
         if (working) {
             Spacer(Modifier.height(HandyTokens.Space12))
             val p = progress
-            if (p != null) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
+            if (p != null) com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
             else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
             val pct = progress
             if (pct != null) NoteText("${(pct * 100).toInt()}%")

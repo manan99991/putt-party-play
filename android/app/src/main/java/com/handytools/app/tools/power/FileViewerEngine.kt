@@ -665,6 +665,14 @@ object FileViewer {
         } else null
     }.getOrNull()
 
+    /** The first sheet of an Excel file as rows of cells: words, numbers and dates as a person reads them. Null when it isn't one. */
+    fun sheetRows(ctx: Context, uri: Uri, most: Int = 2000): List<List<String>>? = runCatching {
+        fun part(n: String) = zipEntryBytes(ctx, uri, n, 12_000_000)?.toString(Charsets.UTF_8)
+        val names = zipEntries(ctx, uri).map { it.name }
+        val sheet = names.filter { it.startsWith("xl/worksheets/sheet", true) && it.endsWith(".xml", true) }.minByOrNull { Regex("(\\d+)\\.xml").find(it)?.groupValues?.get(1)?.toIntOrNull() ?: 99 } ?: return null
+        SheetXml.rows(part(sheet) ?: return null, part("xl/sharedStrings.xml"), part("xl/styles.xml"), most)
+    }.getOrNull()
+
     /** Word / PowerPoint / Excel / OpenDocument: pull the readable text out of the right XML parts and
      *  return it in reading order. Keeps the File Viewer's promise — read the content, don't just list it. */
     fun officeText(ctx: Context, uri: Uri): String {

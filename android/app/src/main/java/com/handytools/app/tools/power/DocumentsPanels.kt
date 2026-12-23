@@ -288,7 +288,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
     if (st.indexing) {
         Spacer(Modifier.height(10.dp))
         val frac = if (st.total > 0) st.done.toFloat() / st.total else 0f
-        if (st.total > 0) LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
+        if (st.total > 0) com.handytools.app.ui.ThinBar(progress = { frac }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
         else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
         Text(
             if (st.total > 0) "Indexing ${st.done} of ${st.total}${if (st.progress.isNotEmpty()) " · ${st.progress}" else ""}" else st.progress,

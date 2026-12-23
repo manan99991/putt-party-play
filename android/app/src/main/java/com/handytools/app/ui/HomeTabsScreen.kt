@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -231,7 +232,7 @@ private fun routeTint(route: String, fallback: Color): Color =
         ?: if (fallback != Color.Unspecified) fallback else Color(0xFF7B5CFF)
 
 /** One icon set for every tile (12 Dec: Home mixed flat outlines, 3D pictures and a bare "P"). */
-private fun routeIcon(route: String): ImageVector? = when (route) {
+internal fun routeIcon(route: String): ImageVector? = when (route) {
     "fixit" -> Icons.Outlined.Build
     "parksign" -> Icons.Outlined.LocalParking
     "docs" -> Icons.Outlined.DocumentScanner
@@ -363,6 +364,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             }
         }
         Spacer(Modifier.height(HandyTokens.Space8))
+        if (com.handytools.app.tools.KeptPages.ready != null) { com.handytools.app.tools.ReadyLine { onOpen(it) }; Spacer(Modifier.height(HandyTokens.Space8)) }
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
@@ -409,8 +411,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Box(Modifier.size(44.dp).clip(CircleShape).background(Color(0xFF7B5CFF)).clickable { onOpen("procam") }.testTag("home-camera"),
                     contentAlignment = Alignment.Center) { Icon(Icons.Outlined.CameraAlt, I18n.t("Camera"), tint = Color.White) }
             }
-            if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
+            if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill"), fontSize = 12.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
         }
         Spacer(Modifier.height(HandyTokens.Space8))
 
@@ -454,7 +455,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // so the whole page lands inside a normal phone; verticalScroll stays only as the fallback for genuinely small
         // screens (iPhone parity — FitSteps scales to fit and falls back to scrolling only when it can't), so every tool
         // stays reachable and nothing is clipped.
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (roomy()) 12.dp else 6.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -468,7 +469,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             HomeSection("Today for you")
             var todayTick by remember { mutableStateOf(0) }
             val parkedAt = remember(todayTick) { ForYouAndroid.parkedAt(ctx) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TodayCard(
                     art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.25f).testTag("today-car"),
                     title = if (parkedAt != null) I18n.t("Your car is parked") else I18n.t("Find my car"),
@@ -506,7 +507,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val premium = com.handytools.app.ToolsOpen.watch()
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
             HomeShelves.mostLoved.take(3).chunked(3).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { m ->
                         LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }
                     }
@@ -520,14 +521,14 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF7B5CFF).copy(alpha = 0.35f), MaterialTheme.colorScheme.surface)))
                     .border(1.dp, Color(0xFF7B5CFF).copy(alpha = 0.45f), RoundedCornerShape(18.dp)).clickable { onOpen(t.route) }
-                    .padding(horizontal = 12.dp, vertical = 8.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
+                    .padding(horizontal = 12.dp, vertical = if (roomy()) 14.dp else 8.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
                     val res = artRes(t.art)
                     if (res != 0) Image(painterResource(res), null, Modifier.size(46.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
-                        Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(I18n.t(t.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        Text(I18n.t(t.why), fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
                     }
                     Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 8.dp))
@@ -778,7 +779,7 @@ fun BusinessSwitchRow() {
     var on by remember { mutableStateOf(HomeShelves.businessOn(ctx)) }
     fun set(v: Boolean) { on = v; HomeShelves.setBusiness(ctx, v) }
     // The same tile, indent and size as the rows above it.
-    Row2(Icons.Outlined.Work, 0xFFF97316, I18n.t("I run a small business"), I18n.t("Invoices, expenses and customers on Home"), modifier = Modifier.testTag("settings-business"),
+    Row2(Icons.Outlined.Work, 0xFFF97316, I18n.t("I run a small business"), I18n.t("Invoices, expenses, customers"), modifier = Modifier.testTag("settings-business"),
         trailing = { androidx.compose.material3.Switch(checked = on, onCheckedChange = { set(it) }) }) { set(!on) }
 }
 
@@ -808,23 +809,27 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
     }
 }
 
+/** A tall phone has room under Home's rows: they grow to use it. */
+@Composable
+private fun roomy(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenHeightDp >= 760 && it.fontScale < 1.2f }
+
 /** A "Most loved" tile: a big colourful badge, the job in plain words, a one-line hint, and a lock for Pro. */
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Box(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.heightIn(min = if (roomy()) 138.dp else 104.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val art = artRes(ART[m.route])
-            if (art != 0) Image(painterResource(art), null, Modifier.size(42.dp))
+            if (art != 0) Image(painterResource(art), null, Modifier.size(if (roomy()) 58.dp else 42.dp))
             else Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
                 contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(22.dp)) }
             Column {
-                Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onSurface)
-                Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+                Text(I18n.t(m.hint), fontSize = 11.sp, lineHeight = 13.sp, color = Handy.palette.textSecondary)
             }
         }
         // The Pro badge sits on the corner, over the card, so it is always one short pill.
@@ -839,7 +844,7 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
 internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
-    Column(modifier.height(96.dp).clip(RoundedCornerShape(18.dp))
+    Column(modifier.heightIn(min = if (roomy()) 118.dp else 96.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {
@@ -848,8 +853,8 @@ internal fun TodayCard(art: String, tint: Color, title: String, line: String, bu
             if (res != 0) Image(painterResource(res), null, Modifier.size(40.dp))
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
-                Text(line, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary, lineHeight = 13.sp)
+                Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text(line, fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 13.sp)
             }
         }
         Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,

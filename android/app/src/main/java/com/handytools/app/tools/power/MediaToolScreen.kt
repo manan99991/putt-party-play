@@ -559,7 +559,7 @@ fun MediaToolScreen() {
                 QuotaNote(room, if (hasVideo) "videos" else "photos")
                 Spacer(Modifier.height(12.dp))
                 if (working && hasVideo) {
-                    LinearProgressIndicator(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
+                    com.handytools.app.ui.ThinBar(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
                     Text("Transcoding on the phone… ${((progress ?: 0f) * 100).toInt()}%", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
                 }
                 if (hasVideo && (queue.isNotEmpty() || batchRun)) {
@@ -674,7 +674,7 @@ fun MediaToolScreen() {
                 QuotaNote(room, if (needsVideo) "videos" else "photos")
                 Spacer(Modifier.height(12.dp))
                 if (working && needsVideo && progress != null) {
-                    LinearProgressIndicator(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
+                    com.handytools.app.ui.ThinBar(progress = { progress ?: 0f }, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(10.dp))
                 }
                 HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working && room && (if (needsVideo) hasVideo else hasPhoto)) { convert() }

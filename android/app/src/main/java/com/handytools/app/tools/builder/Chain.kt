@@ -295,6 +295,12 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     /** What step [i] is given when every step before it runs. */
     fun given(i: Int): Kind = steps.take(i).fold(start) { k, s -> s.gives(k) ?: s.block.gives }
 
+    /** What the result file is called: the person's own pattern, else what it is ("Receipts 2026-12-23.xlsx"), else the tool's name. */
+    fun outName(ext: String, day: java.util.Date = java.util.Date()): String {
+        val receipts = steps.any { it.block == Block.EXPENSE_ROW || it.block == Block.PULL_RECEIPT } && ext in listOf("xlsx", "csv")
+        return TextTidy.fileName(fileName.ifBlank { if (receipts) com.handytools.app.I18n.t("Receipts") + " {date}" else "" }, name, day, ext = ext)
+    }
+
     /** The same tool for something of [kind]: one that starts with text first reads the words in the photo, PDF or recording. */
     fun fitted(kind: Kind): Chain {
         if (steps.isEmpty() || start != Kind.TEXT) return this

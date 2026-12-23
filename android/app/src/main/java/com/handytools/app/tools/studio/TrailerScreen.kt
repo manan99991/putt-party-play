@@ -93,7 +93,7 @@ fun TrailerScreen() {
             HPrimaryButton(I18n.t("Make my trailer"), Modifier.testTag("trailer-make"), enabled = working == null) { make() }
             if (working != null) {
                 Spacer(Modifier.height(HandyTokens.Space8))
-                LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
                 Text(I18n.t("Making your trailer…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
             }

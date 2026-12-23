@@ -409,7 +409,7 @@ private fun Hud(metric: Boolean, onClose: () -> Unit) {
     var mirrored by remember { mutableStateOf(true) }
     val fix by GpsFeed.fix
     GpsFeed.tripTick.intValue   // read so the page redraws on every fix
-    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    com.handytools.app.ui.SolidDialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val view = LocalView.current
         DisposableEffect(Unit) {
             val w = (view.parent as? DialogWindowProvider)?.window

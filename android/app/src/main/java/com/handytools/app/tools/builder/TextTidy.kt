@@ -159,7 +159,7 @@ object TextTidy {
             .filter { it !in "/\\:*?\"<>|" && !it.isISOControl() }
             .trim { it.isWhitespace() || it == '.' }
         if (base.length > 80) base = base.take(80).trim()
-        if (base.isEmpty()) base = if (index == null) "Tenzy-result" else "Tenzy"
+        if (base.isEmpty()) base = tool.filter { it !in "/\\:*?\"<>|" && !it.isISOControl() }.trim { it.isWhitespace() || it == '.' }.take(60).ifEmpty { if (index == null) "Tenzy-result" else "Tenzy" }
         return base + (index?.let { "-$it" } ?: "") + "." + ext
     }
 

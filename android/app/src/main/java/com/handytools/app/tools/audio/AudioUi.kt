@@ -186,7 +186,7 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
                     Text(t("Recording") + "  " + AudioMath.clock((now - recorder.startedAt) / 1000.0), fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface)
                     Spacer(Modifier.width(12.dp))
-                    LinearProgressIndicator(progress = { recorder.level.coerceIn(0f, 1f) }, Modifier.weight(1f).height(6.dp), color = HandyColors.Accent)
+                    com.handytools.app.ui.ThinBar(progress = { recorder.level.coerceIn(0f, 1f) }, Modifier.weight(1f).height(6.dp), color = HandyColors.Accent)
                 }
                 HPrimaryButton("Stop and use it", icon = Icons.Outlined.Stop) {
                     val f = recorder.stop()
@@ -330,7 +330,7 @@ fun ProgressCard(state: AudioJobs.State) {
                 Text(t(state.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Text("${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
-            LinearProgressIndicator(progress = { state.progress.coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = HandyColors.Accent)
+            com.handytools.app.ui.ThinBar(progress = { state.progress.coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = HandyColors.Accent)
             Text(if (left != null) t("About") + " " + AudioMath.clock(left / 1000.0 + 1) + " " + t("left") else t("Working") + " · " + AudioMath.clock(elapsed / 1000.0),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Text(t("You can leave this page. It keeps going and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
@@ -391,7 +391,7 @@ fun PlayRow(file: File, label: String = "Play preview") {
         Column(Modifier.weight(1f)) {
             Text(t(if (p.playing) "Playing…" else label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(progress = { p.position }, Modifier.fillMaxWidth().height(4.dp), color = HandyColors.Accent)
+            com.handytools.app.ui.ThinBar(progress = { p.position }, Modifier.fillMaxWidth().height(4.dp), color = HandyColors.Accent)
         }
     }
 }

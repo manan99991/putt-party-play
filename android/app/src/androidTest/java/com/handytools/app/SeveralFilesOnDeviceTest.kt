@@ -42,7 +42,10 @@ import com.handytools.app.tools.builder.ChainStore
 import com.handytools.app.tools.builder.Kind
 import com.handytools.app.tools.power.ManyPlan
 import org.junit.After
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -131,11 +134,13 @@ class SeveralFilesOnDeviceTest {
         assertTrue("reading the receipts comes before any other job", card.top < firstJob)
         shot("several-receipts-2-found")
         tap("receipts-to-excel"); until { LookFirst.files.isNotEmpty() }
-        val f = LookFirst.files.single(); assertEquals("xlsx", f.extension); check(rows(f)); shot("several-receipts-3-excel")
+        val f = LookFirst.files.single(); assertEquals("xlsx", f.extension); check(rows(f))
+        until { there("table-view") && says("HARBOUR CAFE") && says("22.44") && says("Merchant") }; assertFalse("the sheet itself is shown", says("no readable text")); solid(); shot("several-receipts-3-excel")
         rule.runOnUiThread { LookFirst.show(emptyList(), "*/*") }
         tap("receipts-to-sheet"); until { there("receipts-said") }
         assertEquals(4, com.handytools.app.tools.builder.TextTidy.sheetRows(PaperFinds.expenseSheet(ctx).readText()))
-        tap("receipts-to-sheet"); assertEquals("adding twice adds nothing", 4, com.handytools.app.tools.builder.TextTidy.sheetRows(PaperFinds.expenseSheet(ctx).readText()))
+        assertTrue(says("4 receipts added to")); assertTrue("the sheet can be opened from here", there("receipts-open-sheet")); assertEquals("My stuff counts it", 1, com.handytools.app.ui.MyStuffCounts.now(ctx).sheets)
+        assertEquals("adding twice adds nothing", 0, PaperFinds.addToSheet(ctx, slips.map { PaperFinds.Receipt("x" + it.shop, it.shop, it.total, java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(it.date)!!.time, it.tax, dated = true) }).rows)
         shot("several-receipts-4-added")
     }
 
@@ -171,12 +176,37 @@ class SeveralFilesOnDeviceTest {
         shot("one-receipt")
     }
 
+    /** The page behind can't be seen through what's over it: the ground is painted, whole. */
+    private fun solid() { until { there("solid") } }
+    /** A picture that is really there: it has light and dark in it, not one flat colour with a dot. */
+    private fun drawn(tag: String) {
+        until(30_000) { there(tag) }; val b = rule.onNodeWithTag(tag).captureToImage().asAndroidBitmap(); var light = 0; var dark = 0; var n = 0
+        for (x in 0 until b.width step 5) for (y in 0 until b.height step 5) { val c = b.getPixel(x, y); val l = (Color.red(c) + Color.green(c) + Color.blue(c)) / 3; n++; if (l > 220) light++; if (l < 110) dark++ }
+        assertTrue("$tag shows a page: $light light, $dark dark of $n", light > n / 4 && dark > n / 1000)
+    }
+    /** Word, PowerPoint, Excel as others make it (shared words, a date, a gap) and CSV: their own words are on the page before saving. */
+    @Test fun documentsAreShownBeforeTheyAreSaved() {
+        fun zip(name: String, vararg parts: Pair<String, String>) = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, name).also { f -> java.util.zip.ZipOutputStream(FileOutputStream(f)).use { z -> parts.forEach { (n, x) -> z.putNextEntry(java.util.zip.ZipEntry(n)); z.write(x.toByteArray()); z.closeEntry() } } }
+        val types = "[Content_Types].xml" to "<Types/>"
+        val files = listOf(
+            zip("letter.docx", types, "word/document.xml" to "<w:document><w:body><w:p><w:r><w:t>Dear neighbour</w:t></w:r></w:p></w:body></w:document>") to "Dear neighbour",
+            zip("talk.pptx", types, "ppt/slides/slide1.xml" to "<p:sld><a:p><a:r><a:t>Garden plans</a:t></a:r></a:p></p:sld>") to "Garden plans",
+            zip("budget.xlsx", types, "xl/sharedStrings.xml" to "<sst><si><t>Rent</t></si><si><t>Due</t></si></sst>", "xl/styles.xml" to "<styleSheet><cellXfs><xf numFmtId=\"0\"/><xf numFmtId=\"14\"/></cellXfs></styleSheet>",
+                "xl/worksheets/sheet1.xml" to "<worksheet><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"C1\" t=\"s\"><v>1</v></c></row><row r=\"2\"><c r=\"A2\"><v>1450.5</v></c><c r=\"C2\" s=\"1\"><v>46023</v></c></row></sheetData></worksheet>") to "2026-01-01",
+            File(File(ctx.cacheDir, "several"), "list.csv").also { it.writeText("Name,Town\nMaya,Springfield\n") } to "Springfield")
+        open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", "home"))
+        for ((f, words) in files) {
+            rule.runOnUiThread { LookFirst.show(f, "*/*") }; until { there("look-first") && says(words) }; assertFalse(f.name, says("no readable text")); solid(); shot("look-first-${f.extension}")
+            rule.runOnUiThread { LookFirst.show(emptyList(), "*/*") }; rule.waitForIdle()
+        }
+    }
+
     private fun newest(ext: String, since: Long): File? = ctx.cacheDir.listFiles()!!.filter { it.extension == ext && it.lastModified() >= since - 1000 && it.length() > 0 }.maxByOrNull { it.lastModified() }
     private fun pages(f: File) = ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { d -> PdfRenderer(d).use { it.pageCount } }
 
     @Test fun fourPhotosBecomeOnePdf() {
         val t = System.currentTimeMillis(); share(receipts()); tap("job-onepdf")
-        until(120_000) { newest("pdf", t)?.let { pages(it) == 4 } == true }; shot("several-one-pdf")
+        until(120_000) { newest("pdf", t)?.let { pages(it) == 4 } == true }; assertEquals("Make one PDF.pdf", newest("pdf", t)!!.name); drawn("pdf-page"); shot("several-one-pdf")
     }
     @Test fun leavingOneOutLeavesItOut() {
         val t = System.currentTimeMillis(); share(receipts()); until { there("thumb-tick-1") }; tap("thumb-tick-1"); shot("several-one-left-out"); tap("job-onepdf")
@@ -184,10 +214,10 @@ class SeveralFilesOnDeviceTest {
     }
     @Test fun twoPdfsBecomeOne() {
         fun pdf(name: String, n: Int) = File(File(ctx.cacheDir, "several").also { it.mkdirs() }, name).also { f ->
-            val d = PdfDocument(); for (i in 1..n) { val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, i).create()); p.canvas.drawText("$name page $i", 60f, 90f, Paint().apply { textSize = 24f }); d.finishPage(p) }
+            val d = PdfDocument(); for (i in 1..n) { val p = d.startPage(PdfDocument.PageInfo.Builder(595, 842, i).create()); p.canvas.drawText("$name page $i", 60f, 90f, Paint().apply { textSize = 44f }); d.finishPage(p) }
             FileOutputStream(f).use { d.writeTo(it) }; d.close() }
-        val t = System.currentTimeMillis(); share(listOf(pdf("first.pdf", 2), pdf("second.pdf", 3))); tap("job-joinpdfs")
-        until(120_000) { newest("pdf", t)?.let { pages(it) == 5 } == true }; shot("several-pdfs-joined")
+        val t = System.currentTimeMillis(); share(listOf(pdf("first.pdf", 2), pdf("second.pdf", 3))); until { says("first.pdf") && says("second.pdf") }; Thread.sleep(2_000); shot("several-pdfs"); tap("job-joinpdfs")
+        until(120_000) { newest("pdf", t)?.let { pages(it) == 5 } == true }; drawn("pdf-page"); shot("several-pdfs-joined")
     }
     @Test fun fourPhotosBecomeACollage() {
         share(receipts()); until(120_000) { there("receipt-row-3") && !there("pile-reading") }; tap("job-collage"); until(90_000) { there("collage-make") || there("collage-save") }
@@ -223,7 +253,7 @@ class SeveralFilesOnDeviceTest {
         rule.onNodeWithTag("describe-field").performTextInput("read my receipts into Excel"); shot("builder-four-picked"); tap("these-build")
         until { says("Name your tool") || says("Save") }; rule.onAllNodesWithText("Save").onFirst().performScrollTo().performClick()
         until(150_000) { File(ctx.cacheDir.path).listFiles()!!.any { it.extension == "xlsx" && it.length() > 0 } }
-        shot("builder-four-in-one-sheet")
+        until { there("table-view") && says("CORNER MARKET") }; shot("builder-four-in-one-sheet"); assertTrue("named for what it is", ctx.cacheDir.listFiles()!!.any { it.name.matches(Regex("Receipts \\d{4}-\\d{2}-\\d{2}\\.xlsx")) })
         check(rows(ctx.cacheDir.listFiles()!!.filter { it.extension == "xlsx" }.maxByOrNull { it.lastModified() }!!))
         assertEquals("the tool is kept", 1, ChainStore.load(ctx).size)
     }

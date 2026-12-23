@@ -41,7 +41,7 @@ fun nativeName(code: String): String = Locale.forLanguageTag(code).let { l -> l.
  */
 @Composable
 fun FaceToFace(me: String, them: String, forMe: String?, forThem: String?, speaking: String?, problem: String?, onTalk: (String) -> Unit, onClose: () -> Unit) {
-    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    com.handytools.app.ui.SolidDialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val view = LocalView.current
         DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {

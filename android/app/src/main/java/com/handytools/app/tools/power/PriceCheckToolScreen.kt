@@ -197,7 +197,7 @@ private fun CartPanel() {
                         Text(t(if (left < 0) "Over budget by" else "Left to spend"), Modifier.weight(1f), fontSize = 13.sp, color = Handy.palette.textSecondary)
                         Text(money(abs(left)), Modifier.testTag("cart-left"), color = if (left < 0) MaterialTheme.colorScheme.error else HandyColors.Accent)
                     }
-                    LinearProgressIndicator(progress = { if (b > 0) (total / b).toFloat().coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth(),
+                    com.handytools.app.ui.ThinBar(progress = { if (b > 0) (total / b).toFloat().coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth(),
                         color = if (left < 0) MaterialTheme.colorScheme.error else HandyColors.Accent)
                 }
             }

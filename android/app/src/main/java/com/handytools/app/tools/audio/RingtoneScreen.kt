@@ -136,7 +136,7 @@ fun RingtoneScreen() {
                         HCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Caption(t("Reading the clip…"))
-                                LinearProgressIndicator(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
+                                com.handytools.app.ui.ThinBar(progress = { reading }, Modifier.fillMaxWidth(), color = HandyColors.Accent)
                             }
                         }
                     }

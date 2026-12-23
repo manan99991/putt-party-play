@@ -188,7 +188,7 @@ fun AnimateScreen() {
         Spacer(Modifier.size(16.dp))
         val p = progress
         if (p != null) {
-            LinearProgressIndicator(progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth())
+            com.handytools.app.ui.ThinBar(progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Stop")) { cancel = true }
         } else {

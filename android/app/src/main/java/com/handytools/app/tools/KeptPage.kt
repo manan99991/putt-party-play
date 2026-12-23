@@ -119,12 +119,11 @@ fun rememberKeptPage(route: String): KeptPage {
     return page
 }
 
-/** "Make a GIF is finished. Open": shown over whatever page is open, only for a job finished elsewhere. Goes by itself. */
+/** "Make a GIF is finished. Open": a card on Home for a job that finished while its page was closed. It never lies over another page. */
 @Composable
 fun ReadyLine(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     val r = KeptPages.ready ?: return
-    LaunchedEffect(r) { kotlinx.coroutines.delay(12_000); if (KeptPages.ready == r) KeptPages.ready = null }
-    Row(modifier.navigationBarsPadding().padding(12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(HandyColors.Accent)
+    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(HandyColors.Accent)
         .clickable { KeptPages.ready = null; onOpen(r) }.padding(horizontal = 16.dp, vertical = 14.dp).testTag("ready-line"), verticalAlignment = Alignment.CenterVertically) {
         Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = HandyColors.OnAccent, fontSize = 15.sp, maxLines = 1)
         Text(I18n.t("Open"), color = HandyColors.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold)

@@ -384,10 +384,6 @@ class MainActivity : ComponentActivity() {
                 }
                 // Someone who had medicines saved is told once, before anything else, that the reminders have stopped.
                 com.handytools.app.tools.notice.OldMedicinesNotice { nav.navigate("oldmedicines") { launchSingleTop = true } }
-                // A video or other long job that finished while they were on another page.
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
-                    com.handytools.app.tools.ReadyLine { r -> nav.navigate(r) { launchSingleTop = true } }
-                }
                 // What a tool made, seen before it's saved or shared.
                 com.handytools.app.tools.LookFirstHost()
                 // After any delete: where it went and that it can come back (overlays every screen).

@@ -80,7 +80,7 @@ fun WorkProgress(label: String, done: Int = 0, total: Int = 0, startedAt: Long =
     LaunchedEffect(startedAt) { while (true) { now = System.currentTimeMillis(); delay(1000) } }
     val elapsed = (now - startedAt).coerceAtLeast(0)
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("work-progress")) {
-        if (total > 0) LinearProgressIndicator(progress = { (done.toFloat() / total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+        if (total > 0) com.handytools.app.ui.ThinBar(progress = { (done.toFloat() / total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
         else LinearProgressIndicator(Modifier.fillMaxWidth())
         Spacer(Modifier.height(6.dp))
         Row {

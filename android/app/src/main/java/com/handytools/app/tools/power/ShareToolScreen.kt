@@ -246,7 +246,7 @@ private fun ShareSendPanel(st: ShareSendState) {
             SelectionContainer { Text(link, fontFamily = FontFamily.Monospace, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             Spacer(Modifier.height(10.dp))
             val frac = if (st.size > 0) (st.sent.toFloat() / st.size).coerceIn(0f, 1f) else if (st.phase == 4) 1f else 0f
-            LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = if (st.phase == 4) HandyColors.Success else HandyColors.Accent)
+            com.handytools.app.ui.ThinBar(progress = { frac }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = if (st.phase == 4) HandyColors.Success else HandyColors.Accent)
             Spacer(Modifier.height(6.dp))
             Text(
                 when (st.phase) {

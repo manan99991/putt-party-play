@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.Font
@@ -70,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.handytools.app.R
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.ui.draw.shadow
@@ -214,19 +216,20 @@ private fun Typography.withFont(f: FontFamily) = Typography(
 )
 
 private val base = Typography()
+// Line heights in em: a page that sets its own bigger or smaller letters keeps lines that don't run into each other.
 private val HandyTypography = Typography(
-    displayLarge = base.displayLarge.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineMedium = base.headlineMedium.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineLarge = base.headlineLarge.copy(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
-    headlineSmall = base.headlineSmall.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    titleLarge = base.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    titleMedium = base.titleMedium.copy(fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
-    bodyLarge = base.bodyLarge.copy(fontSize = 16.sp, lineHeight = 23.sp),
-    bodyMedium = base.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-    bodySmall = base.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-    labelLarge = base.labelLarge.copy(fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = base.labelMedium.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
-    labelSmall = base.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
+    displayLarge = base.displayLarge.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineMedium = base.headlineMedium.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineLarge = base.headlineLarge.copy(fontSize = 34.sp, lineHeight = 1.176.em, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
+    headlineSmall = base.headlineSmall.copy(fontSize = 22.sp, lineHeight = 1.273.em, fontWeight = FontWeight.SemiBold),
+    titleLarge = base.titleLarge.copy(fontSize = 22.sp, lineHeight = 1.273.em, fontWeight = FontWeight.SemiBold),
+    titleMedium = base.titleMedium.copy(fontSize = 17.sp, lineHeight = 1.353.em, fontWeight = FontWeight.SemiBold),
+    bodyLarge = base.bodyLarge.copy(fontSize = 16.sp, lineHeight = 1.438.em),
+    bodyMedium = base.bodyMedium.copy(fontSize = 15.sp, lineHeight = 1.467.em),
+    bodySmall = base.bodySmall.copy(fontSize = 13.sp, lineHeight = 1.385.em),
+    labelLarge = base.labelLarge.copy(fontSize = 16.sp, lineHeight = 1.438.em, fontWeight = FontWeight.SemiBold),
+    labelMedium = base.labelMedium.copy(fontSize = 13.sp, lineHeight = 1.385.em, fontWeight = FontWeight.Medium),
+    labelSmall = base.labelSmall.copy(fontSize = 12.sp, lineHeight = 1.333.em, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp)
 ).withFont(Nunito)
 
 // ---------------------------------------------------------------------------------------------
@@ -313,8 +316,8 @@ private fun schemeFor(t: ResolvedTokens) =
         background = t.bg, onBackground = t.textPrimary,
         surface = t.surface, onSurface = t.textPrimary,
         surfaceVariant = t.surfaceRaised, onSurfaceVariant = t.textSecondary,
-        surfaceContainer = t.surface, surfaceContainerHigh = t.surfaceRaised,
-        surfaceContainerLow = t.surface, surfaceContainerHighest = t.surfaceRaised,
+        surfaceContainer = t.surface.compositeOver(t.bg), surfaceContainerHigh = t.surfaceRaised,
+        surfaceContainerLow = t.surface.compositeOver(t.bg), surfaceContainerHighest = t.surfaceRaised,
         error = HandyColors.Danger, onError = Color.White,
         errorContainer = if (t.isDark) HandyColors.WarningSoftDark else HandyColors.WarningSoftLight,
         onErrorContainer = t.textPrimary,
@@ -392,7 +395,7 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
             .semantics { contentDescription = text },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (pressed) HandyColors.AccentPressed else HandyColors.Accent, contentColor = HandyColors.OnAccent,
-            disabledContainerColor = Handy.palette.accentSoft, disabledContentColor = HandyColors.Accent.copy(alpha = 0.5f)
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, disabledContentColor = Handy.palette.textSecondary
         )
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(HandyTokens.Space8)) }
@@ -409,6 +412,7 @@ fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boole
         // Aurora: an outlined pill lit violet-to-blue on glass, like "Shrink another" in the concepts.
         border = if (isAurora()) BorderStroke(1.5.dp, Brush.horizontalGradient(listOf(Look.Violet, Look.Blue, Look.Violet.copy(alpha = 0.7f)))) else BorderStroke(1.5.dp, Handy.palette.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface,
+            disabledContentColor = Handy.palette.textSecondary.copy(alpha = 0.75f),
             containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent)
     ) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge) }
 }
@@ -515,7 +519,7 @@ fun ToolHeader(title: String, subtitle: String) {
             Spacer(Modifier.height(HandyTokens.Space8))
             Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+                Text(title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 Spacer(Modifier.height(HandyTokens.Space4))
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,

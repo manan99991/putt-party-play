@@ -53,7 +53,7 @@ fun RunProgressLine(label: String, since: Long) {
     val start = if (f != null) RunProgress.startedAt else since
     Column(Modifier.fillMaxWidth().testTag("run-progress"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(I18n.t(label) + (f?.let { " ${(it * 100).toInt()}%" } ?: ""), color = Handy.palette.textSecondary)
-        if (f != null) LinearProgressIndicator(progress = { f.toFloat() }, Modifier.fillMaxWidth().height(6.dp), color = HandyColors.Accent)
+        if (f != null) com.handytools.app.ui.ThinBar(progress = { f.toFloat() }, Modifier.fillMaxWidth().height(6.dp), color = HandyColors.Accent)
         Text(RunProgress.words(f, (now - start).coerceAtLeast(0)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }

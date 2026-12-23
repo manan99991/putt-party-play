@@ -97,7 +97,7 @@ object HomeShelves {
     data class Loved(val route: String, val title: String, val hint: String, val color: Long)
     val mostLoved = listOf(
         Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
-        Loved("findphone", "Whistle to find your phone", "Even on silent", 0xFF14B8A6),
+        Loved("findphone", "Find a lost phone", "Whistle, even on silent", 0xFF14B8A6),
         Loved("cleanup", "Free up space", "Duplicates, big videos", 0xFF3B82F6),
         Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
         Loved("fixit", "Fix a problem", "Photo of it → the fix", 0xFFF97316),

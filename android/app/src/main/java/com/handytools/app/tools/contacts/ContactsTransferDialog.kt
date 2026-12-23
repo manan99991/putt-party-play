@@ -91,7 +91,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
         }
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    com.handytools.app.ui.SolidDialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -123,7 +123,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                     else "${if (move) "Move" else "Copy"} $n contact${if (n == 1) "" else "s"} to ${toAcc.name ?: toAcc.kind}",
                     enabled = ready
                 ) { if (move) confirm = true else run() }
-                if (busy) { Spacer(Modifier.height(8.dp)); LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
+                if (busy) { Spacer(Modifier.height(8.dp)); com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
 
                 TextButton(onClick = { vcfPicker.launch(arrayOf("text/x-vcard", "text/vcard", "text/directory", "*/*")) }) { Text(com.handytools.app.I18n.t("Or add contacts from a .vcf file")) }
 

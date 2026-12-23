@@ -351,7 +351,7 @@ fun ScrubberToolScreen() {
             if (videoWorking) {
                 Spacer(Modifier.height(HandyTokens.Space12))
                 val p = videoProgress
-                if (p != null && p > 0f) LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
+                if (p != null && p > 0f) com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
                 else LinearProgressIndicator(Modifier.fillMaxWidth(), color = HandyColors.Accent)
             }
             Spacer(Modifier.height(HandyTokens.Space12))

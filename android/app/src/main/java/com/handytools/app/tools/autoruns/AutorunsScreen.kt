@@ -430,7 +430,7 @@ private fun RunBar(progress: Double, onStop: () -> Unit) {
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); seconds++ } }
     val p = progress.toFloat().coerceIn(0f, 1f)
     if (p <= 0f) LinearProgressIndicator(modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))     // moving, not an empty bar, until there's something to show
-    else LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
+    else com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth().testTag("autorun-progress"))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text("%d:%02d".format(seconds / 60, seconds % 60), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         HTextButton(I18n.t("Stop"), Modifier.testTag("autorun-stop")) { onStop() }

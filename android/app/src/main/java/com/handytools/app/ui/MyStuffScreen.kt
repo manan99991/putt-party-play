@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -131,7 +132,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
         }
 
         // 2. Make something new.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
             BigTile("Build a helper", "Start from one of ours or say what you need", Icons.Outlined.AutoAwesome, Color(0xFF7B5CFF),
                 Modifier.weight(1f).testTag("mine-buildhelper")) { onOpen("builder") }
             BigTile("Set an autorun", "Jobs Tenzy does for you each day, or a nudge at a time", Icons.Outlined.Schedule, Color(0xFFF97316),
@@ -259,7 +260,7 @@ private fun ChipDivider() = Box(Modifier.width(1.dp).height(28.dp).background(Co
 @Composable
 private fun BigTile(title: String, sub: String, icon: ImageVector, tint: Color, modifier: Modifier, onClick: () -> Unit) {
     Column(
-        modifier.heightIn(min = 150.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)
+        modifier.heightIn(min = 150.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surface)
             .border(1.dp, tint.copy(alpha = 0.5f), RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(HandyTokens.Space12),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)
     ) {
@@ -267,7 +268,7 @@ private fun BigTile(title: String, sub: String, icon: ImageVector, tint: Color, 
             Icon(icon, null, tint = Color.White)
         }
         Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
-        Text(I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 3)
+        Text(I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }
 

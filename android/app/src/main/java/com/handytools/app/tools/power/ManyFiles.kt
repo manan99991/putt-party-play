@@ -27,7 +27,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Compress
 import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.FolderZip
+import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.LocationOff
+import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.PictureAsPdf
@@ -68,6 +76,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.handytools.app.I18n
 import com.handytools.app.tools.autoruns.PaperFinds
 import com.handytools.app.tools.builder.Chain
@@ -125,7 +134,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
     var seeing by remember { mutableStateOf<Uri?>(null) }
     var all by remember { mutableStateOf(false) }
     seeing?.let { u ->
-        androidx.compose.ui.window.Dialog({ seeing = null }) {
+        com.handytools.app.ui.SolidDialog({ seeing = null }) {
             Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.testTag("thumb-view").padding(HandyTokens.Space12).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                     FilePreview(u)
@@ -159,9 +168,11 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null) {
                             Box(Modifier.size(side).clip(RoundedCornerShape(12.dp)).background(Handy.palette.accentSoft).clickable { seeing = u }.testTag("thumb-$n")
                                 .semantics { contentDescription = I18n.t("File") + " ${n + 1}" }, contentAlignment = Alignment.Center) {
                                 val p = pic
-                                if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxSize().alpha(if (off) 0.3f else 1f), contentScale = ContentScale.Crop)
+                                if (p != null) Image(p.asImageBitmap(), null, Modifier.fillMaxSize().alpha(if (off) 0.3f else 1f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
                                 else Icon(when (kind) { Kind.AUDIO -> Icons.Outlined.AudioFile; Kind.VIDEO -> Icons.Outlined.PlayCircle; Kind.PDF -> Icons.Outlined.PictureAsPdf; else -> Icons.Outlined.InsertDriveFile },
                                     null, tint = HandyColors.Accent)
+                                if (kind != Kind.IMAGE) Text(remember(u) { MediaEngine.displayName(ctx, u) }, Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.62f)).padding(horizontal = 4.dp, vertical = 3.dp),
+                                    color = Color.White, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 if (out != null) Box(Modifier.align(Alignment.TopEnd).size(44.dp).clickable { if (off) out.remove(u) else if (uris.size - out.size > 1) out.add(u) }.testTag("thumb-tick-$n")
                                     .semantics { contentDescription = I18n.t(if (off) "Left out. Tap to use it." else "In use. Tap to leave it out.") }, contentAlignment = Alignment.TopEnd) {
                                     Box(Modifier.padding(5.dp).size(22.dp).clip(CircleShape).background(if (off) Color.Black.copy(alpha = 0.45f) else HandyColors.Accent).border(1.5.dp, Color.White, CircleShape), contentAlignment = Alignment.Center) {
@@ -196,6 +207,9 @@ class PileLook {
     var of by mutableStateOf(0)
     var stopped by mutableStateOf(false)
     var turn by mutableStateOf(0)
+    internal var began by mutableStateOf(0L)
+    /** How long the whole look took, in seconds, once it's done. */
+    var took by mutableStateOf(0.0)
     val done: Boolean get() = looked >= of || stopped
     fun change(at: Int, s: Slip) { slips[at] = s }
 
@@ -219,9 +233,10 @@ fun rememberPileLook(uris: List<Uri>, kinds: Map<Uri, Kind?>): PileLook {
         if (look.stopped) return@LaunchedEffect
         val readable = uris.filter { kinds[it] == Kind.IMAGE || kinds[it] == Kind.PDF }.filter { look.kinds[it].let { k -> k == null || k == PileKind.UNREAD } }
         if (readable.isEmpty()) return@LaunchedEffect
-        look.looked = 0; look.of = readable.size
+        look.looked = 0; look.of = readable.size; look.began = System.currentTimeMillis()
         PaperFinds.readThese(ctx, readable.associateWith { kinds[it] == Kind.PDF }, progress = { d, _ -> look.looked = minOf(d, look.of - 1) }) { u, s -> androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { look.take(u, s) } }
-        look.looked = look.of
+        look.looked = look.of; look.took = (System.currentTimeMillis() - look.began) / 1000.0
+        android.util.Log.i("NEWWORK", "NEWWORK|reading ${readable.size} files took %.1f s".format(Locale.US, look.took))
     }
     return look
 }
@@ -251,7 +266,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
             Note(I18n.t("Check them, then add to your expense sheet or send as Excel"))
             if (!look.done) {
                 Text(I18n.t("Reading photo %1\$d of %2\$d").replace("%1\$d", "${minOf(look.of, look.looked + 1)}").replace("%2\$d", "${look.of}"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium)
-                LinearProgressIndicator(progress = { if (look.of == 0) 0f else look.looked.toFloat() / look.of }, Modifier.fillMaxWidth())
+                LookBar(look)
                 HTextButton("Stop", Modifier.testTag("receipts-stop")) { look.stopped = true }
             }
             shown.forEachIndexed { i, (at, s) ->
@@ -324,17 +339,32 @@ object ReceiptSheet {
     }
 }
 
+/** Fills from the left as each one is read, with the time left once one has been. */
+@Composable
+private fun LookBar(look: PileLook) {
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(500) } }
+    val part = if (look.of == 0) 0f else look.looked.toFloat() / look.of
+    com.handytools.app.ui.ThinBar({ part }, Modifier.fillMaxWidth())
+    val left = com.handytools.app.tools.audio.AudioMath.timeLeft(part, now - look.began)
+    Note(if (left != null) I18n.t("About") + " " + com.handytools.app.tools.audio.AudioMath.clock(left / 1000.0 + 1) + " " + I18n.t("left") else I18n.t("Still looking…"))
+}
+
 @Composable
 private fun Reading(look: PileLook) {
     Text(I18n.t("Looking for receipts…"), Modifier.testTag("pile-reading"), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
-    LinearProgressIndicator(progress = { if (look.of == 0) 0f else look.looked.toFloat() / look.of }, Modifier.fillMaxWidth())
+    LookBar(look)
 }
 
 /** A job as a card: what it does, and one line on what comes out. */
 @Composable
 private fun JobCard(j: ManyPlan.Job, onClick: () -> Unit) = OptionRow(iconFor(j), j.title, j.line, Modifier.testTag("job-${j.id}"), onClick = onClick)
 
-private fun iconFor(j: ManyPlan.Job): ImageVector? = com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == j.route }?.vicon
+private fun iconFor(j: ManyPlan.Job): ImageVector? = when {
+    j.id == "receipts" -> Icons.Outlined.ReceiptLong; "pdf" in j.id -> Icons.Outlined.PictureAsPdf; j.id.startsWith("smaller") -> Icons.Outlined.Compress; j.id == "location" -> Icons.Outlined.LocationOff
+    j.id == "read" || j.id == "speech" -> Icons.Outlined.TextFields; j.id == "translate" -> Icons.Outlined.Translate; j.id == "joinvideos" -> Icons.Outlined.VideoLibrary; j.id == "soundonly" -> Icons.Outlined.GraphicEq
+    j.route == "zipmaker" -> Icons.Outlined.FolderZip
+    else -> j.route?.let { com.handytools.app.ui.routeIcon(it) } ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == j.route }?.vicon }
 
 /**
  * Several files. What they are is read on the phone straight away and the job for that comes first; everything else that

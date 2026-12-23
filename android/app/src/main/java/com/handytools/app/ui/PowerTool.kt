@@ -104,7 +104,7 @@ fun PowerToolPage(
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     if (headerArt != 0) Image(painterResource(headerArt), null, Modifier.size(86.dp))
                     Spacer(Modifier.height(6.dp))
-                    Text(com.handytools.app.I18n.t(tool.name), color = MaterialTheme.colorScheme.onBackground, fontSize = 28.sp,
+                    Text(com.handytools.app.I18n.t(tool.name), color = MaterialTheme.colorScheme.onBackground, fontSize = 28.sp, lineHeight = 34.sp,
                         fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
                     if (tool.about.isNotEmpty()) {
                         Spacer(Modifier.height(4.dp))

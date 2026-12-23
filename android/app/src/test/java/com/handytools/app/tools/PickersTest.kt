@@ -61,6 +61,18 @@ class PickersTest {
         assertEquals(PileKind.OTHER, ManyPlan.kindOf("EXIT", receipt = false, card = false))
     }
 
+    @Test fun nothingShowsThroughADialog() {
+        val bare = sources.filter { it.name != "SolidDialog.kt" }.flatMap { f -> f.readLines().withIndex().filter { Regex("(^\\s+|window\\.)Dialog\\(").containsMatchIn(it.value) }.map { "${f.name}:${it.index + 1}" } }
+        assertEquals("use ui/SolidDialog.kt", emptyList<String>(), bare)
+        val bars = sources.filter { it.name != "SolidDialog.kt" && it.readText().contains(Regex("LinearProgressIndicator\\(\\s*progress")) }.map { it.name }; assertEquals("use ThinBar", emptyList<String>(), bars)
+    }
+    @Test fun aSpreadsheetIsReadAsAPersonSeesIt() {
+        val styles = "<styleSheet><numFmts><numFmt numFmtId=\"170\" formatCode=\"[$-409]d mmm yyyy\"/></numFmts><cellXfs count=\"3\"><xf numFmtId=\"0\"/><xf numFmtId=\"14\"/><xf numFmtId=\"170\"/></cellXfs></styleSheet>"
+        val shared = "<sst><si><t>Rent &amp; bills</t></si><si><r><t>Two </t></r><r><t>parts</t></r></si></sst>"
+        val sheet = "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"C1\" t=\"s\"><v>1</v></c></row><row/><row r=\"3\"><c r=\"A3\"><v>0.30000000000000004</v></c><c r=\"B3\" s=\"1\"><v>46023</v></c><c r=\"C3\" s=\"2\"><v>46024.5</v></c><c r=\"D3\" t=\"b\"><v>1</v></c><c r=\"E3\" t=\"inlineStr\"><is><t>here</t></is></c></row></sheetData>"
+        assertEquals(listOf(listOf("Rent & bills", "", "Two parts"), emptyList(), listOf("0.3", "2026-01-01", "2026-01-02", "TRUE", "here")), com.handytools.app.tools.power.SheetXml.rows(sheet, shared, styles))
+    }
+
     @Test fun twoReceiptsInOnePhotoAreTwo() {
         fun slip(x: Int, y: Int, shop: String, day: String, total: String) = listOf(shop to x, "Date: $day" to x, "Milk" to x, "Subtotal" to x, "TOTAL" to x).mapIndexed { i, (t, l) -> ReceiptRows.Spot(t, l, y + i * 60, l + 200, y + i * 60 + 40) } +
             listOf(ReceiptRows.Spot("4.00", x + 400, y + 120, x + 480, y + 160), ReceiptRows.Spot(total, x + 400, y + 240, x + 480, y + 280))

@@ -382,7 +382,7 @@ private fun SpaceTab(
             },
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)
         )
-        if (scanning) { LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()); Spacer(Modifier.height(12.dp)) }
+        if (scanning) { com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth()); Spacer(Modifier.height(12.dp)) }
         HPrimaryButton(if (scanning) "Scanning…" else if (scan != null) "Rescan" else "Scan photos & videos", enabled = granted && !scanning) { onScan() }
         status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }
         if (scan != null) {
@@ -540,7 +540,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     }
     if (checking) {
         Spacer(Modifier.height(6.dp))
-        LinearProgressIndicator(progress = { if (all.isEmpty()) 1f else checked.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
+        com.handytools.app.ui.ThinBar(progress = { if (all.isEmpty()) 1f else checked.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
         NoteText("Checking for people on this phone · $checked of ${all.size}")
     }
     Spacer(Modifier.height(8.dp))

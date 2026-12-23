@@ -195,7 +195,7 @@ fun ZipScreen() {
                 if (!shrink) Zipper.emailNote(total, hasPhotos = photoCount > 0)?.let { Text("✉ " + I18n.t(it), fontSize = 11.sp, color = Color(0xFFF5A623)) }
                 OutlinedTextField(zipName, { zipName = it }, Modifier.fillMaxWidth().testTag("zip-name"), singleLine = true, label = { Text(I18n.t("Zip name")) })
                 error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
-                if (working) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
+                if (working) com.handytools.app.ui.ThinBar(progress = { progress }, Modifier.fillMaxWidth())
                 HPrimaryButton(if (working) "Packing…" else "Make zip", enabled = !working, modifier = Modifier.testTag("zip-make")) {
                     working = true; error = null; progress = 0f
                     val name = zipName.replace(Regex("[/\\\\:]"), "-").trim().take(60).ifBlank { "Files" }

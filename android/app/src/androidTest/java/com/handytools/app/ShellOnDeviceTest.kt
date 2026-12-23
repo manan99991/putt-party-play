@@ -57,7 +57,9 @@ class ShellOnDeviceTest {
             val nav = androidx.core.view.ViewCompat.getRootWindowInsets((rule.onNodeWithTag("tab-bar").fetchSemanticsNode().root as androidx.compose.ui.platform.ViewRootForTest).view)!!.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom
             assertTrue("$mode: the bar includes the phone's $nav px once", bar.height > nav && bar.height < nav + 100 * d)
             if (tab == "Settings") {
-                rule.onNodeWithTag("reviewer-entry").performScrollTo(); rule.waitForIdle()
+                rule.onNodeWithTag("reviewer-entry").performScrollTo(); rule.waitForIdle(); Thread.sleep(1_500)
+                assertTrue("$mode: the end of Settings is really on screen", device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.textContains("(build ")), 5_000))
+                assertTrue("$mode: and the top has gone", !device.hasObject(androidx.test.uiautomator.By.text("Make Tenzy yours")))
                 val last = rule.onNodeWithTag("reviewer-entry").fetchSemanticsNode().boundsInRoot; assertTrue("$mode: the last line of Settings can be scrolled clear of the bar", last.bottom <= bar.top + 1 && last.height > 0)
                 val tiles = rule.onAllNodesWithTag("set-tile", useUnmergedTree = true).fetchSemanticsNodes(); val lefts = tiles.map { it.positionInRoot.x }.toSet(); assertTrue(tiles.size > 8); assertEquals("every row starts at the same place", 1, lefts.size)
                 val cut = ArrayList<String>()

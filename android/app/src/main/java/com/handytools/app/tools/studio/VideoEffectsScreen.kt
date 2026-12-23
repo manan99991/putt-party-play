@@ -166,7 +166,7 @@ fun VideoEffectsScreen() {
                     color = Handy.palette.textSecondary, modifier = Modifier.testTag("fx-tall-ready"))
             }
             if (working != null) {
-                LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             }
             HTextButton(I18n.t("Change the video"), Modifier.fillMaxWidth()) { saved = null; tall = null; keptAt = null }
             error?.let { Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
@@ -333,7 +333,7 @@ fun VideoEffectsScreen() {
         }
         if (working != null) {
             Spacer(Modifier.height(HandyTokens.Space8))
-            LinearProgressIndicator(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+            com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             Text(I18n.t(if (saving) "Making your video…" else "Making a quick preview…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null; saving = false }
         }

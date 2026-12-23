@@ -216,7 +216,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
             }
             "working" -> {
                 Text("${I18n.t("Item")} ${s.current + 1} ${I18n.t("of")} ${s.total}", fontWeight = FontWeight.SemiBold)
-                LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { s.progress }, modifier = Modifier.fillMaxWidth())
                 Text("${(s.progress * 100).toInt()}%" + (if (s.etaMs > 0) " · " + timeLeft(s.etaMs) else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Text(I18n.t("Keep going or leave — it carries on and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 HSecondaryButton(I18n.t("Stop")) { s.cancel(); stage = "results"; note = I18n.t("Stopped. Here's what was finished.") }
@@ -295,7 +295,7 @@ private fun Thumb(uri: Uri, modifier: Modifier = Modifier) {
 fun CompareSheet(m: ShrinkEngine.Made, video: Boolean, onClose: () -> Unit) {
     val ctx = LocalContext.current
     var showNew by remember { mutableStateOf(true) }
-    androidx.compose.ui.window.Dialog(onClose, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+    com.handytools.app.ui.SolidDialog(onClose, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false), full = false) {
         androidx.compose.material3.Surface(Modifier.fillMaxWidth().padding(12.dp).testTag("shrink-compare"), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 WhichCopy(showNew) { showNew = it }

@@ -139,7 +139,7 @@ fun MemoryScreen() {
 
             if (indexing) {
                 Spacer(Modifier.size(12.dp))
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+                com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.size(6.dp))
                 Text(com.handytools.app.I18n.t("Reading your photos and videos…") + " ${(progress * 100).toInt()}%", color = Handy.palette.textSecondary, modifier = Modifier.testTag("memory-progress"))
             } else if (entries.isEmpty() && pending > 0) {
@@ -202,7 +202,7 @@ fun MemoryScreen() {
     }
 
     viewing?.let { e ->
-        Dialog(onDismissRequest = { viewing = null }) {
+        com.handytools.app.ui.SolidDialog(onDismissRequest = { viewing = null }) {
             val bmp = remember(e.id, e.video) { loadThumb(ctx, e, full = !e.video) }
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
