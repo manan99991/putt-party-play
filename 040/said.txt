@@ -1,0 +1,34 @@
+
+===== lk
+application/pdf shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 4.4 KB | {↗  Open with} | {⇪  Share} | Bank letter (locked).pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | Its password | {Open it} | Open it
+{Back} | {Switch input method} | {Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 4.4 KB | {↗  Open with} | {⇪  Share} | Bank letter (locked).pdf | This PDF is locked. Type its password to read it. The file itself stays locked. | •••• | Its password | That password didn't open it — check it and try again. | {Open it} | Open it
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 4.4 KB | {↗  Open with} | {⇪  Share} | {PDF page 1}
+
+===== search
+application/pdf shared: 0
+{Back} | Make a PDF searchable | Make a PDF searchable | Find and copy the words in a scan | {Preview} | 1 page | {Make it searchable} | Make it searchable | {Choose a different PDF} | Choose a different PDF
+{Back} | Make a PDF searchable | Make a PDF searchable | Find and copy the words in a scan | Searchable now — 34 words found | Here's the text it can now find and copy: | NORTHSIDE WATER & SEWER / Service at 18 Birch Ln / Water usage 6,200 gal / Sewer / Account 0098-2231 / Late fee / Amount due / Due date / $41.80 / $28.65 / $5.00 / $75.45 / January 9, 2027Pay online at northside . example /  | Ready | 1 page · Scanned bill (searchable).pdf | {Share} | Share | {Save to my files} | Save to my files | {Start again} | Start again
+['./cache/in_2536055406986557667.pdf', './cache/unlocked/Bank letter (locked).pdf', './cache/out/Scanned bill (searchable).pdf']
+pulled searchable.pdf 131162
+
+===== redact
+application/pdf shared: 0
+{Back} | Black out text | {Page} | Drag on the page to black out a region. Tap a box to remove it. | 0 regions | {Find personal details for me} | Find personal details for me | {Redact & preview} | Redact & preview | {Choose a different PDF} | Choose a different PDF
+{Back} | Black out text | {Page} | Drag on the page to black out a region. Tap a box to remove it. | 0 regions | {Find personal details for me} | Find personal details for me | {Redact & preview} | Redact & preview | {Choose a different PDF} | Choose a different PDF
+
+===== sign
+application/pdf shared: 0
+{Back} | Sign a PDF | {Previous page} | Page 1 / 40 | {Next page} | {Page} | Drag to move. Tap one to pick it, then resize or remove it. | {Draw your signature} | Draw your signature | {Add date} | Add date | {Sign where it asks} | Sign where it asks | Name, initials or any text | {Add} | Add | {Initials on every page} | Initials on every page | {Sign & preview} | Sign & preview | {Choose a different PDF}
+COULD NOT TAP Sign & preview
+{Back} | {Switch input method} | {Back} | Sign a PDF | {Page} | Drag to move. Tap one to pick it, then resize or remove it. | Size | 0.3 | {Remove} | {Draw your signature} | Draw your signature | {Add date} | Add date | {Sign where it asks} | Sign where it asks | Name, initials or any text | {Add} | Add | {Initials on every page} | Initials on every page | {Sign & preview} | Sign & preview | {Choose a different PDF} | Choose a different PDF
+['./cache/in_3541994992329761446.pdf', './cache/in_211367827709156887.pdf']
+pulled signed.pdf 37958
+
+===== lock2
+application/pdf shared: 0
+{Back} | Lock a PDF | Lease agreement.pdf | {Page 1 as it will look} | Watermark every page | {Watermark every page} [x] | CONFIDENTIAL | Watermark words | {CONFIDENTIAL, selected} | {DRAFT} | {COPY} | {SAMPLE} | {DO NOT SHARE} | {PAID} | {VOID} | {Diagonal, selected} | {Repeated} | {Bottom edge} | {Color} | {Color} | {Color} | {Color} | 0.18
+CRASH LOG: none
+None
+
+[283 s]
