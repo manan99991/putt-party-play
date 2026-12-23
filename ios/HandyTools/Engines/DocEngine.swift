@@ -87,17 +87,16 @@ enum DocEngine {
         // 22 Dec: on the build Mac a page of clear type came back empty, with no error, right after another job had used
         // Vision. Asked again without guessing the language first, which is the one part of the read that can be skipped.
         if found.isEmpty { found = pass(cg, guessLanguage: false); if !found.isEmpty { print("UPG| text found only on the second way: \(found.count) lines") } }
-        // 23 Dec: now and then, right after much other use of Vision, clear words come back empty or a receipt as a single line, and
-        // the same picture reads fine a moment later. The quicker finder says how many pieces of writing there are: far fewer lines
-        // than that isn't an answer yet. Given half a second and asked again, twice at most; the fuller reading is kept.
+        // 23 Dec: after a great deal of reading the careful reader wears down and gives back nothing, or one line of a whole receipt, and
+        // asking it the same way again doesn't help. The quicker finder says how many rows of writing there are; with fewer lines
+        // than that, the page is read another way: the older model on the plain processor, then the quick reader. The fullest is kept.
         if found.count < 8, !Task.isCancelled {
             let marks = VNDetectTextRectanglesRequest()
-            try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([marks])
-            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox))
-            for go in 1...(rows < 3 ? 1 : 2) where found.count * 2 < rows {
-                Thread.sleep(forTimeInterval: 0.5)
-                let more = pass(cg, guessLanguage: go == 1)
-                print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; asked again: \(more.count)")
+            _ = VNImageRequestHandler(cgImage: cg, orientation: .up).surely(marks)
+            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox)), enough = rows < 4 ? rows : (rows + 1) / 2
+            for way in [Way.plain, .quick] where found.count < enough {
+                let more = pass(cg, way: way)
+                print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; \(way): \(more.count)")
                 if more.count > found.count { found = more }
             }
         }
@@ -120,18 +119,28 @@ enum DocEngine {
         return mids.count
     }
 
-    private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true) -> [(OCRLine, Float)] {
+    /// The ways to read a page, best first.
+    enum Way: String { case careful, plain, quick }
+    /// Tests only: these ways find nothing, as when the reader has worn down.
+    nonisolated(unsafe) static var worn: Set<Way> = []
+
+    private static func pass(_ cg: CGImage, again: Bool = true, guessLanguage: Bool = true, way: Way = .careful) -> [(OCRLine, Float)] {
+        if worn.contains(way) { return [] }
         let req = VNRecognizeTextRequest()
-        req.recognitionLevel = .accurate
+        req.recognitionLevel = way == .quick ? .fast : .accurate
+        if way == .plain {
+            if let older = VNRecognizeTextRequest.supportedRevisions.filter({ $0 < req.revision }).max(), older >= VNRecognizeTextRequestRevision2 { req.revision = older }
+            req.usePlainProcessor()
+        }
         req.usesLanguageCorrection = true
         req.minimumTextHeight = 0.008
-        if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = guessLanguage }
+        if #available(iOS 16.0, *) { req.automaticallyDetectsLanguage = guessLanguage && way == .careful }
         do { try VNImageRequestHandler(cgImage: cg, orientation: .up).look([req]) } catch {
             // The phone's text reader can fail for a moment when much else is using it; that isn't a page with no words.
             print("UPG| text reading failed\(again ? ", trying once more" : " twice"): \(error)")
             guard again else { return [] }
             Thread.sleep(forTimeInterval: 0.3)
-            return pass(cg, again: false, guessLanguage: guessLanguage)
+            return pass(cg, again: false, guessLanguage: guessLanguage, way: way)
         }
         return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }

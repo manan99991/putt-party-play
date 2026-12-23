@@ -220,9 +220,7 @@ extension VNImageRequestHandler {
         let first = r.revision
         defer { r.revision = first }
         for go in 0..<3 {
-            if go == 1, let all = try? r.supportedComputeStageDevices {
-                for (stage, devices) in all { if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) { r.setComputeDevice(cpu, for: stage) } }
-            }
+            if go == 1 { r.usePlainProcessor() }
             if go == 2 {
                 guard let older = type(of: r).supportedRevisions.filter({ $0 < first }).max() else { return false }
                 r.revision = older
@@ -232,6 +230,14 @@ extension VNImageRequestHandler {
             catch { print("DIAG| \(type(of: r)) failed, way \(go + 1): \((error as NSError).localizedDescription)") }
         }
         return false
+    }
+}
+
+extension VNRequest {
+    /// Runs on the phone's ordinary processor: slower, but it works when the graphics or neural part has stopped answering.
+    func usePlainProcessor() {
+        guard let all = try? supportedComputeStageDevices else { return }
+        for (stage, devices) in all { if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) { setComputeDevice(cpu, for: stage) } }
     }
 }
 

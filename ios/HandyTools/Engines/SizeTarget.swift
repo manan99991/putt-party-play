@@ -126,7 +126,7 @@ enum SizeTarget {
     }
 
     /// The page's own words, line by line, where a reader shows them.
-    private static func lines(_ page: PDFPage) -> [DocEngine.OCRLine] {
+    static func lines(_ page: PDFPage) -> [DocEngine.OCRLine] {
         let box = page.bounds(for: .mediaBox), shown = PDFOverlay.displaySize(page), t = page.transform(for: .mediaBox)
         guard shown.width > 0, shown.height > 0, let all = page.selection(for: box) else { return [] }
         return all.selectionsByLine().prefix(400).compactMap { s in

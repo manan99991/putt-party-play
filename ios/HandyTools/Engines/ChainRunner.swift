@@ -777,7 +777,9 @@ enum ChainRunner {
                     let ok = autoreleasepool { () -> Bool in
                         guard let img else { return false }
                         var opts = DocEngine.PDFOptions(); opts.searchable = words; opts.maxWidth = 1700
-                        guard let one = DocEngine.pdf(images: [img], ocr: [words ? DocEngine.recognize(img) : nil], options: opts),
+                        // A watermark hides nothing and moves nothing: the page's own words go under it, letter for letter.
+                        let own = b == .watermark && abs(img.size.width / max(1, img.size.height) - shown.size.width / max(1, shown.size.height)) < 0.01 ? SizeTarget.lines(page) : []
+                        guard let one = DocEngine.pdf(images: [img], ocr: [words ? (own.isEmpty ? DocEngine.recognize(img) : own) : nil], options: opts),
                               let p = PDFDocument(data: one)?.page(at: 0), let copy = p.copy() as? PDFPage else { return false }
                         made.insert(copy, at: made.pageCount); return true
                     }

@@ -56,6 +56,15 @@ final class RunCheckTests: XCTestCase {
         XCTAssertTrue(t.lowercased().contains("platform"), t)
         let words = await ChainRunner.anotherWay(.text("hello"), for: read); XCTAssertNil(words)
     }
+    /// The careful reader gives nothing back, as it does after hundreds of pages: a dim photo and a receipt are read another way.
+    func testAWornReaderIsReplacedByAnotherWay() async {
+        defer { DocEngine.worn = [] }
+        for (worn, name) in [([DocEngine.Way.careful], "older model"), ([.careful, .plain], "quick reader")] as [([DocEngine.Way], String)] {
+            DocEngine.worn = Set(worn)
+            let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
+            XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72") && t.contains("TOTAL"), "\(name): \(t)")
+        }
+    }
     func testAReportHoldsTheToolAndStepsAndNothingElse() throws {
         let u = try XCTUnwrap(NotRight.mail(tool: "Tidy receipts", steps: "Read text, Pull receipt fields", version: "1.3"))
         XCTAssertEqual(u.scheme, "mailto")
