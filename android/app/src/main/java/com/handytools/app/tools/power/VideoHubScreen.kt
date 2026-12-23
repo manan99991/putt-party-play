@@ -126,6 +126,8 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             gifSecs = minOf(3f, maxOf(0.5f, d / 1000f)); gifFrom = 0f
             strip = BestPart.strip(ctx, uri)
         }
+        // The limit starts below the size it has now: 25 MB for a 15 MB clip made it bigger.
+        MediaEngine.sizeOf(ctx, uri).let { now -> if (now > 0 && limit >= now) SIZE_PRESETS.indices.firstOrNull { SIZE_PRESETS[it].first * 1_048_576L < now * 0.9 }.let { i -> if (i != null) { sizeIdx = i; own = "" } else own = String.format(java.util.Locale.US, "%.1f", now * 0.6 / 1_048_576) } }
     }
 
     LaunchedEffect(initialUri) { if (initialUri != null && !page.busy && source != initialUri) load(initialUri) }
@@ -142,6 +144,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
     fun run() {
         val v = source ?: return
         if (!hasRoom) return
+        if (mode == VMode.SHRINK && sourceBytes in 1..limit) { result = null; kept = null; status = I18n.t("It was already under the limit, so nothing was changed."); return }
         working = true; part = 0f; status = null; result = null; kept = null; began = System.currentTimeMillis()
         val under = limit
         job = page.long {
@@ -164,7 +167,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 }
             }
             working = false
-            if (r == null) { status = failText(m); return@long }
+            if (r == null) { status = com.handytools.app.tools.PhoneRoom.why(ctx, failText(m)); return@long }
             Usage.use(ctx, "video", Limits.FREE_VIDEO_PER_DAY)
             result = r; status = r.note
             HandyHaptics.success(ctx)
@@ -307,7 +310,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                 com.handytools.app.ui.HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("video-stop")) { job?.cancel(); job = null; working = false }
             }
         } else {
-            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else "${limit / 1_048_576.0}".take(5).trimEnd('0', '.') + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
+            HPrimaryButton(I18n.t(actionLabel(mode, if (own.isBlank()) SIZE_PRESETS[sizeIdx].second else com.handytools.app.tools.Amount.typed(com.handytools.app.tools.Amount.parse(own) ?: (limit / 1_048_576.0)) + " MB")), Modifier.fillMaxWidth().testTag("video-run"), enabled = hasRoom && canRun(mode, trimStart, trimEnd, durationMs)) { run() }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Choose a different video")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }

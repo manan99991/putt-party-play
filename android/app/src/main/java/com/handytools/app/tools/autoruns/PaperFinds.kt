@@ -6,9 +6,6 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.ContactsContract
 import com.google.android.gms.tasks.Tasks
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.tools.Deadline
 import com.handytools.app.tools.builder.TextTidy
 import com.handytools.app.tools.power.CaptureClassifier
@@ -39,7 +36,8 @@ object PaperFinds {
     /** A receipt found in a photo (the photo's uri as text, so the rules stay pure). [dated]: the day was printed on it, not taken from
      *  the photo. [taxOdd]: the tax read can't be right, so it's left out. [saved]: when the photo reached the phone. [looks]: see [look]. */
     data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?, val tax: String = "", val taxOdd: Boolean = false,
-                       val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L)
+                       val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L,
+                       /** Nothing on the paper bears the total out, or none could be read: to be looked at first. */ val check: Boolean = false)
     data class Card(val photo: String, val name: String, val title: String, val company: String, val phone: String, val email: String,
                     val taken: Long, val already: String? = null)
 
@@ -91,12 +89,13 @@ object PaperFinds {
     fun receipt(id: String, created: Long, saved: Long, text: String, looks: Long = 0L): Receipt? {
         val r = CaptureClassifier.classify(text)
         if (r.kind != CaptureKind.RECEIPT || com.handytools.app.tools.receipts.ReceiptRules.notReceipt(text)) return null
-        val total = com.handytools.app.tools.receipts.ReceiptRules.amount(r.total)?.let { String.format(Locale.US, "%.2f", it) } ?: return null
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
+        // A receipt whose total can't be read is still one: it's kept, with the total to be filled in.
+        val total = read.total?.let { String.format(Locale.US, "%.2f", it) }.orEmpty()
         // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
         val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
         return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed ?: created,
-            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks)
+            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, read.check || total.isEmpty())
     }
 
     /** "B0OKS" is BOOKS, "WA1MART" is WALMART: a digit inside a word of a shop's name was a letter that looks like it. Only for names; never an amount or a number. */
@@ -125,7 +124,7 @@ object PaperFinds {
         val now = System.currentTimeMillis(); val told = java.util.Collections.synchronizedSet(HashSet<Uri>())
         val shots = uris.keys.mapIndexed { i, u -> Shot(u.toString(), taken(ctx, u) ?: now, now - i) {
             (if (uris[u] == true) com.handytools.app.tools.power.DocEngine.loadPage(ctx, u, true, 0) else PhotoDays.small(ctx, u, 2400))?.let(::sized) } }
-        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptRows.parts(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0)))).joinToString("\u000C")
+        fun read(b: Bitmap): String? = standIn?.let { return it(b) } ?: com.handytools.app.tools.receipts.ReceiptRows.parts(com.handytools.app.tools.receipts.ReceiptEyes.read(b)).joinToString("\u000C")
         run {
             if (standIn == null) wake(patience)
             sweep(shots, Limits(open = 30_000, read = patience), words = ::read, progress = progress) { s, text, b ->
@@ -136,12 +135,10 @@ object PaperFinds {
         }
         uris.keys.filter { it !in told }.forEach { seen(it, Seen(null)) }
     }
-    /** The phone's reader, started once for the whole app: starting it costs as much as reading a photo. */
-    private val eyes by lazy { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     @Volatile private var awake = false
     /** It takes a while to start, the first time and on a busy phone. That's waited for here, once, so it isn't counted against the
      *  first photos (they'd be given up on, and their receipts not found until the next look). */
-    private suspend fun wake(start: Long = 30_000) { if (!awake) awake = Deadline.run(start) { Tasks.await(eyes.process(InputImage.fromBitmap(Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888), 0))); true } == true }
+    private suspend fun wake(start: Long = 30_000) { if (!awake) awake = Deadline.run(start) { com.handytools.app.tools.receipts.ReceiptEyes.wake(); true } == true }
     /** Big enough to read, and no bigger: a small forwarded picture is blown up a little, a huge photo brought down. A long receipt keeps its length. */
     private fun sized(b: Bitmap): Bitmap {
         val most = maxOf(b.width, b.height); val long = most > 2 * minOf(b.width, b.height)
@@ -158,7 +155,7 @@ object PaperFinds {
             Card(s.id, r.name, r.title, r.company, r.phone, r.email, s.created) else null
     }
     private suspend fun <T> reader(start: Long = 30_000, use: suspend ((Bitmap) -> String?) -> T): T {
-        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(Tasks.await(eyes.process(InputImage.fromBitmap(b, 0))))
+        fun read(b: Bitmap) = com.handytools.app.tools.receipts.ReceiptRows.text(com.handytools.app.tools.receipts.ReceiptEyes.read(b))
         wake(start)
         return use { b -> read(b) }
     }

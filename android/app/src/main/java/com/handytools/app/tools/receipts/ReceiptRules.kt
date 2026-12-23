@@ -17,9 +17,14 @@ object ReceiptRules {
     /** `items`: each bought line's name and amount (Split the Bill); `tax` and `tip` when the receipt prints them. */
     data class Read(val merchant: String, val total: Double?, val items: List<Pair<String, Double>> = emptyList(),
                     val tax: Double? = null, val tip: Double? = null, val subtotal: Double? = null,
-                    /** A tax was read that no receipt could have (it, or the total, was misread); [tax] is then empty. */ val taxOdd: Boolean = false)
+                    /** A tax was read that no receipt could have (it, or the total, was misread); [tax] is then empty. */ val taxOdd: Boolean = false,
+                    /** Nothing else on the paper agrees with the total (or its first digit may have been the money's sign): it should be looked at. */ val check: Boolean = false,
+                    /** Something else on the paper agrees with the total. */ val agrees: Boolean = false,
+                    /** The tax is part of the prices already ("davon MwSt"), not added to them. */ val taxInside: Boolean = false)
 
     private fun money(t: String) = moneyRe.findAll(t).map { it.value }.toList()
+    /** How many amounts of money are in [t]. */
+    fun amounts(t: String): Int = money(t).size
     private fun has(p: String, s: String) = Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(s)
 
     private fun columns(line: String): List<String> = when {
@@ -61,7 +66,7 @@ object ReceiptRules {
                     var off = 0
                     // A shop's name on top has none either: the last amount belongs to the last line that names a sum.
                     val spare = k - (m - j)
-                    val sum = (i until j).lastOrNull { has("\\b(total|change|cash|balance|amount|visa|mastercard|card)\\b", out[it]) }
+                    val sum = (i until j).lastOrNull { ReceiptMoney.namesSum(out[it]) || has("\\b(total|change|cash|balance|amount|visa|mastercard|card)\\b", out[it]) }
                     if (spare > 0 && sum != null && sum - i + 1 - (m - j) in 0..spare) off = sum - i + 1 - (m - j)
                     else while (off < k - (m - j) && has("\\b(items?|qty|qtys?|quantity|pcs)\\b", out[i + off])) off++
                     for (n in 0 until minOf(k, m - j)) { out[i + off + n] = out[i + off + n] + "  " + out[j + n].trim(); out[j + n] = "" }
@@ -73,13 +78,8 @@ object ReceiptRules {
         return out.filter { it.isNotEmpty() }
     }
 
-    /** How well a reading holds together: 0 the lines add up to the total, 1 but for a discount or a charge, 2 they don't. */
-    private fun fit(r: Read): Int {
-        val total = r.total ?: return 2
-        if (r.items.isEmpty() || (r.tax ?: 0.0) < 0 || (r.tip ?: 0.0) < 0) return 2
-        val lines = r.items.sumOf { it.second }; val gap = kotlin.math.abs(total - lines - (r.tax ?: 0.0) - (r.tip ?: 0.0))
-        return if (gap < 0.02) 0 else if (gap <= 0.4 * lines) 1 else 2
-    }
+    /** How well a reading holds together: 0 its goods and something else agree with the total, 1 only a part does, 2 nothing does. */
+    private fun fit(r: Read): Int = if (r.total == null || !r.agrees || (r.tax ?: 0.0) < 0 || (r.tip ?: 0.0) < 0) 2 else if (r.items.isEmpty() || (r.check)) 1 else 0
     /** The same receipt as the reader gave it ([plain]) and put back in rows by where the words stand ([rows]): whichever adds up better; when
      *  neither does, the rows, whose first line is really the top of the paper (where the shop's name is). */
     fun best(plain: String, rows: String): String = if (rows.isNotBlank() && fit(read(rows)) <= fit(read(plain))) rows else plain
@@ -94,12 +94,14 @@ object ReceiptRules {
         // A day at the start of the line. "5.00" on its own is a price, so dots and dashes need their year too.
         val day = Regex("(?i)^\\W*(\\d{1,2}/\\d{1,2}(/\\d{2,4})?|\\d{1,2}[.-]\\d{1,2}[.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|$month\\.? \\d{1,2}|\\d{1,2} $month)\\b")
         if (lines.count { day.containsMatchIn(it) } >= 4) return true
-        return money(text).size >= 5 && !has("\\b(total|amount due|balance due|amount paid|to pay|summe|gesamt|totale|importe|montant|a pagar|kul|कुल)\\b|合計|总计|合计", text)
+        return money(ReceiptMoney.plain(text)).size >= 5 && !ReceiptMoney.totalWord(text)
     }
 
     fun read(text: String): Read {
+        val place = PaperPlace.of(text)
         // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.
-        val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() && !Regex("(?i)[\\W_]+|RM|USD|MYR|[\$€£₹¥]").matches(it) }
+        val noted = ReceiptMoney.noted(text, place)
+        val lines = noted.lines().map { it.trim() }.filter { it.isNotEmpty() && !Regex("(?i)[\\W_]+|RM|USD|MYR|[\$€£₹¥]").matches(it) }
         val top = lines.take(25).map { columns(it).firstOrNull() ?: it }
         val first = top.take(10)
         fun shopLike(l: String): Boolean {
@@ -107,29 +109,38 @@ object ReceiptRules {
             return l.length > 2 && !moneyRe.containsMatchIn(l) && !Regex("^\\d").containsMatchIn(l) && !has(NOT_SHOP, low) && !has(NOT_SHOP_LINE, low) &&
                 !ExpenseCheck.isPlaceholder(l) && !low.contains("@") && !low.contains("www") && l.count { it.isLetter() } >= 3
         }
-        val merchant = top.firstOrNull { shopLike(it) && has(SHOP_WORD, it) } ?: first.firstOrNull { shopLike(it) } ?: ""
+        // The shop stands above what was bought: "Filter Coffee x3  135.00" has a shop's word in it too.
+        val above = lines.take(25).indexOfFirst { moneyRe.containsMatchIn(it) }.let { n -> if (n > 0 && top.take(n).any(::shopLike)) top.take(n) else top }
+        val merchant = above.firstOrNull { shopLike(it) && has(SHOP_WORD, it) } ?: first.firstOrNull { shopLike(it) } ?: ""
 
-        var total: Double? = null; var sub: Double? = null; var tax: Double? = null; var tip: Double? = null
-        var balance: Double? = null; var strong: Double? = null; var rounded: Double? = null; var change: Double? = null; var tendered: Double? = null
-        val items = ArrayList<Double>()
-        val named = ArrayList<Pair<String, Double>>()
         val rows = pairColumns(lines).toMutableList()
         for (i in 0 until rows.size - 1) {
-            if (has("^\\s*(grand\\s+)?total\\b[^\\d]*$", rows[i]) && money(rows[i]).isEmpty()) {
+            if ((has("^\\s*(grand\\s+)?total\\b[^\\d]*$", rows[i]) || (ReceiptMoney.totalWord(rows[i]) && rows[i].none { it.isDigit() })) && money(rows[i]).isEmpty()) {
                 val nxt = rows[i + 1]
                 if (nxt.count { it.isLetter() } <= 3 && money(nxt).isNotEmpty()) { rows[i] = rows[i] + "  " + nxt; rows[i + 1] = "" }
             }
         }
+        val seen = ArrayList<ReceiptMoney.Row>(); var guessed = false
+        /** Adds the rows up; [put] holds amounts whose first digit turned out to be the money's sign. */
+        fun pass(put: Map<Int, Double>): Read {
+        var total: Double? = null; var sub: Double? = null; var tax: Double? = null; var tip: Double? = null
+        var balance: Double? = null; var strong: Double? = null; var rounded: Double? = null; var change: Double? = null; var tendered: Double? = null
+        val items = ArrayList<Double>()
+        val named = ArrayList<Pair<String, Double>>()
+        seen.clear()
         var summary = false
-        for (raw in rows) {
+        for ((at, raw) in rows.withIndex()) {
             if (raw.isEmpty()) continue
             // A GST/tax summary table repeats the totals split by rate (excl. tax, tax, incl.): nothing in it is the bill.
             if (has("\\b(gst|tax|vat)\\s*(summary|analysis|breakdown)\\b", raw)) { summary = true; continue }
             if (summary && !has("\\b(cash|tendered|change|paid|card|visa)\\b", raw)) continue
-            val l = raw.replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
-            val amt = money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
+            // What was noted beside the row's last amount.
+            val said = raw.lastIndexOfAny(charArrayOf(ReceiptMoney.SURE[0], ReceiptMoney.ODD[0])).let { n -> if (n < 0 || moneyRe.findAll(raw).lastOrNull()?.range?.first?.let { it > n + 2 } == true) ' ' else if (raw[n] == ReceiptMoney.SURE[0]) 'S' else 'O' }
+            val l = raw.replace(ReceiptMoney.SURE, "").replace(ReceiptMoney.ODD, "").replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
+            val amt = put[at] ?: money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
             val amounts = money(l).mapNotNull { amount(it) }
-            val cells = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
+            // The letter a till prints behind a price is its tax rate, not part of the name.
+            val cells = columns(l.replace(Regex("(?<=[.,]\\d{2}) ?[A-Z]{1,2}\\*?\\s*$"), "")).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
             // "1  Front brake cables  100.00": a leading count is the quantity, not part of the name.
             if (cells.size > 1 && Regex("^\\d{1,3}$").matches(cells[0])) cells.removeAt(0)
             else if (cells.size == 1 && amounts.size >= 2) {
@@ -139,23 +150,30 @@ object ReceiptRules {
             }
             val label = cells.joinToString(" ").trim()
             val low = label.lowercase()
+            fun row(k: ReceiptMoney.Kind) {
+                val each = if (k == ReceiptMoney.Kind.ITEM && amounts.size >= 2) Regex("(?<![\\d.])(\\d{1,3})(?![\\d.])").find(l)?.value?.toDoubleOrNull()?.let { it * amounts[amounts.size - 2] } else null
+                seen += ReceiptMoney.Row(at, k, amt, said == 'S' || money(l).lastOrNull()?.trim()?.firstOrNull()?.let { it in "€£$₹¥₩" } == true, each, said == 'O')
+            }
+            val foreign = ReceiptMoney.kind(low)
             when {
-                has("\\b(accepted|tendered|cash\\s*received|amount\\s*received|cash\\s*paid)\\b", low) -> tendered = amt
-                has("\\b(sub ?total)\\b", low) -> sub = amt
-                has("\\b(tax|vat|gst|hst)\\b", low) && !has("\\btotal\\b(?!\\s*(gst|tax|vat|hst))", low) -> tax = (tax ?: 0.0) + amt
-                has("\\b(tip|gratuity)\\b", low) -> tip = amt
-                has("\\btotal\\b.*\\b(due|payable)\\b", low) && amt > 0 -> strong = maxOf(strong ?: 0.0, amt)
-                has("\\b(balance due|balance|amount due)\\b", low) -> if (amt > 0) balance = amt
+                has("\\b(accepted|tendered|cash\\s*received|amount\\s*received|cash\\s*paid)\\b", low) -> { tendered = amt; row(ReceiptMoney.Kind.CASH) }
+                has("\\b(sub ?total)\\b", low) || foreign == ReceiptMoney.Kind.SUB -> { sub = amt; row(ReceiptMoney.Kind.SUB) }
+                foreign == ReceiptMoney.Kind.ROUNDING -> row(ReceiptMoney.Kind.ROUNDING)
+                foreign == ReceiptMoney.Kind.TAX || (has("\\b(tax|vat|gst|hst)\\b", low) && !has("\\btotal\\b(?!\\s*(gst|tax|vat|hst))", low)) -> { tax = (tax ?: 0.0) + amt; row(ReceiptMoney.Kind.TAX) }
+                has("\\b(tip|gratuity)\\b", low) || foreign == ReceiptMoney.Kind.TIP -> { tip = amt; row(ReceiptMoney.Kind.TIP) }
+                has("\\btotal\\b.*\\b(due|payable)\\b", low) && amt > 0 -> { strong = maxOf(strong ?: 0.0, amt); row(ReceiptMoney.Kind.STRONG) }
+                has("\\b(balance due|balance|amount due)\\b", low) -> if (amt > 0) { balance = amt; row(ReceiptMoney.Kind.BALANCE) }
                 has("\\btotal\\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)", low) -> {}
-                has("\\b(total after rounding|total amt rounded|rounded total|total rounded|total \\(?rounded\\)?|nett? total)\\b", low) && amt > 0 -> rounded = amt
-                has("\\b(grand total|net total|final total|total amount|total payable|amount payable|total sales|total \\(?incl|total due|nett?)\\b", low) && amt > 0 -> strong = maxOf(strong ?: 0.0, amt)
-                has("\\b(total|total paid|amount paid)\\b", low) -> if (amt > 0) total = maxOf(total ?: 0.0, amt)
-                has("\\b(change|baki)\\b", low) -> change = amt
-                has("\\b(cash|tendered|tunai)\\b", low) -> tendered = amt
-                has("\\b(visa|mastercard|amex|card|auth|approval|paid)\\b", low) -> {}
+                has("\\b(total after rounding|total amt rounded|rounded total|total rounded|total \\(?rounded\\)?|nett? total)\\b", low) && amt > 0 -> { rounded = amt; row(ReceiptMoney.Kind.ROUNDED) }
+                (foreign == ReceiptMoney.Kind.STRONG || has("\\b(grand total|net total|final total|total amount|total payable|amount payable|net payable|total sales|total \\(?incl|total due|nett?)\\b", low)) && amt > 0 -> { strong = maxOf(strong ?: 0.0, amt); row(ReceiptMoney.Kind.STRONG) }
+                has("\\b(total|total paid|amount paid)\\b", low) || foreign == ReceiptMoney.Kind.TOTAL -> if (amt > 0) { total = maxOf(total ?: 0.0, amt); row(ReceiptMoney.Kind.TOTAL) }
+                has("\\b(change|baki)\\b", low) || foreign == ReceiptMoney.Kind.CHANGE -> { change = amt; row(ReceiptMoney.Kind.CHANGE) }
+                has("\\b(cash|tendered|tunai)\\b", low) || foreign == ReceiptMoney.Kind.CASH -> { tendered = amt; row(ReceiptMoney.Kind.CASH) }
+                has("\\b(visa|mastercard|amex|card|auth|approval|paid)\\b", low) || foreign == ReceiptMoney.Kind.PAID -> row(ReceiptMoney.Kind.PAID)
+                foreign == ReceiptMoney.Kind.DISCOUNT -> row(ReceiptMoney.Kind.DISCOUNT)
                 label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> {
-                    items += amt
-                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label to amt
+                    items += amt; row(ReceiptMoney.Kind.ITEM)
+                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label.replace(Regex("\\s+\\d{1,3} ?[xX×*]$"), "").trim() to amt
                 }
             }
         }
@@ -169,8 +187,16 @@ object ReceiptRules {
         }
         if (total == null) total = balance
         if (total == null && sub != null) total = sub!! + (tax?.takeUnless { ExpenseCheck.taxImpossible(it, sub!! + it) } ?: 0.0) + (tip ?: 0.0)
-        if (total == null && items.isNotEmpty()) total = items.sum()
+        // No line names the sum: what was bought isn't it (a blurred 186.38 was filed as the one price that could be read, 3.25).
+        guessed = total == null && items.isNotEmpty()
         val odd = ExpenseCheck.taxImpossible(tax, total)
         return Read(merchant, total, named, if (odd) null else tax, tip, sub, odd)
+        }
+        val asRead = pass(emptyMap()); val sums = ReceiptMoney.settle(seen, place.currency == "INR", signs = Regex("(?:^|\\s)" + ReceiptMoney.SURE + "\\d{1,3}\\.").containsMatchIn(noted))
+        val r = if (sums.changes.isEmpty()) asRead else pass(sums.changes)
+        // A rupee sign is never read as one, so a lone total that begins with one of the digits it's taken for can't be trusted by itself.
+        val sign = place.currency == "INR" && !sums.agrees && r.total?.let { it >= 100 && it.toString()[0] in "712" } == true
+        return r.copy(check = guessed || ReceiptMoney.BLURRED in text || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed,
+            taxInside = r.total != null && (r.tax ?: 0.0) > 0 && r.items.isNotEmpty() && kotlin.math.abs(r.items.sumOf { it.second } + (r.tip ?: 0.0) - r.total) < 0.025)
     }
 }

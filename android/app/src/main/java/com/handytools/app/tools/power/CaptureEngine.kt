@@ -51,6 +51,8 @@ data class CaptureResult(
     /** A bill (something still to pay) and the day it's due. */
     val bill: Boolean = false,
     val dueMs: Long? = null,
+    /** Nothing else on the receipt agrees with its total: "Check this total" stands beside it. */
+    val check: Boolean = false,
 ) {
     /** One short sentence for read-aloud, like the prototype's speak() lines. */
     fun spoken(): String = when (kind) {
@@ -110,6 +112,8 @@ object CaptureClassifier {
         receipt += minOf(money.size, 6) * 2
         if (Regex("""(?i)\btotal\b""").containsMatchIn(text) && money.isNotEmpty()) receipt += 6
         if (lines.count { lineItem(it) != null } >= 2) receipt += 4
+        // "SUMME EUR 16,55 … davon MwSt", "合計 ¥2,937", "कुल राशि": a sum, more than one amount, and a till's words in any of the app's languages.
+        if (receipt < 20 && com.handytools.app.tools.receipts.ReceiptMoney.let { m -> m.totalWord(text) && m.tillWords(text) >= 1 && com.handytools.app.tools.receipts.ReceiptRules.amounts(m.plain(text)) >= 2 }) receipt += 12
 
         var card = 0
         if (emails.isNotEmpty()) card += 5
@@ -203,9 +207,11 @@ object CaptureClassifier {
         val rules = com.handytools.app.tools.receipts.ReceiptRules.read(text); val ruled = rules.total
         val totalLine = lines.lastOrNull { Regex("""(?i)\btotal\b""").containsMatchIn(it) && !Regex("""(?i)sub""").containsMatchIn(it) && moneyRe.containsMatchIn(it) }
         val total = ruled?.let { String.format(java.util.Locale.US, "%.2f", it) }
-            ?: totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
-            ?: money.maxByOrNull { numeric(it.value) }?.value?.trim().orEmpty()
-        val date = dates.firstNotNullOfOrNull { parseDate(it.value) }
+            ?: totalLine?.takeIf { !rules.check }?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
+            ?: ""
+        // By where the receipt is from: 05/12 on a rupee receipt is the 5th of December. A day still to come is a last day to return it, not the day it was bought.
+        val late = java.time.LocalDate.now().plusDays(1); val days = com.handytools.app.tools.receipts.PaperPlace.days(text)
+        val date = days.firstOrNull { it <= late }?.atStartOfDay(java.time.ZoneId.systemDefault())?.toInstant()?.toEpochMilli() ?: dates.firstNotNullOfOrNull { parseDate(it.value) }?.takeIf { days.isEmpty() && it < System.currentTimeMillis() + 86_400_000L }
         val card = Regex("""(?i)\b(visa|mastercard|master card|amex|american express|discover|debit|credit)\b[^\d\n]*(\*{2,}|x{2,}|•{2,})?\s?(\d{4})""").find(text)
             ?.let { "${it.groupValues[1].replaceFirstChar { c -> c.uppercase() }} ••${it.groupValues[3]}" }
             ?: Regex("""(?i)\b(visa|mastercard|amex|discover|cash)\b""").find(text)?.value?.replaceFirstChar { it.uppercase() }.orEmpty()
@@ -216,7 +222,7 @@ object CaptureClassifier {
         fields.add("Total" to total.ifBlank { "—" })
         if (card.isNotBlank()) fields.add("Card" to card)
         if (items.isNotEmpty()) fields.add("Items" to "${items.size}")
-        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items, tax = rules.tax?.let { String.format(java.util.Locale.US, "%.2f", it) }.orEmpty())
+        return CaptureResult(CaptureKind.RECEIPT, text, fields, merchant = merchant, total = total, purchaseMs = date, items = items, tax = rules.tax?.let { String.format(java.util.Locale.US, "%.2f", it) }.orEmpty(), check = rules.check)
     }
 
     private fun numeric(s: String): Double = s.filter { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0
@@ -298,7 +304,7 @@ object CaptureClassifier {
         // Numbers first, by hand: the formats below take "12/14/26" for the year 26.
         Regex("""^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})$""").find(s)?.let { n ->
             val a = n.groupValues[1].toInt(); val b = n.groupValues[2].toInt(); val y = n.groupValues[3].toInt().let { if (it < 100) it + 2000 else it }
-            return runCatching { (if (a <= 12) java.time.LocalDate.of(y, a, b) else java.time.LocalDate.of(y, b, a)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrNull()
+            return runCatching { (if (a <= 12 && !(b <= 12 && com.handytools.app.tools.receipts.PaperPlace.dayFirstHere())) java.time.LocalDate.of(y, a, b) else java.time.LocalDate.of(y, b, a)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrNull()
         }
         val fmts = listOf("yyyy-M-d", "M/d/yyyy", "d/M/yyyy", "M/d/yy", "d-M-yyyy", "M-d-yyyy", "d.M.yyyy", "d MMM yyyy", "d MMMM yyyy", "MMM d yyyy", "MMMM d yyyy", "MMM d, yyyy", "MMMM d, yyyy", "EEE d MMM yyyy", "EEEE d MMMM yyyy", "EEE, MMM d, yyyy", "EEE MMM d yyyy")
         val cleaned = s.replace(Regex("""(\d)(st|nd|rd|th)"""), "$1").replace(Regex("""(?i)\bsept\b"""), "Sep").replace(",", "")
@@ -326,7 +332,7 @@ object CaptureClassifier {
         r.items.forEach { (n, p) -> sb.append('"').append(n.replace("\"", "\"\"")).append("\",").append(p).append('\n') }
         // A receipt with no goods read has its total; the shop's address and card number aren't things bought.
         if (r.items.isEmpty() && r.kind != CaptureKind.RECEIPT) r.text.lines().filter { it.isNotBlank() }.forEach { sb.append('"').append(it.trim().replace("\"", "\"\"")).append("\",\n") }
-        if (r.total.isNotBlank()) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
+        if (r.total.isNotBlank() && !r.check) sb.append("Total,").append(r.total.filter { it.isDigit() || it == '.' }).append('\n')
         return sb.toString()
     }
 

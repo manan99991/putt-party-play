@@ -126,7 +126,7 @@ fun PostItScreen() {
             made = out; plain = out; cover = null
             out.values.firstOrNull()?.firstOrNull()?.let { frames = PostIt.frames(it) }
             working = false; job = null
-            if (chosen.none { it.id in out }) problem = "That couldn't be made from this video — try another."
+            if (chosen.none { it.id in out }) problem = com.handytools.app.tools.PhoneRoom.why(ctx, "That couldn't be made from this video — try another.")
             if (showing == null || showing !in out) showing = chosen.firstOrNull { it.id in out }?.id
         }
     }

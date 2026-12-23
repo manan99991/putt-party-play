@@ -65,7 +65,7 @@ object ReceiptVault {
             if (n in 1..365) return n
         }
         val m = Regex("""(?:return(?:s)?\s+(?:by|before|until|accepted\s+until)|return\s+deadline:?)\s+(.{4,30})""").find(t) ?: return null
-        val whenDay = dates(m.groupValues[1], today).firstOrNull() ?: return null
+        val whenDay = dates(m.groupValues[1], today.plusYears(3), PaperPlace.dayFirst(text)).firstOrNull() ?: return null
         val days = ChronoUnit.DAYS.between(purchase ?: today, whenDay).toInt()
         return if (days in 1..365) days else null
     }
@@ -83,30 +83,8 @@ object ReceiptVault {
         return null
     }
 
-    private val months = listOf("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-    private val dateRe = Regex(
-        """(?i)\b(\d{4})-(\d{1,2})-(\d{1,2})\b""" +
-            """|\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})\b""" +
-            """|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b""" +
-            """|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b"""
-    )
-
-    /** Every date written in [text]. "05/06/2026" is read month first, unless that can't be a date. */
-    fun dates(text: String, today: LocalDate = LocalDate.now()): List<LocalDate> = dateRe.findAll(PaperDates.mended(text)).mapNotNull { m ->
-        val g = m.groupValues
-        runCatching {
-            when {
-                g[1].isNotEmpty() -> LocalDate.of(g[1].toInt(), g[2].toInt(), g[3].toInt())
-                g[4].isNotEmpty() -> {
-                    var y = g[6].toInt(); if (y < 100) y += 2000
-                    val a = g[4].toInt(); val b = g[5].toInt()
-                    if (a <= 12) LocalDate.of(y, a, b) else LocalDate.of(y, b, a)
-                }
-                g[7].isNotEmpty() -> LocalDate.of(g[9].toInt(), months.indexOf(g[8].lowercase().take(3)) + 1, g[7].toInt())
-                else -> LocalDate.of(g[12].toInt(), months.indexOf(g[10].lowercase().take(3)) + 1, g[11].toInt())
-            }
-        }.getOrNull()
-    }.toList()
+    /** Every date written in [text]. "05/06/2026" is read the way the paper's country writes it, or this phone's region when it doesn't say. */
+    fun dates(text: String, today: LocalDate = LocalDate.now(), dayFirst: Boolean = PaperPlace.dayFirst(text)): List<LocalDate> = PaperPlace.days(text, today, dayFirst)
 
     /** The purchase day: the latest date on the receipt that isn't in the future. */
     fun guessDate(text: String, today: LocalDate = LocalDate.now()): LocalDate? =

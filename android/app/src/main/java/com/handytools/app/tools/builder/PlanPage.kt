@@ -14,9 +14,9 @@ import com.handytools.app.I18n
 import com.handytools.app.ui.*
 
 /** The name a tool goes by on Home. */
-internal fun toolLabel(route: String): String = I18n.t(HomeShelves.jobName(route) ?: SEARCHABLE.firstOrNull { it.route == route }?.name ?: if (route == "ask") "Ask your stuff" else "Tenzy")
+internal fun toolLabel(route: String): String = I18n.t(HomeShelves.jobName(route) ?: ALL_TOOLS.firstOrNull { it.route == route }?.name ?: if (route == "ask") "Ask your stuff" else "Tenzy")
 /** Those of [routes] this version has. */
-internal fun here(routes: List<String>): List<String> = routes.filter { r -> SEARCHABLE.any { it.route == r } }
+internal fun here(routes: List<String>): List<String> = routes.filter { r -> r == "ask" || HomeShelves.jobName(r) != null || ALL_TOOLS.any { it.route == r } }
 
 /** The nearest tools, each a tap away, with what was picked already in it. */
 @Composable

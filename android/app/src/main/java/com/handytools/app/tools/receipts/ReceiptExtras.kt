@@ -4,18 +4,13 @@ package com.handytools.app.tools.receipts
 object ReceiptExtras {
     const val HEADER = "Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From"
 
-    fun currency(t: String): String = when {
-        Regex("\\bCAD\\b|CA\\$|C\\$").containsMatchIn(t) -> "CAD"; Regex("\\bAUD\\b|AU\\$|A\\$").containsMatchIn(t) -> "AUD"
-        t.contains('€') || Regex("\\bEUR\\b").containsMatchIn(t) -> "EUR"; t.contains('£') || Regex("\\bGBP\\b").containsMatchIn(t) -> "GBP"
-        t.contains('₹') || Regex("\\bINR\\b").containsMatchIn(t) -> "INR"; t.contains('¥') || Regex("\\bJPY\\b").containsMatchIn(t) -> "JPY"
-        Regex("\\bRM\\b|\\bMYR\\b").containsMatchIn(t) -> "MYR"; t.contains('$') || Regex("\\bUSD\\b").containsMatchIn(t) -> "USD"; else -> ""
-    }
+    fun currency(t: String): String = PaperPlace.of(t).currency
     fun payment(t: String): String {
         val card = Regex("(?i)\\b(visa|master ?card|amex|american express|discover|debit|credit)\\b").find(t)?.value?.lowercase()
         val name = when { card == null -> null; card.startsWith("visa") -> "Visa"; card.startsWith("master") -> "Mastercard"; card.startsWith("am") -> "Amex"; card == "discover" -> "Discover"; card == "debit" -> "Debit card"; else -> "Credit card" }
         val last = Regex("(?:[*xX•.#]{2,}[ -]*)(\\d{4})\\b").find(t)?.groupValues?.get(1)
         return when { name != null -> name + (last?.let { " $it" } ?: ""); Regex("(?i)\\b(apple pay|google pay|paypal)\\b").containsMatchIn(t) -> Regex("(?i)\\b(apple pay|google pay|paypal)\\b").find(t)!!.value
-            Regex("(?i)\\b(cash|tendered)\\b").containsMatchIn(t) -> "Cash"; else -> "" }
+            Regex("(?i)\\b(cash|tendered)\\b").containsMatchIn(t) || t.lines().any { ReceiptMoney.kind(ReceiptMoney.plain(it).replace(Regex("[\\d.,€£$₹¥]+"), "").trim().lowercase()) == ReceiptMoney.Kind.CASH } -> "Cash"; else -> "" }
     }
     fun number(t: String): String = Regex("(?i)\\b(?:receipt|invoice|order|trans(?:action)?|check|ticket)\\s*(?:no\\.?|number|num|id|#)?\\s*[:#]?\\s*#?([A-Z]{0,4}-?\\d[\\w-]{1,15})\\b").findAll(t).map { it.groupValues[1] }.firstOrNull { s -> s.count { it.isDigit() } >= 3 && !Regex("\\d{4}-\\d{2}-\\d{2}").matches(s) } ?: ""
 

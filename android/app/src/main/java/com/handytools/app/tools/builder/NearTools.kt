@@ -97,7 +97,7 @@ object NearTools {
         "invoice" to listOf("make an invoice", "write a quote for a customer", "bill a client"), "pricelist" to listOf("make a price list", "list my prices"), "mileage" to listOf("log my miles", "business drives"),
         "inventory" to listOf("list what I own", "home inventory for insurance"), "details" to listOf("ask someone for their details", "collect birthdays", "get someone's address"),
         "brief" to listOf("morning summary", "what's on today"), "ask" to listOf("how much did I spend this month", "what did I spend at the supermarket", "search my own things", "receipts from last month"),
-        "daydiary" to listOf("mood diary", "how was my day"), "rest" to listOf("sleep sounds", "rain to fall asleep", "white noise"),
+        
     )
 
     private val plain = setOf("a", "an", "the", "to", "of", "and", "or", "for", "with", "into", "in", "on", "my", "me", "i", "it", "this", "that", "is", "be", "can", "do", "please", "want", "need", "some", "make", "get", "so", "just", "am", "are", "you", "your", "we", "our", "his", "her", "their", "its", "have", "has", "at", "by", "as", "from", "but", "then", "one", "these", "those", "them")

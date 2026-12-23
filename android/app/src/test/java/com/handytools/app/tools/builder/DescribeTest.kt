@@ -47,7 +47,7 @@ class DescribeTest {
             "put my logo on every page of this contract" to "pdfprotect", "turn this price tag photo into euros" to "pricecheck", "write happy birthday nana on my photo" to "meme", "haz una lista de lo que hay que comprar de esta foto" to "planner")
             .filter { (s, r) -> when (val a = Describe.read(s)) { is Describe.Said.None -> r !in a.near; is Describe.Said.Own -> r != a.route && r !in a.near; is Describe.Said.Plan -> r !in a.near; else -> true } }
         assertEquals(emptyList<Pair<String, String>>(), wrong)
-        val tools = com.handytools.app.ui.SEARCHABLE.map { it.route }.toSet(); assertEquals("every tool named is a tool", emptyList<String>(), NearTools.said.keys.filter { it !in tools && it != "ask" })
+        assertEquals("every tool named is a tool", NearTools.said.keys.toList(), here(NearTools.said.keys.toList()))
     }
 
     @Test fun aLineCanBeTakenOutOrSwapped() {

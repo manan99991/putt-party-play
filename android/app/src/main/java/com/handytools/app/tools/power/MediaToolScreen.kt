@@ -291,7 +291,7 @@ fun MediaToolScreen() {
         val tag = if (budget > 0L) "${budget / (1024 * 1024)}MB" else if (targetH > 0) "${targetH}p" else "4K"
         for (attempt in 0 until 3) {
             var bigger = false
-            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> (had <= 0L || f.length() < had).also { bigger = !it } }) { why -> fail("Couldn't shrink this video ($why).") }
+            val ok = export(edited, configure(attempt), "Tenzy-$tag-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO, keep = { f -> (had <= 0L || f.length() < had).also { bigger = !it } }) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't shrink this video ($why).")) }
             if (ok) return true
             if (!bigger) return false
         }
@@ -469,7 +469,7 @@ fun MediaToolScreen() {
             2 -> {
                 if (v == null) { fail("Pick a video for this one."); return }
                 val edited = EditedMediaItem.Builder(MediaItem.fromUri(v)).build()
-                runVideo(edited, { it }, "Tenzy-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail("Couldn't convert this clip ($why). Try Shrink at 720p instead — that always re-encodes.") }
+                runVideo(edited, { it }, "Tenzy-${System.currentTimeMillis()}.mp4", "video/mp4", MediaEngine.Kind.VIDEO) { why -> fail(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't convert this clip ($why). Try Shrink at 720p instead — that always re-encodes.")) }
             }
             3 -> {
                 if (v == null) { fail("Pick a video for this one."); return }

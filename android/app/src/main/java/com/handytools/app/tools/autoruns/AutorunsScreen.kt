@@ -513,6 +513,17 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                     if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    // Held back until the total is put in, or said to be right.
+                    if (r.check || r.total.isBlank()) {
+                        com.handytools.app.tools.receipts.CheckTotal(true, false, if (r.total.isBlank()) null else { on -> if (on) state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(check = false)) } })
+                        var sum by remember(id) { mutableStateOf(r.total) }
+                        fun keep() { com.handytools.app.tools.Amount.parse(sum)?.takeIf { it > 0 }?.let { v -> state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(total = String.format(java.util.Locale.US, "%.2f", v), check = false, taxOdd = false)) } } }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.material3.OutlinedTextField(sum, { sum = it }, Modifier.weight(1f).testTag("receipt-sum"), singleLine = true, label = { Text(I18n.t("Total")) }, keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keep() }),
+                                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal, imeAction = androidx.compose.ui.text.input.ImeAction.Done))
+                            HTextButton(I18n.t("Done"), Modifier.testTag("receipt-sum-done")) { keep() }
+                        }
+                    }
                     if (r.merchant.isBlank()) {
                         var shop by remember(id) { mutableStateOf("") }
                         androidx.compose.material3.OutlinedTextField(shop, { shop = it }, Modifier.fillMaxWidth().testTag("receipt-shop"), singleLine = true, label = { Text(I18n.t("Which shop?")) },
@@ -526,7 +537,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                 }
             }
         }
-        val chosen = list.filter { it.photo !in left }
+        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() }
         if (chosen.isNotEmpty()) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
             val r = PaperFinds.addToSheet(ctx, chosen)
             settle(ReceiptsWaiting.update(ctx) { it.dealt(chosen) }); skipped = null
