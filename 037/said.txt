@@ -1,0 +1,18 @@
+{Back} | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | shrink my photo to 200 KB and take out the location | {Build it for me} | Build it for me | Paste | Show it once | Give Tenzy one thing before and after. It works out the steps, so the next one takes a tap. | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools · 1 | Templates | Guide
+My stuff | Your helpers, autoruns, results and sheets, all in one place. | 1 | helper | 0 | running | 2 | results kept | 1 | sheet | Ask your stuff | What did the drill cost? | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Build your own reminder | Say what and when — it reminds you, and can open the tool you need. | e.g. remind me to call Mum every Sunday at 6pm | {Set reminder} | Set reminder | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+image/jpeg shared: 0
+Read a receipt into your expenses | Read text  ›  Receipt to one expense row  ›  Add to a running list | Turn a receipt into a return-by reminder | Read text  ›  Return-by reminder | Turn a Wi-Fi sign into a join code | Read text  ›  Wi-Fi join code | Find out what this is | Identify it | Make a passport photo | Passport photo | Cut the subject out of a photo | Cut out subject | Put both sides of an ID on one page | Both on one page | Hide, strip and shrink a photo to share | Hide faces and numbers  ›  Strip location  ›  Shrink to size | Check if a QR code is safe | Read a QR or barcode  ›  Check for scams | Photos into one collage | All of them in one picture | Turn photos into a GIF | One moving picture
+
+===== gif
+video/mp4 shared: 0
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | {Your video} | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink, selected} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Must be under | {100 MB} | {25 MB, selected} | {16 MB} | {10 MB} | {8 MB} | {5 MB} | {2 MB} | Your own limit, in MB | {Shrink under 25 MB} | Shrink under 25 MB | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | {Your video} | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF, selected} | {For social} | {Speed} | Length 3.0 s · Medium | From 0:00 | 0.0 | {0.5×} | {1×, selected} | {2×} | {3×} | 3.0 | {Small} | {Medium, selected} | {Large} | {Make a GIF} | Make a GIF | {Choose a different video} | Choose a different video
+{Back} | Edit a video | {Shrink} | {Trim} | {To MP4} | {Mute} | {Audio only} | {GIF, selected} | {For social} | {Speed} | Length 3.0 s · Medium | From 0:00 | 0.0 | {0.5×} | {1×, selected} | {2×} | {3×} | 3.0 | {Small} | {Medium, selected} | {Large} | {Make a GIF} | Make a GIF | {Choose a different video} | Choose a different video | {Save} | Save | {Share} | Share | Made on your phone — nothing is uploaded.
+['./cache/Tenzy-1798057523338.gif']
+pulled x.gif 170219
+
+===== topics
+application/pdf shared: 0
+{Back} | PDF to photos or text | Lease agreement.pdf · 40 pages | {All pages, selected} | {Choose pages} | {Small, for email} | {Sharp, for sharing, selected} | {For printing (300 dpi)} | PNG (lossless, larger) | {Turn into photos} | Turn into photos | {Turn into text} | Turn into text | {Choose a different PDF} | Choose a different PDF
+
+[342 s]
