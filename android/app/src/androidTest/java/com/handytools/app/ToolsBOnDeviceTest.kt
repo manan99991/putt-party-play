@@ -81,7 +81,9 @@ class ToolsBOnDeviceTest {
     }
     private fun there(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun says(t: String) = rule.onAllNodesWithText(t, substring = true, ignoreCase = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-    private fun exactly(t: String) = rule.onAllNodesWithText(t).fetchSemanticsNodes().isNotEmpty()
+    /** A choice carries its name for screen readers, not as text. */
+    private fun chip(t: String) = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription(t))
+    private fun exactly(t: String) = chip(t).fetchSemanticsNodes().isNotEmpty()
     private fun words() = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { n ->
         n.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsProperties.EditableText)?.text) }
     private fun until(ms: Long = 60_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { log("waited for nothing; on the page: " + runCatching { words().joinToString(" | ") }.getOrNull()); runCatching { shot("waited-" + System.currentTimeMillis() % 10_000) }; throw e }
@@ -119,7 +121,7 @@ class ToolsBOnDeviceTest {
         go("scenes", file("person.jpg"))
         until(150_000) { (exactly("🚔 In jail") && !says("Cutting out")) || says("download") || says("No one stood out") }; Thread.sleep(500)
         assertFalse("nothing went wrong", says("download"))
-        shot("scenes-1-choose"); press("🚔 In jail"); until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
+        shot("scenes-1-choose"); chip("🚔 In jail").onFirst().let { it.performScrollTo(); it.performClick() }; until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
     }
 
     // Recordings
@@ -166,7 +168,8 @@ class ToolsBOnDeviceTest {
     @Test fun termsSayThePriceCanGoUp() {
         go("terms")
         type("We have updated our Terms of Service. By continuing to use the service you agree to binding arbitration and waive your right to a class action. Your subscription renews automatically each month at $14.99 unless you cancel at least 24 hours before renewal. We may share your data with advertising partners. We can change prices at any time.")
-        press("Explain it"); until(60_000) { says("In plain words") }; shot("terms")
+        press("Explain it"); until(60_000) { says("In plain words") }; rule.mainClock.advanceTimeBy(1_000); rule.waitForIdle(); Thread.sleep(1_500); shot("terms")
+        rule.onAllNodesWithText("In plain words").onFirst().assertIsDisplayed()
         assertTrue(words().joinToString(" | "), says("raise the price"))
     }
 

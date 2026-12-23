@@ -14,7 +14,12 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class CutoutGoogleTest {
     @Test fun itArrivesAndCutsOutACat() = runBlocking {
-        val inst = InstrumentationRegistry.getInstrumentation(); val g = Cutout.google(inst.targetContext)
+        val inst = InstrumentationRegistry.getInstrumentation(); val real = Cutout.google(inst.targetContext)
+        // Play services may still be waking up or updating itself; the app takes that for "not here yet", and so does this.
+        val g = object : Cutout.Parts by real {
+            override suspend fun here() = runCatching { real.here() }.getOrDefault(false)
+            override suspend fun fetch(progress: (Float) -> Unit) = runCatching { real.fetch(progress) }.onFailure { Log.i("NEWWORK", "NEWWORK|cutout|no answer: ${it.message?.take(90)}") }.getOrDefault(false)
+        }
         val cat = inst.context.assets.open("tools-b/cat.jpg").use { BitmapFactory.decodeStream(it) }
         fun log(s: String) = Log.i("NEWWORK", "NEWWORK|cutout|$s")
         log("on the phone already: ${g.here()}")
