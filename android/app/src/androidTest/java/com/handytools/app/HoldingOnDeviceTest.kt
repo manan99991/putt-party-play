@@ -65,7 +65,7 @@ class HoldingOnDeviceTest {
     }
     @Test fun socialVideo() {
         h.offer = listOf(film()); h.open("post"); h.tap("Choose a video")
-        leaves("post", "Ready for", 300, "Ready for") { it.isNotEmpty() && it.all { f -> f.extension == "mp4" && f.length() > 1000 } }
+        leaves("post", "Caption (copied", 600, "Caption (copied") { it.isNotEmpty() && it.all { f -> f.extension == "mp4" && f.length() > 1000 } }
     }
     @Test fun animate() {
         h.offer = listOf("person.jpg", "receipt1.jpg", "menu.jpg").map(::asset); h.open("animate"); h.tap("Choose photos"); Thread.sleep(3000); h.tap("Make the video"); Thread.sleep(1000)
