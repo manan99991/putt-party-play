@@ -111,8 +111,8 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
     // This is why a video now plays in-app smoothly (software decode, no 4 GB "converting" wait) with the full video
     // tools, exactly as a shared-in video does: every way in lands on the same FileOptionsScreen. If there's nowhere
     // to route (no nav host), fall back to showing the first file inline here.
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
-        if (!picked.isNullOrEmpty()) {
+    fun take(picked: List<Uri>) {
+        if (picked.isNotEmpty()) {
             // One file with no tools of its own (a sheet, a letter, a zip): it opens here at once. A photo, a video, a PDF or a sound gets its page.
             val only = picked.singleOrNull()?.takeIf { com.handytools.app.tools.builder.kindOf(com.handytools.app.tools.power.FileArrivals.mimeOf(ctx, it), false).let { k -> k == null || k == com.handytools.app.tools.builder.Kind.TEXT } }
             if (only != null) { uri = only; meta = null }
@@ -120,6 +120,9 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
             else { uri = picked.first(); meta = null }
         }
     }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked -> take(picked.orEmpty()) }
+    // A file handed over from another page opens here too.
+    LaunchedEffect(Unit) { take(com.handytools.app.tools.ToolInbox.take(emptySet())) }
 
     LaunchedEffect(uri) {
         val u = uri ?: return@LaunchedEffect

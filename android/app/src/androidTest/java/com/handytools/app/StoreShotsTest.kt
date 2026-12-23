@@ -12,6 +12,7 @@ import android.graphics.Path
 import android.graphics.Shader
 import android.net.Uri
 import android.provider.MediaStore
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -94,12 +95,12 @@ class StoreShotsTest {
     @Test fun s1FourReceiptsToExcel() {
         val u = ArrayList(listOf("harbour-cafe.jpg", "pine-hardware.png", "lakeside-books.webp", "corner-market.webp").map { Share.address(ctx, asset("receipts/$it")) })
         open = ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_SEND_MULTIPLE).setClass(ctx, MainActivity::class.java).setType("image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK).putParcelableArrayListExtra(Intent.EXTRA_STREAM, u))
-        until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; tap("receipts-to-excel"); until { there("table-view") && says("HARBOUR CAFE") }; shoot("1-receipts")
+        until(120_000) { (0..3).all { there("receipt-row-$it") } && !there("pile-reading") }; shoot("1-found"); tap("receipts-to-excel"); until { there("table-view") && says("HARBOUR CAFE") }; shoot("1-receipts")
     }
     @Test fun s2FaceEffect() {
         page("videofx", asset("store/selfie.mp4")); until { there("fx-preview-make") }; tap("fx-tab-faces"); tap("fx-funny-sunglasses"); tap("fx-preview-make"); live(3_000)
-        until(180_000) { rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes().isEmpty() }; live(2_500)
-        ui.swipe(540, 700, 540, 1700, 12); shoot("2-face")
+        until(180_000) { there("fx-preview") }; live(3_000)
+        repeat(2) { ui.swipe(540, 700, 540, 1900, 20) }; live(1_500); shoot("2-face")
     }
     @Test fun s3SpaceFreed() {
         for (i in 0 until 4) landscape(i).let { gallery(it, "IMG_20260${i + 5}14_1${i}3205.jpg"); it.recycle() }
@@ -116,7 +117,7 @@ class StoreShotsTest {
         val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
         val c = Chain("store-tool", "Safe to send", listOf(Step(Block.HIDE_SENSITIVE), Step(Block.SHRINK, mapOf("mb" to "2")), Step(Block.PHOTO_PDF)))
         val f = asset("tools-a/letter.jpg")
-        s.onActivity { a -> androidx.core.view.WindowCompat.setDecorFitsSystemWindows(a.window, false); a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { UnderClock { ChainRunScreen(c, initial = Share.address(ctx, f)) {} } } } }) }
+        s.onActivity { a -> a.enableEdgeToEdge(); a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { UnderClock { ChainRunScreen(c, initial = Share.address(ctx, f)) {} } } } }) }
         until(120_000) { there("run-preview") }; live(4_000); shoot("7-built")
     }
     @Test fun s8HidePrivate() { page("scrubber", asset("tools-a/letter.jpg")); until(90_000) { says("Hiding") }; live(6_000); shoot("8-private") }

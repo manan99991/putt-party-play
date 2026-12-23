@@ -135,7 +135,7 @@ fun PdfPagesScreen() {
             val src = if (first) 0 else sources.size
             val t = withContext(Dispatchers.IO) { (0 until n).associate { (src to it) to PdfCore.render(f, it, 240) } }
             if (first) { sources = listOf(f); thumbs = t; items = PdfPages.start(n); name = PdfCore.name(ctx, uri) }
-            else { sources = sources + f; thumbs = thumbs + t; items = items + PdfPages.start(n, src); note = I18n.t("Added") + ": $n " + I18n.t("pages") }
+            else { sources = sources + f; thumbs = thumbs + t; items = items + PdfPages.start(n, src); note = I18n.t("Added") + ": $n " + I18n.t(if (n == 1) "page" else "pages") }
             working = false
         } }
     }
@@ -155,12 +155,12 @@ fun PdfPagesScreen() {
         val r = result
         when {
             r != null -> ResultCard(r, "application/pdf", remember(r) { PdfCore.render(r, 0, 900) },
-                "${items.size} " + I18n.t("pages") + " · " + r.name) { result = null }
+                "${items.size} " + I18n.t(if (items.size == 1) "page" else "pages") + " · " + r.name) { result = null }
             sources.isEmpty() -> PdfPicker("Choose a PDF, then move, turn or remove its pages.") { add(it, true) }
             else -> {
                 val original = remember(thumbs) { PdfPages.original(thumbs.keys) }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${items.size} " + I18n.t("pages"), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+                    Text("${items.size} " + I18n.t(if (items.size == 1) "page" else "pages"), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
                     if (items != original) Text(I18n.t("Undo all"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable(onClickLabel = I18n.t("Undo all")) { items = original; note = null }.padding(4.dp).testTag("pdfpages-undo"))
                 }

@@ -22,7 +22,7 @@ object DocsOpenTab { var tab: Int? by mutableStateOf(null) }
  */
 @Composable
 fun DocsCaptureToolScreen() {
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableIntStateOf(DocsOpenTab.tab?.takeIf { it in 0..3 } ?: 0) }      // the asked-for tab from the first moment, so a file goes to it
     val scan = remember { DocScanState() }
     val merge = remember { DocMergeState() }
     val finder = remember { DocFinderState() }

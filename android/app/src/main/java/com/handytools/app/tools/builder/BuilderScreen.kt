@@ -1290,6 +1290,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             OutlinedTextField(memeTop, { memeTop = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Top line")) })
             OutlinedTextField(memeBottom, { memeBottom = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(com.handytools.app.I18n.t("Bottom line")) })
         }
+        val ways: @Composable () -> Unit = {
         if (initialMany.isNotEmpty()) {
             // They came with the tool: a small picture of each instead of the ways to pick.
             com.handytools.app.tools.power.ThumbRow(initialMany)
@@ -1332,6 +1333,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             HSecondaryButton("Choose a PDF") { pdf.launch(arrayOf("application/pdf")) }
             Text(if (chain.combine) com.handytools.app.I18n.t("Pick or scan as many pages as you need. They all go into one PDF.") else if (chain.collage) com.handytools.app.I18n.f("Pick up to %@ photos. They are laid out as one picture.", MAX_BATCH) else if (chain.gif) com.handytools.app.I18n.f("Pick up to %@ photos. They play one after another as a GIF.", MAX_BATCH) else if (chain.versus) com.handytools.app.I18n.t("Pick two photos: the before, then the after.") else if (chain.flipbook) com.handytools.app.I18n.t("Pick 2–20 photos. They flip like the pages of a book.") else com.handytools.app.I18n.f("Pick one, or up to %@ at once. Each one gets the same steps.", MAX_BATCH), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
+        }
+        // What was made comes first; the ways to start again go under it. Written text stays where it is, to be changed and run again.
+        val made = !busy && chain.start != Kind.TEXT && (result != null || batch.isNotEmpty())
+        if (!made) ways()
         if (busy) {
             RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
             if (run.stoppable) HSecondaryButton("Stop", Modifier.testTag("run-stop")) { run.stop() }
@@ -1553,6 +1558,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
                 if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
+        if (made) ways()
         HSecondaryButton("Done") { onDone() }
     }
 }
