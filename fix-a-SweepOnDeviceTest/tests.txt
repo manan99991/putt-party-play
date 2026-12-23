@@ -71,7 +71,7 @@ INSTRUMENTATION_STATUS: test=nothingShowsThroughThePageOnTop
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 276.754
+Time: 325.156
 
 OK (5 tests)
 
