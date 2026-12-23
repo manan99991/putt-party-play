@@ -82,4 +82,13 @@ class ReceiptWordsTest {
         for ((t, w) in listOf("3. Dezember 2026" to "2026-12-03", "3 décembre 2026" to "2026-12-03", "3 de diciembre de 2026" to "2026-12-03", "3 dicembre 2026" to "2026-12-03", "3 de dezembro de 2026" to "2026-12-03", "2026年12月3日" to "2026-12-03", "3 दिसंबर 2026" to "2026-12-03", "Dec 3, 2026" to "2026-12-03", "०३/१२/२०२६ जयपुर ₹" to "2026-12-03", "03 août 2026" to "2026-08-03", "3 mars 2026" to "2026-03-03")) assertEquals(t, w, d(t))
         assertEquals(false, PaperPlace.dayFirstHere(java.util.Locale.US)); assertEquals(true, PaperPlace.dayFirstHere(java.util.Locale.UK)); assertEquals(true, PaperPlace.dayFirstHere(java.util.Locale("en", "IN")))
     }
+    @Test fun aSumNobodyNamedIsntMadeUp() {
+        val r = ReceiptRules.read("GREENFIELD\n2 X PAINT TRAY 3.25\nVISA"); assertEquals(null, r.total); assertTrue(r.check); assertEquals("", CaptureClassifier.classify("Receipt\nGREENFIELD\n2 X PAINT TRAY 3.25\nCASH VISA").total)
+        val g = ReceiptRules.read("Bäckerei\nBrezel 4 x 0,95  3,80 A\nKäsekuchen Stück  3,60 A\nSUMME EUR  7,40\ndavon MwSt 7%  0,48"); assertEquals(listOf("Brezel" to 3.8, "Käsekuchen Stück" to 3.6), g.items); assertTrue(g.taxInside); assertEquals(7.4, g.total!!, 0.001)
+        assertFalse(ReceiptRules.read("Cafe\nLatte  4.50\nTax  0.36\nTotal  4.86").taxInside)
+        assertTrue("letters this reader doesn't know", ReceiptMoney.unnamed("AAXL12-3\n¥980\n¥1,240\n10%  ¥267\n¥2,937")); assertFalse("a price list in plain words", ReceiptMoney.unnamed("Flat white  4.50\nAlmond bun  3.75\nSoup  6.00"))
+        // The three papers in other letters still ask for their own reader, as the usual one spelled them.
+        for (t in listOf("AAXL12-3\nRAS T1234567890123\n20264F1295A 12:41\n¥980\n4450\n4e-L 2  ¥1,240\n¥2,670\n10%  ¥267\n¥2,937\n¥3,000\n¥63", "EAtiXAE88\nA: 2026-12-04 16:20\n68.00\n32.00\n¥ 28.50\nAit  ¥128.50\n¥ 128.50",
+            "HR IIR, GR 302001\nHÌ. +91 98290 00142\nfts: 07/12/2026\nZd Basmati 5kg  T625.00\n3ATCI Atta 10kg  T410.00\nfft Sugar 2kg  T92.00\n1,127.00\nch GST  756.35\nT1,183.35\nT1,200.00\nT16.65")) assertTrue(t, ReceiptMoney.unnamed(t))
+    }
 }

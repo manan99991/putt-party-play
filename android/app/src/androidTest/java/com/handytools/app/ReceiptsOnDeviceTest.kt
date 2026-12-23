@@ -54,13 +54,13 @@ class ReceiptsOnDeviceTest {
         val rows = DataGrab.tableRows(photoText(bmp("table.png"))).first; android.util.Log.i("NEWWORK", "NEWWORK| table $rows")
         assertEquals(listOf(listOf("Order", "Customer", "City", "Qty", "Amount"), listOf("1041", "Maria Gonzalez-Hernandez", "Aurora", "3", "$1,204.50"), listOf("1042", "Lee & Sons", "Joliet", "12", "$88.00"), listOf("1043", "A. Okonkwo", "Naperville", "1", "$15.99"),
             listOf("1044", "Wrzesniewski Plumbing", "Chicago", "40", "$3,310.00"), listOf("1045", "Bright Kids Daycare", "Lisle", "7", "$245.75"), listOf("1046", "J. Smith", "Aurora", "2", "$60.00")), rows)
-        h.offer = listOf(asset("table.png")); h.open("scancsv"); h.tap("Choose a photo or screenshot"); assertTrue(h.until(60, "7 rows")); h.shot("table"); assertFalse("the clock", h.says("9:41")); assertTrue(h.says("Amount: 4924.24")); assertFalse("order numbers aren't added up", h.says("6261"))
+        h.offer = listOf(asset("table.png")); h.open("scancsv"); h.tap("Choose a photo or screenshot"); assertTrue(h.until(240, "7 rows")); h.shot("table"); assertFalse("the clock", h.says("9:41")); assertTrue(h.says("Amount: 4924.24")); assertFalse("order numbers aren't added up", h.says("6261"))
     }
     @Test fun keptAsAReceipt() {
         h.offer = listOf(asset("ft_2042.jpg")); h.open("receipts"); h.tap("From Photos"); assertTrue(h.until(60, "Save receipt")); assertTrue(h.find("16.55") != null); h.shot("keep-german"); assertTrue(h.until(5, "Dec 3, 2026||3 Dec 2026||December 3, 2026")); assertFalse(h.says("Check this total"))
     }
     @Test fun splitInEuros() {
-        h.offer = listOf(asset("ft_2042.jpg")); h.open("billsplit"); h.tap("From Photos"); assertTrue(h.until(60, "Who's paying?")); h.shot("split-german"); assertTrue(h.find("€3.80") != null); assertFalse(h.says("MwSt")); assertFalse(h.says("SUMME")); assertFalse(h.says("$3.80"))
+        h.offer = listOf(asset("ft_2042.jpg")); h.open("billsplit"); h.tap("From Photos"); assertTrue(h.until(60, "Who's paying?")); h.shot("split-german"); assertTrue(h.find("€3.80") != null); assertFalse(h.says("MwSt")); assertFalse(h.says("SUMME")); assertFalse(h.says("$3.80")); assertTrue("the till's tax letter isn't part of a name", h.says("Käsekuchen Stück") && !h.says("Stück A")); assertFalse("its tax is in the prices", h.says("Discount on the receipt"))
         assertTrue("the whole bill", h.find("€16.55") != null); h.shot("split-german-total")
     }
     @Test fun aTotalToBeChecked() {

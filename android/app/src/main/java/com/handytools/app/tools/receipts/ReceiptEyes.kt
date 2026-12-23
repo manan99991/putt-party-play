@@ -29,7 +29,7 @@ import com.handytools.app.I18n
  */
 object ReceiptEyes {
     /** The pure part: whether what was read has amounts that no word explains. */
-    fun unfinished(t: String): Boolean = ReceiptRules.amounts(ReceiptMoney.plain(t)) >= 2 && !ReceiptMoney.totalWord(t)
+    fun unfinished(t: String): Boolean = ReceiptMoney.unnamed(t)
 
     /** Waits for the reader: never on the main thread. */
     fun read(b: Bitmap): Words {

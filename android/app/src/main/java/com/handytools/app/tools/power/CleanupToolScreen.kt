@@ -124,9 +124,12 @@ fun CleanupToolScreen() {
         }
     }
     fun hasMedia() = ContextCompat.checkSelfPermission(ctx, mediaPerms[0]) == PackageManager.PERMISSION_GRANTED
+    /** Another page may have asked for photos only (the receipts autorun does): then videos are asked for too, and never called checked when they weren't. */
+    fun hasVideos() = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(ctx, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED
+    var videosSeen by remember { mutableStateOf(hasVideos()) }
     var mediaGranted by remember { mutableStateOf(hasMedia()) }
     var mediaDenied by remember { mutableStateOf(false) }
-    val mediaLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { mediaGranted = hasMedia(); if (!mediaGranted) mediaDenied = true }
+    val mediaLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { mediaGranted = hasMedia(); videosSeen = hasVideos(); if (!mediaGranted) mediaDenied = true }
     val settingsIntent = remember { Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")) }
 
     // ---- scan state
@@ -152,7 +155,7 @@ fun CleanupToolScreen() {
             }
         }
     }
-    LaunchedEffect(mediaGranted) { if (mediaGranted) refreshTrash() }
+    LaunchedEffect(mediaGranted) { if (mediaGranted) refreshTrash(); if (mediaGranted && !videosSeen) mediaLauncher.launch(mediaPerms) }
 
     fun runScan() {
         if (scanning) return
@@ -256,7 +259,7 @@ fun CleanupToolScreen() {
     val contactsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { contactsGranted = hasContacts(); if (!contactsGranted) contactsDenied = true }
     // Test report TZ-01: permission granted in Android Settings, then Back — re-check on return so Scan unlocks at once.
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
-        if (hasMedia()) { mediaGranted = true; mediaDenied = false }
+        videosSeen = hasVideos(); if (hasMedia()) { mediaGranted = true; mediaDenied = false }
         if (hasContacts()) { contactsGranted = true; contactsDenied = false }
     }
     var cReport by remember { mutableStateOf<ContactsReport?>(null) }
@@ -290,6 +293,7 @@ fun CleanupToolScreen() {
             0 -> SpaceTab(
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
                 scanning, phase, progress, scan, scanFailed, tick, reviewing?.let { category(it) }, selected, status,
+                videosSeen = videosSeen, onVideos = { runCatching { ctx.startActivity(settingsIntent) } },
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.suggested?.map { it.uri }?.toSet() ?: emptySet(); status = null },
                 onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() },
                 onFreeBiggest = { freeBiggest() }, onQuickSort = { quickSort = true }
@@ -358,7 +362,7 @@ private fun SpaceTab(
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     cat: CleanCategory?, selected: Set<Uri>, status: String?,
     onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
-    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {},
+    onFreeBiggest: () -> Unit = {}, onQuickSort: () -> Unit = {}, videosSeen: Boolean = true, onVideos: () -> Unit = {},
 ) {
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
@@ -371,12 +375,14 @@ private fun SpaceTab(
         Text(
             when {
                 scanning -> phase
+                scan != null && !videosSeen -> com.handytools.app.I18n.f("Checked all %@ photos for copies. Videos weren't checked: Tenzy isn't allowed to see them.", scan.photos)
                 scan != null -> com.handytools.app.I18n.f("Checked all %@ photos and %@ videos for copies.", scan.photos, scan.videos)
                 scanFailed -> "Couldn't scan. Check photo access and try again."
                 else -> "Tap Scan to find what you can free up."
             },
             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)
         )
+        if (scan != null && !scanning && !videosSeen) HSecondaryButton("Open settings", Modifier.fillMaxWidth().padding(bottom = 8.dp)) { onVideos() }
         if (scanning) { com.handytools.app.ui.ThinBar(progress = { progress }, modifier = Modifier.fillMaxWidth()); Spacer(Modifier.height(12.dp)) }
         HPrimaryButton(if (scanning) "Scanning…" else if (scan != null) "Rescan" else "Scan photos & videos", enabled = granted && !scanning) { onScan() }
         status?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodyMedium, color = HandyColors.Success, modifier = Modifier.padding(top = 10.dp)) }

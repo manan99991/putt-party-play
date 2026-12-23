@@ -127,4 +127,15 @@ class CleanerKeepsOneOnDeviceTest {
         assertEquals("nothing has gone", 6, left().values.sum())
         rule.onNode(hasText("Keep one of each") and hasAnyAncestor(hasTestTag("quicksort-every-copy")), useUnmergedTree = true).performClick(); rule.waitForIdle(); allow(); until { left()['a'] == 1 && left()['b'] == 1 }
     }
+    /** Saved again by a messenger: other bytes, the same picture, so it's a copy. One number changed: another picture, never offered. */
+    @Test fun aCopySavedAgainIsFoundAndALookAlikeIsNot() {
+        fun shot(n: String, wide: Int): Bitmap { val b = Bitmap.createBitmap(wide, wide * 4 / 3, Bitmap.Config.ARGB_8888); val k = wide / 1200f; Canvas(b).apply { scale(k, k); for (y in 0 until 1600 step 40) { val p = Paint(); p.color = Color.rgb(60 + y / 12, 90 + y / 20, 200 - y / 16); drawRect(0f, y.toFloat(), 1200f, y + 40f, p) }
+            val p = Paint(Paint.ANTI_ALIAS_FLAG); p.color = Color.rgb(40, 90, 50); drawCircle(300f, 1100f, 260f, p); p.color = Color.rgb(230, 200, 120); drawCircle(900f, 300f, 140f, p); p.color = Color.WHITE; p.textSize = 220f; drawText(n, 420f, 820f, p) }; return b }
+        fun jpeg(b: Bitmap, q: Int) = ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
+        add("d1.jpg", jpeg(shot("96", 1200), 95)); add("e2.jpg", jpeg(shot("96", 1200), 70)); add("f3.jpg", jpeg(shot("41", 1200), 95)); Thread.sleep(4000)
+        val mine = added.takeLast(3); val sets = CleanupEngine.scan(ctx) { _, _ -> }.sets.map { s -> s.map { it.uri } }
+        assertEquals("the one saved again, and only that", listOf(mine.take(2).toSet()), sets.filter { s -> s.any { it in mine } }.map { it.toSet() })
+        assertEquals("the best one is the one kept", mine[0], sets.first { mine[0] in it }.first())
+        assertEquals("throwing both away is still noticed", 1, com.handytools.app.tools.spaceclean.SpaceCleanerEngine.wholeSets(ctx, mine.take(2)).size)
+    }
 }

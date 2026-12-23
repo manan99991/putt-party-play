@@ -34,6 +34,12 @@ object ReceiptMoney {
 
     /** A word that says "this is the sum", in any of the app's languages. */
     fun totalWord(text: String): Boolean = whole(text).let { t -> has(total, t) || has(strongTotal, t) || has(Regex("(?i)\\b(amount due|balance due|amount paid|to pay)\\b"), t) }
+    /** Amounts with no word for their sum, on a paper whose other words weren't read either: it's in letters this reader doesn't know. A price
+     *  list or a table in plain words has no sum and needs no other reader. On rupee paper the sum's own word can be the only one in Hindi. */
+    fun unnamed(t: String): Boolean {
+        if (ReceiptRules.amounts(plain(t)) < 2 || totalWord(t)) return false
+        return PaperPlace.of(t).currency == "INR" || t.lines().count { l -> Regex("\\p{L}{4,}").containsMatchIn(l) } < 0.5 * t.lines().count { it.isNotBlank() }
+    }
     /** Words only a receipt or a till has, in any of the app's languages: how many different kinds of them. */
     fun tillWords(t: String): Int = listOf(sub, tax, cash, change, paid).count { has(it, whole(t)) }
     /** A line that names a sum rather than something bought. */

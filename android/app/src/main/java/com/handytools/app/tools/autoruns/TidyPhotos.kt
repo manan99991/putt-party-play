@@ -77,15 +77,11 @@ object TidyPhotos {
         if (go.isNotEmpty()) groups += Group("screenshots", "%d old screenshots", go.map { it.uri }, stay.map { it.uri },
             if (stay.isEmpty()) "Older than a week." else "Older than a week. Ones with a code, ticket, booking or receipt are kept.", go.sumOf { it.bytes })
         progress(0.55)
-        // Copies and look-alikes across the library (one of each set is always kept).
+        // Copies across the library, never look-alikes (one of each set is always kept).
         val report = runCatching { SpaceCleanerEngine.scan(ctx) }.getOrNull()
         report?.exactDupes?.forEachIndexed { i, g ->
             groups += Group("copies-$i", "%d copies of the same photo", g.items.drop(1).map { it.uri }, listOf(g.items.first().uri),
-                "The same to the byte — one is kept.", g.reclaim)
-        }
-        report?.similar?.forEachIndexed { i, g ->
-            groups += Group("alike-$i", "%d look-alikes", g.items.drop(1).map { it.uri }, listOf(g.items.first().uri),
-                "Almost the same picture — the newest is kept.", g.reclaim)
+                "The same picture — one is kept.", g.reclaim)
         }
         progress(1.0)
         groups

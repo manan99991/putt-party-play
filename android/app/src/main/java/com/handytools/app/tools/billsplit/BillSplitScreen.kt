@@ -147,7 +147,7 @@ fun BillSplitScreen() {
             if (people.isEmpty()) { people.add(t("Me")); people.add(t("Friend")) }
             current = 0
             place = r?.merchant ?: ""
-            tax = r?.tax ?: 0.0
+            tax = if (r?.taxInside == true) 0.0 else r?.tax ?: 0.0          // already in the prices
             taxText = if (tax > 0) Amount.typed(tax) else ""
             printedTip = r?.tip ?: 0.0
             total = r?.total; fixing = null

@@ -19,7 +19,8 @@ object ReceiptRules {
                     val tax: Double? = null, val tip: Double? = null, val subtotal: Double? = null,
                     /** A tax was read that no receipt could have (it, or the total, was misread); [tax] is then empty. */ val taxOdd: Boolean = false,
                     /** Nothing else on the paper agrees with the total (or its first digit may have been the money's sign): it should be looked at. */ val check: Boolean = false,
-                    /** Something else on the paper agrees with the total. */ val agrees: Boolean = false)
+                    /** Something else on the paper agrees with the total. */ val agrees: Boolean = false,
+                    /** The tax is part of the prices already ("davon MwSt"), not added to them. */ val taxInside: Boolean = false)
 
     private fun money(t: String) = moneyRe.findAll(t).map { it.value }.toList()
     /** How many amounts of money are in [t]. */
@@ -138,7 +139,8 @@ object ReceiptRules {
             val l = raw.replace(ReceiptMoney.SURE, "").replace(ReceiptMoney.ODD, "").replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
             val amt = put[at] ?: money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
             val amounts = money(l).mapNotNull { amount(it) }
-            val cells = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
+            // The letter a till prints behind a price is its tax rate, not part of the name.
+            val cells = columns(l.replace(Regex("(?<=[.,]\\d{2}) ?[A-Z]{1,2}\\*?\\s*$"), "")).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
             // "1  Front brake cables  100.00": a leading count is the quantity, not part of the name.
             if (cells.size > 1 && Regex("^\\d{1,3}$").matches(cells[0])) cells.removeAt(0)
             else if (cells.size == 1 && amounts.size >= 2) {
@@ -171,7 +173,7 @@ object ReceiptRules {
                 foreign == ReceiptMoney.Kind.DISCOUNT -> row(ReceiptMoney.Kind.DISCOUNT)
                 label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> {
                     items += amt; row(ReceiptMoney.Kind.ITEM)
-                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label to amt
+                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label.replace(Regex("\\s+\\d{1,3} ?[xX×*]$"), "").trim() to amt
                 }
             }
         }
@@ -194,6 +196,7 @@ object ReceiptRules {
         val r = if (sums.changes.isEmpty()) asRead else pass(sums.changes)
         // A rupee sign is never read as one, so a lone total that begins with one of the digits it's taken for can't be trusted by itself.
         val sign = place.currency == "INR" && !sums.agrees && r.total?.let { it >= 100 && it.toString()[0] in "712" } == true
-        return r.copy(check = guessed || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed)
+        return r.copy(check = guessed || r.total != null && ( (sums.could && !sums.agrees) || sums.either || sign), agrees = sums.agrees && !guessed,
+            taxInside = r.total != null && (r.tax ?: 0.0) > 0 && r.items.isNotEmpty() && kotlin.math.abs(r.items.sumOf { it.second } + (r.tip ?: 0.0) - r.total) < 0.025)
     }
 }
