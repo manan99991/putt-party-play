@@ -1,5 +1,6 @@
 from aud import *
 for x in ('READ_MEDIA_IMAGES','READ_MEDIA_VIDEO'): sh(f'pm grant {PKG} android.permission.{x}')
+sh("input keyevent HOME"); seen_welcome()
 FILES = sh("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER com.google.android.documentsui").splitlines()[-1]
 def fromfiles(names, folder="Download", to="Tenzy"):
     open_(None); sh(f"am start -a android.intent.action.VIEW -d content://com.android.externalstorage.documents/document/primary%3A{folder.replace('/', '%2F')} -t vnd.android.document/directory -n {FILES}"); time.sleep(3.5)
