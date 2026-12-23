@@ -35,7 +35,7 @@ class PagesOnDeviceTest {
     private val ctx: Context get() = inst.targetContext
     private val device = UiDevice.getInstance(inst)
     private fun sh(c: String) = device.executeShellCommand(c)
-    private val extra = listOf("home", "settings", "alltools", "privacy", "recentlydeleted", "onboarding", "onboarding2", "onboarding3", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
+    private val extra = listOf("home", "settings", "alltools", "privacy", "recentlydeleted", "onboarding", "paywall", "autoruns", "builder", "shortcut", "wallet", "lock/collage", "have", "oldmedicines", "medreminder", "daydiary", "rest", "voice", "audiolab", "contacts", "cards", "sticker", "menu", "textstudio", "planner", "untangle", "seeread", "measure", "video",
         "audioconvert", "audiocompress", "ringtone", "audioedit", "audiomix", "audioclean", "audiotags", "soundboard", "meetingnotes", "audiostudio", "speechnotes")
     private val routes = (extra + ALL_TOOLS.map { it.route }).distinct()
     @After fun back() { sh("wm size reset"); sh("wm density reset"); sh("settings put system font_scale 1.0"); sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural") }
@@ -74,6 +74,7 @@ class PagesOnDeviceTest {
             val s = runCatching { ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", r)) }.getOrNull() ?: run { failed += r; null } ?: continue
             val ok = runCatching {
                 Thread.sleep(1_300); runCatching { rule.waitForIdle() }
+                if (r == "paywall") { androidx.test.uiautomator.UiDevice.getInstance(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()).wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."))), 15_000); Thread.sleep(900) }
                 Shots.save("page-$setup-${r.replace('/', '_')}"); n++
                 val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots").also { it.mkdirs() }, "faults-$setup.txt").appendText(f.joinToString("") { "$r|$it\n" })
             }

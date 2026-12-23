@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -232,7 +233,7 @@ internal fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = nu
 @Composable
 fun AllToolsScreen(onOpen: (String) -> Unit) {
     val premium = com.handytools.app.ToolsOpen.watch()
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
         Text(com.handytools.app.I18n.t("What Tenzy does"), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(HandyTokens.Space8))
@@ -241,7 +242,6 @@ fun AllToolsScreen(onOpen: (String) -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space16))
         TOOLS.forEach { t -> MapRow(HomeShelves.jobName(t.route) ?: t.name, t.blurb, pro = ToolGate.isPro(t.route) && !premium) { onOpen(t.route) } }
         Spacer(Modifier.height(HandyTokens.Space24))
-        NavBarSpace()
     }
 }
 
