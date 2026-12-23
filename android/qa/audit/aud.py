@@ -38,7 +38,7 @@ def shot(name, quiet=False):
 def crash():
     s = sh("logcat -d -b crash -v brief | tail -40"); new = s if s != seen[0] else ""; seen[0] = s; return new if "FATAL" in new or "ANR" in new else ""
 def find(w, exact=False, clicky=False, ns=None):
-    ns = ns or nodes(); lw = w.lower()
+    ns = [n for n in (ns or nodes()) if n.pkg != "com.android.systemui"]; lw = w.lower()
     hit = [n for n in ns if (n.w.lower() == lw or n.d.lower() == lw or n.t.lower() == lw)] or ([] if exact else [n for n in ns if lw in n.t.lower() or lw in n.d.lower()])
     if clicky: hit = [n for n in hit if n.click] or hit
     return hit
