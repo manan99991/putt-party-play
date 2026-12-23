@@ -57,10 +57,15 @@ jobs:
           yes | sdkmanager "$IMG" >/dev/null 2>&1
           echo no | avdmanager create avd --force --name dev --package "$IMG" --device pixel_6 | tail -1
           echo "disk.dataPartition.size=8G" >> "$ANDROID_AVD_HOME/dev.avd/config.ini"
-          nohup emulator -avd dev -no-window -no-audio -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 4096 > emulator.log 2>&1 &
-          timeout 240 adb wait-for-device
-          for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 4; done
-          sleep 25
+          up() {
+            nohup emulator -avd dev -no-window -no-audio -no-metrics -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 3072 -cores 3 >> pulled/emulator.txt 2>&1 &
+            timeout 240 adb wait-for-device
+            for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 4; done
+            sleep 25
+          }
+          pull() { timeout 60 adb exec-out run-as com.tenzy.toolkit tar -c -C files/audit "$S" > a.tar 2>/dev/null && tar -x -C pulled -f a.tar 2>/dev/null || true; }
+          set +e
+          up
           for s in window_animation_scale transition_animation_scale; do adb shell settings put global $s 0; done
           adb shell settings put global hide_error_dialogs 1; adb shell settings put secure show_ime_with_hard_keyboard 1
           adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton || true
@@ -70,13 +75,19 @@ jobs:
           adb logcat -G 16M; adb logcat -c
           n=$(grep -c '^===' "android/qa/audit/scripts/$S.txt" || true)
           for p in $(seq 1 $((n+1))); do
+            if [ "$(timeout 20 adb shell echo ok 2>/dev/null | tr -d '\r')" != ok ]; then
+              echo "== the emulator died before part $p; starting it again" | tee -a pulled/instrument.txt; free -m
+              pkill -9 qemu; pkill -9 emulator; sleep 4; rm -f "$ANDROID_AVD_HOME"/dev.avd/*.lock; adb kill-server; up; adb logcat -G 16M
+            fi
             adb shell am force-stop com.tenzy.toolkit; sleep 1
-            timeout 1500 adb shell am instrument -w -e script "$S" -e part $p -e class com.handytools.app.AuditDrive com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner | tee -a pulled/instrument.txt
+            timeout 1500 adb shell am instrument -w -e script "$S" -e part $p -e class com.handytools.app.AuditDrive com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner >> pulled/instrument.txt 2>&1 &
+            w=$!; while kill -0 $w 2>/dev/null; do sleep 15; pull; done
+            pull
+            adb logcat -d -v time '*:E' | grep -E "AndroidRuntime|FATAL|ANR in|media3|OutOfMemory" | head -200 >> pulled/errors-$p.txt
           done
-          adb exec-out run-as com.tenzy.toolkit tar -c -C files/audit "$S" > a.tar && tar -x -C pulled -f a.tar
           adb logcat -d -v time '*:E' | grep -E "AndroidRuntime|FATAL|ANR in|com.tenzy|media3|libc  " | head -200 > pulled/errors.txt || true
           adb logcat -d -v time | grep -E "Skipped [0-9]+ frames|ANR in com.tenzy|Davey" | head -40 > pulled/slow.txt || true
-          cat "pulled/$S/log.txt" || true; head -40 pulled/errors.txt
+          cat "pulled/$S/log.txt"; tail -30 pulled/emulator.txt; exit 0
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: bash .github/publish-log.sh "audit-a-${{ matrix.script }}" pulled
