@@ -1,0 +1,8 @@
+14
+     versionCode=3 minSdk=26 targetSdk=36
+    versionName=1.0.25
+
+45 pictures 3 videos
+Skip | Everyday jobs, done on your phone | Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. | What do you want help with? (optional) | Photos and space | Documents and PDFs | Daily life and health | Car and travel | Contacts and phone | Words and messages | Running a small business | Start
+
+[22 s]
