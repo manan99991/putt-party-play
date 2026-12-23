@@ -11,19 +11,19 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 <!--RESULTS-->
 ## Wrong, worst first
 
-Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027).
+Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027), or on the port branch and fix-a's branch together (497295749, runs [51447397904](https://github.com/manan99991/putt-party-play/actions/runs/51447397904) and [51447401359](https://github.com/manan99991/putt-party-play/actions/runs/51447401359), steps P042-046 and F028-030).
 
 | # | What happens | What it should do | Step | Who has it |
 |---|---|---|---|---|
-| 1 | A rupee receipt for 1,065.76 is listed, added to the expense sheet and sent to Excel as **65.76**. The reader takes the rupee sign for an "F" and the rule then drops "1,". Its date, 05/12/2026, becomes 12 May | 1,065.76 INR, 5 December, or marked "needs a look" | P008, P012-014 | receipts (fix-a) |
-| 2 | Keep it as a receipt, German receipt of 16.55: fills in **58.03** (every number added up) and today's date. No warning | 16.55, 3 Dec 2026 | P029 | receipts (fix-a) |
-| 3 | Copy a table: when one cell isn't read, the rest of the row slides left, so **prices stand under Qty in the saved Excel file** (2 of 6 orders). The clock "9:41" becomes the heading; order numbers are added up | Each value under its own heading, a blank where a cell wasn't read | P020-021 | table reader (fix-a) |
+| 1 | A rupee receipt for 1,065.76 is listed, added to the expense sheet and sent to Excel as **65.76**. The reader takes the rupee sign for an "F" and the rule then drops "1,". Its date, 05/12/2026, becomes 12 May | 1,065.76 INR, 5 December, or marked "needs a look" | P008, P012-014 | receipts (fix-a). **Fixed** (F028: 1065.76, 5 Dec 2026) |
+| 2 | Keep it as a receipt, German receipt of 16.55: fills in **58.03** (every number added up) and today's date. No warning | 16.55, 3 Dec 2026 | P029 | receipts (fix-a). **Fixed** (P044: 16.55, 3 Dec 2026) |
+| 3 | Copy a table: when one cell isn't read, the rest of the row slides left, so **prices stand under Qty in the saved Excel file** (2 of 6 orders). The clock "9:41" becomes the heading; order numbers are added up | Each value under its own heading, a blank where a cell wasn't read | P020-021 | table reader (fix-a). **Fixed** (P043: every value under its heading in the Excel file) |
 | 4 | Describe it: "take the password off a pdf and shrink it" builds Shrink + **Lock with a password**, the opposite | Take off, then shrink, or say it can't | P023-024 | Describe it (af3446) |
-| 5 | Make one PDF from 30 photos gives **20 pages** and one grey line. "Do the other 10" is under 20 rows and makes a second PDF | One PDF, 30 pages | P025, P029 | Build / BuilderScreen (af3446) |
-| 6 | That PDF is **55 MB** for 5.6 MB of photos: they're stored unpacked | About the size of the photos | P025 | ChainRunner.onePdf (af3446) |
-| 7 | Join screenshots: three chat shots that overlap by 350 px. Says shots 1 and 2 share nothing, and **messages come twice** (6802 px tall, about 5770 is right) | One chat, nothing doubled | P021 | StitchEngine (fix-a) |
-| 8 | A German receipt, read perfectly, is called "not a receipt" and left out | Read: SUMME, MwSt | P008, P014 | receipts (fix-a) |
-| 9 | Split a bill, same receipt: the sum and both tax lines are listed as dishes, so the bill is about double; dollars instead of euros | Four dishes, 16.55 EUR | P029 | receipts (fix-a) |
+| 5 | Make one PDF from 30 photos gives **20 pages** and one grey line. "Do the other 10" is under 20 rows and makes a second PDF | One PDF, 30 pages | P025, P029 | Build / BuilderScreen (af3446). **Fixed** (P042: 30 pages) |
+| 6 | That PDF is **55 MB** for 5.6 MB of photos: they're stored unpacked | About the size of the photos | P025 | ChainRunner.onePdf (af3446). **Fixed** (P042: 7.0 MB for 30 photos; still about as big as the photos) |
+| 7 | Join screenshots: three chat shots that overlap by 350 px. Says shots 1 and 2 share nothing, and **messages come twice** (6802 px tall, about 5770 is right) | One chat, nothing doubled | P021 | StitchEngine (fix-a). **Fixed** (P046: messages 1 to 43, each once, 5840 px) |
+| 8 | A German receipt, read perfectly, is called "not a receipt" and left out | Read: SUMME, MwSt | P008, P014 | receipts (fix-a). **Fixed** (F028: read, tax 1.48) |
+| 9 | Split a bill, same receipt: the sum and both tax lines are listed as dishes, so the bill is about double; dollars instead of euros | Four dishes, 16.55 EUR | P029 | receipts (fix-a). **Fixed** (P046: four items, EUR 16.55) |
 | 10 | Describe it: "remove the background and put me on a beach" builds the cut-out only. The beach is dropped without a word | Say what's missing | P023-024 | Describe it (af3446) |
 | 11 | Slow phone: reading is given up after 10 seconds a photo, then "Looking for receipts..." just vanishes. Nothing says four receipts weren't read | "Couldn't read 4 photos. Try again" | P010-011 | PaperFinds, ManyFiles (af3446) |
 | 12 | A PDF with a password, Open: "can't be opened on this phone's viewer" | Ask for the password | P017 | File Viewer (af3446). **Fixed** |
@@ -32,11 +32,11 @@ Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phon
 | 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446). **Fixed** |
 | 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446). **Fixed** |
 | 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446) |
-| 18 | Edit a video, Shrink: a 15.2 MB clip opens with 25 MB picked and comes out at **20.3 MB**, bigger than it went in | Never bigger; a limit below its size | P032 | video tool (fix-a) |
-| 19 | Keep it as a receipt, blurred photo of 186.38: fills in **3.25**, an item's price, and today's date. No warning | 186.38, or empty with "check this" | P032 | receipts (fix-a) |
-| 20 | Free up space: "0 videos ... your photos are tidy" on a phone with 3 videos. Only pictures were allowed, and it doesn't say so | Ask for videos too | P035-036 | CleanupEngine (fix-a) |
-| 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a) |
-| 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a) |
+| 18 | Edit a video, Shrink: a 15.2 MB clip opens with 25 MB picked and comes out at **20.3 MB**, bigger than it went in | Never bigger; a limit below its size | P032 | video tool (fix-a). **Fixed** (P046: starts at 10 MB, 8.8 MB out, 14 s, upright) |
+| 19 | Keep it as a receipt, blurred photo of 186.38: fills in **3.25**, an item's price, and today's date. No warning | 186.38, or empty with "check this" | P032 | receipts (fix-a). **Fixed** (P044: 86.38 with "Check this total". The number is still wrong, but it asks) |
+| 20 | Free up space: "0 videos ... your photos are tidy" on a phone with 3 videos. Only pictures were allowed, and it doesn't say so | Ask for videos too | P035-036 | CleanupEngine (fix-a). **Fixed** (F030: it now checks the 3 videos) |
+| 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a). **Fixed** (F029: both pairs, one of each kept) |
+| 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a). **Fixed** (P045: "Your phone is full") |
 | 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446) |
 | 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract. The iPhone starts the same way (PDFProtectView, useMark = true) | Off until asked for, on both phones | P040-041 | Lock a PDF (sent to af3446) |
 | 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446) |
