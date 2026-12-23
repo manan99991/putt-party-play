@@ -85,7 +85,7 @@ def allow(times=3):
         ns = nodes(); h = [n for n in ns if n.w in ("While using the app", "Allow", "Allow all", "Only this time") and n.click]
         if not h: return
         log("  permission asked:", " / ".join(words(ns))[:200]); d.click(*h[0].mid); time.sleep(1.5)
-def stop(): sh(f"am force-stop {PKG}"); time.sleep(.6)
+def stop(): sh(f"am force-stop {PKG}; am force-stop com.google.android.documentsui"); time.sleep(.6)
 def seen_welcome():
     sh(f"run-as {PKG} sh -c 'mkdir -p shared_prefs; echo \"<map><boolean name=\\\"seen\\\" value=\\\"true\\\" /></map>\" > shared_prefs/onboarding.xml'")
 def open_(route=None, pro=True, fresh=True):
@@ -101,26 +101,28 @@ def share(name, mime, pro=True):
     open_(None, pro); u = media(name); r = sh(f"am start -W -a android.intent.action.SEND -t {mime} --eu android.intent.extra.STREAM {u} --grant-read-uri-permission -n {ACT}"); time.sleep(3); log("shared", name, u, r.splitlines()[-1:] )
 def pick(names, done=("Add", "Select", "Open", "Done")):
     """In whichever picker opened: the phone's photo picker (by place, newest first) or Files (by name)."""
-    time.sleep(2); ns = nodes(); pk = [n.pkg for n in ns if n.pkg not in ("com.android.systemui", PKG)]; log("  picker:", (pk or ["none"])[0], "|", " / ".join(words(ns))[:300])
-    if pk and "documentsui" in pk[0]:
+    time.sleep(2); ns = nodes(); pk = {n.pkg for n in ns}; docs = any("documentsui" in p for p in pk); photo = any("media.module" in p or "photopicker" in p for p in pk)
+    log("  picker:", "Files" if docs else "photos" if photo else f"none ({pk})", "|", " / ".join(words([n for n in ns if "launcher" not in n.pkg]))[:260])
+    if not docs and not photo: return False
+    if docs:
         first = True
         for n in names:
-            if not has(n):
-                if find("Search", ns=nodes()): tap("Search"); type_(n.split(".")[0], True); time.sleep(2)
-            h = find(n)
-            if not h: log("  ?? not in Files:", n); continue
+            if not find(n, True):
+                tap("Search", wait=2, scroll=False); time.sleep(.8); sh("input text '" + n.split(".")[0] + "'"); sh("input keyevent 66"); time.sleep(3)
+            h = [x for x in find(n) if x.c != "EditText" and "Preview" not in x.d]
+            if not h: log("  ?? not in Files:", n, "|", " / ".join(words())[:200]); continue
             if len(names) > 1 and first: d.long_click(*h[0].mid, .9)
             else: d.click(*h[0].mid)
-            first = False; time.sleep(1)
-        multi = " / ".join(words()); 
-        if len(names) > 1: log("  after picking:", multi[:200]); [tap(x, True, wait=1, scroll=False) for x in ("Select", "SELECT", "Open", "OPEN") if find(x, True)][:1]
+            first = False; time.sleep(1.2)
+        if len(names) > 1:
+            log("  after picking:", " / ".join(words())[:200]); any(find(x, True) and tap(x, True, wait=1, scroll=False) for x in ("Select", "SELECT", "Open", "OPEN"))
     else:
-        tiles = [n for n in ns if ("Photo taken" in n.d or "Video taken" in n.d or n.d.startswith(("Photo", "Video"))) and n.b[3] - n.b[1] > 150]; log("  tiles", len(tiles))
+        tiles = [n for n in ns if n.d.startswith(("Photo", "Video")) and n.b[3] - n.b[1] > 150]
         for t in tiles[:len(names)]: d.click(*t.mid); time.sleep(.6)
         for x in done:
             h = [n for n in nodes() if n.w.startswith(x) and n.pkg != PKG and n.click]
             if h: log("  pressed", h[0].w); d.click(*h[0].mid); break
-    time.sleep(2.5)
+    time.sleep(2.5); return True
 def step(fn):
     try: log(f"\n#### {fn.__name__}"); fn()
     except Exception: log("  XX", traceback.format_exc()[-900:]); shot(fn.__name__ + " broke", True)
