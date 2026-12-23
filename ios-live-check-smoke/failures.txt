@@ -1,1 +1,7 @@
-passed: 14
+passed: 11
+	 Executed 6 tests, with 3 failures (0 unexpected) in 128.666 (128.686) seconds
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2079") is not less than ("1800") - contacts: the main thread was blocked 2079 ms (bar 1800 ms) — a freeze; stalls: 2079 ms at 2080, 317 ms at 2433, 187 ms at 2660; Mac load 5.7, 10.8, 9.5
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2351") is not less than ("1800") - gpsdash: the main thread was blocked 2351 ms (bar 1800 ms) — a freeze; stalls: 2351 ms at 2351, 502 ms at 2888, 513 ms at 3432, 519 ms at 3990, 191 ms at 4298; Mac load 5.0, 10.1, 9.3
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:60: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("1894") is not less than ("1800") - fileviewer: the main thread was blocked 1894 ms (bar 1800 ms) — a freeze; stalls: 1894 ms at 1895, 310 ms at 2242, 166 ms at 2890, 659 ms at 5187; Mac load 4.6, 11.8, 9.7
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (12.411 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (53.799 seconds).

@@ -1,29 +1,30 @@
 Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' passed (11.975 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testColdLaunchToFirstPaintNeverHangs]' passed (11.677 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' passed (10.081 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:60: error: -[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes] : XCTAssertLessThan failed: ("1894") is not less than ("1800") - fileviewer: the main thread was blocked 1894 ms (bar 1800 ms) — a freeze; stalls: 1894 ms at 1895, 310 ms at 2242, 166 ms at 2890, 659 ms at 5187; Mac load 4.6, 11.8, 9.7
+Test Case '-[HandyToolsUITests.FreezeGateTests testFileOptionsNeverFreezes]' failed (12.411 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' passed (29.832 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testFreeUpSpaceNeverFreezes]' passed (32.036 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (8.635 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testHomeNeverFreezes]' passed (8.850 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (9.708 seconds).
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneHubNeverFreezes]' passed (9.893 seconds).
 Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' started.
-Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' passed (47.988 seconds).
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2079") is not less than ("1800") - contacts: the main thread was blocked 2079 ms (bar 1800 ms) — a freeze; stalls: 2079 ms at 2080, 317 ms at 2433, 187 ms at 2660; Mac load 5.7, 10.8, 9.5
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreezeGateTests.swift:51: error: -[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze] : XCTAssertLessThan failed: ("2351") is not less than ("1800") - gpsdash: the main thread was blocked 2351 ms (bar 1800 ms) — a freeze; stalls: 2351 ms at 2351, 502 ms at 2888, 513 ms at 3432, 519 ms at 3990, 191 ms at 4298; Mac load 5.0, 10.1, 9.3
+Test Case '-[HandyToolsUITests.FreezeGateTests testPhoneShelfToolsNeverFreeze]' failed (53.799 seconds).
 Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' started.
-Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (149.341 seconds).
+Test Case '-[HandyToolsUITests.NoInstantTimerTests testOpeningAToolNeverShowsATimerOrStuckSpinner]' passed (157.838 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (8.592 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testDuplicateRowsGoAndComeBack]' passed (8.877 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (48.088 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromAReceiptJustAdded]' passed (48.841 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (27.122 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromItsOwnPage]' passed (28.648 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (34.910 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyStuff]' passed (35.678 seconds).
 Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' started.
-Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' passed (40.702 seconds).
+Test Case '-[HandyToolsUITests.SendSheetTests testFromMyTools]' passed (39.616 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (79.971 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (86.803 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (76.377 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
