@@ -574,7 +574,7 @@ object PlannerCases {
         Triple("is this photo fake", "CANNOT", "SCAM_CHECK"),
         Triple("cut the middle out of my video", "CANNOT", "VIDEO_TRIM"),
         Triple("translate the subtitles on this video", "CANNOT", ""),
-        Triple("send my location to my wife", "CANNOT", "STRIP_LOCATION"),
+        Triple("send my location to my wife", "@gpsdash", ""),
         Triple("email this photo without the location", "STRIP_LOCATION|mail", ""),
         Triple("make a thumbnail for my youtube video", "VIDEO_STILL", "POST_TO"),
         Triple("make me a qr code that opens my website", "MAKE_QR", "PAGE_TEXT"),
@@ -614,5 +614,17 @@ object PlannerCases {
         Triple("把视频的声音去掉", "VIDEO_MUTE", "!"),
         Triple("nimm den Ton aus dem Video", "VIDEO_MUTE", "!"),
         Triple("enlève la localisation de la photo", "STRIP_LOCATION", "!"),
-        Triple("tradúcelo al inglés", "TRANSLATE", "!"))
+        Triple("tradúcelo al inglés", "TRANSLATE", "!"),
+        Triple("remove the email addresses from this text", "CANNOT", "PULL_DETAILS"),
+        Triple("fix the grammar but don't change my words", "@textstudio", ""),
+        Triple("protect my pdf from printing", "@pdfprotect", ""),
+        Triple("turn this voice memo into an email", "SPEECH_TEXT|mail", "!"),
+        Triple("save this chat screenshot as text", "READ_TEXT", "!"),
+        Triple("make this handwritten recipe typed up", "READ_TEXT", "!"),
+        Triple("is there anything bad in this contract", "@terms", ""),
+        Triple("make my product photos ready for ebay", "CUTOUT", ""),
+        Triple("make this logo transparent", "CUTOUT", "!"),
+        Triple("make this text all capitals", "@texttools", ""),
+        Triple("join the front and back of my card into one picture", "STRIP_LOCATION", "!"),
+        Triple("Kürze den Text auf drei Sätze", "SUMMARIZE", "!"))
 }

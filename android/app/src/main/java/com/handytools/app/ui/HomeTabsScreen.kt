@@ -482,7 +482,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 if (HealthTools.ON) HealthTools.HomeCard(todayTick, m, { todayTick++ }, onOpen)
                 else TodayCard(
                     art = "untangle", tint = Color(0xFFF97316), modifier = m.testTag("today-plan"),
-                    title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"),
+                    title = I18n.t("Plan my day"), line = I18n.t("Put today in order"), button = I18n.t("Start"), route = "untangle",
                 ) { onOpen("untangle") }
             }
             if (largeWords()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { car(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth()) }
@@ -862,7 +862,7 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
-internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
+internal fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, /** The tool it opens, for its Pro mark. */ route: String? = null, onAct: () -> Unit) {
     Column(modifier.heightIn(min = if (roomy()) 118.dp else 96.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
@@ -875,6 +875,7 @@ internal fun TodayCard(art: String, tint: Color, title: String, line: String, bu
                 Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurface)
                 Text(line, fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 13.sp)
             }
+            if (route != null && ToolGate.isPro(route)) ProMark()
         }
         Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
             modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))

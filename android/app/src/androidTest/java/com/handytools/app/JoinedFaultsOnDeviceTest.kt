@@ -237,6 +237,20 @@ class JoinedFaultsOnDeviceTest {
         android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
     }
 
+    /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
+    @Test fun whatItWillDoIsSaidAndTheNearestIsOffered() {
+        inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("builder-does") }
+        rule.onNode(hasTestTag("builder-does")).assertIsDisplayed(); assertTrue(says("This will: Sketch, comic or pop art, then Shrink to size.")); assertFalse("not the sentence as its name", says("Make my photo black and white and shrink it")); Shots.save("joined-this-will")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "add rain sounds to my video" }; page("builder"); until { tag("builder-near-0") }; Shots.save("joined-nearest")
+        assertTrue("why, in words", says("add rain sounds to my video")); rule.onNode(hasTestTag("builder-near-0")).performScrollTo().performClick(); until { !tag("builder-near-0") }
+    }
+
+    /** Someone who only wants a password doesn't send out a contract stamped CONFIDENTIAL. */
+    @Test fun lockingAPdfStampsNothingUnlessAsked() {
+        inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "pdfprotect", listOf(Share.address(ctx, file("files/letter.pdf")))) }; page("pdfprotect"); until { tag("protect-mark") }
+        assertFalse("off until it's wanted", tag("protect-mark-text")); Shots.save("joined-lock-no-stamp")
+    }
+
     /** The built step hides what the Hide faces and location page hides: the same letter, nothing left to read in either. */
     @Test fun theSameLetterIsHiddenTheSameBothWays() = kotlinx.coroutines.runBlocking<Unit> {
         val e = com.handytools.app.tools.power.ScrubberEngine; val b = e.loadBitmap(ctx, android.net.Uri.fromFile(file("tools-a/letter.jpg")))!!

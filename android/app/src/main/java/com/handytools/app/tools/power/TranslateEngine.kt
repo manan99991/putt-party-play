@@ -70,6 +70,11 @@ object TranslateEngine {
         } catch (e: Exception) { false }
     }
 
+    /** Google's download waits in silence for a connection: without one that's said at once. */
+    private fun connected() { if (!online()) throw java.net.UnknownHostException("no internet") }
+    /** Is there internet to fetch a pack with? */
+    fun online(): Boolean = runCatching { val cm = com.handytools.app.HandyApp.instance.getSystemService(android.net.ConnectivityManager::class.java)
+        cm?.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }.getOrDefault(true)
     suspend fun bothDownloaded(src: String, tgt: String): Boolean = isDownloaded(src) && isDownloaded(tgt)
 
     /**
@@ -82,6 +87,7 @@ object TranslateEngine {
         try {
             if (!bothDownloaded(src, tgt)) onDownloading()
             // Nothing waits forever: the pack download gets two minutes, each part of the text 40 seconds.
+            if (!bothDownloaded(src, tgt)) connected()
             withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download")
             val out = StringBuilder()
             var done = 0
@@ -131,7 +137,7 @@ object TranslateEngine {
     suspend fun download(src: String, tgt: String) {
         val opts = TranslatorOptions.Builder().setSourceLanguage(mlCode(src)).setTargetLanguage(mlCode(tgt)).build()
         val client = Translation.getClient(opts)
-        try { client.downloadModelIfNeeded().await() } finally { client.close() }
+        try { if (!bothDownloaded(src, tgt)) connected(); withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download") } finally { client.close() }
     }
 
     /** A piece of the photo that is translated as one: a line of a menu or a sign, or a whole paragraph. */
@@ -177,6 +183,7 @@ object TranslateEngine {
         val lines = ArrayList<OverlayLine>()
         try {
             if (!bothDownloaded(src, tgt)) onDownloading()
+            if (!bothDownloaded(src, tgt)) connected()
             withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download")
             val started = System.currentTimeMillis()
             for (p in parts) {

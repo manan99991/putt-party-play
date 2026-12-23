@@ -25,7 +25,7 @@ object PlanSaid {
 
     private val ways = listOf(
         Way("a zip's password", null, """\b(?:unlock|open|crack|lock|protect) $THE?zips?\b.*|\bpassword\b.{0,30}\bzips?\b|\bzips?\b.{0,20}\bpassword\b""", only = """\bzips?\b.*(?:password|lock)|(?:unlock|crack|lock|protect|password).*\bzips?\b"""),
-        Way("sending where you are", null, """\b(?:send|share|text|e-?mail|tell) (?:\w+ )?(?:my|our) (?:live |current |exact )?location\b""", thing = "text"),
+        Way("taking details out of a text", null, """\b(?:remove|delete|take out|strip|erase|get rid of) $THE(?:\w+ )?(?:e-?mail ?address(?:es)?|e-?mails|links?|phone ?numbers?|web ?addresses|urls?|names?|numbers?)\b(?: (?:from|in|out of))?""", only = """\b(?:text|message|e-?mail|list|notes?|paragraph|article)\b""", thing = "text"),
         Way("blurring the background", "media", """\bblur\w* $THE?background\b|\bbackground (?:\w+ )?blur\w*\b"""),
         Way("telling if a photo is real", null, """\b(?:is|if|whether) (?:this|that|the|my) (?:photo|picture|image|video|clip) (?:is )?(?:\w+ )?(?:fake|real|genuine|ai|edited|photoshopped)\b"""),
         Way("cutting out the middle", null, """\b(?:cut|take|remove|delete|chop|snip) (?:out )?(?:the |a )?(?:middle|centre|center)(?: (?:part|bit|section))?(?: out)?\b""", thing = "video"),
@@ -82,7 +82,7 @@ object PlanSaid {
         s = s.replace(Regex("""\b(?:save|get|export|extract|pull|copy|download) (?:the |my )?(?:captions?|subtitles?) (?:from|of|out of|in|on) (?=.*\b(?:text|words|file|note|document|txt)\b)"""), "write out what is said in ")
         // A voice note made of a letter is the letter read aloud; a letter made of a voice note is what was said.
         s = s.replace(Regex("""\bmake (?:me )?(?:a |an )?(?:voice (?:note|memo|message)|recording|audio(?: file)?) (?:out of|from|of) ((?:my |this |the |a |an )?\w+(?: \w+)?)"""), "read $1 out loud")
-            .replace(Regex("""\b(voice (?:note|memo|message)|voice ?mail|recording) (?:in)?to (?:a |an )?(?:\w+ )?(?:letter|document|essay|e-?mail|article)\b"""), "$1 into text")
+            .replace(Regex("""\b(voice (?:note|memo|message)|voice ?mail|recording) (?:in)?to (?:a |an )?(?:\w+ )?(letter|document|essay|e-?mail|article)\b""")) { m -> m.groupValues[1] + " into text" + if ("mail" in m.groupValues[2]) " and email it" else "" }
         // "Stamp paid on it": those words, not the signature.
         s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
         // "Into a spanish audio": the language and the kind of thing are two jobs.
@@ -181,7 +181,7 @@ object PlanSaid {
 
     /** One part of a sentence is seen to: a job read in it is in the plan, or a step answers to its words. */
     private fun done(p: String, thing: String, c: Chain): Boolean {
-        if (c.collage && Regex("""\b(?:collage|grid|side by side)\b""").containsMatchIn(p) || c.gif && "gif" in p || c.flipbook && "flip" in p) return true
+        if (c.collage && Regex("""\b(?:collage|grid|side by side|front|back)\b""").containsMatchIn(p) || c.gif && "gif" in p || c.flipbook && "flip" in p) return true
         val t = p.replace("blackandwhite", "black and white"); val jobs = PlanReader.read(t).jobs.ifEmpty { PlanReader.read("$t $thing").jobs }.map { it.block }
         return if (jobs.isNotEmpty()) jobs.any { b -> has(b, c) } else PlanProof.covers(t, c)
     }

@@ -150,7 +150,7 @@ object HealthTools {
             art = "fy_dose", tint = Color(0xFFF97316), modifier = modifier.testTag("today-dose"),
             title = nextDose?.first ?: I18n.t("Medicines"),
             line = nextDose?.let { java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.second)) + " · " + I18n.t("Taken?") } ?: I18n.t("Never miss a dose"),
-            button = if (nextDose != null) "✓" else I18n.t("Add"),
+            button = if (nextDose != null) "✓" else I18n.t("Add"), route = "medreminder",
         ) {
             if (nextDose != null) {
                 MedStore.load(ctx).first.firstOrNull { it.name == nextDose.first }?.let { MedStore.setTaken(ctx, it.id, nextDose.second, true) }

@@ -156,6 +156,8 @@ fun BuilderScreen() {
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
     var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
+    var described by remember { mutableStateOf(false) }      // it came from a sentence: what it will do is said in one line
+    var near by remember { mutableStateOf<List<com.handytools.app.ui.HomeSearch.Hit>>(emptyList()) }   // nothing could be built: the nearest there is
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
@@ -226,7 +228,7 @@ fun BuilderScreen() {
             return
         }
         // "Call mum at 6" names no reminder, so it's offered, not set.
-        remindOffer = ReminderWords.offered(ask); offer = null
+        remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
         val a = ChainPlanner.answer(ask)
         // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
@@ -242,10 +244,10 @@ fun BuilderScreen() {
                 else -> null
             }
             // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
-            editing = if (these.isNotEmpty()) c.fitted(theseKind) else c; note = null
+            editing = if (these.isNotEmpty()) c.fitted(theseKind) else c; note = null; described = true; near = emptyList()
         }
-        else note = if (a.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("Tenzy can't do this yet: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
-            else "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+        else { near = com.handytools.app.ui.HomeSearch.find(ask, limit = 12).take(3); note = if (a.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("Tenzy can't do this yet: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
+            else "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it." }
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -287,7 +289,7 @@ fun BuilderScreen() {
     }
 
     editing?.let { c ->
-        ChainEditor(c, hint = editHint, onCancel = { editing = null; editHint = null }) { saved ->
+        ChainEditor(c, hint = editHint, described = described, onCancel = { editing = null; editHint = null; described = false }) { saved ->
             val i = mine.indexOfFirst { it.id == saved.id }
             if (i >= 0) { mine[i] = saved; saveAll(); editing = null; editHint = null; if (these.isNotEmpty()) running = saved }
             else if (BuilderLimits.canSave(mine.size, premium)) { mine.add(saved); saveAll(); editing = null; editHint = null; if (these.isNotEmpty()) running = saved }
@@ -326,7 +328,7 @@ fun BuilderScreen() {
             Text(com.handytools.app.I18n.t("My tools"), style = MaterialTheme.typography.headlineSmall)
             if (mine.isEmpty()) Text(com.handytools.app.I18n.t("Nothing saved yet. Build one from the start screen and it lands here."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             mine.toList().forEach { c ->
-                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
+                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; described = false; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
                     onRename = { newName = c.name; renaming = c },
                     onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = "${c.name} is now first." }),
                     onPin = { note = if (pinToHome(ctx, c)) "Follow the phone's prompt to put ${c.name} on your Home screen." else "This phone's Home screen doesn't take shortcuts from apps." },
@@ -344,7 +346,7 @@ fun BuilderScreen() {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 TextButton({ showTemplates = false }) { Text(com.handytools.app.I18n.t("‹ Back")) }
                 Row {
-                    TextButton({ editHint = null; editing = Chain.blank() }) { Text(com.handytools.app.I18n.t("Blank")) }
+                    TextButton({ editHint = null; described = false; editing = Chain.blank() }) { Text(com.handytools.app.I18n.t("Blank")) }
                     TextButton({
                         val c = ToolLink.chain(paste(ctx))
                         if (c != null) { if (BuilderLimits.canSave(mine.size, premium)) { mine.add(c); saveAll(); note = "Added ${c.name}."; showTemplates = false } else proForSave() } else note = "Copy a tool from another Tenzy first, then tap Paste. Tools that use steps this phone doesn't have can't be added."
@@ -397,7 +399,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList() }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -443,7 +445,12 @@ fun BuilderScreen() {
             }
         }
 
-        note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-note"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground) }
+        if (note != null && near.isNotEmpty()) {
+            Text(com.handytools.app.I18n.t("The nearest Tenzy has"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            near.forEachIndexed { i, h -> com.handytools.app.ui.HSecondaryButton(h.title, Modifier.fillMaxWidth().testTag("builder-near-$i")) {
+                when (h) { is com.handytools.app.ui.HomeSearch.Hit.Tool -> openRoute?.invoke(h.tool.route); is com.handytools.app.ui.HomeSearch.Hit.Flow -> { near = emptyList(); note = null; running = h.chain } } } }
+        }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
@@ -587,7 +594,7 @@ private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: ()
 
 /** A flow from what you give, through each step, to what you get, with each step tried on a sample as you build. */
 @Composable
-private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit, onSave: (Chain) -> Unit) {
+private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean = false, onCancel: () -> Unit, onSave: (Chain) -> Unit) {
     var chain by remember { mutableStateOf(start) }
     var addMenu by remember { mutableStateOf(false) }
     val previews = remember { mutableStateListOf<Preview?>() }
@@ -641,6 +648,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         OutlinedTextField(chain.name, { chain = chain.copy(name = it) }, Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name your tool")) }, singleLine = true)
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
             Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        if (described && chain.steps.isNotEmpty()) Text(com.handytools.app.I18n.f("This will: %@.", ChainPlanner.does(chain)), Modifier.testTag("builder-does"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
         hint?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-hint"), style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary) }
         Text(if (chain.steps.isEmpty()) com.handytools.app.I18n.t("You give it a photo, text, a video, a recording or a PDF. The first step decides which.") else com.handytools.app.I18n.f("You give it %@", com.handytools.app.I18n.t(chain.start.label)), style = MaterialTheme.typography.titleSmall)
         chain.steps.forEachIndexed { i, s ->

@@ -111,7 +111,8 @@ fun PdfProtectScreen() {
     var src by remember { mutableStateOf<File?>(null) }
     var name by remember { mutableStateOf("Document") }
     var locked by remember { mutableStateOf(false) }
-    var useMark by remember { mutableStateOf(true) }
+    // Off until it's wanted: someone who only came for a password sent out a contract stamped CONFIDENTIAL.
+    var useMark by remember { mutableStateOf(false) }
     var useLock by remember { mutableStateOf(true) }
     var prot by remember { mutableStateOf(PdfSecureRules.Protection(watermark = t("CONFIDENTIAL"))) }
     var pw by remember { mutableStateOf("") }

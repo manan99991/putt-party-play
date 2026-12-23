@@ -666,7 +666,8 @@ object ChainPlanner {
         val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
         val said = (extra + done.cannot + PlanProof.extras(clean, done.chain) + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
         val cannot = said + if (!sure && said.isEmpty()) listOf("exactly what you described (this is the closest)") else emptyList()
-        val name = if (cannot.isEmpty() && !turned) toolName(whole, done.chain) else autoName(done.chain)
+        // Always named for what it does: named with the person's own words, a wrong tool looked like the right one.
+        val name = autoName(done.chain)
         return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) }.takeIf { !unlocks }, unlocks = unlocks)
     }
 
@@ -781,13 +782,15 @@ object ChainPlanner {
         alike.firstOrNull { t -> differ(t) == listOf("to") && language(t).isNotEmpty() && t.name.contains(language(t)) && language(chain).isNotEmpty() }
             ?.let { return it.name.replace(language(it), language(chain)) }
         fun title(i: Int): String = when {
-            blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; else -> blocks[i].title }
+            blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; "film" -> "Photo with an old film look"; "oil" -> "Photo as an oil painting"; "watercolor" -> "Photo as a watercolor"; else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
             blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
             else -> chain.steps[i].plain
         }
         return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
     }
+    /** Everything a tool does, in order, from its steps: "Hide faces, then Shrink to size, then Open email". */
+    fun does(c: Chain): String { val t = com.handytools.app.I18n.t("then"); return (c.steps.map { it.title } + listOfNotNull(c.finish?.takeIf { it.kind != "share" }?.let { com.handytools.app.I18n.t(it.label) })).joinToString(", $t ") }
     /** The name "Describe it" gives a tool: the request itself when it is short enough to read as a name, otherwise [autoName]. */
     fun toolName(ask: String, chain: Chain): String {
         val t = ask.trim().replace("\n", " ")
@@ -824,6 +827,8 @@ object ChainPlanner {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
         if (Regex("""\b(?:merg\w*|join\w*|combin\w*)\b.*\binto (?:one|a single|1) (?:file|document)\b""").containsMatchIn(s) && !has("photo", "picture", "video", "clip", "recording", "voice", "song", "scan", "screenshot", "image")) return ChainTemplates.all.first { it.id == "pdf-join" }.copy(id = UUID.randomUUID().toString())
+        if (Regex("""\bfront and back\b.{0,40}\b(?:one|a single|same) (?:picture|photo|image)\b""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.copy(collage = true)
+        if (has("photo", "picture", "image") && Regex("""\b(?:ebay|etsy|vinted|marketplace|craigslist|gumtree|to sell|for sale|online shop)\b""").containsMatchIn(s)) ChainTemplates.all.firstOrNull { it.id == "photo-sell" }?.let { return it.copy(id = UUID.randomUUID().toString()) }
         if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.let { m -> m.copy(collage = true, steps = (if (Regex("""\b(?:blur|hide|cover)\b.{0,20}\bfaces?\b""").containsMatchIn(s)) listOf(Step(Block.HIDE_SENSITIVE, mapOf("what" to "faces"))) else emptyList()) + m.steps) }
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))
