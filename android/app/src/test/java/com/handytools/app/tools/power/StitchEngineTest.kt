@@ -49,4 +49,26 @@ class StitchEngineTest {
         assertArrayEquals(intArrayOf(1, 2, 0), order)
         assertTrue(order.size == 3)
     }
+
+    /** A chat: a plain dark page with bubbles, the same bar on top. 23 Dec: three shots in the right order came out 2, 3, 1. */
+    private fun chat(from: Int, rows: Int): IntArray {
+        val page = IntArray(1200) { 1000 }; val w = intArrayOf(5200, 3900, 6100, 2700, 4600, 3300, 5700, 2300, 4900, 3600)
+        for (b in 0 until 20) for (r in 0 until 34) page[20 + b * 58 + r] = w[(b * 7 + b / 10) % 10] + (r * 37 + b * 61) % 400
+        return IntArray(40) { 700 } + page.copyOfRange(from, from + rows) + IntArray(30) { 700 }
+    }
+    @Test fun aPersonsRightOrderIsKept() {
+        val a = chat(0, 500); val b = chat(330, 500); val c = chat(660, 500)
+        assertArrayEquals(intArrayOf(0, 1, 2), StitchEngine.order(listOf(a, b, c)))
+        assertArrayEquals("picked in the wrong order, put right", intArrayOf(1, 2, 0), StitchEngine.order(listOf(c, a, b)))
+    }
+    @Test fun theirOrderStaysWhenNoneFits() {
+        val a = chat(0, 300); val c = chat(800, 300)            // a part between them is missing
+        assertArrayEquals(intArrayOf(0, 1), StitchEngine.order(listOf(a, c)))
+        assertArrayEquals(intArrayOf(0, 1), StitchEngine.order(listOf(c, a)))
+        assertEquals("and the join is known to have nothing in common", false, StitchEngine.follows(a, c))
+    }
+    @Test fun anEmptyStripIsNotAnOverlap() {
+        val a = IntArray(300) { if (it < 200) 4000 + it * 9 else 1000 }; val b = IntArray(300) { if (it < 60) 1000 else 2500 + it * 5 }
+        assertEquals(0, StitchEngine.bestOverlap(a, b, 0, 0))
+    }
 }

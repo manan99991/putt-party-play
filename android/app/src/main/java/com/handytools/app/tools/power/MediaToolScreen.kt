@@ -125,7 +125,6 @@ private val PASSPORT = listOf(
     PassportSpec("UK 35×45", 413, 531, "35×45 mm @300dpi"),
 )
 private val CONVERSIONS = listOf("HEIC → JPG", "PNG → JPG", "MOV → MP4", "Video → GIF", "Video → Audio")
-private val SENSITIVE = Regex("""(\d[\d ().\-]{3,}\d)|([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})""")
 
 /** Something made and ready to keep: shown first, saved or shared only when the person says so. */
 private data class Ready(val file: File, val mime: String, val kind: MediaEngine.Kind)
@@ -380,7 +379,7 @@ fun MediaToolScreen() {
                     val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val vt = try { rec.process(InputImage.fromBitmap(p.bitmap, 0)).await() } finally { rec.close() }
                     val list = ArrayList<Rect>()
-                    for (b in vt.textBlocks) for (l in b.lines) for (el in l.elements) if (SENSITIVE.containsMatchIn(el.text)) el.boundingBox?.let { list.add(it) }
+                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { list.add(it) }
                     list
                 } catch (e: Exception) { null }
             }
@@ -462,7 +461,7 @@ fun MediaToolScreen() {
                     val out = withContext(Dispatchers.IO) { MediaEngine.videoToGif(ctx, v, 320) }
                     if (out == null) { working = false; fail("Couldn't read frames from that video. Try a short MP4."); return@long }
                     working = false
-                    result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height} · first 4 s"
+                    result = out.second; resultTransparent = false; resultBytes = out.first.length(); resultDims = "${out.second.width}×${out.second.height}"
                     ready += Ready(out.first, "image/gif", MediaEngine.Kind.IMAGE)
                     Usage.use(ctx, "media_vid", Limits.FREE_VIDEO_PER_DAY)
                     info("GIF ready · ${MediaEngine.human(out.first.length())}"); HandyHaptics.success(ctx)
@@ -502,7 +501,7 @@ fun MediaToolScreen() {
         Color(0xFF14B8A6), // Profile picture
         Color(0xFFEAB308), // Fix a photo
     )
-    PowerToolPage("media", tabs = TABS, selected = tab, onTab = { tab = it }, accent = tabTints.getOrNull(tab)) {
+    PowerToolPage("media", tabs = TABS, selected = tab, onTab = { if (it != tab && !working) { clearResult(); stripped = false }; tab = it }, accent = tabTints.getOrNull(tab)) {
         val shown = result ?: photo?.bitmap
         val vid = video
         if (shown != null) {
@@ -739,7 +738,7 @@ private fun QuotaNote(room: Boolean, what: String) {
 @Composable
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
     }
 }

@@ -184,19 +184,26 @@ internal object ScrubberEngine {
         return out
     }
 
-    /** Blocky mosaic: shrink with no filtering, blow back up with no filtering. Fully opaque. */
+    /** How many blocks (across, down) stand for a covered part, whatever the photo's size: [across] over its width, never by dots, or a big photo's face stays a face. */
+    fun blocks(w: Int, h: Int, across: Int): Pair<Int, Int> = minOf(across, w).coerceAtLeast(1) to Math.round(across.toFloat() * h / w.coerceAtLeast(1)).coerceIn(1, across * 2)
+
+    /** Twelve blocks across, each the average of what it covers (the iPhone's). Fully opaque. */
     private fun pixelate(region: Bitmap): Bitmap {
-        val dw = (region.width / 12).coerceAtLeast(1)
-        val dh = (region.height / 12).coerceAtLeast(1)
-        val small = Bitmap.createScaledBitmap(region, dw, dh, false)
+        val (dw, dh) = blocks(region.width, region.height, 12)
+        val small = average(region, dw, dh)
         return Bitmap.createScaledBitmap(small, region.width, region.height, false)
+    }
+
+    /** Halved again and again, so every dot counts in the average: one jump down keeps single dots of the original. */
+    private fun average(b: Bitmap, w: Int, h: Int): Bitmap {
+        var x = b; while (x.width / 2 > w && x.height / 2 > h) x = Bitmap.createScaledBitmap(x, x.width / 2, x.height / 2, true)
+        return Bitmap.createScaledBitmap(x, w, h, true)
     }
 
     /** Soft blur: shrink hard with bilinear filtering, blow back up filtered — detail is unrecoverable. */
     private fun blur(region: Bitmap): Bitmap {
-        val dw = (region.width / 14).coerceAtLeast(1)
-        val dh = (region.height / 14).coerceAtLeast(1)
-        val small = Bitmap.createScaledBitmap(region, dw, dh, true)
+        val (dw, dh) = blocks(region.width, region.height, 8)
+        val small = average(region, dw, dh)
         return Bitmap.createScaledBitmap(small, region.width, region.height, true)
     }
 

@@ -72,6 +72,7 @@ fun StitchToolScreen() {
     var thumbs by remember { mutableStateOf<Map<Uri, Bitmap>>(emptyMap()) }
     var result by remember { mutableStateOf<Bitmap?>(null) }
     var seams by remember { mutableStateOf<List<Int>>(emptyList()) }
+    var gaps by remember { mutableStateOf<List<Int>>(emptyList()) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
@@ -113,13 +114,14 @@ fun StitchToolScreen() {
         scope.launch {
             val made = withContext(Dispatchers.IO) {
                 try {
-                    val bmps = sources.mapNotNull { SafeBitmap.decode(ctx, it, 1600) }
-                    if (bmps.size < 2) null else StitchEngine.stitchWithSeams(bmps)
+                    // At their own size: made smaller, the rows of two shots no longer line up and a pair that fits looks unrelated.
+                    val bmps = sources.mapNotNull { SafeBitmap.decode(ctx, it, if (sources.size > 8) 2560 else 4096) }
+                    if (bmps.size < 2) null else StitchEngine.join(bmps)
                 } catch (_: Throwable) { null }
             }
             working = false
             if (made == null) error = "Couldn't line those up. Use screenshots from the same screen that overlap a little."
-            else { result = made.first; seams = made.second }
+            else { result = made.image; seams = made.seams; gaps = made.gaps }
         }
     }
 
@@ -232,6 +234,11 @@ fun StitchToolScreen() {
                 "${I18n.t("Joined in")} ${seams.size} ${I18n.t(if (seams.size == 1) "place — the line shows where. Check nothing is doubled or missing." else "places — the lines show where. Check nothing is doubled or missing.")}",
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary
             )
+            gaps.firstOrNull()?.let { g ->
+                Text(I18n.f("Shots %@ and %@ don't share anything, so a part between them is probably missing. Take one more in between, or change the order.", g + 1, g + 2),
+                    Modifier.padding(top = 6.dp).testTag("stitch-gap"), style = MaterialTheme.typography.bodySmall, color = com.handytools.app.ui.HandyColors.Amber)
+                com.handytools.app.ui.HTextButton(I18n.t("Go back and change the order")) { result = null; seams = emptyList(); gaps = emptyList() }
+            }
             Spacer(Modifier.height(6.dp))
             HPrimaryButton(I18n.t("Save & share"), Modifier.fillMaxWidth().testTag("stitch-save")) { save() }
             Spacer(Modifier.height(4.dp))
