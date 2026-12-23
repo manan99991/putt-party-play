@@ -34,6 +34,9 @@ struct Med: Identifiable, Codable, Equatable {
     var lastHour: Int = 22
     var start: Date = Calendar.current.startOfDay(for: Date())
     var end: Date?
+    /// When it was put in Tenzy: an earlier dose that day was never Tenzy's to remind of, so it isn't "missed" (23 Dec).
+    var added: Date?
+    func counts(_ at: Date) -> Bool { added.map { at >= $0 } ?? true }
     var followUp: Date?
     var followUpNote: String = "Refill or check in with your doctor"
     var paused = false
@@ -298,6 +301,7 @@ final class MedStore: ObservableObject {
     }
 
     func save(_ m: Med) {
+        var m = m; if m.added == nil, !meds.contains(where: { $0.id == m.id }) { m.added = Date() }
         if let i = meds.firstIndex(where: { $0.id == m.id }) { meds[i] = m } else { meds.append(m) }
         persist(); reschedule()
     }
@@ -354,7 +358,7 @@ final class MedStore: ObservableObject {
         var due = 0, taken = 0
         for back in 0..<7 {
             guard let day = cal.date(byAdding: .day, value: -back, to: now) else { continue }
-            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now { due += 1; if isTaken(m, at: at) { taken += 1 } } }
+            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now && (m.counts(at) || isTaken(m, at: at)) { due += 1; if isTaken(m, at: at) { taken += 1 } } }
         }
         return (taken, due)
     }
@@ -373,7 +377,7 @@ final class MedStore: ObservableObject {
         var out: [String] = []
         for back in (0..<7).reversed() {
             guard let day = cal.date(byAdding: .day, value: -back, to: now) else { continue }
-            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now.addingTimeInterval(-3600) && !isTaken(m, at: at) {
+            for m in meds { for at in MedSchedule.doses(m, on: day) where at <= now.addingTimeInterval(-3600) && m.counts(at) && !isTaken(m, at: at) {
                 out.append("\(m.name) \(at.formatted(Date.FormatStyle(locale: Localizer.shared.locale).weekday(.abbreviated))) \(at.saidTime)")
             } }
         }

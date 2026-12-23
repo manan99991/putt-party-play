@@ -97,7 +97,7 @@ struct MedRemindersView: View {
                                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
                         Spacer()
-                        if !taken && d.at < Date().addingTimeInterval(-3600) {
+                        if !taken && d.at < Date().addingTimeInterval(-3600) && d.med.counts(d.at) {
                             Text(L("Missed?")).font(HandyFont.micro).foregroundStyle(HandyColor.danger)
                         }
                     }

@@ -154,6 +154,11 @@ import Vision
         let o = ThinkBrain.decisionOptions("Should I move to Denver or Chicago? My lease ends in March."); XCTAssertEqual(o.count, 2)
         for x in o { XCTAssertFalse("\(x)".lowercased().contains("lease"), "the lease became part of a choice: \(x)") }
     }
+    func testAMedicineAddedAtNoonDidntMissTheMorning() {
+        var m = Med(); let cal = Calendar.current, noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: Date())!, eight = cal.date(bySettingHour: 8, minute: 0, second: 0, of: Date())!
+        XCTAssertTrue(m.counts(eight), "an older one keeps its doses"); m.added = noon
+        XCTAssertFalse(m.counts(eight)); XCTAssertTrue(m.counts(eight.addingTimeInterval(86_400)))
+    }
     func testAChecklistReadsDatesAndTimes() {
         let now = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 9))!, cal = Calendar.current
         for (s, m, d) in [("Return library books by Dec 30", 12, 30), ("Pay rent by 1/2", 1, 2)] { let got = Understand.due(in: s, now: now); XCTAssertEqual(got.map { cal.component(.month, from: $0) }, m, s); XCTAssertEqual(got.map { cal.component(.day, from: $0) }, d, s) }

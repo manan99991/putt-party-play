@@ -250,6 +250,7 @@ private struct DraftSheet: View {
     @State private var storeName = ""
     @State private var total = ""
     @State private var months: Int? = nil
+    @State private var bought = Date()
     @State private var returnDays: Int? = nil
     @State private var foundReturn: Int? = nil
     private var options: [(String, Int?)] {
@@ -272,6 +273,8 @@ private struct DraftSheet: View {
                         .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     field("Store", text: $storeName)
                     field("Total", text: $total)
+                    DatePicker(L("Bought on"), selection: $bought, in: ...Date(), displayedComponents: .date).font(HandyFont.bodyStrong).frame(minHeight: 44)
+                    if draft.scan.date == nil { Text(L("No date was found on it, so this is today. Change it if that's not right.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
                     Text(L("Warranty")).font(HandyFont.bodyStrong)
                     HandyFlow(spacing: HandySpacing.s8) {
                         ForEach(options, id: \.0) { o in HChip(text: o.0, selected: months == o.1) { months = o.1 } }
@@ -297,7 +300,7 @@ private struct DraftSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("Save")) {
                         var scan = draft.scan
-                        scan = ReceiptScan.Result(store: storeName.isEmpty ? scan.store : storeName, date: scan.date,
+                        scan = ReceiptScan.Result(store: storeName.isEmpty ? scan.store : storeName, date: bought,
                                                   total: total, items: scan.items, rawText: scan.rawText)
                         _ = store.add(image: draft.image, scan: scan, warrantyMonths: months, returnDays: returnDays)
                         HandyHaptics.success(); dismiss()
@@ -305,7 +308,7 @@ private struct DraftSheet: View {
                 }
             }
             .onAppear {
-                storeName = draft.scan.store; total = draft.scan.total
+                storeName = draft.scan.store; total = draft.scan.total; bought = min(draft.scan.date ?? Date(), Date())
                 if months == nil { months = ReceiptScan.guessWarrantyMonths(draft.scan.rawText) }
                 foundReturn = ReceiptScan.guessReturnDays(draft.scan.rawText, purchase: draft.scan.date)
                 returnDays = foundReturn
