@@ -49,11 +49,12 @@ object FitEngine {
      * 70) step the size down, gently and only as far as it must. A very small limit accepts a lower quality rather than
      * fail. Every result is measured in real bytes.
      */
-    fun photo(src: Bitmap, target: Long): Photo? {
+    fun photo(src: Bitmap, target: Long, progress: (Float) -> Unit = {}): Photo? {
+        var tries = 0      // how many are needed isn't known beforehand: the bar moves with each, and slower the longer it takes
         val limit = FitPlan.budget(target)
         val cache = HashMap<Pair<Int, Int>, ByteArray>()
         fun fit(b: Bitmap, floor: Int): Photo? {
-            val enc = { q: Int -> cache.getOrPut(b.width to q) { jpeg(b, q) } }
+            val enc = { q: Int -> cache.getOrPut(b.width to q) { progress(1f - 1f / (1f + ++tries / 5f)); jpeg(b, q) } }
             val q = FitPlan.bestQuality(limit, floor) { enc(it).size.toLong() } ?: return null
             return Photo(enc(q), b.width, b.height, q)
         }
