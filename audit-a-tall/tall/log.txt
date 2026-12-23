@@ -1,0 +1,60 @@
+===== tall part 1
+> tall party.mp4
+  VideoSteps.vertical gave null bytes
+  own try: ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED
+androidx.media3.transformer.ExportException: Video frame processing error
+	at androidx.media3.transformer.VideoSampleExporter$VideoGraphWrapper.onError(VideoSampleExporter.java:541)
+	at androidx.media3.effect.SingleInputVideoGraph$1.lambda$onError$2$androidx-media3-effect-SingleInputVideoGraph$1(SingleInputVideoGraph.java:136)
+	at androidx.media3.effect.SingleInputVideoGraph$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+	at androidx.media3.effect.SingleInputVideoGraph$1.onError(SingleInputVideoGraph.java:136)
+	at androidx.media3.effect.DefaultVideoFrameProcessor$$ExternalSyntheticLambda5.onError(D8$$SyntheticClass:0)
+	at androidx.media3.effect.SeparableConvolutionShaderProgram.lambda$queueInputFrame$1$androidx-media3-effect-SeparableConvolutionShaderProgram(SeparableConvolutionShaderProgram.java:174)
+	at androidx.media3.effect.SeparableConvolutionShaderProgram$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+	at androidx.media3.effect.SeparableConvolutionShaderProgram.queueInputFrame(SeparableConvolutionShaderProgram.java:173)
+	at androidx.media3.effect.FrameConsumptionManager.lambda$queueInputFrame$1$androidx-media3-effect-FrameConsumptionManager(FrameConsumptionManager.java:96)
+	at androidx.media3.effect.FrameConsumptionManager$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.lambda$wrapTaskAndSubmitToExecutorService$3$androidx-media3-effect-VideoFrameProcessingTaskExecutor(VideoFrameProcessingTaskExecutor.java:290)
+	at androidx.media3.effect.VideoFrameProcessingTaskExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:923)
+Caused by: androidx.media3.common.VideoFrameProcessingException: androidx.media3.common.util.GlUtil$GlException: width or height is greater than GL_MAX_TEXTURE_SIZE 8192
+	... 13 more
+Caused by: androidx.media3.common.util.GlUtil$GlException: width or height is greater than GL_MAX_TEXTURE_SIZE 8192
+	at androidx.media3.common.util.GlUtil.assertValidTextur
+> tall coffee.mp4
+  VideoSteps.vertical gave null bytes
+> tall party.mp4|noblur
+===== tall part 2
+> pick cat.mp4
+> tool post
+> tap Choose a video
+  PICKER OPEN_DOCUMENT type=video/* null several=false offered=1
+> wait Share another way||Couldn't||couldn't||Post|240
+  MISS wait 'Share another way||Couldn't||couldn't||Post' after 240.438s
+> sleep 2
+> whole post-tallclip
+  shot post-tallclip-1
+> try Share another way
+  (not there)
+> sleep 2
+> try Keep it in my videos
+  (not there)
+> sleep 3
+> shot post-kept2
+  shot post-kept2
+===== end tall part 2
+===== tall part 3
+> pick coffee.mp4
+> tool post
+> tap Choose a video
+  PICKER OPEN_DOCUMENT type=video/* null several=false offered=1
+> sleep 60
+> whole post-wide
+  shot post-wide-1
+  shot post-wide-2
+===== end tall part 3
