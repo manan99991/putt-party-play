@@ -213,6 +213,17 @@ extension VNImageRequestHandler {
         guard let r = Deadline.blocking(for: .vision, seconds, { () -> Error? in do { try me.perform(asked); return nil } catch { return error } }) else { throw NoAnswer() }
         if let r { throw r }
     }
+    /// For a look whose failure would be mistaken for "nothing there": Vision can refuse for a moment when much else is using it, so it's
+    /// asked twice before that's believed. False: it didn't look.
+    func surely(_ r: VNRequest) -> Bool {
+        for go in 0..<2 {
+            do { try look([r]); if r.results != nil { return true }; print("DIAG| \(type(of: r)) gave no answer, try \(go + 1)") }
+            catch is NoAnswer { return false }
+            catch { print("DIAG| \(type(of: r)) failed, try \(go + 1): \(error)") }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        return false
+    }
 }
 
 /// Every export of a video or a sound. It may take as long as it needs while it moves; when its percentage has stood still for a

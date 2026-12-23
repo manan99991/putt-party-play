@@ -286,7 +286,7 @@ enum PhotoFinder {
             // too, so a business card or receipt photo scored zero and the autoruns found nothing.
             // Looking for receipts only, faces and codes don't matter, and a picture with hardly any writing isn't read at all:
             // that's most of a camera roll, passed in a fraction of the time.
-            for r in (brief ? [lines] : [lines, face, code]) as [VNRequest] { do { try handler.look([r]); if r.results == nil { checked = false } } catch { checked = false } }
+            for r in (brief ? [lines] : [lines, face, code]) as [VNRequest] { if !handler.surely(r) { checked = false } }
             // Where the writing is wasn't answered: not looked at, which is not the same as nothing there.
             if lines.results == nil { return nil }
             // A classifier that couldn't load isn't loaded again for every photo: that's most of a photo's time, for nothing.
@@ -299,7 +299,7 @@ enum PhotoFinder {
             if found >= (brief ? 5 : 3) {
                 let txt = VNRecognizeTextRequest()
                 txt.recognitionLevel = .accurate; txt.usesLanguageCorrection = false; txt.automaticallyDetectsLanguage = true
-                do { try handler.look([txt]) } catch { return nil }
+                if !handler.surely(txt) { return nil }
                 text = (txt.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             }
             return (labels: Array(labels), text: text, faces: face.results?.count ?? 0, codes: code.results?.count ?? 0, dense: found >= 25, checked: checked)

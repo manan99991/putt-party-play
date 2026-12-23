@@ -1,10 +1,5 @@
-HandyToolsTests/ReceiptSweepTests
-HandyToolsTests/RunCheckTests
-HandyToolsTests/SampleJobTests
-HandyToolsTests/VideoGuideTests
-HandyToolsUITests/SendSheetTests
 HandyToolsTests/StallTests
-HandyToolsUITests/PromiseTests/testBusinessCardsAutorunSavesTheContact
-HandyToolsTests/ScanSmartTests
-HandyToolsTests/OfficeMailTests
-HandyToolsUITests/PromiseTests/testReceiptTestRunKeepsTheAppAnswering
+HandyToolsTests/ReceiptSweepTests
+HandyToolsTests/SmartPapersTests
+HandyToolsTests/SmartCollageTests
+HandyToolsTests/PeopleScanTests

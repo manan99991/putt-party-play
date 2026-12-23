@@ -34,7 +34,7 @@ actor PeopleScan {
         guard case .image(let img) = await p.load(512, false, 4), let cg = img.cgImage else { return nil }
         return await Deadline.wait(for: .vision) { await OffPool.run { () -> Bool? in
             let req = VNDetectFaceRectanglesRequest()
-            guard (try? VNImageRequestHandler(cgImage: cg, options: [:]).look([req])) != nil, let r = req.results else { return nil }
+            guard VNImageRequestHandler(cgImage: cg, options: [:]).surely(req), let r = req.results else { return nil }
             return !r.isEmpty
         } } ?? nil
     }

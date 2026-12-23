@@ -43,7 +43,7 @@ final class StallTests: XCTestCase {
         let r = await within(20, "tidy, Vision silent") { await SmartTidy.sort((0..<12).map { shot("s\($0)") { _ in chat } }, cache: [:]) }
         XCTAssertTrue(r.clutter.isEmpty, "\(r.clutter.count) pictures nobody looked at were offered"); XCTAssertEqual(r.unread.count, 12)
         let people = await PeopleScan.hasPeople(shot("x") { _ in chat }); XCTAssertNil(people, "not checked was called no people")
-        Deadline.hanging = []; let away = await PeopleScan.hasPeople(shot("y") { _ in .cloudOnly }); XCTAssertNil(away)
+        Deadline.hanging = []; Deadline.scale = 1; let away = await PeopleScan.hasPeople(shot("y") { _ in .cloudOnly }); XCTAssertNil(away)
         let seen = await PeopleScan.hasPeople(shot("z") { _ in chat }); XCTAssertEqual(seen, false)
     }
     func testBurstFramesThatDontOpenAreLeftOut() async {
