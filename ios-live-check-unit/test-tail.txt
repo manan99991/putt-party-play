@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.006 seconds).
-Test Suite 'WifiTests' passed at 2026-12-22 18:54:50.449.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
-Test Suite 'WindowPhotosTests' started at 2026-12-22 18:54:50.449.
-Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldPhotoOnlyEditedOrFavouritedTodayDoesNot]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testAnOldReceiptSavedTodayCounts]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testOutsideTheWindowDoesNot]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' started.
-Test Case '-[HandyToolsTests.WindowPhotosTests testTakenTodayCounts]' passed (0.000 seconds).
-Test Suite 'WindowPhotosTests' passed at 2026-12-22 18:54:50.452.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'WorkClockTests' started at 2026-12-22 18:54:50.452.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.000 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-22 18:54:50.454.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-22 18:54:50.454.
-	 Executed 1191 tests, with 31 tests skipped and 0 failures (0 unexpected) in 634.403 (634.683) seconds
-Test Suite 'All tests' passed at 2026-12-22 18:54:50.455.
-	 Executed 1191 tests, with 31 tests skipped and 0 failures (0 unexpected) in 634.403 (634.685) seconds
-2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 670.064 elapsed -- Testing started completed.
-2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-22 18:55:02.046 xcodebuild[44972:421686] [MT] IDETestOperationsObserverDebug: 670.064 sec, +670.064 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults-unit.xcresult
-
-** TEST EXECUTE SUCCEEDED **
-
-Testing started
+2026-12-22 22:03:02.839520-0600 HandyTools[36948:972036] [default] CSU exception: Failed to create espresso context.
+ENTRY|sticker|image|good|PASS|0.008|
+ENTRY|sticker|image|damaged|n/a|0.000|
+ENTRY|animate|image|good|PASS|0.226|
+ENTRY|animate|image|damaged|n/a|0.000|
+2026-12-22 22:03:41.724817-0600 HandyTools[36948:972719] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:03:41.725490-0600 HandyTools[36948:972719] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 22:03:43.624344-0600 HandyTools[36948:973297] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 22:03:43.624400-0600 HandyTools[36948:973297] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-22 22:03:43.751789-0600 HandyTools[36948:960480] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
+ENTRY|celebrate|image|good|PASS|0.534|
+2026-12-22 22:03:44.056982-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
+2026-12-22 22:03:44.057392-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
+2026-12-22 22:03:44.059383-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
+2026-12-22 22:03:44.059648-0600 HandyTools[36948:960480] includesStylesSubmenu changed value to true from true
+ENTRY|celebrate|image|damaged|PASS|0.005|O Take a photo / Couldn't turn that photo into a video - try another.
+ENTRY|collage|image|good|PASS|0.272|
+ENTRY|collage|image|damaged|n/a|0.000|
+ENTRY|faceemoji|image|good|PASS|0.284|
+ENTRY|faceemoji|image|damaged|n/a|0.000|
+2026-12-22 22:04:25.485303-0600 HandyTools[36948:960480] [availability] Default to unavailable since accessNotGrantedUseCases is unknown
+2026-12-22 22:04:28.722059-0600 HandyTools[36948:973239] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 22:04:28.722245-0600 HandyTools[36948:973239] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.722438-0600 HandyTools[36948:973239] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.725532-0600 HandyTools[36948:973239] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+)}
+2026-12-22 22:04:28.730255-0600 HandyTools[36948:973797] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 22:04:28.730392-0600 HandyTools[36948:973797] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.730505-0600 HandyTools[36948:973797] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.730688-0600 HandyTools[36948:973797] [LanguageModelSession] Couldn't resolve the model's details: Error Domain=FoundationModels.LanguageModelError Code=-1 "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.)" UserInfo={NSLocalizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1001.), NSMultipleUnderlyingErrorsKey=(
+    "Error Domain=ModelManagerServices.ModelManagerError Code=1001 \"(null)\" UserInfo={NSMultipleUnderlyingErrorsKey=(\n    \"Error Domain=ModelManagerServices.InferenceError Code=2009 \\\"(null)\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\n    \\\"Error Domain=OnDeviceInferenceAssetRepository Code=2 \\\\\\\"(null)\\\\\\\" UserInfo={NSMultipleUnderlyingErrorsKey=(\\\\n)}\\\"\\n)}\"\n)}"
+)}
+2026-12-22 22:04:28.773147-0600 HandyTools[36948:974042] [IPC] Passing along InferenceError::operationNotAllowed::Simulator is not supported in response to ExecuteRequest
+2026-12-22 22:04:28.773453-0600 HandyTools[36948:974042] [TokenGenerator] Received ModelManagerError that couldn't be converted to a TokenGenerationError: InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.773730-0600 HandyTools[36948:974042] [TokenGenerator] Failed to fetch model metadata. InferenceError::operationNotAllowed::Simulator is not supported
+2026-12-22 22:04:28.781445-0600 HandyTools[36948:974042] [textAnalyzer] End sanitizeText with error: Error Domain=com.apple.SensitiveContentAnalysisML Code=15 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12a712580 {Error Domain=SensitiveContentAnalysisML.CombinedTextSanitizerBackend.BackendError Code=1 "SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={NSLocalizedDescription=SCML.CombinedTextSanitizerBackend.BackendError("SafetyGuardrailTextSanitizerBackend"): InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x13c3f33e0 {Error Domain=ModelManagerServices.ModelManagerError Code=1001 "InferenceError::operationNotAllowed::Simulator is not supported" UserInfo={AppleIntelligenceMultipleUnderlyingErrors=operationNotAllowed, AppleIntelligenceErrorCategory=illegalOperation, AppleIntelligenceRequestFeedbackKey=false, NSLocalizedDescription=InferenceError::operationNotAllowed::Simulator is not supported, AppleIntelligenceRetryAfterDate=, AppleIntelligenceUnderlyingError=operationNotAllowed::Simulator is not supported, NSDebugDescription=InferenceError::operationNotAllowed::Simulator is not supported, NSUnderlyingError=0x12ee30420 {Error Domain=ModelManagerServices.InferenceError Code=2009 "operationNotAllowed::Simulator is not supported" UserInfo=0x126195aa0 (not displayed)}}}}}}
+ENTRY|comicstrip|image|good|PASS|0.218|
+ENTRY|comicstrip|image|damaged|n/a|0.000|
+ENTRY|scenes|image|good|PASS|0.087|
