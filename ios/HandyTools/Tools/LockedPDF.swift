@@ -37,18 +37,27 @@ import UIKit
         return (try? free.write(to: copy, options: .completeFileProtection)) != nil ? copy : nil
     }
 
-    /// The typed password, or nil when they'd rather not.
+    /// The typed password, or nil when they'd rather not. A screen that is just opening or closing can swallow an alert without a word (the second
+    /// question, after a wrong password, never came up): it's checked that the question is really there, and asked again if it isn't.
     private static func question(_ name: String, wrong: Bool) async -> String? {
-        guard let (top, _) = await SharePresenter.settled() else { return nil }
-        return await withCheckedContinuation { done in      // waits: a person
+        for attempt in 0..<8 {
+            guard let (top, _) = await SharePresenter.settled() else { try? await Task.sleep(for: .milliseconds(400)); continue }
             let a = UIAlertController(title: L(wrong ? "That password didn't open it" : "This PDF is locked"),
                                       message: String(format: L("Type the password for “%@”. It's used once and not kept."), name), preferredStyle: .alert)
+            let answer = Answer()
             a.addTextField { f in f.isSecureTextEntry = true; f.textContentType = .oneTimeCode; f.accessibilityIdentifier = "pdf-password"; f.placeholder = L("Password") }
-            a.addAction(UIAlertAction(title: L("Not now"), style: .cancel) { _ in done.resume(returning: nil) })
-            let open = UIAlertAction(title: L("Open"), style: .default) { [weak a] _ in done.resume(returning: a?.textFields?.first?.text ?? "") }
+            a.addAction(UIAlertAction(title: L("Not now"), style: .cancel) { _ in answer.given = .some(nil) })
+            let open = UIAlertAction(title: L("Open"), style: .default) { [weak a] _ in answer.given = .some(a?.textFields?.first?.text ?? "") }
             a.addAction(open); a.preferredAction = open
-            print("DIAG| locked PDF: asking, wrong \(wrong), over \(type(of: top))")
             top.present(a, animated: true)
+            try? await Task.sleep(for: .milliseconds(700))
+            guard answer.given != nil || a.viewIfLoaded?.window != nil else { print("DIAG| locked PDF: the question didn't come up, try \(attempt + 1), over \(type(of: top))"); continue }
+            while answer.given == nil, a.viewIfLoaded?.window != nil || a.isBeingPresented { try? await Task.sleep(for: .milliseconds(120)) }      // waits: a person
+            if answer.given == nil { try? await Task.sleep(for: .milliseconds(300)) }      // the button's own answer comes just after the alert has gone
+            if let g = answer.given { return g }
+            // Taken away by something else (another file opened over it): asked again.
         }
+        return nil
     }
+    private final class Answer { var given: String?? = nil }
 }

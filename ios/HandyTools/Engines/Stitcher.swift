@@ -283,6 +283,8 @@ enum Stitcher {
         guard let least = good.first?.fit.poor else { return nil }
         good = Array(good.filter { $0.fit.poor <= least * 6 + 0.3 }.prefix(12))
         let A = fullA(), B = fullB(); guard A.width == B.width, A.rows > a.rows / 2, B.rows > 0 else { return nil }
+        // Only the small pictures to go by: what fits best there is the answer.
+        if A.rows == a.rows, let g = good.first { return Join(shift: g.shift, rows: g.fit.from..<g.fit.to, err: g.fit.poor) }
         let size = Double(A.rows) / Double(a.rows); var found: [Join] = []
         A.px.withUnsafeBufferPointer { pa in B.px.withUnsafeBufferPointer { pb in
             let w = A.width
@@ -304,12 +306,12 @@ enum Stitcher {
         } }
         // Two pages that only look alike in places ("Line 12", "Line 34") are far off at full size; a true join, even of squeezed copies, isn't.
         found.sort { $0.err < $1.err }
-        guard var best = found.first, best.err < (A.rows == a.rows ? 0.9 : 0.45) else { return nil }
+        guard var best = found.first, best.err < 0.45 else { return nil }
         // Another place that fits nearly as well: messages alike but for a number, in a copy too squeezed to tell them apart. (The true place is
         // at least three times better in a clean screenshot, and no more than a third better in such a copy.) It isn't guessed: the person is asked.
         for o in found.dropFirst() where o.err < best.err * (best.err > 0.1 ? 3 : 2) && ([best.shift] + best.others).allSatisfy({ abs($0 - o.shift) > Int(size * 2) }) { best.others.append(o.shift) }
-        // And a copy squeezed so hard that even the best place is far off: shown too.
-        best.unsure = !best.others.isEmpty || best.err > 0.25
+        // And a copy squeezed so hard that even the best place is far off, or only a line or two is there to go by: shown too.
+        best.unsure = !best.others.isEmpty || best.err > 0.25 || (best.err > 0.1 && best.rows.count < 40)
         return best
     }
 
