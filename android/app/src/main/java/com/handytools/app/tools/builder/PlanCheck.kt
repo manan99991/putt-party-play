@@ -89,7 +89,7 @@ object PlanComplete {
         return out
     }
 
-    private val LONG = Regex("""(\d+) ?-?(s\b|sec|minute|min\b)""")
+    private val LONG = Regex("""(\d+) ?-?(?:first |last |primi |premi[eè]res? |primeros |ersten )?(s\b|sec|minute|min\b)""")
     fun trim(s: String): Map<String, String> {
         val m = LONG.find(s); val n = m?.groupValues?.get(1)?.toIntOrNull() ?: 30; val secs = if (m != null && m.groupValues[2].startsWith("m")) n * 60 else n
         return mapOf("side" to if (Regex("""\blast\b|\bthe end\b""").containsMatchIn(s)) "last" else "first", "secs" to maxOf(1, secs).toString())
@@ -101,6 +101,18 @@ object PlanComplete {
         Block.RESIZE_PHOTO -> Regex("""\b(\d{2,4}) ?(?:x|×|by) ?(\d{2,4})\b""").find(s)?.let { m -> val (w, h) = m.destructured; step.copy(settings = step.settings + ("size" to if (w == "35" && h == "45") "413x531" else "${w}x$h")) } ?: step
         Block.VIDEO_TRIM -> if (LONG.containsMatchIn(s)) step.copy(settings = step.settings + trim(s)) else step
         else -> step
+    }
+
+    /** A step with everything the sentence says about it: how small, which pages, which language. */
+    fun filled(s: String, ask: String, step: Step): Step {
+        val st = step.copy(settings = defaults(step.block) + step.settings); val mb = Regex("""\b(\d+(?:\.\d+)?) ?(mb|megabytes?|kb)\b""").find(s)?.let { (it.groupValues[1].toDoubleOrNull() ?: return@let null) / if (it.groupValues[2] == "kb") 1000.0 else 1.0 }
+        return when (step.block) {
+            Block.SHRINK -> mb?.let { st.copy(settings = st.settings + ("mb" to it.toString())) } ?: st
+            Block.VIDEO_SHRINK, Block.PDF_SHRINK -> mb?.let { st.copy(settings = st.settings + ("mb" to maxOf(1, it.toInt()).toString())) } ?: st
+            Block.TRANSLATE -> PlanReader.language(s)?.let { st.copy(settings = st.settings + ("to" to it)) } ?: st
+            Block.PDF_PAGES -> PlanReader.pages(s)?.let { st.copy(settings = st.settings + ("pages" to it)) } ?: st
+            else -> settle(st, ask, s)
+        }
     }
 
     /** The words after "saying", "that says", "with the words", or in quotes. */
@@ -142,6 +154,7 @@ object PlanCheck {
     private val full = listOf(
         Full("pdfsign", """^ (?:please |i (?:need|want) to )?sign\b.*\bpdf\b(?!.*\b(?:photo|picture)\b)""", """\bsign(?:ing|ed)? (?:a |the |my |this |that )?(?:\w+ )?pdf\b""", """\bsign (?:a |the |my |this )?(?:contract|lease|agreement|document)\b(?!.{0,20}photo)""", """\bmy signature on (?:a |the |this )?(?:pdf|document|contract)\b"""),
         Full("pdfredact", """\b(?:black|blank|block) ?out\b.{0,40}\bpdf\b""", """\b(?:redact|hide|cover|remove)\b.{0,40}\b(?:names?|numbers?|details?|address\w*|words?)\b.{0,20}\bpdf\b""", """\bredact (?:a |the |my |this )?(?:pdf|document|contract)\b"""),
+        Full("pdfprotect", """\b(?:from|stop|prevent|block|no|against|without)\b.{0,20}\b(?:print(?:ing|ed)?)\b.{0,16}\bpdf\b""", """\bpdf\b.{0,24}\b(?:from|stop|prevent|block|no|against|can'?t|cannot|nobody can)\b.{0,16}\b(?:be )?print(?:ing|ed)?\b"""),
         Full("pdfform", """\bfill (?:in|out)\b.{0,30}\b(?:forms?|application)\b""", """\bfill (?:in |out )?(?:a |the |my |this )?(?:\w+ )?(?:form|application)\b"""),
         Full("pdfannotate", """\b(?:highlight|underline|mark up|annotate|draw on)\b.{0,30}\bpdf\b"""),
         Full("pdfpages", """\b(?:rotate|reorder|re-order|rearrange)\b.{0,24}\b(?:pages?|pdf)\b""", """\b(?:delete|remove|drop|move|turn) (?:a |the |some |blank |two |one |these )*pages?\b"""),
@@ -173,14 +186,14 @@ object PlanCheck {
         Full("mileage", """\bmileage\b""", """\bmiles i dr[oi]ve\b""", """\b(?:log|track) my (?:drives|miles)\b"""),
         Full("measure", """\bmeasure (?:a |the |my |this )""", """\btape measure\b"""),
         Full("parked", """\bwhere i(?:'ve)? parked\b""", """\bfind my car\b"""),
-        Full("gpsdash", """\bspeedometer\b""", """\bhow fast am i\b"""),
+        Full("gpsdash", """\b(?:send|share|text) (?:my|our) (?:live |current |exact )?location\b""", """\bspeedometer\b""", """\bhow fast am i\b"""),
         Full("inventory", """\bhome inventory\b""", """\blist (?:my belongings|what i own)\b"""),
         Full("accident", """\bcar (?:accident|crash)\b""", """\baccident report\b"""),
         Full("parksign", """\bcan i park\b""", """\bparking sign\b"""),
-        Full("terms", """\bterms of (?:service|use)\b""", """\bprivacy policy\b""", """\bwhat am i agreeing\b""", """\bfine print\b"""),
+        Full("terms", """\b(?:anything|something|what'?s) (?:bad|wrong|hidden|risky|fishy|dodgy|unfair|to worry about)\b.{0,24}\b(?:contract|agreement|lease|terms|policy|letter)\b""", """\bterms of (?:service|use)\b""", """\bprivacy policy\b""", """\bwhat am i agreeing\b""", """\bfine print\b"""),
         Full("ask", """\b(?:how much|what) (?:did|have) i (?:spen[dt]|paid|pay)\b""", """\bwhat (?:did|have) i (?:buy|bought)\b"""),
-        Full("textstudio", """^ (?:please |help me )?(?:answer|reply to|respond to)\b.*\b(?:e-?mail|message|text|letter)\b"""),
-        Full("texttools", """\b(?:count|how many) (?:the |all the )?(?:words|characters|letters)\b""", """\bword count\b"""),
+        Full("textstudio", """^(?!.*(?:\b(?:and|then)\b|,)).*\b(?:fix|correct|check) (?:\w+ ){0,2}(?:grammar|spelling|typos?|punctuation)\b""", """\b(?:grammar|spelling|typos?)\b.*\b(?:don'?t|without|not) chang\w*""", """^ (?:please |help me )?(?:answer|reply to|respond to)\b.*\b(?:e-?mail|message|text|letter)\b"""),
+        Full("texttools", """\b(?:all |in |to |into )?(?:capitals|capital letters|all caps|upper ?case|lower ?case|title case)\b""", """\b(?:count|how many) (?:the |all the )?(?:words|characters|letters)\b""", """\bword count\b"""),
         Full("video", """\b(?:video|clip|movie)\b.{0,24}\b(?:start|begin|end|stop|finish)s? (?:at|from)\b""", """\b(?:start|begin|end|stop) (?:my |the |this )?(?:video|clip|movie) (?:at|from)\b"""),
         Full("subfinder", """\bsubscriptions?\b""", """\brecurring charges\b"""),
         Full("fixit", """\bwarning light\b""", """\berror code\b""", """\bhow do i fix\b""", """\bremove a stain\b""", """\blaundry symbol\b"""),

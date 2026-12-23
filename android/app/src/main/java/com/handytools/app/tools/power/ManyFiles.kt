@@ -279,7 +279,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                         LaunchedEffect(s.from) { pic = small(ctx, s.from, withContext(Dispatchers.IO) { kindOf(FileArrivals.mimeOf(ctx, s.from), false) }) }
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Handy.palette.accentSoft)) { pic?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                         Column(Modifier.weight(1f)) {
-                            Text(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall, color = if (r.merchant.isBlank()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                            com.handytools.app.ui.WholeWords(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall, color = if (r.merchant.isBlank()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                             Text(listOfNotNull(r.dateMs?.let { day.format(Date(it)) + if (r.dated) "" else " ?" }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }

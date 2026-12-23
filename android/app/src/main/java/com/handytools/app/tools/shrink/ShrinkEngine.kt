@@ -77,8 +77,10 @@ object ShrinkEngine {
      * worse is never offered. Null when no try is both smaller and good; [couldnt] is called when that says nothing about its looks:
      * the phone couldn't make the copy at this picture size, or its frames couldn't be read to check it. The same for Shrink Videos, Free up space and the autorun.
      */
-    suspend fun video(ctx: Context, it: Item, couldnt: () -> Unit = {}, progress: (Float) -> Unit): Made? {
+    suspend fun video(ctx: Context, given: Item, couldnt: () -> Unit = {}, progress: (Float) -> Unit): Made? {
         var tried = false
+        // A film that has only just reached the phone has no length in Android's list yet; the film itself has.
+        val it = if (given.durationMs > 0) given else given.copy(durationMs = withContext(Dispatchers.IO) { com.handytools.app.tools.power.MediaEngine.videoDurationMs(ctx, given.uri) })
         val hevc = runCatching { androidx.media3.transformer.EncoderUtil.getSupportedEncoders(MimeTypes.VIDEO_H265).isNotEmpty() }.getOrDefault(false)
         val tries = com.handytools.app.tools.autoruns.SmartRuns.smallerBitrates(it.bytes, it.durationMs / 1000.0)
         for ((n, bitrate) in tries.withIndex()) {

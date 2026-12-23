@@ -114,20 +114,6 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
     }
 }
 
-private fun defaults(b: Block): Map<String, String> = when (b) {
-    Block.SHRINK -> mapOf("mb" to "2"); Block.SUMMARIZE -> mapOf("sentences" to "3"); Block.CONVERT -> mapOf("format" to "JPG")
-    Block.WATERMARK -> mapOf("text" to "For verification only"); Block.STAMP -> mapOf("marks" to StampPlan.STANDARD); Block.RETURN_BY -> mapOf("days" to "30"); Block.VIDEO_SHRINK -> mapOf("mb" to "25"); Block.RESIZE_PHOTO -> mapOf("size" to "413x531")
-    Block.ADD_TO_LIST -> mapOf("list" to TextTidy.DEFAULT_LIST)
-    Block.CHAT_LINK -> mapOf("cc" to TextTidy.callingCode(java.util.Locale.getDefault().country))
-    Block.VIDEO_TRIM -> mapOf("side" to "first", "secs" to "30"); Block.VIDEO_ROTATE -> mapOf("turn" to "right")
-    Block.TRANSLATE -> mapOf("to" to "en"); Block.REWRITE -> mapOf("style" to "clear")
-    Block.PDF_SHRINK -> mapOf("mb" to "5"); Block.PDF_LOCK -> mapOf("password" to ""); Block.PDF_PAGES -> mapOf("pages" to "")
-    Block.EMOJI_FACES -> mapOf("emoji" to TextTidy.FACE_EMOJIS[0]); Block.MEME -> mapOf("top" to "", "bottom" to "")
-    Block.VIDEO_SPEED -> mapOf("speed" to "slow"); Block.VIDEO_LOOP -> mapOf("style" to "boomerang")
-    Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
-    Block.POST_TO -> mapOf("platform" to "tiktok"); Block.VIDEO_CELEBRATE -> mapOf("theme" to "", "text" to "")
-    else -> emptyMap()
-}
 
 @Composable
 fun BuilderScreen() {
@@ -156,6 +142,12 @@ fun BuilderScreen() {
     var runOn by remember { mutableStateOf<Uri?>(null) }      // the new photo a tapped "run this tool" notification came with
     var remindOffer by remember { mutableStateOf<ReminderWords.Said?>(null) }   // "call mum at 6": no tool, but a reminder it could be
     var offerNot by remember { mutableStateOf<String?>(null) }   // a part the offered tool doesn't do
+    var described by remember { mutableStateOf(false) }      // it came from a sentence: what it will do is said in one line
+    var near by remember { mutableStateOf<List<String>>(emptyList()) }   // nothing could be built: the nearest there is
+    var plan by remember { mutableStateOf<Describe.Said.Plan?>(null) }   // what a described tool will do, to agree to before it's built
+    var planHint by remember { mutableStateOf<String?>(null) }
+    var question by remember { mutableStateOf<Describe.Said.Ask?>(null) }   // which way round, when the words don't say
+    var alsoNear by remember { mutableStateOf<List<String>>(emptyList()) }
     var editHint by remember { mutableStateOf<String?>(null) }   // shown above the steps after Describe it, when the request was only half said
     var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }   // "remind me…" set in one tap
     var notYet by remember { mutableStateOf<Pair<com.handytools.app.tools.health.NotYet, String>?>(null) }   // asked for something this version doesn't have
@@ -198,20 +190,51 @@ fun BuilderScreen() {
     val havePhoto = com.handytools.app.tools.rememberManyPhotos(100, NOTHING_WAITING) { give(it) }
     val haveFile = com.handytools.app.tools.rememberManyFiles(NOTHING_WAITING) { give(it) }
 
+    /** Opens a tool with what was picked already in it. */
+    fun openWith(route: String) { if (these.isNotEmpty()) com.handytools.app.tools.ToolInbox.give(ctx, route, these); openRoute?.invoke(route) }
+
     /** A tool of Tenzy's own that does what was described. */
     var offer by remember { mutableStateOf<PlanCheck.BuiltIn?>(null) }
     offer?.let { o ->
-        val many = these
         com.handytools.app.ui.SolidDialog({ offer = null }) {
             Column(Modifier.fillMaxWidth().padding(20.dp).testTag("built-in-offer"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: if (o.route == "ask") "Ask your stuff" else "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb ?: if (o.route == "ask") "Answers from what you keep in Tenzy. The Vault stays closed." else ""), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                 offerNot?.let { Text(it, Modifier.testTag("built-in-not"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
-                HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; if (many.isNotEmpty()) com.handytools.app.tools.ToolInbox.give(ctx, o.route, many); openRoute?.invoke(o.route) }
+                HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; openWith(o.route) }
+                NearestTools(alsoNear, "Not what you meant? Open one of these:") { offer = null; openWith(it) }
                 com.handytools.app.ui.HTextButton("Not now", Modifier.fillMaxWidth()) { offer = null }
             }
         }
+    }
+
+    /** What was understood, on the page: a question, a plan to agree to, a tool that does it, or the nearest there is. Nothing is built here. */
+    fun show(said: Describe.Said) {
+        when (said) {
+            is Describe.Said.Ask -> { note = null; question = said }
+            is Describe.Said.Own -> { note = null; offer = PlanCheck.BuiltIn(said.route); alsoNear = here(said.near); offerNot = if (said.not.isEmpty()) null else com.handytools.app.I18n.fmt("Not included: %@.", said.not.joinToString(", ") { com.handytools.app.I18n.t(it) }) }
+            is Describe.Said.Plan -> {
+                note = null
+                planHint = when {
+                    said.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
+                    !said.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+                    // A condition that can't sit on any step isn't dropped in silence.
+                    said.chain.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
+                    else -> null
+                }
+                // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
+                plan = if (these.isEmpty()) said else Describe.Said.Plan(said.chain.fitted(theseKind), said.sure, said.not, said.elsewhere, said.unlocks, said.near)
+            }
+            is Describe.Said.None -> {
+                near = here(said.near).ifEmpty { com.handytools.app.ui.HomeSearch.find(ask, limit = 12).mapNotNull { (it as? com.handytools.app.ui.HomeSearch.Hit.Tool)?.tool?.route }.take(3) }
+                note = if (near.isEmpty()) "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+                    else if (said.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("No steps do this: %@. These tools come closest.", said.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) else "These tools come closest."
+            }
+        }
+        // A phone with a language model of its own reads what the rules couldn't. What it says is checked against the same steps, and is only a plan.
+        if (said is Describe.Said.None || said is Describe.Said.Plan && !said.sure) { val asked = ask; scope.launch { PlanModel.read(asked)?.let { c ->
+            if (ask == asked && editing == null && running == null && (plan == null || plan?.chain?.id == (said as? Describe.Said.Plan)?.chain?.id)) { near = emptyList(); show(Describe.Said.Plan(c, true, emptyList(), null, false, here(NearTools.nearest(asked, 2)))) } } } }
     }
 
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
@@ -226,26 +249,10 @@ fun BuilderScreen() {
             return
         }
         // "Call mum at 6" names no reminder, so it's offered, not set.
-        remindOffer = ReminderWords.offered(ask); offer = null
+        remindOffer = ReminderWords.offered(ask); offer = null; near = emptyList()
         if (remindOffer != null) { note = null; return }
-        val a = ChainPlanner.answer(ask)
-        // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
-        if (a.tool != null) { note = null; offer = a.tool; offerNot = notDone(a); return }
-        val c = a.chain
-        if (c != null) {
-            editHint = when {
-                a.cannot.isNotEmpty() -> notDone(a)
-                a.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
-                !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
-                // A condition that can't sit on any step isn't dropped in silence.
-                c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
-                else -> null
-            }
-            // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
-            editing = if (these.isNotEmpty()) c.fitted(theseKind) else c; note = null
-        }
-        else note = if (a.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("Tenzy can't do this yet: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
-            else "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+        plan = null; question = null
+        show(Describe.read(ask))
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -267,10 +274,12 @@ fun BuilderScreen() {
 
     // The phone's Back goes one level up, never straight out with the work in hand.
     var leaving by remember { mutableStateOf(false) }
-    val inside = editing != null || running != null || these.isNotEmpty() || givenUri != null || givenText != null || showOnce || showSheets || showHistory || showMine || showTemplates || showGuide
+    val inside = editing != null || running != null || plan != null || question != null || these.isNotEmpty() || givenUri != null || givenText != null || showOnce || showSheets || showHistory || showMine || showTemplates || showGuide
     androidx.activity.compose.BackHandler(inside) {
         when {
             editing != null -> leaving = true
+            question != null -> question = null
+            plan != null -> plan = null
             running != null -> { running = null; runOn = null }
             these.isNotEmpty() -> { these = emptyList(); note = null }
             givenUri != null || givenText != null -> { givenUri = null; givenMime = null; givenText = null }
@@ -287,7 +296,7 @@ fun BuilderScreen() {
     }
 
     editing?.let { c ->
-        ChainEditor(c, hint = editHint, onCancel = { editing = null; editHint = null }) { saved ->
+        ChainEditor(c, hint = editHint, described = described, onCancel = { editing = null; editHint = null; described = false }) { saved ->
             val i = mine.indexOfFirst { it.id == saved.id }
             if (i >= 0) { mine[i] = saved; saveAll(); editing = null; editHint = null; if (these.isNotEmpty()) running = saved }
             else if (BuilderLimits.canSave(mine.size, premium)) { mine.add(saved); saveAll(); editing = null; editHint = null; if (these.isNotEmpty()) running = saved }
@@ -295,8 +304,21 @@ fun BuilderScreen() {
         }
         return
     }
+    /** Kept with the other tools; false when there's no room for one more without Pro. */
+    fun keep(c: Chain): Boolean {
+        if (!premium && c.needsPro) { openPaywall?.invoke(); return false }
+        if (!BuilderLimits.canSave(mine.size, premium)) { proForSave(); return false }
+        mine.add(c); saveAll(); return true
+    }
+    question?.let { q -> WhichWay(q, ask, onPick = { question = null; ask = it; describe() }) { question = null }; return }
+    plan?.takeIf { running == null }?.let { p ->
+        PlanPage(p, ask, if (these.isEmpty()) null else com.handytools.app.tools.power.countLabel(these.size, theseKind), planHint,
+            onBuild = { c -> val made = c.copy(name = ChainPlanner.savedName(c)); if (keep(made)) { plan = null; ask = ""; running = made } },
+            onChange = { c -> plan = null; described = true; editHint = planHint; editing = c }, onOpen = { r -> plan = null; openWith(r) }) { plan = null }
+        return
+    }
     if (these.isNotEmpty() && running == null) {
-        TheseScreen(these, theseKind, ask, { ask = it }, note, onBack = { these = emptyList(); note = null }, onDescribe = { describe() }) { running = it }
+        TheseScreen(these, theseKind, ask, { ask = it }, note, onBack = { these = emptyList(); note = null }, onDescribe = { describe() }, near = near, onOpen = { openWith(it) }) { running = it }
         return
     }
     if (givenUri != null || givenText != null) {
@@ -326,7 +348,7 @@ fun BuilderScreen() {
             Text(com.handytools.app.I18n.t("My tools"), style = MaterialTheme.typography.headlineSmall)
             if (mine.isEmpty()) Text(com.handytools.app.I18n.t("Nothing saved yet. Build one from the start screen and it lands here."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             mine.toList().forEach { c ->
-                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
+                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; described = false; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
                     onRename = { newName = c.name; renaming = c },
                     onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = "${c.name} is now first." }),
                     onPin = { note = if (pinToHome(ctx, c)) "Follow the phone's prompt to put ${c.name} on your Home screen." else "This phone's Home screen doesn't take shortcuts from apps." },
@@ -344,7 +366,7 @@ fun BuilderScreen() {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 TextButton({ showTemplates = false }) { Text(com.handytools.app.I18n.t("‹ Back")) }
                 Row {
-                    TextButton({ editHint = null; editing = Chain.blank() }) { Text(com.handytools.app.I18n.t("Blank")) }
+                    TextButton({ editHint = null; described = false; editing = Chain.blank() }) { Text(com.handytools.app.I18n.t("Blank")) }
                     TextButton({
                         val c = ToolLink.chain(paste(ctx))
                         if (c != null) { if (BuilderLimits.canSave(mine.size, premium)) { mine.add(c); saveAll(); note = "Added ${c.name}."; showTemplates = false } else proForSave() } else note = "Copy a tool from another Tenzy first, then tap Paste. Tools that use steps this phone doesn't have can't be added."
@@ -397,7 +419,7 @@ fun BuilderScreen() {
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(HandyTokens.Space16), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Text(com.handytools.app.I18n.t("Describe it"), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
+                OutlinedTextField(ask, { ask = it; notYet = null; remindOffer = null; near = emptyList() }, Modifier.fillMaxWidth().testTag("describe-field"), placeholder = { Text(com.handytools.app.I18n.t("e.g. shrink a photo under 1 MB and hide where it was taken")) }, minLines = 1, maxLines = 2)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     HPrimaryButton("Build it for me", Modifier.weight(1f), enabled = ask.isNotBlank()) { describe() }
                     // A request someone sent, a link, or a screenshot of either: its words go in the box.
@@ -443,7 +465,10 @@ fun BuilderScreen() {
             }
         }
 
-        note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        note?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-note"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground) }
+        if (note != null && near.isNotEmpty()) {
+            NearestTools(near, "Open one of these:") { openWith(it) }
+        }
         notYet?.let { (n, words) -> com.handytools.app.tools.health.NotYetCard(n, words) }
         remindOffer?.let { said ->
             HCard(Modifier.fillMaxWidth().testTag("builder-remind-offer")) {
@@ -472,7 +497,7 @@ private val NOTHING_WAITING = setOf(Kind.FILE)
 
 /** Several things picked on the start page: say what should happen to all of them, or tap a tool that takes them. */
 @Composable
-private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String) -> Unit, note: String?, onBack: () -> Unit, onDescribe: () -> Unit, onRun: (Chain) -> Unit) {
+private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String) -> Unit, note: String?, onBack: () -> Unit, onDescribe: () -> Unit, near: List<String> = emptyList(), onOpen: (String) -> Unit = {}, onRun: (Chain) -> Unit) {
     val ctx = LocalContext.current
     val tools = remember(kind) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx)).filter { ExtraSteps.unavailable(ctx, it) == null } }
     androidx.activity.compose.BackHandler { onBack() }
@@ -488,6 +513,7 @@ private fun TheseScreen(uris: List<Uri>, kind: Kind, ask: String, onAsk: (String
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
+        if (note != null) NearestTools(near, "Open one of these:") { onOpen(it) }
         Text(com.handytools.app.I18n.t("Or pick a ready-made one. It runs on every one of them."), style = MaterialTheme.typography.titleSmall, color = Handy.palette.textSecondary)
         tools.forEach { c ->
             HCard(Modifier.fillMaxWidth(), onClick = { ChainStore.setLastShared(ctx, c.id); onRun(c) }) {
@@ -587,7 +613,7 @@ private fun ChainRow(c: Chain, onRun: () -> Unit, onEdit: () -> Unit, onCopy: ()
 
 /** A flow from what you give, through each step, to what you get, with each step tried on a sample as you build. */
 @Composable
-private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit, onSave: (Chain) -> Unit) {
+private fun ChainEditor(start: Chain, hint: String? = null, described: Boolean = false, onCancel: () -> Unit, onSave: (Chain) -> Unit) {
     var chain by remember { mutableStateOf(start) }
     var addMenu by remember { mutableStateOf(false) }
     val previews = remember { mutableStateListOf<Preview?>() }
@@ -641,6 +667,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         OutlinedTextField(chain.name, { chain = chain.copy(name = it) }, Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name your tool")) }, singleLine = true)
         if ((chain.name.isBlank() || chain.name.trim() == "My tool") && chain.steps.isNotEmpty())
             Text("No name yet. It will be saved as \u201C${ChainPlanner.autoName(chain)}\u201D.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        if (described && chain.steps.isNotEmpty()) Text(com.handytools.app.I18n.f("This will: %@.", ChainPlanner.does(chain)), Modifier.testTag("builder-does"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
         hint?.let { Text(com.handytools.app.I18n.t(it), Modifier.testTag("builder-hint"), style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary) }
         Text(if (chain.steps.isEmpty()) com.handytools.app.I18n.t("You give it a photo, text, a video, a recording or a PDF. The first step decides which.") else com.handytools.app.I18n.f("You give it %@", com.handytools.app.I18n.t(chain.start.label)), style = MaterialTheme.typography.titleSmall)
         chain.steps.forEachIndexed { i, s ->
@@ -763,7 +790,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
 }
 
 @Composable
-private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
+internal fun StepSettings(s: Step, onChange: (Step) -> Unit) {
     fun set(k: String, v: String) = onChange(s.copy(settings = s.settings + (k to v)))
     when (s.block) {
         Block.SHRINK -> {
@@ -1666,10 +1693,6 @@ private fun weight(ctx: Context, p: Payload): Long = when (p) { is Payload.Pic -
 /** Said when a shrink had nothing to take away. */
 private fun noSmaller(ctx: Context, tool: Chain, had: Payload, got: Payload): String? =
     if (tool.steps.lastOrNull()?.block in SHRINKS && tool.steps.size == 1 && weight(ctx, had).let { it > 0 && weight(ctx, got) >= it }) com.handytools.app.tools.power.Smaller.ALREADY else null
-/** The parts of a request nothing here does, by name, and the tool that does the first of them. Null when all of it is done. */
-private fun notDone(a: ChainPlanner.Answer): String? = if (a.cannot.isEmpty()) null else
-    com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) }) +
-        (a.elsewhere?.let { e -> " " + com.handytools.app.I18n.f("For that part, open “%@”.", com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(e.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == e.route }?.name ?: "Tenzy")) } ?: "")
 /** What shrinking did: from and to, or that it was small enough already. */
 private fun shrunk(had: Long, got: Long, s: Step): String =
     if (got >= had || s.block == Block.SHRINK && had <= ((s.settings["mb"]?.toDoubleOrNull() ?: 2.0) * 1_048_576).toLong()) com.handytools.app.I18n.f("Already small enough: %@", MediaEngine.human(got))

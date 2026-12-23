@@ -25,7 +25,7 @@ object PlanSaid {
 
     private val ways = listOf(
         Way("a zip's password", null, """\b(?:unlock|open|crack|lock|protect) $THE?zips?\b.*|\bpassword\b.{0,30}\bzips?\b|\bzips?\b.{0,20}\bpassword\b""", only = """\bzips?\b.*(?:password|lock)|(?:unlock|crack|lock|protect|password).*\bzips?\b"""),
-        Way("sending where you are", null, """\b(?:send|share|text|e-?mail|tell) (?:\w+ )?(?:my|our) (?:live |current |exact )?location\b""", thing = "text"),
+        Way("taking details out of a text", null, """\b(?:remove|delete|take out|strip|erase|get rid of) $THE(?:\w+ )?(?:e-?mail ?address(?:es)?|e-?mails|links?|phone ?numbers?|web ?addresses|urls?|names?|numbers?)\b(?: (?:from|in|out of))?""", only = """\b(?:text|message|e-?mail|list|notes?|paragraph|article)\b""", thing = "text"),
         Way("blurring the background", "media", """\bblur\w* $THE?background\b|\bbackground (?:\w+ )?blur\w*\b"""),
         Way("telling if a photo is real", null, """\b(?:is|if|whether) (?:this|that|the|my) (?:photo|picture|image|video|clip) (?:is )?(?:\w+ )?(?:fake|real|genuine|ai|edited|photoshopped)\b"""),
         Way("cutting out the middle", null, """\b(?:cut|take|remove|delete|chop|snip) (?:out )?(?:the |a )?(?:middle|centre|center)(?: (?:part|bit|section))?(?: out)?\b""", thing = "video"),
@@ -51,7 +51,7 @@ object PlanSaid {
         Way("making it darker", null, """\bless bright\b|\b(?:make|get|want) (?:it|this|my \w+|the \w+) (?:\w+ )?(?:darker|dimmer)\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
         Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?: (?:up |apart )?(?:in|into|to) (?:\w+ ){0,2}(?:pages|files|pdfs|documents|ones|parts|pieces))?(?! (?:from|with|between)|(?: pages?)? ?\d)|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
         Way("a wide video", null, """\b(?:turn |make |change |convert |flip |from |my |a |the |this )*(?:vertical|tall|portrait)? ?(?:video|clip)? ?\b(?:in)?to (?:a )?(?:landscape|horizontal|wide\w*|16:9)\b|\b(?:make|crop|get|want|need|turn) (?:it|this|my (?:\w+ )?(?:video|clip)|the (?:\w+ )?(?:video|clip)|a (?:\w+ )?(?:video|clip)) (?:landscape|horizontal|wide\w*|16:9)\b""", only = """\b(?:videos?|clips?|vertical)\b""", thing = "video"),
-        Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my |los |las |les |die |i |gli |le |os |as )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away|del|de|du|dal|do|da|(?:\w+ ){1,3}(?:remove|off|away)))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
+        Way("taking the start or the end off a video", "video", """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my |los |las |les |die |i |gli |le |os |as )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away|del|de|du|dal|do|da|(?:\w+ ){1,3}(?:remove|off|away)))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
         Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?|\b(?:remove|delete|drop|cut|lose|skip|get rid of) (?:\w+ ){0,4}pages? \d+(?: ?(?:-|to|and|,) ?\d+)*""", only = """\bpdfs?\b""", thing = "pdf"),
         Way("", null, """\b(?:drop|remove|lose|delete|without|ditch|no) (?:the )?(?:picture|images?|video part|visuals) (?:from|of|in|off)\b""", only = """\b(?:videos?|clips?|movies?)\b""", instead = " keep only the sound from ", thing = "video"),
         Way("stopping a GIF from looping", null, """\bstop\w* .{0,16}\bloop\w*\b|\b(?:not|no|without|from) loop\w*\b|\bplay(?:s)? (?:only )?once\b"""),
@@ -82,7 +82,7 @@ object PlanSaid {
         s = s.replace(Regex("""\b(?:save|get|export|extract|pull|copy|download) (?:the |my )?(?:captions?|subtitles?) (?:from|of|out of|in|on) (?=.*\b(?:text|words|file|note|document|txt)\b)"""), "write out what is said in ")
         // A voice note made of a letter is the letter read aloud; a letter made of a voice note is what was said.
         s = s.replace(Regex("""\bmake (?:me )?(?:a |an )?(?:voice (?:note|memo|message)|recording|audio(?: file)?) (?:out of|from|of) ((?:my |this |the |a |an )?\w+(?: \w+)?)"""), "read $1 out loud")
-            .replace(Regex("""\b(voice (?:note|memo|message)|voice ?mail|recording) (?:in)?to (?:a |an )?(?:\w+ )?(?:letter|document|essay|e-?mail|article)\b"""), "$1 into text")
+            .replace(Regex("""\b(voice (?:note|memo|message)|voice ?mail|recording) (?:in)?to (?:a |an )?(?:\w+ )?(letter|document|essay|e-?mail|article)\b""")) { m -> m.groupValues[1] + " into text" + if ("mail" in m.groupValues[2]) " and email it" else "" }
         // "Stamp paid on it": those words, not the signature.
         s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
         // "Into a spanish audio": the language and the kind of thing are two jobs.
@@ -181,7 +181,7 @@ object PlanSaid {
 
     /** One part of a sentence is seen to: a job read in it is in the plan, or a step answers to its words. */
     private fun done(p: String, thing: String, c: Chain): Boolean {
-        if (c.collage && Regex("""\b(?:collage|grid|side by side)\b""").containsMatchIn(p) || c.gif && "gif" in p || c.flipbook && "flip" in p) return true
+        if (c.collage && Regex("""\b(?:collage|grid|side by side|front|back)\b""").containsMatchIn(p) || c.gif && "gif" in p || c.flipbook && "flip" in p) return true
         val t = p.replace("blackandwhite", "black and white"); val jobs = PlanReader.read(t).jobs.ifEmpty { PlanReader.read("$t $thing").jobs }.map { it.block }
         return if (jobs.isNotEmpty()) jobs.any { b -> has(b, c) } else PlanProof.covers(t, c)
     }

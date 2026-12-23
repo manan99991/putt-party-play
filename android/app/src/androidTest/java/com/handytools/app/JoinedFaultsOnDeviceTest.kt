@@ -3,6 +3,8 @@ package com.handytools.app
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -46,6 +48,7 @@ class JoinedFaultsOnDeviceTest {
     private var open: ActivityScenario<*>? = null
 
     @Before fun clean() {
+        com.handytools.app.tools.builder.ChainStore.save(ctx, emptyList())
         com.handytools.app.ui.Onboarding.markSeen(ctx); File(ctx.filesDir, "lists").deleteRecursively(); LookFirst.files = emptyList(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) }
         if (android.os.Build.VERSION.SDK_INT >= 33) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.POST_NOTIFICATIONS) }
     }
@@ -215,6 +218,14 @@ class JoinedFaultsOnDeviceTest {
         until { tag("run-preview") }; rule.onNode(hasText("Save or share")).assertIsDisplayed(); assertFalse("no photos listed under the PDF", tag("batch-1") || tag("batch-more")); Shots.save("joined-thirty-pdf")
     }
 
+    /** Six photos for a comic of four: which two stay out is the person's to say. */
+    @Test fun morePhotosThanAToolHoldsAreChosenFrom() {
+        val four = four(); val dir = File(ctx.cacheDir, "joined"); val six = (0 until 6).map { i -> four[i % 4].copyTo(File(dir, "six$i." + four[i % 4].extension), true) }
+        inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "comicstrip", six.map { Share.address(ctx, it) }) }; page("comicstrip"); until { tag("too-many") }; Shots.save("joined-too-many")
+        assertTrue(says("This takes 4 at a time")); rule.onNode(hasTestTag("thumb-tick-4")).performScrollTo().performClick(); until { says("1 too many") }; rule.onNode(hasTestTag("too-many-go")).assertIsNotEnabled()
+        rule.onNode(hasTestTag("thumb-tick-0")).performScrollTo().performClick(); until { !tag("too-many-over") }; rule.onNode(hasTestTag("too-many-go")).performScrollTo().assertIsEnabled().performClick(); until { !tag("too-many") }; Shots.save("joined-four-of-six")
+    }
+
     @Test fun whatComesAfterTheJoinIsDoneToTheOnePdf() {
         fun shut(f: File) = try { pageCount(f); false } catch (_: SecurityException) { true }
         val lock = Step(Block.PDF_LOCK, mapOf("password" to "maple7"))
@@ -235,6 +246,32 @@ class JoinedFaultsOnDeviceTest {
             said.append("photo ${p.length()} > ${e.size}; "); assertTrue(said.toString(), e.size <= p.length()); p = File(p.parentFile, "again-$i.jpg").also { it.writeBytes(e) } }
         val pdf = file("files/letter.pdf"); val small = com.handytools.app.tools.power.DocEngine.compress(ctx, android.net.Uri.fromFile(pdf)); said.append("pdf ${pdf.length()} > ${small?.length()}"); assertTrue(said.toString(), small == null || small.length() < pdf.length())
         android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
+    }
+
+    /** A tool is named for its steps and says in one line what it will do; when nothing can be built, the nearest tools are there to tap. */
+    @Test fun whatItWillDoIsSaidAndTheNearestIsOffered() {
+        inst.runOnMainSync { BuilderHandoff.ask = "make my photo black and white and shrink it" }; page("builder"); until { tag("plan-page") }
+        assertTrue(says("1. Change the look: Black and white") && says("2. Make the photo smaller than 2 MB")); assertEquals("nothing is saved before Build it", 0, com.handytools.app.tools.builder.ChainStore.load(ctx).size); Shots.save("joined-plan")
+        rule.onNode(hasTestTag("plan-change-0")).performScrollTo().performClick(); until { tag("plan-swap-0") }; Shots.save("joined-plan-change")
+        rule.onNode(hasTestTag("plan-remove-1")).performScrollTo().performClick(); until { !tag("plan-line-1") }; rule.onNode(hasTestTag("plan-edit")).performScrollTo().assertIsDisplayed()
+        rule.onNode(hasTestTag("plan-build")).performScrollTo().performClick(); until { !tag("plan-page") && com.handytools.app.tools.builder.ChainStore.load(ctx).size == 1 }
+        assertEquals(listOf(Block.ART_FILTER), com.handytools.app.tools.builder.ChainStore.load(ctx).single().steps.map { it.block }); Shots.save("joined-plan-built")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "add rain sounds to my video" }; page("builder"); until { tag("builder-near-0") }; Shots.save("joined-nearest")
+        assertTrue("why, in words", says("add rain sounds to my video")); rule.onNode(hasTestTag("builder-near-0")).performScrollTo().performClick(); until { !tag("builder-near-0") }
+    }
+
+    /** Words that don't say which way round get one question with two buttons; the answer is a plan, still not a tool. */
+    @Test fun anUnclearRequestIsAskedAboutFirst() {
+        inst.runOnMainSync { BuilderHandoff.ask = "split pdf pages 3-5" }; page("builder"); until { tag("which-way") }; assertTrue(says("What should happen to page 3-5?")); Shots.save("joined-which-way")
+        rule.onNode(hasTestTag("which-first")).performScrollTo().performClick(); until { tag("plan-page") }; assertTrue(says("1. Keep only these pages: 3-5")); assertEquals(0, com.handytools.app.tools.builder.ChainStore.load(ctx).size)
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "lock my pdf with a password" }; page("builder"); until { tag("plan-page") }; rule.onNode(hasTestTag("plan-build")).assertIsNotEnabled(); Shots.save("joined-plan-password")
+        rule.onNode(hasSetTextAction()).performScrollTo().performTextInput("maple7"); until { runCatching { rule.onNode(hasTestTag("plan-build")).assertIsEnabled() }.isSuccess }
+    }
+
+    /** Someone who only wants a password doesn't send out a contract stamped CONFIDENTIAL. */
+    @Test fun lockingAPdfStampsNothingUnlessAsked() {
+        inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "pdfprotect", listOf(Share.address(ctx, file("files/letter.pdf")))) }; page("pdfprotect"); until { tag("protect-mark") }
+        assertFalse("off until it's wanted", tag("protect-mark-text")); Shots.save("joined-lock-no-stamp")
     }
 
     /** The built step hides what the Hide faces and location page hides: the same letter, nothing left to read in either. */
@@ -262,9 +299,9 @@ class JoinedFaultsOnDeviceTest {
     // Describe it: what can't be done is said at the top, before anything is built
 
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
-        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
-        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
-        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("builder-hint") }; rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("on a beach")); Shots.save("joined-beach")
+        inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("plan-hint") }
+        assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("plan-not") || tag("built-in-not") }; assertTrue(says("Not included:")); Shots.save("joined-beach")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") && says("No tool does that, but Tenzy can remind you.") }; Shots.save("joined-remind-offer")
         rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }

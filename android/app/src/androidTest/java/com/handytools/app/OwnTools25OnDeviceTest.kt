@@ -188,7 +188,7 @@ class OwnTools25OnDeviceTest {
     @Test fun aDescribedConditionIsShownChangedSavedAndObeyed() {
         rule.setContent { HandyTheme { BuilderScreen() } }
         rule.onNodeWithTag("describe-field").performScrollTo().performTextInput("tidy up my text and summarise it only if it's longer than 100 words"); tapText("Build it for me")
-        until { says("Only if it's over 100 words") }; assertTrue(says("Always runs"))
+        until { there("plan-page") }; assertTrue("the condition is in the plan", says("100 words")); tap("plan-edit"); until { says("Only if it's over 100 words") }; assertTrue(says("Always runs"))
         rule.onNodeWithTag("step-when-value").performScrollTo().performTextReplacement("20"); until { says("Only if it's over 20 words") }
         tapText("Save"); until { says("My tools · 1") }; val saved = ChainStore.load(ctx).single(); assertEquals(StepRule(StepRule.Test.OVER_WORDS, "20"), saved.steps[1].only)
         tapText("My tools · 1"); until { says("Run") }; tapText("Run"); until { says("Your text") }
