@@ -1,0 +1,22 @@
+COULD NOT TAP Translate anything
+
+## translate
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+COULD NOT TAP Translate
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+COULD NOT TAP Download
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+COULD NOT TAP Test my internet
+
+## internet
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+COULD NOT TAP Scan a document
+
+## scan
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+COULD NOT TAP Watch a price
+
+## watch
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Clock | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+
+[182 s]
