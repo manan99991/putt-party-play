@@ -41,6 +41,12 @@ object HomeInventory {
         return rooms to items.sumOf { it.value ?: 0.0 }
     }
 
+    /** The list as rows for a spreadsheet, which is what most insurers' claim forms ask for. */
+    fun rows(items: List<Item>, tr: (String) -> String): List<List<String>> = listOf(listOf("Room", "Item", "Value", "Serial", "Added").map(tr)) +
+        items.sortedWith(compareBy<Item> { it.room }.thenBy { it.name }).map { i -> listOf(tr(i.room), i.name,
+            i.value?.let { if (it == Math.rint(it)) it.toLong().toString() else String.format(java.util.Locale.US, "%.2f", it) } ?: "", i.serial,
+            java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(Date(i.added))) }
+
     fun money(v: Double): String = NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 2 }.format(v)
 
     fun folder(ctx: Context) = File(ctx.filesDir, "inventory").apply { mkdirs() }

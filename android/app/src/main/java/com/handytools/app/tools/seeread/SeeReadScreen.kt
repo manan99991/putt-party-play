@@ -130,7 +130,7 @@ class Speaker(ctx: Context) {
  * describer. Only while the page is open; [camera] gives zoom and the light.
  */
 @Composable
-private fun rememberFrames(onFrame: (Bitmap) -> Unit): Pair<Boolean, () -> Camera?> {
+internal fun rememberFrames(onFrame: (Bitmap) -> Unit): Pair<Boolean, () -> Camera?> {
     val ctx = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current
     var granted by remember { mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }

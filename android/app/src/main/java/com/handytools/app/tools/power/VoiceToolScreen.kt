@@ -127,6 +127,7 @@ private class LiveSession(private val ctx: Context) {
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, ctx.packageName)
+            com.handytools.app.tools.SpokenLanguage.of(ctx, "voice")?.let { putExtra(RecognizerIntent.EXTRA_LANGUAGE, it) }
         }
         rec.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(p: Bundle?) {}
@@ -318,7 +319,7 @@ fun VoiceToolScreen() {
         HandyHaptics.success(ctx)
         scope.launch {
             val take = kept?.file ?: f
-            val txt = FileTranscriber.transcribe(ctx, take, real)
+            val txt = FileTranscriber.transcribe(ctx, take, real, com.handytools.app.tools.SpokenLanguage.of(ctx, "voice"))
             if (kept != null && !txt.isNullOrBlank()) { VoiceNotes.words(ctx, kept.id, txt.trim()); notes = VoiceNotes.load(ctx) }
             if (current == take) {  // still the open take (user hasn't moved on)
                 transcript = txt?.trim().orEmpty()
@@ -354,10 +355,10 @@ fun VoiceToolScreen() {
             val supported = FileTranscriber.isSupported(ctx)
             openTake(f, d, "", if (supported) "Transcribing…" else "Transcription isn't available on this device — playback and trim still work.", List(BARS) { 0.12f }, null)
             if (supported) {
-                val txt = FileTranscriber.transcribe(ctx, f, d)
+                val txt = FileTranscriber.transcribe(ctx, f, d, com.handytools.app.tools.SpokenLanguage.of(ctx, "voice"))
                 if (current == f) {
                     transcript = txt?.trim().orEmpty()
-                    transcriptNote = if (transcript.isNotEmpty()) null else "No speech recognised in this file."
+                    transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognised in this file.")
                 }
             }
         }
@@ -470,6 +471,7 @@ fun VoiceToolScreen() {
             }
             HSecondaryButton(if (busy) "Working…" else "Import", modifier = Modifier.weight(1f), enabled = !recording && !busy) { importer.launch(arrayOf("audio/*")) }
         }
+        if (!recording) com.handytools.app.tools.SpokenLanguageMenu("voice")
         status?.let { Text(com.handytools.app.I18n.t(it), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
 
         val take = current
@@ -488,7 +490,7 @@ fun VoiceToolScreen() {
             when (tab) {
                 0 -> HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp)) {
-                        if (transcript.isEmpty()) Text(transcriptNote ?: com.handytools.app.I18n.t("(no speech recognised)"), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        if (transcript.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "(no speech recognised)"), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else {
                             Text(transcript, style = MaterialTheme.typography.bodyMedium)
                             transcriptNote?.let { Spacer(Modifier.height(6.dp)); Text(com.handytools.app.I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
@@ -497,7 +499,7 @@ fun VoiceToolScreen() {
                 }
                 1 -> HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp)) {
-                        if (summary.isEmpty()) Text(transcriptNote ?: com.handytools.app.I18n.t("Nothing to summarise yet."), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        if (summary.isEmpty()) Text(com.handytools.app.I18n.t(transcriptNote ?: "Nothing to summarise yet."), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
                         else Text(summary, style = MaterialTheme.typography.bodyMedium)
                         if (details.isNotEmpty()) {
                             Spacer(Modifier.height(10.dp))
@@ -543,6 +545,7 @@ fun VoiceToolScreen() {
                     }
                 }
             }
+            if (tab == 0 && transcript.isNotEmpty()) { Spacer(Modifier.height(HandyTokens.Space8)); com.handytools.app.tools.TranslateWords(transcript) }
             Spacer(Modifier.height(HandyTokens.Space12))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 HPrimaryButton(if (savedId != null) "Saved" else "Save note", modifier = Modifier.weight(1f), enabled = savedId == null && !busy) { saveCurrent() }

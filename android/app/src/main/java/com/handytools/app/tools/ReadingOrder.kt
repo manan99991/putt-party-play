@@ -48,20 +48,27 @@ object ReadingOrder {
         return if (running(a) && running(b)) a to b else null
     }
 
-    fun of(t: Text): String {
+    fun of(t: Text): String = pieces(t).let { if (it.size < 2) t.text.trim() else read(it) }
+
+    /** Every line with where it stands, the photo's tilt taken out. */
+    fun pieces(t: Text): List<Piece> {
         val lines = t.textBlocks.flatMap { it.lines }.filter { it.boundingBox != null && it.text.isNotBlank() }
-        if (lines.size < 2) return t.text.trim()
         // How crooked the photo is: the middle one of the longest lines' own slopes.
         val slopes = lines.sortedByDescending { it.boundingBox!!.width() }.take(9).mapNotNull { l -> l.cornerPoints?.takeIf { it.size == 4 }?.let { atan2((it[1].y - it[0].y).toDouble(), (it[1].x - it[0].x).toDouble()) } }.sorted()
         val a = -(slopes.getOrNull(slopes.size / 2) ?: 0.0); val c = cos(a).toFloat(); val s = sin(a).toFloat()
-        return read(lines.map { l ->
+        return lines.map { l ->
             val b = l.boundingBox!!; val q = l.cornerPoints?.takeIf { it.size == 4 }
             if (q == null) Piece(l.text, b.left.toFloat(), b.right.toFloat(), b.exactCenterY(), b.height().toFloat().coerceAtLeast(1f))
             else {
                 val xs = q.map { it.x * c - it.y * s }; val ys = q.map { it.x * s + it.y * c }
                 Piece(l.text, xs.min(), xs.max(), ys.average().toFloat(), (ys.max() - ys.min()).coerceAtLeast(1f))
             }
-        })
+        }
+    }
+
+    suspend fun piecesOf(b: Bitmap): List<Piece> {
+        val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        return try { pieces(r.process(InputImage.fromBitmap(b, 0)).await()) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) { emptyList() } finally { r.close() }
     }
 
     /** Reads [b] on the phone; "" when there's nothing to read or it can't. */

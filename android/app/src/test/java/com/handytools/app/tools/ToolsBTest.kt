@@ -2,6 +2,7 @@ package com.handytools.app.tools
 
 import com.handytools.app.tools.ReadingOrder.Piece
 import com.handytools.app.tools.audio.AudioMath
+import com.handytools.app.tools.business.Mileage
 import com.handytools.app.tools.comic.ComicStrip
 import com.handytools.app.tools.invoice.invoiceLabelEnd
 import com.handytools.app.tools.power.FileTranscriber
@@ -80,5 +81,52 @@ class ToolsBTest {
     @Test fun aCropKeepsTheHead() {
         assertEquals("already in", 25f, ComicStrip.start(100f, 50f, 25f, 30f, 60f), 0f); assertEquals("moved up to the head", 5f, ComicStrip.start(100f, 50f, 25f, 5f, 40f), 0f)
         assertEquals("never past the edge", 50f, ComicStrip.start(100f, 50f, 80f, 70f, 95f), 0f); assertEquals("too big to fit: its middle", 20f, ComicStrip.start(100f, 50f, 0f, 5f, 85f), 0f)
+    }
+
+    // Kilometres and the person's own rate, as on the iPhone
+
+    @Test fun kilometresAreKeptAsTyped() {
+        val day = java.util.GregorianCalendar(2026, 2, 2, 12, 0).timeInMillis
+        val t = Mileage.Trip("a", day, "Shop", "Client", "Visit", 12 / Mileage.PER_MILE, true, km = 12.0)
+        assertEquals(24.0, t.distance(true), 0.0); assertEquals(14.9, t.distance(false), 0.0); assertEquals("12", t.typed(true)); assertEquals("7.5", t.typed(false))
+        val own = Mileage.Rule(true, 0.4, "€"); assertEquals(9.6, Mileage.totals(listOf(t), java.util.Calendar.YEAR, day, own).estimate, 0.0)
+        assertEquals("no rate, no estimate", 0.0, Mileage.totals(listOf(t), java.util.Calendar.YEAR, day, Mileage.Rule(true)).estimate, 0.0)
+        assertTrue(Mileage.csv(listOf(t), own).startsWith("Date,From,To,Purpose,Why,Round trip,Kilometres,Rate (€/km),Estimate (€)\n2026-03-02,Shop,Client,Business,Visit,Yes,24.0,0.400,9.60"))
+        assertTrue(Mileage.Rule.usual("DE")); assertFalse(Mileage.Rule.usual("US")); assertFalse(Mileage.Rule.usual("GB"))
+        assertEquals(listOf(2026, 2024), Mileage.years(listOf(t.copy(date = java.util.GregorianCalendar(2024, 5, 1).timeInMillis)), day))
+    }
+
+    @Test fun aBassGuitarsLowEIsHeard() {
+        val rate = 44100.0; val x = FloatArray(4096) { (0.4 * kotlin.math.sin(2 * Math.PI * 41.2 * it / rate) + 0.2 * kotlin.math.sin(4 * Math.PI * 41.2 * it / rate)).toFloat() }
+        assertEquals(41.2, com.handytools.app.tools.audiolab.Pitch.detect(x, rate)!!.first, 0.5)
+        assertEquals("the iPhone's thirteen", 13, com.handytools.app.tools.audiolab.TuneGuide.presets.size)
+    }
+
+    /** Bug 19: with no goods read, the sheet has no address, card number or "thank you" as things bought. */
+    @Test fun aReceiptsSheetHasOnlyWhatWasBought() {
+        val r = com.handytools.app.tools.power.CaptureClassifier.classify("GREENLEAF MARKET\n12 Oak Street\n12/20/2026 14:02\nMilk 2L 3.49\nBread 2.99\nSUBTOTAL 6.48\nTAX 0.52\nTOTAL 7.00\nVISA **** 4821\nTHANK YOU")
+        val csv = com.handytools.app.tools.power.CaptureClassifier.csv(r); println("NEWWORK|receipt|" + csv.replace('\n', '/'))
+        for (no in listOf("Oak Street", "VISA", "THANK YOU", "14:02")) assertFalse(csv, csv.contains(no))
+        assertTrue(csv, csv.contains("7.00")); assertTrue(csv, csv.contains("Milk"))
+        val none = com.handytools.app.tools.power.CaptureClassifier.csv(r.copy(items = emptyList())); assertFalse(none, none.contains("THANK YOU")); assertTrue(none, none.contains("Total,7.00"))
+    }
+
+    /** Bug 40, looked at rather than judged: what each search gives, printed. */
+    @Test fun whatSearchGives() = listOf("remove background", "fix blurry photo", "remind me to call Mum at 6").forEach { q -> println("NEWWORK|search|$q|" + com.handytools.app.ui.HomeSearch.find(q).take(7).map { it.key }) }
+
+    // A meeting's to-dos as reminders
+
+    @Test fun aToDoIsRemindedOnItsDay() {
+        val now = java.time.LocalDateTime.of(2026, 12, 23, 15, 0); val m = com.handytools.app.tools.audio.MeetingReminders      // a Wednesday
+        assertEquals(java.time.LocalDateTime.of(2026, 12, 25, 9, 0), m.at("Friday", now)); assertEquals(java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at("tomorrow", now))
+        assertEquals("no day said: tomorrow morning", java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at(null, now)); assertEquals("today at nine has gone", java.time.LocalDateTime.of(2026, 12, 24, 9, 0), m.at("today", now))
+        val a = com.handytools.app.tools.audio.MeetingDigest.Action("send the budget", "Priya", "Friday")
+        val r = m.of(listOf(a, a, a.copy(task = "book the room", owner = "Me")), now); assertEquals(listOf("Priya: send the budget", "book the room"), r.map { it.text }); assertTrue(r.all { it.once && it.route == "mystuff" })
+    }
+
+    /** How long is left is only said once there's something to work it out from. */
+    @Test fun theDownloadsTimeIsHonest() {
+        val c = com.handytools.app.tools.cutout.CutoutComing
+        assertEquals("0:12 so far. Usually one to two minutes.", c.words(12_000, 0f, 0)); assertEquals("About 0:10 left", c.words(30_000, 0.5f, 10_000)); assertEquals("2:40 so far. Slower than usual; it carries on.", c.words(160_000, 0f, 0))
     }
 }

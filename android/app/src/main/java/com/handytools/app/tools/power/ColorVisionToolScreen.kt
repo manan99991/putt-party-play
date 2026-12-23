@@ -84,6 +84,8 @@ fun ColorVisionToolScreen() {
     var showOriginal by remember { mutableStateOf(false) }
     var samples by remember { mutableStateOf<List<Int>>(emptyList()) }
 
+    var live by remember { mutableStateOf(false) }
+
     // Which type? check state.
     var rounds by remember { mutableStateOf<List<ColorTools.Round>>(emptyList()) }
     var roundIdx by remember { mutableIntStateOf(0) }
@@ -136,8 +138,13 @@ fun ColorVisionToolScreen() {
     PowerToolPage("colorvision") {
         ChipRow { MODES.forEachIndexed { i, m -> HChip(I18n.t(m), mode == i) { mode = i } } }
         Spacer(Modifier.height(12.dp))
+        if (mode < 2 && !live) { HSecondaryButton("See through the camera", Modifier.fillMaxWidth().testTag("cv-camera")) { live = true }; Spacer(Modifier.height(10.dp)) }
 
-        when (mode) {
+        if (live && mode < 2) {
+            ColorVisionLive(type, simulate = mode == 1) { live = false }
+            Spacer(Modifier.height(10.dp)); SectionLabel(I18n.t(if (HealthTools.ON) "Colour-blindness type" else "Colours that look alike"))
+            ChipRow { TYPES.forEachIndexed { i, t -> HChip(I18n.t(t), type == i) { type = i; recomputeCorrected(); recomputeSimulated() } } }
+        } else when (mode) {
             0 -> PhotoJob(ctx, src, if (showOriginal) src else (corrected ?: src), working,
                 pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Spacer(Modifier.height(6.dp)); Text(I18n.t(if (showOriginal) "Showing: original" else "Showing: corrected"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)

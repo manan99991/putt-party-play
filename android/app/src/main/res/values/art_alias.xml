@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where I Parked and GPS Dashboard's Find my car are one job: the same picture on both. -->
+    <drawable name="art_parked">@drawable/art_gpsdash</drawable>
+</resources>

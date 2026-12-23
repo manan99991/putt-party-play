@@ -94,7 +94,38 @@ object AccidentKit {
         val whenMillis: Long = System.currentTimeMillis(), val place: String = "",
         val mine: Driver = Driver(), val other: Driver = Driver(), val witness: String = "", val notes: String = "",
         val injuries: Boolean = false, val police: String = "", val photos: List<Bitmap> = emptyList(),
-    )
+    ) {
+        /** Nothing in it that the person put there (the place fills itself in). */
+        val isEmpty: Boolean get() = other == Driver() && mine == Driver() && photos.isEmpty() && !injuries && listOf(witness, notes, police).all { it.isBlank() }
+    }
+
+    private fun whenWhere(r: Report) = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.SHORT).format(Date(r.whenMillis)) + (if (r.place.isEmpty()) "" else " · " + r.place)
+
+    /** The facts, as "label: value", in the order an insurer asks for them. The PDF and the text say the same. */
+    fun facts(r: Report, tr: (String) -> String): List<Pair<String?, List<String>>> {
+        fun driver(title: String, d: Driver) = tr(title) to listOf("Name" to d.name, "Phone" to d.phone, "Licence" to listOf(d.licence, d.state).filter { it.isNotEmpty() }.joinToString(" · "),
+            "Address" to d.address, "Insurer" to d.insurer, "Policy" to d.policy, "Plate" to d.plate, "Car" to d.car).filter { it.second.isNotEmpty() }.map { (k, v) -> tr(k) + ": " + v }
+        return buildList {
+            if (r.other != Driver()) add(driver("Other driver", r.other))
+            if (r.mine != Driver()) add(driver("Me", r.mine))
+            add(null to listOfNotNull(tr("Injuries") + ": " + tr(if (r.injuries) "Yes" else "None reported"), r.police.takeIf { it.isNotEmpty() }?.let { tr("Police report number") + ": " + it }, r.witness.takeIf { it.isNotEmpty() }?.let { tr("Witness") + ": " + it }))
+            if (r.notes.isNotEmpty()) add(tr("What happened") to listOf(r.notes))
+        }
+    }
+    fun text(r: Report, tr: (String) -> String): String =
+        (listOf(tr("Accident report"), whenWhere(r)) + facts(r, tr).map { (h, l) -> (listOfNotNull(h) + l).joinToString("\n") }).joinToString("\n\n")
+
+    data class Made(val file: File, val withoutPhotos: Boolean)
+    /** Writes the PDF. On a phone that is nearly full the photos go in smaller, then not at all: the facts always get out. Null when not even those fit. */
+    fun write(r: Report, out: File, tr: (String) -> String, writer: (Report, File) -> Unit = { x, f -> pdf(x, f, tr) }): Made? {
+        for (side in listOf(2000, 1200, 700, 0)) {
+            if (side == 0 && r.photos.isEmpty()) break
+            val small = if (side == 0) emptyList() else r.photos.map { p -> val k = side.toFloat() / maxOf(p.width, p.height); if (k >= 1f) p else Bitmap.createScaledBitmap(p, (p.width * k).toInt().coerceAtLeast(1), (p.height * k).toInt().coerceAtLeast(1), true) }
+            val ok = try { out.delete(); writer(r.copy(photos = small), out); out.length() > 0 } catch (_: Exception) { false } catch (_: OutOfMemoryError) { false }
+            if (ok) return Made(out, withoutPhotos = side == 0)
+        }
+        out.delete(); return null
+    }
 
     /** The insurer's report: the facts first, on as many pages as they need, the photos after, two to a page. `tr` translates fixed words. */
     fun pdf(r: Report, out: File, tr: (String) -> String) {
@@ -126,22 +157,13 @@ object AccidentKit {
             y += 6f
         }
         text(tr("Accident report"), 24f, bold = true)
-        val whenText = DateFormat.getDateTimeInstance(DateFormat.FULL, DateFormat.SHORT).format(Date(r.whenMillis))
-        text(whenText + (if (r.place.isEmpty()) "" else " · " + r.place), 11f, grey = true)
+        text(whenWhere(r), 11f, grey = true)
         y += 8f
-        fun driver(title: String, d: Driver) {
-            text(tr(title), 15f, bold = true)
-            listOf("Name" to d.name, "Phone" to d.phone, "Licence" to listOf(d.licence, d.state).filter { it.isNotEmpty() }.joinToString(" · "),
-                "Address" to d.address, "Insurer" to d.insurer, "Policy" to d.policy, "Plate" to d.plate, "Car" to d.car)
-                .filter { it.second.isNotEmpty() }.forEach { (k, v) -> text(tr(k) + ": " + v, 11f) }
+        for ((heading, lines) in facts(r, tr)) {
+            heading?.let { text(it, 14f, bold = true) }
+            lines.forEach { text(it, 11f) }
             y += 6f
         }
-        driver("Other driver", r.other)
-        if (!r.mine.isEmpty) driver("Me", r.mine)
-        text(tr("Injuries") + ": " + tr(if (r.injuries) "Yes" else "None reported"), 11f)
-        if (r.police.isNotEmpty()) text(tr("Police report number") + ": " + r.police, 11f)
-        if (r.witness.isNotEmpty()) text(tr("Witness") + ": " + r.witness, 11f)
-        if (r.notes.isNotEmpty()) { y += 4f; text(tr("What happened"), 13f, bold = true); text(r.notes, 11f) }
         doc.finishPage(page)
         r.photos.chunked(2).forEach { pair ->
             page = doc.startPage(PdfDocument.PageInfo.Builder(612, 792, pageNo++).create())

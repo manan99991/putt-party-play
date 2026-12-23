@@ -12,7 +12,34 @@ import org.junit.runner.RunWith
 
 /** Google's own cut-out, asked for and waited for on a phone with the Play Store: does it arrive, how long does it take, does it do a cat. */
 @RunWith(AndroidJUnit4::class)
+@org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 class CutoutGoogleTest {
+    @get:org.junit.Rule val rule = androidx.compose.ui.test.junit4.createEmptyComposeRule()
+
+    /** The page as a person meets it the first time: the rough cat at once, the time shown, Google's cat when the download is really here. */
+    @Test fun aFirstCatIsRoughThenBetter() {
+        val inst = InstrumentationRegistry.getInstrumentation(); val ctx = inst.targetContext; val s = com.handytools.app.tools.sticker.StickerSession
+        fun log(x: String) = Log.i("NEWWORK", "NEWWORK|cutout|page: $x")
+        com.handytools.app.ui.Onboarding.markSeen(ctx)
+        val f = java.io.File(java.io.File(ctx.cacheDir, "tools-b").also { it.mkdirs() }, "cat.jpg").also { f -> inst.context.assets.open("tools-b/cat.jpg").use { i -> f.outputStream().use { i.copyTo(it) } } }
+        inst.runOnMainSync { s.reset(); com.handytools.app.tools.ToolInbox.give(ctx, "sticker", listOf(com.handytools.app.tools.Share.address(ctx, f))) }
+        val t = System.currentTimeMillis(); fun sec() = (System.currentTimeMillis() - t) / 1000
+        androidx.test.core.app.ActivityScenario.launch<MainActivity>(android.content.Intent(ctx, MainActivity::class.java).putExtra("route", "sticker")).use {
+            while (s.subjects.isEmpty() && s.error == null && sec() < 90) Thread.sleep(200)
+            log("something to use after ${sec()} s, better on its way: ${s.coming}"); assertTrue("a sticker to use", s.subjects.isNotEmpty()); val rough = s.subjects.single(); val waited = s.coming
+            // They leave Tenzy while it's on its way: Android 14 freezes an app soon after, unless it is kept awake.
+            val dev = androidx.test.uiautomator.UiDevice.getInstance(inst); if (waited) { Thread.sleep(3_000); dev.pressHome(); log("left after ${sec()} s") }
+            var said = 0L; while (s.coming && sec() < 260) { if (sec() / 10 != said) { said = sec() / 10; log("says: " + com.handytools.app.tools.cutout.CutoutComing.words(System.currentTimeMillis())) }; Thread.sleep(500) }
+            Thread.sleep(1_500); Shots.save("google-page"); log("the better one after ${sec()} s: ${s.before != null}, ${s.subjects.single().width}x${s.subjects.single().height} in place of ${rough.width}x${rough.height}")
+            if (waited && s.before != null) {
+                val told = ctx.getSystemService(android.app.NotificationManager::class.java).activeNotifications.firstOrNull { it.id == "sticker".hashCode() }?.notification?.extras?.getCharSequence("android.text")
+                log("told: $told"); assertTrue("whoever left is told", told != null)
+            }
+            // Whether Google's part comes depends on the phone; when it does, the page has to swap it in.
+            if (waited && s.before != null) assertTrue(s.subjects.single() !== rough)
+        }
+    }
+
     @Test fun itArrivesAndCutsOutACat() = runBlocking {
         val inst = InstrumentationRegistry.getInstrumentation(); val real = Cutout.google(inst.targetContext)
         // Play services may still be waking up or updating itself; the app takes that for "not here yet", and so does this.

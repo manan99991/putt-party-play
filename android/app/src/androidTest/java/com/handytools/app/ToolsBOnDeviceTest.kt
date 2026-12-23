@@ -21,6 +21,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ActivityScenario
@@ -122,6 +124,7 @@ class ToolsBOnDeviceTest {
         until(150_000) { (exactly("🚔 In jail") && !says("Cutting out")) || says("download") || says("No one stood out") }; Thread.sleep(500)
         assertFalse("nothing went wrong", says("download"))
         shot("scenes-1-choose"); chip("🚔 In jail").onFirst().let { it.performScrollTo(); it.performClick() }; until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
+        tap("scenes-move"); until(60_000) { !there("scenes-move") }; Thread.sleep(3_000); shot("scenes-moves"); assertFalse("the picture came along", says("Choose photos") && !says("1 "))
     }
 
     // Recordings
@@ -261,5 +264,166 @@ class ToolsBOnDeviceTest {
         val t = runBlocking { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(page, 0)).await().text }
         log("invoice: ${t.replace('\n', '/')}")
         assertTrue(t, t.contains("133,909,259.22")); assertTrue(t, Regex("(?m)(^|\\s)Total\\b").containsMatchIn(t))
+    }
+
+    // One page for one job, and what the iPhone's tools could do
+
+    @Test fun parkingIsOnePageAndTheSavedSpotIsKept() {
+        for (p in listOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) inst.uiAutomation.grantRuntimePermission(ctx.packageName, p)
+        // A spot saved by the version before this one.
+        ctx.getSharedPreferences("parked_spot", 0).edit().clear().putFloat("lat", 41.5f).putFloat("lon", -87.5f).putString("note", "Level 3, Blue").putLong("at", System.currentTimeMillis()).commit()
+        try {
+            go("gpsdash"); until { there("gps-walk") }; assertFalse("the meter isn't on both pages", there("gps-meter")); rule.onNodeWithTag("gps-walk").performScrollTo(); shot("parking-1-gps")
+            tap("gps-walk"); until { says("Clear pin") }; assertTrue("the spot saved before is there", says("Level 3, Blue")); shot("parking-2-from-gps")
+            assertTrue("the meter is on it", there("gps-meter")); rule.onNodeWithTag("gps-meter").performScrollTo(); shot("parking-3-meter")
+            go("parked"); until { says("Level 3, Blue") }; shot("parking-4-from-home")
+            press("Clear pin"); until { says("Save this spot") }; assertFalse(ctx.getSharedPreferences("parked_spot", 0).contains("lat"))
+            go("gpsdash"); until { there("gps-park") }; tap("gps-park"); until { says("Save this spot") }
+        } finally { ctx.getSharedPreferences("parked_spot", 0).edit().clear().commit() }
+    }
+
+    @Test fun milesCanBeKilometresAtYourOwnRate() {
+        val s = com.handytools.app.tools.business.MileageStore; s.file(ctx).delete(); ctx.getSharedPreferences("mileage", 0).edit().clear().commit(); ctx.getSharedPreferences("pricelist", 0).edit().putString("symbol", "€").commit()
+        try {
+            go("mileage"); until { there("mileage-rate") }; chip("km").onFirst().performClick(); rule.waitForIdle()
+            assertTrue("no estimate at someone else's rate", says("Type the rate your tax office")); shot("km-1-no-rate")
+            rule.onNodeWithTag("mileage-rate").performTextReplacement("0.40"); rule.waitForIdle(); assertTrue(says("At your own rate"))
+            for ((tag, v) in listOf("mileage-from" to "Workshop", "mileage-to" to "Lindenweg 4", "mileage-why" to "Fitting", "mileage-miles" to "12")) { rule.onNodeWithTag(tag).performScrollTo(); rule.onNodeWithTag(tag).performTextReplacement(v); rule.waitForIdle() }
+            tap("mileage-add"); until { says("12.0 km") }; assertEquals("kept as typed", 12.0, s.load(ctx).single().km!!, 0.0); shot("km-2-logged")
+            // A tap changes it, in place of deleting and typing it all again.
+            tap("mileage-drive"); until { says("Change this drive") }; rule.onNodeWithTag("mileage-miles").performScrollTo(); rule.onNodeWithTag("mileage-miles").performTextReplacement("15.5"); shot("km-3-change"); tap("mileage-add"); until { says("15.5 km") }
+            assertEquals(1, s.load(ctx).size); assertTrue("the estimate follows: ${words()}", says("€6.20"))
+            val f = s.csvFile(ctx, java.util.Calendar.getInstance().get(java.util.Calendar.YEAR))!!.readText(); log("km sheet: $f"); assertTrue(f, f.contains("Kilometres") && f.contains("15.5,0.400,6.20"))
+            tap("mileage-export"); until { there("mileage-preview") }; rule.onNodeWithTag("mileage-preview").performScrollTo(); shot("km-4-sheet")
+        } finally { s.file(ctx).delete(); ctx.getSharedPreferences("mileage", 0).edit().clear().commit(); ctx.getSharedPreferences("pricelist", 0).edit().clear().commit() }
+    }
+
+    @Test fun theInvoiceCarriesYourLogo() {
+        val st = com.handytools.app.tools.invoice.InvoiceStore
+        val mark = Bitmap.createBitmap(1200, 500, Bitmap.Config.ARGB_8888).also { b -> val c = android.graphics.Canvas(b); val p = android.graphics.Paint(1); p.color = android.graphics.Color.rgb(200, 30, 60); c.drawRoundRect(0f, 0f, 1200f, 500f, 120f, 120f, p); p.color = -1; p.textSize = 260f; p.isFakeBoldText = true; c.drawText("OAK ST", 130f, 340f, p) }
+        try {
+            st.setLogo(ctx, mark); assertEquals("kept small", 900, st.logo(ctx)!!.width)
+            go("invoice"); until { there("invoice-logo") }; assertTrue(says("Change logo")); rule.onNodeWithTag("invoice-logo").performScrollTo(); shot("logo-1-form")
+            val d = InvoiceLogic.Doc(number = "INV-0007", date = System.currentTimeMillis(), due = null, kind = InvoiceLogic.Kind.INVOICE, from = "Oak Street Joinery", to = "Jordan Lee", currency = "$", lines = listOf(InvoiceLogic.Line("Shelf", 1.0, 120.0)), taxPercent = 0.0, notes = "")
+            fun page(f: File) = ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { r -> r.openPage(0).use { p -> Bitmap.createBitmap(p.width, p.height, Bitmap.Config.ARGB_8888).also { b -> b.eraseColor(-1); p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
+            fun red(b: Bitmap): Boolean { val c = b.getPixel(b.width - 48 - 75, 48 + 4); return android.graphics.Color.red(c) > 160 && android.graphics.Color.green(c) < 90 }
+            val with = page(buildInvoicePdf(ctx, d)); File(File(ctx.filesDir, "shots").also { it.mkdirs() }, "b-logo-2-pdf.jpg").outputStream().use { with.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+            assertTrue("it's at the top right of the page", red(with))
+            tap("invoice-logo-remove"); until { says("Add your logo") }; assertFalse(red(page(buildInvoicePdf(ctx, d))))
+        } finally { st.setLogo(ctx, null) }
+    }
+
+    @Test fun everyInstrumentTheIPhoneTunes() {
+        go("audiolab"); until { exactly("Cello") }; for (n in listOf("Drop D", "Half step down", "Open G", "DADGAD", "Mandolin", "Viola", "Banjo")) assertTrue(n, exactly(n))
+        chip("Cello").onFirst().let { it.performScrollTo(); it.performClick() }; until { says("String 1 of 4: C2") }; shot("tunings")
+    }
+
+    @Test fun severalRecordingsAreNamedInOneList() {
+        val a = file("nodate.m4a"); val b = File(a.parentFile, "AUD-20261203-WA0004.m4a").also { a.copyTo(it, true) }; val c = File(a.parentFile, "Kitchen quote.m4a").also { a.copyTo(it, true) }
+        go("audiotags", b, c); until(120_000) { there("namer-save-all") }; assertTrue(there("namer-name-0") && there("namer-name-1")); rule.onNodeWithTag("namer-name-0").performScrollTo(); rule.onNodeWithTag("namer-name-0").performTextReplacement("Plumber on Tuesday"); shot("names-1-list")
+        tap("namer-save-all"); until(120_000) { says("Saved into the files") }; assertTrue(says("Plumber on Tuesday") && says("Kitchen quote")); shot("names-2-saved")
+    }
+
+    @Test fun theAccidentReportIsKeptAndTheLastOneComesBack() {
+        val dir = File(ctx.filesDir, "accident"); val before = File(ctx.filesDir, "accident-before"); dir.deleteRecursively(); before.deleteRecursively()
+        fun name(v: String) { val n = rule.onAllNodes(hasSetTextAction().and(hasText("Name"))).onFirst(); n.performScrollTo(); n.performTextReplacement(v); rule.waitForIdle() }
+        try {
+            go("accident", file("cat.jpg")); until { there("accident-text") }; name("John Sample"); Thread.sleep(1_500)
+            go("accident"); until { says("Everything from before is still here") }; assertTrue(says("John Sample")); assertEquals("its photo too", 1, dir.listFiles()!!.count { it.name.endsWith(".jpg") }); rule.onNodeWithTag("accident-text").performScrollTo(); shot("accident-2-kept")
+            press("Make the report"); until { says("Send the report") }; rule.onAllNodesWithText("Send the report").onFirst().performScrollTo(); shot("accident-3-made")
+            tap("accident-new"); until { says("Start a new report?") }; shot("accident-4-new"); tap("accident-new-yes"); until { there("accident-back") }; assertFalse(says("John Sample"))
+            tap("accident-back"); until { says("John Sample") }; shot("accident-5-back")
+        } finally { dir.deleteRecursively(); before.deleteRecursively() }
+    }
+
+    @Test fun aNearlyFullPhoneStillGetsTheFacts() {
+        val k = com.handytools.app.tools.accident.AccidentKit; val f = File(ctx.cacheDir, "full.pdf"); val r = com.handytools.app.tools.accident.AccidentKit.Report(other = com.handytools.app.tools.accident.AccidentKit.Driver(name = "John Sample", plate = "BK74421"), photos = listOf(Bitmap.createBitmap(2400, 1800, Bitmap.Config.RGB_565)))
+        var sides = ArrayList<Int>(); val m = k.write(r, f, { it }) { x, o -> sides += x.photos.maxOfOrNull { it.width } ?: 0; if (x.photos.isNotEmpty()) throw java.io.IOException("No space left on device"); k.pdf(x, o) { it } }
+        assertTrue(m!!.withoutPhotos); assertEquals(listOf(2000, 1200, 700, 0), sides); assertTrue(k.text(r) { it }.contains("Plate: BK74421"))
+    }
+
+    @Test fun theCartIsStillThereAndTheInventoryIsASheet() {
+        ctx.getSharedPreferences("pricecheck", 0).edit().clear().commit()
+        go("pricecheck"); until { exactly("Cart vs budget") || says("Cart vs budget") }; runCatching { chip("Cart vs budget").onFirst().performClick() }.onFailure { press("Cart vs budget") }; until { there("cart-price-0") }
+        rule.onNodeWithTag("cart-price-0").performScrollTo(); rule.onNodeWithTag("cart-price-0").performTextReplacement("3.50"); rule.waitForIdle(); tap("cart-count-0"); press("× 3"); until { says("$10.50") }
+        go("pricecheck"); runCatching { chip("Cart vs budget").onFirst().performClick() }.onFailure { press("Cart vs budget") }; until { says("$10.50") }; shot("cart-1-kept")
+        tap("cart-clear"); until { there("cart-back") && !says("$10.50") }; tap("cart-back"); until { says("$10.50") }; ctx.getSharedPreferences("pricecheck", 0).edit().clear().commit()
+        val i = HomeInventory.Item(room = "Kitchen", name = "Kettle", value = 39.5, photo = "", serial = "K1", added = 0L); val rows = HomeInventory.rows(listOf(i, i.copy(room = "Bedroom", name = "Lamp", value = 20.0))) { it }
+        assertEquals(listOf("Bedroom", "Lamp", "20", "K1"), rows[1].take(4)); assertEquals("39.50", rows[2][2]); HomeInventory.save(ctx, listOf(i)); go("inventory"); tap("inventory-sheet"); until { says("Kettle") }; Thread.sleep(1_000); shot("inventory-sheet")
+    }
+
+    @Test fun aPhotoTakenOutOfACollageGoesBack() {
+        go("collage", file("cat.jpg"), file("person.jpg"), file("menu.jpg")); until { there("collage-make") }
+        val three = rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Make this photo first")); until { three.fetchSemanticsNodes().size == 2 }
+        three[1].performScrollTo(); three[1].performSemanticsActionLong(); until { there("collage-undo") }; assertEquals(1, three.fetchSemanticsNodes().size); shot("collage-1-out"); tap("collage-undo"); until { three.fetchSemanticsNodes().size == 2 && !there("collage-undo") }
+    }
+    private fun androidx.compose.ui.test.SemanticsNodeInteraction.performSemanticsActionLong() { performTouchInput { longClick() }; rule.waitForIdle() }
+
+    // Lists that drop down, looked at: nothing of the page may show between their choices.
+
+    @Test fun aPhotoOfAPriceListIsTypedIn() {
+        val b = Bitmap.createBitmap(1500, 1500, Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); val p = android.graphics.Paint(1).apply { color = 0xFF000000.toInt() }; b.eraseColor(0xFFF7F7F7.toInt()); c.rotate(1.5f, 750f, 750f)
+        fun t(s: String, x: Float, y: Float, z: Float) { p.textSize = z; c.drawText(s, x, y, p) }
+        t("Rivera Home Repair", 140f, 180f, 72f); t("Call (630) 555-0100", 140f, 280f, 44f)
+        listOf("Faucet repair" to "$120.00", "Water heater install" to "$1,250.00", "Labour" to "$85.00/hr", "Drain cleaning" to "$149.50", "Call-out" to "$65.00").forEachIndexed { k, (n, v) -> t(n, 140f, 480f + k * 170, 58f); t(v, 1040f, 480f + k * 170, 58f) }
+        val f = File(File(ctx.cacheDir, "tools-b").also { it.mkdirs() }, "prices.png"); f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val store = com.handytools.app.tools.business.PriceListStore; store.save(ctx, emptyList())
+        try {
+            go("pricelist", f); until { there("price-read-add") }; rule.onNodeWithTag("price-read-add").performScrollTo(); shot("prices-1-read"); assertEquals("nothing before it's checked", 0, store.load(ctx).size)
+            tap("price-read-add"); until { store.load(ctx).size == 5 }; shot("prices-2-added"); val l = store.load(ctx); log("prices: $l")
+            assertEquals(listOf(120.0, 1250.0, 85.0, 149.5, 65.0), l.map { it.price }); assertEquals("per hour", l[2].unit); assertEquals("Water heater install", l[1].name)
+        } finally { store.save(ctx, emptyList()) }
+    }
+
+    @Test fun theCameraShowsColoursPutRight() {
+        inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.CAMERA)
+        go("colorvision"); tap("cv-camera"); val came = runCatching { rule.waitUntil(40_000) { there("cv-live") }; true }.getOrDefault(false); shot("colour-live"); log("camera frames: $came")
+        if (came) { assertTrue(there("cv-live-name")); tap("cv-freeze"); assertTrue(says("Live")) }
+        // The table for the camera gives what the photo job gives.
+        val b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888); for (x in 0 until 64) for (y in 0 until 64) b.setPixel(x, y, android.graphics.Color.rgb(x * 4, y * 4, (x + y) * 2))
+        val slow = com.handytools.app.tools.power.ColorVisionEngine.daltonize(b, 1)!!; val t0 = System.nanoTime(); val quick = com.handytools.app.tools.power.ColorVisionEngine.Live(1).of(b); log("live table: ${(System.nanoTime() - t0) / 1_000_000} ms")
+        var far = 0; for (x in 0 until 64) for (y in 0 until 64) for (s in listOf(16, 8, 0)) far = maxOf(far, Math.abs(((slow.getPixel(x, y) shr s) and 255) - ((quick.getPixel(x, y) shr s) and 255))); log("furthest apart: $far"); assertTrue("$far", far < 48)
+    }
+
+    /** One plain colour behind the choices: what's between the words of an open list is the same all the way down. */
+    private fun solid(first: String, name: String) {
+        Thread.sleep(700); shot(name)
+        val row = rule.onAllNodesWithText(first, useUnmergedTree = true).fetchSemanticsNodes().last(); val o = IntArray(2); inst.runOnMainSync { (row.root as? androidx.compose.ui.platform.ViewRootForTest)?.view?.getLocationOnScreen(o) }
+        val b = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false); val r = row.boundsInRoot; val x = (o[0] + r.left - 8).toInt().coerceIn(0, b.width - 1)
+        val seen = (0 until 60).map { b.getPixel(x, (o[1] + r.top + it * r.height / 60).toInt().coerceIn(0, b.height - 1)) }.toSet(); log("list $name: ${seen.map { Integer.toHexString(it) }}")
+        assertEquals("something shows through $name", 1, seen.size)
+    }
+
+    @Test fun theListsInInvoicesAndThePriceListAreSolid() {
+        val p = com.handytools.app.tools.business.PriceListStore; val inv = com.handytools.app.tools.invoice.InvoiceStore
+        p.save(ctx, listOf(com.handytools.app.tools.business.PriceList.Item("1", "Labour", 85.0, "per hour"), com.handytools.app.tools.business.PriceList.Item("2", "Tap fitting", 120.0), com.handytools.app.tools.business.PriceList.Item("3", "Call-out", 45.0)))
+        val d = InvoiceLogic.Doc(number = "INV-0001", date = System.currentTimeMillis(), due = null, kind = InvoiceLogic.Kind.INVOICE, from = "Oak Street Joinery", to = "Jordan Lee\n14 Maple Ave", currency = "$", lines = listOf(InvoiceLogic.Line("Shelf", 1.0, 120.0)), taxPercent = 0.0, notes = ""); inv.add(ctx, d)
+        try {
+            go("invoice"); press("From price list"); until { says("Tap fitting") }; solid(rule.onAllNodesWithText("Tap fitting", substring = true, useUnmergedTree = true).fetchSemanticsNodes().last().config[SemanticsProperties.Text].first().text, "list-1-prices"); device.pressBack(); rule.waitForIdle()
+            tap("invoice-customers"); Thread.sleep(500); solid("Jordan Lee", "list-2-customers"); device.pressBack()
+            go("pricelist"); until { says("Unit (optional)") }; press("Unit (optional)"); until { says("per visit") }; solid("per visit", "list-3-units")
+        } finally { p.save(ctx, emptyList()); inv.load(ctx).filter { it.number == "INV-0001" }.forEach { inv.remove(ctx, it.id) } }
+    }
+
+    @Test fun theListInTheVaultIsSolid() {
+        val v = com.handytools.app.tools.vault.VaultStore; device.executeShellCommand("locksettings set-pin 2468")
+        try {
+            v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Boiler", "Serial 7741, serviced in May"); v.add(ctx, com.handytools.app.tools.vault.VaultStore.Kind.NOTE, "Locker", "Row 12 by the window")
+            go("vault"); until { there("vault-unlock") }; tap("vault-unlock"); until { says("Serial 7741") }; rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More"), useUnmergedTree = true).onFirst().let { n -> runCatching { n.performScrollTo() } }
+            rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("More")).onFirst().performClick(); until { says("Change") }; solid("Change", "list-4-vault")
+        } finally { v.all(ctx).forEach { v.delete(ctx, it) }; device.executeShellCommand("locksettings clear --old 2468") }
+    }
+
+    @Test fun theListsInContactsAreSolid() {
+        for (p in listOf(android.Manifest.permission.READ_CONTACTS, android.Manifest.permission.WRITE_CONTACTS)) inst.uiAutomation.grantRuntimePermission(ctx.packageName, p)
+        val C = android.provider.ContactsContract.Data.CONTENT_URI
+        val raw = android.content.ContentUris.parseId(ctx.contentResolver.insert(android.provider.ContactsContract.RawContacts.CONTENT_URI, android.content.ContentValues())!!)
+        fun put(mime: String, k: String, x: String) = ctx.contentResolver.insert(C, android.content.ContentValues().apply { put("raw_contact_id", raw); put("mimetype", mime); put(k, x) })
+        put("vnd.android.cursor.item/name", "data1", "Marisel Listcheck"); put("vnd.android.cursor.item/phone_v2", "data1", "+1 555 010 0111")
+        try {
+            go("contacts"); until { there("contacts-search") }; until { rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            rule.onAllNodes(androidx.compose.ui.test.hasContentDescription("Narrow it down", substring = true)).onFirst().let { it.performScrollTo(); it.performClick() }; Thread.sleep(800)
+            val first = words().last { it.length > 3 }; log("contacts' list ends with $first"); solid(first, "list-5-contacts")
+        } finally { runCatching { ctx.contentResolver.delete(android.provider.ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter("caller_is_syncadapter", "true").build(), "_id=?", arrayOf("$raw")) } }
     }
 }

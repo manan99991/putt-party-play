@@ -57,8 +57,25 @@ object Cutout {
         suspend fun rough(photo: Bitmap): Bitmap? = null
     }
 
-    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(google(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
+    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(parts(ctx), photo, progress).also { android.util.Log.i("NEWWORK", "NEWWORK|cutout|" + if (it is Result.Cut) "cut out by ${if (it.shipped) "Tenzy's person finder" else "Google"}" else it.javaClass.simpleName) }
     internal fun google(ctx: Context): Parts = Google(ctx.applicationContext)
+    /** A stand-in for Google's part, for the tests. */
+    internal var stand: Parts? = null
+    private fun parts(ctx: Context): Parts = stand ?: google(ctx)
+
+    /** What can be shown without waiting: Google's when it's here, else a person by Tenzy's own finder, else whatever stands out, roughly.
+     *  Null when there is nothing to show until the download comes. */
+    suspend fun first(ctx: Context, photo: Bitmap): Result? {
+        val p = parts(ctx)
+        if (quiet { p.here() } == true) return run(p, photo)
+        quiet { p.person(photo) }?.let { later.launch { quiet { p.fetch {} } }; return Result.Cut(it, shipped = true) }
+        return quiet { p.rough(photo) }?.let { Result.Cut(it, shipped = true, rough = true) }
+    }
+    /** Follows the download to its end, with [CutoutComing] telling how far it is. Android keeps Tenzy awake for it when the person leaves. */
+    suspend fun wait(ctx: Context): Boolean {
+        CutoutComing.start()
+        return try { com.handytools.app.tools.KeepGoing.during(ctx.applicationContext) { quiet { parts(ctx).fetch { CutoutComing.at(it) } } == true } } finally { CutoutComing.stop() }
+    }
     /** The same, left where it stood in a picture as big as [photo]: for putting something else behind it. */
     suspend fun inPlace(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext, whole = true), photo, progress)
 

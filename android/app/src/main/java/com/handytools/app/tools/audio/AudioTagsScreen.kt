@@ -202,6 +202,7 @@ fun AudioTagsScreen() {
     val guessJob = remember { AudioJobs.state("audiotags.guess") }
     val job = remember { AudioJobs.state("audiotags") }
     var file by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var many by remember { mutableStateOf<List<Pair<Uri, String>>>(emptyList()) }
     var title by remember { mutableStateOf("") }
     var artist by remember { mutableStateOf("") }
     var album by remember { mutableStateOf("") }
@@ -241,15 +242,16 @@ fun AudioTagsScreen() {
         }
     }
 
-    PowerToolPage("audiotags", compactHeader = file != null || job.result != null) {
+    PowerToolPage("audiotags", compactHeader = file != null || many.isNotEmpty() || job.result != null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             val cur = file
             when {
+                many.isNotEmpty() -> AudioNameMany(many) { many = emptyList() }
                 res != null -> ResultCard(res, "Pick another file") { job.clear(); guessJob.clear(); file = null }
                 cur == null -> {
                     SoundPickCard("Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you.",
-                        note = "Named from what's said in it, on your phone. Nothing is uploaded.") { file = it.first(); listen(it.first()) }
+                        note = "Named from what's said in it, on your phone. Nothing is uploaded.", multiple = true) { if (it.size > 1) many = it else { file = it.first(); listen(it.first()) } }
                     ExampleCard("AUD-20261203-WA0004.m4a", "No name, no cover", "Plumber quote for kitchen sink")
                 }
                 else -> {
