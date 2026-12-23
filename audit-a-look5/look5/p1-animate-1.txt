@@ -1,0 +1,7 @@
+            * {Back} @43,134,169,260
+            Animate @450,166,630,227
+            Animate @391,560,689,661
+            Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone. @95,672,985,962
+            Pick photos — any number — and Tenzy turns them into a video: a real 3D cube, a flipbook on a table, cards flipping over, and more. @53,1031,1027,1214
+             {Choose photos} @53,1251,1027,1388
+            Choose photos @395,1289,685,1350

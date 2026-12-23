@@ -1,0 +1,41 @@
+            * {Back} @43,134,169,260
+            Social Video @406,166,675,227
+            Social Video @319,560,761,661
+            Pick every app you post on and a video. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied. @95,672,985,1020
+            Where do you post? Pick every app — it's remembered. @53,1089,1027,1211
+             {TikTok} @53,1232,363,1474
+            T @195,1296,223,1357
+            TikTok @157,1382,260,1425
+             {Instagram Reels} @384,1232,695,1474
+            I @533,1296,547,1357
+            Instagram Reels @413,1382,666,1425
+             {Instagram Stories} @716,1232,1027,1474
+            I @865,1296,879,1357
+            Instagram Stories @735,1382,1009,1425
+             {Instagram post} @53,1495,363,1737
+            I @202,1559,216,1620
+            Instagram post @91,1645,325,1688
+             {YouTube Shorts} @384,1495,695,1737
+            Y @526,1559,554,1620
+            YouTube Shorts @418,1645,662,1688
+             {YouTube} @716,1495,1027,1737
+            Y @858,1559,886,1620
+            YouTube @805,1645,939,1688
+             {Facebook Reels} @53,1758,363,2000
+            F @196,1822,222,1883
+            Facebook Reels @87,1908,329,1951
+             {Facebook post} @384,1758,695,2000
+            F @527,1822,553,1883
+            Facebook post @428,1908,651,1951
+             {Snapchat} @716,1758,1027,2000
+            S @857,1822,886,1883
+            Snapchat @799,1908,945,1951
+             {X} @53,2021,363,2263
+            X @194,2085,224,2146
+            X @197,2171,220,2214
+             {WhatsApp Status} @384,2021,695,2263
+            W @515,2085,564,2146
+            WhatsApp Status @400,2171,679,2214
+             {Threads} @716,2021,1027,2263
+            T @858,2085,886,2146
+            Threads @808,2171,936,2214

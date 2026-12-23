@@ -1,0 +1,49 @@
+            * {Back} @43,134,169,260
+            Social Video @406,166,675,227
+             {TikTok} @53,265,363,479
+            T @195,301,223,362
+            TikTok @157,387,260,430
+             {Instagram Reels} @384,265,695,479
+            I @533,301,547,362
+            Instagram Reels @413,387,666,430
+             {Instagram Stories} @716,265,1027,479
+            I @865,301,879,362
+            Instagram Stories @735,387,1009,430
+             {Instagram post} @53,500,363,742
+            I @202,564,216,625
+            Instagram post @91,650,325,693
+             {YouTube Shorts} @384,500,695,742
+            Y @526,564,554,625
+            YouTube Shorts @418,650,662,693
+             {YouTube} @716,500,1027,742
+            Y @858,564,886,625
+            YouTube @805,650,939,693
+             {Facebook Reels} @53,763,363,1005
+            F @196,827,222,888
+            Facebook Reels @87,913,329,956
+             {Facebook post} @384,763,695,1005
+            F @527,827,553,888
+            Facebook post @428,913,651,956
+             {Snapchat} @716,763,1027,1005
+            S @857,827,886,888
+            Snapchat @799,913,945,956
+             {X} @53,1026,363,1268
+            X @194,1090,224,1151
+            X @197,1176,220,1219
+             {WhatsApp Status} @384,1026,695,1268
+            W @515,1090,564,1151
+            WhatsApp Status @400,1176,679,1219
+             {Threads} @716,1026,1027,1268
+            T @858,1090,886,1151
+            Threads @808,1176,936,1219
+            L @196,1353,222,1414
+            LinkedIn @142,1439,275,1482
+             {Pinterest} @384,1289,695,1531
+            P @525,1353,555,1414
+            Pinterest @469,1439,611,1482
+            Write what's said on the video @53,1607,890,1665
+            Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post. @53,1720,1027,1894
+             {Choose a video} @53,1926,1027,2063
+            Choose a video @392,1964,689,2025
+             {Record one now} @53,2084,1027,2221
+            Record one now @382,2122,699,2183

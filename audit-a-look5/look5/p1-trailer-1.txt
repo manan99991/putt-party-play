@@ -1,0 +1,9 @@
+            * {Back} @43,134,169,260
+            Movie Trailer @401,166,679,227
+            Movie Trailer @311,560,769,661
+            Pick a few clips and photos and name your film: Tenzy makes a half-minute trailer with title cards, a deep narrator and its own score — all on your phone. @95,672,985,904
+            Your clips and photos @53,973,495,1034
+             {Choose} @53,1055,529,1192
+            Choose @218,1093,364,1154
+             {Record} @550,1055,1027,1192
+            Record @720,1093,858,1154
