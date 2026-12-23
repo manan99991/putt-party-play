@@ -54,12 +54,13 @@ fun SolidDialog(onDismissRequest: () -> Unit, properties: DialogProperties = Dia
 @Composable
 fun SheetBars(full: Boolean = false) {
     val view = androidx.compose.ui.platform.LocalView.current; val dark = MaterialTheme.colorScheme.onBackground.luminance() > 0.5f
-    androidx.compose.runtime.SideEffect {
-        val w = generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()?.window ?: (view as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return@SideEffect
+    fun set() {
+        val w = generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()?.window ?: (view as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return
         // A page over everything goes under the clock and the buttons too, so no strip of the page behind shows at its edges.
         if (full) {
+            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
             w.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT, android.view.WindowManager.LayoutParams.MATCH_PARENT); w.setDimAmount(0f)
-            if (android.os.Build.VERSION.SDK_INT >= 30) w.attributes = w.attributes.apply { fitInsetsTypes = 0; fitInsetsSides = 0 } else w.addFlags(android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
+            if (android.os.Build.VERSION.SDK_INT >= 30) w.attributes = w.attributes.apply { fitInsetsTypes = 0; fitInsetsSides = 0 }
             if (android.os.Build.VERSION.SDK_INT >= 28) w.attributes = w.attributes.apply { layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
             @Suppress("DEPRECATION") w.statusBarColor = android.graphics.Color.TRANSPARENT
         }
@@ -67,6 +68,9 @@ fun SheetBars(full: Boolean = false) {
         if (android.os.Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
         androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightNavigationBars = !dark; isAppearanceLightStatusBars = !dark }
     }
+    androidx.compose.runtime.SideEffect { set() }
+    // Once more when it is on the screen: the dialog sets its own size as it opens, after the line above.
+    androidx.compose.runtime.LaunchedEffect(view, full) { if (full) { androidx.compose.runtime.withFrameNanos { }; set() } }
 }
 
 /** A bar that fills from the left, with nothing drawn at its far end. */

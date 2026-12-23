@@ -177,7 +177,11 @@ class SeveralFilesOnDeviceTest {
     }
 
     /** The page behind can't be seen through what's over it: the ground is painted, whole. */
-    private fun solid() { until { there("solid") } }
+    private fun solid() { until { there("solid") }; Thread.sleep(900)
+        // It reaches the top of the screen: no strip of the page behind it under the clock.
+        val b = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false); val x = b.width / 2; val id = ctx.resources.getIdentifier("status_bar_height", "dimen", "android"); val y = ctx.resources.getDimensionPixelSize(id)
+        val a = b.getPixel(x, y - 3); val c = b.getPixel(x, y + 3); val jump = kotlin.math.abs(Color.red(a) - Color.red(c)) + kotlin.math.abs(Color.green(a) - Color.green(c)) + kotlin.math.abs(Color.blue(a) - Color.blue(c))
+        assertTrue("one page from the top of the screen, a step of $jump under the clock", jump < 20) }
     /** A picture that is really there: it has light and dark in it, not one flat colour with a dot. */
     private fun drawn(tag: String) {
         until(30_000) { there(tag) }; val b = rule.onNodeWithTag(tag).captureToImage().asAndroidBitmap(); var light = 0; var dark = 0; var n = 0
