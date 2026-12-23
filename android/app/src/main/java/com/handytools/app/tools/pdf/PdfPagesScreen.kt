@@ -106,7 +106,7 @@ fun PdfPagesScreen() {
     fun add(uri: android.net.Uri, first: Boolean) {
         working = true
         scope.launch { inTurn.withLock {
-            val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+            val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
             val n = f?.let { PdfCore.pageCount(it) } ?: 0
             if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); working = false; return@withLock }
             val src = if (first) 0 else sources.size

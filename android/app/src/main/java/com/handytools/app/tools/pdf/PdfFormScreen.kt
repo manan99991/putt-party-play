@@ -105,13 +105,13 @@ fun PdfFormScreen() {
         return n
     }
 
-    PowerToolPage("pdfform") {
+    PowerToolPage("pdfform", compactHeader = src != null) {
         val r = result; val s = src
         when {
             r != null -> {
                 Text(I18n.t("Filled") + " — " + countLine(filled, "1 answer", "answers"), fontSize = 13.sp, color = Color(0xFF22C55E))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, I18n.t(if (blanks.isEmpty()) "It's still a working form — you or anyone can change the answers later." else "The answers are typed onto the page. Check each one is on its line, then sign it with Sign if it needs that.")) { result = null; preview = null }
+                ResultCard(r, "application/pdf", preview, I18n.t(if (blanks.isEmpty()) "It's still a working form — you or anyone can change the answers later." else "The answers are typed onto the page. Check each one is on its line, then sign it with Sign if it needs that.")) { result = null; preview = null; src = null; blanks = emptyList(); looking = false; fields = emptyList(); values.clear() }
                 HTextButton(I18n.t("Keep editing")) { result = null; preview = null }
             }
             s == null -> {
@@ -122,7 +122,7 @@ fun PdfFormScreen() {
                         val list = withContext(Dispatchers.IO) { runCatching { PdfMarkup.fields(ctx, f) } }
                         if (list.exceptionOrNull() is PdfMarkup.Locked) { note = I18n.t("That PDF is password-locked — take the lock off with Lock a PDF first."); return@launch }
                         fields = list.getOrDefault(emptyList()); values.clear(); blanks = emptyList(); looking = fields.isEmpty()
-                        first = withContext(Dispatchers.IO) { PdfCore.render(f, 0, 900) }
+                        first = withContext(Dispatchers.IO) { PdfCore.render(PdfMarkup.drawn(ctx, f), 0, 900) }
                         name = PdfCore.name(ctx, uri); src = f; note = null
                         if (looking) {
                             val found = withContext(Dispatchers.Default) { runCatching { FormBlanks.read(f) }.getOrDefault(emptyList()) }
@@ -197,7 +197,7 @@ fun PdfFormScreen() {
                         val ok = withContext(Dispatchers.IO) { if (flat.isEmpty()) PdfMarkup.fill(ctx, s, out, vals) else FormBlanks.type(ctx, s, out, flat, answers) }
                         // Check the REAL output by reopening it: how many answers it now holds, and the page it shows.
                         val back = if (ok && flat.isEmpty()) withContext(Dispatchers.IO) { runCatching { PdfMarkup.fields(ctx, out) }.getOrDefault(emptyList()) } else emptyList()
-                        preview = if (ok) withContext(Dispatchers.IO) { PdfCore.render(out, firstPage, 900) } else null
+                        preview = if (ok) withContext(Dispatchers.IO) { PdfCore.render(PdfMarkup.drawn(ctx, out), firstPage, 900) } else null
                         working = false
                         if (!ok || preview == null) { note = I18n.t("Couldn't save the form — try again."); return@launch }
                         filled = if (flat.isEmpty()) back.count { it.value.isNotEmpty() } else answers.count { it.isNotBlank() }; result = out

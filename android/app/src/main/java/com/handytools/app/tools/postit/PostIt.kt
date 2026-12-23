@@ -142,8 +142,12 @@ object PostIt {
     }.getOrNull()
 
     /** The video ready for [p] — one file, or the pieces in order for Stories and Status. Empty if it couldn't be made. */
-    suspend fun prepare(ctx: Context, uri: Uri, p: Platform, progress: (String) -> Unit = {}): List<File> {
-        val f = facts(ctx, uri) ?: return emptyList()
+    suspend fun prepare(ctx: Context, picked: Uri, p: Platform, part: (Float) -> Unit = {}, progress: (String) -> Unit = {}): List<File> {
+        val f = facts(ctx, picked) ?: return emptyList()
+        // What the gallery hands over is an address, not a file on disk: a video that needed no change was "ready" and then
+        // couldn't be played, kept or posted. From here on it is a file of our own.
+        progress("Getting it ready…")
+        val uri = Uri.fromFile(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { local(ctx, picked) } ?: return emptyList())
         val plan = plan(p, f.seconds, f.bytes, f.width, f.height)
         var pieces: List<Uri> = listOf(uri)
         if (plan.parts != null) {
@@ -164,7 +168,7 @@ object PostIt {
             var cur = u
             if (plan.makeTall) {
                 progress("Making it tall…")
-                cur = Uri.fromFile(VideoSteps.vertical(ctx, cur, blurredEdges = true) ?: return emptyList())
+                cur = Uri.fromFile(TallVideo.make(ctx, cur, f.width.toFloat() / f.height, part) ?: return emptyList()); part(0f)
             }
             val limit = plan.underBytes
             if (limit != null && (cur.path?.let { File(it).length() } ?: 0L) > limit) {
@@ -174,6 +178,18 @@ object PostIt {
             out += File(cur.path ?: return emptyList())
         }
         return out
+    }
+
+    /** The picked video as a file: itself when it already is one, otherwise a copy, made once for every app picked. */
+    fun local(ctx: Context, uri: Uri): File? {
+        if (uri.scheme == "file") return uri.path?.let { File(it) }?.takeIf { it.length() > 0 }
+        val dir = File(ctx.cacheDir, "post").also { it.mkdirs() }
+        val size = runCatching { ctx.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+        val to = File(dir, "picked-${Integer.toHexString(uri.toString().hashCode())}-$size.mp4")
+        if (size > 0 && to.length() == size) return to
+        dir.listFiles()?.filter { it.name.startsWith("picked-") }?.forEach { it.delete() }      // only the video in hand
+        val ok = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> to.outputStream().use { i.copyTo(it) } } }.getOrNull() ?: 0L
+        return if (ok > 0) to else { to.delete(); null }
     }
 
     // MARK: - The cover

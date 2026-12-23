@@ -166,7 +166,7 @@ fun PdfProtectScreen() {
                         fontSize = 12.sp, color = Handy.palette.textSecondary)
                 }
             }
-            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.") { uri ->
+            s == null -> PdfPicker("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.", unlocks = false) { uri ->
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
                     if (f == null) { note = t("Couldn't open that PDF."); return@launch }

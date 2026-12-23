@@ -227,6 +227,7 @@ object PdfMarkup {
             val name = (f.alternateFieldName ?: f.partialName ?: "").trim().ifEmpty { FormField.fallbackName(kind, out.size + 1) }
             val value = when (f) {
                 is PDCheckBox -> if (f.isChecked) "1" else ""
+                is PDChoice -> runCatching { f.value.joinToString(", ") }.getOrNull().orEmpty()        // its own text is "[Monthly]"
                 else -> runCatching { f.valueAsString }.getOrNull().orEmpty()
             }
             val options = when (f) {
@@ -245,6 +246,19 @@ object PdfMarkup {
         for (i in 0 until doc.numberOfPages) if (runCatching { doc.getPage(i).annotations.any { it.cosObject == w.cosObject } }.getOrDefault(false)) return i
         return 0
     }
+
+    /**
+     * The file with its form's answers drawn into the pages. Android's own PDF drawing leaves form answers out, so a filled form
+     * looked empty in the preview, in pictures made from it and under a signature. The same file when it has no form.
+     */
+    fun drawn(ctx: Context, src: File): File = runCatching {
+        open(ctx, src).use { doc ->
+            val form = doc.documentCatalog.acroForm
+            if (form == null || form.fields.isEmpty()) return@runCatching src
+            form.flatten()
+            File.createTempFile("drawn_", ".pdf", ctx.cacheDir).also { doc.save(it) }
+        }
+    }.getOrDefault(src)
 
     /** Writes [values] (field id → value; "1"/"" for a checkbox) into the form. Returns how many fields now hold an answer, or null. */
     fun fill(ctx: Context, src: File, out: File, values: Map<String, String>): Boolean = runCatching {

@@ -88,7 +88,7 @@ fun PdfSearchableScreen() {
             s == null -> {
                 PdfPicker("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         already = withContext(Dispatchers.IO) { Searchable.hasText(PdfMarkup.text(ctx, f)) }

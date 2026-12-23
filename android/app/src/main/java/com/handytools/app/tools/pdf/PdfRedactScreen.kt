@@ -77,23 +77,22 @@ fun PdfRedactScreen() {
     val here = boxes[page].orEmpty()
     val total = boxes.values.sumOf { it.size }
 
-    PowerToolPage("pdfredact") {
+    PowerToolPage("pdfredact", compactHeader = src != null) {
         val r = result; val s = src; val pg = shown
         when {
             r != null -> {
-                Text(I18n.t("Redacted — the hidden text is gone, not just covered."), fontSize = 13.sp, color = Color(0xFF22C55E))
-                Spacer(Modifier.height(6.dp))
                 val p = proof
+                if (p != null && proofOk) { Text(I18n.t("Redacted — the hidden text is gone, not just covered."), fontSize = 13.sp, color = Color(0xFF22C55E)); Spacer(Modifier.height(6.dp)) }
                 if (p == null) WorkProgress("Checking the hidden words are really gone…")
                 else Text(p, fontSize = 13.sp, color = if (proofOk) Color(0xFF22C55E) else Color(0xFFE53935), modifier = Modifier.testTag("redact-proof"))
                 Spacer(Modifier.height(8.dp))
-                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("regions") + " · " + r.name) { result = null; preview = null; proof = null }
+                ResultCard(r, "application/pdf", preview, "$total " + I18n.t("regions") + " · " + r.name) { result = null; preview = null; proof = null; src = null; boxes.clear(); shown = null; note = null }
                 HTextButton(I18n.t("Edit the redactions")) { result = null; preview = null; proof = null }
             }
             s == null -> {
                 PdfPicker("Choose a PDF, then drag a box over anything you want gone.") { uri ->
                     scope.launch {
-                        val f = withContext(Dispatchers.IO) { PdfCore.copy(ctx, uri) }
+                        val f = withContext(Dispatchers.IO) { PdfCore.copyDrawn(ctx, uri) }
                         val n = f?.let { withContext(Dispatchers.IO) { PdfCore.pageCount(it) } } ?: 0
                         if (f == null || n == 0) { note = I18n.t("That PDF couldn't be opened. It may be damaged or locked with a password."); return@launch }
                         src = f; count = n; page = 0; boxes.clear(); name = PdfCore.name(ctx, uri); note = null
