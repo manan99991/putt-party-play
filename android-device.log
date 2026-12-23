@@ -1,131 +1,107 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.PagesOnDeviceTest:
-INSTRUMENTATION_STATUS: test=withThingsInThem
+com.handytools.app.HomeExtrasOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=withThingsInThem
+INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lightTheme
+INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=bigText
+INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
-
-INSTRUMENTATION_STATUS: stream=
-Error in bigText(com.handytools.app.PagesOnDeviceTest):
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
-
-INSTRUMENTATION_STATUS: test=bigText
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=a3Buttons
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=4
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
-
-INSTRUMENTATION_STATUS: stream=
-Error in a3Buttons(com.handytools.app.PagesOnDeviceTest):
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
-
-INSTRUMENTATION_STATUS: test=a3Buttons
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=gestures
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.PagesOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
+INSTRUMENTATION_STATUS: numtests=7
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=gestures
+INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,113.558
-There were 2 failures:
-1) bigText(com.handytools.app.PagesOnDeviceTest)
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[settings|split word: Language, rest|loses words: Crickets · Stream · Wind, audioedit|loses words: →  3:05 · 9 pauses cut, audiomix|loses words: →  One file · 2:23, audiotags|loses words: →  Plumber quote for kitchen sink, meetingnotes|loses words: →  5 points · 4 to-dos · email, invoice|split word: Symbol, mileage|loses words: Your own rate (optional), scancsv|split word: Notebook A5, scancsv|split word: Whiteboard, pricecheck|loses words: Size, like 500g]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.bigText(PagesOnDeviceTest.kt:126)
-2) a3Buttons(com.handytools.app.PagesOnDeviceTest)
-java.lang.AssertionError: words split in the middle, or lost expected:<[]> but was:<[rest|loses words: Singing bowl · Stream · Wind chimes, mileage|loses words: Your own rate (optional)]>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:120)
-	at com.handytools.app.PagesOnDeviceTest.look(PagesOnDeviceTest.kt:96)
-	at com.handytools.app.PagesOnDeviceTest.look$default(PagesOnDeviceTest.kt:76)
-	at com.handytools.app.PagesOnDeviceTest.a3Buttons(PagesOnDeviceTest.kt:124)
+Time: 45.149
 
-FAILURES!!!
-Tests run: 5,  Failures: 2
+OK (7 tests)
 
 
 INSTRUMENTATION_CODE: -1
