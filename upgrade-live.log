@@ -1,15 +1,4 @@
-commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:30:11)
-Test Case '-[HandyToolsTests.AndroidFindsTests testWordsThatComeAfterStopAreKept]' started.
-Test Case '-[HandyToolsTests.AndroidFindsTests testWordsThatComeAfterStopAreKept]' passed (0.002 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 18.584 (18.585) seconds
-Test Case '-[HandyToolsTests.AskStuffTests testEachQuestionFindsItsOwnItems]' started.
-Test Case '-[HandyToolsTests.AskStuffTests testEachQuestionFindsItsOwnItems]' passed (0.079 seconds).
-Test Case '-[HandyToolsTests.AskStuffTests testOtherLanguagesFindTheirOwnWords]' started.
-Test Case '-[HandyToolsTests.AskStuffTests testOtherLanguagesFindTheirOwnWords]' passed (0.044 seconds).
-Test Case '-[HandyToolsTests.AskStuffTests testSaysNothingWhenNothingMatches]' started.
-Test Case '-[HandyToolsTests.AskStuffTests testSaysNothingWhenNothingMatches]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.AskStuffTests testStaysQuickWithALotOfStuff]' started.
-Test Case '-[HandyToolsTests.AskStuffTests testStaysQuickWithALotOfStuff]' passed (0.182 seconds).
+commit a1a4dc86ce2a39a6451bfa1177cb8857a821e714 run 51449038459 (still running, 22:33:13)
 Test Case '-[HandyToolsTests.AskStuffTests testTheLineSaysOnlyWhatTheItemsSay]' started.
 Test Case '-[HandyToolsTests.AskStuffTests testTheLineSaysOnlyWhatTheItemsSay]' passed (0.007 seconds).
 Test Case '-[HandyToolsTests.AskStuffTests testTheOfferedQuestionsWorkInEveryLanguage]' started.
@@ -1499,3 +1488,14 @@ Test Case '-[HandyToolsTests.WorldReceiptsTests testThirtyPhotosMakeThirtyPages]
 Test Case '-[HandyToolsUITests.FreshEyesUITests testAnEmptyFileSaysItsEmpty]' started.
 Test Case '-[HandyToolsUITests.FreshEyesUITests testAnEmptyFileSaysItsEmpty]' passed (8.958 seconds).
 Test Case '-[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreshEyesUITests.swift:18: error: -[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF] : XCTAssertTrue failed - openin: the password wasn't asked for
+Test Case '-[HandyToolsUITests.FreshEyesUITests testOpenWithAPasswordPDF]' failed (66.881 seconds).
+Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FreshEyesUITests.swift:18: error: -[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF] : XCTAssertTrue failed - share: the password wasn't asked for
+Test Case '-[HandyToolsUITests.FreshEyesUITests testShareAPasswordPDF]' failed (67.767 seconds).
+	 Executed 3 tests, with 2 failures (0 unexpected) in 143.607 (143.619) seconds
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPDFTurnedIntoPhotosIsThereAfterBack]' passed (26.424 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' started.
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoFixedIsThereAfterBack]' passed (21.072 seconds).
+Test Case '-[HandyToolsUITests.KeptWorkUITests testAPhotoThatCouldntBeCheckedIsNeverCalledClean]' started.
