@@ -1,0 +1,12 @@
+            * {Back} @43,134,169,260
+            Thinking tools @387,166,693,227
+            Thinking tools @286,560,795,661
+            Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone. @95,672,985,962
+            *[field]  @53,1031,1027,1441
+            What's on your mind? @95,1095,536,1156
+            How much detail in the steps @53,1467,529,1515
+             {A few big steps} @53,1516,409,1642
+             {Balanced, selected} @430,1516,676,1642
+             {Tiny steps} @697,1516,963,1642
+             {Think it through} @53,1658,1027,1795
+            Think it through @384,1696,696,1757

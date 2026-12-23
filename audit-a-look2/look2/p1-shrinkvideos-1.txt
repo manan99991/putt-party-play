@@ -1,0 +1,10 @@
+            * {Back} @43,134,169,260
+            Shrink Videos @392,166,689,227
+            Shrink Videos @293,560,787,661
+            Find your biggest videos, make them about half the size (checked frame by frame), keep the new copy or the original, and see the space you got back. @95,672,985,904
+            Each video is saved again about half the size, at its own picture size, then checked frame by frame. You see every one before you keep it. @53,973,1027,1117
+             {Find big videos} @53,1117,1027,1254
+            Find big videos @393,1155,688,1216
+             {Free up space in bulk (photos + videos)} @53,1254,1027,1391
+            Free up space in bulk (photos + videos) @161,1292,920,1353
+            When I have lots of videos over 1 GB @85,1456,858,1517

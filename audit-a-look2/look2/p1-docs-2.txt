@@ -1,0 +1,20 @@
+            * {Back} @43,134,169,260
+            Docs & Capture @373,166,707,227
+            Docs & Capture @265,478,816,579
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,590,985,822
+             {Capture, selected} @53,876,275,987
+             {Scan} @291,876,460,1002
+             {Merge & split} @476,876,795,1002
+             {Word Finder} @53,987,357,1113
+            Point the camera at a receipt, card, flyer, sign or document. @116,1277,964,1399
+            Tenzy works out what it is and offers the next step. @126,1420,955,1468
+             {📷 Take photo} @53,1654,529,1791
+            📷 Take photo @151,1692,432,1753
+             {🖼 Library} @550,1654,1027,1791
+            🖼 Library @687,1692,890,1753
+            OR TRY A SAMPLE @58,1823,357,1866
+             {Receipt} @53,1867,269,1983
+             {Business card} @290,1867,615,1993
+             {Event flyer} @636,1867,910,1993
+             {Document} @53,1983,317,2109
+            Text recognition runs on the phone (ML Kit). Nothing is uploaded. @53,2125,1027,2221

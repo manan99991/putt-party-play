@@ -1,0 +1,12 @@
+            * {Back} @43,134,169,260
+            Sorted @415,145,666,249
+            Sorted @377,560,703,695
+            Snap a bill, letter or appointment and Sorted pulls out the due date and amount and drops a reminder on your calendar. @95,706,985,1226
+            *[field]  @95,1337,985,1549
+            Snap or paste the document… @95,1337,985,1549
+             {Photo} @53,1612,363,1749
+            Photo @116,1633,300,1728
+             {Camera} @384,1612,695,1749
+            Camera @447,1633,632,1728
+             {Paste} @716,1612,1027,1749
+            Paste @779,1633,964,1728

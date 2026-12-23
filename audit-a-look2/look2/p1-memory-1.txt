@@ -1,0 +1,9 @@
+            * {Back} @43,134,169,260
+            Memory @453,166,628,227
+            Memory @396,560,684,661
+            Ask your own screenshots anything — the Wi-Fi password, a confirmation number, where you parked. Read on your phone, never uploaded. @95,672,985,846
+            *[field]  @90,950,739,1076
+            Search your photos — 'dog', 'receipt', 'passport'… @90,952,739,1074
+             {Search} @765,962,990,1067
+            Search @807,990,927,1040
+            Reads the words in your photos and what they show (objects, scenes), on your phone. Nothing is uploaded. @53,1175,1027,1271

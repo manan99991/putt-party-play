@@ -1,0 +1,17 @@
+            * {Back} @43,134,169,260
+            Text Studio @418,166,663,227
+            Text Studio @338,560,742,661
+            Fix, rewrite, shorten, bullet, summarize, or draft a reply — then send it on. @95,672,985,788
+            *[field]  @53,857,1027,1307
+            Type or paste your text, email, or the message you're replying to… @95,899,985,1021
+            Paste @85,1366,194,1427
+             {Fix, selected} @53,1470,191,1581
+             {Rewrite} @212,1470,433,1596
+             {Shorten} @454,1470,678,1596
+             {Expand} @699,1470,914,1596
+             {Bullets} @53,1581,262,1692
+             {Summarize} @283,1581,561,1707
+             {Reply} @582,1581,767,1707
+             {Subject line} @53,1692,344,1818
+             {Fix spelling & grammar} @53,1828,1027,1965
+            Fix spelling & grammar @313,1866,767,1927

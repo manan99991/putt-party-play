@@ -1,0 +1,10 @@
+            * {Back} @43,134,169,260
+            Docs & Capture @251,145,830,249
+            Docs & Capture @165,560,916,695
+            A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools. @95,706,985,1434
+             {Capture, selected} @53,1488,400,1599
+             {Scan} @416,1488,661,1614
+             {Merge & split} @53,1599,584,1725
+             {Word Finder} @53,1710,553,1836
+            Point the camera at a receipt, card, flyer, sign or document. @116,1909,964,2227
+            Tenzy works out what it is and offers the next step. @116,2248,964,2274

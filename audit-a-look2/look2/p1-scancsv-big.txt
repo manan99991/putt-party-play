@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Data Grabber @288,145,792,249
+            Data Grabber @213,560,867,695
+            Photograph a receipt, list or simple table and turn it into a spreadsheet-ready CSV you can fix and share — read entirely on your phone. @95,706,985,1330
+             {Take a photo} @53,1399,1027,1536
+            Take a photo @324,1420,757,1515
+             {Choose a photo or screenshot} @53,1568,1027,1705
+            Choose a photo or screenshot @116,1589,964,1684
+             {Paste} @53,1737,1027,1874
+            Paste @446,1758,635,1853
+            Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV. @53,1906,1027,2274
