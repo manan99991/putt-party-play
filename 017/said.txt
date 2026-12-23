@@ -1,0 +1,34 @@
+--- rest of the pages
+application/pdf shared: 0
+Fill in a form | No printer needed | Mark up a PDF | Highlight and draw on a PDF | Black out text | Really gone, not just covered | Reorder PDF pages | Turn pages, or take some out | PDF to photos or text | Send one page, or copy its words | Make a PDF searchable | Find and copy the words in a scan | Lock a PDF | It opens only with your password | Fit under a size limit | Shrink any file under an upload limit | Read it aloud | Listen to it, or get the gist | Zip files together | Many files, sent as one | Lock it away | In the Vault, opened only with your screen lock
+Lock a PDF | It opens only with your password | Fit under a size limit | Shrink any file under an upload limit | Read it aloud | Listen to it, or get the gist | Zip files together | Many files, sent as one | Lock it away | In the Vault, opened only with your screen lock | Change a file's format | Photos, PDFs, sound and video as another kind of file | Send files nearby | Send a file, or share your Wi-Fi | Read a menu | Dishes, prices in your money, what fits your diet | Quick jobs, done in one tap | Shrink a PDF under 5 MB and email it | Shrink the PDF | Join PDFs into one | All in one PDF, in this order | Sum up a PDF in 5 sentences
+image/png shared: 0
+Fit under a size limit | Small enough for any upload | Change its format | JPG, PNG, WebP or PDF | Cut out or retouch it | New background, passport photo, better light | Make a sticker | Photos into stickers for WhatsApp and more | Photos to 3D video | Your pictures start to move | Make a collage | 2 to 12 photos in one designed picture | Cover faces with emoji | You choose which faces | Make a comic | 1 to 4 photos into a comic with speech bubbles | Put me in a scene | A funny picture of you or anyone | Make a meme | Funny captions for your photo | Scan it as a document | Straight, clean and searchable
+Cover faces with emoji | You choose which faces | Make a comic | 1 to 4 photos into a comic with speech bubbles | Put me in a scene | A funny picture of you or anyone | Make a meme | Funny captions for your photo | Scan it as a document | Straight, clean and searchable | Copy a table | A printed table as Excel | Keep it as a receipt | With its warranty and return date | Split a bill | Snap the receipt, send each share | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Translate the words | Read a sign or menu in your language | What is this?
+With its warranty and return date | Split a bill | Snap the receipt, send each share | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Translate the words | Read a sign or menu in your language | What is this? | Names a plant, an animal or a thing | Photo to checklist | Whiteboard, calendar or list into a planner | Track a bill | The due date in your calendar | Find my subscriptions | Find what you pay for, cancel the rest | List what I own | What you own, ready for insurance | After a car accident | What to do, their details, photos and a report | Explain the fine print | Terms and update emails in plain words
+
+===== empty-open
+application/pdf shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | empty.pdf | PDF file · 0 B | {↗  Open with} | {⇪  Share} | {Hex, selected} | {Strings} | Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update. | {Ask us to support this file type} | Ask us to support this file type | {Compute checksums} | Compute checksums
+
+===== empty-sign
+application/pdf shared: 0
+{Back} | Sign a PDF | Sign a PDF | Write your name with your finger | {Choose a PDF} | Choose a PDF | That PDF can't be opened. It may be damaged, or not really a PDF. Your file wasn't changed. | Example | Alex Sample | Dec 23, 2026 | Your signature and the date, placed on the line — the page stays sharp.
+
+===== broken-open
+image/jpeg shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | broken.jpg | JPEG image · 9.2 KB · 1600 × 1066px | {↗  Open with} | {⇪  Share} | {Image preview}
+
+===== broken-fit
+image/jpeg shared: 0
+{Back} | Fit under a size limit | Fit under a size limit | Shrink any file under an upload limit | broken.jpg | Now 9 KB | Where is it going? | {Email (Gmail, Outlook, Yahoo) · 25 MB} | {WhatsApp video · 16 MB} | {Discord · 10 MB} | {Job application · 5 MB} | {Most website forms · 2 MB, selected} | {US visa photo (DS-160) · 240 KB} | {Small photo upload · 100 KB} | {Signature upload · 50 KB} | Or the exact limit: | {10 MB} | {5 MB} | {2 MB, selected} | {1 MB} | {500 KB} | {200 KB} | {50 KB}
+
+===== locked-open
+application/pdf shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Bank letter (locked).pdf | PDF document · 4.4 KB | {↗  Open with} | {⇪  Share} | This PDF can't be opened on this phone's viewer.
+
+===== locked-off
+application/pdf shared: 0
+{Back} | Lock a PDF | Bank letter (locked).pdf | This PDF is locked. | Its current password | Tenzy saves a copy that opens without a password. You need the current password — this doesn't crack files. | {Remove password} | Remove password | Choose a different PDF
+
+[238 s]
