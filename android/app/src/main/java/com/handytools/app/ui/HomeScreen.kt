@@ -178,7 +178,7 @@ val TOOLS = listOf(
         listOf("memory","find","search","screenshot","screenshots","photos","wifi","password","code","confirmation","parking","where","receipt","remember","ask"),
         about = "Ask your own screenshots anything — the Wi-Fi password, a confirmation number, where you parked. Read on your phone, never uploaded."),
     HTool("parked", "Where I Parked", "Save & find your car", 0, 0,
-        listOf("park","parked","car","find","where","garage","lot","vehicle","location","walk back","pin"),
+        listOf("park","parked","car","find","where","garage","lot","vehicle","location","walk back","pin","meter","parking meter","paid parking"),
         about = "Drop a pin where you parked, then get the distance and a compass arrow back to your car later. Saved on your phone.",
         tint = Color(0xFF0284C7), vicon = Icons.Outlined.DirectionsCar),
     HTool("collage", "Collage", "Photos into one designed picture", 0, 0,
@@ -736,15 +736,13 @@ fun GroupScreen(route: String, entries: List<HTool>, onOpen: (String) -> Unit) {
         entries.forEach { t ->
             HCard(Modifier.fillMaxWidth().clickable { onOpen(t.route) }) {
                 Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val rowIcon = themedIconRes(t.route).let { if (it != 0) it else t.iconRes }
+                    val rowIcon = artRes(ART[t.route])
                     if (rowIcon != 0) {
                         Image(painterResource(rowIcon), null, Modifier.size(40.dp))
-                    } else if (t.vicon != null) {
-                        Icon(t.vicon, null, tint = HandyColors.Accent, modifier = Modifier.size(30.dp))
-                    }
+                    } else (routeIcon(t.route) ?: t.vicon)?.let { Icon(it, null, tint = HandyColors.Accent, modifier = Modifier.size(30.dp)) }
                     Spacer(Modifier.width(HandyTokens.Space12))
                     Column(Modifier.weight(1f)) {
-                        Text(com.handytools.app.I18n.t(t.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                        Text(com.handytools.app.I18n.t(HomeShelves.jobName(t.route) ?: t.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface)
                         Text(com.handytools.app.I18n.t(t.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     }

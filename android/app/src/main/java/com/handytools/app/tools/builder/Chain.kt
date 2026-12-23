@@ -476,7 +476,7 @@ object ChainTemplates {
     val listed: List<Chain> by lazy { all.filter { it.id !in retired } }
 
     val all: List<Chain> = listOf(
-        Chain("receipt-to-row", "Read a receipt into your expenses", listOf(Step(Block.READ_TEXT), Step(Block.PULL_RECEIPT))),
+        Chain("receipt-to-row", "List what's on a receipt", listOf(Step(Block.READ_TEXT), Step(Block.PULL_RECEIPT))),
         Chain("photo-under-2mb", "Shrink a photo to under 2 MB", listOf(Step(Block.SHRINK, mapOf("mb" to "2")))),
         Chain("safe-to-share", "Make a photo safe to share", listOf(Step(Block.STRIP_LOCATION))),
         Chain("card-to-contact", "Turn a business card into a contact", listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD))),

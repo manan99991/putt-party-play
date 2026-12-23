@@ -530,10 +530,10 @@ fun ToolHeader(title: String, subtitle: String) {
             Spacer(Modifier.height(HandyTokens.Space8))
             Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+                Text(com.handytools.app.I18n.t(title), fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 Spacer(Modifier.height(HandyTokens.Space4))
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
@@ -541,9 +541,9 @@ fun ToolHeader(title: String, subtitle: String) {
     }
     Column(Modifier.padding(bottom = HandyTokens.Space16)) {
         BackArrow(Modifier.offset(x = (-12).dp))
-        Text(title, style = MaterialTheme.typography.headlineMedium)
+        Text(com.handytools.app.I18n.t(title), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(HandyTokens.Space4))
-        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+        Text(com.handytools.app.I18n.t(subtitle), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
     }
 }
 
