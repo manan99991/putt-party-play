@@ -73,7 +73,8 @@ final class StrengthAudioTests: XCTestCase {
         let a = try file(tone(300, 6, 0.2)), b = try file(tone(500, 6, 0.2))
         guard case .success(let u) = await AudioMix.merge([a, b], blend: 2) else { return XCTFail() }
         let y = await sound(u); XCTAssertEqual(Double(y.count) / 44_100, 10, accuracy: 0.2)
-        let levels = stride(from: 1.0, to: 9, by: 0.5).map { dB(y[Int($0 * 44_100)..<Int(($0 + 0.4) * 44_100)]) }
+        var levels: [Double] = []
+        for half in 2..<18 { let from = half * 22_050; levels.append(dB(y[from..<(from + 17_640)])) }
         XCTAssertLessThan((levels.max() ?? 0) - (levels.min() ?? 0), 2.5, "\(levels)")
     }
 
