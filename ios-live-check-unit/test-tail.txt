@@ -1,40 +1,40 @@
-ENTRY|pdfredact|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|pdfpages|pdf|good|PASS|0.155|
-ENTRY|pdfpages|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|pdfconvert|pdf|good|PASS|0.260|
-ENTRY|pdfconvert|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|pdfsearchable|pdf|good|PASS|0.187|
-2026-12-23 03:08:05.383440-0600 HandyTools[12552:1648801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|pdfsearchable|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|pdfprotect|pdf|good|PASS|0.428|
-ENTRY|pdfprotect|pdf|damaged|PASS|0.004|Couldn't open that PDF.
-ENTRY|fitit|pdf|good|PASS|0.185|
-ENTRY|fitit|pdf|damaged|PASS|0.185|
-ENTRY|zipmaker|pdf|good|PASS|0.082|
-ENTRY|zipmaker|pdf|damaged|PASS|0.082|
-2026-12-23 03:08:42.569505-0600 HandyTools[12552:1650088] [] CVPixelBufferCreate returned err -6680. width 1200, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-ENTRY|scrub|image|good|PASS|0.218|
-ENTRY|scrub|image|damaged|PASS|0.043|
-ENTRY|fitit|image|good|PASS|0.186|
-ENTRY|fitit|image|damaged|n/a|0.000|
-ENTRY|formatfix|image|good|PASS|0.079|
-2026-12-23 03:09:04.506502-0600 HandyTools[12552:1652689] [] <<< FFR_Common >>> signalled err=-12847 at <>:4133
-ENTRY|formatfix|image|damaged|PASS|0.003|• How to use / That file couldn't be opened. It may be damaged.
-ENTRY|studio|image|good|PASS|0.218|
-ENTRY|studio|image|damaged|n/a|0.000|
-2026-12-23 03:09:33.972532-0600 HandyTools[12552:1652922] [default] CSU exception: Failed to create espresso context.
-ENTRY|sticker|image|good|PASS|0.008|
-ENTRY|sticker|image|damaged|n/a|0.000|
-2026-12-23 03:09:54.559062-0600 HandyTools[12552:1653833] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|animate|image|good|PASS|0.226|
-2026-12-23 03:10:03.683530-0600 HandyTools[12552:1653816] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-23 03:10:08.049527-0600 HandyTools[12552:1654613] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-23 03:10:08.289902-0600 HandyTools[12552:1654639] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-ENTRY|animate|image|damaged|n/a|0.000|
-2026-12-23 03:10:12.798197-0600 HandyTools[12552:1654613] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:10:12.827503-0600 HandyTools[12552:1654613] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-23 03:10:15.788383-0600 HandyTools[12552:1654977] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 03:10:15.788469-0600 HandyTools[12552:1654977] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-23 03:10:16.276486-0600 HandyTools[12552:1635486] [AVKit] Unable to get Enhance Dialogue enhancement level: need xpcConnection to access Enhance Dialogue preferences
-ENTRY|celebrate|image|good|PASS|0.534|
-ENTRY|celebrate|image|damaged|PASS|0.005|O Take a photo / Couldn't turn that photo into a video - try another.
+2026-12-23 03:19:50.963807-0600 HandyTools[12552:1671346] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:19:50.963879-0600 HandyTools[12552:1671346] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:19:50.969364-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:19:50.969446-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:19:50.969690-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:19:50.969800-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:19:50.970002-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:19:50.970147-0600 HandyTools[12552:1670493] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+MATRIX|pdf-listen|PASS|25.1s|
+2026-12-23 03:19:51.003870-0600 HandyTools[12552:1671360] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-23 03:19:51.004269-0600 HandyTools[12552:1635486] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-23 03:19:51.014851-0600 HandyTools[12552:1671362] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+DIAG| read-aloud speech: 0/5 sentences, 3s of audio in 25s
+2026-12-23 03:20:16.113564-0600 HandyTools[12552:1671358] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:20:16.113763-0600 HandyTools[12552:1671358] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:20:16.128910-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 03:20:16.129083-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 03:20:16.129194-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-23 03:20:16.129250-0600 HandyTools[12552:1671358] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-23 03:20:16.131078-0600 HandyTools[12552:1671865] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:20:16.131149-0600 HandyTools[12552:1671865] [AQ]        LoudnessManager.mm:1691  [static] IsHardwareSupported: no plist loaded, disallowing hardware
+2026-12-23 03:20:16.138941-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:20:16.139025-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:20:16.139162-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:20:16.139227-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:20:16.139403-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+2026-12-23 03:20:16.139474-0600 HandyTools[12552:1671358] [] (Fig) signalled err=-12482 at <>:125
+DIAG| read-aloud m4a: ok in 0s
+MATRIX|page-listen|PASS|25.2s|
+2026-12-23 03:20:16.189367-0600 HandyTools[12552:1671876] [] CVPixelBufferCreate returned err -6680. width 1300, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|whiteboard-email|PASS|1.2s|
+2026-12-23 03:20:17.406812-0600 HandyTools[12552:1671884] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+MATRIX|photo-words|PASS|0.6s|
+2026-12-23 03:20:17.994000-0600 HandyTools[12552:1671884] [] CVPixelBufferCreate returned err -6680. width 1500, height 900, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-23 03:20:18.538747-0600 HandyTools[12552:1670493] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+DIAG| read-aloud voice: com.apple.voice.super-compact.en-US.Samantha in 0s
+2026-12-23 03:20:18.539084-0600 HandyTools[12552:1635486] [AXCommon] Potential Structural Swift Concurrency Issue: unsafeForcedSync called from Swift Concurrent context.
+2026-12-23 03:20:18.540749-0600 HandyTools[12552:1671886] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
