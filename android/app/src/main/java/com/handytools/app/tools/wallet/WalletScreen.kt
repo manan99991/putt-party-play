@@ -62,7 +62,7 @@ fun WalletScreen() {
     var cards by remember { mutableStateOf(WalletStore.load(ctx)) }
     var adding by remember { mutableStateOf(false) }
     var showing by remember { mutableStateOf<Card?>(null) }
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val atLimit = !premium && cards.size >= Limits.FREE_WALLET_CARDS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {

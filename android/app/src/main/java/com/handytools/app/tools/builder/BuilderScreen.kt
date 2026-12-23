@@ -131,7 +131,7 @@ private fun defaults(b: Block): Map<String, String> = when (b) {
 @Composable
 fun BuilderScreen() {
     val ctx = LocalContext.current
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val openPaywall = com.handytools.app.ui.LocalOpenPaywall.current
     val mine = remember { mutableStateListOf<Chain>().also { it.addAll(ChainStore.load(ctx)) } }
     var editing by remember { mutableStateOf<Chain?>(null) }
@@ -466,7 +466,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
     // What the person said they start with, before there is a first step to tell us.
     var startChoice by remember { mutableStateOf<Kind?>(null) }
     val ctx = LocalContext.current
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val openPaywall = com.handytools.app.ui.LocalOpenPaywall.current
     val fitting = chain.end?.let { e -> Block.values().filter { e.feeds(it.takes) } } ?: startChoice?.let { BlockGoals.starting(it) } ?: emptyList()
     // Steps that fit here and that this phone can run, and the ones that fit but it can't.
@@ -884,7 +884,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     val busySince by run::busySince
     // What each result of a many-at-once run is called in the list: a photo, or a file.
     var noun by run::noun
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val openPaywall = com.handytools.app.ui.LocalOpenPaywall.current
     // A meme's words can be typed fresh for each run.
     val memeStep = remember(chain) { chain.steps.firstOrNull { it.block == Block.MEME } }

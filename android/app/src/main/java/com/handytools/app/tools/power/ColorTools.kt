@@ -33,11 +33,13 @@ object ColorTools {
 
     private val IDENT = floatArrayOf(1f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 1f)
 
-    /** Viénot/Brettel-style dichromat simulation in linear RGB (rows = output R,G,B), at full severity. */
+    /** How each kind of eye really sees, in linear light (rows = output R,G,B): Machado, Oliveira and Fernandes (2009) for red-
+     *  and green-weak eyes at full strength, Viénot, Brettel and Mollon (1999) for blue-weak. 22 Dec: these were rough numbers
+     *  that left red and green clearly apart, so the type check used pairs a colour-blind person CAN tell apart. */
     private fun sim(d: Deficiency): FloatArray = when (d) {
-        Deficiency.PROTAN -> floatArrayOf(0.567f, 0.433f, 0f, 0.558f, 0.442f, 0f, 0f, 0.242f, 0.758f)
-        Deficiency.DEUTAN -> floatArrayOf(0.625f, 0.375f, 0f, 0.700f, 0.300f, 0f, 0f, 0.300f, 0.700f)
-        Deficiency.TRITAN -> floatArrayOf(0.950f, 0.050f, 0f, 0f, 0.433f, 0.567f, 0f, 0.475f, 0.525f)
+        Deficiency.PROTAN -> floatArrayOf(0.152286f, 1.052583f, -0.204868f, 0.114503f, 0.786281f, 0.099216f, -0.003882f, -0.048116f, 1.051998f)
+        Deficiency.DEUTAN -> floatArrayOf(0.367322f, 0.860646f, -0.227968f, 0.280085f, 0.672501f, 0.047413f, -0.011820f, 0.042940f, 0.968881f)
+        Deficiency.TRITAN -> floatArrayOf(1f, 0.14461f, -0.14461f, 0f, 0.85924f, 0.14076f, 0f, 0.85924f, 0.14076f)
     }
 
     /** How a person with [d] at [severity] 0..1 sees colour (identity blended toward the dichromat matrix). */

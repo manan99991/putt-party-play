@@ -324,7 +324,7 @@ private fun schemeFor(t: ResolvedTokens) =
 @Composable
 fun HandyTheme(content: @Composable () -> Unit) {
     val ctx = LocalContext.current
-    val premium by com.handytools.app.HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     val stored = ThemeStore.selected.value ?: ThemeStore.load(ctx)
     // A free user (or a lapsed subscription) falls back to the free default (Aurora) if a Pro theme is stored.
     val active = if (!premium && stored.isPro) TenzyTheme.AURORA else stored

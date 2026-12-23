@@ -10,12 +10,27 @@ import android.graphics.Rect
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
+import androidx.media3.common.Effect
+import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.effect.BitmapOverlay
+import androidx.media3.effect.OverlayEffect
+import androidx.media3.effect.TextureOverlay
+import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.Effects
+import androidx.media3.transformer.Transformer
+import com.google.common.collect.ImmutableList
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -243,41 +258,102 @@ internal object ScrubberEngine {
         }
     }
 
+    /** The clean video in a file: [why] is null when it worked, [found] says whether anything was there to hide. */
+    data class Scrubbed(val why: String?, val found: Boolean)
+
     /**
-     * Sample [samples] frames across the clip, run face/text detection on each, and return the
-     * union of all regions in oriented-video pixel space.
+     * What was private, and where, at each moment that was looked at (in the video's own upright pixels).
      *
-     * TODO(video): this is a fixed/averaged detection — the same boxes are burned over the whole
-     * clip, so a subject that moves can slip out from behind a box. True per-frame tracking needs a
-     * frame-by-frame decode→detect→blur→re-encode pipeline (a custom GlEffect / frame processor);
-     * that is the follow-up. For now the boxes are solid redaction so whatever they cover is gone.
+     * 22 Dec: six moments were looked at in the whole clip and those boxes stayed put, so a number that came up in between, or
+     * a face that moved, was readable in a "clean" video. Now the clip is looked at five times a second, and what is seen is
+     * covered from a little before to a little after it was seen, along the way it moved: covering too much is the right mistake.
      */
-    suspend fun detectVideoBoxes(ctx: Context, uri: Uri, faces: Boolean, text: Boolean, samples: Int = 6): List<Rect> {
-        val info = videoInfo(ctx, uri) ?: return emptyList()
+    class Seen(looks: List<Pair<Double, List<Box>>>) {
+        data class Box(val l: Int, val t: Int, val r: Int, val b: Int) {
+            fun with(o: Box) = Box(minOf(l, o.l), minOf(t, o.t), maxOf(r, o.r), maxOf(b, o.b))
+            /** Near enough to be the same thing a moment later. */
+            fun near(o: Box): Boolean {
+                val dx = kotlin.math.abs((l + r) - (o.l + o.r)) / 2; val dy = kotlin.math.abs((t + b) - (o.t + o.b)) / 2
+                return dx <= maxOf(r - l, o.r - o.l) && dy <= 3 * maxOf(b - t, o.b - o.t)
+            }
+        }
+        private val looks = looks.sortedBy { it.first }
+        val found: Boolean get() = looks.any { it.second.isNotEmpty() }
+
+        fun at(t: Double): List<Box> {
+            val out = LinkedHashSet<Box>()
+            for ((when_, boxes) in looks) if (kotlin.math.abs(when_ - t) <= AROUND) out += boxes
+            // Between two looks (however far apart, when some couldn't be read): both, and the way from one to the other.
+            val k = looks.indexOfLast { it.first <= t }
+            val a = looks.getOrNull(k)?.second.orEmpty(); val b = looks.getOrNull(k + 1)?.second.orEmpty()
+            out += a; out += b
+            for (x in a) for (y in b) if (x.near(y)) out += x.with(y)
+            return out.toList()
+        }
+        companion object { const val EVERY = 0.2; const val AROUND = 0.45 }
+    }
+
+    /** Looks through the whole clip. Null when it couldn't be looked at properly: then nothing may be called clean. */
+    private suspend fun look(ctx: Context, uri: Uri, info: VideoInfo, faces: Boolean, text: Boolean, progress: (Float) -> Unit): Seen? {
         val r = MediaMetadataRetriever()
-        val out = ArrayList<Rect>()
+        val faceFinder = if (faces) FaceDetection.getClient(faceOptions) else null
+        val reader = if (text) TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) else null
         try {
             r.setDataSource(ctx, uri)
-            val durMs = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-            val n = samples.coerceAtLeast(1)
+            val seconds = (r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return null) / 1000.0
+            val k = minOf(1.0, 1920.0 / maxOf(info.width, info.height, 1)); val w = (info.width * k).toInt().coerceAtLeast(2); val h = (info.height * k).toInt().coerceAtLeast(2)
+            val n = maxOf(1, kotlin.math.ceil(seconds / Seen.EVERY).toInt())
+            val looks = ArrayList<Pair<Double, List<Seen.Box>>>(n)
             for (i in 0 until n) {
-                val tUs = if (durMs > 0) (durMs * 1000L * i) / n else 0L
-                val frame = try {
-                    r.getFrameAtTime(tUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-                } catch (_: Exception) { null } ?: continue
-                // Map detections on this (possibly rescaled) frame back into oriented-video coords.
-                val sx = info.width.toFloat() / frame.width
-                val sy = info.height.toFloat() / frame.height
-                if (faces) detectFaces(frame).forEach { out.add(scaleRect(it, sx, sy)) }
-                if (text) detectText(frame).forEach { out.add(scaleRect(it, sx, sy)) }
-                frame.recycle()
+                currentCoroutineContext().ensureActive()
+                val t = i * Seen.EVERY; val us = (t * 1e6).toLong()
+                val frame = runCatching {
+                    if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST, w, h) else r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST)
+                }.getOrNull()
+                if (frame != null) {
+                    val sx = info.width.toFloat() / frame.width; val sy = info.height.toFloat() / frame.height
+                    val img = InputImage.fromBitmap(frame, 0); val boxes = ArrayList<Rect>()
+                    faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
+                    reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }
+                    looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
+                    frame.recycle()
+                }
+                progress((i + 1f) / n)
             }
-        } catch (_: Exception) {
-            // fall through with whatever we gathered
+            // A few frames may not open; half of them missing means nobody really looked.
+            return if (looks.size * 2 >= n) Seen(looks) else null
+        } catch (e: CancellationException) { throw e
+        } catch (_: Exception) { return null
         } finally {
-            try { r.release() } catch (_: Exception) {}
+            runCatching { r.release() }; runCatching { faceFinder?.close() }; runCatching { reader?.close() }
         }
-        return out
+    }
+
+    /** The boxes over the video, changing with it. */
+    @androidx.annotation.OptIn(UnstableApi::class)
+    private class Cover(private val seen: Seen, private val w: Int, private val h: Int) : BitmapOverlay() {
+        private val clear = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
+        private var last: List<Seen.Box> = emptyList()
+        private var picture: Bitmap = clear
+        override fun getBitmap(presentationTimeUs: Long): Bitmap {
+            val now = seen.at(presentationTimeUs / 1e6)
+            if (now != last) { last = now; picture = overlayBitmap(w, h, now.map { Rect(it.l, it.t, it.r, it.b) }) ?: clear }
+            return picture
+        }
+    }
+
+    /** Looks through the clip, then writes it again with everything private covered and nothing hidden in the file. */
+    @androidx.annotation.OptIn(UnstableApi::class)
+    suspend fun scrubVideo(ctx: Context, src: Uri, out: File, faces: Boolean, text: Boolean, progress: (Float) -> Unit = {}): Scrubbed {
+        val info = withContext(Dispatchers.IO) { videoInfo(ctx, src) } ?: return Scrubbed("it couldn't be opened", false)
+        val seen = if (!faces && !text) Seen(emptyList()) else
+            withContext(Dispatchers.IO) { look(ctx, src, info, faces, text) { progress(it * 0.6f) } } ?: return Scrubbed("it couldn't be looked through", false)
+        val effects = ArrayList<Effect>()
+        if (seen.found) effects.add(OverlayEffect(ImmutableList.of<TextureOverlay>(Cover(seen, info.width, info.height))))
+        val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), effects)).build()
+        val why = VideoJob.run({ progress(0.6f + it * 0.4f) }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+        if (why != null) out.delete()
+        return Scrubbed(why, seen.found)
     }
 
     private fun scaleRect(r: Rect, sx: Float, sy: Float) = Rect(

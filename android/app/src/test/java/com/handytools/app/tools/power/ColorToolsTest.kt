@@ -36,6 +36,24 @@ class ColorToolsTest {
         }
     }
 
+    /** Judged by the published models of colour-blind sight, written out here and not taken from the app: Machado, Oliveira and
+     *  Fernandes (2009) for red- and green-weak eyes, Viénot, Brettel and Mollon (1999) for blue-weak. A pair in the check has to
+     *  vanish for the eye it is meant for, or that person passes as typical. */
+    @Test fun thePairsReallyVanishForTheEyeTheyAreMeantFor() {
+        val eye = mapOf(
+            ColorTools.Deficiency.PROTAN to floatArrayOf(0.152286f, 1.052583f, -0.204868f, 0.114503f, 0.786281f, 0.099216f, -0.003882f, -0.048116f, 1.051998f),
+            ColorTools.Deficiency.DEUTAN to floatArrayOf(0.367322f, 0.860646f, -0.227968f, 0.280085f, 0.672501f, 0.047413f, -0.011820f, 0.042940f, 0.968881f),
+            ColorTools.Deficiency.TRITAN to floatArrayOf(1f, 0.14461f, -0.14461f, 0f, 0.85924f, 0.14076f, 0f, 0.85924f, 0.14076f),
+        )
+        fun seen(m: FloatArray, c: FloatArray): FloatArray { val l = ColorTools.linear(c); return ColorTools.srgb(FloatArray(3) { m[it * 3] * l[0] + m[it * 3 + 1] * l[1] + m[it * 3 + 2] * l[2] }) }
+        for ((d, m) in eye) for (base in ColorTools.bases) {
+            val (a, b) = ColorTools.pair(d, base)
+            val typical = ColorTools.difference(a, b); val own = ColorTools.difference(seen(m, a), seen(m, b))
+            assertTrue("$d: a typical eye must see the odd one ($typical)", typical > 25f)
+            assertTrue("$d: the eye it is meant for still sees a difference of $own", own < 5f)
+        }
+    }
+
     @Test fun whichTypeCheckReadsTheMissedPairs() {
         val rounds = ColorTools.rounds(seed = 42L)
         assertEquals("two rounds per type", 6, rounds.size)

@@ -523,7 +523,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 }
             }
-            val premium by com.handytools.app.HandyApp.instance.billing.isPremium.collectAsState()
+            val premium = com.handytools.app.ToolsOpen.watch()
             // Three, one row (as on the iPhone since 21 Dec): Home stays on one screen. The rest are under All helpers.
             HomeShelves.mostLoved.take(3).chunked(3).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

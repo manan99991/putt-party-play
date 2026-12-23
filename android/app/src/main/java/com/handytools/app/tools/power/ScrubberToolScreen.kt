@@ -54,16 +54,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.media3.common.Effect
-import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.effect.BitmapOverlay
-import androidx.media3.effect.OverlayEffect
-import androidx.media3.effect.TextureOverlay
-import androidx.media3.transformer.EditedMediaItem
-import androidx.media3.transformer.Effects
-import androidx.media3.transformer.Transformer
-import com.google.common.collect.ImmutableList
 import com.handytools.app.tools.Share
 import com.handytools.app.ui.BigToggle
 import com.handytools.app.ui.Handy
@@ -199,19 +190,11 @@ fun ScrubberToolScreen() {
         val src = videoUri ?: return
         videoWorking = true; videoProgress = 0f; videoStatus = null; videoOut = null
         page.long {
-            val info = withContext(Dispatchers.IO) { ScrubberEngine.videoInfo(ctx, src) }
-            val rects = withContext(Dispatchers.IO) { ScrubberEngine.detectVideoBoxes(ctx, src, hideFaces, hideText) }
-            val overlayBmp = if (info != null) ScrubberEngine.overlayBitmap(info.width, info.height, rects) else null
-            val videoEffects = ArrayList<Effect>()
-            if (overlayBmp != null) {
-                val overlay: TextureOverlay = BitmapOverlay.createStaticBitmapOverlay(overlayBmp)
-                videoEffects.add(OverlayEffect(ImmutableList.of(overlay)))
-            }
             val out = File(ctx.cacheDir, "Scrubbed-${System.currentTimeMillis()}.mp4")
-            val edited = EditedMediaItem.Builder(MediaItem.fromUri(src)).setEffects(Effects(emptyList(), videoEffects)).build()
-            val why = VideoJob.run({ videoProgress = it }) { l -> Transformer.Builder(ctx).setMaxDelayBetweenMuxerSamplesMs(com.handytools.app.tools.power.VideoJob.PATIENCE_MS).addListener(l).build().also { it.start(edited, out.absolutePath) } }
+            val r = ScrubberEngine.scrubVideo(ctx, src, out, hideFaces, hideText) { videoProgress = it }
+            val why = r.why
             videoWorking = false; videoProgress = null
-            if (why == null) { videoOut = out; videoStatus = "Watch it through before you share it." }
+            if (why == null) { videoOut = out; videoStatus = if (r.found || (!hideFaces && !hideText)) "Watch it through before you share it." else "No faces or words were found to hide. The location and other hidden details are gone. Watch it before you share it." }
             else videoStatus = "Couldn't process this clip ($why). Try a shorter video."
         }
     }
@@ -362,7 +345,7 @@ fun ScrubberToolScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(
-                com.handytools.app.I18n.t("Heavy job — best for short clips. The detector samples frames and burns fixed boxes over the faces and text it finds, then re-encodes the clip so all metadata (including location) is dropped. One thing to know: the boxes don't track movement, so if a face or plate moves across the frame, size the box to cover its whole path — or redact a photo for pixel-exact control."),
+                com.handytools.app.I18n.t("Tenzy looks through the whole clip, covers the faces and words it finds and follows them as they move, and leaves out the location and other hidden details. A long clip takes a while. Watch it before you share it."),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary,
             )
             if (videoWorking) {

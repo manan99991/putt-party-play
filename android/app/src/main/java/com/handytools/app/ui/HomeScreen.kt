@@ -426,7 +426,7 @@ object ToolGate {
     /** A catalog tool that isn't in the free set — shows a lock for non-Pro users. */
     fun isPro(route: String): Boolean = route in CATALOG && route !in FREE && route !in METERED
     /** True when this route should show the unlock screen instead of the tool right now. */
-    fun locked(route: String): Boolean = isPro(route) && !HandyApp.instance.billing.isPremium.value
+    fun locked(route: String): Boolean = isPro(route) && !com.handytools.app.ToolsOpen.now()
 }
 
 /** Tools that aren't on the home grid but still render through PowerToolPage (e.g. opened from
@@ -492,7 +492,7 @@ fun letterSearchTools(raw: String): List<HTool> {
 
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit) {
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     var query by remember { mutableStateOf("") }
     val results = if (query.trim().isEmpty()) TOOLS else searchTools(query)
     // Test report TZ-06: saved, so opening a tool from Settings (or Build) and coming back lands on that same tab,
@@ -660,7 +660,7 @@ private fun auroraTile(route: String): List<Color> =
 private fun PowerToolCard(tool: HTool, height: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
     // Icon scales a little with the card so a shorter (fit-to-page) card still looks balanced.
     val iconSize = (height.value * 0.32f).coerceIn(34f, 54f).dp
-    val premium by HandyApp.instance.billing.isPremium.collectAsState()
+    val premium = com.handytools.app.ToolsOpen.watch()
     Box(
         Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(20.dp))
             .background(Color(0xFF0D0D16)).clickable(onClick = onClick)
