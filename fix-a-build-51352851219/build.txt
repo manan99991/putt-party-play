@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 6m 21s
+68 actionable tasks: 68 executed
+f311576 Capture's answer comes into view; a plan's or a table's title is a title; no 00:00 for a day without a time [skip ci]
