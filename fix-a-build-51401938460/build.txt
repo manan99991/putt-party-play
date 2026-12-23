@@ -1,0 +1,8 @@
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+
+> Task :app:mergeExtDexDebug
+--
+BUILD SUCCESSFUL in 5m 30s
+68 actionable tasks: 68 executed
+37cc0ee Tests: the long clip has a key frame each second and the short one its place, as phones write them [skip ci]
