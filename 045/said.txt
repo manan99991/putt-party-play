@@ -1,0 +1,12 @@
+video/mp4 shared: 0
+/dev/block/dm-40   8107484 7956984      3044 100% /data/user/0
+
+{Back} | Edit a video | {Your video} | Your video | 0:14 · 15.2 MB · 1920×1080 | Do one thing to it | {Shrink} | {Trim} | {To MP4, selected} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped. | {Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | Your phone is full, so there was no room to make it. Free up some space and try again. | Made on your phone — nothing is uploaded.
+image/jpeg shared: 0
+{Back} | 2 receipts | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | Read 2 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out} | Tap anything that isn't right and change it. | {Add 2 to my expense sheet} | Add 2 to my expense sheet | {Send 2 as Excel} | Send 2 as Excel | Make one PDF | Every photo a page, in this order | Make them smaller | Each one under 1 MB, easy to send
+/dev/block/dm-40   8107484 1359940   6600088  18% /data/user/0
+
+CRASH LOG: none
+None
+
+[90 s]
