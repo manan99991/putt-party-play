@@ -71,3 +71,5 @@ HandyToolsTests/AndroidFindsTests
 HandyToolsUITests/KeptWorkUITests
 HandyToolsUITests/ManyReceiptsUITests
 HandyToolsUITests/PurchaseScreenTests
+HandyToolsTests/ManyReceiptsTests
+HandyToolsUITests/FreshEyesUITests

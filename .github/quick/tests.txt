@@ -6,3 +6,5 @@ HandyToolsTests/SameFaultTests
 HandyToolsTests/ReceiptAITests
 HandyToolsTests/PaperKindTests
 HandyToolsTests/SheetPeriodTests
+HandyToolsTests/ManyReceiptsTests
+HandyToolsUITests/FreshEyesUITests

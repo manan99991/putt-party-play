@@ -116,4 +116,12 @@ import XCTest
         let u = ["a.jpg", "b.webp", "c.pdf", "d.pdf", "e.zip"].map { URL(fileURLWithPath: "/tmp/\($0)") }
         XCTAssertEqual(ManyFiles.groups(u).map { "\($0.kind.rawValue) \($0.files.count)" }, ["image 2", "document 2"])
     }
+
+    /// A damaged photo among good ones is named by its place, so it can be found again; the others are read all the same. (23 Dec)
+    func testThePhotoThatCouldntBeReadIsNamed() async throws {
+        let good = try XCTUnwrap(SampleAssets.receipt().jpegData(compressionQuality: 0.9))
+        let m = ManyReceipts(); m.start([.file(good, ext: "jpg"), .file(good.prefix(300), ext: "jpg")])
+        let end = Date().addingTimeInterval(90); while m.reading, Date() < end { try await Task.sleep(for: .milliseconds(200)) }
+        XCTAssertFalse(m.reading); XCTAssertEqual(m.entries.count, 1); XCTAssertEqual(m.unreadPhotos, [2])
+    }
 }
