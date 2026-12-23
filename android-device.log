@@ -1,220 +1,167 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.JoinedFaultsOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theReadyJobPutsTheReceiptInTheExpenseSheet
+com.handytools.app.StoreShotsTest:
+INSTRUMENTATION_STATUS: test=s7BuiltTool
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theReadyJobPutsTheReceiptInTheExpenseSheet
+INSTRUMENTATION_STATUS: test=s7BuiltTool
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theProductPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s5CleanScan
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theProductPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s5CleanScan
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=builtToolsShowTheRoughCutOutAndSwapIt
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=builtToolsShowTheRoughCutOutAndSwapIt
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 240000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s3SpaceFreed(StoreShotsTest.kt:106)
+
+INSTRUMENTATION_STATUS: stream=
+Error in s3SpaceFreed(com.handytools.app.StoreShotsTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 240000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s3SpaceFreed(StoreShotsTest.kt:106)
+
+INSTRUMENTATION_STATUS: test=s3SpaceFreed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aBuiltToolPutsTheReceiptInTheExpenseSheet
+INSTRUMENTATION_STATUS: test=s6FindMyPhone
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aBuiltToolPutsTheReceiptInTheExpenseSheet
+INSTRUMENTATION_STATUS: test=s6FindMyPhone
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=mediaStudioShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s4Scam
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=mediaStudioShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s4Scam
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=thePassportPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=thePassportPhotoShowsTheRoughCutOutAndSwapsIt
+INSTRUMENTATION_STATUS: test=s1FourReceiptsToExcel
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=remindMeIsAReminderAndNotAListOfTools
+INSTRUMENTATION_STATUS: test=s2FaceEffect
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=remindMeIsAReminderAndNotAListOfTools
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=8
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.tap(StoreShotsTest.kt:67)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:100)
+
+INSTRUMENTATION_STATUS: stream=
+Error in s2FaceEffect(com.handytools.app.StoreShotsTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.tap(StoreShotsTest.kt:67)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:100)
+
+INSTRUMENTATION_STATUS: test=s2FaceEffect
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
+INSTRUMENTATION_STATUS: test=s8HidePrivate
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.JoinedFaultsOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.StoreShotsTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: numtests=8
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPageFromANotificationIsOnTopAndThePreviewComesBack
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.HomeExtrasOnDeviceTest:
-INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=9
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPickedLanguageIsUsedAtOnceAndTheAppFollowsThePhoneAgain
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=10
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aJobStillGoingSaysSoOnlyWhileTheyAreAway
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=11
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=helpSaysTheThreeThingsAndCloses
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=12
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theWidgetsShowWhatsNextAndTheJobs
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=13
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLongPressOffersFourJobs
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=14
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aQuestionIsAnsweredFromWhatsKept
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.HomeExtrasOnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=15
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=alertsOpensThePhonesOwnPageForTenzy
+INSTRUMENTATION_STATUS: test=s8HidePrivate
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 90.515
+Time: 395.488
+There were 2 failures:
+1) s3SpaceFreed(com.handytools.app.StoreShotsTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 240000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.s3SpaceFreed(StoreShotsTest.kt:106)
+2) s2FaceEffect(com.handytools.app.StoreShotsTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.StoreShotsTest.until(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.until$default(StoreShotsTest.kt:66)
+	at com.handytools.app.StoreShotsTest.tap(StoreShotsTest.kt:67)
+	at com.handytools.app.StoreShotsTest.s2FaceEffect(StoreShotsTest.kt:100)
 
-OK (15 tests)
+FAILURES!!!
+Tests run: 8,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
