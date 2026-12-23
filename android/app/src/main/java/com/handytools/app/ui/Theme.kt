@@ -633,7 +633,7 @@ fun ChipRow(content: @Composable RowScope.() -> Unit) {
 @Composable
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun ChipFlow(modifier: Modifier = Modifier, horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(HandyTokens.Space8),
-             verticalAlignment: Alignment.Vertical = Alignment.CenterVertically, content: @Composable androidx.compose.foundation.layout.FlowRowScope.() -> Unit) {
+             verticalAlignment: Alignment.Vertical = Alignment.CenterVertically, content: @Composable RowScope.() -> Unit) {
     androidx.compose.foundation.layout.FlowRow(modifier, horizontalArrangement = horizontalArrangement,
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4, verticalAlignment)) { content() }
 }
