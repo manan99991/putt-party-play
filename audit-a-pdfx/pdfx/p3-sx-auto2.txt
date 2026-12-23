@@ -1,0 +1,26 @@
+            * {Back} @43,69,169,195
+            Sign PDF @441,101,639,162
+             {Page} @155,200,926,805
+            Drag to move. Tap one to pick it, then resize or remove it. @53,805,912,866
+            Size @53,899,117,960
+             {Remove} @933,898,996,961
+             {Your signature} @96,1067,363,1161
+             {Add signature} @400,1045,995,1182
+            Add signature @560,1083,836,1144
+             {Redo my signature} @85,1182,514,1298
+            Redo my signature @117,1210,482,1271
+             {Add date} @85,1319,529,1456
+            Add date @217,1357,398,1418
+             {Sign where it asks} @550,1319,995,1456
+            Sign where it asks @613,1340,932,1435
+            *[field]  @85,1477,753,1645
+            Name, initials or any text @127,1541,630,1602
+             {Add} @774,1493,995,1630
+            Add @843,1531,926,1592
+             {Initials on every page} @85,1645,566,1761
+            Initials on every page @117,1673,534,1734
+            Signed 3 places and dated 3. Check each page — drag anything that's off. @53,1814,1027,1936
+             {Sign & preview} @53,1968,1027,2105
+            Sign & preview @392,2006,688,2067
+             {Choose a different PDF} @53,2105,570,2221
+            Choose a different PDF @85,2133,538,2194

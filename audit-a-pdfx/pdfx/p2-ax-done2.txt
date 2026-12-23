@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Annotate PDF @390,101,691,162
+            Ready @53,208,196,273
+            1 mark · contract (marked up).pdf @53,273,603,334
+             {Preview} @53,360,1027,1620
+             {Share} @53,1652,1027,1789
+            Share @483,1690,598,1751
+             {Save to my files} @53,1810,1027,1947
+            Save to my files @386,1848,694,1909
+             {Start again} @53,1968,1027,2105
+            Start again @432,2006,648,2067
+             {Edit the marks} @53,2105,398,2221
+            Edit the marks @85,2133,366,2194

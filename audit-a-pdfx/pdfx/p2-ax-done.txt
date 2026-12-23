@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Annotate PDF @390,101,691,162
+            Annotate PDF @291,200,790,224
+            Highlight a line or draw on the page — the marks are written into the file. @95,235,985,351
+            Marked up — written into the page, and the words are still selectable. @53,420,1027,542
+            Ready @53,563,196,628
+            1 mark · contract (marked up).pdf @53,628,603,689
+             {Preview} @53,715,1027,1975
+             {Share} @53,2007,1027,2144
+            Share @483,2045,598,2106
+             {Save to my files} @53,2165,1027,2274
+            Save to my files @386,2203,694,2264

@@ -1,0 +1,110 @@
+===== pdfx part 1
+> pick contract.pdf
+> tool pdfredact
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> tap Find personal details
+> wait Boxed||Nothing personal|120
+  ok after 20.539s
+> sleep 2
+> drag 12|1850|12|700|40
+> sleep 1
+> shot rx-low
+  shot rx-low
+> tap Redact & preview
+> wait Edit the redactions||Couldn't|120
+  MISS wait 'Edit the redactions||Couldn't' after 124.25s
+> sleep 1
+> shot rx-done
+  shot rx-done
+> drag 12|1850|12|700|40
+> shot rx-done2
+  shot rx-done2
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-contract _redacted_.pdf 442214 bytes, type said application/pdf
+> sleep 3
+===== end pdfx part 1
+===== pdfx part 2
+> pick contract.pdf
+> tool pdfannotate
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> drag 230|1185|760|1185|40
+> sleep 1
+> drag 230|1250|760|1250|40
+> tap Draw
+> drag 300|1600|700|1750|40
+> sleep 1
+> shot ax-marked
+  shot ax-marked
+> drag 12|1850|12|700|40
+> shot ax-low
+  shot ax-low
+> tap Apply & preview
+> wait Edit the marks||Couldn't|60
+  MISS wait 'Edit the marks||Couldn't' after 60.04s
+> shot ax-done
+  shot ax-done
+> drag 12|1850|12|700|40
+> shot ax-done2
+  shot ax-done2
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p2-out1-contract _marked up_.pdf 4443 bytes, type said application/pdf
+> sleep 3
+===== end pdfx part 2
+===== pdfx part 3
+> pick contract.pdf
+> tool pdfsign
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> drag 12|1850|12|900|40
+> sleep 1
+> tap Draw your signature
+> sleep 1
+> drag 12|1850|12|900|40
+> sleep 1
+> shot sx-pad
+  shot sx-pad
+> drag 250|1000|500|1150|30
+> drag 500|1150|800|950|30
+> shot sx-drawn
+  shot sx-drawn
+> drag 12|1850|12|900|40
+> shot sx-low
+  shot sx-low
+> tap Use this signature||Done||Use it||Save signature
+> sleep 2
+> shot sx-ready
+  shot sx-ready
+> tap Sign where it
+> sleep 10
+> shot sx-auto
+  shot sx-auto
+> drag 12|1850|12|700|40
+> shot sx-auto2
+  shot sx-auto2
+> tap Sign & preview
+> wait Keep editing||Couldn't|60
+  ok after 0.789s
+> shot sx-done
+  shot sx-done
+> drag 12|1850|12|700|40
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-contract _signed_.pdf 44704 bytes, type said application/pdf
+> sleep 3
+> back
+> tool pdfsign
+> sleep 1
+> tap Choose a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> drag 12|1850|12|700|40
+> shot sx-again
+  shot sx-again
+===== end pdfx part 3

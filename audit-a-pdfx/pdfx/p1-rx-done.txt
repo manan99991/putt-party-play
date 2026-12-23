@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Redact PDF @414,101,666,162
+            Black out anything — the hidden text is destroyed, not just covered over. @95,200,985,230
+            Redacted — the hidden text is gone, not just covered. @53,299,937,360
+            Still readable in the file: rent, tenant. Make those boxes bigger and redact again. @53,376,1027,498
+            Ready @53,519,196,584
+            36 regions · contract (redacted).pdf @53,584,635,645
+             {Preview} @53,671,1027,1931
+             {Share} @53,1963,1027,2100
+            Share @483,2001,598,2062
+             {Save to my files} @53,2121,1027,2258
+            Save to my files @386,2159,694,2220
