@@ -1,0 +1,19 @@
+            * {Back} @43,69,169,195
+            Share & Connect @362,101,718,162
+            📄 @126,200,213,268
+            contract.pdf @285,200,506,226
+            4 KB @285,226,364,274
+             {📎 Choose file} @53,369,527,506
+            📎 Choose file @149,407,431,468
+             {🖼 Photo} @553,369,1027,506
+            🖼 Photo @700,407,880,468
+             {Scan to download} @291,574,790,1073
+            Scan on the other device, or open @268,1125,812,1173
+            http://10.0.2.16:34821/ @294,1173,786,1234
+            Waiting for the other device… @274,1292,807,1350
+             {Send another way (AirDrop, Nearby Share…)} @53,1382,1027,1519
+            Send another way (AirDrop, Nearby Share…) @116,1403,964,1498
+             {Stop sharing} @53,1540,1027,1677
+            Stop sharing @417,1578,664,1639
+            Both phones must be on the SAME Wi-Fi. On an iPhone, Safari may warn the link “isn't private/secure” — that's normal for a direct phone-to-phone link, not an error: tap “Show IP Address” if offered, then “Continue”, then “Download file”. Nothing is uploaded. @53,1709,1027,1949
+            The file is served straight from your phone and the mini server stops when you leave or tap Stop. Guest/public Wi-Fi often blocks phone-to-phone connections — if it won't connect, use “Send another way” for AirDrop, Nearby Share or a messaging app instead. @53,1981,1027,2221

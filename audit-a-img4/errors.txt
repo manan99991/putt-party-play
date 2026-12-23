@@ -1,0 +1,41 @@
+12-23 11:50:59.778 E/libc    ( 5386): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 11:50:59.778 E/libc    ( 5386): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 11:50:59.778 E/libc    ( 5386): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 11:50:59.778 E/libc    ( 5386): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 11:51:09.547 E/libc    (  417): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:51:11.911 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 11:51:12.118 E/libc    (  295): Access denied finding property "persist.camera.hdrplus.disable"
+12-23 11:52:04.591 E/libc    ( 6253): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:52:04.591 E/libc    ( 6253): Access denied finding property "service.adb.tls.port"
+12-23 11:53:01.861 E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000000d,api:4,p:418,c:351) queueBuffer: BufferQueue has been abandoned
+12-23 11:53:01.874 E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000000d,api:4,p:418,c:351) dequeueBuffer: BufferQueue has been abandoned
+12-23 11:53:01.890 E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000000d,api:4,p:418,c:351) queueBuffer: BufferQueue has been abandoned
+12-23 11:53:01.909 E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000000d,api:4,p:418,c:351) queueBuffer: BufferQueue has been abandoned
+12-23 11:53:01.946 E/BufferQueueProducer(  351): [SurfaceView - com.tenzy.toolkit/com.handytools.app.MainActivity#0](id:15f0000000d,api:4,p:418,c:351) queueBuffer: BufferQueue has been abandoned
+12-23 11:53:43.082 E/libc    ( 6253): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:53:43.087 E/libc    ( 6253): Access denied finding property "service.adb.tls.port"
+12-23 11:55:38.610 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 11:55:42.677 E/libc    (  417): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:56:13.826 E/libc    ( 6253): Access denied finding property "persist.adb.tls_server.enable"
+12-23 11:56:13.827 E/libc    ( 6253): Access denied finding property "service.adb.tls.port"
+12-23 11:57:03.853 E/libc    ( 6742): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-23 11:57:03.853 E/libc    ( 6742): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-23 11:57:03.853 E/libc    ( 6742): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-23 11:57:03.853 E/libc    ( 6742): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-23 11:57:06.305 E/native  ( 6755): E0000 00:00:1798027026.305734    6805 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 11:57:10.566 E/libc    (  417): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 11:57:12.223 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 11:57:12.546 E/libc    (  295): Access denied finding property "persist.camera.hdrplus.disable"
+12-23 12:00:44.573 E/libc    ( 6253): Access denied finding property "persist.adb.tls_server.enable"
+12-23 12:00:44.574 E/libc    ( 6253): Access denied finding property "service.adb.tls.port"
+12-23 12:05:49.636 E/libc    (  417): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:05:49.760 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:05:50.218 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:05:50.479 E/libc    (  295): Access denied finding property "persist.camera.hdrplus.disable"
+12-23 12:05:50.866 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:05:54.599 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:05:54.880 E/libc    (  295): Access denied finding property "persist.camera.hdrplus.disable"
+12-23 12:07:31.693 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:07:46.786 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"
+12-23 12:07:49.541 E/libc    (  417): The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-23 12:07:52.066 E/libc    (  295): Access denied finding property "persist.camera.profiler.open_close"

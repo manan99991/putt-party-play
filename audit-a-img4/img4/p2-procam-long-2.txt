@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+            Bright snow or beach @105,202,463,263
+            Bright scene — I've lifted the exposure so white stays white. @105,1298,975,1420
+            Brighter exposure so white looks white, not grey. @53,1488,793,1549
+             {Auto} @53,1555,222,1665
+             {Manual} @243,1555,457,1665
+             {Long exposure, selected} @478,1555,819,1665
+            Rest the phone on something still. Frames are stacked into one picture — water turns silky, lights leave trails. @53,1665,1027,1787
+             {1 s} @53,1772,190,1898
+             {2 s, selected} @211,1772,348,1898
+             {4 s} @369,1772,506,1898
+             {8 s} @527,1772,664,1898
+             {Start long exposure} @53,1908,1027,2045
+            Start long exposure @347,1946,734,2007
+            Everything stays on the phone. Manual ISO, shutter and focus work where the phone allows it; elsewhere Pro Camera stays automatic so you always get the shot. @53,2077,1027,2221

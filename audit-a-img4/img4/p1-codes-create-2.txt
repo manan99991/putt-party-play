@@ -1,0 +1,25 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+             {Text, selected} @53,200,214,212
+             {Link} @235,200,394,222
+             {Wi-Fi} @415,200,602,222
+             {Phone} @623,200,819,222
+             {SMS} @840,200,1004,222
+             {Email} @53,212,236,328
+             {Contact} @257,212,477,338
+             {Location} @498,212,733,338
+             {Many at once} @53,328,370,454
+            *[field]  @53,470,1027,638
+            Text @95,534,182,595
+            LOOK @58,702,150,745
+             {Classic, selected} @53,746,261,862
+             {Dots} @282,746,449,872
+             {Rounded} @470,746,710,872
+             {Colour} @731,746,931,872
+             {Scan me card} @53,862,370,988
+            Fill in the field above to build a QR code. @173,1327,908,1385
+             {Save to gallery} @53,1750,1027,1887
+            Save to gallery @429,1788,725,1849
+             {Share} @53,1908,1027,2045
+            Share @483,1946,598,2007
+            The code is generated on your phone. Wi-Fi codes carry the password in plain text — share them only with people you'd give the password to. @53,2077,1027,2221

@@ -1,0 +1,6 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+            Codes @432,495,649,596
+            Scan any QR or barcode, or create your own for text, links, Wi-Fi, contacts and more — generated right on your phone. @95,607,985,781
+             {Scan, selected} @53,835,222,961
+             {Create} @238,835,438,961

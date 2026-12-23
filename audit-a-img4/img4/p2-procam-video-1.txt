@@ -1,0 +1,9 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+            Pro Camera @333,495,747,596
+            Manual control of the camera sensor — ISO and shutter speed with a live preview — on phones that allow it, falling back to auto elsewhere. Photos save to your gallery. @95,607,985,839
+             {Photo} @53,893,242,1019
+             {Video, selected} @258,893,445,1019
+             {Guided shots} @461,893,775,1019
+            Everyday · 30 fps @105,1068,395,1129
+            The bright part is blown out — tap it to expose for it. @105,2164,975,2274

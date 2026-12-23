@@ -1,0 +1,28 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+            Codes @432,495,649,596
+            Scan any QR or barcode, or create your own for text, links, Wi-Fi, contacts and more — generated right on your phone. @95,607,985,781
+             {Scan} @53,835,222,961
+             {Create, selected} @238,835,438,961
+            WHAT TO ENCODE @58,1035,363,1078
+             {Text} @53,1079,214,1195
+             {Link} @235,1079,394,1205
+             {Wi-Fi, selected} @415,1079,602,1205
+             {Phone} @623,1079,819,1205
+             {SMS} @840,1079,1004,1205
+             {Email} @53,1195,236,1311
+             {Contact} @257,1195,477,1321
+             {Location} @498,1195,733,1321
+             {Many at once} @53,1311,370,1437
+            *[field] Lake Housey @53,1453,1027,1621
+            Network name (SSID) @95,1450,448,1498
+            *[field]  @53,1642,1027,1810
+            Password (leave blank for open) @95,1706,738,1767
+             {WPA/WPA2, selected} @53,1816,356,1942
+             {WEP} @377,1816,550,1942
+            LOOK @58,1990,150,2033
+             {Classic, selected} @53,2034,261,2150
+             {Dots} @282,2034,449,2160
+             {Rounded} @470,2034,710,2160
+             {Colour} @731,2034,931,2160
+             {Scan me card} @53,2150,370,2274

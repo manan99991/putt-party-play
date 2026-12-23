@@ -1,0 +1,22 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,137
+            *[field] Lake Housey @53,200,1027,266
+!! SMALL TARGET 974x66 Lake Housey
+            *[field]  @53,287,1027,455
+            Password (leave blank for open) @95,351,738,412
+             {WPA/WPA2, selected} @53,461,356,587
+             {WEP} @377,461,550,587
+            LOOK @58,635,150,678
+             {Classic, selected} @53,679,261,795
+             {Dots} @282,679,449,805
+             {Rounded} @470,679,710,805
+             {Colour} @731,679,931,805
+             {Scan me card} @53,795,370,921
+             {QR code} @251,1000,829,1578
+            Tested: a phone camera reads it @53,1662,568,1710
+             {Save to gallery} @53,1731,1027,1868
+            Save to gallery @429,1769,725,1830
+             {Share} @53,1889,1027,2026
+            Share @483,1927,598,1988
+            CARD FOR GUESTS @58,2100,367,2143
+             {Card for guests} @53,2159,1027,2274

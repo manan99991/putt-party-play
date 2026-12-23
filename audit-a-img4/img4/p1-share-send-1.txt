@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Share & Connect @362,101,718,162
+            Share & Connect @246,495,835,596
+            Make QR and Wi-Fi codes, and send files to a nearby device over your local network — no account, no cloud. @95,607,985,781
+             {Send a file, selected} @53,835,323,961
+             {Make QR} @339,835,581,961
+             {Scan} @597,835,766,961
+             {Wi-Fi} @782,835,969,961
+            Pick any file. The other device scans the code or opens the address — same Wi-Fi, no cable, no cloud. @116,1081,964,1255
+             {📎 Choose file} @53,1397,527,1534
+            📎 Choose file @149,1435,431,1496
+             {🖼 Photo} @553,1397,1027,1534
+            🖼 Photo @700,1435,880,1496
+            The file is served straight from your phone and the mini server stops when you leave or tap Stop. Guest/public Wi-Fi often blocks phone-to-phone connections — if it won't connect, use “Send another way” for AirDrop, Nearby Share or a messaging app instead. @53,1566,1027,1806

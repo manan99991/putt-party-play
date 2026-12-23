@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+            Everyday · 30 fps @105,247,395,308
+            The bright part is blown out — tap it to expose for it. @105,1343,975,1465
+            30 frames a second, steadied, exposure and focus follow what's in the middle. @53,1533,1027,1655
+             {Everyday, selected} @53,1656,299,1772
+             {Sports & kids} @320,1656,637,1782
+             {Low light} @658,1656,909,1782
+             {Interview} @53,1772,303,1898
+             {Walk & talk} @324,1772,614,1898
+             {Cinematic} @635,1772,894,1898
+             {Start recording} @53,1908,1027,2045
+            Start recording @393,1946,687,2007
+            Everything stays on the phone. Manual ISO, shutter and focus work where the phone allows it; elsewhere Pro Camera stays automatic so you always get the shot. @53,2077,1027,2221

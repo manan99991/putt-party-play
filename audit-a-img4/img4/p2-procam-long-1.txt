@@ -1,0 +1,18 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+             {Photo, selected} @53,244,242,370
+             {Video} @258,244,445,370
+             {Guided shots} @461,244,775,370
+            Bright snow or beach @105,419,463,480
+            Bright scene — I've lifted the exposure so white stays white. @105,1515,975,1637
+            Brighter exposure so white looks white, not grey. @53,1705,793,1766
+             {Auto} @53,1772,222,1882
+             {Manual} @243,1772,457,1882
+             {Long exposure, selected} @478,1772,819,1882
+            Rest the phone on something still. Frames are stacked into one picture — water turns silky, lights leave trails. @53,1882,1027,2004
+             {1 s} @53,1989,190,2115
+             {2 s, selected} @211,1989,348,2115
+             {4 s} @369,1989,506,2115
+             {8 s} @527,1989,664,2115
+             {Start long exposure} @53,2125,1027,2262
+            Start long exposure @347,2163,734,2224

@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+            Point the camera at any QR or barcode. It reads on your phone — nothing is uploaded. @53,1122,1027,1218
+             {Scan from image} @53,1239,1027,1376
+            Scan from image @376,1277,704,1338
+            RESULT · WI-FI @58,1440,297,1483
+            Network @90,1547,223,1590
+            Lake House @90,1590,303,1648
+            Security @90,1670,217,1713
+            WPA @90,1713,186,1771
+            Password @90,1793,241,1836
+            sunny-days-42 @90,1836,365,1894
+             {Copy password} @90,1916,441,2042
+             {Wi-Fi settings} @462,1916,799,2042
+             {Scan again} @53,2084,1027,2221
+            Scan again @434,2122,647,2183

@@ -1,0 +1,13 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,137
+!! SMALL TARGET 974x32 Save to gallery
+             {Save to gallery} @53,200,1027,232
+             {Share} @53,253,1027,390
+            Share @483,291,598,352
+            CARD FOR GUESTS @58,464,367,507
+             {Card for guests} @53,523,1027,1887
+             {Save} @53,1908,529,2045
+            Save @243,1946,339,2007
+             {Share} @550,1908,1027,2045
+            Share @731,1946,846,2007
+            The code is generated on your phone. Wi-Fi codes carry the password in plain text — share them only with people you'd give the password to. @53,2077,1027,2221

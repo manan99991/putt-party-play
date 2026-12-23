@@ -1,0 +1,16 @@
+            * {Back} @43,69,169,195
+            Share & Connect @362,101,718,162
+            Share & Connect @246,495,835,596
+            Make QR and Wi-Fi codes, and send files to a nearby device over your local network — no account, no cloud. @95,607,985,781
+             {Send a file} @53,835,323,961
+             {Make QR, selected} @339,835,581,956
+             {Scan} @597,835,766,961
+             {Wi-Fi} @782,835,969,961
+             {Text / link, selected} @53,956,310,1082
+             {Wi-Fi login} @331,956,616,1082
+             {Contact} @637,956,857,1082
+            *[field]  @53,1092,1027,1260
+            Text or URL @95,1156,334,1217
+             {Make QR} @53,1292,1027,1429
+            Make QR @451,1330,630,1391
+            Made on the phone. A Wi-Fi code lets guests join by scanning — the password never leaves the picture. @53,1461,1027,1557

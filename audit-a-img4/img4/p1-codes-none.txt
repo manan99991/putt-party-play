@@ -1,0 +1,10 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+            Codes @432,200,649,229
+            Scan any QR or barcode, or create your own for text, links, Wi-Fi, contacts and more — generated right on your phone. @95,240,985,414
+             {Scan, selected} @53,468,222,594
+             {Create} @238,468,438,594
+            Point the camera at any QR or barcode. It reads on your phone — nothing is uploaded. @53,1967,1027,2063
+             {Scan from image} @53,2084,1027,2221
+            Scan from image @376,2122,704,2183
+            No code found in that image — try another picture, or point the camera at it. @53,2253,1027,2274

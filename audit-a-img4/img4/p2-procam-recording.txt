@@ -1,0 +1,17 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+             {Photo} @53,200,242,226
+             {Video, selected} @258,200,445,226
+             {Guided shots} @461,200,775,226
+            ● 0:06 @105,275,212,336
+            The bright part is blown out — tap it to expose for it. @105,1371,975,1493
+            30 frames a second, steadied, exposure and focus follow what's in the middle. @53,1561,1027,1683
+             {Everyday, selected} @53,1684,299,1800
+             {Sports & kids} @320,1684,637,1810
+             {Low light} @658,1684,909,1810
+             {Interview} @53,1800,303,1926
+             {Walk & talk} @324,1800,614,1926
+             {Cinematic} @635,1800,894,1926
+             {Stop · 0:08} @53,1936,1027,2073
+            Stop · 0:08 @435,1974,646,2035
+            Everything stays on the phone. Manual ISO, shutter and focus work where the phone allows it; elsewhere Pro Camera stays automatic so you always get the shot. @53,2105,1027,2249

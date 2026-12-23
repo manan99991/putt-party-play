@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+             {Photo, selected} @53,244,242,370
+             {Video} @258,244,445,370
+             {Guided shots} @461,244,775,370
+            Bright snow or beach @105,419,463,480
+            Bright scene — I've lifted the exposure so white stays white. @105,1515,975,1637
+            Brighter exposure so white looks white, not grey. @53,1705,793,1766
+             {Auto, selected} @53,1772,222,1898
+             {Manual} @243,1772,457,1898
+             {Long exposure} @478,1772,819,1898
+             {Take the best bright-scene shot} @53,1908,1027,2045
+            Take the best bright-scene shot @233,1946,847,2007
+            Everything stays on the phone. Manual ISO, shutter and focus work where the phone allows it; elsewhere Pro Camera stays automatic so you always get the shot. @53,2077,1027,2221

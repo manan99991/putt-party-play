@@ -1,0 +1,14 @@
+            * {Back} @43,69,169,195
+            Codes @474,101,606,162
+             {QR code} @251,200,829,223
+            Tested: a phone camera reads it @53,307,568,355
+             {Save to gallery} @53,376,1027,513
+            Save to gallery @429,414,725,475
+             {Share} @53,534,1027,671
+            Share @483,572,598,633
+            CARD FOR GUESTS @58,745,367,788
+             {Card for guests} @53,804,1027,2168
+             {Save} @53,2189,529,2274
+            Save @243,2227,339,2274
+             {Share} @550,2189,1027,2274
+            Share @731,2227,846,2274

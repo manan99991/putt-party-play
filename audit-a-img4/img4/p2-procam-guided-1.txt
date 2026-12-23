@@ -1,0 +1,20 @@
+            * {Back} @43,69,169,195
+            Pro Camera @415,101,665,162
+            Pro Camera @333,495,747,596
+            Manual control of the camera sensor — ISO and shutter speed with a live preview — on phones that allow it, falling back to auto elsewhere. Photos save to your gallery. @95,607,985,839
+             {Photo} @53,893,242,1019
+             {Video} @258,893,445,1019
+             {Guided shots, selected} @461,893,775,1019
+            Pick a job — the camera walks you round every angle that matters, stamps each photo with what it shows and when, and makes one dated PDF. @53,1029,1027,1212
+            Rental car check @85,1281,423,1342
+            Every side, the wheels, mileage and fuel — before you drive off @85,1342,995,1464
+            12 shots @85,1464,219,1525
+            Moving in or out @85,1611,418,1672
+            Room by room, so the deposit comes back @85,1672,719,1733
+            10 shots @85,1733,219,1794
+            Something to sell @85,1880,446,1941
+            Every angle buyers ask for, and any flaws shown honestly @85,1941,959,2002
+            6 shots @85,2002,198,2063
+            Parcel arrived damaged @85,2149,572,2210
+            Proof for the seller or courier @85,2210,520,2271
+            5 shots @85,2271,198,2274

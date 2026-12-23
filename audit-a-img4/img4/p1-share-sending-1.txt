@@ -1,0 +1,21 @@
+            * {Back} @43,69,169,195
+            Share & Connect @362,101,718,162
+            Share & Connect @246,495,835,596
+            Make QR and Wi-Fi codes, and send files to a nearby device over your local network — no account, no cloud. @95,607,985,781
+             {Send a file, selected} @53,835,323,961
+             {Make QR} @339,835,581,961
+             {Scan} @597,835,766,961
+             {Wi-Fi} @782,835,969,961
+            📄 @126,1041,213,1134
+            contract.pdf @285,1034,506,1092
+            4 KB @285,1092,364,1140
+             {📎 Choose file} @53,1235,527,1372
+            📎 Choose file @149,1273,431,1334
+             {🖼 Photo} @553,1235,1027,1372
+            🖼 Photo @700,1273,880,1334
+             {Scan to download} @291,1440,790,1939
+            Scan on the other device, or open @268,1991,812,2039
+            http://10.0.2.16:34821/ @294,2039,786,2100
+            Waiting for the other device… @274,2158,807,2216
+             {Send another way (AirDrop, Nearby Share…)} @53,2248,1027,2274
+            Send another way (AirDrop, Nearby Share…) @116,2269,964,2274
