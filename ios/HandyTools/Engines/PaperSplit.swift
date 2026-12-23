@@ -27,6 +27,7 @@ enum PaperSplit {
     static func read(_ img: UIImage, of kind: Of) -> [(picture: UIImage, text: String)] {
         let (page, ocr) = ChainText.readPage(img)
         let all = pieces(page, ocr: ocr, of: kind)
+        print("DIAG| papers: photo \(Int(img.size.width))x\(Int(img.size.height)), read \(Int(page.size.width))x\(Int(page.size.height)), \(ocr.count) lines, \(all.count) \(kind)")
         guard all.count > 1 else { return [(img, ChainText.documentText(ocr))] }
         return all.map { ($0, ChainText.documentText(DocEngine.recognize($0))) }.filter { !$0.text.isEmpty }
     }

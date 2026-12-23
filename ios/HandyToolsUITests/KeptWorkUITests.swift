@@ -10,7 +10,9 @@ final class KeptWorkUITests: XCTestCase {
         app.buttons["page-back"].firstMatch.tap()
         XCTAssertTrue(app.textFields["describe-field"].firstMatch.waitForExistence(timeout: 10) || app.textViews["describe-field"].firstMatch.exists, "Home didn't come back")
         sleep(secs)
-        app.open(URL(string: "tenzy://tool/\(tool)")!)
+        // Through the phone, as a widget does: app.open() starts Tenzy afresh, and this is about closing a page and not the app.
+        XCUIDevice.shared.system.open(URL(string: "tenzy://tool/\(tool)")!)
+        let ask = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"]; if ask.waitForExistence(timeout: 3) { ask.tap() }
     }
 
     func testRedactBoxesAreStillThereAfterBack() {

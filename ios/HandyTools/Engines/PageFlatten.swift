@@ -314,7 +314,13 @@ enum PageFlatten {
         for s in squares where s.shades.filter({ abs($0 - paper) <= 14 }).count >= 40 && s.shades.filter({ abs($0 - paper) > 30 }).count >= 3 {
             if s.kept { kept += 1 } else { left += 1 }
         }
-        return left < 8 || left * 3 <= kept
+        guard left < 8 || left * 3 <= kept else { return false }
+        // Another paper beside this one (a second receipt, more business cards) can be another shade: lines of writing are counted too.
+        let r = VNDetectTextRectanglesRequest()
+        guard VNImageRequestHandler(cgImage: cg, orientation: .up).surely(r) else { return true }
+        var on = 0, off = 0
+        for t in r.results ?? [] { let b = t.boundingBox; if inside(b.midX * CGFloat(w), (1 - b.midY) * CGFloat(h)) { on += 1 } else { off += 1 } }
+        return off < 4 || off * 3 <= on
     }
 
     /// A real page: covers 25–97 % of the photo (all of it means it's already a clean page or a full-frame scan).

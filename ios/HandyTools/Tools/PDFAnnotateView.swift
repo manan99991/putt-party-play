@@ -36,7 +36,7 @@ struct PDFAnnotateView: View {
     var body: some View {
         ToolPage(title: "Annotate PDF",
                  subtitle: "Highlight a line or draw on the page — the marks are baked into the file.",
-                 working: working) {
+                 footer: pages.isEmpty || result != nil ? nil : AnyView(finish), working: working) {
             VStack(spacing: HandySpacing.s16) {
                 if pages.isEmpty {
                     pickCard
@@ -53,6 +53,14 @@ struct PDFAnnotateView: View {
         .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
         .onAppear { if Launch.sample, pages.isEmpty { loadSample() } }
         .handoff("pdfannotate") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
+    }
+
+    /// Always in reach: a finger on the page draws, so the page can't be scrolled by it to get to a button below.
+    private var finish: some View {
+        Button { runAnnotate() } label: {
+            Label(L("Apply & preview"), systemImage: "eye.fill").frame(maxWidth: .infinity)
+        }.primaryButton().disabled(markCount == 0 || working).accessibilityIdentifier("annotate-run")
+            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8).background(.ultraThinMaterial)
     }
 
     // MARK: - Pick
@@ -93,9 +101,6 @@ struct PDFAnnotateView: View {
                 Text(markCount == 1 ? L("1 mark") : "\(markCount) " + L("marks"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
-            Button { runAnnotate() } label: {
-                Label(L("Apply & preview"), systemImage: "eye.fill").frame(maxWidth: .infinity)
-            }.primaryButton().disabled(markCount == 0)
         }
     }
 

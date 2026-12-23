@@ -1,6 +1,6 @@
-APP PRIVACY LABEL: no ads, no ad SDK, no IDFA, no ATT prompt; the developer collects no data.
+APP PRIVACY LABEL (5.1.2(i)): this version has no ads, no ad SDK, no IDFA, no ATT prompt and collects no data. The label still shows Device ID used for tracking because live version 1.2.45 contains NSUserTrackingUsageDescription, and App Store Connect refuses the change until that version is replaced. We will set it to "Data Not Collected" as soon as this version is live.
 
-No account or login is required. Review devices use a sandbox receipt, so every tool opens without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. Three tabs: Home ("See all" lists every tool by job), My stuff, Settings. Settings > "I run a small business" adds Business tools (invoices: 3 a month free).
+No account or login is required. Review devices use a sandbox receipt, so every tool opens without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. Home > "See all" lists every tool. Settings > "I run a small business" adds Business tools.
 
 HOW THE APP WORKS
 Everyday tools are free (Flashlight, Find My Phone, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, Scan, What is this?, Read a menu, Sign a PDF, Make a sticker, Find my car). The rest are Tenzy Pro and show a lock for free users.
@@ -11,16 +11,16 @@ TENZY PRO (in-app subscription)
 
 PERMISSIONS (processed on-device unless noted)
 - Contacts: merge duplicates, .vcf backup, copy between the user's own accounts.
-- Microphone: Audio Lab, Voice to Notes, Translate's voice mode, video sound, Find My Phone. Only when the user starts it.
-- Camera: Scan, Measure, Pro Camera, Identify, See & Read, and "Take a photo" / "Record" in photo and video tools. Only when tapped.
+- Microphone: Audio Lab, Voice to Notes, Translate's voice mode, video sound, Find My Phone. Only when started.
+- Camera: Scan, Measure, Pro Camera, Identify, See & Read, and photo and video tools. Only when tapped.
 - Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on.
 - Apple Music: "Add music" uses non-protected songs on the phone.
-- Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).
+- Motion: level and compass in Measure; when a drive ends, for automatic parking (if switched on).
 - Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times, street names and places nearby (Apple Maps). Always: one opt-in feature, below.
 - Speech Recognition: on-device; Apple's speech service only for a language with no on-device model.
-- Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, keeps listening on-device for a whistle (orange mic dot shown, nothing recorded) and stops after the time chosen.
-- Face ID: unlocks the Vault; stops Phone Guard.
-- Notifications: only reminders the user turns on (medicines, birthdays, Morning Summary, parking meter, Price Watch, bills, autoruns, tool reminders), each with a Test run.
+- Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, listens on-device for a whistle (orange mic dot shown, nothing recorded) and stops after the time chosen.
+- Face ID: Vault; stops Phone Guard.
+- Notifications: only reminders the user turns on.
 - Background: Refresh runs alerts and Price Watch; Processing finishes the photo index while charging. Nothing is sent, added or deleted until the user taps.
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives; What Am I Agreeing To? opens the terms page given or linked. Address lookups go to Apple Maps.
 - Calendar: plans open the system's event editor; nothing is read.

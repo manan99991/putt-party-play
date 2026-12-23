@@ -2,11 +2,9 @@ HandyToolsTests/PageCutTests
 HandyToolsTests/PaperSplitTests
 HandyToolsTests/SameFaultTests
 HandyToolsUITests/KeptWorkUITests
+HandyToolsTests/NoTrackingTests
 HandyToolsTests/ManyReceiptsTests
-HandyToolsTests/PlannerCorpusTests
-HandyToolsTests/PlanCompleteTests
-HandyToolsTests/PlannerSplitTests
-HandyToolsTests/EngineTests
+HandyToolsUITests/PurchaseScreenTests
+HandyToolsTests/ScrubberStyleTests
 HandyToolsUITests/ManyReceiptsUITests
-HandyToolsTests/ChainRunnerTests
 HandyToolsTests/FlowMatrixTests

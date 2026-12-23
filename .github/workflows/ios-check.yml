@@ -35,6 +35,8 @@ jobs:
         run: bash ../.github/tools/one-share-button.sh
       - name: No wait without a limit
         run: python3 ../.github/tools/no-endless-wait.py
+      - name: No ads, no tracking, nothing collected
+        run: python3 ../.github/tools/no-tracking.py
       - name: Select newest Xcode
         # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
         # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
@@ -209,6 +211,30 @@ jobs:
             tail -25 smoke.log | grep -vaE "DVTPlugIn|DVTCoreDevice|CoreDevice\.framework|Symbol not found|Referenced from|Expected in|dlopen|NSLocalized|prerequisite|could.* be loaded|^\s*$" | tail -12 | sed 's/^/::error::smoke: /'
             exit 1
           fi
+      # Apple reviews on an iPad (iPad Air 11-inch M3, 23 Dec): the purchase screen, Settings and the pages the notes name, there too.
+      - name: iPad, the purchase screen and first pages
+        if: ${{ !cancelled() }}
+        timeout-minutes: 40
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -o pipefail
+          xcrun simctl shutdown "$SIM_UDID" 2>/dev/null || true
+          PAD=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]; c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPad")]
+          c.sort(key=lambda x:(x["name"]!="iPad Air 11-inch (M3)", "iPad Air 11" not in x["name"], "iPad Air" not in x["name"], x["name"])); print(c[0]["udid"] if c else "")')
+          [ -n "$PAD" ] || PAD=$(xcrun simctl create "Tenzy iPad" com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3)
+          xcrun simctl list devices | grep "$PAD" | sed 's/^/iPad: /'
+          xcrun simctl shutdown "$PAD" 2>/dev/null || true; xcrun simctl erase "$PAD" || true; xcrun simctl boot "$PAD" || true; xcrun simctl bootstatus "$PAD" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$PAD" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          D="$PWD/ipad"; rm -rf "$D"; mkdir -p "$D"
+          TEST_RUNNER_LOOKS_DIR="$D" xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$PAD" \
+            -only-testing:HandyToolsUITests/PurchaseScreenTests -only-testing:HandyToolsUITests/ToolSmokeTests/testPaywallAndSettingsRender -only-testing:HandyToolsTests/NoTrackingTests \
+            2>&1 | tee ipad.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+          xcrun simctl shutdown "$PAD" 2>/dev/null || true
+          (cd .. && bash .github/publish-log.sh ios-ipad "$D") || true
+          grep -E "error: -\[" ipad.log | sort -u | head -20 | sed 's/^/::error::iPad: /' || true
+          grep -q "TEST EXECUTE SUCCEEDED" ipad.log || { tail -5 ipad.log | sed 's/^/::error::ipad: /'; exit 1; }
       - name: Publish build log
         if: always()
         working-directory: .

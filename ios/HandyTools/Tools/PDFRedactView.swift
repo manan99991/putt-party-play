@@ -26,6 +26,7 @@ struct PDFRedactView: View {
     var body: some View {
         ToolPage(title: "Redact PDF",
                  subtitle: "Black out anything — the hidden text is destroyed, not just covered over.",
+                 footer: pages.isEmpty || result != nil ? nil : AnyView(finish),
                  working: working) {
             VStack(spacing: HandySpacing.s16) {
                 if pages.isEmpty {
@@ -81,10 +82,15 @@ struct PDFRedactView: View {
                 HStack { if finding { BusySpinner() }; Label(L("Find personal details for me"), systemImage: "sparkle.magnifyingglass") }.frame(maxWidth: .infinity)
             }.secondaryButton().disabled(finding).accessibilityIdentifier("redact-find")
             if let foundNote { Text(L(foundNote)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
-            Button { runRedact() } label: {
-                Label(L("Redact & preview"), systemImage: "eye.slash.fill").frame(maxWidth: .infinity)
-            }.primaryButton().disabled(boxCount == 0)
         }
+    }
+
+    /// Always in reach: a finger on the page draws, so the page can't be scrolled by it to get to a button below.
+    private var finish: some View {
+        Button { runRedact() } label: {
+            Label(L("Redact & preview"), systemImage: "eye.slash.fill").frame(maxWidth: .infinity)
+        }.primaryButton().disabled(boxCount == 0 || working).accessibilityIdentifier("redact-run")
+            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8).background(.ultraThinMaterial)
     }
 
     private var pager: some View {

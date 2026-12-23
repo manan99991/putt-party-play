@@ -38,7 +38,8 @@ struct ScrubView: View {
     private var textCount: Int { boxes.filter { $0.kind == .text }.count }
 
     var body: some View {
-        ToolPage(title: "Privacy Scrubber", subtitle: "Strip hidden location data and black out faces or text — in a photo or a video, permanently.", working: working) {
+        ToolPage(title: "Privacy Scrubber", subtitle: "Strip hidden location data and black out faces or text — in a photo or a video, permanently.",
+                 footer: original == nil || result != nil ? nil : AnyView(makeButton.padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8).background(.ultraThinMaterial)), working: working) {
             HowTo("scrub", [
                 "Pick a photo or video to clean before you share it.",
                 "It strips location and camera data and auto-selects faces plus personal text — plates, phone numbers, emails, IDs.",
@@ -200,13 +201,17 @@ struct ScrubView: View {
 
             if !store.isPremium { QuotaChip(name: "scrub", limit: Limits.freeScrubPerDay).environmentObject(store) }
             if overQuota { LimitReachedBanner(message: "You've scrubbed today's \(Limits.freeScrubPerDay) free photos.") }
-            Button { make() } label: {
-                HStack {
-                    if working { BusySpinner().tint(.white) }
-                    Label(L(boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)"), systemImage: "checkmark.shield")
-                }.frame(maxWidth: .infinity)
-            }.primaryButton().disabled(overQuota || detecting || working)
+            if result != nil { makeButton }
         }
+    }
+    /// Kept in reach under the page until there is a copy: a finger on the photo draws, and the photo fills the width.
+    private var makeButton: some View {
+        Button { make() } label: {
+            HStack {
+                if working { BusySpinner().tint(.white) }
+                Label(L(boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)"), systemImage: "checkmark.shield")
+            }.frame(maxWidth: .infinity)
+        }.primaryButton().disabled(overQuota || detecting || working)
     }
 
     @ViewBuilder private func videoPanel(_ url: URL) -> some View {

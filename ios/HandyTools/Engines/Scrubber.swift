@@ -62,7 +62,8 @@ enum Scrubber {
     static func faces(in image: UIImage) -> [CGRect] {
         guard let cg = image.normalizedUp().cgImage else { return [] }
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([hr])
+        // Asked until it has really looked: Vision can refuse for a moment, and "no faces" then would leave one showing.
+        _ = VNImageRequestHandler(cgImage: cg, orientation: .up).surely(hr)
         var rects = thoroughFaces(cg).map { $0.insetBy(dx: -$0.width * 0.12, dy: -$0.height * 0.14) }
         // Safety net: a face the detector missed is still a person the body detector found — cover the
         // head region (the top of the upper body) so nobody is left showing.
@@ -82,7 +83,7 @@ enum Scrubber {
     static func thoroughFaces(_ cg: CGImage) -> [CGRect] {
         func detect(_ img: CGImage, orientation: CGImagePropertyOrientation = .up) -> [CGRect] {
             let r = VNDetectFaceRectanglesRequest(); r.revision = VNDetectFaceRectanglesRequestRevision3
-            try? VNImageRequestHandler(cgImage: img, orientation: orientation).look([r])
+            _ = VNImageRequestHandler(cgImage: img, orientation: orientation).surely(r)
             return (r.results ?? []).filter { $0.confidence > 0.5 }.map { flip($0.boundingBox) }
         }
         var found = detect(cg)
