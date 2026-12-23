@@ -1,5 +1,6 @@
 package com.handytools.app.tools.builder
 
+import com.handytools.app.tools.SavedList
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -76,16 +77,12 @@ object OwnReminders {
         Schedule(said.hour, said.minute, said.days))
 
     fun load(ctx: Context): List<Reminder> {
-        val raw = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: return emptyList()
-        return runCatching {
-            val a = JSONArray(raw)
-            (0 until a.length()).map { i ->
-                val o = a.getJSONObject(i)
+        return SavedList.parse(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null), this::one)
+    }
+    private fun one(o: JSONObject): Reminder {
                 val days = o.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } } ?: emptyList()
-                Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
+                return Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
                     Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "builder"))
-            }
-        }.getOrDefault(emptyList())
     }
 
     private fun save(ctx: Context, all: List<Reminder>) {
@@ -96,7 +93,8 @@ object OwnReminders {
                 put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
             })
         }
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, a.toString()).apply()
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        p.edit().putString(KEY, SavedList.keeping(p.getString(KEY, null), a, this::one).toString()).apply()
     }
 
     fun add(ctx: Context, r: Reminder) { save(ctx, (load(ctx) + r).takeLast(LIMIT)); sync(ctx) }

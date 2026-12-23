@@ -61,7 +61,12 @@ object DiaryStore {
         val raw = if (f.exists()) runCatching {
             val b = f.readBytes(); val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.DECRYPT_MODE, hw, GCMParameterSpec(128, b.copyOfRange(0, 12))); c.doFinal(b, 12, b.size - 12)
-        }.getOrNull() else null
+        }.getOrElse { e ->
+            // Only a key made on another phone is set aside. Anything else (the phone's key store busy or locked) can pass, and a new
+            // key now would make every earlier day unreadable for good: nothing is saved instead, and the next try can work.
+            if (com.handytools.app.tools.Keys.onlyForNow(e)) throw e
+            null
+        } else null
         val k = raw ?: ByteArray(32).also { SecureRandom().nextBytes(it) }.also { fresh ->
             if (f.exists()) f.renameTo(File(dir(ctx), ".key-" + System.currentTimeMillis()))
             val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, hw); f.writeBytes(c.iv + c.doFinal(fresh))
@@ -100,6 +105,8 @@ object DiaryStore {
     /** One tap: today's mood (the latest tap wins). */
     fun log(ctx: Context, mood: DayDiary.Mood, now: Long = System.currentTimeMillis(), note: Note? = null): Day? = runCatching {
         val k = DayDiary.key(DayDiary.diaryDay(now))
+        // A day that's there but can't be opened is put aside, never written over.
+        file(ctx, k).let { f -> if (f.exists() && day(ctx, k) == null) check(f.renameTo(File(dir(ctx), "$k.unread-$now"))) }
         val d = (day(ctx, k) ?: Day(k, mood)).let { it.copy(mood = mood, updated = now, notes = it.notes + listOfNotNull(note)) }
         file(ctx, k).writeBytes(seal(ctx, toJson(d).toString().toByteArray()))
         d

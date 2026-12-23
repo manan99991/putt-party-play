@@ -138,7 +138,8 @@ fun VaultScreen() {
     }
 
     val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
+        if (r.resultCode == android.app.Activity.RESULT_OK && !VaultStore.ready(ctx)) toast = I18n.t("The Vault can't be opened right now. Everything in it is still there: try again in a moment.")
+        else if (r.resultCode == android.app.Activity.RESULT_OK) { unlocked = true; reload() } else toast = I18n.t("Still locked.")
     }
     @Suppress("DEPRECATION")
     fun unlock() {

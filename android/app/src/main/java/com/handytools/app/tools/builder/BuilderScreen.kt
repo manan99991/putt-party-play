@@ -64,13 +64,10 @@ import java.io.File
 /** Saved chains, kept on the phone as JSON. */
 object ChainStore {
     private const val FILE = "builder-chains.json"
-    fun load(ctx: Context): List<Chain> = runCatching {
-        val a = JSONArray(File(ctx.filesDir, FILE).readText())
-        (0 until a.length()).mapNotNull { Chain.fromJson(a.getJSONObject(it)) }
-    }.getOrDefault(emptyList())
+    fun load(ctx: Context): List<Chain> = com.handytools.app.tools.SavedList.read(File(ctx.filesDir, FILE), Chain::fromJson)
 
     fun save(ctx: Context, chains: List<Chain>) {
-        runCatching { File(ctx.filesDir, FILE).writeText(JSONArray().also { a -> chains.forEach { a.put(it.toJson()) } }.toString()) }
+        com.handytools.app.tools.SavedList.write(File(ctx.filesDir, FILE), JSONArray().also { a -> chains.forEach { a.put(it.toJson()) } }, Chain::fromJson)
     }
 
     /** The tool last run on something shared to Tenzy, offered first next time. */

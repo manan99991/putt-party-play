@@ -1,5 +1,6 @@
 package com.handytools.app.tools.meds
 
+import com.handytools.app.tools.SavedList
 import com.handytools.app.tools.TimeOfDay
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -21,20 +22,23 @@ import java.io.File
 object MedStore {
     private fun file(ctx: Context) = File(ctx.filesDir, "tenzy-meds.json")
 
-    fun load(ctx: Context): Pair<List<Med>, List<DoseLog>> = runCatching {
-        val o = JSONObject(file(ctx).readText())
-        val meds = MedCodec.meds(o.getJSONArray("meds"))
-        val log = o.getJSONArray("log").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let {
-            DoseLog(it.getString("med"), it.getLong("at"), if (it.has("taken")) it.getLong("taken") else null) } } }
-        meds to log
-    }.getOrDefault(emptyList<Med>() to emptyList())
+    /** Each medicine and each dose read on its own: one that can't be read never hides, or loses, the others (see SavedList). */
+    fun load(ctx: Context): Pair<List<Med>, List<DoseLog>> = saved(ctx)?.let { o ->
+        SavedList.parse(o.optJSONArray("meds")?.toString(), MedCodec::med) to SavedList.parse(o.optJSONArray("log")?.toString(), this::dose)
+    } ?: (emptyList<Med>() to emptyList())
+
+    private fun saved(ctx: Context): JSONObject? = runCatching { JSONObject(file(ctx).readText()) }.getOrNull()
+    private fun dose(o: JSONObject) = DoseLog(o.getString("med"), o.getLong("at"), if (o.has("taken")) o.getLong("taken") else null)
 
     fun save(ctx: Context, meds: List<Med>, log: List<DoseLog>) {
         val cutoff = System.currentTimeMillis() - 60 * MedLogic.DAY
         val o = JSONObject().put("meds", MedCodec.toJson(meds, keepIds = true)).put("log", JSONArray().apply {
             log.filter { it.scheduled >= cutoff }.forEach { put(JSONObject().put("med", it.medId).put("at", it.scheduled).apply { it.taken?.let { t -> put("taken", t) } }) }
         })
-        file(ctx).writeText(o.toString())
+        val f = file(ctx); val was = saved(ctx)
+        o.put("meds", SavedList.keeping(was?.optJSONArray("meds")?.toString(), o.getJSONArray("meds"), MedCodec::med))
+        // A file that can't be read at all is put aside, never written over.
+        if (was != null || !f.exists() || f.length() == 0L || SavedList.setAside(f)) SavedList.replace(f, o.toString())
         MedAlarms.sync(ctx)
     }
 
@@ -94,11 +98,11 @@ object MedCodec {
         }
     }
 
-    fun meds(a: JSONArray): List<Med> = (0 until a.length()).map { i ->
-        val o = a.getJSONObject(i)
+    fun meds(a: JSONArray): List<Med> = (0 until a.length()).map { med(a.getJSONObject(it)) }
+    fun med(o: JSONObject): Med {
         val t = o.optJSONArray("times") ?: JSONArray()
         val w = o.optJSONArray("weekdays") ?: JSONArray()
-        Med(
+        return Med(
             id = o.optString("id", java.util.UUID.randomUUID().toString()), name = o.optString("name"), dose = o.optString("dose"),
             note = o.optString("note"), pattern = Pattern.of(o.optString("pattern", "daily")),
             times = (0 until t.length()).map { j -> t.getJSONObject(j).let { TimeOfDay(it.getInt("hour"), it.getInt("minute")) } },

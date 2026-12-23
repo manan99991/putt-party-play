@@ -41,7 +41,7 @@ object FitPlan {
 
     /** A typed limit ("1.5", "1,5") in MB or KB → bytes, or null. */
     fun custom(text: String, megabytes: Boolean): Long? {
-        val v = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        val v = com.handytools.app.tools.Amount.parse(text) ?: return null
         if (v <= 0) return null
         return (v * if (megabytes) 1_000_000 else 1_000).toLong()
     }

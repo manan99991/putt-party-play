@@ -592,6 +592,8 @@ class SoundEventDetector(
     private var startedAt = 0.0
     val events = mutableListOf<Event>()
     private var peak = 0.0
+    /** The quietest level in each second of the last 20: steady noise (a fan switched on) never dips, snoring does. */
+    private val floors = ArrayDeque<Pair<Int, Double>>()
 
     /** Feed a level at time [t] (seconds). Returns START / STOP when the recording state changes. */
     fun feed(db: Double, t: Double): Change {
@@ -609,8 +611,14 @@ class SoundEventDetector(
         }
         if (loud) lastLoud = t
         peak = max(peak, db)
+        val sec = t.toInt(); val last = floors.lastOrNull()
+        if (last != null && last.first == sec) { floors.removeLast(); floors.addLast(sec to minOf(last.second, db)) } else floors.addLast(sec to db)
+        while (floors.isNotEmpty() && floors.first().first < sec - 20) floors.removeFirst()
         if (t - lastLoud >= holdSeconds || t - startedAt >= maxSeconds) {
-            recording = false
+            // A whole clip that never dipped is the room's new normal: a fan coming on was recorded minute after minute until morning.
+            val quietest = floors.minOfOrNull { it.second }
+            if (loud && quietest != null && quietest > baselineDB + riseDB) baselineDB = quietest
+            recording = false; loudSince = null; floors.clear()
             events += Event(startedAt, t, peak)
             return Change.STOP
         }

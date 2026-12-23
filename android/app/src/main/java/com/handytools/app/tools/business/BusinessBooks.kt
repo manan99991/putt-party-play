@@ -73,10 +73,7 @@ object Mileage {
             .take(limit).map { g -> g.maxBy { it.date } }
 
     /** "12.4", "12,4 mi" → 12.4; nothing usable → 0. */
-    fun number(s: String): Double {
-        val t = s.filter { it in "0123456789.," }
-        return if (t.contains('.')) t.replace(",", "").toDoubleOrNull() ?: 0.0 else t.replace(',', '.').toDoubleOrNull() ?: 0.0
-    }
+    fun number(s: String): Double = com.handytools.app.tools.Amount.parse(s) ?: 0.0
 
     private fun cell(s: String) = if (s.any { it in ",\"\n" }) "\"" + s.replace("\"", "\"\"") + "\"" else s
 

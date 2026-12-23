@@ -62,7 +62,12 @@ object VaultStore {
         val raw = if (f.exists()) runCatching {
             val b = f.readBytes(); val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.DECRYPT_MODE, hw, GCMParameterSpec(128, b.copyOfRange(0, 12))); c.doFinal(b, 12, b.size - 12)
-        }.getOrNull() else null
+        }.getOrElse { e ->
+            // Only a key made on another phone is set aside. Anything else (the key store busy or locked) can pass; a new key now would
+            // make everything already in the Vault unreadable for good.
+            if (com.handytools.app.tools.Keys.onlyForNow(e)) throw e
+            null
+        } else null
         val k = raw ?: ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }.also { fresh ->
             // Written once. A key file this phone can't open (copied from another phone) is kept aside, never overwritten.
             if (f.exists()) f.renameTo(File(dir(ctx), ".key-" + System.currentTimeMillis()))
@@ -70,6 +75,9 @@ object VaultStore {
         }
         return javax.crypto.spec.SecretKeySpec(k, "AES").also { dataKey = it }
     }
+
+    /** The key can be had. If not, the Vault stays locked: opened without it, it would look empty and take nothing in. */
+    fun ready(ctx: Context): Boolean = runCatching { key(ctx) }.isSuccess
 
     fun seal(ctx: Context, plain: ByteArray): ByteArray {
         val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key(ctx))

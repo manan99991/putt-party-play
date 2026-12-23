@@ -1,5 +1,6 @@
 package com.handytools.app.tools.power
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.media.MediaCodec
 import android.media.MediaExtractor
@@ -35,23 +36,13 @@ object VoiceNotes {
     private fun index(ctx: Context): File = File(dir(ctx), "index.json")
 
     fun load(ctx: Context): List<VoiceNote> {
-        val f = index(ctx)
-        if (!f.exists()) return emptyList()
-        return try {
-            val arr = JSONArray(f.readText())
-            val out = ArrayList<VoiceNote>()
-            for (i in 0 until arr.length()) {
-                val o = arr.getJSONObject(i)
-                val n = VoiceNote(
+        return SavedList.read(index(ctx), this::one).filter { File(it.path).exists() }.sortedByDescending { it.createdAt }
+    }
+    private fun one(o: JSONObject) = VoiceNote(
                     id = o.getString("id"), title = o.optString("title", "Voice note"), path = o.getString("path"),
                     durationMs = o.optLong("durationMs", 0L), createdAt = o.optLong("createdAt", 0L),
                     transcript = o.optString("transcript", "")
                 )
-                if (File(n.path).exists()) out.add(n)
-            }
-            out.sortedByDescending { it.createdAt }
-        } catch (e: Exception) { emptyList() }
-    }
 
     private fun save(ctx: Context, notes: List<VoiceNote>) {
         val arr = JSONArray()
@@ -59,7 +50,7 @@ object VoiceNotes {
             arr.put(JSONObject().put("id", n.id).put("title", n.title).put("path", n.path)
                 .put("durationMs", n.durationMs).put("createdAt", n.createdAt).put("transcript", n.transcript))
         }
-        try { index(ctx).writeText(arr.toString()) } catch (_: Exception) {}
+        SavedList.write(index(ctx), arr, this::one)
     }
 
     /** Copies [source] into the library and records it. Returns the new note. */

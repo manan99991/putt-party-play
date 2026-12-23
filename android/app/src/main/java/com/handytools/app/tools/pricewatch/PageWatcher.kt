@@ -41,17 +41,15 @@ object PageWatcher {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("pricewatch", 0)
 
-    fun load(ctx: Context): List<PageWatch> = runCatching {
-        val a = JSONArray(prefs(ctx).getString("pages", "[]"))
-        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+    fun load(ctx: Context): List<PageWatch> = com.handytools.app.tools.SavedList.parse(prefs(ctx).getString("pages", null), this::one)
+    private fun one(o: JSONObject): PageWatch {
             val w = o.getJSONObject("watch"); val m = o.optJSONObject("memory") ?: JSONObject()
-            PageWatch(o.getString("id"), o.getString("name"), o.getString("url"),
+            return PageWatch(o.getString("id"), o.getString("name"), o.getString("url"),
                 Watch(runCatching { Condition.valueOf(w.getString("condition")) }.getOrDefault(Condition.BELOW), w.optDouble("value", 0.0), w.optString("near")),
                 Memory(if (m.has("last")) m.getDouble("last") else null, m.optBoolean("armed", true), if (m.has("fired")) m.getLong("fired") else null),
                 if (o.has("checked")) o.getLong("checked") else null, if (o.has("value")) o.getDouble("value") else null,
                 o.optString("problem").ifEmpty { null }, o.optString("etag").ifEmpty { null })
-        }
-    }.getOrDefault(emptyList())
+    }
 
     fun save(ctx: Context, pages: List<PageWatch>) {
         val a = JSONArray()
@@ -61,7 +59,7 @@ object PageWatcher {
                 .put("memory", JSONObject().apply { p.memory.last?.let { put("last", it) }; put("armed", p.memory.armed); p.memory.fired?.let { put("fired", it) } })
                 .apply { p.lastChecked?.let { put("checked", it) }; p.lastValue?.let { put("value", it) }; p.problem?.let { put("problem", it) }; p.etag?.let { put("etag", it) } })
         }
-        prefs(ctx).edit().putString("pages", a.toString()).apply()
+        prefs(ctx).edit().putString("pages", com.handytools.app.tools.SavedList.keeping(prefs(ctx).getString("pages", null), a, this::one).toString()).apply()
         schedule(ctx, pages.isNotEmpty())
     }
 

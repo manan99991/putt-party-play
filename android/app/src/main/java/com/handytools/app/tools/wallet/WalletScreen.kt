@@ -1,5 +1,6 @@
 package com.handytools.app.tools.wallet
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -154,13 +155,11 @@ object Barcodes {
 
 object WalletStore {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("wallet", 0)
-    fun load(ctx: Context): List<Card> = runCatching {
-        val arr = JSONArray(prefs(ctx).getString("cards", "[]"))
-        (0 until arr.length()).map { val o = arr.getJSONObject(it); Card(o.getString("name"), o.getString("code"), o.getBoolean("qr")) }
-    }.getOrDefault(emptyList())
+    fun load(ctx: Context): List<Card> = SavedList.parse(prefs(ctx).getString("cards", null), this::one)
+    private fun one(o: JSONObject) = Card(o.getString("name"), o.getString("code"), o.getBoolean("qr"))
     fun save(ctx: Context, cards: List<Card>) {
         val arr = JSONArray()
         cards.forEach { arr.put(JSONObject().put("name", it.name).put("code", it.code).put("qr", it.qr)) }
-        prefs(ctx).edit().putString("cards", arr.toString()).apply()
+        prefs(ctx).edit().putString("cards", SavedList.keeping(prefs(ctx).getString("cards", null), arr, this::one).toString()).apply()
     }
 }

@@ -1,5 +1,6 @@
 package com.handytools.app.tools.measure
 
+import com.handytools.app.tools.SavedList
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -91,12 +92,10 @@ import java.util.UUID
 object MeasureStore {
     data class Saved(val id: String, val name: String, val value: String, val date: Long)
     private fun file(ctx: Context) = File(File(ctx.filesDir, "measure").apply { mkdirs() }, "list.json")
-    fun load(ctx: Context): List<Saved> = runCatching {
-        val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { a.getJSONObject(it).let { o -> Saved(o.getString("id"), o.getString("name"), o.getString("value"), o.optLong("date")) } }
-    }.getOrDefault(emptyList())
-    private fun store(ctx: Context, l: List<Saved>) = runCatching {
-        file(ctx).writeText(JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }.toString())
+    fun load(ctx: Context): List<Saved> = SavedList.read(file(ctx), this::one)
+    private fun one(o: JSONObject) = Saved(o.getString("id"), o.getString("name"), o.getString("value"), o.optLong("date"))
+    private fun store(ctx: Context, l: List<Saved>) {
+        SavedList.write(file(ctx), JSONArray().apply { l.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("value", it.value).put("date", it.date)) } }, this::one)
     }
     fun add(ctx: Context, name: String, value: String) {
         store(ctx, listOf(Saved(UUID.randomUUID().toString(), name.trim().ifEmpty { "Measurement" }, value, System.currentTimeMillis())) + load(ctx))

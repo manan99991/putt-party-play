@@ -212,7 +212,7 @@ fun MenuScreen() {
     val home = remember { runCatching { Currency.getInstance(Locale.getDefault()).currencyCode }.getOrDefault("USD") }
     val cur = s.currency
     var rateText by remember(cur) { mutableStateOf(if (cur == null) "" else prefs.getString("rate.$cur.$home", "").orEmpty()) }
-    val rate = rateText.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 }
+    val rate = com.handytools.app.tools.Amount.parse(rateText)?.takeIf { it > 0 }
     var picks by remember { mutableStateOf<List<String>>(emptyList()) }
     var picking by remember { mutableStateOf(false) }
 

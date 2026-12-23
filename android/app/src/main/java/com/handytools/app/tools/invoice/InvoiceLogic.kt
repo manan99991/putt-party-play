@@ -1,5 +1,6 @@
 package com.handytools.app.tools.invoice
 
+import com.handytools.app.tools.SavedList
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
@@ -56,10 +57,7 @@ object InvoiceLogic {
     fun qty(v: Double): String = if (v == Math.floor(v)) v.toLong().toString() else v.toString()
 
     /** Reads "1,250.50" or "1250,50" the way people type them. */
-    fun number(s: String): Double {
-        val t = s.filter { it.isDigit() || it == '.' || it == ',' }
-        return if (t.contains('.')) t.replace(",", "").toDoubleOrNull() ?: 0.0 else t.replace(',', '.').toDoubleOrNull() ?: 0.0
-    }
+    fun number(s: String): Double = com.handytools.app.tools.Amount.parse(s) ?: 0.0
 }
 
 /** The invoices and quotes made on this phone, kept in the app's private files. Nothing leaves the phone. */
@@ -67,20 +65,17 @@ object InvoiceStore {
     private const val PREFS = "invoice"
     private fun file(ctx: Context) = File(ctx.filesDir, "invoices.json")
 
-    fun load(ctx: Context): List<InvoiceLogic.Doc> = runCatching {
-        val a = JSONArray(file(ctx).readText())
-        (0 until a.length()).map { i ->
-            val o = a.getJSONObject(i)
+    fun load(ctx: Context): List<InvoiceLogic.Doc> = SavedList.read(file(ctx), this::one)
+    private fun one(o: JSONObject): InvoiceLogic.Doc {
             val ls = o.getJSONArray("lines")
-            InvoiceLogic.Doc(
+            return InvoiceLogic.Doc(
                 id = o.getString("id"), kind = InvoiceLogic.Kind.valueOf(o.getString("kind")), number = o.getString("number"),
                 date = o.getLong("date"), due = if (o.has("due")) o.getLong("due") else null,
                 from = o.optString("from"), to = o.optString("to"),
                 lines = (0 until ls.length()).map { j -> ls.getJSONObject(j).let { InvoiceLogic.Line(it.getString("what"), it.getDouble("qty"), it.getDouble("price")) } },
                 taxPercent = o.optDouble("tax", 0.0), notes = o.optString("notes"), currency = o.optString("currency", "$"), paid = o.optBoolean("paid"),
             )
-        }
-    }.getOrDefault(emptyList())
+    }
 
     private fun save(ctx: Context, docs: List<InvoiceLogic.Doc>) {
         val a = JSONArray()
@@ -92,7 +87,7 @@ object InvoiceStore {
                 put("lines", JSONArray().apply { d.lines.forEach { l -> put(JSONObject().put("what", l.what).put("qty", l.qty).put("price", l.price)) } })
             })
         }
-        file(ctx).writeText(a.toString())
+        SavedList.write(file(ctx), a, this::one)
     }
 
     fun add(ctx: Context, d: InvoiceLogic.Doc) {
