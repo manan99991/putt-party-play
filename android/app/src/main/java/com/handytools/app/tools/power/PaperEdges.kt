@@ -65,11 +65,26 @@ object PaperEdges {
         return at
     }
 
-    /** [photo] cut to its paper and laid flat, or null when no paper is found for sure. */
-    fun flat(photo: Bitmap): Bitmap? = runCatching {
+    /** The paper's corners in [photo], or null when none is found for sure. */
+    fun corners(photo: Bitmap): List<P>? = runCatching {
         val k = 220f / max(photo.width, photo.height); val w = max(1, (photo.width * k).toInt()); val h = max(1, (photo.height * k).toInt())
         val small = Bitmap.createScaledBitmap(photo, w, h, true); val px = IntArray(w * h); small.getPixels(px, 0, w, 0, 0, w, h); if (small !== photo) small.recycle()
-        val c = find(IntArray(px.size) { i -> val p = px[i]; min(p shr 16 and 255, min(p shr 8 and 255, p and 255)) }, w, h) ?: return null
+        find(IntArray(px.size) { i -> val p = px[i]; min(p shr 16 and 255, min(p shr 8 and 255, p and 255)) }, w, h)
+    }.getOrNull()
+
+    /** Four corners that can be a page: in order round it, not crossed, not a sliver. */
+    fun fits(c: List<P>): Boolean {
+        if (c.size != 4) return false
+        val turns = (0..3).map { i -> val a = c[i]; val b = c[(i + 1) % 4]; val d = c[(i + 2) % 4]; (b.x - a.x) * (d.y - b.y) - (b.y - a.y) * (d.x - b.x) }
+        val twice = (0..3).sumOf { i -> val a = c[i]; val b = c[(i + 1) % 4]; (a.x * b.y - b.x * a.y).toDouble() }
+        return turns.all { it > 0 } && twice / 2 > 0.02
+    }
+
+    /** [photo] cut to its paper and laid flat, or null when no paper is found for sure. */
+    fun flat(photo: Bitmap): Bitmap? = corners(photo)?.let { cut(photo, it) }
+
+    /** [photo] cut along the corners [c] and laid flat. */
+    fun cut(photo: Bitmap, c: List<P>): Bitmap? = runCatching {
         val s = c.map { P(it.x * photo.width, it.y * photo.height) }
         fun d(a: P, b: P) = hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble()).toFloat()
         val ow = max(d(s[0], s[1]), d(s[3], s[2])).toInt().coerceAtLeast(1); val oh = max(d(s[0], s[3]), d(s[1], s[2])).toInt().coerceAtLeast(1)

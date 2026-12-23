@@ -23,6 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,6 +82,11 @@ fun StitchToolScreen() {
 
     val picker = com.handytools.app.tools.rememberManyPhotos(12) { uris ->
         if (uris.isNotEmpty()) { sources = uris; result = null; seams = emptyList(); error = null }
+    }
+
+    /** One more for a part that was missed: it joins the others, and nothing already put in order is moved. */
+    val more = com.handytools.app.tools.rememberManyPhotos(12) { uris ->
+        if (uris.isNotEmpty()) { sources = (sources + uris).distinct().take(24); result = null; seams = emptyList(); gaps = emptyList(); error = null }
     }
 
     LaunchedEffect(sources) {
@@ -182,14 +191,15 @@ fun StitchToolScreen() {
         }
         Spacer(Modifier.height(12.dp))
         val pickShots = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-        if (sources.isEmpty()) HPrimaryButton(I18n.t("Pick screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) { pickShots() }
-        else HSecondaryButton(I18n.t("Pick different screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) { pickShots() }
-
         if (sources.isEmpty()) {
-            Spacer(Modifier.height(8.dp))
-            HSecondaryButton(I18n.t("Use my latest screenshots"), Modifier.fillMaxWidth().testTag("stitch-latest"), enabled = !working) {
+            HPrimaryButton(I18n.t("Use my latest screenshots"), Modifier.fillMaxWidth().testTag("stitch-latest"), enabled = !working) {
                 if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, photoPerm) == android.content.pm.PackageManager.PERMISSION_GRANTED) latest() else askPhotos.launch(photoPerm)
             }
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton(I18n.t("Pick screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) { pickShots() }
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HSecondaryButton(I18n.t("Add more"), Modifier.weight(1f).testTag("stitch-more"), enabled = !working) { more.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            HSecondaryButton(I18n.t("Start over"), Modifier.weight(1f).testTag("stitch-over"), enabled = !working) { sources = emptyList(); thumbs = emptyMap(); result = null; seams = emptyList(); gaps = emptyList(); error = null }
         }
 
         // Reorder / drop before stitching — Tenzy still auto-orders, but you have the final say.
@@ -203,25 +213,21 @@ fun StitchToolScreen() {
             Spacer(Modifier.height(6.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 sources.forEachIndexed { i, u ->
-                    Column(Modifier.width(96.dp).testTag("stitch-shot-$i"), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.width(112.dp).testTag("stitch-shot-$i"), horizontalAlignment = Alignment.CenterHorizontally) {
                         val t = thumbs[u]
-                        Box(Modifier.size(96.dp, 150.dp).clip(RoundedCornerShape(8.dp))) {
+                        Box(Modifier.size(112.dp, 150.dp).clip(RoundedCornerShape(8.dp))) {
                             if (t != null) Image(t.asImageBitmap(), null, Modifier.fillMaxWidth().height(150.dp), contentScale = ContentScale.Crop)
                             Text("${i + 1}", Modifier.align(Alignment.TopStart).padding(4.dp), color = Handy.palette.accent, fontWeight = FontWeight.Bold)
                         }
+                        // Each shot has its own arrows, right under it.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            @Composable fun key(icon: androidx.compose.ui.graphics.vector.ImageVector, says: String, tag: String, on: Boolean, act: () -> Unit) =
+                                androidx.compose.material3.IconButton(act, Modifier.size(37.dp, 44.dp).testTag(tag), enabled = on) { androidx.compose.material3.Icon(icon, I18n.t(says), Modifier.size(22.dp), tint = if (on) MaterialTheme.colorScheme.onSurface else Handy.palette.border) }
+                            key(Icons.AutoMirrored.Outlined.ArrowBack, "Move up", "stitch-up-$i", i > 0 && !working) { move(i, -1) }
+                            key(Icons.Outlined.Close, "Remove", "stitch-remove-$i", !working) { removeAt(i) }
+                            key(Icons.AutoMirrored.Outlined.ArrowForward, "Move down", "stitch-down-$i", i < sources.size - 1 && !working) { move(i, 1) }
+                        }
                     }
-                }
-            }
-            // Move / drop controls as a clear row list under the grid (taps don't need tiny icons on the thumbnail).
-            sources.forEachIndexed { i, _ ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${i + 1}", Modifier.width(24.dp), color = Handy.palette.textSecondary)
-                    Spacer(Modifier.weight(1f))
-                    if (i > 0) com.handytools.app.ui.HTextButton("Up", Modifier.testTag("stitch-up-$i")) { move(i, -1) }
-                    Spacer(Modifier.width(6.dp))
-                    if (i < sources.size - 1) com.handytools.app.ui.HTextButton("Down", Modifier.testTag("stitch-down-$i")) { move(i, 1) }
-                    Spacer(Modifier.width(6.dp))
-                    com.handytools.app.ui.HTextButton("Remove", Modifier.testTag("stitch-remove-$i")) { removeAt(i) }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -246,8 +252,6 @@ fun StitchToolScreen() {
             HSecondaryButton(I18n.t("Save as PDF"), Modifier.fillMaxWidth().testTag("stitch-pdf"), enabled = !working) { savePdf() }
             Spacer(Modifier.height(4.dp))
             HSecondaryButton(I18n.t(if (working) "Hiding private details…" else "Hide private details"), Modifier.fillMaxWidth().testTag("stitch-hide"), enabled = !working) { hidePrivate() }
-            Spacer(Modifier.height(4.dp))
-            HSecondaryButton(I18n.t("Start over"), Modifier.fillMaxWidth()) { sources = emptyList(); thumbs = emptyMap(); result = null; seams = emptyList(); error = null }
         }
         error?.let { Spacer(Modifier.height(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyMedium) }
         NoteText(I18n.t("Works best on screenshots of the same screen taken as you scroll. Tenzy finds the overlap between each pair and the shared bars, and joins them — all on your phone."))

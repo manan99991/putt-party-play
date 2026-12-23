@@ -59,6 +59,7 @@ fun PostItScreen() {
     var chosenIds by page.keep("chosenIds") { mutableStateOf(PostIt.chosen(prefs.getString("platforms", "tiktok") ?: "tiktok").map { it.id }) }
     var source by page.keep("source") { mutableStateOf<Uri?>(null) }
     var made by page.keep("made") { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(made.values.flatten().distinct()) }
     var showing by page.keep("showing") { mutableStateOf<String?>(null) }
     var working by page.keep("working") { mutableStateOf(false) }
     var step by page.keep("step") { mutableStateOf("") }

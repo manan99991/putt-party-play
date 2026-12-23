@@ -51,6 +51,7 @@ fun BeatReelScreen() {
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
     var result by page.keep("result") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }
 
     fun make() {
@@ -68,7 +69,7 @@ fun BeatReelScreen() {
         if (done != null) {
             ResultPlayer(done, "reel-result")
             Spacer(Modifier.height(HandyTokens.Space12))
-            VideoDone(done, "reel", "reel")
+            VideoDone(done, "reel", "reel") { page.saved() }
             HTextButton(I18n.t("Change the music or length"), Modifier.fillMaxWidth()) { result = null }
             return@PowerToolPage
         }

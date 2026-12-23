@@ -54,19 +54,21 @@ import java.io.File
 @Composable
 fun PdfSearchableScreen() {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var src by remember { mutableStateOf<File?>(null) }
-    var name by remember { mutableStateOf("Document") }
-    var count by remember { mutableStateOf(0) }
-    var already by remember { mutableStateOf(false) }
-    var first by remember { mutableStateOf<Bitmap?>(null) }
-    var done by remember { mutableStateOf(0) }
-    var started by remember { mutableLongStateOf(0L) }
-    var working by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<File?>(null) }
-    var found by remember { mutableStateOf("") }
-    var words by remember { mutableStateOf(0) }
-    var note by remember { mutableStateOf<String?>(null) }
+    val page = com.handytools.app.tools.rememberKeptPage("pdfsearchable"); val scope = page.scope
+    var src by page.keep("src") { mutableStateOf<File?>(null) }
+    var name by page.keep("name") { mutableStateOf("Document") }
+    var count by page.keep("count") { mutableStateOf(0) }
+    var already by page.keep("already") { mutableStateOf(false) }
+    var first by page.keep("first") { mutableStateOf<Bitmap?>(null) }
+    var done by page.keep("done") { mutableStateOf(0) }
+    var started by page.keep("started") { mutableLongStateOf(0L) }
+    var working by page.keep("working") { mutableStateOf(false) }
+    var result by page.keep("result") { mutableStateOf<File?>(null) }
+    var found by page.keep("found") { mutableStateOf("") }
+    var words by page.keep("words") { mutableStateOf(0) }
+    var note by page.keep("note") { mutableStateOf<String?>(null) }
+
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
 
     PowerToolPage("pdfsearchable") {
         val r = result; val s = src
@@ -115,15 +117,14 @@ fun PdfSearchableScreen() {
                 if (working) WorkProgress(I18n.f("Reading page %@ of %@…", minOf(count, done + 1), count), done, count, started)
                 HPrimaryButton(if (working) "Working…" else "Make it searchable", enabled = !working, modifier = Modifier.testTag("search-go")) {
                     working = true; done = 0; started = System.currentTimeMillis(); note = null
-                    scope.launch {
+                    page.long {
                         val out = PdfCore.out(ctx, safeBase(name) + " (searchable).pdf")
                         val added = withContext(Dispatchers.IO) { PdfMarkup.searchable(ctx, s, out) { d, _ -> done = d } }
-                        if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@launch }
+                        if (added == null) { working = false; note = I18n.t("Couldn't read that PDF — try again."); return@long }
                         // Preview what the REAL output can now find.
                         val text = withContext(Dispatchers.IO) { PdfMarkup.text(ctx, out) }
                         found = text.take(4000); words = Searchable.words(text)
                         working = false; result = out
-                        com.handytools.app.ui.DoneNotice.finished(ctx, "pdfsearchable", "Make Searchable", "Your PDF is searchable now. Tap to see it.")
                     }
                 }
                 HTextButton(I18n.t("Choose a different PDF")) { src = null; first = null; note = null }

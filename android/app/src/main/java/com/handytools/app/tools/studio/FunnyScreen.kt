@@ -67,6 +67,7 @@ fun FunnyScreen() {
     var working by page.keep("working") { mutableStateOf<Job?>(null) }
     var progress by page.keep("progress") { mutableStateOf(0.0) }
     var result by page.keep("result") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(result)) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }
     val k = FunnyPlan.kind(kind)
 
@@ -100,7 +101,7 @@ fun FunnyScreen() {
             done != null -> {
                 ResultPlayer(done, "funny-result")
                 Spacer(Modifier.height(HandyTokens.Space12))
-                VideoDone(done, "funny", "funny")
+                VideoDone(done, "funny", "funny") { page.saved() }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                     HSecondaryButton(I18n.t("Try another joke"), Modifier.weight(1f)) { result = null }
                     HSecondaryButton(I18n.t("Another video"), Modifier.weight(1f)) { result = null; source = null }

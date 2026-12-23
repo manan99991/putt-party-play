@@ -106,9 +106,11 @@ fun ConverterToolScreen() {
     var audioSel by page.keep("audioSel") { mutableStateOf(1) }
     var pdfSharp by page.keep("pdfSharp") { mutableStateOf(1) }   // 0 = 150 dpi, 1 = 200 dpi, 2 = 300 dpi
 
+    var job by page.keep("job") { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var working by page.keep("working") { mutableStateOf(false) }
     var progress by page.keep("progress") { mutableStateOf<Float?>(null) } // null while working = indeterminate
     var results by page.keep("results") { mutableStateOf<List<File>?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(results.orEmpty()) }
     var resultMime by page.keep("resultMime") { mutableStateOf("*/*") }
     var resultSummary by page.keep("resultSummary") { mutableStateOf<String?>(null) }
     var error by page.keep("error") { mutableStateOf<String?>(null) }
@@ -148,7 +150,7 @@ fun ConverterToolScreen() {
                 val ok = withContext(Dispatchers.IO) {
                     runCatching { ctx.contentResolver.openOutputStream(dest)?.use { out -> file.inputStream().use { it.copyTo(out) } } }.isSuccess
                 }
-                savedNote = if (ok) "Saved to the location you chose." else "Couldn't write there — try Share instead."
+                if (ok) page.saved(); savedNote = if (ok) "Saved to the location you chose." else "Couldn't write there — try Share instead."
             }
         }
     }
@@ -169,7 +171,7 @@ fun ConverterToolScreen() {
                         }
                     }.getOrDefault(0)
                 }
-                savedNote = if (n == files.size) "Saved all $n files to the folder you chose."
+                if (n == files.size) page.saved(); savedNote = if (n == files.size) "Saved all $n files to the folder you chose."
                     else if (n > 0) "Saved $n of ${files.size} — try Share for the rest."
                     else "Couldn't write there — try Share instead."
             }
@@ -192,7 +194,7 @@ fun ConverterToolScreen() {
 
     fun convertImageLike(uris: List<Uri>) {
         working = true; progress = null; reset()
-        page.long {
+        job = page.long {
             if (imgTarget == PDF_TARGET) {
                 val pdf = withContext(Dispatchers.IO) { ConverterEngine.imagesToPdf(ctx, uris, quality.toInt()) }
                 showImages(listOfNotNull(pdf), "application/pdf")
@@ -207,7 +209,7 @@ fun ConverterToolScreen() {
     fun convertPdf(src: ConverterEngine.Src) {
         working = true; progress = null; reset()
         val fmt = if (pdfTarget == 1) ConverterEngine.ImageFormat.JPEG else ConverterEngine.ImageFormat.PNG
-        page.long {
+        job = page.long {
             val files = withContext(Dispatchers.IO) { ConverterEngine.pdfToImages(ctx, src.uri, fmt, quality.toInt(), when (pdfSharp) { 0 -> 1240; 2 -> 2480; else -> 1654 }) }
             showImages(files, fmt.mime)
         }
@@ -215,7 +217,7 @@ fun ConverterToolScreen() {
 
     fun runMedia(out: File, mime: String, start: (Transformer.Listener) -> Transformer) {
         working = true; progress = 0f; reset()
-        page.long {
+        job = page.long {
             val why = VideoJob.run({ progress = it }, start)
             working = false; progress = null
             if (why == null) { results = listOf(out); resultMime = mime; resultSummary = "Done · ${ConverterEngine.humanSize(out.length())}" }
@@ -224,11 +226,10 @@ fun ConverterToolScreen() {
     }
 
     fun mediaOut(name: String): Pair<File, String> {
-        val stamp = System.currentTimeMillis()
-        if (vidMode == 1) return File(ctx.cacheDir, "${ConverterEngine.baseName(name)}-audio-$stamp.m4a") to "audio/mp4"
+        if (vidMode == 1) return ConverterEngine.fresh(ctx, ConverterEngine.baseName(name), "m4a") to "audio/mp4"
         val h = VIDEO_TARGETS[vidTarget].second
         val tag = if (vidMode == 2) "muted" else if (h > 0) "${h}p" else "mp4"
-        return File(ctx.cacheDir, "${ConverterEngine.baseName(name)}-$tag-$stamp.mp4") to "video/mp4"
+        return ConverterEngine.fresh(ctx, ConverterEngine.baseName(name) + " ($tag)", "mp4") to "video/mp4"
     }
     fun startVideo(u: Uri, out: File, l: Transformer.Listener): Transformer =
         if (vidMode == 1) ConverterEngine.startAudioExport(ctx, u, out, l, AUDIO_BITRATES[audioSel].second)
@@ -237,7 +238,7 @@ fun ConverterToolScreen() {
     /** Photos and videos picked together: each kind goes to its own format, one after another. One that fails never stops the rest. */
     fun convertMixed(uris: List<Uri>) {
         working = true; progress = 0f; reset()
-        page.long {
+        job = page.long {
             val out = ArrayList<File>(); val total = uris.size
             val pics = uris.filterNot { isVideo(ctx, it) }; val vids = uris - pics.toSet()
             var done = 0
@@ -269,7 +270,7 @@ fun ConverterToolScreen() {
             s != null && s.category == ConverterEngine.Category.IMAGE -> convertImageLike(listOf(s.uri))
             s != null && s.category == ConverterEngine.Category.PDF -> convertPdf(s)
             s != null && s.category == ConverterEngine.Category.AUDIO -> {
-                val out = File(ctx.cacheDir, "${ConverterEngine.baseName(s.name)}-audio-${System.currentTimeMillis()}.m4a")
+                val out = ConverterEngine.fresh(ctx, ConverterEngine.baseName(s.name), "m4a")
                 runMedia(out, "audio/mp4") { l -> ConverterEngine.startAudioExport(ctx, s.uri, out, l, AUDIO_BITRATES[audioSel].second) }
             }
             s != null && s.category == ConverterEngine.Category.VIDEO -> {
@@ -390,17 +391,16 @@ fun ConverterToolScreen() {
         // ---- convert button ----
         if (category != null && category != ConverterEngine.Category.OTHER) {
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working) { convert() }
+            if (results == null || working) HPrimaryButton(if (working) "Converting…" else "Convert", enabled = !working) { convert() }
+            else HSecondaryButton("Convert again", Modifier.fillMaxWidth()) { convert() }
         }
 
         // ---- progress ----
         if (working) {
             Spacer(Modifier.height(HandyTokens.Space12))
-            val p = progress
-            if (p != null) com.handytools.app.ui.ThinBar(progress = { p }, modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
-            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = HandyColors.Accent)
-            val pct = progress
-            if (pct != null) NoteText("${(pct * 100).toInt()}%")
+            val began = remember { System.currentTimeMillis() }
+            com.handytools.app.ui.WorkProgress("Converting…", ((progress ?: 0f) * 100).toInt(), if ((progress ?: 0f) > 0f) 100 else 0, began)
+            com.handytools.app.ui.HTextButton("Stop", Modifier.fillMaxWidth().testTag("convert-stop")) { job?.cancel(); job = null; working = false; progress = null }
         }
 
         // ---- error ----

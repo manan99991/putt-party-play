@@ -164,7 +164,7 @@ fun MakingVideo(label: String, progress: Double, onStop: () -> Unit) {
 
 /** What to do with a finished video: Save it to the phone's videos (and say so), or Share it. */
 @Composable
-fun VideoDone(file: File, name: String, prefix: String) {
+fun VideoDone(file: File, name: String, prefix: String, onSaved: () -> Unit = {}) {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope()
     var said by remember(file) { mutableStateOf<String?>(null) }; var saving by remember(file) { mutableStateOf(false) }
     val kept = said == "Saved to your videos (Movies/Tenzy)."
@@ -174,7 +174,7 @@ fun VideoDone(file: File, name: String, prefix: String) {
         saving = true
         scope.launch {
             val ok = withContext(Dispatchers.IO) { com.handytools.app.tools.autoruns.ReadyToPost.saveVideo(ctx, file, "Tenzy $name ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null }
-            saving = false; said = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+            saving = false; if (ok) onSaved(); said = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
         }
     }
     said?.let { Text(I18n.t(it), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }

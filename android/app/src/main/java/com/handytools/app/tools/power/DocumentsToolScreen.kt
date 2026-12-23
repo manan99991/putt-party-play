@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -123,6 +121,8 @@ internal class DocScanState {
     // The scan left halfway last time, and the page just taken out.
     var waiting by mutableStateOf<ScanDraft.Waiting?>(null)
     var removed by mutableStateOf<Pair<Int, DocScanPage>?>(null)
+    // The page whose edges are being put right by hand, with where they start.
+    var edges by mutableStateOf<Pair<Int, List<PaperEdges.P>>?>(null)
 }
 
 internal class DocSignState {
@@ -160,6 +160,7 @@ fun DocumentsToolScreen() {
 // Scan
 // ------------------------------------------------------------------------------------------------
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun DocScanPanel(st: DocScanState) {
     val ctx = LocalContext.current
@@ -185,6 +186,22 @@ internal fun DocScanPanel(st: DocScanState) {
         addPages(result?.pages?.map { it.imageUri } ?: emptyList())
     }
     val libraryPicker = com.handytools.app.tools.rememberManyPhotos(10) { addPages(it, cut = true) }
+    // A PDF opened as pages: to add to a scan, turn round, or run under a size limit.
+    val pdfPicker = com.handytools.app.tools.rememberManyFiles(setOf(com.handytools.app.tools.builder.Kind.PDF)) { uris ->
+        st.working = true
+        scope.launch {
+            val room = 20
+            val (got, more) = withContext(Dispatchers.IO) {
+                val out = ArrayList<DocScanPage>(); var all = 0
+                for (u in uris) { val f = com.handytools.app.tools.pdf.PdfCore.copyDrawn(ctx, u) ?: continue; val n = com.handytools.app.tools.pdf.PdfCore.pageCount(f); all += n
+                    for (i in 0 until n) if (out.size < room) com.handytools.app.tools.pdf.PdfCore.render(f, i, 1240)?.let { b -> out += DocScanPage(b.copy(Bitmap.Config.RGB_565, false)); b.recycle() } }
+                out to (all - out.size)
+            }
+            st.pages += got; if (got.isNotEmpty()) st.current = st.pages.lastIndex
+            st.status = if (got.isEmpty()) "That PDF couldn't be opened. It may be damaged or locked with a password." else if (more > 0) com.handytools.app.I18n.f("The first %@ pages are here. For a longer PDF, use Organize Pages.", got.size) else null
+            st.working = false
+        }
+    }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) st.billFound?.let { f -> BillReminder.schedule(ctx, f.date, f.amount); st.billSet = true; st.billStatus = "Reminder set — we'll nudge you the day before." }
         else st.billStatus = "Turn on notifications for Tenzy in Settings to get the reminder."
@@ -252,7 +269,14 @@ internal fun DocScanPanel(st: DocScanState) {
     }
 
     // Preview-first: the current page, big.
-    if (page == null) {
+    val fixing = st.edges?.takeIf { it.first == st.current && page != null }
+    if (fixing != null && page != null) PageCorners(page.whole ?: page.source, fixing.second) { c ->
+        val i = fixing.first; val from = page.whole ?: page.source; st.edges = null
+        if (c != null) scope.launch {
+            val flat = withContext(Dispatchers.Default) { PaperEdges.cut(from, c) }
+            if (flat != null && i in st.pages.indices) st.pages[i] = DocScanPage(flat, page.rotation, whole = from) else st.status = "Couldn't cut that page. Move the corners a little and try again."
+        }
+    } else if (page == null) {
         PreviewBox(minHeight = 190.dp) {
             Text(com.handytools.app.I18n.t("Scan a page — edges are found automatically."), color = Handy.palette.textSecondary,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(24.dp))
@@ -268,8 +292,9 @@ internal fun DocScanPanel(st: DocScanState) {
     // Page strip.
     if (st.pages.isNotEmpty()) {
         Spacer(Modifier.height(10.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            itemsIndexed(st.pages) { i, p ->
+        // Every page in sight, on as many lines as it takes.
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("scan-pages")) {
+            st.pages.forEachIndexed { i, p ->
                 val thumb = remember(p) { DocEngine.thumbnail(p.source) }
                 Box(
                     Modifier.size(56.dp, 74.dp).clip(RoundedCornerShape(8.dp))
@@ -288,6 +313,7 @@ internal fun DocScanPanel(st: DocScanState) {
         HSecondaryButton("Library", Modifier.weight(1f), enabled = !st.working) {
             libraryPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
+        HSecondaryButton("PDF", Modifier.weight(0.7f).testTag("scan-pdf"), enabled = !st.working) { pdfPicker.launch(arrayOf("application/pdf")) }
     }
 
     Spacer(Modifier.height(10.dp))
@@ -297,6 +323,14 @@ internal fun DocScanPanel(st: DocScanState) {
             val i = st.current
             if (i in st.pages.indices) { val p = st.pages[i]; st.pages[i] = DocScanPage(p.source, (p.rotation + 90) % 360, p.id, p.whole) }
             else st.status = "Scan or pick a page first."
+        }
+        if (page != null) HChip("Fix the edges", fixing != null) {
+            val i = st.current
+            if (fixing != null) st.edges = null else scope.launch {
+                val from = page.whole ?: page.source
+                val c = withContext(Dispatchers.Default) { PaperEdges.corners(from) } ?: listOf(PaperEdges.P(.08f, .08f), PaperEdges.P(.92f, .08f), PaperEdges.P(.92f, .92f), PaperEdges.P(.08f, .92f))
+                st.edges = i to c
+            }
         }
         st.pages.getOrNull(st.current)?.whole?.let { w -> HChip("Use the whole photo", false) { val i = st.current; val p = st.pages[i]; st.pages[i] = DocScanPage(w, p.rotation) } }
         if (st.pages.size > 1) {
@@ -402,6 +436,16 @@ internal fun DocScanPanel(st: DocScanState) {
                 com.handytools.app.tools.LookFirst.show(file, "application/pdf")
             }
         }
+    }
+    if (n > 0) com.handytools.app.ui.HTextButton("Pages as JPGs instead", Modifier.fillMaxWidth().testTag("scan-jpgs")) {
+        if (!st.working && hasRoom) { st.working = true; st.status = null
+            scope.launch {
+                val files = withContext(Dispatchers.Default) { st.pages.toList().mapIndexedNotNull { i, p -> runCatching {
+                    com.handytools.app.tools.pdf.PdfCore.out(ctx, "Scan page ${i + 1}.jpg").also { f -> DocEngine.process(p.source, p.rotation, st.filter).let { b -> f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 92, it) } } }
+                }.getOrNull() } }
+                st.working = false
+                if (files.isEmpty()) st.status = "Couldn't make the pictures. Try again, or remove a page." else { Usage.use(ctx, "scan", Limits.FREE_SCAN_PAGES); com.handytools.app.tools.LookFirst.show(files, "image/jpeg") }
+            } }
     }
     if (!hasRoom) Text("You've used today's ${Limits.FREE_SCAN_PAGES} free exports. Go Pro for unlimited.",
         style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))

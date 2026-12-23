@@ -53,6 +53,7 @@ fun AnimateScreen() {
     var gif by page.keep("gif") { mutableStateOf<File?>(null) }
     var makingGif by page.keep("makingGif") { mutableStateOf(false) }
     var flipbook by page.keep("flipbook") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(video, gif, flipbook)) }
     var flipPreview by page.keep("flipPreview") { mutableStateOf<Bitmap?>(null) }
     var makingFlip by page.keep("makingFlip") { mutableStateOf(false) }
     var song by page.keep("song") { mutableStateOf<BeatSync.Song?>(null) }
@@ -202,7 +203,7 @@ fun AnimateScreen() {
             Spacer(Modifier.size(10.dp))
             HPrimaryButton(I18n.t("Save to Photos"), Modifier.fillMaxWidth().testTag("animate-save")) {
                 val ok = ReadyToPost.saveVideo(ctx, f, "Tenzy ${settings.style.title} ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null
-                status = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+                if (ok) page.saved(); status = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
                 if (ok) HandyHaptics.success(ctx)
             }
             Spacer(Modifier.size(8.dp))

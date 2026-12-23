@@ -48,7 +48,8 @@ import kotlinx.coroutines.launch
 /**
  * What a tool's page is holding: the picked file, the choices, the job and its result. It belongs to the app rather
  * than the page, so a long job (a video being made) carries on when the person closes the page or switches apps, and
- * opening the tool again shows it still going or done. With nothing running, closing the page forgets it as before.
+ * opening the tool again shows it still going or done. A finished result nobody saved yet stays too ([hold]): opening the tool shows it
+ * again, and a copy lies under Results in My stuff, also after the phone has closed Tenzy. With neither, closing the page forgets it.
  */
 class KeptPage internal constructor(private val app: Context, val route: String) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -58,6 +59,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     private var screens = 0
     private val open get() = screens > 0
     private var running = 0
+    internal val idle get() = !open && running == 0
     private var unseen = false
     private var began = 0L
     private var seenAt = 0L
@@ -71,6 +73,24 @@ class KeptPage internal constructor(private val app: Context, val route: String)
 
     val busy: Boolean get() = running > 0
 
+    /** What the page has made and nobody has saved yet. */
+    class Made(val files: List<java.io.File>, val text: String? = null) { internal val key get() = files.joinToString("|") { it.path } + "#" + (text?.hashCode() ?: 0) }
+    private var made: () -> Made? = { null }
+    private var savedKey: String? = null
+    private var copiedKey: String? = null
+    /** Says how to find what is finished here. Null, or the same thing once [saved]: nothing to hold on to. */
+    fun hold(what: () -> Made?) { made = what }
+    /** The person has the result now: it needn't be held any longer. */
+    fun saved() { savedKey = made()?.key }
+    private fun waiting(): Made? = runCatching { made() }.getOrNull()?.takeIf { (it.files.isNotEmpty() || !it.text.isNullOrBlank()) && it.key != savedKey }
+    /** Into Results in My stuff, once for each result. */
+    private fun copyToResults() {
+        val m = waiting() ?: return
+        if (m.key == copiedKey) return
+        copiedKey = m.key
+        KeptPages.io.launch { com.handytools.app.tools.builder.RunHistory.add(app, KeptPages.name(route), m.files, m.text) }
+    }
+
     /** A job that finishes even if the page is closed. Cancelling the returned job (Stop) ends it quietly. */
     fun long(work: suspend CoroutineScope.() -> Unit): Job {
         if (running++ == 0) { KeepGoing.begin(app, key); began = System.currentTimeMillis() }
@@ -82,6 +102,7 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     private fun finished(stopped: Boolean) {
         if (--running > 0) return
         KeepGoing.end(key)
+        if (!stopped && (!open || !KeepGoing.onScreen())) copyToResults()
         if (open) { if (!stopped && !KeepGoing.onScreen()) note(); return }
         if (stopped) { KeptPages.drop(this); return }
         unseen = true
@@ -90,7 +111,11 @@ class KeptPage internal constructor(private val app: Context, val route: String)
     }
 
     internal fun opened() { screens++; seenAt = System.currentTimeMillis(); unseen = false; if (KeptPages.ready == route) KeptPages.ready = null }
-    internal fun closed() { if (--screens > 0) return; screens = 0; stayed = System.currentTimeMillis() - seenAt; if (running == 0 && !unseen) KeptPages.drop(this) }
+    /** The phone was turned: the same page is drawn anew in a moment. */
+    internal fun turned() { if (screens > 0) screens-- }
+    internal fun closed() { if (--screens > 0) return; screens = 0; stayed = System.currentTimeMillis() - seenAt; if (running > 0 || unseen) return
+        if (waiting() == null) KeptPages.drop(this) else { copyToResults(); KeptPages.holding(this) }
+    }
 
     private fun note() {
         if (!Permissions.canPostNotifications(app)) return
@@ -111,9 +136,14 @@ object KeptPages {
     var ready by mutableStateOf<String?>(null)
     internal var readyAt = 0L
 
+    internal val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val held = ArrayList<KeptPage>()
+    /** Closed with a result still to save. Two at most: a page can hold large pictures, and the copy in My stuff is there for the others. */
+    internal fun holding(p: KeptPage) { held.remove(p); held.add(p); while (held.size > 2) { val o = held.removeAt(0); if (o.idle) drop(o) } }
+
     fun of(ctx: Context, route: String): KeptPage = synchronized(all) { all.getOrPut(route) { KeptPage(ctx.applicationContext, route) } }
     fun going(route: String): Boolean = synchronized(all) { all[route]?.busy == true }
-    internal fun drop(p: KeptPage) { synchronized(all) { if (all[p.route] === p) all.remove(p.route) }; p.scope.cancel() }
+    internal fun drop(p: KeptPage) { synchronized(all) { if (all[p.route] === p) all.remove(p.route) }; held.remove(p); p.scope.cancel() }
     fun name(route: String): String = I18n.t(HomeShelves.jobName(route) ?: ALL_TOOLS.firstOrNull { it.route == route }?.name ?: "Tenzy")
 }
 
@@ -121,10 +151,11 @@ object KeptPages {
 @Composable
 fun rememberKeptPage(route: String): KeptPage {
     val ctx = LocalContext.current
-    val page = remember(route) { KeptPages.of(ctx, route) }
+    // Something was just handed to this tool: it starts with that, and what it still held is in My stuff.
+    val page = remember(route) { KeptPages.of(ctx, route).let { if (!ToolInbox.empty && it.idle) { KeptPages.drop(it); KeptPages.of(ctx, route) } else it } }
     DisposableEffect(page) {
         page.opened()
-        onDispose { if (hostActivity(ctx)?.isChangingConfigurations != true) page.closed() }
+        onDispose { if (hostActivity(ctx)?.isChangingConfigurations != true) page.closed() else page.turned() }
     }
     return page
 }

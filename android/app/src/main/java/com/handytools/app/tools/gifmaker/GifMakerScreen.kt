@@ -69,6 +69,7 @@ fun GifMakerScreen() {
     var busy by page.keep("busy") { mutableStateOf(false) }
     var status by page.keep("status") { mutableStateOf<String?>(null) }
     var gif by page.keep("gif") { mutableStateOf<File?>(null) }
+    page.hold { com.handytools.app.tools.KeptPage.Made(listOfNotNull(gif)) }
     var preview by page.keep("preview") { mutableStateOf<Bitmap?>(null) }
 
     fun build(uri: Uri) {
