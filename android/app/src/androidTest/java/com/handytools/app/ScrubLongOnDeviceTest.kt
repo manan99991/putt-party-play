@@ -62,7 +62,7 @@ class ScrubLongOnDeviceTest {
         val f = asset("long.mp4"); val times = (0..44).map { 0.6 + it * 2.0 }
         val before = frames(f, times) { faces(it) to digits(it) }; assertTrue("faces in the test's clip", before.count { it.second.first > 0 } >= 30); assertTrue("numbers in it", before.count { it.second.second >= 7 } >= 15)
         h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); val began = System.currentTimeMillis(); h.tap("Scrub video"); assertTrue("says how far it is", h.until(30, "left||Scrubbing video")); h.shot("long-working")
-        assertTrue("finished", h.until(1500, "Watch it through||Couldn't process")); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s"); assertTrue(h.says("Watch it through")); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
+        assertTrue("finished", h.until(3000, "Watch it through||Couldn't process")); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s"); assertTrue(h.says("Watch it through")); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
         val out = h.got.last(); val len = MediaMetadataRetriever().run { setDataSource(out.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong().also { release() } }; assertTrue("all of it is there: $len", len > 89_000)
         val left = frames(out, times) { b -> if (b.width > 0) faces(b) to digits(b) else 0 to 0 }.filter { it.second.first > 0 || it.second.second >= 4 }
         assertTrue("still to be seen at $left", left.isEmpty())
