@@ -1,0 +1,73 @@
+
+#### receipts_pdf
+[001] receipts pdf built: Back | Home | Recents | Back | Build a tool | Each step is tried on a sample so you can see it work. | Put my receipts into one PDF | Name your tool | You give it a photo | 1. Read text | Reads the words in a photo. | CORNER CAFE
+Latte
+Croissant
+Sandwich
+Subtotal
+Tax | Down | Remove | 2. Pull receipt fields | Finds store, date, items and total. | Item,Price
+"CORNER CAFE",
+"Latte",
+"Croissant",
+"Sandwich",
+"Subtotal", | Up | Remove
+[002] receipts pdf foot: Back | Home | Recents | Finds store, date, items and total. | Item,Price
+"CORNER CAFE",
+"Latte",
+"Croissant",
+"Sandwich",
+"Subtotal", | Up | Remove | Add a step | Add a step | You get text. Then: | Share | Email | Message | WhatsApp | Open | Remind me to run this | Offer this tool by itself | Off | New photo | New screenshot | Save | Save | Cancel | Cancel
+[003] saved to: Back | Home | Recents | Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | put my receipts into one PDF | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools · 1 | Templates | Guide
+[004] my tools: Back | Home | Recents | ‹ Back | My tools | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Run | More
+[005] run page: Back | Home | Recents | Back | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | Done | Done
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / This app can only access the photos you select / Recent / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Pho
+  tiles 15
+  pressed Add (3)
+[006] run result: Back | Home | Recents | Back | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | 0 of 3 done | Read text didn't find anything in it. Try a clearer or closer picture. | Read text didn't find anything in it. Try a clearer or closer picture.
+[007] run result 2: Back | Home | Recents | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | 0 of 3 done | Read text didn't find anything in it. Try a clearer or closer picture. | Read text didn't find anything in it. Try a clearer or closer picture. | Photo 3 | Pull receipt fields didn't find anything in that text. | Done | Done
+[008] back from run: Back | Home | Recents | Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or fan noise to fall asleep to | Try it | Home | Home | My stuff | My stuff | Settings | Settings
+
+#### template_receipt
+  ?? no 'Start from a template' on screen
+[009] templates: Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools · 1 | Templates | Guide | Back | Home | Recents
+[010] templates photo: This app can only access the photos you select | Choose Google Photos account | To include photos from Google Photos here, choose an account in the app | Dismiss | Recent | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:30 AM | Photo taken on Dec 23, 2026, 11:13:26 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:19 AM | Photo taken on Dec 23, 2026, 11:13:15 AM | Cancel | Photos | Photos | Albums | Albums | More options | Back | Home | Recents
+  ?? no 'Run' on screen
+[011] template run: This app can only access the photos you select | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:33 AM | Photo taken on Dec 23, 2026, 11:13:30 AM | Photo taken on Dec 23, 2026, 11:13:26 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:23 AM | Photo taken on Dec 23, 2026, 11:13:19 AM | Photo taken on Dec 23, 2026, 11:13:15 AM | Photo taken on Dec 23, 2026, 11:13:12 AM | Photo taken on Dec 23, 2026, 11:13:08 AM | Photo taken on Dec 23, 2026, 11:13:03 AM | Cancel | Photos | Photos | Albums | Albums | More options | Back | Home | Recents
+[012] back from template run: Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools · 1 | Templates | Guide | Back | Home | Recents
+
+#### have
+  picker: com.google.android.providers.media.module | This app can only access the photos you select / Recent / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026, 11:13:33 AM / Photo taken on Dec 23, 2026
+  tiles 15
+[013] builder have Photo: Back | What to do with this photo | Pick one. It runs right away, and the result is ready to share on. | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Run | Read a receipt into your expenses | Read text  ›  Pull receipt fields | Run | Shrink a photo to under 2 MB | Shrink to size | Run | Make a photo safe to share | Strip location | Run | Turn a business card into a contact | Read text  ›  Make a contact | Run | Turn a poster into a calendar event | Read text  ›  Make a calendar event | Run | Turn a whiteboard into a task list | Read text  ›  Find tasks | Run | Back | Home | Recents
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / This app can only access the photos you select / Recent / Video taken on Dec 23, 2026, 11:13:49 AM with duration 00:08 / 00:08 / Video taken on Dec 23, 2026, 11:13:43 AM with duration 00:12 / 00:12 / Cancel / Videos / Videos / Albums / Albums / More options
+  tiles 2
+[014] builder have Video: Back | Home | Recents | Back | What to do with this video | Pick one. It runs right away, and the result is ready to share on. | Shrink a video under 25 MB and email it | Shrink video to size | Run | Shrink a video for chat (under 16 MB) | Shrink video to size | Run | Grab a still from a video | Grab a still | Run | Remove the sound from a video | Remove the sound | Run | Cut a video's first 30 s, tall for stories | Keep the start or the end  ›  Crop to tall (9:16) | Run | Turn a video into a GIF | Make a GIF | Run | Write out what was said in a video | Keep only the sound  ›  Write out what is said | Run
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Large files / This week / Recent files / Grid view / Show roots / Recent / Search / More options / No items
+  tiles 0
+[015] builder have Audio: Back | Home | Recents | Large files | This week | Recent files | Grid view | Show roots | Recent | Search | More options | No items
+  ?? no 'PDF' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / Grid view / Show roots / Recent / Search / More options / No items
+  tiles 0
+[016] builder have PDF: Back | Home | Recents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
+
+#### many_share
+[017] files app: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+  ?? no 'receipt2.jpg' on screen
+  ?? no 'receipt3.jpg' on screen
+  ?? no 'receipt4.jpg' on screen
+[018] four chosen: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+  ?? no 'Share' on screen
+[019] share sheet: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+[020] four shared to Tenzy: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+[021] four shared lower: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+
+#### business
+  ?? no 'Settings' on screen
+  ?? no 'I run a small business' on screen
+[022] business on: Back | Home | Recents | Recent files | Grid view | Show roots | Recent | Search | More options | No items
+[023] home business: At a glance | Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | Tenzy | Google search | Google app | Voice search | Google Lens | Back | Home | Recents
+  ?? no 'All helpers' on screen
+[024] helpers with business: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Safety | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | All apps | Search | Google app | Search web and more | Voice search | Google Lens | Home | Back | Home | Recents
+  ?? no 'Business' on screen
+[025] business shelf: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Safety | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | All apps | Search | Google app | Search web and more | Voice search | Google Lens | Home | Back | Home | Recents
+exit 0
