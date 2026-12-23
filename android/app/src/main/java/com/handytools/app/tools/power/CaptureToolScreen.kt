@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -327,10 +328,13 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
     val warranty = remember(r) { com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) }
     var forWarranty by remember(r) { mutableStateOf(back == null && warranty != null) }
     var translateOpen by remember(r) { mutableStateOf(false) }
+    // The day it was bought, as read or put in; never today's in its place.
+    var bought by remember(r) { mutableStateOf(r.purchaseMs) }
     val readLabel = if (speaking) "⏹ Stop reading" else "🔊 Read aloud"
 
     when (r.kind) {
         CaptureKind.RECEIPT -> {
+            com.handytools.app.tools.receipts.CheckDate(bought == null) { bought = com.handytools.app.tools.receipts.ReceiptVault.ms(it) }
             ActionButton("🧾 Save receipt + total", true) {
                 scope.launch {
                     val path = withContext(Dispatchers.IO) {
@@ -341,8 +345,8 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                     }
                     val list = ReceiptStore.load(ctx).toMutableList()
                     // The warranty and the return window only when the receipt prints them; nothing is made up.
-                    val id = System.currentTimeMillis(); val day = r.purchaseMs?.let { com.handytools.app.tools.receipts.ReceiptVault.day(it) }
-                    list.add(Receipt(id, r.merchant.ifBlank { "Receipt" }, if (r.check) "" else r.total, r.purchaseMs ?: id, com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) ?: 0, path, r.text,
+                    val id = System.currentTimeMillis(); val day = bought?.let { com.handytools.app.tools.receipts.ReceiptVault.day(it) }
+                    list.add(Receipt(id, r.merchant.ifBlank { "Receipt" }, if (r.check) "" else r.total, bought ?: 0L, com.handytools.app.tools.receipts.ReceiptVault.guessWarrantyMonths(r.text) ?: 0, path, r.text,
                         com.handytools.app.tools.receipts.ReceiptVault.items(r.text), com.handytools.app.tools.receipts.ReceiptVault.guessReturnDays(r.text, day), id))
                     ReceiptStore.save(ctx, list)
                     HandyHaptics.success(ctx)
@@ -350,8 +354,9 @@ private fun CaptureActions(r: CaptureResult, speaking: Boolean, onSpeak: () -> U
                 }
             }
             ActionButton("📅 Set return / warranty reminder", false) { reminderOpen = !reminderOpen }
-            if (reminderOpen) {
-                val base = r.purchaseMs ?: System.currentTimeMillis()
+            if (reminderOpen && bought == null) Text(com.handytools.app.I18n.t("Choose the date first: the reminder is counted from it."), Modifier.testTag("capture-needs-day"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            else if (reminderOpen) {
+                val base = bought!!
                 val from = com.handytools.app.tools.receipts.ReceiptVault.day(base)
                 val whenMs = com.handytools.app.tools.receipts.ReceiptVault.ms(if (forWarranty) from.plusMonths((warranty ?: 12).toLong()) else from.plusDays((back ?: 30).toLong()))
                 SectionLabel("Remind me on")

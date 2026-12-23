@@ -17,6 +17,7 @@ data class Receipt(
     val id: Long,
     val merchant: String,
     val total: String,
+    /** 0: no day could be read and none was put in. Nothing is counted from today instead. */
     val purchaseMs: Long,
     val warrantyMonths: Int,
     val imagePath: String,
@@ -25,16 +26,17 @@ data class Receipt(
     val returnDays: Int? = null,
     val addedMs: Long = id,
 ) {
+    val dated: Boolean get() = purchaseMs > 0
     val warrantyEndMs: Long
-        get() = Calendar.getInstance().apply { timeInMillis = purchaseMs; add(Calendar.MONTH, warrantyMonths) }.timeInMillis
+        get() = if (!dated) Long.MAX_VALUE else Calendar.getInstance().apply { timeInMillis = purchaseMs; add(Calendar.MONTH, warrantyMonths) }.timeInMillis
 
     fun warrantyEnds(zone: ZoneId = ZoneId.systemDefault()): LocalDate? =
-        if (warrantyMonths <= 0) null else Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusMonths(warrantyMonths.toLong())
+        if (warrantyMonths <= 0 || !dated) null else Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusMonths(warrantyMonths.toLong())
 
     /** Last day to return it: the purchase day + the store's return window. */
     fun returnBy(zone: ZoneId = ZoneId.systemDefault()): LocalDate? {
         val d = returnDays ?: return null
-        if (d <= 0) return null
+        if (d <= 0 || !dated) return null
         return Instant.ofEpochMilli(purchaseMs).atZone(zone).toLocalDate().plusDays(d.toLong())
     }
 

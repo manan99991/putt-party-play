@@ -58,6 +58,21 @@ object ReceiptEyes {
     }
 }
 
+/** In place of a day that couldn't be read. Today's is never put in for it. [onDay] opens the calendar to choose it. */
+@Composable
+fun CheckDate(show: Boolean, onDay: ((java.time.LocalDate) -> Unit)? = null) {
+    if (!show) return
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text("⚠ " + I18n.t("Check the date"), Modifier.weight(1f, fill = false).padding(vertical = 2.dp).testTag("check-date"), color = Color(0xFFF5A623), fontSize = 13.sp)
+        onDay?.let { put -> com.handytools.app.ui.HTextButton(I18n.t("Choose the date"), Modifier.testTag("choose-date")) { pickDay(ctx, null, put) } }
+    }
+}
+fun pickDay(ctx: android.content.Context, from: java.time.LocalDate?, put: (java.time.LocalDate) -> Unit) {
+    val d = from ?: java.time.LocalDate.now()
+    android.app.DatePickerDialog(ctx, { _, y, m, day -> put(java.time.LocalDate.of(y, m + 1, day)) }, d.year, d.monthValue - 1, d.dayOfMonth).show()
+}
+
 /** Beside a total nothing else on the receipt agrees with. With [onRight] it's held back until the person says it's right, or changes it. */
 @Composable
 fun CheckTotal(show: Boolean, right: Boolean = false, onRight: ((Boolean) -> Unit)? = null) {

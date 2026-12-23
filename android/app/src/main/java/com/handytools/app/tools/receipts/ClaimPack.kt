@@ -24,7 +24,7 @@ object ClaimPack {
     fun rows(r: Receipt, note: String, today: LocalDate = LocalDate.now()): List<Pair<String, String>> {
         val df = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
         val out = mutableListOf(I18n.t("Bought from") to r.merchant)
-        out += I18n.t("Date of purchase") to ReceiptVault.day(r.purchaseMs).format(df)
+        if (r.dated) out += I18n.t("Date of purchase") to ReceiptVault.day(r.purchaseMs).format(df)
         if (r.total.isNotBlank()) out += I18n.t("Paid") to r.total
         if (r.items.isNotEmpty()) out += I18n.t("Items") to r.items.take(6).joinToString(", ")
         r.warrantyEnds()?.let { end ->

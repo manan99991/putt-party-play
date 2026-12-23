@@ -192,7 +192,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null, named: Boolean = tr
 /** One receipt on the check list. [text] is all its words, for the Excel file's other columns. */
 class Slip(val from: Uri, val receipt: PaperFinds.Receipt, val text: String, val right: Boolean = false, val out: Boolean = false) {
     /** Held back until the person has looked: no shop, no total, or a tax that can't be. */
-    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd || receipt.check)
+    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd || receipt.check || receipt.dateMs == null)
     fun with(r: PaperFinds.Receipt = receipt, right: Boolean = this.right, out: Boolean = this.out) = Slip(from, r, text, right, out)
 }
 
@@ -280,13 +280,13 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Handy.palette.accentSoft)) { pic?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                         Column(Modifier.weight(1f)) {
                             com.handytools.app.ui.WholeWords(r.merchant.ifBlank { I18n.t("Which shop?") }, style = MaterialTheme.typography.titleSmall, color = if (r.merchant.isBlank()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
-                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it)) + if (r.dated) "" else " ?" }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
+                            Text(listOfNotNull(r.dateMs?.let { day.format(Date(it))  }, r.tax.takeIf { it.isNotBlank() }?.let { I18n.t("Tax") + " " + it }).joinToString(" · "),
                                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
                         Text(r.total.ifBlank { "?" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         androidx.compose.material3.IconButton({ look.change(at, s.with(out = true)); gone = at; if (on) fixing = null }, Modifier.size(44.dp).testTag("receipt-out-$i")) { Icon(Icons.Outlined.Close, I18n.t("Leave this one out"), Modifier.size(18.dp), tint = Handy.palette.textSecondary) }
                     }
-                    if (!r.dated) Note(I18n.t("No day could be read, so it's the photo's."))
+                    com.handytools.app.tools.receipts.CheckDate(r.dateMs == null && !s.right) { d -> look.change(at, s.with(r.copy(dateMs = com.handytools.app.tools.receipts.ReceiptVault.ms(d), dated = true))) }
                     com.handytools.app.tools.receipts.CheckTotal(r.check && !s.right)
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     if (s.needsLook) Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(false, { look.change(at, s.with(right = true)) }, Modifier.testTag("receipt-right-$i")); Text(I18n.t("It's right"), style = MaterialTheme.typography.bodyMedium) }
@@ -334,7 +334,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
 object ReceiptSheet {
     /** These receipts, a row each, with the same columns as the iPhone's. */
     fun table(slips: List<Slip>): List<List<String>> = listOf(ReceiptExtras.HEADER.split(',')) + slips.map { s -> val r = s.receipt
-        listOf(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty(), r.merchant.trim(), r.total, r.tax, ReceiptExtras.currency(s.text), ReceiptExtras.payment(s.text), ReceiptExtras.category(r.merchant + " " + s.text), ReceiptExtras.number(s.text), "Photo") }
+        listOf(ExpenseCheck.dateCell(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty()), r.merchant.trim(), ExpenseCheck.totalCell(r.total), r.tax, ReceiptExtras.currency(s.text), ReceiptExtras.payment(s.text), ReceiptExtras.category(r.merchant + " " + s.text), ReceiptExtras.number(s.text), "Photo") }
     fun excel(ctx: Context, slips: List<Slip>): File? {
         val bytes = DataGrab.workbook(table(slips), I18n.t("Receipts"), true) ?: return null
         val name = "Receipts " + SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) + ".xlsx"

@@ -269,14 +269,14 @@ object ChainRunner {
                     }
                 }
                 b == Block.RETURN_BY && input is Payload.Words -> {
-                    // The last day to take it back, counted from the date on the receipt (today if it shows none), as a calendar entry.
+                    // The last day to take it back, counted from the date on the receipt (from today if it shows none, and then the entry says so), as a calendar entry.
                     val r = CaptureClassifier.classify(input.text)
                     val days = TextTidy.returnDays(step.settings["days"])
                     val due = TextTidy.returnDeadline(r.purchaseMs, days, System.currentTimeMillis())
                     when {
                         r.total.isBlank() && r.items.isEmpty() && r.purchaseMs == null -> none()
                         due <= System.currentTimeMillis() -> Outcome.Stopped("The $days-day return window for this receipt has already ended.")
-                        else -> Outcome.Done(Payload.Doc(ics(TextTidy.returnTitle(r.merchant), due, due + 1_800_000L, "").toByteArray(), "ics"))
+                        else -> Outcome.Done(Payload.Doc(ics(TextTidy.returnTitle(r.merchant) + if (r.purchaseMs == null) " · " + com.handytools.app.I18n.t("Check the date") else "", due, due + 1_800_000L, "").toByteArray(), "ics"))
                     }
                 }
                 b == Block.WIFI_QR && input is Payload.Words -> {

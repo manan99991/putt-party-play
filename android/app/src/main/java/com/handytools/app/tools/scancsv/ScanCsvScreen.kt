@@ -217,6 +217,7 @@ private fun ReceiptPart(text: String) {
     val r = remember(text) { ReceiptRules.read(text) }
     var filed by remember(text) { mutableStateOf(false) }
     var right by remember(text) { mutableStateOf(false) }
+    var bought by remember(text) { mutableStateOf(ReceiptVault.guessDate(text)) }
     val money = { v: Double -> String.format(java.util.Locale.US, "%.2f", v) }
     HCard(Modifier.fillMaxWidth().testTag("datagrab-receipt")) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -227,6 +228,8 @@ private fun ReceiptPart(text: String) {
             if (r.taxOdd) Text("⚠ " + t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("datagrab-tax-odd"), fontSize = 12.sp, color = Amber)
             r.tip?.let { Row { Text(t("Tip"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.total?.let { Row { Text(t("Total"), Modifier.weight(1f), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface); Text(money(it), Modifier.testTag("datagrab-total"), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) } }
+            Row { Text(t("Date"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(bought?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ReceiptVault.ms(it))) } ?: "—", Modifier.testTag("datagrab-date"), color = Handy.palette.textSecondary) }
+            com.handytools.app.tools.receipts.CheckDate(bought == null) { bought = it }
             com.handytools.app.tools.receipts.CheckTotal(r.check, right, if (r.total == null) null else { v -> right = v })
         }
     }
@@ -236,11 +239,11 @@ private fun ReceiptPart(text: String) {
     }
     HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed && (!r.check || right || r.total == null)) {
         val id = System.currentTimeMillis()
-        val day = ReceiptVault.guessDate(text)
+        val day = bought
         var path = ""
         DataGrabSession.photo?.let { u -> runCatching { val f = File(ctx.filesDir, "receipt_$id.jpg"); SafeBitmap.decode(ctx, u, 2400)?.let { b -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) } }; path = f.absolutePath } }
         val list = ReceiptStore.load(ctx).toMutableList()
-        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: id, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
+        list += Receipt(id, r.merchant.ifBlank { "Receipt" }, r.total?.let(money) ?: "", day?.let { ReceiptVault.ms(it) } ?: 0L, ReceiptVault.guessWarrantyMonths(text) ?: 0, path, text,
             ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), id)
         ReceiptStore.save(ctx, list); filed = true; HandyHaptics.success(ctx)
     }
