@@ -191,7 +191,7 @@ object PlannerCases {
         "scan the lease make a pdf and email it to the landlord" to "PHOTO_PDF|mail",
         "pdf of my id under 1mb" to "PHOTO_PDF,PDF_SHRINK",
         "add my signature and todays date" to "STAMP",
-        "stamp paid on this invoice" to "STAMP",
+        "stamp paid on this invoice" to "WATERMARK",
         "save this business card" to "BUSINESS_CARD",
         "turn this email signature into a contact" to "BUSINESS_CARD",
         "add the person on this card to my phone" to "BUSINESS_CARD",
@@ -601,5 +601,18 @@ object PlannerCases {
         Triple("delete everything after page 10 in this pdf", "@pdfpages", ""),
         Triple("turn this menu into english and read it to me", "READ_TEXT,TRANSLATE,READ_ALOUD", "!"),
         Triple("save the captions from my video as text", "VIDEO_AUDIO,SPEECH_TEXT", "VIDEO_CAPTIONS"),
-        Triple("what song is this", "CANNOT", ""))
+        Triple("what song is this", "CANNOT", ""),
+        Triple("lock these photos so my kids can't see them", "@vault", ""),
+        Triple("make this video start at the 30 second mark", "@video", ""),
+        Triple("make a voice note out of this letter", "READ_TEXT,READ_ALOUD", "!"),
+        Triple("turn this voice note into a letter", "SPEECH_TEXT", "!"),
+        Triple("merge my resume and cover letter into one file", "PDF_PAGES", "!"),
+        Triple("count the words in this essay", "@texttools", ""),
+        Triple("gira el vídeo y quítale el audio", "VIDEO_ROTATE,VIDEO_MUTE", "!"),
+        Triple("Mach aus dem Video nur eine Tondatei", "VIDEO_AUDIO", "!"),
+        Triple("この音声を文字にして", "SPEECH_TEXT", "!"),
+        Triple("把视频的声音去掉", "VIDEO_MUTE", "!"),
+        Triple("nimm den Ton aus dem Video", "VIDEO_MUTE", "!"),
+        Triple("enlève la localisation de la photo", "STRIP_LOCATION", "!"),
+        Triple("tradúcelo al inglés", "TRANSLATE", "!"))
 }

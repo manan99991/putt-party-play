@@ -80,6 +80,9 @@ object PlanSaid {
         s = s.replace(Regex("""\b(?:take|get|grab|pull|rip) (?:just )?(?:the |its )?(?:sound|audio|music|song) (?:from|out of|off) (?=.*\b(?:save|as (?:a|an|my)|into|ringtone|mp3|listen|make|use it)\b)"""), "keep only the sound from ")
         // The captions as a text are what was said, written down.
         s = s.replace(Regex("""\b(?:save|get|export|extract|pull|copy|download) (?:the |my )?(?:captions?|subtitles?) (?:from|of|out of|in|on) (?=.*\b(?:text|words|file|note|document|txt)\b)"""), "write out what is said in ")
+        // A voice note made of a letter is the letter read aloud; a letter made of a voice note is what was said.
+        s = s.replace(Regex("""\bmake (?:me )?(?:a |an )?(?:voice (?:note|memo|message)|recording|audio(?: file)?) (?:out of|from|of) ((?:my |this |the |a |an )?\w+(?: \w+)?)"""), "read $1 out loud")
+            .replace(Regex("""\b(voice (?:note|memo|message)|voice ?mail|recording) (?:in)?to (?:a |an )?(?:\w+ )?(?:letter|document|essay|e-?mail|article)\b"""), "$1 into text")
         // "Stamp paid on it": those words, not the signature.
         s = s.replace(Regex("""\bstamp (?!(?:my|the|a|an|it|this|today\w*|date\w*|signature|name|and|on)\b)(?:it )?(\w+) (?:on|across|over|in) (?:my |this |the |an? )?"""), "watermark saying $1 on my ")
         // "Into a spanish audio": the language and the kind of thing are two jobs.

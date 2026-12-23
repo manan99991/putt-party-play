@@ -691,11 +691,11 @@ object ChainPlanner {
         if (!photoFirst && first?.second == true && first.first.steps.any { it.block in setOf(Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE, Block.POST_TO, Block.MEME, Block.EMOJI_MOSAIC) }) return first
         if (first != null && (first.first.start == steps[0].block.takes || !read.said) && first.first.steps.map { it.block }.containsAll(steps.map { it.block }) &&
             // A starter that was only the nearest one may do more than was said ("read this letter out loud" isn't a translation).
-            (first.second || !read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE })) return first.first to (first.second || read.said && first.first.steps.map { it.block }.toSet() == steps.map { it.block }.toSet())
+            (first.second && (!read.said || first.first.steps.none { it.block == Block.TRANSLATE } || steps.any { it.block == Block.TRANSLATE }) || !read.said || first.first.steps.map { it.block }.toSet() == steps.map { it.block }.toSet())) return first.first to (first.second || first.first.steps.map { it.block }.toSet() == steps.map { it.block }.toSet())
         var c = Chain(UUID.randomUUID().toString(), "", steps.take(8)); if (c.problem() != null) return first
         val many = Regex("""\b(?:photos|pictures|images|receipts|pages|screenshots|scans|these|all|one pdf|single pdf|several|estas|estos|essas|esses|ces|diese|diesen|queste|questi|mis|mes|meine|minhas)\b""").containsMatchIn(clean)
         c = c.copy(finish = PlanReader.ending(clean), schedule = timing(clean),
-            combine = steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } && Regex("""\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b""").containsMatchIn(clean) || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF }))
+            combine = steps.any { it.block == Block.PHOTO_PDF || it.block == Block.PDF_PAGES } && (steps.any { it.block == Block.PDF_PAGES && it.settings["pages"] == "" } && Regex("""\b(?:merg\w*|join\w*|combin\w*|together|into one|one pdf|single pdf)\b""").containsMatchIn(clean) || first?.first?.combine == true || (many && steps.any { it.block == Block.PHOTO_PDF })))
         return c.copy(name = toolName(ask, c)) to true
     }
 
@@ -823,6 +823,7 @@ object ChainPlanner {
         if (has("speed up", "speed it up", "sped up", "timelapse", "time lapse", "time-lapse", "fast forward", "double speed", " 2x", " 4x") || (film && has("faster"))) {
             return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to if (has(" 4x", "four times", "timelapse", "time lapse", "time-lapse")) "faster" else "fast"))))
         }
+        if (Regex("""\b(?:merg\w*|join\w*|combin\w*)\b.*\binto (?:one|a single|1) (?:file|document)\b""").containsMatchIn(s) && !has("photo", "picture", "video", "clip", "recording", "voice", "song", "scan", "screenshot", "image")) return ChainTemplates.all.first { it.id == "pdf-join" }.copy(id = UUID.randomUUID().toString())
         if (has("collage") || Regex("""\b(?:in|into|as) (?:a |one )?(?:\w+ )?grid\b|\bside by side\b(?!.*(?:before|after))""").containsMatchIn(s)) return made(listOf(Step(Block.STRIP_LOCATION)))?.let { m -> m.copy(collage = true, steps = (if (Regex("""\b(?:blur|hide|cover)\b.{0,20}\bfaces?\b""").containsMatchIn(s)) listOf(Step(Block.HIDE_SENSITIVE, mapOf("what" to "faces"))) else emptyList()) + m.steps) }
         if (has("meme")) return made(listOf(Step(Block.MEME, mapOf("top" to "", "bottom" to ""))))
         if (has("sticker")) return made(listOf(Step(Block.STICKER)))

@@ -31,7 +31,7 @@ object PlanProof {
     /** The words that ask for each step. A step that only fetches the words for the next one is asked for by that one. */
     private val asks: Map<Block, String> = mapOf(
         Block.SHRINK to SMALL, Block.PDF_SHRINK to SMALL, Block.VIDEO_SHRINK to SMALL,
-        Block.READ_TEXT to WORDS, Block.PDF_TEXT to WORDS, Block.SPEECH_TEXT to """\b(?:text|words?|wording|writ\w*|typed?|typing|said|says?|say|transcri\w*|notes?|read\w*|minutes|captions?|subtitles?|what|who|spell\w*|dictat\w*)\b""", Block.PAGE_TEXT to WORDS,
+        Block.READ_TEXT to WORDS, Block.PDF_TEXT to WORDS, Block.SPEECH_TEXT to """\b(?:text|words?|wording|writ\w*|typed?|typing|said|says?|say|transcri\w*|notes?|read\w*|minutes|captions?|subtitles?|what|who|spell\w*|dictat\w*|(?:in)?to (?:a |an )?(?:\w+ )?(?:letter|document|essay|e-?mail))\b""", Block.PAGE_TEXT to WORDS,
         Block.PHOTO_PDF to """\bpdfs?\b""", Block.TEXT_PDF to """\bpdfs?\b""",
         Block.STRIP_LOCATION to """\b(?:locations?|gps|metadata|exif|geo ?-?tags?|where|private\w*|privacy|safe\w*|post\w*|share|sharing|online|instagram|facebook|social|gifs?)\b""",
         Block.HIDE_SENSITIVE to """\b(?:hid\w*|blur\w*|cover\w*|black(?:ed)? out|blank out|redact\w*|censor\w*|pixel\w*|mask\w*|obscur\w*|private|anonym\w*|personal|sensitive|identity|safe\w*|remov\w*|protect\w*|paint out)\b""",
@@ -65,7 +65,7 @@ object PlanProof {
         Block.REWRITE to """\b(?:rewrit\w*|re-?word\w*|rephras\w*|formal\w*|polite\w*|friendl\w*|professional\w*|short\w*|clear\w*|better|nice\w*|improv\w*|spelling|grammar|typos?|fix\w*|tone|sound\w*|reply|answer|kind\w*|warm\w*|firm\w*|casual)\b""",
         Block.CLEAN_TEXT to """\b(?:tid\w*|clean\w*|spac\w*|blank|lines?|duplicat\w*|repeat\w*|dedupe|neat\w*|format\w*|mess\w*)\b""",
         Block.CLEAN_LINKS to """\b(?:links?|url|track\w*)\b""",
-        Block.READ_ALOUD to """\b(?:aloud|out loud|loud|listen\w*|hear\w*|read|audio|speech|speak\w*|say\w*|voice|mp3|podcast|spoken|audio ?books?)\b""",
+        Block.READ_ALOUD to """\b(?:aloud|out loud|loud|listen\w*|hear\w*|read|audio|speech|speak\w*|say\w*|voice|mp3|podcast|spoken|audio ?books?|recording)\b""",
         Block.SCAM_CHECK to """\b(?:scam\w*|phish\w*|legit\w*|safe|fake|fraud\w*|suspicious|real|trust\w*|genuine|spam|really|believe|check)\b""",
         Block.CALENDAR_EVENT to """\b(?:calendar|events?|appointments?|dates?|schedule|flyer|invit\w*|remind\w*|concert)\b""",
         Block.BUSINESS_CARD to """\b(?:contacts?|cards?|vcard|phone ?book|address book|signature)\b""", Block.ACTION_ITEMS to """\b(?:tasks?|to-?dos?|to do|action\w*|who|jobs|check ?lists?|homework|need to do)\b""",
