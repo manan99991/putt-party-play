@@ -1,0 +1,12 @@
+            Skip @898,138,984,199
+            Everyday jobs, done on your phone @63,578,1017,782
+            Sign a PDF, shrink a video, find your car, remember your pills. Nothing is uploaded. @63,803,1017,925
+            What do you want help with? (optional) @63,1360,1017,1421
+            *Photos and space @63,1442,529,1579
+            *Documents and PDFs @550,1442,1017,1579
+            *Daily life and health @63,1600,529,1737
+            *Car and travel @550,1600,1017,1737
+            *Contacts and phone @63,1758,529,1895
+            *Words and messages @550,1758,1017,1895
+            *Running a small business @63,1916,529,2053
+            Start @491,2133,590,2194

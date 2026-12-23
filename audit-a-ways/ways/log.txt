@@ -1,0 +1,123 @@
+===== ways part 1
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> start
+> sleep 4
+> shot home
+  shot home
+> type 0|sign a pdf
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-sign
+  shot s-sign
+> type 0|make video smaller
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-smaller
+  shot s-smaller
+> type 0|warranty
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-warranty
+  shot s-warranty
+> type 0|wifi code
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-wifi
+  shot s-wifi
+> type 0|track a bill
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-bill
+  shot s-bill
+> type 0|stitch screenshots
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-stitch
+  shot s-stitch
+> type 0|plan my day
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-plan
+  shot s-plan
+> type 0|medicine
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-med
+  shot s-med
+> type 0|privacy
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-priv
+  shot s-priv
+> type 0|photo studio
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-studio
+  shot s-studio
+> type 0|format fixer
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-format
+  shot s-format
+> type 0|business cards
+  MISS field 0 (there are 0)
+> sleep 2
+> shot s-cards
+  shot s-cards
+===== end ways part 1
+===== ways part 2
+> sh pm disable-user --user 0 com.google.android.inputmethod.latin
+  Package com.google.android.inputmethod.latin new state: disabled-user
+> tool brief
+> sleep 1
+> whole b-first
+  shot b-first-1
+> tapn Switch|0
+  MISS nothing says 'Switch|0'
+> at 960|900
+> sleep 2
+> whole b-on
+  shot b-on-1
+> try Test run
+  (not there)
+> sleep 4
+> notifs
+android.title=String (Serial console enabled)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+> shade
+> shot b-shade
+  shot b-shade
+> try Morning
+  tapped
+> sleep 3
+> shot b-opened
+  shot b-opened
+===== end ways part 2
+===== ways part 3
+> tool medreminder
+> sleep 1
+> whole m-first
+  shot m-first-1
+===== end ways part 3
+===== ways part 4
+> pick receipt1.jpg|warranty.jpg
+> tool receipts
+> sleep 1
+> whole r-first
+  shot r-first-1
+> openwith contract.pdf
+> sleep 5
+> whole ow-pdf
+  shot ow-pdf-1
+> back
+> openwith receipt1.jpg
+> sleep 5
+> whole ow-photo
+  shot ow-photo-1
+  shot ow-photo-2
+  shot ow-photo-3
+  shot ow-photo-4
+  shot ow-photo-5
+  shot ow-photo-6
+===== end ways part 4
