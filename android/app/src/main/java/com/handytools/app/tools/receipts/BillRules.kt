@@ -26,11 +26,12 @@ object BillRules {
     fun read(text: String, today: LocalDate = LocalDate.now()): Bill? {
         if (!isBill(text)) return null
         val money = Regex("(?:[$€£₹¥]\\s?)?-?\\d{1,3}(?:[,.]?\\d{3})*[.,]\\d{2}\\b")
-        fun after(p: String): Sequence<String> = Regex(p, RegexOption.IGNORE_CASE).findAll(text).map { m -> text.substring(m.range.last + 1).take(90) }
+        fun after(p: String, t: String = text): Sequence<String> = Regex(p, RegexOption.IGNORE_CASE).findAll(t).map { m -> t.substring(m.range.last + 1).take(90) }
+        val plain = ReceiptMoney.plain(text); val dayFirst = PaperPlace.dayFirst(text)
         val sums = listOf("\\b(total amount due|amount due|total due|amount payable|pay this amount|please pay)\\b", "\\b(balance due|new balance)\\b", "\\bminimum payment\\b", "\\b(new charges|total charges)\\b")
-        val amount = sums.firstNotNullOfOrNull { p -> after(p).firstNotNullOfOrNull { rest -> money.find(rest)?.let { ReceiptRules.amount(it.value) } } }
-        val due = after(DAY).firstNotNullOfOrNull { PaperDates.all(it, today).firstOrNull()?.day }
-            ?: Regex("(?i)\\bdue\\b").findAll(text).firstNotNullOfOrNull { m -> PaperDates.all(text.substring(m.range.last + 1).take(60), today).firstOrNull()?.day }
+        val amount = sums.firstNotNullOfOrNull { p -> after(p, plain).firstNotNullOfOrNull { rest -> money.find(rest)?.let { ReceiptRules.amount(it.value) } } }
+        val due = after(DAY).firstNotNullOfOrNull { PaperDates.all(it, today, dayFirst).firstOrNull()?.day }
+            ?: Regex("(?i)\\bdue\\b").findAll(text).firstNotNullOfOrNull { m -> PaperDates.all(text.substring(m.range.last + 1).take(60), today, dayFirst).firstOrNull()?.day }
         val from = text.lines().map { it.trim() }.filter { it.isNotEmpty() }.take(8).firstOrNull { l ->
             l.count { it.isLetter() } >= 3 && l.length <= 40 && !has("\\d{3,}|@|www\\.|page \\d|^(dear|to|re|date|invoice|statement|account|bill)\\b", l) } ?: ""
         val account = Regex("(?i)\\baccount\\s*(?:no\\.?|number|#)?\\s*:?\\s*([0-9][0-9 -]{3,20}[0-9])").find(text)?.groupValues?.get(1).orEmpty()

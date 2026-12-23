@@ -199,7 +199,7 @@ fun FitItScreen() {
                     }
                     FitKind.VIDEO -> {
                         val r = u?.let { FitEngine.video(ctx, it, t) { p -> progress = p } }
-                        if (r == null) note = I18n.t("Couldn't process this video — it may be protected or damaged.")
+                        if (r == null) note = I18n.t(com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't process this video — it may be protected or damaged."))
                         else {
                             fits = r.fits; outFile = r.file
                             if (!r.fits) info = I18n.f("Smallest without wrecking it. To get under %@, trim it shorter first.", FitPlan.format(t))

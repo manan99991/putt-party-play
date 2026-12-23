@@ -58,7 +58,7 @@ fun TrailerScreen() {
         working = page.long {
             val out = TrailerMaker.make(ctx, uris, name, said) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make the trailer — try other clips." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make the trailer — try other clips.") else result = out
         }
     }
 

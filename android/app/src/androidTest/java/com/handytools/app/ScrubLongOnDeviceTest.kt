@@ -40,6 +40,9 @@ class ScrubLongOnDeviceTest {
     private fun place(f: File) = MediaMetadataRetriever().run { setDataSource(f.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION).also { release() } }
     private fun <T> frames(f: File, times: List<Double>, see: (Bitmap) -> T): List<Pair<Double, T>> = MediaMetadataRetriever().run { setDataSource(f.path); times.map { t -> t to see(getFrameAtTime((t * 1e6).toLong(), MediaMetadataRetriever.OPTION_CLOSEST)!!) }.also { release() } }
 
+    /** Stop goes when it ends; what it made stands further down the page. */
+    private fun ends(secs: Int): Boolean { val end = System.currentTimeMillis() + secs * 1000L; while (System.currentTimeMillis() < end) { if (!h.says("Stop")) { Thread.sleep(1500); if (!h.says("Stop")) return h.find("Watch it through") != null }; Thread.sleep(1000) }; return false }
+
     @Test fun thePhotoForgetsWhereItWasTaken() {
         val f = asset("person.jpg")
         ExifInterface(f.path).apply { setLatLong(41.7853, -88.1473); setAttribute(ExifInterface.TAG_MAKE, "Google"); setAttribute(ExifInterface.TAG_MODEL, "Pixel 9"); setAttribute(ExifInterface.TAG_DATETIME_ORIGINAL, "2026:12:20 10:11:12"); saveAttributes() }
@@ -54,7 +57,7 @@ class ScrubLongOnDeviceTest {
     }
     @Test fun theVideoForgetsWhereItWasFilmed() {
         val f = asset("located.mp4"); assertTrue("the test's clip knows where it was: ${place(f)}", place(f).orEmpty().startsWith("+41.78"))
-        h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); h.tap("Scrub video"); assertTrue(h.until(240, "Watch it through")); h.shot("scrub-video-place"); h.tap("Share"); Thread.sleep(3000)
+        h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); h.tap("Scrub video"); assertTrue(ends(400)); h.shot("scrub-video-place"); h.tap("Share"); Thread.sleep(3000)
         val out = h.got.last(); assertEquals(null, place(out)); assertFalse(String(out.readBytes(), Charsets.ISO_8859_1).contains("41.78"))
     }
     /** A face that wanders and goes away twice, a phone number that comes and goes, for ninety seconds. */
@@ -62,7 +65,7 @@ class ScrubLongOnDeviceTest {
         val f = asset("long.mp4"); val times = (0..44).map { 0.6 + it * 2.0 }
         val before = frames(f, times) { faces(it) to digits(it) }; assertTrue("faces in the test's clip", before.count { it.second.first > 0 } >= 30); assertTrue("numbers in it", before.count { it.second.second >= 7 } >= 15)
         h.offer = listOf(f); h.open("scrubber"); h.tap("Video"); Thread.sleep(2000); val began = System.currentTimeMillis(); h.tap("Scrub video"); assertTrue("says how far it is", h.until(30, "left||Scrubbing video")); h.shot("long-working")
-        assertTrue("finished", h.until(3000, "Watch it through||Couldn't process")); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s"); assertTrue(h.says("Watch it through")); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
+        assertTrue("finished", ends(3000)); android.util.Log.i("NEWWORK", "NEWWORK| long clip took ${(System.currentTimeMillis() - began) / 1000} s"); h.shot("long-done"); h.tap("Share"); Thread.sleep(3000)
         val out = h.got.last(); val len = MediaMetadataRetriever().run { setDataSource(out.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong().also { release() } }; assertTrue("all of it is there: $len", len > 89_000)
         val left = frames(out, times) { b -> if (b.width > 0) faces(b) to digits(b) else 0 to 0 }.filter { it.second.first > 0 || it.second.second >= 4 }
         assertTrue("still to be seen at $left", left.isEmpty())

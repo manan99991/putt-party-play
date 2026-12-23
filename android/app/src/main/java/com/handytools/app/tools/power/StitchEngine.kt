@@ -93,6 +93,50 @@ object StitchEngine {
         return if (err < thr) len else 0
     }
 
+    /** How two shots meet: the bar they share at the top and at the bottom, the rows they share between, and how well those agree. */
+    data class Meet(val header: Int, val footer: Int, val rows: Int, val err: Double)
+
+    /** Where the shared bar at the top may end: at the first row that differs, and again after each short stretch that does. The clock in
+     *  the bar has moved on between two shots, and everything under it was taken for part of the page. [at] gives the n-th row from the edge. */
+    private fun ends(a: IntArray, b: IntArray, at: (IntArray, Int) -> Int): List<Int> {
+        val thr = (avgMag(a) + avgMag(b)) * 0.5 * 0.01; val lim = min(a.size, b.size) / 4; val out = ArrayList<Int>(); var run = 0; var off = 0
+        for (n in 0 until lim) {
+            if (abs(at(a, n) - at(b, n)) <= thr) { run++; off = 0 } else { if (out.isEmpty()) out += n else if (run >= 8) out += n; run = 0; if (++off > lim / 4) break }
+        }
+        if (run >= 8) out += lim
+        if (out.isEmpty()) out += 0
+        return out.distinct().let { l -> if (l.size <= 5) l else l.take(1) + l.takeLast(4) }
+    }
+
+    /** How many of [rows] rows from [from] differ from the one before: empty background doesn't count as something shared. */
+    private fun changes(s: IntArray, from: Int, rows: Int): Int { val thr = avgMag(s) * 0.01; return (from + 1 until min(s.size, from + rows)).count { abs(s[it] - s[it - 1]) > thr } }
+
+    /** How far off a fit is, against what is drawn there: 0 the same, near 1 as different as any two pages. Every row counts, and a bright
+     *  background doesn't help: two chats on the same white differ little in light and wholly in what they say. */
+    private fun off(a: IntArray, b: IntArray, m: Meet): Double {
+        if (m.rows <= 0) return Double.MAX_VALUE
+        val from = a.size - m.footer - m.rows; val paper = (0 until m.rows).map { b[m.header + it] }.sorted()[m.rows / 2]
+        var wrong = 0L; var drawn = 0L
+        for (r in 0 until m.rows) { val x = a[from + r]; val y = b[m.header + r]; wrong += abs(x - y); drawn += max(abs(x - paper), abs(y - paper)) }
+        return if (drawn == 0L) Double.MAX_VALUE else wrong.toDouble() / drawn
+    }
+    private const val SAME = 0.22
+
+    /** The best way [b] carries on from [a]. The plain bars first; the ones with something changing in them only when those don't fit. */
+    fun meet(a: IntArray, b: IntArray): Meet {
+        val h0 = min(commonTop(a, b), a.size / 4); val f0 = min(commonBottom(a, b), a.size / 4); val good = (avgMag(a) + avgMag(b)) * 0.5 * 0.03
+        var best = overlapFit(a, b, h0, f0).let { Meet(h0, f0, it.first, it.second) }; var least = off(a, b, best)
+        if (least < SAME / 4 && best.err < good) return best.copy(err = least)
+        if (best.err >= good) least = Double.MAX_VALUE
+        for (h in ends(a, b) { s, n -> s[n] }) for (f in ends(a, b) { s, n -> s[s.size - 1 - n] }) {
+            val m = overlapFit(a, b, h, f).let { Meet(h, f, it.first, it.second) }
+            // Bars guessed at need a real stretch in common behind them: any two pages share a few rows somewhere.
+            if (m.err >= good || m.rows < a.size / 20 || changes(b, h, m.rows) < 24) continue
+            val o = off(a, b, m); if (o < SAME / 2 && o < least * 0.8) { best = m; least = o }
+        }
+        return if (least < SAME) best.copy(err = least) else Meet(h0, f0, 0, least)
+    }
+
     /** Infer the top-to-bottom order of shots supplied in ANY order: score every ordered pair "i sits directly
      *  above j" by how well i's bottom flows into j's top, then greedily chain from the image nothing sits above. */
     fun inferOrder(sigs: List<IntArray>): IntArray {
@@ -100,9 +144,7 @@ object StitchEngine {
         if (n <= 1) return IntArray(n) { it }
         val err = Array(n) { DoubleArray(n) { Double.MAX_VALUE } }
         for (i in 0 until n) for (j in 0 until n) if (i != j) {
-            val h = min(commonTop(sigs[i], sigs[j]), sigs[i].size / 4)
-            val f = min(commonBottom(sigs[i], sigs[j]), sigs[i].size / 4)
-            err[i][j] = overlapFit(sigs[i], sigs[j], h, f).second
+            err[i][j] = meet(sigs[i], sigs[j]).err
         }
         // Start at the image least likely to have anything above it (worst best-incoming score).
         var start = 0; var worstIncoming = -1.0
@@ -114,8 +156,8 @@ object StitchEngine {
         val used = BooleanArray(n)
         val order = ArrayList<Int>(); order.add(start); used[start] = true
         var cur = start
-        // Accept a link only when it's genuinely convincing, relative to the rows' own magnitude.
-        val threshold = sigs.map { avgMag(it) }.average() * 0.03
+        // Accept a link only when it's genuinely convincing.
+        val threshold = SAME
         while (true) {
             var next = -1; var bestE = threshold
             for (j in 0 until n) if (!used[j] && err[cur][j] < bestE) { bestE = err[cur][j]; next = j }
@@ -127,7 +169,7 @@ object StitchEngine {
     }
 
     /** Whether [b] carries on from [a]: they share a stretch of the same content. */
-    fun follows(a: IntArray, b: IntArray): Boolean = bestOverlap(a, b, min(commonTop(a, b), a.size / 4), min(commonBottom(a, b), a.size / 4)) > 0
+    fun follows(a: IntArray, b: IntArray): Boolean = meet(a, b).rows > 0
 
     /**
      * The order to join in: the person's own whenever every shot carries on from the one before it, or when no better one is
@@ -161,20 +203,16 @@ object StitchEngine {
             norm = order.map { norm[it] }
             sigs = order.map { sigs[it] }
 
-            var header = 0; var footer = 0
-            if (sigs.size >= 2) {
-                header = min(commonTop(sigs[0], sigs[1]), sigs[0].size / 4)
-                footer = min(commonBottom(sigs[0], sigs[1]), sigs[0].size / 4)
-            }
+            val joins = (1 until sigs.size).map { meet(sigs[it - 1], sigs[it]) }
             // Per-piece visible band: skip the shared header (and the removed overlap) except on the first shot;
             // skip the shared footer except on the last.
             val tops = IntArray(norm.size)
-            for (i in 1 until norm.size) { val same = bestOverlap(sigs[i - 1], sigs[i], header, footer); if (same == 0) onGap(i - 1); tops[i] = header + same }
+            for (i in 1 until norm.size) { val m = joins[i - 1]; if (m.rows == 0) onGap(i - 1); tops[i] = m.header + m.rows }
             data class Piece(val bmp: Bitmap, val top: Int, val height: Int)
             val pieces = ArrayList<Piece>()
             for (i in norm.indices) {
                 val top = if (i == 0) 0 else tops[i]
-                val bottom = if (i == norm.size - 1) norm[i].height else norm[i].height - footer
+                val bottom = if (i == norm.size - 1) norm[i].height else norm[i].height - joins[i].footer
                 val h = bottom - top
                 if (h > 0) pieces.add(Piece(norm[i], top, h))
             }

@@ -101,7 +101,7 @@ fun VideoEffectsScreen() {
             working = null
             VideoEffects.lastSoundProblem?.let { error = it }
             when {
-                out == null -> error = "Couldn't put the effects on this video — try another."
+                out == null -> error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't put the effects on this video — try another.")
                 full -> { saved = out; tall = null; keptAt = null }
                 else -> preview = r to out
             }

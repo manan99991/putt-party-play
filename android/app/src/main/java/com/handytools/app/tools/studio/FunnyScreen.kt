@@ -91,7 +91,7 @@ fun FunnyScreen() {
         working = page.long {
             val out = FunnyMaker.make(ctx, u, kind, at, words) { p -> progress = p }
             working = null
-            if (out == null) error = "Couldn't make it — try another moment or video." else result = out
+            if (out == null) error = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't make it — try another moment or video.") else result = out
         }
     }
 

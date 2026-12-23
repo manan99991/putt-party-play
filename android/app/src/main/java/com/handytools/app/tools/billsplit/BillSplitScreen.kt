@@ -55,9 +55,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.I18n
 import com.handytools.app.I18n.t
 import com.handytools.app.tools.Amount
@@ -73,7 +70,6 @@ import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.rememberCamera
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 private val PALETTE = listOf(0xFF7B5CFF, 0xFFEC4899, 0xFF0EA5E9, 0xFFF59E0B, 0xFF22C55E, 0xFFEF4444, 0xFF14B8A6, 0xFF8B5CF6)
@@ -118,7 +114,7 @@ fun BillSplitScreen() {
     fun add() { fixing = items.size; fixName = ""; fixPrice = "" }
     fun start() {
         if (people.isEmpty()) { people.add(t("Me")); people.add(t("Friend")) }
-        items.clear(); who.clear(); place = ""; tax = 0.0; taxText = ""; printedTip = 0.0; other = 0.0; total = null; note = null; current = 0
+        items.clear(); who.clear(); BillSplit.currency = ""; place = ""; tax = 0.0; taxText = ""; printedTip = 0.0; other = 0.0; total = null; note = null; current = 0
         add()
     }
     fun keepFix() {
@@ -137,20 +133,21 @@ fun BillSplitScreen() {
         if (uri == null) return
         busy = true; note = null
         scope.launch {
-            val r = withContext(Dispatchers.IO) {
-                runCatching {
-                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) ?: return@runCatching null
-                    val text = ReceiptRows.text(TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await())
-                    ReceiptRules.read(text)
-                }.getOrNull()
+            val (r, money) = withContext(Dispatchers.IO) {
+                runCatching<Pair<ReceiptRules.Read?, String>> {
+                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri, 2560) ?: return@runCatching null to ""
+                    val text = ReceiptRows.text(com.handytools.app.tools.receipts.ReceiptEyes.read(bmp))
+                    ReceiptRules.read(text) to com.handytools.app.tools.receipts.PaperPlace.of(text).currency
+                }.getOrDefault(null to "")
             }
+            BillSplit.currency = money
             items.clear(); who.clear()
             r?.items?.filter { it.second > 0 }?.let { items.addAll(it) }
             repeat(items.size) { who.add(emptySet()) }
             if (people.isEmpty()) { people.add(t("Me")); people.add(t("Friend")) }
             current = 0
             place = r?.merchant ?: ""
-            tax = r?.tax ?: 0.0
+            tax = if (r?.taxInside == true) 0.0 else r?.tax ?: 0.0          // already in the prices
             taxText = if (tax > 0) Amount.typed(tax) else ""
             printedTip = r?.tip ?: 0.0
             total = r?.total; fixing = null

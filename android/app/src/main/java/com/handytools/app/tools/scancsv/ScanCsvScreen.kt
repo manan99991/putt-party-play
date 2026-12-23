@@ -89,6 +89,29 @@ internal fun rowsText(vt: com.google.mlkit.vision.text.Text): String {
     return rows.joinToString("\n") { r -> r.sortedBy { it.left }.joinToString("\t") { it.text } }
 }
 
+/** A photo's words, in the order its kind needs: a table by its columns, a receipt by its rows, anything else line by line. Waits; not on the main thread. */
+internal fun photoText(bmp: android.graphics.Bitmap): String {
+    val seen = com.handytools.app.tools.receipts.ReceiptEyes.read(bmp); val slip = com.handytools.app.tools.receipts.ReceiptRows.text(seen)
+    if (DataGrab.detect(slip) == DataGrab.Kind.RECEIPT) return slip
+    val sheet = TablePlaces.sheet(seen.textBlocks.flatMap { it.lines }.mapNotNull { l -> l.boundingBox?.let { r -> TablePlaces.Cell(l.text, r.left, r.top, r.right, r.bottom, l.elements.mapNotNull { e -> e.boundingBox?.let { TablePlaces.Word(e.text, it.left, it.right) } }) } }) ?: return rowsText(seen)
+    val blanks = TablePlaces.blanks(sheet).take(24); if (blanks.isEmpty()) return sheet.text()
+    val rows = sheet.rows.map { it.toMutableList() }; val eye = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    try { for ((r, c) in blanks) runCatching { again(bmp, sheet.columns[c], sheet.lines[r], eye) }.getOrNull()?.let { rows[r][c] = it } } finally { eye.close() }
+    return sheet.copy(rows = rows).text()
+}
+/** One blank cell looked at by itself, bigger, three times side by side: a single figure is too short for the reader. */
+private fun again(bmp: android.graphics.Bitmap, x: IntRange, y: IntRange, eye: com.google.mlkit.vision.text.TextRecognizer): String? {
+    val pad = (y.last - y.first) / 3; val box = android.graphics.Rect((x.first - pad).coerceAtLeast(0), (y.first - pad).coerceAtLeast(0), (x.last + pad).coerceAtMost(bmp.width), (y.last + pad).coerceAtMost(bmp.height)); if (box.width() < 4 || box.height() < 4) return null
+    // Only as wide as what's in it, or the three would stand too far apart to be one line.
+    val px = IntArray(box.width() * box.height()); bmp.getPixels(px, 0, box.width(), box.left, box.top, box.width(), box.height())
+    fun grey(p: Int) = ((p shr 16 and 255) * 3 + (p shr 8 and 255) * 6 + (p and 255)) / 10
+    val paper = px.map(::grey).sorted()[px.size / 2]; val ink = (0 until box.width()).filter { i -> (0 until box.height()).any { j -> kotlin.math.abs(grey(px[j * box.width() + i]) - paper) > 70 } }; if (ink.isEmpty()) return null
+    val l = (ink.first() - 3).coerceAtLeast(0); val w = (ink.last() + 4).coerceAtMost(box.width()) - l; val k = 64f / box.height(); val cw = (w * k).toInt().coerceAtLeast(1)
+    val one = android.graphics.Bitmap.createBitmap(bmp, box.left + l, box.top, w, box.height()); val out = android.graphics.Bitmap.createBitmap(cw * 3 + 80, 128, android.graphics.Bitmap.Config.ARGB_8888)
+    android.graphics.Canvas(out).apply { drawColor(px.sortedBy(::grey)[px.size / 2]); for (n in 0..2) drawBitmap(one, null, android.graphics.Rect(40 + n * cw, 32, 40 + (n + 1) * cw, 96), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)) }
+    return TablePlaces.thrice(com.google.android.gms.tasks.Tasks.await(eye.process(InputImage.fromBitmap(out, 0))).text)
+}
+
 /** Kept between visits to the page (and set by tests with made-up text). */
 object DataGrabSession { var text by mutableStateOf(""); var photo: Uri? = null }
 
@@ -117,8 +140,7 @@ fun ScanCsvScreen() {
             val s = withContext(Dispatchers.IO) {
                 runCatching {
                     val bmp = SafeBitmap.decode(ctx, uri) ?: return@runCatching null
-                    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    try { rowsText(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
+                    photoText(bmp)
                 }.getOrNull()
             }
             busy = false
@@ -194,6 +216,7 @@ private fun ReceiptPart(text: String) {
     val ctx = LocalContext.current
     val r = remember(text) { ReceiptRules.read(text) }
     var filed by remember(text) { mutableStateOf(false) }
+    var right by remember(text) { mutableStateOf(false) }
     val money = { v: Double -> String.format(java.util.Locale.US, "%.2f", v) }
     HCard(Modifier.fillMaxWidth().testTag("datagrab-receipt")) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -204,13 +227,14 @@ private fun ReceiptPart(text: String) {
             if (r.taxOdd) Text("⚠ " + t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("datagrab-tax-odd"), fontSize = 12.sp, color = Amber)
             r.tip?.let { Row { Text(t("Tip"), Modifier.weight(1f), color = Handy.palette.textSecondary); Text(money(it), color = Handy.palette.textSecondary) } }
             r.total?.let { Row { Text(t("Total"), Modifier.weight(1f), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface); Text(money(it), Modifier.testTag("datagrab-total"), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) } }
+            com.handytools.app.tools.receipts.CheckTotal(r.check, right, if (r.total == null) null else { v -> right = v })
         }
     }
     val rows = DataGrab.receiptRows(r.items, r.subtotal, r.tax, r.tip, r.total)
     HPrimaryButton("Open as a spreadsheet (.xlsx)", Modifier.testTag("datagrab-receipt-xlsx")) {
         DataGrab.workbook(rows, "Receipt")?.let { saveAndShare(ctx, (r.merchant.ifBlank { "Receipt" }).replace(Regex("[/\\\\:]"), "-") + ".xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
     }
-    HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed) {
+    HSecondaryButton(if (filed) "Filed in Warranty & Receipts" else "Keep it in Warranty & Receipts", Modifier.fillMaxWidth().testTag("datagrab-file"), enabled = !filed && (!r.check || right || r.total == null)) {
         val id = System.currentTimeMillis()
         val day = ReceiptVault.guessDate(text)
         var path = ""
@@ -294,7 +318,9 @@ private fun TablePart(text: String) {
             val width = rows.first().size
             Text(I18n.fmt("%1\$d rows × %2\$d columns", rows.size, width) + if (ragged > 0) " · " + I18n.fmt("%d short rows filled with blanks", ragged) else "",
                 Modifier.testTag("datagrab-size"), fontSize = 12.sp, color = if (ragged > 0) Amber else Handy.palette.textSecondary)
-            val check = DataGrab.tableCheck(rows, header)
+            val check = DataGrab.tableCheck(rows, header).let { c ->
+                // From a photo, a hole in a column of figures is a cell that couldn't be read, twice: it stays empty and is marked.
+                if (DataGrabSession.photo == null || !header) c else c.copy(suspect = c.suspect + c.numberColumns.flatMap { n -> rows.indices.drop(1).filter { r -> rows[r].getOrNull(n).isNullOrBlank() && rows[r].count { it.isNotBlank() } > 1 }.map { it to n } }) }
             if (check.totals.isNotEmpty()) check.totals.forEach { tot ->
                 Text(if (tot.ok) "✓ " + I18n.fmt("Adds up: the rows make %.2f, as the total says", tot.added) else "⚠ " + I18n.fmt("Check this: the total says %1\$.2f, the rows add to %2\$.2f", tot.printed, tot.added),
                     Modifier.testTag("datagrab-total-check"), fontSize = 12.sp, color = if (tot.ok) Ok else Amber)

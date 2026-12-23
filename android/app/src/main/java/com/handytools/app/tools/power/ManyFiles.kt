@@ -192,7 +192,7 @@ fun ThumbRow(uris: List<Uri>, out: MutableList<Uri>? = null, named: Boolean = tr
 /** One receipt on the check list. [text] is all its words, for the Excel file's other columns. */
 class Slip(val from: Uri, val receipt: PaperFinds.Receipt, val text: String, val right: Boolean = false, val out: Boolean = false) {
     /** Held back until the person has looked: no shop, no total, or a tax that can't be. */
-    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd)
+    val needsLook: Boolean get() = !right && (receipt.merchant.isBlank() || receipt.total.toDoubleOrNull() == null || receipt.taxOdd || receipt.check)
     fun with(r: PaperFinds.Receipt = receipt, right: Boolean = this.right, out: Boolean = this.out) = Slip(from, r, text, right, out)
 }
 
@@ -287,6 +287,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                         androidx.compose.material3.IconButton({ look.change(at, s.with(out = true)); gone = at; if (on) fixing = null }, Modifier.size(44.dp).testTag("receipt-out-$i")) { Icon(Icons.Outlined.Close, I18n.t("Leave this one out"), Modifier.size(18.dp), tint = Handy.palette.textSecondary) }
                     }
                     if (!r.dated) Note(I18n.t("No day could be read, so it's the photo's."))
+                    com.handytools.app.tools.receipts.CheckTotal(r.check && !s.right)
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     if (s.needsLook) Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(false, { look.change(at, s.with(right = true)) }, Modifier.testTag("receipt-right-$i")); Text(I18n.t("It's right"), style = MaterialTheme.typography.bodyMedium) }
                     if (on) Column(verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
@@ -295,7 +296,7 @@ fun ReceiptsCard(uris: List<Uri>, look: PileLook) {
                         OutlinedTextField(r.merchant, { put(r.copy(merchant = it)) }, Modifier.fillMaxWidth().testTag("receipt-shop-$i"), singleLine = true, label = { Text(I18n.t("Shop")) })
                         Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                             val keys = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal)
-                            OutlinedTextField(r.total, { put(r.copy(total = money(it), taxOdd = false)) }, Modifier.weight(1f).testTag("receipt-total-$i"), singleLine = true, label = { Text(I18n.t("Total")) }, keyboardOptions = keys)
+                            OutlinedTextField(r.total, { put(r.copy(total = money(it), taxOdd = false, check = false)) }, Modifier.weight(1f).testTag("receipt-total-$i"), singleLine = true, label = { Text(I18n.t("Total")) }, keyboardOptions = keys)
                             OutlinedTextField(r.tax, { put(r.copy(tax = money(it), taxOdd = false)) }, Modifier.weight(1f), singleLine = true, label = { Text(I18n.t("Tax")) }, keyboardOptions = keys)
                         }
                         var typed by remember(r.photo) { mutableStateOf(r.dateMs?.let { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it)) }.orEmpty()) }

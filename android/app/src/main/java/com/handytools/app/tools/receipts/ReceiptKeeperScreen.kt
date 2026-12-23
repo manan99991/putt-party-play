@@ -47,9 +47,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.I18n
 import com.handytools.app.Permissions
 import com.handytools.app.SafeBitmap
@@ -70,7 +67,6 @@ import com.handytools.app.ui.WorkProgress
 import com.handytools.app.ui.rememberCamera
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
@@ -84,7 +80,7 @@ private fun dateText(d: LocalDate) = d.format(DateTimeFormatter.ofLocalizedDate(
 private fun phrase(p: String, d: Int?) = if (p.contains("%d")) I18n.fmt(p, d ?: 0) else t(p)
 
 /** A receipt being reviewed before it's filed — editable, so a bad read is a quick fix. */
-private data class Draft(val image: String, val store: String, val total: String, val dateMs: Long, val text: String, val items: List<String>, val foundReturn: Int?, val foundWarranty: Int? = null)
+private data class Draft(val image: String, val store: String, val total: String, val dateMs: Long, val text: String, val items: List<String>, val foundReturn: Int?, val foundWarranty: Int? = null, val check: Boolean = false)
 
 /**
  * Warranty & Receipts (the iPhone's WarrantyView, ported 14 Dec): snap a receipt and it's filed with the store, date
@@ -116,14 +112,13 @@ fun ReceiptKeeperScreen() {
                     val dst = File(ctx.filesDir, "receipt_$id.jpg")
                     val bmp = SafeBitmap.decode(ctx, uri, 2400) ?: return@runCatching null
                     dst.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-                    val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    val text = try { ReceiptRows.text(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
+                    val text = ReceiptRows.text(ReceiptEyes.read(bmp))
                     val read = ReceiptRules.read(text)
                     val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
                     val day = ReceiptVault.guessDate(text)
                     Draft(dst.absolutePath, read.merchant.ifBlank { lines.firstOrNull { l -> l.count { it.isLetter() } >= 3 } ?: "Receipt" },
                         read.total?.let { String.format(java.util.Locale.US, "%.2f", it) } ?: "", day?.let { ReceiptVault.ms(it) } ?: System.currentTimeMillis(),
-                        text, ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), ReceiptVault.guessWarrantyMonths(text))
+                        text, ReceiptVault.items(text), ReceiptVault.guessReturnDays(text, day), ReceiptVault.guessWarrantyMonths(text), read.check)
                 }.getOrNull()
             }
             busy = false
@@ -278,6 +273,8 @@ private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit)
         img?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(12.dp)).testTag("warranty-draft-photo"), contentScale = ContentScale.Fit) }
         OutlinedTextField(store, { store = it }, Modifier.fillMaxWidth().testTag("warranty-store"), singleLine = true, label = { Text(t("Store")) })
         OutlinedTextField(total, { total = it }, Modifier.fillMaxWidth().testTag("warranty-total"), singleLine = true, label = { Text(t("Total")) })
+        var right by remember { mutableStateOf(false) }; val doubt = d.check && total == d.total
+        CheckTotal(doubt, right, if (total.isBlank()) null else { v -> right = v })
         val ctx = LocalContext.current
         HSecondaryButton(t("Date") + ": " + dateText(ReceiptVault.day(date)), Modifier.fillMaxWidth().testTag("warranty-date")) {
             val day = ReceiptVault.day(date)
@@ -302,7 +299,7 @@ private fun DraftCard(d: Draft, onCancel: () -> Unit, onSave: (Receipt) -> Unit)
         }
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HSecondaryButton("Cancel", Modifier.weight(1f)) { onCancel() }
-            HPrimaryButton("Save", Modifier.weight(1f).testTag("warranty-save")) {
+            HPrimaryButton("Save", Modifier.weight(1f).testTag("warranty-save"), enabled = !doubt || right || total.isBlank()) {
                 val id = System.currentTimeMillis()
                 onSave(Receipt(id, store.ifBlank { "Receipt" }, total.trim(), date, months ?: 0, d.image, d.text, d.items, ret, id))
             }

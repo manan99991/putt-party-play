@@ -71,4 +71,15 @@ class StitchEngineTest {
         val a = IntArray(300) { if (it < 200) 4000 + it * 9 else 1000 }; val b = IntArray(300) { if (it < 60) 1000 else 2500 + it * 5 }
         assertEquals(0, StitchEngine.bestOverlap(a, b, 0, 0))
     }
+
+    /** Real shots: the clock in the bar has moved on, and a plain strip ends the screen. 23 Dec: "don't share anything", and every message in the shared part came twice. */
+    @Test fun aClockThatMovedOnIsStillTheBar() {
+        val rnd = java.util.Random(3); val page = ArrayList<Int>()
+        while (page.size < 6000) { repeat(30) { page += 12240 }; val ink = IntArray(100) { 11000 - rnd.nextInt(5000) }; page += ink.toList() }
+        fun shot(from: Int, clock: Int): IntArray { val r = java.util.Random(clock.toLong()); return (List(30) { 6100 } + List(34) { 6100 + r.nextInt(3000) } + List(106) { 6100 } + page.subList(from, from + 2100) + List(70) { 12240 }).toIntArray() }
+        val a = shot(0, 1); val b = shot(1750, 2); val c = shot(3500, 3)
+        for ((x, y) in listOf(a to b, b to c)) { val m = StitchEngine.meet(x, y); assertEquals("nothing twice, nothing missing", 1750, y.size - m.header - m.rows - m.footer) }
+        assertTrue("one and three share nothing", !StitchEngine.follows(a, c) && !StitchEngine.follows(c, a) && !StitchEngine.follows(b, a))
+        assertArrayEquals(intArrayOf(1, 2, 0), StitchEngine.order(listOf(c, a, b)))
+    }
 }

@@ -203,7 +203,7 @@ fun ScrubberToolScreen() {
             val why = r.why
             videoWorking = false; videoProgress = null
             if (why == null) { videoOut = out; videoStatus = if (r.found || (!hideFaces && !hideText)) "Watch it through before you share it." else "No faces or words were found to hide. The location and other hidden details are gone. Watch it before you share it." }
-            else videoStatus = "Couldn't process this clip ($why). Try a shorter video."
+            else videoStatus = com.handytools.app.tools.PhoneRoom.why(ctx, "Couldn't process this clip ($why). Try a shorter video.")
         }
     }
 
