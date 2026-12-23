@@ -1,0 +1,45 @@
+
+#### types
+?? not listed ['budget.xlsx']
+[001] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+?? not listed ['expenses.csv']
+[002] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+?? not listed ['notes.txt']
+[003] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+?? not listed ['pictures.zip']
+[004] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+?? not listed ['form.pdf']
+[005] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+
+#### pdfs
+?? not listed ['form.pdf', 'lease.pdf', 'scanned.pdf']
+[006] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+
+#### mixed
+?? not listed ['receipt1.jpg', 'receipt2.jpg', 'receipt3.jpg', 'receipt4.jpg']
+[007] files missing: Back | Home | Recents | Open with | Tenzy | Files | Just once | Always
+
+#### runone
+shared receipt1.jpg content://media/external/images/media/1000000039 ['Complete']
+[008] receipt into expenses: Back | Home | Recents | Back | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | That photo couldn't be opened. Try another. | Done | Done
+[009] receipt into expenses 2: Back | Home | Recents | Back | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | That photo couldn't be opened. Try another. | Done | Done
+[010] receipt into expenses 3: Back | Home | Recents | Back | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Choose photos | Choose photos | Scan a document | Scan a document | Choose a PDF | Choose a PDF | Pick one, or up to 20 at once. Each one gets the same steps. | That photo couldn't be opened. Try another. | Done | Done
+[011] back after run: Back | Home | Recents | Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | Add | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or fan noise to fall asleep to | Try it | Home | Home | My stuff | My stuff | Settings | Settings
+
+#### largest
+[012] big text None: Tenzy | The Everything App | What do you need? | Speak | Camera | Fix a problem, find a photo, explain a bill, remind me… | Start with what you have | Photo | Photo | Video | Video | PDF | PDF | Audio | Audio | File | File | Today for you | Find my car | Save where you parked | Medicines | Never miss a dose | Most loved | All helpers | Add effects to a video | Add effects to a video | Funny faces, music | Whistle to find your phone | Whistle to find your phone | Even on silent | Free up space | Free up space | Duplicates, big videos | Try something new | Home | Home | My stuff | My stuff | Settings | Settings | Back | Home | Recents
+[014] big text collage: Back | Home | Recents | Back | Collage | Collage | Pick 2 to 12 photos, choose a layout and where it's going (Story, Portrait, Square or Wide), and add a caption. Faces stay in frame. Made on your phone. | Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post. | Choose photos | Choose photos
+[016] big text invoice: Back | Home | Recents | Back | Invoices & Quotes | Invoices & Quotes | Make a clean PDF invoice or quote, send it, and see what's still unpaid — your details remembered, totals worked out. Made on your phone; 3 a month free. | Invoice | Quote | INV-0001 | From — your name or business, phone, email | Bill to — customer name and address
+[018] big text findphone: Back | Home | Recents | Back | Find My Phone | Find My Phone | Whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded. | 🔇 | Off | Turn on | Turn on
+[020] big text builder: Back | Home | Recents | Back | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | e.g. shrink a photo under 1 MB and hide where it was taken | Build it for me | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | Paste | My tools · 1 | Templates | Guide
+[022] big text paywall: Back | Home | Recents | Close sheet | Drag handle | Tenzy Pro | Every helper and every builder step, no limits. | Unlock every tool | Every Build-your-own step, unlimited saved tools | Every theme | No daily limits — build and run freely | You're Pro. Thank you. | Not now | Not now
+[024] big text translate: Back | Home | Recents | Back | Translate | Translate | Translate typed text, text in a photo, or a live back-and-forth conversation between two languages — on your phone. | Text, selected | Camera | Conversation | From | English | Swap languages | To | Spanish | Where is the nearest pharmacy?
+[026] big text contacts: Back | Home | Recents | Back | Contacts | Contacts | Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone. | 🎂 | Ask for details | Birthdays, numbers and more, from the person | › | 👥 | Contacts needs access
+[028] big text vault: Back | Home | Recents | Back | Vault | Vault | Notes, secrets, photos, videos and files — sealed, opened only with your screen lock. | Locked | The Vault opens with your phone's screen lock. Set a PIN, pattern or fingerprint first — it takes a minute. | Set a screen lock | Set a screen lock | Example
+[030] big text autoruns: Back | Home | Recents | Back | Smart autoruns | Jobs Tenzy does for you at the end of the day | Money & paperwork | New receipts into my expense sheet | Off | Nudge me about overdue invoices | Off | Business cards into my contacts | Off | New paper into searchable PDFs | Off | Voice memos into written notes | Off | Photos & videos
+[032] big text my stuff: Back | Home | Recents | My stuff | Your helpers, autoruns, results and sheets, all in one place. | 1 | helper | 0 | autoruns on | 0 | results kept | 0 | sheets | Build a helper | Start from one of ours or say what you need | Set an autorun | Jobs Tenzy does for you each day, or a nudge at a time | Recently deleted | Home | Home | My stuff | My stuff | Settings | Settings
+[033] big text settings: Back | Home | Recents | Settings | Make Tenzy yours | Manage subscription | Theme | Aurora | Home | Home | My stuff | My stuff | Settings | Settings
+    ~ small 974x61 '' @(53, 1743, 1027, 1804)
+shared receipt1.jpg content://media/external/images/media/1000000039 ['Complete']
+[034] big text share: Back | Home | Recents | Back | What to do with this photo | Pick one. It runs right away, and the result is ready to share on. | Open | See it full size | Put my receipts into one PDF | Read text  ›  Pull receipt fields | Run | Read a receipt into your expenses | Read text  ›  Pull receipt fields | Run
+exit 0
