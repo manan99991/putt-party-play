@@ -37,7 +37,9 @@ object CutoutComing {
     private var going = 0
 
     @Synchronized internal fun start() { if (going++ == 0) { began = System.currentTimeMillis(); part = 0f; firstByte = 0L } }
-    @Synchronized internal fun stop() { if (--going == 0) began = 0L }
+    @Synchronized internal fun stop() { if (going > 0 && --going == 0) began = 0L }
+    /** For the tests: a download another test left going isn't this one. */
+    @Synchronized internal fun forget() { going = 0; began = 0L; part = 0f; firstByte = 0L }
     internal fun at(p: Float) { if (p > 0f && firstByte == 0L) firstByte = System.currentTimeMillis(); part = p }
 
     /** A time only when there is something to work it out from; before that, how long it has been and how long it usually is. */

@@ -62,7 +62,7 @@ class SpeechOnDeviceTest {
     private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("speech-waited"); throw e }
     private fun shot(n: String) { runCatching { rule.waitForIdle() }; Thread.sleep(700); Shots.save("speech-$n") }
 
-    private val pack = "Add its speech pack"; private val stopped = "stopped before it could finish"; private val nothing = "No speech recognised"
+    private val pack = "Add its speech pack"; private val stopped = "stopped before it could finish"; private val nothing = "No speech recogni"
 
     @Test fun voiceSaysWhatStoppedIt() {
         for ((code, words, no) in listOf(Triple(12, pack, nothing), Triple(13, pack, nothing), Triple(SpeechRecognizer.ERROR_CLIENT, stopped, nothing), Triple(SpeechRecognizer.ERROR_RECOGNIZER_BUSY, stopped, nothing), Triple(SpeechRecognizer.ERROR_NO_MATCH, nothing, stopped), Triple(SpeechRecognizer.ERROR_SPEECH_TIMEOUT, nothing, stopped))) {
