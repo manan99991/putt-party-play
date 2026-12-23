@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Converter @435,166,646,227
+            Converter @365,560,715,661
+            Convert images, PDFs, audio and video between formats. Pick one file or several at once, choose the output format, and it all runs on-device. @95,672,985,846
+             {Free up space in bulk (photos + videos)} @53,915,1027,1052
+            Free up space in bulk (photos + videos) @161,953,920,1014
+             {Choose a file} @53,1052,1027,1189
+            Choose a file @451,1090,703,1151
+             {Choose several photos or videos} @53,1210,1027,1347
+            Choose several photos or videos @225,1248,856,1309
+            One file — image, PDF, audio or video — for the full conversion options, or several photos and videos at once. Everything runs on your phone and costs nothing. @53,1379,1027,1523

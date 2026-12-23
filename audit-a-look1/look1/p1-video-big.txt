@@ -1,0 +1,7 @@
+            * {Back} @43,134,169,260
+            Video @432,145,649,249
+            Video @399,560,682,695
+            One clip in, the things people hunt across six apps for: shrink to a size limit, trim, convert to MP4, mute, pull the audio out, make a GIF, or reshape it for TikTok, Reels and Shorts. All on your phone. @95,706,985,1538
+            Pick a clip, then choose one thing to do — trim, shrink to a size, convert, mute, pull the audio, make a GIF, or reshape it for social. @53,1607,1027,2172
+             {Choose a video} @53,2209,1027,2274
+            Choose a video @284,2230,796,2274

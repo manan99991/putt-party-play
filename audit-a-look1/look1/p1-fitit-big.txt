@@ -1,0 +1,15 @@
+            * {Back} @43,134,169,260
+            Fit Under a Limit @229,145,852,249
+            Fit Under a Limit @135,560,946,695
+            Shrink a photo, video, or PDF to land just under the size limit you need. @95,706,985,1018
+             {Free up space in bulk (photos + videos)} @53,1087,1027,1224
+            Free up space in bulk (photos + videos) @116,1108,964,1203
+             {Take a photo} @53,1224,529,1361
+            Take a photo @116,1245,466,1340
+             {From Photos} @550,1224,1027,1361
+            From Photos @613,1245,964,1340
+             {Choose a PDF} @53,1382,1027,1519
+            Choose a PDF @303,1403,777,1498
+            Typical limits: email 25 MB, most portals 2 MB, government photo uploads 50–200 KB. @53,1540,1027,1903
+            Example @85,1967,354,2088
+            IMG_2041.jpg · 4.8 MB → 236 KB @85,2104,995,2274

@@ -1,0 +1,11 @@
+            * {Back} @43,134,169,260
+            Scrubber @444,166,637,227
+            Scrubber @380,560,700,661
+            Blur faces and licence plates and strip hidden location and metadata from a photo before you post it — the covered pixels are gone for good. @95,672,985,846
+             {Pick photos} @53,915,363,1052
+            Pick photos @190,936,300,1031
+             {Camera} @384,915,695,1052
+            Camera @464,953,615,1014
+             {Video} @716,915,1027,1052
+            Video @814,953,929,1014
+            Finds faces and text — plates, names, addresses, card and account numbers — and paints them out, then saves a copy with no location or metadata. It all runs on your phone; nothing is uploaded and it never uses a credit. @53,1084,1027,1276

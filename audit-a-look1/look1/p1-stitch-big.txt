@@ -1,0 +1,8 @@
+            * {Back} @43,134,169,260
+            Long Screenshot @229,145,851,249
+            Long Screenshot @140,560,941,695
+            Stitch a set of scrolling screenshots into one tall image — Tenzy finds the overlap between each shot and joins them seamlessly, so a chat or page reads as one picture. @95,706,985,1434
+            Pick 2–12 scrolling screenshots. Tenzy puts them in order and joins them. @106,1584,974,2000
+             {Pick screenshots} @53,2113,1027,2250
+            Pick screenshots @260,2134,821,2229
+             {Use my latest screenshots} @53,2271,1027,2274

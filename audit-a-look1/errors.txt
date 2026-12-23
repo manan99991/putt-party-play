@@ -1,0 +1,30 @@
+12-23 10:57:19.453 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for user 0
+12-23 10:57:19.453 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for any user
+12-23 10:57:22.310 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for user 0
+12-23 10:57:22.522 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for any user
+12-23 10:57:22.522 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for user 0
+12-23 10:57:22.522 E/AppHibernationService(  523): Package com.tenzy.toolkit is not installed for any user
+12-23 10:58:45.716 E/native  ( 4866): E0000 00:00:1798023525.716265    6126 proto_data_store.cc:36] Could not open file /data/user/0/com.tenzy.toolkit/files/com.google.mlkit.acceleration/com.google.perception.acceleration_analytics_storage_v2.: No such file or directory
+12-23 11:03:49.365 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#34(BLAST Consumer)34](id:130200000034,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:49.401 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#34(BLAST Consumer)34](id:130200000034,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:49.407 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#34(BLAST Consumer)34](id:130200000034,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:49.423 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#34(BLAST Consumer)34](id:130200000034,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:49.430 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#34(BLAST Consumer)34](id:130200000034,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:52.744 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#36(BLAST Consumer)36](id:130200000038,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:52.889 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#36(BLAST Consumer)36](id:130200000038,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:52.896 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#36(BLAST Consumer)36](id:130200000038,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:52.897 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#36(BLAST Consumer)36](id:130200000038,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:55.061 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:55.063 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) dequeueBuffer: BufferQueue has been abandoned
+12-23 11:03:55.067 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:55.105 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:55.132 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:55.180 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:55.189 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:55.201 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#38(BLAST Consumer)38](id:13020000003c,api:4,p:459,c:4866) cancelBuffer: BufferQueue has been abandoned
+12-23 11:03:58.387 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) dequeueBuffer: BufferQueue has been abandoned
+12-23 11:03:58.472 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:58.506 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:58.583 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:58.588 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned
+12-23 11:03:58.693 E/BufferQueueProducer( 4866): [SurfaceView[com.tenzy.toolkit/com.handytools.app.MainActivity]#40(BLAST Consumer)40](id:130200000040,api:4,p:459,c:4866) queueBuffer: BufferQueue has been abandoned

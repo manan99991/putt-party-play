@@ -1,0 +1,10 @@
+            * {Back} @43,134,169,260
+            Identify @458,166,622,227
+            Identify @404,560,676,661
+            Point a photo at something and know what it is — everyday objects, plants, animals and products, recognised on your phone, with a one-tap web lookup. @95,672,985,904
+            Pick a photo of a thing, plant, animal or product. @106,1207,974,1265
+             {Choose a photo} @53,1530,1027,1667
+            Choose a photo @388,1568,693,1629
+             {Take a photo} @53,1688,1027,1825
+            Take a photo @414,1726,666,1787
+            Recognises everyday objects, plants, animals and products on-device — the photo never leaves your phone. For a web lookup it opens your browser. @53,1857,1027,2001
