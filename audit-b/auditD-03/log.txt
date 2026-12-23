@@ -1,0 +1,43 @@
+
+JOB: compare prices of two cereals
+   -> Back | Home | Recents | Build your own | Make a tool that does the whole job — it runs on your phone. | Describe it | compare prices of two cereals | Build it for me | Paste | …or start with what you have | Photo | Video | Audio | PDF | File | I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it. | My tools | Templates | Guide
+
+JOB: remind me to take out the trash every Tuesday at 7pm
+   -> Back | Home | Recents | Allow Tenzy to send you notifications? | Allow | Don’t allow
+  ?? no box to type in
+  ?? no box to type in
+
+#### jobs
+  ?? no box to type in
+  set_text: {'code': -32002, 'data': 'Selector [focused=True]', 'method': 'wait'}
+  typed by keys: False
+[002] home box reminder: Back | Home | Recents | Back | File options | 1798029853037 · Unknown binary · unknown size | Open | Read it here | Open with another app | Send it to an app made for it | Share or save | Send it on, or keep a copy | Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update. | Ask us to support this file type | Ask us to support this file type
+
+#### viewsheet
+[003] sheets: At a glance | Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | Tenzy | Google search | Google app | Voice search | Google Lens | Back | Home | Recents
+  !!! CRASH --------- beginning of crash
+E/AndroidRuntime(11040): FATAL EXCEPTION: main
+E/AndroidRuntime(11040): Process: com.tenzy.toolkit, PID: 11040
+E/AndroidRuntime(11040): java.lang.IllegalArgumentException: Navigation destination that matches route mysheets cannot be found in the navigation graph ComposeNavGraph(0x0) startDestination={Destination(0xd7f29541) route=homepro}
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate(NavController.kt:2447)
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate$default(NavController.kt:2418)
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate(NavController.kt:2401)
+E/AndroidRuntime(11040): 	at com.handytools.app.MainActivity$onCreate$3$1$3$1$1.invokeSuspend(MainActivity.kt:175)
+E/AndroidRuntime(11040): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+E/AndroidRuntime(11040): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:81)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+E/AndroidRuntime(11040): 	at android.os.Handler.handleCallback(Handler.java:959)
+E/AndroidRuntime(11040): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+E/AndroidRuntime(11040): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/AndroidRuntime(11040): 	at android.os.Looper.loop(Looper.java:317)
+E/AndroidRuntime(11040): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+E/AndroidRuntime(11040): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(11040): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+E/AndroidRuntime(11040): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+E/AndroidRuntime(11040): 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@c9fd3b3, androidx.compose.runtime.BroadcastFrameClock@1ffdd70, StandaloneCoroutine{Cancelling}@40998e9, AndroidUiDispatcher@1e3496e]
+  ?? no 'Open a file' on screen
+  picker: none ({'com.google.android.apps.nexuslauncher', 'com.android.systemui', 'com.tenzy.toolkit'}) | Tenzy hit a snag last time / A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. / Dismiss / Send report
+[004] csv: Back | Home | Recents | Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report
+exit 0
