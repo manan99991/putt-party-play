@@ -43,7 +43,7 @@ INSTRUMENTATION_STATUS: test=aTallClipThatNeedsNothingIsARealFile
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 74.31
+Time: 72.021
 
 OK (3 tests)
 
