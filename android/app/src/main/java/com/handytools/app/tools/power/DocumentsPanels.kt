@@ -154,7 +154,7 @@ internal fun DocMergePanel(st: DocMergeState) {
     Spacer(Modifier.height(10.dp))
     val one = st.files.size == 1
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        HPrimaryButton("Merge → one PDF", Modifier.weight(1f), enabled = st.files.size >= 2 && !st.working && hasRoom) {
+        HPrimaryButton("Merge", Modifier.weight(1f), enabled = st.files.size >= 2 && !st.working && hasRoom) {
             runOp("Merging", "application/pdf") { listOfNotNull(DocEngine.merge(ctx, st.files.map { it.uri })) }
         }
         HSecondaryButton("Split pages", Modifier.weight(1f), enabled = one && !st.working && hasRoom) {
@@ -280,8 +280,8 @@ internal fun DocFinderPanel(st: DocFinderState) {
     )
     Spacer(Modifier.height(8.dp))
     com.handytools.app.ui.ChipRow {
-        HChip("＋ Add folder", false) { folderPicker.launch(null) }
-        HChip("＋ Add files", false) { filePicker.launch(arrayOf("*/*")) }
+        // With nothing added yet the two big buttons below do this.
+        if (st.sources.isNotEmpty()) { HChip("＋ Add folder", false) { folderPicker.launch(null) }; HChip("＋ Add files", false) { filePicker.launch(arrayOf("*/*")) } }
         if (st.sources.isNotEmpty()) HChip("↻ Re-index", false) { reindex(force = true) }
     }
 

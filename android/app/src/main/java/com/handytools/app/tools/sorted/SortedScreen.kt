@@ -87,8 +87,11 @@ fun SortedScreen() {
     val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }
 
-    PowerToolPage("sorted") {
-        HCard(Modifier.fillMaxWidth()) {
+    // Once it's read, the answer comes first and the words it came from fold away under one line.
+    var showWords by remember { mutableStateOf(false) }
+    PowerToolPage("sorted", compactHeader = parsed != null) {
+        if (parsed != null) com.handytools.app.ui.HTextButton(com.handytools.app.I18n.t("Text that was read") + if (showWords) " ▲" else " ▼", Modifier.testTag("sorted-words")) { showWords = !showWords }
+        if (parsed == null || showWords) HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 BasicTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -109,11 +112,10 @@ fun SortedScreen() {
             }
         }
 
-        if (text.text.trim().length >= 4) {
+        if (text.text.trim().length >= 4 && (parsed == null || showWords)) {
             Spacer(Modifier.size(8.dp))
-            HPrimaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) {
-                makeSense()
-            }
+            if (parsed == null) HPrimaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) { makeSense() }
+            else HSecondaryButton("Make sense of it", enabled = !working, modifier = Modifier.fillMaxWidth()) { makeSense() }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Reading it…"), color = Handy.palette.textSecondary) }
         error?.let { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t(it), color = com.handytools.app.ui.HandyColors.Danger, style = MaterialTheme.typography.bodySmall) }

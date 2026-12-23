@@ -196,15 +196,15 @@ fun PdfProtectScreen() {
                                 OutlinedTextField(prot.watermark, { prot = prot.copy(watermark = it) }, Modifier.fillMaxWidth().testTag("protect-mark-text"), singleLine = true,
                                     label = { Text(t("Watermark words")) })
                                 ChipRow { PdfSecureRules.quickWords.forEach { w -> HChip(w, prot.watermark == t(w)) { prot = prot.copy(watermark = t(w)) } } }
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    PdfSecureRules.Style.entries.forEach { st -> Box(Modifier.weight(1f)) { HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
-                                }
+                                ChipRow { PdfSecureRules.Style.entries.forEach { st -> HChip(st.title, prot.style == st) { prot = prot.copy(style = st) } } }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     PdfSecureRules.markColors.forEach { c ->
                                         Box(Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF000000 or c.toLong()))
                                             .border(if (prot.color == c) 3.dp else 1.dp, if (prot.color == c) HandyColors.Accent else Handy.palette.border, CircleShape)
                                             .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Colour") })
                                     }
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Text(t("Strength"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                                     com.handytools.app.ui.HSlider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
                                 }
