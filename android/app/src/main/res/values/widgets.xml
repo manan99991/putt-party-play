@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_name">Next up</string>
+    <string name="widget_next_about">What Tenzy will remind you of next.</string>
+    <string name="widget_quick_name">Quick tools</string>
+    <string name="widget_quick_about">Four jobs, one tap away.</string>
+    <string name="widget_mine_name">My tools</string>
+    <string name="widget_mine_about">The tools you built, one tap away.</string>
+</resources>

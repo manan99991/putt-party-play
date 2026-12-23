@@ -72,7 +72,10 @@ class HandyApp : Application() {
             override fun onActivityStarted(activity: Activity) {}
             override fun onActivityResumed(activity: Activity) {}
             override fun onActivityPaused(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivityStopped(activity: Activity) {
+                // What the widgets show may have changed while Tenzy was open.
+                CoroutineScope(Dispatchers.IO).launch { runCatching { Widgets.refresh(this@HandyApp) } }
+            }
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
             override fun onActivityDestroyed(activity: Activity) {}
         })
