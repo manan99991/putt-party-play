@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: test=noEdgeOfADigitIsLeft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a digit shows at [242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 268, 269, 270, 271]
+Error in noEdgeOfADigitIsLeft(com.handytools.app.OldPrivacyOnDeviceTest):
+java.lang.AssertionError: a digit shows at [242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 268, 269, 270, 271]
+INSTRUMENTATION_STATUS: test=noEdgeOfADigitIsLeft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=aPixelatedFaceIsNobody
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: a face can still be found
+Error in aPixelatedFaceIsNobody(com.handytools.app.OldPrivacyOnDeviceTest):
+java.lang.AssertionError: a face can still be found
+INSTRUMENTATION_STATUS: test=aPixelatedFaceIsNobody
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursIsBlackedOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: digits left: Meeting notes for Tuesday
+Error in aCardNumberInFoursIsBlackedOut(com.handytools.app.OldPrivacyOnDeviceTest):
+java.lang.AssertionError: digits left: Meeting notes for Tuesday
+INSTRUMENTATION_STATUS: test=aCardNumberInFoursIsBlackedOut
+INSTRUMENTATION_STATUS_CODE: -2
+java.lang.AssertionError: a digit shows at [242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 268, 269, 270, 271]
+java.lang.AssertionError: a face can still be found
+java.lang.AssertionError: digits left: Meeting notes for Tuesday
+FAILURES!!!
+Tests run: 3,  Failures: 3
