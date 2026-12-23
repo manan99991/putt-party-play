@@ -37,6 +37,10 @@ object ExpenseCheck {
         return tax >= total || tax > 0.4 * (total - tax)
     }
 
+    /** What stands in a sheet where a day or a total couldn't be read, so an empty place can't be missed. */
+    fun dateCell(date: String): String = date.ifEmpty { com.handytools.app.I18n.t("Check the date") }
+    fun totalCell(total: String): String = total.ifEmpty { com.handytools.app.I18n.t("Check this total") }
+
     /** One row of an expense sheet, in plain values; an empty [date] means none is known. */
     data class Row(val date: String, val merchant: String, val total: Double?, val tax: Double? = null)
 
@@ -81,14 +85,15 @@ object ExpenseCheck {
     fun row(cells: List<String>, header: List<String>): Row {
         fun at(k: String) = header.indexOf(k).let { i -> cells.getOrNull(i)?.trim().orEmpty() }
         fun num(k: String) = at(k).filter { it.isDigit() || it == '.' || it == '-' }.toDoubleOrNull()
-        return Row(at("Date"), at("Merchant"), num("Total"), num("Tax"))
+        // "Check the date" stands where no day could be read: that is no date.
+        return Row(at("Date").takeIf { d -> d.any { it.isDigit() } }.orEmpty(), at("Merchant"), num("Total"), num("Tax"))
     }
 
-    /** A line about to be added, put right: never a blank date (the day it's added stands in), a form's own words for a shop, or a tax that can't be. */
-    private fun tidied(cells: List<String>, header: List<String>, today: Date): List<String> {
+    /** A line about to be added, put right: a form's own words for a shop, or a tax that can't be. */
+    private fun tidied(cells: List<String>, header: List<String>): List<String> {
         val c = cells.toMutableList(); val r = row(cells, header)
         fun put(k: String, v: String) { val i = header.indexOf(k); if (i in c.indices) c[i] = v }
-        if (r.date.isEmpty()) put("Date", SimpleDateFormat("yyyy-MM-dd", Locale.US).format(today))
+        if (r.date.isEmpty()) put("Date", dateCell(""))
         if (isPlaceholder(r.merchant)) put("Merchant", "")
         if (taxImpossible(r.tax, r.total)) put("Tax", "")
         return c
@@ -105,11 +110,11 @@ object ExpenseCheck {
         val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(today)
         val have = old.drop(1).map { row(fields(it), names) }.toMutableList()
         for (l in new) {
-            // Compared as it was read: a missing date must not become today's before it's checked against the rows there.
+            // A missing date stays missing: today's was put in for it until 24 Dec, and nobody could tell.
             val read = fields(l); val r = row(read, names).let { if (taxImpossible(it.tax, it.total)) it.copy(tax = null) else it }
             // With no day read, the same shop and a small sum can be another day's coffee: that one is added, not dropped.
             if (have.any { same(it, r) && (r.date.isNotEmpty() || it.date.isEmpty() || it.date == day || (r.total ?: 0.0) >= 20 || (it.tax != null && it.tax == r.tax)) }) continue
-            val put = tidied(read, names, today)
+            val put = tidied(read, names)
             out += put.joinToString(",") { cell(it) }; have += row(put, names)
         }
         return out.joinToString("\n")

@@ -189,7 +189,7 @@ class BuilderLogicTest {
         assertEquals("", TextTidy.mergedList("", ""))
     }
     @Test fun expenseRowAndMonthToken() {
-        assertEquals("Date,Merchant,Total,Tax,Currency\n,\"Cafe, The\",7.75,,", TextTidy.expenseRow(null, "Cafe, The", "$7.75"))
+        assertEquals("Date,Merchant,Total,Tax,Currency\nCheck the date,\"Cafe, The\",7.75,,", TextTidy.expenseRow(null, "Cafe, The", "$7.75"))
         val day = java.util.Date(1_794_484_800_000L)
         val ym = java.text.SimpleDateFormat("yyyy-MM", java.util.Locale.US).format(day)
         assertEquals("Expenses $ym.csv", TextTidy.fileName("Expenses {month}", "List", day, ext = "csv"))

@@ -510,7 +510,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                     }
                     // Why an older one is here.
                     if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 2)
-                    if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                    com.handytools.app.tools.receipts.CheckDate(r.dateMs == null) { d -> state = ReceiptsWaiting.update(ctx) { it.changed(r.copy(dateMs = com.handytools.app.tools.receipts.ReceiptVault.ms(d), dated = true)) } }
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                     // Held back until the total is put in, or said to be right.
@@ -537,7 +537,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                 }
             }
         }
-        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() }
+        val chosen = list.filter { it.photo !in left && !it.check && it.total.isNotBlank() && it.dateMs != null }
         if (chosen.isNotEmpty()) HPrimaryButton(I18n.fmt("Add %d to my expense sheet", chosen.size), Modifier.fillMaxWidth().testTag("receipts-add")) {
             val r = PaperFinds.addToSheet(ctx, chosen)
             settle(ReceiptsWaiting.update(ctx) { it.dealt(chosen) }); skipped = null

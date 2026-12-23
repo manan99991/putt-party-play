@@ -37,6 +37,7 @@ object PaperFinds {
      *  the photo. [taxOdd]: the tax read can't be right, so it's left out. [saved]: when the photo reached the phone. [looks]: see [look]. */
     data class Receipt(val photo: String, val merchant: String, val total: String, val dateMs: Long?, val tax: String = "", val taxOdd: Boolean = false,
                        val dated: Boolean = false, val saved: Long = 0L, val looks: Long = 0L,
+                       /** The day the photo was taken: tells two like receipts apart, and is never given out as the day on the paper. */ val taken: Long = 0L,
                        /** Nothing on the paper bears the total out, or none could be read: to be looked at first. */ val check: Boolean = false)
     data class Card(val photo: String, val name: String, val title: String, val company: String, val phone: String, val email: String,
                     val taken: Long, val already: String? = null)
@@ -92,10 +93,10 @@ object PaperFinds {
         val read = com.handytools.app.tools.receipts.ReceiptRules.read(text)
         // A receipt whose total can't be read is still one: it's kept, with the total to be filled in.
         val total = read.total?.let { String.format(Locale.US, "%.2f", it) }.orEmpty()
-        // A date still to come was read wrong: the photo's own day stands in, as when none is printed.
+        // A date still to come was read wrong: then none was read, and the person is asked.
         val printed = r.purchaseMs?.takeIf { it <= System.currentTimeMillis() + 86_400_000L }
-        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed ?: created,
-            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, read.check || total.isEmpty())
+        return Receipt(id, letters(r.merchant.takeUnless { ExpenseCheck.isPlaceholder(it) }.orEmpty()), total, printed,
+            read.tax?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(), read.taxOdd, printed != null, saved, looks, created, read.check || total.isEmpty())
     }
 
     /** "B0OKS" is BOOKS, "WA1MART" is WALMART: a digit inside a word of a shop's name was a letter that looks like it. Only for names; never an amount or a number. */
@@ -259,7 +260,7 @@ object PaperFinds {
     fun addToSheet(ctx: Context, receipts: List<Receipt>): Added {
         val f = expenseSheet(ctx)
         var sheet = if (f.exists()) f.readText() else ""
-        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs ?: r.saved.takeIf { it > 0 }, r.merchant, r.total, r.tax)) }
+        receipts.forEach { r -> sheet = TextTidy.mergedList(sheet, TextTidy.expenseRow(r.dateMs, r.merchant, r.total, r.tax)) }
         val was = if (f.exists()) TextTidy.sheetRows(f.readText()) else 0
         f.writeText(sheet)
         val n = TextTidy.sheetRows(sheet) - was

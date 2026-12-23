@@ -209,7 +209,8 @@ object TextTidy {
     /** One row for an expense sheet from what the receipt reader found. */
     fun expenseRow(dateMs: Long?, merchant: String, total: String, tax: String = ""): String {
         val date = dateMs?.let { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(it)) } ?: ""
-        return "Date,Merchant,Total,Tax,Currency\n$date,${csv(merchant.trim())},${total.filter { it.isDigit() || it == '.' }},${tax.filter { it.isDigit() || it == '.' }},"
+        val x = com.handytools.app.tools.receipts.ExpenseCheck
+        return "Date,Merchant,Total,Tax,Currency\n${csv(x.dateCell(date))},${csv(merchant.trim())},${csv(x.totalCell(total.filter { it.isDigit() || it == '.' }))},${tax.filter { it.isDigit() || it == '.' }},"
     }
 
     // MARK: WhatsApp without saving a number (same rules as iOS ChainText.chatLink)
