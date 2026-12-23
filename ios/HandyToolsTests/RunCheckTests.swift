@@ -74,34 +74,6 @@ final class RunCheckTests: XCTestCase {
         let t = DocEngine.recognize(SampleAssets.receipt()).map(\.text).joined(separator: "\n").uppercased()
         XCTAssertTrue(t.contains("BLUE BOTTLE") && t.contains("13.72"), t)
     }
-    /// 23 Dec, the real cause of the missing words: the page finder outlined only the bottom quarter of a plain receipt, and the rest was cut
-    /// off before reading. An outline that leaves most of the writing outside on the same paper is refused; a real page on a desk isn't.
-    func testAStripOfAPageIsNeverTakenForThePage() throws {
-        func quad(_ x0: CGFloat, _ y0: CGFloat, _ x1: CGFloat, _ y1: CGFloat) -> PageFlatten.Quad {     // from the top left, 0 to 1
-            .init(topLeft: CGPoint(x: x0, y: 1 - y0), topRight: CGPoint(x: x1, y: 1 - y0), bottomLeft: CGPoint(x: x0, y: 1 - y1), bottomRight: CGPoint(x: x1, y: 1 - y1))
-        }
-        for img in [SampleAssets.paper(for: .returnBy), SampleAssets.receipt()] {
-            let jpg = try XCTUnwrap(UIImage(data: XCTUnwrap(img.jpegData(compressionQuality: 0.9)))?.cgImage)
-            XCTAssertFalse(PageFlatten.keepsTheWriting(quad(0, 0.72, 1, 1), jpg), "the last strip"); XCTAssertFalse(PageFlatten.keepsTheWriting(quad(0, 0, 1, 0.27), jpg), "the first strip")
-            XCTAssertTrue(PageFlatten.keepsTheWriting(quad(0.01, 0.01, 0.99, 0.97), jpg), "all of it")
-        }
-        // Light words on a dark wall, the outline round an empty part of it.
-        let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true
-        let wall = UIGraphicsImageRenderer(size: CGSize(width: 900, height: 400), format: f).image { c in
-            UIColor(white: 0.02, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 900, height: 400))
-            ("Platform seven" as NSString).draw(at: CGPoint(x: 60, y: 40), withAttributes: [.font: UIFont.systemFont(ofSize: 90), .foregroundColor: UIColor(white: 0.4, alpha: 1)])
-        }
-        XCTAssertFalse(PageFlatten.keepsTheWriting(quad(0, 0.5, 1, 1), try XCTUnwrap(wall.cgImage)))
-        // A receipt lying on a dark desk, and one on a desk with things on it: the desk is not the paper, so the page is still cut out.
-        for desk in [UIColor(white: 0.25, alpha: 1), UIColor(red: 0.6, green: 0.45, blue: 0.3, alpha: 1)] {
-            let photo = UIGraphicsImageRenderer(size: CGSize(width: 1400, height: 1800), format: f).image { c in
-                desk.setFill(); c.fill(CGRect(x: 0, y: 0, width: 1400, height: 1800))
-                UIColor.black.setFill(); for i in 0..<12 { c.fill(CGRect(x: 20 + i * 14, y: 200, width: 8, height: 900)) }
-                SampleAssets.receipt().draw(in: CGRect(x: 300, y: 200, width: 900, height: 1400))
-            }
-            XCTAssertTrue(PageFlatten.keepsTheWriting(quad(300 / 1400, 200 / 1800, 1200 / 1400, 1600 / 1800), try XCTUnwrap(photo.cgImage)))
-        }
-    }
     /// Trying harder never makes up words: a picture with no writing stays without, and doesn't take long.
     func testAPictureWithoutWritingGetsNoMadeUpWords() {
         let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true

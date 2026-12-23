@@ -175,7 +175,7 @@ final class StallTests: XCTestCase {
 final class StallThenReadTests: XCTestCase {
     func testADimPhotoIsStillRead() async throws { try await RunCheckTests().testAnotherWayReadsADimPhoto() }
     func testADimPhotoTheFinderMissesIsStillRead() async throws { try await RunCheckTests().testADimPhotoIsReadWhenTheReaderAndTheFinderBothMissIt() }
-    func testAStripIsStillNotThePage() throws { try RunCheckTests().testAStripOfAPageIsNeverTakenForThePage() }
+    func testAStripIsStillNotThePage() throws { try PageCutTests().testAStripOfAPageIsNeverTakenForThePage() }
     func testAReceiptsReturnDateIsStillFound() async throws { try await SampleJobTests().testRecentReceiptGetsAReturnByReminder() }
     func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
 }

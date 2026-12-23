@@ -245,6 +245,7 @@ enum PageFlatten {
 
     /// The page's corners, normalised, when a page clearly fills a good part of the photo but not all of it.
     static func corners(_ cg: CGImage) -> Quad? {
+        if let q = wrongOutline { return accept(q.topLeft, q.topRight, q.bottomLeft, q.bottomRight).flatMap { onThePage($0, cg) && keepsTheWriting($0, cg) ? $0 : nil } }
         let req = VNDetectDocumentSegmentationRequest()
         try? VNImageRequestHandler(cgImage: cg, orientation: .up).look([req])
         if let d = req.results?.first, d.confidence > 0.6, let q = accept(d.topLeft, d.topRight, d.bottomLeft, d.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
@@ -254,6 +255,9 @@ enum PageFlatten {
         if let r = rect.results?.first, r.confidence > 0.7, let q = accept(r.topLeft, r.topRight, r.bottomLeft, r.bottomRight), onThePage(q, cg), keepsTheWriting(q, cg) { return q }
         return nil
     }
+
+    /// Tests only: what the page finder says, right or wrong. Every cut (Scan, reading, the ID copy) goes through `corners`, so it is checked there.
+    nonisolated(unsafe) static var wrongOutline: Quad?
 
     /// The outline really hugs the page: just inside its corners it is about as light as the middle of the page. A loose
     /// outline that takes in the desk around the page would keep the desk in the result, so it's refused.
@@ -277,9 +281,9 @@ enum PageFlatten {
         return insideCorners.filter { $0 >= paper * 0.6 }.count >= 3   // a thumb over one corner is fine
     }
 
-    /// The outline isn't a strip of a larger page. 23 Dec: on a plain photo of a receipt the page finder sometimes outlined only the last
-    /// quarter, so one line of the whole receipt was read, scanned or watermarked and the rest was cut away. Refused when what lies
-    /// outside is the same paper and holds more of the writing than what would be kept.
+    /// The outline isn't a strip of a larger page, nor one of two pages. 23 Dec: on a plain photo of a receipt the page finder sometimes
+    /// outlined only the last quarter, so one line of the whole receipt was read, scanned or watermarked and the rest was cut away.
+    /// Refused when more than half as much writing on the same paper lies outside it as inside.
     static func keepsTheWriting(_ q: Quad, _ cg: CGImage) -> Bool {
         let w = 400, h = max(8, Int(400 * CGFloat(cg.height) / CGFloat(max(1, cg.width))))
         guard h < 4000, let px = rgba(cg, w, h) else { return true }
@@ -292,17 +296,25 @@ enum PageFlatten {
             }
             return !(plus && minus)
         }
-        var kept = [Int](repeating: 0, count: 256), left = kept
-        for y in 0..<h { for x in 0..<w {
-            let i = (y * w + x) * 4, l = (Int(px[i]) * 299 + Int(px[i + 1]) * 587 + Int(px[i + 2]) * 114) / 1000
-            if inside(CGFloat(x) + 0.5, CGFloat(y) + 0.5) { kept[l] += 1 } else { left[l] += 1 }
+        // The picture in small squares; a square is written paper when it's mostly the paper's shade with some ink on it.
+        let side = 10
+        var squares: [(kept: Bool, shades: [Int])] = [], shades = [Int](repeating: 0, count: 256)
+        for y0 in stride(from: 0, to: h - side + 1, by: side) { for x0 in stride(from: 0, to: w - side + 1, by: side) {
+            let kept = inside(CGFloat(x0) + 5, CGFloat(y0) + 5)
+            var one: [Int] = []; one.reserveCapacity(side * side)
+            for y in y0..<(y0 + side) { for x in x0..<(x0 + side) {
+                let i = (y * w + x) * 4, l = (Int(px[i]) * 299 + Int(px[i + 1]) * 587 + Int(px[i + 2]) * 114) / 1000
+                one.append(l); if kept { shades[l] += 1 }
+            } }
+            squares.append((kept, one))
         } }
         // The paper is the most common shade of the part that would be kept.
-        let paper = kept.indices.max { kept[$0] < kept[$1] } ?? 255
-        func count(_ c: [Int], _ test: (Int) -> Bool) -> Int { c.indices.reduce(0) { $0 + (test(abs($1 - paper)) ? c[$1] : 0) } }
-        let all = left.reduce(0, +), same = count(left) { $0 <= 12 }
-        guard all > w * h / 20, Double(same) > 0.6 * Double(all) else { return true }
-        return count(left) { $0 > 30 } <= count(kept) { $0 > 30 }
+        let paper = shades.indices.max { shades[$0] < shades[$1] } ?? 255
+        var kept = 0, left = 0
+        for s in squares where s.shades.filter({ abs($0 - paper) <= 14 }).count >= 40 && s.shades.filter({ abs($0 - paper) > 30 }).count >= 3 {
+            if s.kept { kept += 1 } else { left += 1 }
+        }
+        return left < 8 || left * 2 <= kept
     }
 
     /// A real page: covers 25–97 % of the photo (all of it means it's already a clean page or a full-frame scan).
