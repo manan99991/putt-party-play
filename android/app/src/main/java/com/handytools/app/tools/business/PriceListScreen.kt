@@ -80,6 +80,7 @@ fun PriceListScreen() {
     fun changed(list: List<PriceList.Item>) { PriceListStore.save(ctx, list); items = list; pdf = null; page = null }
 
     PowerToolPage("pricelist") {
+        PriceReadCard(items, symbol) { changed(it) }
         HCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(I18n.t(if (editing == null) "Add an item" else "Change this item"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)

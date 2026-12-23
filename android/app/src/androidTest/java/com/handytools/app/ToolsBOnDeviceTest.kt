@@ -124,6 +124,7 @@ class ToolsBOnDeviceTest {
         until(150_000) { (exactly("🚔 In jail") && !says("Cutting out")) || says("download") || says("No one stood out") }; Thread.sleep(500)
         assertFalse("nothing went wrong", says("download"))
         shot("scenes-1-choose"); chip("🚔 In jail").onFirst().let { it.performScrollTo(); it.performClick() }; until(60_000) { there("scenes-result") }; Thread.sleep(800); shot("scenes-jail")
+        tap("scenes-move"); until(60_000) { !there("scenes-move") }; Thread.sleep(3_000); shot("scenes-moves"); assertFalse("the picture came along", says("Choose photos") && !says("1 "))
     }
 
     // Recordings
@@ -359,6 +360,30 @@ class ToolsBOnDeviceTest {
     private fun androidx.compose.ui.test.SemanticsNodeInteraction.performSemanticsActionLong() { performTouchInput { longClick() }; rule.waitForIdle() }
 
     // Lists that drop down, looked at: nothing of the page may show between their choices.
+
+    @Test fun aPhotoOfAPriceListIsTypedIn() {
+        val b = Bitmap.createBitmap(1500, 1500, Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); val p = android.graphics.Paint(1).apply { color = 0xFF000000.toInt() }; b.eraseColor(0xFFF7F7F7.toInt()); c.rotate(1.5f, 750f, 750f)
+        fun t(s: String, x: Float, y: Float, z: Float) { p.textSize = z; c.drawText(s, x, y, p) }
+        t("Rivera Home Repair", 140f, 180f, 72f); t("Call (630) 555-0100", 140f, 280f, 44f)
+        listOf("Faucet repair" to "$120.00", "Water heater install" to "$1,250.00", "Labour" to "$85.00/hr", "Drain cleaning" to "$149.50", "Call-out" to "$65.00").forEachIndexed { k, (n, v) -> t(n, 140f, 480f + k * 170, 58f); t(v, 1040f, 480f + k * 170, 58f) }
+        val f = File(File(ctx.cacheDir, "tools-b").also { it.mkdirs() }, "prices.png"); f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val store = com.handytools.app.tools.business.PriceListStore; store.save(ctx, emptyList())
+        try {
+            go("pricelist", f); until { there("price-read-add") }; rule.onNodeWithTag("price-read-add").performScrollTo(); shot("prices-1-read"); assertEquals("nothing before it's checked", 0, store.load(ctx).size)
+            tap("price-read-add"); until { store.load(ctx).size == 5 }; shot("prices-2-added"); val l = store.load(ctx); log("prices: $l")
+            assertEquals(listOf(120.0, 1250.0, 85.0, 149.5, 65.0), l.map { it.price }); assertEquals("per hour", l[2].unit); assertEquals("Water heater install", l[1].name)
+        } finally { store.save(ctx, emptyList()) }
+    }
+
+    @Test fun theCameraShowsColoursPutRight() {
+        inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.CAMERA)
+        go("colorvision"); tap("cv-camera"); val came = runCatching { rule.waitUntil(40_000) { there("cv-live") }; true }.getOrDefault(false); shot("colour-live"); log("camera frames: $came")
+        if (came) { assertTrue(there("cv-live-name")); tap("cv-freeze"); assertTrue(says("Live")) }
+        // The table for the camera gives what the photo job gives.
+        val b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888); for (x in 0 until 64) for (y in 0 until 64) b.setPixel(x, y, android.graphics.Color.rgb(x * 4, y * 4, (x + y) * 2))
+        val slow = com.handytools.app.tools.power.ColorVisionEngine.daltonize(b, 1)!!; val t0 = System.nanoTime(); val quick = com.handytools.app.tools.power.ColorVisionEngine.Live(1).of(b); log("live table: ${(System.nanoTime() - t0) / 1_000_000} ms")
+        var far = 0; for (x in 0 until 64) for (y in 0 until 64) for (s in listOf(16, 8, 0)) far = maxOf(far, Math.abs(((slow.getPixel(x, y) shr s) and 255) - ((quick.getPixel(x, y) shr s) and 255))); log("furthest apart: $far"); assertTrue("$far", far < 48)
+    }
 
     /** One plain colour behind the choices: what's between the words of an open list is the same all the way down. */
     private fun solid(first: String, name: String) {

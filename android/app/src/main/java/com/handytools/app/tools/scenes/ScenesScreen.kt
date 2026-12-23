@@ -67,6 +67,7 @@ import kotlin.random.Random
 fun ScenesScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
+    val openTool = com.handytools.app.LocalOpenTool.current
     // Kept while a job runs, so leaving the page or Tenzy loses nothing and says when it's done.
     val page = com.handytools.app.tools.rememberKeptPage("scenes")
     var photo by page.keep("photo") { mutableStateOf<Bitmap?>(null) }
@@ -150,6 +151,14 @@ fun ScenesScreen() {
                 scope.launch {
                     val f = withContext(Dispatchers.IO) { File(File(ctx.cacheDir, "scenes").also { it.mkdirs() }, "Tenzy ${scene?.name ?: "Scene"}.png").also { o -> o.outputStream().use { r.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
                     Share.file(ctx, f, "image/png")
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            // As on the iPhone: the picture goes to the tool that moves pictures.
+            HSecondaryButton("Make it move", Modifier.testTag("scenes-move")) {
+                scope.launch {
+                    val f = withContext(Dispatchers.IO) { File(File(ctx.cacheDir, "scenes").also { it.mkdirs() }, "Tenzy ${scene?.name ?: "Scene"}.png").also { o -> o.outputStream().use { r.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
+                    com.handytools.app.tools.ToolInbox.give(ctx, "animate", listOf(Share.address(ctx, f))); openTool?.invoke("animate")
                 }
             }
             Spacer(Modifier.height(8.dp))
