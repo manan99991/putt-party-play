@@ -4,19 +4,10 @@ INSTRUMENTATION_STATUS: test=shorterKeepsTheRequest
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aTripGetsAPlan
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in aTripGetsAPlan(com.handytools.app.WordsOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=aTripGetsAPlan
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aLandlordGetsAMessageToSend
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-Error in aLandlordGetsAMessageToSend(com.handytools.app.WordsOnDeviceTest):
-java.lang.AssertionError
 INSTRUMENTATION_STATUS: test=aLandlordGetsAMessageToSend
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError
-java.lang.AssertionError
-FAILURES!!!
-Tests run: 3,  Failures: 2
+INSTRUMENTATION_STATUS_CODE: 0
+OK (3 tests)

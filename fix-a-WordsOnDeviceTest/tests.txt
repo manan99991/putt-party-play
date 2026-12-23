@@ -24,22 +24,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aTripGetsAPlan(WordsOnDeviceTest.kt:21)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aTripGetsAPlan(com.handytools.app.WordsOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aTripGetsAPlan(WordsOnDeviceTest.kt:21)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aTripGetsAPlan
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -51,41 +38,14 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.WordsOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aLandlordGetsAMessageToSend(WordsOnDeviceTest.kt:24)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aLandlordGetsAMessageToSend(com.handytools.app.WordsOnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aLandlordGetsAMessageToSend(WordsOnDeviceTest.kt:24)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aLandlordGetsAMessageToSend
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 60.785
-There were 2 failures:
-1) aTripGetsAPlan(com.handytools.app.WordsOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aTripGetsAPlan(WordsOnDeviceTest.kt:21)
-2) aLandlordGetsAMessageToSend(com.handytools.app.WordsOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.WordsOnDeviceTest.aLandlordGetsAMessageToSend(WordsOnDeviceTest.kt:24)
+Time: 36.999
 
-FAILURES!!!
-Tests run: 3,  Failures: 2
+OK (3 tests)
 
 
 INSTRUMENTATION_CODE: -1
