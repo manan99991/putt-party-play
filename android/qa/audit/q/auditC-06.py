@@ -1,4 +1,5 @@
 from aud import *
+for x in ('READ_MEDIA_IMAGES','READ_MEDIA_VIDEO'): sh(f'pm grant {PKG} android.permission.{x}')
 FILES = sh("cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER com.google.android.documentsui").splitlines()[-1]
 def fromfiles(names, folder="Download", to="Tenzy"):
     open_(None); sh(f"am start -a android.intent.action.VIEW -d content://com.android.externalstorage.documents/document/primary%3A{folder.replace('/', '%2F')} -t vnd.android.document/directory -n {FILES}"); time.sleep(3.5)
@@ -27,7 +28,7 @@ def flows():
     share("receipt1.jpg", "image/jpeg"); run_("Photos into one collage"); time.sleep(6); shot("one photo collage"); up(); shot("one photo collage 2")
     share("receipt1.jpg", "image/jpeg"); run_("Scan a document to a PDF"); time.sleep(8); shot("receipt to pdf"); up(); shot("receipt to pdf 2"); tap("Save or share"); sharesheet("receipt pdf")
     share("businesscard.jpg", "image/jpeg"); run_("Turn a business card"); time.sleep(8); shot("card to contact"); up(); shot("card to contact 2")
-    share("lease.pdf", "application/pdf"); run_("Sum up a PDF"); time.sleep(8); shot("pdf summed"); up(); shot("pdf summed 2")
+    fromfiles(["lease.pdf"]); run_("Sum up a PDF"); time.sleep(8); shot("pdf summed"); up(); shot("pdf summed 2")
     share("clip1.mp4", "video/mp4"); run_("Grab a still"); time.sleep(8); shot("still"); up(); shot("still 2")
     share("clip2.mp4", "video/mp4"); run_("Shrink a video for chat"); time.sleep(2); shot("shrink working"); time.sleep(40); shot("shrink done"); up(); shot("shrink done 2")
 def templates():
