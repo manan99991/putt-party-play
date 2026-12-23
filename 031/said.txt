@@ -1,0 +1,16 @@
+Tenzy | The Everything App | What do you need? | {Speak} | {Camera} | Fix a problem, find a photo, explain a bill | Start with what you have | {Photo} | Photo | {Video} | Video | {PDF} | PDF | {Audio} | Audio | {File} | File | Today for you | Find my car | Save where you parked | Save spot | Medicines | Never miss a dose | PRO | Add | Most loved | All helpers | {Add effects to a video} | Add effects to a video | Funny faces, music | Pro | {Find a lost phone} | Find a lost phone | Whistle, even on silent | {Free up space} | Free up space | Duplicates, big videos | Try something new | Sleep sounds | Rain, waves or a fan | Try it | {Home} | Home | {My stuff} | My stuff | {Settings} | Settings
+application/pdf shared: 0
+{Back} | Lock a PDF | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+AUTORUN {Back} | {Switch input method} | Tenzy | The Everything App | autorun | {Clear} | {Speak} | {Camera} | Build it for me | No tool does that yet.
+image/jpeg shared: 0
+{Back} | 2 receipts | Pick a job. It's done on all of them. | {File 1} | {In use. Tap to leave it out.} | {File 2} | {In use. Tap to leave it out.} | Read 2 receipts | Check them, then add to your expense sheet or send as Excel | GREENFIELD HARDWARE | 28 Nov 2026 · Tax 13.41 | 186.38 | {Leave this one out} | THE REALLY VERY LONG NAMED INTERNATIONAL | 19 Dec 2026 | 118.45 | {Leave this one out}
+image/png shared: 0
+TABLE PLACE ['{Back}', 'What to do with this photo', 'Pick a job. Your file is already in it.', '{File 1}', 'Screenshot_20261201-094100.png', 'PNG image · 70.8 KB', 'Open', 'See it full size', 'Tools for a photo', 'Hide faces and location', "A copy that's safe to post", 'PRO', 'Fit under a size limit', 'Small enough for any upload', 'PRO', 'Change its format', 'JPG, PNG, WebP or PDF', 'PRO', 'Cut out or retouch it', 'New background, passport photo, better light', 'PRO', 'Make a sticker', 'Photos into stickers for WhatsApp and more', 'Photos to 3D video', 'PRO']
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+0 | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Couldn't download the Spanish pack. Connect once to fetch it, then it works offline. | Spanish pack | Not on this phone yet — download
+CRASH LOG: none
+None
+
+[247 s]
