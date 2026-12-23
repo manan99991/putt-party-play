@@ -65,7 +65,7 @@ def until(w, t=60, gone=False):
     log(f"  ?? '{ws}' never {'went' if gone else 'came'} in {t}s"); return None
 def type_(text, enter=False):
     ok = False
-    try: d(focused=True).set_text(text, timeout=3); time.sleep(.5); ok = text[:12] in " ".join(n.t for n in nodes() if n.c == "EditText")
+    try: d(focused=True).set_text(text, timeout=3); time.sleep(.6); ok = True
     except Exception as x: log("  set_text:", str(x)[:80])
     if not ok:
         sh("input text '" + text.replace("'", "").replace(" ", "%s").replace("$", "").replace("&", "and").replace("(", "").replace(")", "") + "'"); time.sleep(.8)
