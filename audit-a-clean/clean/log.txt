@@ -1,0 +1,16 @@
+===== clean part 1
+> gallery Pictures/Screenshots|chat1.png|chat2.png|chat3.png
+> gallery DCIM/Camera|cat.jpg|coffee.jpg|bike.jpg|person.jpg|receipt1.jpg|blurry.jpg|big.jpg|party.mp4
+> gallery Download|cat.jpg|coffee.jpg
+  FAILED java.lang.IllegalArgumentException: Primary directory Download not allowed for content://media/external/images/media; allowed directories are [DCIM, Pictures]
+> tool cleanup
+> sleep 3
+> whole clean-open
+  shot clean-open-1
+  shot clean-open-2
+> tap Scan photos & videos
+> wait Rescan||Couldn't|120
+  ok after 1.783s
+> whole clean-scanned
+  shot clean-scanned-1
+  shot clean-scanned-2

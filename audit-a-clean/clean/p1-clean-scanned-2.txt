@@ -1,0 +1,21 @@
+            * {Back} @43,134,169,260
+            Clean Up @441,166,639,227
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,265,985,430
+             {Space, selected} @53,484,243,610
+             {Contacts} @259,484,498,610
+             {Trash} @514,484,695,610
+             {Free up space in bulk (photos + videos)} @53,620,1027,757
+            Free up space in bulk (photos + videos) @161,658,920,719
+            Quick Sort: swipe to tidy @238,830,745,891
+            Keep or delete one photo at a time @238,891,801,939
+            Notify me when it's time to clean @90,1042,771,1103
+            A daily check — a nudge when your screenshots pile up. @90,1103,990,1199
+             {Off} @90,1210,231,1336
+            Up to 271 KB @53,1389,1027,1512
+            you can free, from 1.51 GB of photos and videos scanned @53,1523,1027,1639
+             {Rescan} @53,1671,1027,1808
+            Rescan @470,1709,610,1770
+            Screenshots @238,1896,490,1957
+            3 items · 271 KB @238,1957,507,2005
+             {Review} @778,1888,990,2014
+            Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. @53,2077,1027,2221
