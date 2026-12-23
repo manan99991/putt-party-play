@@ -6,10 +6,10 @@ on:
     branches: [tenzy-upgrades-21dec]
     paths: ['.github/proof-mini/**']
 permissions: { contents: write }
-concurrency: { group: ios-proof-mini, cancel-in-progress: false }
+concurrency: { group: ios-proof-hosted, cancel-in-progress: false }
 jobs:
   proof:
-    runs-on: [self-hosted, tenzy-mac]
+    runs-on: xcode-27      # GitHub's Mac since 23 Dec: the mini's disk is full. Back to [self-hosted, tenzy-mac] once it has room.
     timeout-minutes: 180
     defaults: { run: { working-directory: ios } }
     steps:
@@ -37,7 +37,7 @@ jobs:
       - name: Room to work?
         run: |
           free=$(memory_pressure | tail -1 | grep -oE '[0-9]+' | tail -1); echo "PROOF mac: $free% memory free, up $(uptime)"; sysctl vm.swapusage
-          [ "$free" -ge 30 ] || { echo "PROOF mac: not enough memory free, nothing was run"; exit 1; }
+          [ "$RUNNER_ENVIRONMENT" = github-hosted ] || [ "$free" -ge 30 ] || { echo "PROOF mac: not enough memory free, nothing was run"; exit 1; }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: xcodebuild -downloadComponent MetalToolchain || true
       - run: bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools

@@ -87,7 +87,7 @@ jobs:
   # minutes; three tests ran in 75), so the tests run on Manan's Mac mini, as the release's do. It takes one job at a time.
   test:
     needs: [build]
-    runs-on: ${{ (github.ref_name == 'tenzy-upgrades-21dec' || inputs.runner == 'mac') && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 300
     defaults:
       run: { working-directory: ios }

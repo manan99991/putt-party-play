@@ -3,4 +3,6 @@ HandyToolsTests/SilentFinderTests
 HandyToolsUITests/KeptWorkUITests
 HandyToolsTests/ManyReceiptsTests
 HandyToolsTests/PageCutTests
-HandyToolsTests/EngineTests
+HandyToolsTests/ScrubberStyleTests
+HandyToolsTests/NoTrackingTests
+HandyToolsUITests/PurchaseScreenTests

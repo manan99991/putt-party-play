@@ -76,4 +76,21 @@ import PDFKit
         XCTAssertEqual(RunHistory.urls(item).count, 1, "the file went with the temporary one"); XCTAssertEqual(item.tool, "Convert a PDF")
         k.back("PDFConvertView"); k.startOver("PDFConvertView"); JobBus.shared.clear("video-test")
     }
+    /// A photo being scrubbed when its page is closed: the covered copy waits in Results, and only that. The original is never kept.
+    func testAScrubbedPhotoKeepsOnlyTheCoveredCopy() async throws {
+        let k = KeptWork.shared, photo = SampleAssets.jpegWithLocation(SampleAssets.photo()), given = try XCTUnwrap(photo), img = try XCTUnwrap(UIImage(data: given))
+        for byHand in [false, true] {
+            let covered = try XCTUnwrap(Scrubber.render(img, rects: [CGRect(x: 0.2, y: 0.2, width: 0.3, height: byHand ? 0.31 : 0.3)]))
+            k.opened("ScrubView", page: "scrub", title: "Privacy Scrubber")
+            let before = Set(RunHistory.all().map(\.id)), original: KeptBox<Data?> = k.box("ScrubView.originalData", first: nil), hand: KeptBox<Bool> = k.box("ScrubView.byHand", first: false), out: KeptBox<Data?> = k.box("ScrubView.result", first: nil), busy: KeptBox<Bool> = k.box("ScrubView.working", first: false)
+            original.set(given); busy.set(true); k.left("ScrubView", has: true)
+            hand.set(byHand); out.set(covered); busy.set(false)
+            var new: [HistoryItem] = []
+            for _ in 0..<50 { new = RunHistory.all().filter { !before.contains($0.id) }; if !new.isEmpty { break }; try await Task.sleep(nanoseconds: 100_000_000) }
+            XCTAssertEqual(new.count, 1); let files = new.first.map(RunHistory.urls) ?? []
+            XCTAssertEqual(files.map(\.lastPathComponent), [byHand ? "Covered by hand.jpg" : "Clean copy.jpg"])
+            let kept = try Data(contentsOf: XCTUnwrap(files.first)); XCTAssertEqual(kept, covered); XCTAssertFalse(Scrubber.metadata(in: kept).hasGPS); XCTAssertNotEqual(kept, given)
+            k.back("ScrubView"); k.startOver("ScrubView")
+        }
+    }
 }
