@@ -1,0 +1,38 @@
+            * {Back} @43,69,169,195
+            Clean Up @441,101,639,162
+            Clean Up @377,200,703,234
+            Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. @95,245,985,477
+             {Space, selected} @53,531,243,657
+             {Contacts} @259,531,498,657
+             {Trash} @514,531,695,657
+             {Free up space in bulk (photos + videos)} @53,667,1027,804
+            Free up space in bulk (photos + videos) @161,705,920,766
+            DUPLICATE COPIES · 5 ITEMS — TAP OR HOLD AND SWIPE TO KEEP / SELECT @58,836,1027,921
+             {Select all} @53,922,302,1048
+             {Keep all} @318,922,545,1048
+             {Keep best} @561,922,818,1048
+             {cat (1).jpg, selected} @53,1058,367,1372
+             {cat (1).jpg} @53,1058,367,1372
+            G1 @304,1074,343,1135
+            261 KB @244,1295,343,1356
+             {cat.jpg, selected} @383,1058,697,1372
+             {cat.jpg} @383,1058,697,1372
+            G1 @634,1074,673,1135
+            261 KB @574,1295,673,1356
+             {big.jpg, selected} @713,1058,1027,1372
+             {big.jpg} @713,1058,1027,1372
+            G2 @964,1074,1003,1135
+            5.7 MB @909,1295,1003,1356
+             {big (1).jpg, selected} @53,1388,367,1702
+             {big (1).jpg} @53,1388,367,1702
+            G2 @304,1404,343,1465
+            5.7 MB @249,1625,343,1686
+             {big (2).jpg, selected} @383,1388,697,1702
+             {big (2).jpg} @383,1388,697,1702
+            G2 @634,1404,673,1465
+            5.7 MB @579,1625,673,1686
+             {Move 5 to Trash · frees 17.8 MB} @53,1750,1027,1887
+            Move 5 to Trash · frees 17.8 MB @269,1788,886,1849
+             {← Back to categories} @53,1908,1027,2045
+            ← Back to categories @334,1946,747,2007
+            Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act. @53,2077,1027,2221

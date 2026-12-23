@@ -1,0 +1,62 @@
+===== clean2 part 1
+> gallery DCIM/Camera|big.jpg|big.jpg|big.jpg|cat.jpg|cat.jpg|person.jpg|blurry.jpg
+> tool cleanup
+> tap Scan photos & videos
+> wait Rescan||Couldn't|120
+  ok after 1.23s
+> whole dup-scanned
+  shot dup-scanned-1
+  shot dup-scanned-2
+> tap Review
+> sleep 4
+> whole dup-review
+  shot dup-review-1
+> real on
+> tap to Trash
+> sleep 3
+> shot dup-ask
+  shot dup-ask
+> tap Allow||Move to trash
+> sleep 4
+> real off
+> shot dup-after
+  shot dup-after
+> newest images|9
+  2 in images
+  blurry.jpg in DCIM/Camera/ 81561 bytes
+    FILE p1-kept1-blurry.jpg 81561 bytes, type said image/jpeg
+  person.jpg in DCIM/Camera/ 354900 bytes
+    FILE p1-kept2-person.jpg 354900 bytes, type said image/jpeg
+===== end clean2 part 1
+===== clean2 part 2
+> tool shrinkphotos
+> tap Find big photos
+> sleep 4
+> tap Shrink 2||Shrink 1||Shrink 3||Shrink 4
+  MISS nothing says 'Shrink 2||Shrink 1||Shrink 3||Shrink 4'
+> sleep 2
+> shot shrink-working
+  shot shrink-working
+> wait You'll get back||None of||get back|240
+  MISS wait 'You'll get back||None of||get back' after 240.367s
+> whole shrink-results
+  shot shrink-results-1
+> real on
+> try Keep
+  tapped
+> sleep 4
+> shot shrink-ask
+  shot shrink-ask
+> try Allow
+  (not there)
+> sleep 4
+> shot shrink-done
+  shot shrink-done
+> real off
+> newest images|3
+  2 in images
+  blurry.jpg in DCIM/Camera/ 81561 bytes
+    FILE p2-kept1-blurry.jpg 81561 bytes, type said image/jpeg
+  person.jpg in DCIM/Camera/ 354900 bytes
+    FILE p2-kept2-person.jpg 354900 bytes, type said image/jpeg
+===== end clean2 part 2

@@ -1,0 +1,7 @@
+            * {Back} @43,69,169,195
+            Shrink Photos @392,101,689,162
+            Shrink Photos @292,495,788,596
+            Find your biggest photos, make them smaller with the same picture (checked over the whole photo), keep the new copy or the original, and see the space you got back. @95,607,985,839
+            Nothing big enough to shrink — your photos and videos are already small. @53,908,1027,1030
+             {Look again} @53,1030,1027,1167
+            Look again @434,1068,647,1129
