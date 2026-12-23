@@ -168,7 +168,7 @@ fun StitchToolScreen() {
         }
     }
 
-    PowerToolPage("stitch") {
+    PowerToolPage("stitch", compactHeader = sources.isNotEmpty()) {
         val r = result
         PreviewBox(minHeight = 220.dp) {
             if (r != null) {

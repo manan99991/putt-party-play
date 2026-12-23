@@ -55,7 +55,7 @@ class JobsKeepOnDeviceTest {
         leave(); h.open("pdfconvert"); assertTrue("until it is cleared", h.until(20, "40 photos, one per page"))
     }
     @Test fun aFinishedPhotoWaitsUntilItIsSaved() {
-        h.offer = listOf(photo()); h.open("media"); h.tap("Choose photo||Photo"); Thread.sleep(3000); h.tap("Under 500 KB"); last("Shrink")
+        h.offer = listOf(photo()); h.open("media"); h.tap("Choose photo||Photo"); Thread.sleep(3000); h.tap("Make it smaller"); h.tap("Under 500 KB"); last("Shrink")
         assertTrue(h.until(60, "Done ·")); leave()
         assertTrue("in My stuff", results(20) { f, _ -> f.size == 1 && f[0].length() in 1..512_000 })
         h.open("media"); assertTrue("still there", h.until(15, "Done ·")); h.tap("Save"); assertTrue(h.until(20, "Saved to your phone")); h.shot("photo-saved"); leave()

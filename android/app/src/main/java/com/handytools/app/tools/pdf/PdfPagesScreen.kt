@@ -77,15 +77,21 @@ object PdfPages {
         try {
             pages.forEachIndexed { k, p ->
                 onPage(k); val b = PdfCore.render(sources[p.source], p.page, 1200) ?: return@forEachIndexed
-                suspend fun words(turn: Int): Float = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, (p.turn + turn) % 360)).await() }.getOrNull()
-                    ?.textBlocks?.flatMap { it.lines }?.filter { kotlin.math.abs(it.angle) < 45f }?.flatMap { it.elements }?.filter { e -> e.text.count { it.isLetter() } >= 3 }?.sumOf { it.confidence.toDouble() }?.toFloat() ?: 0f
-                val up = words(0); val turned = words(180); b.recycle()
+                // Words that stand upright and words that stand on their heads, as the reader sees them. It reads some of the second kind too, so both ways count.
+                suspend fun words(turn: Int): Pair<Int, Int> {
+                    val lines = runCatching { rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, (p.turn + turn) % 360)).await() }.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
+                    fun count(l: List<com.google.mlkit.vision.text.Text.Line>) = l.sumOf { x -> x.elements.count { e -> e.text.count { it.isLetter() } >= 3 && e.text.all { it.isLetter() || it in ".,:;'’-!?()" } } }
+                    return count(lines.filter { kotlin.math.abs(it.angle) < 45f }) to count(lines.filter { kotlin.math.abs(it.angle) > 135f })
+                }
+                val now = words(0); val other = words(180); b.recycle()
+                val up = (now.first + other.second).toFloat(); val turned = (now.second + other.first).toFloat()
+                android.util.Log.i("NEWWORK", "NEWWORK| page ${p.page + 1} as it is $now, turned $other")
                 if (standsOnItsHead(up, turned)) out += p.source to p.page
             }
         } finally { rec.close() }
         return out
     }
-    fun standsOnItsHead(up: Float, turned: Float) = turned >= 2.5f && turned > up * 1.5f
+    fun standsOnItsHead(up: Float, turned: Float) = turned >= 4 && turned > up * 1.5f
 
     fun build(ctx: Context, sources: List<File>, items: List<PageItem>, out: File): Boolean = runCatching {
         PdfCore.init(ctx)

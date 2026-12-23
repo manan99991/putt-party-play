@@ -369,7 +369,10 @@ fun MediaToolScreen() {
                     val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val vt = try { rec.process(InputImage.fromBitmap(p.bitmap, 0)).await() } finally { rec.close() }
                     val list = ArrayList<Rect>()
-                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { list.add(it) }
+                    for (b in vt.textBlocks) for (l in b.lines) for (i in PersonalText.hits(l.elements.map { it.text })) l.elements[i].boundingBox?.let { r ->
+                        // A little wider than the reader's own box: it ran through the first digit and left half of it showing.
+                        val m = maxOf(4, r.height() * 3 / 10); list.add(Rect(maxOf(0, r.left - m), maxOf(0, r.top - m / 2), minOf(p.bitmap.width, r.right + m), minOf(p.bitmap.height, r.bottom + m / 2)))
+                    }
                     list
                 } catch (e: Exception) { null }
             }

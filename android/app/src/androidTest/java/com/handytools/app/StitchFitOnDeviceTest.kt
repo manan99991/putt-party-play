@@ -32,13 +32,21 @@ class StitchFitOnDeviceTest {
         h.offer = chat(); h.open("stitch"); h.tap("Pick screenshots"); Thread.sleep(3000); h.shot("stitch-picked"); h.tap("Stitch into one"); assertTrue(h.until(90, "Save & share")); Thread.sleep(1500); h.shot("stitch-done")
         assertTrue("nothing is missing", !h.says("don't share anything"))
     }
+    /** Each shot has its own arrows under it, on the screen and big enough to tap; one more can be added, one taken out. */
+    @Test fun shotsAreMovedAddedAndTakenOut() {
+        h.offer = chat(); h.open("stitch"); h.tap("Pick screenshots"); Thread.sleep(3000)
+        val w = h.ui.displayWidth
+        for (n in listOf("Move up", "Remove", "Move down")) { val o = h.ui.findObjects(androidx.test.uiautomator.By.desc(n)); assertTrue("$n: ${o.size}", o.size >= 3); assertTrue(o.all { it.visibleBounds.left >= 0 && it.visibleBounds.right <= w && it.visibleBounds.width() > 60 }) }
+        h.ui.findObjects(androidx.test.uiautomator.By.desc("Remove")).first().click(); Thread.sleep(800); assertTrue("two left", h.says("2 in this order")); h.shot("stitch-two")
+        h.tap("Add more"); Thread.sleep(2500); assertTrue("back to more than two", h.says("in this order") && !h.says("2 in this order")); h.shot("stitch-more")
+    }
     @Test fun theSizeIsTheLastFilesOwn() {
         val big = Bitmap.createBitmap(3000, 2000, Bitmap.Config.ARGB_8888); val r = java.util.Random(3); val row = IntArray(3000); for (y in 0 until 2000) { for (x in 0 until 3000) row[x] = Color.rgb(r.nextInt(256), r.nextInt(256), y % 256); big.setPixels(row, 0, 3000, 0, y, 3000, 1) }
         val photo = File(h.room, "noise.jpg").also { f -> f.outputStream().use { big.compress(Bitmap.CompressFormat.JPEG, 90, it) } }
         h.offer = listOf(photo); h.open("fitit"); h.tap("From Photos"); assertTrue(h.until(20, "noise")); Thread.sleep(500); h.shot("fit-photo"); assertTrue(now(), now().contains("MB"))
         val small = File(h.room, "note.pdf").also { f -> com.handytools.app.tools.pdf.PdfCore.init(h.ctx); com.tom_roush.pdfbox.pdmodel.PDDocument().use { d -> d.addPage(com.tom_roush.pdfbox.pdmodel.PDPage()); d.save(f) } }
         // Opened again over itself, as from a notification: it still has to look at the new file.
-        h.open("fitit"); h.offer = listOf(small); h.tap("Different PDF||Choose a PDF"); Thread.sleep(4000); h.shot("fit-pdf")
+        h.open("fitit"); h.offer = listOf(small); h.tap("Another PDF||Choose a PDF"); Thread.sleep(4000); h.shot("fit-pdf")
         assertTrue(now(), now().isNotEmpty() && !now().contains("MB"))
     }
     private fun now() = h.ui.findObject(androidx.test.uiautomator.By.textStartsWith("Now "))?.text.orEmpty()

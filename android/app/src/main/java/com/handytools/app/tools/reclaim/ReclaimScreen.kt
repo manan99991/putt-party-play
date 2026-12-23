@@ -215,6 +215,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                             }
                         }
                     } }
+                    Spacer(Modifier.height(10.dp))
                     HPrimaryButton("${I18n.t("Shrink")} ${picked.size}", Modifier.fillMaxWidth().testTag("${kind.tag}-run"), enabled = picked.isNotEmpty()) { run() }
                 }
             }
@@ -234,6 +235,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                 if (s.skipped > 0) Text("${s.skipped} ${I18n.t("left as they are — smaller copies would have looked different or saved too little.")}",
                                       style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 s.made.forEachIndexed { i, m ->
+                    Spacer(Modifier.height(10.dp))
                     HCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -255,10 +257,12 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     }
                 }
                 if (s.made.any { it.first.keepNew }) {
+                    Spacer(Modifier.height(12.dp))
                     HPrimaryButton(s.made.count { it.first.keepNew }.let { n -> if (n == 1) I18n.t("Keep the smaller copy") else "${I18n.t("Keep")} $n ${I18n.t("smaller copies")}" }, Modifier.fillMaxWidth().testTag("${kind.tag}-keep-all")) { keep() }
                     Text(I18n.t("The new copies go next to the originals with the same date. Android then asks to move the originals to the bin — they stay there 30 days."),
                          style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t("Start over")) { s.reset(); stage = "start" }
             }
             "done" -> {
@@ -266,11 +270,12 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     Text(I18n.t("Done — %@ reclaimed.").replace("%@", Reclaim.human(reclaimed)), style = MaterialTheme.typography.titleMedium, color = HandyColors.Accent)
                     Text(I18n.t("The originals are in the phone's bin for 30 days, so you can get them back."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
+                Spacer(Modifier.height(10.dp))
                 HSecondaryButton(I18n.t("Free up more")) { s.reset(); scan() }
             }
         }
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-        if (stage == "start" || stage == "done") footer()
+        if (stage == "start" || stage == "done") { Spacer(Modifier.height(10.dp)); footer() }
     }
     looking?.let { CompareSheet(it, lookingVideo) { looking = null } }
 }
