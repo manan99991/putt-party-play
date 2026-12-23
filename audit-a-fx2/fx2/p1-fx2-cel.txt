@@ -1,0 +1,39 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,101,679,162
+            Video Studio @311,269,769,370
+            Make faces funny, swap what's behind you, add Tenzy's music or your own song, a look and words — watch a preview, save it, and post it. All made on your phone. @95,381,985,613
+            How much: Just right @53,682,433,740
+             {Vibes} @53,851,237,962
+             {Scenes} @253,851,461,977
+             {Time Machine} @477,851,806,977
+             {Faces} @822,851,1005,977
+             {Background} @53,962,345,1088
+             {Music} @361,962,547,1088
+             {Look} @563,962,731,1088
+             {Light} @747,962,923,1073
+             {Motion} @53,1073,260,1184
+             {Texture} @276,1073,492,1199
+             {Sparkle} @508,1073,725,1199
+             {Words} @741,1073,942,1199
+             {Celebrate, selected} @53,1184,306,1310
+             {🎄 Christmas} @53,1311,370,1437
+             {🎆 New Year} @386,1311,693,1437
+             {🕎 Hanukkah} @709,1311,1025,1437
+             {🕯️ Kwanzaa} @53,1422,350,1548
+             {🪔 Diwali} @366,1422,620,1533
+             {🎨 Holi} @636,1422,851,1548
+             {💃 Navratri} @53,1533,337,1644
+             {🌺 Durga Puja} @353,1533,687,1659
+             {🐘 Ganesh Chaturthi} @53,1644,502,1770
+             {🦚 Janmashtami} @518,1644,886,1770
+             {🎁 Raksha Bandhan} @53,1755,485,1866
+             {🌼 Onam} @501,1755,747,1881
+             {🪁 Pongal · Sankranti} @53,1866,513,1992
+             {🌾 Baisakhi} @529,1866,817,1992
+             {🪔 Gurpurab} @53,1977,358,2088
+             {🌙 Eid} @374,1977,571,2103
+             {🕌 Ramadan} @587,1977,892,2088
+             {🧧 Lunar New Year} @53,2088,469,2214
+             {🥮 Mid-Autumn Festival} @485,2088,993,2214
+             {🌕 Chuseok} @53,2199,343,2274
+             {🌸 Cherry blossom} @359,2199,775,2274

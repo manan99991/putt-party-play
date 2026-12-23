@@ -1,0 +1,65 @@
+===== fx2 part 1
+> pick cat.mp4
+> tool videofx
+> tap Choose a video or photo
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=false offered=1
+> sleep 6
+> tap Faces
+> sleep 1
+> shot fx2-faces
+  shot fx2-faces
+> tap Celebrate
+> sleep 1
+> shot fx2-cel
+  shot fx2-cel
+> tap Vibes
+> tap Golden hour
+> sleep 2
+> shot fx2-picked
+  shot fx2-picked
+> tap Preview
+> sleep 20
+> shot fx2-preview
+  shot fx2-preview
+> tap Save the video
+> sleep 5
+> shot fx2-saving
+  shot fx2-saving
+> wait Share||Saved||Couldn't|500
+  ok after 52.757s
+> whole fx2-done
+  shot fx2-done-1
+  shot fx2-done-2
+> tapn Share|0
+  OUT android.intent.action.SEND type=video/mp4 data=null pkg=null files=1 text=null extras=
+    FILE p1-out1-Tenzy video 1798028796041.mp4 6455693 bytes, type said video/mp4
+> sleep 3
+> newest videos|2
+  1 in videos
+  cat.mp4 in Movies/ 2316040 bytes
+    FILE p1-kept2-cat.mp4 2316040 bytes, type said video/mp4
+===== end fx2 part 1
+===== fx2 part 2
+> pick person.jpg
+> tool videofx
+> tap Choose a video or photo
+  PICKER OPEN_DOCUMENT type=*/* image/*, video/* several=false offered=1
+> sleep 6
+> tap Faces
+> sleep 1
+> tapn 🤡||Clown||Big eyes||Bobblehead|0
+> sleep 3
+> whole fx2-photo
+  shot fx2-photo-1
+  shot fx2-photo-2
+===== end fx2 part 2
+===== fx2 part 3
+> pick cat.mp4
+> tool post
+> tap Choose a video
+  PICKER OPEN_DOCUMENT type=video/* null several=false offered=1
+> wait Post on||Couldn't||couldn't|300
+  MISS wait 'Post on||Couldn't||couldn't' after 300.37s
+> whole post2
+  shot post2-1
+===== end fx2 part 3

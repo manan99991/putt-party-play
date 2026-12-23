@@ -1,0 +1,9 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,101,679,162
+            Video Studio @311,269,769,370
+            Make faces funny, swap what's behind you, add Tenzy's music or your own song, a look and words — watch a preview, save it, and post it. All made on your phone. @95,381,985,613
+             {Share} @53,2079,529,2216
+            Share @234,2117,349,2178
+             {Save to videos} @550,2079,1027,2216
+            Save to videos @647,2117,930,2178
+            Post it @53,2248,186,2274

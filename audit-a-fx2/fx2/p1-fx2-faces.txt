@@ -1,0 +1,35 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,101,679,162
+            Video Studio @311,269,769,370
+            Make faces funny, swap what's behind you, add Tenzy's music or your own song, a look and words — watch a preview, save it, and post it. All made on your phone. @95,381,985,613
+            How much: Just right @53,682,433,740
+             {Vibes} @53,851,237,962
+             {Scenes} @253,851,461,977
+             {Time Machine} @477,851,806,977
+             {Faces, selected} @822,851,1005,977
+             {Background} @53,962,345,1088
+             {Music} @361,962,547,1088
+             {Look} @563,962,731,1088
+             {Light} @747,962,923,1073
+             {Motion} @53,1073,260,1184
+             {Texture} @276,1073,492,1199
+             {Sparkle} @508,1073,725,1199
+             {Words} @741,1073,942,1199
+             {Celebrate} @53,1184,306,1310
+             {⚪️ Off, selected} @53,1311,250,1437
+            Heads @53,1442,160,1480
+             {🍦 Cone head} @53,1480,378,1591
+             {🥚 Egg head} @394,1480,698,1606
+             {🎈 Balloon face} @53,1591,412,1717
+             {🎃 Big head} @428,1591,723,1717
+             {🐜 Tiny head} @53,1702,367,1828
+            Warps @53,1833,164,1871
+             {👄 Big mouth} @53,1871,375,1997
+             {👀 Big eyes} @391,1871,680,1997
+             {🤏 Tiny face} @696,1871,997,1997
+             {🫓 Squished} @53,1982,355,2093
+             {🍐 Pinched} @371,1982,653,2108
+             {🌙 Long chin} @669,1982,981,2108
+             {🐿️ Chipmunk cheeks} @53,2093,499,2219
+             {🫠 Stretchy face} @515,2093,858,2219
+             {🌀 Wobbly face} @53,2204,414,2274

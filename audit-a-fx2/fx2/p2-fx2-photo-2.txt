@@ -1,0 +1,40 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,101,679,162
+            Warps @53,200,164,219
+             {👄 Big mouth} @53,219,375,345
+             {👀 Big eyes} @391,219,680,345
+             {🤏 Tiny face} @696,219,997,345
+             {🫓 Squished} @53,330,355,441
+             {🍐 Pinched} @371,330,653,456
+             {🌙 Long chin} @669,330,981,456
+             {🐿️ Chipmunk cheeks} @53,441,499,567
+             {🫠 Stretchy face} @515,441,858,567
+             {🌀 Wobbly face} @53,552,414,678
+            Stickers @53,683,184,721
+             {🕶️ Cool shades} @53,721,406,847
+             {😍 Heart glasses} @422,721,804,847
+             {👑 Crown} @53,832,309,958
+             {🥸 Moustache} @325,832,655,943
+             {🐶 Puppy} @671,832,923,958
+             {🐰 Bunny} @53,943,306,1054
+             {🤡 Clown nose, selected} @322,943,668,1069
+             {😇 Halo} @684,943,909,1069
+             {😈 Devil horns} @53,1054,395,1165
+             {🥳 Party hat} @411,1054,714,1180
+             {🌸 Flower crown} @53,1165,433,1291
+            Moods @53,1296,165,1334
+             {☀️ Seriously sunny} @53,1334,471,1460
+             {💎 Tacky} @487,1334,727,1460
+            Body @53,1465,140,1503
+             {🦵 Long legs} @53,1503,365,1629
+             {🧸 Big head, tiny body} @381,1503,859,1629
+            Tenzy finds every face on every frame, right on your phone. "How much" takes each one from gentle to wild. @53,1634,1027,1730
+             {Preview} @53,1772,529,1909
+            Preview @212,1810,371,1871
+             {Save the video} @550,1772,1027,1909
+            Save the video @645,1810,932,1871
+            Making a quick preview… @53,1941,458,1984
+             {Stop} @53,1989,1027,2105
+            Stop @494,2017,586,2078
+             {Choose another video} @53,2105,1027,2221
+            Choose another video @328,2133,753,2194

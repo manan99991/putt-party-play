@@ -1,0 +1,12 @@
+            * {Back} @43,69,169,195
+            Video Studio @402,101,679,162
+             {Share} @53,1621,529,1758
+            Share @234,1659,349,1720
+             {Save to videos} @550,1621,1027,1758
+            Save to videos @647,1659,930,1720
+            Post it @53,1790,186,1851
+            TikTok, Reels and Shorts want it tall: Tenzy fits the whole video in 9:16, then you share it straight to the app. @53,1851,1027,1947
+             {Make it tall for TikTok, Reels, Shorts} @53,1968,1027,2105
+            Make it tall for TikTok, Reels, Shorts @187,2006,893,2067
+             {Change the video} @53,2105,1027,2221
+            Change the video @370,2133,711,2194
