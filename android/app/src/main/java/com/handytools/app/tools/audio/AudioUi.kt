@@ -59,6 +59,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -158,8 +159,12 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val recorder = remember { Recorder(ctx) }
-    DisposableEffect(Unit) { onDispose { if (recorder.recording) recorder.cancel() } }
-    recorder.onLeft = { f -> onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
+    /** Every recording is also a voice note, so leaving the tool before it's done never loses it. */
+    fun keep(f: File) = com.handytools.app.tools.power.VoiceNotes.keep(ctx, f, t("My recording"))
+    DisposableEffect(Unit) { onDispose {
+        if (recorder.recording) recorder.stop()?.let { f -> if (keep(f) != null) android.widget.Toast.makeText(ctx.applicationContext, t("Your recording is kept in Voice, under Saved notes."), android.widget.Toast.LENGTH_LONG).show() }
+    } }
+    recorder.onLeft = { f -> keep(f); onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
     LaunchedEffect(recorder.recording) { while (recorder.recording) { recorder.poll(); delay(80) } }
     val pick = rememberSoundPicker(multiple) { uris ->
         busy = true; error = null
@@ -191,7 +196,7 @@ fun SoundPickCard(line: String, note: String? = null, multiple: Boolean = false,
                 HPrimaryButton("Stop and use it", icon = Icons.Outlined.Stop) {
                     val f = recorder.stop()
                     if (f == null) error = t("That recording was too short. Try again.")
-                    else onFiles(listOf(Uri.fromFile(f) to t("My recording")))
+                    else { keep(f); onFiles(listOf(Uri.fromFile(f) to t("My recording"))) }
                 }
             } else {
                 HPrimaryButton("Record", icon = Icons.Outlined.Mic, enabled = !busy) {
@@ -334,6 +339,7 @@ fun ProgressCard(state: AudioJobs.State) {
             Text(if (left != null) t("About") + " " + AudioMath.clock(left / 1000.0 + 1) + " " + t("left") else t("Working") + " · " + AudioMath.clock(elapsed / 1000.0),
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Text(t("You can leave this page. It keeps going and tells you when it's done."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            HSecondaryButton("Stop", Modifier.testTag("audio-stop")) { state.cancel() }
         }
     }
 }

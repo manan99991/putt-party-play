@@ -38,11 +38,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
-import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.cutout.Cutout
 import com.handytools.app.tools.power.MediaEngine
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.ExampleCard
@@ -56,7 +54,6 @@ import com.handytools.app.ui.WorkProgress
 import com.handytools.app.ui.rememberCamera
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.random.Random
@@ -78,6 +75,8 @@ fun ScenesScreen() {
     var result by remember { mutableStateOf<Bitmap?>(null) }
     var working by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
+    var fetching by remember { mutableStateOf<Float?>(null) }
+    var again by remember { mutableStateOf<Uri?>(null) }
 
     fun draw() {
         val p = person ?: return; val s = scene ?: return
@@ -90,18 +89,17 @@ fun ScenesScreen() {
     }
 
     fun take(u: Uri) {
-        working = true; note = null; result = null
+        working = true; note = null; result = null; person = null; again = null
         scope.launch {
             val img = withContext(Dispatchers.IO) { MediaEngine.loadImage(ctx, u, 1400)?.bitmap }
             if (img == null) { working = false; note = I18n.t("That photo couldn't be opened."); return@launch }
             photo = img
-            // The phone's own cut-out: the person (or pet) lifted off their background.
-            val seg = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-            val cut = try { seg.process(InputImage.fromBitmap(img, 0)).await().foregroundBitmap } catch (_: Throwable) { null } finally { runCatching { seg.close() } }
-            person = cut?.let { withContext(Dispatchers.Default) { SceneArt.trim(it) } }
+            val cut = Cutout.of(ctx, img) { p -> scope.launch { fetching = p } }
+            fetching = null
+            person = (cut as? Cutout.Result.Cut)?.bitmap
             working = false
-            if (person == null) note = I18n.t(if (cut == null) "The cut-out needs a one-time download that isn't on this phone yet. Connect to the internet and try again."
-                else "No one stood out clearly in that photo. Try one where the person stands clear of the background.")
+            if (person == null) { note = I18n.t(if (cut == Cutout.Result.Nothing) "No one stood out clearly in that photo. Try one where the person stands clear of the background." else Cutout.message(cut)!!)
+                again = if (cut == Cutout.Result.Nothing) null else u }
             else if (scene != null) draw()
         }
     }
@@ -115,8 +113,10 @@ fun ScenesScreen() {
             else HSecondaryButton("Different photo", Modifier.weight(1f)) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
             HSecondaryButton("Camera", Modifier.width(110.dp).testTag("tool-camera")) { camera() }
         }
-        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp)) }
-        if (working) WorkProgress(if (person == null) "Cutting out the person…" else "Drawing your scene…")
+        note?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = Color(0xFFE53935), modifier = Modifier.padding(top = 6.dp).testTag("scenes-note")) }
+        again?.let { u -> if (!working) HSecondaryButton("Try again", Modifier.padding(top = 6.dp).testTag("scenes-again")) { take(u) } }
+        if (working) WorkProgress(if (fetching != null) "Getting the cut-out ready (once)…" else if (person == null) "Cutting out the person…" else "Drawing your scene…")
+        fetching?.let { f -> com.handytools.app.ui.ThinBar(progress = { f }, Modifier.fillMaxWidth().height(6.dp)) }
         val r = result
         if (r != null) {
             Spacer(Modifier.height(10.dp))
@@ -144,14 +144,14 @@ fun ScenesScreen() {
                 }
             }
         }
-        if (person != null || photo != null) {
+        if (person != null) {
             Scenes.groups.forEach { g ->
                 Text(I18n.t(g.title), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
                 ChipRow { Scenes.inGroup(g.id).forEach { s -> HChip(s.emoji + " " + I18n.t(s.name), scene?.id == s.id) { if (!working) { scene = s; seed = Random.nextInt(1, 1_000_000); draw() } } } }
             }
             Spacer(Modifier.height(10.dp))
             HSecondaryButton("Surprise me", enabled = !working && person != null) { scene = Scenes.surprise(scene?.id) { Random.nextInt(it) }; seed = Random.nextInt(1, 1_000_000); draw() }
-        } else ExampleCard("Anyone, cut out of their own photo and dropped into a scene — in jail, on a wanted poster, floating in space.") {
+        } else if (photo == null) ExampleCard("Anyone, cut out of their own photo and dropped into a scene — in jail, on a wanted poster, floating in space.") {
             Column {
                 Text("🚔 " + I18n.t("In jail") + "  ·  🤠 " + I18n.t("Wanted poster") + "  ·  🚀 " + I18n.t("In space"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
                 Text(I18n.t("Pick a photo, then a scene — one tap each."), fontSize = 12.sp, color = Handy.palette.textSecondary)

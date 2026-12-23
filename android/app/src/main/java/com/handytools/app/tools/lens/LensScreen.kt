@@ -77,7 +77,7 @@ fun LensContent() {
         val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return
         working = true; gist = ""; error = null
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
-            .addOnSuccessListener { working = false; text = TextFieldValue(it.text); if (it.text.isBlank()) error = "No readable text found in that image." }
+            .addOnSuccessListener { working = false; text = TextFieldValue(com.handytools.app.tools.ReadingOrder.of(it)); if (it.text.isBlank()) error = "No readable text found in that image." }
             .addOnFailureListener { working = false; error = "Couldn't read text from that image. Try another photo." }
     }
     val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }

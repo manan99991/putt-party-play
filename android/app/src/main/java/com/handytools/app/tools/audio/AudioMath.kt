@@ -64,6 +64,15 @@ object AudioMath {
         fun estimatedBytes(seconds: Double): Long = (bitRate / 8.0 * max(0.0, seconds) * 1.03).toLong()
     }
 
+    /** The day in a recording's own details. A file without one says 1 January 1904 (where its clock starts), and some say 1970. */
+    fun madeOn(raw: String, now: java.util.Date = java.util.Date()): java.util.Date? =
+        runCatching { java.text.SimpleDateFormat("yyyyMMdd'T'HHmmss", java.util.Locale.US).parse(raw.take(15)) }.getOrNull()
+            ?.takeIf { it.time >= 631_152_000_000L && it.time <= now.time + 2 * 86_400_000L }
+
+    /** The levels that would really make a file of [bytes] smaller; the smallest is always there to try. */
+    fun levelsFor(bytes: Long, seconds: Double): List<Level> =
+        if (bytes <= 0 || seconds <= 0) Level.values().toList() else Level.values().filter { it == Level.SMALLEST || it.estimatedBytes(seconds) < bytes * 0.95 }
+
     /** The best-sounding level whose estimate fits under [bytes] — or the smallest when nothing does (the screen says so). */
     fun levelFitting(bytes: Long, seconds: Double): Pair<Level, Boolean> {
         for (l in Level.values()) if (l.estimatedBytes(seconds) <= bytes) return l to true

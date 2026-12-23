@@ -117,8 +117,26 @@ jobs:
           adb logcat -d -v brief | grep -E "NEWWORK|AndroidRuntime" | head -30 || true
           grep -q "^OK (1 test)" up.log
 
+  # The plain tests alone (no emulator, nothing signed or shipped). Dispatch with classes = unit.
+  unit:
+    if: ${{ github.event.inputs.classes == 'unit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Plain tests
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee ../unit.log | grep -E "^e: |FAILED|AssertionError|ComparisonFailure|tests completed|BUILD|^w: .*tools/(cutout|Reading|Emails)" || true
+          grep -q "BUILD SUCCESSFUL" ../unit.log
+
   device:
-    if: ${{ github.event.inputs.classes != 'upgrade' }}
+    if: ${{ github.event.inputs.classes != 'upgrade' && github.event.inputs.classes != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:

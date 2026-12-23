@@ -70,7 +70,11 @@ object HomeInventory {
 
     fun image(ctx: Context, name: String): Bitmap? = runCatching { BitmapFactory.decodeFile(File(folder(ctx), name).path) }.getOrNull()
 
-    fun deletePhoto(ctx: Context, name: String) { runCatching { File(folder(ctx), name).delete() } }
+    /** Off the list and into Recently deleted with its photo, where it stays 30 days. */
+    fun remove(ctx: Context, i: Item) {
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "item", i.name, list(ctx), "id", i.id, listOf(File(folder(ctx), i.photo)))
+        save(ctx, load(ctx).filter { it.id != i.id })
+    }
 
     /** The insurance PDF: a summary page, then every item with its photo, three to a page. `tr` translates fixed words. */
     fun pdf(ctx: Context, items: List<Item>, out: File, tr: (String) -> String) {

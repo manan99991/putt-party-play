@@ -1,0 +1,145 @@
+package com.handytools.app.tools.cutout
+
+import android.content.Context
+import android.graphics.Bitmap
+import com.google.android.gms.common.moduleinstall.InstallStatusListener
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
+import com.google.android.gms.common.moduleinstall.ModuleInstallStatusUpdate.InstallState
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.segmentation.Segmentation
+import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * One way to lift someone or something off its background, for every tool that needs it (the iPhone has its own subject lift).
+ *
+ * Google's cut-out does people, pets and things, but its model is a download, made once by Play services. Asking for it only
+ * means "asked": before this was written the tools took that for "here", ran at once, got nothing back and said there was
+ * nobody in the photo. So the download is followed to its end, with its progress, and three endings are told apart: nothing
+ * to cut out, not downloaded yet, and it went wrong. People don't wait for it: the person finder that ships inside Tenzy
+ * cuts them out, and the download carries on for next time.
+ */
+object Cutout {
+    sealed class Result {
+        /** [shipped] when Tenzy's own person finder made it, not Google's cut-out. */
+        data class Cut(val bitmap: Bitmap, val shipped: Boolean = false) : Result()
+        object Nothing : Result()
+        object NotDownloaded : Result()
+        object Failed : Result()
+    }
+
+    const val NOTHING = "Couldn't find a person, pet or thing to cut out. Try a photo where it stands clear of the background."
+    const val NOT_DOWNLOADED = "Cutting out pets and things needs a one-time download from Google that hasn't finished. People work without it. Connect to the internet and try again."
+    const val FAILED = "Cutting out stopped halfway. Try again."
+    fun message(r: Result): String? = when (r) { is Result.Cut -> null; Result.Nothing -> NOTHING; Result.NotDownloaded -> NOT_DOWNLOADED; Result.Failed -> FAILED }
+
+    /** The parts that need Google or a photo, apart so the order they're used in can be tested without either. */
+    interface Parts {
+        suspend fun here(): Boolean
+        /** Fetches it and waits until it is really on the phone. */
+        suspend fun fetch(progress: (Float) -> Unit): Boolean
+        suspend fun subject(photo: Bitmap): Bitmap?
+        suspend fun person(photo: Bitmap): Bitmap?
+    }
+
+    suspend fun of(ctx: Context, photo: Bitmap, progress: (Float) -> Unit = {}): Result = run(Google(ctx.applicationContext), photo, progress)
+
+    private val later = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    internal suspend fun run(parts: Parts, photo: Bitmap, progress: (Float) -> Unit = {}): Result {
+        suspend fun person() = quiet { parts.person(photo) }
+        if (quiet { parts.here() } != true) {
+            person()?.let { later.launch { quiet { parts.fetch {} } }; return Result.Cut(it, shipped = true) }
+            if (quiet { parts.fetch(progress) } != true) return Result.NotDownloaded
+        }
+        var went = false
+        repeat(2) {
+            try { val b = parts.subject(photo); went = true; if (b != null) return Result.Cut(b) else return@repeat }
+            catch (e: CancellationException) { throw e } catch (_: Throwable) { }
+        }
+        person()?.let { return Result.Cut(it, shipped = true) }
+        return if (went) Result.Nothing else Result.Failed
+    }
+
+    private suspend fun <T> quiet(work: suspend () -> T): T? = try { work() } catch (e: CancellationException) { throw e } catch (_: Throwable) { null }
+
+    /** The see-through edge gone; null for a speck (that isn't a subject). */
+    fun trim(b: Bitmap): Bitmap? {
+        val w = b.width; val h = b.height; val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h)
+        var x0 = w; var y0 = h; var x1 = -1; var y1 = -1
+        for (y in 0 until h) for (x in 0 until w) if ((px[y * w + x] ushr 24) > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
+        return if (x1 - x0 < 12 || y1 - y0 < 12) null else Bitmap.createBitmap(b, x0, y0, x1 - x0 + 1, y1 - y0 + 1)
+    }
+
+    private class Google(private val ctx: Context) : Parts {
+        private fun client() = SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
+
+        override suspend fun here(): Boolean = client().let { seg ->
+            try { withTimeoutOrNull(8_000) { ModuleInstall.getClient(ctx).areModulesAvailable(seg).await().areModulesAvailable() } ?: false } finally { runCatching { seg.close() } }
+        }
+
+        override suspend fun fetch(progress: (Float) -> Unit): Boolean {
+            val seg = client(); val modules = ModuleInstall.getClient(ctx)
+            val end = CompletableDeferred<Boolean>(); var moved = System.currentTimeMillis()
+            val watch = InstallStatusListener { u ->
+                u.progressInfo?.let { if (it.totalBytesToDownload > 0) { moved = System.currentTimeMillis(); progress((it.bytesDownloaded.toFloat() / it.totalBytesToDownload).coerceIn(0f, 1f)) } }
+                android.util.Log.i("NEWWORK", "NEWWORK|cutout|state ${u.installState}, error ${u.errorCode}, ${u.progressInfo?.bytesDownloaded} of ${u.progressInfo?.totalBytesToDownload}")
+                when (u.installState) {
+                    InstallState.STATE_COMPLETED -> end.complete(true)
+                    InstallState.STATE_FAILED, InstallState.STATE_CANCELED -> end.complete(false)
+                }
+            }
+            return try {
+                val asked = withTimeoutOrNull(20_000) { modules.installModules(ModuleInstallRequest.newBuilder().addApi(seg).setListener(watch).build()).await() } ?: return false
+                if (asked.areModulesAlreadyInstalled()) return true
+                progress(0f)
+                // As long as it moves it may take its time; 45 seconds without a word and it isn't coming now.
+                while (true) {
+                    withTimeoutOrNull(2_000) { end.await() }?.let { return it }
+                    if (System.currentTimeMillis() - moved > 45_000) return here()
+                }
+                @Suppress("UNREACHABLE_CODE") false
+            } finally { runCatching { modules.unregisterListener(watch) }; runCatching { seg.close() } }
+        }
+
+        override suspend fun subject(photo: Bitmap): Bitmap? = client().let { seg ->
+            try { seg.process(InputImage.fromBitmap(photo, 0)).await().foregroundBitmap?.let { b -> withContext(Dispatchers.Default) { trim(b) } } } finally { runCatching { seg.close() } }
+        }
+
+        /** The person finder inside the app: only when it is sure there's somebody, and not all over the picture. */
+        override suspend fun person(photo: Bitmap): Bitmap? = Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build()).let { seg ->
+            try {
+                val m = seg.process(InputImage.fromBitmap(photo, 0)).await()
+                withContext(Dispatchers.Default) {
+                    val conf = m.buffer.also { it.rewind() }.asFloatBuffer(); val mw = m.width; val mh = m.height
+                    val sure = FloatArray(mw * mh).also { conf.get(it) }
+                    if (!somebody(sure)) return@withContext null
+                    val w = photo.width; val h = photo.height; val px = IntArray(w * h); photo.getPixels(px, 0, w, 0, 0, w, h)
+                    for (y in 0 until h) { val my = y * mh / h * mw; for (x in 0 until w) { val i = y * w + x; px[i] = (edge(sure[my + x * mw / w]) shl 24) or (px[i] and 0xFFFFFF) } }
+                    trim(Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888))
+                }
+            } finally { runCatching { seg.close() } }
+        }
+    }
+
+    /** Is there a person in it: a good part of the picture is surely one, and what's surely one isn't most of what's only maybe one. */
+    internal fun somebody(sure: FloatArray): Boolean {
+        if (sure.isEmpty()) return false
+        val yes = sure.count { it > 0.9f }; val maybe = sure.count { it > 0.3f }
+        return yes >= sure.size * 0.03 && yes >= maybe * 0.6 && yes < sure.size * 0.97
+    }
+
+    /** How solid a spot is for how sure the finder is: clear of the background, with a soft edge. */
+    internal fun edge(sure: Float): Int = (((sure - 0.45f) / 0.35f).coerceIn(0f, 1f) * 255f).toInt()
+}

@@ -216,7 +216,14 @@ fun VoiceToolScreen() {
 
     DisposableEffect(Unit) {
         onDispose {
-            com.handytools.app.tools.Mic.done(session); session.release()
+            com.handytools.app.tools.Mic.done(session)
+            // Left in the middle of a recording (Back, another page): it is stopped and kept, never thrown away.
+            if (session.active) {
+                val said = (finalText + " " + partial).trim(); val ms = session.stop(); val f = session.file
+                if (ms >= 1000L && f != null && f.length() >= 1000L && runCatching { VoiceNotes.add(ctx, f, said, VoiceAudio.durationMs(f).takeIf { it > 0 } ?: ms) }.isSuccess)
+                    Toast.makeText(ctx.applicationContext, com.handytools.app.I18n.t("Your recording is kept in Voice, under Saved notes."), Toast.LENGTH_LONG).show()
+            }
+            session.release()
             try { player.release() } catch (_: Exception) {}
         }
     }
@@ -292,25 +299,30 @@ fun VoiceToolScreen() {
         Usage.use(ctx, USAGE_KEY, Limits.FREE_AUDIO_PER_DAY) // success path only
         val real = VoiceAudio.durationMs(f).takeIf { it > 0L } ?: dur
         val amps = VoiceAudio.downsample(history, BARS)
+        // Kept at once: closing the app before tapping Save used to lose it.
+        val kept = runCatching { VoiceNotes.add(ctx, f, liveText, real) }.getOrNull()
+        fun openKept(text: String, note: String?) { openTake(kept?.file ?: f, real, text, note, amps, kept?.id); notes = VoiceNotes.load(ctx) }
         // Live recognition worked (device let it share the mic): use it as-is.
         if (liveText.isNotEmpty()) {
-            openTake(f, real, liveText, null, amps, null)
+            openKept(liveText, null)
             HandyHaptics.success(ctx); return
         }
         // It didn't (e.g. the recorder held the mic on Samsung). Transcribe the saved file off the mic.
         if (!FileTranscriber.isSupported(ctx)) {
             val note = if (!session.canTranscribe) "Live transcription isn't available on this device — the recording still saves."
                        else "No speech recognised — try speaking a little closer to the phone."
-            openTake(f, real, "", note, amps, null)
+            openKept("", note)
             HandyHaptics.success(ctx); return
         }
-        openTake(f, real, "", "Transcribing…", amps, null)
+        openKept("", "Transcribing…")
         HandyHaptics.success(ctx)
         scope.launch {
-            val txt = FileTranscriber.transcribe(ctx, f, real)
-            if (current == f) {  // still the open take (user hasn't moved on)
+            val take = kept?.file ?: f
+            val txt = FileTranscriber.transcribe(ctx, take, real)
+            if (kept != null && !txt.isNullOrBlank()) { VoiceNotes.words(ctx, kept.id, txt.trim()); notes = VoiceNotes.load(ctx) }
+            if (current == take) {  // still the open take (user hasn't moved on)
                 transcript = txt?.trim().orEmpty()
-                transcriptNote = if (transcript.isNotEmpty()) null else "No speech recognised in this recording."
+                transcriptNote = if (transcript.isNotEmpty()) null else FileTranscriber.whyNot("No speech recognised in this recording.")
             }
         }
     }

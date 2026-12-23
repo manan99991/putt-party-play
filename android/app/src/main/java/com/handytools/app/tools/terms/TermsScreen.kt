@@ -103,7 +103,7 @@ fun TermsScreen() {
                 val parts = ArrayList<String>()
                 for (u in uris) {
                     val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560) ?: continue
-                    parts += runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrDefault("")
+                    parts += com.handytools.app.tools.ReadingOrder.of(bmp)
                 }
                 parts.joinToString("\n").trim()
             }

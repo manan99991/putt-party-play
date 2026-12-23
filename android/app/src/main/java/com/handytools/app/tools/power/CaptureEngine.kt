@@ -89,7 +89,8 @@ object CaptureClassifier {
     private val flyerWords = listOf("join us", "free entry", "tickets", "admission", "live music", "doors open", "rsvp", "party", "festival", "concert", "show", "market", "fair", "fundraiser", "workshop", "meetup", "open house", "sale", "grand opening", "all welcome", "everyone welcome", "food trucks", "performance", "gig", "event", "celebrat", "invite")
     private val venueWords = listOf("park", "hall", "center", "centre", "street", " st", " ave", "avenue", "road", " rd", "blvd", "boulevard", "plaza", "square", "arena", "stadium", "theater", "theatre", "church", "school", "library", "club", "bar", "cafe", "restaurant", "hotel", "room", "field", "garden", "gallery", "museum", "campus", "lane", " dr", "drive", "downtown", "suite", "floor")
 
-    fun classify(text: String): CaptureResult {
+    fun classify(read: String): CaptureResult {
+        val text = com.handytools.app.tools.Emails.mended(read)
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
         val lower = text.lowercase()
         // A bill is full of amounts and dates too, but nothing was bought and nothing can go back: it has a sum to pay and a day to pay it by.

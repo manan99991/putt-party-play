@@ -72,6 +72,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.shield.ScamAnalyzer
 import com.handytools.app.ui.EmptyState
 import com.handytools.app.ui.HCard
@@ -144,8 +145,9 @@ fun SafetyToolScreen() {
     var msgBusy by remember { mutableStateOf(false) }
     var msgNote by remember { mutableStateOf<String?>(null) }
 
+    var checks by remember { mutableStateOf(0) }
     fun show(c: SafetyEngine.Check, lbl: String? = null) {
-        current = c; label = lbl; blockHint = null
+        current = c; label = lbl; blockHint = null; checks++
         history = SafetyEngine.remember(ctx, c)
         HandyHaptics.light(ctx)
     }
@@ -182,7 +184,7 @@ fun SafetyToolScreen() {
         scope.launch {
             val text = withContext(Dispatchers.IO) {
                 val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
-                runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+                com.handytools.app.tools.ReadingOrder.of(bmp)
             }
             msgBusy = false
             if (text.isNullOrBlank()) msgNote = "Couldn't read any text in that screenshot. Try a clearer image, or paste the text."
@@ -198,7 +200,7 @@ fun SafetyToolScreen() {
         scope.launch {
             val text = withContext(Dispatchers.IO) {
                 val bmp = CaptureImages.load(ctx, uri, 1600) ?: return@withContext null
-                runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrNull()
+                com.handytools.app.tools.ReadingOrder.of(bmp)
             }
             msgBusy = false
             if (text.isNullOrBlank()) msgNote = com.handytools.app.I18n.t("Couldn't read any text in that screenshot. Try a clearer image, or paste the text.")
@@ -301,7 +303,8 @@ fun SafetyToolScreen() {
         }
 
         current?.let { c ->
-            Spacer(Modifier.height(HandyTokens.Space16))
+            // The answer is what was asked for: it comes up to where it can be read, not under three more buttons.
+            Spacer(Modifier.fillMaxWidth().height(HandyTokens.Space16).comeIntoView(checks, 420))
             ResultCard(
                 c, label,
                 onReport = { Share.text(ctx, SafetyEngine.shareText(c)) },

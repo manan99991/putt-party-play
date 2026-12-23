@@ -52,6 +52,7 @@ object FileTranscriber {
     suspend fun transcribe(ctx: Context, file: File, durationMs: Long, langTag: String? = null): String? {
         // Only ever the phone's own recogniser: with none on the phone, nothing is listened to and nothing is sent.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
+        lastError = 0
         val pcm = try { withContext(Dispatchers.IO) { decodeToPcm(file) } } catch (_: Exception) { null } ?: return null
         try {
             return withTimeoutOrNull(budgetMs(durationMs)) { recognise(ctx, pcm.file, pcm.sampleRate, langTag) }
@@ -64,6 +65,16 @@ object FileTranscriber {
     suspend fun recognisePcm(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null, timeoutMs: Long = 30_000): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !com.handytools.app.tools.PhoneSpeech.available(ctx)) return null
         return withTimeoutOrNull(timeoutMs) { recognise(ctx, pcm, sampleRate, langTag) }
+    }
+
+    /** The recogniser's own error for the last file, or 0. */
+    @Volatile var lastError = 0; private set
+    /** [nothingSaid] only when the phone listened and heard nothing; otherwise what really stopped it. */
+    fun whyNot(nothingSaid: String): String = reason(lastError) ?: nothingSaid
+    internal fun reason(error: Int): String? = when (error) {
+        0, SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> null
+        12, 13 -> "This phone can't write out this language by itself yet. Add its speech pack in the phone's Settings, then try again."
+        else -> "The phone's speech reader stopped before it could finish. The recording is fine. Try again in a moment."
     }
 
     private data class Pcm(val file: File, val sampleRate: Int)
@@ -210,6 +221,7 @@ object FileTranscriber {
                     override fun onEndOfSegmentedSession() { finish() }          // whole file consumed
                     override fun onError(code: Int) {
                         // ERROR_NO_MATCH / ERROR_SPEECH_TIMEOUT at EOF just means "that's all" — keep what we have.
+                        if (acc.isEmpty()) lastError = code
                         finish()
                     }
                 })
