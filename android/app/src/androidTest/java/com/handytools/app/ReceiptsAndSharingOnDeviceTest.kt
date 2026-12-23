@@ -120,7 +120,8 @@ class ReceiptsAndSharingOnDeviceTest {
         val first = toGallery(a); toGallery(a)                                   // saved twice
         toGallery(receipt("SHOP NAME", "12/03/2026", "41.95", "58.50", "100.45"))   // a form's own words, and a tax that can't be
         rule.setContent { HandyTheme { ReceiptsRun({}) } }
-        fun rows() = rule.onAllNodesWithTag("receipt-row").fetchSemanticsNodes().size; fun looking() = rule.onAllNodesWithTag("autorun-stop").fetchSemanticsNodes().isNotEmpty()
+        fun rows() = rule.onAllNodesWithTag("receipt-row").fetchSemanticsNodes().size
+        fun looking() = rule.onAllNodesWithTag("autorun-stop").fetchSemanticsNodes().isNotEmpty()
         val ended = runCatching { rule.waitUntil(120_000) { rows() >= 2 && !looking() } }.isSuccess
         if (!ended) fail("rows ${rows()}, still looking ${looking()}, missed ${rule.onAllNodesWithTag("receipts-missed").fetchSemanticsNodes().size}, none ${rule.onAllNodesWithTag("receipts-none").fetchSemanticsNodes().size}, waiting ${ReceiptsWaiting.load(ctx).waiting}")
         val w = ReceiptsWaiting.load(ctx).waiting

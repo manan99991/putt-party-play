@@ -42,7 +42,7 @@ class HealthToolsTest {
     @Test fun theirWordsAreInEveryLanguage() {
         val t = org.json.JSONObject(File("src/health/assets/translations-health.json").readText())
         val main = org.json.JSONObject(File("src/main/assets/translations.json").readText())
-        val said = HealthTools.jobNames.values + HealthTools.tools.flatMap { listOf(it.name, it.blurb, it.about) } + HealthTools.tryNext.flatMap { listOf(it.title, it.why) } +
+        val said = HealthTools.jobNames.values + (HealthTools.tools + HealthTools.moreTools).flatMap { listOf(it.name, it.blurb, it.about) } + HealthTools.tryNext.flatMap { listOf(it.title, it.why) } +
             listOf(HealthTools.summaryFrom, HealthTools.amplifierNote, HealthTools.dailyLife, HealthTools.welcome, HealthTools.privacyKept, HealthTools.privacyMic) + HealthTools.privacyNote!!.toList() +
             ALL_TOOLS.single { it.route == "brief" }.let { listOf(it.blurb, it.about) } + HomeShelves.all.filter { s -> s.tools.any { it in ids } }.map { it.line }
         val missing = said.distinct().flatMap { s -> listOf("de", "es", "fr", "hi", "it", "ja", "pt", "zh").filter { l -> (t.optJSONObject(s) ?: main.optJSONObject(s))?.optString(l).isNullOrBlank() }.map { "$it: $s" } }
