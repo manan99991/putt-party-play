@@ -1,0 +1,36 @@
+            * {Back} @43,134,169,260
+            Organize Pages @373,166,707,227
+            Organize Pages @264,408,816,509
+            Reorder, rotate or remove pages, add another PDF, drop blank pages or split into single pages — then save a clean new PDF. @95,520,985,694
+            3 pages @53,763,1027,824
+             {Add a PDF} @53,845,529,982
+            Add a PDF @185,883,397,944
+             {Drop blank pages} @550,845,1027,982
+            Drop blank pages @615,883,962,944
+             {Reverse the order} @53,998,529,1135
+            Reverse the order @117,1036,465,1097
+             {Turn all} @550,998,1027,1135
+            Turn all @714,1036,864,1097
+            Page 1 @253,1231,393,1292
+            *↑ @558,1199,674,1325
+            *↓ @674,1199,790,1325
+            *⟳ @790,1199,906,1325
+            *✕ @906,1199,1032,1325
+            Page 2 @253,1484,393,1545
+            *↑ @558,1452,674,1578
+            *↓ @674,1452,790,1578
+            *⟳ @790,1452,906,1578
+            *✕ @906,1452,1032,1578
+            Page 3 @253,1737,393,1798
+            *↑ @558,1705,674,1831
+            *↓ @674,1705,790,1831
+            *⟳ @790,1705,906,1831
+            *✕ @906,1705,1032,1831
+             {Make the new PDF} @53,1926,1027,2063
+            Make the new PDF @356,1964,725,2025
+             {Split into one PDF per page} @53,2084,1027,2221
+            Split into one PDF per page @271,2122,809,2183
+!! TWICE ↑ x3
+!! TWICE ↓ x3
+!! TWICE ⟳ x3
+!! TWICE ✕ x3

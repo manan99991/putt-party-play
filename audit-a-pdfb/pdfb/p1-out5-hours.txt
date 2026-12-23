@@ -1,0 +1,5 @@
+Hours - December
+Date Client Hours Amount
+2026-12-01 Acme Co 4.5 450.00
+2026-12-03 Birch Ltd 2.0 200.00
+2026-12-09 Cedar Inc 7.25 725.00

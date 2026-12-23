@@ -1,0 +1,12 @@
+            * {Back} @43,134,169,260
+            Convert @456,166,625,227
+            3 photos, one per page @53,265,434,292
+             {Preview} @53,318,1027,1578
+             {Share} @53,1610,1027,1747
+            Share @483,1648,598,1709
+             {Save to my files} @53,1768,1027,1905
+            Save to my files @386,1806,694,1867
+             {Start again} @53,1926,1027,2063
+            Start again @432,1964,648,2025
+             {Share all 3 photos} @53,2084,1027,2221
+            Share all 3 photos @362,2122,719,2183

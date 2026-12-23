@@ -1,0 +1,15 @@
+            * {Back} @43,134,169,260
+            Convert @456,166,625,227
+            Convert @401,560,680,661
+            Turn every page into a photo, or pull out the text to copy — a scan's words are read right on your phone. @95,672,985,846
+            The text @53,915,227,976
+            Hours - December / Date Client Hours Amount / 2026-12-01 Acme Co 4.5 450.00 / 2026-12-03 Birch Ltd 2.0 200.00 / 2026-12-09 Cedar Inc 7.25 725.00 @53,997,1027,1302
+             {Share the text} @53,1334,1027,1471
+            Share the text @402,1372,678,1433
+             {Save as a text file} @53,1492,1027,1629
+            Save as a text file @368,1530,712,1591
+            22 words @53,1629,210,1690
+             {Tables as a spreadsheet (Excel)} @53,1711,1027,1848
+            Tables as a spreadsheet (Excel) @233,1749,848,1810
+             {Start again} @53,1869,1027,2006
+            Start again @432,1907,648,1968

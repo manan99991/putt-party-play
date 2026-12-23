@@ -1,0 +1,122 @@
+===== pdfb part 1
+> pick contract.pdf
+> tool pdfconvert
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 4
+> whole convert-open
+  shot convert-open-1
+> tap Turn into photos
+> wait Share all||Start again||Couldn't|60
+  MISS wait 'Share all||Start again||Couldn't' after 60.404s
+> whole convert-photos
+  shot convert-photos-1
+  shot convert-photos-2
+  shot convert-photos-3
+> tap Share all
+> sleep 3
+> shot convert-look
+  shot convert-look
+> tapn Share|0
+  OUT android.intent.action.SEND_MULTIPLE type=image/jpeg data=null pkg=null files=3 text=null extras=
+    FILE p1-out1-contract - page 1.jpg 305204 bytes, type said image/jpeg
+    FILE p1-out2-contract - page 2.jpg 306891 bytes, type said image/jpeg
+    FILE p1-out3-contract - page 3.jpg 307149 bytes, type said image/jpeg
+> sleep 3
+> try Close
+  tapped
+> tool pdfconvert
+> sleep 1
+> shot convert-return
+  shot convert-return
+> try Start again
+  (not there)
+> pick hours.pdf
+> try Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+  tapped
+> sleep 4
+> tap Turn into text
+> sleep 5
+> whole convert-text
+  shot convert-text-1
+> tap Tables as a spreadsheet
+> sleep 4
+> whole convert-table
+  shot convert-table-1
+  shot convert-table-2
+  shot convert-table-3
+> try Open in Excel
+  OUT android.intent.action.SEND type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet data=null pkg=null files=1 text=null extras=
+    FILE p1-out4-hours.xlsx 2487 bytes, type said application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  tapped
+> sleep 2
+> tap Save as a text file
+  OUT android.intent.action.SEND type=text/plain data=null pkg=null files=1 text=null extras=
+    FILE p1-out5-hours.txt 136 bytes, type said text/plain
+> sleep 2
+===== end pdfb part 1
+===== pdfb part 2
+> pick locked.pdf
+> tool pdfconvert
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 5
+> shot convert-locked
+  shot convert-locked
+> pick turned.pdf
+> tap Choose a PDF||Choose PDF
+  MISS nothing says 'Choose a PDF||Choose PDF'
+> sleep 5
+> tap Turn into photos
+> wait Share all||Start again||Couldn't|60
+  MISS wait 'Share all||Start again||Couldn't' after 60.067s
+> whole convert-turned
+  shot convert-turned-1
+===== end pdfb part 2
+===== pdfb part 3
+> pick contract.pdf|scan.pdf
+> tool pdfpages
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 5
+> whole pages-open
+  shot pages-open-1
+  shot pages-open-2
+  shot pages-open-3
+> pick scan.pdf|turned.pdf
+> tap Add a PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=2  <<< ONLY ONE CAN BE CHOSEN
+> sleep 5
+> whole pages-added
+  shot pages-added-1
+  shot pages-added-2
+> tap Reverse the order
+> sleep 2
+> tap Make the new PDF
+> sleep 6
+> whole pages-made
+  shot pages-made-1
+  shot pages-made-2
+> tap Share
+  OUT android.intent.action.SEND type=application/pdf data=null pkg=null files=1 text=null extras=
+    FILE p3-out1-contract _organized_.pdf 467897 bytes, type said application/pdf
+> sleep 3
+> tool pdfpages
+> pick long.pdf
+> sleep 1
+> shot pages-return
+  shot pages-return
+===== end pdfb part 3
+===== pdfb part 4
+> pick long.pdf
+> tool pdfpages
+> tap Choose a PDF||Choose PDF
+  PICKER OPEN_DOCUMENT type=*/* application/pdf several=false offered=1
+> sleep 8
+> shot pages-long
+  shot pages-long
+> scroll down|3
+> shot pages-long-2
+  shot pages-long-2
+===== end pdfb part 4
