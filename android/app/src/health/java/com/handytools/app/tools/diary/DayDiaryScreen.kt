@@ -68,7 +68,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import com.handytools.app.I18n
@@ -279,10 +278,10 @@ fun DayDiaryScreen() {
             fontSize = 11.sp, color = Handy.palette.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp))
     }
 
-    if (review) Dialog(onDismissRequest = { review = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    if (review) com.handytools.app.ui.SolidDialog(onDismissRequest = { review = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { ReviewGate(onClose = { review = false }) { DiaryCalendar() } }
     }
-    if (monthReview) Dialog(onDismissRequest = { monthReview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    if (monthReview) com.handytools.app.ui.SolidDialog(onDismissRequest = { monthReview = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val ym = remember { monthToShow(ctx) }
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             ReviewGate(onClose = { monthReview = false }, title = "Your month") { MonthlyReviewContent(ym.first, ym.second) }
@@ -324,7 +323,7 @@ internal fun ReviewGate(onClose: () -> Unit, title: String = "My days", destinat
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, I18n.t("Close")) }
-            Text(I18n.t(if (stage == "open") title else "My Day is locked"), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(I18n.t(if (stage == "open") title else "Your diary is locked"), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
         }
         if (stage == "open") destination() else Column(Modifier.verticalScroll(rememberScrollState())) {
             when (stage) {
@@ -430,7 +429,7 @@ private fun DiaryCalendar() {
         HSecondaryButton("This month's review", Modifier.testTag("month-open")) { showMonth = true }
         picked?.let { d -> DayCard(d) { picked = null } }
     }
-    if (showMonth) Dialog(onDismissRequest = { showMonth = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    if (showMonth) com.handytools.app.ui.SolidDialog(onDismissRequest = { showMonth = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

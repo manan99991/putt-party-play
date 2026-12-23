@@ -103,6 +103,8 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     var reclaimed by remember { mutableStateOf(0L) }
     var note by remember { mutableStateOf<String?>(null) }
     var pendingKeep by remember { mutableStateOf<List<Pair<ShrinkEngine.Made, Boolean>>>(emptyList()) }
+    /** The copies saved for the question being asked. */
+    var added by remember { mutableStateOf<List<Uri>>(emptyList()) }
     var looking by remember { mutableStateOf<ShrinkEngine.Made?>(null) }; var lookingVideo by remember { mutableStateOf(false) }
     val drag = rememberDragSelect({ id -> picked.any { it.toString() == id } }) { id, on ->
         val u = Uri.parse(id); if (on) { if (u !in picked) picked.add(u) } else picked.remove(u)
@@ -119,9 +121,11 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
             pendingKeep.forEach { it.first.file.delete() }
             stage = "done"
         } else {
+            // They said no: the copies just added go again, or the phone would hold more than before. The choices stay, to try once more.
+            val back = added; added = emptyList()
+            scope.launch(Dispatchers.IO) { back.forEach { u -> runCatching { ctx.contentResolver.delete(u, null, null) } } }
             reclaimed = 0
-            note = I18n.t("Your originals were kept.") + " " + I18n.t("The smaller copies are in Photos too, next to them — delete either one in Photos.")
-            stage = "done"
+            note = I18n.t("Nothing was changed: your originals are as they were. Tap Keep to try again.")
         }
     }
 
@@ -159,7 +163,9 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
     fun keep() {
         val chosen = s.made.filter { it.first.keepNew }
         scope.launch {
-            val saved = withContext(Dispatchers.IO) { chosen.filter { ShrinkEngine.saveCopy(ctx, it.first, it.second) != null } }
+            note = null
+            val pairs = withContext(Dispatchers.IO) { chosen.mapNotNull { m -> ShrinkEngine.saveCopy(ctx, m.first, m.second)?.let { m to it } } }
+            val saved = pairs.map { it.first }; added = pairs.map { it.second }
             if (saved.isEmpty()) { note = I18n.t("Photos didn't take the new copies, so nothing changed. Try again."); return@launch }
             if (Build.VERSION.SDK_INT < 30) {
                 // Before Android 11 an app can't ask the phone to bin someone's photos: the new copies are saved and nothing is deleted.

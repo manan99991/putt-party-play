@@ -64,7 +64,7 @@ class PickersTest {
     }
 
     @Test fun nothingShowsThroughADialog() {
-        val bare = sources.filter { it.name != "SolidDialog.kt" }.flatMap { f -> f.readLines().withIndex().filter { Regex("(^\\s+|window\\.)Dialog\\(").containsMatchIn(it.value) }.map { "${f.name}:${it.index + 1}" } }
+        val bare = sources.filter { it.name != "SolidDialog.kt" }.flatMap { f -> f.readLines().withIndex().filter { !it.value.trimStart().startsWith("*") && !it.value.trimStart().startsWith("//") && Regex("(?<![A-Za-z.])Dialog\\(|window\\.Dialog\\(").containsMatchIn(it.value) }.map { "${f.name}:${it.index + 1}" } }
         assertEquals("use ui/SolidDialog.kt", emptyList<String>(), bare)
         val bars = sources.filter { it.name != "SolidDialog.kt" && it.readText().contains(Regex("LinearProgressIndicator\\(\\s*progress")) }.map { it.name }; assertEquals("use ThinBar", emptyList<String>(), bars)
     }
