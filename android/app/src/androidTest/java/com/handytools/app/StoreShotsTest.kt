@@ -82,7 +82,7 @@ class StoreShotsTest {
         val w = 3000; val h = 2250; val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val c = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG)
         p.shader = LinearGradient(0f, 0f, 0f, h * .75f, sky.first.toInt(), sky.second.toInt(), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p); p.shader = null
         p.color = Color.argb(235, 255, 247, 220); c.drawCircle(700f + i * 420f, 700f, 190f, p)
-        for (k in 0..2) { val y = 1200f + k * 260f; fun part(v: Int) = (v * (1.5f - k * 0.3f)).toInt().coerceAtMost(255); p.color = Color.rgb(part(Color.red(hill)), part(Color.green(hill)), part(Color.blue(hill)))
+        for (k in 0..2) { val y = 1200f + k * 260f; val part = { v: Int -> (v * (1.5f - k * 0.3f)).toInt().coerceAtMost(255) }; p.color = Color.rgb(part(Color.red(hill)), part(Color.green(hill)), part(Color.blue(hill)))
             c.drawPath(Path().apply { moveTo(0f, h.toFloat()); lineTo(0f, y); cubicTo(620f + k * 150, y - 430, 1050f, y + 220, 1600f + i * 70, y - 110); cubicTo(2150f, y - 450, 2500f, y + 110, w.toFloat(), y - 220); lineTo(w.toFloat(), h.toFloat()); close() }, p) }
         val r = java.util.Random(i.toLong()); val row = IntArray(w); for (y in 0 until h) { b.getPixels(row, 0, w, 0, y, w, 1); for (x in 0 until w) { val n = r.nextInt(13) - 6; val q = row[x]
             row[x] = Color.rgb((Color.red(q) + n).coerceIn(0, 255), (Color.green(q) + n).coerceIn(0, 255), (Color.blue(q) + n).coerceIn(0, 255)) }; b.setPixels(row, 0, w, 0, y, w, 1) }
