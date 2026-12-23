@@ -10,20 +10,9 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: copy a table: null 86.38
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.tooBlurredIsNeverFiledWrong(OneReaderOnDeviceTest.kt:67)
-
-INSTRUMENTATION_STATUS: stream=
-Error in tooBlurredIsNeverFiledWrong(com.handytools.app.OneReaderOnDeviceTest):
-java.lang.AssertionError: copy a table: null 86.38
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.tooBlurredIsNeverFiledWrong(OneReaderOnDeviceTest.kt:67)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=tooBlurredIsNeverFiledWrong
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -63,37 +52,14 @@ INSTRUMENTATION_STATUS: class=com.handytools.app.OneReaderOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=4
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: the limit starts below its size
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.aClipIsNeverMadeBigger(OneReaderOnDeviceTest.kt:83)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aClipIsNeverMadeBigger(com.handytools.app.OneReaderOnDeviceTest):
-java.lang.AssertionError: the limit starts below its size
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.aClipIsNeverMadeBigger(OneReaderOnDeviceTest.kt:83)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aClipIsNeverMadeBigger
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 368.615
-There were 2 failures:
-1) tooBlurredIsNeverFiledWrong(com.handytools.app.OneReaderOnDeviceTest)
-java.lang.AssertionError: copy a table: null 86.38
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.tooBlurredIsNeverFiledWrong(OneReaderOnDeviceTest.kt:67)
-2) aClipIsNeverMadeBigger(com.handytools.app.OneReaderOnDeviceTest)
-java.lang.AssertionError: the limit starts below its size
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.handytools.app.OneReaderOnDeviceTest.aClipIsNeverMadeBigger(OneReaderOnDeviceTest.kt:83)
+Time: 319.919
 
-FAILURES!!!
-Tests run: 4,  Failures: 2
+OK (4 tests)
 
 
 INSTRUMENTATION_CODE: -1
