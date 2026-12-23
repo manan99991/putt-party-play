@@ -1,4 +1,5 @@
 {
+ "miles": {"de": "Meilen", "es": "millas", "fr": "miles", "hi": "मील", "it": "miglia", "ja": "マイル", "pt": "milhas", "zh": "英里"},
  "1 drive · %@ km · about %@": {"de": "1 Fahrt · %@ km · etwa %@", "es": "1 viaje · %@ km · unos %@", "fr": "1 trajet · %@ km · environ %@", "hi": "1 ड्राइव · %@ किमी · लगभग %@", "it": "1 viaggio · %@ km · circa %@", "ja": "1回の運転 · %@ km · 約%@", "pt": "1 viagem · %@ km · cerca de %@", "zh": "1 次行车 · %@ 公里 · 约 %@"},
  "1 drive · %@ miles · about %@": {"de": "1 Fahrt · %@ Meilen · etwa %@", "es": "1 viaje · %@ millas · unos %@", "fr": "1 trajet · %@ miles · environ %@", "hi": "1 ड्राइव · %@ मील · लगभग %@", "it": "1 viaggio · %@ miglia · circa %@", "ja": "1回の運転 · %@マイル · 約%@", "pt": "1 viagem · %@ milhas · cerca de %@", "zh": "1 次行车 · %@ 英里 · 约 %@"},
  "Reviewer access": {"de": "Zugang für Prüfer", "es": "Acceso para revisores", "fr": "Accès évaluateur", "hi": "समीक्षक एक्सेस", "it": "Accesso revisori", "ja": "審査担当者用アクセス", "pt": "Acesso para revisores", "zh": "审核人员访问"},
