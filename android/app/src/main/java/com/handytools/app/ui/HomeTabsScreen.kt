@@ -436,7 +436,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
             Spacer(Modifier.height(HandyTokens.Space8))
-            if (results.isEmpty()) {
+            if (results.isEmpty() && remind) Unit else if (results.isEmpty()) {
                 Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12))
             } else {
                 // The keyboard is open here: the list ends above it, so the last match can be reached.
@@ -564,6 +564,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val tabs = HomeShelves.tabs(business)
     var query by remember { mutableStateOf("") }
     // 13 Dec, the Figma All helpers: the sections as cards first; a section's helpers show only once it is tapped.
+    var reminder by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
     var open by remember { mutableStateOf<String?>(null) }
     val count = remember(tabs) { tabs.flatMap { it.tools }.toSet().size }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
@@ -599,9 +600,12 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space12))
         val shelf = tabs.firstOrNull { it.id == open }
         LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = androidx.compose.foundation.layout.WindowInsets.navigationBars.asPaddingValues(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            reminder?.let { r -> item { ReminderSetCard(r) { reminder = null } } }
             if (query.isNotBlank()) {
                 val found = HomeSearch.find(query, com.handytools.app.tools.builder.ChainStore.load(ctx))
-                if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
+                val said = ReminderWords.parse(query)
+                if (said != null) item { HPrimaryButton("Set this reminder", Modifier.testTag("allhelpers-remind")) { val r = OwnReminders.from(said); OwnReminders.add(ctx, r); reminder = r; query = "" } }
+                else if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.key }) { h -> HitRow(h, onOpen) }
             } else if (shelf != null) {
                 item(key = "h-" + shelf.id) {

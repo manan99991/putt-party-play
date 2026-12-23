@@ -37,20 +37,31 @@ import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.HTextButton
 import com.handytools.app.ui.Handy
+import kotlinx.coroutines.launch
 import java.io.File
 
 /** What was made, seen in full before it's saved or shared. Any tool hands its files to [show]; the page sits over the app. */
 object LookFirst {
     internal var files by mutableStateOf<List<File>>(emptyList())
     internal var mime = "*/*"
-    fun show(made: List<File>, type: String) { mime = type; files = made.filter { it.exists() } }
+    /** The page the person is on, told by the app as it changes, and the one these files were made on. */
+    internal var here by mutableStateOf<String?>(null)
+    internal var from by mutableStateOf<String?>(null)
+    fun show(made: List<File>, type: String) { mime = type; from = here; files = made.filter { it.exists() } }
+    /** A page was opened from outside (a notification, a widget). It goes on top; the files stay and are shown again on the page they
+     *  were made on. When that very page was asked for, they are put in Results instead, so nothing is in its way and nothing is lost. */
+    fun outside(ctx: Context, samePage: Boolean) {
+        val left = files; if (left.isEmpty()) return
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { runCatching { com.handytools.app.tools.builder.RunHistory.add(ctx.applicationContext, left[0].nameWithoutExtension, left, null) } }
+        if (samePage) files = emptyList()
+    }
     fun show(made: File, type: String) = show(listOf(made), type)
 }
 
 @Composable
 fun LookFirstHost() {
     val files = LookFirst.files
-    if (files.isEmpty()) return
+    if (files.isEmpty() || LookFirst.from != LookFirst.here) return
     val ctx = LocalContext.current
     val mime = LookFirst.mime
     var note by remember(files) { mutableStateOf<String?>(null) }

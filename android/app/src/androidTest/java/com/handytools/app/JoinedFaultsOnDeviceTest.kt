@@ -1,0 +1,142 @@
+package com.handytools.app
+
+import android.content.Intent
+import android.graphics.Bitmap
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.handytools.app.tools.LookFirst
+import com.handytools.app.tools.Share
+import com.handytools.app.tools.autoruns.PaperFinds
+import com.handytools.app.tools.builder.ChainPlanner
+import com.handytools.app.tools.builder.ChainRunScreen
+import com.handytools.app.tools.builder.ChainTemplates
+import com.handytools.app.tools.builder.Chain
+import com.handytools.app.tools.builder.OwnReminders
+import com.handytools.app.tools.builder.Block
+import com.handytools.app.tools.builder.Step
+import com.handytools.app.tools.cutout.Cutout
+import com.handytools.app.tools.cutout.CutoutComing
+import kotlinx.coroutines.delay
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+/** The faults left when the two repair branches were joined, each held to what the person gets. */
+@RunWith(AndroidJUnit4::class)
+class JoinedFaultsOnDeviceTest {
+    @get:Rule val rule = createEmptyComposeRule()
+    private val inst = InstrumentationRegistry.getInstrumentation(); private val ctx get() = inst.targetContext
+    private var open: ActivityScenario<*>? = null
+
+    @Before fun clean() {
+        com.handytools.app.ui.Onboarding.markSeen(ctx); File(ctx.filesDir, "lists").deleteRecursively(); LookFirst.files = emptyList(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) }
+        if (android.os.Build.VERSION.SDK_INT >= 33) runCatching { inst.uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.POST_NOTIFICATIONS) }
+    }
+    @After fun shut() { runCatching { open?.close() }; Cutout.stand = null; LookFirst.files = emptyList(); File(ctx.filesDir, "lists").deleteRecursively(); OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
+
+    private fun file(path: String): File = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, path.substringAfterLast('/')).also { f -> inst.context.assets.open(path).use { i -> f.outputStream().use { i.copyTo(it) } } }
+    private fun tag(t: String) = rule.onAllNodes(hasTestTag(t), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun says(t: String) = rule.onAllNodes(hasText(t, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun until(ms: Long = 40_000, what: () -> Boolean) = try { rule.waitUntil(ms) { runCatching(what).getOrDefault(false) } } catch (e: Throwable) { Shots.save("joined-waited"); throw e }
+    private fun page(route: String) { open = ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra("route", route)); rule.waitForIdle() }
+    private fun runs(c: Chain, photo: File) {
+        val s = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java); open = s
+        s.onActivity { a -> a.setContentView(androidx.compose.ui.platform.ComposeView(a).also { v -> v.setContent { com.handytools.app.ui.HandyTheme { ChainRunScreen(c, initial = Share.address(ctx, photo)) {} } } }) }
+    }
+    private fun sheet() = PaperFinds.expenseSheet(ctx).takeIf { it.exists() }?.readText().orEmpty()
+
+    // A photo of a receipt to a row in this month's sheet
+
+    @Test fun theReadyJobPutsTheReceiptInTheExpenseSheet() {
+        val job = ChainTemplates.all.first { it.id == "receipt-run" }; assertEquals("Read a receipt into your expenses", job.name)
+        runs(job, file("receipts/harbour-cafe.jpg")); until(90_000) { sheet().isNotEmpty() }
+        val rows = sheet().trim().lines(); android.util.Log.i("NEWWORK", "NEWWORK|job sheet|" + rows.joinToString(" / "))
+        assertEquals("a heading and one row", 2, rows.size); assertEquals("Date,Merchant,Total,Tax,Currency", rows[0]); assertTrue(rows[1], rows[1].contains("HARBOUR", true) && Regex("\\d+\\.\\d{2}").containsMatchIn(rows[1]))
+        until { says("HARBOUR") || says("Harbour") }; Shots.save("joined-receipt-row")
+        // The same receipt again isn't a second expense.
+        open?.close(); runs(job.copy(id = "again"), file("receipts/harbour-cafe.jpg")); Thread.sleep(12_000); assertEquals(2, sheet().trim().lines().size)
+    }
+
+    @Test fun aBuiltToolPutsTheReceiptInTheExpenseSheet() {
+        val c = ChainPlanner.answer("read a receipt photo and add it to my expenses").chain!!
+        assertEquals(listOf(Block.READ_TEXT, Block.EXPENSE_ROW, Block.ADD_TO_LIST), c.steps.map { it.block })
+        runs(c.copy(id = "built-receipt"), file("receipts/pine-hardware.png")); until(90_000) { sheet().isNotEmpty() }
+        val rows = sheet().trim().lines(); assertEquals(2, rows.size); assertTrue(rows[1], rows[1].contains("PINE", true) && Regex("\\d+\\.\\d{2}").containsMatchIn(rows[1]))
+    }
+
+    // Reminders asked for in a search box
+
+    @Test fun remindMeIsAReminderAndNotAListOfTools() {
+        page("home"); until { tag("home-search") }
+        rule.onNode(hasTestTag("home-search")).performTextInput("remind me to call Mum at 6"); until { says("Set this reminder") }
+        assertTrue("no tools under it", com.handytools.app.ui.HomeSearch.find("remind me to call Mum at 6").isEmpty()); assertFalse(says("No tool does that yet.")); Shots.save("joined-remind")
+        rule.onNode(hasTestTag("home-build")).performClick(); until { tag("reminder-set-text") }
+        val r = OwnReminders.load(ctx).single(); assertEquals("Call Mum", r.text); assertEquals(18, java.time.Instant.ofEpochMilli(r.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()).hour); Shots.save("joined-remind-set")
+        open?.close(); OwnReminders.remove(ctx, r.id); page("alltools"); until { tag("allhelpers-search") }
+        rule.onNode(hasTestTag("allhelpers-search")).performTextInput("remind me to call Mum at 6"); until { tag("allhelpers-remind") }
+        rule.onNode(hasTestTag("allhelpers-remind")).performClick(); until { tag("reminder-set-text") }; assertEquals("Call Mum", OwnReminders.load(ctx).single().text)
+    }
+
+    // A page opened from outside while "Have a look first" is up
+
+    @Test fun aPageFromANotificationIsOnTopAndThePreviewComesBack() {
+        page("docs"); until { says("Scan a document") }; val f = file("files/letter.pdf")
+        inst.runOnMainSync { LookFirst.show(f, "application/pdf") }; until { tag("look-first") }
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "parked").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        until { says("Find my car") && !tag("look-first") }; Thread.sleep(1_500); assertFalse("it doesn't come back over the new page", tag("look-first")); Shots.save("joined-notice-on-top")
+        androidx.test.uiautomator.UiDevice.getInstance(inst).pressBack(); until { tag("look-first") }; assertEquals("the same file", listOf(f), LookFirst.files)
+        // Asked for the very page it's on: nothing is in the way, and the file is in Results.
+        ctx.startActivity(Intent(ctx, MainActivity::class.java).putExtra("route", "docs").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        until { !tag("look-first") && says("Scan a document") }
+        until { com.handytools.app.tools.builder.RunHistory.all(ctx).any { "letter" in it.toString() } }
+    }
+
+    // Google's cut-out never holds a page up
+
+    private class Slow : Cutout.Parts {
+        @Volatile var go = false; private var there = false
+        private fun blob(p: Bitmap, c: Int) = Bitmap.createBitmap(p.width, p.height, Bitmap.Config.ARGB_8888).also { b -> android.graphics.Canvas(b).drawOval(p.width * .2f, p.height * .1f, p.width * .8f, p.height * .9f, android.graphics.Paint().apply { color = c }) }
+        override suspend fun here() = there
+        override suspend fun fetch(progress: (Float) -> Unit): Boolean { while (!go) delay(200); there = true; return true }
+        override suspend fun subject(photo: Bitmap): Bitmap? = blob(photo, 0xFF2040E0.toInt())
+        override suspend fun person(photo: Bitmap): Bitmap? = null
+        override suspend fun rough(photo: Bitmap): Bitmap? = blob(photo, 0xFFE08020.toInt())
+    }
+    private fun slow() = Slow().also { Cutout.stand = it; inst.runOnMainSync { CutoutComing.forget() } }
+    /** How much of the screen is the rough one's orange and the finer one's blue. */
+    private fun seen(): Pair<Int, Int> { val b = inst.uiAutomation.takeScreenshot(); var o = 0; var u = 0
+        for (y in 0 until b.height step 12) for (x in 0 until b.width step 12) { val p = b.getPixel(x, y); val r = p shr 16 and 255; val g = p shr 8 and 255; val l = p and 255
+            if (r in 205..240 && g in 110..145 && l in 15..60) o++; if (r in 15..50 && g in 45..85 && l in 205..240) u++ }
+        return o to u }
+    private fun swaps(name: String, g: Slow, show: () -> Unit = {}) {
+        until(60_000) { tag("cutout-coming") }; show(); until { seen().first > 40 }; Shots.save("joined-$name-rough"); g.go = true
+        until { !tag("cutout-coming") }; show(); until { seen().let { it.second > 40 && it.first < 10 } }; Shots.save("joined-$name-better")
+    }
+
+    @Test fun builtToolsShowTheRoughCutOutAndSwapIt() { val g = slow(); runs(Chain("cut-now", "Cut it out", listOf(Step(Block.CUTOUT))), file("tools-b/cat.jpg")); swaps("built", g) }
+
+    @Test fun mediaStudioShowsTheRoughCutOutAndSwapsIt() {
+        val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
+        until { tag("media-job-1") }; rule.onNode(hasTestTag("media-job-1")).performScrollTo().performClick(); until { says("Remove background") }
+        rule.onNode(androidx.compose.ui.test.hasContentDescription("Remove background")).performScrollTo().performClick(); swaps("media", g)
+    }
+
+    @Test fun theProductPhotoShowsTheRoughCutOutAndSwapsIt() {
+        val g = slow(); inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "media", listOf(Share.address(ctx, file("tools-b/cat.jpg")))) }; page("media")
+        until { tag("media-job-6") }; rule.onNode(hasTestTag("media-job-6")).performScrollTo().performClick(); swaps("product", g)
+    }
+}

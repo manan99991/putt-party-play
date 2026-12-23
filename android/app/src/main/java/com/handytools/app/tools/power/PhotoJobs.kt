@@ -150,17 +150,22 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
     var upscale by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var out by remember(photo, job) { mutableStateOf<Bitmap?>(null) }
+    var rough by remember(photo, job) { mutableStateOf(false) }
     var changed by remember(photo, job) { mutableStateOf<List<String>>(emptyList()) }
     var error by remember(photo, job) { mutableStateOf<String?>(null) }
     var savedNote by remember(photo, job) { mutableStateOf<String?>(null) }
     val t = { s: String -> I18n.t(s) }
 
-    suspend fun run() {
+    var coming by remember(photo, job) { mutableStateOf(false) }
+
+    /** [cut]: the finer cut-out, once it is here. Null for whatever can be done now. */
+    suspend fun make(cut: com.handytools.app.tools.cutout.Cutout.Result? = null) {
         val p = photo ?: return
-        working = true; error = null; savedNote = null
+        if (cut == null) working = true
+        error = null; savedNote = null
         var why: String? = null
         val r: Bitmap? = when (job) {
-            0 -> com.handytools.app.tools.cutout.Cutout.of(ctx, p).let { c -> why = com.handytools.app.tools.cutout.Cutout.message(c)
+            0 -> (cut ?: com.handytools.app.tools.cutout.Cutout.now(ctx, p)).let { c -> rough = c == com.handytools.app.tools.cutout.Cutout.Result.NotDownloaded || (c as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.rough == true; why = com.handytools.app.tools.cutout.Cutout.message(c)
                 (c as? com.handytools.app.tools.cutout.Cutout.Result.Cut)?.let { withContext(Dispatchers.Default) { PhotoJobs.listing(it.bitmap, PhotoJobsMath.markets[market], shadow) } } }
             1 -> PhotoJobs.profile(p, bg)
             else -> withContext(Dispatchers.Default) { PhotoJobs.enhance(p, look, upscale) }
@@ -182,6 +187,15 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
         changed = said; out = r; onShow(r)
         HandyHaptics.success(ctx)
     }
+    suspend fun run() {
+        rough = false; coming = false; make()
+        val p = photo ?: return
+        if (!rough) return
+        // Shown at once without Google's cut-out; when that is here, the finer one takes its place. A changed option starts over.
+        coming = true
+        val came = try { com.handytools.app.tools.cutout.Cutout.wait(ctx) } finally { coming = false }
+        if (came) com.handytools.app.tools.cutout.Cutout.of(ctx, p).let { if (it is com.handytools.app.tools.cutout.Cutout.Result.Cut && !it.rough) make(it) }
+    }
     // Re-run when an option changes, so the preview always shows the current choice.
     LaunchedEffect(photo, job, market, shadow, bg, look, upscale) { if (photo != null) run() }
 
@@ -201,6 +215,8 @@ fun PhotoJobPanel(job: Int, photo: Bitmap?, name: String, onShow: (Bitmap?) -> U
         }
         if (photo == null) Text(t("Choose a photo above to start."), color = Handy.palette.textSecondary)
         if (working) WorkProgress("Working on your photo…")
+        if (coming) com.handytools.app.tools.cutout.CutoutComingCard(rough = out != null)
+        if (out != null && rough) Text(t(com.handytools.app.tools.cutout.Cutout.ROUGH), fontSize = 12.sp, color = Handy.palette.textSecondary)
         error?.let { Text(com.handytools.app.I18n.t(it), fontSize = 13.sp, color = MaterialTheme.colorScheme.error) }
         val o = out
         if (o != null && photo != null && !working) {

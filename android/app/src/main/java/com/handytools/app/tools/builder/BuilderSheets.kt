@@ -101,7 +101,7 @@ fun SheetsScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader("My sheets", "Each sheet opens in Excel or Google Sheets. They stay on this phone until you send one.")
         note?.let { Text(com.handytools.app.I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
-        if (sheets.isEmpty()) Text(com.handytools.app.I18n.t("No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+        if (sheets.isEmpty()) Text(com.handytools.app.I18n.t("No sheets yet. Run \"Read a receipt into your expenses\" and it appears here."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
         sheets.forEach { s ->
             val key = s.file.name
             HCard(Modifier.fillMaxWidth(), onClick = { open = if (open == key) null else key }) {

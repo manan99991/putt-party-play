@@ -130,7 +130,7 @@ data class HTool(
 
 /** The rebuilt Android catalog — flagship first. */
 val TOOLS = listOf(
-    HTool("fileviewer", "File Viewer", "Open & read any file type", R.drawable.ic_fileviewer, R.drawable.card_fileviewer,
+    HTool("fileviewer", "File Viewer", "Word, Excel, PDF, zip and more", R.drawable.ic_fileviewer, R.drawable.card_fileviewer,
         listOf("file","files","viewer","reader","open","any","unknown","pdf","zip","archive","apk","sqlite","db","database","hex","json","csv","xml","code","text","raw","epub","book","image","binary","inspect","extension","type"),
         about = "Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list."),
     HTool("docs", "Docs & Capture", "Paper into a clean PDF, or join and split PDFs", R.drawable.tool_documents, R.drawable.card_documents,
@@ -370,7 +370,7 @@ val SCANSORT_TOOLS = listOf(
     HTool("scancsv", "Data Grabber", "A photo of a table into a spreadsheet", R.drawable.ic_scancsv, R.drawable.card_scancsv,
         listOf("data","table","csv","spreadsheet","receipt","list","rows","columns","scan","extract","grab","ocr","excel"),
         about = "Photograph a receipt, list or simple table and turn it into a spreadsheet-ready CSV you can fix and share — read entirely on your phone."),
-    HTool("receipts", "Receipts", "Warranties & receipts", R.drawable.ic_receipts, R.drawable.card_receipts,
+    HTool("receipts", "Receipts", "Proof of what you paid, for when it breaks", R.drawable.ic_receipts, R.drawable.card_receipts,
         listOf("receipt","receipts","warranty","warranties","proof of purchase","store","expiry","expires","return","refund","appliance","guarantee"),
         about = "File receipts and never miss a warranty — snap the receipt, Tenzy keeps it and reminds you before the warranty or return window runs out."),
     HTool("sorted", "Sorted", "Snap a bill → calendar", R.drawable.ic_sorted, R.drawable.card_sorted,

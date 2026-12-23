@@ -66,12 +66,28 @@ object Cutout {
 
     /** What can be shown without waiting: Google's when it's here, else a person by Tenzy's own finder, else whatever stands out, roughly.
      *  Null when there is nothing to show until the download comes. */
-    suspend fun first(ctx: Context, photo: Bitmap): Result? {
-        val p = parts(ctx)
+    suspend fun first(ctx: Context, photo: Bitmap, whole: Boolean = false): Result? {
+        val p = parts(ctx, whole)
         if (quiet { p.here() } == true) return run(p, photo)
         quiet { p.person(photo) }?.let { later.launch { quiet { p.fetch {} } }; return Result.Cut(it, shipped = true) }
         return quiet { p.rough(photo) }?.let { Result.Cut(it, shipped = true, rough = true) }
     }
+    /** Told by [now] when what it gave can be bettered once the download is here. Put it in the coroutine's context, then [wait] and run again. */
+    class Roughly : kotlin.coroutines.AbstractCoroutineContextElement(Roughly) {
+        companion object Key : kotlin.coroutines.CoroutineContext.Key<Roughly>
+        @Volatile var yes = false
+    }
+
+    /** For a step in the middle of a job: the best there is this moment, never waiting for the download. */
+    suspend fun now(ctx: Context, photo: Bitmap, whole: Boolean = false): Result {
+        val r = first(ctx, photo, whole)
+        if (r == null || (r as? Result.Cut)?.rough == true) {
+            val told = kotlin.coroutines.coroutineContext[Roughly]
+            if (told != null) told.yes = true else later.launch { quiet { parts(ctx).fetch {} } }
+        }
+        return r ?: Result.NotDownloaded
+    }
+
     /** Follows the download to its end, with [CutoutComing] telling how far it is. Android keeps Tenzy awake for it when the person leaves. */
     suspend fun wait(ctx: Context): Boolean {
         CutoutComing.start(); val end = System.currentTimeMillis() + patience
