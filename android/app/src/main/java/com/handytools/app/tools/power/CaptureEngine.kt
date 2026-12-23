@@ -176,12 +176,12 @@ object CaptureClassifier {
     private fun receiptResult(text: String, lines: List<String>, money: List<MatchResult>, dates: List<MatchResult>): CaptureResult {
         // A form's own "Shop name": only the line right under it can be the real one. Further on it's an address or what was bought,
         // and a wrong shop is worse than none (the person is asked which shop it was).
-        val form = lines.indexOfFirst { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) }
+        val form = lines.indexOfFirst { com.handytools.app.tools.receipts.ExpenseCheck.isBlankName(it) }
         val head = if (form < 0) lines else lines.drop(form + 1).take(1)
         val merchant = head.firstOrNull { l ->
             l.length in 3..40 && l.any { it.isLetter() } && !com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(l) && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
-        } ?: if (form < 0) lines.firstOrNull().orEmpty() else ""
+        } ?: (if (form < 0) lines.firstOrNull()?.takeUnless { com.handytools.app.tools.receipts.ExpenseCheck.isPlaceholder(it) } else null).orEmpty()
         // The receipt rules shared with the iPhone (labels and amounts in two columns, rounded totals, cash minus change);
         // the old "total line, else the biggest amount" only when they find nothing.
         val rules = com.handytools.app.tools.receipts.ReceiptRules.read(text); val ruled = rules.total

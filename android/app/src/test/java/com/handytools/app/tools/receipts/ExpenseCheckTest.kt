@@ -60,6 +60,8 @@ class ExpenseCheckTest {
         assertEquals("the day read last", "", shop("SHOP NAME\n12 Main Street\nSandwiches\nSubtotal\nTax\nTotal\nThank you\n12/03/2026\n41.95\n41.95\n58.50\n100.45"))
         assertEquals("the items read first", "", shop("Sandwiches\nSubtotal\nTax\nTotal\nSHOP NAME\n12 Main Street\n12/03/2026\n41.95\n41.95\n58.50\n100.45"))
         assertEquals("a real name under it is still read", "Harbour Hotel", shop("SHOP NAME\nHarbour Hotel\n12/03/2026\nRoom  41.95\nTax  4.10\nTotal  46.05"))
+        assertEquals("a real receipt read in columns keeps its shop", "CORNER CAFE", shop("CORNER CAFE\n12 Main Street\n12/02/2026\nSandwiches\nSubtotal\nTax\nTotal\nThank you\n13.72\n13.72\n1.10\n14.82"))
+        assertEquals("and under or over the word Receipt", listOf("Blue Door", "Blue Door"), listOf(shop("RECEIPT\nBlue Door\n12/02/2026\nTea  3.00\nTotal  3.00"), shop("Blue Door\nReceipt\nCash sale\n12/02/2026\nTea  3.00\nTotal  3.00")))
         assertEquals("CORNER CAFE", shop("CORNER CAFE\n12/02/2026\nSandwiches  13.72\nTax  1.10\nTotal  14.82"))
     }
 }

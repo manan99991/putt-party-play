@@ -25,6 +25,12 @@ object ExpenseCheck {
         return p.isNotEmpty() && (p in placeholders || name.filterNot { it.isWhitespace() } in placeholders)
     }
 
+    private val blankNames = setOf("shopname", "storename", "businessname", "companyname", "yourcompany", "yourcompanyname", "yourbusiness", "yourlogo", "merchantname", "sellername", "vendorname",
+        "restaurantname", "hotelname", "nombredelatienda", "nombredelaempresa", "nomdumagasin", "nomdelentreprise", "geschaftsname", "firmenname", "nomedelnegozio", "nomeazienda", "nomedaloja", "nomedaempresa",
+        "दुकानकानाम", "店名", "会社名", "商店名称", "公司名称")
+    /** The place on a form where the shop's name should be, left as it came. ("Total" and "Receipt" are on real receipts too, so they don't count.) */
+    fun isBlankName(line: String): Boolean = plain(line) in blankNames || line.filterNot { it.isWhitespace() || it == ':' || it == '：' } in blankNames
+
     /** No sales tax or VAT anywhere is near 40% of the price before tax (Hungary's 27% is the highest). */
     fun taxImpossible(tax: Double?, total: Double?): Boolean {
         if (tax == null || total == null || tax <= 0 || total <= 0) return false
