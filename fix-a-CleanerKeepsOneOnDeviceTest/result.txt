@@ -8,11 +8,15 @@ INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Android asks
-Error in tickingEveryCopyAsksAndKeepsOne(com.handytools.app.CleanerKeepsOneOnDeviceTest):
-java.lang.AssertionError: Android asks
 INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=quickSortKnowsWhenBothCopiesWouldGo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+Error in quickSortKnowsWhenBothCopiesWouldGo(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+INSTRUMENTATION_STATUS: test=quickSortKnowsWhenBothCopiesWouldGo
 INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError: Android asks
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
 FAILURES!!!
-Tests run: 3,  Failures: 1
+Tests run: 4,  Failures: 1
