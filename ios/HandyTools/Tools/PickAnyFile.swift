@@ -34,9 +34,10 @@ enum PickedFile {
 
     /// Several picked files: all into the tool when every one fits; otherwise all of them onto one file page (each file
     /// there has its own page), so nothing is dropped and nothing errors.
-    @MainActor static func takeAll(_ urls: [URL], accepts: [UTType], load: @escaping @MainActor ([URL]) -> Void) {
+    @MainActor static func takeAll(_ urls: [URL], accepts: [UTType], keepLocked: Bool = false, load: @escaping @MainActor ([URL]) -> Void) {
         guard !urls.isEmpty else { return }
         Task {
+            let urls = keepLocked ? urls : await LockedPDF.opened(urls)
             // Copied in under the picker's permission, then checked off the main thread (a big video is never copied on main).
             let (staged, ok): ([URL], Bool) = await Task.detached(priority: .userInitiated) {
                 let s = urls.compactMap { FileLanding.stage($0) }
@@ -62,9 +63,10 @@ enum PickedFile {
 
 extension View {
     /// A tool's Files picker, limited to `accepts`; a file it can't use goes to its file page instead of an error.
-    func toolFiles(isPresented: Binding<Bool>, accepts: [UTType], load: @escaping @MainActor (URL) -> Void) -> some View {
+    /// `keepLocked`: the tool deals with a PDF's password itself (Protect).
+    func toolFiles(isPresented: Binding<Bool>, accepts: [UTType], keepLocked: Bool = false, load: @escaping @MainActor (URL) -> Void) -> some View {
         fileImporter(isPresented: isPresented, allowedContentTypes: accepts, allowsMultipleSelection: true) { r in
-            if case .success(let us) = r { PickedFile.takeAll(us, accepts: accepts) { PickLine.open($0) { load($0) } } }
+            if case .success(let us) = r { PickedFile.takeAll(us, accepts: accepts, keepLocked: keepLocked) { PickLine.open($0) { load($0) } } }
         }
         .onAppear { PickedFile.runTestHook(accepts: accepts) { urls in if let u = urls.first { load(u) } } }
     }

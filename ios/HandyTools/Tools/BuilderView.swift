@@ -803,7 +803,7 @@ struct BuilderView: View {
                             ForEach(Array(recent)) { t in
                                 Button { fromMine { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]) } } label: {
                                     ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
-                                              title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                                              title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb), tool: t.id)
                                 }
                                 .buttonStyle(.plain).accessibilityIdentifier("recent-\(t.id)")
                             }
@@ -1781,7 +1781,8 @@ struct BuilderView: View {
         note = nil; gettingReady = true
         Diagnostics.shared.crumb("Home: picked \(urls.count) file\(urls.count == 1 ? "" : "s")")
         Task {
-            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            let open = await LockedPDF.opened(urls)       // a PDF with a password asks for it here
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: open) }.value
             gettingReady = false
             given = g
         }
@@ -1885,7 +1886,7 @@ struct BuilderView: View {
                         if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
                             Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
                                 ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
-                                          title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                                          title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb), tool: t.id)
                             }.buttonStyle(.plain).accessibilityIdentifier("ready-tool-\(t.id)")
                         } else if let c = flows.first(where: { $0.id == h.id }) {
                             Button { running = c } label: {

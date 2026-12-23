@@ -1069,6 +1069,7 @@ enum ChainRunner {
                 var rows: [String] = []
                 for p in papers {
                     var r = await ReceiptAI.read(p); guard let paid = r.total else { continue }
+                    if r.doubt || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
                     if ExpenseCheck.taxImpossible(r.tax, total: paid) { r.tax = nil }
                     let two = DataGrab.expenseRow(r).components(separatedBy: "\n"); rows += rows.isEmpty ? two : Array(two.dropFirst())
                 }
@@ -1080,6 +1081,8 @@ enum ChainRunner {
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
                 return .failure(.invalid("That doesn't look like a receipt, so nothing was added to your sheet. Use a photo or screenshot of the receipt itself."))
             }
+            // A total that its own lines don't bear out never goes into the sheet unseen.
+            if r.doubt || (!DataGrab.agrees(r) && !r.lines.isEmpty), let why = DataGrab.check(r) { return .failure(.invalid("\(L("Check this total.")) \(L(why)) \(L("Nothing was added yet. Open the photo with Read receipts to put it right and add it."))")) }
             // A tax that can't be right isn't written; the result page says so and shows both numbers to check.
             var safe = r; if ExpenseCheck.taxImpossible(r.tax, total: r.total ?? 0) { safe.tax = nil }
             let row = DataGrab.expenseRow(safe)

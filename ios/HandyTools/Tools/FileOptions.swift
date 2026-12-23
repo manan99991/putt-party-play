@@ -78,6 +78,9 @@ struct ActionRow: View {
     let line: String
     /// Tenzy's best guess for this file: a small "Best match" note and an accent outline.
     var best: String? = nil
+    /// The tool this row opens: a Pro one says so to someone on the free plan, before they tap it.
+    var tool: String? = nil
+    private var pro: Bool { tool.map(ProTag.shows) ?? false }
 
     var body: some View {
         HStack(spacing: HandySpacing.s16) {
@@ -99,8 +102,11 @@ struct ActionRow: View {
                     Label(best, systemImage: "sparkles").font(HandyFont.micro.weight(.semibold)).foregroundStyle(HandyColor.accent)
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
-                Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                    .lineLimit(1).minimumScaleFactor(0.8)
+                HStack(spacing: 6) {
+                    Text(title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    if pro { ProTag() }
+                }
                 Text(line).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .lineLimit(1).minimumScaleFactor(0.8)
             }
@@ -116,8 +122,17 @@ struct ActionRow: View {
         .shadow(color: .black.opacity(0.06), radius: 10, y: 3)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text([best, title, line].compactMap { $0 }.joined(separator: ". ")))
+        .accessibilityLabel(Text([best, title, pro ? "Pro" : nil, line].compactMap { $0 }.joined(separator: ". ")))
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The small lock and "Pro" beside a tool's name, the same as on its tile.
+struct ProTag: View {
+    @MainActor static func shows(_ tool: String) -> Bool { !StoreManager.shared.isPremium && !Launch.screenshots && (TOOLS.first { $0.id == tool }?.pro ?? false) }
+    var body: some View {
+        HStack(spacing: 2) { Image(systemName: "lock.fill").font(.nunito(size: 8, weight: .bold)); Text(verbatim: "Pro").font(.nunito(size: 10, weight: .semibold)).fixedSize() }
+            .foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.45), in: Capsule()).accessibilityHidden(true)
     }
 }
 

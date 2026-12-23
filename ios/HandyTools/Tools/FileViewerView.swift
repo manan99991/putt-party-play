@@ -67,7 +67,8 @@ struct FileViewerView: View {
         let wasOpen = landed != nil
         landed = nil
         Task {
-            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: urls) }.value
+            let open = await LockedPDF.opened(urls)       // a PDF with a password asks for it here
+            let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: open) }.value
             last = g.files.count > 1 ? g.files : (g.source.map { [$0] } ?? urls)
             preparing = false
             // A sheet that was already up closes first; the new one opens once it has gone.

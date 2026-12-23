@@ -53,7 +53,7 @@ struct PDFProtectView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .toolFiles(isPresented: $showFiles, accepts: [.pdf]) { load($0) }
+        .toolFiles(isPresented: $showFiles, accepts: [.pdf], keepLocked: true) { load($0) }
         .onChange(of: mode) { _, _ in errorText = nil }
         .onChange(of: prot) { _, _ in refreshPreview() }
         .onChange(of: useMark) { _, _ in refreshPreview() }

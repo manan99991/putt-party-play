@@ -91,7 +91,7 @@ import ImageIO
     }
 
     /// The screen on top once nothing is opening or closing (a second and a half at most).
-    private static func settled() async -> (UIViewController, UIWindow)? {
+    static func settled() async -> (UIViewController, UIWindow)? {
         for step in 0..<31 {
             let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else { return nil }

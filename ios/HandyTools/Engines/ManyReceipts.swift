@@ -26,6 +26,15 @@ import Vision
     var left: Int { found.filter { $0 == .waiting }.count }
     var ready: [SmartReceipts.Entry] { entries.filter(\.ready) }
     var unread: Int { found.filter { $0 == .unread }.count }
+    /// Which photos couldn't be read, by their place in what was given, and a small picture of each.
+    var unreadPhotos: [Int] { found.indices.filter { found[$0] == .unread || (!reading && found[$0] == .waiting) }.map { $0 + 1 } }
+    @Published private(set) var unreadThumbs: [Int: UIImage] = [:]
+    func showUnread() async {
+        for n in unreadPhotos where unreadThumbs[n] == nil {
+            let p = given[n - 1]
+            if let t = await OffPool.run({ ToolHandoff.image(p)?.resized(maxDimension: 160) }) { unreadThumbs[n] = t }
+        }
+    }
     var others: Int { found.filter { $0 == .other }.count }
     var twice: Int { found.filter { $0 == .twice }.count }
 

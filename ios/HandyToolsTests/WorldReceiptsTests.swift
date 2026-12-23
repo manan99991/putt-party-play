@@ -1,0 +1,72 @@
+import XCTest
+import PDFKit
+@testable import HandyTools
+
+/// Receipts as they're printed in twelve countries, and the faults Android's fresh-eyes tester found (23 Dec).
+@MainActor final class WorldReceiptsTests: XCTestCase {
+    private func day(_ y: Int, _ m: Int, _ d: Int) -> DateComponents { DateComponents(year: y, month: m, day: d) }
+    private func check(_ name: String, _ text: String, shop: String, total: Double, tax: Double?, date: (Int, Int, Int), money: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(DataGrab.looksLikeReceipt(text), "\(name): not seen as a receipt", file: file, line: line)
+        let r = DataGrab.receipt(text), c = r.date.map { Calendar.current.dateComponents([.year, .month, .day], from: $0) }
+        print("AUDIT| \(name): \(r.merchant) | \(r.total ?? -1) | tax \(r.tax ?? -1) | \(c.map { "\($0.year!)-\($0.month!)-\($0.day!)" } ?? "no date") | \(r.currency) | \(DataGrab.check(r) ?? "agrees") | \(r.items.map(\.0))")
+        XCTAssertTrue(r.merchant.localizedCaseInsensitiveContains(shop), "\(name): shop \(r.merchant)", file: file, line: line)
+        XCTAssertEqual(r.total ?? 0, total, accuracy: 0.001, "\(name): total", file: file, line: line)
+        if let tax { XCTAssertEqual(r.tax ?? 0, tax, accuracy: 0.001, "\(name): tax", file: file, line: line) }
+        XCTAssertEqual(c?.year, date.0, name, file: file, line: line); XCTAssertEqual(c?.month, date.1, "\(name): month", file: file, line: line); XCTAssertEqual(c?.day, date.2, "\(name): day", file: file, line: line)
+        XCTAssertEqual(r.currency.trimmingCharacters(in: .whitespaces), money, name, file: file, line: line)
+        XCTAssertNil(DataGrab.check(r), "\(name): \(DataGrab.check(r) ?? "")", file: file, line: line)
+    }
+
+    func testReceiptsFromTwelveCountries() {
+        check("Germany", "Bäckerei Lindenhof\nHauptstraße 12\nKASSENBON\nDatum: 05.12.2026  10:14\nRoggenbrot  4,20\nBrezel  1,10\nKaffee  3,40\nSUMME EUR  8,70\nBar  10,00\nRückgeld  1,30\ninkl. 7% MwSt  0,57", shop: "Lindenhof", total: 8.70, tax: 0.57, date: (2026, 12, 5), money: "€")
+        check("France", "BOULANGERIE DU PARC\nTicket de caisse\nLe 05/12/2026\nBaguette  1,30\nTarte aux pommes  1 012,50\nTotal TTC  1 013,80 €\ndont TVA 5,5%  52,85\nCarte bancaire  1 013,80", shop: "BOULANGERIE", total: 1013.80, tax: 52.85, date: (2026, 12, 5), money: "€")
+        check("Spain", "Mercado La Oliva\nFactura simplificada\nFecha: 05/12/2026\nPan  1,20\nQueso  6,30\nTotal a pagar  7,50 €\nIVA incluido 10%  0,68\nEfectivo  10,00\nCambio  2,50", shop: "Oliva", total: 7.50, tax: nil, date: (2026, 12, 5), money: "€")
+        check("Italy", "Trattoria Il Ponte\nDOCUMENTO COMMERCIALE\n05/12/2026 21:03\nRisotto  14,00\nAcqua  2,50\nTotale complessivo  16,50\ndi cui IVA  1,50\nPagamento elettronico  16,50\nEUR", shop: "Ponte", total: 16.50, tax: 1.50, date: (2026, 12, 5), money: "€")
+        check("Brazil", "Padaria Boa Vista\nCupom fiscal\nData: 05/12/2026\nPão francês  8,90\nSuco  12,00\nValor total R$ 20,90\nDinheiro  50,00\nTroco  29,10", shop: "Boa Vista", total: 20.90, tax: nil, date: (2026, 12, 5), money: "R$")
+        check("India", "Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nDate: 05/12/2026\nBasmati rice  ₹480.00\nGhee  ₹535.00\nSubtotal  ₹1,015.00\nCGST 2.5%  ₹25.38\nSGST 2.5%  ₹25.38\nTotal  ₹1,065.76", shop: "Annapurna", total: 1065.76, tax: 50.76, date: (2026, 12, 5), money: "₹")
+        check("India in Hindi", "शर्मा किराना स्टोर\nरसीद\nदिनांक: 05/12/2026\nचावल  ₹400.00\nदाल  ₹240.00\nकुल  ₹640.00\nनकद  ₹700.00\nवापसी  ₹60.00", shop: "शर्मा", total: 640, tax: nil, date: (2026, 12, 5), money: "₹")
+        check("Japan", "さくら書店\n領収書\n2026年12月05日\nノート  ¥380\nペン  ¥600\n合計  ¥980\n内消費税等  ¥89\nお預り  ¥1,000\nお釣り  ¥20", shop: "さくら書店", total: 980, tax: 89, date: (2026, 12, 5), money: "¥")
+        check("China", "春风超市\n购物小票\n日期: 2026-12-05\n牛奶  12.50\n面包  8.00\n合计  ¥20.50\n微信支付  20.50", shop: "春风超市", total: 20.50, tax: nil, date: (2026, 12, 5), money: "¥")
+        check("United Kingdom", "Harbour Tea Rooms\nVAT No 123 4567 89\n05/12/2026\nCream tea  £9.50\nScone  £3.25\nTotal  £12.75\nCard  £12.75", shop: "Harbour", total: 12.75, tax: nil, date: (2026, 12, 5), money: "£")
+        check("Switzerland", "Café Seeblick\nQuittung\nDatum 05.12.2026\nFondue  1'020.00\nTee  6.50\nTotal CHF  1'026.50\nMwSt 8.1%  76.92", shop: "Seeblick", total: 1026.50, tax: 76.92, date: (2026, 12, 5), money: "CHF")
+        check("United States", "Prairie Diner\n12/05/2026\nPancakes  $9.00\nCoffee  $3.00\nSubtotal  $12.00\nTax  $0.96\nTip  $2.00\nTotal  $14.96", shop: "Prairie", total: 14.96, tax: 0.96, date: (2026, 12, 5), money: "$")
+    }
+
+    // MARK: the rupee sign
+
+    private func bill(_ a: String, _ b: String, _ sub: String, _ c: String, _ total: String) -> String { "Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nDate: 05/12/2026\nBasmati rice  \(a)\nGhee  \(b)\nSubtotal  \(sub)\nCGST 2.5%  \(c)\nSGST 2.5%  \(c)\nTotal  \(total)" }
+    func testARupeeSignReadAsALetterOrASevenNeverChangesTheMoney() {
+        for t in [bill("F480.00", "F535.00", "F1,015.00", "F25.38", "F1,065.76"), bill("7480.00", "7535.00", "71,015.00", "725.38", "71,065.76"), bill("₹480.00", "₹535.00", "₹1,015.00", "₹25.38", "71,065.76"),
+                  bill("₹480.00", "₹535.00", "₹1, 015.00", "₹25.38", "₹1, 065.76"), bill("Rs. 480.00", "Rs. 535.00", "Rs. 1,015.00", "Rs. 25.38", "Rs. 1,065.76"), bill("480.00", "535.00", "1,015.00", "25.38", "₹ 1,065.76")] {
+            let r = DataGrab.receipt(t); XCTAssertEqual(r.total ?? 0, 1065.76, accuracy: 0.001, t); XCTAssertNil(DataGrab.entryProblems(r).block, t)
+        }
+        XCTAssertEqual(DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nRice  7400.00\nDal  7240.00\nTotal  7640.00").total ?? 0, 640, accuracy: 0.001)
+        XCTAssertEqual(DataGrab.receipt("Annapurna Jewels\nGSTIN 27ABCDE1234F1Z5\nGold ring  ₹1,06,500.00\nBox  ₹76.00\nTotal  ₹1,06,576.00").total ?? 0, 106_576, accuracy: 0.001, "lakhs")
+        // Really seven thousand: the lines bear it out, so nothing is taken away.
+        let real = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nLamp  7000.00\nBulb  640.00\nTotal  7640.00"); XCTAssertEqual(real.total ?? 0, 7640, accuracy: 0.001); XCTAssertNil(DataGrab.check(real))
+        // Nothing to compare it with: kept as read, and never added without a look.
+        let alone = DataGrab.receipt("Annapurna Stores\nGSTIN 27ABCDE1234F1Z5\nTotal  7640.00\nCash"); XCTAssertTrue(alone.doubt); XCTAssertTrue(DataGrab.entryProblems(alone).block?.contains("Check this total") ?? false)
+    }
+    func testATotalItsLinesDontBearOutIsNotAddedUnseen() async {
+        let wrong = "Prairie Diner\n12/05/2026\nPancakes  9.00\nCoffee  3.00\nSubtotal  1,012.00\nTotal  65.76"
+        guard case .failure(.invalid(let why)) = await ChainRunner.apply(ChainStep(block: .expenseRow, settings: [:]), to: .text(wrong)) else { return XCTFail("added without a word") }
+        XCTAssertTrue(why.contains(L("Check this total.")), why)
+        guard case .success = await ChainRunner.apply(ChainStep(block: .expenseRow, settings: [:]), to: .text("Prairie Diner\n12/05/2026\nPancakes  9.00\nCoffee  3.00\nCoupon  -2.00\nTotal  10.00")) else { return XCTFail("a coupon isn't a mistake") }
+    }
+
+    // MARK: tables, locked and empty files
+
+    func testAScreenshotsClockAndTitleArentRows() {
+        let t = "9:41  5G  87%\nWeekly stock\nItem  Qty  Price\nApples  12  3.40\nPears  8  2.10\nPlums  20  5.00\nPage 1"
+        XCTAssertEqual(DataGrab.tableRows(t).rows, [["Item", "Qty", "Price"], ["Apples", "12", "3.40"], ["Pears", "8", "2.10"], ["Plums", "20", "5.00"]])
+        XCTAssertTrue(DataGrab.tableCSV(t).hasPrefix("Item,Qty,Price")); XCTAssertEqual(DataGrab.tableRows("Milk\nEggs\nBread").rows.count, 3, "a plain list keeps its lines")
+    }
+    func testALockedPDFOpensWithItsPassword() throws {
+        let page = SampleAssets.receipt(); var o = DocEngine.PDFOptions(); o.searchable = false
+        let locked = try XCTUnwrap(PDFSecure.protect(XCTUnwrap(DocEngine.pdf(images: [page], ocr: [nil], options: o)), password: "plum42"))
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("statement-\(UUID().uuidString.prefix(4)).pdf"); try locked.write(to: u)
+        XCTAssertTrue(LockedPDF.isLocked(u)); XCTAssertNil(LockedPDF.unlocked(u, "wrong"))
+        let open = try XCTUnwrap(LockedPDF.unlocked(u, "plum42")); XCTAssertFalse(LockedPDF.isLocked(open)); XCTAssertEqual(PDFDocument(url: open)?.pageCount, 1); XCTAssertEqual(open.lastPathComponent, u.lastPathComponent)
+        XCTAssertTrue(LockedPDF.isLocked(u), "the original stays as it was")
+    }
+}

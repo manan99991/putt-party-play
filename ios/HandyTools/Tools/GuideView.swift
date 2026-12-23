@@ -131,6 +131,10 @@ struct GuideView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
+                if emptyFile {
+                    Label(L("This file is empty: there is nothing in it. Ask for it to be sent again, or pick another copy."), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-empty")
+                }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 if isPhotos || receipts.count > 1, !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
@@ -229,6 +233,7 @@ struct GuideView: View {
 
     /// The thing that was handed over: its picture, its name, its size and type. Tap it to read, play or scroll the
     /// whole thing in File Opener — even when no other app on the phone opens it.
+    private var emptyFile: Bool { given.files.count <= 1 && given.source.map { (try? FileManager.default.attributesOfItem(atPath: $0.path)[.size] as? Int) == 0 } ?? false }
     private var fileCard: some View {
         let look = HeldFacts.symbol(given.payload)
         let canOpen = !isPhoto && given.payload.kind != .text
@@ -571,9 +576,12 @@ struct OptionRow: View {
             }
             .frame(width: side, height: side)
             VStack(alignment: .leading, spacing: 3) {
-                Text(Guide.title(option, count: count, kind: kind)).font(big ? HandyFont.cardTitle : HandyFont.bodyStrong)
-                    .foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(Guide.title(option, count: count, kind: kind)).font(big ? HandyFont.cardTitle : HandyFont.bodyStrong)
+                        .foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if case .tool(let id) = option, ProTag.shows(id) { ProTag() }
+                }
                 Text(L(Guide.gets(option, kind: kind))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 if let snippet, !snippet.isEmpty {
@@ -597,6 +605,7 @@ struct OptionRow: View {
 
     private var accessibilityText: String {
         var parts = [Guide.title(option, count: count, kind: kind), L(Guide.gets(option, kind: kind))]
+        if case .tool(let id) = option, ProTag.shows(id) { parts.append("Pro") }
         if let snippet, !snippet.isEmpty { parts.append(snippet) }
         return parts.joined(separator: ". ")
     }

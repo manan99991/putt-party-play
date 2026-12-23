@@ -24,6 +24,7 @@ enum ReceiptAI {
     }
     private static func reading(_ text: String, timeout: TimeInterval) async -> DataGrab.Receipt {
         let rules = DataGrab.receipt(text)
+        // The model may only pick what is printed: with the numbers written one way and no currency sign taken for a digit.
         #if canImport(FoundationModels)
         if #available(iOS 26, *), AIEngine.isAvailable || Deadline.hanging.contains(.intelligence), let ai = await model(text, timeout: timeout) {
             return merge(rules: rules, ai: ai, text: text)
@@ -57,8 +58,9 @@ enum ReceiptAI {
     /// The model wins where it's grounded and the rules disagree or found nothing; the rules keep what the model missed.
     static func merge(rules: DataGrab.Receipt, ai: Reading, text: String) -> DataGrab.Receipt {
         var r = rules
-        let printed = printedAmounts(text)
-        if isPrinted(ai.total, in: printed), let t = ai.total, t > 0 {
+        let printed = printedAmounts(ReceiptWords.prepared(text))
+        if DataGrab.agrees(rules) { /* the lines bear the rules' total out: the model doesn't change it */ }
+        else if isPrinted(ai.total, in: printed), let t = ai.total, t > 0 {
             // Keep the rules' total only when the model's is the cash handed over (rules total + change also printed).
             r.total = t
         }
@@ -70,7 +72,7 @@ enum ReceiptAI {
         if !shop.isEmpty, text.lowercased().replacingOccurrences(of: " ", with: "").contains(shop.lowercased().replacingOccurrences(of: " ", with: "").prefix(12)) {
             r.merchant = shop
         }
-        if r.date == nil, !ai.date.isEmpty { r.date = DataGrab.printedDates(in: ai.date).first ?? DataGrab.calendarDates(in: ai.date).first }
+        if r.date == nil, !ai.date.isEmpty { r.date = DataGrab.printedDates(in: ai.date, dayFirst: DataGrab.numericDateOrder(in: text) ?? ReceiptWords.dayFirst(text)).first ?? DataGrab.calendarDates(in: ai.date).first }
         // Items: the model's list when its prices are all printed and it found more lines than the rules did.
         let grounded = ai.items.filter { isPrinted($0.1, in: printed) && !$0.0.trimmingCharacters(in: .whitespaces).isEmpty }
         if grounded.count == ai.items.count, grounded.count > r.items.count {

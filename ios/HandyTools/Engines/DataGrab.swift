@@ -15,6 +15,8 @@ enum DataGrab {
         var payment = ""         // how it was paid, when the receipt says
         var taxRate: Double?     // e.g. 6.25 for "Sales Tax 6.25%"
         var lines: [Line] = []
+        var off = 0.0            // discounts taken off the lines
+        var doubt = false        // the total may begin with a misread currency sign, and nothing on the receipt settles it
         static func == (a: Receipt, b: Receipt) -> Bool { a.merchant == b.merchant && a.total == b.total && a.items.map(\.0) == b.items.map(\.0) }
     }
     struct Card: Equatable { var name = ""; var title = ""; var company = ""; var phones: [String] = []; var emails: [String] = []; var website = ""; var address = "" }
@@ -22,7 +24,8 @@ enum DataGrab {
 
     // MARK: detect
 
-    static func detect(_ text: String) -> Kind {
+    static func detect(_ given: String) -> Kind {
+        let text = ReceiptWords.prepared(given)
         let lower = text.lowercased()
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let moneyLines = lines.filter { $0.range(of: moneyPattern, options: .regularExpression) != nil }.count
@@ -76,7 +79,34 @@ enum DataGrab {
         return out
     }
 
-    static func receipt(_ text: String) -> Receipt {
+    /// The receipt as read, in whatever language it's printed. On a rupee receipt whose numbers don't agree, a "7" in front of an amount may
+    /// be the ₹ sign: the reading in which the lines, the tax and the total agree is the right one, and without one the total is doubted.
+    static func receipt(_ given: String) -> Receipt {
+        let text = ReceiptWords.prepared(given)
+        var r = parsed(text)
+        let sevens = ReceiptWords.sevens(text)
+        if !sevens.isEmpty {
+            if agrees(r) { /* the lines bear it out as printed */ }
+            else if sevens.count <= 7, let better = (1..<(1 << sevens.count)).sorted(by: { $0.nonzeroBitCount > $1.nonzeroBitCount }).lazy
+                .map({ m in parsed(ReceiptWords.without(sevens.indices.filter { m >> $0 & 1 == 1 }.map { sevens[$0] }, in: text)) }).first(where: agrees) { r = better }
+            else if sevens.count > 7, case let all = parsed(ReceiptWords.without(sevens, in: text)), agrees(all) { r = all }
+            else if let t = r.total, String(format: "%.2f", t).hasPrefix("7") { r.doubt = true }
+        }
+        if let c = ReceiptWords.currency(given) { r.currency = c }
+        return r
+    }
+    /// Something on the receipt bears the total out: the lines add up to it, or the subtotal and tax do.
+    static func agrees(_ r: Receipt) -> Bool {
+        guard let t = r.total, t > 0 else { return false }
+        let items = r.lines.map(\.amount).reduce(0, +), extra = (r.tax ?? 0) + (r.tip ?? 0)
+        let near = { (a: Double) in abs(a - t) <= 0.02 }
+        if !r.lines.isEmpty { return near(items) || near(items + extra) || near(items - r.off) || near(items - r.off + extra) || abs(items + extra - r.off - t) <= 0.5 && isWhole(t) }
+        if let s = r.subtotal { return near(s + extra) || near(s + extra - r.off) }
+        return false
+    }
+    private static func isWhole(_ t: Double) -> Bool { abs(t - t.rounded()) < 0.001 }     // rounded to a full rupee, yen or franc at the till
+
+    private static func parsed(_ text: String) -> Receipt {
         var r = Receipt()
         let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let flat = lines.map { ocrDigits(columns($0).joined(separator: " ")) }
@@ -104,7 +134,7 @@ enum DataGrab {
         // Day or month first? A date on the receipt that can only be one way decides (26/02/2019 → day first);
         // else where the receipt is from (ringgit, GST, VAT, pounds, euros, rupees print day first).
         let order = numericDateOrder(in: text)
-        let dayFirst: Bool? = order ?? (text.range(of: #"\bRM\s?\d|SDN\.?\s?BHD|\bGST\b|\bVAT\b|£|€|₹|\bS/B\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? true : nil)
+        let dayFirst: Bool? = order ?? (text.range(of: #"\bRM\s?\d|SDN\.?\s?BHD|\bGST\b|\bVAT\b|£|€|₹|\bS/B\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? true : ReceiptWords.dayFirst(text))
         func receiptDates(_ l: String) -> [Date] {
             let printed = printedDates(in: l, dayFirst: dayFirst)
             return printed.isEmpty ? calendarDates(in: l) : printed
@@ -160,6 +190,8 @@ enum DataGrab {
                 r.tax = (r.tax ?? 0) + amt
                 if let rate { r.taxRate = Double(rate.replacingOccurrences(of: "%", with: "").replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)) }
             }
+            else if lowLabel.range(of: #"^\W*(discounts?|coupons?|savings?|you saved|less)\b"#, options: .regularExpression) != nil { r.off += abs(amt); continue }
+            else if lowLabel.range(of: #"^\W*rounding\b"#, options: .regularExpression) != nil { continue }
             else if lowLabel.range(of: #"\b(tip|gratuity)\b"#, options: .regularExpression) != nil { r.tip = amt }
             else if lowLabel.range(of: #"\btotal\b.*\b(due|payable)\b"#, options: .regularExpression) != nil, amt > 0 { strongTotal = max(strongTotal ?? 0, amt) }
             else if lowLabel.range(of: #"\b(balance due|balance|amount due)\b"#, options: .regularExpression) != nil { if amt > 0 { balance = amt } }
@@ -254,11 +286,13 @@ enum DataGrab {
 
     /// A plain sentence when the numbers on the receipt don't agree, so a misread is caught before it's filed.
     static func check(_ r: Receipt) -> String? {
+        if r.doubt { return "Check this total: the currency sign may have been read as a 7. Compare it with the receipt." }
+        if agrees(r) { return nil }
         let items = r.lines.map(\.amount).reduce(0, +)
         func money(_ v: Double) -> String { String(format: "%@%.2f", r.currency.isEmpty ? "" : r.currency, v) }
         if !r.lines.isEmpty, let s = r.subtotal, abs(items - s) > 0.02 { return "The items add up to \(money(items)), but the subtotal says \(money(s)). Check the lines below against the photo." }
         if let s = r.subtotal, let t = r.total, abs(s + (r.tax ?? 0) + (r.tip ?? 0) - t) > 0.02 { return "Subtotal plus tax comes to \(money(s + (r.tax ?? 0) + (r.tip ?? 0))), but the total says \(money(t))." }
-        if r.subtotal == nil, r.tax == nil, !r.lines.isEmpty, let t = r.total, abs(items - t) > 0.02 { return "The items add up to \(money(items)), but the total says \(money(t))." }
+        if r.subtotal == nil, !r.lines.isEmpty, let t = r.total, abs(items - t) > 0.02 { return "The items add up to \(money(items)), but the total says \(money(t))." }
         return nil
     }
 
@@ -291,7 +325,8 @@ enum DataGrab {
     /// One row for an expense sheet.
     /// Reads like a receipt or invoice: at least two money amounts and a total, tax, paid or card line — and not a
     /// weekly board (day names across the top).
-    static func looksLikeReceipt(_ text: String) -> Bool {
+    static func looksLikeReceipt(_ given: String) -> Bool {
+        let text = ReceiptWords.prepared(given)
         let lines = text.split(whereSeparator: \.isNewline).map(String.init)
         let money = lines.filter { $0.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }.count
         let low = text.lowercased()
@@ -729,10 +764,19 @@ enum DataGrab {
     /// The table as rows of cells, every row padded to the same width — what the grid preview and the
     /// Excel export use. `ragged` counts rows that had fewer cells than the widest row.
     static func tableRows(_ text: String) -> (rows: [[String]], ragged: Int) {
-        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        let rows = tableCells(text)
         let width = rows.map(\.count).max() ?? 0
         let ragged = rows.filter { $0.count < width }.count
         return (rows.map { $0 + Array(repeating: "", count: max(0, width - $0.count)) }, ragged)
+    }
+    /// The table's own lines. What stands above a table with columns (the phone's clock, a page's title) and below it (a page number) isn't a
+    /// row of it: a line there with one cell is left out. A list with one column keeps every line.
+    static func tableCells(_ text: String) -> [[String]] {
+        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        func clock(_ r: [String]) -> Bool { r[0].range(of: #"^\d{1,2}:\d{2}(\s?[AP]M)?$"#, options: [.regularExpression, .caseInsensitive]) != nil && r.dropFirst().allSatisfy { $0.count <= 5 } }
+        let wide = rows.filter { $0.count >= 2 && !clock($0) }.count
+        guard wide >= 2, wide * 2 > rows.count, let first = rows.firstIndex(where: { $0.count >= 2 && !clock($0) }), let last = rows.lastIndex(where: { $0.count >= 2 }) else { return rows }
+        return Array(rows[first...last])
     }
 
     /// Receipt lines as spreadsheet rows (header first), money as plain numbers.
@@ -763,7 +807,7 @@ enum DataGrab {
         tableRows(text).rows.map { $0.map { $0.replacingOccurrences(of: #"[\t\r\n]+"#, with: " ", options: .regularExpression) }.joined(separator: "\t") }.joined(separator: "\n")
     }
     static func tableCSV(_ text: String) -> String {
-        let rows = text.split(whereSeparator: \.isNewline).map { columns(String($0)) }.filter { !$0.isEmpty }
+        let rows = tableCells(text)
         let width = rows.map(\.count).max() ?? 0
         return rows.map { r in (r + Array(repeating: "", count: max(0, width - r.count))).map(csv).joined(separator: ",") }.joined(separator: "\n")
     }

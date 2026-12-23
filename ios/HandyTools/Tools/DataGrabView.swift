@@ -80,7 +80,7 @@ struct DataGrabView: View {
                 // Row by row, so prices stay with their items and a card's two columns stay apart.
                 let box = UncheckedImage(img)
                 let s = await Task.detached(priority: .userInitiated) { () -> String in
-                    let ocr = DocEngine.recognize(box.image.normalizedUp())
+                    let ocr = ChainText.readDocument(box.image.normalizedUp())       // a screenshot's clock and battery are left out
                     let t = ChainRunner.rows(ocr).trimmingCharacters(in: .whitespacesAndNewlines)
                     DataGrab.rememberHeights(t, Dictionary(ocr.map { ($0.text, $0.box.height) }, uniquingKeysWith: max))
                     return t

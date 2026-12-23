@@ -67,6 +67,17 @@ struct ManyReceiptsView: View {
                 note("arrow.clockwise", missed == 1 ? L("1 photo couldn't be read just now.") : String(format: L("%d photos couldn't be read just now."), missed))
                 if !model.reading { Button(L("Try again")) { model.tryAgain() }.compactButton().accessibilityIdentifier("receipts-try") }
             }
+            if !model.reading {
+                HandyFlow(spacing: HandySpacing.s8) {
+                    ForEach(model.unreadPhotos, id: \.self) { n in
+                        VStack(spacing: 2) {
+                            if let t = model.unreadThumbs[n] { Image(uiImage: t).resizable().scaledToFill().frame(width: 52, height: 64).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).accessibilityHidden(true) }
+                            Text(String(format: L("Photo %d"), n)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        }.accessibilityIdentifier("receipts-unread-\(n)")
+                    }
+                }
+                .task(id: model.unreadPhotos) { await model.showUnread() }
+            }
         }
         if model.entries.isEmpty, !model.reading { EmptyState(icon: "receipt", line: "No receipts here", sub: "Go back to see what else you can do with these photos.") }
     }
