@@ -1,796 +1,262 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ToolsBOnDeviceTest:
-INSTRUMENTATION_STATUS: test=severalRecordingsAreNamedInOneList
+com.handytools.app.SpeechOnDeviceTest:
+INSTRUMENTATION_STATUS: test=theSpokenLanguageIsPickedAndUsed
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=severalRecordingsAreNamedInOneList
+INSTRUMENTATION_STATUS: test=theSpokenLanguageIsPickedAndUsed
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
+INSTRUMENTATION_STATUS: test=theWordsAreKeptHoweverTheReaderHandsThemOver
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingIsNotFrom1904
+INSTRUMENTATION_STATUS: test=theWordsAreKeptHoweverTheReaderHandsThemOver
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS: test=meetingNotesSaysWhatStoppedIt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aScamsAnswerIsOnScreen
+INSTRUMENTATION_STATUS: test=meetingNotesSaysWhatStoppedIt
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=milesCanBeKilometresAtYourOwnRate
+INSTRUMENTATION_STATUS: test=voiceSaysWhatStoppedIt
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=milesCanBeKilometresAtYourOwnRate
+INSTRUMENTATION_STATUS: test=voiceSaysWhatStoppedIt
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theInvoiceCarriesYourLogo
+INSTRUMENTATION_STATUS: test=aMeetingsToDosBecomeReminders
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.SpeechOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theInvoiceCarriesYourLogo
+INSTRUMENTATION_STATUS: test=aMeetingsToDosBecomeReminders
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
+com.handytools.app.CutoutOnDeviceTest:
+INSTRUMENTATION_STATUS: test=aCatWaitsForTheDownloadAndIsThenCutOut
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aThingTakenOffTheListCanComeBack
+INSTRUMENTATION_STATUS: test=aCatWaitsForTheDownloadAndIsThenCutOut
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS: test=theRoughStickerIsThereAtOnceAndTheBetterOneFollows
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aCardKeepsItsEmail
+INSTRUMENTATION_STATUS: test=theRoughStickerIsThereAtOnceAndTheBetterOneFollows
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
+INSTRUMENTATION_STATUS: test=crumbsGo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theComicFillsItsFrame
+INSTRUMENTATION_STATUS: test=crumbsGo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS: test=withoutTheDownloadAPetIsRough
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theAccidentReportSaysWhatIsMissing
+INSTRUMENTATION_STATUS: test=withoutTheDownloadAPetIsRough
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
+INSTRUMENTATION_STATUS: test=theSceneIsDrawnWithTheRoughOneAndAgainWithTheBetter
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingIsKeptAsSoonAsItStops
+INSTRUMENTATION_STATUS: test=theSceneIsDrawnWithTheRoughOneAndAgainWithTheBetter
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theAccidentReportIsKeptAndTheLastOneComesBack
+INSTRUMENTATION_STATUS: test=aFaultIsTriedAgain
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportIsKeptAndTheLastOneComesBack(ToolsBOnDeviceTest.kt:332)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theAccidentReportIsKeptAndTheLastOneComesBack(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportIsKeptAndTheLastOneComesBack(ToolsBOnDeviceTest.kt:332)
-
-INSTRUMENTATION_STATUS: test=theAccidentReportIsKeptAndTheLastOneComesBack
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFaultIsTriedAgain
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theListsInInvoicesAndThePriceListAreSolid
+INSTRUMENTATION_STATUS: test=nothingThereIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theListsInInvoicesAndThePriceListAreSolid
+INSTRUMENTATION_STATUS: test=nothingThereIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
+INSTRUMENTATION_STATUS: test=eachEndingHasItsOwnWords
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStickerOfACatOrTheTruth
+INSTRUMENTATION_STATUS: test=eachEndingHasItsOwnWords
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=everyInstrumentTheIPhoneTunes
+INSTRUMENTATION_STATUS: test=noDownloadIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=everyInstrumentTheIPhoneTunes
+INSTRUMENTATION_STATUS: test=noDownloadIsSaidSo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCameraShowsColoursPutRight
+INSTRUMENTATION_STATUS: test=whoeverLeftIsToldAndTheNoticeOpensThePage
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=15
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCameraShowsColoursPutRight
+INSTRUMENTATION_STATUS: test=whoeverLeftIsToldAndTheNoticeOpensThePage
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
+INSTRUMENTATION_STATUS: test=aFaultIsNotNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=16
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRecordingMadeInAnotherToolIsKeptToo
+INSTRUMENTATION_STATUS: test=aFaultIsNotNothing
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoOfAPriceListIsTypedIn
+INSTRUMENTATION_STATUS: test=withNothingToShowItWaitsAndSaysSo
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=17
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoOfAPriceListIsTypedIn
+INSTRUMENTATION_STATUS: test=withNothingToShowItWaitsAndSaysSo
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theListInTheVaultIsSolid
+INSTRUMENTATION_STATUS: test=aPersonDoesNotWait
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.CutoutOnDeviceTest
 INSTRUMENTATION_STATUS: current=18
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListInTheVaultIsSolid(ToolsBOnDeviceTest.kt:412)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theListInTheVaultIsSolid(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListInTheVaultIsSolid(ToolsBOnDeviceTest.kt:412)
-
-INSTRUMENTATION_STATUS: test=theListInTheVaultIsSolid
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theCartIsStillThereAndTheInventoryIsASheet
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: numtests=18
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theCartIsStillThereAndTheInventoryIsASheet
+INSTRUMENTATION_STATUS: test=aPersonDoesNotWait
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theMilesGoOutAsExcel
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theMilesGoOutAsExcel
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStickerOfAPerson
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStickerOfAPerson
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Convert' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:222)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aLongJobCanBeStopped(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Convert' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:222)
-
-INSTRUMENTATION_STATUS: test=aLongJobCanBeStopped
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=subscriptionsKeepTheirOwnPrices
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aLetterIsReadInOrder
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aMenuIsTranslatedFromItsOwnLanguage
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theFaceEmojiIsWhole
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to perform text input.
-Can't retrieve node at index '0' of 'SetText is defined'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:114)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:108)
-	at androidx.compose.ui.test.TextActionsKt.performTextReplacement(TextActions.kt:73)
-	at com.handytools.app.ToolsBOnDeviceTest.type(ToolsBOnDeviceTest.kt:94)
-	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:173)
-
-INSTRUMENTATION_STATUS: stream=
-Error in termsSayThePriceCanGoUp(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.AssertionError: Failed to perform text input.
-Can't retrieve node at index '0' of 'SetText is defined'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:114)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:108)
-	at androidx.compose.ui.test.TextActionsKt.performTextReplacement(TextActions.kt:73)
-	at com.handytools.app.ToolsBOnDeviceTest.type(ToolsBOnDeviceTest.kt:94)
-	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:173)
-
-INSTRUMENTATION_STATUS: test=termsSayThePriceCanGoUp
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=28
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aVeryLargeTotalStandsClear
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoTakenOutOfACollageGoesBack
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=29
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.aPhotoTakenOutOfACollageGoesBack(ToolsBOnDeviceTest.kt:357)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aPhotoTakenOutOfACollageGoesBack(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.aPhotoTakenOutOfACollageGoesBack(ToolsBOnDeviceTest.kt:357)
-
-INSTRUMENTATION_STATUS: test=aPhotoTakenOutOfACollageGoesBack
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aNearlyFullPhoneStillGetsTheFacts
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=30
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aNearlyFullPhoneStillGetsTheFacts
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=someonePutInAScene
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=31
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 150000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:124)
-
-INSTRUMENTATION_STATUS: stream=
-Error in someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 150000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:124)
-
-INSTRUMENTATION_STATUS: test=someonePutInAScene
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=32
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=32
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Record' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:133)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aRecordingLeftHalfwayIsKept(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Record' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:133)
-
-INSTRUMENTATION_STATUS: test=aRecordingLeftHalfwayIsKept
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=33
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=theListsInContactsAreSolid
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=33
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListsInContactsAreSolid(ToolsBOnDeviceTest.kt:424)
-
-INSTRUMENTATION_STATUS: stream=
-Error in theListsInContactsAreSolid(com.handytools.app.ToolsBOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListsInContactsAreSolid(ToolsBOnDeviceTest.kt:424)
-
-INSTRUMENTATION_STATUS: test=theListsInContactsAreSolid
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=34
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aListOfLanguagesCanBeRead
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=34
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'To' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aListOfLanguagesCanBeRead(ToolsBOnDeviceTest.kt:194)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aListOfLanguagesCanBeRead(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'To' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aListOfLanguagesCanBeRead(ToolsBOnDeviceTest.kt:194)
-
-INSTRUMENTATION_STATUS: test=aListOfLanguagesCanBeRead
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=35
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=parkingIsOnePageAndTheSavedSpotIsKept
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ToolsBOnDeviceTest
-INSTRUMENTATION_STATUS: current=35
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=35
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'gps-walk')
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.ToolsBOnDeviceTest.parkingIsOnePageAndTheSavedSpotIsKept(ToolsBOnDeviceTest.kt:276)
-
-INSTRUMENTATION_STATUS: stream=
-Error in parkingIsOnePageAndTheSavedSpotIsKept(com.handytools.app.ToolsBOnDeviceTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'gps-walk')
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.ToolsBOnDeviceTest.parkingIsOnePageAndTheSavedSpotIsKept(ToolsBOnDeviceTest.kt:276)
-
-INSTRUMENTATION_STATUS: test=parkingIsOnePageAndTheSavedSpotIsKept
-INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_RESULT: stream=
 
-Time: 600.058
-There were 10 failures:
-1) theAccidentReportIsKeptAndTheLastOneComesBack(com.handytools.app.ToolsBOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theAccidentReportIsKeptAndTheLastOneComesBack(ToolsBOnDeviceTest.kt:332)
-2) theListInTheVaultIsSolid(com.handytools.app.ToolsBOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListInTheVaultIsSolid(ToolsBOnDeviceTest.kt:412)
-3) aLongJobCanBeStopped(com.handytools.app.ToolsBOnDeviceTest)
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Convert' (ignoreCase: false)'
-There are no existing nodes for that selector.
+Time: 92.261
 
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.aLongJobCanBeStopped(ToolsBOnDeviceTest.kt:222)
-4) termsSayThePriceCanGoUp(com.handytools.app.ToolsBOnDeviceTest)
-java.lang.AssertionError: Failed to perform text input.
-Can't retrieve node at index '0' of 'SetText is defined'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:114)
-	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:108)
-	at androidx.compose.ui.test.TextActionsKt.performTextReplacement(TextActions.kt:73)
-	at com.handytools.app.ToolsBOnDeviceTest.type(ToolsBOnDeviceTest.kt:94)
-	at com.handytools.app.ToolsBOnDeviceTest.termsSayThePriceCanGoUp(ToolsBOnDeviceTest.kt:173)
-5) aPhotoTakenOutOfACollageGoesBack(com.handytools.app.ToolsBOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.aPhotoTakenOutOfACollageGoesBack(ToolsBOnDeviceTest.kt:357)
-6) someonePutInAScene(com.handytools.app.ToolsBOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 150000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.someonePutInAScene(ToolsBOnDeviceTest.kt:124)
-7) aRecordingLeftHalfwayIsKept(com.handytools.app.ToolsBOnDeviceTest)
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Record' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aRecordingLeftHalfwayIsKept(ToolsBOnDeviceTest.kt:133)
-8) theListsInContactsAreSolid(com.handytools.app.ToolsBOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ToolsBOnDeviceTest.until(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.until$default(ToolsBOnDeviceTest.kt:91)
-	at com.handytools.app.ToolsBOnDeviceTest.theListsInContactsAreSolid(ToolsBOnDeviceTest.kt:424)
-9) aListOfLanguagesCanBeRead(com.handytools.app.ToolsBOnDeviceTest)
-java.lang.AssertionError: Failed to inject touch input.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'To' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:394)
-	at androidx.compose.ui.test.Actions_androidKt.performClickImpl(Actions.android.kt:20)
-	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:54)
-	at com.handytools.app.ToolsBOnDeviceTest.press(ToolsBOnDeviceTest.kt:93)
-	at com.handytools.app.ToolsBOnDeviceTest.aListOfLanguagesCanBeRead(ToolsBOnDeviceTest.kt:194)
-10) parkingIsOnePageAndTheSavedSpotIsKept(com.handytools.app.ToolsBOnDeviceTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'gps-walk')
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.ToolsBOnDeviceTest.parkingIsOnePageAndTheSavedSpotIsKept(ToolsBOnDeviceTest.kt:276)
-
-FAILURES!!!
-Tests run: 35,  Failures: 10
+OK (18 tests)
 
 
 INSTRUMENTATION_CODE: -1
