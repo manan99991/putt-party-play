@@ -1,0 +1,10 @@
+image/jpeg shared: 0
+holiday 13.jpg | 278 KB · JPG | holiday 14.jpg | 282 KB · JPG | holiday 15.jpg | 287 KB · JPG | holiday 16.jpg | 284 KB · JPG | holiday 17.jpg | 283 KB · JPG | holiday 18.jpg | 288 KB · JPG | holiday 19.jpg | 287 KB · JPG | holiday 20.jpg | 288 KB · JPG | {Do the other 10} | Do the other 10 | {Save or share all (20)} | Save or share all (20) | {Done} | Done
+image/jpeg shared: 0
+{Back} | Save a business card | {Scan cards with the camera} | Scan cards with the camera | {Choose card photos} | Choose card photos | My cards have a back side — pair them front, back | {My cards have a back side — pair them front, back} | Scan a whole stack in one go — each card becomes its own contact. | Where did you meet? | e.g. HIMSS conference, Chicago (optional) | Follow-up reminder | {None} | {Tomorrow} | {In 3 days} | {In a week, selected} | {In 2 weeks} | {The card} | Priya Raman | Senior Product Designer · Northwind Labs | ✕ | Priya Raman | Name | Senior Product Designer | Job title | Northwind Labs | Company
+image/jpeg shared: 0
+{Back} | Split a bill | Split a bill | Snap the receipt, send each share | {Take a photo} | Take a photo | {From Photos} | From Photos | Who's paying? Pick a person, then tap what they had. | Me | Friend | Add a name | {Add} | Brezel 4 x 0, 95 A | $3.80 | {Change Brezel 4 x 0, 95 A} | Käsekuchen Stück A | $3.60 | {Change Käsekuchen Stück A} | Milchkaffee groß B | $4.20 | {Change Milchkaffee groß B} | Vollkornbrot 750g A | $4.95 | {Change Vollkornbrot 750g A} | SUMME EUR | $16.55 | {Change SUMME EUR} | davon MwSt | $0.81 | {Change davon MwSt} | davon MwSt | $0.67 | {Change davon MwSt}
+image/jpeg shared: 0
+{Back} | Keep receipts | Save receipt | Bäckerei Löwenherz GmbH | Store | 58.03 | Total | {Date: Dec 23, 2026} | Date: Dec 23, 2026 | Warranty | {No warranty, selected} | {1 year} | {2 years} | {3 years} | Return window | {Not tracking, selected} | {14 days} | {30 days} | {60 days} | {90 days}
+
+[386 s]
