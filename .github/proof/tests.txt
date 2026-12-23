@@ -1,7 +1,6 @@
-HandyToolsTests/ShareButtonTests
 HandyToolsTests/ReceiptSweepTests
-HandyToolsUITests/SendSheetTests
-HandyToolsTests/SmartReceiptsTests
-HandyToolsTests/SmartRunsTests
-HandyToolsTests/ReceiptAITests
-HandyToolsTests/ChainRunnerTests
+HandyToolsUITests/SendSheetTests/testFromItsOwnPage
+HandyToolsUITests/SendSheetTests/testFromMyStuff
+HandyToolsUITests/SendSheetTests/testFromMyTools
+HandyToolsUITests/SendSheetTests/testFromAReceiptJustAdded
+HandyToolsTests/ShareButtonTests

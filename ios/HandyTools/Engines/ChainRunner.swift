@@ -2547,10 +2547,11 @@ enum RunningList {
             guard width <= 1 || f.count == width else { continue }
             if money {
                 if i >= old.count || old.isEmpty {
-                    f = ExpenseCheck.tidied(f, header: names, today: today); line = f.map(cell).joined(separator: ",")
+                    // Compared as it was read: a date we filled in ourselves mustn't make it look like another day's receipt.
                     let row = ExpenseCheck.row(f, header: names)
                     if have.contains(where: { ExpenseCheck.same($0, row) }) { continue }
                     have.append(row)
+                    f = ExpenseCheck.tidied(f, header: names, today: today); line = f.map(cell).joined(separator: ",")
                 } else { have.append(ExpenseCheck.row(f, header: names)) }
             }
             let key = f.map { $0.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "." } }.joined(separator: "|")

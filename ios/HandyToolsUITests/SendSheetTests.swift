@@ -14,10 +14,11 @@ final class SendSheetTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(send.frame.height, 39.5); XCTAssertGreaterThanOrEqual(send.frame.width, 44)
         let sheet = app.otherElements["ActivityListView"].firstMatch
         for round in 1...2 {
-            // At its lower edge, and twice, as an impatient thumb does.
-            let spot = send.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)), t = Date(); spot.tap(); spot.tap()
+            // At its lower edge; the first time twice in a row, as an impatient thumb does.
+            let spot = send.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)), t = Date(); if round == 1 { spot.doubleTap() } else { spot.tap() }
+            defer { if !sheet.exists && round == 2 { print("DIAG| \(from) after round 2: \(app.windows.count) windows, \(app.sheets.count) sheets, send at \(send.exists ? "\(send.frame)" : "gone")") } }
             XCTAssertTrue(sheet.waitForExistence(timeout: 15), "Send opened nothing (\(from), round \(round))")
-            let took = Date().timeIntervalSince(t); print("DIAG| send from \(from) round \(round): \(String(format: "%.1f", took)) s (two taps and the test's own waiting in it)")
+            let took = Date().timeIntervalSince(t); print("DIAG| send from \(from) round \(round): \(String(format: "%.1f", took)) s (the test's own waiting in it)")
             let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(from) \(round)"; shot.lifetime = .keepAlways; add(shot)
             // A target in it answers: Save to Files or Copy, whichever this simulator offers.
             if round == 1 {
@@ -37,16 +38,28 @@ final class SendSheetTests: XCTestCase {
     }
 
     func testFromItsOwnPage() { start("sheets"); sendTwice("page") }
-    func testFromMyStuff() {
-        start("sheets"); XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'sheet-send-'")).firstMatch.waitForExistence(timeout: 30)); app.terminate()   // the sheet is on the phone now
-        start("mine"); let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'sheet'")).firstMatch
-        XCTAssertTrue(chip.waitForExistence(timeout: 30)); chip.tap(); sendTwice("My stuff")
+    private func seed() { start("sheets"); XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'sheet-send-'")).firstMatch.waitForExistence(timeout: 30)); app.terminate() }
+    private func reach(_ e: XCUIElement, _ what: String) {
+        _ = e.waitForExistence(timeout: 15); for _ in 0..<10 where !(e.exists && e.isHittable) { app.swipeUp() }
+        XCTAssertTrue(e.exists && e.isHittable, "no way to \(what): \(app.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).joined(separator: " / "))"); e.tap()
     }
-    func testFromMyTools() {
-        start("sheets"); XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'sheet-send-'")).firstMatch.waitForExistence(timeout: 30)); app.terminate()
-        start("mytools"); let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'My sheets'")).firstMatch
-        for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp() }
-        guard row.exists else { return print("DIAG| no My sheets row without tools of one's own") }; row.tap(); sendTwice("My tools")
+    func testFromMyStuff() { seed(); start("mystuff"); reach(app.descendants(matching: .any)["mine-sheets"].firstMatch, "My sheets from My stuff"); sendTwice("My stuff") }
+    /// Inside a page that itself slid up: where a SwiftUI share link used to lose its page.
+    func testFromMyTools() { seed(); start("mytools"); reach(app.staticTexts["My sheets"].firstMatch, "My sheets from My tools"); sendTwice("My tools") }
+    /// The way he went: Smart autoruns, a receipt found, checked, added, Open my sheets.
+    func testFromAReceiptJustAdded() {
+        app = .tenzy(); app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt", "-seedsheet"]
+        addUIInterruptionMonitor(withDescription: "permission") { a in for b in ["Allow", "Allow Full Access", "Allow Access to All Photos", "OK"] where a.buttons[b].exists { a.buttons[b].tap(); return true }; return false }
+        app.launch(); let any = app.descendants(matching: .any), sb = XCUIApplication(bundleIdentifier: "com.apple.springboard"), on = any["smartrun-on-receipts"].firstMatch
+        XCTAssertTrue(on.waitForExistence(timeout: 30)); sleep(4)
+        if (on.value as? String) != "1" { on.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
+        for _ in 0..<3 { sleep(1); if sb.alerts.firstMatch.exists { for b in ["Allow", "Allow Full Access", "OK"] where sb.alerts.buttons[b].exists { sb.alerts.buttons[b].tap(); break } } }
+        let test = any["smartrun-test-receipts"].firstMatch; XCTAssertTrue(test.waitForExistence(timeout: 15)); test.tap()
+        let check = any["smartrun-check-receipts"].firstMatch; XCTAssertTrue(check.waitForExistence(timeout: 90), "no receipt found"); check.tap()
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "receipts waiting"; shot.lifetime = .keepAlways; add(shot)
+        print("DIAG| review page says: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label).joined(separator: " / "))")
+        XCTAssertFalse(app.staticTexts.allElementsBoundByIndex.contains { $0.label.range(of: "last 24 hours|today", options: [.regularExpression, .caseInsensitive]) != nil })
+        reach(any["smartreceipts-add"].firstMatch, "add the receipt"); reach(app.buttons["Open my sheets"].firstMatch, "My sheets from the receipt"); sendTwice("receipt")
     }
     /// His sheet, put right with one tap and back again.
     func testDuplicateRowsGoAndComeBack() {

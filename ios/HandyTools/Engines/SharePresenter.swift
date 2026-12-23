@@ -76,6 +76,10 @@ import ImageIO
             vc.completionWithItemsHandler = { kind, done, _, error in
                 Diagnostics.shared.crumb("share sheet: \(kind?.rawValue ?? "closed") done=\(done)\(error.map { " error \($0.localizedDescription)" } ?? "")")
             }
+            // A second tap of an impatient thumb lands on the dimmed page beside the sheet, where a tap means "close": it opened and
+            // went again in a blink. For its first second a tap there does nothing; after that it closes as it always does.
+            vc.isModalInPresentation = true
+            Task { @MainActor [weak vc] in try? await Task.sleep(for: .seconds(1)); vc?.isModalInPresentation = false }
             sheet = vc; handed = items
             top.present(vc, animated: true)
             try? await Task.sleep(for: .milliseconds(60))

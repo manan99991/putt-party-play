@@ -40,11 +40,15 @@ final class ReceiptSweepTests: XCTestCase {
     }
     private func run(_ photos: [SweepPhoto], reads: SmartReceipts.ReadCache = .init(nil), limits: PhotoSweep.Limits = .init(), cache: [String: PhotoFinder.Seen] = [:]) async -> (SmartReceipts.Found, (first: Double, gap: Double, finds: [(Double, String)], took: Double)) {
         let s = Seen(), r = await SmartReceipts.gather(photos, pdfs: [], limits: limits, cache: cache, reads: reads, found: { s.find($0) }, progress: { s.bar($0, $1) })
-        let v = s.result; print("SWEEP| took \(String(format: "%.1f", v.took)) s, first sign \(String(format: "%.2f", v.first)) s, longest still \(String(format: "%.1f", v.gap)) s, finds \(v.finds.map { "\($0.1) at \(String(format: "%.1f", $0.0))" }), still in iCloud \(r.inCloud.count)")
+        let v = s.result; print("DIAG| sweep took \(String(format: "%.1f", v.took)) s, first sign \(String(format: "%.2f", v.first)) s, longest still \(String(format: "%.1f", v.gap)) s, finds \(v.finds.map { "\($0.1) at \(String(format: "%.1f", $0.0))" }), still in iCloud \(r.inCloud.count)")
         return (r, v)
     }
 
     func testTwentyFivePhotosOnThePhoneInTenSeconds() async {
+        for (n, i) in [("photo", Self.scene), ("receipt", Self.pictures[0])] {   // where the time goes, one at a time
+            let t = Date(), s = await PhotoFinder.look(at: i.resized(maxDimension: 720), modified: 1, screenshot: false, sharper: { _ in nil }), a = Date(); _ = await OffPool.run { ChainText.documentText(i) }; let b = Date()
+            print("DIAG| one \(n): look \(String(format: "%.2f", a.timeIntervalSince(t))) s (\(s?.labels.count ?? -1) labels, \(s?.text.count ?? -1) letters), read in full \(String(format: "%.2f", b.timeIntervalSince(a))) s")
+        }
         let (r, v) = await run(library())
         XCTAssertEqual(Set(r.entries.compactMap(\.total)), [31.40, 18.75, 100.45]); XCTAssertEqual(r.inCloud, [])
         XCTAssertLessThan(v.first, 1, "nothing on the bar for a second"); XCTAssertLessThan(v.took, 10); XCTAssertLessThan(v.gap, 5); XCTAssertLessThan(v.finds.first?.0 ?? 99, v.took - 0.3, "the first find waited for the last photo")

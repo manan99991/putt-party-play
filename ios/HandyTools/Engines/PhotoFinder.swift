@@ -272,7 +272,9 @@ enum PhotoFinder {
             // Each look on its own (5 Dec): one batch meant that when the scene classifier couldn't load its model (it can't
             // in the simulator, and can fail on a phone short of memory), the text, face and code looks came back empty
             // too, so a business card or receipt photo scored zero and the autoruns found nothing.
-            for r in [cls, lines, face, code] as [VNRequest] { try? handler.perform([r]) }
+            for r in [lines, face, code] as [VNRequest] { try? handler.perform([r]) }
+            // A classifier that couldn't load isn't loaded again for every photo: that's most of a photo's time, for nothing.
+            if ClassifierState.shared.usable { do { try handler.perform([cls]); ClassifierState.shared.worked() } catch { ClassifierState.shared.failed() } }
             let labels = (cls.results ?? []).filter { $0.confidence > 0.25 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             // Only photos with real writing on them are read word by word — carefully, in whatever language it's in
             // (a Chinese menu read by the quick English-only pass came back empty).
@@ -364,4 +366,13 @@ enum PhotoFinder {
     }
 
     func stop() { task?.cancel() }
+}
+
+/// Whether the scene classifier works on this phone right now: after two failures in a row it's left alone for ten minutes.
+private final class ClassifierState: @unchecked Sendable {
+    static let shared = ClassifierState()
+    private let lock = NSLock(); private var fails = 0, until = Date.distantPast
+    var usable: Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until }
+    func worked() { lock.lock(); fails = 0; lock.unlock() }
+    func failed() { lock.lock(); fails += 1; if fails >= 2 { until = Date().addingTimeInterval(600); fails = 0 }; lock.unlock() }
 }

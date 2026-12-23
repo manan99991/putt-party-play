@@ -487,7 +487,6 @@ struct BuilderView: View {
     @State private var planning = false
     /// Filled by loadLists() once Home is up. Read here while the view was being made, they held the whole launch (22 Dec).
     @State private var sheets: [RunningList.Sheet] = []
-    @State private var showSheets = false
     @State private var history: [HistoryItem] = []
     private func loadLists() async { sheets = await RunningList.load(); history = await RunHistory.load() }
     @State private var showHistory = false
@@ -747,7 +746,6 @@ struct BuilderView: View {
                 }
             }
         }
-        .sheet(isPresented: $showSheets, onDismiss: { Task { await loadLists() } }) { NavigationStack { SheetsView() } }
         .sheet(isPresented: $showHistory, onDismiss: { Task { await loadLists() } }) { NavigationStack { HistoryView() } }
         .sheet(item: $inbox.offered) { c in
             NavigationStack { ToolImportSheet(chain: c, room: BuilderLimits.canSave(savedCount: mine.count, isPremium: storeState.isPremium)) { mine.append(c); persist(); note = "Added \(c.name)." } }
