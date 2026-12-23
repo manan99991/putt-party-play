@@ -116,11 +116,11 @@ jobs:
           adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton || true
           adb shell wm size; adb shell cmd overlay list | grep navbar
           adb install -r -g "$(find apks -name 'app-debug.apk')"; adb install -r -g "$(find apks -name 'app-debug-androidTest.apk')"
-          if [ "$S" = SpaceOnDeviceTest ]; then
+          if [ "$S" = SpaceOnDeviceTest ] || [ "$S" = HoldingOnDeviceTest ]; then
             sudo apt-get install -y ffmpeg >/dev/null 2>&1
             # Films as a phone makes them: a moving, detailed picture at a phone's own rate, with sound.
             for v in "film1080.mp4 1920x1080 45M 8" "film4k.mp4 3840x2160 90M 5"; do set -- $v
-              ffmpeg -v error -y -f lavfi -i "testsrc2=s=$2:r=30:d=$4,noise=alls=22:allf=t" -f lavfi -i "sine=440:d=$4" -c:v libx264 -preset veryfast -b:v $3 -minrate $3 -maxrate $3 -bufsize 20M -pix_fmt yuv420p -c:a aac -t $4 android/qa/audit/fixtures/$1; done
+              ffmpeg -v error -y -f lavfi -i "testsrc2=s=$2:r=30:d=$4,noise=alls=7:allf=t" -f lavfi -i "sine=440:d=$4" -c:v libx264 -preset veryfast -b:v $3 -minrate $3 -maxrate $3 -bufsize 20M -pix_fmt yuv420p -c:a aac -t $4 android/qa/audit/fixtures/$1; done
             ls -la android/qa/audit/fixtures/film*
           fi
           adb shell mkdir -p /data/local/tmp/audit; adb push android/qa/audit/fixtures /data/local/tmp/audit/ >/dev/null; adb push android/qa/audit/scripts /data/local/tmp/audit/ >/dev/null; adb shell chmod -R 755 /data/local/tmp/audit
