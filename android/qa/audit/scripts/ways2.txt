@@ -1,0 +1,96 @@
+start
+sleep 5
+tap Skip
+sleep 3
+shot home2
+type 0|sign a pdf
+sleep 2
+shot q-signapdf
+type 0|make video smaller
+sleep 2
+shot q-makevideosmaller
+type 0|warranty
+sleep 2
+shot q-warranty
+type 0|wifi
+sleep 2
+shot q-wifi
+type 0|track a bill
+sleep 2
+shot q-trackabill
+type 0|stitch screenshots
+sleep 2
+shot q-stitchscreenshots
+type 0|plan my day
+sleep 2
+shot q-planmyday
+type 0|medicine
+sleep 2
+shot q-medicine
+type 0|privacy scrubber
+sleep 2
+shot q-privacyscrubber
+type 0|photo studio
+sleep 2
+shot q-photostudio
+type 0|format fixer
+sleep 2
+shot q-formatfixer
+type 0|business card
+sleep 2
+shot q-businesscard
+type 0|search my photos
+sleep 2
+shot q-searchmyphotos
+type 0|zip
+sleep 2
+shot q-zip
+type 0|menu
+sleep 2
+shot q-menu
+type 0|duplicate photos
+sleep 2
+shot q-duplicatephotos
+===
+tool brief
+at 957|975
+sleep 2
+try Allow
+sleep 2
+whole b2-on
+try Test run
+sleep 6
+shade
+shot b2-shade
+at 540|700
+sleep 3
+shot b2-opened
+===
+pick form.pdf
+tool pdfform
+tap Choose a PDF
+sleep 5
+scroll down|2
+type 0|Sam Taylor
+back
+type 1|sam@example.com
+back
+sleep 1
+tap Fill & preview
+sleep 6
+shot f3-done
+tap Share
+sleep 3
+===
+pick card1.jpg
+sharein image/jpeg|card1.jpg
+sleep 5
+tap Turn a business card into a contact
+sleep 12
+whole rt-card
+===
+sharein application/pdf|contract.pdf
+sleep 5
+tap Shrink a PDF under 5 MB
+sleep 12
+whole rt-shrink
