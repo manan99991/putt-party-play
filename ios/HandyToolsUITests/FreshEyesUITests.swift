@@ -15,7 +15,7 @@ final class FreshEyesUITests: XCTestCase {
 
     private func unlock(via: String) throws {
         let app = try open("locked-letter.pdf", via: via), ask = app.alerts.firstMatch
-        XCTAssertTrue(ask.waitForExistence(timeout: 60), "\(via): the password wasn't asked for")
+        if !ask.waitForExistence(timeout: 60) { keep("not asked \(via) \(Int(Date().timeIntervalSince1970) % 100000)"); print("DIAG| alerts: none; on screen: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label))"); XCTFail("\(via): the password wasn't asked for") }
         XCTAssertTrue(ask.label.contains("This PDF is locked"), ask.label)
         let box = ask.secureTextFields.firstMatch; box.tap(); box.typeText("wrong"); sleep(1); keep("before Open \(via)"); print("DIAG| alerts: buttons \(ask.buttons.allElementsBoundByIndex.map { "\($0.label) \($0.frame) \($0.isHittable)" })"); ask.buttons["Open"].tap(); sleep(1); keep("after Open \(via)")
         let again = app.alerts["That password didn't open it"]; if !again.waitForExistence(timeout: 20) { keep("stuck \(via)"); print("DIAG| alerts: \(app.alerts.allElementsBoundByIndex.map(\.label)); on screen: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label))"); XCTFail("a wrong password wasn't answered") }; keep("wrong password \(via)")

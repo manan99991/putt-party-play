@@ -1,0 +1,280 @@
+1	get this video under 8 MB for discord and mute it
+1	mute this video and get it under 8 MB for discord
+1	keep the sound but drop the picture from my clip
+1	turn the sound of my clip into an mp3 and text it to my sister
+1	read this letter out loud to me in english, it's in german
+1	write down what's in this voice memo and translate it to polish
+1	translate my voice memo to polish and give me a pdf
+1	sign this pdf, then email it to the landlord
+1	black out the account numbers on my bank statement and email it
+1	take the pictures out of this pdf
+1	turn my pdf pages into photos
+1	turn these photos back into a pdf and lock it
+1	make a pdf I can edit into a word file
+1	fix the crooked scan and make the words searchable
+1	print my photo
+1	crop my photo square and put a white border around it
+1	straighten my photo and brighten it
+1	make my photo darker, not brighter
+1	rotate my video, it's sideways
+1	rotate every page of my pdf except the first
+1	make a gif from the first 3 seconds of my video
+1	stop my gif from looping
+1	join my three voice memos and cut the silences
+1	cut out the silences and then join my voice memos
+1	make my voice sound like a robot but keep the background music
+1	delete my old photos
+1	back up my contacts
+1	make a ringtone from this song starting at 0:45
+1	put my logo on every page of this contract
+1	hide the kids' faces and put the picture on instagram
+1	don't hide the faces, only take out where it was taken
+1	convert my iphone photo so my windows pc can open it
+1	turn this spreadsheet into a chart
+1	put this list in alphabetical order without duplicates
+1	make this message sound polite and send it on whatsapp
+1	summarize this contract and tell me the end date
+1	haz un pdf con estas fotos y mándalo por correo
+1	Schneide die ersten 10 Sekunden vom Video weg und mach es kleiner
+1	transforme cette note vocale en texte et envoie-la par message
+1	rimuovi lo sfondo dalla foto e salvala in png
+2	save the photos inside this pdf as separate pictures
+2	make one long picture out of these screenshots
+2	split my pdf into single pages
+2	take pages 3 to 7 out of my report and email just those
+2	email me pages 3 to 7 of my report
+2	make my recording louder and remove the hiss
+2	make my recording quieter
+2	turn my recipe photo into text I can copy
+2	make a contact from this email signature
+2	make a qr code for my wifi
+2	read this qr code and tell me if it's safe
+2	turn my chat screenshots into a pdf
+2	make a birthday card from my photo with the words happy birthday nana
+2	write happy birthday nana on my photo
+2	take the writing off my photo
+2	make this photo a sticker, then shrink it
+2	shrink this photo, then make it a sticker
+2	don't shrink it, just turn the photo into a png
+2	make my video slower and take out the sound
+2	take out the sound and make my video slower
+2	make a video from my photos with music
+2	pull the text out of my video
+2	add up the totals on these receipts
+2	split this dinner receipt between four people
+2	tell me when this milk expires
+2	make my cv fit on one page
+2	fill in this form and sign it
+2	add my signature to this photo
+2	turn this word document into a pdf
+2	make this pdf black and white so it prints cheaper
+2	put page numbers on my pdf and shrink it
+2	compare these two contracts
+2	write a caption for my photo
+2	fix the spelling in this email and make it shorter
+2	translate this text to french and read it aloud
+2	read it aloud in french, this english text
+2	convierte este audio en texto y tradúcelo al inglés
+2	mach aus diesen Fotos ein GIF
+2	supprime le lieu de ma photo et mets-la en noir et blanc
+2	junte estes pdfs e coloque uma senha
+3	remove my address from this pdf before I send it
+3	take the metadata off my photos
+3	keep the location but hide the licence plate
+3	hide everything except the total on this receipt
+3	make a copy of this pdf without the last page
+3	put the two sides of my driving licence on one page
+3	crop the black bars off my video
+3	stabilise my shaky video
+3	turn my live photo into a video
+3	turn my video into a flipbook
+3	save every second of my video as a photo
+3	make my video play backwards
+3	reverse the order of the pages in my pdf
+3	make the voices clearer in my recording and send it on whatsapp
+3	put subtitles on my video in spanish
+3	write down what is said in my video
+3	make my long recording into a short summary
+3	make a list of who has to do what from this meeting recording
+3	turn this whiteboard photo into a to do list
+3	put this concert flyer in my calendar
+3	add this appointment letter to my calendar and remind me the day before
+3	turn this business card into a contact and text them hi
+3	shrink these videos and zip them
+3	zip these videos then put a password on the zip
+3	unlock this zip
+3	make my photo look like a painting and print it on a mug
+3	make my photo 600 by 600 pixels and under 240 KB
+3	make my photo under 240 KB and 600 by 600
+3	is this email a scam
+3	clean the tracking bits off this link and make a qr code
+3	tell me what plant this is and how to water it
+3	how much did I spend at costco this month
+3	make this song slower without changing the pitch
+3	turn this english pdf into a spanish audio
+3	saca el texto de esta foto y léelo en voz alta
+3	borra la ubicación y pon una marca de agua
+3	Entferne den Hintergrund und speichere es unter 100 KB
+3	mets ces deux pdf ensemble et envoie-les par mail
+3	riduci il video e togli l'audio
+3	この写真を白黒にして小さくして
+4	get the audio out of this lecture video and write it out
+4	make my selfie look less tired
+4	cut the first minute off this podcast episode
+4	turn my voice into a chipmunk and send it to my brother
+4	put these four photos in a grid
+4	make my wedding video fit on instagram stories
+4	this pdf is too big for the school website, make it 1 MB
+4	rotate this photo and save it as a pdf
+4	translate this menu for me
+4	what does this sign say in english
+4	find the phone number in this screenshot
+4	make this screenshot into an excel table
+4	swap the background of my photo for plain white
+4	turn my dog photo into a whatsapp sticker
+4	shorten this text to one sentence
+4	make bullet points out of this article and email them to me
+4	read this web page to me
+4	save this recipe website as a pdf
+4	delete the blank pages from my scan and email it
+4	put my scans in one pdf with the newest first
+4	cover the phone number on my photo and make it smaller
+4	make a poster from my photo
+4	burn these files to a cd
+4	send this video to my mum but smaller
+4	add rain sounds to my video
+4	replace the music in my video
+4	write down the lyrics of this song
+4	turn this receipt into a row in my expense sheet
+4	make a slideshow of my photos and shrink it under 16 MB
+4	crop this pdf
+4	open this heic file on my laptop
+4	hide my kid's face in this video
+4	take a screenshot every hour
+4	get this photo ready for my passport
+4	convierte este pdf en fotos
+4	corta los primeros cinco segundos del vídeo y quítale el sonido
+4	Übersetze diese Sprachnachricht ins Englische
+4	Fasse dieses PDF zusammen und lies es vor
+4	enlève le fond et transforme-la en autocollant
+4	この動画をGIFにして
+5	turn this photo of my notes into a pdf with real text
+5	make this pdf bigger so I can read it
+5	take the sound from one video and save it as my ringtone
+5	make a gif of my cat video but only 2 seconds
+5	split my recording into two parts
+5	translate this voice message from my aunt
+5	answer this email politely saying no
+5	make a list of the links in this email
+5	turn this list of names into a spreadsheet
+5	sort my photos by size
+5	find blurry photos and delete them
+5	make my pictures all the same size
+5	put a date stamp on my photo
+5	sign the last page of this pdf
+5	fill in my name on this form
+5	make this photo look old
+5	cut out my face and put it on a meme
+5	make the text in my photo sharper
+5	extract page 5 as a picture
+5	turn off the flash in my photo
+5	speed up my voice memo and make it louder
+5	tell me the price per ounce of these two cereals
+5	check this link before I open it
+5	save this voicemail as a file and send it by email
+5	make a collage of my trip and blur the faces
+5	hide my bank details in this pdf
+5	make this pdf into an audiobook
+5	shrink all my photos but keep the originals
+5	quita el fondo de la foto y ponle un borde
+5	resume este texto y mándalo por whatsapp
+5	une estos vídeos y añade subtítulos
+5	Mach das Foto kleiner aber nicht unscharf
+5	Lies mir diesen Brief vor
+5	Setze ein Wasserzeichen auf das PDF
+5	découpe la vidéo aux 10 premières secondes
+5	cache les visages sur la photo et enlève la date
+5	trascrivi questa registrazione e traducila in inglese
+5	transforme esta foto em pdf e envie por email
+5	इस फोटो का बैकग्राउंड हटाओ
+5	把这张照片转成pdf并加密
+6	take a photo of my receipt and tell me the total
+6	pull just the audio from my kid's concert video
+6	get rid of the audio in my kid's concert video
+6	turn a pdf brochure into images I can post
+6	change my heic photos to jpg
+6	make this video start at the 30 second mark
+6	make a voice note out of this letter
+6	turn this voice note into a letter
+6	make the writing in this scan easy to copy
+6	add my name to the bottom of my photo
+6	blur the background of my photo
+6	blur the number plate on my car photo
+6	reply to this message for me
+6	make this message longer
+6	merge my resume and cover letter into one file
+6	pull page 2 out of my pdf and send it to my boss
+6	lock these photos so my kids can't see them
+6	send this big video by email
+6	make my old scanned photo brighter and sharper
+6	write a thank you note
+6	what's in this ingredients list, translate it
+6	make a wifi code for my guests
+6	make a poster into a calendar reminder
+6	record a phone call
+6	crop my photo into a circle
+6	make a stop motion video from my pictures
+6	turn down the wind noise in my recording
+6	find my cheapest option in this price list
+6	count the words in this essay
+6	make every photo black and white and put them in one pdf
+6	convierte mi nota de voz en una lista de tareas
+6	gira el vídeo y quítale el audio
+6	Mach aus dem Video nur eine Tondatei
+6	Sperre dieses PDF mit einem Passwort und schick es per Mail
+6	traduis cette photo en anglais
+6	réduis la photo et enlève la position
+6	taglia il video ai primi 5 secondi
+6	diminua o pdf e envie por whatsapp
+6	この音声を文字にして
+6	把视频的声音去掉
+7	strip the vocals and give me just the music
+7	cut the middle out of my video
+7	trim the silence at the end of my recording
+7	make my video louder
+7	take a still from my video at the best moment
+7	save this chat screenshot as text
+7	make this handwritten recipe typed up
+7	put my photo on one page with a caption under it as a pdf
+7	make this 40 page contract short and tell me what matters
+7	is there anything bad in this contract
+7	send my location to my wife
+7	turn this price tag photo into euros
+7	make my product photos ready for ebay
+7	darken the sky in my photo
+7	make this logo transparent
+7	turn a png into a jpg and email it
+7	remove the email addresses from this text
+7	fix the grammar but don't change my words
+7	make this text all capitals
+7	make a pdf from this text message
+7	read my pdf out loud in spanish
+7	protect my pdf from printing
+7	check what's hidden in this photo before I post it
+7	make a loop of my dog jumping
+7	join the front and back of my card into one picture
+7	put my videos one after another with the oldest first
+7	turn this voice memo into an email
+7	make my recording an mp3
+7	quita el sonido y haz el vídeo más pequeño
+7	lee este documento en voz alta
+7	haz una lista de lo que hay que comprar de esta foto
+7	Mach aus dieser Sprachnachricht einen Text und schick ihn per WhatsApp
+7	Kürze den Text auf drei Sätze
+7	Mach das Bild schwarzweiß und entferne den Ort
+7	mets un mot de passe sur ce pdf et envoie-le par mail
+7	transforme cette vidéo en gif
+7	unisci questi pdf e riducili
+7	tira o fundo desta foto e faz uma figurinha
+7	この写真の文字を英語に翻訳して
+7	इस वीडियो को छोटा करो और आवाज़ हटाओ
