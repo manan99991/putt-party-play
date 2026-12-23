@@ -318,7 +318,9 @@ private fun TablePart(text: String) {
             val width = rows.first().size
             Text(I18n.fmt("%1\$d rows × %2\$d columns", rows.size, width) + if (ragged > 0) " · " + I18n.fmt("%d short rows filled with blanks", ragged) else "",
                 Modifier.testTag("datagrab-size"), fontSize = 12.sp, color = if (ragged > 0) Amber else Handy.palette.textSecondary)
-            val check = DataGrab.tableCheck(rows, header)
+            val check = DataGrab.tableCheck(rows, header).let { c ->
+                // From a photo, a hole in a column of figures is a cell that couldn't be read, twice: it stays empty and is marked.
+                if (DataGrabSession.photo == null || !header) c else c.copy(suspect = c.suspect + c.numberColumns.flatMap { n -> rows.indices.drop(1).filter { r -> rows[r].getOrNull(n).isNullOrBlank() && rows[r].count { it.isNotBlank() } > 1 }.map { it to n } }) }
             if (check.totals.isNotEmpty()) check.totals.forEach { tot ->
                 Text(if (tot.ok) "✓ " + I18n.fmt("Adds up: the rows make %.2f, as the total says", tot.added) else "⚠ " + I18n.fmt("Check this: the total says %1\$.2f, the rows add to %2\$.2f", tot.printed, tot.added),
                     Modifier.testTag("datagrab-total-check"), fontSize = 12.sp, color = if (tot.ok) Ok else Amber)

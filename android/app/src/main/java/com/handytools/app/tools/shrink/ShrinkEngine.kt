@@ -163,17 +163,32 @@ object ShrinkEngine {
         fun close() { runCatching { r.release() } }
     }
 
+    /** The original's own key frames nearest to [at], each once. */
+    private fun keyFrames(ctx: Context, src: Uri, at: List<Long>): List<Long> {
+        val x = android.media.MediaExtractor()
+        return try {
+            x.setDataSource(ctx, src, null)
+            val t = (0 until x.trackCount).firstOrNull { x.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME)?.startsWith("video/") == true } ?: return emptyList(); x.selectTrack(t)
+            at.map { x.seekTo(it, android.media.MediaExtractor.SEEK_TO_CLOSEST_SYNC); x.sampleTime }.filter { it >= 0 }.distinct()
+        } catch (_: Throwable) { emptyList() } finally { x.release() }
+    }
+
     /** The worst match over seven moments. One that neither reader gives up is passed over, but most must have been compared: null when they weren't. */
     internal fun worstVideoMatch(ctx: Context, src: Uri, out: File, durationMs: Long): Double? {
         var a: Frames? = null; var b: Frames? = null
         return try {
             a = Frames { it.setDataSource(ctx, src) }; b = Frames { it.setDataSource(out.absolutePath) }
             var worst = 99.0; var compared = 0
-            for (f in listOf(0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95)) {
-                val us = (durationMs * f * 1000).toLong(); val fa = a.at(us); val fb = if (fa == null) null else b.at(us)
-                if (fa == null || fb == null) { android.util.Log.w("Shrink", "no frame at $us: ${if (fa == null) "the original" else "the copy"}"); continue }
+            fun look(us: Long) {
+                val fa = a.at(us); val fb = if (fa == null) null else b.at(us)
+                if (fa == null || fb == null) { android.util.Log.w("Shrink", "no frame at $us: ${if (fa == null) "the original" else "the copy"}"); return }
                 compared++; worst = minOf(worst, psnr(fa, fb))
             }
+            val at = listOf(0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95).map { (durationMs * it * 1000).toLong() }
+            for ((n, us) in at.withIndex()) { if (n == 2 && compared == 0) break; look(us) }
+            // A big film on a slow phone: a frame between two key frames takes longer to work out than the reader waits. The key frames
+            // themselves open at once, and a camera writes one every second.
+            if (compared < 5) { compared = 0; worst = 99.0; for (us in keyFrames(ctx, src, at)) look(us) }
             if (compared >= 5) worst else null
         } catch (_: Throwable) { null } finally { a?.close(); b?.close() }
     }
