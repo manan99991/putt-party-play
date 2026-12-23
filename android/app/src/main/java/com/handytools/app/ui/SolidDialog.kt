@@ -58,10 +58,12 @@ fun SheetBars(full: Boolean = false) {
         val w = generateSequence(view.parent) { it.parent }.filterIsInstance<androidx.compose.ui.window.DialogWindowProvider>().firstOrNull()?.window ?: (view as? androidx.compose.ui.window.DialogWindowProvider)?.window ?: return
         // A page over everything goes under the clock and the buttons too, so no strip of the page behind shows at its edges.
         if (full) {
-            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
-            w.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT, android.view.WindowManager.LayoutParams.MATCH_PARENT); w.setDimAmount(0f)
-            if (android.os.Build.VERSION.SDK_INT >= 30) w.attributes = w.attributes.apply { fitInsetsTypes = 0; fitInsetsSides = 0 }
-            if (android.os.Build.VERSION.SDK_INT >= 28) w.attributes = w.attributes.apply { layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
+            // The same place and size as the app's own window: that one already lies under the clock and the buttons.
+            val app = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()?.window
+            if (app != null && w.attributes.flags != app.attributes.flags) {
+                w.attributes = android.view.WindowManager.LayoutParams().apply { copyFrom(app.attributes); type = w.attributes.type; token = w.attributes.token; windowAnimations = w.attributes.windowAnimations }
+                (view.parent as? android.view.View)?.let { v -> v.layoutParams = v.layoutParams?.apply { width = app.decorView.width; height = app.decorView.height } }
+            }
             @Suppress("DEPRECATION") w.statusBarColor = android.graphics.Color.TRANSPARENT
         }
         @Suppress("DEPRECATION") w.navigationBarColor = android.graphics.Color.TRANSPARENT
