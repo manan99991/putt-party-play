@@ -1,0 +1,8 @@
+HandyToolsTests/WorldReceiptsTests
+HandyToolsTests/ReceiptSweepTests
+HandyToolsTests/GuideMenuReceiptTests
+HandyToolsTests/SmartReceiptsTests
+HandyToolsTests/SameFaultTests
+HandyToolsTests/ReceiptAITests
+HandyToolsTests/PaperKindTests
+HandyToolsTests/SheetPeriodTests

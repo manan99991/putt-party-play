@@ -1,0 +1,80 @@
+name: iOS quick look
+# Compiles the branch and runs the few tests named in .github/quick/tests.txt, on GitHub's Mac, beside whatever proof is running. Starts only when
+# something in .github/quick changes. The full check stays the judge.
+on:
+  push:
+    branches: [tenzy-upgrades-21dec]
+    paths: ['.github/quick/**']
+permissions: { contents: read }
+concurrency: { group: ios-quick, cancel-in-progress: true }
+jobs:
+  quick:
+    runs-on: xcode-27
+    timeout-minutes: 170
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Select newest Xcode
+        # DEVELOPER_DIR (not `sudo xcode-select`): the self-hosted Mac mini has no passwordless sudo, so xcode-select
+        # died with "a password is required" before any build. xcodebuild/xcrun/simctl all honour DEVELOPER_DIR, and
+        # GITHUB_ENV carries it to every later step — same Xcode, no root, works on GitHub's Macs and the Mac mini alike.
+        run: |
+          DEV="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$DEV" xcodebuild -version
+      - name: Metal Toolchain (Xcode 26+ ships the metal compiler as a separate component)
+        # Xcode 27's GitHub image no longer bundles the metal compiler, so building the app's .metal shaders died with
+        # "cannot execute tool 'metal' due to missing Metal Toolchain". Download it (a no-op where it's already present,
+        # e.g. the Mac mini). Keep going if the component can't be fetched — the build then fails with the clear metal error.
+        run: xcodebuild -downloadComponent MetalToolchain || true
+      - name: Install XcodeGen + generate + resolve
+        run: |
+          set -o pipefail
+          # The Mac mini has no Homebrew and no admin password, so `brew install xcodegen` dies with "brew: command not
+          # found" (exit 127). Use the shared helper ios.yml already proves on the mini: it reuses an installed xcodegen,
+          # else Homebrew's where there is one, else drops the XcodeGen release binary into ~/.local/xcodegen — no brew needed.
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools -derivedDataPath DD; } 2>&1 | tee setup.log
+      # 18 Dec: the old single `xcodebuild test` step built the app AND ran the tests under ONE 105-min clock. On the
+      # serial Mac mini (`tenzy-mac`) the build-for-testing alone ate the whole budget, so the step was cancelled at
+      # 105 min with NO verdict — a timeout, not a code failure. Fix: do what ios.yml already proves — split the one
+      # heavy compile from the test runs, each with its own budget, and reuse the built products (the .xctestrun in
+      # DD/Build/Products) across the runs so the tests are fast and actually finish with a real pass/fail.
+      - name: Build the app + tests once (DD) — the one heavy compile, on its own clock
+        timeout-minutes: 150  # the serial mini's full compile; isolated here so it can finish and the test runs reuse it
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO CLANG_ENABLE_CODE_COVERAGE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO -enableCodeCoverage NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee build.log | grep -E "\.swift:[0-9]+:[0-9]*:? error:|error:|\*\* .*(SUCCEEDED|FAILED)" || true
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+          ls DD/Build/Products/*.xctestrun
+      - name: Boot a clean simulator (once, reused by both test runs)
+        run: |
+          set -o pipefail
+          # "CoreSimulator is out of date … Simulator device support disabled" after an Xcode update leaves xcodebuild
+          # unable to resolve any -destination id=… (only placeholder destinations remain), even though simctl can boot
+          # a sim. The cached CoreSimulatorService is from an older Xcode; kill it so it relaunches under the active
+          # DEVELOPER_DIR (no admin needed), then let simctl bring it back matching this Xcode's build version.
+          killall -9 com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true
+          sleep 2; xcrun simctl list devices >/dev/null 2>&1 || true
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          echo "simulator=$UDID"; echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          # A unit test asked for photo access and the "Allow?" popup had nobody to tap it; a clean simulator with the
+          # on-screen keyboard and every permission pre-granted (same setup as ios.yml) keeps the runs from stalling.
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+      - name: Let the simulator settle
+        run: |
+          bash ../.github/tools/settle.sh 420 | sed 's/^/SPLIT mac: /'
+      - name: The named tests
+        timeout-minutes: 110
+        run: SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 90
