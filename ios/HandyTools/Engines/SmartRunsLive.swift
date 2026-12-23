@@ -75,6 +75,7 @@ import Photos
         if let d = AppGroup.defaults.data(forKey: plansKey), let p = try? JSONDecoder().decode([String: SmartRuns.Plan].self, from: d) {
             plans = Dictionary(uniqueKeysWithValues: p.compactMap { k, v in SmartRuns.Kind(rawValue: k).map { ($0, v) } })
         }
+        if Launch.uitest, Launch.args.contains("-forgetreceipts") { try? FileManager.default.removeItem(at: dealtURL); try? FileManager.default.removeItem(at: receiptsURL) }
         if let d = try? Data(contentsOf: dealtURL), let r = try? JSONDecoder().decode(SmartReceipts.Dealt.self, from: d) { dealt = r }
         if let d = try? Data(contentsOf: receiptsURL), let r = try? SafeList.decode([SmartReceipts.Entry].self, from: d) { receipts = r }
         if let d = try? Data(contentsOf: videosURL), let r = try? SafeList.decode([SmartVideos.Result].self, from: d) {

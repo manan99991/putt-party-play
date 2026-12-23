@@ -97,7 +97,7 @@ enum DocEngine {
             for go in 1...(rows < 3 ? 1 : 2) where found.count * 2 < rows {
                 Thread.sleep(forTimeInterval: 0.5)
                 let more = pass(cg, guessLanguage: go == 1)
-                print("UPG| \(rows) rows of writing, \(found.count) read; asked again: \(more.count)")
+                print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; asked again: \(more.count)")
                 if more.count > found.count { found = more }
             }
         }

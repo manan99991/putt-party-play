@@ -32,9 +32,16 @@ final class SendSheetTests: XCTestCase {
             XCTAssertTrue(send.waitForExistence(timeout: 5) && send.isHittable, "the page is dead after the Share sheet (\(from))")
         }
     }
+    /// The system's sheet sometimes lets the first tap on its X go by, so it's tried again. Two sheets on top of each other are looked for
+    /// in ShareButtonTests, where they can be counted.
     private func close(_ sheet: XCUIElement) {
-        let x = app.buttons["Close"].firstMatch; if x.exists && x.isHittable { x.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
-        if !sheet.waitForNonExistence(timeout: 4) { app.swipeDown(velocity: .fast) }
+        for _ in 0..<4 {
+            let x = app.buttons["Close"].firstMatch
+            if x.exists && x.isHittable { x.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap() }
+            if sheet.waitForNonExistence(timeout: 4) { return }
+            app.swipeDown(velocity: .fast)
+            if sheet.waitForNonExistence(timeout: 2) { return }
+        }
     }
 
     func testFromItsOwnPage() { start("sheets"); sendTwice("page") }
@@ -48,7 +55,7 @@ final class SendSheetTests: XCTestCase {
     func testFromMyTools() { seed(); app = .tenzy(); app.launchArguments = ["-route", "mystuff", "-uitest", "-seedtool", "-seedsheet"]; app.launch(); reach(app.descendants(matching: .any)["mine-mytools"].firstMatch, "My tools"); reach(app.staticTexts["My sheets"].firstMatch, "My sheets from My tools"); sendTwice("My tools") }
     /// The way he went: Smart autoruns, a receipt found, checked, added, Open my sheets.
     func testFromAReceiptJustAdded() {
-        app = .tenzy(); app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt", "-seedsheet"]
+        app = .tenzy(); app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt", "-seedsheet", "-forgetreceipts"]
         addUIInterruptionMonitor(withDescription: "permission") { a in for b in ["Allow", "Allow Full Access", "Allow Access to All Photos", "OK"] where a.buttons[b].exists { a.buttons[b].tap(); return true }; return false }
         app.launch(); let any = app.descendants(matching: .any), sb = XCUIApplication(bundleIdentifier: "com.apple.springboard"), on = any["smartrun-on-receipts"].firstMatch
         XCTAssertTrue(on.waitForExistence(timeout: 30)); sleep(4)

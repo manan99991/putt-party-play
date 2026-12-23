@@ -42,12 +42,13 @@ enum PhotoSweep {
         bar.say(n == 0 ? L("Looking for photos…") : "\(L("Looking at photo")) 1 \(L("of")) \(n)")
         func pass(_ list: [SweepPhoto], cloud: Bool, until: Date?) async {
             await withTaskGroup(of: Got.self) { group in
-                var next = 0
+                var next = 0, going = 0
                 func start() {
-                    // Four photos running with no answer from the phone's own reader: the rest aren't put through the same wait.
-                    guard next < list.count, !Task.isCancelled, silent < 4 else { return }
+                    // After a photo with no answer from the phone's own reader, nothing new starts until another one answers; four running
+                    // and the rest aren't put through the same wait.
+                    guard next < list.count, !Task.isCancelled, silent < 4, silent == 0 || going == 0 else { return }
                     if let until, Date() >= until { return }
-                    let p = list[next]; next += 1
+                    let p = list[next]; next += 1; going += 1
                     let known = cache[p.id].flatMap { $0.modified == p.modified ? $0 : nil }
                     bar.begin(p.id, limit: cloud ? limits.cloud + 3 : 5)
                     group.addTask {
@@ -64,6 +65,7 @@ enum PhotoSweep {
                 }
                 for _ in 0..<max(1, limits.atOnce) { start() }
                 while let g = await group.next() {
+                    going -= 1
                     switch g {
                     case .seen(let id, let s): cache[id] = s; looked += 1; silent = 0; bar.end(id)
                     case .missed(let id): if cloud { stuck.append(id) } else { unread.append(id); silent += 1 }; looked += 1; bar.end(id)
@@ -72,7 +74,7 @@ enum PhotoSweep {
                     if Task.isCancelled { group.cancelAll(); continue }
                     let at = min(n, looked + 1)
                     bar.say(cloud ? String(format: L("Asking iCloud: photo %1$d of %2$d"), min(list.count, next + 1), list.count) : "\(L("Looking at photo")) \(at) \(L("of")) \(n)")
-                    start()
+                    for _ in going..<max(going, limits.atOnce) { start() }
                 }
                 if !cloud, next < list.count, !Task.isCancelled { unread += list[next...].map(\.id) }
                 if cloud, next < list.count { for p in list[next...] { stuck.append(p.id); looked += 1; bar.begin(p.id, limit: 1); bar.end(p.id) } }

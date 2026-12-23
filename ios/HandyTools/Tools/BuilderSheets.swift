@@ -64,7 +64,7 @@ struct SheetsView: View {
     static func seedForTests() {
         guard Launch.uitest, Launch.args.contains("-seedsheet") else { return }
         let f = RunningList.target(pattern: RunningList.defaultName)
-        if RunningList.read(f).isEmpty { RunningList.write(f, "Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From\n2026-12-20,Hotel,100.45,58.50,$,,Lodging,,Photo\n,Shop Name,100.45,58.50,$,,Other,,Photo\n,Hotel,100.45,58.50,$,,Lodging,,Screenshot") }
+        if ExpenseCheck.repeats(in: RunningList.read(f)).isEmpty { RunningList.write(f, "Date,Merchant,Total,Tax,Currency,Payment,Category,Receipt #,From\n2026-12-20,Hotel,100.45,58.50,$,,Lodging,,Photo\n,Shop Name,100.45,58.50,$,,Other,,Photo\n,Hotel,100.45,58.50,$,,Lodging,,Screenshot") }
     }
 
     private func reload() { Task { sheets = await RunningList.load() } }
