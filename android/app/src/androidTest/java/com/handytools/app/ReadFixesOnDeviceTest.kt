@@ -54,9 +54,9 @@ class ReadFixesOnDeviceTest {
         h.offer = listOf(f); h.open("media"); h.tap("Choose photo"); assertTrue(h.until(15, "What's it for?")); h.shot("studio-question"); h.tap("Black out text"); h.tap("Find numbers & emails")
         assertTrue(h.until(40, "Boxed")); h.tap("Black it out"); assertTrue(h.until(40, "Done ·")); h.shot("redacted"); h.ui.pressBack(); Thread.sleep(2500)
         val out = RunHistory.files(h.ctx, RunHistory.all(h.ctx).first()).single(); val done = BitmapFactory.decodeFile(out.path); val said = read(done)
-        // Not even the edge of a digit: just before and after each number everything is either paper or solid black.
+        // Not even the edge of a digit: down each column beside and through a number it is all paper or all black. A digit's edge would change on the way down.
         fun clean(row: Int, words: String, number: String) { val x0 = (90 + p.measureText(words)).toInt(); val x1 = (90 + p.measureText(words + number)).toInt(); val y = 160 + 170 * row - 22
-            for ((from, to) in listOf(x0 - 3 to x0 + 6, x1 - 6 to x1 + 3)) for (x in from..to) for (dy in -20..20) assertTrue("$number shows at $x", Color.red(done.getPixel(x, y + dy)) !in 60..190) 
+            for (x in x0 - 3..x1 + 3) { val col = (-20..20).map { Color.red(done.getPixel(x, y + it)) }; assertTrue("$number shows at $x: $col", col.max() - col.min() < 70) }
             assertTrue("$number is covered", (x0 + 4..x1 - 4 step 3).count { Color.red(done.getPixel(it, y)) < 60 } > (x1 - x0) / 3 * 6 / 10) }
         clean(1, "Card ", "4111 1111 1111 1111"); clean(2, "Call ", "(630) 555-0188")
         assertTrue(said, said.contains("Tuesday") && said.contains("folder")); assertFalse("digits left: $said", Regex("\\d{3}").containsMatchIn(said))
