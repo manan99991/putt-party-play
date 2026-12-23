@@ -113,6 +113,7 @@ class PickersTest {
     }
     @Test fun businessHasItsTools() { assertEquals(8, com.handytools.app.ui.HomeShelves.business.tools.size); assertEquals("Log an expense", com.handytools.app.ui.HomeShelves.titleOn("business", "receipts")) }
 
+    @Test fun aNoughtInsideAWordIsAnO() { val f = com.handytools.app.tools.autoruns.PaperFinds; assertEquals("LAKESIDE BOOKS", f.letters("LAKESIDE B0OKS")); assertEquals("Store 1905", f.letters("Store 1905")); assertEquals("7-Eleven 20", f.letters("7-Eleven 20")) }
     @Test fun theShopIsTheTopOfThePaper() {
         fun shop(t: String) = com.handytools.app.tools.power.CaptureClassifier.classify(t).merchant
         // As the reader gave it: names as one column first, the heading after them.

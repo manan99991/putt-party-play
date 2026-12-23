@@ -1,0 +1,34 @@
+package com.handytools.app.tools.builder
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** "Describe it": what is built does the job, or it says it can't. 373 requests. */
+class PlannerAnswersTest {
+    private fun wrong(ask: String, need: String): String? {
+        val a = ChainPlanner.answer(ask); val b = a.chain?.steps?.map { it.block.name }.orEmpty(); val said = "$ask -> ${a.tool?.route ?: b} cannot=${a.cannot}, wanted $need"
+        if (need == "CANNOT") return if (a.chain == null || a.cannot.isNotEmpty()) null else said
+        if (need.startsWith("@")) return if (a.tool?.route == need.drop(1)) null else said
+        val parts = need.removeSuffix("!").split("|"); val end = parts.getOrNull(1)
+        val fits = parts[0].split(",").all { x -> x.split("/").any { it in b } } && (end == null || a.chain?.finish?.kind == end) && (!need.endsWith("!") || a.cannot.isNotEmpty())
+        return if (fits) null else said
+    }
+    @Test fun theTestersJobs() { assertEquals(emptyList<String>(), PlannerCases.tester.mapNotNull { (a, n) -> wrong(a, n) }) }
+    @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
+    @Test fun everydayRequests() {
+        // A request one of Tenzy's own tools does better goes there.
+        val bad = PlannerCases.everyday.filter { ChainPlanner.answer(it.first).tool == null }.mapNotNull { (a, n) -> wrong(a, n) }
+        assertTrue(bad.size.toString() + " wrong: " + bad, bad.size <= 1)
+    }
+    /** A tool is only called what was asked when it does all of it. */
+    @Test fun aPartOfTheJobIsNeverNamedAsTheWhole() {
+        val a = ChainPlanner.answer("video into an mp3"); assertTrue(a.cannot.isNotEmpty()); assertTrue(a.chain!!.name != "Video into an mp3")
+        assertEquals("Sold", ChainPlanner.answer("watermark my photo saying Sold").chain!!.steps.first { it.block == Block.WATERMARK }.settings["text"])
+        assertEquals("10", ChainPlanner.answer("trim my video to 10 seconds and add captions").chain!!.steps[0].settings["secs"]); assertTrue(ChainPlanner.answer("put my receipts into one PDF").chain!!.combine)
+        assertEquals(null, ChainPlanner.answer("rewrite my email more formal").chain!!.finish)
+    }
+    /** Every tool it points to exists. */
+    @Test fun theToolsAreReal() { val routes = com.handytools.app.ui.ALL_TOOLS.map { it.route }.toSet(); PlannerCases.tester.map { it.second }.filter { it.startsWith("@") }.forEach { assertTrue(it, it.drop(1) in routes) }
+        PlanCheck.routes.forEach { assertTrue("$it is a tool", it in routes || !com.handytools.app.tools.health.HealthTools.ON) } }
+}

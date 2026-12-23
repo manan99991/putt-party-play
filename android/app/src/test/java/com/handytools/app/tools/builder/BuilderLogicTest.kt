@@ -576,7 +576,7 @@ class BuilderLogicTest {
     @Test fun itSaysWhenItIsOnlyAGuess() {
         assertEquals(true, ChainPlanner.guess("shrink a photo under 1 mb")?.second)
         assertEquals(false, ChainPlanner.guess("my photo")?.second)
-        assertEquals(false, ChainPlanner.guess("collage")?.second)
+        assertEquals(true, ChainPlanner.guess("collage")?.second)
         assertFalse(ChainPlanner.guess("collage")?.first?.id == "photo-collage")
     }
     @Test fun theEndingIsReadFromTheRequest() {

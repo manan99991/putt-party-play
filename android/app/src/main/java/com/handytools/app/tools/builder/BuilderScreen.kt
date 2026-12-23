@@ -88,6 +88,7 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
     val kind = kindOf(if (uri != null) mime else null, !text.isNullOrBlank()) ?: Kind.IMAGE
     val tools = remember(kind, text) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx), if (kind == Kind.TEXT) text else null).filter { ExtraSteps.unavailable(ctx, it) == null } }
     var running by remember { mutableStateOf<Chain?>(null) }
+    androidx.activity.compose.BackHandler(running != null) { running = null }
     running?.let { c -> ChainRunScreen(c, initial = uri, initialKind = kind, initialText = if (kind == Kind.TEXT) text else null) { running = null }; return }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
         ToolHeader(com.handytools.app.I18n.t(when (kind) { Kind.IMAGE -> "What to do with this photo"; Kind.VIDEO -> "What to do with this video"; Kind.AUDIO -> "What to do with this recording"; Kind.PDF -> "What to do with this PDF"; else -> "What to do with this" }), com.handytools.app.I18n.t("Pick a job. Your file is already in it."))
@@ -194,6 +195,21 @@ fun BuilderScreen() {
     val havePhoto = com.handytools.app.tools.rememberManyPhotos(MAX_BATCH, NOTHING_WAITING) { give(it) }
     val haveFile = com.handytools.app.tools.rememberManyFiles(NOTHING_WAITING) { give(it) }
 
+    /** A tool of Tenzy's own that does what was described. */
+    var offer by remember { mutableStateOf<PlanCheck.BuiltIn?>(null) }
+    offer?.let { o ->
+        val many = these
+        com.handytools.app.ui.SolidDialog({ offer = null }) {
+            Column(Modifier.fillMaxWidth().padding(20.dp).testTag("built-in-offer"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(com.handytools.app.I18n.t("Tenzy has a tool for this"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t(com.handytools.app.ui.HomeShelves.jobName(o.route) ?: com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.name ?: "Tenzy"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                Text(com.handytools.app.I18n.t(com.handytools.app.ui.ALL_TOOLS.firstOrNull { it.route == o.route }?.blurb.orEmpty()), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                HPrimaryButton("Open it", Modifier.fillMaxWidth().testTag("built-in-open")) { offer = null; if (many.isNotEmpty()) com.handytools.app.tools.ToolInbox.give(ctx, o.route, many); openRoute?.invoke(o.route) }
+                com.handytools.app.ui.HTextButton("Not now", Modifier.fillMaxWidth()) { offer = null }
+            }
+        }
+    }
+
     // Describe it: a remind-me sentence is set right away (as on the iPhone), anything else becomes a tool to look over.
     fun describe() {
         notYet = com.handytools.app.tools.health.NotYet.of(ask)?.let { it to ask }
@@ -205,18 +221,23 @@ fun BuilderScreen() {
             reminderSet = r; ask = ""; note = null
             return
         }
-        val g = ChainPlanner.guess(ask)
-        if (g != null) {
+        val a = ChainPlanner.answer(ask); offer = null
+        // A tool of Tenzy's own does this better than any steps: it's offered, with what was picked already in it.
+        if (a.tool != null) { note = null; offer = a.tool; return }
+        val c = a.chain
+        if (c != null) {
             editHint = when {
-                !g.second -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
+                a.cannot.isNotEmpty() -> com.handytools.app.I18n.fmt("This does part of it. Not done: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
+                !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                 // A condition that can't sit on any step isn't dropped in silence.
-                g.first.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
+                c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
                 else -> null
             }
             // Built for what was picked: words are read off a photo, a PDF or a recording first when the steps start with text.
-            editing = if (these.isNotEmpty()) g.first.fitted(theseKind) else g.first; note = null
+            editing = if (these.isNotEmpty()) c.fitted(theseKind) else c; note = null
         }
-        else note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
+        else note = if (a.cannot.isNotEmpty()) com.handytools.app.I18n.fmt("Tenzy can't do this yet: %@.", a.cannot.joinToString(", ") { com.handytools.app.I18n.t(it) })
+            else "Tenzy can't do that. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
     }
     // Said on Home's ask box: built here straight away.
     val openMineNow = BuilderHandoff.openMine
@@ -233,6 +254,27 @@ fun BuilderScreen() {
         if (reminded != null) {
             (mine.firstOrNull { it.id == reminded } ?: ChainTemplates.all.firstOrNull { it.id == reminded })?.let { editing = null; runOn = ToolReminders.pendingPhoto; running = it }
             ToolReminders.pending = null; ToolReminders.pendingPhoto = null
+        }
+    }
+
+    // The phone's Back goes one level up, never straight out with the work in hand.
+    var leaving by remember { mutableStateOf(false) }
+    val inside = editing != null || running != null || these.isNotEmpty() || givenUri != null || givenText != null || showOnce || showSheets || showHistory || showMine || showTemplates || showGuide
+    androidx.activity.compose.BackHandler(inside) {
+        when {
+            editing != null -> leaving = true
+            running != null -> { running = null; runOn = null }
+            these.isNotEmpty() -> { these = emptyList(); note = null }
+            givenUri != null || givenText != null -> { givenUri = null; givenMime = null; givenText = null }
+            showOnce -> showOnce = false; showSheets -> showSheets = false; showHistory -> showHistory = false
+            showMine -> showMine = false; showTemplates -> showTemplates = false; else -> showGuide = false
+        }
+    }
+    if (leaving && editing != null) com.handytools.app.ui.SolidDialog({ leaving = false }) {
+        Column(Modifier.fillMaxWidth().padding(20.dp).testTag("builder-leave"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(com.handytools.app.I18n.t("Leave without saving this tool?"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+            HPrimaryButton("Keep building", Modifier.fillMaxWidth().testTag("builder-stay")) { leaving = false }
+            com.handytools.app.ui.HTextButton("Leave it", Modifier.fillMaxWidth().testTag("builder-leave-go")) { leaving = false; editing = null; editHint = null }
         }
     }
 
