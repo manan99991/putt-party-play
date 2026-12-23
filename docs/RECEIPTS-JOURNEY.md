@@ -3,7 +3,8 @@
 One journey, the same words on iPhone and Android. It starts when two or more photos come in, from any door: Home, Files, Open in, the
 Share sheet, a drop, Build your own. What a file is comes from the file, not its name (JPEG, PNG, HEIC, WebP, GIF, TIFF, BMP, AVIF).
 
-Status, 23 Dec: written for iPhone, not compiled or tested yet.
+Status, 23 Dec: built for iPhone. The four test files go through Files, Open in, the Share sheet's hand-off, a drop, an alert and the photo
+picker's hand-off to an .xlsx that is opened and read back (run 51327174258). Not checked: iPhone's own Share sheet and Photos picker by hand.
 
 ## 1. The page that opens
 

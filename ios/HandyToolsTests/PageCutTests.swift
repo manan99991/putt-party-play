@@ -109,8 +109,8 @@ final class PageCutTests: XCTestCase {
         PageFlatten.wrongOutline = quad(0.2, 0.125, 0.79, 0.55)
         let step = ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"])
         guard case .success(.image(let made)) = await ChainRunner.apply(step, to: .image(photo.photo)) else { return XCTFail("no copy") }
-        XCTAssertEqual(made.size.height / made.size.width, photo.photo.size.height / photo.photo.size.width, accuracy: 0.01, "a part of the page was taken for all of it")
-        XCTAssertEqual(missing(["TOTAL", "31.12", "THANK YOU"], in: photo.photo), [])
+        // Whether it's then kept whole or cut out by its light sheet on the dark desk, every line of the page is on the copy.
+        XCTAssertEqual(missing(["MAPLE GARDEN", "14.00", "31.12", "THANK YOU"], in: made), [], "a part of the page was taken for all of it")
         // A right outline is still used: the page is cut out of the desk.
         PageFlatten.wrongOutline = quad(300 / 1500, 245 / 2000, 1190 / 1500, 1720 / 2000)
         guard case .success(.image(let cut)) = await ChainRunner.apply(step, to: .image(photo.photo)) else { return XCTFail("no copy") }
