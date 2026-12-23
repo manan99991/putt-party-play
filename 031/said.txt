@@ -1,0 +1,16 @@
+video/mp4 shared: 0
+/dev/block/dm-40   8107484 7957024      3004 100% /data/user/0
+
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | Your video | Reading it… | Do one thing to it | {Shrink} | {Trim} | {To MP4, selected} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped. | {Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | Made on your phone — nothing is uploaded.
+0  {Trim} | {To MP4, selected} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped. | {Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | Couldn't convert this video. It may be protected or damaged. | Made on your phone — nothing is uploaded.
+{Back} | Edit a video | Edit a video | Trim, shrink, mute, convert, GIF — one clip, one place | Your video | Reading it… | Do one thing to it | {Shrink} | {Trim} | {To MP4, selected} | {Mute} | {Audio only} | {GIF} | {For social} | {Speed} | Re-encodes as an H.264 MP4 — the one format Windows, Android, WhatsApp and the web all play. Location and device details are dropped. | {Convert to MP4} | Convert to MP4 | {Choose a different video} | Choose a different video | Couldn't convert this video. It may be protected or damaged. | Made on your phone — nothing is uploaded.
+/dev/block/dm-40   8107484 1619320   6340708  21% /data/user/0
+
+CRASH LOG: none
+None
+TYPING KEPT True
+
+AFTER THE PHONE CLOSED IT True
+{Back} | Fix or rewrite text | Fix or rewrite text | Fix, rewrite, shorten, summarize or reply | their going too the shop tomorow and i seen it | Paste | Clear | 10 words · 2s read · grade 2 | {Fix, selected} | {Rewrite} | {Shorten} | {Expand} | {Bullets} | {Summarize} | {Reply} | {Subject line} | {Fix spelling & grammar} | Fix spelling & grammar
+
+[88 s]
