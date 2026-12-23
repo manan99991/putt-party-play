@@ -1,0 +1,10 @@
+inder.java:888)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5267)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+	at android.os.Binder.execTransactInternal(Binder.java:1344)
+	at android.os.Binder.execTransact(Binder.java:1275)
+WAITED IN VAIN for ['receipt']
+Wed, Dec 23 | Gmail | Photos | YouTube | {Home} | Phone | Messages | Chrome | Tenzy{Predicted app: Tenzy} | {Search} | {Google app} | {Voice search} | {Google Lens}
+Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Maps | Messages | Phone | Photos | Settings | Tenzy | TMoble | YouTube | YT Music | YouTube | Settings | Photos | Gmail | {Search} | {Google app} | Search apps, web and more | {Voice search} | {Google Lens} | {Home}
+
+[34 s]
