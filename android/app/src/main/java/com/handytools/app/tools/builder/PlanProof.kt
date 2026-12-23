@@ -58,7 +58,7 @@ object PlanProof {
         Block.VIDEO_CELEBRATE to """\b(?:celebrat\w*|birthday|christmas|new year|diwali|eid|holi|wedding|anniversary|easter|halloween|valentine\w*|snow|fireworks|confetti|greeting|hanukkah|thanksgiving|party|decorat\w*|congrat\w*|graduat\w*|festival|merry|happy)\b""",
         Block.POST_TO to """\b(?:post\w*|upload\w*|publish\w*|share\w*|tiktok|reels?|instagram|insta|youtube|shorts|facebook|snapchat|twitter|status|stor(?:y|ies)|social|ready)\b""",
         Block.VOICE_CHANGE to """\b(?:voice|sound\w*|chipmunk|robot|deep\w*|giant|squeaky|funny|scary|monster|alien|radio|high|low)\b""",
-        Block.PDF_LOCK to """\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|confidential|only|nobody)\b""", Block.PDF_UNLOCK to """\b(?:unlock\w*|passwords?|decrypt\w*|protect\w*|lock)\b""",
+        Block.PDF_LOCK to """\b(?:lock\w*|passwords?|protect\w*|encrypt\w*|secur\w*|private|copy\w*|confidential|only|nobody)\b""",
         Block.PDF_PAGES to """\b(?:pages?|join\w*|merg\w*|combin\w*|together|into one|one pdf|single|put|add\w*|stitch\w*|attach\w*)\b""",
         Block.TRANSLATE to """\b(?:translat\w*|english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek|ukrainian|indonesian|vietnamese|thai|swedish|language|foreign|understand)\b""",
         Block.SUMMARIZE to """\b(?:summar\w*|short\w*|gist|points?|tl;?dr|brief\w*|sum|boil|sentences?|minutes|main|quick\w*|long|explain\w*|condens\w*)\b""",
@@ -76,7 +76,7 @@ object PlanProof {
 
     /** Words that can only mean one job. Said, and no such step in the plan: that part is named. */
     private val only: List<Pair<String, Set<Block>>> = listOf(
-        """\btranslat\w*""" to setOf(Block.TRANSLATE), """\bsummar\w*""" to setOf(Block.SUMMARIZE), """\bpasswords?\b|\bencrypt\w*""" to setOf(Block.PDF_LOCK, Block.PDF_UNLOCK, Block.WIFI_QR),
+        """\btranslat\w*""" to setOf(Block.TRANSLATE), """\bsummar\w*""" to setOf(Block.SUMMARIZE), """\bpasswords?\b|\bencrypt\w*""" to setOf(Block.PDF_LOCK, Block.WIFI_QR),
         """\bwatermark\w*""" to setOf(Block.WATERMARK), """\bstickers?\b""" to setOf(Block.STICKER), """\bgifs?\b""" to setOf(Block.VIDEO_GIF, Block.VIDEO_LOOP, Block.STRIP_LOCATION), """\b(?:captions?|subtitles?)\b""" to setOf(Block.VIDEO_CAPTIONS, Block.MEME),
         """\bmut(?:e|ed|ing)\b""" to setOf(Block.VIDEO_MUTE), """\bqr\b""" to setOf(Block.READ_CODE, Block.MAKE_QR, Block.WIFI_QR, Block.CONTACT_QR), """\b(?:out loud|aloud)\b""" to setOf(Block.READ_ALOUD),
         """\b(?:blur|hide|redact|censor|pixelate)\b""" to setOf(Block.HIDE_SENSITIVE, Block.EMOJI_FACES, Block.STRIP_LOCATION), """\b(?:rotate|flip)\b""" to setOf(Block.VIDEO_ROTATE), """\b(?:compress|shrink)\b""" to setOf(Block.SHRINK, Block.PDF_SHRINK, Block.VIDEO_SHRINK, Block.RESIZE_PHOTO, Block.POST_TO),
@@ -104,8 +104,15 @@ object PlanProof {
         val kept = if (steps.size == c.steps.size) c else c.copy(steps = steps).takeIf { it.problem() == null && it.start == c.start } ?: return null
         return kept.takeIf { k -> k.steps.none { it.block == Block.PDF_PAGES && it.settings["pages"].isNullOrBlank() && !k.combine } }
     }
-    /** The nearest tool, and not what was asked. */
-    fun stands(s: String, c: Chain): Boolean = unasked(s, c).isEmpty() && !otherThing(s, c) && c.steps.none { it.block == Block.PDF_PAGES && it.settings["pages"].isNullOrBlank() && !c.combine }
+    /** "Blur the faces" covers the faces and leaves the writing; "the account numbers" leaves the rest of the page to read. */
+    fun covering(s: String, c: Chain): Chain {
+        val i = c.steps.indexOfFirst { it.block == Block.HIDE_SENSITIVE }; if (i < 0 || c.steps[i].settings["what"] != null) return c
+        val t = " ${s.lowercase()} "; fun said(p: String) = Regex("""\b(?:$p)\b""").containsMatchIn(t)
+        val writing = said("plates?|names?|address\\w*|text|words?|writing|details?|personal|private|sensitive|everything|identity|info\\w*|anonym\\w*|safe\\w*|confidential")
+        val numbers = said("(?:account|card|phone|id|bank|serial|reference|social security)? ?numbers?") && !said("number plates?")
+        val what = if (writing) "all" else if (numbers || c.steps.drop(i + 1).any { it.block == Block.READ_TEXT }) "numbers" else if (said("faces?|people|kids?|eyes")) "faces" else return c
+        return c.copy(steps = c.steps.mapIndexed { k, st -> if (k == i) st.copy(settings = st.settings + ("what" to what)) else st })
+    }
 
     private const val TONGUES = """(?:english|spanish|french|german|italian|portuguese|hindi|japanese|chinese|arabic|russian|korean|dutch|polish|turkish|greek|ukrainian|indonesian|vietnamese|thai|swedish)"""
     /** Conditions and extras a step can't carry, in the person's words: "in spanish", "except the total", "how to water it". */

@@ -235,6 +235,7 @@ fun BuilderScreen() {
         if (c != null) {
             editHint = when {
                 a.cannot.isNotEmpty() -> notDone(a)
+                a.unlocks -> "It asks for your PDF's password when you use it. The new copy opens without one."
                 !a.sure -> "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save."
                 // A condition that can't sit on any step isn't dropped in silence.
                 c.steps.none { it.only != null } && RuleReader.condition(PlannerWords.tidy(ask)) != null -> "Tenzy can't check that condition here, so these steps always run. Under each step you can choose when it runs."
@@ -645,7 +646,7 @@ private fun ChainEditor(start: Chain, hint: String? = null, onCancel: () -> Unit
         chain.steps.forEachIndexed { i, s ->
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                    Text("${i + 1}. ${com.handytools.app.I18n.t(s.block.title)}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
+                    Text("${i + 1}. ${com.handytools.app.I18n.t(s.plain)}" + if (s.block.isProStep && !premium) "   · PRO" else "", style = MaterialTheme.typography.titleSmall)
                     Text(com.handytools.app.I18n.t(s.block.blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     StepRuleRow(s, chain.given(i)) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
                     StepSettings(s) { ns -> chain = chain.copy(steps = chain.steps.toMutableList().also { it[i] = ns }) }
@@ -907,6 +908,7 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
         // Every choice on the page at once, wrapping onto more lines — never a sideways scroll.
         Block.VIDEO_SPEED -> ChoiceChips(TextTidy.SPEEDS.map { it.first to it.second },
             TextTidy.SPEEDS.firstOrNull { it.first == s.settings["speed"] }?.first ?: "slow") { set("speed", it) }
+        Block.HIDE_SENSITIVE -> ChoiceChips(TextTidy.HIDE_WHAT, s.covers) { set("what", it) }
         Block.ART_FILTER -> ChoiceChips(PixelArt.STYLES.map { it.first to it.second }, PixelArt.style(s.settings["style"])) { set("style", it) }
         Block.VOICE_CHANGE -> ChoiceChips(TextTidy.VOICES.map { it.first to it.second },
             TextTidy.VOICES.firstOrNull { it.first == s.settings["voice"] }?.first ?: "chipmunk") { set("voice", it) }
@@ -1088,6 +1090,10 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (clips.size < n) message = com.handytools.app.I18n.fmt("%d of %d couldn't be used and were left out.", n - clips.size, n)
         return true
     }
+    // Locked PDFs are asked for their password, one after another, and what comes back is used in their place.
+    val opened = remember { HashMap<Uri, Uri>() }
+    var shut by remember { mutableStateOf<Triple<File, String, (Uri) -> Unit>?>(null) }
+    suspend fun locked(u: Uri): File? = withContext(Dispatchers.IO) { com.handytools.app.tools.pdf.PdfCore.copy(ctx, u)?.let { f -> if (com.handytools.app.tools.pdf.PdfSecure.isLocked(ctx, f)) f else { f.delete(); null } } }
     var waiting by remember { mutableStateOf<List<Uri>>(emptyList()) }; var waitingKind by remember { mutableStateOf(Kind.IMAGE) }
     /** [quietly]: the same again with the finer cut-out, with the first results staying on the page until the new ones are there. */
     fun runBatch(uris: List<Uri>, kind: Kind = Kind.IMAGE, quietly: Boolean = false) {
@@ -1114,9 +1120,12 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             var joinable = chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook
             noun = if (kind == Kind.IMAGE) "Photo" else "File"
             val keptSmall = ArrayList<Payload>(); val pdfs = ArrayList<ByteArray>()
-            picked.forEachIndexed { i, uri ->
+            if (kind == Kind.PDF) for (u in picked) if (u !in opened) locked(u)?.let { f ->
+                busy = false; progress = ""; shut = Triple(f, ManyRun.name(ctx, u).removeSuffix(".pdf")) { free -> opened[u] = free; shut = null; runBatch(uris, kind, quietly) }; return@work }
+            picked.forEachIndexed { i, one ->
+                val uri = opened[one] ?: one
                 progress = com.handytools.app.I18n.t("Working…") + " ${i + 1} " + com.handytools.app.I18n.t("of") + " ${picked.size}"
-                val name = withContext(Dispatchers.IO) { ManyRun.name(ctx, uri) }
+                val name = withContext(Dispatchers.IO) { ManyRun.name(ctx, one) }
                 val given = ManyRun.open(ctx, uri, kind)
                 if (given == null) { out.add(BatchItem(i + 1, note = "Couldn't open this one.", name = name)); if (!quietly) batch = out.toList(); return@forEachIndexed }
                 when (val r = if (perPage.steps.isEmpty()) Outcome.Done(ManyRun.asFile(ctx, given)) else withContext(rough) { ChainRunner.run(perPage, given) }) {
@@ -1227,6 +1236,7 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
         if (!one) { runBatch(uris, kind); return }
         busy = true; message = null
         scope.launch {
+            if (kind == Kind.PDF) locked(uris[0])?.let { f -> busy = false; shut = Triple(f, ManyRun.name(ctx, uris[0]).removeSuffix(".pdf")) { free -> shut = null; take(listOf(free), kind) }; return@launch }
             val p = ManyRun.open(ctx, uris[0], kind)
             if (p != null) go(p) else { busy = false; message = if (kind == Kind.IMAGE) "That photo couldn't be opened. Try another." else "That file couldn't be opened. Try another." }
         }
@@ -1359,6 +1369,8 @@ internal fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kin
             Text(if (chain.combine) com.handytools.app.I18n.t("Pick or scan as many pages as you need. They all go into one PDF.") else if (chain.collage) com.handytools.app.I18n.f("Pick up to %@ photos. They are laid out as one picture.", MAX_BATCH) else if (chain.gif) com.handytools.app.I18n.f("Pick up to %@ photos. They play one after another as a GIF.", MAX_BATCH) else if (chain.versus) com.handytools.app.I18n.t("Pick two photos: the before, then the after.") else if (chain.flipbook) com.handytools.app.I18n.t("Pick 2–20 photos. They flip like the pages of a book.") else com.handytools.app.I18n.f("Pick one, or up to %@ at once. Each one gets the same steps.", MAX_BATCH), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         }
+        shut?.let { (f, called, go) -> HCard(Modifier.fillMaxWidth().testTag("run-locked")) { Column(Modifier.padding(HandyTokens.Space16)) {
+            com.handytools.app.tools.pdf.PdfPassword(f, called, "This PDF is locked with a password. Type it to go on; your own file stays as it is.", go) } } }
         // What was made comes first; the ways to start again go under it. Written text stays where it is, to be changed and run again.
         val made = !busy && chain.start != Kind.TEXT && (result != null || batch.isNotEmpty())
         if (!made) ways()

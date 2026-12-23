@@ -237,11 +237,34 @@ class JoinedFaultsOnDeviceTest {
         android.util.Log.i("NEWWORK", "NEWWORK|shrinks|$said")
     }
 
+    /** The built step hides what the Hide faces and location page hides: the same letter, nothing left to read in either. */
+    @Test fun theSameLetterIsHiddenTheSameBothWays() = kotlinx.coroutines.runBlocking<Unit> {
+        val e = com.handytools.app.tools.power.ScrubberEngine; val b = e.loadBitmap(ctx, android.net.Uri.fromFile(file("tools-a/letter.jpg")))!!
+        val page = e.scrub(b, e.detectFaces(b) + e.detectText(b), com.handytools.app.tools.power.ScrubberEngine.HideStyle.BLOCK)
+        suspend fun built(set: Map<String, String>): Bitmap { val r = com.handytools.app.tools.builder.ChainRunner.run(Chain("hide", "Hide", listOf(Step(Block.HIDE_SENSITIVE, set))), com.handytools.app.tools.builder.Payload.Pic(b)) as com.handytools.app.tools.builder.Outcome.Done
+            val d = (r.value as com.handytools.app.tools.builder.Payload.Doc).bytes; return android.graphics.BitmapFactory.decodeByteArray(d, 0, d.size) }
+        suspend fun left(x: Bitmap) = e.detectText(x).size
+        val before = left(b); val a1 = left(page); val made = built(emptyMap()); val a2 = left(made); android.util.Log.i("NEWWORK", "NEWWORK|the letter|$before pieces of writing, page leaves $a1, built step leaves $a2")
+        assertTrue("there was something to hide", before >= 5); assertEquals("nothing readable on the page's copy", 0, a1); assertEquals("nor on the built one", 0, a2)
+        var differ = 0; for (x in 0 until b.width step 7) for (y in 0 until b.height step 7) if ((android.graphics.Color.red(page.getPixel(x, y)) < 12) != (android.graphics.Color.red(made.getPixel(x, y)) < 12)) differ++
+        assertTrue("the same places are covered: $differ", differ < (b.width / 7) * (b.height / 7) / 200); assertTrue("only faces leaves the writing", left(built(mapOf("what" to "faces"))) >= before - 1)
+    }
+
+    /** "Take the password off a pdf and shrink it": the tool asks for it and goes on by itself. */
+    @Test fun aBuiltToolAsksForALockedPdfsPassword() {
+        val a = ChainPlanner.answer("take the password off a pdf and shrink it"); assertTrue(a.unlocks); assertEquals(emptyList<String>(), a.cannot); assertEquals(listOf(Block.PDF_SHRINK), a.chain!!.steps.map { it.block })
+        val shut = File(File(ctx.cacheDir, "joined").also { it.mkdirs() }, "shut.pdf"); assertTrue(com.handytools.app.tools.pdf.PdfSecure.apply(ctx, file("files/letter.pdf"), shut, com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "", openPassword = "maple7")))
+        runsAll(a.chain!!.copy(id = "off-and-small"), listOf(shut), com.handytools.app.tools.builder.Kind.PDF); until { tag("run-locked") && tag("pdf-password") }; Shots.save("joined-asks-password")
+        rule.onNode(hasTestTag("pdf-password")).performTextInput("maple7"); rule.onNode(hasTestTag("pdf-unlock")).performClick()
+        until(90_000) { thePdf().singleOrNull()?.let { f -> runCatching { pageCount(f) > 0 }.getOrDefault(false) } == true }; Shots.save("joined-password-off")
+    }
+
     // Describe it: what can't be done is said at the top, before anything is built
 
     @Test fun whatAToolCantDoIsSaidBeforeItIsBuilt() {
         inst.runOnMainSync { BuilderHandoff.ask = "take the password off a pdf and shrink it" }; page("builder"); until { tag("builder-hint") }
-        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("taking a password off a PDF")); assertTrue("the tool that does it", says("For that part, open")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("It asks for your PDF's password")); assertFalse(says("Lock with a password")); Shots.save("joined-said-first")
+        open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "remove the background from my photo and put me on a beach and shrink it" }; page("builder"); until { tag("builder-hint") }; rule.onNode(hasTestTag("builder-hint")).assertIsDisplayed(); assertTrue(says("on a beach")); Shots.save("joined-beach")
         open?.close(); inst.runOnMainSync { BuilderHandoff.ask = "call mum at 6" }; page("builder"); until { tag("builder-remind-offer") && says("No tool does that, but Tenzy can remind you.") }; Shots.save("joined-remind-offer")
         rule.onNode(hasTestTag("builder-remind-set")).performScrollTo().performClick(); until { tag("reminder-set-text") }
     }

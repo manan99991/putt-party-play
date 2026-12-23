@@ -27,7 +27,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     BUSINESS_CARD("businessCard", "Make a contact", Kind.TEXT, Kind.FILE, "Turns card text into a contact file."),
     CALENDAR_EVENT("calendarEvent", "Make a calendar event", Kind.TEXT, Kind.FILE, "Turns event text into a calendar file."),
     ACTION_ITEMS("actionItems", "Find tasks", Kind.TEXT, Kind.TEXT, "Pulls out the things someone has to do."),
-    HIDE_SENSITIVE("hideSensitive", "Hide faces and numbers", Kind.IMAGE, Kind.PHOTO_FILE, "Covers faces and personal numbers."),
+    HIDE_SENSITIVE("hideSensitive", "Hide faces and writing", Kind.IMAGE, Kind.PHOTO_FILE, "Covers faces and everything written, as Hide faces and location does. Or only the faces, or faces and numbers."),
     CLEAN_TEXT("cleanText", "Tidy text", Kind.TEXT, Kind.TEXT, "Removes extra spaces, blank gaps and repeated lines."),
     PULL_DETAILS("pullDetails", "Find links, emails, phones", Kind.TEXT, Kind.TEXT, "Lists every web link, email address and phone number."),
     MAKE_TABLE("makeTable", "Text to spreadsheet", Kind.TEXT, Kind.FILE, "Turns rows of text into a spreadsheet (CSV) file."),
@@ -67,7 +67,6 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     PAGE_TEXT("pageText", "Read the page at a link", Kind.TEXT, Kind.TEXT, "Opens the link and keeps only the words: no menus, ads or pop-ups."),
     TEXT_PDF("textPdf", "Text to PDF", Kind.TEXT, Kind.PDF, "Lays the text out as a clean PDF."),
     PDF_SHRINK("pdfShrink", "Shrink the PDF", Kind.PDF, Kind.PDF, "Makes a PDF smaller, so it fits in an email or an upload form."),
-    PDF_UNLOCK("pdfUnlock", "Take the password off", Kind.PDF, Kind.PDF, "Asks for the PDF's password when it runs, then leaves it open."),
     PDF_LOCK("pdfLock", "Lock with a password", Kind.PDF, Kind.PDF, "Asks for a password before the PDF opens."),
     PDF_PAGES("pdfPages", "Keep some pages", Kind.PDF, Kind.PDF, "Keeps only the pages you list. Leave it empty to keep them all."),
     PDF_TEXT("pdfText", "Read the PDF's words", Kind.PDF, Kind.TEXT, "Pulls the words out of a PDF."),
@@ -88,7 +87,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
 /** What the person is trying to get done. The builder groups steps under these goals. Same wording as iOS. */
 val Block.goal: String get() = when (this) {
     Block.SHRINK, Block.CONVERT, Block.RESIZE_PHOTO, Block.VIDEO_SHRINK, Block.VIDEO_TRIM, Block.PDF_SHRINK, Block.POST_TO -> "Make it easy to send"
-    Block.STRIP_LOCATION, Block.HIDE_SENSITIVE, Block.WATERMARK, Block.VIDEO_MUTE, Block.PDF_LOCK, Block.PDF_UNLOCK -> "Keep it private"
+    Block.STRIP_LOCATION, Block.HIDE_SENSITIVE, Block.WATERMARK, Block.VIDEO_MUTE, Block.PDF_LOCK -> "Keep it private"
     Block.READ_TEXT, Block.IDENTIFY, Block.DESCRIBE, Block.READ_CODE, Block.SPEECH_TEXT, Block.PAGE_TEXT, Block.PDF_TEXT -> "Read what's in it"
     Block.CUTOUT, Block.ENHANCE, Block.VIDEO_ROTATE, Block.VIDEO_VERTICAL, Block.VIDEO_CAPTIONS -> "Make it look better"
     Block.PHOTO_PDF, Block.STAMP, Block.TEXT_PDF, Block.PDF_PAGES -> "Paperwork"
@@ -119,7 +118,11 @@ data class Step(val block: Block, val settings: Map<String, String> = emptyMap()
     /** What comes out when it's given [k]; null when it can't work with that. */
     fun gives(k: Kind): Kind? = if (onPages && k == Kind.PDF) Kind.PDF else if (k.feeds(block.takes)) block.gives else null
     /** What it does, with when and how often: "Shrink to size (only if it's over 2 MB)". */
-    val title: String get() = com.handytools.app.I18n.t(block.title) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
+    /** What the step is called, in English: what is covered says how much of the photo is. */
+    val plain: String get() = if (block != Block.HIDE_SENSITIVE) block.title else when (covers) { "faces" -> "Hide faces"; "numbers" -> "Hide faces and numbers"; else -> block.title }
+    /** What hiding covers: "all" is what the Hide faces and location page covers; page by page in a PDF only the personal numbers, or nothing would be left to read. */
+    val covers: String get() = settings["what"]?.takeIf { w -> TextTidy.HIDE_WHAT.any { it.first == w } } ?: if (each) "numbers" else "all"
+    val title: String get() = com.handytools.app.I18n.t(plain) + (if (each) " " + com.handytools.app.I18n.t(if (takes == Kind.PDF) "on every page" else "line by line") else "") + (only?.takeIf { !it.isBlank }?.let { " (" + it.label + ")" } ?: "")
 }
 
 /** The short "how this works" at the top of Build your own. Same three ideas and wording as iOS. */
@@ -487,7 +490,7 @@ object ChainTemplates {
         Chain("card-to-contact", "Turn a business card into a contact", listOf(Step(Block.READ_TEXT), Step(Block.BUSINESS_CARD))),
         Chain("poster-to-event", "Turn a poster into a calendar event", listOf(Step(Block.READ_TEXT), Step(Block.CALENDAR_EVENT))),
         Chain("whiteboard-to-tasks", "Turn a whiteboard into a task list", listOf(Step(Block.READ_TEXT), Step(Block.ACTION_ITEMS))),
-        Chain("hide-sensitive", "Hide faces and numbers in a photo", listOf(Step(Block.HIDE_SENSITIVE))),
+        Chain("hide-sensitive", "Hide faces and writing in a photo", listOf(Step(Block.HIDE_SENSITIVE))),
         Chain("short-summary", "Sum up long text in 3 sentences", listOf(Step(Block.SUMMARIZE, mapOf("sentences" to "3")))),
         Chain("table-to-sheet", "Turn a photo of a table into a spreadsheet", listOf(Step(Block.READ_TEXT), Step(Block.MAKE_TABLE))),
         Chain("links-and-numbers", "Pull out links, emails and phone numbers", listOf(Step(Block.PULL_DETAILS))),
@@ -614,7 +617,7 @@ object ChainPlanner {
     }
 
     /** What "Describe it" answers: a tool to build ([chain]), what it can't do of what was asked ([cannot]), or the tool of Tenzy's own that does this ([tool]). */
-    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null, /** The tool of Tenzy's own that does the missing part. */ val elsewhere: PlanCheck.BuiltIn? = null)
+    class Answer(val chain: Chain?, val sure: Boolean, val cannot: List<String> = emptyList(), val tool: PlanCheck.BuiltIn? = null, /** The tool of Tenzy's own that does the missing part. */ val elsewhere: PlanCheck.BuiltIn? = null, /** A locked PDF's password is asked for when the tool runs, and the new copy opens without one. */ val unlocks: Boolean = false)
 
     /** Every job the sentence names is in the tool, or said to be missing. A tool is only called what was asked when it does it. */
     fun answer(ask: String): Answer {
@@ -646,10 +649,12 @@ object ChainPlanner {
         if (c.steps.any { it.only != null || it.each }) return Answer(c, sure, extra)
         val done = PlanComplete.finish(c, plain).let { d ->
             // The bar: every step asked for by a word, and the thing named is the thing it starts from.
-            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(it, d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
+            PlanProof.settle(s, d.chain)?.let { PlanComplete.Done(PlanProof.covering(s, it), d.cannot) } ?: return Answer(null, false, extra + d.cannot.ifEmpty { listOf("“${whole.take(80)}”") }) }
         // Only a kind of thing was recognised ("a photo"), and the rest is beyond any step: nothing is built, and why is said.
         if (!sure && PlanComplete.beyond(s).isNotEmpty()) return Answer(null, false, extra + done.cannot)
         val clean = s.trim()
+        // Every tool that starts from a PDF opens a locked one with its password first, so the password coming off needs no step.
+        val unlocks = heard.route == "pdfprotect" && done.chain.start == Kind.PDF; if (unlocks) extra -= "taking a password off a PDF"
         if (PlanSaid.leftOver(clean, done.chain, whole).let { it.size == 1 && done.chain.steps.size == 1 && done.chain.steps[0].block in listOf(Block.SPEECH_TEXT, Block.VIDEO_SHRINK) && it[0].length >= minOf(clean.length, 60) }) return Answer(null, false, listOf("“$whole”"))
         // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
         if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
@@ -658,7 +663,7 @@ object ChainPlanner {
         val said = (extra + done.cannot + PlanProof.extras(clean, done.chain) + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()
         val cannot = said + if (!sure && said.isEmpty()) listOf("exactly what you described (this is the closest)") else emptyList()
         val name = if (cannot.isEmpty() && !turned) toolName(whole, done.chain) else autoName(done.chain)
-        return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) })
+        return Answer(together.copy(name = withEnding(name, done.chain.finish)), sure, cannot, elsewhere = heard.route?.let { PlanCheck.BuiltIn(it) }.takeIf { !unlocks }, unlocks = unlocks)
     }
 
     /** A name that leaves out the sending isn't what was asked: "Write out what is said, then email it". */
@@ -775,7 +780,7 @@ object ChainPlanner {
             blocks[i] == Block.ART_FILTER -> when (chain.steps[i].settings["style"]) { "noir" -> "Black and white photo"; "comic" -> "Photo as a comic"; "pop" -> "Pop art photo"; "sketch" -> "Pencil sketch of a photo"; else -> blocks[i].title }
             blocks[i] == Block.PDF_PAGES && chain.combine && chain.steps[i].settings["pages"].isNullOrEmpty() -> "Join PDFs"
             blocks[i] == Block.VIDEO_SPEED -> if (chain.steps[i].settings["speed"] == "slow") "Slow it down" else "Speed it up"
-            else -> blocks[i].title
+            else -> chain.steps[i].plain
         }
         return when (blocks.size) { 1 -> title(0); 2 -> title(0) + " + " + title(1); else -> title(0) + " + ${blocks.size - 1} more" }
     }
