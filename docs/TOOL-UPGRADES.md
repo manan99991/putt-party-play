@@ -418,3 +418,15 @@ empty one. See its CI state above. Flows that need speech, translation, Apple In
 3. Stop buttons for Soundboard, Long Screenshot, Sign and Scan are written, not compiled yet.
 4. The gaps in "Ways in": very long videos, own cameras and recorders.
 5. On a real iPhone: everything marked "needs a phone" or "to check".
+
+## Receipts, sharing and scanning (22-23 Dec, from Manan's iPhone)
+
+Proven on the build machine, runs 51230575243, 51233370532 and 51235465205 (last one: everything below together, all green).
+
+| What went wrong | Why | Now | Proof |
+|---|---|---|---|
+| Send didn't respond; nothing in the Share sheet could be tapped | A second tap either stacked another Share sheet on the first, or landed beside it and closed it; no sign the first tap had worked | One Share button in the whole app (122 places). One tap is one sheet, it dims when pressed, 44 pt, files made off the main thread as Tenzy's own copy. CI refuses any new ShareLink | SendSheetTests (four ways into My sheets, double tap, Save to Files or Copy answers, opens again), ShareButtonTests |
+| CSV only | The page promised Excel | Send gives a real .xlsx; CSV is beside it | ShareButtonTests: the file another app receives is opened and read |
+| 33 s on "photo 1 of 25" | iCloud photos were waited for up to 40 s each, in front of the others | Photos on the phone first, iCloud last (6 s each, 20 s in all), then "Try them"; Stop; second run instant | ReceiptSweepTests: 25 local photos 2.7 s; iCloud never answering: finds in 2.5 s, over in 15.6 s, never more than 2.9 s without a change |
+| "Today", "last 24 hours" | Receipts wait until dealt with | "New receipts into my expense sheet", "Receipts waiting", when taken and when saved; added or skipped never comes back | ReceiptSweepTests, SmartRunsTests, the review page read on screen |
+| One receipt three times | Same shop name was needed to call it a copy | Picture, total, date and tax count too; form words are not a shop; tax over 40% is held for a check; no blank dates; Remove and put back | ReceiptSweepTests, SendSheetTests |

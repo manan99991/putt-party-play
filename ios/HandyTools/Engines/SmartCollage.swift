@@ -57,7 +57,7 @@ enum SmartCollage {
 
     /// The collage for one day. nil when there aren't at least three good photos of people.
     static func make(in window: DateInterval, layout: CollageLayout? = nil, progress: ((Double, String) -> Void)? = nil) async -> Result? {
-        progress?(0.05, L("Looking at today's photos…"))
+        progress?(0.05, L("Looking at your new photos…"))
         let all = await found(in: window)
         let picks = SmartRuns.collagePicks(all.map(\.0), limit: 10)
         guard picks.count >= 3 else { return nil }
