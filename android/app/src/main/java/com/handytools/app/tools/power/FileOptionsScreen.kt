@@ -144,7 +144,7 @@ private fun openLine(kind: Kind?, archive: Boolean): String = when {
 /** Open — the first row on every file page. */
 @Composable
 fun OpenFirstRow(line: String, onClick: () -> Unit) {
-    OptionRow(Icons.Outlined.Visibility, "Open", line, Modifier.testTag("file-open"), onClick)
+    OptionRow(Icons.Outlined.Visibility, "Open", line, Modifier.testTag("file-open"), onClick = onClick)
 }
 
 @Composable
