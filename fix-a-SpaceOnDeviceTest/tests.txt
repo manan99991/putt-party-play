@@ -28,7 +28,7 @@ INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
 	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:85)
 
 INSTRUMENTATION_STATUS: stream=
@@ -37,7 +37,7 @@ java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
 	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:85)
 
 INSTRUMENTATION_STATUS: test=aFilmIn1080
@@ -57,7 +57,7 @@ INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
 	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:86)
 
 INSTRUMENTATION_STATUS: stream=
@@ -66,7 +66,7 @@ java.lang.AssertionError
 	at org.junit.Assert.fail(Assert.java:87)
 	at org.junit.Assert.assertTrue(Assert.java:42)
 	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
+	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:75)
 	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:86)
 
 INSTRUMENTATION_STATUS: test=aFilmIn4k
@@ -92,34 +92,3 @@ INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=manyAtOnce
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.SpaceOnDeviceTest
-INSTRUMENTATION_STATUS: current=5
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=manyAtOnce
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_RESULT: stream=
-
-Time: 1,385.447
-There were 2 failures:
-1) aFilmIn1080(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn1080(SpaceOnDeviceTest.kt:85)
-2) aFilmIn4k(com.handytools.app.SpaceOnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.SpaceOnDeviceTest.big(SpaceOnDeviceTest.kt:76)
-	at com.handytools.app.SpaceOnDeviceTest.aFilmIn4k(SpaceOnDeviceTest.kt:86)
-
-FAILURES!!!
-Tests run: 5,  Failures: 2
-
-
-INSTRUMENTATION_CODE: -1
