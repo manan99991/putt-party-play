@@ -1,0 +1,62 @@
+pick cat.jpg|coffee.jpg|bike.jpg|person.jpg
+tool converter
+tap Choose several photos
+sleep 3
+scroll down|2
+tap Convert
+wait See them all||Save all||Couldn't|60
+whole cv-four
+try See them all
+sleep 2
+shot cv-look
+try Close
+tap Combine
+scroll down|2
+tap Convert
+sleep 10
+whole cv-pdf
+tapn Share|0
+sleep 3
+===
+pick contract.pdf
+tool converter
+tap Choose a file
+sleep 3
+scroll down|2
+tap Convert
+sleep 15
+whole cv-frompdf
+===
+pick party.mp4
+tool converter
+tap Choose a file
+sleep 3
+scroll down|2
+tap Audio only
+sleep 1
+scroll down|2
+tap Convert
+sleep 15
+whole cv-audio
+tapn Share|0
+sleep 3
+===
+pick big.jpg
+tool fitit
+tap From Photos
+sleep 5
+scroll down|2
+tap Fit under 2 MB
+sleep 25
+whole ft-done
+tapn Share|0
+sleep 3
+===
+pick locked.pdf
+tool fitit
+tap Choose a PDF
+sleep 5
+scroll down|2
+tap Fit under
+sleep 10
+whole ft-locked
