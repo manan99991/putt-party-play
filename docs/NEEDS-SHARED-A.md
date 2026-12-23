@@ -25,7 +25,7 @@ For the shared-parts fixer. Nothing here is done by me: these files aren't mine.
 
 ## New texts, in all nine languages
 
-Ready to paste into translations.json (61 of them):
+Ready to paste into translations.json (62 of them):
 
 ```json
  "Reading the small print for more dishes…": {"de": "Das Kleingedruckte wird nach weiteren Gerichten gelesen…", "es": "Leyendo la letra pequeña por si hay más platos…", "fr": "Lecture des petits caractères pour trouver d'autres plats…", "hi": "और व्यंजनों के लिए छोटे अक्षर पढ़े जा रहे हैं…", "it": "Lettura dei caratteri piccoli per trovare altri piatti…", "ja": "小さな文字も読んで料理を探しています…", "pt": "Lendo as letras pequenas para achar mais pratos…", "zh": "正在读取小字，查找更多菜品…"},
@@ -88,7 +88,8 @@ Ready to paste into translations.json (61 of them):
  "Leave": {"de": "Verlassen", "es": "Salir", "fr": "Quitter", "hi": "बाहर जाएँ", "it": "Esci", "ja": "終了", "pt": "Sair", "zh": "离开"},
  "Move page %@ to…": {"de": "Seite %@ verschieben nach…", "es": "Mover la página %@ a…", "fr": "Déplacer la page %@ vers…", "hi": "पेज %@ को यहाँ ले जाएँ…", "it": "Sposta la pagina %@ in…", "ja": "%@ページ目の移動先…", "pt": "Mover a página %@ para…", "zh": "将第 %@ 页移到…"},
  "A place from 1 to %@": {"de": "Ein Platz von 1 bis %@", "es": "Un lugar del 1 al %@", "fr": "Une place de 1 à %@", "hi": "1 से %@ तक की जगह", "it": "Una posizione da 1 a %@", "ja": "1から%@までの位置", "pt": "Uma posição de 1 a %@", "zh": "位置 1 到 %@"},
- "Move to…": {"de": "Verschieben nach…", "es": "Mover a…", "fr": "Déplacer vers…", "hi": "यहाँ ले जाएँ…", "it": "Sposta in…", "ja": "移動先…", "pt": "Mover para…", "zh": "移到…"}
+ "Move to…": {"de": "Verschieben nach…", "es": "Mover a…", "fr": "Déplacer vers…", "hi": "यहाँ ले जाएँ…", "it": "Sposta in…", "ja": "移動先…", "pt": "Mover para…", "zh": "移到…"},
+ "This photo is damaged: most of the picture is missing from the file. Try another copy of it.": {"de": "Dieses Foto ist beschädigt: Der größte Teil des Bildes fehlt in der Datei. Versuche eine andere Kopie.", "es": "Esta foto está dañada: falta casi toda la imagen en el archivo. Prueba con otra copia.", "fr": "Cette photo est abîmée : presque toute l'image manque dans le fichier. Essayez une autre copie.", "hi": "यह फ़ोटो खराब है: फ़ाइल में तस्वीर का ज़्यादातर हिस्सा नहीं है। इसकी दूसरी कॉपी आज़माएँ।", "it": "Questa foto è danneggiata: nel file manca quasi tutta l'immagine. Prova un'altra copia.", "ja": "この写真は壊れています。画像の大部分がファイルにありません。別のコピーをお試しください。", "pt": "Esta foto está danificada: falta quase toda a imagem no arquivo. Tente outra cópia.", "zh": "这张照片已损坏：文件里缺少大部分画面。请换一份副本试试。"}
 ```
 
 Written by me, not checked by a native speaker.

@@ -174,9 +174,9 @@ fun MemoryScreen() {
                     val e = hit.entry
                     HCard(Modifier.fillMaxWidth().clickable { viewing = e }.testTag("memory-result")) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            val thumb = remember(e.id, e.video) { loadThumb(ctx, e) }
-                            if (thumb != null) Image(thumb.asImageBitmap(), com.handytools.app.I18n.t("Match"), contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
-                            else Box(Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
+                            val thumb by androidx.compose.runtime.produceState<Bitmap?>(null, e.id, e.video) { value = withContext(Dispatchers.IO) { loadThumb(ctx, e) } }
+                            thumb?.let { Image(it.asImageBitmap(), com.handytools.app.I18n.t("Match"), contentScale = ContentScale.Crop, modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp))) }
+                                ?: Box(Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)))
                             Spacer(Modifier.size(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(hit.why, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("memory-why"))
@@ -205,11 +205,12 @@ fun MemoryScreen() {
 
     viewing?.let { e ->
         com.handytools.app.ui.SolidDialog(onDismissRequest = { viewing = null }) {
-            val bmp = remember(e.id, e.video) { loadThumb(ctx, e, full = !e.video) }
+            var looked by remember(e.id) { mutableStateOf(false) }
+            val bmp by androidx.compose.runtime.produceState<Bitmap?>(null, e.id, e.video) { value = withContext(Dispatchers.IO) { loadThumb(ctx, e, full = !e.video) }; looked = true }
             HCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState())) {
-                    if (bmp != null) Image(bitmap = bmp.asImageBitmap(), contentDescription = com.handytools.app.I18n.t(if (e.video) "Video frame" else "Photo"), modifier = Modifier.fillMaxWidth())
-                    else Text(com.handytools.app.I18n.t("This item isn't on your phone anymore."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                    bmp?.let { Image(bitmap = it.asImageBitmap(), contentDescription = com.handytools.app.I18n.t(if (e.video) "Video frame" else "Photo"), modifier = Modifier.fillMaxWidth()) }
+                    if (bmp == null && looked) Text(com.handytools.app.I18n.t("This item isn't on your phone anymore."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     if (e.labels.isNotEmpty()) {
                         Spacer(Modifier.size(12.dp))
                         Text(com.handytools.app.I18n.t("What it shows"), style = MaterialTheme.typography.titleSmall)

@@ -176,8 +176,10 @@ fun VideoEffectsScreen() {
         // The preview of the first seconds, once made for exactly these choices.
         preview?.takeIf { it.first == recipe }?.let { (_, f) -> ResultPlayer(f, "fx-preview"); Spacer(Modifier.height(HandyTokens.Space8)) }
 
-        Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
-        com.handytools.app.ui.HSlider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
+        // Nothing on it yet: the video as it is, so it's plain what the choices below are for.
+        if (recipe.isPlain) androidx.compose.runtime.key(u) { com.handytools.app.tools.studio.PlainVideo(u); Spacer(Modifier.height(HandyTokens.Space8)) }
+        if (!recipe.isPlain) Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
+        if (!recipe.isPlain) com.handytools.app.ui.HSlider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
         // What's on the video now: tap one to take it off, the rest stay.
         val on = VideoEffects.applied(recipe)

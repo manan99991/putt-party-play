@@ -134,7 +134,7 @@ fun ScrubberToolScreen() {
         scope.launch {
             val loaded = withContext(Dispatchers.IO) {
                 picked.mapNotNull { uri ->
-                    val bmp = ScrubberEngine.loadBitmap(ctx, uri) ?: return@mapNotNull null
+                    val bmp = ScrubberEngine.loadBitmap(ctx, uri)?.takeUnless { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) } ?: return@mapNotNull null
                     val faces = ScrubberEngine.detectFaces(bmp)
                     val text = ScrubberEngine.detectText(bmp)
                     Shot(uri, bmp, faces, text, ScrubberEngine.hasLocation(ctx, uri))

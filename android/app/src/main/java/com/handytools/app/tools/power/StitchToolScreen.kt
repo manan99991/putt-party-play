@@ -135,7 +135,8 @@ fun StitchToolScreen() {
                     file
                 } catch (_: Throwable) { null }
             }
-            if (f != null) Share.file(ctx, f, "image/png")
+            // Seen first, with Save (which says so) and Share under it.
+            if (f != null) com.handytools.app.tools.LookFirst.show(f, "image/png") else error = "Couldn't save it. Try Share instead."
         }
     }
 

@@ -179,3 +179,13 @@ fun VideoDone(file: File, name: String, prefix: String) {
     }
     said?.let { Text(I18n.t(it), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
 }
+
+/** The picked video itself, playing in its own shape. */
+@Composable
+fun PlainVideo(u: Uri) {
+    val ctx = LocalContext.current
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        AndroidView(factory = { c -> VideoView(c).apply { setVideoURI(u); setOnPreparedListener { it.isLooping = true; it.setVolume(0f, 0f); start() }; setOnErrorListener { _, _, _ -> true }; setOnClickListener { if (isPlaying) pause() else start() } } },
+            modifier = Modifier.heightIn(max = 300.dp).testTag("fx-plain"))
+    }
+}

@@ -189,6 +189,7 @@ fun MediaToolScreen() {
             val rows = withContext(Dispatchers.IO) { MediaEngine.readExif(ctx, uri) }
             working = false
             if (loaded == null) { fail("Couldn't open that photo. Try another one or pick it from a different album."); return@launch }
+            if (withContext(Dispatchers.IO) { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) }) { fail(com.handytools.app.tools.DamagedPhoto.SAY); return@launch }
             photo = loaded; photoUri = uri; exif = rows
             val m = loaded.mime
             convSel = when { m.contains("heic") || m.contains("heif") -> 0; m.contains("png") -> 1; else -> 0 }

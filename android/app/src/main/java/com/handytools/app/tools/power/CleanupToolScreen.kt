@@ -534,7 +534,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     LaunchedEffect(view, keep, all.size, settled) { if (settled) onSelect(looked(ShotSelection.olderThanNewest(shown, keep))) }
 
     val sel = shown.filter { it.uri in selected }
-    SectionLabel("Screenshots · ${all.size}" + if (sel.isEmpty()) "" else " — the older ones are already selected")
+    SectionLabel("Screenshots · ${all.size}" + if (sel.isEmpty() || sel.map { it.uri }.toSet() != looked(ShotSelection.olderThanNewest(shown, keep))) "" else " — the older ones are already selected")
     if (unread > 0) NoteText(com.handytools.app.I18n.fmt("%d couldn't be opened, so they aren't selected.", unread))
     com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         HChip("All ${all.size}", view == ShotView.ALL) { view = ShotView.ALL }

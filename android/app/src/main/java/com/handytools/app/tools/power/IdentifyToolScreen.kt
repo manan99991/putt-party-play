@@ -71,6 +71,7 @@ fun IdentifyToolScreen() {
         scope.launch {
             val bmp = withContext(Dispatchers.IO) { SafeBitmap.decode(ctx, uri, 1600) }
             if (bmp == null) { working = false; error = "Couldn't read that photo. Try another."; return@launch }
+            if (withContext(Dispatchers.IO) { com.handytools.app.tools.DamagedPhoto.looks(ctx, uri) }) { working = false; error = com.handytools.app.tools.DamagedPhoto.SAY; return@launch }
             preview = bmp
             val res = withContext(Dispatchers.IO) {
                 try {

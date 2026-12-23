@@ -184,7 +184,9 @@ private fun Field(label: String, value: String, tag: String, onChange: (String) 
 }
 
 private fun saveAndShare(ctx: Context, name: String, bytes: ByteArray, mime: String) {
-    val f = File(File(ctx.cacheDir, "out").apply { mkdirs() }, name); f.writeBytes(bytes); Share.file(ctx, f, mime)
+    val f = File(File(ctx.cacheDir, "out").apply { mkdirs() }, name); f.writeBytes(bytes)
+    // Seen first, with Save and Share under it.
+    if (mime == "text/x-vcard") Share.file(ctx, f, mime) else com.handytools.app.tools.LookFirst.show(f, mime)
 }
 
 @Composable
