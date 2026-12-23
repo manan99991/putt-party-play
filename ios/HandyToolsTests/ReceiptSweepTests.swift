@@ -4,7 +4,7 @@ import XCTest
 /// 22 Dec, Manan's iPhone: "Looking at photo 1 of 25" for 33 seconds with an empty bar, over a minute in all, and nothing found.
 /// Made-up photos stand in for his library, so iCloud can be made never to answer.
 final class ReceiptSweepTests: XCTestCase {
-    override func tearDown() { Deadline.hanging = [] }
+    override func tearDown() { Deadline.hanging = []; Deadline.Pause.shared.clear() }
 
     private static func paper(_ lines: [String]) -> UIImage {
         let f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = true

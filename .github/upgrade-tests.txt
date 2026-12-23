@@ -64,3 +64,4 @@ HandyToolsTests/ShareButtonTests
 HandyToolsTests/ReceiptSweepTests
 HandyToolsTests/StallTests
 HandyToolsTests/StrengthPagesTests
+HandyToolsTests/StallThenReadTests

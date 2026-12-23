@@ -92,11 +92,15 @@ enum DocEngine {
         // than that, the page is read another way: the older model on the plain processor, then the quick reader. The fullest is kept.
         if found.count < 8, !Task.isCancelled {
             let marks = VNDetectTextRectanglesRequest()
-            _ = VNImageRequestHandler(cgImage: cg, orientation: .up).surely(marks)
-            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox)), enough = rows < 4 ? rows : (rows + 1) / 2
+            let looked = VNImageRequestHandler(cgImage: cg, orientation: .up).surely(marks)
+            let rows = Self.rows(of: (marks.results ?? []).map(\.boundingBox))
+            // The finder silent too: nothing says the page is empty, so the other ways are tried all the same.
+            let enough = !looked ? 1 : rows < 4 ? rows : (rows + 1) / 2
             for way in [Way.plain, .quick] where found.count < enough {
                 let more = pass(cg, way: way)
                 print("UPG| DIAG| \(rows) rows of writing, \(found.count) read; \(way): \(more.count)")
+                // The quick reader's guesses aren't handed over as the page's words.
+                if way == .quick, more.isEmpty || more.map(\.1).reduce(0, +) / Float(more.count) < 0.4 { continue }
                 if more.count > found.count { found = more }
             }
         }

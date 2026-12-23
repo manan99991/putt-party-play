@@ -52,13 +52,16 @@ enum Deadline {
 
     /// Work that blocks its thread (Vision), called from code that isn't async. Left behind when its time is up; never on the main thread for long.
     /// When it has failed to answer twice running, it isn't asked again for half a minute: a film of a thousand frames doesn't wait a thousand times.
-    static func blocking<T>(for what: Slow, _ seconds: Double? = nil, _ work: @escaping () -> T) -> T? {
-        guard Pause.shared.open(what) else { return nil }
+    /// `kind`: what sort of question it is. One sort going silent says nothing about the others: they're still asked.
+    static func blocking<T>(for what: Slow, _ seconds: Double? = nil, kind: String = "", _ work: @escaping () -> T) -> T? {
+        let turn = Pause.shared.turn(what, kind)
+        guard turn != .wait else { return nil }
         let hang = hanging.contains(what), box = Held<T>(), done = DispatchSemaphore(value: 0)
         let q = DispatchQoS(qosClass: DispatchQoS.QoSClass(rawValue: qos_class_self()) ?? .userInitiated, relativePriority: 0)
         if !hang { DispatchQueue.global(qos: q.qosClass == .unspecified ? .userInitiated : q.qosClass).async { let r = autoreleasepool { work() }; box.set(r); done.signal() } }
-        let ok = done.wait(timeout: .now() + (seconds ?? what.limit) * scale) == .success
-        Pause.shared.note(what, answered: ok)
+        let limit = seconds ?? what.limit
+        let ok = done.wait(timeout: .now() + (turn == .probe ? min(3, limit) : limit) * scale) == .success
+        Pause.shared.note(what, kind, answered: ok)
         return ok ? box.get() : nil
     }
     private final class Held<T>: @unchecked Sendable {
@@ -66,13 +69,30 @@ enum Deadline {
         func set(_ x: T) { lock.lock(); v = x; lock.unlock() }
         func get() -> T? { lock.lock(); defer { lock.unlock() }; return v }
     }
-    /// What has stopped answering, and until when it's left alone.
+    /// What has stopped answering, and until when it's left alone. Kept for each kind of question apart, and over at the first good answer:
+    /// while it lasts, one question every few seconds is let through, briefly, to find out.
     final class Pause: @unchecked Sendable {
         static let shared = Pause()
-        private let lock = NSLock(); private var missed: [Slow: Int] = [:], until: [Slow: Date] = [:]
-        func open(_ w: Slow) -> Bool { lock.lock(); defer { lock.unlock() }; return Date() >= until[w] ?? .distantPast }
-        func note(_ w: Slow, answered: Bool) { lock.lock(); defer { lock.unlock() }; if answered { missed[w] = 0; return }; missed[w, default: 0] += 1; if missed[w]! >= 2 { missed[w] = 0; until[w] = Date().addingTimeInterval(30) } }
-        func clear() { lock.lock(); missed = [:]; until = [:]; lock.unlock() }
+        enum Turn { case go, probe, wait }
+        private struct State { var missed = 0; var until = Date.distantPast; var probe = Date.distantPast }
+        private let lock = NSLock(); private var all: [String: State] = [:]
+        private func key(_ w: Slow, _ k: String) -> String { w.rawValue + "|" + k }
+        func turn(_ w: Slow, _ k: String = "", now: Date = Date()) -> Turn {
+            lock.lock(); defer { lock.unlock() }
+            guard var s = all[key(w, k)], now < s.until else { return .go }
+            guard now >= s.probe else { return .wait }
+            s.probe = now.addingTimeInterval(5); all[key(w, k)] = s; return .probe
+        }
+        /// For long questions (a model, a transcript), which aren't tried out in between.
+        func open(_ w: Slow, _ k: String = "") -> Bool { lock.lock(); defer { lock.unlock() }; return Date() >= all[key(w, k)]?.until ?? .distantPast }
+        func note(_ w: Slow, _ k: String = "", answered: Bool, now: Date = Date()) {
+            lock.lock(); defer { lock.unlock() }
+            if answered { all[key(w, k)] = nil; return }
+            var s = all[key(w, k)] ?? State(); s.missed += 1
+            if s.missed >= 2 { s.until = now.addingTimeInterval(30); s.probe = now.addingTimeInterval(5) }
+            all[key(w, k)] = s
+        }
+        func clear() { lock.lock(); all = [:]; lock.unlock() }
     }
 
     private static func race<T: Sendable>(_ work: @escaping @Sendable () async -> T, clock: (@escaping @Sendable () -> Void) -> DispatchSourceTimer) async -> T? {
@@ -208,10 +228,13 @@ struct Carried<T>: @unchecked Sendable { let v: T }
 
 extension VNImageRequestHandler {
     struct NoAnswer: Error {}
+    static func kind(_ rs: [VNRequest]) -> String {
+        rs.map { r in "\(type(of: r))" + ((r as? VNRecognizeTextRequest).map { " \($0.recognitionLevel.rawValue).\($0.revision)" } ?? "") }.joined(separator: "+")
+    }
     /// `perform`, with a limit. Every look at a picture in Tenzy goes through here (a CI check sees to it).
     func look(_ requests: [VNRequest], seconds: Double? = nil) throws {
         nonisolated(unsafe) let me = self, asked = requests
-        guard let r = Deadline.blocking(for: .vision, seconds, { () -> Error? in do { try me.perform(asked); return nil } catch { return error } }) else { throw NoAnswer() }
+        guard let r = Deadline.blocking(for: .vision, seconds, kind: Self.kind(requests), { () -> Error? in do { try me.perform(asked); return nil } catch { return error } }) else { throw NoAnswer() }
         if let r { throw r }
     }
     /// For a look whose failure would be mistaken for "nothing there": Vision can refuse, for a moment when much else is using it, or

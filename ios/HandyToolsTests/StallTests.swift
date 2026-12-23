@@ -1,13 +1,14 @@
 import AVFoundation
 import Photos
 import UserNotifications
+import Vision
 import XCTest
 @testable import HandyTools
 
 /// Nothing unread may be offered for deleting, and nothing Tenzy waits on may hold a tool: each thing it depends on is made to hang, and
 /// the tools that use it must come back, in time, with a true answer.
 final class StallTests: XCTestCase {
-    override func tearDown() { Deadline.hanging = []; Deadline.scale = 1 }
+    override func tearDown() { Deadline.hanging = []; Deadline.scale = 1; Deadline.Pause.shared.clear() }
 
     private func within<T>(_ s: Double, _ what: String, line: UInt = #line, _ work: () async -> T) async -> T {
         let t = Date(), r = await work(), took = Date().timeIntervalSince(t)
@@ -73,6 +74,19 @@ final class StallTests: XCTestCase {
         Deadline.hanging = [.vision]; Deadline.scale = 0.1
         _ = await within(5, "300 looks at a silent Vision") { await OffPool.run { for _ in 0..<300 { _ = Deadline.blocking(for: .vision) { 1 } } } }
         Deadline.hanging = []; let ok = await OffPool.run { Deadline.blocking(for: .vision) { 1 } }; XCTAssertEqual(ok, 1)
+    }
+
+    /// One hiccup must not cost half a minute of poor reading: right after two silences a page is still read in full.
+    func testAReadRightAfterTwoSilencesHasAllItsWords() async {
+        defer { Deadline.Pause.shared.clear() }
+        let r = VNRecognizeTextRequest(), kind = VNImageRequestHandler.kind([r])
+        for _ in 0..<2 { Deadline.Pause.shared.note(.vision, kind, answered: false) }
+        XCTAssertEqual(Deadline.Pause.shared.turn(.vision, kind), .wait, "two silences pause that kind"); XCTAssertEqual(Deadline.Pause.shared.turn(.vision, "faces"), .go, "and no other")
+        let words = await OffPool.run { DocEngine.recognize(Self.bill) }.map(\.text).joined(separator: "\n").uppercased()
+        for w in ["CORNER MARKET", "45.57", "SUBTOTAL", "VISA"] { XCTAssertTrue(words.contains(w), "\(w) is missing: \(words)") }
+        // A question let through after five seconds, and answered, ends it.
+        XCTAssertEqual(Deadline.Pause.shared.turn(.vision, kind, now: Date().addingTimeInterval(6)), .probe); Deadline.Pause.shared.note(.vision, kind, answered: true)
+        XCTAssertEqual(Deadline.Pause.shared.turn(.vision, kind), .go)
     }
 
     // MARK: 6. each thing Tenzy depends on, hanging
@@ -155,4 +169,11 @@ final class StallTests: XCTestCase {
         let took = Date().timeIntervalSince(start); guard let said else { return XCTFail("no time left was ever said in \(took) s") }
         print("DIAG| time left: at \(said.0) s said \(said.1), it took \(took - said.0)"); XCTAssertEqual(said.1, took - said.0, accuracy: max(2, (took - said.0) * 0.5))
     }
+}
+
+/// The readings that failed in the long check, run right after everything above has hung, in the same process (its name puts it there).
+final class StallThenReadTests: XCTestCase {
+    func testADimPhotoIsStillRead() async throws { try await RunCheckTests().testAnotherWayReadsADimPhoto() }
+    func testAReceiptsReturnDateIsStillFound() async throws { try await SampleJobTests().testRecentReceiptGetsAReturnByReminder() }
+    func testEveryPageOfAPDFKeepsItsWords() async throws { try await StepRuleTests().testAPhotoStepOnEveryPageOfAPDF() }
 }
