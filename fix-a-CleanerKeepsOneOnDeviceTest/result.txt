@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+Error in whatIsTickedForYouLeavesOneOfEach(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+Error in freeOneGigabyteNeverPicksTheLastCopy(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+Error in tickingEveryCopyAsksAndKeepsOne(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS_CODE: -2
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+FAILURES!!!
+Tests run: 3,  Failures: 3

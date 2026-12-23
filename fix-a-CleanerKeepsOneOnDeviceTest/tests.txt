@@ -1,0 +1,122 @@
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.CleanerKeepsOneOnDeviceTest:
+INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.whatIsTickedForYouLeavesOneOfEach(CleanerKeepsOneOnDeviceTest.kt:94)
+
+INSTRUMENTATION_STATUS: stream=
+Error in whatIsTickedForYouLeavesOneOfEach(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.whatIsTickedForYouLeavesOneOfEach(CleanerKeepsOneOnDeviceTest.kt:94)
+
+INSTRUMENTATION_STATUS: test=whatIsTickedForYouLeavesOneOfEach
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.freeOneGigabyteNeverPicksTheLastCopy(CleanerKeepsOneOnDeviceTest.kt:107)
+
+INSTRUMENTATION_STATUS: stream=
+Error in freeOneGigabyteNeverPicksTheLastCopy(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.freeOneGigabyteNeverPicksTheLastCopy(CleanerKeepsOneOnDeviceTest.kt:107)
+
+INSTRUMENTATION_STATUS: test=freeOneGigabyteNeverPicksTheLastCopy
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.CleanerKeepsOneOnDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.tickingEveryCopyAsksAndKeepsOne(CleanerKeepsOneOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: stream=
+Error in tickingEveryCopyAsksAndKeepsOne(com.handytools.app.CleanerKeepsOneOnDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.tickingEveryCopyAsksAndKeepsOne(CleanerKeepsOneOnDeviceTest.kt:98)
+
+INSTRUMENTATION_STATUS: test=tickingEveryCopyAsksAndKeepsOne
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 129.2
+There were 3 failures:
+1) whatIsTickedForYouLeavesOneOfEach(com.handytools.app.CleanerKeepsOneOnDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.whatIsTickedForYouLeavesOneOfEach(CleanerKeepsOneOnDeviceTest.kt:94)
+2) freeOneGigabyteNeverPicksTheLastCopy(com.handytools.app.CleanerKeepsOneOnDeviceTest)
+java.lang.AssertionError: both sets found expected:<[2, 3]> but was:<[2, 2]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.freeOneGigabyteNeverPicksTheLastCopy(CleanerKeepsOneOnDeviceTest.kt:107)
+3) tickingEveryCopyAsksAndKeepsOne(com.handytools.app.CleanerKeepsOneOnDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.until$default(CleanerKeepsOneOnDeviceTest.kt:82)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.review(CleanerKeepsOneOnDeviceTest.kt:89)
+	at com.handytools.app.CleanerKeepsOneOnDeviceTest.tickingEveryCopyAsksAndKeepsOne(CleanerKeepsOneOnDeviceTest.kt:98)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1
