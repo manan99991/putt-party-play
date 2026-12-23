@@ -649,7 +649,7 @@ object ChainPlanner {
         val clean = s.trim()
         if (PlanSaid.leftOver(clean, done.chain, whole).let { it.size == 1 && done.chain.steps.size == 1 && done.chain.steps[0].block in listOf(Block.SPEECH_TEXT, Block.VIDEO_SHRINK) && it[0].length >= minOf(clean.length, 60) }) return Answer(null, false, listOf("“$whole”"))
         // The nearest tool to an order nobody understood is a wrong tool: what was asked is said back instead.
-        if (!sure && PlanReader.read(clean).jobs.isEmpty() && PlanSaid.orders(clean)) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
+        if (!sure && PlanReader.read(clean).jobs.isEmpty() && (PlanSaid.orders(clean) || whole.any { it.code > 0x24F && it.isLetter() })) return Answer(null, false, (extra + done.cannot).ifEmpty { listOf("“${whole.take(80)}”") })
         // Several photos into one PDF is one file, however the plan was reached.
         val together = if (done.chain.steps.any { it.block == Block.PHOTO_PDF } && Regex("""\b(?:one|single|same|a single) pdf\b|\binto one\b""").containsMatchIn(clean)) done.chain.copy(combine = true) else done.chain
         val said = (extra + done.cannot + PlanSaid.dropped(clean, done.chain) + PlanSaid.leftOver(clean, done.chain, if (turned || plain != text) clean else whole)).distinct()

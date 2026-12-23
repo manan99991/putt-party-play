@@ -10,10 +10,12 @@ object PlanSaid {
     /** What's left to plan ([rest]), what no step does ([missing]), and the tool of Tenzy's own that does the first of those ([route]). */
     class Heard(val rest: String, val missing: List<String>, val route: String?, /** What it's about, when the words left don't say: "shrink it". */ val thing: String = "")
 
-    private const val THE = """(?:(?:the|a|an|my|its|it's|any|all|this|that|these|those|some|every|whole|old|new|pdf|file|video|photo|picture|clip|document|of|from|on|in)(?:'s)? ){0,4}"""
+    private const val THE = """(?:(?:the|a|an|my|its|it's|any|all|this|that|these|those|some|every|whole|old|new|pdf|file|video|photo|picture|clip|document|of|from|on|in|la|el|los|las|le|les|il|lo|gli|das|die|den|der|dem|o|os|as|um|uma|un|una|une|ein|eine|du|de|del|do|da|dal|dalla|vom|von|mein|meine|meinem|meiner|meinen|mi|ma|mon|mia|mio|meu|minha|pdfの|pdf的|的|の)(?:'s)? ){0,5}"""
     /** Taken away: "remove the N", "take the N off", "take off the N", "get rid of the N". */
     private fun off(n: String) = """\b(?:remove|delete|drop|strip|clear|disable|erase|kill|ditch|crack|bypass|break|undo|lose|get rid of|rid of|take off|take out|turn off|switch off|strip out|peel off|take away|cancel|no longer (?:need|want)s?) $THE(?:$n)\b|""" +
-        """\b(?:take|get|pull|rip|turn|switch|put|strip|peel) $THE(?:$n)(?: \w+)? (?:off|out|away|down)\b"""
+        """\b(?:take|get|pull|rip|turn|switch|put|strip|peel) $THE(?:$n)(?: \w+)? (?:off|out|away|down)\b|""" +
+        // The verb last, as German, Hindi and Japanese have it: "Passwort vom PDF entfernen".
+        """\b(?:$n) (?:(?:vom|von|aus|dem|der|den|einem|einer|meinem|pdf|file|video|photo|from|to|the|my|it|を|は|も) ){0,3}(?:remove|delete)\b"""
     /** Put there: "add N", "put the N back", "turn the N on". */
     private fun on(n: String) = """\b(?:add|insert|include|restore|turn on|switch on|bring back|put back|put in|put on|enable|attach|give (?:it|me|this)) $THE(?:$n)\b|\b(?:put|turn|switch|bring|get) $THE(?:$n)(?: (?!off|out|away|down|in|on|of|from)\w+)? (?:back|on|up)\b"""
 
@@ -29,30 +31,37 @@ object PlanSaid {
         Way("taking a signature off", null, off("signatures?")),
         Way("adding a location to a photo", null, on("(?:locations?|gps(?: \\w+)?|geo ?-?tags?|place it was taken)")),
         Way("showing what was hidden or blurred", null, """\b(?:un-?blur|un-?hide|uncover|reveal|un-?redact|uncensor|de-?pixel\w*|un-?mask)\w*\b(?: (?:the |my |their |all |any |his |her |those )*(?:\w+ )?(?:faces?|plates?|numbers?|names?|address|details|text|words))?|\bshow (?:me )?(?:the |their |my |his |her |those )?(?:hidden |blurred |covered )?(?:faces?|(?:number )?plates?|names?|numbers?)\b(?! (?:in|as) (?:a|an|one) )|""" + off("(?:blur|mosaic|pixel(?:s|ation|ization)|censor(?:ing|ship)?|black bars?|emojis?)")),
-        Way("making it bigger", "media", """\b(?:enlarge|upscale|up-?size|magnify|blow up|scale up)\w*\b|\bblow (?:it|this|my \w+|the \w+) up\b|\b(?:make|get|want|need) (?:it|this|them|these|my \w+|the \w+|a \w+) (?:\w+ )?(?:bigger|larger|higher res\w*)\b|\bincrease (?:the |its |my )?(?:\w+ )?(?:size|resolution|dimensions|pixels)\b|\bto a (?:bigger|larger|higher) (?:size|resolution)\b"""),
+        Way("making it bigger", "media", """\b(?:enlarge|upscale|up-?size|magnify|blow up|scale up)\w*\b|\bblow (?:it|this|my \w+|the \w+) up\b|\b(?:make|get|want|need) (?:it|this|them|these|my \w+|the \w+|a \w+) (?:\w+ )?(?:bigger|larger|higher res\w*)\b|\bincrease (?:the |its |my )?(?:\w+ )?(?:size|resolution|dimensions|pixels)\b|\bbigger\b(?! than)|\bto a (?:bigger|larger|higher) (?:size|resolution)\b"""),
         Way("making text longer", "textstudio", """\b(?:longer|expanded|more detailed) (?:version|text|message|email|answer|letter)\b|\bmake $THE?(?:text|message|email|note|letter|paragraph|essay) (?:\w+ )?longer\b|\bexpand (?:on )?$THE?(?:text|message|email|note|notes|letter|paragraph|it|this)\b""", thing = "text"),
         Way("making a video or recording longer", null, """\b(?:make|get) (?:it|this|my (?:video|clip|recording)|the (?:video|clip|recording)) (?:\w+ )?longer\b|\bextend (?:it|this|my \w+|the \w+)\b""", thing = "video"),
         Way("adding pages to a PDF", null, """\b(?:add|insert|put in) (?:a |an |another |more |some |one |two |extra |new |blank |empty |the )*pages?\b(?! numbers?)(?: \d+)?""", thing = "pdf"),
         Way("making it darker", "media", """\bless bright\b|\b(?:darker|darken\w*|dimmer|less colou?rful|less saturated)\b"""),
         Way("splitting it into separate files", "docs", """\b(?:split|separate|break|divide|cut|burst) (?:up )?$THE?(?:pdfs?|pages|document)\b(?! (?:from|with|between))|\binto separate (?:files|pdfs|pages|documents|ones)\b|\beach page (?:as|into|in|to) (?:its own|a separate|a new|one)\b|\bone (?:file|pdf) (?:per|for each|for every) page\b|\bun-?merge\w*\b""", only = """\bpdfs?\b|\bdocument\b|\bpages?\b""", thing = "pdf"),
+        Way("a wide video", null, """\b(?:turn |make |change |convert |flip |from |my |a |the |this )*(?:vertical|tall|portrait)? ?(?:video|clip)? ?\b(?:in)?to (?:a )?(?:landscape|horizontal|wide\w*|16:9)\b|\b(?:make|crop|get|want|need|turn) (?:it|this|my (?:\w+ )?(?:video|clip)|the (?:\w+ )?(?:video|clip)|a (?:\w+ )?(?:video|clip)) (?:landscape|horizontal|wide\w*|16:9)\b""", only = """\b(?:videos?|clips?|vertical)\b""", thing = "video"),
+        Way("taking the start or the end off a video", null, """\b(?:(?:remove|delete|drop|lose|skip|get rid of|cut off|take off|cut out|chop off|trim off) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit)(?: (?:off|from|of|out of|away))?|(?:cut|chop|trim|take|snip) (?:the |my )?(?:first|last|opening|final) (?:\w+ )?(?:seconds?|secs?|minutes?|mins?|part|bit) (?:off|from|out of|away))\b""", only = """\b(?:videos?|clips?|movies?|recordings?|footage)\b""", thing = "video"),
+        Way("taking pages out of a PDF", "pdfpages", """\b(?:remove|delete|drop|take out|get rid of|cut|lose|skip) (?:the |my |all )?(?:(?:first|last|blank|empty|second|third) (?:\w+ )?)?pages?\b(?: \d+(?: ?(?:-|to|and|,) ?\d+)*)?(?: (?:from|of|off|out of|in))?""", only = """\bpdfs?\b""", thing = "pdf"),
         Way("splitting a video into parts", null, """\b(?:split|divide|break|cut) (?:up )?$THE?(?:video|clip|movie|recording)s? (?:up |in |into )""", thing = "video"),
         Way("opening a zip", "fileviewer", """\bun-?zip\w*\b|\bextract $THE?(?:\w+ )?zip\b|\bopen $THE?zip\b"""),
-        Way("adding color to a black and white photo", null, """\bcolou?ri[sz]e\w*\b|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|""" + "(?:" + on("colou?rs?") + """)(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"""),
+        Way("adding color to a black and white photo", null, """\bcolou?ri[sz]e\w*\b(?: (?:my|this|the|a|an|these|old)){0,2}(?: black[- ]?and[- ]?white)?|\bcolou?r (?:in )?(?:this|my|the|an?|it|these|old)\b(?! (?:text|words|in\b))(?: (?:old )?black and white)?|\b(?:(?:my |this |the |a )?black and white (?:photo |picture )?)?(?:back )?(?:in)?to (?:full )?colou?r\b(?! \w*(?:photo|picture))|""" + "(?:" + on("colou?rs?") + """)(?: (?:to|in|into) (?:my |this |the |a |an |these )*(?:old )?black[- ]?and[- ]?white)?"""),
         Way("", null, off("(?:sound|audio|volume)"), only = """\b(?:videos?|clips?|movies?|footage|film|reel|captions?|sub-?titles?)\b""", instead = " mute "),
         Way("", null, off("colou?rs?"), instead = " black and white "),
         Way("", null, """\b(?:less|not so|not too|not) formal\b|\binformal\b|\b(?:more )?casual\b""", instead = " friendlier "),
-        Way("a different background", "media", """\b(?:add|change|swap|replace|put in|insert|give (?:it|me|this)|use) $THE(?!(?:plain |solid |pure )?(?:white|transparent|plain|clear))(?:different |nicer |better |\w+ )?background\b(?! (?:music|song|noise|sound|to (?:plain |pure )?(?:white|transparent)))"""),
+        Way("a different background", "media", """\b(?:add|change|swap|replace|put in|put|insert|give (?:it|me|this)|use) $THE(?!(?:plain |solid |pure )?(?:white|transparent|plain|clear))(?:different |nicer |better |\w+ )?background\b(?: behind (?:me|us|him|her|them|it))?(?! (?:music|song|noise|sound|to (?:plain |pure )?(?:white|transparent)))"""),
     )
 
     /** Things kept, or said not to be done: "keep the sound", "don't lock it", "without losing the color". Nothing is made of them. */
     private const val DOING = """(?:remov|lock|shrink|compress|blur|hid|hide|crop|mut|trim|translat|convert|resiz|watermark|send|e-?mail|delet|chang|touch|cut|los|reduc|summari[sz]|add|us|need|ask|affect|ruin|stretch|encrypt|protect|sign|rotat|tak)\w*"""
     private val leave = Regex("""\b(?:don'?t|do not|never|but not|no need to|instead of|rather than|not) (?:\w+ )?$DOING(?: (?!and\b|then\b|but\b)\w+){0,5}|\bwithout $DOING(?: (?!and\b|then\b|but\b)\w+){0,5}|\b(?:keep|leave|but with|still with|with its) (?:the |its |my |all the |all )?(?:sound|audio|location|background|colou?rs?|captions?|quality|faces?|password|names?|numbers?|metadata|original \w+)(?: (?:on|in|as it is|alone|there|untouched))?\b|\b(?:no|without) (?:a |an |any )?(?:pass ?word|water ?mark|captions?|sub-?titles?)\b""")
     private val place = Regex("""\b(?:put|place|drop|move|stick|paste|send|transport) (?:me|us|him|her|them|it|myself|my (?!name|logo|signature|initials|handle|address|company|details|receipts?|photos?|files?)\w+(?! (?:into|in|to) (?:a|one|the) pdf)|the (?:person|dog|cat|car|baby|man|woman|kids?|product|subject)) (?:right )?(?:on|in|at|onto|into|in front of|next to|under|inside|by) $NOT_PLACES(?:an? |the |my )?(?!(?:it|them|this|that)\b)([\w' ]{3,40}?)(?= (?:and|then|but|with|so)\b|[,.;]|\s*$)""")
+    private const val SCENES = """\b(?:beach|spaces?|moon|jail|prison|paris|eiffel tower|island|castle|snow|jungle|mountains?|desert|forest)\b"""
     private val scenes = Regex("""\b(?:beach|space|moon|jail|prison|paris|eiffel|island|shark|dinosaur|red carpet|stage|castle|snow|jungle|city|mountains?)\b""")
 
     /** The sentence, tidied and in English, with everything asked the other way round taken out of it. */
     fun hear(s0: String, raw: String = s0): Heard {
         var s = " " + s0.trim() + " "; val missing = ArrayList<String>(); var route: String? = null; var thing = ""
+        // "Speed up my slow motion video": how it is now, not what's wanted.
+        if (Regex("""\bspeed\w* (?:\w+ ){0,3}?up\b|\bfaster\b|\bspeed up\b""").containsMatchIn(s)) s = s.replace(Regex("""\bslow(?:ed)?(?:[- ]?mo(?:tion)?)? (?=video|clip|footage|movie)"""), "")
+        if (Regex("""\bslow\w* (?:\w+ ){0,3}?down\b|\bslower\b""").containsMatchIn(s)) s = s.replace(Regex("""\b(?:fast|sped[- ]up) (?=video|clip|footage|movie)"""), "")
         // "Don't let anyone copy it" is a job, not something to leave alone.
         if (!Regex("""\b(?:don'?t|do not) (?:let|allow|want)\b""").containsMatchIn(s)) s = leave.replace(s) { if (Regex("""\bnot? (?:e-?mail|text|formal)""").containsMatchIn(it.value)) it.value else " " }
         for (w in ways) {
@@ -64,6 +73,8 @@ object PlanSaid {
             if (w.what.isNotEmpty()) { if (missing.isEmpty()) { route = w.route; thing = named(s0) ?: w.thing }; missing += w.what }
         }
         place.find(s)?.let { m -> s = s.replaceRange(m.range, " "); if (missing.isEmpty()) { thing = "photo"; route = if (scenes.containsMatchIn(m.value)) (if (Regex("""\bbeach|stage|snow|castle|jungle|city|mountain""").containsMatchIn(m.value)) "videofx" else "scenes") else null }; missing += quoted((place.find(" " + raw.lowercase() + " ") ?: m).value) }
+        // "A sticker of my dog on a beach": where it should be, unless that's where the photo was taken.
+        if (missing.none { it.startsWith("“") }) Regex("""\b(?:on|in|at) (?:a |the |an )?(?:\w+ )?$SCENES""").find(s)?.takeIf { m -> !Regex("""\b(?:photos?|pictures?|selfies?|videos?|clips?|taken|me|us)(?: \w+){0,2} $""").containsMatchIn(s.substring(0, m.range.first)) }?.let { m -> s = s.replaceRange(m.range, " "); missing += quoted(m.value.replace("spaces", "space")) }
         // "Turn off the sound and turn on captions": only a video has both.
         if (thing.isEmpty() && !Regex(THINGS).containsMatchIn(s) && Regex("""\b(?:captions?|sub-?titles?|mute)\b|\bturn off the sound\b""").containsMatchIn(s)) thing = "video"
         val rest = s.replace(Regex(" +"), " ").trim().trim(',', ';', '.').trim().replace(Regex("""^(?:and|then|but|also)\b|\b(?:and|then|but|also)$"""), "").trim()
@@ -121,7 +132,7 @@ object PlanSaid {
     fun orders(rest: String): Boolean = order.containsMatchIn(rest.trim()) && !idle.matches(rest.trim())
 
     /** "Make this recording louder": only the recording was recognised, and writing it out is a guess. */
-    private fun guessed(rest: String, c: Chain): Boolean = c.steps.size == 1 && order.containsMatchIn(rest) && when (c.steps[0].block) {
+    private fun guessed(rest: String, c: Chain): Boolean = c.steps.size == 1 && (order.containsMatchIn(rest) || c.steps[0].block == Block.VIDEO_SHRINK && rest.replace(Regex(THINGS), " ").replace(Regex("""\b(?:a|an|the|my|this|these|for|tool|to|in|on|of|and|it|me|file|files|some)\b"""), " ").any { it.isLetter() }) && when (c.steps[0].block) {
         Block.SPEECH_TEXT -> !Regex("""\b(?:transcri\w*|writ\w*|words?|text|type\w*|said|say\w*|notes?|read\w*|captions?|minutes|subtitles?|speech|spell\w*|put .{0,12}down)\b""").containsMatchIn(rest)
         // The same for a video: shrinking it is only the guess when nothing else was understood.
         Block.VIDEO_SHRINK -> !Regex("""\b(?:shrink\w*|small\w*|compress\w*|reduc\w*|size|mb|megabytes?|light\w*|less space|send\w*|e-?mail\w*|whats ?app|share\w*|fit\w*|big|heavy|large)\b|\d ?mb\b""").containsMatchIn(rest)

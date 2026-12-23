@@ -22,6 +22,10 @@ class PlannerAnswersTest {
             wrong(ask, need) ?: never.split(",").filter { it in has }.takeIf { it.isNotEmpty() }?.let { "$ask -> $has" } ?: if (never == "!" && a.cannot.isNotEmpty()) "$ask -> cannot=${a.cannot}" else null
         })
     }
+    @Test fun fasterIsNotSlower() {
+        fun speed(ask: String) = ChainPlanner.answer(ask).chain!!.steps.first { it.block == Block.VIDEO_SPEED }.settings["speed"]
+        assertTrue(speed("speed up my slow motion video")!!.startsWith("fast")); assertEquals("slow", speed("slow down my fast video"))
+    }
     @Test fun theIPhonesSentences() { assertEquals(emptyList<String>(), PlannerCases.iphone.mapNotNull { (a, n) -> wrong(a, n) }) }
     @Test fun everydayRequests() {
         // A request one of Tenzy's own tools does better goes there.
