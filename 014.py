@@ -1,0 +1,5 @@
+kill(); share(['IMG_2041.jpg','IMG_2042.jpg','IMG_2043.jpg','IMG_2044.jpg']); wait(['left out.'],60); time.sleep(1)
+tap('Send 3 as Excel'); time.sleep(7); shot('sent'); ui(); made(3)
+back(); time.sleep(1); shot('afterback'); tap('Add 3 to my expense'); time.sleep(2); shot('added'); ui()
+tap('Open my sheets',s=5); time.sleep(3); shot('sheets'); ui()
+kill(); share(['IMG_2042.jpg','IMG_2043.jpg']); time.sleep(2); tap('Read the text'); wait(['Copy','words'],40); time.sleep(4); shot('text'); ui(); down(); ui(); shot('text2')
