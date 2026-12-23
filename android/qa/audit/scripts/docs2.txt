@@ -1,0 +1,65 @@
+pick receipt1.jpg|receipt2.jpg|contract.pdf|bill.jpg
+tool docs
+sleep 2
+tap Scan
+sleep 2
+whole d2-scan
+tap Library
+sleep 8
+whole d2-pages
+tap Export PDF
+wait Have a look first||Couldn't|90
+sleep 2
+shot d2-look
+tap Share
+sleep 3
+tap Save
+sleep 2
+shot d2-saved
+tap Close
+tap Find a due date
+sleep 8
+whole d2-due
+back
+sleep 1
+tool docs
+tap Scan
+sleep 2
+shot d2-again
+===
+pick table.jpg
+tool scancsv
+tap Choose a photo or screenshot
+wait Save as Excel||No text||Start over|60
+whole d2-table
+try Save as Excel
+sleep 3
+===
+gallery DCIM/Camera|receipt1.jpg|cat.jpg|letter.jpg|wifi-qr.png|person.jpg|bill.jpg
+tool memory
+sleep 2
+shot d2-mem
+try Allow access
+sleep 1
+try Allow
+tap Read my photos
+wait Done||Keep reading|120
+shot d2-mem-read
+try Done
+whole d2-mem-ready
+type 0|milk
+sleep 2
+sh input keyevent 66
+sleep 2
+shot d2-mem-enter
+try Search
+sleep 3
+whole d2-mem-milk
+type 0|electric bill
+try Search
+sleep 3
+shot d2-mem-bill
+type 0|cat
+try Search
+sleep 3
+shot d2-mem-cat

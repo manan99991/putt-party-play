@@ -177,6 +177,19 @@ class AuditDrive {
                         if (f.size <= n) log("  MISS field $n (there are ${f.size})") else { f[n].click(); Thread.sleep(700); ui.findObjects(By.clazz("android.widget.EditText")).getOrNull(n)?.setText(rest.substringAfter('|').trim().replace("\\n", "\n")) } }
                     "wait", "gone" -> { val end = t0 + (a.getOrNull(1)?.toLong() ?: 20) * 1000; val want = cmd == "wait"; while (any(a[0]) != want && System.currentTimeMillis() < end) Thread.sleep(400); val ok = any(a[0]) == want
                         log("  ${if (ok) "ok" else "MISS $cmd '${a[0]}'"} after ${(System.currentTimeMillis() - t0) / 1000.0}s") }
+                    "tall" -> { // why a clip can't be made tall: the same steps as VideoSteps.vertical(blurredEdges), with the reason written down
+                        val src = uriOf(a[0]); val done = java.util.concurrent.CountDownLatch(1); val out = File(ctx.cacheDir, "tall.mp4"); val blur = a.getOrNull(1) != "noblur"
+                        val f = kotlinx.coroutines.runBlocking { com.handytools.app.tools.builder.VideoSteps.vertical(ctx, src, blurredEdges = blur) }
+                        log("  VideoSteps.vertical gave ${f?.length()} bytes")
+                        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                            val fx = mutableListOf<androidx.media3.common.Effect>(androidx.media3.effect.Presentation.createForAspectRatio(9f / 16f, androidx.media3.effect.Presentation.LAYOUT_STRETCH_TO_FIT))
+                            if (blur) fx += androidx.media3.effect.GaussianBlurWithFrameOverlaid(24f, 1f, (9f / 16f) / (16f / 9f))
+                            androidx.media3.transformer.Transformer.Builder(ctx).setVideoMimeType("video/avc").addListener(object : androidx.media3.transformer.Transformer.Listener {
+                                override fun onCompleted(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult) { log("  own try: done ${r.width}x${r.height}"); done.countDown() }
+                                override fun onError(c: androidx.media3.transformer.Composition, r: androidx.media3.transformer.ExportResult, e: androidx.media3.transformer.ExportException) { log("  own try: ${e.errorCodeName}\n" + Log.getStackTraceString(e).take(2500)); done.countDown() }
+                            }).build().start(androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(src)).setEffects(androidx.media3.transformer.Effects(emptyList(), fx)).build(), out.absolutePath)
+                        }
+                        done.await(5, java.util.concurrent.TimeUnit.MINUTES) }
                     "sleep" -> Thread.sleep((rest.toDouble() * 1000).toLong())
                     "shot" -> shot(rest)
                     "scroll" -> repeat(a.getOrNull(1)?.toInt() ?: 1) { swipe(a[0] == "down") }

@@ -1,0 +1,73 @@
+sh pm disable-user --user 0 com.google.android.inputmethod.latin
+start
+sleep 4
+shot home
+type 0|sign a pdf
+sleep 2
+shot s-sign
+type 0|make video smaller
+sleep 2
+shot s-smaller
+type 0|warranty
+sleep 2
+shot s-warranty
+type 0|wifi code
+sleep 2
+shot s-wifi
+type 0|track a bill
+sleep 2
+shot s-bill
+type 0|stitch screenshots
+sleep 2
+shot s-stitch
+type 0|plan my day
+sleep 2
+shot s-plan
+type 0|medicine
+sleep 2
+shot s-med
+type 0|privacy
+sleep 2
+shot s-priv
+type 0|photo studio
+sleep 2
+shot s-studio
+type 0|format fixer
+sleep 2
+shot s-format
+type 0|business cards
+sleep 2
+shot s-cards
+===
+sh pm disable-user --user 0 com.google.android.inputmethod.latin
+tool brief
+sleep 1
+whole b-first
+tapn Switch|0
+at 960|900
+sleep 2
+whole b-on
+try Test run
+sleep 4
+notifs
+shade
+shot b-shade
+try Morning
+sleep 3
+shot b-opened
+===
+tool medreminder
+sleep 1
+whole m-first
+===
+pick receipt1.jpg|warranty.jpg
+tool receipts
+sleep 1
+whole r-first
+openwith contract.pdf
+sleep 5
+whole ow-pdf
+back
+openwith receipt1.jpg
+sleep 5
+whole ow-photo

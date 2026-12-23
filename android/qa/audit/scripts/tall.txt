@@ -1,0 +1,21 @@
+tall party.mp4
+tall coffee.mp4
+tall party.mp4|noblur
+===
+pick cat.mp4
+tool post
+tap Choose a video
+wait Share another way||Couldn't||couldn't||Post|240
+sleep 2
+whole post-tallclip
+try Share another way
+sleep 2
+try Keep it in my videos
+sleep 3
+shot post-kept2
+===
+pick coffee.mp4
+tool post
+tap Choose a video
+sleep 60
+whole post-wide
