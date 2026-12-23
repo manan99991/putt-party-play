@@ -302,7 +302,7 @@ internal object ScrubberEngine {
 
     /** Looks through the whole clip. Null when it couldn't be looked at properly: then nothing may be called clean. */
     private suspend fun look(ctx: Context, uri: Uri, info: VideoInfo, faces: Boolean, text: Boolean, progress: (Float) -> Unit): Seen? {
-        val r = MediaMetadataRetriever()
+        var r = MediaMetadataRetriever()
         val faceFinder = if (faces) FaceDetection.getClient(faceOptions) else null
         val reader = if (text) TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) else null
         try {
@@ -314,23 +314,33 @@ internal object ScrubberEngine {
             for (i in 0 until n) {
                 currentCoroutineContext().ensureActive()
                 val t = i * Seen.EVERY; val us = (t * 1e6).toLong()
-                val frame = runCatching {
+                fun open() = runCatching {
                     if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST, w, h) else r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST)
                 }.getOrNull()
+                // Once the phone's frame reader has stumbled it gives nothing more for the rest of the clip: a fresh one carries on from here.
+                val frame = open() ?: run {
+                    val again = MediaMetadataRetriever()
+                    if (runCatching { again.setDataSource(ctx, uri) }.isSuccess) { runCatching { r.release() }; r = again; open() ?: runCatching { r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }.getOrNull()?.takeIf { i > 0 } }
+                    else { runCatching { again.release() }; null }
+                }
                 if (frame != null) {
                     val sx = info.width.toFloat() / frame.width; val sy = info.height.toFloat() / frame.height
                     val img = InputImage.fromBitmap(frame, 0); val boxes = ArrayList<Rect>()
-                    faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
-                    reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }
-                    looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
+                    // One frame the finder trips over is one frame not looked at, not the end of the whole video.
+                    val seen = try {
+                        faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
+                        reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }; true
+                    } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Scrubber", "frame at $t: ${e.message}"); false }
+                    if (seen) looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
                     frame.recycle()
                 }
                 progress((i + 1f) / n)
             }
             // A few frames may not open; half of them missing means nobody really looked.
+            if (looks.size * 2 < n) android.util.Log.w("Scrubber", "looked at ${looks.size} of $n")
             return if (looks.size * 2 >= n) Seen(looks) else null
         } catch (e: CancellationException) { throw e
-        } catch (_: Exception) { return null
+        } catch (e: Exception) { android.util.Log.w("Scrubber", e); return null
         } finally {
             runCatching { r.release() }; runCatching { faceFinder?.close() }; runCatching { reader?.close() }
         }
