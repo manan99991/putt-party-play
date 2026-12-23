@@ -1,0 +1,39 @@
+List of devices attached
+
+0
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f8dd1201000 as it is in the protected range from 0x7f8cd1200000 to 0x7f8dd1400000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/29194/jwks/89889de5-05fa-4bda-97b8-f511da4f5505/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/29194/jwks/89889de5-05fa-4bda-97b8-f511da4f5505 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_29194.ini
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 33911 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1029       11637          51        3712       14953
+Swap:           3071           0        3071
+/dev/root       145G   60G   85G  42% /
+[   15.849718] systemd-fstab-generator[1862]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   16.101031] Adding 3145724k swap on /swapfile.  Priority:-1 extents:17 across:154894336k SS
+[   48.855087] hv_balloon: Max. dynamic memory size: 16384 MB
+[  323.495006] /proc/cgroups lists only v1 controllers, use cgroup.controllers of root cgroup for v2 info
+[  660.575282] kvm: kvm [29194]: vcpu0, guest rIP: 0xffffffff92c03a51 Unhandled WRMSR(0xc0010007) = 0xffff
+
+[0 s]
