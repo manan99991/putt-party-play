@@ -64,9 +64,17 @@ object DataGrab {
         return listOf(line.trim())
     }
 
+    /** "Supplies order - December" printed over a table's heading row, or null. */
+    fun title(text: String): String? {
+        val l = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        return l.firstOrNull()?.takeIf { l.size > 3 && columns(it).size == 1 && it.any(Char::isLetter) && columns(l[1]).let { c -> c.size >= 3 && c.count { x -> x.lowercase() in heads } >= 2 } }
+    }
+
     /** The table as rows of cells, padded to the same width; `ragged` counts rows that were short. */
     fun tableRows(text: String): Pair<List<List<String>>, Int> {
-        val rows = text.lines().filter { it.isNotBlank() }.map { columns(it) }.filter { it.isNotEmpty() }
+        val lines = text.lines().filter { it.isNotBlank() }
+        // A title over the heading row is the table's name ([title]), not its first row.
+        val rows = lines.drop(if (title(text) != null) 1 else 0).map { columns(it) }.filter { it.isNotEmpty() }
         val width = rows.maxOfOrNull { it.size } ?: 0
         return rows.map { it + List(maxOf(0, width - it.size)) { "" } } to rows.count { it.size < width }
     }

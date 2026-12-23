@@ -324,10 +324,10 @@ private fun TablePart(text: String) {
     }
     if (rows.isNotEmpty()) {
         HPrimaryButton("Save as Excel (.xlsx)", Modifier.testTag("datagrab-xlsx")) {
-            DataGrab.workbook(rows, "Table", header)?.let { saveAndShare(ctx, "Table.xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
+            DataGrab.workbook(rows, "Table", header)?.let { saveAndShare(ctx, tableName(text) + ".xlsx", it, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Save CSV", Modifier.weight(1f).testTag("datagrab-csv")) { saveAndShare(ctx, "Table.csv", DataGrab.tableCSV(rows).toByteArray(), "text/csv") }
+            HSecondaryButton("Save CSV", Modifier.weight(1f).testTag("datagrab-csv")) { saveAndShare(ctx, tableName(text) + ".csv", DataGrab.tableCSV(rows).toByteArray(), "text/csv") }
             HSecondaryButton(if (copied) "Copied" else "Copy for a spreadsheet", Modifier.weight(1f)) {
                 (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Tenzy", DataGrab.tabs(rows))); copied = true
             }
@@ -335,3 +335,5 @@ private fun TablePart(text: String) {
         Text(t("Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers."), fontSize = 12.sp, color = Handy.palette.textSecondary)
     }
 }
+
+private fun tableName(text: String): String = DataGrab.title(text)?.replace(Regex("[/\\\\:*?\"<>|]"), "-")?.take(50) ?: "Table"

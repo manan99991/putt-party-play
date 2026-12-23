@@ -51,6 +51,7 @@ class PaperKindsTest {
     @Test fun aPlainTableIsATable() {
         val t = "Supplies order - December\nItem\tQty\tPrice\tTotal\nDesk lamp\t4\t24.50\t98.00\nOffice chair\t2\t149.00\t298.00\nNotebook A5\t30\t3.20\t96.00"
         assertEquals(DataGrab.Kind.TABLE, DataGrab.detect(t)); assertFalse(CaptureClassifier.classify(t).kind == CaptureKind.RECEIPT)
+        assertEquals(listOf("Item", "Qty", "Price", "Total"), DataGrab.tableRows(t).first[0]); assertEquals("Supplies order - December", DataGrab.title(t))
         assertEquals(DataGrab.Kind.RECEIPT, DataGrab.detect("CORNER MARKET\nItem  Qty  Price\nBread  1  3.20\nCheese  1  6.45\nSubtotal  9.65\nTax  0.41\nTotal  10.06\nVISA 5520"))
     }
     @Test fun aBusinessCardIsThePersonNotTheCompany() {

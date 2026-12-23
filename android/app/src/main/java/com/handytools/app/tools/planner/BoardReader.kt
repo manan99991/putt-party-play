@@ -147,12 +147,12 @@ object BoardReader {
             used += row
         }
         // One such row in a list of jobs is a job with a date; two or more are a plan for the week.
-        return if (events.size < 2) emptyList<Event>() to lines else events to lines.filter { it !in used }
+        return if (events.size < 2) emptyList<Event>() to lines else { val top = used.minOf { it.minY }; events to lines.filter { it !in used && (it.midY > top || item(it.text).third) } }   // a title over the plan isn't a job
     }
 
     fun lists(all: List<Line>, now: LocalDateTime): Board {
         // A bare "J" or "L" in front of two or more lines is their boxes, not two people called J.
-        val bare = Regex("^[JL]\\s+(?=\\p{L})"); val boxes = all.count { bare.containsMatchIn(it.text.trim()) } >= 2
+        val bare = Regex("^[JL]\\s+(?=\\p{L})"); val boxes = all.any { bare.containsMatchIn(it.text.trim()) } && all.count { bare.containsMatchIn(it.text.trim()) || item(it.text).third } >= 2
         val (events, lines) = agenda(if (boxes) all.map { it.copy(text = it.text.trim().replace(bare, "☐ ")) } else all, now)
         val heights = lines.map { it.h }.sorted()
         val median = if (heights.isEmpty()) 0.0 else heights[heights.size / 2]

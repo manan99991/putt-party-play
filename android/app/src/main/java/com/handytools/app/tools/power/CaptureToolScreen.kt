@@ -67,6 +67,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.handytools.app.Limits
 import com.handytools.app.Usage
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.receipts.Receipt
 import com.handytools.app.tools.receipts.ReceiptStore
 import com.handytools.app.ui.ChipRow
@@ -243,7 +244,7 @@ fun ColumnScope.CapturePanel() {
             }
         } else {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
-                Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(min = 160.dp, max = 400.dp), contentScale = ContentScale.Fit)
+                Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(min = 120.dp, max = if (result == null) 400.dp else 220.dp), contentScale = ContentScale.Fit)
             }
         }
         Spacer(Modifier.height(HandyTokens.Space12))
@@ -278,6 +279,8 @@ fun ColumnScope.CapturePanel() {
         if (r != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
             if (several.size > 1) ChipRow { several.forEachIndexed { i, x -> HChip("${i + 1}. " + x.merchant.ifBlank { com.handytools.app.I18n.t(x.kind.label) }, x === r) { result = x } } }
+            // What it turned out to be comes into view by itself; it used to land under the photo, off the screen.
+            Spacer(Modifier.fillMaxWidth().then(Modifier.comeIntoView(bitmap, 420)).height(1.dp))
             Pill("✓ " + com.handytools.app.I18n.t("Detected") + ": " + com.handytools.app.I18n.t(if (r.bill) "Bill" else r.kind.label), HandyColors.Success)
             FieldGrid(r.fields)
             SectionLabel("What next?")

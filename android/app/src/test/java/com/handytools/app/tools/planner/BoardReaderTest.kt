@@ -87,6 +87,8 @@ class BoardReaderTest {
     @Test fun aWeekPlanBecomesEventsAlsoWhenReadInTwoPieces() {
         val whole = BoardReader.parse(list("Week plan", "Mon Dec 28   Dentist 9:30", "Tue Dec 29   Team lunch 12:00", "Wed Dec 30   Library books due", "Thu Dec 31   Party at Ann’s 8 pm", "Fri Jan 1   Family brunch 11:00"), wed)
         assertEquals(listOf("Dentist", "Team lunch", "Library books due", "Party at Ann’s", "Family brunch"), whole.events.map { it.title })
+        assertTrue("its title is no job", whole.tasks.isEmpty())
+        assertEquals("one box read as a letter among real boxes", "Pick up Leo", BoardReader.parse(list("[ ] Buy paint", "[x] Book dentist", "J Pick up Leo"), wed).tasks[2].text)
         assertEquals(LocalDateTime.of(2026, 12, 28, 9, 30), whole.events[0].date); assertEquals(LocalDateTime.of(2027, 1, 1, 11, 0), whole.events[4].date); assertEquals(LocalDateTime.of(2026, 12, 31, 20, 0), whole.events[3].date)
         val two = BoardReader.parse(listOf("Mon Dec 28" to "Dentist 9:30", "Tue Dec 29" to "Team lunch 12:00").flatMapIndexed { i, (a, c) -> listOf(BoardReader.Line(a, 0.1, 0.2 + 0.1 * i, 0.2, 0.04), BoardReader.Line(c, 0.5, 0.205 + 0.1 * i, 0.3, 0.04)) }, wed)
         assertEquals(listOf("Dentist", "Team lunch"), two.events.map { it.title })

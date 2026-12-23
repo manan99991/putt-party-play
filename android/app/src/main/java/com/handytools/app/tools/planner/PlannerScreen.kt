@@ -357,7 +357,7 @@ private fun BoardReview(start: BoardReader.Board, onClose: () -> Unit, onAdd: (B
                 b.events.forEachIndexed { i, e ->
                     Row(Modifier.dragSelectRow(drag, "e$i"), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(e.include, { v -> b = b.copy(events = b.events.toMutableList().also { l -> l[i] = l[i].copy(include = v) }) })
-                        Text(e.title + (e.date?.let { " · " + DateTimeFormatter.ofPattern("EEE d MMM HH:mm").format(it) } ?: ""), Modifier.weight(1f).clickable { editing = "event" to i; value = e.title })
+                        Text(e.title + (e.date?.let { " · " + DateTimeFormatter.ofPattern("EEE d MMM").format(it) + if (e.hasTime) " " + DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(it) else "" } ?: ""), Modifier.weight(1f).clickable { editing = "event" to i; value = e.title })
                     }
                 }
                 if (b.people.isNotEmpty()) Text(t("Who does what"), fontWeight = FontWeight.SemiBold)
