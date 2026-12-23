@@ -47,6 +47,9 @@ class SpeechOnDeviceTest {
     @After fun shut() { runCatching { open?.close() }; FileTranscriber.stand = null; SpokenLanguage.stand = null; OwnReminders.load(ctx).forEach { OwnReminders.remove(ctx, it.id) } }
 
     private fun reader(say: (RecognitionListener) -> Unit) { FileTranscriber.stand = { l, i -> asked = i; Handler(Looper.getMainLooper()).postDelayed({ say(l) }, 300) } }
+    // These two came with Android 13; the test phone is Android 11, so they are found by name on Tenzy's own listener.
+    private fun seg(l: RecognitionListener, b: Bundle) { l.javaClass.getMethod("onSegmentResults", Bundle::class.java).apply { isAccessible = true }.invoke(l, b) }
+    private fun end(l: RecognitionListener) { l.javaClass.getMethod("onEndOfSegmentedSession").apply { isAccessible = true }.invoke(l) }
     private fun words(vararg s: String) = Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(*s)) }
     private fun go(route: String, sound: Boolean = true) {
         runCatching { open?.close() }
@@ -74,23 +77,23 @@ class SpeechOnDeviceTest {
     }
 
     @Test fun theWordsAreKeptHoweverTheReaderHandsThemOver() {
-        reader { it.onSegmentResults(words("the plumber comes on Tuesday")); it.onSegmentResults(words("call him before ten")); it.onEndOfSegmentedSession() }
+        reader { seg(it, words("the plumber comes on Tuesday")); seg(it, words("call him before ten")); end(it) }
         go("voice"); until { says("the plumber comes on Tuesday call him before ten") }; shot("voice-words"); assertEquals(null, asked!!.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE))
         // One that stops partway keeps what it had.
-        reader { it.onSegmentResults(words("the first half is here")); it.onError(SpeechRecognizer.ERROR_CLIENT) }; go("voice"); until { says("the first half is here") }
+        reader { seg(it, words("the first half is here")); it.onError(SpeechRecognizer.ERROR_CLIENT) }; go("voice"); until { says("the first half is here") }
         // One that gives everything at the end, without segments: the page used to wait until the time was up and lose it.
         reader { it.onResults(words("all of it at once")) }; go("voice"); until(12_000) { says("all of it at once") }
     }
 
     @Test fun theSpokenLanguageIsPickedAndUsed() {
-        SpokenLanguage.stand = SpokenLanguage.Can(listOf("en-US", "de-DE"), listOf("fr-FR")); reader { it.onSegmentResults(words("Der Klempner kommt am Dienstag")); it.onEndOfSegmentedSession() }
+        SpokenLanguage.stand = SpokenLanguage.Can(listOf("en-US", "de-DE"), listOf("fr-FR")); reader { seg(it, words("Der Klempner kommt am Dienstag")); end(it) }
         go("voice", sound = false); until { tag("spoken-language") }; rule.onNode(hasTestTag("spoken-language")).let { it.performScrollTo(); it.performClick() }
         until { says("German (Germany)") && says("French (France)") }; assertTrue("a pack to fetch is said to be one", says("one download")); shot("languages"); rule.onAllNodes(hasText("German (Germany)")).onFirst().performClick()
         until { !says("French (France)") }; assertTrue(says("German (Germany)")); go("voice"); until { says("Klempner") }; assertEquals("de-DE", asked!!.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE)); assertTrue("and can be translated", tag("translate-words"))
     }
 
     @Test fun aMeetingsToDosBecomeReminders() {
-        reader { it.onSegmentResults(words("We agreed to move the launch to March. Priya will send the revised budget by Friday. I will book the meeting room tomorrow. Sam needs to call the printer.")); it.onEndOfSegmentedSession() }
+        reader { seg(it, words("We agreed to move the launch to March. Priya will send the revised budget by Friday. I will book the meeting room tomorrow. Sam needs to call the printer.")); end(it) }
         go("meetingnotes"); until(90_000) { tag("meeting-reminders") }; rule.onNode(hasTestTag("meeting-reminders")).performScrollTo(); shot("meeting-1-todos"); rule.onNode(hasTestTag("meeting-reminders")).performClick()
         until { says("They're in My stuff") }; shot("meeting-2-set"); val r = OwnReminders.load(ctx); assertTrue("${r.map { it.text }}", r.size in 2..4)
         for (x in r) { val d = java.time.Instant.ofEpochMilli(x.onceAtMs!!).atZone(java.time.ZoneId.systemDefault()); assertTrue("still to come: $d", x.onceAtMs!! > System.currentTimeMillis()); assertEquals(9, d.hour) }
