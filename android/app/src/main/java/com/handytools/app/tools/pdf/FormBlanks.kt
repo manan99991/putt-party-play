@@ -62,6 +62,13 @@ object FormBlanks {
         return out
     }
 
+    /** Row by row, left to right, as the form is filled in by hand. */
+    fun inOrder(page: List<Blank>): List<Blank> {
+        val rows = ArrayList<ArrayList<Blank>>()
+        for (b in page.sortedBy { it.box.cy }) rows.lastOrNull()?.takeIf { abs(it[0].box.cy - b.box.cy) < 0.6f * min(it[0].box.height, b.box.height) }?.add(b) ?: rows.add(arrayListOf(b))
+        return rows.flatMap { r -> r.sortedBy { it.box.l } }
+    }
+
     /** Every thin line drawn across at least a sixteenth of the page, 0…1 from the top left. [grey]: 0 black to 255 white, row by row. */
     fun drawnLines(grey: IntArray, w: Int, h: Int): List<NRect> {
         class Run(var x0: Int, var x1: Int, val y0: Int, var y1: Int)
@@ -93,7 +100,7 @@ object FormBlanks {
             val px = IntArray(b.width * b.height); b.getPixels(px, 0, b.width, 0, 0, b.width, b.height)
             for (i in px.indices) { val c = px[i]; px[i] = (Color.red(c) * 299 + Color.green(c) * 587 + Color.blue(c) * 114) / 1000 }
             val rules = drawnLines(px, b.width, b.height)
-            out += find(PdfMarkup.ocr(b), p, rules); b.recycle()
+            out += inOrder(find(PdfMarkup.ocr(b), p, rules)); b.recycle()
         }
         return out
     }

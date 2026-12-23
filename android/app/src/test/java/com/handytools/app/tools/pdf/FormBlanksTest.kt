@@ -18,6 +18,10 @@ class FormBlanksTest {
         val b = FormBlanks.find(listOf(line("Name:", 0.1f, 0.1f, 0.17f), line("Date:", 0.6f, 0.1f, 0.66f)), rules = listOf(NRect(0.2f, 0.118f, 0.5f, 0.12f), NRect(0.7f, 0.118f, 0.9f, 0.12f)))
         assertEquals(listOf(0.204f, 0.704f), b.map { it.box.l }); assertEquals(listOf(0.5f, 0.9f), b.map { it.box.r })
     }
+    @Test fun blanksAreAskedInTheOrderTheyStand() {
+        fun b(n: String, x: Float, y: Float) = FormBlanks.Blank(n, 0, NRect(x, y, x + 0.2f, y + 0.02f))
+        assertEquals(listOf("Name", "Email", "Phone", "City"), FormBlanks.inOrder(listOf(b("Name", 0.1f, 0.1f), b("City", 0.1f, 0.3f), b("Phone", 0.6f, 0.199f), b("Email", 0.1f, 0.201f))).map { it.label })
+    }
     @Test fun thinLinesAreFoundAndPicturesAreNot() {
         val w = 400; val h = 200; val g = IntArray(w * h) { 255 }
         for (x in 50..300) { g[80 * w + x] = 0; g[81 * w + x] = 20 }          // a line

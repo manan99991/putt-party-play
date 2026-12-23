@@ -319,7 +319,7 @@ class Upgrades25OnDeviceTest {
         tap("form-go"); until(60_000) { says("The answers are typed onto the page.") }
         val out = File(ctx.cacheDir, "out").listFiles()!!.filter { it.name.endsWith("(filled).pdf") }.maxByOrNull { it.lastModified() }!!
         val lines = runBlocking { com.handytools.app.tools.pdf.PdfMarkup.ocr(PdfCore.render(out, 0, 1700)!!) }
-        fun row(w: String) = lines.firstOrNull { it.text.lowercase().contains(w) }?.box?.cy ?: throw AssertionError("$w isn't on the page: ${lines.map { it.text }}")
+        fun row(w: String) = lines.firstOrNull { it.text.lowercase().replace(" @", "@").contains(w) }?.box?.cy ?: throw AssertionError("$w isn't on the page: ${lines.map { it.text }}")
         for ((label, answer) in listOf("first name" to "maria", "last name" to "lindgren", "email" to "maria@", "phone" to "0142", "address" to "harbour")) assertEquals("$answer isn't on the $label line", row(label), row(answer), 0.02f)
         assertTrue("typed as words, not a picture", com.handytools.app.tools.pdf.PdfMarkup.text(ctx, out).contains("48 Harbour Street"))
     }
@@ -386,7 +386,7 @@ class Upgrades25OnDeviceTest {
         tapText("Scan photos & videos"); until(120_000) { says("Rescan") }
         val card = rule.onAllNodesWithText("Review", useUnmergedTree = true); val order = listOf("Duplicate copies", "Large videos", "Screenshots", "Blurry & dark shots").filter { says(it) }
         card[order.indexOf("Screenshots")].performScrollTo().performClick()
-        until(120_000) { says("Keep the newest") && !says("Checking for people") }
+        until(120_000) { says("Or type a number") && !says("Checking for people") }
         fun ticked(n: String) = rule.onAllNodesWithContentDescription("Screenshot_${run}_$n.png, selected").fetchSemanticsNodes().isNotEmpty()
         fun shown(n: String) = rule.onAllNodesWithContentDescription("Screenshot_${run}_$n.png", substring = true).fetchSemanticsNodes().isNotEmpty()
         tapText("None"); until { ticked("1") }

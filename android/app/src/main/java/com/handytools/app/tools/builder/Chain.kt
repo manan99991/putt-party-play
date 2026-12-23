@@ -570,7 +570,8 @@ object ChainPlanner {
         RuleReader.condition(clean)?.let { said ->
             val g = guess(said.rest) ?: return@let
             // Only what the rest surely asks for counts: "email it" alone is guessed into a tool of its own.
-            val other = if (said.without.any { it.isLetter() }) guess(said.without)?.takeIf { it.second }?.first else null
+            val job = said.without.replace(Regex("""\b(?:and|then|please|(?:e-?mail|text|message|send|share|whatsapp) (?:it|them|this)(?: to \w+)?)\b"""), " ")
+            val other = if (job.any { it.isLetter() }) guess(said.without)?.takeIf { it.second }?.first else null
             RuleReader.put(said.rule, g.first, other, number(" ${said.rest} ", "mb", "megabyte", "kb") != null)?.let { return named(it) to g.second }
         }
         RuleReader.everyPage.find(clean)?.let { m ->
