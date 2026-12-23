@@ -6,9 +6,9 @@ How to read it. **State** is what the tool was like when its code was read, befo
 fault was found or a small one was fixed; it is a reading, not a test, unless the CI column names a test. **Written**: the change is in the
 code. **CI**: the tests named, how many passed, and the run. **Phone**: someone looked at it on a real iPhone; nobody has yet, for anything here.
 
-**CI.** The last complete run is still 51074541872 (commit e755993b): 1,339 unit tests passed, 34 skipped, 12 page tests passed, the 6 freeze tests failed.
-A newer full check is owed: 51180226588 stopped at a compile fault, since fixed. Until it has run, everything below that names a newer run was proved by
-narrow runs of the named tests on the restarted build Mac: 51182045801, 51187381286 and 51190247405. What failed in the first was fixed and passed in the later ones.
+**CI.** The full check 51194966093 (commit 7c713dd9, on the restarted build Mac) is green from start to end: the changed tools' tests, every unit test,
+the page tests and the freeze tests. Rows below that name the narrow runs 51182045801, 51187381286 and 51190247405 were proved there first.
+Newer than that check, and not compiled yet: Stop on Soundboard, Long Screenshot, Sign and Scan.
 
 **The freeze tests were the Mac.** With memory free, all 6 passed twice. Longest hold: 0.7 to 1.1 s with the test driving the app (limit 1.8 s),
 0.4 to 0.6 s when the app is simply opened. A real phone has not been measured.
@@ -372,7 +372,7 @@ empty one. See its CI state above. Flows that need speech, translation, Apple In
 
 ## Still to do, in order
 
-1. The full check once more on the newest commit.
+1. A compile and a full check for what came after 7c713dd9.
 2. The strength pass over all 85 tools, weakest first.
 3. Stop buttons for Soundboard, Long Screenshot, Sign and Scan are written, not compiled yet.
 4. The gaps in "Ways in": very long videos, own cameras and recorders.
