@@ -106,8 +106,9 @@ object HealthTools {
         return MedLogic.today(meds, System.currentTimeMillis()).map { (m, at) -> Triple(m.name, at, MedStore.isTaken(log, m, at)) }
     }
     /** A dose due within the hour, or missed in the last 3 hours and not marked taken, comes first (as on iPhone). */
-    fun homeCard(ctx: Context, now: Long = System.currentTimeMillis()): ForYouAndroid.Card? =
-        doses(ctx).filter { (_, at, taken) -> !taken && at <= now + 3_600_000 && at >= now - 3 * 3_600_000 }.minByOrNull { it.second }?.let { (name, at, _) ->
+    fun homeCard(ctx: Context): ForYouAndroid.Card? = card(doses(ctx), System.currentTimeMillis())
+    fun card(doses: List<Triple<String, Long, Boolean>>, now: Long): ForYouAndroid.Card? =
+        doses.filter { (_, at, taken) -> !taken && at <= now + 3_600_000 && at >= now - 3 * 3_600_000 }.minByOrNull { it.second }?.let { (name, at, _) ->
             val t = clock(at, false)
             if (at < now) ForYouAndroid.Card("dose-$name-$at", "$name: did you take it?", "It was due at $t and isn't marked taken", "Open", "medreminder", "dose")
             else ForYouAndroid.Card("dose-$name-$at", "$name at $t", "Your next dose is coming up", "Open", "medreminder", "dose")
