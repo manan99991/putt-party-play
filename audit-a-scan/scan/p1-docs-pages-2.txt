@@ -1,0 +1,20 @@
+            * {Back} @43,134,169,260
+            Docs & Capture @373,166,707,227
+            ✓ Detected: Receipt @77,1109,389,1153
+            Merchant @95,1219,265,1277
+            GREEN LEAF MARKET @297,1219,985,1277
+            Date @95,1309,183,1367
+            14 Dec 2026 @215,1309,985,1367
+            Total @95,1399,188,1457
+            2.49 @220,1399,985,1457
+            Card @95,1489,182,1547
+            VISA @214,1489,985,1547
+            WHAT NEXT? @58,1616,275,1659
+             {🧾 Save receipt + total} @53,1696,1027,1833
+            🧾 Save receipt + total @319,1734,761,1795
+             {📅 Set return / warranty reminder} @53,1854,1027,1991
+            📅 Set return / warranty reminder @211,1892,869,1953
+             {📊 Export items to spreadsheet (CSV)} @53,2012,1027,2149
+            📊 Export items to spreadsheet (CSV) @172,2050,908,2111
+             {🔊 Read aloud} @53,2170,1027,2274
+            🔊 Read aloud @397,2208,683,2269

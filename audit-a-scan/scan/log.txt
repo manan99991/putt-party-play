@@ -1,0 +1,13 @@
+===== scan part 1
+> pick receipt1.jpg|receipt2.jpg|contract.pdf|bill.jpg
+> tool docs
+> sleep 2
+> shot docs-open
+  shot docs-open
+> tap Library
+  PICKER PICK_IMAGES type=image/* null several=false offered=4  <<< ONLY ONE CAN BE CHOSEN
+> sleep 6
+> whole docs-pages
+  shot docs-pages-1
+  shot docs-pages-2
+> tap Export PDF
