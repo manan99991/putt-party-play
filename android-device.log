@@ -1,7 +1,7 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.Upgrades25OnDeviceTest:
 INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
@@ -9,309 +9,277 @@ INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: expected:<[-]$3.00> but was:<[]$3.00>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:285)
 
 INSTRUMENTATION_STATUS: stream=
 Error in aDiscountOnThePhotographedReceiptIsShared(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
+org.junit.ComparisonFailure: expected:<[-]$3.00> but was:<[]$3.00>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:285)
 
 INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
-
-INSTRUMENTATION_STATUS: stream=
-Error in scannedPagesAreThereAfterLeavingThePage(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
-
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
-
-INSTRUMENTATION_STATUS: stream=
-Error in fitUnderALimitPageMakesAPdfThatCanStillBeSearched(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
-
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:130)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:344)
 
 INSTRUMENTATION_STATUS: stream=
 Error in theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:130)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:344)
 
 INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
 INSTRUMENTATION_STATUS_CODE: -2
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: numtests=17
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=11
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aBillTypedInPutRightAndSentToTheGroup(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
-
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+com.handytools.app.Audio25OnDeviceTest:
+INSTRUMENTATION_STATUS: test=aQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aQuietClipIsAsLoudAsTheOthersAndTheyFollowInOrder
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFlacIsExactAndSmaller
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFlacIsExactAndSmaller
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aSongWithNoNoiseIsLeftAlone
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aSongWithNoNoiseIsLeftAlone
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theMiddleIsCutOutFromThePage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theMiddleIsCutOutFromThePage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=hissIsTakenOutFromUnderTheVoiceToo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=hissIsTakenOutFromUnderTheVoiceToo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=blendedClipsOverlapWithoutAHoleOrABump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.handytools.app.Audio25OnDeviceTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=17
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=blendedClipsOverlapWithoutAHoleOrABump
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 80.243
-There were 5 failures:
+Time: 254.604
+There were 2 failures:
 1) aDiscountOnThePhotographedReceiptIsShared(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError
-	at org.junit.Assert.fail(Assert.java:87)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at org.junit.Assert.assertTrue(Assert.java:53)
-	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:282)
-2) scannedPagesAreThereAfterLeavingThePage(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains '↻ Rotate' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.scannedPagesAreThereAfterLeavingThePage(Upgrades25OnDeviceTest.kt:247)
-3) fitUnderALimitPageMakesAPdfThatCanStillBeSearched(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'KB' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.fitUnderALimitPageMakesAPdfThatCanStillBeSearched(Upgrades25OnDeviceTest.kt:216)
-4) theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Can't retrieve node at index '0' of 'Text + EditableText contains 'Review' (ignoreCase: false)'
-There are no existing nodes for that selector.
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:340)
-5) aBillTypedInPutRightAndSentToTheGroup(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: Action performScrollTo() failed.
-Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + EditableText contains 'Add' (ignoreCase: false))
-However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
-
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
-	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
-	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:76)
-	at com.handytools.app.Upgrades25OnDeviceTest.tapText(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.aBillTypedInPutRightAndSentToTheGroup(Upgrades25OnDeviceTest.kt:270)
+org.junit.ComparisonFailure: expected:<[-]$3.00> but was:<[]$3.00>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.handytools.app.Upgrades25OnDeviceTest.aDiscountOnThePhotographedReceiptIsShared(Upgrades25OnDeviceTest.kt:285)
+2) theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
+	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:130)
+	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:344)
 
 FAILURES!!!
-Tests run: 11,  Failures: 5
+Tests run: 17,  Failures: 2
 
 
 INSTRUMENTATION_CODE: -1
