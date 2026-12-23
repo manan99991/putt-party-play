@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.NewKindTests testPlannerUnderstandsTheNewKinds]' passed (0.112 seconds).
-Test Case '-[HandyToolsTests.NewKindTests testStepsChainAcrossTheNewKinds]' started.
-Test Case '-[HandyToolsTests.NewKindTests testStepsChainAcrossTheNewKinds]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' started.
-Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' passed (0.000 seconds).
-Test Suite 'NewKindTests' passed at 2026-12-22 17:51:27.415.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.124 (0.129) seconds
-Test Suite 'NewStepRunTests' started at 2026-12-22 17:51:27.415.
-Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' started.
-2026-12-22 17:51:27.469626-0600 HandyTools[30438:286230] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testReadThePagePreviewsWithoutTheNetworkAndNeverDeadEnds]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testReadThePagePreviewsWithoutTheNetworkAndNeverDeadEnds]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' passed (0.013 seconds).
-Test Suite 'NewStepRunTests' passed at 2026-12-22 17:51:27.490.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.073 (0.075) seconds
-Test Suite 'NewestDrawingTests' started at 2026-12-22 17:51:27.490.
-Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' started.
-2026-12-22 17:51:27.495225-0600 HandyTools[30438:286230] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
-Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.NewestDrawingTests testArtKeepsTheShapeAndShrinksBigPhotos]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:235: -[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToolOutputQualityTests.swift:34: -[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace] : Test skipped - runs in the QA lab
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.001 seconds).
+Test Suite 'ToolOutputQualityTests' passed at 2026-12-22 18:52:17.033.
+	 Executed 9 tests, with 8 tests skipped and 0 failures (0 unexpected) in 0.013 (0.015) seconds
+Test Suite 'ToughPhotoTests' started at 2026-12-22 18:52:17.033.
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testCORDReceipts] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testHandwritingIsRead] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
+/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsTests/ToughPhotoTests.swift:17: -[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble] : Test skipped - runs in the accuracy job
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.003 seconds).
+Test Suite 'ToughPhotoTests' passed at 2026-12-22 18:52:17.040.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.006 (0.007) seconds
+Test Suite 'TrailerTests' started at 2026-12-22 18:52:17.040.
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
+2026-12-22 18:52:17.041000-0600 HandyTools[45084:432336] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 18:52:17.041460-0600 HandyTools[45084:432336] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 18:52:17.215345-0600 HandyTools[45084:437838] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 18:52:17.215800-0600 HandyTools[45084:437838] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-22 18:52:19.206226-0600 HandyTools[45084:435524] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 18:52:39.353501-0600 HandyTools[45084:432842] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 18:52:59.452165-0600 HandyTools[45084:439805] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 18:53:19.654229-0600 HandyTools[45084:439807] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-22 18:53:39.739489-0600 HandyTools[45084:440188] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
