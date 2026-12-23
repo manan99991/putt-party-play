@@ -238,54 +238,18 @@ enum AudioConvert {
     /// no API to set a ringtone directly.
     static func ringtone(_ src: URL, start: Double, length: Double, fade: Double = 0) async -> Result<URL, Failure> {
         let asset = AVURLAsset(url: src)
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first else {
+        guard (try? await asset.loadTracks(withMediaType: .audio).first) != nil else {
             return .failure(.noAudioTrack)
         }
         let total = (try? await asset.load(.duration))?.seconds ?? 0
         guard total > 0 else { return .failure(.noAudioTrack) }
         let begin = max(0, min(start, max(0, total - 0.5)))
         let len = max(0.5, min(min(length, safeRingtoneSeconds), total - begin))
-        let range = CMTimeRange(start: CMTime(seconds: begin, preferredTimescale: 600),
-                                duration: CMTime(seconds: len, preferredTimescale: 600))
-
-        // A gentle fade in and out, so the tone starts softly and never cuts off mid-note.
-        var mix: AVMutableAudioMix?
-        if fade > 0 {
-            let f = min(fade, len / 3)
-            let p = AVMutableAudioMixInputParameters(track: track)
-            p.setVolumeRamp(fromStartVolume: 0, toEndVolume: 1, timeRange: CMTimeRange(start: range.start, duration: CMTime(seconds: f, preferredTimescale: 600)))
-            p.setVolumeRamp(fromStartVolume: 1, toEndVolume: 0, timeRange: CMTimeRange(start: CMTime(seconds: begin + len - f, preferredTimescale: 600), duration: CMTime(seconds: f, preferredTimescale: 600)))
-            let m = AVMutableAudioMix(); m.inputParameters = [p]
-            mix = m
-        }
-
-        // A ringtone is at most 30 s of audio and normally exports in a second or two. Now and then the system's
-        // exporter stalls; rather than leave the user on a spinner, give it a fair window, then start again with a
-        // fresh exporter once before giving up.
-        let window = UInt64(max(20, len * 2 + 10) * 1_000_000_000)
-        for _ in 0..<2 {
-            guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
-                return .failure(.cannotWrite)
-            }
-            let out = VideoEngine.tempURL("m4a")
-            session.outputURL = out
-            session.outputFileType = .m4a
-            session.timeRange = range
-            session.metadata = []
-            session.audioMix = mix
-            let ok = await withTaskGroup(of: Bool.self) { group -> Bool in
-                group.addTask { await session.export(); return session.status == .completed }
-                group.addTask {
-                    try? await Task.sleep(nanoseconds: window)
-                    session.cancelExport(); return false
-                }
-                let first = await group.next() ?? false
-                group.cancelAll()
-                return first
-            }
-            if ok { return .success(out) }
-            try? FileManager.default.removeItem(at: out)
-        }
+        // A gentle fade in and out, so the tone starts softly and never cuts off mid-note. 23 Dec: written sample by sample;
+        // the system exporter's own fade came in at almost half volume.
+        var o = AudioEdit.Options(); o.start = begin; o.end = begin + len
+        if fade > 0 { o.fadeIn = min(fade, len / 3); o.fadeOut = o.fadeIn }
+        if case .success(let u) = await AudioEdit.edit(src, options: o, format: .m4a) { return .success(u) }
         return .failure(.cannotWrite)
     }
 }

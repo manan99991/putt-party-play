@@ -52,8 +52,10 @@ final class StrengthAudioTests: XCTestCase {
     func testASongWithNoNoiseIsLeftAlone() async throws {
         let song = zip(tone(220, 5, 0.12), tone(330, 5, 0.12)).map { $0 + $1 }
         var o = AudioClean.Options(); o.normalize = false; o.highPass = false
-        guard case .success(let u) = await AudioClean.clean(try file(song, channels: 2), options: o, format: .wav) else { return XCTFail() }
-        let y = await sound(u); XCTAssertEqual(dB(y[20_000..<180_000]), dB(song[20_000..<180_000]), accuracy: 0.3)
+        let both = try file(song, channels: 2)
+        guard case .success(let u) = await AudioClean.clean(both, options: o, format: .wav) else { return XCTFail() }
+        // Both read the same way: two channels heard as one are 3 dB louder than either.
+        let y = await sound(u), was = await sound(both); XCTAssertEqual(dB(y[20_000..<180_000]), dB(was[20_000..<180_000]), accuracy: 0.3)
     }
 
     // MARK: Join

@@ -29,7 +29,7 @@ enum AudioMix {
             guard let info = await AudioStream.info(u) else { return .failure(.noAudio) }
             infos.append(info)
             var g: Float = 1
-            if even, let a = await AudioEdit.analyze(u) { g = a.boost(from: 0, to: a.duration) }
+            if even, let a = await AudioEdit.analyze(u) { g = a.boost(from: 0, to: a.duration, lowest: -24) }
             if Task.isCancelled { return .failure(.cannotWrite) }
             gains.append(g); progress?((even ? 0.4 : 0.02) * Double(i + 1) / Double(sources.count))
         }

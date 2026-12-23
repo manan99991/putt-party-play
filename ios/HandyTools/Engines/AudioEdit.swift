@@ -99,13 +99,13 @@ enum AudioEdit {
 
         /// Gain that brings the spoken / played parts of `from…to` to a clear, steady level (-20 dBFS RMS),
         /// between -6 dB and +15 dB. 1 means "already right".
-        func boost(from: Double, to: Double) -> Float {
+        func boost(from: Double, to: Double, lowest: Double = -6) -> Float {
             let thr = Float(pow(10, quietDB / 20))
             var sum = 0.0, n = 0
             for w in idx(from)..<max(idx(from), idx(to)) where env[w] >= thr { sum += Double(env[w] * env[w]); n += 1 }
             guard n > 0 else { return 1 }
             let level = 10 * log10(sum / Double(n))
-            var g = min(15, max(-6, -20 - level))
+            var g = min(15, max(lowest, -20 - level))
             if abs(g) < 1 { g = 0 }
             return Float(pow(10, g / 20))
         }

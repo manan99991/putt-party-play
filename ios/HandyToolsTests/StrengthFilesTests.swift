@@ -101,7 +101,9 @@ final class StrengthFilesTests: XCTestCase {
         let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
         return UIGraphicsImageRenderer(size: CGSize(width: 390, height: CGFloat(lines) * 40), format: f).image { c in
             UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 390, height: CGFloat(lines) * 40))
-            for i in 0..<lines { ("Line \(i) " + String(repeating: ["abc ", "mn ", "xyzw ", "k "][i % 4], count: 3 + i * 7 % 9) as NSString).draw(at: CGPoint(x: 12, y: CGFloat(i) * 40 + 9), withAttributes: [.font: UIFont.systemFont(ofSize: 19), .foregroundColor: UIColor.black]) }
+let words = "rent boiler Tuesday invoice key garden paid lunch train of the seventeen window at market quiet blue reply Leeds soon parcel".components(separatedBy: " "); var seed: UInt64 = 11
+            func pick(_ n: Int) -> Int { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Int(seed >> 33) % n }
+            for i in 0..<lines { ("Line \(i) " + (0..<(1 + pick(4))).map { _ in words[pick(words.count)] }.joined(separator: " ") as NSString).draw(at: CGPoint(x: 12, y: CGFloat(i) * 40 + 9), withAttributes: [.font: UIFont.systemFont(ofSize: 19), .foregroundColor: UIColor.black]) }
         }
     }
     private func shot(_ page: UIImage, _ y: CGFloat, _ h: CGFloat = 700) -> UIImage { UIImage(cgImage: page.cgImage!.cropping(to: CGRect(x: 0, y: y, width: 390, height: h))!) }

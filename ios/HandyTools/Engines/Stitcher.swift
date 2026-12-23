@@ -169,36 +169,60 @@ enum Stitcher {
         return n
     }
 
-    /// Best vertical overlap of A's bottom content against B's top content: the overlap length in
-    /// rows and the average per-row error of that fit (err == Int.max when nothing is convincing).
+    /// How much is printed on each row (0 for an empty one), added up from the top: the ink in any stretch is one subtraction.
+    private static func ink(_ g: Gray) -> [Int] {
+        var out = [0]; out.reserveCapacity(g.rows + 1); var sum = 0
+        g.px.withUnsafeBufferPointer { p in
+            for r in 0..<g.rows {
+                let o = r * g.width; var t = 0, d = 0
+                for x in 0..<g.width { t += Int(p[o + x]) }
+                let mean = t / max(1, g.width)
+                for x in 0..<g.width { d += abs(Int(p[o + x]) - mean) }
+                sum += d * 10 / max(1, g.width); out.append(sum)
+            }
+        }
+        return out
+    }
+
+    /// Best vertical overlap of A's bottom content against B's top content: the overlap length in rows and how badly it
+    /// fits, 0 to 100 and over: the difference measured against how much is printed there. 23 Dec: the bare difference let two
+    /// different pages of text on white pass as the same (most of both is white), so shots were joined over a missing part and
+    /// put in the wrong order. A blank stretch proves nothing and is never the best fit. (err == Int.max: nothing to compare.)
     static func overlapFit(_ a: Gray, _ b: Gray, header: Int, footer: Int) -> (len: Int, err: Int) {
         let aEnd = a.rows - footer           // exclusive end of A's content
         let bStart = header                  // start of B's content
         let maxL = min(aEnd - header, b.rows - footer - bStart) - 2
         guard maxL >= 12 else { return (0, Int.max) }
-        var bestL = 0, bestErr = Int.max
+        let inkA = ink(a), inkB = ink(b)
+        var bestL = 0, best = Double.infinity
         var L = maxL
         while L >= 12 {
+            let printed = Double(inkA[aEnd] - inkA[aEnd - L] + inkB[bStart + L] - inkB[bStart]) / 20 / Double(L) + 1
+            let short = 1 + 6 / Double(L)      // a few rows alike by chance count for less than a long stretch
             var err = 0
             let step = max(1, L / 48)       // sample rows for speed
             var count = 0
             var r = 0
             while r < L {
                 err += rowDiff(a, aEnd - L + r, b, bStart + r); count += 1
-                if count > 6, err / count > bestErr { break }   // early out
+                if count > 6, (Double(err) / Double(count) + 1) / printed * short > best * 1.5 { break }   // early out
                 r += step
             }
-            let avg = err / max(1, count)
-            if avg < bestErr { bestErr = avg; bestL = L }
+            let fit = (Double(err) / Double(count) + 1) / printed * short
+            if fit < best { best = fit; bestL = L }
             L -= 1
         }
-        return (bestL, bestErr)
+        return (bestL, Int(min(1_000_000, best * 100)))
     }
+
+    /// A fit good enough to be the same stretch of page seen twice. Measured on made-up pages, light, dark and faint: the same
+    /// stretch gives 44 at most, two different pages 54 at least.
+    static let convincing = 48
 
     /// Overlap length (in rows) between A's bottom content and B's top content; 0 if none convincing.
     static func bestOverlap(_ a: Gray, _ b: Gray, header: Int, footer: Int) -> Int {
         let f = overlapFit(a, b, header: header, footer: footer)
-        return f.err < 10 ? f.len : 0
+        return f.err < convincing ? f.len : 0
     }
 
     /// Infer the top-to-bottom order of screenshots supplied in ANY order. For a scroll sequence each
@@ -207,7 +231,7 @@ enum Stitcher {
     static func inferOrder(_ small: [Gray]) -> [Int] {
         let n = small.count
         if n <= 1 { return Array(0..<n) }
-        let threshold = 10
+        let threshold = convincing
         // err[i][j] = how well i's bottom flows into j's top (lower is better). 4 Dec: the shared bars are left out of
         // the comparison. Leaving them in (as before) put j's status and app bars against i's page content, which
         // swamped the real match, so two shots could come out in the wrong order and be joined with no overlap.
