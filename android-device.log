@@ -1,97 +1,79 @@
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-com.handytools.app.ReceiptsAndSharingOnDeviceTest:
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
+com.handytools.app.NoHealthOnDeviceTest:
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=theSheetsSendButtonOpensThePhonesShareSheetEveryTime
+INSTRUMENTATION_STATUS: test=askingOnHomeSaysNotYetAndSetsNothing
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
-INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:118)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aReceiptWaitsUntilItsAddedAndGoesInOnce(com.handytools.app.ReceiptsAndSharingOnDeviceTest):
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:118)
-
-INSTRUMENTATION_STATUS: test=aReceiptWaitsUntilItsAddedAndGoesInOnce
-INSTRUMENTATION_STATUS_CODE: -2
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=oldPagesOpenHomeAndNobodyElseSeesTheNotice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=findsShowWhileItLooksAndStopStops
+INSTRUMENTATION_STATUS: test=nothingOfTheirsIsRegistered
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=photosThatNeverOpenDontHoldUpTheRest
+INSTRUMENTATION_STATUS: test=describeItSaysNotYet
 INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.ReceiptsAndSharingOnDeviceTest
+INSTRUMENTATION_STATUS: class=com.handytools.app.NoHealthOnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=5
 INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=whatsSharedIsACopyMadeAtTheTap
+INSTRUMENTATION_STATUS: test=someoneWithMedicinesIsToldOnceAndKeepsTheirList
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 89.976
-There was 1 failure:
-1) aReceiptWaitsUntilItsAddedAndGoesInOnce(com.handytools.app.ReceiptsAndSharingOnDeviceTest)
-androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	at com.handytools.app.ReceiptsAndSharingOnDeviceTest.aReceiptWaitsUntilItsAddedAndGoesInOnce(ReceiptsAndSharingOnDeviceTest.kt:118)
+Time: 71.571
 
-FAILURES!!!
-Tests run: 5,  Failures: 1
+OK (5 tests)
 
 
 INSTRUMENTATION_CODE: -1
