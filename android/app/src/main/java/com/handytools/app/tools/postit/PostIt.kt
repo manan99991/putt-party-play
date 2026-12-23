@@ -168,7 +168,7 @@ object PostIt {
             var cur = u
             if (plan.makeTall) {
                 progress("Making it tall…")
-                cur = Uri.fromFile(TallVideo.make(ctx, cur, f.width.toFloat() / f.height, part) ?: return emptyList()); part(0f)
+                cur = Uri.fromFile(TallVideo.make(ctx, cur, part) ?: return emptyList()); part(0f)
             }
             val limit = plan.underBytes
             if (limit != null && (cur.path?.let { File(it).length() } ?: 0L) > limit) {

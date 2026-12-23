@@ -100,7 +100,7 @@ fun FunnyScreen() {
             done != null -> {
                 ResultPlayer(done, "funny-result")
                 Spacer(Modifier.height(HandyTokens.Space12))
-                HPrimaryButton(I18n.t("Share"), Modifier.testTag("funny-share")) { Share.file(ctx, done, "video/mp4") }
+                VideoDone(done, "funny", "funny")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                     HSecondaryButton(I18n.t("Try another joke"), Modifier.weight(1f)) { result = null }
                     HSecondaryButton(I18n.t("Another video"), Modifier.weight(1f)) { result = null; source = null }
@@ -156,12 +156,9 @@ fun FunnyScreen() {
                         label = { Text(I18n.t("Words on the freeze (optional)")) })
                     Spacer(Modifier.height(HandyTokens.Space8))
                 }
-                HPrimaryButton(I18n.t("Make it"), Modifier.testTag("funny-make"), enabled = working == null) { make() }
+                if (working == null) HPrimaryButton(I18n.t("Make it"), Modifier.testTag("funny-make"), enabled = working == null) { make() }
                 if (working != null) {
-                    Spacer(Modifier.height(HandyTokens.Space8))
-                    com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                    Text(I18n.t("Putting the joke in…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                    MakingVideo("Putting the joke in…", progress) { working?.cancel(); working = null }
                 }
                 HTextButton(I18n.t("Choose another video"), Modifier.fillMaxWidth()) { source = null; result = null }
             }

@@ -37,6 +37,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
+import com.handytools.app.tools.comeIntoView
 import com.handytools.app.tools.studio.ResultPlayer
 import com.handytools.app.ui.*
 import kotlinx.coroutines.launch
@@ -144,7 +145,7 @@ fun PostItScreen() {
         if (showing !in next) showing = next.firstOrNull { it in made }
     }
 
-    PowerToolPage("post") {
+    PowerToolPage("post", compactHeader = source != null) {
         Text(I18n.t("Where do you post? Pick every app — it's remembered."), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(HandyTokens.Space8))
         PostIt.platforms.chunked(3).forEach { row ->
@@ -200,7 +201,7 @@ fun PostItScreen() {
         }
 
         if (working) {
-            Text(I18n.t("Getting it ready for every app you picked"), style = MaterialTheme.typography.titleSmall)
+            Text(I18n.t("Getting it ready for every app you picked"), Modifier.comeIntoView(started, 160), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
             com.handytools.app.ui.WorkProgress(step.ifEmpty { "Getting it ready…" }, (part * 100).toInt(), if (part > 0f) 100 else 0, started)
             job?.let { j -> HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth().testTag("post-stop")) { j.cancel(); job = null; working = false; if (made.isEmpty()) source = null } }
@@ -226,7 +227,7 @@ fun PostItScreen() {
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             Text("${I18n.t("Ready for")} ${I18n.t(p.name)} · ${p.ratio}" + if (parts.size > 1) " · ${parts.size} ${I18n.t("parts, in order")}" else "",
-                style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
+                Modifier.comeIntoView(parts[0].path, 420), style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
             Spacer(Modifier.height(HandyTokens.Space8))
             key(parts[0].path) { ResultPlayer(parts[0], "post-preview") }
             Spacer(Modifier.height(HandyTokens.Space12))

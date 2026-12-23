@@ -75,11 +75,14 @@ fun SortedScreen() {
 
     fun usePhoto(uri: Uri?) {
         if (uri == null) return
-        val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return
         working = true; parsed = null; error = null
+        scope.launch {
+        val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.handytools.app.SafeBitmap.decode(ctx, uri) }
+        if (bmp == null) { working = false; error = "Couldn't open that image. Try another one."; return@launch }
         TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0))
             .addOnSuccessListener { working = false; val words = com.handytools.app.tools.ReadingOrder.of(it); text = TextFieldValue(words); if (words.isBlank()) error = "No readable text found in that image." else makeSense() }
             .addOnFailureListener { working = false; error = "Couldn't read that document. Try another photo." }
+        }
     }
     val picker = com.handytools.app.tools.rememberLinePhotos(busy = { working }) { uri -> usePhoto(uri) }
     val camera = com.handytools.app.ui.rememberCamera { usePhoto(it) }

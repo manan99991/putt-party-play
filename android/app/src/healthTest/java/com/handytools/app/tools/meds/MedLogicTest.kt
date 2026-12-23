@@ -25,6 +25,14 @@ class MedLogicTest {
         assertEquals(listOf(at(8), at(20)), MedLogic.doses(m, now))
     }
 
+    /** 23 Dec: a medicine added at noon for 8:00 was at once "Missed?" and counted as 0 of 1. */
+    @Test fun aMedicineAddedAtNoonHasNotMissedTheMorning() {
+        val m = med(8 to 0, 20 to 0).copy(start = at(9, 20))
+        assertFalse(MedLogic.counts(m, at(8))); assertTrue(MedLogic.counts(m, at(20)))
+        assertEquals(Triple(0, 0, emptyList<String>()), MedStore.week(listOf(m), emptyList(), at(12)))
+        assertEquals("ticked all the same, it counts", 1, MedStore.week(listOf(m), listOf(DoseLog(m.id, at(8), at(9))), at(12)).first)
+    }
+
     @Test fun everyFewHoursStaysInWakingHours() {
         val m = Med(name = "A", pattern = Pattern.EVERY_HOURS, everyHours = 6, firstHour = 8, lastHour = 22)
         assertEquals(listOf(8, 14, 20), MedLogic.clockTimes(m).map { it.hour })

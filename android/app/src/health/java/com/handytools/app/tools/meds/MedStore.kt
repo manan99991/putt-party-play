@@ -66,6 +66,7 @@ object MedStore {
         for (back in 6 downTo 0) {
             val day = now - back * MedLogic.DAY
             meds.forEach { m -> MedLogic.doses(m, day).filter { it <= now }.forEach { at ->
+                if (!MedLogic.counts(m, at) && !isTaken(log, m, at)) return@forEach
                 due++
                 if (isTaken(log, m, at)) taken++ else if (at <= now - 3_600_000) missed += "${m.name} ${fmt.format(java.util.Date(at))}"
             } }
@@ -181,7 +182,7 @@ object MedAlarms {
     fun notifId(medId: String, at: Long) = "$medId$at".hashCode()
 
     /** One dose alert with Taken and Snooze 10 min, opening Medicine Reminders when tapped. */
-    fun postDose(ctx: Context, m: Med, at: Long, followUp: Boolean = false) {
+    fun postDose(ctx: Context, m: Med, at: Long, followUp: Boolean = false, test: Boolean = false) {
         if (!Permissions.canPostNotifications(ctx)) return
         val nm = channel(ctx) ?: return
         val open = PendingIntent.getActivity(ctx, notifId(m.id, at),
@@ -192,7 +193,7 @@ object MedAlarms {
         val body = if (followUp) "It was due at $whenText. Tap Taken if you have."
             else listOf(m.dose, m.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { "Due at $whenText" }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notif).setContentTitle(title).setContentText(body)
+            .setSmallIcon(R.drawable.ic_notif).setContentTitle(if (test) com.handytools.app.I18n.t("Test") + " · " + title else title).setContentText(body)
             .setContentIntent(open).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_REMINDER)
             .addAction(0, "Taken ✓", pending(ctx, ACTION_TAKEN, m.id, at))
             .addAction(0, "Snooze 10 min", pending(ctx, ACTION_SNOOZE, m.id, at))

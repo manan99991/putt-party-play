@@ -188,9 +188,7 @@ fun AnimateScreen() {
         Spacer(Modifier.size(16.dp))
         val p = progress
         if (p != null) {
-            com.handytools.app.ui.ThinBar(progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.size(8.dp))
-            HSecondaryButton(I18n.t("Stop")) { cancel = true }
+            com.handytools.app.tools.studio.MakingVideo("Making your video…", p) { cancel = true }
         } else {
             HPrimaryButton(I18n.t("Make the video"), Modifier.fillMaxWidth().testTag("animate-make")) { make() }
             Spacer(Modifier.size(8.dp))

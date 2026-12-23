@@ -5,7 +5,6 @@ import android.net.Uri
 import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
-import androidx.media3.effect.GaussianBlurWithFrameOverlaid
 import androidx.media3.effect.Presentation
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
@@ -23,12 +22,10 @@ import java.io.File
 object TallVideo {
     const val W = 1080; const val H = 1920
 
-    /** [shape]: width over height as shown. Null only when the video can't be read at all. */
-    suspend fun make(ctx: Context, uri: Uri, shape: Float, progress: (Float) -> Unit = {}): File? {
-        // The blur step makes its own picture taller (by one over its last number): it's given the clip at full width, and comes out 1080 × 1920.
-        val high = (W / shape).toInt().coerceIn(2, H) / 2 * 2
-        val blurred = listOf<Effect>(Presentation.createForWidthAndHeight(W, high, Presentation.LAYOUT_STRETCH_TO_FIT), GaussianBlurWithFrameOverlaid(24f, 1f, high.toFloat() / H),
-            Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_STRETCH_TO_FIT))
+    /** Null only when the video can't be read at all. */
+    suspend fun make(ctx: Context, uri: Uri, progress: (Float) -> Unit = {}): File? {
+        // The same frame the ready-to-post autorun uses: always 1080 × 1920, whatever the clip's own size.
+        val blurred = listOf<Effect>(com.handytools.app.tools.autoruns.ReadyToPost.TallFrame())
         val plain = listOf<Effect>(Presentation.createForWidthAndHeight(W, H, Presentation.LAYOUT_SCALE_TO_FIT))
         return export(ctx, uri, blurred, progress) ?: export(ctx, uri, plain, progress)
     }

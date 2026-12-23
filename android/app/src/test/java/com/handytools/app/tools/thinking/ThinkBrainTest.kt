@@ -95,6 +95,12 @@ class ThinkBrainTest {
     }
     @Test fun daysInATrip() { assertEquals(3, ThinkStarts.days("2 nights in Paris")); assertEquals(2, ThinkStarts.days("a weekend away")); assertEquals(3, ThinkStarts.days("three-day trip")); assertEquals(null, ThinkStarts.days("a trip")) }
 
+    @Test fun theRestOfTheStoryIsNotPartOfAChoice() {
+        val o = ThinkBrain.decisionOptions("Should I move to Denver or Chicago? My lease ends in March."); assertEquals(listOf("Denver", "Chicago"), o.map { it.name })
+        ThinkBrain.builtIn("Should I move to Denver or Chicago? My lease ends in March.").let { assertEquals("You're choosing between Denver and Chicago.", it.understood); assertEquals(listOf("My lease ends in March."), it.sections[0].bullets) }
+        assertEquals(listOf("Take the new job", "Stay as you are"), ThinkBrain.decisionOptions("I'm tired of commuting. Should I take the new job?").map { it.name })
+    }
+
     @Test fun breakingDownAStep() {
         val small = ThinkBrain.breakDown(ThinkBrain.Step("Clean the kitchen", 30), ThinkBrain.Detail.TINY)
         assertTrue(small.size >= 5)

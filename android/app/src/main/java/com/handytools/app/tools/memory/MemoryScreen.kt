@@ -76,6 +76,7 @@ fun MemoryScreen() {
     var searched by remember { mutableStateOf(false) }
     var viewing by remember { mutableStateOf<MemEntry?>(null) }
     var answer by remember { mutableStateOf<MemoryAnswer.Found?>(null) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
     fun look() {
         if (query.text.isBlank()) return
         searched = true; answer = null; results = MemoryEngine.search(query.text, entries)
@@ -123,7 +124,8 @@ fun MemoryScreen() {
                 Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         BasicTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().testTag("memory-input"),
-                            singleLine = true,
+                            singleLine = true, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus(); look() }),
                             textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                             decorationBox = { inner ->
                                 if (query.text.isBlank()) Text(com.handytools.app.I18n.t("Search your photos — 'dog', 'receipt', 'passport'…"), color = Handy.palette.textSecondary)
@@ -132,7 +134,7 @@ fun MemoryScreen() {
                     }
                     Spacer(Modifier.size(10.dp))
                     HCompactButton("Search") {
-                        look()
+                        focus.clearFocus(); look()
                     }
                 }
             }

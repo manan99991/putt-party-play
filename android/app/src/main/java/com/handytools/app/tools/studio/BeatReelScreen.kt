@@ -68,7 +68,7 @@ fun BeatReelScreen() {
         if (done != null) {
             ResultPlayer(done, "reel-result")
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton(I18n.t("Share"), Modifier.testTag("reel-share")) { Share.file(ctx, done, "video/mp4") }
+            VideoDone(done, "reel", "reel")
             HTextButton(I18n.t("Change the music or length"), Modifier.fillMaxWidth()) { result = null }
             return@PowerToolPage
         }
@@ -93,12 +93,9 @@ fun BeatReelScreen() {
                 }
             }
             Spacer(Modifier.height(HandyTokens.Space16))
-            HPrimaryButton(I18n.t("Make my reel"), Modifier.testTag("reel-make"), enabled = working == null) { make() }
+            if (working == null) HPrimaryButton(I18n.t("Make my reel"), Modifier.testTag("reel-make"), enabled = working == null) { make() }
             if (working != null) {
-                Spacer(Modifier.height(HandyTokens.Space8))
-                com.handytools.app.ui.ThinBar(progress = { progress.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-                Text(I18n.t("Cutting to the beat…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                HTextButton(I18n.t("Stop"), Modifier.fillMaxWidth()) { working?.cancel(); working = null }
+                MakingVideo("Cutting to the beat…", progress) { working?.cancel(); working = null }
             }
         }
         error?.let { Spacer(Modifier.height(HandyTokens.Space8)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

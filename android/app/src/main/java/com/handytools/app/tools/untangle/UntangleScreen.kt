@@ -175,6 +175,10 @@ fun UntangleScreen() {
     var card by remember { mutableStateOf<Bitmap?>(null) }
     var tick by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); tick = LocalDateTime.now() } }
+    // Today's plan and what was typed are there again after the app has been closed.
+    val kept = remember { ctx.getSharedPreferences("untangle", 0) }
+    LaunchedEffect(Unit) { if (s.plan == null && s.input.isEmpty()) PlanKept.read(kept.getString("day", "").orEmpty()).let { (words, plan) -> s.input = words; s.plan = plan } }
+    LaunchedEffect(s.input, s.plan) { delay(400); kept.edit().putString("day", PlanKept.write(s.input, s.plan)).apply() }
     LaunchedEffect(Unit) { if (s.plan == null && DayPlan.isLate(LocalDateTime.now())) s.startIn = DayPlan.TOMORROW }
 
     val voice = remember { AskDictation(ctx) { words -> s.input = words } }

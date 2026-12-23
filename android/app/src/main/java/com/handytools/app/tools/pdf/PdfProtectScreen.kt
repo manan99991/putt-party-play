@@ -224,6 +224,7 @@ fun PdfProtectScreen() {
                                 PwField(pw2, { pw2 = it }, "Type it again", "protect-confirm")
                                 if (pw2.isNotEmpty() && pw2 != pw) Text(t("The two don't match yet."), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 else if (pw.isNotEmpty() && made != pw) Text(t(PdfSecureRules.strength(pw)), fontSize = 12.sp, color = Handy.palette.textSecondary)
+                                else if (pw.isEmpty()) Text(t("Type a password, or switch it off."), Modifier.testTag("protect-need"), fontSize = 12.sp, color = Color(0xFFF5A623))
                                 HSecondaryButton("Make a strong one for me", Modifier.fillMaxWidth().testTag("protect-make")) {
                                     val p = PdfSecureRules.strongPassword(); pw = p; pw2 = p; made = p
                                 }
