@@ -1,0 +1,8 @@
+e: Daemon compilation failed: null
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+--
+BUILD SUCCESSFUL in 7m 17s
+68 actionable tasks: 68 executed
+00741fb Cleaner never bins the last copy: the extra copies are ticked, one of each stays, and ticking every copy asks first; Free 1 GB is shown before it goes [skip ci]
