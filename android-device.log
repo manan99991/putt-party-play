@@ -1,7 +1,7 @@
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 com.handytools.app.Upgrades25OnDeviceTest:
 INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
@@ -9,426 +9,197 @@ INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=vaultNotesAreFoundAndChanged
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=2
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aSubscriptionsReminderIsSetFromItsButton
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=3
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aScanLeftHalfwayComesBackAsItWas
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=4
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aSmallerPdfKeepsItsWordsAndItsTurnedPages
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=5
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aDiscountOnThePhotographedReceiptIsShared
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aScannedFormIsFilledOnItsOwnLines
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=6
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: maria@ isn't on the page: [Membership application, First name: Maria, Last name: Lindgren, Email: maria @example.com, AddresS: 48 Harbour Street, Please fill in every line and return it to the office., Fee: 20 dollars, Phone: 312 555 0142, Signature:]
-	at com.handytools.app.Upgrades25OnDeviceTest.fills$row(Upgrades25OnDeviceTest.kt:322)
-	at com.handytools.app.Upgrades25OnDeviceTest.fills(Upgrades25OnDeviceTest.kt:323)
-	at com.handytools.app.Upgrades25OnDeviceTest.aScannedFormIsFilledOnItsOwnLines(Upgrades25OnDeviceTest.kt:327)
-
-INSTRUMENTATION_STATUS: stream=
-Error in aScannedFormIsFilledOnItsOwnLines(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: maria@ isn't on the page: [Membership application, First name: Maria, Last name: Lindgren, Email: maria @example.com, AddresS: 48 Harbour Street, Please fill in every line and return it to the office., Fee: 20 dollars, Phone: 312 555 0142, Signature:]
-	at com.handytools.app.Upgrades25OnDeviceTest.fills$row(Upgrades25OnDeviceTest.kt:322)
-	at com.handytools.app.Upgrades25OnDeviceTest.fills(Upgrades25OnDeviceTest.kt:323)
-	at com.handytools.app.Upgrades25OnDeviceTest.aScannedFormIsFilledOnItsOwnLines(Upgrades25OnDeviceTest.kt:327)
-
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aScannedFormIsFilledOnItsOwnLines
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=anAnswerInAnotherAlphabetIsWrittenToo
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=7
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=anAnswerInAnotherAlphabetIsWrittenToo
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=8
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=scannedPagesAreThereAfterLeavingThePage
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=9
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=fitUnderALimitPageMakesAPdfThatCanStillBeSearched
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=10
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: still waiting; on the page: Clean Up | Clean Up | Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. | Space | Contacts | Trash | Free up space in bulk (photos + videos) | SCREENSHOTS · 5 — THE OLDER ONES ARE ALREADY SELECTED | 1 couldn't be opened, so they aren't selected. | All 5 | No people 4 | People 0 | KEEP THE NEWEST | 100 | 300 | 500 | None | Or type a number | Select all | Keep all | 16 KB | 17 KB | 17 KB | 17 KB | 39 KB | Nothing selected | ← Back to categories | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act.
-	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:389)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	... 57 more
-
-INSTRUMENTATION_STATUS: stream=
-Error in theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest):
-java.lang.AssertionError: still waiting; on the page: Clean Up | Clean Up | Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. | Space | Contacts | Trash | Free up space in bulk (photos + videos) | SCREENSHOTS · 5 — THE OLDER ONES ARE ALREADY SELECTED | 1 couldn't be opened, so they aren't selected. | All 5 | No people 4 | People 0 | KEEP THE NEWEST | 100 | 300 | 500 | None | Or type a number | Select all | Keep all | 16 KB | 17 KB | 17 KB | 17 KB | 39 KB | Nothing selected | ← Back to categories | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act.
-	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:389)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	... 57 more
-
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=theCleanerTicksOnlyScreenshotsItCouldLookAt
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=11
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=pagesThatMustBeDrawnKeepTheirWordsWhereTheyArePrinted
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aPrintedFormIsFilledOnItsOwnLines
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=12
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aPrintedFormIsFilledOnItsOwnLines
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=13
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aPdfThatFitsIsLeftAloneAndOneThatCantFitIsRefused
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=
 INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.handytools.app.Upgrades25OnDeviceTest
 INSTRUMENTATION_STATUS: current=14
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: numtests=14
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=aBillTypedInPutRightAndSentToTheGroup
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-com.handytools.app.OwnTools25OnDeviceTest:
-INSTRUMENTATION_STATUS: test=aPhotoMadeSmallerIsWorkedOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=15
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoMadeSmallerIsWorkedOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aDescribedConditionIsShownChangedSavedAndObeyed
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=16
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aDescribedConditionIsShownChangedSavedAndObeyed
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStoppedRunKeepsWhatIsDone
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=17
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStoppedRunKeepsWhatIsDone
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aFindingStepThatFindsNothingIsSkipped
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=18
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aFindingStepThatFindsNothingIsSkipped
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=lineByLineKeepsTheLines
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=19
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=lineByLineKeepsTheLines
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPngSomePagesWordsAndATidiedLinkAreWorkedOut
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=20
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPngSomePagesWordsAndATidiedLinkAreWorkedOut
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aRunThatStoppedOffersToGoOn
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=21
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aRunThatStoppedOffersToGoOn
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hidingOnEveryPageHidesTheWordsTooAndSaysWhenThereWereNone
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=22
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hidingOnEveryPageHidesTheWordsTooAndSaysWhenThereWereNone
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=itGoesOnFromTheStepThatFailedWithoutRedoingTheOthers
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=23
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=itGoesOnFromTheStepThatFailedWithoutRedoingTheOthers
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=rulesReadPhotosPdfsAndSound
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=24
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=rulesReadPhotosPdfsAndSound
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aPhotoStepOnEveryPageOfAPdf
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=25
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aPhotoStepOnEveryPageOfAPdf
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=showItOnceFromThePageToTheEditor
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=26
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=showItOnceFromThePageToTheEditor
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=aStepRunsOnlyWhenItsRuleHolds
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.handytools.app.OwnTools25OnDeviceTest
-INSTRUMENTATION_STATUS: current=27
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=27
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=aStepRunsOnlyWhenItsRuleHolds
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 401.66
-There were 2 failures:
-1) aScannedFormIsFilledOnItsOwnLines(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: maria@ isn't on the page: [Membership application, First name: Maria, Last name: Lindgren, Email: maria @example.com, AddresS: 48 Harbour Street, Please fill in every line and return it to the office., Fee: 20 dollars, Phone: 312 555 0142, Signature:]
-	at com.handytools.app.Upgrades25OnDeviceTest.fills$row(Upgrades25OnDeviceTest.kt:322)
-	at com.handytools.app.Upgrades25OnDeviceTest.fills(Upgrades25OnDeviceTest.kt:323)
-	at com.handytools.app.Upgrades25OnDeviceTest.aScannedFormIsFilledOnItsOwnLines(Upgrades25OnDeviceTest.kt:327)
-2) theCleanerTicksOnlyScreenshotsItCouldLookAt(com.handytools.app.Upgrades25OnDeviceTest)
-java.lang.AssertionError: still waiting; on the page: Clean Up | Clean Up | Find exact duplicate photos and videos, big files and old screenshots to free up space, and tidy duplicate contacts — with a recoverable trash so nothing is lost by accident. | Space | Contacts | Trash | Free up space in bulk (photos + videos) | SCREENSHOTS · 5 — THE OLDER ONES ARE ALREADY SELECTED | 1 couldn't be opened, so they aren't selected. | All 5 | No people 4 | People 0 | KEEP THE NEWEST | 100 | 300 | 500 | None | Or type a number | Select all | Keep all | 16 KB | 17 KB | 17 KB | 17 KB | 39 KB | Nothing selected | ← Back to categories | Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act.
-	at com.handytools.app.Upgrades25OnDeviceTest.until(Upgrades25OnDeviceTest.kt:131)
-	at com.handytools.app.Upgrades25OnDeviceTest.theCleanerTicksOnlyScreenshotsItCouldLookAt(Upgrades25OnDeviceTest.kt:389)
-	... 54 trimmed
-Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
-	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:441)
-	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:306)
-	... 57 more
+Time: 156.359
 
-FAILURES!!!
-Tests run: 27,  Failures: 2
+OK (14 tests)
 
 
 INSTRUMENTATION_CODE: -1
