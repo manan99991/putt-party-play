@@ -366,7 +366,7 @@ private fun ScreenLightOverlay(alpha: Float, brightness: Float, onBrightness: (F
             // Tap-anywhere-to-close scrim: an empty interactive region needs a name for screen readers.
             Box(Modifier.weight(1f).fillMaxWidth().clickable(onClick = onClose).semantics { contentDescription = "Close screen light" })
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).navigationBarsPadding().padding(bottom = 20.dp)) {
-                Slider(
+                com.handytools.app.ui.HSlider(
                     value = brightness, onValueChange = onBrightness, valueRange = 0.1f..1f,
                     colors = SliderDefaults.colors(thumbColor = Color(0xFF444444), activeTrackColor = Color(0xFF444444), inactiveTrackColor = Color(0x33000000))
                 )

@@ -257,7 +257,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
             VMode.AUDIO -> note(I18n.t("Saves just the sound as an M4A you can send, transcribe or set as a ringtone source."))
             VMode.GIF -> {
                 Text("${I18n.t("First")} ${"%.0f".format(gifSecs)} s · ${gifWidths[gifWidthIdx].second}", fontSize = 13.sp)
-                Slider(value = gifSecs, onValueChange = { gifSecs = it }, valueRange = 0.5f..minOf(8f, maxOf(1f, durationMs / 1000f)), modifier = Modifier.testTag("video-gif-secs"))
+                com.handytools.app.ui.HSlider(value = gifSecs, onValueChange = { gifSecs = it }, valueRange = 0.5f..minOf(8f, maxOf(1f, durationMs / 1000f)), modifier = Modifier.testTag("video-gif-secs"))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     gifWidths.forEachIndexed { i, (_, lbl) -> HChip(lbl, i == gifWidthIdx) { gifWidthIdx = i } }
                 }
@@ -269,7 +269,7 @@ fun VideoHubScreen(initialUri: Uri? = null) {
                     SOCIAL_FORMATS.forEachIndexed { i, (_, name, ratio) -> HChip("${I18n.t(name)} · $ratio", i == socialIdx) { socialIdx = i } }
                 }
                 Spacer(Modifier.size(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip(I18n.t("Fill the frame"), socialFill) { socialFill = true }
                     HChip(I18n.t("Show the whole video"), !socialFill) { socialFill = false }
                 }

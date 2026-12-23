@@ -236,7 +236,7 @@ fun ScrubberToolScreen() {
             BigToggle("Strip location & metadata", stripMeta) { stripMeta = it }
             Spacer(Modifier.height(HandyTokens.Space8))
             SectionLabel("Style")
-            Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 ScrubberEngine.HideStyle.values().forEach { s ->
                     HChip(s.label, style == s) { style = s }
                 }

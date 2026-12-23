@@ -599,13 +599,13 @@ fun MediaToolScreen() {
                 if (hasVideo) NoteText(com.handytools.app.I18n.t("Background removal works on photos — choose a photo above."))
                 if (modelMissing) {
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("Go to Shrink", false) { tab = 0 }; HChip("Go to Redact", false) { tab = 2 } }
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("Go to Shrink", false) { tab = 0 }; HChip("Go to Redact", false) { tab = 2 } }
                 }
             }
             2 -> {
                 NoteText(com.handytools.app.I18n.t("Drag on the photo to black out faces, names, card numbers. Numbers and emails can be auto-found on the phone."))
                 Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Find numbers & emails", false) { if (hasPhoto && !working) findSensitiveText() }
                     if (boxes.isNotEmpty()) HChip("${boxes.size} box${if (boxes.size == 1) "" else "es"}", true) {}
                 }
@@ -638,7 +638,7 @@ fun MediaToolScreen() {
                         NoteText(com.handytools.app.I18n.t("A helper, not an official check."))
                     }
                     SectionLabel("Print sheet · 4×6 in")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("4 copies", copiesSel == 4) { copiesSel = 4 }; HChip("6 copies", copiesSel == 6) { copiesSel = 6 } }
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { HChip("4 copies", copiesSel == 4) { copiesSel = 4 }; HChip("6 copies", copiesSel == 6) { copiesSel = 6 } }
                     Spacer(Modifier.height(10.dp))
                     HSecondaryButton(if (working) "Building…" else "Make print sheet", enabled = !working && imgRoom) { printSheet() }
                 }

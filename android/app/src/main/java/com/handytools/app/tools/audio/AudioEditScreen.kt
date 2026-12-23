@@ -162,7 +162,7 @@ fun AudioEditScreen() {
                     if (a != null) {
                         HCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     HChip("Keep this part", !cutOut) { cutOut = false; edited() }
                                     HChip("Cut this part out", cutOut) {
                                         cutOut = true; autoNote = null
@@ -210,9 +210,9 @@ fun AudioEditScreen() {
                                     evenVolume, enabled = abs(gainDB) >= 1) { evenVolume = it; edited() }
                                 HorizontalDivider(color = Handy.palette.border)
                                 Caption(t("Start and end"))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ends.values().forEach { e -> HChip(e.title, ends == e) { ends = e; edited() } } }
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ends.values().forEach { e -> HChip(e.title, ends == e) { ends = e; edited() } } }
                                 Caption(t("Save as"))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     listOf(AudioMath.Format.M4A, AudioMath.Format.WAV).forEach { f -> HChip(f.title, format == f) { format = f; edited() } }
                                 }
                                 Caption(t(if (format == AudioMath.Format.M4A) "Small, plays everywhere." else "Full quality, larger file."))

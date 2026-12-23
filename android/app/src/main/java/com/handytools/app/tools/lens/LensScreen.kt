@@ -163,7 +163,7 @@ fun LensContent() {
         }
         Spacer(Modifier.size(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            HSecondaryButton("Photo", modifier = Modifier.weight(1f)) {
+            HPrimaryButton("Photo", modifier = Modifier.weight(1f)) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
             HSecondaryButton(com.handytools.app.I18n.t("Camera"), Modifier.weight(1f).testTag("tool-camera")) { camera() }

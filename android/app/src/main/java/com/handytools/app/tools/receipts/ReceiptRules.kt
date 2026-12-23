@@ -90,7 +90,9 @@ object ReceiptRules {
     /** Paper with prices on it that isn't a receipt: a bank or card statement (a day and a sum on line after line), or a menu (prices and no total). */
     fun notReceipt(text: String): Boolean {
         if (has("\\b(account summary|opening balance|closing balance|previous balance|statement (period|date)|minimum payment|transaction history|beginning balance|ending balance)\\b", text)) return true
-        val lines = text.lines(); val day = Regex("(?i)^\\W*(\\d{1,2}[/.-]\\d{1,2}([/.-]\\d{2,4})?|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d{1,2}|\\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)\\b")
+        val lines = text.lines(); val month = "(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)"
+        // A day at the start of the line. "5.00" on its own is a price, so dots and dashes need their year too.
+        val day = Regex("(?i)^\\W*(\\d{1,2}/\\d{1,2}(/\\d{2,4})?|\\d{1,2}[.-]\\d{1,2}[.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|$month\\.? \\d{1,2}|\\d{1,2} $month)\\b")
         if (lines.count { day.containsMatchIn(it) } >= 4) return true
         return money(text).size >= 5 && !has("\\b(total|amount due|balance due|amount paid|to pay|summe|gesamt|totale|importe|montant|a pagar|kul|कुल)\\b|合計|总计|合计", text)
     }

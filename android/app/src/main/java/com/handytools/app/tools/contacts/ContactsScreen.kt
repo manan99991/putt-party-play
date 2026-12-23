@@ -285,7 +285,7 @@ private fun groupNames(ctx: Context): Map<String, String> = runCatching {
 private fun FinderButton(f: Filter, count: Int, modifier: Modifier, onClick: () -> Unit) {
     Row(modifier.clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp))
         .clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 10.dp).testTag("finder-${f.name.lowercase()}"), verticalAlignment = Alignment.CenterVertically) {
-        Text(t(f.title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        Text(t(f.title), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         Text("$count", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (count > 0) HandyColors.Accent else Handy.palette.textSecondary)
     }
 }
@@ -543,7 +543,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                     else Box(Modifier.size(56.dp).clip(CircleShape).background(Handy.palette.accentSoft), contentAlignment = Alignment.Center) { Text(p.initials, fontWeight = FontWeight.Bold) }
                     Column {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             HChip(t(if (hasPhoto) "Change photo" else "Add photo"), false) { pickPhoto.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                             HChip(t("Camera"), false) { runCatching { takePhoto.launch(null) } }
                         }
@@ -555,7 +555,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                 if (p.company.isNotEmpty() || p.title.isNotEmpty()) Text(listOf(p.title, p.company).filter { it.isNotEmpty() }.joinToString(" · "), color = Handy.palette.textSecondary)
                 p.phones.forEach { ph ->
                     Text(t(ph.label) + ": " + ph.value, color = MaterialTheme.colorScheme.onSurface)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         HChip("Call", false) { go(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + ph.value.filter { it.isDigit() || it == '+' }))) }
                         HChip("Message", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + ph.value.filter { it.isDigit() || it == '+' }))) }
                         HChip("Copy", false) { copy(ph.value) }
@@ -563,7 +563,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                 }
                 p.emails.forEach { e ->
                     Text(e.value, color = MaterialTheme.colorScheme.onSurface)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         HChip("Email", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + e.value))) }
                         HChip("Copy", false) { copy(e.value) }
                     }
@@ -578,7 +578,7 @@ private fun PersonDialog(p: Person, groups: Map<String, String>, onClose: () -> 
                         (next?.let { n -> ContactBook.age(b, n)?.let { a -> " · " + t("turns") + " $a" } } ?: ""), color = MaterialTheme.colorScheme.onSurface)
                     val wish = ContactBook.birthdayWish(p, next ?: LocalDate.now())
                     Text(wish, fontSize = 12.sp, color = Handy.palette.textSecondary)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         p.phones.firstOrNull()?.let { ph ->
                             HChip("Send the wish", false) { go(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + ph.value.filter { it.isDigit() || it == '+' })).putExtra("sms_body", wish)) }
                         }
@@ -762,7 +762,7 @@ private fun PlanDialog(p: Person, onClose: (String?) -> Unit) {
     AlertDialog(onDismissRequest = { onClose(null) }, title = { Text(t("Plan with") + " " + p.given.ifEmpty { p.name }) },
         text = {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ContactBook.PlanKind.values().forEach { k -> HChip(t(k.title), kind == k) {
                         kind = k; if (k != ContactBook.PlanKind.CALL && travel == null && address != null) askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                     } }

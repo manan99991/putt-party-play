@@ -193,7 +193,7 @@ private fun HeaderCard(uri: Uri, m: FileViewer.Meta) {
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("↗  Open with", false) { openExternally(ctx, uri, m.mime) }
                 HChip("⇪  Share", false) { shareFile(ctx, uri, m.mime) }
             }
@@ -810,7 +810,7 @@ private fun BinaryRenderer(uri: Uri, name: String) {
         hex = withContext(Dispatchers.IO) { FileViewer.hexDump(ctx, uri) }
         strings = withContext(Dispatchers.IO) { FileViewer.strings(ctx, uri) }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HChip("Hex", !showStrings) { showStrings = false }
         HChip("Strings", showStrings) { showStrings = true }
     }

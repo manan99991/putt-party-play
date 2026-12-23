@@ -1,6 +1,10 @@
 package com.handytools.app.ui
 
 import android.content.Context
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -86,7 +90,7 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
         onDone()
     }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-        val tall = maxHeight >= 720.dp
+        val tall = maxHeight >= 720.dp && androidx.compose.ui.platform.LocalConfiguration.current.fontScale < 1.3f
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = HandyTokens.Space24, vertical = HandyTokens.Space16),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -95,6 +99,9 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
                 Spacer(Modifier.weight(1f))
                 HTextButtonOn(Handy.palette.textSecondary, com.handytools.app.I18n.t("Skip"), Modifier) { finish() }
             }
+            // The words and the choices scroll when they don't fit; Start stays in reach under them.
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             // Short phones leave the drawing out so the seven choices and Start still fit.
             if (tall) {
                 AnimatedContent(idx, transitionSpec = { fadeIn(tween(400)) togetherWith fadeOut(tween(400)) }, label = "illo") { i ->
@@ -107,28 +114,31 @@ fun OnboardingScreen(startPage: Int = 0, onDone: () -> Unit, onSeePro: () -> Uni
             Spacer(Modifier.height(HandyTokens.Space8))
             Text(com.handytools.app.I18n.t(com.handytools.app.tools.health.HealthTools.welcome),
                 color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Spacer(Modifier.weight(1f))
+            }
+            Column(Modifier.fillMaxWidth().padding(top = HandyTokens.Space12)) {
             Text(com.handytools.app.I18n.t("What do you want help with? (optional)"), color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(HandyTokens.Space8))
             WelcomeChoice.values().toList().chunked(2).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { c ->
                         val on = c in picked
                         Text(
                             (if (on) "✓  " else "") + com.handytools.app.I18n.t(c.title), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
                             color = if (on) HandyColors.OnAccent else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f).height(52.dp)
+                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 52.dp)
                                 .background(if (on) HandyColors.Accent else MaterialTheme.colorScheme.surface, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
                                 .border(1.dp, if (on) Color.Transparent else Handy.palette.border, androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
                                 .clickable { picked = if (on) picked - c else picked + c }
                                 .testTag("welcome-${c.name.lowercase()}")
-                                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 12.dp),
+                                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 12.dp, vertical = 6.dp),
                         )
                     }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
+            }
+            }
             }
             Spacer(Modifier.height(HandyTokens.Space8))
             androidx.compose.material3.Button(

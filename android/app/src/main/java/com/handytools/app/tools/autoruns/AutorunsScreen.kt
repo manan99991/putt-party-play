@@ -120,7 +120,7 @@ private fun AutorunCard(k: SmartRuns.Kind, expanded: Boolean, onToggle: () -> Un
                 Box(Modifier.size(12.dp).background(Color(k.color), CircleShape))
                 Spacer(Modifier.width(HandyTokens.Space8))
                 Column(Modifier.weight(1f)) {
-                    Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(I18n.t(k.title), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val times = plan.times.joinToString(" · ") { (h, m) -> timeLabel(ctx, h, m) }
                     Text(if (plan.on) times else I18n.t("Off"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
                 }
@@ -509,7 +509,7 @@ internal fun ReceiptsRun(onClose: () -> Unit, gather: suspend (Context, (Int, In
                         androidx.compose.material3.Checkbox(id !in left, { on -> if (on) left.remove(id) else left.add(id) }, Modifier.testTag("receipt-tick"))
                     }
                     // Why an older one is here.
-                    if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 1)
+                    if (r.saved > 0) Text(I18n.fmt("Saved to your phone %@", day.format(java.util.Date(r.saved))), Modifier.testTag("receipt-saved"), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary, maxLines = 2)
                     if (!r.dated) Text(I18n.t("No day could be read, so it's the photo's."), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
                     if (r.taxOdd) Text(I18n.t("The tax is too big for this total. One of the two was read wrong: check them against the receipt."), Modifier.testTag("receipt-tax-odd"),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
@@ -688,7 +688,7 @@ private fun TidyPhotosRun(onClose: () -> Unit) {
             HCard(Modifier.fillMaxWidth().dragSelectRow(drag, grp.id).testTag("tidy-${grp.id}"), onClick = { if (grp.id in picked) picked.remove(grp.id) else picked.add(grp.id); sure = false }) {
                 Row(Modifier.padding(HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(I18n.fmt(grp.title, grp.remove.size), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text("${HeavyVideos.human(grp.bytes)} · ${I18n.t(grp.why)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                     }
                     androidx.compose.material3.Checkbox(grp.id in picked, { on -> if (on) picked.add(grp.id) else picked.remove(grp.id); sure = false })
@@ -809,7 +809,7 @@ private fun PaperPdfsRun(onClose: () -> Unit) {
             HCard(Modifier.fillMaxWidth().testTag("paper-row")) {
                 Column(Modifier.padding(HandyTokens.Space12), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4)) {
                     Text(doc.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(I18n.fmt("%d pages · words you can search", doc.pages.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
+                    Text(I18n.fmt("%d pages · words you can search", doc.pages.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                     Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                         HSecondaryButton(I18n.t("Open"), Modifier.weight(1f)) {
                             val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider",

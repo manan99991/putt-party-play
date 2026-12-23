@@ -388,7 +388,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextField(
                     value = query, onValueChange = { query = it },
-                    placeholder = { Text(I18n.t("What do you need?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    placeholder = { Text(I18n.t("What do you need?"), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go), keyboardActions = KeyboardActions(onGo = { build() }),
                     singleLine = true,
@@ -500,7 +500,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
                 Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).heightIn(min = 40.dp).padding(horizontal = 6.dp).testTag("home-browse"),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Text(I18n.t("All helpers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                    Text(I18n.t("All helpers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                     Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 }
             }
@@ -526,11 +526,11 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     if (res != 0) Image(painterResource(res), null, Modifier.size(46.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                        Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                         Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         Text(I18n.t(t.why), fontSize = 12.sp, lineHeight = 15.sp, color = Handy.palette.textSecondary)
                     }
-                    Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+                    Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 2,
                         modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 8.dp))
                 }
             }
@@ -574,7 +574,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         Spacer(Modifier.height(HandyTokens.Space12))
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("Find a helper"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("Find a helper"), maxLines = 2, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
             singleLine = true, shape = RoundedCornerShape(50),
@@ -615,7 +615,7 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
 private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(HomeShelves.colors[sh.id] ?: 0xFF7B5CFF)
     val art = artRes(categoryArt[sh.id])
-    Column(modifier.height(118.dp).glass(20.dp, tint = tint).clickable(onClick = onClick).testTag("tab-${sh.id}")
+    Column(modifier.heightIn(min = 118.dp).glass(20.dp, tint = tint).clickable(onClick = onClick).testTag("tab-${sh.id}")
         .semantics(mergeDescendants = true) { contentDescription = I18n.t(sh.title) + ", " + I18n.f("%d helpers", sh.tools.size) }
         .padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
         if (art != 0) Image(painterResource(art), null, Modifier.size(58.dp))
@@ -624,7 +624,7 @@ private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () 
         }
         Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
-                Text(I18n.t(sh.title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(I18n.t(sh.title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(HandyColors.Accent))
                     Spacer(Modifier.width(4.dp))
@@ -673,7 +673,7 @@ private fun TabChip(s: HomeShelves.Shelf, selected: Boolean, modifier: Modifier,
             Icon(tabIcon(s.id), null, tint = if (selected) Color.White else tint, modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.height(4.dp))
-        Text(I18n.t(s.title), fontSize = 12.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(I18n.t(s.title), fontSize = 12.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center, color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface)
     }
 }
@@ -716,9 +716,9 @@ private fun ForYouCard(c: ForYouAndroid.Card, onAct: () -> Unit, onNotNow: () ->
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(I18n.t(c.title), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(I18n.t(c.title), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurface)
-            Text(I18n.t(c.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1)
+            Text(I18n.t(c.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 2)
         }
         Text(I18n.t(c.button), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, textAlign = TextAlign.Center,
             modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).clickable(onClick = onAct)
@@ -794,13 +794,13 @@ object HomeHandoff {
 
 @Composable
 private fun HomeSection(title: String) {
-    Text(I18n.t(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+    Text(I18n.t(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 2)
 }
 
 /** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
 @Composable
 private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+    Column(modifier.heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
         .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))

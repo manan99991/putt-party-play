@@ -190,7 +190,7 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                         Field("Security", if (w.security.equals("nopass", true)) "Open" else w.security)
                         if (w.password.isNotBlank()) Field("Password", w.password)
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (w.password.isNotBlank()) HChip("Copy password", false) { CodesEngine.copy(ctx, "Wi-Fi password", w.password); toast(ctx, "Password copied") }
                             HChip("Wi-Fi settings", false) { runCatching { ctx.startActivity(Intent(android.provider.Settings.Panel.ACTION_WIFI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                         }
@@ -203,7 +203,7 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                     if (c.phone.isNotBlank()) Field("Phone", c.phone)
                     if (c.email.isNotBlank()) Field("Email", c.email)
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         HChip("Add contact", false) { runCatching { ctx.startActivity(CodesEngine.insertContactIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                         HChip("Copy", false) { CodesEngine.copy(ctx, "Contact", d.raw); toast(ctx, "Copied") }
                     }
@@ -221,13 +221,13 @@ private fun ResultCard(d: CodesEngine.Decoded, onAgain: () -> Unit) {
                         if (cleaned != norm) Text(com.handytools.app.I18n.t("Tracking removed — open the clean link below."),
                             style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             HChip("Open link", false) { openUrl(ctx, cleaned) }
                             HChip("Copy clean link", false) { CodesEngine.copy(ctx, "Link", cleaned); toast(ctx, "Copied") }
                         }
                     } else {
                         Spacer(Modifier.height(10.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             when (d.kind) {
                                 CodesEngine.Kind.EMAIL -> HChip("Email", false) { val to = d.raw.removePrefix("mailto:").removePrefix("MAILTO:"); runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$to")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                                 CodesEngine.Kind.PHONE -> HChip("Call", false) { runCatching { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(if (d.raw.startsWith("tel:")) d.raw else "tel:${d.raw}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -331,7 +331,7 @@ private fun CreateTab() {
             Spacer(Modifier.height(HandyTokens.Space8))
             OutField(b, { b = it }, "Password (leave blank for open)")
             Spacer(Modifier.height(HandyTokens.Space8))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("WPA/WPA2", secWpa) { secWpa = true }
                 HChip("WEP", !secWpa) { secWpa = false }
             }

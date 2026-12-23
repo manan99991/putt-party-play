@@ -123,7 +123,7 @@ fun PdfAnnotateScreen() {
                 ExampleCard("Highlights and pen marks written into the page — every PDF app shows them.") { AnnotateExample() }
             }
             else -> {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Highlight", !draw) { draw = false }
                     HChip("Draw", draw) { draw = true }
                 }

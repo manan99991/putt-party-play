@@ -306,7 +306,7 @@ private fun Measuring(ar: ArMeasure, job: MeasureFlow.Job, metric: Boolean, onBa
                 }
             }
             val summary = MeasureFlow.summary(job, p, metric) { t(it) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("Copy", false) { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Measure", summary)); note = "Copied." }
                 HChip("Share", false) { Share.text(ctx, summary) }
                 HChip("Save", false) { name = ""; naming = true }
@@ -373,7 +373,7 @@ private fun BuyCard(p: List<V3>, metric: Boolean) {
             Stepper("${t("Windows")} $windows", { if (windows > 0) windows-- }, { if (windows < 10) windows++ })
             Stepper("${t("Coats of paint")} $coats", { if (coats > 1) coats-- }, { if (coats < 3) coats++ })
             Row2(t("Wall area"), area(n.wallArea)); Row2(t("Paint"), RoomMath.paintText(n, metric)); Row2(t("Flooring (with 10% for cuts)"), area(n.flooring))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(t("Tile size"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 (if (metric) listOf(0.2, 0.3, 0.6) else listOf(0.1524, 0.3048, 0.6096)).forEach { side ->
                     HChip(if (metric) "${(side * 100).toInt()} cm" else "${Math.round(side / 0.0254)}\"", kotlin.math.abs(tile - side) < 0.001) { tile = side }
@@ -449,7 +449,7 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
                 Row2(t("Length"), MeasureMath.length(m, metric), true, Modifier.testTag("measure-photo-length"))
                 Text(t("Right when the thing and the reference lie flat, side by side, and the photo is taken straight on."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 WillItFit(m, null, metric)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Share picture", false) {
                         marked?.let { pic ->
                             val f = java.io.File(ctx.cacheDir, "Measured ${System.currentTimeMillis()}.jpg")
@@ -464,7 +464,7 @@ internal fun FromPhoto(metric: Boolean, start: Bitmap? = null, onSaved: () -> Un
             }
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HChip("Start over", false) { taps = emptyList(); note = null }
         HChip("Another photo", false) { bmp = null; taps = emptyList(); note = null }
     }

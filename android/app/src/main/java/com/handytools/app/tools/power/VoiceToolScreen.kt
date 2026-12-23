@@ -431,7 +431,7 @@ fun VoiceToolScreen() {
                         IconButton(onClick = { togglePlay() }, enabled = playerReady) {
                             Icon(if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, if (playing) "Pause" else "Play", tint = HandyColors.Accent)
                         }
-                        Slider(
+                        com.handytools.app.ui.HSlider(
                             value = pos.toFloat().coerceIn(0f, currentDur.toFloat().coerceAtLeast(1f)),
                             onValueChange = { seeking = true; pos = it.toLong() },
                             onValueChangeFinished = { try { player.seekTo(pos.toInt()) } catch (_: Exception) {}; seeking = false },
@@ -466,7 +466,7 @@ fun VoiceToolScreen() {
             val todos = remember(transcript) { VoiceText.todos(transcript) }
             val summary = remember(transcript) { VoiceText.summary(transcript) }
             val details = remember(transcript) { VoiceText.keyDetails(transcript) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 HChip("Transcript", tab == 0) { tab = 0 }
                 HChip("Summary", tab == 1) { tab = 1 }
                 HChip("To-dos (${todos.size})", tab == 2) { tab = 2 }

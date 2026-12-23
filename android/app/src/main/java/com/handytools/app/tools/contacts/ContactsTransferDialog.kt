@@ -109,7 +109,7 @@ fun ContactsTransferDialog(onDismiss: () -> Unit, onChanged: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 6.dp))
 
                 SectionLabel("3. How")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip("Copy (keep originals)", !move) { move = false }
                     HChip("Move (remove from old)", move) { move = true }
                 }

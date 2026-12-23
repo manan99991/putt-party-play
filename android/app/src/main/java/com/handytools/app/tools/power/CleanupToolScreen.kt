@@ -416,7 +416,7 @@ private fun SpaceTab(
         val items = cat.items
         val sel = items.filter { it.uri in selected }
         SectionLabel("${cat.title} · ${items.size} items — tap or hold and swipe to keep / select")
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             HChip("Select all", false) { onSelect(items.map { it.uri }.toSet()) }
             HChip("Keep all", false) { onSelect(emptySet()) }
             HChip("Keep best", false) {
@@ -457,7 +457,7 @@ private fun CleanNotifyCard() {
             if (on) {
                 Spacer(Modifier.height(8.dp))
                 SectionLabel(com.handytools.app.I18n.t("Nudge me after"))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(100, 300, 500).forEach { v -> HChip("$v", limit == v && custom.isEmpty()) { custom = ""; limit = v; CleanReminder.set(ctx, true, v) } }
                 }
                 OutlinedTextField(
@@ -533,7 +533,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     val sel = shown.filter { it.uri in selected }
     SectionLabel("Screenshots · ${all.size} — the older ones are already selected")
     if (unread > 0) NoteText(com.handytools.app.I18n.fmt("%d couldn't be opened, so they aren't selected.", unread))
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         HChip("All ${all.size}", view == ShotView.ALL) { view = ShotView.ALL }
         HChip("No people $noPeople", view == ShotView.NO_PEOPLE) { view = ShotView.NO_PEOPLE }
         HChip("People $withPeople", view == ShotView.PEOPLE) { view = ShotView.PEOPLE }
@@ -545,7 +545,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
     }
     Spacer(Modifier.height(8.dp))
     SectionLabel("Keep the newest")
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(100, 300, 500).forEach { n -> HChip("$n", keep == n && custom.isEmpty()) { custom = ""; keep = n } }
         HChip("None", keep == 0 && custom.isEmpty()) { custom = ""; keep = 0 }
     }
@@ -555,7 +555,7 @@ private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
     )
     Spacer(Modifier.height(8.dp))
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         HChip("Select all", false) { onSelect(looked(shown)) }
         HChip("Keep all", false) { onSelect(emptySet()) }
     }
@@ -672,7 +672,7 @@ private fun ContactsTab(
                 val src = sources[key] ?: emptyList()
                 Text("${g.size} entries" + (if (src.isNotEmpty()) " · from ${src.joinToString(", ")}" else ""), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HChip(if (busy) "Working…" else "Merge into one", false) { if (!busy) onMerge(g) }
                     HChip("Keep both", false) { onKeep(g) }
                 }

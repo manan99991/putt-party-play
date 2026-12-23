@@ -213,10 +213,10 @@ fun PostItScreen() {
         val parts = p?.let { made[it.id] }.orEmpty()
         if (p != null && parts.isNotEmpty()) {
             // One chip per app that's ready; tap to see (and post) that app's version.
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 chosen.filter { it.id in made }.take(4).forEach { q -> Box(Modifier.testTag("post-show-${q.id}")) { HChip(I18n.t(q.name), q.id == p.id) { showing = q.id; note = null } } }
             }
-            if (chosen.count { it.id in made } > 4) Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (chosen.count { it.id in made } > 4) com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 chosen.filter { it.id in made }.drop(4).take(4).forEach { q -> Box(Modifier.testTag("post-show-${q.id}")) { HChip(I18n.t(q.name), q.id == p.id) { showing = q.id; note = null } } }
             }
             Spacer(Modifier.height(HandyTokens.Space8))

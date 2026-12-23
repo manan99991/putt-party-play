@@ -129,7 +129,7 @@ fun FunnyScreen() {
                                 onClick = { kind = c.id; words = c.words; if (c.id == "rimshot") moment = null }) {
                                 Column(Modifier.padding(10.dp)) {
                                     Text(c.emoji, fontSize = 26.sp)
-                                    Text(I18n.t(c.name), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(I18n.t(c.name), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     Text(I18n.t(c.line), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                                 }
                             }
@@ -145,7 +145,7 @@ fun FunnyScreen() {
                                 Text(I18n.t("The moment"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                                 Text("%d:%04.1f".format((now / 60).toInt(), now % 60), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.accent)
                             }
-                            Slider(now.toFloat(), { moment = it.toDouble() }, Modifier.fillMaxWidth().testTag("funny-moment"), valueRange = 0f..(duration - 0.1).toFloat().coerceAtLeast(0.1f))
+                            com.handytools.app.ui.HSlider(now.toFloat(), { moment = it.toDouble() }, Modifier.fillMaxWidth().testTag("funny-moment"), valueRange = 0f..(duration - 0.1).toFloat().coerceAtLeast(0.1f))
                             Text(I18n.t(if (moment == null) "Found for you: the loudest moment. Slide to move it." else "Your moment."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                         }
                     }

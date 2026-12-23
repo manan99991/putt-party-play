@@ -154,12 +154,12 @@ fun AnimateScreen() {
         Spacer(Modifier.size(12.dp))
         Text(I18n.t("Pace"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AnimatePlan.Pace.entries.forEach { p -> HChip(I18n.t(p.title), p == settings.pace) { settings = settings.copy(pace = p); video = null } }
         }
         if (!settings.style.is3D) {
             Spacer(Modifier.size(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AnimatePlan.Framing.entries.forEach { f -> HChip(I18n.t(f.title), f == settings.framing) { settings = settings.copy(framing = f); video = null } }
             }
         }
@@ -176,7 +176,7 @@ fun AnimateScreen() {
         } else {
             Text("♪ ${songName ?: I18n.t("Your song")} · ${sng.bpm} ${I18n.t("BPM")}", color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("animate-music-info"))
             Spacer(Modifier.size(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip(I18n.t("Sync cuts to the beat"), syncBeat) {
                     syncBeat = !syncBeat; settings = settings.copy(beatPeriod = if (syncBeat) sng.periodSec else null); video = null
                 }

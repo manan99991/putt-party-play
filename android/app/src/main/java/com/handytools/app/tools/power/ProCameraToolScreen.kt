@@ -483,13 +483,13 @@ fun ProCameraToolScreen() {
                     val c = caps
                     if (c.iso != null && c.exposure != null) {
                         Text("ISO ${ProCam.iso(c.iso, isoFrac)}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(isoFrac, { isoFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(isoFrac, { isoFrac = it }, Modifier.fillMaxWidth())
                         Text(t("Shutter") + " " + ProSense.shutterLabel(ProCam.exposure(c.exposure, expFrac) / 1e9), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(expFrac, { expFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(expFrac, { expFrac = it }, Modifier.fillMaxWidth())
                     } else Text(t("This phone doesn't allow manual ISO and shutter, so exposure stays automatic."), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     if (c.minFocus > 0f) {
                         Text(if (focusFrac < 0f) t("Focus: auto") else t("Focus") + " " + ProCam.focusLabel(focusFrac), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = HandyColors.Accent)
-                        Slider(focusFrac.coerceAtLeast(0f), { focusFrac = it }, Modifier.fillMaxWidth())
+                        com.handytools.app.ui.HSlider(focusFrac.coerceAtLeast(0f), { focusFrac = it }, Modifier.fillMaxWidth())
                     }
                     Text(t("White balance"), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground)
                     ChipRow { ProSense.whiteBalance.forEachIndexed { i, (name, k) -> HChip(if (k > 0) "${t(name)} ${k}K" else t(name), wb == i) { wb = i } } }

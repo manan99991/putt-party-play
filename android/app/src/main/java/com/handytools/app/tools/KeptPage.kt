@@ -125,7 +125,7 @@ fun ReadyLine(modifier: Modifier = Modifier, onOpen: (String) -> Unit) {
     val r = KeptPages.ready ?: return
     Row(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(HandyColors.Accent)
         .clickable { KeptPages.ready = null; onOpen(r) }.padding(horizontal = 16.dp, vertical = 14.dp).testTag("ready-line"), verticalAlignment = Alignment.CenterVertically) {
-        Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = HandyColors.OnAccent, fontSize = 15.sp, maxLines = 1)
+        Text(I18n.fmt("%@ is finished", KeptPages.name(r)), Modifier.weight(1f), color = HandyColors.OnAccent, fontSize = 15.sp, maxLines = 2)
         Text(I18n.t("Open"), color = HandyColors.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
 }

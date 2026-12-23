@@ -73,9 +73,13 @@ fun Modifier.glowOutside(shape: Shape, color: Color, blur: Dp): Modifier = drawW
     onDrawBehind { clipPath(path, ClipOp.Difference) { drawIntoCanvas { it.nativeCanvas.drawPath(path.asAndroidPath(), paint) } } }
 }
 
-/** Glass panel: see-through violet, a lit edge, and a soft glow in the edge colour. */
+/** Glass panel: see-through violet, a lit edge, and a soft glow in the edge colour. On the other themes it is that
+ *  theme's own card: violet glass on a light page made dark words on dark purple. */
+@Composable
 fun Modifier.glass(radius: Dp = 22.dp, tint: Color? = null, hero: Boolean = false): Modifier {
     val shape: Shape = RoundedCornerShape(radius)
+    if (!isAurora()) return this.clip(shape).background(androidx.compose.material3.MaterialTheme.colorScheme.surface)
+        .background((tint ?: Color.Transparent).copy(alpha = if (tint == null) 0f else 0.10f)).border(1.dp, Handy.palette.border, shape)
     val edge = tint ?: Look.Violet
     return this
         .glowOutside(shape, edge.copy(alpha = if (hero) 0.42f else 0.26f), if (hero) 14.dp else 7.dp)

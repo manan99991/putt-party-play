@@ -132,26 +132,26 @@ fun GifMakerScreen() {
     PowerToolPage("gifmaker") {
         Text(com.handytools.app.I18n.t("Size"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SIZES.forEach { s -> HChip(s.label, s == sizeSel) { sizeSel = s; gif = null; preview = null } }
         }
 
         Spacer(Modifier.size(14.dp))
         Text(com.handytools.app.I18n.t("Length"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LENGTHS.forEach { l -> HChip(l.label, l == lenSel) { lenSel = l; gif = null; preview = null } }
         }
         Spacer(Modifier.size(14.dp))
         Text(com.handytools.app.I18n.t("Smoothness"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SMOOTHS.forEach { m -> HChip(m.label, m == smoothSel) { smoothSel = m; gif = null; preview = null } }
         }
         Spacer(Modifier.size(14.dp))
         Text(com.handytools.app.I18n.t("Which part"), color = Handy.palette.textSecondary, fontSize = 13.sp)
         Spacer(Modifier.size(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FROMS.forEach { f -> HChip(f.label, f == fromSel) { fromSel = f; gif = null; preview = null } }
         }
 

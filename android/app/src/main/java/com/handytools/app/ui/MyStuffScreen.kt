@@ -144,7 +144,7 @@ fun MyStuffScreen(onOpen: (String) -> Unit) {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = HandyTokens.Space12), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 Icon(Icons.Outlined.Restore, null, tint = MaterialTheme.colorScheme.primary)
-                Text(I18n.t("Recently deleted"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                Text(I18n.t("Recently deleted"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 2)
                 if (binCount > 0) Text("$binCount", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
@@ -250,7 +250,7 @@ private fun CountChip(n: Int, label: String, modifier: Modifier, onClick: () -> 
     Column(modifier.heightIn(min = 48.dp).clickable(onClick = onClick).testTag("mine-count-$label"), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center) {
         Text("$n", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text(I18n.t(label), color = Color.White.copy(alpha = 0.9f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(I18n.t(label), color = Color.White.copy(alpha = 0.9f), fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -267,7 +267,7 @@ private fun BigTile(title: String, sub: String, icon: ImageVector, tint: Color, 
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(tint), contentAlignment = Alignment.Center) {
             Icon(icon, null, tint = Color.White)
         }
-        Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(I18n.t(title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2)
         Text(I18n.t(sub), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     }
 }

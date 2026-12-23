@@ -141,7 +141,7 @@ fun RingtoneScreen() {
                         }
                     }
                     if (analysis != null) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             HChip("Ringtone · up to 30 s", kind == Tones.Kind.RINGTONE) { kind = Tones.Kind.RINGTONE; job.clear(); if (autoPicked) pickBest() }
                             HChip("Alert · up to 10 s", kind == Tones.Kind.ALERT) {
                                 kind = Tones.Kind.ALERT; job.clear(); length = min(length, AudioMath.MAX_ALERT_SECONDS); if (autoPicked) pickBest()

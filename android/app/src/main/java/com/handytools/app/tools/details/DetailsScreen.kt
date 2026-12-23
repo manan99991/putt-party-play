@@ -113,7 +113,7 @@ fun DetailsScreen() {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             DetailsAsk.fields.forEach { (k, label) -> HChip(t(label), selected = k in picked) { picked = if (k in picked) picked - k else picked + k } }
         }
-        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        com.handytools.app.ui.ChipFlow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             HChip(t("Personal"), selected = !work) { work = false }
             HChip(t("Work"), selected = work) { work = true }
         }

@@ -229,7 +229,7 @@ fun PlannerScreen() {
                 }
                 return@Column
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("Today", "This week", "Lists").forEachIndexed { i, n -> HChip(n, tab == i) { tab = i } }
             }
             val now = LocalDateTime.now()

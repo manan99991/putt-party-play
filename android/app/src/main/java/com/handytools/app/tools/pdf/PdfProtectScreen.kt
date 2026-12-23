@@ -206,7 +206,7 @@ fun PdfProtectScreen() {
                                             .clickable { prot = prot.copy(color = c) }.semantics { contentDescription = t("Colour") })
                                     }
                                     Text(t("Strength"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                                    Slider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
+                                    com.handytools.app.ui.HSlider(prot.opacity, { prot = prot.copy(opacity = it) }, Modifier.weight(1f), valueRange = 0.08f..0.45f)
                                 }
                                 OutlinedTextField(prot.recipient, { prot = prot.copy(recipient = it) }, Modifier.fillMaxWidth().testTag("protect-recipient"), singleLine = true,
                                     label = { Text(t("Who is this copy for? (optional)")) })

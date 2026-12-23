@@ -79,7 +79,7 @@ fun TrailerScreen() {
                 placeholder = { Text(I18n.t("The Adventure")) })
             Spacer(Modifier.height(HandyTokens.Space16))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(I18n.t("What the narrator says"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(I18n.t("What the narrator says"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (lines.toList() != defaults) HTextButton(I18n.t("Reset")) { lines.clear(); lines.addAll(defaults) }
             }
             Spacer(Modifier.height(HandyTokens.Space8))

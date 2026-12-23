@@ -173,7 +173,7 @@ class BuilderLogicTest {
         assertEquals("Rent receipt $ymd-2.jpg", TextTidy.fileName("{tool} {date}", "Rent receipt", day, 2, "jpg"))
         assertEquals("Tenzy-result.pdf", TextTidy.fileName(null, " ", ext = "pdf"))
         assertEquals("Make one PDF.pdf", TextTidy.fileName(null, "Make one PDF", ext = "pdf"))
-        assertEquals("Tenzy-3.jpg", TextTidy.fileName("  ", "x", index = 3, ext = "jpg"))
+        assertEquals("x-3.jpg", TextTidy.fileName("  ", "x", index = 3, ext = "jpg"))
         assertEquals("abcdefghij.pdf", TextTidy.fileName("a/b\\c:d*e?f\"g<h>i|j", "x", ext = "pdf"))
         assertEquals("hidden.pdf", TextTidy.fileName("..hidden.", "x", ext = "pdf"))
         assertEquals(84, TextTidy.fileName("n".repeat(200), "x", ext = "pdf").length)

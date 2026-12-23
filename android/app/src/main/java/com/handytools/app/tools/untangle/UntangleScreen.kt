@@ -390,7 +390,7 @@ private fun StepCard(st: DayPlan.Step, current: Boolean, expanded: Boolean, onTo
                     }
                 }
                 Text("✨ " + t(st.feel), fontSize = 12.sp, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurface)
-                if (st.status != DayPlan.Status.DONE) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (st.status != DayPlan.Status.DONE) com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     HChip("Done", false, onClick = onDone)
                     HChip("+10 min", false, onClick = onMore)
                     TextButton(onSkip) { Text(t("Skip"), color = HandyColors.Accent) }

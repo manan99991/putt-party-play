@@ -296,7 +296,7 @@ fun AudioLabScreen() {
                 }
                 1 -> {
                     Text(ToneSynth.label(freq), Modifier.fillMaxWidth().testTag("audiolab-freq"), fontSize = 44.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface)
-                    Slider(ToneSynth.sliderOf(freq).toFloat(), { v -> freq = ToneSynth.hzOf(v.toDouble()); tone.synth.hz = freq },
+                    com.handytools.app.ui.HSlider(ToneSynth.sliderOf(freq).toFloat(), { v -> freq = ToneSynth.hzOf(v.toDouble()); tone.synth.hz = freq },
                         colors = SliderDefaults.colors(thumbColor = HandyColors.Accent, activeTrackColor = HandyColors.Accent))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         listOf("50" to 50.0, "100" to 100.0, "440" to 440.0, "1k" to 1000.0, "5k" to 5000.0, "10k" to 10000.0, "15k" to 15000.0).forEach { (l, f) ->
@@ -309,11 +309,11 @@ fun AudioLabScreen() {
                     var vol by remember { mutableDoubleStateOf(tone.synth.gain.toDouble()) }
                     var pan by remember { mutableDoubleStateOf(tone.synth.pan.toDouble()) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("🔈", fontSize = 14.sp); Slider(vol.toFloat(), { vol = it.toDouble(); tone.synth.gain = it }, Modifier.weight(1f)); Text("🔊", fontSize = 14.sp)
+                        Text("🔈", fontSize = 14.sp); com.handytools.app.ui.HSlider(vol.toFloat(), { vol = it.toDouble(); tone.synth.gain = it }, Modifier.weight(1f)); Text("🔊", fontSize = 14.sp)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(t("L"), fontSize = 12.sp, color = Handy.palette.textSecondary)
-                        Slider(pan.toFloat(), { pan = it.toDouble(); tone.synth.pan = it }, Modifier.weight(1f), valueRange = -1f..1f)
+                        com.handytools.app.ui.HSlider(pan.toFloat(), { pan = it.toDouble(); tone.synth.pan = it }, Modifier.weight(1f), valueRange = -1f..1f)
                         Text(t("R"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                     }
                     HPrimaryButton(if (tone.playing) "Stop" else "Play tone", Modifier.testTag("audiolab-play")) {

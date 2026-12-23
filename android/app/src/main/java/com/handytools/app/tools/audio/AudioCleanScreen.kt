@@ -184,7 +184,7 @@ fun AudioCleanScreen() {
                                 FixRow("Even out the volume", t("Brings a too-quiet clip up to a consistent level.") + if (abs(db) >= 1) " (%+d dB)".format(db.roundToInt()) else "", normalize) { normalize = it; job.clear() }
                                 HorizontalDivider(color = Handy.palette.border)
                                 Caption(t("Save as"))
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     listOf(AudioMath.Format.M4A, AudioMath.Format.WAV).forEach { f -> HChip(f.title, format == f) { format = f; job.clear() } }
                                 }
                             }

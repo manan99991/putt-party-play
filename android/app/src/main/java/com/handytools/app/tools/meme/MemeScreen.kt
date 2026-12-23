@@ -129,7 +129,7 @@ fun MemeScreen() {
                             contentAlignment = Alignment.Center) {
                             Image((previews[l.id] ?: p).asImageBitmap(), null, contentScale = ContentScale.Fit)
                         }
-                        Text(t(l.name), fontSize = 11.sp, maxLines = 1, color = if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary)
+                        Text(t(l.name), fontSize = 11.sp, maxLines = 2, color = if (chosen == l.id) MaterialTheme.colorScheme.primary else Handy.palette.textSecondary)
                     }
                 }
             }

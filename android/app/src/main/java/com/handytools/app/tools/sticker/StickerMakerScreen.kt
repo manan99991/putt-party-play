@@ -313,7 +313,7 @@ fun StickerMakerScreen() {
                 }
             }
 
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.handytools.app.ui.ChipFlow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HChip("Still", !animated) { animated = false; resetActions() }
                 HChip("Animated", animated) { animated = true; resetActions() }
             }

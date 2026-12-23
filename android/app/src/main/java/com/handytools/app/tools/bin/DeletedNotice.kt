@@ -65,7 +65,7 @@ fun DeletedNoticeHost() {
                     Row(Modifier.weight(1f).heightIn(min = 48.dp).clickable { dontShow = !dontShow }.testTag("deleted-dont-show"), verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (dontShow) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.size(6.dp))
-                        Text(I18n.t("Don't show this for a month"), style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                        Text(I18n.t("Don't show this for a month"), style = MaterialTheme.typography.bodySmall, maxLines = 2)
                     }
                     TextButton({ if (dontShow) DeletedNotice.snoozeForAMonth(ctx); DeletedNotice.message.value = null }, Modifier.testTag("deleted-ok")) { Text(I18n.t("OK")) }
                 }

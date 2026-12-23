@@ -589,7 +589,7 @@ fun SliderRow(label: String, valueText: String, value: Float, onChange: (Float) 
             Text(label, style = MaterialTheme.typography.bodyLarge)
             Text(valueText, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
         }
-        Slider(value = value, onValueChange = onChange, valueRange = range, steps = steps, onValueChangeFinished = onFinished)
+        com.handytools.app.ui.HSlider(value = value, onValueChange = onChange, valueRange = range, steps = steps, onValueChangeFinished = onFinished)
     }
 }
 
@@ -627,6 +627,25 @@ fun ChipRow(content: @Composable RowScope.() -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8),
         verticalArrangement = Arrangement.spacedBy(HandyTokens.Space8)
     ) { content() }
+}
+
+/** A row of choices that goes on to a second line when the words are large, instead of cutting the last one. */
+@Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+fun ChipFlow(modifier: Modifier = Modifier, horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(HandyTokens.Space8),
+             verticalAlignment: Alignment.Vertical = Alignment.CenterVertically, content: @Composable androidx.compose.foundation.layout.FlowRowScope.() -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(modifier, horizontalArrangement = horizontalArrangement,
+        verticalArrangement = Arrangement.spacedBy(HandyTokens.Space4, verticalAlignment)) { content() }
+}
+
+/** The slider everywhere: the phone's own, without the stray dot at its far end. */
+@Composable
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+fun HSlider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+            valueRange: ClosedFloatingPointRange<Float> = 0f..1f, steps: Int = 0, onValueChangeFinished: (() -> Unit)? = null,
+            colors: androidx.compose.material3.SliderColors = androidx.compose.material3.SliderDefaults.colors()) {
+    Slider(value, onValueChange, modifier, enabled, onValueChangeFinished, colors, steps = steps, valueRange = valueRange,
+        track = { androidx.compose.material3.SliderDefaults.Track(it, enabled = enabled, colors = colors, drawStopIndicator = null) })
 }
 
 /** Secondary text line under a control: the honest-limit note. */

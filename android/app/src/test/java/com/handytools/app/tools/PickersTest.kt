@@ -95,6 +95,8 @@ class PickersTest {
     @Test fun aStatementAndAMenuAreNotReceipts() {
         assertTrue(ReceiptRules.notReceipt("First Bank\n12/01 Netflix 15.49\n12/03 Spotify 11.99\n12/04 Hulu 7.99\n12/09 Gym 25.00\nTotal 60.47"))
         assertTrue(ReceiptRules.notReceipt("LUNCH\nSoup 6.00\nSalad 9.50\nPasta 14.00\nFish 19.00\nCake 7.00"))
+        // Prices as a column of their own, and things that begin like a month.
+        assertFalse(ReceiptRules.notReceipt("GREEN GROCER\n2 Marmalade\n1 Decaf\n3 Mayonnaise\n1 Mars\n5.00\n5.00\n5.00\n5.00\n5.00\nTOTAL\n25.00"))
         assertFalse(ReceiptRules.notReceipt("CORNER MARKET\n12/19/2026\nBread 3.20\nCheese 6.45\nApples 4.10\nTax 0.41\nTOTAL 14.16"))
     }
     @Test fun theOtherColumns() {

@@ -96,7 +96,7 @@ fun AudioCompressScreen() {
                 }
                 else -> {
                     FileRow(cur.second, listOfNotNull(seconds.takeIf { it > 0 }?.let { AudioMath.clock(it) }, srcBytes.takeIf { it > 0 }?.let { AudioMath.size(it) }).joinToString(" · ")) { file = null; job.clear() }
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         HChip("Pick quality", !fit) { fit = false; job.clear() }
                         HChip("Fit under a size", fit) { fit = true; job.clear() }
                     }
@@ -107,7 +107,7 @@ fun AudioCompressScreen() {
                                     Row(Modifier.fillMaxWidth().clickable { level = l; job.clear() }.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                                         RadioButton(selected = level == l, onClick = { level = l; job.clear() })
                                         Column(Modifier.weight(1f)) {
-                                            Text(t(l.title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+                                            Text(t(l.title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 2)
                                             Text(t(l.detail), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                                         }
                                         Spacer(Modifier.width(6.dp))

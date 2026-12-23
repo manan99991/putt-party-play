@@ -140,6 +140,7 @@ fun MileageScreen() {
                     Text(I18n.t("Round trip"), fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
                     Switch(round, { round = it }, modifier = Modifier.testTag("mileage-round"))
                 }
+                Spacer(Modifier.height(8.dp))
                 ChipRow { Mileage.Purpose.values().forEach { p -> HChip(p.title, purpose == p) { purpose = p } } }
                 Text(I18n.t("When") + ": " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(date)), color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(vertical = 10.dp).clickable {

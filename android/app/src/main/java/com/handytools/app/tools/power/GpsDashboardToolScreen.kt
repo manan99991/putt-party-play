@@ -389,7 +389,7 @@ private fun MeterCard() {
                     }, c.hour, c.minute, android.text.format.DateFormat.is24HourFormat(ctx)).show()
                 }, Modifier.testTag("gps-meter-at")) { Text(t("Or runs out at…"), color = HandyColors.Accent) }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            com.handytools.app.ui.ChipFlow(verticalAlignment = Alignment.CenterVertically) {
                 Text(t("Remind me"), fontSize = 12.sp, color = Handy.palette.textSecondary)
                 Box(Modifier.size(8.dp))
                 ChipRow { GpsMath.meterLeads.forEach { m -> HChip("$m " + t("min before"), lead == m) { lead = m; GpsMeter.setLead(ctx, m) } } }

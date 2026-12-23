@@ -306,7 +306,7 @@ private fun ShareQrPanel(st: ShareQrState) {
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(st.pass, { st.pass = it }, label = { Text(com.handytools.app.I18n.t("Password")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
                 HChip("WPA/WPA2", st.security == "WPA") { st.security = "WPA" }
                 HChip("WEP", st.security == "WEP") { st.security = "WEP" }
                 HChip("Open", st.security == "nopass") { st.security = "nopass" }

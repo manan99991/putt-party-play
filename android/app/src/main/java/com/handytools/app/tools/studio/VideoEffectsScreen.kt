@@ -177,7 +177,7 @@ fun VideoEffectsScreen() {
         preview?.takeIf { it.first == recipe }?.let { (_, f) -> ResultPlayer(f, "fx-preview"); Spacer(Modifier.height(HandyTokens.Space8)) }
 
         Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
-        Slider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
+        com.handytools.app.ui.HSlider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
         // What's on the video now: tap one to take it off, the rest stay.
         val on = VideoEffects.applied(recipe)
@@ -287,7 +287,7 @@ fun VideoEffectsScreen() {
                     Text(I18n.t("Music and the video's own sound"), style = MaterialTheme.typography.bodyMedium)
                     Row(Modifier.fillMaxWidth()) {
                         Text(I18n.t("Music"), style = MaterialTheme.typography.bodySmall)
-                        Slider(recipe.keep.toFloat(), { recipe = recipe.copy(keep = it.toDouble()) }, Modifier.weight(1f).testTag("fx-music-mix"))
+                        com.handytools.app.ui.HSlider(recipe.keep.toFloat(), { recipe = recipe.copy(keep = it.toDouble()) }, Modifier.weight(1f).testTag("fx-music-mix"))
                         Text(I18n.t("Video"), style = MaterialTheme.typography.bodySmall)
                     }
                 }

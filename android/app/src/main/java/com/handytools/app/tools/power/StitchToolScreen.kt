@@ -178,9 +178,9 @@ fun StitchToolScreen() {
             )
         }
         Spacer(Modifier.height(12.dp))
-        HSecondaryButton(if (sources.isEmpty()) I18n.t("Pick screenshots") else I18n.t("Pick different screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) {
-            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }
+        val pickShots = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        if (sources.isEmpty()) HPrimaryButton(I18n.t("Pick screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) { pickShots() }
+        else HSecondaryButton(I18n.t("Pick different screenshots"), Modifier.fillMaxWidth().testTag("stitch-pick"), enabled = !working) { pickShots() }
 
         if (sources.isEmpty()) {
             Spacer(Modifier.height(8.dp))

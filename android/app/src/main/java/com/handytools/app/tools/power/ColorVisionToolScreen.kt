@@ -178,7 +178,8 @@ private fun PhotoJob(
         else Text(I18n.t(if (working) "Working…" else "Pick a photo to begin."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
     }
     Spacer(Modifier.height(12.dp))
-    HSecondaryButton(I18n.t(if (src == null) "Choose a photo" else "Choose a different photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
+    if (src == null) HPrimaryButton(I18n.t("Choose a photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
+    else HSecondaryButton(I18n.t("Choose a different photo"), Modifier.fillMaxWidth().testTag("cv-pick"), enabled = !working) { pick() }
     if (src != null) extra()
 }
 
@@ -203,7 +204,8 @@ private fun SampleJob(src: Bitmap?, samples: List<Int>, working: Boolean, pick: 
         ) else Text(I18n.t(if (working) "Working…" else "Pick a photo, then tap it to name a colour."), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.padding(horizontal = 20.dp))
     }
     Spacer(Modifier.height(12.dp))
-    HSecondaryButton(I18n.t(if (src == null) "Choose a photo" else "Choose a different photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
+    if (src == null) HPrimaryButton(I18n.t("Choose a photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
+    else HSecondaryButton(I18n.t("Choose a different photo"), Modifier.fillMaxWidth(), enabled = !working) { pick() }
     if (src != null) {
         Spacer(Modifier.height(10.dp))
         Text(I18n.t("Tap the photo to pick a colour. Tap a second spot to compare two."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)

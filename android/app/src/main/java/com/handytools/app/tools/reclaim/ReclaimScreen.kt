@@ -194,7 +194,7 @@ fun BulkShrinkScreen(kind: ShrinkKind, footer: @Composable () -> Unit = {}) {
                     HSecondaryButton(I18n.t("Look again")) { scan() }
                 } else {
                     Text("${found.size} ${I18n.t("items")} · ${Reclaim.human(found.sumOf { it.first.bytes })} ${I18n.t("in all")}", fontWeight = FontWeight.SemiBold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         FilterChip(picked.size == minOf(20, found.size), { pickBiggest(20) }, { Text(I18n.t("Biggest 20")) }, modifier = Modifier.testTag("${kind.tag}-biggest20"))
                         FilterChip(picked.size == minOf(50, found.size), { pickBiggest(50) }, { Text(I18n.t("Biggest 50")) })
                         TextButton({ if (picked.size == found.size) picked.clear() else { picked.clear(); picked.addAll(found.map { it.first.uri }) } }) {

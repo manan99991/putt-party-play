@@ -153,7 +153,7 @@ fun PdfSignScreen() {
                 if (sel != null) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(I18n.t("Size"), fontSize = 13.sp, color = Handy.palette.textSecondary)
                     Spacer(Modifier.width(8.dp))
-                    Slider(sel.w, { v -> update(sel.id) { it.copy(w = v) } }, valueRange = 0.06f..0.8f, modifier = Modifier.weight(1f))
+                    com.handytools.app.ui.HSlider(sel.w, { v -> update(sel.id) { it.copy(w = v) } }, valueRange = 0.06f..0.8f, modifier = Modifier.weight(1f))
                     IconButton(onClick = { stamps[page] = here.filter { it.id != sel.id }; selected = null }) { Icon(Icons.Outlined.Delete, I18n.t("Remove")) }
                 }
                 Spacer(Modifier.height(8.dp))

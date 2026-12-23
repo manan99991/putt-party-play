@@ -153,7 +153,7 @@ fun FitItScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(custom, { custom = it; FitPlan.custom(it, mb)?.let { v -> target = v }; reset() }, singleLine = true, label = { Text(I18n.t("Custom")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
-            Row(Modifier.width(130.dp).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.ui.ChipFlow(Modifier.width(130.dp).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 HChip("MB", mb) { mb = true; FitPlan.custom(custom, true)?.let { target = it } }
                 HChip("KB", !mb) { mb = false; FitPlan.custom(custom, false)?.let { target = it } }
             }

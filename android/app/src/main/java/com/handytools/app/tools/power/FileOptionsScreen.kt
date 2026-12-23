@@ -160,8 +160,13 @@ internal fun OptionRow(icon: ImageVector?, title: String, line: String, modifier
 fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> Unit, onOne: (Uri) -> Unit) {
     val ctx = LocalContext.current
     if (uris.isEmpty()) {
+        var got by remember { mutableStateOf<List<Uri>>(emptyList()) }
+        if (got.isNotEmpty()) { FileOptionsScreen(got, onOpen, onOpenAll, onOne); return }
+        val pick = com.handytools.app.tools.rememberManyFiles { if (it.isNotEmpty()) got = it }
         Column(Modifier.fillMaxWidth().padding(HandyTokens.Gutter)) {
             ToolHeader(I18n.t("File options"), I18n.t("Nothing came through from that app. Try sharing it again, or open the file from the Files app."))
+            Spacer(Modifier.height(HandyTokens.Space12))
+            com.handytools.app.ui.HPrimaryButton("Open a file", Modifier.fillMaxWidth().testTag("have-open")) { pick.launch(arrayOf("*/*")) }
         }
         return
     }

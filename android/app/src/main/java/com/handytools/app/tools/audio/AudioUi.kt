@@ -233,11 +233,11 @@ fun ExampleCard(title: String, before: String, after: String, bars: FloatArray =
                 Text(t("Example"), style = MaterialTheme.typography.labelSmall, color = HandyColors.OnAccent,
                     modifier = Modifier.background(HandyColors.Accent, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(t(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(t(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Bars(bars, Modifier.fillMaxWidth().height(44.dp), highlight)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(t(before), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 1)
+                Text(t(before), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, maxLines = 2)
                 Text("→  " + t(after), style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
         }
@@ -327,7 +327,7 @@ fun ProgressCard(state: AudioJobs.State) {
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(t(state.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(t(state.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Text("${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             }
             com.handytools.app.ui.ThinBar(progress = { state.progress.coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp), color = HandyColors.Accent)
@@ -458,7 +458,7 @@ fun FixRow(title: String, detail: String, on: Boolean, enabled: Boolean = true, 
     val ctx = LocalContext.current
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(t(title), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f), maxLines = 1)
+            Text(t(title), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.5f), maxLines = 2)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         Spacer(Modifier.width(8.dp))
@@ -476,7 +476,7 @@ fun ValueSlider(label: String, value: String, v: Float, range: ClosedFloatingPoi
             Text(t(label), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
         }
-        Slider(value = v, onValueChange = onChange, valueRange = range)
+        com.handytools.app.ui.HSlider(value = v, onValueChange = onChange, valueRange = range)
     }
 }
 

@@ -141,7 +141,7 @@ fun AudioMixScreen() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val res = job.result
             if (res != null) { ResultCard(res, "Back to editing") { job.clear() }; return@Column }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.handytools.app.ui.ChipFlow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 HChip("Join clips", join) { join = true; job.clear() }
                 HChip("Change speed", !join) { join = false; job.clear() }
             }
