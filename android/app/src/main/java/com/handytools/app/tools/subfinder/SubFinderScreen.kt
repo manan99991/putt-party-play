@@ -76,7 +76,7 @@ fun SubFinderScreen() {
                 withContext(Dispatchers.IO) {
                     runCatching {
                         val bmp = com.handytools.app.SafeBitmap.decode(ctx, u, 2560)
-                        if (bmp != null) text.append(rec.process(InputImage.fromBitmap(bmp, 0)).await().text).append('\n')
+                        if (bmp != null) text.append(com.handytools.app.tools.ReadingOrder.of(rec.process(InputImage.fromBitmap(bmp, 0)).await())).append('\n')
                     }
                 }
                 progress = (i + 1f) / uris.size

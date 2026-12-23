@@ -262,7 +262,7 @@ private fun DescribePanel() {
                     val b = latest ?: return@HChip
                     scope.launch {
                         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                        val s = runCatching { r.process(InputImage.fromBitmap(b, 0)).await().text }.getOrDefault("").trim(); r.close()
+                        val s = runCatching { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(b, 0)).await()) }.getOrDefault("").trim(); r.close()
                         if (s.isEmpty()) speaker.say(t("I don't see any text.")) else { description = s; speaker.say(s) }
                     }
                 }

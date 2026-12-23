@@ -80,7 +80,7 @@ object AudioNamer {
                 m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST) ?: "", m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ALBUM) ?: "",
                 m.embeddedPicture)
             val date = m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DATE)?.let { s ->
-                runCatching { SimpleDateFormat("yyyyMMdd'T'HHmmss", Locale.US).parse(s.take(15)) }.getOrNull()
+                AudioMath.madeOn(s)
             }
             Triple(tags, date, m.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes")
         } catch (_: Exception) { Triple(AudioTagWriter.Tags(), null, false) } finally { runCatching { m.release() } }

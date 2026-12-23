@@ -69,7 +69,7 @@ internal suspend fun readPhoto(ctx: Context, uri: Uri): String? = withContext(Di
     runCatching {
         val bmp = SafeBitmap.decode(ctx, uri) ?: return@runCatching null
         val r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        try { r.process(InputImage.fromBitmap(bmp, 0)).await().text } finally { r.close() }
+        try { com.handytools.app.tools.ReadingOrder.of(r.process(InputImage.fromBitmap(bmp, 0)).await()) } finally { r.close() }
     }.getOrNull()
 }
 

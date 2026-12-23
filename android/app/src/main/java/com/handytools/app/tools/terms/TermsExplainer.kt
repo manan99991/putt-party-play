@@ -28,6 +28,8 @@ object TermsExplainer {
             "You can say no to part of this, usually by a deadline. Look for how in the terms.", false),
         r("autorenew", """\bauto(matic(ally)?)?[- ]?renew|\brenews? automatically\b|\brecurring (charge|payment|billing)s?\b""", "It renews and charges you automatically",
             "You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it.", true),
+        r("price", """\b(change|increase|raise|adjust|modify)\b[^.]{0,50}\b(prices?|pricing|subscription (fee|price|cost)|fees)\b|\b(prices?|pricing|subscription fees?)\b[^.]{0,40}\b(may|can|will|could)\b[^.]{0,20}\b(change|increase|go up|rise)""", "They can raise the price",
+            "What you pay can go up later. Watch for their notice, and cancel before the new price starts if it's too much.", true),
         r("fees", """\b(fee|fees|surcharge|penalty|late charge)\b""", "There are fees",
             "Some actions cost money. Check which ones apply to how you use it.", true),
         r("nofund", """\bnon-?refundable\b|\bno refunds?\b|\brefunds? (are|will) not\b""", "No refunds",
@@ -86,6 +88,8 @@ object TermsExplainer {
             out += Flag(r.id, r.title, r.meaning, r.watch, s.take(320), if (r.id == "optout" || r.id == "cancel") days(s) else null)
         }
         if (out.any { it.id == "continueuse" }) out.removeAll { it.id == "changeanytime" }
+        // "We may change our fees" is one thing, not two.
+        out.firstOrNull { it.id == "price" }?.let { p -> out.removeAll { it.id == "fees" && it.quote == p.quote } }
         return out.sortedBy { if (it.watch) 0 else 1 }
     }
 
@@ -199,7 +203,7 @@ object TermsExplainer {
             flags.isEmpty() -> "Terms from a company. Tenzy didn't find any of the clauses people most often regret, but read anything about money closely."
             else -> "Terms from a company. Here are the parts that matter most, in plain words."
         })
-        val agreeing = flags.take(6).map { tr(it.title) }
+        val agreeing = flags.take(8).map { tr(it.title) }
         var forYou = flags.filter { it.watch }.take(4).map { tr(it.meaning) }
         if (forYou.isEmpty() && notice) forYou = listOf(tr("You agree to the terms by keeping on using the service, even if you never open them."))
         val actions = ArrayList<String>()

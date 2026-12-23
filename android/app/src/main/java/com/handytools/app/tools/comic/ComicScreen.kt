@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -73,6 +74,7 @@ fun ComicScreen() {
     val photos = remember { mutableStateListOf<Bitmap>() }
     val panels = remember { mutableStateListOf<Bitmap>() }
     val words = remember { mutableStateListOf<String>() }
+    var focus by remember { mutableStateOf<List<ComicStrip.Spot?>>(emptyList()) }
     var title by remember { mutableStateOf("") }
     var storyMode by remember { mutableStateOf(true) }
     var story by remember { mutableStateOf<ComicStory.Story?>(null) }
@@ -91,10 +93,10 @@ fun ComicScreen() {
             val single = src.size == 1 && storyMode
             val s = if (single) ComicStory.write(story?.title) else null
             val inked = withContext(Dispatchers.Default) {
-                val base = if (single) ComicStrip.storyCrops(src[0]) else src
-                base.map { ComicStrip.ink(it) }
+                val base = if (single) ComicStrip.storyCrops(src[0], ComicStrip.faces(src[0])) else src
+                base.map { ComicStrip.ink(it) to ComicStrip.faces(it) }
             }
-            panels.clear(); panels.addAll(inked)
+            panels.clear(); panels.addAll(inked.map { it.first }); focus = inked.map { it.second }
             words.clear()
             if (s != null) { story = s; title = s.title; words.addAll(s.lines) } else { story = null; repeat(inked.size) { words.add("") } }
             inking = false
@@ -115,7 +117,7 @@ fun ComicScreen() {
         if (panels.isEmpty()) { preview = null; return@LaunchedEffect }
         delay(200)
         val p = panels.toList(); val w = words.toList(); val ti = title; val f = format
-        preview = withContext(Dispatchers.Default) { ComicStrip.render(p, w, ti, f.w / 2, f.h / 2) }
+        preview = withContext(Dispatchers.Default) { ComicStrip.render(p, w, ti, f.w / 2, f.h / 2, focus) }
     }
 
     PowerToolPage("comicstrip") {
@@ -134,7 +136,7 @@ fun ComicScreen() {
         }
         Box(Modifier.fillMaxWidth().heightIn(max = 420.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.aspectRatio(format.w.toFloat() / format.h).clip(RoundedCornerShape(12.dp)).background(Color.White).testTag("comic-preview")) {
-                (result?.first ?: preview)?.let { Image(it.asImageBitmap(), t("Your comic"), Modifier.fillMaxWidth(), contentScale = ContentScale.Fit) }
+                (result?.first ?: preview)?.let { Image(it.asImageBitmap(), t("Your comic"), Modifier.fillMaxSize().testTag("comic-picture"), contentScale = ContentScale.Fit) }
             }
         }
         if (inking) NoteText(t("Drawing your panels…"))
@@ -170,7 +172,7 @@ fun ComicScreen() {
                 scope.launch {
                     val out = withContext(Dispatchers.Default) {
                         runCatching {
-                            val b = ComicStrip.render(p, w, ti, f.w, f.h)
+                            val b = ComicStrip.render(p, w, ti, f.w, f.h, focus)
                             val file = File(ctx.cacheDir, "Tenzy comic.jpg"); file.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 92, it) }
                             b to file
                         }.getOrNull()

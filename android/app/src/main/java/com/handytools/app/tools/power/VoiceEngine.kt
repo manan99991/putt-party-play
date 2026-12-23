@@ -64,6 +64,16 @@ object VoiceNotes {
         return note
     }
 
+    /** A copy of a recording made in another tool, so it's still here if that tool is left before it's done with it. */
+    fun keep(ctx: Context, source: File, title: String): VoiceNote? = runCatching {
+        val copy = File(ctx.cacheDir, "keep-${System.nanoTime()}.${source.extension.ifEmpty { "m4a" }}"); source.copyTo(copy, overwrite = true)
+        add(ctx, copy, "", VoiceAudio.durationMs(copy), title)
+    }.getOrNull()
+
+    /** The words found later for a note already kept; its title comes from them. */
+    fun words(ctx: Context, id: String, transcript: String) =
+        save(ctx, load(ctx).map { if (it.id == id) it.copy(transcript = transcript, title = titleFrom(transcript, it.title)) else it })
+
     fun delete(ctx: Context, note: VoiceNote) {
         com.handytools.app.tools.bin.AppBin.keep(ctx, "voiceNote", note.title, index(ctx), "id", note.id, listOf(File(note.path)))
         save(ctx, load(ctx).filter { it.id != note.id })
@@ -121,6 +131,23 @@ object VoiceText {
             out.add(words.subList(start, words.size).joinToString(" "))
         }
         return out
+    }
+
+    /**
+     * [n] sentences that say what a text is about, for a page or a PDF. A PDF's lines end where the paper does, so they are
+     * joined first; headings and "Tenant: …" labels aren't sentences and don't count as any.
+     */
+    fun sumUp(text: String, n: Int): List<String> {
+        val whole = ArrayList<String>()
+        for (raw in text.lines().map { it.trim() }) {
+            if (raw.isEmpty()) { whole += ""; continue }
+            val last = whole.lastOrNull().orEmpty()
+            if (last.isNotEmpty() && last.last() !in ".!?:;" && (raw.first().isLowerCase() || last.length > 60)) whole[whole.size - 1] = "$last $raw" else whole += raw
+        }
+        val all = whole.flatMap { com.handytools.app.tools.textstudio.TextWork.sentences(it) }
+        val real = all.filter { s -> s.split(Regex("\\s+")).size >= 5 && s.any { it.isLowerCase() } && (s.last() in ".!?\"”)" || s.split(' ').size >= 9) }
+        val from = real.ifEmpty { all }
+        return if (from.size <= n) from else com.handytools.app.tools.textstudio.TextWork.summarize(from.joinToString("\n"), n)
     }
 
     fun summary(text: String): String = sentences(text).take(2).joinToString(" ")

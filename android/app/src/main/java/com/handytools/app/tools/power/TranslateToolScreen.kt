@@ -218,8 +218,12 @@ fun TranslateToolScreen() {
             if (from == to) { camBusy = false; camStatus = "Pick two different languages to translate."; return@launch }
             if (!hasRoom()) { camBusy = false; camStatus = quotaLine; return@launch }
             try {
-                val (painted, lines) = TranslateEngine.translateImage(bmp, from, to) { downloading = true }
+                val done = TranslateEngine.translateImage(bmp, from, to) { downloading = true }
+                val painted = done.picture; val lines = done.lines
                 downloading = false
+                if (lines.isNotEmpty() && done.from == to) { camStatus = com.handytools.app.I18n.t("This is already in %@.").replace("%@", TranslateEngine.name(to)); camBusy = false; return@launch }
+                // The words say what language they are in: a menu in Italian isn't read as English because that was set.
+                if (lines.isNotEmpty() && done.from != from) { camStatus = com.handytools.app.I18n.t("Translated from %@.").replace("%@", TranslateEngine.name(done.from)); from = done.from }
                 if (lines.isEmpty()) { camStatus = "No readable text found — try a sharper, closer photo." }
                 else {
                     camBitmap = painted
