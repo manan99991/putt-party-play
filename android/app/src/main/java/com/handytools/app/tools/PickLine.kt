@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +33,8 @@ import com.handytools.app.I18n
 import com.handytools.app.tools.builder.Kind
 import com.handytools.app.tools.builder.kindOf
 import com.handytools.app.ui.HPrimaryButton
+import com.handytools.app.ui.Handy
+import com.handytools.app.ui.HandyTokens
 import com.handytools.app.ui.HTextButton
 
 /**
@@ -126,15 +129,32 @@ private class UpTo(private val max: Int) : ActivityResultContracts.PickMultipleV
         return super.createIntent(context, input)
     }
 }
-private fun leftOut(ctx: android.content.Context, max: Int, more: Int) = android.widget.Toast.makeText(ctx, com.handytools.app.I18n.fmt("This takes %d at a time. The other %d were left out.", max, more), android.widget.Toast.LENGTH_LONG).show()
+/** More were handed over than the tool holds: the person says which stay out. The last ones are out to begin with, so one tap goes on. */
+@Composable
+private fun TooMany(all: List<Uri>, max: Int, use: (List<Uri>) -> Unit) {
+    val out = androidx.compose.runtime.remember(all) { androidx.compose.runtime.mutableStateListOf<Uri>().also { it.addAll(all.drop(max)) } }
+    val stay = all.filter { it !in out }
+    com.handytools.app.ui.SolidDialog({ use(stay.take(max)) }) {
+        androidx.compose.material3.Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
+            androidx.compose.foundation.layout.Column(Modifier.testTag("too-many").padding(HandyTokens.Space16).verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(HandyTokens.Space12)) {
+                Text(I18n.fmt("This takes %d at a time", max), style = MaterialTheme.typography.titleLarge)
+                Text(I18n.fmt("You have %d. Tap the ticks to choose which stay out.", all.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
+                com.handytools.app.tools.power.ThumbRow(all, out, named = false)
+                if (stay.size > max) Text(I18n.fmt("%d too many", stay.size - max), Modifier.testTag("too-many-over"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                com.handytools.app.ui.HPrimaryButton(I18n.fmt("Use these %d", stay.size), Modifier.testTag("too-many-go"), enabled = stay.size <= max) { use(stay) }
+            }
+        }
+    }
+}
 
 /** Photos (or videos) for a tool that takes several together. */
 @Composable
 fun rememberManyPhotos(max: Int, takes: Set<Kind> = setOf(Kind.IMAGE), use: (List<Uri>) -> Unit): ManagedActivityResultLauncher<PickVisualMediaRequest, List<@JvmSuppressWildcards Uri>> {
     val now by rememberUpdatedState(use)
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    // More than it holds is never dropped in silence.
-    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.isNotEmpty()) { now(it.take(max)); if (it.size > max) leftOut(ctx, max, it.size - max) } } }
+    // More than it holds is never dropped in silence: which ones stay out is asked.
+    var over by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<List<Uri>>(emptyList()) }
+    LaunchedEffect(Unit) { ToolInbox.take(takes).let { if (it.size > max) over = it else if (it.isNotEmpty()) now(it) } }
+    if (over.isNotEmpty()) TooMany(over, max) { over = emptyList(); now(it) }
     return rememberLauncherForActivityResult(UpTo(max)) { if (it.isNotEmpty()) now(it) }
 }
 

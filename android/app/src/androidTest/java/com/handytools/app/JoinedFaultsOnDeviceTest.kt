@@ -218,6 +218,14 @@ class JoinedFaultsOnDeviceTest {
         until { tag("run-preview") }; rule.onNode(hasText("Save or share")).assertIsDisplayed(); assertFalse("no photos listed under the PDF", tag("batch-1") || tag("batch-more")); Shots.save("joined-thirty-pdf")
     }
 
+    /** Six photos for a comic of four: which two stay out is the person's to say. */
+    @Test fun morePhotosThanAToolHoldsAreChosenFrom() {
+        val four = four(); val dir = File(ctx.cacheDir, "joined"); val six = (0 until 6).map { i -> four[i % 4].copyTo(File(dir, "six$i." + four[i % 4].extension), true) }
+        inst.runOnMainSync { com.handytools.app.tools.ToolInbox.give(ctx, "comicstrip", six.map { Share.address(ctx, it) }) }; page("comicstrip"); until { tag("too-many") }; Shots.save("joined-too-many")
+        assertTrue(says("This takes 4 at a time")); rule.onNode(hasTestTag("thumb-tick-4")).performScrollTo().performClick(); until { says("1 too many") }; rule.onNode(hasTestTag("too-many-go")).assertIsNotEnabled()
+        rule.onNode(hasTestTag("thumb-tick-0")).performScrollTo().performClick(); until { !tag("too-many-over") }; rule.onNode(hasTestTag("too-many-go")).performScrollTo().assertIsEnabled().performClick(); until { !tag("too-many") }; Shots.save("joined-four-of-six")
+    }
+
     @Test fun whatComesAfterTheJoinIsDoneToTheOnePdf() {
         fun shut(f: File) = try { pageCount(f); false } catch (_: SecurityException) { true }
         val lock = Step(Block.PDF_LOCK, mapOf("password" to "maple7"))

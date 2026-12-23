@@ -97,7 +97,11 @@ class PagesOnDeviceTest {
                 repeat(6) { Thread.sleep(250); runCatching { rule.waitForIdle() } }
                 if (r == "paywall") { androidx.test.uiautomator.UiDevice.getInstance(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()).wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.text(com.handytools.app.I18n.t("Every helper and every builder step, no limits."))), 15_000); Thread.sleep(900) }
                 Shots.save("page-$setup-${r.replace('/', '_')}"); n++
-                val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots").also { it.mkdirs() }, "faults-$setup.txt").appendText(f.joinToString("") { "$r|$it\n" })
+                // A live gauge (Level and compass) redraws all the time, so it's read in a pause between two readings.
+                var f: List<String>? = null; var why: Throwable? = null
+                for (k in 0 until 8) { runCatching { faults() }.onSuccess { f = it }.onFailure { why = it }; if (f != null || why?.javaClass?.simpleName != "ComposeNotIdleException") break; Thread.sleep(300) }
+                if (f == null) throw why!!
+                java.io.File(java.io.File(ctx.filesDir, "shots").also { it.mkdirs() }, "faults-$setup.txt").appendText(f!!.joinToString("") { "$r|$it\n" })
             }
             if (ok.isFailure) { failed += "$r (${ok.exceptionOrNull()?.javaClass?.simpleName})"; android.util.Log.i("NEWWORK", "NEWWORK|page|$setup|$r|couldn't be looked at") }
             runCatching { s.close() }
@@ -139,7 +143,11 @@ class PagesOnDeviceTest {
                     val new = words() - bare
                     android.util.Log.i("NEWWORK", "NEWWORK|filled|$r|${com.handytools.app.tools.ToolInbox.empty}|" + new.take(8).joinToString(" ; ") { it.take(40) })
                     if (!com.handytools.app.tools.ToolInbox.empty || new.size < 2) lost += r
-                    val f = faults(); java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-full-$setup.txt").appendText(f.joinToString("") { x -> "$r|$x\n" })
+                    // A live gauge (Level and compass) redraws all the time, so it's read in a pause between two readings.
+                var f: List<String>? = null; var why: Throwable? = null
+                for (k in 0 until 8) { runCatching { faults() }.onSuccess { f = it }.onFailure { why = it }; if (f != null || why?.javaClass?.simpleName != "ComposeNotIdleException") break; Thread.sleep(300) }
+                if (f == null) throw why!!
+                java.io.File(java.io.File(ctx.filesDir, "shots"), "faults-full-$setup.txt").appendText(f!!.joinToString("") { x -> "$r|$x\n" })
                 }
             }
             if (ok.isFailure) failed += "$r (${ok.exceptionOrNull()?.javaClass?.simpleName})"
