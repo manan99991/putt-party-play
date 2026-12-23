@@ -1,0 +1,31 @@
+
+===== xlsx-open
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Budget 2026.xlsx | Excel spreadsheet · 5.3 KB | {↗  Open with} | {⇪  Share} | Month | Rent | Food | Total | Jan | 1450 | 410 | Feb | 1450 | 417 | Mar | 1450 | 424 | 3 rows
+
+===== csv-open
+text/comma-separated-values shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Kunden.csv | CSV table · 98 B | {↗  Open with} | {⇪  Share} | ﻿Name | Stadt | Umsatz | Müller | Köln | 1.234,50 | Łukasz Żak | Gdańsk | 99,00 | Schmidt; Söhne | Ulm | 0,75 | 3 rows
+
+===== docx-open
+application/vnd.openxmlformats-officedocument.wordprocessingml.document shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | Cover letter.docx | Word document · 35.6 KB | {↗  Open with} | {⇪  Share} | Cover letter / Dear Ms. Whitfield, I am writing about the site manager position. I have led crews of twelve and finished 9 of 10 jobs early. | Reading the document's text on-device. Tap “Open with” to open it in an office app with full formatting.
+
+===== zip-open
+application/zip shared: 0
+{Back} | Open any file | Open any file | Word, Excel, PDF, zip and more | {Open a file} | Open a file | Everything is read on your phone — nothing is uploaded. Tenzy also appears in other apps' “Open with” list, so you can send a file straight here. | From the school.zip | ZIP archive · 262.4 KB · 3 items | {↗  Open with} | {⇪  Share} | 3 files | Select | Tap a file to open it and see everything for it. Tap Select to save or share several at once. | Budget 2026.xlsx | 5.3 KB | notes.txt | 256 B | {pictures/holiday 01.jpg} | holiday 01.jpg | 256.5 KB
+
+===== vid-trim
+video/mp4 shared: 0
+{Back} | Edit a video | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+===== bill
+image/jpeg shared: 0
+COULD NOT TAP Track a bill
+Cover faces with emoji | You choose which faces | Make a comic | 1 to 4 photos into a comic with speech bubbles | Put me in a scene | A funny picture of you or anyone | Make a meme | Funny captions for your photo | Scan it as a document | Straight, clean and searchable | Copy a table | A printed table as Excel | Keep it as a receipt | With its warranty and return date | Split a bill | Snap the receipt, send each share | Read a menu | Dishes, prices in your money, what fits your diet | Save a business card | Scan cards into real contacts | Translate the words | Read a sign or menu in your language | What is this?
+
+===== fit
+image/jpeg shared: 0
+{Back} | Fit under a size limit | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+[182 s]
