@@ -8,11 +8,6 @@ INSTRUMENTATION_STATUS: test=aFinishedVideoWaitsToo
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
 INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: still there
-Error in aFinishedPhotoWaitsUntilItIsSaved(com.handytools.app.JobsKeepOnDeviceTest):
-java.lang.AssertionError: still there
 INSTRUMENTATION_STATUS: test=aFinishedPhotoWaitsUntilItIsSaved
-INSTRUMENTATION_STATUS_CODE: -2
-java.lang.AssertionError: still there
-FAILURES!!!
-Tests run: 3,  Failures: 1
+INSTRUMENTATION_STATUS_CODE: 0
+OK (3 tests)
