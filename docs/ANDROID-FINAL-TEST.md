@@ -11,6 +11,8 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 <!--RESULTS-->
 ## Wrong, worst first
 
+Faults as found on f051058d8. **Fixed** means I saw it fixed myself, on the phones built from 2f634092a (runs [51442218681](https://github.com/manan99991/putt-party-play/actions/runs/51442218681) and [51442224656](https://github.com/manan99991/putt-party-play/actions/runs/51442224656), steps P039-041 and F025-027).
+
 | # | What happens | What it should do | Step | Who has it |
 |---|---|---|---|---|
 | 1 | A rupee receipt for 1,065.76 is listed, added to the expense sheet and sent to Excel as **65.76**. The reader takes the rupee sign for an "F" and the rule then drops "1,". Its date, 05/12/2026, becomes 12 May | 1,065.76 INR, 5 December, or marked "needs a look" | P008, P012-014 | receipts (fix-a) |
@@ -24,11 +26,11 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 | 9 | Split a bill, same receipt: the sum and both tax lines are listed as dishes, so the bill is about double; dollars instead of euros | Four dishes, 16.55 EUR | P029 | receipts (fix-a) |
 | 10 | Describe it: "remove the background and put me on a beach" builds the cut-out only. The beach is dropped without a word | Say what's missing | P023-024 | Describe it (af3446) |
 | 11 | Slow phone: reading is given up after 10 seconds a photo, then "Looking for receipts..." just vanishes. Nothing says four receipts weren't read | "Couldn't read 4 photos. Try again" | P010-011 | PaperFinds, ManyFiles (af3446) |
-| 12 | A PDF with a password, Open: "can't be opened on this phone's viewer" | Ask for the password | P017 | File Viewer (af3446) |
-| 13 | Free phone: a shared photo or video lists Pro tools without a Pro mark; only tapping tells | A Pro mark in the list | F011 | share page (af3446) |
+| 12 | A PDF with a password, Open: "can't be opened on this phone's viewer" | Ask for the password | P017 | File Viewer (af3446). **Fixed** |
+| 13 | Free phone: a shared photo or video lists Pro tools without a Pro mark; only tapping tells | A Pro mark in the list | F011 | share page (af3446). **Fixed** |
 | 14 | "Join 3 pdfs, number the pages and lock" is refused whole because of the page numbers | Build the rest, say what's missing | P023 | Describe it (af3446) |
-| 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446) |
-| 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446) |
+| 15 | An empty PDF is offered every PDF tool; Open shows Hex and "Ask us to support this file type" | "This file is empty" | P016-017 | File Viewer (af3446). **Fixed** |
+| 16 | Largest text: Home's tiles are cut to "Phot", "Vide", "Audi" | Whole words | F002 | HomeTabsScreen (af3446). **Fixed** |
 | 17 | A shared screenshot of a table has "Copy a table" as job 14, two screens down | Among the first jobs | P016-017 | share page (af3446) |
 | 18 | Edit a video, Shrink: a 15.2 MB clip opens with 25 MB picked and comes out at **20.3 MB**, bigger than it went in | Never bigger; a limit below its size | P032 | video tool (fix-a) |
 | 19 | Keep it as a receipt, blurred photo of 186.38: fills in **3.25**, an item's price, and today's date. No warning | 186.38, or empty with "check this" | P032 | receipts (fix-a) |
@@ -36,6 +38,10 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 | 21 | Free up space misses two pairs of the same picture, saved again as a messenger does. The iPhone finds them | The iPhone's rule (sameContent) | P035-036 | CleanupEngine (fix-a) |
 | 22 | A full phone: "Couldn't convert this video. It may be protected or damaged" | Say the phone is full | P031 | video tool (fix-a) |
 | 23 | Home's box: "autorun" finds "No tool does that yet", though Smart autoruns exists | Offer Smart autoruns | F020 | Home (af3446) |
+| 24 | Lock a PDF: "Watermark every page, CONFIDENTIAL" is already on. Someone who only wants a password sends a stamped contract | Off until asked for | P040-041 | Lock a PDF (sent to af3446) |
+| 25 | Free phone: Home's "Medicines, Never miss a dose, Add" has no Pro mark and leads to the Pro page | A Pro mark | F026 | Home (af3446) |
+| 26 | Translate without internet: "Downloading the Spanish pack" for the 75 seconds I watched, never that there's no internet | "No internet" at once | F027 | Translate (sent to af3446) |
+| 27 | Large and largest text: a shop's name breaks inside the word ("GREENFI / ELD") on the receipts card | Break between words | F025 | ManyFiles (af3446) |
 
 ![Receipts: list, Excel, Keep receipts, Split a bill](final-test/receipts.jpg)
 ![Copy a table, its Excel file, Join screenshots](final-test/table.jpg)
@@ -65,9 +71,10 @@ Tested commit: f051058d8 (both repair branches joined). Runs: [51396676113](http
 - Own tool: described, saved, counted in My stuff, and offered first when a photo is shared (P037-038).
 - Smart autoruns: all 12 explain themselves, with a time and a Test run. The receipts one asks for photos, counts as it goes and finds the blurred receipt with "No day could be read" (P034-035).
 - German: share pages, receipts and jobs are fully translated (F022).
-- No crash in the app's crash log.
+- Make a PDF searchable: 34 words found, really in the saved file (P040). Sign a PDF: the name is on page 1 of the saved file, all 40 pages are there (P041).
+- No crash in the app's crash log in my steps. The owner found one after f051058d8 (joining photos into one PDF closes the app on 2f634092a and b5fb5921b) and says it's fixed; I haven't tried that yet.
 
-## Describe it, 199 fresh sentences
+## Describe it, 278 fresh sentences
 
 Run through the planner alone, not on a phone. Each set was new when it was run; the owner then fixed what was wrong in it.
 
@@ -78,8 +85,10 @@ Run through the planner alone, not on a phone. Each set was new when it was run;
 | 3 | 28 of 40 | 12 | 8 |
 | 4 | 29 of 40 | 11 (5 are refusals of things Tenzy can do) | 2 |
 | 5 | 21 of 40 (one wasn't new) | 19 (9 are refusals or halves of things Tenzy can do) | 9 |
+| 6 | 29 of 40 (one wasn't new) | 11 (10 are refusals or halves of things Tenzy can do) | 1 |
+| 7 | 22 of 40 (two weren't new) | 18 (13 are refusals of things Tenzy can do) | 3 to 5 |
 
-Before set 4 the owner changed the rule itself: a tool is built only when it starts from the thing that was named and every step was asked for. That took the silent mistakes from 8 to 2. What's left is mostly caution: "put these four photos in a grid" and "hide my kid's face in this video" are refused, though Tenzy has both. Set 5 did worse again: "take the sound from one video and save it as my ringtone" builds Remove the sound, the opposite. The mark set for this (at most 1 wrong, none silently) isn't reached. What softens it: the page shows every step, tried on a sample, before anything is saved.
+Before set 4 the owner changed the rule itself: a tool is built only when it starts from the thing that was named and every step was asked for. That took the silent mistakes from 8 to 2. What's left is mostly caution: "put these four photos in a grid" and "hide my kid's face in this video" are refused, though Tenzy has both. Set 5 did worse again: "take the sound from one video and save it as my ringtone" builds Remove the sound, the opposite. The mark set for this (at most 1 wrong, none silently) wasn't reached. Set 6 came close, set 7 not. What softens it: the page shows every step, tried on a sample, before anything is saved.
 
 ## The cases
 
