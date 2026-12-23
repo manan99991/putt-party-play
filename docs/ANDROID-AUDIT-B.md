@@ -35,7 +35,7 @@ Bug counts show the bugs in the list below that touch that page, so one bug can 
 | Put Me In… | yes | no | 1 | 1 |
 | Comic Strip | yes | partly | 1 | 1 |
 | Sticker Maker | yes | no | 1 | 0 |
-| Audio Convert | yes | page only | 1 | 2 |
+| Audio Convert | yes | yes | 1 | 2 |
 | Compress Audio | yes | partly | 2 | 1 |
 | Ringtone | yes | yes | 0 | 0 |
 | Trim & Fade | yes | yes | 0 | 1 |
@@ -182,7 +182,7 @@ GAP rows are CODE unless said: iPhone from docs/TOOL-UPGRADES.md and the Swift s
 | Put Me In… | yes | no | Cut-out never ran | Make it move | Scenes tappable and dead |
 | Comic Strip | yes | partly | Made and saved | A drawn look per panel | Preview half size |
 | Sticker Maker | yes | no | "Couldn't find a person, pet or thing" on clear photos | | |
-| Audio Convert | yes | page only | Two files picked, choices shown; making the file is being run now. To M4A, WAV or OGG | FLAC out; Stop | |
+| Audio Convert | yes | yes | song.mp3 made into M4A, WAV and OGG, saved (auditE-01/001 to 006); two files picked at once | FLAC out; Stop | |
 | Compress Audio | yes | partly | Works; offers a "smaller" file that is bigger | Stop | |
 | Ringtone | yes | yes | Cut and saved | | |
 | Trim & Fade | yes | yes | Cut and saved | Cut a piece out of the middle | |
@@ -260,7 +260,9 @@ GAP rows are CODE unless said: iPhone from docs/TOOL-UPGRADES.md and the Swift s
 | convert heic to jpg | Convert format, JPG | Yes |
 | a funny sticker of my dog | Make a sticker | Yes (cut-out didn't run here) |
 | compare prices of two cereals | "I could not tell" | No; Price Check is not offered |
-| trash reminder every Tuesday at 7pm, black out names in a PDF, order a pizza | running | |
+| remind me to take out the trash every Tuesday at 7pm | Reminder, Tue 7:00 PM, with Test it and Undo (SEEN auditE-01/007) | Yes |
+| black out names in a pdf | Photo into a PDF | No; Redact is not offered |
+| order me a pizza | Nothing; the words vanish from the box | Fair, but it should say so |
 
 ## What could not be tested, and why
 
