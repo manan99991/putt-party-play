@@ -90,7 +90,7 @@ object CaptureClassifier {
     private val venueWords = listOf("park", "hall", "center", "centre", "street", " st", " ave", "avenue", "road", " rd", "blvd", "boulevard", "plaza", "square", "arena", "stadium", "theater", "theatre", "church", "school", "library", "club", "bar", "cafe", "restaurant", "hotel", "room", "field", "garden", "gallery", "museum", "campus", "lane", " dr", "drive", "downtown", "suite", "floor")
 
     fun classify(read: String): CaptureResult {
-        val text = com.handytools.app.tools.Emails.mended(read)
+        val text = com.handytools.app.tools.receipts.PaperDates.mended(com.handytools.app.tools.Emails.mended(read))
         val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
         val lower = text.lowercase()
         // A bill is full of amounts and dates too, but nothing was bought and nothing can go back: it has a sum to pay and a day to pay it by.
@@ -295,6 +295,11 @@ object CaptureClassifier {
     /** Best-effort date parse of one matched token. Year defaults to this year (next, if that day has passed). */
     fun parseDate(raw: String): Long? {
         val s = raw.trim()
+        // Numbers first, by hand: the formats below take "12/14/26" for the year 26.
+        Regex("""^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})$""").find(s)?.let { n ->
+            val a = n.groupValues[1].toInt(); val b = n.groupValues[2].toInt(); val y = n.groupValues[3].toInt().let { if (it < 100) it + 2000 else it }
+            return runCatching { (if (a <= 12) java.time.LocalDate.of(y, a, b) else java.time.LocalDate.of(y, b, a)).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() }.getOrNull()
+        }
         val fmts = listOf("yyyy-M-d", "M/d/yyyy", "d/M/yyyy", "M/d/yy", "d-M-yyyy", "M-d-yyyy", "d.M.yyyy", "d MMM yyyy", "d MMMM yyyy", "MMM d yyyy", "MMMM d yyyy", "MMM d, yyyy", "MMMM d, yyyy", "EEE d MMM yyyy", "EEEE d MMMM yyyy", "EEE, MMM d, yyyy", "EEE MMM d yyyy")
         val cleaned = s.replace(Regex("""(\d)(st|nd|rd|th)"""), "$1").replace(Regex("""(?i)\bsept\b"""), "Sep").replace(",", "")
         for (f in fmts) {

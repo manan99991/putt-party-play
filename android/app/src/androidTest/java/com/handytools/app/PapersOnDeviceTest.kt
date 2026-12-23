@@ -36,7 +36,7 @@ class PapersOnDeviceTest {
     @Test fun aReceiptInCaptureIsKeptAsPrinted() {
         h.offer = listOf(photo("receipt1.jpg")); h.open("docs"); h.tap("Library"); assertTrue(h.until(60, "Detected")); shows("28.36"); h.shot("capture-receipt")
         val before = ReceiptStore.load(h.ctx).size; h.tap("Save receipt + total"); Thread.sleep(1500)
-        val r = ReceiptStore.load(h.ctx).also { assertEquals(before + 1, it.size) }.last(); assertEquals("28.36", r.total); assertEquals("nothing is made up", 0, r.warrantyMonths)
+        val r = ReceiptStore.load(h.ctx).also { assertEquals(before + 1, it.size) }.last(); assertEquals("28.36", r.total); assertEquals("the day in: ${r.rawText}", java.time.LocalDate.of(2026, 12, 14), java.time.Instant.ofEpochMilli(r.purchaseMs).atZone(java.time.ZoneId.systemDefault()).toLocalDate()); assertEquals("nothing is made up", 0, r.warrantyMonths)
     }
     @Test fun twoReceiptsInOnePhoto() {
         h.offer = listOf(photo("two-receipts.jpg")); h.open("docs"); h.tap("Library"); assertTrue(h.until(60, "Detected")); h.shot("capture-two")

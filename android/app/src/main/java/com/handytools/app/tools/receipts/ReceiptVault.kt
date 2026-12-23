@@ -92,7 +92,7 @@ object ReceiptVault {
     )
 
     /** Every date written in [text]. "05/06/2026" is read month first, unless that can't be a date. */
-    fun dates(text: String, today: LocalDate = LocalDate.now()): List<LocalDate> = dateRe.findAll(text).mapNotNull { m ->
+    fun dates(text: String, today: LocalDate = LocalDate.now()): List<LocalDate> = dateRe.findAll(PaperDates.mended(text)).mapNotNull { m ->
         val g = m.groupValues
         runCatching {
             when {

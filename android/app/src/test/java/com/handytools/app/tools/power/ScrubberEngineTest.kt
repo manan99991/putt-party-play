@@ -23,6 +23,11 @@ class ScrubberSeenTest {
         val s = ScrubberEngine.Seen(listOf(1.0 to listOf(box(0, 0)), 1.2 to listOf(box(90, 60))))
         assertEquals(true, ScrubberEngine.Seen.Box(0, 0, 190, 100) in s.at(1.1))
     }
+    @Test fun aFaceLostForASecondStaysCovered() {
+        val s = ScrubberEngine.Seen((0..20).map { i -> i * 0.2 to (if (i == 5 || i == 12) listOf(box(i, 0)) else emptyList()) })
+        for (t in listOf(1.0, 1.5, 1.7, 1.9, 2.4)) assertEquals("at $t", true, s.at(t).any { it.l <= 5 && it.r >= 112 || it == box(5, 0) || it == box(12, 0) })
+        assertEquals(emptyList<Any>(), s.at(3.5))
+    }
     @Test fun aGapInTheLooksIsCoveredFromBothSides() {
         val s = ScrubberEngine.Seen(listOf(0.0 to listOf(box(0, 0)), 3.0 to listOf(box(500, 300))))
         assertEquals(setOf(box(0, 0), box(500, 300)), s.at(1.5).toSet())

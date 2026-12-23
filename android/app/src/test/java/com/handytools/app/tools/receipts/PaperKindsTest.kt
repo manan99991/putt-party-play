@@ -48,6 +48,16 @@ class PaperKindsTest {
         assertTrue(PaperDates.all("Add 1/2 cup of milk. You may 10 times. Market 5", today).isEmpty())
         assertEquals(LocalDate.of(2026, 12, 25), PaperDates.all("25/12/2026", today).single().day)
     }
+    @Test fun aDayTheCameraMisreadIsStillThatDay() {
+        val day = LocalDate.of(2026, 12, 14)
+        for (d in listOf("12/14/2026  5:42 PM", "12/l4/2026 5:42 PM", "12 / 14 / 2026", "12/14/ 2026 5:42 PM", "12/14/20265:42 PM", "12/1412026 5:42 PM", "12114/2026", "I2/14/2O26", "12-14-2026", "12/14/26")) {
+            val t = "GREEN LEAF MARKET\n482 Oak Street\n$d\nORG BANANAS 2.49\nSUBTOTAL 27.80\nTAX 0.56\nTOTAL $28.36\nVISA **** 4417 28.36"
+            assertEquals(d, day, ReceiptVault.guessDate(t, today))
+            val ms = CaptureClassifier.classify(t).purchaseMs; assertEquals(d, day, ms?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() })
+        }
+        for (s in listOf("Ref BOS-11", "Total 28.36", "630.555.0188", "1.12.24", "Order 1211412", "Tel 312-55-0147", "1/2 cup, 3/4 cup", "192.168.10.20")) assertEquals(s, PaperDates.mended(s))
+        assertEquals("08/11/2022", PaperDates.mended("0B/11/2022"))
+    }
     @Test fun aPlainTableIsATable() {
         val t = "Supplies order - December\nItem\tQty\tPrice\tTotal\nDesk lamp\t4\t24.50\t98.00\nOffice chair\t2\t149.00\t298.00\nNotebook A5\t30\t3.20\t96.00"
         assertEquals(DataGrab.Kind.TABLE, DataGrab.detect(t)); assertFalse(CaptureClassifier.classify(t).kind == CaptureKind.RECEIPT)
