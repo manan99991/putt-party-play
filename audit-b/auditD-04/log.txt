@@ -1,0 +1,54 @@
+
+#### <lambda>
+  ?? no 'Pick files' on screen
+  picker: none ({'com.android.systemui', 'com.google.android.apps.nexuslauncher', 'com.tenzy.toolkit'}) | Tenzy hit a snag last time / A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. / Dismiss / Send report
+  ?? no 'M4A (AAC)' on screen
+buttons []
+  .. 'Save' there after 0s
+[001] converted M4A (AAC): Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+  !!! CRASH --------- beginning of crash
+E/AndroidRuntime(11040): FATAL EXCEPTION: main
+E/AndroidRuntime(11040): Process: com.tenzy.toolkit, PID: 11040
+E/AndroidRuntime(11040): java.lang.IllegalArgumentException: Navigation destination that matches route mysheets cannot be found in the navigation graph ComposeNavGraph(0x0) startDestination={Destination(0xd7f29541) route=homepro}
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate(NavController.kt:2447)
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate$default(NavController.kt:2418)
+E/AndroidRuntime(11040): 	at androidx.navigation.NavController.navigate(NavController.kt:2401)
+E/AndroidRuntime(11040): 	at com.handytools.app.MainActivity$onCreate$3$1$3$1$1.invokeSuspend(MainActivity.kt:175)
+E/AndroidRuntime(11040): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+E/AndroidRuntime(11040): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:81)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+E/AndroidRuntime(11040): 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+E/AndroidRuntime(11040): 	at android.os.Handler.handleCallback(Handler.java:959)
+E/AndroidRuntime(11040): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+E/AndroidRuntime(11040): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/AndroidRuntime(11040): 	at android.os.Looper.loop(Looper.java:317)
+E/AndroidRuntime(11040): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+E/AndroidRuntime(11040): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(11040): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+E/AndroidRuntime(11040): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+E/AndroidRuntime(11040): 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@c9fd3b3, androidx.compose.runtime.BroadcastFrameClock@1ffdd70, StandaloneCoroutine{Cancelling}@40998e9, AndroidUiDispatcher@1e3496e]
+  ?? no 'Save' on screen
+[002] saved M4A (AAC): Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+
+#### <lambda>
+  ?? no 'Pick files' on screen
+  picker: none ({'com.android.systemui', 'com.google.android.apps.nexuslauncher', 'com.tenzy.toolkit'}) | Tenzy hit a snag last time / A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. / Dismiss / Send report
+  ?? no 'WAV' on screen
+buttons []
+  .. 'Save' there after 0s
+[003] converted WAV: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+  ?? no 'Save' on screen
+[004] saved WAV: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+
+#### <lambda>
+  ?? no 'Pick files' on screen
+  picker: none ({'com.android.systemui', 'com.google.android.apps.nexuslauncher', 'com.tenzy.toolkit'}) | Tenzy hit a snag last time / A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. / Dismiss / Send report
+  ?? no 'OGG' on screen
+buttons []
+  .. 'Save' there after 0s
+[005] converted OGG: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+  ?? no 'Save' on screen
+[006] saved OGG: Tenzy hit a snag last time | A crash report was saved on this phone. Send it so the bug can be fixed? Nothing is uploaded unless you tap Send. | Dismiss | Send report | Back | Home | Recents
+ls: /sdcard/Music/Tenzy: No such file or directory
+exit 0
