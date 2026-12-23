@@ -1,0 +1,16 @@
+
+## translate
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translate} | Translate | Spanish pack | Not on this phone yet — downloads on first use | {Download} | Download | Works without internet once the language is downloaded. Nothing you translate leaves the phone.
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Downloading the Spanish pack (one-time, about 30 MB) — after this it works offline. | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translating…} | Translating… | {Cancel} | Cancel | Spanish pack | Not on this phone yet — downloads on first use
+{Back} | Translate anything | Translate anything | Text, camera & conversation | {Text, selected} | {Camera} | {Conversation} | From | English | {Swap languages} | To | Spanish | Downloading the Spanish pack (one-time, about 30 MB) — after this it works offline. | Where is the nearest pharmacy? | {How much…} | {Reservation} | {Help} | {Thanks} | {Translating…} | Translating… | {Cancel} | Cancel | Spanish pack | Not on this phone yet — downloads on first use
+
+## internet
+{Back} | Test my internet | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+## scan
+{Back} | Scan a document | Scan a document | Paper into a clean PDF, or join and split PDFs | {Capture, selected} | {Scan} | {Merge & split} | {Word Finder} | Point the camera at a receipt, card, flyer, sign or document. | Tenzy works out what it is and offers the next step. | {📷 Take photo} | 📷 Take photo | {🖼 Library} | 🖼 Library | OR TRY A SAMPLE | {Receipt} | {Business card} | {Event flyer} | {Document} | Read on your phone. Nothing is uploaded.
+
+## watch
+{Back} | Watch a price | Go Pro to unlock it and every other Pro tool — no daily limits, and unlimited tools you build yourself. | {See Pro plans} | See Pro plans | $2.99 a month or $29.99 a year · cancel anytime | Not now
+
+[95 s]
