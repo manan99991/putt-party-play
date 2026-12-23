@@ -9,6 +9,17 @@ import Accelerate
 /// vertical overlap between each consecutive pair by sliding a grayscale strip and minimising error.
 enum Stitcher {
 
+    /// A long screenshot and what's known about its joins. `n` in the lists is the join between shot n and shot n + 1.
+    struct Joined {
+        var image: UIImage
+        var seams: [CGFloat] = []           // where each join is, in pixels from the top
+        var loose: [Int] = []               // the two shots share nothing: a part is probably missing
+        var doubt: [Int] = []               // they fit in more than one place ("Message 3", "Message 5"): shown, and the person says which
+        var shifts: [Int: Int] = [:]        // how far apart the two shots are, in pixels
+        var others: [Int: [Int]] = [:]      // the other places a doubtful one fits
+        var order: [Int] = []               // the shots as they were joined
+    }
+
     struct Gray { let rows: Int; let width: Int; let px: [UInt8] }
 
     /// Result image (scale 1, pixel dimensions) or nil if nothing usable.
@@ -18,9 +29,10 @@ enum Stitcher {
     /// `loose`: the joins (1 = between shots 1 and 2) where the two shots share nothing, so a part of the page is probably
     /// missing there. `keepOrder`: the person put them in this order; it isn't worked out again over their choice.
     /// 23 Dec: shots are opened one at a time, so 30 fit where 12 did.
-    static func stitchWithSeams(_ images: [UIImage], keepOrder: Bool = false) -> (image: UIImage, seams: [CGFloat], loose: [Int])? {
+    /// `placed`: joins the person put right by hand, and those that were sure already: they're taken as they are.
+    static func stitchWithSeams(_ images: [UIImage], keepOrder: Bool = false, placed: [Int: Int] = [:]) -> Joined? {
         guard !images.isEmpty else { return nil }
-        if images.count == 1 { return (images[0].normalizedUp(), [], []) }
+        if images.count == 1 { return Joined(image: images[0].normalizedUp(), order: [0]) }
 
         // Normalise all to the narrowest pixel width so columns line up.
         let targetW = images.map { $0.size.width * $0.scale }.min() ?? 0
@@ -35,12 +47,12 @@ enum Stitcher {
         var tall = [Gray?](repeating: nil, count: images.count)
         func full(_ i: Int) -> Gray { if let t = tall[i] { return t }; let t = autoreleasepool { fullHeight(srcs[i], width: targetW) }; tall[i] = t; return t }
         let looks = small.map(Look.init)
-        var fits: [[Join?]]?
+        var fits: [[Join?]]?, made = Joined(image: UIImage(), order: Array(images.indices))
         if !keepOrder {
             let all = joins(looks, full)
             if Task.isCancelled { return nil }
             let order = sequence(all)
-            srcs = order.map { images[$0] }; small = order.map { small[$0] }
+            made.order = order; srcs = order.map { images[$0] }; small = order.map { small[$0] }
             fits = order.map { i in order.map { j in all[i][j] } }
         }
 
@@ -51,14 +63,17 @@ enum Stitcher {
         for i in 1..<srcs.count {
             if Task.isCancelled { return nil }
             let k = heights[i - 1] / CGFloat(small[i - 1].rows)
-            let j: Join?
-            if let fits { j = fits[i - 1][i] } else { j = join(looks[i - 1], looks[i], { full(i - 1) }, { full(i) }) }
+            var j: Join?
+            if let s = placed[i] { j = byHand(small[i - 1], small[i], shift: s, k: k) }
+            else if let fits { j = fits[i - 1][i] } else { j = join(looks[i - 1], looks[i], { full(i - 1) }, { full(i) }) }
             if let j, let cut = seam(small[i - 1], j, after: Int((from[i - 1] / k).rounded(.up))) {
                 to[i - 1] = (CGFloat(cut) * k).rounded(); from[i] = max(0, to[i - 1] - CGFloat(j.shift))
+                made.shifts[i] = j.shift; if !j.others.isEmpty { made.doubt.append(i); made.others[i] = j.others }
             } else {
-                loose.append(i)
+                if placed[i] == nil { loose.append(i) }
                 let header = min(commonTop(small[i - 1], small[i]), small[i].rows / 4), footer = min(commonBottom(small[i - 1], small[i]), small[i - 1].rows / 4)
                 to[i - 1] = max(from[i - 1], heights[i - 1] - CGFloat(footer) * k); from[i] = CGFloat(header) * heights[i] / CGFloat(small[i].rows)
+                made.shifts[i] = placed[i] ?? Int(to[i - 1] - from[i])
             }
         }
 
@@ -75,7 +90,8 @@ enum Stitcher {
         let k = CGFloat(out.cgImage?.height ?? 0) / totalH      // a very long page is drawn smaller: the marks move with it
         var seams: [CGFloat] = [], y: CGFloat = 0
         for p in pieces.dropLast() { y += p.1.height; seams.append(y * k) }
-        return (out, seams, loose)
+        made.image = out; made.seams = seams; made.loose = loose
+        return made
     }
 
     // MARK: compose
@@ -186,7 +202,7 @@ enum Stitcher {
     /// overlap, was enough to miss it. Now the shared part is looked for at every distance, by the strokes of the letters rather than the
     /// colour of the bubbles, and it may stop short of the bars. Measured on 220 made-up pairs (chats and articles, light, dark and faint,
     /// 30% to 80% scrolled, with and without things over the chat): all found at the right pixel, and no two different pages taken for one.
-    struct Join { var shift: Int; var rows: Range<Int>; var err: Float }        // shift in pixels: row r of the upper shot is row r - shift of the lower one
+    struct Join { var shift: Int; var rows: Range<Int>; var err: Float; var others: [Int] = [] }        // shift in pixels: row r of the upper shot is row r - shift of the lower one
 
     /// A shot made ready for comparing: each row softened with its neighbours (a scroll seldom ends on a whole row), its strokes, and both
     /// again in a quarter of the columns for a first look.
@@ -266,13 +282,14 @@ enum Stitcher {
         guard let least = good.first?.fit.poor else { return nil }
         good = Array(good.filter { $0.fit.poor <= least * 6 + 0.3 }.prefix(12))
         let A = fullA(), B = fullB(); guard A.width == B.width, A.rows > a.rows / 2, B.rows > 0 else { return nil }
-        let size = Double(A.rows) / Double(a.rows); var best: Join?
+        let size = Double(A.rows) / Double(a.rows); var found: [Join] = []
         A.px.withUnsafeBufferPointer { pa in B.px.withUnsafeBufferPointer { pb in
             let w = A.width
             for g in good {
                 let rows = Array(stride(from: Int(Double(g.fit.from) * size) + 4, to: min(A.rows, Int(Double(g.fit.to) * size) - 4), by: 3))
                 guard rows.count >= 8 else { continue }
                 var strokes = 0; for r in rows { let o = r * w; for x in 1..<w { strokes += abs(Int(pa[o + x]) - Int(pa[o + x - 1])) } }
+                var best: Join?
                 let print = Float(strokes) / Float(rows.count * w) + 0.2
                 for s in max(0, Int((Double(g.shift) - 1) * size) - 1)...(Int((Double(g.shift) + 1) * size) + 1) {
                     var off = 0, n = 0
@@ -281,15 +298,28 @@ enum Stitcher {
                     let err = (Float(off) / Float(n * w) + 0.05) / print * (1 + 20 / Float(n))
                     if err < best?.err ?? .infinity { best = Join(shift: s, rows: g.fit.from..<g.fit.to, err: err) }
                 }
+                if let best { found.append(best) }
             }
         } }
         // Two pages that only look alike in places ("Line 12", "Line 34") are far off at full size; a true join, even of squeezed copies, isn't.
-        return best.flatMap { $0.err < 0.45 ? $0 : nil }
+        found.sort { $0.err < $1.err }
+        guard var best = found.first, best.err < 0.45 else { return nil }
+        // Another place that fits nearly as well: messages alike but for a number, in a copy too squeezed to tell them apart. (The true place is
+        // at least three times better in a clean screenshot, and no more than a third better in such a copy.) It isn't guessed: the person is asked.
+        for o in found.dropFirst() where o.err < best.err * 2 && ([best.shift] + best.others).allSatisfy({ abs($0 - o.shift) > Int(size * 2) }) { best.others.append(o.shift) }
+        return best
+    }
+
+    /// A join where the person put it: anywhere the two then lie over each other, between the bars.
+    private static func byHand(_ a: Gray, _ b: Gray, shift: Int, k: CGFloat) -> Join? {
+        let s = Int((CGFloat(shift) / k).rounded()), header = min(commonTop(a, b), b.rows / 4), footer = min(commonBottom(a, b), a.rows / 4)
+        let lo = max(0, s + header), hi = min(a.rows - footer, s + b.rows)
+        return hi > lo ? Join(shift: shift, rows: lo..<hi, err: 0) : nil
     }
 
     /// The row to join at: the emptiest one near the middle of the shared part, below where the upper shot itself begins.
     private static func seam(_ g: Gray, _ j: Join, after: Int) -> Int? {
-        let lo = max(j.rows.lowerBound + 1, after + 1), hi = min(j.rows.upperBound - 1, g.rows - 1)
+        let lo = max(j.rows.lowerBound, after + 1), hi = min(j.rows.upperBound - 1, g.rows - 1)
         guard lo <= hi else { return nil }
         func busy(_ r: Int) -> Int { let o = r * g.width; var a = 255, b = 0; for x in 0..<g.width { a = min(a, Int(g.px[o + x])); b = max(b, Int(g.px[o + x])) }; return (b - a) / 8 }
         let mid = (lo + hi) / 2

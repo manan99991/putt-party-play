@@ -113,7 +113,8 @@ struct GuideView: View {
             let c = await Guide.clues(first, count: given.count, file: file)
             clues = c
             // One photo with two receipts on it: offered as two, like two photos would be.
-            if !isPhotos, c.text.lowercased().components(separatedBy: "total").count > 2, DataGrab.looksLikeReceipt(c.text) { receipts.start([given.payload], single: true) }
+            if !isPhotos, DataGrab.unreadableReceipt(c.text) { receipts.start([given.payload], single: true) }       // it can't be read: its page keeps the photo and takes what's typed
+            else if !isPhotos, c.text.lowercased().components(separatedBy: "total").count > 2, DataGrab.looksLikeReceipt(c.text) { receipts.start([given.payload], single: true) }
             if let s = suggested { previews.make([s], kind: kind) }
         }
     }
@@ -136,7 +137,7 @@ struct GuideView: View {
                         .font(HandyFont.body).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("file-empty")
                 }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
-                if isPhotos || receipts.count > 1, !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
+                if isPhotos || receipts.count > 1 || receipts.entries.contains(where: { $0.block == DataGrab.typeIt }), !Self.skip.contains("receipts") { receiptsRow }     // the job that fits what was brought stands first, above Open
                 openRow
                 if isMany { manyRows }
                 else if Self.skip.contains("suggest") { EmptyView() }

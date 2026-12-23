@@ -159,6 +159,30 @@ let words = "rent boiler Tuesday invoice key garden paid lunch train of the seve
         }
         let far = try XCTUnwrap(Stitcher.stitchWithSeams([chat(0, dark: false, clock: "9:41"), chat(3400, dark: false, clock: "9:41")], keepOrder: true)); XCTAssertEqual(far.loose, [1], "nothing shared, and that's said")
     }
+    /// Messages alike but for their number. A clean screenshot says where they join; a squeezed copy may not, and then it's asked, never guessed.
+    func testAJoinThatCouldBeInTwoPlacesIsShownToThePerson() throws {
+        func alike(_ y: CGFloat) -> UIImage {
+            let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; f.opaque = true
+            return UIGraphicsImageRenderer(size: CGSize(width: 1170, height: 2532), format: f).image { c in
+                UIColor.white.setFill(); c.fill(CGRect(x: 0, y: 0, width: 1170, height: 2532))
+                for i in 0..<60 { let r = CGRect(x: i % 2 == 0 ? 60 : 410, y: 370 + CGFloat(i) * 180 - y, width: 700, height: 130); (i % 2 == 0 ? UIColor(white: 0.9, alpha: 1) : .systemBlue).setFill(); UIBezierPath(roundedRect: r, cornerRadius: 30).fill()
+                    ("Message number \(i + 1) - lorem ipsum dolor" as NSString).draw(at: CGPoint(x: r.minX + 30, y: r.minY + 40), withAttributes: [.font: UIFont.systemFont(ofSize: 36), .foregroundColor: i % 2 == 0 ? UIColor.black : .white]) }
+                UIColor(white: 0.95, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 1170, height: 330)); c.fill(CGRect(x: 0, y: 2302, width: 1170, height: 230))
+            }
+        }
+        func squeezed(_ i: UIImage) -> UIImage { let f = UIGraphicsImageRendererFormat.default(); f.scale = 1; let s = CGSize(width: 702, height: 1519); return UIImage(data: UIGraphicsImageRenderer(size: s, format: f).image { _ in i.draw(in: CGRect(origin: .zero, size: s)) }.jpegData(compressionQuality: 0.5)!)! }
+        for step in [360, 900, 1500, 1750] {
+            let a = alike(500), b = alike(500 + CGFloat(step)), clean = try XCTUnwrap(Stitcher.stitchWithSeams([a, b]))
+            XCTAssertEqual(clean.doubt, [], "\(step)"); XCTAssertEqual(clean.image.size.height, CGFloat(2532 + step), accuracy: 3, "\(step)")
+            let small = try XCTUnwrap(Stitcher.stitchWithSeams([squeezed(a), squeezed(b)])), want = 1519 + CGFloat(step) * 0.6, right = abs(small.image.size.height - want) <= 4
+            print("AUDIT| alike \(step): squeezed \(small.image.size.height) of \(want), doubt \(small.doubt), others \(small.others)")
+            XCTAssertTrue(right || !small.doubt.isEmpty, "\(step): joined in the wrong place without a word")
+            let hand = try XCTUnwrap(Stitcher.stitchWithSeams([squeezed(a), squeezed(b)], keepOrder: true, placed: [1: Int(Double(step) * 0.6)])); XCTAssertEqual(hand.image.size.height, want, accuracy: 3); XCTAssertEqual(hand.loose, [])
+        }
+        // Two shots with nothing in common can be slid together too, a step at a time.
+        let far = [chat(0, dark: false, clock: "9:41"), chat(3400, dark: false, clock: "9:41")], one = try XCTUnwrap(Stitcher.stitchWithSeams(far, keepOrder: true)), s = try XCTUnwrap(one.shifts[1])
+        let moved = try XCTUnwrap(Stitcher.stitchWithSeams(far, keepOrder: true, placed: [1: s - 130])); XCTAssertEqual(moved.image.size.height, one.image.size.height - 130, accuracy: 12)
+    }
     func testNoLineOfTextIsCutBetweenPages() throws {
         let cg = try XCTUnwrap(page(60).cgImage), cuts = StitchExtras.cuts(cg, pageHeight: 551); XCTAssertGreaterThan(cuts.count, 4)
         XCTAssertEqual(cuts.reduce(0) { $0 + $1.height }, CGFloat(cg.height), accuracy: 0.5); XCTAssertTrue(cuts.allSatisfy { $0.height <= 551.5 })

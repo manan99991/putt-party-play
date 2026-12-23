@@ -8,6 +8,13 @@ enum StitchExtras {
     /// How many shots one long screenshot may be made of.
     static let most = 30
 
+    /// The part of a long picture round a join, the join in the middle, to look at up close.
+    static func around(_ img: UIImage, _ y: CGFloat) -> UIImage? {
+        guard let cg = img.cgImage else { return nil }
+        let w = CGFloat(cg.width), half = w * 0.42, mid = min(max(half, y), max(half, CGFloat(cg.height) - half))
+        return cg.cropping(to: CGRect(x: 0, y: mid - half, width: w, height: half * 2).integral.intersection(CGRect(x: 0, y: 0, width: w, height: CGFloat(cg.height)))).map { UIImage(cgImage: $0) }
+    }
+
     /// How many of the newest screenshots belong to one scrolling run: each taken within `maxGap`
     /// seconds of the next. `newestFirst` are their dates. Capped at `limit`; 0 when there are none.
     static func burstCount(_ newestFirst: [Date], maxGap: TimeInterval = 90, limit: Int = StitchExtras.most) -> Int {

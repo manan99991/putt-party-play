@@ -628,6 +628,10 @@ struct ReceiptEntryCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            // Nothing could be read: the photo itself, to type from.
+            if let picture, entry.block == DataGrab.typeIt || (entry.merchant.isEmpty && entry.total == nil) {
+                Image(uiImage: picture).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 300).opensFullSize(picture).accessibilityLabel(L("The receipt")).accessibilityIdentifier("receipt-photo")
+            }
             HStack {
                 if let picture { Image(uiImage: picture).resizable().scaledToFill().frame(width: 44, height: 56).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous)).accessibilityHidden(true) }
                 Label(L(entry.from.hasPrefix("PDF") ? "PDF" : entry.from), systemImage: entry.from.hasPrefix("PDF") ? "doc.richtext" : "photo")
@@ -652,6 +656,10 @@ struct ReceiptEntryCard: View {
                     .font(HandyFont.cardTitle.monospacedDigit()).frame(maxWidth: 110)
                     .padding(4).background(entry.unsure.contains("total") ? HandyColor.amber.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 6))
                     .onSubmit(save)
+            }
+            if entry.unsure.contains("date") {
+                DatePicker(L("Date"), selection: Binding(get: { entry.date ?? entry.taken }, set: { d in var e = entry; e.date = d; keep(e) }), in: ...Date(), displayedComponents: .date)
+                    .font(HandyFont.caption).tint(HandyColor.accent).accessibilityIdentifier("receipt-date")
             }
             if entry.tax != nil || entry.unsure.contains("tax") {
                 HStack {

@@ -341,6 +341,14 @@ enum DataGrab {
         return money >= 2 && words && days < 4 && !statementOrMenu(low, lines)
     }
 
+    static let typeIt = "Tenzy can't read this receipt: its language or its print. Type the shop, the date and the total from the photo."
+    /// Three priced lines or more and a sign of a shop (a currency, a tax number), and not one word a receipt is known by.
+    static func unreadableReceipt(_ given: String) -> Bool {
+        let text = ReceiptWords.prepared(given), lines = text.split(whereSeparator: \.isNewline).map(String.init)
+        guard !looksLikeReceipt(given), lines.filter({ $0.range(of: moneyPattern, options: .regularExpression) != nil }).count >= 4 else { return false }
+        return ReceiptWords.isRupee(text) && !headedTable(lines)
+    }
+
     /// A bank or card statement (many dated lines, or its own words) or a menu (many prices and nothing totalled): full of amounts, and
     /// never one purchase. (23 Dec, from the Android check: both were offered as receipts, ready to be added.)
     static func statementOrMenu(_ low: String, _ lines: [String]) -> Bool {

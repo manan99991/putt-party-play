@@ -1,5 +1,6 @@
 import XCTest
 import PDFKit
+import Vision
 @testable import HandyTools
 
 /// Receipts as they're printed in twelve countries, and the faults Android's fresh-eyes tester found (23 Dec).
@@ -95,6 +96,18 @@ import PDFKit
             if plain(r.merchant) != plain(a.shop) { wrong.append("\(name): shop \(r.merchant), printed \(a.shop)") }
         }
         XCTAssertEqual(wrong, [])
+    }
+    /// A receipt in Hindi, as the app takes it: read right, or kept with its photo and a plain word that it has to be typed in. Never passed over.
+    func testAReceiptInAScriptThatCantBeReadIsKeptToTypeIn() async throws {
+        let u = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "in_hindi", withExtension: "jpg")), languages = (try? VNRecognizeTextRequest().supportedRecognitionLanguages()) ?? []
+        print("AUDIT| the reader's languages: \(languages)")
+        let m = ManyReceipts(); m.start([.file(try Data(contentsOf: u), ext: "jpg")], single: true)
+        let end = Date().addingTimeInterval(90); while m.reading, Date() < end { try await Task.sleep(for: .milliseconds(200)) }
+        let e = try XCTUnwrap(m.entries.first, "a Hindi receipt was passed over: \(m.found)")
+        print("AUDIT| Hindi receipt: \(e.merchant) | \(e.total ?? -1) | \(e.block ?? "ready")")
+        if e.ready { XCTAssertEqual(e.total ?? 0, 1183.35, accuracy: 0.001) } else { XCTAssertNotNil(m.thumbs[e.id], "its photo isn't there to type from") }
+        var typed = e; typed.merchant = "Annapurna"; typed.total = 1183.35; typed.tax = nil; typed.date = Date(); m.change(typed)
+        XCTAssertEqual(m.ready.count, 1, "typed in, and still held: \(m.entries[0].block ?? "")")
     }
     func testATableInAScreenshotKeepsItsRowsAndLosesTheClock() throws {
         let img = try XCTUnwrap(UIImage(contentsOfFile: XCTUnwrap(Bundle(for: Self.self).url(forResource: "orders-table", withExtension: "png")).path))

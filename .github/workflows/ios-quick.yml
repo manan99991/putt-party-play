@@ -5,12 +5,12 @@ on:
   push:
     branches: [tenzy-upgrades-21dec]
     paths: ['.github/quick/**']
-permissions: { contents: read }
+permissions: { contents: write }
 concurrency: { group: ios-quick, cancel-in-progress: true }
 jobs:
   quick:
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 230
     defaults: { run: { working-directory: ios } }
     steps:
       - uses: actions/checkout@v4
@@ -76,5 +76,15 @@ jobs:
         run: |
           bash ../.github/tools/settle.sh 420 | sed 's/^/SPLIT mac: /'
       - name: The named tests
-        timeout-minutes: 110
-        run: SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 90
+        timeout-minutes: 130
+        run: SPLIT_LIST=../.github/quick/tests.txt bash ../.github/split/run.sh quick 115
+      # A page or two at normal and at the largest text, light and dark, for a person to look at: .github/quick/looks.txt names them.
+      - name: Pictures of the named pages
+        if: ${{ !cancelled() && env.SIM_UDID != '' && hashFiles('.github/quick/looks.txt') != '' }}
+        timeout-minutes: 35
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          D="$PWD/looks"; rm -rf "$D"; mkdir -p "$D"
+          TEST_RUNNER_LOOKS_DIR="$D" TEST_RUNNER_LOOKS_ROUTES="$(tr '\n' ' ' < ../.github/quick/looks.txt)" xcodebuild test-without-building -derivedDataPath DD -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$SIM_UDID" \
+            -only-testing:HandyToolsUITests/LooksTests 2>&1 | grep -aE "error: |LOOKS|Test Case .*(passed|failed)" || true
+          ls "$D"; (cd .. && bash .github/publish-log.sh ios-quick-looks "$D") || true

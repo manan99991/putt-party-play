@@ -21,6 +21,7 @@ struct StitchView: View {
     @Kept("StitchView.seams") private var seams: [CGFloat] = []          // where each join is, in pixels from the top
     @Kept("StitchView.hiddenCount") private var hiddenCount: Int?
     @Kept("StitchView.loose") private var loose: [Int] = []              // joins where the two shots share nothing
+    @Kept("StitchView.fix") private var fix: Stitcher.Joined?               // the joins, so one can be moved without starting again
     @Kept("StitchView.ordered") private var ordered = false                // the person set the order: it's kept
     @Kept("StitchView.pages") private var pages = 0
     @Kept("StitchView.hiding") private var hiding = false
@@ -108,6 +109,7 @@ struct StitchView: View {
                     Label(String(format: L("Shots %1$d and %2$d don't share anything, so a part between them is probably missing. Take one more in between, or change the order."), n, n + 1), systemImage: "exclamationmark.triangle.fill")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
+                if hiddenCount == nil { ForEach(unsure, id: \.self) { n in joinCard(n) } }
                 if !loose.isEmpty {
                     Button(L("Go back and change the order")) { self.result = nil; resultPNG = nil; resultPDF = nil; savedNote = nil; seams = []; loose = []; hiddenCount = nil }
                         .secondaryButton().accessibilityIdentifier("stitch-back")
@@ -147,6 +149,52 @@ struct StitchView: View {
             }
         }
         .keepsWork("StitchView", page: "stitch", title: "Long Screenshot", has: !shots.isEmpty)
+    }
+
+    /// Joins to look at: those that fit in more than one place, and those with nothing in common.
+    private var unsure: [Int] { ((fix?.doubt ?? []) + loose).sorted() }
+
+    /// One doubtful join, seen up close, with buttons that slide the lower shot until it's right.
+    @ViewBuilder private func joinCard(_ n: Int) -> some View {
+        if let result, let fix, seams.indices.contains(n - 1) {
+            VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                if fix.doubt.contains(n) {
+                    Label(String(format: L("Shots %1$d and %2$d fit in more than one place, because the messages look alike. Check this join and move it if it's wrong."), n, n + 1), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
+                }
+                if let near = StitchExtras.around(result, seams[n - 1]) {
+                    Image(uiImage: near).resizable().scaledToFit().frame(maxWidth: .infinity)
+                        .overlay { Rectangle().fill(HandyColor.accent).frame(height: 1.5) }
+                        .clipShape(RoundedRectangle(cornerRadius: HandyRadius.small, style: .continuous)).accessibilityLabel(String(format: L("The join between shots %1$d and %2$d"), n, n + 1))
+                }
+                HandyFlow(spacing: HandySpacing.s8) {
+                    if let o = fix.others[n], !o.isEmpty { Button(L("Try the next place")) { nextPlace(n) }.compactButton().accessibilityIdentifier("stitch-next-\(n)") }
+                    Button { slide(n, by: -1) } label: { Label(L("Up"), systemImage: "arrow.up") }.compactButton().accessibilityIdentifier("stitch-up-\(n)")
+                    Button { slide(n, by: 1) } label: { Label(L("Down"), systemImage: "arrow.down") }.compactButton().accessibilityIdentifier("stitch-down-\(n)")
+                }.disabled(working).buttonRepeatBehavior(.enabled)
+            }.cardStyle(padding: HandySpacing.s12).accessibilityElement(children: .contain).accessibilityIdentifier("stitch-join-\(n)")
+        }
+    }
+    /// The lower shot moves up or down by about a third of a line of text.
+    private func slide(_ n: Int, by way: Int) {
+        guard let fix, let s = fix.shifts[n], let w = shots.first.map({ $0.size.width * $0.scale }) else { return }
+        place(n, at: max(0, s + way * max(1, Int(w / 90))), others: fix.others[n] ?? [])
+    }
+    private func nextPlace(_ n: Int) {
+        guard let fix, let s = fix.shifts[n], var o = fix.others[n], !o.isEmpty else { return }
+        let next = o.removeFirst(); place(n, at: next, others: o + [s])
+    }
+    private func place(_ n: Int, at shift: Int, others: [Int]) {
+        guard var f = fix, !working else { return }
+        f.shifts[n] = shift; f.others[n] = others; fix = f
+        let input = shots, at = f.shifts, was = f; working = true
+        runTask = Task { @MainActor in
+            guard var m = await offMain({ Stitcher.stitchWithSeams(input, keepOrder: true, placed: at) }), !Task.isCancelled else { working = false; return }
+            m.doubt = was.doubt; m.others = was.others; m.loose = was.loose; fix = m; seams = m.seams; result = m.image; resultPNG = nil; resultPDF = nil
+            let out = m.image, png = await offMain { out.pngData() }, pdf = await offMain { StitchExtras.pdf(out) }
+            if Task.isCancelled { return }
+            resultPNG = png; resultPDF = pdf; pages = pdf.flatMap { PDFDocument(data: $0)?.pageCount } ?? 0; working = false
+        }
     }
 
     /// One tap: the screenshots from your latest scroll (taken within a minute and a half of each other).
@@ -195,6 +243,7 @@ struct StitchView: View {
             // off the main thread — a 12-shot tall image would otherwise lock the UI for seconds.
             let made = await offMain { Stitcher.stitchWithSeams(input, keepOrder: keep) }
             if Task.isCancelled { return }
+            fix = made; if let made, made.order.count == input.count { shots = made.order.map { input[$0] }; ordered = true }      // kept as they were joined, so a join can be moved
             seams = made?.seams ?? []; loose = made?.loose ?? []; hiddenCount = nil
             if let out = made?.image {
                 let png = await offMain { out.pngData() }

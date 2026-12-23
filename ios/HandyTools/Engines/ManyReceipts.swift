@@ -92,6 +92,21 @@ import Vision
         guard let i = entries.firstIndex(where: { $0.id == e.id }) else { return }
         var e = e; e.recheck(); touched.insert(e.id); entries[i] = e
     }
+    /// A receipt nobody could read, typed in from its photo: an empty card with the photo, held until there's a shop and a total.
+    func typeIn(_ n: Int) {
+        guard given.indices.contains(n - 1) else { return }
+        var e = Self.blank("given-\(n - 1)", taken: Self.taken(given[n - 1])); e.block = DataGrab.typeIt
+        guard !entries.contains(where: { $0.id == e.id }) else { return }
+        if let t = unreadThumbs[n] { thumbs[e.id] = t }
+        let p = given[n - 1], id = e.id
+        Task { if let big = await OffPool.run({ ToolHandoff.image(p)?.resized(maxDimension: 1600) }) { thumbs[id] = big } }     // large enough to read from
+        entries.append(e); touched.insert(e.id); seen += 1; found[n - 1] = .receipt
+    }
+    nonisolated private static func blank(_ id: String, taken known: Date?) -> SmartReceipts.Entry {
+        var r = DataGrab.Receipt(); r.date = nil
+        var e = SmartReceipts.Entry(id: id, from: "Photo", taken: known ?? Date(), receipt: r); e.dated = known != nil; return e
+    }
+
     @discardableResult func drop(_ id: String) -> (SmartReceipts.Entry, Int)? {
         guard let i = entries.firstIndex(where: { $0.id == id }) else { return nil }
         seen = max(0, seen - 1)
@@ -128,7 +143,12 @@ import Vision
             let answered = await OffPool.run { img.cgImage.map { VNImageRequestHandler(cgImage: $0).surely(VNDetectTextRectanglesRequest()) } ?? false }
             return answered ? .other : .unread
         }
-        guard DataGrab.looksLikeReceipt(text) else { return .other }
+        guard DataGrab.looksLikeReceipt(text) else {
+            // Priced lines and a shop's marks, but no word the reader knows: a receipt in a script it can't read. It's kept, with its photo, to type in.
+            guard DataGrab.unreadableReceipt(text) else { return .other }
+            var e = blank(id, taken: taken(p)); e.block = DataGrab.typeIt; e.currency = DataGrab.receipt(text).currency
+            return .receipt(e, await OffPool.run { img.resized(maxDimension: 1600) })
+        }
         let small = await OffPool.run { (img.resized(maxDimension: 240), ExpenseCheck.look(of: img)) }
         let known = taken(p), when = known ?? Date()
         func entry(_ r: DataGrab.Receipt) -> SmartReceipts.Entry {

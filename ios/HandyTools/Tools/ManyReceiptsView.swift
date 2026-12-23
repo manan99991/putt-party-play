@@ -73,7 +73,8 @@ struct ManyReceiptsView: View {
                         VStack(spacing: 2) {
                             if let t = model.unreadThumbs[n] { Image(uiImage: t).resizable().scaledToFill().frame(width: 52, height: 64).clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous)).accessibilityHidden(true) }
                             Text(String(format: L("Photo %d"), n)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                        }.accessibilityIdentifier("receipts-unread-\(n)")
+                            Button(L("Type it in")) { model.typeIn(n) }.compactButton().accessibilityIdentifier("receipts-type-\(n)")
+                        }.accessibilityElement(children: .contain).accessibilityIdentifier("receipts-unread-\(n)")
                     }
                 }
                 .task(id: model.unreadPhotos) { await model.showUnread() }
