@@ -27,7 +27,8 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -302,6 +303,9 @@ internal object ScrubberEngine {
         companion object { const val EVERY = 0.2; const val AROUND = 0.45; const val LOST = 2.0 }
     }
 
+    /** The last clip: how many moments were looked at, and the milliseconds spent waiting for frames and looking at them. */
+    @Volatile internal var lastTimes = Triple(0, 0L, 0L)
+
     /** Looks through the whole clip. Null when it couldn't be looked at properly: then nothing may be called clean. */
     private suspend fun look(ctx: Context, uri: Uri, info: VideoInfo, faces: Boolean, text: Boolean, progress: (Float) -> Unit): Seen? {
         var r = MediaMetadataRetriever()
@@ -313,31 +317,46 @@ internal object ScrubberEngine {
             val k = minOf(1.0, 1920.0 / maxOf(info.width, info.height, 1)); val w = (info.width * k).toInt().coerceAtLeast(2); val h = (info.height * k).toInt().coerceAtLeast(2)
             val n = maxOf(1, kotlin.math.ceil(seconds / Seen.EVERY).toInt())
             val looks = ArrayList<Pair<Double, List<Seen.Box>>>(n)
-            for (i in 0 until n) {
-                currentCoroutineContext().ensureActive()
-                val t = i * Seen.EVERY; val us = (t * 1e6).toLong()
-                fun open() = runCatching {
+            // Where the time went, for the tests: waiting for a frame, and for the two finders.
+            var waited = 0L; var looked = 0L
+            fun open(us: Long): Bitmap? {
+                fun one() = runCatching {
                     if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST, w, h) else r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST)
                 }.getOrNull()
                 // Once the phone's frame reader has stumbled it gives nothing more for the rest of the clip: a fresh one carries on from here.
-                val frame = open() ?: run {
+                return one() ?: run {
                     val again = MediaMetadataRetriever()
-                    if (runCatching { again.setDataSource(ctx, uri) }.isSuccess) { runCatching { r.release() }; r = again; open() ?: runCatching { r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }.getOrNull()?.takeIf { i > 0 } }
+                    if (runCatching { again.setDataSource(ctx, uri) }.isSuccess) { runCatching { r.release() }; r = again; one() ?: runCatching { r.getFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) }.getOrNull()?.takeIf { us > 0 } }
                     else { runCatching { again.release() }; null }
                 }
-                if (frame != null) {
-                    val sx = info.width.toFloat() / frame.width; val sy = info.height.toFloat() / frame.height
-                    val img = InputImage.fromBitmap(frame, 0); val boxes = ArrayList<Rect>()
-                    // One frame the finder trips over is one frame not looked at, not the end of the whole video.
-                    val seen = try {
-                        faceFinder?.process(img)?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
-                        reader?.process(img)?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }; true
-                    } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Scrubber", "frame at $t: ${e.message}"); false }
-                    if (seen) looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
-                    frame.recycle()
-                }
-                progress((i + 1f) / n)
             }
+            coroutineScope {
+                // The next frame is opened while this one is looked at, and faces and words are looked for side by side. Every moment is
+                // still looked at, by both, at the same size: only the waiting is shared. One reader, so never two frames at once.
+                fun fetch(i: Int) = async(Dispatchers.IO) { open((i * Seen.EVERY * 1e6).toLong()) }
+                var next = fetch(0)
+                for (i in 0 until n) {
+                    ensureActive()
+                    val t = i * Seen.EVERY; val t0 = System.nanoTime(); val frame = next.await(); waited += System.nanoTime() - t0
+                    if (i + 1 < n) next = fetch(i + 1)
+                    if (frame != null) {
+                        val t1 = System.nanoTime(); val sx = info.width.toFloat() / frame.width; val sy = info.height.toFloat() / frame.height
+                        val img = InputImage.fromBitmap(frame, 0); val boxes = ArrayList<Rect>()
+                        // One frame the finder trips over is one frame not looked at, not the end of the whole video.
+                        val seen = try {
+                            val f = faceFinder?.process(img); val x = reader?.process(img)
+                            f?.await()?.forEach { boxes += pad(it.boundingBox, frame, 0.16f) }
+                            x?.await()?.textBlocks?.forEach { b -> b.boundingBox?.let { boxes += pad(it, frame, 0.08f) } }; true
+                        } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Scrubber", "frame at $t: ${e.message}"); false }
+                        if (seen) looks += t to boxes.map { val q = scaleRect(it, sx, sy); Seen.Box(q.left, q.top, q.right, q.bottom) }
+                        // A finder that failed or was stopped may still be holding the picture: then it's left to be cleared away.
+                        if (seen) frame.recycle()
+                        looked += System.nanoTime() - t1
+                    }
+                    progress((i + 1f) / n)
+                }
+            }
+            lastTimes = Triple(n, waited / 1_000_000, looked / 1_000_000)
             // A few frames may not open; half of them missing means nobody really looked.
             if (looks.size * 2 < n) android.util.Log.w("Scrubber", "looked at ${looks.size} of $n")
             return if (looks.size * 2 >= n) Seen(looks) else null
