@@ -16,7 +16,7 @@ final class FreshEyesUITests: XCTestCase {
         XCTAssertTrue(ask.waitForExistence(timeout: 60), "\(via): the password wasn't asked for")
         XCTAssertTrue(ask.label.contains("This PDF is locked"), ask.label)
         let box = ask.secureTextFields.firstMatch; box.tap(); box.typeText("wrong"); ask.buttons["Open"].tap()
-        let again = app.alerts["That password didn't open it"]; XCTAssertTrue(again.waitForExistence(timeout: 20), "a wrong password wasn't answered"); keep("wrong password \(via)")
+        let again = app.alerts["That password didn't open it"]; if !again.waitForExistence(timeout: 20) { print("DIAG| alerts: \(app.alerts.allElementsBoundByIndex.map(\.label)); on screen: \(app.staticTexts.allElementsBoundByIndex.prefix(30).map(\.label))"); XCTFail("a wrong password wasn't answered") }; keep("wrong password \(via)")
         let second = again.secureTextFields.firstMatch; second.tap(); second.typeText("plum42"); again.buttons["Open"].tap()
         let row = app.buttons["file-open"].firstMatch; XCTAssertTrue(row.waitForExistence(timeout: 45), "\(via): its page didn't open"); keep("unlocked \(via)")
         XCTAssertFalse(app.alerts.firstMatch.exists)

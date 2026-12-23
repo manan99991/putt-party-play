@@ -52,6 +52,8 @@ struct TenzyApp: App {
                         .transition(.opacity)
                 }
             }
+            // The words are drawn at set sizes; symbols and system parts grew alone at the largest text and pushed them aside (23 Dec).
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             // Nunito is the app's default typeface (Figma spec §2): any Text that doesn't set its own
             // font inherits Nunito body here, so native/unstyled text matches the designed screens.
             // Relative to .body so it still honours Dynamic Type.

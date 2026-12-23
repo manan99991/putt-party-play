@@ -43,10 +43,11 @@ import UIKit
         return await withCheckedContinuation { done in      // waits: a person
             let a = UIAlertController(title: L(wrong ? "That password didn't open it" : "This PDF is locked"),
                                       message: String(format: L("Type the password for “%@”. It's used once and not kept."), name), preferredStyle: .alert)
-            a.addTextField { f in f.isSecureTextEntry = true; f.textContentType = .password; f.accessibilityIdentifier = "pdf-password"; f.placeholder = L("Password") }
+            a.addTextField { f in f.isSecureTextEntry = true; f.textContentType = .oneTimeCode; f.accessibilityIdentifier = "pdf-password"; f.placeholder = L("Password") }
             a.addAction(UIAlertAction(title: L("Not now"), style: .cancel) { _ in done.resume(returning: nil) })
             let open = UIAlertAction(title: L("Open"), style: .default) { [weak a] _ in done.resume(returning: a?.textFields?.first?.text ?? "") }
             a.addAction(open); a.preferredAction = open
+            print("DIAG| locked PDF: asking, wrong \(wrong), over \(type(of: top))")
             top.present(a, animated: true)
         }
     }

@@ -76,8 +76,11 @@ enum ReceiptWords {
             default: return Character(u)
             }
         })
+        // The euro sign after a price, read as a letter that looks like it ("16,00も"); the yen sign, as a dot ("·2,670").
+        s = swap(s, #"(?<=\d[.,]\d{2})\s?[もモ€]"#, " €")
+        if s.range(of: #"[\u3040-\u30FF\u4E00-\u9FFF]"#, options: .regularExpression) != nil { s = swap(s, #"(?<![\d.,])[·・•]\s?(?=\d)"#, "¥") }
         // The rupee sign, read as a letter that looks like it, right against the number.
-        if inRupees { s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{*र](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹") }
+        if inRupees { s = swap(s, #"(?<![A-Za-z0-9])[FRZTfz?<{*र〒ギ$](?=\s?\d[\d,]*\.\d{2}(?!\d))"#, "₹") }
         for (re, english) in rules where !top || ["Receipt", "Date"].contains(english) || s.contains(where: \.isNumber) {
             let all = NSRange(s.startIndex..., in: s)
             if re.firstMatch(in: s, range: all) != nil { s = re.stringByReplacingMatches(in: s, range: all, withTemplate: "$1\(english) "); break }
@@ -111,6 +114,15 @@ enum ReceiptWords {
     static func signs(_ text: String, digit: String = "7") -> [NSRange] {
         guard isRupee(text), let re = try? NSRegularExpression(pattern: #"(?<![\d.,₹])(?<!₹\s)"# + digit + #"(?=\d[\d,]*\.\d{2}(?!\d))"#) else { return [] }
         return re.matches(in: text, range: NSRange(text.startIndex..., in: text)).map(\.range)
+    }
+    /// Two amounts or more show a sign, and every amount without one starts with a 7.
+    static func onlySevensLackASign(_ text: String) -> Bool {
+        guard let re = try? NSRegularExpression(pattern: #"(₹\s?)?(?<![\d.,-])(\d)[\d,]*\.\d{2}(?!\d)"#) else { return false }
+        var signed = 0, bare = 0, other = 0; let ns = text as NSString
+        for m in re.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
+            if m.range(at: 1).location != NSNotFound { signed += 1 } else if ns.substring(with: m.range(at: 2)) == "7" { bare += 1 } else { other += 1 }
+        }
+        return signed >= 2 && bare > 0 && other == 0
     }
     static func without(_ drop: [NSRange], in text: String) -> String {
         drop.sorted { $0.location > $1.location }.reduce(text) { ($0 as NSString).replacingCharacters(in: $1, with: "₹") }

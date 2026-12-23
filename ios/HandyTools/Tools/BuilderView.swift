@@ -193,7 +193,16 @@ struct Given: Identifiable {
         let shared = Self.sharedStrings(sstXml)
         var rows: [String] = []
         for rowXml in Self.allMatches("<row\\b[^>]*>(.*?)</row>", in: sheetXml, group: 1) {
-            let cells = Self.allMatches("<c\\b[^>]*>.*?</c>|<c\\b[^>]*/>", in: rowXml).map { Self.cellValue($0, shared: shared) }
+            // Each cell under its own column: an empty one is often left out of the file, or written as "<c …/>", and everything after it used to
+            // move one column to the left. (23 Dec)
+            var cells: [String] = []
+            for c in Self.allMatches("<c\\b[^>]*/>|<c\\b[^>]*>.*?</c>", in: rowXml) {
+                if let ref = Self.allMatches("<c\\b[^>]*\\br=\"([A-Z]+)\\d+\"", in: c, group: 1).first?.uppercased() {
+                    let at = ref.unicodeScalars.reduce(0) { $0 * 26 + Int($1.value) - 64 } - 1
+                    if at < 16_384 { while cells.count < at { cells.append("") } }
+                }
+                cells.append(c.hasSuffix("/>") ? "" : Self.cellValue(c, shared: shared))
+            }
             rows.append(cells.joined(separator: "\t"))
         }
         while rows.last?.trimmingCharacters(in: .whitespaces).isEmpty == true { rows.removeLast() }
@@ -1771,6 +1780,7 @@ struct BuilderView: View {
             .labelStyle(.titleAndIcon)
             .buttonBorderShape(.capsule)
             .controlSize(.small)
+            .dynamicTypeSize(.large)        // the system's own button grew over the heading at the largest text
             .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.2))
             .fixedSize().layoutPriority(1)
             .accessibilityIdentifier("have-paste")

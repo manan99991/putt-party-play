@@ -68,7 +68,8 @@ enum Stitcher {
             else if let fits { j = fits[i - 1][i] } else { j = join(looks[i - 1], looks[i], { full(i - 1) }, { full(i) }) }
             if let j, let cut = seam(small[i - 1], j, after: Int((from[i - 1] / k).rounded(.up))) {
                 to[i - 1] = (CGFloat(cut) * k).rounded(); from[i] = max(0, to[i - 1] - CGFloat(j.shift))
-                made.shifts[i] = j.shift; if !j.others.isEmpty { made.doubt.append(i); made.others[i] = j.others }
+                made.shifts[i] = j.shift; if j.unsure { made.doubt.append(i); made.others[i] = j.others }
+                print("DIAG| join \(i): \(j.shift) px apart, rows \(j.rows), off by \(j.err), also \(j.others)")
             } else {
                 if placed[i] == nil { loose.append(i) }
                 let header = min(commonTop(small[i - 1], small[i]), small[i].rows / 4), footer = min(commonBottom(small[i - 1], small[i]), small[i - 1].rows / 4)
@@ -202,7 +203,7 @@ enum Stitcher {
     /// overlap, was enough to miss it. Now the shared part is looked for at every distance, by the strokes of the letters rather than the
     /// colour of the bubbles, and it may stop short of the bars. Measured on 220 made-up pairs (chats and articles, light, dark and faint,
     /// 30% to 80% scrolled, with and without things over the chat): all found at the right pixel, and no two different pages taken for one.
-    struct Join { var shift: Int; var rows: Range<Int>; var err: Float; var others: [Int] = [] }        // shift in pixels: row r of the upper shot is row r - shift of the lower one
+    struct Join { var shift: Int; var rows: Range<Int>; var err: Float; var others: [Int] = []; var unsure = false }        // shift in pixels: row r of the upper shot is row r - shift of the lower one
 
     /// A shot made ready for comparing: each row softened with its neighbours (a scroll seldom ends on a whole row), its strokes, and both
     /// again in a quarter of the columns for a first look.
@@ -303,10 +304,12 @@ enum Stitcher {
         } }
         // Two pages that only look alike in places ("Line 12", "Line 34") are far off at full size; a true join, even of squeezed copies, isn't.
         found.sort { $0.err < $1.err }
-        guard var best = found.first, best.err < 0.45 else { return nil }
+        guard var best = found.first, best.err < (A.rows == a.rows ? 0.9 : 0.45) else { return nil }
         // Another place that fits nearly as well: messages alike but for a number, in a copy too squeezed to tell them apart. (The true place is
         // at least three times better in a clean screenshot, and no more than a third better in such a copy.) It isn't guessed: the person is asked.
-        for o in found.dropFirst() where o.err < best.err * 2 && ([best.shift] + best.others).allSatisfy({ abs($0 - o.shift) > Int(size * 2) }) { best.others.append(o.shift) }
+        for o in found.dropFirst() where o.err < best.err * (best.err > 0.1 ? 3 : 2) && ([best.shift] + best.others).allSatisfy({ abs($0 - o.shift) > Int(size * 2) }) { best.others.append(o.shift) }
+        // And a copy squeezed so hard that even the best place is far off: shown too.
+        best.unsure = !best.others.isEmpty || best.err > 0.25
         return best
     }
 

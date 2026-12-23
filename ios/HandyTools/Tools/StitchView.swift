@@ -159,7 +159,7 @@ struct StitchView: View {
         if let result, let fix, seams.indices.contains(n - 1) {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 if fix.doubt.contains(n) {
-                    Label(String(format: L("Shots %1$d and %2$d fit in more than one place, because the messages look alike. Check this join and move it if it's wrong."), n, n + 1), systemImage: "exclamationmark.triangle.fill")
+                    Label(String(format: L((fix.others[n] ?? []).isEmpty ? "Shots %1$d and %2$d aren't clear enough to be sure of this join. Check it and move it if it's wrong." : "Shots %1$d and %2$d fit in more than one place, because the messages look alike. Check this join and move it if it's wrong."), n, n + 1), systemImage: "exclamationmark.triangle.fill")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
                 if let near = StitchExtras.around(result, seams[n - 1]) {

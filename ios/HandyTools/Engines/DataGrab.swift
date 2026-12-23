@@ -90,6 +90,8 @@ enum DataGrab {
             let sevens = ReceiptWords.signs(text, digit: d); guard !sevens.isEmpty else { continue }
             if agrees(r), !r.added {
                 // It adds up as printed. If it also adds up with the digit taken for the sign, nothing on the paper decides: it's asked.
+                // The other amounts show their sign (as ₹, R, F…) and every one without starts with a 7: then the 7 is the sign.
+                if d == "7", ReceiptWords.onlySevensLackASign(text), case let other = parsed(ReceiptWords.without(sevens, in: text)), agrees(other), !other.added { r = other; break }
                 if d == "7", let t = r.total, String(format: "%.2f", t).hasPrefix("7"), case let other = parsed(ReceiptWords.without(sevens, in: text)), agrees(other), other.total != r.total { r.doubt = true }
                 break
             }
@@ -181,7 +183,7 @@ enum DataGrab {
             if raw.range(of: #"\b(gst|tax|vat)\s*(summary|analysis|breakdown)\b"#, options: [.regularExpression, .caseInsensitive]) != nil { summary = true; continue }
             if summary, raw.range(of: #"\b(cash|tendered|change|paid|card|visa)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { continue }
             // A shop's registration number isn't an amount ("CNPJ 12.345.678/0001-90").
-            if raw.range(of: #"\b(cnpj|cpf|cif|nif|siret|siren|abn|gstin|fssai|ust-?id(-?nr)?|steuer-?nr|uid|(vat|tax|gst|hst) (no|reg|id))\b"#, options: [.regularExpression, .caseInsensitive]) != nil { continue }
+            if raw.range(of: #"\b(cnpj|cpf|cif|nif|siret|siren|abn|gstin|fssai|ust-?id(-?nr)?|steuer-?nr|uid|(vat|tax|gst|hst) (no|reg|id))\b|\bCHE-?\s?\d"#, options: [.regularExpression, .caseInsensitive]) != nil { continue }
             // A percentage is a rate, never a price ("Sales Tax 6.25%  9.06").
             let rate = matches(#"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, in: raw).first
             let l = raw.replacingOccurrences(of: #"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, with: " ", options: .regularExpression)

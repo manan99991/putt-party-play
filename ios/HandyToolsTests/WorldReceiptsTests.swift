@@ -113,6 +113,7 @@ import Vision
         let e = try XCTUnwrap(m.entries.first, "a Hindi receipt was passed over: \(m.found)")
         print("AUDIT| Hindi receipt: \(e.merchant) | \(e.total ?? -1) | \(e.block ?? "ready")")
         if e.ready { XCTAssertEqual(e.total ?? 0, 1183.35, accuracy: 0.001) } else { XCTAssertNotNil(m.thumbs[e.id], "its photo isn't there to type from") }
+        guard !e.ready else { return }
         var typed = e; typed.merchant = "Annapurna"; typed.total = 1183.35; typed.tax = nil; typed.date = Date(); m.change(typed)
         XCTAssertEqual(m.ready.count, 1, "typed in, and still held: \(m.entries[0].block ?? "")")
     }

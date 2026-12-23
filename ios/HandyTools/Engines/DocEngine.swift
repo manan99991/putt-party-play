@@ -47,7 +47,14 @@ enum DocEngine {
         var cleaned: UIImage { DocEngine.clean(source, filter: filter).rotated(quarterTurns: rotation) }
     }
 
-    struct OCRLine { let text: String; let box: CGRect }   // box normalized, top-left origin
+    /// `lean`: how far the line falls over the page's width when the photo was taken at an angle (0 = level).
+    struct OCRLine { let text: String; let box: CGRect; var lean: CGFloat = 0 }   // box normalized, top-left origin
+    /// How far the whole page leans, from its longer lines; 0 when it's as good as level.
+    static func lean(_ lines: [OCRLine]) -> CGFloat {
+        let long = lines.filter { $0.box.width > 0.12 }.map(\.lean).sorted()
+        guard long.count >= 3 else { return 0 }
+        let m = long[long.count / 2]; return abs(m) > 0.004 && abs(m) < 0.4 ? m : 0
+    }
 
     // MARK: cleanup
 
@@ -164,7 +171,8 @@ enum DocEngine {
         return (req.results ?? []).compactMap { obs in
             guard let top = obs.topCandidates(1).first, !top.string.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
             let b = obs.boundingBox
-            return (OCRLine(text: top.string, box: CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height)), top.confidence)
+            return (OCRLine(text: top.string, box: CGRect(x: b.minX, y: 1 - b.maxY, width: b.width, height: b.height),
+                            lean: b.width > 0.02 ? ((1 - obs.topRight.y) - (1 - obs.topLeft.y)) / max(0.02, obs.topRight.x - obs.topLeft.x) : 0), top.confidence)
         }
     }
 
@@ -179,7 +187,7 @@ enum DocEngine {
                 let b = l.box
                 // Drop pieces cut by the tile edge; the neighbouring tile or the full read has them whole.
                 if (b.minX < 0.01 && tx > 0) || (b.maxX > 0.99 && tx == 0) || (b.minY < 0.01 && ty > 0) || (b.maxY > 0.99 && ty == 0) { continue }
-                out.append((OCRLine(text: l.text, box: CGRect(x: tx + b.minX * 0.55, y: ty + b.minY * 0.55, width: b.width * 0.55, height: b.height * 0.55)), c))
+                out.append((OCRLine(text: l.text, box: CGRect(x: tx + b.minX * 0.55, y: ty + b.minY * 0.55, width: b.width * 0.55, height: b.height * 0.55), lean: l.lean), c))
             }
         }
         return out

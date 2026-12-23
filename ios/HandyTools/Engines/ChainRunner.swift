@@ -1207,14 +1207,7 @@ extension ChainRunner {
     /// "13.72" as separate pieces when a receipt leaves a wide gap between them, and the field parser needs
     /// the label and its amount on one line.
     static func rows(_ lines: [DocEngine.OCRLine]) -> String {
-        let sorted = lines.sorted { $0.box.midY < $1.box.midY }
-        var groups: [[DocEngine.OCRLine]] = []
-        for l in sorted {
-            if var last = groups.last, let ref = last.first, abs(l.box.midY - ref.box.midY) < max(ref.box.height, l.box.height) * 0.6 {
-                last.append(l); groups[groups.count - 1] = last
-            } else { groups.append([l]) }
-        }
-        return groups.map { $0.sorted { $0.box.minX < $1.box.minX }.map(\.text).joined(separator: "  ") }.joined(separator: "\n")
+        TableGrid.bands(lines).map { $0.map(\.text).joined(separator: "  ") }.joined(separator: "\n")
     }
 }
 
@@ -1768,7 +1761,8 @@ enum ChainText {
     }
     private static func sameChoices(_ t: Chain, _ c: Chain) -> Bool {
         zip(t.steps, c.steps).allSatisfy { a, b in
-            ["voice", "to", "mb", "style", "speed", "sentences", "format", "size", "country", "days", "platform"].allSatisfy { k in
+            ["voice", "to", "mb", "style", "speed", "sentences", "format", "size", "country", "days", "platform", "pages"].allSatisfy { k in
+                if k == "pages" { return (a.settings[k] ?? "") == (b.settings[k] ?? "") }      // "only the first page" isn't "Join PDFs into one"
                 if k == "to", a.block == .translate { return languageCode(a.settings[k]) == languageCode(b.settings[k]) }   // left unset, it's English
                 guard let x = a.settings[k], let y = b.settings[k], !x.isEmpty, !y.isEmpty else { return true }
                 return x == y || (Double(x) != nil && Double(x) == Double(y))

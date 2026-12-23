@@ -20,10 +20,15 @@ enum TableGrid {
     struct Grid { var above: [[Line]] = []; var rows: [Row] = []; var below: [[Line]] = []; var columns: [ClosedRange<CGFloat>] = [] }
 
     /// Lines on one height, left to right.
+    /// On a photo taken at an angle the price stands lower (or higher) than its item: heights are measured along the page's own lean. (23 Dec:
+    /// two of 18 receipt photos had every price one row off.)
     static func bands(_ ocr: [Line]) -> [[Line]] {
+        let lean = DocEngine.lean(ocr)
+        func y(_ l: Line) -> CGFloat { l.box.midY - lean * (l.box.midX - 0.5) }
+        func tall(_ l: Line) -> CGFloat { max(l.box.height * 0.4, l.box.height - abs(lean) * l.box.width) }        // a leaning line's box is taller than its print
         var out: [[Line]] = []
-        for l in ocr.sorted(by: { $0.box.midY < $1.box.midY }) {
-            if let ref = out.last?.first, abs(l.box.midY - ref.box.midY) < max(ref.box.height, l.box.height) * 0.6 { out[out.count - 1].append(l) } else { out.append([l]) }
+        for l in ocr.sorted(by: { y($0) < y($1) }) {
+            if let ref = out.last?.first, abs(y(l) - y(ref)) < max(tall(ref), tall(l)) * 0.6 { out[out.count - 1].append(l) } else { out.append([l]) }
         }
         return out.map { $0.sorted { $0.box.minX < $1.box.minX } }
     }
