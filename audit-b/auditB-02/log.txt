@@ -1,0 +1,147 @@
+
+#### edit
+[001] audioedit first: Back | Home | Recents | Back | Trim & Fade | Trim & Fade | Keep the part you want, cut the long pauses, make it sound even. | Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume. | Record | Record | Pick a file | Pick a file | Any length. Stays on your phone. | Example | Voice memo tidied | 4:12 with long pauses | →  3:05 · 9 pauses cut
+  buttons []
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Audio / Videos / Large files / This week / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[002] audioedit picked: Back | Home | Recents | Audio | Videos | Large files | This week | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[003] audioedit picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Make the clip' on screen
+[004] audioedit working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[005] audioedit result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[006] audioedit result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### ring
+[007] ringtone first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[008] ringtone picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[009] ringtone picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Make' on screen
+[010] ringtone working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[011] ringtone result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[012] ringtone result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### mix
+[013] audiomix first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[014] audiomix picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[015] audiomix picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Join' on screen
+[016] audiomix working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[017] audiomix result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[018] audiomix result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### clean
+[019] audioclean first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[020] audioclean picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[021] audioclean picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Clean it up' on screen
+[022] audioclean working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[023] audioclean result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[024] audioclean result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### comp
+[025] audiocompress first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[026] audiocompress picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[027] audiocompress picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Make' on screen
+[028] audiocompress working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[029] audiocompress result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[030] audiocompress result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### conv
+[031] audioconvert first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[032] audioconvert picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[033] audioconvert picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Convert' on screen
+[034] audioconvert working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[035] audioconvert result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[036] audioconvert result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### tags
+[037] audiotags first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[038] audiotags picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[039] audiotags picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Use this name' on screen
+[040] audiotags working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share', "Couldn't"]' never came in 90s
+[041] audiotags result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[042] audiotags result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### sound
+[043] soundboard first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[044] soundboard picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[045] soundboard picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? no 'Chipmunk' on screen
+[046] soundboard working: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  ?? '['Share']' never came in 90s
+[047] soundboard result: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[048] soundboard result lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### meet
+[049] meetingnotes first: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+  buttons ['Preview the file clip2.mp4', 'Preview the file clip1.mp4']
+  ?? no 'Pick a file' on screen
+  ?? no 'Pick' on screen
+  ?? no 'Choose' on screen
+  picker: com.google.android.apps.nexuslauncher | Back / Home / Recents / Recent files / List view / Show roots / Recent / Search / More options / Preview the file clip2.mp4 / clip2.mp4 / 6.19 MB / 10:55 AM / Preview the file clip1.mp4 / clip1.mp4 / 1.29 MB / 10:54 AM
+  tiles 0
+[050] meetingnotes picked: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[051] meetingnotes picked lower: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[052] meetingnotes later: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[053] meetingnotes later 2: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[054] meetingnotes later 3: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+
+#### hubs
+[055] audiostudio: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[056] speechnotes: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[057] audiolab: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[058] audiolab 2: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+[059] audiolab 3: Back | Home | Recents | Recent files | List view | Show roots | Recent | Search | More options | Preview the file clip2.mp4 | clip2.mp4 | 6.19 MB | 10:55 AM | Preview the file clip1.mp4 | clip1.mp4 | 1.29 MB | 10:54 AM
+exit 0
