@@ -1,0 +1,49 @@
+sharein image/jpeg|card1.jpg
+sleep 5
+scroll down|1
+shot ls-list
+tapn Run|1
+sleep 15
+whole ls-run
+===
+sharein application/pdf|contract.pdf
+sleep 5
+tapn Run|0
+sleep 15
+whole ls-pdf
+===
+tool procam
+sleep 4
+tap Take the best
+sleep 10
+whole ls-photo
+try Love it
+sleep 4
+shot ls-photo-saved
+newest images|1
+===
+tool medreminder
+tap Add a medicine
+sleep 2
+type 0|Vitamin D
+back
+whole ls-med
+try Save
+sleep 2
+whole ls-med-saved
+try Edit
+sleep 2
+shot ls-med-edit
+===
+pick receipt1.jpg|receipt2.jpg
+tool docs
+tap Scan
+tap Library
+sleep 8
+tap Remove page
+sleep 1
+whole ls-removed
+===
+tool builder
+sleep 3
+whole ls-builder
